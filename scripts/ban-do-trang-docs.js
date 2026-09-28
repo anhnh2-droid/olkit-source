@@ -60,7 +60,14 @@ const TRANG_GOP = {
   'resizable-doc': ['ol-resizable'],
   // Cả họ tải tệp một chỗ. `ol-file-input` vẫn có mẫu ở /forms, nhưng bảng API
   // và đủ biến thể (dropzone, maxSize, state) nằm ở đây.
-  'file-upload-doc': ['ol-file-upload', 'ol-file-item', 'ol-file-dropzone', 'ol-file-input'],
+  'file-upload-doc': [
+    'ol-file-upload',
+    'ol-file-item',
+    'ol-file-dropzone',
+    'ol-file-input',
+    // Trình xem ảnh: ra đời cùng chế độ image/images của khung tải tệp.
+    'ol-image-preview',
+  ],
   'utilities-doc': [
     'ol-command',
     'ol-scroll-area',

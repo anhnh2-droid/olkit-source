@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ElementRef,
   computed,
   effect,
@@ -13,6 +14,7 @@ import {
 } from '@angular/core';
 import { OlButton } from '../../button/button.component';
 import { OlIcon } from '../../icon/icon.component';
+import { OlImagePreview, OlPreviewImage } from '../../image-preview/image-preview.component';
 import { OlFileDropzone } from './file-dropzone.component';
 import { OlFileItem } from './file-item.component';
 import {
@@ -28,11 +30,12 @@ import {
 /**
  * - `single`   — một tệp; đã có thì thẻ tệp + nút "Thay đổi"
  * - `multiple` — nhiều tệp dạng chip (👁 + tên + ✕), cuộn khi dài
- * - `image`    — ảnh bìa xem trước phủ kín khung
+ * - `image`    — một ảnh bìa phủ kín khung; bấm ảnh để xem phóng to
+ * - `images`   — nhiều ảnh dạng lưới ô vuông; bấm ô để xem, lướt ‹ › qua các ảnh
  * - `list`     — nhiều tệp dạng DÒNG có thanh tiến trình — Figma không có,
  *   dùng khi tải tệp lớn cần báo tiến trình từng tệp
  */
-export type FileUploadMode = 'single' | 'multiple' | 'image' | 'list';
+export type FileUploadMode = 'single' | 'multiple' | 'image' | 'images' | 'list';
 
 let nextId = 0;
 
@@ -51,7 +54,7 @@ let nextId = 0;
 @Component({
   selector: 'ol-file-upload',
   standalone: true,
-  imports: [OlButton, OlIcon, OlFileDropzone, OlFileItem],
+  imports: [OlButton, OlIcon, OlFileDropzone, OlFileItem, OlImagePreview],
   templateUrl: './file-upload.component.html',
   host: { class: 'block w-full', '(paste)': 'onPaste($event)' },
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -96,7 +99,10 @@ export class OlFileUpload {
   protected readonly errors = signal<string[]>([]);
 
   protected readonly isMultiple = computed(
-    () => this.mode() === 'multiple' || this.mode() === 'list',
+    () => this.mode() === 'multiple' || this.mode() === 'list' || this.mode() === 'images',
+  );
+  protected readonly isImageMode = computed(
+    () => this.mode() === 'image' || this.mode() === 'images',
   );
   protected readonly hasFiles = computed(() => this.files().length > 0);
   protected readonly limitReached = computed(
@@ -120,11 +126,24 @@ export class OlFileUpload {
   );
 
   /**
-   * Ảnh xem trước cho chế độ `image`: `url` có sẵn (ảnh đã trên máy chủ) hoặc
-   * object URL tạo từ `File`. Object URL phải THU HỒI khi đổi ảnh / huỷ
-   * component, không thì mỗi lần chọn lại ảnh rò một khối bộ nhớ bằng cả ảnh.
+   * Ảnh xem trước cho chế độ `image`/`images`, theo id tệp: `url` có sẵn (ảnh
+   * đã trên máy chủ) hoặc object URL tạo từ `File`.
+   *
+   * Object URL phải THU HỒI khi tệp bị xoá / component huỷ, không thì mỗi ảnh
+   * rò một khối bộ nhớ bằng cả ảnh. Giữ theo id để thêm một ảnh không tạo lại
+   * URL của các ảnh cũ (ảnh cũ sẽ nháy vì `src` đổi).
    */
-  protected readonly imageUrl = signal<string>('');
+  protected readonly imageUrls = signal<Record<string, string>>({});
+  private readonly objectUrls = new Map<string, string>();
+
+  /** Ảnh cho trình xem — chỉ tệp đã có URL. */
+  protected readonly previewImages = computed<OlPreviewImage[]>(() =>
+    this.files()
+      .filter((f) => this.imageUrls()[f.id])
+      .map((f) => ({ src: this.imageUrls()[f.id], alt: f.name })),
+  );
+  protected readonly previewOpen = signal(false);
+  protected readonly previewIndex = signal(0);
 
   constructor() {
     effect((onCleanup) => {
@@ -141,15 +160,41 @@ export class OlFileUpload {
       onCleanup(() => document.removeEventListener('paste', handler));
     });
 
-    effect((onCleanup) => {
-      const first = this.mode() === 'image' ? this.files()[0] : undefined;
-      if (!first) return this.imageUrl.set('');
-      if (first.url) return this.imageUrl.set(first.url);
-      if (!first.file || typeof URL.createObjectURL !== 'function') return this.imageUrl.set('');
-      const url = URL.createObjectURL(first.file);
-      this.imageUrl.set(url);
-      onCleanup(() => URL.revokeObjectURL(url));
+    effect(() => this.syncImageUrls());
+    inject(DestroyRef).onDestroy(() => {
+      this.objectUrls.forEach((url) => URL.revokeObjectURL(url));
+      this.objectUrls.clear();
     });
+  }
+
+  /** Tạo URL cho ảnh mới, thu hồi URL của ảnh đã bị xoá. */
+  private syncImageUrls(): void {
+    const files = this.isImageMode() ? this.files() : [];
+    const alive = new Set(files.map((f) => f.id));
+    for (const [id, url] of this.objectUrls) {
+      if (!alive.has(id)) {
+        URL.revokeObjectURL(url);
+        this.objectUrls.delete(id);
+      }
+    }
+    const urls: Record<string, string> = {};
+    for (const f of files) {
+      if (f.url) urls[f.id] = f.url;
+      else if (f.file && typeof URL.createObjectURL === 'function') {
+        if (!this.objectUrls.has(f.id)) this.objectUrls.set(f.id, URL.createObjectURL(f.file));
+        urls[f.id] = this.objectUrls.get(f.id)!;
+      }
+    }
+    this.imageUrls.set(urls);
+  }
+
+  /** Mở trình xem tại ảnh của tệp này, và phát `(filePreview)`. */
+  openPreview(file: OlUploadFile): void {
+    const index = this.previewImages().findIndex((img) => img.src === this.imageUrls()[file.id]);
+    if (index < 0) return;
+    this.previewIndex.set(index);
+    this.previewOpen.set(true);
+    this.filePreview.emit(file);
   }
 
   openPicker(): void {

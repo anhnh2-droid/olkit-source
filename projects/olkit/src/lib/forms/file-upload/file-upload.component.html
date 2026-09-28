@@ -31,12 +31,8 @@
       <ol-file-dropzone
         [compact]="true"
         [hint]="hintText()"
-        [icon]="
-          mode() === 'image' ? 'solar:gallery-add-linear' : 'solar:upload-minimalistic-linear'
-        "
-        [title]="
-          mode() === 'image' ? 'Nhấn để chọn ảnh hoặc kéo thả' : 'Nhấn để tải lên hoặc kéo thả'
-        "
+        [icon]="isImageMode() ? 'solar:gallery-add-linear' : 'solar:upload-minimalistic-linear'"
+        [title]="isImageMode() ? 'Nhấn để chọn ảnh hoặc kéo thả' : 'Nhấn để tải lên hoặc kéo thả'"
         [disabled]="disabled()"
         [state]="errors().length ? 'error' : 'default'"
         [describedBy]="describedBy()"
@@ -47,12 +43,23 @@
       @switch (mode()) {
         @case ('image') {
           <div class="relative overflow-hidden rounded-md bg-neutral-tertiary">
-            @if (imageUrl()) {
-              <img
-                [src]="imageUrl()"
-                [alt]="files()[0].name"
-                class="block h-44 w-full object-cover"
-              />
+            @if (imageUrls()[files()[0].id]; as src) {
+              <!-- Cả ảnh là nút: bấm để xem phóng to. -->
+              <button
+                type="button"
+                class="group block w-full cursor-zoom-in focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-subtle focus-visible:ring-inset"
+                [attr.aria-label]="'Xem ảnh ' + files()[0].name"
+                (click)="openPreview(files()[0])"
+              >
+                <img [src]="src" [alt]="files()[0].name" class="block h-44 w-full object-cover" />
+                <span
+                  class="absolute start-2 bottom-2 inline-flex items-center gap-1 rounded-full bg-neutral-primary px-2.5 py-1 text-xs font-medium text-heading shadow-sm"
+                  aria-hidden="true"
+                >
+                  <ol-icon name="lucide:zoom-in" size="xs" />
+                  Xem ảnh
+                </span>
+              </button>
             } @else {
               <div class="flex h-44 items-center justify-center text-sm text-body-subtle">
                 {{ files()[0].name }}
@@ -68,6 +75,61 @@
               <ol-icon name="close" size="xs" />
             </button>
           </div>
+        }
+        @case ('images') {
+          <!--
+            Lưới ô vuông. Bấm ô để xem, trong trình xem lướt ‹ › qua mọi ảnh.
+            Ô cuối "+" thêm ảnh (ẩn khi đủ maxFiles). Thả tệp vào lưới vẫn nhận.
+          -->
+          <ul
+            class="grid grid-cols-3 gap-2 sm:grid-cols-4"
+            [attr.aria-labelledby]="uid + '-title'"
+            (dragover)="$event.preventDefault()"
+            (drop)="onListDrop($event)"
+          >
+            @for (f of files(); track f.id) {
+              <li class="relative aspect-square overflow-hidden rounded-md bg-neutral-tertiary">
+                @if (imageUrls()[f.id]; as src) {
+                  <button
+                    type="button"
+                    class="block size-full cursor-zoom-in focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-subtle focus-visible:ring-inset"
+                    [attr.aria-label]="'Xem ảnh ' + f.name"
+                    (click)="openPreview(f)"
+                  >
+                    <img [src]="src" [alt]="f.name" class="size-full object-cover" />
+                  </button>
+                } @else {
+                  <span
+                    class="flex size-full items-center justify-center p-2 text-center text-xs break-all text-body-subtle"
+                  >
+                    {{ f.name }}
+                  </span>
+                }
+                <button
+                  type="button"
+                  class="absolute end-1 top-1 inline-flex size-7 items-center justify-center rounded-full bg-neutral-primary text-heading shadow-sm hover:bg-neutral-secondary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-subtle"
+                  [disabled]="disabled()"
+                  [attr.aria-label]="'Xoá ảnh ' + f.name"
+                  (click)="removeFile(f)"
+                >
+                  <ol-icon name="close" size="xs" />
+                </button>
+              </li>
+            }
+            @if (!limitReached()) {
+              <li class="aspect-square">
+                <button
+                  type="button"
+                  class="flex size-full flex-col items-center justify-center gap-1 rounded-md border border-dashed border-default text-xs font-medium text-body-subtle transition-colors hover:border-brand hover:text-fg-brand focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-subtle disabled:cursor-not-allowed disabled:opacity-50"
+                  [disabled]="disabled()"
+                  (click)="openPicker()"
+                >
+                  <ol-icon name="solar:gallery-add-linear" size="base" />
+                  Thêm ảnh
+                </button>
+              </li>
+            }
+          </ul>
         }
         @case ('single') {
           <ol-file-item
@@ -146,6 +208,8 @@
     }
   </ul>
 }
+<ol-image-preview [images]="previewImages()" [(open)]="previewOpen" [(index)]="previewIndex" />
+
 @if (helperText()) {
   <p [id]="uid + '-help'" class="mt-1.5 text-xs text-body-subtle">{{ helperText() }}</p>
 }

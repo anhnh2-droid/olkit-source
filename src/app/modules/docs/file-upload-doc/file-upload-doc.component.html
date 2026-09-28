@@ -273,11 +273,76 @@
   </div>
 </app-doc-example>
 
+<!-- 11 -->
+<app-doc-example
+  title="11. Tải ảnh và xem trước — một ảnh · nhiều ảnh"
+  description="mode=image: một ảnh bìa, bấm ảnh để xem phóng to. mode=images: nhiều ảnh dạng lưới ô vuông, mỗi ô có ✕ xoá, ô cuối để thêm ảnh; bấm ô nào thì trình xem mở đúng ảnh đó, lướt ‹ › (hoặc phím ← →) qua mọi ảnh, Esc hoặc bấm nền tối để đóng. Lưới dưới đây có sẵn 3 ảnh đã tải lên trước (url) — chọn thêm ảnh từ máy để thử."
+  [htmlCode]="imagesHtml"
+  [tsCode]="imagesTs"
+>
+  <div class="grid max-w-3xl gap-4 md:grid-cols-2">
+    <ol-file-upload
+      title="Ảnh đại diện lớp"
+      mode="image"
+      accept="image/*"
+      [(files)]="avatarFiles"
+      (filePreview)="previewLog.set('Đang xem: ' + $event.name)"
+    />
+    <ol-file-upload
+      title="Ảnh hoạt động ngoại khoá"
+      mode="images"
+      accept="image/*"
+      [maxFiles]="8"
+      helperText="Tối đa 8 ảnh."
+      [(files)]="galleryFiles"
+      (filePreview)="previewLog.set('Đang xem: ' + $event.name)"
+    />
+  </div>
+  <p class="mt-3 text-xs text-body-subtle">
+    (filePreview): <span class="font-mono text-fg-brand">{{ previewLog() || '(chưa)' }}</span>
+  </p>
+</app-doc-example>
+
+<!-- 12 -->
+<app-doc-example
+  title="12. Trình xem ảnh dùng riêng (ol-image-preview)"
+  description="Không cần khung tải tệp: đưa mảng ảnh vào [images], mở bằng [(open)], chọn ảnh bắt đầu bằng [(index)]. Tiêu điểm được giữ trong trình xem và trả về nút đã mở khi đóng; Esc chỉ đóng trình xem nếu nó nằm trong một modal."
+  [htmlCode]="previewHtml"
+  [tsCode]="previewTs"
+>
+  <div class="flex flex-wrap gap-2">
+    @for (img of sampleImages; track img.src; let i = $index) {
+      <button
+        type="button"
+        class="size-24 cursor-zoom-in overflow-hidden rounded-md focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-subtle"
+        [attr.aria-label]="'Xem ' + img.alt"
+        (click)="openSample(i)"
+      >
+        <img [src]="img.src" [alt]="img.alt" class="size-full object-cover" />
+      </button>
+    }
+  </div>
+  <ol-image-preview
+    [images]="sampleImages"
+    [(open)]="sampleOpen"
+    [(index)]="sampleIndex"
+    (closed)="closedLog.set('Đã đóng sau khi xem ảnh ' + (sampleIndex() + 1))"
+  />
+  <p class="mt-3 text-xs text-body-subtle">
+    (closed): <span class="font-mono text-fg-brand">{{ closedLog() || '(chưa)' }}</span>
+  </p>
+</app-doc-example>
+
 <section class="mt-12 space-y-8">
   <app-doc-api-table
     title="Đặc Tả API OlFileUpload (ol-file-upload)"
     [properties]="uploadProps"
     [events]="uploadEvents"
+  />
+  <app-doc-api-table
+    title="Đặc Tả API OlImagePreview (ol-image-preview)"
+    [properties]="previewProps"
+    [events]="previewEvents"
   />
   <app-doc-api-table
     title="Đặc Tả API OlFileItem (ol-file-item)"

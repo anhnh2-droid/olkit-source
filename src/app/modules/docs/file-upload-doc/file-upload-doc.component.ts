@@ -11,6 +11,8 @@ import {
   OlFileUpload,
   OlIcon,
   OlUploadFile,
+  OlImagePreview,
+  OlPreviewImage,
 } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
@@ -46,6 +48,7 @@ const KIND_SAMPLES: Record<FileKind, [string, number]> = {
     OlFileDropzone,
     OlFileItem,
     OlFileUpload,
+    OlImagePreview,
     OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
@@ -88,6 +91,33 @@ export class FileUploadDocComponent {
   readonly previewed = signal('');
   readonly removedLog = signal('');
   readonly coverFiles = signal<OlUploadFile[]>([]);
+
+  // ── 11–12. Ảnh và trình xem ────────────────────────────────────────
+  readonly avatarFiles = signal<OlUploadFile[]>([
+    { id: 'av', name: 'lop-10a1.jpg', size: 182 * 1024, url: 'assets/images/blog/image-1.jpg' },
+  ]);
+  readonly galleryFiles = signal<OlUploadFile[]>(
+    [2, 3, 4].map((n) => ({
+      id: `ng-${n}`,
+      name: `ngoai-khoa-${n}.jpg`,
+      size: 240 * 1024,
+      url: `assets/images/blog/image-${n}.jpg`,
+    })),
+  );
+  readonly previewLog = signal('');
+
+  readonly sampleImages: OlPreviewImage[] = [1, 2, 3, 4, 7].map((n, i) => ({
+    src: `assets/images/blog/image-${n}.jpg`,
+    alt: `Ảnh minh hoạ ${i + 1}`,
+  }));
+  readonly sampleOpen = signal(false);
+  readonly sampleIndex = signal(0);
+  readonly closedLog = signal('');
+
+  openSample(index: number): void {
+    this.sampleIndex.set(index);
+    this.sampleOpen.set(true);
+  }
   readonly pastedFiles = signal<OlUploadFile[]>([]);
 
   // ── 7. Danh sách có tiến trình ─────────────────────────────────────
@@ -344,6 +374,84 @@ onFiles(files: File[]): void {
 <ol-file-input [dropzone]="true" label="Đã khoá" [disabled]="true" />`;
 
   // ── Bảng API ───────────────────────────────────────────────────────
+  readonly imagesHtml = `<!-- Một ảnh: bấm ảnh để xem phóng to -->
+<ol-file-upload title="Ảnh đại diện lớp" mode="image" accept="image/*" [(files)]="avatarFiles" />
+
+<!-- Nhiều ảnh: lưới ô vuông, bấm ô để xem, lướt ‹ › qua mọi ảnh -->
+<ol-file-upload
+  title="Ảnh hoạt động ngoại khoá"
+  mode="images"
+  accept="image/*"
+  [maxFiles]="8"
+  [(files)]="galleryFiles"
+  (filePreview)="onPreview($event)"
+/>`;
+
+  readonly imagesTs = `import { signal } from '@angular/core';
+import { OlFileUpload, OlUploadFile } from '@edmicro/olkit';
+
+// Ảnh đã có trên máy chủ: truyền url, không cần File.
+readonly avatarFiles = signal<OlUploadFile[]>([
+  { id: 'av', name: 'lop-10a1.jpg', size: 186368, url: '/uploads/lop-10a1.jpg' },
+]);
+readonly galleryFiles = signal<OlUploadFile[]>([]);
+
+// Ảnh chọn từ máy: component tự tạo object URL để xem trước và tự thu hồi
+// khi ảnh bị xoá — nơi gọi không phải lo.
+onPreview(file: OlUploadFile): void {
+  console.log('Đang xem', file.name);
+}`;
+
+  readonly previewHtml = `@for (img of images; track img.src; let i = $index) {
+  <button type="button" (click)="index.set(i); open.set(true)">
+    <img [src]="img.src" [alt]="img.alt" />
+  </button>
+}
+<ol-image-preview [images]="images" [(open)]="open" [(index)]="index" (closed)="onClosed()" />`;
+
+  readonly previewTs = `import { signal } from '@angular/core';
+import { OlImagePreview, OlPreviewImage } from '@edmicro/olkit';
+
+readonly images: OlPreviewImage[] = [
+  { src: '/anh-1.jpg', alt: 'Lễ khai giảng' },
+  { src: '/anh-2.jpg', alt: 'Hội thao' },
+];
+readonly open = signal(false);
+readonly index = signal(0);
+
+onClosed(): void {
+  // Ví dụ: ghi nhận đã xem, trả tiêu điểm về chỗ khác…
+}`;
+
+  readonly previewProps: DocApiProperty[] = [
+    {
+      name: 'images',
+      type: 'OlPreviewImage[]',
+      default: '[]',
+      description: 'Danh sách ảnh { src, alt? }. alt cũng hiện làm chú thích dưới ảnh.',
+    },
+    {
+      name: 'open',
+      type: 'model<boolean>',
+      default: 'false',
+      description: 'Mở/đóng trình xem, ràng buộc hai chiều [(open)].',
+    },
+    {
+      name: 'index',
+      type: 'model<number>',
+      default: '0',
+      description: 'Ảnh đang xem (từ 0). Đổi khi bấm ‹ › hoặc phím ← →, vòng quanh hai đầu.',
+    },
+  ];
+
+  readonly previewEvents: DocApiEvent[] = [
+    {
+      name: 'closed',
+      type: 'void',
+      description: 'Đã đóng — bằng nút ✕, phím Esc hoặc bấm nền tối.',
+    },
+  ];
+
   readonly uploadProps: DocApiProperty[] = [
     { name: 'title', type: 'string', default: "''", description: 'Tiêu đề ở đầu khung.' },
     {
@@ -354,9 +462,10 @@ onFiles(files: File[]): void {
     },
     {
       name: 'mode',
-      type: "'single' | 'multiple' | 'image' | 'list'",
+      type: "'single' | 'multiple' | 'image' | 'images' | 'list'",
       default: "'single'",
-      description: 'Một tệp (thẻ) · nhiều tệp (chip) · ảnh bìa · danh sách có tiến trình.',
+      description:
+        'Một tệp (thẻ) · nhiều tệp (chip) · một ảnh (bấm để xem) · nhiều ảnh (lưới, bấm để xem và lướt qua) · danh sách có tiến trình.',
     },
     {
       name: 'accept',
@@ -412,7 +521,11 @@ onFiles(files: File[]): void {
       description: 'Tệp vừa nhận, đã qua kiểm — bắt đầu tải lên từ đây.',
     },
     { name: 'fileRemove', type: 'OlUploadFile', description: 'Người dùng xoá một tệp.' },
-    { name: 'filePreview', type: 'OlUploadFile', description: 'Bấm nút 👁.' },
+    {
+      name: 'filePreview',
+      type: 'OlUploadFile',
+      description: 'Bấm nút 👁, hoặc bấm ảnh (chế độ image/images) — trình xem ảnh đã tự mở.',
+    },
     {
       name: 'fileRetry',
       type: 'OlUploadFile',

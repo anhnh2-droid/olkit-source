@@ -142,6 +142,88 @@ describe('OlFileUpload', () => {
     expect(revoke).toHaveBeenCalledWith('blob:anh-1');
   });
 
+  /** URL giả theo thứ tự tạo: blob:1, blob:2… */
+  const fakeUrls = () => {
+    let n = 0;
+    const revoke = vi.fn();
+    Object.assign(URL, { createObjectURL: vi.fn(() => `blob:${++n}`), revokeObjectURL: revoke });
+    return revoke;
+  };
+  const viewer = () => document.querySelector('ol-image-preview [role=dialog]');
+
+  it('một ảnh: bấm ảnh mở trình xem phóng to, phát (filePreview)', () => {
+    fakeUrls();
+    host.mode.set('image');
+    render();
+    host.upload().addFiles([file('bia.png', 10, 'image/png')]);
+    render();
+    expect(viewer()).toBeNull();
+    (el.querySelector('button[aria-label="Xem ảnh bia.png"]') as HTMLButtonElement).click();
+    render();
+    expect(el.querySelector('ol-image-preview [role=dialog] img')?.getAttribute('src')).toBe(
+      'blob:1',
+    );
+  });
+
+  it('nhiều ảnh: cộng dồn thành lưới, mỗi ảnh một ô có nút xem và xoá, có ô "Thêm ảnh"', () => {
+    fakeUrls();
+    host.mode.set('images');
+    render();
+    host.upload().addFiles([file('a.png', 10, 'image/png'), file('b.png', 10, 'image/png')]);
+    host.upload().addFiles([file('c.png', 10, 'image/png')]);
+    render();
+    const cells = [...el.querySelectorAll('ul img')].map((i) => i.getAttribute('src'));
+    expect(cells).toEqual(['blob:1', 'blob:2', 'blob:3']);
+    expect(el.querySelector('button[aria-label="Xoá ảnh b.png"]')).toBeTruthy();
+    expect(el.textContent).toContain('Thêm ảnh');
+  });
+
+  it('nhiều ảnh: bấm ô thứ hai mở trình xem ĐÚNG ảnh đó, "2 / 3"', () => {
+    fakeUrls();
+    host.mode.set('images');
+    render();
+    host.upload().addFiles(['a', 'b', 'c'].map((n) => file(`${n}.png`, 10, 'image/png')));
+    render();
+    (el.querySelector('button[aria-label="Xem ảnh b.png"]') as HTMLButtonElement).click();
+    render();
+    expect(el.querySelector('ol-image-preview [role=dialog] img')?.getAttribute('src')).toBe(
+      'blob:2',
+    );
+    expect(el.querySelector('ol-image-preview')!.textContent).toContain('2 / 3');
+  });
+
+  /** Thêm ảnh không được tạo lại URL ảnh cũ — ảnh cũ sẽ nháy vì src đổi. */
+  it('nhiều ảnh: thêm ảnh giữ nguyên URL ảnh cũ; xoá ảnh thì thu hồi đúng URL của nó', () => {
+    const revoke = fakeUrls();
+    host.mode.set('images');
+    render();
+    host.upload().addFiles([file('a.png', 10, 'image/png')]);
+    render();
+    // Render GIỮA hai lần thêm: gộp một lần render thì effect chỉ chạy một lần
+    // và lỗi "tạo lại URL ảnh cũ" không bao giờ lộ (đã tiêm thử, test vẫn xanh).
+    host.upload().addFiles([file('b.png', 10, 'image/png')]);
+    render();
+    expect([...el.querySelectorAll('ul img')].map((i) => i.getAttribute('src'))).toEqual([
+      'blob:1',
+      'blob:2',
+    ]);
+    expect(revoke).not.toHaveBeenCalled();
+    (el.querySelector('button[aria-label="Xoá ảnh a.png"]') as HTMLButtonElement).click();
+    render();
+    expect(revoke).toHaveBeenCalledWith('blob:1');
+    expect(revoke).not.toHaveBeenCalledWith('blob:2');
+  });
+
+  it('nhiều ảnh: đủ maxFiles thì ẩn ô "Thêm ảnh"', () => {
+    fakeUrls();
+    host.mode.set('images');
+    host.maxFiles.set(2);
+    render();
+    host.upload().addFiles([file('a.png', 10, 'image/png'), file('b.png', 10, 'image/png')]);
+    render();
+    expect(el.textContent).not.toContain('Thêm ảnh');
+  });
+
   /** Sự kiện dán giả — jsdom không có ClipboardEvent.clipboardData thật. */
   const paste = (target: EventTarget, files: File[]) => {
     const ev = new Event('paste', { bubbles: true, cancelable: true });

@@ -1,0 +1,63 @@
+@if (open() && image(); as img) {
+  <div
+    #panel
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="'Xem ảnh ' + (current() + 1) + ' / ' + count()"
+    class="fixed inset-0 z-modal flex flex-col bg-overlay-backdrop backdrop-blur-xs"
+    (keydown)="onKeydown($event)"
+  >
+    <!-- Thanh trên: số thứ tự + đóng. -->
+    <div class="flex items-center justify-between gap-3 px-4 py-3 text-fg-white">
+      <span class="text-sm font-medium tabular-nums" aria-live="polite">
+        @if (count() > 1) {
+          {{ current() + 1 }} / {{ count() }}
+        }
+      </span>
+      <button
+        type="button"
+        data-ol-dismiss
+        aria-label="Đóng xem ảnh"
+        class="inline-flex size-10 items-center justify-center rounded-full bg-neutral-primary text-heading shadow-lg transition-colors hover:bg-neutral-secondary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-subtle"
+        (click)="close()"
+      >
+        <ol-icon name="close" size="base" />
+      </button>
+    </div>
+
+    <!-- Ảnh: vừa khung, không cắt (object-contain). Bấm nền tối quanh ảnh để đóng. -->
+    <div
+      class="relative flex min-h-0 flex-1 items-center justify-center px-4 pb-4"
+      (click)="onBackdropClick($event)"
+    >
+      <img
+        [src]="img.src"
+        [alt]="img.alt || ''"
+        class="max-h-full max-w-full rounded-md object-contain shadow-xl"
+      />
+
+      @if (count() > 1) {
+        <button
+          type="button"
+          aria-label="Ảnh trước"
+          class="absolute start-3 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-neutral-primary text-heading shadow-lg transition-colors hover:bg-neutral-secondary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-subtle"
+          (click)="prev()"
+        >
+          <ol-icon name="chevron-left" size="base" />
+        </button>
+        <button
+          type="button"
+          aria-label="Ảnh sau"
+          class="absolute end-3 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-neutral-primary text-heading shadow-lg transition-colors hover:bg-neutral-secondary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-subtle"
+          (click)="next()"
+        >
+          <ol-icon name="chevron-right" size="base" />
+        </button>
+      }
+    </div>
+
+    @if (img.alt) {
+      <p class="truncate px-4 pb-4 text-center text-sm text-fg-white">{{ img.alt }}</p>
+    }
+  </div>
+}
