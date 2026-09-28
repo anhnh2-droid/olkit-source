@@ -1,8 +1,15 @@
 <nav [class]="navbarClasses()" role="navigation" aria-label="Thanh điều hướng chính">
   <div [class]="containerClasses()">
-    <div class="flex items-center justify-between h-16 gap-3 @[40rem]:gap-4 min-w-0 w-full">
-      <!-- Left: Brand / Logo & Desktop Links -->
-      <div class="flex items-center gap-3 @[78rem]:gap-6 min-w-0">
+    <!--
+      Khung hẹp: lưới hai cột (logo | nút), khối mục menu khi ☰ mở chiếm trọn
+      hàng thứ hai (xem STACKED). Không dùng `flex-wrap`: nó thả nhóm nút
+      xuống dòng dưới logo khi hai thứ cộng lại rộng hơn khung. Khung rộng: flex.
+    -->
+    <div
+      class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 @[40rem]:gap-x-4 min-h-16 min-w-0 w-full @[78rem]:flex"
+    >
+      <!-- Left: Brand / Logo -->
+      <div class="flex h-16 items-center min-w-0">
         <ng-content select="[slot=brand], [brand]">
           <!--
             Logo và tên là HAI thứ độc lập: có thể chỉ có tên, chỉ có logo, hoặc
@@ -25,11 +32,16 @@
             </a>
           }
         </ng-content>
+      </div>
 
-        <!-- Desktop Navigation Items -->
-        <div class="hidden @[78rem]:flex items-center gap-1 min-w-0 whitespace-nowrap">
-          <ng-content select="[slot=navigation], [navigation], ol-navbar-item, ol-nav-dropdown" />
-        </div>
+      <!--
+        Mục menu — MỘT chỗ chiếu duy nhất, dùng cho cả hai bố cục (Angular chỉ
+        chiếu một nội dung vào một chỗ). Khung rộng: nằm ngang cạnh logo. Khung
+        hẹp: ẩn, trừ khi ☰ đang mở VÀ nơi gọi không khai menu di động riêng —
+        khi đó xuống dòng và xếp dọc. Xem navWrapClasses().
+      -->
+      <div [class]="navWrapClasses()">
+        <ng-content select="[slot=navigation], [navigation], ol-navbar-item, ol-nav-dropdown" />
       </div>
 
       <!-- Center: Global Search Input -->
@@ -59,8 +71,8 @@
         </div>
       }
 
-      <!-- Right: Actions Slot & Mobile Hamburger Button -->
-      <div class="flex items-center gap-2 @[40rem]:gap-3 shrink-0 whitespace-nowrap">
+      <!-- Right: Actions Slot & Mobile Hamburger Button — ml-auto thay justify-between. -->
+      <div class="ml-auto flex h-16 items-center gap-2 @[40rem]:gap-3 shrink-0 whitespace-nowrap">
         <ng-content select="[slot=actions], [actions]" />
 
         <!-- Mobile Menu Toggle Button (Visible below xl) -->
@@ -82,39 +94,40 @@
   </div>
 
   <!-- Mobile Drawer / Dropdown Panel matching Figma 3279:21067 / #1149:75488 -->
-  @if (!isCollapsed()) {
-    <div
-      class="@[78rem]:hidden border-t border-default bg-neutral-primary px-4 pt-4 pb-6 space-y-4 animate-in fade-in slide-in-from-top-2 duration-150 shadow-xl"
-    >
-      <!-- Mobile User Profile Slot -->
-      <ng-content select="[slot=mobile-user]" />
+  <!--
+    Luôn DỰNG, ẩn bằng `hidden` khi đóng — không bọc trong @if. Nội dung chiếu
+    vào nhánh @if đang tắt không nằm trong DOM, nên không phát hiện được nơi gọi
+    có khai `slot="mobile-links"` hay không (xem detectMobileSlots()).
+  -->
+  <div #mobilePanel [class]="mobilePanelClasses()">
+    <!-- Mobile User Profile Slot -->
+    <ng-content select="[slot=mobile-user]" />
 
-      <!-- Mobile Search Input -->
-      @if (showSearch()) {
-        <div class="relative w-full @3xl:hidden">
-          <div
-            class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-body-subtle"
-          >
-            <ol-icon name="search" size="sm"></ol-icon>
-          </div>
-          <input
-            type="text"
-            [value]="searchQuery"
-            (input)="handleSearchInput($event)"
-            [placeholder]="searchPlaceholder()"
-            class="w-full pl-9 pr-3 py-2.5 text-sm bg-neutral-tertiary text-heading rounded-md border border-default focus:outline-none focus:ring-2 focus:ring-brand-subtle"
-          />
+    <!-- Mobile Search Input -->
+    @if (showSearch()) {
+      <div class="relative w-full @3xl:hidden">
+        <div
+          class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-body-subtle"
+        >
+          <ol-icon name="search" size="sm"></ol-icon>
         </div>
-      }
+        <input
+          type="text"
+          [value]="searchQuery"
+          (input)="handleSearchInput($event)"
+          [placeholder]="searchPlaceholder()"
+          class="w-full pl-9 pr-3 py-2.5 text-sm bg-neutral-tertiary text-heading rounded-md border border-default focus:outline-none focus:ring-2 focus:ring-brand-subtle"
+        />
+      </div>
+    }
 
-      <!-- Mobile Links Slot -->
-      <ng-content select="[slot=mobile], [slot=mobile-links]" />
+    <!-- Mobile Links Slot -->
+    <ng-content select="[slot=mobile], [slot=mobile-links]" />
 
-      <!-- Mobile Actions Slot -->
-      <ng-content select="[slot=mobile-actions]" />
+    <!-- Mobile Actions Slot -->
+    <ng-content select="[slot=mobile-actions]" />
 
-      <!-- Mobile Footer Contact Info Slot -->
-      <ng-content select="[slot=mobile-footer]" />
-    </div>
-  }
+    <!-- Mobile Footer Contact Info Slot -->
+    <ng-content select="[slot=mobile-footer]" />
+  </div>
 </nav>

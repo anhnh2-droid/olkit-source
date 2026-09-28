@@ -1,4 +1,5 @@
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -8,10 +9,24 @@ import {
   input,
   model,
   output,
+  signal,
+  viewChild,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { OlIcon } from '../icon/icon.component';
+
+/**
+ * Mục menu xếp dọc trong ☰. Nơi gọi hay bọc mục trong một
+ * `<div slot="navigation" class="flex items-center">` — wrapper đó cũng phải
+ * xếp dọc, không thì mục vẫn nằm ngang và panel dropdown của mục thứ hai tràn
+ * phải (đo /navbar ví dụ 6 trên màn 390px: panel 172→476px).
+ */
+const STACKED = [
+  'flex flex-col items-stretch gap-1 col-span-full row-start-2 border-t border-default py-3',
+  '[&>[slot=navigation]]:flex-col [&>[slot=navigation]]:items-stretch',
+  '@[78rem]:[&>[slot=navigation]]:flex-row @[78rem]:[&>[slot=navigation]]:items-center',
+].join(' ');
 
 @Component({
   selector: 'ol-navbar',
@@ -19,6 +34,13 @@ import { OlIcon } from '../icon/icon.component';
   imports: [CommonModule, FormsModule, OlIcon],
   templateUrl: './navbar.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  /**
+   * `w-full` bắt buộc: gốc `<nav>` là `@container` (container-type:
+   * inline-size), bề rộng nội tại bị khoá về 0. Đặt thanh trong khung
+   * `flex justify-center` (sân chơi /navbar) là nó co về 0px, mọi thứ tràn ra
+   * ngoài (đo 2026-09-28).
+   */
+  host: { class: 'block w-full min-w-0' },
 })
 export class OlNavbar {
   readonly brandLogo = input<string>('');
@@ -37,6 +59,49 @@ export class OlNavbar {
   searchQuery = '';
 
   private readonly elementRef = inject(ElementRef);
+  private readonly mobilePanel = viewChild<ElementRef<HTMLElement>>('mobilePanel');
+
+  /** Nơi gọi có khai `slot="mobile-links"` (hoặc `slot="mobile"`) riêng. */
+  readonly hasMobileLinks = signal(false);
+  /** Panel ☰ có gì để hiện — không thì đừng vẽ một dải trống có padding. */
+  readonly hasPanelContent = signal(false);
+
+  constructor() {
+    afterNextRender(() => this.detectMobileSlots());
+  }
+
+  /**
+   * Đo lại mỗi lần mở ☰, không chỉ lúc đầu: nội dung chiếu vào có thể nằm
+   * trong @if của nơi gọi và xuất hiện muộn.
+   */
+  private detectMobileSlots(): void {
+    const panel = this.mobilePanel()?.nativeElement;
+    if (!panel) return;
+    this.hasMobileLinks.set(!!panel.querySelector('[slot=mobile], [slot=mobile-links]'));
+    this.hasPanelContent.set(panel.childElementCount > 0);
+  }
+
+  /**
+   * Khối mục menu. Khung ≥ 78rem: nằm ngang cạnh logo.
+   *
+   * Khung hẹp mà ☰ đang mở và KHÔNG có menu di động riêng: xuống dòng
+   * (`col-span-full row-start-2`) và xếp dọc — chính các mục desktop thành menu
+   * di động. Bản trước chỉ ẩn chúng, nên 5/7 thanh trên /navbar và /blocks bấm
+   * ☰ ra bảng trống (đo iPhone 13 giả lập, 2026-09-28).
+   */
+  readonly navWrapClasses = computed(() => {
+    const wide =
+      '@[78rem]:flex @[78rem]:flex-row @[78rem]:items-center @[78rem]:p-0 @[78rem]:border-0 whitespace-nowrap min-w-0';
+    const stacked = !this.isCollapsed() && !this.hasMobileLinks();
+    return stacked ? `${wide} ${STACKED}` : `${wide} hidden gap-1`;
+  });
+
+  readonly mobilePanelClasses = computed(() => {
+    const show = !this.isCollapsed() && this.hasPanelContent();
+    return show
+      ? '@[78rem]:hidden border-t border-default bg-neutral-primary px-4 pt-4 pb-6 space-y-4 animate-in fade-in slide-in-from-top-2 duration-150 shadow-xl'
+      : 'hidden';
+  });
 
   readonly navbarClasses = computed(() => {
     /**
@@ -70,6 +135,7 @@ export class OlNavbar {
   });
 
   toggleMobileMenu(): void {
+    this.detectMobileSlots();
     this.isCollapsed.update((v) => !v);
     this.onToggleMobileMenu.emit(!this.isCollapsed());
   }
