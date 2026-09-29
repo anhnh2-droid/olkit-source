@@ -252,4 +252,34 @@ test.describe('Nhãn nổi — chức năng', () => {
       expect(gap, v).toBeLessThan(10); // chip nằm sát mép trên khung, không bị hạ xuống
     }
   });
+
+  /**
+   * Autocomplete chọn nhiều: trước đây ô gõ + cụm nút rớt xuống một dòng MỚI chỉ
+   * chứa khoảng trống (dư 31–36px). Nay không gõ thì ô gõ co về 0, focus thì
+   * mới giãn đủ chỗ gõ.
+   */
+  test('autocomplete chọn nhiều: không dư dòng trống; focus thì có chỗ gõ', async ({ page }) => {
+    await pickFamily(page, /^Autocomplete nhiều$/);
+    const c = cell(page, 'autocomplete-multi-outlined-base-value');
+    const measure = () =>
+      c.evaluate((el) => {
+        const box = el.querySelector('.ol-field-box')!.getBoundingClientRect();
+        const chips = [...el.querySelectorAll('.ol-field-box > span')].map((x) =>
+          x.getBoundingClientRect(),
+        );
+        const input = el.querySelector('.ol-field-box input')!.getBoundingClientRect();
+        return {
+          chips: chips.length,
+          gap: box.bottom - Math.max(...chips.map((r) => r.bottom)),
+          inputW: input.width,
+        };
+      });
+    const rest = await measure();
+    expect(rest.chips).toBeGreaterThan(0); // đối chứng
+    expect(rest.gap).toBeLessThan(10);
+    await c.locator('.ol-field-box input').focus();
+    await expect.poll(async () => (await measure()).inputW).toBeGreaterThanOrEqual(64);
+    await c.locator('.ol-field-box input').pressSequentially('12');
+    await expect(c.locator('.ol-field-box input')).toHaveValue('12');
+  });
 });

@@ -56,7 +56,7 @@
       [class.bg-disabled]="disabled() || readonly()"
       [class.cursor-not-allowed]="disabled()"
       [class.opacity-60]="disabled()"
-      [ngClass]="multiple() ? 'px-1.5 py-1' : fieldPaddingClass()"
+      [ngClass]="multiple() ? 'ps-1.5 pe-9 py-1' : fieldPaddingClass()"
     >
       <!--
       Icon kính lúp LUÔN hiện. Bản cũ ẩn nó khi `multiple` đã có giá trị
@@ -119,8 +119,8 @@
         (ngModelChange)="onSearchChange($event)"
         (focus)="onInputFocus()"
         (keydown)="onKeyDown($event)"
-        class="flex-1 min-w-20 bg-transparent border-0 outline-none placeholder:text-body-subtle font-normal text-heading"
-        [ngClass]="fieldTextClass()"
+        class="flex-1 bg-transparent border-0 outline-none placeholder:text-body-subtle font-normal text-heading"
+        [ngClass]="fieldTextClass() + ' ' + (hasChips() ? 'min-w-0 focus:min-w-16' : 'min-w-20')"
       />
 
       <!-- MỘT ô điều khiển, đổi vai theo trạng thái — không xếp cạnh nhau.
@@ -136,7 +136,19 @@
 
          `ol-select` đã chốt `justify-end` từ lượt trước; đây là lần sửa cho
          hai component khớp nhau. -->
-      <div class="ms-auto flex w-7 shrink-0 items-center justify-end">
+      <!--
+        Chọn nhiều: cụm nút ra khỏi luồng (absolute, như ol-select) và khung
+        chừa pe-9. Để trong luồng thì cụm nút + ô gõ không vừa phần còn lại của
+        dòng chip cuối, cùng rớt xuống một dòng mới chỉ chứa khoảng trống — đo
+        2026-09-29: dư 31–36px ở mọi kiểu và cỡ.
+      -->
+      <div
+        [class]="
+          multiple()
+            ? 'absolute inset-y-0 inset-e-0 flex items-center pe-2.5'
+            : 'ms-auto flex w-7 shrink-0 items-center justify-end'
+        "
+      >
         @if (loading()) {
           <ol-spinner size="xs" color="brand" />
         } @else if (

@@ -80,7 +80,10 @@ describe('OlAutocomplete multiple — không được cao hơn đơn chọn', ()
   it('multiple dùng đệm DỌC nhỏ, không phải p-1.5 mọi phía', () => {
     const cls = box(1).className;
     expect(cls).toContain('py-1');
-    expect(cls).toContain('px-1.5');
+    // Trái 6px; phải chừa 36px cho cụm nút ✕/⌄ — nay nằm NGOÀI luồng
+    // (absolute), để trong luồng thì nó cùng ô gõ rớt thành một dòng trống.
+    expect(cls).toContain('ps-1.5');
+    expect(cls).toContain('pe-9');
     // `p-1.5` đệm mọi phía — chính là lỗi cũ
     expect(cls.split(/\s+/)).not.toContain('p-1.5');
   });

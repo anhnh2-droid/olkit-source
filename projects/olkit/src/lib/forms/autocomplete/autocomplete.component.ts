@@ -120,6 +120,17 @@ export class OlAutocomplete implements ControlValueAccessor {
   protected readonly fieldPaddingClass = computed(() => FIELD_PADDING_X[this.resolvedSize()]);
 
   /**
+   * Đã có thẻ (chọn nhiều): khi KHÔNG gõ, ô gõ co về 0 (`min-w-0`, vẫn
+   * `flex-1`) nên luôn ở cùng dòng chip cuối — không đẻ ra một dòng trống.
+   * Focus để gõ thì mới cần chỗ (`focus:min-w-16`), lúc đó xuống dòng là đúng.
+   * Đo 2026-09-29: dòng chip cuối còn 43px, `min-w-12` (48px) vẫn rớt.
+   */
+  protected readonly hasChips = computed(() => {
+    const v = this.value() as unknown;
+    return this.multiple() && Array.isArray(v) && v.length > 0;
+  });
+
+  /**
    * Cỡ chữ theo BẢNG CHUẨN. Trước đây `[class.text-base]` chỉ khai cho `lg`,
    * `xl` không có nhánh nào nên rơi về 16px MẶC ĐỊNH của trình duyệt — trùng
    * giá trị đúng một cách tình cờ, hỏng ngay khi cỡ gốc đổi.
