@@ -1,55 +1,62 @@
-<div class="w-full">
-  @if (label()) {
-    <div class="flex items-center justify-between mb-1.5">
-      <label
-        [for]="inputId()"
-        class="inline-flex items-center gap-1 text-sm font-medium text-heading"
-      >
-        <span>{{ label() }}</span>
-        @if (required() || showAsterisk()) {
-          <span class="text-fg-danger font-bold">*</span>
-        }
-      </label>
-    </div>
+<div class="w-full" [class]="labelLayout()" [style.--ol-label-w]="labelWidth() || null">
+  @if (label() && (!floatingLabel() || commentBox())) {
+    <ol-field-label
+      [beside]="labelBeside()"
+      [text]="label()"
+      [forId]="inputId()"
+      [required]="required() || showAsterisk()"
+    />
   }
   @if (!commentBox()) {
     <!-- Standard Textarea Input -->
-    <div class="relative w-full">
-      <textarea
-        [id]="inputId()"
-        [attr.aria-invalid]="ariaInvalid()"
-        [attr.aria-label]="ariaLabel() || null"
-        [attr.aria-describedby]="describedBy()"
-        [rows]="rows()"
-        [disabled]="disabled()"
-        [placeholder]="placeholder()"
-        [maxLength]="maxLength() ?? 5000"
-        [ngModel]="value()"
-        (ngModelChange)="emitChange($event)"
-        (blur)="markTouched()"
-        class="block w-full p-3.5 text-sm rounded-base outline-none border font-normal shadow-xs"
-        [class.border-default-medium]="state() === 'default' || disabled()"
-        [class.bg-neutral-secondary-medium]="state() === 'default' && !disabled()"
-        [class.text-body]="state() === 'default' && !disabled()"
-        [class.focus:border-brand]="state() === 'default' && !disabled()"
-        [class.focus:ring-2]="!disabled()"
-        [class.focus:ring-brand-subtle]="state() === 'default' && !disabled()"
-        [class.dark:focus:ring-brand-950]="state() === 'default' && !disabled()"
-        [class.bg-danger-soft]="state() === 'error' && !disabled()"
-        [class.border-danger]="state() === 'error' && !disabled()"
-        [class.text-fg-danger-strong]="state() === 'error' && !disabled()"
-        [class.focus:border-danger]="state() === 'error' && !disabled()"
-        [class.focus:ring-danger-medium]="state() === 'error' && !disabled()"
-        [class.bg-success-soft]="state() === 'success' && !disabled()"
-        [class.border-success]="state() === 'success' && !disabled()"
-        [class.text-fg-success-strong]="state() === 'success' && !disabled()"
-        [class.focus:border-success]="state() === 'success' && !disabled()"
-        [class.focus:ring-success-medium]="state() === 'success' && !disabled()"
-        [class.bg-disabled]="disabled()"
-        [class.text-fg-disabled]="disabled()"
-        [class.cursor-not-allowed]="disabled()"
-      ></textarea>
-    </div>
+    <ol-field-frame
+      [enabled]="floatingLabel()"
+      [label]="label()"
+      [forId]="inputId()"
+      [variant]="floatingVariant()"
+      [state]="state()"
+      [disabled]="disabled()"
+      [required]="required() || showAsterisk()"
+      [hasValue]="!!value()"
+      [floatStart]="14"
+    >
+      <div class="relative w-full">
+        <textarea
+          [id]="inputId()"
+          [attr.aria-invalid]="ariaInvalid()"
+          [attr.aria-label]="ariaLabel() || null"
+          [attr.aria-describedby]="describedBy()"
+          [rows]="rows()"
+          [disabled]="disabled()"
+          [placeholder]="placeholder()"
+          [maxLength]="maxLength() ?? 5000"
+          [ngModel]="value()"
+          (ngModelChange)="emitChange($event)"
+          (blur)="markTouched()"
+          class="ol-field-box block w-full p-3.5 text-sm rounded-base outline-none border font-normal shadow-xs"
+          [class.border-default-medium]="state() === 'default' || disabled()"
+          [class.bg-neutral-secondary-medium]="state() === 'default' && !disabled()"
+          [class.text-body]="state() === 'default' && !disabled()"
+          [class.focus:border-brand]="state() === 'default' && !disabled()"
+          [class.focus:ring-2]="!disabled()"
+          [class.focus:ring-brand-subtle]="state() === 'default' && !disabled()"
+          [class.dark:focus:ring-brand-950]="state() === 'default' && !disabled()"
+          [class.bg-danger-soft]="state() === 'error' && !disabled()"
+          [class.border-danger]="state() === 'error' && !disabled()"
+          [class.text-fg-danger-strong]="state() === 'error' && !disabled()"
+          [class.focus:border-danger]="state() === 'error' && !disabled()"
+          [class.focus:ring-danger-medium]="state() === 'error' && !disabled()"
+          [class.bg-success-soft]="state() === 'success' && !disabled()"
+          [class.border-success]="state() === 'success' && !disabled()"
+          [class.text-fg-success-strong]="state() === 'success' && !disabled()"
+          [class.focus:border-success]="state() === 'success' && !disabled()"
+          [class.focus:ring-success-medium]="state() === 'success' && !disabled()"
+          [class.bg-disabled]="disabled()"
+          [class.text-fg-disabled]="disabled()"
+          [class.cursor-not-allowed]="disabled()"
+        ></textarea>
+      </div>
+    </ol-field-frame>
   } @else {
     <!--
       Figma Ready-to-use Comment / Reply Textarea Card (`Type=Chatroom`).

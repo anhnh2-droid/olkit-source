@@ -1,108 +1,122 @@
-<div class="w-full">
-  @if (label()) {
-    <div class="flex items-center justify-between mb-1.5">
-      <label
-        [for]="inputId()"
-        class="inline-flex items-center gap-1 text-sm font-medium text-heading"
-      >
-        <span>{{ label() }}</span>
-        @if (required() || showAsterisk()) {
-          <span class="text-fg-danger font-bold">*</span>
-        }
-        @if (labelIcon()) {
-          <span
-            class="text-body-subtle hover:text-heading cursor-help inline-flex items-center"
-            [title]="labelTooltip() || 'Trợ giúp'"
-          >
-            <ol-icon name="question-circle" size="xs" />
-          </span>
-        }
-      </label>
-    </div>
+<div class="w-full" [class]="labelLayout()" [style.--ol-label-w]="labelWidth() || null">
+  @if (label() && !floatingLabel()) {
+    <ol-field-label
+      [beside]="labelBeside()"
+      [size]="size()"
+      [text]="label()"
+      [forId]="inputId()"
+      [required]="required() || showAsterisk()"
+      [helpIcon]="labelIcon()"
+      [helpTooltip]="labelTooltip()"
+    />
   }
 
-  <!-- Main Unified Input Container (Sử dụng Semantic Token Classes 100%) -->
-  <div
-    class="relative flex items-center w-full gap-2 border shadow-xs overflow-hidden rounded-md"
-    [class.border-default-medium]="state() === 'default' || disabled()"
-    [class.h-9]="size() === 'sm'"
-    [class.h-10]="size() === 'base'"
-    [class.h-12]="size() === 'lg'"
-    [class.h-13]="size() === 'xl'"
-    [class.bg-neutral-secondary-medium]="state() === 'default' && !disabled() && !readonly()"
-    [class.focus-within:border-brand]="state() === 'default' && !disabled() && !readonly()"
-    [class.focus-within:ring-2]="
-      (!disabled() && !readonly()) ||
-      (state() === 'success' && !disabled()) ||
-      (state() === 'error' && !disabled())
-    "
-    [class.focus-within:ring-brand-subtle]="state() === 'default' && !disabled() && !readonly()"
-    [class.dark:focus-within:ring-brand-950]="state() === 'default' && !disabled() && !readonly()"
-    [class.bg-success-soft]="state() === 'success' && !disabled()"
-    [class.border-success]="state() === 'success' && !disabled()"
-    [class.focus-within:border-success]="state() === 'success' && !disabled()"
-    [class.focus-within:ring-success-medium]="state() === 'success' && !disabled()"
-    [class.bg-danger-soft]="state() === 'error' && !disabled()"
-    [class.border-danger]="state() === 'error' && !disabled()"
-    [class.focus-within:border-danger]="state() === 'error' && !disabled()"
-    [class.focus-within:ring-danger-medium]="state() === 'error' && !disabled()"
-    [class.bg-disabled]="readonly() || disabled()"
-    [class.cursor-default]="readonly()"
-    [class.opacity-60]="disabled()"
-    [class.cursor-not-allowed]="disabled()"
+  <!--
+    Icon đầu chiếu MỘT lần vào ng-template, rồi dựng lại ở nhánh cần hiện.
+    Bản cũ khai hai <ng-content select="[leftIcon]"> (một trong nhánh addOn):
+    Angular chiếu nội dung vào slot ĐẦU TIÊN khớp theo thứ tự template — tức
+    slot nằm trong @if (addOnIcon()) đang tắt — nên icon [leftIcon] không bao
+    giờ hiện (đo /floating-label 2026-09-28: 0/28 ô có icon).
+  -->
+  <ng-template #leadIcon><ng-content select="[addOnIcon], [leftIcon]" /></ng-template>
+
+  <!--
+    Khung nhãn nổi dùng chung: tắt (floatingLabel = false) thì trong suốt, giữ
+    nguyên giao diện cũ. Bật thì nhãn nằm trong khung, nổi khi focus/có chữ.
+  -->
+  <ol-field-frame
+    [enabled]="floatingLabel()"
+    [label]="label()"
+    [forId]="inputId()"
+    [variant]="floatingVariant()"
+    [size]="size()"
+    [state]="state()"
+    [disabled]="disabled()"
+    [required]="required() || showAsterisk()"
+    [hasValue]="hasValue()"
   >
-    <!-- Add-on Icon Box -->
-    @if (addOnIcon()) {
-      <span
-        class="inline-flex items-center justify-center px-3.5 h-full text-body bg-neutral-tertiary border-e border-default-medium select-none shrink-0"
-      >
-        <ng-content select="[addOnIcon], [leftIcon]" />
-      </span>
-    }
-
-    <!-- Prefix Add-on Text -->
-    @if (prefixText()) {
-      <span
-        class="inline-flex items-center px-3.5 h-full text-sm font-normal text-body bg-neutral-tertiary border-e border-default-medium select-none shrink-0"
-      >
-        {{ prefixText() }}
-      </span>
-    }
-
-    <!-- Left Icon (Inside Input) -->
-    @if (leftIcon() && !addOnIcon()) {
-      <div class="flex items-center ps-3.5 text-body-subtle pointer-events-none shrink-0">
-        <ng-content select="[leftIcon]" />
-      </div>
-    }
-
-    <!-- Real HTML Input -->
-    <input
-      [id]="inputId()"
-      [attr.aria-invalid]="ariaInvalid()"
-      [attr.aria-label]="ariaLabel() || null"
-      [attr.aria-describedby]="describedBy()"
-      [attr.aria-required]="required() ? 'true' : null"
-      [type]="type()"
-      [disabled]="disabled()"
-      [readonly]="readonly()"
-      [placeholder]="placeholder()"
-      [ngModel]="value()"
-      (ngModelChange)="emitChange($event)"
-      (blur)="markTouched()"
-      class="block w-full h-full bg-transparent border-0 outline-none placeholder:text-body-subtle font-normal"
-      [class]="paddingClasses()"
-      [class.text-sm]="size() === 'sm' || size() === 'base'"
-      [class.text-base]="size() === 'lg' || size() === 'xl'"
-      [class.text-heading]="(state() === 'default' && !disabled() && !readonly()) || readonly()"
-      [class.text-fg-success-strong]="state() === 'success' && !disabled()"
-      [class.text-fg-danger-strong]="state() === 'error' && !disabled()"
+    <!-- Main Unified Input Container (Sử dụng Semantic Token Classes 100%) -->
+    <div
+      class="ol-field-box relative flex items-center w-full border shadow-xs overflow-hidden rounded-md"
+      [class.border-default-medium]="state() === 'default' || disabled()"
+      [class.h-9]="size() === 'sm'"
+      [class.h-10]="size() === 'base'"
+      [class.h-12]="size() === 'lg'"
+      [class.h-13]="size() === 'xl'"
+      [class.bg-neutral-secondary-medium]="state() === 'default' && !disabled() && !readonly()"
+      [class.focus-within:border-brand]="state() === 'default' && !disabled() && !readonly()"
+      [class.focus-within:ring-2]="
+        (!disabled() && !readonly()) ||
+        (state() === 'success' && !disabled()) ||
+        (state() === 'error' && !disabled())
+      "
+      [class.focus-within:ring-brand-subtle]="state() === 'default' && !disabled() && !readonly()"
+      [class.dark:focus-within:ring-brand-950]="state() === 'default' && !disabled() && !readonly()"
+      [class.bg-success-soft]="state() === 'success' && !disabled()"
+      [class.border-success]="state() === 'success' && !disabled()"
+      [class.focus-within:border-success]="state() === 'success' && !disabled()"
+      [class.focus-within:ring-success-medium]="state() === 'success' && !disabled()"
+      [class.bg-danger-soft]="state() === 'error' && !disabled()"
+      [class.border-danger]="state() === 'error' && !disabled()"
+      [class.focus-within:border-danger]="state() === 'error' && !disabled()"
+      [class.focus-within:ring-danger-medium]="state() === 'error' && !disabled()"
+      [class.bg-disabled]="readonly() || disabled()"
       [class.cursor-default]="readonly()"
-      [class.text-fg-disabled]="disabled()"
+      [class.opacity-60]="disabled()"
       [class.cursor-not-allowed]="disabled()"
-    />
+    >
+      <!-- Add-on Icon Box -->
+      @if (addOnIcon()) {
+        <span
+          class="inline-flex items-center justify-center px-3.5 h-full text-body bg-neutral-tertiary border-e border-default-medium select-none shrink-0"
+        >
+          <ng-container [ngTemplateOutlet]="leadIcon" />
+        </span>
+      }
 
-    <!--
+      <!-- Prefix Add-on Text -->
+      @if (prefixText()) {
+        <span
+          class="inline-flex items-center px-3.5 h-full text-sm font-normal text-body bg-neutral-tertiary border-e border-default-medium select-none shrink-0"
+        >
+          {{ prefixText() }}
+        </span>
+      }
+
+      <!-- Left Icon (Inside Input) -->
+      @if (hasLeadingIcon()) {
+        <div [class]="leadIconClasses()">
+          <ng-container [ngTemplateOutlet]="leadIcon" />
+        </div>
+      }
+
+      <!-- Real HTML Input -->
+      <input
+        [id]="inputId()"
+        [attr.aria-invalid]="ariaInvalid()"
+        [attr.aria-label]="ariaLabel() || null"
+        [attr.aria-describedby]="describedBy()"
+        [attr.aria-required]="required() ? 'true' : null"
+        [type]="type()"
+        [disabled]="disabled()"
+        [readonly]="readonly()"
+        [placeholder]="placeholder()"
+        [ngModel]="value()"
+        (ngModelChange)="emitChange($event)"
+        (blur)="markTouched()"
+        class="block w-full h-full bg-transparent border-0 outline-none placeholder:text-body-subtle font-normal"
+        [class]="paddingClasses()"
+        [class.text-sm]="size() === 'sm' || size() === 'base'"
+        [class.text-base]="size() === 'lg' || size() === 'xl'"
+        [class.text-heading]="(state() === 'default' && !disabled() && !readonly()) || readonly()"
+        [class.text-fg-success-strong]="state() === 'success' && !disabled()"
+        [class.text-fg-danger-strong]="state() === 'error' && !disabled()"
+        [class.cursor-default]="readonly()"
+        [class.text-fg-disabled]="disabled()"
+        [class.cursor-not-allowed]="disabled()"
+      />
+
+      <!--
       NÚT XOÁ — đặt TRƯỚC icon trạng thái.
 
       Icon lỗi/thành công chỉ để đọc, nút xoá thì bấm được; đặt nút sau thì ở
@@ -111,41 +125,42 @@
       Ẩn khi `readonly` hoặc `disabled`: ô không sửa được thì nút xoá là mời
       bấm vào chỗ không làm gì.
     -->
-    @if (clearable() && value() && !disabled() && !readonly()) {
-      <button
-        type="button"
-        class="flex shrink-0 cursor-pointer items-center rounded-full p-0.5 pe-3 text-body-subtle transition-colors hover:text-heading"
-        [attr.aria-label]="clearAriaLabel()"
-        (click)="clearValue($event)"
-      >
-        <ol-icon name="close" size="xs" />
-      </button>
-    }
+      @if (showClear()) {
+        <button
+          type="button"
+          [class]="clearClasses()"
+          [attr.aria-label]="clearAriaLabel()"
+          (click)="clearValue($event)"
+        >
+          <ol-icon name="close" size="xs" />
+        </button>
+      }
 
-    <!-- Right Icon / Status Icon -->
-    @if (state() === 'error') {
-      <div class="flex items-center pe-3 shrink-0 text-fg-danger">
-        <ol-icon name="info-circle" size="sm" />
-      </div>
-    } @else if (state() === 'success') {
-      <div class="flex items-center pe-3 shrink-0 text-fg-success">
-        <ol-icon name="check-circle" size="sm" />
-      </div>
-    } @else if (rightIcon()) {
-      <div class="flex items-center pe-3 text-body-subtle shrink-0">
-        <ng-content select="[rightIcon]" />
-      </div>
-    }
+      <!-- Right Icon / Status Icon -->
+      @if (state() === 'error') {
+        <div class="text-fg-danger" [class]="trailIconClasses()">
+          <ol-icon name="info-circle" size="sm" />
+        </div>
+      } @else if (state() === 'success') {
+        <div class="text-fg-success" [class]="trailIconClasses()">
+          <ol-icon name="check-circle" size="sm" />
+        </div>
+      } @else if (rightIcon()) {
+        <div class="text-body-subtle" [class]="trailIconClasses()">
+          <ng-content select="[rightIcon]" />
+        </div>
+      }
 
-    <!-- Suffix Add-on Text -->
-    @if (suffixText()) {
-      <span
-        class="inline-flex items-center px-3.5 h-full text-sm font-normal text-body bg-neutral-tertiary border-s border-default-medium select-none shrink-0"
-      >
-        {{ suffixText() }}
-      </span>
-    }
-  </div>
+      <!-- Suffix Add-on Text -->
+      @if (suffixText()) {
+        <span
+          class="inline-flex items-center px-3.5 h-full text-sm font-normal text-body bg-neutral-tertiary border-s border-default-medium select-none shrink-0"
+        >
+          {{ suffixText() }}
+        </span>
+      }
+    </div>
+  </ol-field-frame>
 
   <!-- Helper Text & Right Helper Action -->
   @if (helperText() || rightHelperText()) {

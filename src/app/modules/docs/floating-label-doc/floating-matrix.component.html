@@ -1,0 +1,204 @@
+<div class="space-y-4">
+  <div class="flex flex-wrap items-center gap-3 [&>*]:max-w-full [&>*]:min-w-0">
+    <ol-segmented size="sm" [options]="families" [(value)]="family" ariaLabel="Họ ô nhập" />
+    <ol-segmented
+      size="sm"
+      [options]="variantOptions"
+      [(value)]="variantFilter"
+      ariaLabel="Kiểu nhãn nổi"
+    />
+    <ol-segmented size="sm" [options]="sizeOptions" [(value)]="sizeFilter" ariaLabel="Cỡ" />
+  </div>
+
+  @for (variant of variants(); track variant) {
+    <section class="space-y-3" [attr.data-variant]="variant">
+      <h3 class="text-sm font-semibold text-heading">{{ variantName[variant] }} ({{ variant }})</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[1200px] border-separate [border-spacing:0.75rem_1.25rem]">
+          <thead>
+            <tr>
+              <th scope="col" class="w-12 text-start text-xs font-medium text-body-subtle">Cỡ</th>
+              @for (s of states(); track s.key) {
+                <th scope="col" class="text-start text-xs font-medium text-body-subtle">
+                  {{ s.label }}
+                </th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (size of sizes(); track size) {
+              <tr>
+                <td class="align-bottom font-mono text-xs text-body-subtle">{{ size }}</td>
+                @for (s of states(); track s.key) {
+                  <td
+                    class="align-bottom"
+                    [class.min-w-60]="!wide()"
+                    [class.min-w-96]="wide()"
+                    [attr.data-testid]="fam() + '-' + variant + '-' + size + '-' + s.key"
+                  >
+                    @switch (fam()) {
+                      @case ('input') {
+                        <ol-input
+                          label="Email"
+                          placeholder="ten@truong.edu.vn"
+                          [floatingLabel]="true"
+                          [floatingVariant]="variant"
+                          [size]="size"
+                          [value]="
+                            s.filled ? (s.state === 'error' ? 'sai@' : 'hocsinh@onluyen.vn') : ''
+                          "
+                          [state]="s.state ?? 'default'"
+                          [disabled]="!!s.disabled"
+                          [leftIcon]="!!s.icon"
+                        >
+                          <ol-icon leftIcon name="solar:user-linear" [size]="iconPx(size)" />
+                        </ol-input>
+                      }
+                      @case ('textarea') {
+                        <ol-textarea
+                          label="Nhận xét"
+                          placeholder="Nhập nhận xét cho học sinh…"
+                          [rows]="3"
+                          [floatingLabel]="true"
+                          [floatingVariant]="variant"
+                          [value]="s.filled ? longText : ''"
+                          [state]="s.state ?? 'default'"
+                          [disabled]="!!s.disabled"
+                        />
+                      }
+                      @case ('tag-input') {
+                        <ol-tag-input
+                          label="Môn học"
+                          placeholder="Nhập môn và Enter"
+                          [floatingLabel]="true"
+                          [floatingVariant]="variant"
+                          [size]="size"
+                          [tags]="s.filled ? tags : []"
+                          [disabled]="!!s.disabled"
+                        />
+                      }
+                      @case ('select') {
+                        <ol-select
+                          label="Lớp"
+                          placeholder="Chọn lớp"
+                          [options]="classOptions"
+                          [floatingLabel]="true"
+                          [floatingVariant]="variant"
+                          [size]="size"
+                          [value]="s.filled ? '10a1' : null"
+                          [state]="s.state ?? 'default'"
+                          [disabled]="!!s.disabled"
+                        />
+                      }
+                      @case ('select-multi') {
+                        <ol-select
+                          label="Lớp dạy"
+                          placeholder="Chọn các lớp"
+                          [multiple]="true"
+                          [options]="classOptions"
+                          [floatingLabel]="true"
+                          [floatingVariant]="variant"
+                          [size]="size"
+                          [value]="s.filled ? manyClasses : []"
+                          [state]="s.state ?? 'default'"
+                          [disabled]="!!s.disabled"
+                        />
+                      }
+                      @case ('autocomplete') {
+                        <ol-autocomplete
+                          label="Học sinh"
+                          placeholder="Gõ tên để tìm"
+                          [options]="classOptions"
+                          [floatingLabel]="true"
+                          [floatingVariant]="variant"
+                          [size]="size"
+                          [value]="s.filled ? '10a1' : null"
+                          [state]="s.state ?? 'default'"
+                          [disabled]="!!s.disabled"
+                        />
+                      }
+                      @case ('autocomplete-multi') {
+                        <ol-autocomplete
+                          label="Lớp"
+                          placeholder="Gõ để tìm lớp"
+                          [multiple]="true"
+                          [options]="classOptions"
+                          [floatingLabel]="true"
+                          [floatingVariant]="variant"
+                          [size]="size"
+                          [value]="s.filled ? manyClasses : []"
+                          [state]="s.state ?? 'default'"
+                          [disabled]="!!s.disabled"
+                        />
+                      }
+                      @case ('datepicker') {
+                        <ol-datepicker
+                          label="Ngày thi"
+                          [floatingLabel]="true"
+                          [floatingVariant]="variant"
+                          [size]="size"
+                          [value]="s.filled ? day : null"
+                          [state]="s.state ?? 'default'"
+                          [disabled]="!!s.disabled"
+                        />
+                      }
+                      @case ('range-joined') {
+                        <ol-date-range-picker
+                          label="Thời gian"
+                          variant="joined"
+                          [floatingLabel]="true"
+                          [floatingVariant]="variant"
+                          [size]="size"
+                          [value]="s.filled ? range : null"
+                          [state]="s.state ?? 'default'"
+                          [disabled]="!!s.disabled"
+                        />
+                      }
+                      @case ('range-dual') {
+                        <ol-date-range-picker
+                          fromLabel="Từ ngày"
+                          toLabel="Đến ngày"
+                          variant="dual-inputs"
+                          [floatingLabel]="true"
+                          [floatingVariant]="variant"
+                          [size]="size"
+                          [value]="s.filled ? range : null"
+                          [state]="s.state ?? 'default'"
+                          [disabled]="!!s.disabled"
+                        />
+                      }
+                      @case ('timepicker') {
+                        <ol-timepicker
+                          label="Giờ bắt đầu"
+                          [floatingLabel]="true"
+                          [floatingVariant]="variant"
+                          [size]="size"
+                          [value]="s.filled ? '08:30' : ''"
+                          [state]="s.state ?? 'default'"
+                          [disabled]="!!s.disabled"
+                        />
+                      }
+                      @case ('time-addon') {
+                        <ol-timepicker
+                          label="Giờ nộp"
+                          addonType="left"
+                          addonText="GMT+7"
+                          [floatingLabel]="true"
+                          [floatingVariant]="variant"
+                          [size]="size"
+                          [value]="s.filled ? '23:59' : ''"
+                          [state]="s.state ?? 'default'"
+                          [disabled]="!!s.disabled"
+                        />
+                      }
+                    }
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+</div>

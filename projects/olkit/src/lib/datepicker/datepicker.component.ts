@@ -16,10 +16,18 @@ import { CommonModule } from '@angular/common';
 import { OlIcon } from '../icon/icon.component';
 import {
   FIELD_HEIGHT,
-  FIELD_PADDING_X,
+  FIELD_CLEAR_RESERVE_END,
+  FIELD_PADDING_END,
+  FIELD_PADDING_START,
   FIELD_RADIUS,
+  FIELD_STATE,
   FIELD_TEXT,
+  FieldState,
+  FloatingVariant,
+  PICKER_ICON_RESERVE_START,
 } from '../forms/shared/field-tokens';
+import { OlFieldFrame } from '../forms/shared/field-frame.component';
+import { OlFieldLabel } from '../forms/shared/field-label.component';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/forms';
 import { OlDatepickerStateService } from './services/datepicker-state.service';
 import { OlDatepickerPopup } from './components/datepicker-popup/datepicker-popup.component';
@@ -27,13 +35,14 @@ import { DatepickerSize } from './datepicker.types';
 import { formatDate, parseDate, startOfDay } from './utils/date-utils';
 import { trackPopupMaxHeight } from './utils/popup-height';
 import { OlOverlayContainer } from '../shared/services/overlay-container.service';
+import { fieldLabelLayout, type LabelPosition } from '../forms/shared/field-tokens';
 
 let uniqueDatepickerId = 0;
 
 @Component({
   selector: 'ol-datepicker',
   standalone: true,
-  imports: [CommonModule, FormsModule, OlDatepickerPopup, OlIcon],
+  imports: [CommonModule, FormsModule, OlDatepickerPopup, OlIcon, OlFieldFrame, OlFieldLabel],
   providers: [
     OlDatepickerStateService,
     {
@@ -76,7 +85,11 @@ let uniqueDatepickerId = 0;
   },
 })
 export class OlDatepicker implements ControlValueAccessor {
-  readonly state = inject(OlDatepickerStateService);
+  /**
+   * Trạng thái lịch (ngày đang xem, khoảng đã chọn…). Tên cũ `state` nhường
+   * cho input `state` (lỗi / thành công) — cùng tên với mọi ô nhập khác.
+   */
+  readonly pickerState = inject(OlDatepickerStateService);
   private readonly hostEl = inject(ElementRef);
 
   /** Id do nơi gọi truyền; trống thì dùng id tự sinh bên dưới. */
@@ -94,6 +107,37 @@ export class OlDatepicker implements ControlValueAccessor {
   readonly value = model<Date | null>(null);
   readonly placeholder = input<string>('Chọn ngày');
   readonly label = input<string>('');
+  /**
+   * Trạng thái hiển thị — lỗi / thành công, cùng thang `FIELD_STATE` với mọi ô
+   * nhập khác. Trước đây datepicker không có (tên `state` bị service chiếm).
+   */
+  readonly state = input<FieldState>('default');
+  /**
+   * Nhãn nổi: `label` nằm TRONG khung (sau icon lịch), nổi lên khi focus, mở
+   * lịch hoặc đã có ngày (kể cả chữ đang gõ dở).
+   */
+  readonly floatingLabel = input<boolean>(false);
+  /**
+   * Nhãn `top` (trên ô, mặc định) hay `left` (cùng hàng, bên trái). Nhãn nổi
+   * (`floatingLabel`) thắng — bật nó thì bỏ qua input này.
+   */
+  readonly labelPosition = input<LabelPosition>('top');
+  /**
+   * Độ rộng cột nhãn khi `labelPosition="left"` — độ dài CSS bất kỳ: `140px`,
+   * `10rem`, `30%`. Bỏ trống = 8rem. Các ô trong cùng form đặt cùng một số thì
+   * mép ô thẳng hàng.
+   */
+  readonly labelWidth = input<string>('');
+  protected readonly labelLayout = computed(() =>
+    fieldLabelLayout(this.labelPosition(), this.floatingLabel()),
+  );
+  protected readonly labelBeside = computed(() => this.labelLayout() !== '');
+  /** Khung nhãn + ô: cột dọc (nhãn trên) hoặc lưới 2 cột (nhãn trái). */
+  protected readonly stackClasses = computed(() =>
+    this.labelBeside() ? `${this.labelLayout()} gap-y-1.5 w-full` : 'flex flex-col gap-1.5 w-full',
+  );
+  /** Kiểu nhãn nổi — Figma Bordered / With background / Default. */
+  readonly floatingVariant = input<FloatingVariant>('outlined');
   readonly helperText = input<string>('');
   readonly required = input<boolean>(false);
   /**
@@ -224,17 +268,17 @@ export class OlDatepicker implements ControlValueAccessor {
 
     // Sync external constraints into state
     effect(() => {
-      this.state.minDate.set(this.minDate());
-      this.state.maxDate.set(this.maxDate());
-      this.state.daysDisabled.set(this.daysDisabled());
-      this.state.datesDisabled.set(this.datesDisabled());
-      this.state.datesEnabled.set(this.datesEnabled());
+      this.pickerState.minDate.set(this.minDate());
+      this.pickerState.maxDate.set(this.maxDate());
+      this.pickerState.daysDisabled.set(this.daysDisabled());
+      this.pickerState.datesDisabled.set(this.datesDisabled());
+      this.pickerState.datesEnabled.set(this.datesEnabled());
     });
 
     // Sync value changes to state and input string
     effect(() => {
       const val = this.value();
-      this.state.initSingle(val);
+      this.pickerState.initSingle(val);
       this.inputValue.set(val ? formatDate(val, this.format()) : '');
     });
   }
@@ -261,26 +305,34 @@ export class OlDatepicker implements ControlValueAccessor {
    * Bỏ `py-*`: chiều cao đã cố định thì đệm dọc chỉ ép chữ, giữ `px-*` cho đệm
    * ngang và `ps-*` cho chỗ icon lịch.
    */
-  readonly inputSizeClasses = computed(() => {
-    switch (this.size()) {
-      case 'sm':
-        // Đệm và cỡ chữ lấy từ bảng chuẩn (`forms/shared/field-tokens.ts`).
-        // Đo trước khi chuẩn hoá: datepicker dùng `px-3/3.5/4` và `text-xs`
-        // trong khi `ol-input` dùng `px-2.5/3/3.5` và `text-sm` — lệch 2px cả
-        // đệm lẫn cỡ chữ, đặt cạnh nhau trong một hàng là thấy ngay.
-        //
-        // `ps-*` thay `px-*` ở phía trái để chừa chỗ cho icon lịch; phần bên
-        // phải vẫn theo bảng chuẩn.
-        return `${FIELD_HEIGHT.sm} ${FIELD_PADDING_X.sm} ps-9 ${FIELD_TEXT.sm} ${FIELD_RADIUS}`;
-      case 'lg':
-        return `${FIELD_HEIGHT.lg} ${FIELD_PADDING_X.lg} ps-11 ${FIELD_TEXT.lg} ${FIELD_RADIUS}`;
-      case 'xl':
-        return `${FIELD_HEIGHT.xl} ${FIELD_PADDING_X.xl} ps-11 ${FIELD_TEXT.xl} ${FIELD_RADIUS}`;
-      case 'base':
-      default:
-        return `${FIELD_HEIGHT.base} ${FIELD_PADDING_X.base} ps-10 ${FIELD_TEXT.base} ${FIELD_RADIUS}`;
-    }
+  readonly inputSizeClasses = computed(() => `${this.sizeClasses()} ${FIELD_STATE[this.state()]}`);
+
+  private readonly sizeClasses = computed(() => {
+    const size = this.size();
+    // Icon lịch ở lề theo cỡ, chữ cách icon 8px (`PICKER_ICON_RESERVE_START`).
+    // Có nút xoá thì lề phải chừa chỗ cho nó — nút nằm `absolute`, không chừa
+    // là chữ dài chạy xuống dưới nút.
+    const end = this.showClear() ? FIELD_CLEAR_RESERVE_END[size] : FIELD_PADDING_END[size];
+    return `${FIELD_HEIGHT[size]} ${PICKER_ICON_RESERVE_START[size]} ${end} ${FIELD_TEXT[size]} ${FIELD_RADIUS}`;
   });
+
+  protected readonly showClear = computed(
+    () => this.clearable() && this.hasContent() && !this.disabled(),
+  );
+  /**
+   * `ms-px`/`me-px`: div bọc icon tính từ mép NGOÀI viền 1px của ô, còn đệm
+   * ô tính từ mép trong. Nhãn nổi `filled`/`standard` không có viền hai bên
+   * (chỉ gạch dưới) thì không bù.
+   */
+  private readonly sideBorder = computed(
+    () => !this.floatingLabel() || this.floatingVariant() === 'outlined',
+  );
+  protected readonly leadPadClass = computed(
+    () => `${this.sideBorder() ? 'ms-px ' : ''}${FIELD_PADDING_START[this.size()]}`,
+  );
+  protected readonly trailPadClass = computed(
+    () => `${this.sideBorder() ? 'me-px ' : ''}${FIELD_PADDING_END[this.size()]}`,
+  );
 
   /**
    * Cỡ icon lịch theo `size` của ô nhập.
@@ -336,7 +388,7 @@ export class OlDatepicker implements ControlValueAccessor {
     if (this.disabled() || this.inline()) return;
     this.isOpen.update((v) => !v);
     if (this.isOpen()) {
-      this.state.initSingle(this.value());
+      this.pickerState.initSingle(this.value());
     } else {
       this.onTouched();
     }
@@ -377,12 +429,12 @@ export class OlDatepicker implements ControlValueAccessor {
       this.value.set(parsed);
       this.onChange(parsed);
       this.emitAllChanges(parsed);
-      this.state.initSingle(parsed);
+      this.pickerState.initSingle(parsed);
     } else if (!val.trim()) {
       this.value.set(null);
       this.onChange(null);
       this.emitAllChanges(null);
-      this.state.initSingle(null);
+      this.pickerState.initSingle(null);
     }
   }
 
@@ -392,7 +444,7 @@ export class OlDatepicker implements ControlValueAccessor {
     this.inputValue.set('');
     this.onChange(null);
     this.emitAllChanges(null);
-    this.state.clear();
+    this.pickerState.clear();
   }
 
   /** Ngắt theo dõi vị trí và trả panel về chỗ cũ. Gọi được nhiều lần. */

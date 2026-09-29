@@ -158,7 +158,7 @@ describe('OlAutocomplete — cụm điều khiển một ô', () => {
     fixture.detectChanges();
   });
 
-  const controlSlot = () => el.querySelector('div.w-7');
+  const controlSlot = () => el.querySelector('div.ms-auto');
 
   it('rỗng: chỉ có chevron-down', () => {
     const c = controlSlot();

@@ -33,6 +33,24 @@ test.describe('ol-segmented (/toggle)', () => {
     );
   });
 
+  test('color: mục có màu chỉ tô khi chọn — nền soft, chữ strong, viền cùng tông', async ({
+    page,
+  }) => {
+    const group = page.getByRole('radiogroup', { name: 'Kết quả chấm' });
+    const fail = group.getByRole('radio', { name: 'Chưa đạt', exact: true });
+    const look = () =>
+      fail.evaluate((el) => {
+        const cs = getComputedStyle(el);
+        return { bg: cs.backgroundColor, ring: cs.boxShadow.includes('1px inset') };
+      });
+    // Đối chứng: chưa chọn thì không mang màu.
+    expect((await look()).bg).not.toBe('rgb(254, 240, 242)');
+    await fail.click();
+    await expect(fail).toHaveAttribute('aria-checked', 'true');
+    await expect.poll(async () => (await look()).bg).toBe('rgb(254, 240, 242)'); // danger-soft
+    expect((await look()).ring).toBe(true);
+  });
+
   test('màn 320px: rãnh không tràn ngang', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 800 });
     const boxes = await page

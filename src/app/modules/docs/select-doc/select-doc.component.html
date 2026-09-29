@@ -22,6 +22,10 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-select
+    [floatingLabel]="$any(pgState()['floatingLabel'])"
+    [floatingVariant]="$any(pgState()['floatingVariant'])"
+    [labelPosition]="$any(pgState()['labelPosition'])"
+    [labelWidth]="$any(pgState()['labelWidth'])"
     [options]="pgOptions"
     [label]="$any(pgState()['label'])"
     [placeholder]="$any(pgState()['placeholder'])"
@@ -87,6 +91,94 @@
     },
   ]"
 />
+
+<app-doc-example
+  title="Nhãn nổi — floatingLabel"
+  description="Nhãn nổi lên khi focus, mở danh sách hoặc đã chọn. Chọn nhiều: nhãn nổi không đẩy thẻ xuống."
+  [htmlCode]="floatingSelectHtml"
+>
+  <div class="grid gap-6 md:grid-cols-3">
+    <ol-select label="Lớp" [options]="floatOptions" [floatingLabel]="true" />
+    <ol-select
+      label="Lớp"
+      [options]="floatOptions"
+      [floatingLabel]="true"
+      floatingVariant="filled"
+    />
+    <ol-select
+      label="Lớp dạy"
+      [options]="floatOptions"
+      [multiple]="true"
+      [floatingLabel]="true"
+      floatingVariant="standard"
+    />
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="Nhãn nổi + ô tìm trong danh sách"
+  description='floatingLabel ghép với searchPosition="panel": mở ra là nhãn nổi lên và con trỏ vào ô tìm ở đầu danh sách, ô đóng vẫn giữ giá trị đang chọn. Gõ không dấu vẫn ra; không khớp thì hiện Không tìm thấy “…”. Đủ ba kiểu nhãn nổi, chọn một và chọn nhiều.'
+  [htmlCode]="floatingSearchHtml"
+  [tsCode]="floatingSearchTs"
+>
+  <div class="grid gap-6 md:grid-cols-3" data-testid="select-floating-search-demo">
+    <ol-select
+      label="Môn học"
+      [options]="searchSubjects"
+      [(value)]="floatSearchOne"
+      [floatingLabel]="true"
+      searchPosition="panel"
+      searchPlaceholder="Tìm môn học"
+    />
+    <ol-select
+      label="Môn học"
+      [options]="searchSubjects"
+      [(value)]="floatSearchTwo"
+      [floatingLabel]="true"
+      floatingVariant="filled"
+      searchPosition="panel"
+      searchPlaceholder="Tìm môn học"
+    />
+    <ol-select
+      label="Môn học"
+      [options]="searchSubjects"
+      [(value)]="floatSearchThree"
+      [floatingLabel]="true"
+      floatingVariant="standard"
+      searchPosition="panel"
+      searchPlaceholder="Tìm môn học"
+    />
+    <ol-select
+      label="Môn dạy"
+      [options]="searchSubjects"
+      [(value)]="floatSearchMultiOne"
+      [multiple]="true"
+      [floatingLabel]="true"
+      searchPosition="panel"
+      searchPlaceholder="Tìm môn học"
+    />
+    <ol-select
+      label="Môn dạy"
+      [options]="searchSubjects"
+      [(value)]="floatSearchMultiTwo"
+      [multiple]="true"
+      [floatingLabel]="true"
+      floatingVariant="filled"
+      searchPosition="panel"
+      searchPlaceholder="Tìm môn học"
+    />
+    <ol-select
+      label="Môn dạy"
+      [options]="searchSubjects"
+      [(value)]="floatSearchMultiThree"
+      [multiple]="true"
+      [floatingLabel]="true"
+      floatingVariant="standard"
+      searchPosition="panel"
+      searchPlaceholder="Tìm môn học"
+    />
+  </div>
+</app-doc-example>
 
 <app-doc-example
   title="1. Chọn một giá trị"
@@ -180,6 +272,48 @@
       placeholder="Gõ ít nhất 2 ký tự..."
       typeToSearchText="Gõ ít nhất 2 ký tự để tìm..."
       helperText="Thử gõ: giang, nhật, lan, hà, huy, mai"
+    />
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="5b. Tìm kiếm — mẫu đầy đủ"
+  description='Ô tìm có sẵn (searchable mặc định bật). Gõ không dấu vẫn ra: "van" → Ngữ văn, "dang" → Đặng. Danh sách lấy từ máy chủ đủ bốn trạng thái theo Figma: có mục · Đang tải (khung xương) · Chưa có mục nào · Không tìm thấy “…”. Thử gõ "xyz".'
+  [htmlCode]="searchFullHtml"
+  [tsCode]="searchFullTs"
+>
+  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2" data-testid="select-search-demo">
+    <ol-select
+      label="Lọc tại chỗ"
+      [options]="searchSubjects"
+      [(value)]="searchSubject"
+      placeholder="Chọn môn"
+      helperText="Thử gõ: van, ly, hoa, xyz"
+    />
+    <ol-select
+      label="Tìm trên máy chủ"
+      [options]="remoteTeachers()"
+      [(value)]="remoteTeacher"
+      [remoteSearch]="true"
+      [loading]="remoteLoading()"
+      (search)="searchRemoteTeachers($event)"
+      (opened)="remoteTeachers().length || searchRemoteTeachers('')"
+      placeholder="Chọn giáo viên"
+      helperText="Có trạng thái Đang tải. Thử gõ: dang, thi, xyz"
+    />
+    <ol-select
+      label="Chưa có dữ liệu"
+      [options]="[]"
+      [(value)]="searchNoClass"
+      emptyText="Chưa có lớp nào"
+      placeholder="Chọn lớp"
+    />
+    <ol-select
+      label="Ô tìm trong danh sách"
+      [options]="searchSubjects"
+      [(value)]="searchSubjectPanel"
+      searchPosition="panel"
+      placeholder="Chọn môn"
     />
   </div>
 </app-doc-example>

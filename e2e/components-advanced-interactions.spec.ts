@@ -12,7 +12,7 @@ import { test, expect } from '@playwright/test';
  *   2. Nút sao chép bộ nhớ tạm (ol-clipboard):
  *      - Nhận giá trị targetValue và kích hoạt sao chép
  *      - Trạng thái phản hồi trực quan ("Đã sao chép" / icon check)
- *   3. Ô nhập có nhãn nổi (ol-floating-label):
+ *   3. (đã chuyển sang e2e/floating-label.spec.ts):
  *      - Nhãn tự động nổi lên khi focus hoặc khi có giá trị
  *      - Nhãn trở về vị trí ban đầu khi xóa trống nội dung và rời tiêu điểm (blur)
  *      - Biến thể Outlined và Filled
@@ -88,58 +88,8 @@ test.describe('2. Kiểm thử Nút sao chép bộ nhớ tạm (ol-clipboard)', 
   });
 });
 
-test.describe('3. Kiểm thử Ô nhập có nhãn nổi (ol-floating-label)', () => {
-  test.beforeEach(async ({ page }) => {
-    await page.goto('/floating-label', { waitUntil: 'networkidle' });
-  });
-
-  test('nhãn nổi lên khi ô nhập được tiêu điểm (focus) hoặc gõ văn bản', async ({ page }) => {
-    const floatingComponent = page.locator('ol-floating-label').first();
-    await expect(floatingComponent).toBeVisible();
-
-    const input = floatingComponent.locator('input');
-    const label = floatingComponent.locator('label');
-
-    await expect(input).toBeVisible();
-    await expect(label).toBeVisible();
-
-    // Tiêu điểm vào ô nhập
-    await input.focus();
-    await page.waitForTimeout(200);
-
-    // Gõ văn bản
-    await input.fill('test@onluyen.vn');
-    await expect(input).toHaveValue('test@onluyen.vn');
-
-    // Rời tiêu điểm (blur)
-    await input.blur();
-    await page.waitForTimeout(200);
-
-    // Giá trị vẫn giữ nguyên
-    await expect(input).toHaveValue('test@onluyen.vn');
-  });
-
-  test('kiểm tra biến thể Outlined và Filled', async ({ page }) => {
-    const outlined = page.locator('ol-floating-label[variant=\"outlined\"]').first();
-    const filled = page.locator('ol-floating-label[variant=\"filled\"]').first();
-
-    if (await outlined.isVisible()) {
-      await expect(outlined).toBeVisible();
-    }
-    if (await filled.isVisible()) {
-      await expect(filled).toBeVisible();
-    }
-  });
-
-  test('kiểm tra trạng thái báo lỗi (state=\"error\") hiển thị thông điệp cảnh báo', async ({
-    page,
-  }) => {
-    const errorFloating = page.locator('ol-floating-label[state=\"error\"]').first();
-    if (await errorFloating.isVisible()) {
-      await expect(errorFloating).toBeVisible();
-    }
-  });
-});
+// 3. Nhãn nổi: ol-floating-label đã gỡ (2026-09-28) — nay là chế độ
+// [floatingLabel] của mọi ô nhập. Kiểm đầy đủ ở e2e/floating-label.spec.ts.
 
 test.describe('4. Kiểm thử Bong bóng trò chuyện (ol-chat-bubble & ol-chat-container)', () => {
   test.beforeEach(async ({ page }) => {

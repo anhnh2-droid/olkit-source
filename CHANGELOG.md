@@ -7,6 +7,153 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ---
 
+## 1.1.7 — 2026-09-29
+
+> **Số hiệu là patch nhưng có một thay đổi PHÁ VỠ** — `ol-floating-label` đã
+> gỡ (xem khối ⚠ ngay dưới). Nơi còn dùng `<ol-floating-label>` mà để
+> `"@edmicro/olkit": "^1.1.x"` sẽ tự nâng lên bản này và hỏng build. Ghim
+> `1.1.6` hoặc đổi sang `[floatingLabel]` trước khi nâng.
+
+> ### ⚠ THAY ĐỔI PHÁ VỠ — `ol-floating-label` đã gỡ
+>
+> Nhãn nổi không còn là component riêng. Nó là chế độ `[floatingLabel]` của
+> **tám ô nhập**: `ol-input`, `ol-textarea`, `ol-select`, `ol-autocomplete`,
+> `ol-datepicker`, `ol-date-range-picker`, `ol-timepicker`, `ol-tag-input`.
+>
+> ```html
+> <!-- TRƯỚC -->
+> <ol-floating-label label="Email" variant="filled" [(value)]="email" />
+>
+> <!-- SAU -->
+> <ol-input label="Email" [floatingLabel]="true" floatingVariant="filled" [(value)]="email" />
+> ```
+>
+> | `ol-floating-label`         | thay bằng                                              |
+> | --------------------------- | ------------------------------------------------------ |
+> | `variant`                   | `floatingVariant` (`outlined` · `filled` · `standard`) |
+> | `labelBg` (chuỗi class)     | biến CSS `--ol-field-surface` đặt trên phần tử cha     |
+> | `prefixIcon` / `suffixIcon` | nội dung `[leftIcon]` / `[rightIcon]` của `ol-input`   |
+> | `errorText`                 | `helperText` + `state="error"`                         |
+>
+> Lý do gỡ thay vì giữ song song: nó tự vẽ `<input>` một dòng nên không dùng
+> được cho textarea, ô chọn hay bộ chọn ngày; và mang ~12 lỗi — nhãn đè icon ở
+> cỡ `xl`, thiếu đệm một bên khi chỉ có icon trước hoặc sau, kiểu `filled` bỏ
+> qua cỡ, `aria-describedby` trỏ vào id không tồn tại, giá trị `0` coi như
+> rỗng, trình duyệt tự điền thì nhãn đè lên chữ.
+>
+> **Cũng đổi:** field `state` (service lịch) của `OlDatepicker` và
+> `OlDateRangePicker` đổi tên thành `pickerState`, nhường tên `state` cho input
+> trạng thái mới. Chỉ ảnh hưởng mã đọc thẳng `component.state` từ ngoài.
+
+### Thêm mới
+
+**Tìm kiếm và trạng thái trong menu — `ol-dropdown-search`, `ol-dropdown-state`.**
+Theo Figma `ol-dropdown-header` Type=Form và `ol-dropdown` Type=Đang tải /
+Rỗng / Không có kết quả.
+
+- `ol-dropdown-search`: ô tìm (`ol-input` cỡ sm, icon tìm) ở đầu menu. Mở
+  menu là con trỏ vào ô tìm; ↓ xuống mục đầu, Enter chọn mục đầu; đóng menu
+  thì xoá từ khoá. Tự ghim trên đỉnh khi menu cuộn. KHÔNG tự lọc — nơi dùng
+  lọc theo `[(query)]`, tại chỗ hoặc gọi máy chủ.
+- `ol-dropdown-state type="loading" | "empty" | "no-results"`: ba thanh xương
+  khi đang tải; câu mặc định "Chưa có mục nào" và "Không tìm thấy “…”", đổi được
+  bằng `heading` / `description`. `role="status"` để trình đọc màn hình báo.
+
+```html
+<ol-dropdown label="Môn học">
+  <ol-dropdown-search [(query)]="query" />
+  @for (s of filtered(); track s) { <ol-dropdown-item [label]="s" /> }
+  @empty { <ol-dropdown-state type="no-results" [query]="query()" /> }
+</ol-dropdown>
+```
+
+Tìm không dấu dùng `stripDiacritics` có sẵn ("ha" khớp "Hà").
+
+**Nhãn nằm ngang — `labelPosition="left"` + `labelWidth`.** Tám ô nhập
+(`ol-input`, `ol-textarea`, `ol-select`, `ol-autocomplete`, `ol-timepicker`,
+`ol-tag-input`, `ol-datepicker`, `ol-date-range-picker`) đặt được nhãn cùng
+hàng, bên trái ô. `labelWidth` nhận độ dài CSS bất kỳ (`140px`, `10rem`,
+`30%`); bỏ trống là 8rem. Các ô cùng `labelWidth` thì mép ô thẳng hàng; dòng
+gợi ý/lỗi nằm dưới ô, thẳng mép ô; chữ nhãn căn giữa dọc với ô, nhãn dài
+xuống dòng trong cột. Mặc định vẫn `top` — không đổi giao diện nơi đang dùng.
+Nhãn nổi (`floatingLabel`) thắng khi bật cùng lúc.
+
+```html
+<ol-input label="Họ và tên" labelPosition="left" labelWidth="140px" />
+```
+
+**Nhãn nổi cho mọi ô nhập — `[floatingLabel]` + `floatingVariant`.** Ba kiểu
+theo Figma `ol-floating-label` (#1149:50454): `outlined` (Bordered — nhãn nổi
+đè viền), `filled` (With background), `standard` (Default — chỉ gạch chân).
+Đủ bốn cỡ và mọi trạng thái. Một mảnh dùng chung `OlFieldFrame`:
+
+- Nhãn nổi khi focus, có giá trị (kể cả `0`), mở bảng chọn, hoặc trình duyệt
+  tự điền (bắt qua `animationstart` — autofill không bắn sự kiện `input`).
+- Vị trí nhãn nằm yên được ĐO từ ô chữ bên trong, nên tự đúng với icon đầu,
+  addon, chip, textarea nhiều dòng — không phải khai toạ độ từng ô.
+- Chọn nhiều (`ol-select`, `ol-autocomplete`, `ol-tag-input`): nhãn nổi không
+  đẩy thẻ xuống.
+- `filled`/`standard` luôn giữ sẵn hàng nhãn 20px — **lệch Figma có chủ ý**:
+  Figma cho khung cao thêm 20px khi focus, tức form nhảy xuống mỗi lần bấm.
+- Nhãn nổi Bordered cắt viền bằng nền hai nửa: trên theo `--ol-field-surface`
+  (nền trang), dưới theo nền khung — đúng cả khi ô bị khoá hay nằm trên nền màu.
+
+**`ol-datepicker`, `ol-date-range-picker` có `state`** (`default` · `error` ·
+`success`) như mọi ô nhập khác — trước đây tên `state` bị service lịch chiếm.
+
+### Sửa lỗi
+
+**`ol-select` — bấm mở rồi gõ, chữ không vào ô tìm.** Ô tìm (lối `inline`,
+mặc định) hiện ra nhưng tiêu điểm ở lại khung combobox, phải bấm thêm một lần
+vào ô tìm mới gõ được. Nay mở là con trỏ vào ô tìm, ở cả hai lối `inline` và
+`panel`. Kèm theo:
+
+- Tìm **không dấu**: "van" ra "Ngữ văn", "dang" ra "Đặng" (bản cũ chỉ đổi chữ
+  thường).
+- `loading` hiện **khung xương** trong danh sách; bản cũ báo "Không tìm thấy
+  kết quả phù hợp" trong lúc câu trả lời chưa về.
+- Danh sách rỗng theo Figma (`ol-dropdown-state`): có từ khoá → "Không tìm
+  thấy “…”", chưa có mục nào → "Chưa có mục nào". `emptyText` mặc định đổi từ
+  câu cũ thành rỗng; nơi đã truyền `emptyText` vẫn thấy câu của mình.
+- `stripDiacritics` chuyển sang `shared/text`; `ol-command` vẫn export lại, API
+  công khai không đổi.
+
+**`ol-input` — icon `[leftIcon]` không bao giờ hiện.** Hai `<ng-content>` cùng
+`select="[leftIcon]"` (một trong nhánh `addOnIcon`): Angular chiếu vào slot đầu
+tiên khớp — slot nằm trong nhánh đang tắt — nên icon mất hẳn. Nay chiếu một lần
+vào `ng-template` rồi dựng lại ở nhánh cần hiện.
+
+**`ol-date-range-picker` dạng hai ô — nhãn "Từ" / "Đến" không nối với ô.** Nhãn
+không có `for`, ô không có id: bấm nhãn không focus, trình đọc màn hình đọc hai
+ô không tên. Nay mỗi ô có id riêng và nhãn nối đúng.
+
+**Icon trong ô nhập cách chữ đúng 8px, nằm ở lề theo cỡ — mọi họ.** Figma
+(`ol-input`, `ol-timepicker`) ghi icon ↔ chữ 8px, icon cách viền 10 / 12 /
+14 / 16px theo cỡ. Code lệch từng họ:
+
+| họ | icon → chữ trước | ghi chú |
+|---|---|---|
+| `ol-input` | **18px** (cả icon đầu lẫn icon trạng thái cuối) | khung `gap-2` cộng đệm ô gõ `ps/pe-2.5` |
+| `ol-timepicker` | 10px | |
+| `ol-select`, `ol-autocomplete` | 6px; chữ → chevron của autocomplete 18px | |
+| `ol-datepicker`, khoảng ngày | 9px; icon lịch cách viền cố định 13px mọi cỡ | nút xoá đè lên chữ dài |
+
+Autocomplete chọn nhiều: icon kính lúp nay cách viền theo cỡ như ô đơn (trước
+là 6px). Token mới trong `field-tokens.ts`: `FIELD_PADDING_START/END`,
+`FIELD_ICON_GAP`, `FIELD_ICON_RESERVE_*`, `FIELD_CLEAR_RESERVE_END`,
+`PICKER_ICON_RESERVE_START`.
+
+### Nội bộ
+
+**Nhãn phía trên của tám ô nhập dùng chung `ol-field-label`.** Trước đây mỗi ô
+tự chép một đoạn markup nhãn, và chúng đã lệch thành ba phiên bản. Vị trí, cỡ
+chữ, màu và dấu `*` giữ nguyên: đo 139 nhãn trước và sau, chỉ khác bề rộng
+vùng bấm. Nhãn giờ rộng vừa chữ, không còn chiếm hết hàng. Icon `?` cạnh nhãn
+"Từ" / "Đến" của khoảng ngày nay có màu `text-body-subtle` như icon `?` ở các ô
+khác.
+
+---
+
 ## 1.1.6 — 2026-09-28
 
 > ### ⚠ HAI THAY ĐỔI LÀM GIAO DIỆN KHÁC ĐI — đọc trước khi nâng cấp

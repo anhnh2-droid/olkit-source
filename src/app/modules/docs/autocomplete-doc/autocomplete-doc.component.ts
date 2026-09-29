@@ -206,6 +206,15 @@ createTag(name: string): void {
   readonly modalTs = `readonly modalOpen = signal(false);
 readonly modalValue = signal('');`;
 
+  readonly floatingAutocompleteHtml = `<ol-autocomplete label="Học sinh" [options]="options" [floatingLabel]="true" />
+<ol-autocomplete label="Học sinh" [options]="options" [floatingLabel]="true" floatingVariant="filled" />
+<ol-autocomplete label="Học sinh" [options]="options" [floatingLabel]="true" floatingVariant="standard" />`;
+  readonly floatOptions = [
+    { value: 'an', label: 'Nguyễn Văn An' },
+    { value: 'binh', label: 'Trần Thị Bình' },
+    { value: 'chi', label: 'Lê Minh Chi' },
+  ];
+
   readonly playgroundControls: PlaygroundControl[] = [
     { name: 'matchTriggerWidth', type: 'boolean', value: true, default: true },
     { name: 'menuClass', type: 'text', value: '', default: '' },
@@ -270,6 +279,22 @@ readonly modalValue = signal('');`;
       value: 'Gõ để tìm kiếm...',
       default: 'Gõ để tìm kiếm...',
     },
+    { name: 'floatingLabel', type: 'boolean', value: false, default: false },
+    {
+      name: 'floatingVariant',
+      type: 'select',
+      options: ['outlined', 'filled', 'standard'],
+      value: 'outlined',
+      default: 'outlined',
+    },
+    {
+      name: 'labelPosition',
+      type: 'select',
+      options: ['top', 'left'],
+      value: 'top',
+      default: 'top',
+    },
+    { name: 'labelWidth', type: 'text', value: '', default: '' },
   ];
 
   /**
@@ -437,6 +462,34 @@ export class MyAutocompleteComponent {
 </ol-autocomplete>`;
 
   readonly autocompleteApiProperties: DocApiProperty[] = [
+    {
+      name: 'floatingLabel',
+      type: 'input<boolean>',
+      default: 'false',
+      description:
+        'Nhãn nổi: label nằm TRONG khung, nổi lên khi focus, có giá trị, mở bảng chọn hoặc trình duyệt tự điền. Xem trang /floating-label.',
+    },
+    {
+      name: 'floatingVariant',
+      type: "'outlined' | 'filled' | 'standard'",
+      default: "'outlined'",
+      description:
+        'Kiểu nhãn nổi theo Figma: outlined = Bordered (nhãn đè viền) · filled = With background · standard = Default (chỉ gạch chân).',
+    },
+    {
+      name: 'labelPosition',
+      type: "'top' | 'left'",
+      default: "'top'",
+      description:
+        'Vị trí nhãn: top = trên ô · left = cùng hàng, bên trái (form dạng bảng). Nhãn nổi (floatingLabel) thắng.',
+    },
+    {
+      name: 'labelWidth',
+      type: 'input<string>',
+      default: "''",
+      description:
+        'Độ rộng cột nhãn khi labelPosition="left" — độ dài CSS bất kỳ: 140px, 10rem, 30%. Bỏ trống = 8rem. Các ô cùng một số thì mép ô thẳng hàng.',
+    },
     {
       name: 'value',
       type: 'model<any>',

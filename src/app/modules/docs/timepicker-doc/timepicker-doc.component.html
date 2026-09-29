@@ -21,6 +21,10 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-timepicker
+    [floatingLabel]="$any(pgState()['floatingLabel'])"
+    [floatingVariant]="$any(pgState()['floatingVariant'])"
+    [labelPosition]="$any(pgState()['labelPosition'])"
+    [labelWidth]="$any(pgState()['labelWidth'])"
     [addonIcon]="$any(pgState()['addonIcon'])"
     [value]="$any(pgState()['value'])"
     [addonText]="$any(pgState()['addonText'])"
@@ -93,6 +97,24 @@
 </div>
 
 <!-- 1. Định dạng 24h, 12h & Presets (Figma Specs) -->
+<app-doc-example
+  title="Nhãn nổi — floatingLabel"
+  description="Nhãn nằm trong ô sau icon đồng hồ, nổi lên khi focus, mở bảng chọn hoặc đã có giờ. Có addon thì nhãn nằm trong ô, không trùm addon."
+  [htmlCode]="floatingTimepickerHtml"
+>
+  <div class="grid gap-6 md:grid-cols-3">
+    <ol-timepicker label="Giờ bắt đầu" [floatingLabel]="true" />
+    <ol-timepicker label="Giờ bắt đầu" [floatingLabel]="true" floatingVariant="filled" />
+    <ol-timepicker
+      label="Giờ nộp"
+      addonType="left"
+      addonText="GMT+7"
+      [floatingLabel]="true"
+      floatingVariant="standard"
+    />
+  </div>
+</app-doc-example>
+
 <app-doc-example
   title="1. Định dạng 24 Giờ, 12 Giờ AM/PM & Mốc Giờ Nhanh (Presets)"
   description="Lựa chọn khung giờ bằng bảng cuộn độc lập hoặc chọn nhanh các mốc giờ làm bài phổ biến."

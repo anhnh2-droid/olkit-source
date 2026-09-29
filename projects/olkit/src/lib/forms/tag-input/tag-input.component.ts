@@ -12,7 +12,11 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { OlIcon } from '../../icon/icon.component';
+import { OlFieldFrame } from '../shared/field-frame.component';
+import { OlFieldLabel } from '../shared/field-label.component';
+import type { FloatingVariant } from '../shared/field-tokens';
 import { CommonModule } from '@angular/common';
+import { fieldLabelLayout, type LabelPosition } from '../shared/field-tokens';
 
 let nextTagInputId = 0;
 
@@ -27,7 +31,7 @@ export type TagInputSize = 'sm' | 'base' | 'lg' | 'xl';
 @Component({
   selector: 'ol-tag-input',
   standalone: true,
-  imports: [CommonModule, FormsModule, OlIcon],
+  imports: [CommonModule, FormsModule, OlIcon, OlFieldFrame, OlFieldLabel],
   templateUrl: './tag-input.component.html',
   host: {
     // Họ form dùng chung một quy ước: host `block w-full`. Không khai thì thẻ
@@ -68,6 +72,28 @@ export class OlTagInput implements ControlValueAccessor {
   readonly maxTags = input<number | undefined>(undefined);
   readonly id = input<string>('');
   readonly size = input<TagInputSize>('base');
+  /**
+   * Nhãn nổi: `label` nằm TRONG khung ở dòng đầu, nổi lên khi focus, đang gõ
+   * hoặc đã có thẻ. Khung giãn nhiều dòng — nhãn nổi không đẩy thẻ.
+   */
+  readonly floatingLabel = input<boolean>(false);
+  /**
+   * Nhãn `top` (trên ô, mặc định) hay `left` (cùng hàng, bên trái). Nhãn nổi
+   * (`floatingLabel`) thắng — bật nó thì bỏ qua input này.
+   */
+  readonly labelPosition = input<LabelPosition>('top');
+  /**
+   * Độ rộng cột nhãn khi `labelPosition="left"` — độ dài CSS bất kỳ: `140px`,
+   * `10rem`, `30%`. Bỏ trống = 8rem. Các ô trong cùng form đặt cùng một số thì
+   * mép ô thẳng hàng.
+   */
+  readonly labelWidth = input<string>('');
+  protected readonly labelLayout = computed(() =>
+    fieldLabelLayout(this.labelPosition(), this.floatingLabel()),
+  );
+  protected readonly labelBeside = computed(() => this.labelLayout() !== '');
+  /** Kiểu nhãn nổi — Figma Bordered / With background / Default. */
+  readonly floatingVariant = input<FloatingVariant>('outlined');
 
   /**
    * Gom chiều cao + padding vào MỘT chuỗi thay vì nhiều `[class.X]`: hai class

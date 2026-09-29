@@ -22,6 +22,11 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-datepicker
+    [floatingLabel]="$any(pgState()['floatingLabel'])"
+    [floatingVariant]="$any(pgState()['floatingVariant'])"
+    [labelPosition]="$any(pgState()['labelPosition'])"
+    [labelWidth]="$any(pgState()['labelWidth'])"
+    [state]="$any(pgState()['state'])"
     [size]="$any(pgState()['size'])"
     [label]="$any(pgState()['label'])"
     [placeholder]="$any(pgState()['placeholder'])"
@@ -91,6 +96,33 @@
 </div>
 
 <!-- 1. Single Datepicker Basic & Sizes -->
+<app-doc-example
+  title="Nhãn nổi — floatingLabel"
+  description="Nhãn nổi lên khi focus, mở lịch hoặc đã có ngày (kể cả chữ đang gõ dở). Khoảng ngày 2 ô: mỗi ô một nhãn nổi riêng. Kèm state lỗi / thành công — datepicker và khoảng ngày nay có đủ như mọi ô nhập."
+  [htmlCode]="floatingDatepickerHtml"
+>
+  <div class="grid gap-6 md:grid-cols-3">
+    <ol-datepicker label="Ngày thi" [floatingLabel]="true" />
+    <ol-datepicker label="Ngày thi" [floatingLabel]="true" floatingVariant="filled" state="error" />
+    <ol-datepicker
+      label="Ngày thi"
+      [floatingLabel]="true"
+      floatingVariant="standard"
+      state="success"
+    />
+  </div>
+  <div class="mt-6 grid gap-6 md:grid-cols-2">
+    <ol-date-range-picker label="Thời gian" variant="joined" [floatingLabel]="true" state="error" />
+    <ol-date-range-picker
+      fromLabel="Từ ngày"
+      toLabel="Đến ngày"
+      [floatingLabel]="true"
+      floatingVariant="filled"
+      state="success"
+    />
+  </div>
+</app-doc-example>
+
 <app-doc-example
   title="1. Single Datepicker"
   description="Chọn ngày đơn với đầy đủ nhãn, ghi chú và các kích thước khác nhau."

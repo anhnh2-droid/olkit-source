@@ -18,12 +18,6 @@ import { FormsModule } from '@angular/forms';
 import { OlIcon } from '../icon/icon.component';
 
 /**
- * Mục menu xếp dọc trong ☰. Nơi gọi hay bọc mục trong một
- * `<div slot="navigation" class="flex items-center">` — wrapper đó cũng phải
- * xếp dọc, không thì mục vẫn nằm ngang và panel dropdown của mục thứ hai tràn
- * phải (đo /navbar ví dụ 6 trên màn 390px: panel 172→476px).
- */
-/**
  * Panel ☰ NỔI dưới thanh, đè lên nội dung (báo 2026-09-28: "menu mobile phải
  * đè lên nội dung chứ không đẩy nội dung xuống"). Khi khối mục menu cũng đang
  * xếp dọc nổi (không có mobile-links), panel hạ xuống dưới nó theo
@@ -33,13 +27,87 @@ import { OlIcon } from '../icon/icon.component';
 const OVERLAY =
   'absolute inset-x-0 top-[calc(100%+var(--ol-nav-stack-h,0px))] z-dropdown max-h-[calc(100dvh-5rem)] overflow-y-auto';
 
-const STACKED = [
-  // NỔI dưới thanh (absolute) — đè lên nội dung trang, không đẩy xuống.
-  'flex flex-col items-stretch gap-1 absolute inset-x-0 top-full z-dropdown bg-neutral-primary border-t border-default px-4 py-3 shadow-xl',
-  '@[78rem]:static @[78rem]:bg-transparent @[78rem]:shadow-none',
-  '[&>[slot=navigation]]:flex-col [&>[slot=navigation]]:items-stretch',
-  '@[78rem]:[&>[slot=navigation]]:flex-row @[78rem]:[&>[slot=navigation]]:items-center',
-].join(' ');
+/**
+ * Mục menu xếp dọc trong ☰, NỔI dưới thanh (absolute). Nơi gọi hay bọc mục
+ * trong `<div slot="navigation" class="flex items-center">` — wrapper đó cũng
+ * phải xếp dọc, không thì mục vẫn nằm ngang và panel dropdown của mục thứ hai
+ * tràn phải (đo /navbar ví dụ 6 trên màn 390px: panel 172→476px).
+ */
+const STACKED =
+  'flex flex-col items-stretch gap-1 absolute inset-x-0 top-full z-dropdown bg-neutral-primary border-t border-default px-4 py-3 shadow-xl [&>[slot=navigation]]:flex-col [&>[slot=navigation]]:items-stretch';
+
+/**
+ * Mốc gập menu vào ☰, theo bề rộng THANH. `xl` (78rem ≈ 1248px) là mặc định cũ.
+ * `md` (48rem = 768px) / `lg` (64rem = 1024px) cho thanh muốn giữ menu lâu hơn —
+ * thường kèm `compactItems`, vì menu đầy đủ chữ hiếm khi vừa 768px.
+ */
+export type NavbarCollapseAt = 'md' | 'lg' | 'xl';
+
+/**
+ * Class theo từng mốc — VIẾT SẴN nguyên văn: Tailwind chỉ sinh CSS cho chuỗi
+ * xuất hiện trong mã, ghép `${bp}:flex` lúc chạy là ra class không có luật nào.
+ */
+const BREAKPOINT_CLASSES: Record<
+  NavbarCollapseAt,
+  { row: string; wide: string; stackReset: string; hide: string }
+> = {
+  md: {
+    row: '@3xl:flex',
+    wide: '@3xl:flex @3xl:flex-row @3xl:items-center @3xl:p-0 @3xl:border-0',
+    stackReset:
+      '@3xl:static @3xl:bg-transparent @3xl:shadow-none @3xl:[&>[slot=navigation]]:flex-row @3xl:[&>[slot=navigation]]:items-center',
+    hide: '@3xl:hidden',
+  },
+  lg: {
+    row: '@5xl:flex',
+    wide: '@5xl:flex @5xl:flex-row @5xl:items-center @5xl:p-0 @5xl:border-0',
+    stackReset:
+      '@5xl:static @5xl:bg-transparent @5xl:shadow-none @5xl:[&>[slot=navigation]]:flex-row @5xl:[&>[slot=navigation]]:items-center',
+    hide: '@5xl:hidden',
+  },
+  xl: {
+    row: '@[78rem]:flex',
+    wide: '@[78rem]:flex @[78rem]:flex-row @[78rem]:items-center @[78rem]:p-0 @[78rem]:border-0',
+    stackReset:
+      '@[78rem]:static @[78rem]:bg-transparent @[78rem]:shadow-none @[78rem]:[&>[slot=navigation]]:flex-row @[78rem]:[&>[slot=navigation]]:items-center',
+    hide: '@[78rem]:hidden',
+  },
+};
+
+/**
+ * Ba nấc hiển thị khi `compactItems` bật — thanh ĐO chỗ trống thật và chọn nấc
+ * đầy đủ nhất còn vừa, ghi vào `data-density` trên gốc `<nav>`:
+ *
+ * - `full`    — đủ hết.
+ * - `medium`  — vẫn ĐỦ CHỮ và icon menu; bỏ phần PHỤ của nơi gọi.
+ * - `text`    — đủ chữ, bỏ icon đầu mục (−24px mỗi mục).
+ * - `compact` — mục có icon chỉ còn icon (chữ `sr-only`, có `title`).
+ *
+ * Từ `medium` trở xuống gốc có thêm `data-condensed`: nơi gọi ẩn phần phụ
+ * (dòng phụ dưới logo, nhãn "Năm học:"…) bằng MỘT class
+ * `group-data-[condensed]/navbar:hidden`, không phải liệt kê từng nấc.
+ *
+ * Bản trước đổi sang icon ở mốc CỨNG 78rem: thanh 1180px chỉ thiếu 3px là vừa
+ * đủ chữ mà vẫn thành icon, để trống một khoảng lớn giữa menu và nút (báo
+ * 2026-09-28 kèm ảnh).
+ */
+export type NavbarDensity = 'full' | 'medium' | 'text' | 'compact';
+const DENSITIES: NavbarDensity[] = ['full', 'medium', 'text', 'compact'];
+
+/**
+ * `ol-nav-icon` / `ol-nav-label` do `ol-navbar-item`, `ol-nav-dropdown` gắn.
+ * Nhãn chỉ mang `ol-nav-label` khi mục có icon — mục chỉ có chữ không bao giờ
+ * mất chữ. Icon chỉ bị ẩn khi NGAY SAU nó có nhãn không rỗng (`:has(~ …)`) —
+ * mục chỉ có icon không bao giờ mất icon, và chữ viết bằng nội dung chiếu vào
+ * (không qua input `label`) cũng được tính.
+ *
+ * `hidden!` (important) cho icon: `ol-icon` khai `:host { display: inline-flex }`
+ * trong CSS component — CSS ngoài layer luôn thắng `@layer utilities` bất kể độ
+ * ưu tiên selector, nên `hidden` thường im lặng không có tác dụng (đo
+ * 2026-09-28: luật có sinh, selector khớp, icon vẫn `display: flex`).
+ */
+const COMPACT_LABELS =
+  'group-data-[density=text]/navbar:[&_.ol-nav-icon:has(~.ol-nav-label:not(:empty))]:hidden! group-data-[density=compact]/navbar:[&_.ol-nav-label]:sr-only';
 
 @Component({
   selector: 'ol-navbar',
@@ -63,6 +131,13 @@ export class OlNavbar {
   readonly fluid = input<boolean>(false);
   readonly showSearch = input<boolean>(false);
   readonly searchPlaceholder = input<string>('Tìm kiếm toàn cục (Ctrl + K)...');
+  /** Thanh hẹp hơn mốc này thì mục menu gập vào ☰. Xem `NavbarCollapseAt`. */
+  readonly collapseAt = input<NavbarCollapseAt>('xl');
+  /**
+   * Tự co theo chỗ trống thật (`full` → `medium` → `compact`, xem
+   * `NavbarDensity`) thay vì gập menu. Thường đi kèm `collapseAt="md"`/`"lg"`.
+   */
+  readonly compactItems = input<boolean>(false);
 
   readonly isCollapsed = model<boolean>(true);
 
@@ -85,6 +160,7 @@ export class OlNavbar {
     afterNextRender(() => {
       this.detectMobileSlots();
       this.observeStackHeight();
+      this.observeDensity();
     });
   }
 
@@ -100,6 +176,52 @@ export class OlNavbar {
     const observer = new ResizeObserver(update);
     observer.observe(wrap);
     this.destroyRef.onDestroy(() => observer.disconnect());
+  }
+
+  private observeDensity(): void {
+    const root = this.elementRef.nativeElement as HTMLElement;
+    const row = this.navWrap()?.nativeElement.parentElement;
+    if (!row || typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(() => this.updateDensity());
+    // Quan sát cả từng khối trong hàng: đổi năm học, đổi mục đang chọn (chữ
+    // đậm hơn) làm nội dung rộng ra mà khung không đổi.
+    observer.observe(root);
+    for (const child of Array.from(row.children)) observer.observe(child);
+    this.destroyRef.onDestroy(() => observer.disconnect());
+    this.updateDensity();
+  }
+
+  /**
+   * Thử từ nấc đầy đủ nhất xuống, dừng ở nấc đầu tiên vừa hàng. Đặt thuộc tính
+   * rồi đọc kích thước NGAY (ép trình duyệt tính lại) nên không nháy khung nào
+   * — trạng thái cuối được gán trước khi vẽ.
+   *
+   * Đo bằng `scrollWidth`: logo có `min-w-0 truncate`, bị ép co thì
+   * `offsetWidth` nhỏ đi và phép đo báo "vừa" sai.
+   */
+  updateDensity(): void {
+    const nav = (this.elementRef.nativeElement as HTMLElement).querySelector('nav');
+    const wrap = this.navWrap()?.nativeElement;
+    const row = wrap?.parentElement;
+    if (!nav || !wrap || !row) return;
+    const inline = getComputedStyle(wrap).display !== 'none' && !this.isStacked();
+    const apply = (density: NavbarDensity) => {
+      nav.dataset['density'] = density;
+      nav.toggleAttribute('data-condensed', density !== 'full');
+    };
+    if (!this.compactItems() || !inline) return apply('full');
+    const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
+    const fits = () => {
+      const kids = Array.from(row.children).filter(
+        (el) => getComputedStyle(el).display !== 'none',
+      ) as HTMLElement[];
+      const need = kids.reduce((sum, el) => sum + Math.max(el.offsetWidth, el.scrollWidth), 0);
+      return need + gap * (kids.length - 1) <= row.clientWidth + 0.5;
+    };
+    for (const density of DENSITIES) {
+      apply(density);
+      if (fits()) return;
+    }
   }
 
   private isStacked(): boolean {
@@ -125,17 +247,32 @@ export class OlNavbar {
    * di động. Bản trước chỉ ẩn chúng, nên 5/7 thanh trên /navbar và /blocks bấm
    * ☰ ra bảng trống (đo iPhone 13 giả lập, 2026-09-28).
    */
+  protected readonly bp = computed(() => BREAKPOINT_CLASSES[this.collapseAt()]);
+
+  /** Hàng trên: lưới ở khung hẹp (logo | nút), flex từ mốc gập trở lên. */
+  readonly rowClasses = computed(
+    () =>
+      `grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 @[40rem]:gap-x-4 min-h-16 min-w-0 w-full ${this.bp().row}`,
+  );
+
+  readonly toggleClasses = computed(
+    () =>
+      `${this.bp().hide} p-2 rounded-md text-body-subtle hover:text-heading hover:bg-neutral-secondary-medium focus:outline-none focus:ring-2 focus:ring-brand-subtle cursor-pointer`,
+  );
+
   readonly navWrapClasses = computed(() => {
-    const wide =
-      '@[78rem]:flex @[78rem]:flex-row @[78rem]:items-center @[78rem]:p-0 @[78rem]:border-0 whitespace-nowrap min-w-0';
-    const stacked = this.isStacked();
-    return stacked ? `${wide} ${STACKED}` : `${wide} hidden gap-1`;
+    const { wide, stackReset } = this.bp();
+    const base = `${wide} whitespace-nowrap min-w-0`;
+    // Xếp dọc trong ☰ thì luôn hiện chữ — không áp COMPACT_LABELS.
+    if (this.isStacked()) return `${base} ${STACKED} ${stackReset}`;
+    const compact = this.compactItems() ? ` ${COMPACT_LABELS}` : '';
+    return `${base} hidden gap-1${compact}`;
   });
 
   readonly mobilePanelClasses = computed(() => {
     const show = !this.isCollapsed() && this.hasPanelContent();
     return show
-      ? `@[78rem]:hidden ${OVERLAY} border-t border-default bg-neutral-primary px-4 pt-4 pb-6 space-y-4 animate-in fade-in slide-in-from-top-2 duration-150 shadow-xl`
+      ? `${this.bp().hide} ${OVERLAY} border-t border-default bg-neutral-primary px-4 pt-4 pb-6 space-y-4 animate-in fade-in slide-in-from-top-2 duration-150 shadow-xl`
       : 'hidden';
   });
 
@@ -153,7 +290,9 @@ export class OlNavbar {
      * còn ~1265px — đặt 80rem là màn 1280px mất bố cục desktop vốn đang có.
      */
     const classes = [
-      '@container w-full bg-neutral-primary transition-colors duration-200 z-sticky',
+      // `group/navbar`: nội dung slot đọc `data-density` bằng
+      // `group-data-[density=…]/navbar:…` để ẩn phần phụ khi chật.
+      '@container group/navbar w-full bg-neutral-primary transition-colors duration-200 z-sticky',
     ];
     if (this.sticky()) {
       classes.push('sticky top-0');
@@ -178,6 +317,8 @@ export class OlNavbar {
     this.detectMobileSlots();
     this.isCollapsed.update((v) => !v);
     this.onToggleMobileMenu.emit(!this.isCollapsed());
+    // Xếp dọc / thôi xếp dọc đổi cách đo — chờ Angular vẽ xong rồi đo lại.
+    requestAnimationFrame(() => this.updateDensity());
   }
 
   handleSearchSubmit(): void {

@@ -3,7 +3,6 @@ import { Component, Type } from '@angular/core';
 import { OlDateRangePicker } from './datepicker/date-range-picker.component';
 import { OlDatepicker } from './datepicker/datepicker.component';
 import { OlDrawer } from './drawer/drawer.component';
-import { OlFloatingLabel } from './forms/floating-label/floating-label.component';
 
 /**
  * Khoá các chuỗi mặc định HIỂN THỊ cho người dùng cuối phải là tiếng Việt.
@@ -37,7 +36,6 @@ describe('Chuỗi mặc định hiển thị phải là tiếng Việt', () => {
     { component: OlDateRangePicker, input: 'toLabel', expected: 'Đến' },
     { component: OlDatepicker, input: 'placeholder', expected: 'Chọn ngày' },
     { component: OlDrawer, input: 'ariaLabel', expected: 'Ngăn kéo' },
-    { component: OlFloatingLabel, input: 'label', expected: 'Nhãn nổi' },
   ];
 
   for (const { component, input, expected } of cases) {

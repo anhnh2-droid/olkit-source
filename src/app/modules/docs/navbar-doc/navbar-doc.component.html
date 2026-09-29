@@ -62,9 +62,11 @@
       [fluid]="$any(pgState()['fluid'])"
       [showSearch]="$any(pgState()['showSearch'])"
       [searchPlaceholder]="$any(pgState()['searchPlaceholder'])"
+      [collapseAt]="$any(pgState()['collapseAt'])"
+      [compactItems]="$any(pgState()['compactItems'])"
     >
-      <ol-navbar-item href="#" [active]="true">Trang chủ</ol-navbar-item>
-      <ol-navbar-item href="#">Bài tập</ol-navbar-item>
+      <ol-navbar-item href="#" icon="solar:home-2-linear" [active]="true">Trang chủ</ol-navbar-item>
+      <ol-navbar-item href="#" icon="solar:clipboard-check-linear">Bài tập</ol-navbar-item>
     </ol-navbar>
   </app-doc-playground>
 
@@ -132,7 +134,19 @@
       [tsCode]="standardNavbarTs"
     >
       <div class="min-h-100 rounded-md bg-neutral-secondary p-3">
-        <ol-navbar [sticky]="false" [bordered]="true" [(isCollapsed)]="lmsMenuCollapsed">
+        <!--
+          collapseAt="md": menu còn trên thanh tới khi thanh hẹp dưới 768px.
+          compactItems: thanh ĐO chỗ trống và tự co 4 nấc — full → medium (bỏ
+          dòng tên trường, chữ "Năm học:" nhờ group-data-[condensed]) → text
+          (bỏ icon đầu mục) → compact (chỉ icon). Mọi mục luôn cùng một kiểu.
+        -->
+        <ol-navbar
+          [sticky]="false"
+          [bordered]="true"
+          collapseAt="md"
+          [compactItems]="true"
+          [(isCollapsed)]="lmsMenuCollapsed"
+        >
           <!-- Logo + tên trường: min-w-0 + truncate để khung hẹp tên co lại, không đè nút phải. -->
           <div slot="brand" class="flex min-w-0 items-center gap-2.5">
             <div
@@ -142,7 +156,9 @@
             </div>
             <div class="min-w-0 leading-tight">
               <span class="block truncate text-sm font-bold text-heading">Ôn Luyện</span>
-              <span class="hidden truncate text-2xs font-medium text-body-subtle @lg:block">
+              <span
+                class="hidden truncate text-2xs font-medium text-body-subtle @lg:block group-data-[condensed]/navbar:hidden"
+              >
                 Trường THPT Ôn Luyện
               </span>
             </div>
@@ -185,9 +201,11 @@
                 slot="trigger"
                 type="button"
                 aria-haspopup="true"
+                [attr.aria-label]="'Năm học ' + selectedSchoolYear()"
                 class="inline-flex h-9 items-center gap-2 rounded-md border border-default bg-neutral-primary px-3 text-sm whitespace-nowrap text-heading transition-colors hover:bg-neutral-secondary focus-visible:ring-2 focus-visible:ring-brand-subtle focus-visible:outline-hidden"
               >
-                <span class="text-body-subtle">Năm học:</span>
+                <!-- Thanh chật (data-condensed): bỏ chữ "Năm học:", còn mỗi số năm. -->
+                <span class="text-body-subtle group-data-[condensed]/navbar:hidden">Năm học:</span>
                 <span class="font-semibold">{{ selectedSchoolYear() }}</span>
                 <ol-icon name="chevron-down" size="xs" class="text-body-subtle" />
               </button>
@@ -438,6 +456,40 @@
           <span class="font-semibold text-heading">{{ selectedSchoolYear() }}</span> ·
           <span class="font-semibold text-heading">{{ lmsUnread() }}</span> thông báo chưa đọc
         </p>
+      </div>
+    </app-doc-example>
+
+    <!-- Ví dụ 1b: mốc gập menu -->
+    <app-doc-example
+      title="1b. Mốc gập menu — collapseAt md · lg · xl"
+      description="Thanh hẹp hơn mốc thì mục menu gập vào ☰: md = 768px, lg = 1024px, xl = 1248px (mặc định). Mốc tính theo bề rộng THANH, không theo màn hình — thanh nằm cạnh sidebar thì hẹp hơn màn. Chọn bề rộng khung để so ba mốc. Menu nhiều mục (ví dụ 1) thì thêm compactItems: thanh đo chỗ trống thật và tự co full → medium → text → compact thay vì gập."
+      [htmlCode]="collapseAtCode"
+      [tsCode]="collapseAtTs"
+    >
+      <ol-segmented
+        [options]="collapseWidthOptions"
+        [(value)]="collapseWidth"
+        ariaLabel="Bề rộng khung thử"
+        size="sm"
+      />
+      <div class="mt-4 space-y-4 overflow-x-auto">
+        @for (bp of collapsePoints; track bp) {
+          <div [style.width.px]="collapseWidth()" class="max-w-none">
+            <p class="mb-1 font-mono text-xs text-body-subtle">
+              collapseAt="{{ bp }}" [compactItems]="true" — khung {{ collapseWidth() }}px
+            </p>
+            <ol-navbar [sticky]="false" [fluid]="true" [collapseAt]="bp" [compactItems]="true">
+              @for (item of collapseMenu; track item.label) {
+                <ol-navbar-item [icon]="item.icon" [active]="item.active">{{
+                  item.label
+                }}</ol-navbar-item>
+              }
+              <div slot="actions" class="flex items-center">
+                <ol-avatar text="HL" size="sm" />
+              </div>
+            </ol-navbar>
+          </div>
+        }
       </div>
     </app-doc-example>
 

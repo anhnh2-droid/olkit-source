@@ -75,6 +75,80 @@ export const FIELD_PADDING_X: Record<FieldSize, string> = {
 };
 
 /**
+ * `FIELD_PADDING_X` tách hai đầu — cho ô có icon: phần tử ĐẦU TIÊN trong khung
+ * (icon hoặc ô gõ) nhận lề đầu, phần tử CUỐI nhận lề cuối, ở giữa chỉ còn
+ * `FIELD_ICON_GAP`.
+ */
+export const FIELD_PADDING_START: Record<FieldSize, string> = {
+  sm: 'ps-2.5',
+  base: 'ps-3',
+  lg: 'ps-3.5',
+  xl: 'ps-4',
+};
+export const FIELD_PADDING_END: Record<FieldSize, string> = {
+  sm: 'pe-2.5',
+  base: 'pe-3',
+  lg: 'pe-3.5',
+  xl: 'pe-4',
+};
+
+/**
+ * Icon ↔ chữ trong khung: 8px, mọi cỡ — Figma `ol-input` (1149:46826) và
+ * `ol-timepicker` (1149:52243) đều `itemSpacing: 8`.
+ *
+ * Chỉ một nguồn tạo khoảng này. Bản cũ của `ol-input` có cả `gap-2` ở khung
+ * lẫn `ps-2.5`/`pe-2.5` ở ô gõ → icon cách chữ 18px (đo 2026-09-29).
+ */
+export const FIELD_ICON_GAP = 'gap-2';
+
+/**
+ * Đệm dọc của khung CHỌN NHIỀU (chip cao 24px). Nhãn nổi Bordered nằm vắt
+ * qua viền trên, nửa dưới lấn vào khung ~10px — đệm 4px thường lệ để chip
+ * nằm dưới chữ nhãn (đo 2026-09-29: đè 3px, 32/96 ô). Chừa 10px thì một
+ * dòng chip vẫn cao đúng 40px: 1 + 10 + 24 + 4 + 1.
+ */
+export function multiValuePadY(floatingOutlined: boolean): string {
+  return floatingOutlined ? 'pt-2.5 pb-1' : 'py-1';
+}
+
+/**
+ * Chỗ dành cho icon 16px nằm `absolute` ở đầu/cuối khung: lề cỡ + 16px +
+ * `FIELD_ICON_GAP` 8px. Dùng khi icon ra khỏi luồng (select, autocomplete
+ * chọn nhiều) nên khung phải tự chừa chỗ.
+ */
+export const FIELD_ICON_RESERVE_START: Record<FieldSize, string> = {
+  sm: 'ps-8.5',
+  base: 'ps-9',
+  lg: 'ps-9.5',
+  xl: 'ps-10',
+};
+export const FIELD_ICON_RESERVE_END: Record<FieldSize, string> = {
+  sm: 'pe-8.5',
+  base: 'pe-9',
+  lg: 'pe-9.5',
+  xl: 'pe-10',
+};
+
+/** Chỗ cho nút xoá 14px (`close` cỡ xs) nằm `absolute` cuối ô: lề cỡ + 14 + 8. */
+export const FIELD_CLEAR_RESERVE_END: Record<FieldSize, string> = {
+  sm: 'pe-8',
+  base: 'pe-8.5',
+  lg: 'pe-9',
+  xl: 'pe-9.5',
+};
+
+/**
+ * Như `FIELD_ICON_RESERVE_START` nhưng cho icon lịch của datepicker, vốn to
+ * theo cỡ ô (14 / 16 / 20 / 20px): lề cỡ + icon + 8px = 32 / 36 / 42 / 44.
+ */
+export const PICKER_ICON_RESERVE_START: Record<FieldSize, string> = {
+  sm: 'ps-8',
+  base: 'ps-9',
+  lg: 'ps-10.5',
+  xl: 'ps-11',
+};
+
+/**
  * Cỡ chữ theo cỡ ô.
  *
  * `sm` là **14px** (`text-sm`), không phải 12px. Datepicker từng dùng
@@ -128,6 +202,32 @@ export const FIELD_LABEL = 'inline-flex items-center gap-1 text-sm font-medium t
 /** Khoảng cách nhãn → ô. */
 export const FIELD_LABEL_GAP = 'mb-1.5';
 
+/**
+ * Vị trí nhãn so với ô: `top` (mặc định, nhãn trên ô) hoặc `left` (nhãn cùng
+ * hàng, bên trái — form dạng bảng: cài đặt, hồ sơ). Nhãn nổi thắng cả hai.
+ */
+export type LabelPosition = 'top' | 'left';
+
+/**
+ * Khung ngoài của host khi nhãn `left`: lưới 2 cột. Cột 1 = nhãn, rộng theo
+ * `--ol-label-w` (input `labelWidth`, mặc định 8rem). Cột 2 = mọi thứ còn lại
+ * — khung nhập, dòng gợi ý/lỗi — nên chữ lỗi thẳng mép ô, không chui xuống
+ * dưới nhãn. `[&>ol-field-label]` cụ thể hơn `[&>*]` nên nhãn thắng cột.
+ */
+export const FIELD_LABEL_BESIDE =
+  'grid grid-cols-[var(--ol-label-w,8rem)_minmax(0,1fr)] items-start gap-x-3 [&>*]:col-start-2 [&>ol-field-label]:col-start-1 [&>ol-field-label]:row-start-1';
+
+/** Lớp khung ngoài theo vị trí nhãn — rỗng khi nhãn trên hoặc nhãn nổi. */
+export function fieldLabelLayout(position: LabelPosition, floating: boolean): string {
+  if (floating) return '';
+  switch (position) {
+    case 'left':
+      return FIELD_LABEL_BESIDE;
+    case 'top':
+      return '';
+  }
+}
+
 /** Dấu sao bắt buộc. */
 export const FIELD_ASTERISK = 'text-fg-danger font-bold';
 
@@ -155,3 +255,23 @@ export const FIELD_HELPER_GAP = 'mt-1.5';
 export function fieldSizeClasses(size: FieldSize): string {
   return [FIELD_HEIGHT[size], FIELD_PADDING_X[size], FIELD_TEXT[size], FIELD_RADIUS].join(' ');
 }
+
+// ── Nhãn nổi (floating label) ─────────────────────────────────────────
+
+/**
+ * Ba kiểu nhãn nổi — Figma `ol-floating-label` (#1149:50454) trục `Type`:
+ *
+ * - `outlined` — **Bordered**: viền đủ, nhãn nổi nằm ĐÈ lên viền trên.
+ * - `filled`   — **With background**: nền xám + gạch chân 2px, nhãn nổi thành
+ *                một hàng 20px ở trên, nằm trong nền.
+ * - `standard` — **Default**: chỉ gạch chân 2px, nhãn nổi thành hàng 20px ở trên.
+ */
+export type FloatingVariant = 'outlined' | 'filled' | 'standard';
+
+/**
+ * Vị trí ngang của nhãn KHI NỔI (px) = đệm ngang của ô (`FIELD_PADDING_X`) —
+ * Figma đặt nhãn nổi thẳng mép chữ, kể cả khi có icon đầu (nhãn nổi lên trên
+ * cột icon). Phải là SỐ vì nhãn đặt bằng `style.left`, cùng hệ với vị trí nằm
+ * yên (đo lúc chạy).
+ */
+export const FLOAT_LABEL_START: Record<FieldSize, number> = { sm: 10, base: 12, lg: 14, xl: 16 };

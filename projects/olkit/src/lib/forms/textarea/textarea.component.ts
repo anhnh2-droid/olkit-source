@@ -9,6 +9,10 @@ import {
 } from '@angular/core';
 import { OlIcon } from '../../icon/icon.component';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { OlFieldFrame } from '../shared/field-frame.component';
+import { OlFieldLabel } from '../shared/field-label.component';
+import type { FloatingVariant } from '../shared/field-tokens';
+import { fieldLabelLayout, type LabelPosition } from '../shared/field-tokens';
 
 export type TextareaState = 'default' | 'error' | 'success';
 
@@ -17,7 +21,7 @@ let nextTextareaId = 0;
 @Component({
   selector: 'ol-textarea',
   standalone: true,
-  imports: [FormsModule, OlIcon],
+  imports: [FormsModule, OlIcon, OlFieldFrame, OlFieldLabel],
   templateUrl: './textarea.component.html',
   host: {
     // Họ form dùng chung một quy ước: host `block w-full`. Không khai thì thẻ
@@ -69,6 +73,28 @@ export class OlTextarea implements ControlValueAccessor {
   readonly showAsterisk = input<boolean>(false);
   readonly commentBox = input<boolean>(false);
   readonly id = input<string>('');
+  /**
+   * Nhãn nổi: `label` nằm TRONG khung ở dòng đầu, nổi lên khi focus hoặc có
+   * chữ. Không áp cho `commentBox` (thẻ bình luận có bố cục riêng).
+   */
+  readonly floatingLabel = input<boolean>(false);
+  /**
+   * Nhãn `top` (trên ô, mặc định) hay `left` (cùng hàng, bên trái). Nhãn nổi
+   * (`floatingLabel`) thắng — bật nó thì bỏ qua input này.
+   */
+  readonly labelPosition = input<LabelPosition>('top');
+  /**
+   * Độ rộng cột nhãn khi `labelPosition="left"` — độ dài CSS bất kỳ: `140px`,
+   * `10rem`, `30%`. Bỏ trống = 8rem. Các ô trong cùng form đặt cùng một số thì
+   * mép ô thẳng hàng.
+   */
+  readonly labelWidth = input<string>('');
+  protected readonly labelLayout = computed(() =>
+    fieldLabelLayout(this.labelPosition(), this.floatingLabel() && !this.commentBox()),
+  );
+  protected readonly labelBeside = computed(() => this.labelLayout() !== '');
+  /** Kiểu nhãn nổi — Figma Bordered / With background / Default. */
+  readonly floatingVariant = input<FloatingVariant>('outlined');
 
   readonly submitComment = output<string>();
 

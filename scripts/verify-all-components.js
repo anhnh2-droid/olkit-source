@@ -45,10 +45,12 @@ const ALL_COMPONENTS = {
     { name: 'Input', nodeId: '3279-34618', paths: ['forms/input/input.component'] },
     { name: 'Textarea', nodeId: '3279-34618', paths: ['forms/textarea/textarea.component'] },
     { name: 'Select', nodeId: '3279-34618', paths: ['forms/select/select.component'] },
+    // Floating Label (1149-50453) không còn là component riêng: là chế độ
+    // [floatingLabel] của mọi ô nhập, dùng chung forms/shared/field-frame.
     {
       name: 'Floating Label',
       nodeId: '1149-50453',
-      paths: ['forms/floating-label/floating-label.component'],
+      paths: ['forms/shared/field-frame.component'],
     },
     { name: 'Checkbox', nodeId: '1149-54696', paths: ['forms/checkbox/checkbox.component'] },
     { name: 'Radio', nodeId: '1149-54696', paths: ['forms/radio/radio.component'] },

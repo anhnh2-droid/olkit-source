@@ -20,7 +20,27 @@ export interface SegmentedOption<T = string | number> {
   label: string;
   icon?: string;
   disabled?: boolean;
+  /**
+   * Màu của mục KHI ĐANG CHỌN — cho lựa chọn mang nghĩa (Đạt / Chưa đạt,
+   * Đúng / Sai). Không truyền thì nền trắng chữ đậm như mặc định.
+   */
+  color?: SegmentedColor;
 }
+
+export type SegmentedColor = 'neutral' | 'brand' | 'success' | 'warning' | 'danger';
+
+/**
+ * Mục đang chọn theo màu. Nền `-soft` (mức 50) gần trùng rãnh xám `#f3f4f6`,
+ * nên kèm viền trong cùng tông `ring-*-subtle` mới tách được. Toàn token ngữ
+ * nghĩa có khối `.dark` — không ghim `dark:`.
+ */
+const SELECTED_COLOR: Record<SegmentedColor, string> = {
+  neutral: 'bg-neutral-primary text-heading shadow-xs',
+  brand: 'bg-brand-soft text-fg-brand-strong shadow-xs ring-1 ring-inset ring-brand-subtle',
+  success: 'bg-success-soft text-fg-success-strong shadow-xs ring-1 ring-inset ring-success-subtle',
+  warning: 'bg-warning-soft text-fg-warning-strong shadow-xs ring-1 ring-inset ring-warning-subtle',
+  danger: 'bg-danger-soft text-fg-danger-strong shadow-xs ring-1 ring-inset ring-danger-subtle',
+};
 
 export type SegmentedSize = 'sm' | 'base';
 
@@ -86,7 +106,7 @@ export class OlSegmented implements ControlValueAccessor {
     const grow = this.fullWidth() ? 'flex-1 min-w-0' : 'shrink-0';
     const base = `${size} ${grow} inline-flex items-center justify-center gap-1.5 rounded whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-subtle`;
     if (option.value === this.value()) {
-      return `${base} bg-neutral-primary text-heading font-semibold shadow-xs`;
+      return `${base} font-semibold ${SELECTED_COLOR[option.color ?? 'neutral']}`;
     }
     const blocked = option.disabled || this.disabled();
     return `${base} text-body font-medium ${blocked ? 'cursor-not-allowed opacity-50' : 'cursor-pointer hover:text-heading'}`;

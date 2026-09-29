@@ -100,7 +100,7 @@ describe('Datepicker — icon lịch co theo size của ô', () => {
   it('ba size cho ba bộ lớp ô nhập KHÁC nhau', () => {
     const actual = SIZE_PAIRS.map(([size]) =>
       inputClasses(size)
-        .filter((c) => /^(text-|py-|px-|rounded-)/.test(c))
+        .filter((c) => /^(text-|py-|px-|ps-|pe-|rounded-)/.test(c))
         .sort()
         .join(' '),
     );

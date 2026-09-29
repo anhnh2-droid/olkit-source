@@ -1,24 +1,26 @@
 <!-- Bo góc: Figma `ol-timepicker` (#1149:52243) dùng 12px cho CẢ BỐN size
      (rounded-md). Code trước đây dùng rounded-lg 16px cho sm/base và
      rounded-md 24px cho lg — cùng lỗi đã sửa ở `ol-input`. -->
-<div class="relative w-full">
-  @if (label()) {
-    <div class="flex items-center justify-between mb-1.5">
-      <label
-        [id]="labelId()"
-        [for]="inputId()"
-        class="inline-flex items-center gap-1 text-sm font-medium text-heading"
-      >
-        <span>{{ label() }}</span>
-        @if (required() || showAsterisk()) {
-          <span class="text-fg-danger font-bold">*</span>
-        }
-      </label>
-    </div>
+<div class="relative w-full" [class]="labelLayout()" [style.--ol-label-w]="labelWidth() || null">
+  @if (label() && !floatingLabel()) {
+    <ol-field-label
+      [beside]="labelBeside()"
+      [size]="size()"
+      [text]="label()"
+      [forId]="inputId()"
+      [labelId]="labelId()"
+      [required]="required() || showAsterisk()"
+    />
   }
 
   <!-- Trigger Box Container with Add-on Support -->
-  <div class="flex items-stretch w-full shadow-xs">
+  <!-- Nhãn nổi kiểu filled/standard thêm hàng 20px phía trên khung: addon
+       phải bám ĐÁY cho thẳng hàng với khung nhập, không bám hàng nhãn. -->
+  <div
+    class="flex w-full shadow-xs"
+    [class.items-stretch]="!floatingLabel()"
+    [class.items-end]="floatingLabel()"
+  >
     @if (addonType() === 'left') {
       <div
         class="flex items-center justify-center px-3 bg-neutral-tertiary border border-default border-e-0 text-body shrink-0 rounded-s-md"
@@ -35,74 +37,91 @@
       </div>
     }
 
-    <div
-      [id]="inputId()"
-      role="combobox"
-      [attr.aria-labelledby]="label() ? labelId() : null"
-      [attr.aria-label]="label() ? null : ariaLabel() || null"
-      [attr.aria-expanded]="isOpen()"
-      aria-haspopup="listbox"
-      [attr.aria-invalid]="ariaInvalid()"
-      [attr.aria-describedby]="describedBy()"
-      [attr.tabindex]="disabled() ? -1 : 0"
-      (click)="toggleDropdown()"
-      (keydown.enter)="toggleDropdown()"
-      (keydown.space)="toggleDropdown(); $event.preventDefault()"
-      class="relative flex items-center justify-between flex-1 w-full border cursor-pointer select-none focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-subtle"
-      [ngClass]="fieldTextClasses()"
-      [class.border-default-medium]="!isOpen() && state() === 'default'"
-      [class.rounded-md]="addonType() === 'none'"
-      [class.rounded-e-md]="addonType() === 'left'"
-      [class.rounded-s-md]="addonType() === 'right'"
-      [class.h-9]="size() === 'sm'"
-      [class.h-10]="size() === 'base'"
-      [class.h-12]="size() === 'lg'"
-      [class.h-13]="size() === 'xl'"
-      [class.bg-neutral-secondary-medium]="state() === 'default' && !disabled() && !readonly()"
-      [class.border-brand]="isOpen() && state() === 'default'"
-      [class.ring-2]="isOpen()"
-      [class.ring-brand-subtle]="isOpen()"
-      [class.border-danger-subtle]="state() === 'error' && !disabled()"
-      [class.bg-danger-soft]="state() === 'error' && !disabled()"
-      [class.text-fg-danger-strong]="state() === 'error' && !disabled()"
-      [class.border-success-subtle]="state() === 'success' && !disabled()"
-      [class.bg-success-soft]="state() === 'success' && !disabled()"
-      [class.text-fg-success-strong]="state() === 'success' && !disabled()"
-      [class.bg-disabled]="disabled() || readonly()"
-      [class.cursor-not-allowed]="disabled()"
-      [class.opacity-60]="disabled()"
+    <ol-field-frame
+      class="min-w-0 flex-1"
+      [enabled]="floatingLabel()"
+      [label]="label()"
+      [forId]="inputId()"
+      [labelId]="labelId()"
+      [variant]="floatingVariant()"
+      [size]="size()"
+      [state]="state()"
+      [disabled]="disabled()"
+      [required]="required() || showAsterisk()"
+      [hasValue]="!!value()"
+      [open]="isOpen()"
     >
-      <div class="flex items-center gap-2.5 overflow-hidden min-w-0">
-        @if (addonType() === 'none') {
-          <!-- Icon trong ô khi không có addon; `addonIcon` đổi được. -->
-          <ol-icon [name]="addonIcon() || 'clock-circle'" size="sm" />
-        }
-        <span
-          class="truncate font-normal"
-          [class.text-sm]="size() === 'sm' || size() === 'base'"
-          [class.text-base]="size() === 'lg' || size() === 'xl'"
-          [class.text-body-subtle]="!value() && state() !== 'error'"
-          [class.text-body]="!value() && state() === 'error'"
-          [class.text-heading]="!!value()"
-        >
-          {{ value() || placeholder() }}
-        </span>
-      </div>
-
-      <div class="flex items-center gap-1.5 shrink-0 ms-1">
-        @if (value() && !disabled() && !readonly()) {
-          <button
-            type="button"
-            (click)="clear($event)"
-            aria-label="Xoá giờ đã chọn"
-            class="p-0.5 text-body-subtle hover:text-heading rounded-full hover:bg-neutral-tertiary-medium transition-colors cursor-pointer flex items-center justify-center"
+      <div
+        [id]="inputId()"
+        role="combobox"
+        [attr.aria-labelledby]="label() ? labelId() : null"
+        [attr.aria-label]="label() ? null : ariaLabel() || null"
+        [attr.aria-expanded]="isOpen()"
+        aria-haspopup="listbox"
+        [attr.aria-invalid]="ariaInvalid()"
+        [attr.aria-describedby]="describedBy()"
+        [attr.tabindex]="disabled() ? -1 : 0"
+        (click)="toggleDropdown()"
+        (keydown.enter)="toggleDropdown()"
+        (keydown.space)="toggleDropdown(); $event.preventDefault()"
+        class="ol-field-box relative flex items-center justify-between flex-1 w-full border cursor-pointer select-none focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-subtle"
+        [ngClass]="fieldTextClasses()"
+        [class.border-default-medium]="!isOpen() && state() === 'default'"
+        [class.rounded-md]="addonType() === 'none'"
+        [class.rounded-e-md]="addonType() === 'left'"
+        [class.rounded-s-md]="addonType() === 'right'"
+        [class.h-9]="size() === 'sm'"
+        [class.h-10]="size() === 'base'"
+        [class.h-12]="size() === 'lg'"
+        [class.h-13]="size() === 'xl'"
+        [class.bg-neutral-secondary-medium]="state() === 'default' && !disabled() && !readonly()"
+        [class.border-brand]="isOpen() && state() === 'default'"
+        [class.ring-2]="isOpen()"
+        [class.ring-brand-subtle]="isOpen()"
+        [class.border-danger-subtle]="state() === 'error' && !disabled()"
+        [class.bg-danger-soft]="state() === 'error' && !disabled()"
+        [class.text-fg-danger-strong]="state() === 'error' && !disabled()"
+        [class.border-success-subtle]="state() === 'success' && !disabled()"
+        [class.bg-success-soft]="state() === 'success' && !disabled()"
+        [class.text-fg-success-strong]="state() === 'success' && !disabled()"
+        [class.bg-disabled]="disabled() || readonly()"
+        [class.cursor-not-allowed]="disabled()"
+        [class.opacity-60]="disabled()"
+      >
+        <div class="flex items-center gap-2 overflow-hidden min-w-0">
+          @if (addonType() === 'none') {
+            <!-- Icon trong ô khi không có addon; `addonIcon` đổi được. -->
+            <ol-icon [name]="addonIcon() || 'clock-circle'" size="sm" />
+          }
+          <span
+            class="truncate font-normal"
+            data-ol-field-text
+            [attr.data-ol-field-placeholder]="value() ? null : ''"
+            [class.text-sm]="size() === 'sm' || size() === 'base'"
+            [class.text-base]="size() === 'lg' || size() === 'xl'"
+            [class.text-body-subtle]="!value() && state() !== 'error'"
+            [class.text-body]="!value() && state() === 'error'"
+            [class.text-heading]="!!value()"
           >
-            <ol-icon name="close" size="xs" />
-          </button>
-        }
-        <ol-icon name="chevron-down" size="sm" />
+            {{ value() || placeholder() }}
+          </span>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0 ms-1">
+          @if (value() && !disabled() && !readonly()) {
+            <button
+              type="button"
+              (click)="clear($event)"
+              aria-label="Xoá giờ đã chọn"
+              class="p-0.5 text-body-subtle hover:text-heading rounded-full hover:bg-neutral-tertiary-medium transition-colors cursor-pointer flex items-center justify-center"
+            >
+              <ol-icon name="close" size="xs" />
+            </button>
+          }
+          <ol-icon name="chevron-down" size="sm" />
+        </div>
       </div>
-    </div>
+    </ol-field-frame>
 
     @if (addonType() === 'right') {
       <div

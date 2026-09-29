@@ -50,6 +50,12 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DatepickerDocComponent {
+  readonly floatingDatepickerHtml = `<ol-datepicker label="Ngày thi" [floatingLabel]="true" />
+<ol-datepicker label="Ngày thi" [floatingLabel]="true" floatingVariant="filled" state="error" />
+<ol-datepicker label="Ngày thi" [floatingLabel]="true" floatingVariant="standard" state="success" />
+<ol-date-range-picker label="Thời gian" variant="joined" [floatingLabel]="true" />
+<ol-date-range-picker fromLabel="Từ ngày" toLabel="Đến ngày" [floatingLabel]="true" floatingVariant="filled" />`;
+
   readonly playgroundControls: PlaygroundControl[] = [
     {
       name: 'size',
@@ -102,6 +108,29 @@ export class DatepickerDocComponent {
       value: 'body',
       default: 'body',
       hint: "Mặc định 'body' — lớp nổi treo ra ngoài nên không bị khung cắt. Để rỗng để giữ trong cây DOM của component.",
+    },
+    { name: 'floatingLabel', type: 'boolean', value: false, default: false },
+    {
+      name: 'floatingVariant',
+      type: 'select',
+      options: ['outlined', 'filled', 'standard'],
+      value: 'outlined',
+      default: 'outlined',
+    },
+    {
+      name: 'labelPosition',
+      type: 'select',
+      options: ['top', 'left'],
+      value: 'top',
+      default: 'top',
+    },
+    { name: 'labelWidth', type: 'text', value: '', default: '' },
+    {
+      name: 'state',
+      type: 'select',
+      options: ['default', 'error', 'success'],
+      value: 'default',
+      default: 'default',
     },
   ];
 
@@ -458,6 +487,41 @@ export class ExampleComponent {
   // API docs
   readonly datepickerProps: DocApiProperty[] = [
     {
+      name: 'state',
+      type: "'default' | 'error' | 'success'",
+      default: "'default'",
+      description:
+        'Trạng thái hiển thị — viền, nền và vòng focus theo lỗi / thành công, cùng thang với mọi ô nhập.',
+    },
+    {
+      name: 'floatingLabel',
+      type: 'input<boolean>',
+      default: 'false',
+      description:
+        'Nhãn nổi: label nằm TRONG khung, nổi lên khi focus, có giá trị, mở bảng chọn hoặc trình duyệt tự điền. Xem trang /floating-label.',
+    },
+    {
+      name: 'floatingVariant',
+      type: "'outlined' | 'filled' | 'standard'",
+      default: "'outlined'",
+      description:
+        'Kiểu nhãn nổi theo Figma: outlined = Bordered (nhãn đè viền) · filled = With background · standard = Default (chỉ gạch chân).',
+    },
+    {
+      name: 'labelPosition',
+      type: "'top' | 'left'",
+      default: "'top'",
+      description:
+        'Vị trí nhãn: top = trên ô · left = cùng hàng, bên trái (form dạng bảng). Nhãn nổi (floatingLabel) thắng.',
+    },
+    {
+      name: 'labelWidth',
+      type: 'input<string>',
+      default: "''",
+      description:
+        'Độ rộng cột nhãn khi labelPosition="left" — độ dài CSS bất kỳ: 140px, 10rem, 30%. Bỏ trống = 8rem. Các ô cùng một số thì mép ô thẳng hàng.',
+    },
+    {
       name: 'value',
       type: 'Date | null',
       default: 'null',
@@ -594,6 +658,41 @@ export class ExampleComponent {
   ];
 
   readonly rangeProps: DocApiProperty[] = [
+    {
+      name: 'state',
+      type: "'default' | 'error' | 'success'",
+      default: "'default'",
+      description:
+        'Trạng thái hiển thị — viền, nền và vòng focus theo lỗi / thành công, cùng thang với mọi ô nhập.',
+    },
+    {
+      name: 'floatingLabel',
+      type: 'input<boolean>',
+      default: 'false',
+      description:
+        'Nhãn nổi: label nằm TRONG khung, nổi lên khi focus, có giá trị, mở bảng chọn hoặc trình duyệt tự điền. Xem trang /floating-label.',
+    },
+    {
+      name: 'floatingVariant',
+      type: "'outlined' | 'filled' | 'standard'",
+      default: "'outlined'",
+      description:
+        'Kiểu nhãn nổi theo Figma: outlined = Bordered (nhãn đè viền) · filled = With background · standard = Default (chỉ gạch chân).',
+    },
+    {
+      name: 'labelPosition',
+      type: "'top' | 'left'",
+      default: "'top'",
+      description:
+        'Vị trí nhãn: top = trên ô · left = cùng hàng, bên trái (form dạng bảng). Nhãn nổi (floatingLabel) thắng.',
+    },
+    {
+      name: 'labelWidth',
+      type: 'input<string>',
+      default: "''",
+      description:
+        'Độ rộng cột nhãn khi labelPosition="left" — độ dài CSS bất kỳ: 140px, 10rem, 30%. Bỏ trống = 8rem. Các ô cùng một số thì mép ô thẳng hàng.',
+    },
     {
       name: 'value',
       type: '[Date | null, Date | null] | null',

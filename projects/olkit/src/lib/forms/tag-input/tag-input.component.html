@@ -4,58 +4,66 @@
     dark:bg-brand-950/50               token không mang được opacity /50
     dark:border-brand-800/60           cùng lý do
 -->
-<div class="w-full">
-  @if (label()) {
-    <label [for]="inputId()" class="block mb-1.5 text-sm font-medium text-heading">
-      {{ label() }}
-    </label>
+<div class="w-full" [class]="labelLayout()" [style.--ol-label-w]="labelWidth() || null">
+  @if (label() && !floatingLabel()) {
+    <ol-field-label [beside]="labelBeside()" [size]="size()" [text]="label()" [forId]="inputId()" />
   }
 
-  <!-- Cùng nền với ol-input (#F9FAFB) — xem lý do ở ol-otp-input. -->
-  <div
-    (click)="focusInput()"
-    class="flex flex-wrap items-center gap-1.5 border border-default-medium rounded-md shadow-xs focus-within:ring-2 focus-within:ring-brand-subtle dark:focus-within:ring-brand-950 focus-within:border-brand cursor-text"
-    [class]="boxSizeClass()"
-    [class.bg-neutral-secondary-medium]="!disabled()"
-    [class.bg-neutral-tertiary]="disabled()"
-    [class.dark:bg-dark]="disabled()"
-    [class.cursor-not-allowed]="disabled()"
-    [class.opacity-60]="disabled()"
+  <ol-field-frame
+    [enabled]="floatingLabel()"
+    [label]="label()"
+    [forId]="inputId()"
+    [variant]="floatingVariant()"
+    [size]="size()"
+    [disabled]="disabled()"
+    [hasValue]="tags().length > 0 || inputValue() !== ''"
   >
-    @for (tag of tags(); track tag; let i = $index) {
-      <span
-        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-brand-softer text-fg-brand-medium dark:bg-brand-950/50 dark:text-fg-brand border border-brand-subtle dark:border-brand-800/60"
-      >
-        <span>{{ tag }}</span>
-        @if (!disabled()) {
-          <button
-            type="button"
-            (click)="removeTag(i); $event.stopPropagation()"
-            [attr.aria-label]="'Gỡ ' + tag"
-            class="text-fg-brand hover:text-fg-brand-medium dark:text-fg-brand dark:hover:text-fg-brand-subtle p-0.5 rounded-md hover:bg-brand-soft dark:hover:bg-brand-900/60"
-          >
-            <ol-icon name="close" size="xs" />
-          </button>
-        }
-      </span>
-    }
+    <!-- Cùng nền với ol-input (#F9FAFB) — xem lý do ở ol-otp-input. -->
+    <div
+      (click)="focusInput()"
+      class="ol-field-box flex flex-wrap items-center gap-1.5 border border-default-medium rounded-md shadow-xs focus-within:ring-2 focus-within:ring-brand-subtle dark:focus-within:ring-brand-950 focus-within:border-brand cursor-text"
+      [class]="boxSizeClass()"
+      [class.bg-neutral-secondary-medium]="!disabled()"
+      [class.bg-neutral-tertiary]="disabled()"
+      [class.dark:bg-dark]="disabled()"
+      [class.cursor-not-allowed]="disabled()"
+      [class.opacity-60]="disabled()"
+    >
+      @for (tag of tags(); track tag; let i = $index) {
+        <span
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-brand-softer text-fg-brand-medium dark:bg-brand-950/50 dark:text-fg-brand border border-brand-subtle dark:border-brand-800/60"
+        >
+          <span>{{ tag }}</span>
+          @if (!disabled()) {
+            <button
+              type="button"
+              (click)="removeTag(i); $event.stopPropagation()"
+              [attr.aria-label]="'Gỡ ' + tag"
+              class="text-fg-brand hover:text-fg-brand-medium dark:text-fg-brand dark:hover:text-fg-brand-subtle p-0.5 rounded-md hover:bg-brand-soft dark:hover:bg-brand-900/60"
+            >
+              <ol-icon name="close" size="xs" />
+            </button>
+          }
+        </span>
+      }
 
-    <input
-      #tagInputField
-      [id]="inputId()"
-      [attr.aria-invalid]="ariaInvalid()"
-      [attr.aria-describedby]="describedBy()"
-      type="text"
-      [disabled]="disabled()"
-      [placeholder]="tags().length === 0 ? placeholder() : ''"
-      [ngModel]="inputValue()"
-      (ngModelChange)="inputValue.set($event)"
-      (keydown)="onKeyDown($event)"
-      (blur)="markTouched()"
-      class="flex-1 min-w-30 bg-transparent border-0 text-heading outline-hidden py-1 px-1 placeholder:text-body-subtle"
-      [class]="fieldTextClass()"
-    />
-  </div>
+      <input
+        #tagInputField
+        [id]="inputId()"
+        [attr.aria-invalid]="ariaInvalid()"
+        [attr.aria-describedby]="describedBy()"
+        type="text"
+        [disabled]="disabled()"
+        [placeholder]="tags().length === 0 ? placeholder() : ''"
+        [ngModel]="inputValue()"
+        (ngModelChange)="inputValue.set($event)"
+        (keydown)="onKeyDown($event)"
+        (blur)="markTouched()"
+        class="flex-1 min-w-30 bg-transparent border-0 text-heading outline-hidden py-1 px-1 placeholder:text-body-subtle"
+        [class]="fieldTextClass()"
+      />
+    </div>
+  </ol-field-frame>
 
   @if (helperText()) {
     <p class="mt-1.5 text-xs text-body">{{ helperText() }}</p>

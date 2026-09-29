@@ -37,7 +37,11 @@ describe('OlInput', () => {
         fixture.detectChanges();
 
         expect(box().classList.contains(spec.height)).toBe(true);
-        expect(input().classList.contains(spec.padding)).toBe(true);
+        // Đệm tách hai đầu (`ps-*`/`pe-*`) để bên có icon bỏ được đệm — xem
+        // `FIELD_ICON_GAP`. Không icon thì hai đầu vẫn bằng đúng `spec.padding`.
+        const step = spec.padding.replace('px-', '');
+        expect(input().classList.contains(`ps-${step}`)).toBe(true);
+        expect(input().classList.contains(`pe-${step}`)).toBe(true);
         expect(input().classList.contains(spec.fontSize)).toBe(true);
       });
     }

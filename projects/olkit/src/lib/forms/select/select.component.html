@@ -1,29 +1,41 @@
-<div class="w-full">
-  @if (label()) {
-    <div class="flex items-center justify-between mb-1.5">
-      <label
-        [id]="labelId()"
-        [for]="inputId()"
-        class="inline-flex items-center gap-1 text-sm font-medium text-heading"
-      >
-        <span>{{ label() }}</span>
-        @if (required() || showAsterisk()) {
-          <span class="text-fg-danger font-bold">*</span>
-        }
-      </label>
-    </div>
+<div class="w-full" [class]="labelLayout()" [style.--ol-label-w]="labelWidth() || null">
+  @if (label() && !floatingLabel()) {
+    <ol-field-label
+      [beside]="labelBeside()"
+      [size]="resolvedSize()"
+      [text]="label()"
+      [forId]="inputId()"
+      [labelId]="labelId()"
+      [required]="required() || showAsterisk()"
+    />
   }
 
   <div class="relative w-full">
-    @if (leftIcon()) {
-      <div
-        class="absolute inset-y-0 inset-s-0 z-10 flex items-center ps-3.5 pointer-events-none text-body-subtle"
-      >
-        <ng-content select="[leftIcon]" />
-      </div>
-    }
+    <ol-field-frame
+      [enabled]="floatingLabel()"
+      [label]="label()"
+      [forId]="inputId()"
+      [labelId]="labelId()"
+      [variant]="floatingVariant()"
+      [size]="resolvedSize()"
+      [state]="state()"
+      [disabled]="disabled()"
+      [required]="required() || showAsterisk()"
+      [hasValue]="hasValue()"
+      [open]="isOpen()"
+    >
+      <!-- Icon trái neo theo KHUNG NHẬP, không theo khung nổi (có hàng nhãn 20px). -->
+      <div class="relative">
+        @if (leftIcon()) {
+          <div
+            class="absolute inset-y-0 inset-s-0 z-10 flex items-center pointer-events-none text-body-subtle"
+            [class]="leftIconPadClass()"
+          >
+            <ng-content select="[leftIcon]" />
+          </div>
+        }
 
-    <!--
+        <!--
       Ô ĐIỀU KHIỂN — giữ NGUYÊN bảng class của bản `<select>` cũ để giao diện
       Figma không đổi một pixel: cùng viền, nền, bo góc, thang cỡ (h-9/h-10/h-12)
       và cùng bảng màu theo `state`.
@@ -36,98 +48,97 @@
       Khác bản cũ ở chỗ đây là `<div role="combobox">` chứ không phải `<select>`
       gốc: thẻ gốc không cho tìm kiếm, đa chọn hay tự vẽ từng dòng.
     -->
-    <div
-      [id]="inputId()"
-      role="combobox"
-      tabindex="0"
-      [attr.aria-labelledby]="label() ? labelId() : triggerLabel() ? triggerLabelId() : null"
-      [attr.aria-label]="label() || triggerLabel() ? null : ariaLabel() || null"
-      [attr.aria-expanded]="isOpen()"
-      [attr.aria-controls]="listboxId()"
-      [attr.aria-activedescendant]="activeOptionId()"
-      [attr.aria-invalid]="ariaInvalid()"
-      [attr.aria-describedby]="describedBy()"
-      [attr.aria-required]="required() ? 'true' : null"
-      [attr.aria-disabled]="disabled() ? 'true' : null"
-      aria-haspopup="listbox"
-      (click)="toggle()"
-      (keydown)="onKeyDown($event)"
-      class="relative flex w-full items-center gap-1.5 border shadow-xs outline-none pe-10 font-normal"
-      [class.border-default-medium]="state() === 'default' || disabled()"
-      [class.rounded-base]="true"
-      [class]="paddingStartClass()"
-      [class.flex-wrap]="multiple()"
-      [class.content-center]="multiple()"
-      [class.py-1]="multiple()"
-      [class.min-h-9]="resolvedSize() === 'sm'"
-      [class.min-h-10]="resolvedSize() === 'base'"
-      [class.min-h-12]="resolvedSize() === 'lg'"
-      [class.min-h-13]="resolvedSize() === 'xl'"
-      [class.text-sm]="resolvedSize() === 'sm' || resolvedSize() === 'base'"
-      [class.text-base]="resolvedSize() === 'lg' || resolvedSize() === 'xl'"
-      [class.cursor-pointer]="!disabled() && !readonly()"
-      [class.bg-neutral-secondary-medium]="state() === 'default' && !disabled()"
-      [class.text-heading]="state() === 'default' && !disabled()"
-      [class.focus:border-brand]="state() === 'default' && !disabled()"
-      [class.focus:ring-2]="!disabled()"
-      [class.focus:ring-brand-subtle]="state() === 'default' && !disabled()"
-      [class.dark:focus:ring-brand-950]="state() === 'default' && !disabled()"
-      [class.bg-danger-soft]="state() === 'error' && !disabled()"
-      [class.border-danger]="state() === 'error' && !disabled()"
-      [class.text-fg-danger-strong]="state() === 'error' && !disabled()"
-      [class.focus:border-danger]="state() === 'error' && !disabled()"
-      [class.focus:ring-danger-medium]="state() === 'error' && !disabled()"
-      [class.bg-success-soft]="state() === 'success' && !disabled()"
-      [class.border-success]="state() === 'success' && !disabled()"
-      [class.text-fg-success-strong]="state() === 'success' && !disabled()"
-      [class.focus:border-success]="state() === 'success' && !disabled()"
-      [class.focus:ring-success-medium]="state() === 'success' && !disabled()"
-      [class.bg-disabled]="disabled()"
-      [class.text-fg-disabled]="disabled()"
-      [class.cursor-not-allowed]="disabled()"
-    >
-      <!-- Thẻ của các giá trị đã chọn (đa chọn) -->
-      @if (multiple()) {
-        @for (val of selectedValues(); track val) {
-          <!-- `h-6` cố định: để thẻ co theo chữ thì mỗi thẻ cao một kiểu và ô
+        <div
+          [id]="inputId()"
+          role="combobox"
+          tabindex="0"
+          [attr.aria-labelledby]="label() ? labelId() : triggerLabel() ? triggerLabelId() : null"
+          [attr.aria-label]="label() || triggerLabel() ? null : ariaLabel() || null"
+          [attr.aria-expanded]="isOpen()"
+          [attr.aria-controls]="listboxId()"
+          [attr.aria-activedescendant]="activeOptionId()"
+          [attr.aria-invalid]="ariaInvalid()"
+          [attr.aria-describedby]="describedBy()"
+          [attr.aria-required]="required() ? 'true' : null"
+          [attr.aria-disabled]="disabled() ? 'true' : null"
+          aria-haspopup="listbox"
+          (click)="toggle()"
+          (keydown)="onKeyDown($event)"
+          class="ol-field-box relative flex w-full items-center gap-1.5 border shadow-xs outline-none font-normal"
+          [class.border-default-medium]="state() === 'default' || disabled()"
+          [class.rounded-base]="true"
+          [class]="paddingStartClass()"
+          [class.flex-wrap]="multiple()"
+          [class.content-center]="multiple()"
+          [class.min-h-9]="resolvedSize() === 'sm'"
+          [class.min-h-10]="resolvedSize() === 'base'"
+          [class.min-h-12]="resolvedSize() === 'lg'"
+          [class.min-h-13]="resolvedSize() === 'xl'"
+          [class.text-sm]="resolvedSize() === 'sm' || resolvedSize() === 'base'"
+          [class.text-base]="resolvedSize() === 'lg' || resolvedSize() === 'xl'"
+          [class.cursor-pointer]="!disabled() && !readonly()"
+          [class.bg-neutral-secondary-medium]="state() === 'default' && !disabled()"
+          [class.text-heading]="state() === 'default' && !disabled()"
+          [class.focus:border-brand]="state() === 'default' && !disabled()"
+          [class.focus:ring-2]="!disabled()"
+          [class.focus:ring-brand-subtle]="state() === 'default' && !disabled()"
+          [class.dark:focus:ring-brand-950]="state() === 'default' && !disabled()"
+          [class.bg-danger-soft]="state() === 'error' && !disabled()"
+          [class.border-danger]="state() === 'error' && !disabled()"
+          [class.text-fg-danger-strong]="state() === 'error' && !disabled()"
+          [class.focus:border-danger]="state() === 'error' && !disabled()"
+          [class.focus:ring-danger-medium]="state() === 'error' && !disabled()"
+          [class.bg-success-soft]="state() === 'success' && !disabled()"
+          [class.border-success]="state() === 'success' && !disabled()"
+          [class.text-fg-success-strong]="state() === 'success' && !disabled()"
+          [class.focus:border-success]="state() === 'success' && !disabled()"
+          [class.focus:ring-success-medium]="state() === 'success' && !disabled()"
+          [class.bg-disabled]="disabled()"
+          [class.text-fg-disabled]="disabled()"
+          [class.cursor-not-allowed]="disabled()"
+        >
+          <!-- Thẻ của các giá trị đã chọn (đa chọn) -->
+          @if (multiple()) {
+            @for (val of selectedValues(); track val) {
+              <!-- `h-6` cố định: để thẻ co theo chữ thì mỗi thẻ cao một kiểu và ô
                bị đẩy theo thẻ cao nhất. Cùng cách đã chốt ở `ol-autocomplete`. -->
-          <!-- Chip khoá dùng bảng màu TRUNG TÍNH: mất nút × là dấu hiệu quá
+              <!-- Chip khoá dùng bảng màu TRUNG TÍNH: mất nút × là dấu hiệu quá
                nhẹ, người dùng tưởng nút chưa hiện. Đổi màu cho thấy ngay đây
                là loại chip khác. -->
-          <span
-            class="inline-flex h-6 shrink-0 items-center gap-1 rounded-md border px-2 text-xs font-medium"
-            [class.border-brand-subtle]="!isLocked(val)"
-            [class.bg-brand-softer]="!isLocked(val)"
-            [class.text-fg-brand-strong]="!isLocked(val)"
-            [class.border-default]="isLocked(val)"
-            [class.bg-neutral-tertiary]="isLocked(val)"
-            [class.text-body]="isLocked(val)"
-          >
-            @if (isLocked(val)) {
-              <ol-icon name="lucide:lock" size="xs" class="shrink-0 opacity-70" />
-            } @else if (optionOf(val)?.icon) {
-              <ol-icon [name]="$any(optionOf(val)).icon" size="xs" class="shrink-0" />
-            } @else if (optionOf(val)?.prefix) {
-              <span class="shrink-0 text-2xs font-semibold tabular-nums">{{
-                optionOf(val)?.prefix
-              }}</span>
-            }
-            <span>{{ getDisplayLabel(val) }}</span>
-            @if (!disabled() && !readonly() && !isLocked(val)) {
-              <button
-                type="button"
-                (click)="removeValue(val, $event)"
-                [attr.aria-label]="'Gỡ ' + getDisplayLabel(val)"
-                class="inline-flex size-4 shrink-0 items-center justify-center rounded-full text-fg-brand hover:text-fg-brand-strong focus:outline-hidden"
+              <span
+                class="inline-flex h-6 shrink-0 items-center gap-1 rounded-md border px-2 text-xs font-medium"
+                [class.border-brand-subtle]="!isLocked(val)"
+                [class.bg-brand-softer]="!isLocked(val)"
+                [class.text-fg-brand-strong]="!isLocked(val)"
+                [class.border-default]="isLocked(val)"
+                [class.bg-neutral-tertiary]="isLocked(val)"
+                [class.text-body]="isLocked(val)"
               >
-                <ol-icon name="close" size="xs" />
-              </button>
+                @if (isLocked(val)) {
+                  <ol-icon name="lucide:lock" size="xs" class="shrink-0 opacity-70" />
+                } @else if (optionOf(val)?.icon) {
+                  <ol-icon [name]="$any(optionOf(val)).icon" size="xs" class="shrink-0" />
+                } @else if (optionOf(val)?.prefix) {
+                  <span class="shrink-0 text-2xs font-semibold tabular-nums">{{
+                    optionOf(val)?.prefix
+                  }}</span>
+                }
+                <span>{{ getDisplayLabel(val) }}</span>
+                @if (!disabled() && !readonly() && !isLocked(val)) {
+                  <button
+                    type="button"
+                    (click)="removeValue(val, $event)"
+                    [attr.aria-label]="'Gỡ ' + getDisplayLabel(val)"
+                    class="inline-flex size-4 shrink-0 items-center justify-center rounded-full text-fg-brand hover:text-fg-brand-strong focus:outline-hidden"
+                  >
+                    <ol-icon name="close" size="xs" />
+                  </button>
+                }
+              </span>
             }
-          </span>
-        }
-      }
+          }
 
-      <!--
+          <!--
         PHẦN CỐ ĐỊNH của ô đóng — icon và nhãn LUÔN hiện, dù đã chọn hay chưa,
         dù danh sách đang mở hay đóng. Chỉ phần GIÁ TRỊ bên phải mới đổi.
 
@@ -138,71 +149,76 @@
         Khác `icon` của MỤC: cái đó đổi theo mục đang chọn. Khai cả hai thì
         `triggerIcon` thắng, vì nhãn cố định mà nhảy theo mục thì hết cố định.
       -->
-      @if (triggerIcon()) {
-        <ol-icon [name]="triggerIcon()" size="sm" class="shrink-0 text-body-subtle" />
-      }
-      @if (triggerLabel()) {
-        <span [id]="triggerLabelId()" class="shrink-0 text-sm font-medium text-body">{{
-          triggerLabel()
-        }}</span>
-      }
+          @if (triggerIcon()) {
+            <ol-icon [name]="triggerIcon()" size="sm" class="shrink-0 me-0.5 text-body-subtle" />
+          }
+          @if (triggerLabel()) {
+            <span [id]="triggerLabelId()" class="shrink-0 text-sm font-medium text-body">{{
+              triggerLabel()
+            }}</span>
+          }
 
-      <!--
+          <!--
         Ô GÕ TÌM chỉ hiện khi danh sách ĐANG MỞ. Đóng lại thì hiện nhãn tĩnh —
         nếu để ô nhập luôn đó, người dùng tưởng gõ thẳng vào được, mà giá trị
         lại không đổi theo chữ họ gõ.
       -->
-      @if (searchable() && isOpen() && searchPosition() === 'inline') {
-        <input
-          type="text"
-          [ngModel]="searchQuery()"
-          (ngModelChange)="onSearchInput($event)"
-          (click)="$event.stopPropagation()"
-          [placeholder]="searchPlaceholder()"
-          [attr.aria-label]="searchPlaceholder()"
-          autocomplete="off"
-          class="min-w-0 flex-1 border-none bg-transparent p-0 text-inherit outline-none placeholder:text-body-subtle"
-        />
-      } @else if (!multiple() && hasValue()) {
-        @if (labelTemplate) {
-          <ng-container
-            *ngTemplateOutlet="labelTemplate; context: { $implicit: selectedValues()[0] }"
-          />
-        } @else {
-          <!-- Ô đóng hiện CẢ phần đầu của mục đang chọn, không chỉ chữ — đây
-               là điểm khác của combobox reui so với ô chọn thường. -->
-          @if (selectedItem()?.icon && !triggerIcon()) {
-            <ol-icon
-              [name]="$any(selectedItem()).icon"
-              size="sm"
-              class="shrink-0"
-              [class]="selectedItem()?.prefixClass || ''"
+          @if (searchable() && isOpen() && searchPosition() === 'inline') {
+            <input
+              #inlineSearch
+              type="text"
+              [attr.aria-controls]="listboxId()"
+              [attr.aria-activedescendant]="activeOptionId()"
+              [ngModel]="searchQuery()"
+              (ngModelChange)="onSearchInput($event)"
+              (click)="$event.stopPropagation()"
+              [placeholder]="searchPlaceholder()"
+              [attr.aria-label]="searchPlaceholder()"
+              autocomplete="off"
+              class="min-w-0 flex-1 border-none bg-transparent p-0 text-inherit outline-none placeholder:text-body-subtle"
             />
-          } @else if (selectedItem()?.prefix && !triggerIcon()) {
-            <span
-              class="shrink-0 text-2xs font-semibold tabular-nums"
-              [class]="selectedItem()?.prefixClass || 'text-body-subtle'"
-              >{{ selectedItem()?.prefix }}</span
-            >
-          }
-          <span class="truncate">{{ singleLabel() }}</span>
-        }
-      } @else if (!hasValue()) {
-        <!--
+          } @else if (!multiple() && hasValue()) {
+            @if (labelTemplate) {
+              <ng-container
+                *ngTemplateOutlet="labelTemplate; context: { $implicit: selectedValues()[0] }"
+              />
+            } @else {
+              <!-- Ô đóng hiện CẢ phần đầu của mục đang chọn, không chỉ chữ — đây
+               là điểm khác của combobox reui so với ô chọn thường. -->
+              @if (selectedItem()?.icon && !triggerIcon()) {
+                <ol-icon
+                  [name]="$any(selectedItem()).icon"
+                  size="sm"
+                  class="shrink-0 me-0.5"
+                  [class]="selectedItem()?.prefixClass || ''"
+                />
+              } @else if (selectedItem()?.prefix && !triggerIcon()) {
+                <span
+                  class="shrink-0 text-2xs font-semibold tabular-nums"
+                  [class]="selectedItem()?.prefixClass || 'text-body-subtle'"
+                  >{{ selectedItem()?.prefix }}</span
+                >
+              }
+              <span class="truncate">{{ singleLabel() }}</span>
+            }
+          } @else if (!hasValue()) {
+            <!--
           Ở trạng thái LỖI, nền đổi sang `bg-danger-soft` (#fef0f2) và
           `text-body-subtle` chỉ còn **4,36** — dưới chuẩn 4,5. Nền `success`
           (#ecfdf5) cho 4,59, vừa đủ, nên chỉ nhánh lỗi cần đậm hơn.
           `text-body` trên nền đó ra 6,82 (sáng) và 10,66 (tối).
         -->
-        <span
-          class="truncate"
-          [class.text-body-subtle]="state() !== 'error'"
-          [class.text-body]="state() === 'error'"
-          >{{ placeholder() }}</span
-        >
-      }
+            <span
+              class="truncate"
+              data-ol-field-text
+              data-ol-field-placeholder
+              [class.text-body-subtle]="state() !== 'error'"
+              [class.text-body]="state() === 'error'"
+              >{{ placeholder() }}</span
+            >
+          }
 
-      <!--
+          <!--
         MỘT ô điều khiển, ĐỔI VAI theo trạng thái — không xếp cạnh nhau.
         Bản đầu của tôi để nút xoá và `chevron-down` CÙNG hiện: đo 2026-09-17
         trên `/forms` đếm **2 icon bên phải ở MỌI trạng thái**, kể cả khi danh
@@ -211,43 +227,38 @@
         `ol-autocomplete` đã chốt lối này từ trước (ô `w-7` đổi vai
         spinner / xoá / chevron); `ol-select` phải theo cho nhất quán.
 
-        Ô rộng CỐ ĐỊNH để khung không nhảy mỗi lần icon đổi vai.
-
-        ĐỆM PHẢI là BẮT BUỘC, không phải trang trí: cụm này `absolute` nên BUNG
-        KHỎI LUỒNG, không hưởng `px-3.5` của khung như `ol-autocomplete` (cái
-        đó dùng `ms-auto`, vẫn nằm trong luồng). Bản đầu chỉ có `w-7` — đo
-        2026-09-17 ra icon cách mép phải **3px**, dính sát lề.
-
-        Figma `ol-select` Type=Default: icon `angle-down` cách mép phải **12px**.
-        Con số `pe-2` (8px) trông có vẻ hụt, nhưng nút xoá là `size-6` (24px)
-        bọc icon 16px nên dư 4px mỗi bên — 8 + 4 = 12px tới SVG thật. Đo bằng
-        mép SVG chứ không mép nút, vì mắt người nhìn thấy SVG.
-
-        `justify-end` chứ không `justify-center`: căn giữa thì icon trôi theo
-        bề rộng ô, đổi `w-*` là lệch lại.
+        Cụm này `absolute` nên BUNG KHỎI LUỒNG: lề phải lấy theo cỡ
+        (`controlPadClass`), còn khung chừa chỗ bằng `FIELD_ICON_RESERVE_END`
+        để chữ dài dừng cách icon đúng 8px. Nút xoá bọc `size-4` bằng icon, đo
+        theo mép SVG — thứ mắt người nhìn thấy.
       -->
-      <div class="absolute inset-y-0 inset-e-0 flex w-10 items-center justify-end pe-3.5">
-        @if (loading()) {
-          <ol-spinner size="xs" color="brand" />
-        } @else if (clearable() && hasContent() && !disabled() && !readonly()) {
-          <button
-            type="button"
-            (click)="clear($event)"
-            aria-label="Xoá lựa chọn"
-            class="inline-flex size-4 shrink-0 items-center justify-center rounded-full text-body-subtle transition-colors hover:text-heading"
+          <div
+            class="absolute inset-y-0 inset-e-0 flex items-center justify-end"
+            [class]="controlPadClass()"
           >
-            <ol-icon name="close" size="sm" />
-          </button>
-        } @else {
-          <ol-icon
-            name="chevron-down"
-            size="sm"
-            class="pointer-events-none shrink-0 text-body-subtle transition-transform"
-            [class.rotate-180]="isOpen()"
-          />
-        }
+            @if (loading()) {
+              <ol-spinner size="xs" color="brand" />
+            } @else if (clearable() && hasContent() && !disabled() && !readonly()) {
+              <button
+                type="button"
+                (click)="clear($event)"
+                aria-label="Xoá lựa chọn"
+                class="inline-flex size-4 shrink-0 items-center justify-center rounded-full text-body-subtle transition-colors hover:text-heading"
+              >
+                <ol-icon name="close" size="sm" />
+              </button>
+            } @else {
+              <ol-icon
+                name="chevron-down"
+                size="sm"
+                class="pointer-events-none shrink-0 text-body-subtle transition-transform"
+                [class.rotate-180]="isOpen()"
+              />
+            }
+          </div>
+        </div>
       </div>
-    </div>
+    </ol-field-frame>
 
     <!--
       DANH SÁCH. Token đọc thẳng từ Figma `ol-autocomplete-menu` (#1149:53147),
@@ -338,18 +349,30 @@
           (scroll)="onPanelScroll($event)"
           class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden p-2"
         >
-          @if (waitingForTerm()) {
+          <!--
+            Bốn trạng thái của danh sách lấy từ máy chủ (Figma `ol-dropdown`
+            5266:29107): Đang tải · Chưa gõ đủ · Rỗng/Không có kết quả · có mục.
+            Đang tải đứng TRƯỚC rỗng: bản cũ báo "không tìm thấy" trong lúc
+            câu trả lời còn chưa về — sai sự thật.
+          -->
+          @if (loading()) {
+            <ol-dropdown-state type="loading" />
+          } @else if (waitingForTerm()) {
             <!-- Chưa gõ đủ `minTermLength`: "không tìm thấy" là sai sự thật, vì
                chưa tìm gì cả. Cùng lối `typeToSearchText` của ng-select. -->
             <div class="p-3 text-center text-sm text-body-subtle">{{ typeToSearchText() }}</div>
           } @else if (rows().length === 0) {
-            <div class="p-3 text-center text-sm text-body-subtle">
-              <p>{{ emptyText() }}</p>
+            <div class="text-center">
+              <ol-dropdown-state
+                [type]="searchQuery().trim() ? 'no-results' : 'empty'"
+                [query]="searchQuery().trim()"
+                [heading]="emptyText()"
+              />
               @if (canCreate()) {
                 <button
                   type="button"
                   (click)="createOption()"
-                  class="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-brand-softer px-3 py-1.5 text-xs font-medium text-fg-brand transition-colors hover:bg-brand-subtle"
+                  class="-mt-2 mb-4 inline-flex items-center gap-1.5 rounded-lg bg-brand-softer px-3 py-1.5 text-xs font-medium text-fg-brand transition-colors hover:bg-brand-subtle"
                 >
                   <ol-icon name="plus" size="xs" />
                   <span>{{ createLabel() }}</span>

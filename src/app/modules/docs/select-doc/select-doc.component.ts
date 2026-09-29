@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { form, FormField } from '@angular/forms/signals';
-import { OlButton, OlModal, OlSelect } from '@edmicro/olkit';
+import { OlButton, OlModal, OlSelect, stripDiacritics } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiEvent,
@@ -38,6 +38,15 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SelectDocComponent {
+  readonly floatingSelectHtml = `<ol-select label="Lớp" [options]="options" [floatingLabel]="true" />
+<ol-select label="Lớp" [options]="options" [floatingLabel]="true" floatingVariant="filled" />
+<ol-select label="Lớp dạy" [options]="options" [multiple]="true" [floatingLabel]="true" floatingVariant="standard" />`;
+  readonly floatOptions = [
+    { value: '10a1', label: 'Lớp 10A1' },
+    { value: '10a2', label: 'Lớp 10A2' },
+    { value: '11a1', label: 'Lớp 11A1' },
+  ];
+
   readonly playgroundControls: PlaygroundControl[] = [
     { name: 'label', type: 'text', value: 'Chọn môn học', default: '' },
     { name: 'placeholder', type: 'text', value: 'Chọn...', default: 'Chọn...' },
@@ -76,12 +85,7 @@ export class SelectDocComponent {
     { name: 'labelKey', type: 'text', value: 'label', default: 'label' },
     { name: 'valueKey', type: 'text', value: 'value', default: 'value' },
     { name: 'groupBy', type: 'text', value: '', default: '', hint: 'Tên khoá để gom nhóm' },
-    {
-      name: 'emptyText',
-      type: 'text',
-      value: 'Không tìm thấy kết quả phù hợp',
-      default: 'Không tìm thấy kết quả phù hợp',
-    },
+    { name: 'emptyText', type: 'text', value: '', default: '' },
     { name: 'searchPlaceholder', type: 'text', value: 'Tìm kiếm...', default: 'Tìm kiếm...' },
     {
       name: 'maxSelectedItems',
@@ -167,6 +171,22 @@ export class SelectDocComponent {
       default: false,
       hint: 'Đóng danh sách ngay sau khi chọn (bật multiple để thấy rõ)',
     },
+    { name: 'floatingLabel', type: 'boolean', value: false, default: false },
+    {
+      name: 'floatingVariant',
+      type: 'select',
+      options: ['outlined', 'filled', 'standard'],
+      value: 'outlined',
+      default: 'outlined',
+    },
+    {
+      name: 'labelPosition',
+      type: 'select',
+      options: ['top', 'left'],
+      value: 'top',
+      default: 'top',
+    },
+    { name: 'labelWidth', type: 'text', value: '', default: '' },
   ];
 
   /**
@@ -239,7 +259,7 @@ export class SelectDocComponent {
    */
   searchTeachers(tuKhoa: string): void {
     clearTimeout(this.searchTimer);
-    const q = tuKhoa.trim().toLowerCase();
+    const q = stripDiacritics(tuKhoa.trim());
     if (!q) {
       this.teacherOptions.set([]);
       this.teacherLoading.set(false);
@@ -257,7 +277,7 @@ export class SelectDocComponent {
       ];
       this.teacherOptions.set(
         teacherPool
-          .filter((t) => t.toLowerCase().includes(q))
+          .filter((t) => stripDiacritics(t).includes(q))
           .map((t) => ({ label: t, value: t.toLowerCase().replace(/\s+/g, '-') })),
       );
       this.teacherLoading.set(false);
@@ -476,22 +496,177 @@ readonly dsMon = [
   readonly xaHtml = `<!-- remoteSearch: component NGỪNG tự lọc, chỉ phát (search) -->
 <ol-select
   label="Giáo viên phụ trách"
-  [options]="dsGiaoVien()"
-  [(value)]="gv"
+  [options]="teachers()"
+  [(value)]="teacher"
   [remoteSearch]="true"
   [minTermLength]="2"
   [debounceMs]="300"
-  [loading]="dangTai()"
-  (search)="timGiaoVien($event)"
+  [loading]="loading()"
+  (search)="searchTeachers($event)"
 />`;
 
-  readonly xaTs = `timGiaoVien(tuKhoa: string): void {
-  // remoteSearch đã chống dội theo debounceMs, không cần chống dội lần hai
-  this.dangTai.set(true);
-  this.api.timGiaoVien(tuKhoa).subscribe((ds) => {
-    this.dsGiaoVien.set(ds);
-    this.dangTai.set(false);
+  readonly xaTs = `private request = 0;
+
+searchTeachers(query: string): void {
+  // remoteSearch đã chống dội theo debounceMs, không cần chống dội lần hai.
+  // Bỏ câu trả lời CŨ: gõ nhanh thì kết quả của từ khoá trước có thể về sau.
+  const id = ++this.request;
+  this.loading.set(true);
+  this.api.searchTeachers(query).subscribe((list) => {
+    if (id !== this.request) return;
+    this.teachers.set(list);
+    this.loading.set(false);
   });
+}`;
+
+  // ── 5b. Tìm kiếm — mẫu đầy đủ ───────────────────────────────────
+  readonly searchSubjects = [
+    'Toán học',
+    'Ngữ văn',
+    'Tiếng Anh',
+    'Vật lý',
+    'Hoá học',
+    'Sinh học',
+    'Lịch sử',
+    'Địa lý',
+    'Giáo dục công dân',
+    'Tin học',
+    'Công nghệ',
+    'Âm nhạc',
+  ].map((label) => ({ label, value: label }));
+  readonly searchSubject = signal<string | null>(null);
+  readonly floatSearchOne = signal<string | null>(null);
+  readonly floatSearchTwo = signal<string | null>('Ngữ văn');
+  readonly floatSearchThree = signal<string | null>(null);
+  readonly floatSearchMultiOne = signal<string[]>(['Toán học', 'Vật lý']);
+  readonly floatSearchMultiTwo = signal<string[]>([]);
+  readonly floatSearchMultiThree = signal<string[]>(['Ngữ văn']);
+  readonly floatingSearchHtml = `<!-- Chọn một -->
+<ol-select
+  label="Môn học"
+  [options]="subjects"
+  [(value)]="subject"
+  [floatingLabel]="true"
+  searchPosition="panel"
+  searchPlaceholder="Tìm môn học"
+/>
+
+<!-- Chọn nhiều, kiểu With background -->
+<ol-select
+  label="Môn dạy"
+  [options]="subjects"
+  [(value)]="teaching"
+  [multiple]="true"
+  [floatingLabel]="true"
+  floatingVariant="filled"
+  searchPosition="panel"
+  searchPlaceholder="Tìm môn học"
+/>`;
+  readonly floatingSearchTs = `import { Component, signal } from '@angular/core';
+import { OlSelect } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [OlSelect],
+  templateUrl: './floating-search-select-demo.component.html'
+})
+export class FloatingSearchSelectDemoComponent {
+  subjects = [
+    { label: 'Toán học', value: 'Toán học' },
+    { label: 'Ngữ văn', value: 'Ngữ văn' },
+    { label: 'Vật lý', value: 'Vật lý' },
+  ];
+  subject = signal<string | null>(null);
+  teaching = signal<string[]>(['Toán học']);
+}`;
+  readonly searchSubjectPanel = signal<string | null>(null);
+  readonly searchNoClass = signal<string | null>(null);
+
+  readonly remoteTeachers = signal<{ label: string; value: string }[]>([]);
+  readonly remoteTeacher = signal<string | null>(null);
+  readonly remoteLoading = signal(false);
+  private remoteRequest = 0;
+  private readonly teacherPool = [
+    'Đặng Thị Mai',
+    'Nguyễn Văn Hùng',
+    'Trần Quốc Toản',
+    'Lê Thị Hồng',
+    'Phạm Minh Đức',
+    'Bùi Thanh Hương',
+    'Đỗ Văn Nam',
+    'Vũ Thị Lan',
+  ];
+  /**
+   * Máy chủ giả, trễ LỆCH theo độ dài từ khoá (350–850ms): câu trả lời của
+   * từ khoá trước có thể về SAU câu mới. `remoteRequest` bỏ câu cũ — thiếu nó
+   * danh sách nhảy về kết quả cũ.
+   */
+  searchRemoteTeachers(query: string): void {
+    const id = ++this.remoteRequest;
+    this.remoteLoading.set(true);
+    setTimeout(
+      () => {
+        if (id !== this.remoteRequest) return;
+        const q = stripDiacritics(query.trim());
+        const list = q
+          ? this.teacherPool.filter((t) => stripDiacritics(t).includes(q))
+          : this.teacherPool.slice(0, 5);
+        this.remoteTeachers.set(list.map((t) => ({ label: t, value: t })));
+        this.remoteLoading.set(false);
+      },
+      850 - (query.length % 3) * 250,
+    );
+  }
+
+  readonly searchFullHtml = `<!-- (a) Lọc tại chỗ — gõ không dấu vẫn ra: "van" → Ngữ văn -->
+<ol-select label="Môn học" [options]="subjects" [(value)]="subject" placeholder="Chọn môn" />
+
+<!-- (b) Tìm trên máy chủ — Đang tải → kết quả / Không có kết quả -->
+<ol-select
+  label="Giáo viên"
+  [options]="teachers()"
+  [(value)]="teacher"
+  [remoteSearch]="true"
+  [loading]="loading()"
+  (search)="searchTeachers($event)"
+  (opened)="teachers().length || searchTeachers('')"
+  placeholder="Chọn giáo viên"
+/>
+
+<!-- (c) Chưa có dữ liệu — emptyText đổi câu mặc định "Chưa có mục nào" -->
+<ol-select label="Lớp chủ nhiệm" [options]="[]" emptyText="Chưa có lớp nào" placeholder="Chọn lớp" />
+
+<!-- (d) Ô tìm trong danh sách, ô đóng giữ nhãn đang chọn -->
+<ol-select label="Môn học" [options]="subjects" [(value)]="subject" searchPosition="panel" />`;
+
+  readonly searchFullTs = `import { Component, inject, signal } from '@angular/core';
+import { OlSelect } from '@edmicro/olkit';
+import { TeacherApi } from './teacher-api';
+
+@Component({
+  standalone: true,
+  imports: [OlSelect],
+  templateUrl: './search-select-demo.component.html'
+})
+export class SearchSelectDemoComponent {
+  private api = inject(TeacherApi);
+  subjects = [{ label: 'Toán học', value: 'toan' }, { label: 'Ngữ văn', value: 'van' }];
+  subject = signal<string | null>(null);
+
+  teachers = signal<{ label: string; value: string }[]>([]);
+  teacher = signal<string | null>(null);
+  loading = signal(false);
+  private request = 0;
+
+  searchTeachers(query: string) {
+    const id = ++this.request;
+    this.loading.set(true);
+    this.api.search(query).subscribe((list) => {
+      if (id !== this.request) return; // bỏ câu trả lời cũ
+      this.teachers.set(list);
+      this.loading.set(false);
+    });
+  }
 }`;
 
   readonly modalHtml = `<!-- appendTo="body": đẩy danh sách ra ngoài modal -->
@@ -796,6 +971,34 @@ taiDeThi(): void {
   // ── Bảng API ─────────────────────────────────────────────────────
   readonly apiProps: DocApiProperty[] = [
     {
+      name: 'floatingLabel',
+      type: 'input<boolean>',
+      default: 'false',
+      description:
+        'Nhãn nổi: label nằm TRONG khung, nổi lên khi focus, có giá trị, mở bảng chọn hoặc trình duyệt tự điền. Xem trang /floating-label.',
+    },
+    {
+      name: 'floatingVariant',
+      type: "'outlined' | 'filled' | 'standard'",
+      default: "'outlined'",
+      description:
+        'Kiểu nhãn nổi theo Figma: outlined = Bordered (nhãn đè viền) · filled = With background · standard = Default (chỉ gạch chân).',
+    },
+    {
+      name: 'labelPosition',
+      type: "'top' | 'left'",
+      default: "'top'",
+      description:
+        'Vị trí nhãn: top = trên ô · left = cùng hàng, bên trái (form dạng bảng). Nhãn nổi (floatingLabel) thắng.',
+    },
+    {
+      name: 'labelWidth',
+      type: 'input<string>',
+      default: "''",
+      description:
+        'Độ rộng cột nhãn khi labelPosition="left" — độ dài CSS bất kỳ: 140px, 10rem, 30%. Bỏ trống = 8rem. Các ô cùng một số thì mép ô thẳng hàng.',
+    },
+    {
       name: 'value',
       type: 'any',
       default: 'null',
@@ -884,7 +1087,8 @@ taiDeThi(): void {
       name: 'loading',
       type: 'boolean',
       default: 'false',
-      description: 'Hiện vòng quay trong danh sách. Dùng khi đang chờ API.',
+      description:
+        'Đang chờ API: danh sách hiện khung xương 3 thanh (Figma Đang tải), ô đóng hiện vòng quay. Không báo "không tìm thấy" trong lúc chờ.',
     },
     {
       name: 'readonly',
@@ -913,8 +1117,9 @@ taiDeThi(): void {
     {
       name: 'emptyText',
       type: 'string',
-      default: "'Không tìm thấy kết quả phù hợp'",
-      description: 'Chữ hiện khi lọc xong không còn mục nào.',
+      default: "''",
+      description:
+        'Tiêu đề khi danh sách rỗng. Bỏ trống thì theo Figma: có từ khoá → Không tìm thấy “…”, chưa có mục nào → Chưa có mục nào.',
     },
     {
       name: 'searchPlaceholder',

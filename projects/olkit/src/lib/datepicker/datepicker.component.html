@@ -15,50 +15,68 @@
     />
   } @else {
     <!-- Input Trigger & Dropdown Mode -->
-    <div class="flex flex-col gap-1.5 w-full">
+    <div [class]="stackClasses()" [style.--ol-label-w]="labelWidth() || null">
       <!-- Label -->
-      @if (label()) {
-        <label [for]="inputId()" class="flex items-center gap-1 text-sm font-medium text-heading">
-          <span>{{ label() }}</span>
-          @if (required()) {
-            <span class="text-fg-danger font-bold">*</span>
-          }
-        </label>
+      @if (label() && !floatingLabel()) {
+        <ol-field-label
+          [beside]="labelBeside()"
+          [size]="size()"
+          [text]="label()"
+          [forId]="inputId()"
+          [required]="required()"
+          [flush]="true"
+        />
       }
 
       <!-- Input Trigger Field -->
-      <div class="relative w-full">
-        <!-- Calendar Icon Prefix -->
-        <div class="absolute inset-y-0 inset-s-0 flex items-center pointer-events-none ps-3.5">
-          <ol-icon name="calendar" [size]="iconSize()" />
-        </div>
+      <ol-field-frame
+        [enabled]="floatingLabel()"
+        [label]="label()"
+        [forId]="inputId()"
+        [variant]="floatingVariant()"
+        [size]="size()"
+        [state]="state()"
+        [disabled]="disabled()"
+        [required]="required()"
+        [hasValue]="hasContent()"
+        [open]="isOpen()"
+      >
+        <div class="relative w-full">
+          <!-- Calendar Icon Prefix -->
+          <div
+            class="absolute inset-y-0 inset-s-0 flex items-center pointer-events-none"
+            [class]="leadPadClass()"
+          >
+            <ol-icon name="calendar" [size]="iconSize()" />
+          </div>
 
-        <input
-          [id]="inputId()"
-          type="text"
-          [value]="inputValue()"
-          (input)="onInputChange($any($event.target).value)"
-          (click)="togglePopup($event)"
-          [placeholder]="placeholder()"
-          [disabled]="disabled()"
-          [class]="inputSizeClasses()"
-          class="block w-full bg-neutral-secondary-medium border border-default-medium text-heading placeholder:text-body-subtle focus:outline-hidden focus:ring-2 focus:ring-brand-subtle focus:border-brand dark:focus:ring-brand-950 shadow-xs transition-colors cursor-pointer"
-        />
+          <input
+            [id]="inputId()"
+            type="text"
+            [value]="inputValue()"
+            (input)="onInputChange($any($event.target).value)"
+            (click)="togglePopup($event)"
+            [placeholder]="placeholder()"
+            [disabled]="disabled()"
+            [class]="inputSizeClasses()"
+            class="ol-field-box block w-full border text-heading placeholder:text-body-subtle focus:outline-hidden shadow-xs transition-colors cursor-pointer"
+          />
 
-        <!-- Clear Button or Arrow Dropdown -->
-        <div class="absolute inset-y-0 inset-e-0 flex items-center pe-3 gap-1">
-          @if (clearable() && hasContent() && !disabled()) {
-            <button
-              type="button"
-              (click)="clearInput($event)"
-              class="text-body-subtle hover:text-heading p-0.5 rounded-full hover:bg-neutral-tertiary-medium transition-colors cursor-pointer"
-              aria-label="Xoá ngày đã chọn"
-            >
-              <ol-icon name="close" size="xs" />
-            </button>
-          }
+          <!-- Clear Button or Arrow Dropdown -->
+          <div class="absolute inset-y-0 inset-e-0 flex items-center" [class]="trailPadClass()">
+            @if (showClear()) {
+              <button
+                type="button"
+                (click)="clearInput($event)"
+                class="-me-0.5 text-body-subtle hover:text-heading p-0.5 rounded-full hover:bg-neutral-tertiary-medium transition-colors cursor-pointer"
+                aria-label="Xoá ngày đã chọn"
+              >
+                <ol-icon name="close" size="xs" />
+              </button>
+            }
+          </div>
         </div>
-      </div>
+      </ol-field-frame>
 
       <!-- Helper Text -->
       @if (helperText()) {

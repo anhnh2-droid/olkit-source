@@ -129,4 +129,55 @@ describe('OlSegmented', () => {
     await fixture.whenStable();
     expect(radios().every((r) => r.disabled)).toBe(true);
   });
+
+  describe('color — màu mục đang chọn', () => {
+    @Component({
+      standalone: true,
+      imports: [OlSegmented],
+      template: `<ol-segmented [options]="options" [(value)]="value" />`,
+    })
+    class ColorHost {
+      options: SegmentedOption[] = [
+        { value: 'pass', label: 'Đạt', color: 'success' },
+        { value: 'fail', label: 'Chưa đạt', color: 'danger' },
+        { value: 'none', label: 'Chưa chấm' },
+      ];
+      value = signal<string | number | null>('none');
+    }
+
+    const mountColor = async () => {
+      const fixture = TestBed.createComponent(ColorHost);
+      await fixture.whenStable();
+      const el = fixture.nativeElement as HTMLElement;
+      const radios = () => [...el.querySelectorAll<HTMLButtonElement>('[role=radio]')];
+      return { fixture, host: fixture.componentInstance, radios };
+    };
+
+    it('đối chứng: mục không có color chọn thì nền trắng như mặc định', async () => {
+      const { radios } = await mountColor();
+      expect(radios()[2].classList).toContain('bg-neutral-primary');
+      expect(radios()[2].classList).not.toContain('ring-1');
+    });
+
+    it('mục có color: chỉ tô màu KHI đang chọn; chọn thì nền soft + chữ strong + viền cùng tông', async () => {
+      const { radios, host, fixture } = await mountColor();
+      // Chưa chọn: không mang màu.
+      expect(radios()[0].classList).not.toContain('bg-success-soft');
+      host.value.set('pass');
+      await fixture.whenStable();
+      expect([...radios()[0].classList]).toEqual(
+        expect.arrayContaining([
+          'bg-success-soft',
+          'text-fg-success-strong',
+          'ring-success-subtle',
+        ]),
+      );
+      host.value.set('fail');
+      await fixture.whenStable();
+      expect([...radios()[1].classList]).toEqual(
+        expect.arrayContaining(['bg-danger-soft', 'text-fg-danger-strong', 'ring-danger-subtle']),
+      );
+      expect(radios()[0].classList).not.toContain('bg-success-soft');
+    });
+  });
 });

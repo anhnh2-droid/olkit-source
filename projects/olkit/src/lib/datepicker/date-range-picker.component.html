@@ -18,7 +18,7 @@
     />
   } @else {
     <!-- Input Trigger & Dropdown Mode -->
-    <div class="flex flex-col gap-1.5 w-full">
+    <div [class]="stackClasses()" [style.--ol-label-w]="labelWidth() || null">
       @if (variant() === 'dual-inputs') {
         <!-- Figma Variant: 2 Separate Inputs (From & To) -->
         <div
@@ -26,140 +26,196 @@
           (click)="togglePopup($event)"
         >
           <!-- From Input -->
-          <div class="flex flex-col gap-1.5">
-            <label class="flex items-center gap-1 text-sm font-medium text-heading select-none">
-              <span>{{ fromLabel() }}</span>
-              @if (required()) {
-                <span class="text-fg-danger font-bold">*</span>
-              }
-              @if (showInfoIcon()) {
-                <ol-icon name="question-circle" size="xs" />
-              }
-            </label>
+          <div [class]="columnClasses()">
+            @if (!floatingLabel()) {
+              <ol-field-label
+                [beside]="labelBeside()"
+                [size]="size()"
+                [text]="fromLabel()"
+                [forId]="startInputId"
+                [required]="required()"
+                [helpIcon]="showInfoIcon()"
+                [flush]="true"
+              />
+            }
+            <ol-field-frame
+              [enabled]="floatingLabel()"
+              [label]="fromLabel()"
+              [forId]="startInputId"
+              [variant]="floatingVariant()"
+              [size]="size()"
+              [state]="state()"
+              [disabled]="disabled()"
+              [required]="required()"
+              [hasValue]="!!startInputValue()"
+              [open]="isOpen()"
+            >
+              <div class="relative w-full">
+                <div
+                  class="absolute inset-y-0 inset-s-0 flex items-center pointer-events-none"
+                  [class]="leadPadClass()"
+                >
+                  <ol-icon name="calendar" [size]="iconSize()" />
+                </div>
+                <input
+                  [id]="startInputId"
+                  type="text"
+                  [value]="startInputValue()"
+                  (input)="onStartInputChange($any($event.target).value)"
+                  [placeholder]="startPlaceholder()"
+                  [disabled]="disabled()"
+                  class="ol-field-box block w-full border text-heading placeholder:text-body-subtle focus:outline-hidden shadow-xs cursor-pointer transition-colors"
+                  [class]="inputSizeClasses()"
+                />
+              </div>
+            </ol-field-frame>
+          </div>
 
-            <div class="relative w-full">
+          <!-- To Input -->
+          <div [class]="columnClasses()">
+            @if (!floatingLabel()) {
+              <ol-field-label
+                [beside]="labelBeside()"
+                [size]="size()"
+                [text]="toLabel()"
+                [forId]="endInputId"
+                [required]="required()"
+                [helpIcon]="showInfoIcon()"
+                [flush]="true"
+              />
+            }
+            <ol-field-frame
+              [enabled]="floatingLabel()"
+              [label]="toLabel()"
+              [forId]="endInputId"
+              [variant]="floatingVariant()"
+              [size]="size()"
+              [state]="state()"
+              [disabled]="disabled()"
+              [required]="required()"
+              [hasValue]="!!endInputValue()"
+              [open]="isOpen()"
+            >
+              <div class="relative w-full">
+                <div
+                  class="absolute inset-y-0 inset-s-0 flex items-center pointer-events-none"
+                  [class]="leadPadClass()"
+                >
+                  <ol-icon name="calendar" [size]="iconSize()" />
+                </div>
+                <input
+                  [id]="endInputId"
+                  type="text"
+                  [value]="endInputValue()"
+                  (input)="onEndInputChange($any($event.target).value)"
+                  [placeholder]="endPlaceholder()"
+                  [disabled]="disabled()"
+                  class="ol-field-box block w-full border text-heading placeholder:text-body-subtle focus:outline-hidden shadow-xs cursor-pointer transition-colors"
+                  [class]="endInputClasses()"
+                />
+
+                <!-- Clear button on the right input -->
+                @if (showClear()) {
+                  <button
+                    type="button"
+                    (click)="clearRange($event)"
+                    class="absolute inset-y-0 inset-e-0 flex items-center text-body-subtle hover:text-heading transition-colors cursor-pointer"
+                    [class]="trailPadClass()"
+                    aria-label="Xoá khoảng ngày"
+                  >
+                    <ol-icon name="close" size="xs" />
+                  </button>
+                }
+              </div>
+            </ol-field-frame>
+          </div>
+        </div>
+      } @else {
+        <!-- Joined Single Container Variant -->
+        @if (label() && !floatingLabel()) {
+          <ol-field-label
+            [beside]="labelBeside()"
+            [size]="size()"
+            [text]="label()"
+            [forId]="startInputId"
+            [required]="required()"
+            [flush]="true"
+          />
+        }
+
+        <ol-field-frame
+          [enabled]="floatingLabel()"
+          [label]="label()"
+          [forId]="startInputId"
+          [variant]="floatingVariant()"
+          [size]="size()"
+          [state]="state()"
+          [disabled]="disabled()"
+          [required]="required()"
+          [hasValue]="hasContent()"
+          [open]="isOpen()"
+        >
+          <div
+            class="ol-field-box flex items-center gap-2 border rounded-md p-1 shadow-xs transition-all cursor-pointer"
+            [class]="joinedWrapperClasses()"
+            (click)="togglePopup($event)"
+          >
+            <!-- Start Date Input -->
+            <div class="relative flex-1 flex items-center">
               <div
-                class="absolute inset-y-0 inset-s-0 flex items-center pointer-events-none ps-3.5"
+                class="absolute inset-y-0 inset-s-0 flex items-center pointer-events-none"
+                [class]="joinedIconPadClass()"
               >
                 <ol-icon name="calendar" [size]="iconSize()" />
               </div>
               <input
+                [id]="startInputId"
                 type="text"
                 [value]="startInputValue()"
                 (input)="onStartInputChange($any($event.target).value)"
                 [placeholder]="startPlaceholder()"
                 [disabled]="disabled()"
-                class="block w-full bg-neutral-secondary-medium border border-default-medium text-heading placeholder:text-body-subtle focus:outline-hidden focus:ring-2 focus:ring-brand-subtle focus:border-brand dark:focus:border-brand-subtle shadow-xs cursor-pointer transition-colors ps-10 pe-3"
-                [class]="inputSizeClasses()"
+                class="block w-full bg-transparent text-heading placeholder:text-body-subtle pe-2 focus:outline-hidden cursor-pointer"
+                [class]="joinedInputClasses()"
               />
             </div>
-          </div>
 
-          <!-- To Input -->
-          <div class="flex flex-col gap-1.5">
-            <label class="flex items-center gap-1 text-sm font-medium text-heading select-none">
-              <span>{{ toLabel() }}</span>
-              @if (required()) {
-                <span class="text-fg-danger font-bold">*</span>
-              }
-              @if (showInfoIcon()) {
-                <ol-icon name="question-circle" size="xs" />
-              }
-            </label>
+            <!-- Separator Arrow -->
+            <span class="text-fg-disabled text-xs font-medium px-1 select-none"> đến </span>
 
-            <div class="relative w-full">
+            <!-- End Date Input -->
+            <div class="relative flex-1 flex items-center">
               <div
-                class="absolute inset-y-0 inset-s-0 flex items-center pointer-events-none ps-3.5"
+                class="absolute inset-y-0 inset-s-0 flex items-center pointer-events-none"
+                [class]="joinedIconPadClass()"
               >
                 <ol-icon name="calendar" [size]="iconSize()" />
               </div>
               <input
+                [id]="endInputId"
                 type="text"
                 [value]="endInputValue()"
                 (input)="onEndInputChange($any($event.target).value)"
                 [placeholder]="endPlaceholder()"
                 [disabled]="disabled()"
-                class="block w-full bg-neutral-secondary-medium border border-default-medium text-heading placeholder:text-body-subtle focus:outline-hidden focus:ring-2 focus:ring-brand-subtle focus:border-brand dark:focus:border-brand-subtle shadow-xs cursor-pointer transition-colors ps-10 pe-8"
-                [class]="inputSizeClasses()"
+                class="block w-full bg-transparent text-heading placeholder:text-body-subtle pe-2 focus:outline-hidden cursor-pointer"
+                [class]="joinedInputClasses()"
               />
-
-              <!-- Clear button on the right input -->
-              @if (clearable() && hasContent() && !disabled()) {
-                <button
-                  type="button"
-                  (click)="clearRange($event)"
-                  class="absolute inset-y-0 inset-e-0 flex items-center pe-2.5 text-body-subtle hover:text-heading transition-colors cursor-pointer"
-                  aria-label="Xoá khoảng ngày"
-                >
-                  <ol-icon name="close" size="xs" />
-                </button>
-              }
             </div>
-          </div>
-        </div>
-      } @else {
-        <!-- Joined Single Container Variant -->
-        @if (label()) {
-          <label class="flex items-center gap-1 text-sm font-medium text-heading">
-            <span>{{ label() }}</span>
-            @if (required()) {
-              <span class="text-fg-danger font-bold">*</span>
+
+            <!-- Clear Button -->
+            @if (clearable() && hasContent() && !disabled()) {
+              <button
+                type="button"
+                (click)="clearRange($event)"
+                class="text-body-subtle hover:text-heading p-1 mr-1 rounded-full hover:bg-neutral-tertiary-medium transition-colors cursor-pointer"
+                aria-label="Xoá khoảng ngày đã chọn"
+              >
+                <ol-icon name="close" size="xs" />
+              </button>
             }
-          </label>
-        }
-
-        <div
-          class="flex items-center gap-2 bg-neutral-secondary-medium border border-default-medium rounded-md p-1 shadow-xs focus-within:ring-2 focus-within:ring-brand-subtle focus-within:border-brand dark:focus-within:border-brand-subtle transition-all cursor-pointer"
-          [class]="joinedWrapperClasses()"
-          (click)="togglePopup($event)"
-        >
-          <!-- Start Date Input -->
-          <div class="relative flex-1 flex items-center">
-            <div class="absolute inset-y-0 inset-s-0 flex items-center pointer-events-none ps-3">
-              <ol-icon name="calendar" [size]="iconSize()" />
-            </div>
-            <input
-              type="text"
-              [value]="startInputValue()"
-              (input)="onStartInputChange($any($event.target).value)"
-              [placeholder]="startPlaceholder()"
-              [disabled]="disabled()"
-              class="block w-full bg-transparent text-heading placeholder:text-body-subtle ps-9 pe-2 focus:outline-hidden cursor-pointer"
-              [class]="joinedInputClasses()"
-            />
           </div>
-
-          <!-- Separator Arrow -->
-          <span class="text-fg-disabled text-xs font-medium px-1 select-none"> đến </span>
-
-          <!-- End Date Input -->
-          <div class="relative flex-1 flex items-center">
-            <div class="absolute inset-y-0 inset-s-0 flex items-center pointer-events-none ps-3">
-              <ol-icon name="calendar" [size]="iconSize()" />
-            </div>
-            <input
-              type="text"
-              [value]="endInputValue()"
-              (input)="onEndInputChange($any($event.target).value)"
-              [placeholder]="endPlaceholder()"
-              [disabled]="disabled()"
-              class="block w-full bg-transparent text-heading placeholder:text-body-subtle ps-9 pe-2 focus:outline-hidden cursor-pointer"
-              [class]="joinedInputClasses()"
-            />
-          </div>
-
-          <!-- Clear Button -->
-          @if (clearable() && hasContent() && !disabled()) {
-            <button
-              type="button"
-              (click)="clearRange($event)"
-              class="text-body-subtle hover:text-heading p-1 mr-1 rounded-full hover:bg-neutral-tertiary-medium transition-colors cursor-pointer"
-              aria-label="Xoá khoảng ngày đã chọn"
-            >
-              <ol-icon name="close" size="xs" />
-            </button>
-          }
-        </div>
+        </ol-field-frame>
       }
 
       <!-- Helper Text -->

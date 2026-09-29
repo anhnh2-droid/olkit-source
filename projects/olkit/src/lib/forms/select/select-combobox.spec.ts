@@ -173,12 +173,12 @@ describe('OlSelect — combobox', () => {
       expect(cmp.filteredOptions().map((o) => o['value'])).toEqual(['van']);
     });
 
-    it('không khớp thì hiện emptyText, 0 mục', () => {
+    it('không khớp thì hiện trạng thái Không có kết quả kèm từ khoá, 0 mục', () => {
       cmp.mo();
       cmp.onSearchInput('zzz');
       on();
       expect(opts().length).toBe(0);
-      expect(overlayTextContent(el)).toContain('Không tìm thấy kết quả');
+      expect(overlayTextContent(el)).toContain('Không tìm thấy “zzz”');
     });
   });
 

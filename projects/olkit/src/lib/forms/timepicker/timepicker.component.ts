@@ -16,11 +16,15 @@ import {
 } from '@angular/core';
 import { OlScrollArea } from '../../scroll-area/scroll-area.component';
 import { OlIcon } from '../../icon/icon.component';
+import { OlFieldFrame } from '../shared/field-frame.component';
+import { OlFieldLabel } from '../shared/field-label.component';
+import type { FloatingVariant } from '../shared/field-tokens';
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FIELD_PADDING_X, FIELD_TEXT } from '../shared/field-tokens';
 import { OlOverlayContainer } from '../../shared/services/overlay-container.service';
 import { trackOverlayPosition } from '../../shared/services/overlay-position';
+import { fieldLabelLayout, type LabelPosition } from '../shared/field-tokens';
 
 export type TimepickerFormat = '24h' | '12h';
 /**
@@ -45,7 +49,7 @@ export type OlTimepickerAddonType = 'none' | 'left' | 'right';
 @Component({
   selector: 'ol-timepicker',
   standalone: true,
-  imports: [CommonModule, FormsModule, OlScrollArea, OlIcon],
+  imports: [CommonModule, FormsModule, OlScrollArea, OlIcon, OlFieldFrame, OlFieldLabel],
   templateUrl: './timepicker.component.html',
   host: {
     // Họ form dùng chung một quy ước: host `block w-full`. Không khai thì thẻ
@@ -71,6 +75,28 @@ export class OlTimepicker implements ControlValueAccessor {
    * `aria-labelledby` đã lo — không cần truyền cái này.
    */
   readonly ariaLabel = input<string>('');
+  /**
+   * Nhãn nổi: `label` nằm TRONG khung (sau icon đồng hồ), nổi lên khi focus,
+   * mở bảng chọn hoặc đã có giờ. Có addon thì nhãn nằm trong ô, không trùm addon.
+   */
+  readonly floatingLabel = input<boolean>(false);
+  /**
+   * Nhãn `top` (trên ô, mặc định) hay `left` (cùng hàng, bên trái). Nhãn nổi
+   * (`floatingLabel`) thắng — bật nó thì bỏ qua input này.
+   */
+  readonly labelPosition = input<LabelPosition>('top');
+  /**
+   * Độ rộng cột nhãn khi `labelPosition="left"` — độ dài CSS bất kỳ: `140px`,
+   * `10rem`, `30%`. Bỏ trống = 8rem. Các ô trong cùng form đặt cùng một số thì
+   * mép ô thẳng hàng.
+   */
+  readonly labelWidth = input<string>('');
+  protected readonly labelLayout = computed(() =>
+    fieldLabelLayout(this.labelPosition(), this.floatingLabel()),
+  );
+  protected readonly labelBeside = computed(() => this.labelLayout() !== '');
+  /** Kiểu nhãn nổi — Figma Bordered / With background / Default. */
+  readonly floatingVariant = input<FloatingVariant>('outlined');
   readonly placeholder = input<string>('00:00');
   readonly format = input<TimepickerFormat>('24h');
   readonly size = input<TimepickerSize>('base');

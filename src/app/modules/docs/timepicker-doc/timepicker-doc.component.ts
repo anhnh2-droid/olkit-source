@@ -39,6 +39,10 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TimepickerDocComponent {
+  readonly floatingTimepickerHtml = `<ol-timepicker label="Giờ bắt đầu" [floatingLabel]="true" />
+<ol-timepicker label="Giờ bắt đầu" [floatingLabel]="true" floatingVariant="filled" />
+<ol-timepicker label="Giờ nộp" addonType="left" addonText="GMT+7" [floatingLabel]="true" floatingVariant="standard" />`;
+
   readonly playgroundControls: PlaygroundControl[] = [
     { name: 'label', type: 'text', value: 'Giờ vào lớp', default: '' },
     { name: 'format', type: 'select', options: ['24h', '12h'], value: '24h', default: '24h' },
@@ -76,6 +80,22 @@ export class TimepickerDocComponent {
     { name: 'helperText', type: 'text', value: '', default: '' },
     { name: 'errorText', type: 'text', value: '', default: '' },
     { name: 'addonIcon', type: 'icon', value: '', default: '' },
+    { name: 'floatingLabel', type: 'boolean', value: false, default: false },
+    {
+      name: 'floatingVariant',
+      type: 'select',
+      options: ['outlined', 'filled', 'standard'],
+      value: 'outlined',
+      default: 'outlined',
+    },
+    {
+      name: 'labelPosition',
+      type: 'select',
+      options: ['top', 'left'],
+      value: 'top',
+      default: 'top',
+    },
+    { name: 'labelWidth', type: 'text', value: '', default: '' },
   ];
 
   /**
@@ -240,6 +260,34 @@ export class MyTimeComponent {
 <ol-timepicker [readonly]="true" label="Chỉ xem" value="14:00" />`;
 
   readonly timepickerApiProperties: DocApiProperty[] = [
+    {
+      name: 'floatingLabel',
+      type: 'input<boolean>',
+      default: 'false',
+      description:
+        'Nhãn nổi: label nằm TRONG khung, nổi lên khi focus, có giá trị, mở bảng chọn hoặc trình duyệt tự điền. Xem trang /floating-label.',
+    },
+    {
+      name: 'floatingVariant',
+      type: "'outlined' | 'filled' | 'standard'",
+      default: "'outlined'",
+      description:
+        'Kiểu nhãn nổi theo Figma: outlined = Bordered (nhãn đè viền) · filled = With background · standard = Default (chỉ gạch chân).',
+    },
+    {
+      name: 'labelPosition',
+      type: "'top' | 'left'",
+      default: "'top'",
+      description:
+        'Vị trí nhãn: top = trên ô · left = cùng hàng, bên trái (form dạng bảng). Nhãn nổi (floatingLabel) thắng.',
+    },
+    {
+      name: 'labelWidth',
+      type: 'input<string>',
+      default: "''",
+      description:
+        'Độ rộng cột nhãn khi labelPosition="left" — độ dài CSS bất kỳ: 140px, 10rem, 30%. Bỏ trống = 8rem. Các ô cùng một số thì mép ô thẳng hàng.',
+    },
     {
       name: 'value',
       type: 'model<string>',

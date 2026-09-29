@@ -102,6 +102,15 @@ export class ToggleDocComponent {
     { value: 'month', label: 'Tháng' },
     { value: 'year', label: 'Năm học', disabled: true },
   ];
+  /** Mỗi mục một màu theo nghĩa — chỉ tô khi đang chọn. */
+  readonly gradeOptions: SegmentedOption[] = [
+    { value: 'pass', label: 'Đạt', icon: 'lucide:check', color: 'success' },
+    { value: 'retry', label: 'Làm lại', color: 'warning' },
+    { value: 'fail', label: 'Chưa đạt', icon: 'lucide:x', color: 'danger' },
+    { value: 'draft', label: 'Nháp', color: 'brand' },
+    { value: 'none', label: 'Chưa chấm', color: 'neutral' },
+  ];
+  readonly grade = signal<string | number | null>('pass');
   readonly mode = signal<string | number | null>('toggle');
   readonly view = signal<string | number | null>('list');
   readonly range = signal<string | number | null>('week');
@@ -161,6 +170,9 @@ export class MyComponent {
 <!-- Có icon -->
 <ol-segmented [options]="viewOptions" [(value)]="view" ariaLabel="Kiểu hiển thị" />
 
+<!-- Màu theo nghĩa khi chọn -->
+<ol-segmented [options]="gradeOptions" [(value)]="grade" ariaLabel="Kết quả chấm" />
+
 <!-- Cỡ nhỏ, một mục bị khoá -->
 <ol-segmented size="sm" [options]="rangeOptions" [(value)]="range" ariaLabel="Khoảng thời gian" />
 
@@ -191,6 +203,14 @@ export class MyComponent {
     { value: 'month', label: 'Tháng' },
     { value: 'year', label: 'Năm học', disabled: true },
   ];
+  readonly gradeOptions: SegmentedOption[] = [
+    { value: 'pass', label: 'Đạt', icon: 'lucide:check', color: 'success' },
+    { value: 'retry', label: 'Làm lại', color: 'warning' },
+    { value: 'fail', label: 'Chưa đạt', icon: 'lucide:x', color: 'danger' },
+    { value: 'draft', label: 'Nháp', color: 'brand' },
+    { value: 'none', label: 'Chưa chấm', color: 'neutral' },
+  ];
+  readonly grade = signal<string | number | null>('pass');
   readonly mode = signal<string | number | null>('toggle');
   readonly view = signal<string | number | null>('list');
   readonly range = signal<string | number | null>('week');
@@ -255,6 +275,13 @@ export class MyComponent {
       type: 'boolean',
       default: 'false',
       description: 'Khoá riêng mục này; phím mũi tên tự nhảy qua.',
+    },
+    {
+      name: 'color',
+      type: "'neutral' | 'brand' | 'success' | 'warning' | 'danger'",
+      default: "'neutral'",
+      description:
+        'Màu mục KHI ĐANG CHỌN — cho lựa chọn mang nghĩa (Đạt / Chưa đạt). Nền nhạt + chữ đậm + viền cùng tông; tự đổi theo chế độ tối.',
     },
   ];
 

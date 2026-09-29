@@ -7,8 +7,17 @@ import {
   output,
   forwardRef,
 } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { OlIcon } from '../../icon/icon.component';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { OlFieldFrame } from '../shared/field-frame.component';
+import { OlFieldLabel } from '../shared/field-label.component';
+import {
+  FIELD_PADDING_END,
+  FIELD_PADDING_START,
+  type FloatingVariant,
+} from '../shared/field-tokens';
+import { fieldLabelLayout, type LabelPosition } from '../shared/field-tokens';
 
 export type InputSize = 'sm' | 'base' | 'lg' | 'xl';
 /**
@@ -24,7 +33,7 @@ let nextInputId = 0;
 @Component({
   selector: 'ol-input',
   standalone: true,
-  imports: [FormsModule, OlIcon],
+  imports: [FormsModule, NgTemplateOutlet, OlIcon, OlFieldFrame, OlFieldLabel],
   templateUrl: './input.component.html',
   host: {
     // Họ form dùng chung một quy ước: host `block w-full`. Không khai thì thẻ
@@ -100,6 +109,35 @@ export class OlInput implements ControlValueAccessor {
   readonly rightHelperText = input<string>('');
   readonly id = input<string>('');
 
+  /**
+   * Nhãn nổi: `label` nằm TRONG khung, nổi lên khi focus hoặc có chữ — thay
+   * cho nhãn phía trên ô. Xem `OlFieldFrame`.
+   */
+  readonly floatingLabel = input<boolean>(false);
+  /**
+   * Nhãn `top` (trên ô, mặc định) hay `left` (cùng hàng, bên trái). Nhãn nổi
+   * (`floatingLabel`) thắng — bật nó thì bỏ qua input này.
+   */
+  readonly labelPosition = input<LabelPosition>('top');
+  /**
+   * Độ rộng cột nhãn khi `labelPosition="left"` — độ dài CSS bất kỳ: `140px`,
+   * `10rem`, `30%`. Bỏ trống = 8rem. Các ô trong cùng form đặt cùng một số thì
+   * mép ô thẳng hàng.
+   */
+  readonly labelWidth = input<string>('');
+  protected readonly labelLayout = computed(() =>
+    fieldLabelLayout(this.labelPosition(), this.floatingLabel()),
+  );
+  protected readonly labelBeside = computed(() => this.labelLayout() !== '');
+  /** Kiểu nhãn nổi — Figma Bordered / With background / Default. */
+  readonly floatingVariant = input<FloatingVariant>('outlined');
+
+  /** Có chữ → nhãn nổi. `0` (input number) là CÓ giá trị. */
+  readonly hasValue = computed(() => {
+    const v = this.value() as unknown;
+    return v !== '' && v !== null && v !== undefined;
+  });
+
   /** Id thực dùng: ưu tiên id do nơi gọi truyền, không thì dùng id tự sinh. */
   readonly inputId = computed(() => this.id() || this.uid);
   readonly helperId = computed(() => `${this.inputId()}-helper`);
@@ -119,32 +157,36 @@ export class OlInput implements ControlValueAccessor {
    * lệch 2px so với thiết kế.
    */
   readonly paddingClasses = computed(() => {
-    const hasLeadingIcon = this.leftIcon() && !this.addOnIcon();
-    const hasTrailingIcon =
-      this.rightIcon() || this.state() === 'error' || this.state() === 'success';
-
-    const classes: string[] = [];
-    if (!hasLeadingIcon) {
-      switch (this.size()) {
-        case 'sm':
-          classes.push('px-2.5');
-          break;
-        case 'lg':
-          classes.push('px-3.5');
-          break;
-        case 'xl':
-          classes.push('px-4');
-          break;
-        default:
-          classes.push('px-3');
-      }
-    } else {
-      classes.push('ps-2.5');
-    }
-    if (hasTrailingIcon) classes.push('pe-2.5');
-
-    return classes.join(' ');
+    const start = this.hasLeadingIcon() ? 'ps-0' : FIELD_PADDING_START[this.size()];
+    const end =
+      this.hasTrailingIcon() || this.showClear() ? 'pe-0' : FIELD_PADDING_END[this.size()];
+    return `${start} ${end}`;
   });
+
+  /**
+   * Khoảng icon ↔ chữ đúng 8px (`FIELD_ICON_GAP`): icon mang lề đầu/cuối của
+   * khung, ô gõ bỏ lề phía có icon. Khung KHÔNG có `gap` — add-on chữ/icon
+   * phải sát ô gõ (Figma Type=Add-on: gap 0).
+   */
+  protected readonly hasLeadingIcon = computed(() => this.leftIcon() && !this.addOnIcon());
+  protected readonly hasTrailingIcon = computed(
+    () => this.rightIcon() || this.state() === 'error' || this.state() === 'success',
+  );
+  protected readonly showClear = computed(
+    () => this.clearable() && !!this.value() && !this.disabled() && !this.readonly(),
+  );
+  protected readonly leadIconClasses = computed(
+    () =>
+      `flex shrink-0 items-center pe-2 ${FIELD_PADDING_START[this.size()]} text-body-subtle pointer-events-none`,
+  );
+  /** Nút xoá đứng trước icon trạng thái thì để `ps-2` của icon tạo khoảng. */
+  protected readonly clearClasses = computed(
+    () =>
+      `flex shrink-0 cursor-pointer items-center py-0.5 ps-2 text-body-subtle transition-colors hover:text-heading${this.hasTrailingIcon() ? '' : ` ${FIELD_PADDING_END[this.size()]}`}`,
+  );
+  protected readonly trailIconClasses = computed(
+    () => `flex shrink-0 items-center ps-2 ${FIELD_PADDING_END[this.size()]}`,
+  );
   // ── ControlValueAccessor ─────────────────────────────────────────
   /**
    * Bốn phương thức này là thứ Angular Forms gọi tới. Thiếu chúng thì

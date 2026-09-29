@@ -8,12 +8,18 @@
         [class]="triggerClasses()"
         [attr.aria-expanded]="isOpen()"
         [attr.aria-current]="active() ? 'page' : null"
+        [attr.title]="icon() ? label() : null"
         aria-haspopup="true"
       >
         @if (icon()) {
-          <ol-icon [name]="icon()!" size="sm" class="shrink-0"></ol-icon>
+          <ol-icon
+            [name]="icon()!"
+            size="sm"
+            class="shrink-0"
+            [class.ol-nav-icon]="!!label()"
+          ></ol-icon>
         }
-        <span class="whitespace-nowrap">{{ label() }}</span>
+        <span class="whitespace-nowrap" [class.ol-nav-label]="!!icon()">{{ label() }}</span>
         <ol-icon
           name="chevron-down"
           size="xs"
