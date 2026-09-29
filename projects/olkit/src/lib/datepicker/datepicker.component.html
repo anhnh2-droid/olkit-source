@@ -41,7 +41,10 @@
       >
         <div class="relative w-full">
           <!-- Calendar Icon Prefix -->
-          <div class="absolute inset-y-0 inset-s-0 flex items-center pointer-events-none ps-3.5">
+          <div
+            class="absolute inset-y-0 inset-s-0 flex items-center pointer-events-none"
+            [class]="leadPadClass()"
+          >
             <ol-icon name="calendar" [size]="iconSize()" />
           </div>
 
@@ -58,12 +61,12 @@
           />
 
           <!-- Clear Button or Arrow Dropdown -->
-          <div class="absolute inset-y-0 inset-e-0 flex items-center pe-3 gap-1">
-            @if (clearable() && hasContent() && !disabled()) {
+          <div class="absolute inset-y-0 inset-e-0 flex items-center" [class]="trailPadClass()">
+            @if (showClear()) {
               <button
                 type="button"
                 (click)="clearInput($event)"
-                class="text-body-subtle hover:text-heading p-0.5 rounded-full hover:bg-neutral-tertiary-medium transition-colors cursor-pointer"
+                class="-me-0.5 text-body-subtle hover:text-heading p-0.5 rounded-full hover:bg-neutral-tertiary-medium transition-colors cursor-pointer"
                 aria-label="Xoá ngày đã chọn"
               >
                 <ol-icon name="close" size="xs" />

@@ -99,7 +99,9 @@ const KHOA_TS =
  * tiền tố tiện ích Tailwind chắc chắn không phải tên icon.
  */
 const BANG_TRA_ICON = /\b\w*[iI][cC][oO][nN]\w*\s*:\s*Record<[^>]*>\s*=\s*\{([^}]*)\}/g;
-const BO_QUA_CLASS_CSS = /^(?:text|bg|border|ring|fill|stroke|shadow|outline|divide|from|to|via)-/;
+// `p*-`/`m*-`/`gap-`: bảng chỗ dành cho icon (`FIELD_ICON_RESERVE_*`) chứa class đệm.
+const BO_QUA_CLASS_CSS =
+  /^(?:text|bg|border|ring|fill|stroke|shadow|outline|divide|from|to|via|p[xytrblse]?|m[xytrblse]?|gap)-/;
 /**
  * Giá trị MẶC ĐỊNH của một input tên icon. Nhánh này lọt lưới ở bản trước:
  * `ol-alert-dialog` khai `icon = input<string>('danger-triangle')` mà guard vẫn
@@ -272,6 +274,7 @@ const MAU_THU = `
     warning: 'ten-icon-khong-co-that-k',
     danger: 'ten-icon-khong-co-that-l',
   };
+  const FIELD_ICON_RESERVE_START: Record<FieldSize, string> = { sm: 'ps-8.5', base: 'ps-9' };
 `;
 const thuKetQua = [];
 {
@@ -309,6 +312,16 @@ if (sotMauThu.length) {
  * so, không phải tên icon. Gỡ bộ lọc thì mục này đỏ ngay, thay vì guard âm
  * thầm báo ma trên mã viết chuẩn (đã xảy ra: 5 tên ma / 8 lượt ở table-doc).
  */
+/**
+ * ĐỐI CHỨNG ÂM cho bảng tên có `ICON` mà giá trị là class ĐỆM: bảng chỗ dành
+ * cho icon (`FIELD_ICON_RESERVE_START = { sm: 'ps-8.5' }`) chứa class, không
+ * chứa tên icon. Bản trước báo 8 "icon ma" `ps-9`, `pe-10`… ở field-tokens.
+ */
+if (batDuoc.has('ps-9')) {
+  console.error('SCRIPT HỎNG — nhặt class đệm trong bảng *ICON* làm tên icon.');
+  process.exit(2);
+}
+
 if (batDuoc.has('ten-cot-khong-phai-icon')) {
   console.error('SCRIPT HỎNG — nhặt cả chuỗi làm vế so sánh, sẽ báo ma trên mã đúng.');
   process.exit(2);

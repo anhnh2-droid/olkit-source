@@ -35,7 +35,7 @@
   >
     <!-- Main Unified Input Container (Sử dụng Semantic Token Classes 100%) -->
     <div
-      class="ol-field-box relative flex items-center w-full gap-2 border shadow-xs overflow-hidden rounded-md"
+      class="ol-field-box relative flex items-center w-full border shadow-xs overflow-hidden rounded-md"
       [class.border-default-medium]="state() === 'default' || disabled()"
       [class.h-9]="size() === 'sm'"
       [class.h-10]="size() === 'base'"
@@ -82,8 +82,8 @@
       }
 
       <!-- Left Icon (Inside Input) -->
-      @if (leftIcon() && !addOnIcon()) {
-        <div class="flex items-center ps-3.5 text-body-subtle pointer-events-none shrink-0">
+      @if (hasLeadingIcon()) {
+        <div [class]="leadIconClasses()">
           <ng-container [ngTemplateOutlet]="leadIcon" />
         </div>
       }
@@ -123,10 +123,10 @@
       Ẩn khi `readonly` hoặc `disabled`: ô không sửa được thì nút xoá là mời
       bấm vào chỗ không làm gì.
     -->
-      @if (clearable() && value() && !disabled() && !readonly()) {
+      @if (showClear()) {
         <button
           type="button"
-          class="flex shrink-0 cursor-pointer items-center rounded-full p-0.5 pe-3 text-body-subtle transition-colors hover:text-heading"
+          [class]="clearClasses()"
           [attr.aria-label]="clearAriaLabel()"
           (click)="clearValue($event)"
         >
@@ -136,15 +136,15 @@
 
       <!-- Right Icon / Status Icon -->
       @if (state() === 'error') {
-        <div class="flex items-center pe-3 shrink-0 text-fg-danger">
+        <div class="text-fg-danger" [class]="trailIconClasses()">
           <ol-icon name="info-circle" size="sm" />
         </div>
       } @else if (state() === 'success') {
-        <div class="flex items-center pe-3 shrink-0 text-fg-success">
+        <div class="text-fg-success" [class]="trailIconClasses()">
           <ol-icon name="check-circle" size="sm" />
         </div>
       } @else if (rightIcon()) {
-        <div class="flex items-center pe-3 text-body-subtle shrink-0">
+        <div class="text-body-subtle" [class]="trailIconClasses()">
           <ng-content select="[rightIcon]" />
         </div>
       }

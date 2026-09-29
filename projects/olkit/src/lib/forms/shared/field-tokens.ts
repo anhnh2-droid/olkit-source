@@ -75,6 +75,70 @@ export const FIELD_PADDING_X: Record<FieldSize, string> = {
 };
 
 /**
+ * `FIELD_PADDING_X` tách hai đầu — cho ô có icon: phần tử ĐẦU TIÊN trong khung
+ * (icon hoặc ô gõ) nhận lề đầu, phần tử CUỐI nhận lề cuối, ở giữa chỉ còn
+ * `FIELD_ICON_GAP`.
+ */
+export const FIELD_PADDING_START: Record<FieldSize, string> = {
+  sm: 'ps-2.5',
+  base: 'ps-3',
+  lg: 'ps-3.5',
+  xl: 'ps-4',
+};
+export const FIELD_PADDING_END: Record<FieldSize, string> = {
+  sm: 'pe-2.5',
+  base: 'pe-3',
+  lg: 'pe-3.5',
+  xl: 'pe-4',
+};
+
+/**
+ * Icon ↔ chữ trong khung: 8px, mọi cỡ — Figma `ol-input` (1149:46826) và
+ * `ol-timepicker` (1149:52243) đều `itemSpacing: 8`.
+ *
+ * Chỉ một nguồn tạo khoảng này. Bản cũ của `ol-input` có cả `gap-2` ở khung
+ * lẫn `ps-2.5`/`pe-2.5` ở ô gõ → icon cách chữ 18px (đo 2026-09-29).
+ */
+export const FIELD_ICON_GAP = 'gap-2';
+
+/**
+ * Chỗ dành cho icon 16px nằm `absolute` ở đầu/cuối khung: lề cỡ + 16px +
+ * `FIELD_ICON_GAP` 8px. Dùng khi icon ra khỏi luồng (select, autocomplete
+ * chọn nhiều) nên khung phải tự chừa chỗ.
+ */
+export const FIELD_ICON_RESERVE_START: Record<FieldSize, string> = {
+  sm: 'ps-8.5',
+  base: 'ps-9',
+  lg: 'ps-9.5',
+  xl: 'ps-10',
+};
+export const FIELD_ICON_RESERVE_END: Record<FieldSize, string> = {
+  sm: 'pe-8.5',
+  base: 'pe-9',
+  lg: 'pe-9.5',
+  xl: 'pe-10',
+};
+
+/** Chỗ cho nút xoá 14px (`close` cỡ xs) nằm `absolute` cuối ô: lề cỡ + 14 + 8. */
+export const FIELD_CLEAR_RESERVE_END: Record<FieldSize, string> = {
+  sm: 'pe-8',
+  base: 'pe-8.5',
+  lg: 'pe-9',
+  xl: 'pe-9.5',
+};
+
+/**
+ * Như `FIELD_ICON_RESERVE_START` nhưng cho icon lịch của datepicker, vốn to
+ * theo cỡ ô (14 / 16 / 20 / 20px): lề cỡ + icon + 8px = 32 / 36 / 42 / 44.
+ */
+export const PICKER_ICON_RESERVE_START: Record<FieldSize, string> = {
+  sm: 'ps-8',
+  base: 'ps-9',
+  lg: 'ps-10.5',
+  xl: 'ps-11',
+};
+
+/**
  * Cỡ chữ theo cỡ ô.
  *
  * `sm` là **14px** (`text-sm`), không phải 12px. Datepicker từng dùng

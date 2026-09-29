@@ -79,8 +79,9 @@ describe('chiều cao ô nhập — cùng thang với họ form', () => {
       f.detectChanges();
 
       const cls = f.componentInstance.inputSizeClasses();
-      expect(cls).toMatch(/\bpx-/);
-      expect(cls).toMatch(/\bps-/);
+      // Đầu: chừa icon lịch (lề 12 + icon 16 + 8 = ps-9). Cuối: lề cỡ pe-3.
+      expect(cls.split(' ')).toContain('ps-9');
+      expect(cls.split(' ')).toContain('pe-3');
     });
   });
 

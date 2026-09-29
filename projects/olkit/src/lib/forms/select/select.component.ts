@@ -22,7 +22,13 @@ import { OlIcon } from '../../icon/icon.component';
 import { OlFieldFrame } from '../shared/field-frame.component';
 import { OlFieldLabel } from '../shared/field-label.component';
 import type { FloatingVariant } from '../shared/field-tokens';
-import { FIELD_PADDING_X, type FieldSize } from '../shared/field-tokens';
+import {
+  FIELD_ICON_RESERVE_END,
+  FIELD_ICON_RESERVE_START,
+  FIELD_PADDING_END,
+  FIELD_PADDING_START,
+  type FieldSize,
+} from '../shared/field-tokens';
 import { OlSpinner } from '../../spinner/spinner.component';
 import { OlOverlayContainer } from '../../shared/services/overlay-container.service';
 import { trackOverlayPosition } from '../../shared/services/overlay-position';
@@ -401,11 +407,18 @@ export class OlSelect implements ControlValueAccessor {
    * 10/12/14/16px. Đặt `ol-select size="sm"` cạnh `ol-input size="sm"` là
    * lệch 4px, và ở `xl` lệch 2px theo chiều ngược lại.
    *
-   * Có icon trái thì `ps-10` cố định — chỗ đó dành cho icon, không phải đệm.
+   * Icon trái và cụm nút phải đều `absolute`, nên khung tự chừa chỗ cho
+   * chúng bằng `FIELD_ICON_RESERVE_*`: icon ↔ chữ đúng 8px. Bản cũ `ps-10` /
+   * `pe-10` cố định cho mọi cỡ ra 10px ở cỡ base, 14px ở sm (đo 2026-09-29).
    */
-  readonly paddingStartClass = computed(() =>
-    this.leftIcon() ? 'ps-10' : FIELD_PADDING_X[this.resolvedSize()].replace('px-', 'ps-'),
-  );
+  readonly paddingStartClass = computed(() => {
+    const size = this.resolvedSize();
+    const start = this.leftIcon() ? FIELD_ICON_RESERVE_START[size] : FIELD_PADDING_START[size];
+    return `${start} ${FIELD_ICON_RESERVE_END[size]}`;
+  });
+  /** Icon trái và cụm nút phải nằm ở lề theo cỡ, như `ol-input`. */
+  protected readonly leftIconPadClass = computed(() => FIELD_PADDING_START[this.resolvedSize()]);
+  protected readonly controlPadClass = computed(() => FIELD_PADDING_END[this.resolvedSize()]);
 
   private onChange: (val: any) => void = () => {};
   private onTouched: () => void = () => {};

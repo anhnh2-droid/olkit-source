@@ -135,6 +135,19 @@ function dungBangChuan(src, tenBang, co) {
   return new RegExp(`${tenBang}\\[`).test(src);
 }
 
+/**
+ * Đệm ngang đạt chuẩn khi: có lớp trần, tra `FIELD_PADDING_X`, hoặc tra CẢ
+ * HAI bảng tách đầu `FIELD_PADDING_START` + `FIELD_PADDING_END` (ô có icon bỏ
+ * đệm phía có icon — `ol-input`, `ol-select`). Chỉ một trong hai là thiếu.
+ */
+function coDemNgang(src, co) {
+  return (
+    coLop(src, chuan.paddingX[co]) ||
+    dungBangChuan(src, 'FIELD_PADDING_X', co) ||
+    (dungBangChuan(src, 'FIELD_PADDING_START', co) && dungBangChuan(src, 'FIELD_PADDING_END', co))
+  );
+}
+
 const CO = ['sm', 'base', 'lg', 'xl'];
 const chuan = docBangChuan();
 const loi = [];
@@ -162,6 +175,9 @@ const mauThu = [
     'tra động KHÔNG nhận nhầm bảng',
   ],
   [dungBangChuan('không có gì', 'FIELD_HEIGHT', 'sm'), false, 'nguồn trắng thì không nhận'],
+  // Bảng đệm tách hai đầu: phải đủ CẶP mới tính
+  [coDemNgang('FIELD_PADDING_START[s] FIELD_PADDING_END[s]', 'sm'), true, 'nhận cặp START + END'],
+  [coDemNgang('FIELD_PADDING_START[s]', 'sm'), false, 'chỉ START thì KHÔNG nhận'],
 ];
 for (const [thuc, mong, ten] of mauThu) {
   if (thuc !== mong) {
@@ -190,7 +206,7 @@ for (const f of FIELDS) {
   if (!f.coIcon) {
     for (const co of CO) {
       soDo++;
-      if (!coLop(src, chuan.paddingX[co]) && !dungBangChuan(src, 'FIELD_PADDING_X', co)) {
+      if (!coDemNgang(src, co)) {
         loi.push(`${f.ten}  cỡ ${co}: thiếu đệm ${chuan.paddingX[co]}`);
       }
     }

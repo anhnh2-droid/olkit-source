@@ -23,7 +23,15 @@ import { OlFieldLabel } from '../shared/field-label.component';
 import type { FloatingVariant } from '../shared/field-tokens';
 import { OlSpinner } from '../../spinner/spinner.component';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { FIELD_PADDING_X, FIELD_TEXT, type FieldSize } from '../shared/field-tokens';
+import {
+  FIELD_ICON_RESERVE_END,
+  FIELD_PADDING_END,
+  FIELD_PADDING_START,
+  FIELD_PADDING_X,
+  FIELD_TEXT,
+  type FieldSize,
+} from '../shared/field-tokens';
+
 import { OlOverlayContainer } from '../../shared/services/overlay-container.service';
 import { trackOverlayPosition } from '../../shared/services/overlay-position';
 
@@ -110,7 +118,7 @@ export class OlAutocomplete implements ControlValueAccessor {
 
   /**
    * Đệm ngang theo BẢNG CHUẨN họ form. Chỉ dùng khi KHÔNG `multiple` —
-   * chế độ nhiều thẻ có đệm riêng (`px-1.5 py-1`) vì các thẻ tự mang đệm.
+   * chế độ nhiều thẻ dùng `boxPaddingClass`.
    *
    * Ba lỗi cũ gộp làm một chỗ này (đo /autocomplete 2026-09-24):
    *   sm    `[class.px-2.5]` -> Angular CẮT ở dấu chấm, render `px-2` = 8px
@@ -119,6 +127,30 @@ export class OlAutocomplete implements ControlValueAccessor {
    *   xl    có `px-4` nhưng nằm ở `[class.px-4]` rời, dễ lệch khỏi ba cỡ kia.
    */
   protected readonly fieldPaddingClass = computed(() => FIELD_PADDING_X[this.resolvedSize()]);
+
+  /**
+   * Đệm khung. Chọn nhiều: icon kính lúp vẫn là phần tử đầu nên lề đầu theo
+   * cỡ như ô đơn (bản cũ `ps-1.5` để icon cách mép 6px, ô đơn 12px — hai ô
+   * cạnh nhau lệch nhau rõ). Lề cuối chừa chỗ cụm nút absolute: lề cỡ + icon
+   * 16px + `FIELD_ICON_GAP` 8px.
+   */
+  protected readonly boxPaddingClass = computed(() => {
+    const size = this.resolvedSize();
+    return this.multiple()
+      ? `${FIELD_PADDING_START[size]} ${FIELD_ICON_RESERVE_END[size]} py-1`
+      : FIELD_PADDING_X[size];
+  });
+
+  /**
+   * Cụm nút cuối (xoá / chevron / spinner). Rộng icon 16px + `ps-0.5` để chữ
+   * ↔ icon đúng 8px (`gap-1.5` của khung + 2px) — bản cũ `w-7` ra 18px.
+   * `justify-end`: spinner 12px vẫn neo mép phải như icon.
+   */
+  protected readonly controlClass = computed(() =>
+    this.multiple()
+      ? `absolute inset-y-0 inset-e-0 flex items-center ${FIELD_PADDING_END[this.resolvedSize()]}`
+      : 'ms-auto flex w-4.5 shrink-0 items-center justify-end ps-0.5',
+  );
 
   /**
    * Đã có thẻ (chọn nhiều): khi KHÔNG gõ, ô gõ co về 0 (`min-w-0`, vẫn

@@ -16,17 +16,35 @@ import { CommonModule } from '@angular/common';
 import { OlIcon } from '../icon/icon.component';
 import {
   FIELD_HEIGHT,
-  FIELD_PADDING_X,
+  FIELD_CLEAR_RESERVE_END,
+  FIELD_PADDING_END,
+  FIELD_PADDING_START,
   FIELD_RADIUS,
   FIELD_STATE,
   FIELD_TEXT,
   FieldState,
   FloatingVariant,
+  PICKER_ICON_RESERVE_START,
+  type FieldSize,
 } from '../forms/shared/field-tokens';
 import { OlFieldFrame } from '../forms/shared/field-frame.component';
 import { OlFieldLabel } from '../forms/shared/field-label.component';
 
 let nextRangeId = 0;
+
+/** `joined`: lề cỡ − 4px `p-1` của khung (icon) và + icon + 8px (chữ). */
+const JOINED_ICON_PAD: Record<FieldSize, string> = {
+  sm: 'ps-1.5',
+  base: 'ps-2',
+  lg: 'ps-2.5',
+  xl: 'ps-3',
+};
+const JOINED_TEXT_PAD: Record<FieldSize, string> = {
+  sm: 'ps-7',
+  base: 'ps-8',
+  lg: 'ps-9.5',
+  xl: 'ps-10',
+};
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/forms';
 import { OlDatepickerStateService } from './services/datepicker-state.service';
 import { OlDatepickerPopup } from './components/datepicker-popup/datepicker-popup.component';
@@ -261,24 +279,42 @@ export class OlDateRangePicker implements ControlValueAccessor {
    * dùng y hệt `py-2 / py-2.5 / py-3.5` nên lệch cùng một kiểu; sửa một nửa là
    * để lại đúng lỗi đó ở chỗ khác.
    */
-  readonly inputSizeClasses = computed(() => `${this.sizeClasses()} ${FIELD_STATE[this.state()]}`);
+  /**
+   * Hai ô của dạng `dual-inputs`: icon lịch ở lề theo cỡ, chữ cách icon 8px.
+   * Ô "Đến" mang nút xoá `absolute` nên lề phải chừa chỗ cho nó.
+   */
+  readonly inputSizeClasses = computed(() => this.inputClasses(false));
+  readonly endInputClasses = computed(() => this.inputClasses(this.showClear()));
 
-  private readonly sizeClasses = computed(() => {
-    switch (this.size()) {
-      case 'sm':
-        // Lấy từ bảng chuẩn (`forms/shared/field-tokens.ts`) — xem chú thích
-        // ở `ol-datepicker`. Bản cũ dùng `px-3` và `text-xs`, lệch 2px cả đệm
-        // lẫn cỡ chữ so với `ol-input`.
-        return `${FIELD_HEIGHT.sm} ${FIELD_PADDING_X.sm} ${FIELD_TEXT.sm} ${FIELD_RADIUS}`;
-      case 'lg':
-        return `${FIELD_HEIGHT.lg} ${FIELD_PADDING_X.lg} ${FIELD_TEXT.lg} ${FIELD_RADIUS}`;
-      case 'xl':
-        return `${FIELD_HEIGHT.xl} ${FIELD_PADDING_X.xl} ${FIELD_TEXT.xl} ${FIELD_RADIUS}`;
-      case 'base':
-      default:
-        return `${FIELD_HEIGHT.base} ${FIELD_PADDING_X.base} ${FIELD_TEXT.base} ${FIELD_RADIUS}`;
-    }
-  });
+  private inputClasses(withClear: boolean): string {
+    const size = this.size();
+    const end = withClear ? FIELD_CLEAR_RESERVE_END[size] : FIELD_PADDING_END[size];
+    return `${FIELD_HEIGHT[size]} ${PICKER_ICON_RESERVE_START[size]} ${end} ${FIELD_TEXT[size]} ${FIELD_RADIUS} ${FIELD_STATE[this.state()]}`;
+  }
+
+  protected readonly showClear = computed(
+    () => this.clearable() && this.hasContent() && !this.disabled(),
+  );
+  /**
+   * `ms-px`/`me-px`: div bọc icon tính từ mép NGOÀI viền 1px của ô, còn đệm
+   * ô tính từ mép trong. Nhãn nổi `filled`/`standard` không có viền hai bên
+   * (chỉ gạch dưới) thì không bù.
+   */
+  private readonly sideBorder = computed(
+    () => !this.floatingLabel() || this.floatingVariant() === 'outlined',
+  );
+  protected readonly leadPadClass = computed(
+    () => `${this.sideBorder() ? 'ms-px ' : ''}${FIELD_PADDING_START[this.size()]}`,
+  );
+  protected readonly trailPadClass = computed(
+    () => `${this.sideBorder() ? 'me-px ' : ''}${FIELD_PADDING_END[this.size()]}`,
+  );
+
+  /**
+   * Dạng `joined`: khung có `p-1` (4px), nên icon lùi thêm lề cỡ − 4px để
+   * mép icon cách viền đúng lề cỡ như mọi ô; chữ cách icon 8px.
+   */
+  protected readonly joinedIconPadClass = computed(() => JOINED_ICON_PAD[this.size()]);
 
   /**
    * Cỡ cho biến thể `joined` — khung bọc mang viền, hai input bên trong trong
@@ -314,16 +350,17 @@ export class OlDateRangePicker implements ControlValueAccessor {
 
   /** Input bên trong khung `joined` — trừ đi `p-1` của khung. */
   readonly joinedInputClasses = computed(() => {
+    const pad = JOINED_TEXT_PAD[this.size()];
     switch (this.size()) {
       case 'sm':
-        return 'h-7 text-xs';
+        return `h-7 text-xs ${pad}`;
       case 'lg':
-        return 'h-10 text-base';
+        return `h-10 text-base ${pad}`;
       case 'xl':
-        return 'h-11 text-base';
+        return `h-11 text-base ${pad}`;
       case 'base':
       default:
-        return 'h-8 text-sm';
+        return `h-8 text-sm ${pad}`;
     }
   });
 

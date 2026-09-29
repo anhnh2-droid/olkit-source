@@ -50,7 +50,8 @@
             >
               <div class="relative w-full">
                 <div
-                  class="absolute inset-y-0 inset-s-0 flex items-center pointer-events-none ps-3.5"
+                  class="absolute inset-y-0 inset-s-0 flex items-center pointer-events-none"
+                  [class]="leadPadClass()"
                 >
                   <ol-icon name="calendar" [size]="iconSize()" />
                 </div>
@@ -61,7 +62,7 @@
                   (input)="onStartInputChange($any($event.target).value)"
                   [placeholder]="startPlaceholder()"
                   [disabled]="disabled()"
-                  class="ol-field-box block w-full border text-heading placeholder:text-body-subtle focus:outline-hidden shadow-xs cursor-pointer transition-colors ps-10 pe-3"
+                  class="ol-field-box block w-full border text-heading placeholder:text-body-subtle focus:outline-hidden shadow-xs cursor-pointer transition-colors"
                   [class]="inputSizeClasses()"
                 />
               </div>
@@ -93,7 +94,8 @@
             >
               <div class="relative w-full">
                 <div
-                  class="absolute inset-y-0 inset-s-0 flex items-center pointer-events-none ps-3.5"
+                  class="absolute inset-y-0 inset-s-0 flex items-center pointer-events-none"
+                  [class]="leadPadClass()"
                 >
                   <ol-icon name="calendar" [size]="iconSize()" />
                 </div>
@@ -104,16 +106,17 @@
                   (input)="onEndInputChange($any($event.target).value)"
                   [placeholder]="endPlaceholder()"
                   [disabled]="disabled()"
-                  class="ol-field-box block w-full border text-heading placeholder:text-body-subtle focus:outline-hidden shadow-xs cursor-pointer transition-colors ps-10 pe-8"
-                  [class]="inputSizeClasses()"
+                  class="ol-field-box block w-full border text-heading placeholder:text-body-subtle focus:outline-hidden shadow-xs cursor-pointer transition-colors"
+                  [class]="endInputClasses()"
                 />
 
                 <!-- Clear button on the right input -->
-                @if (clearable() && hasContent() && !disabled()) {
+                @if (showClear()) {
                   <button
                     type="button"
                     (click)="clearRange($event)"
-                    class="absolute inset-y-0 inset-e-0 flex items-center pe-2.5 text-body-subtle hover:text-heading transition-colors cursor-pointer"
+                    class="absolute inset-y-0 inset-e-0 flex items-center text-body-subtle hover:text-heading transition-colors cursor-pointer"
+                    [class]="trailPadClass()"
                     aria-label="Xoá khoảng ngày"
                   >
                     <ol-icon name="close" size="xs" />
@@ -153,7 +156,10 @@
           >
             <!-- Start Date Input -->
             <div class="relative flex-1 flex items-center">
-              <div class="absolute inset-y-0 inset-s-0 flex items-center pointer-events-none ps-3">
+              <div
+                class="absolute inset-y-0 inset-s-0 flex items-center pointer-events-none"
+                [class]="joinedIconPadClass()"
+              >
                 <ol-icon name="calendar" [size]="iconSize()" />
               </div>
               <input
@@ -163,7 +169,7 @@
                 (input)="onStartInputChange($any($event.target).value)"
                 [placeholder]="startPlaceholder()"
                 [disabled]="disabled()"
-                class="block w-full bg-transparent text-heading placeholder:text-body-subtle ps-9 pe-2 focus:outline-hidden cursor-pointer"
+                class="block w-full bg-transparent text-heading placeholder:text-body-subtle pe-2 focus:outline-hidden cursor-pointer"
                 [class]="joinedInputClasses()"
               />
             </div>
@@ -173,7 +179,10 @@
 
             <!-- End Date Input -->
             <div class="relative flex-1 flex items-center">
-              <div class="absolute inset-y-0 inset-s-0 flex items-center pointer-events-none ps-3">
+              <div
+                class="absolute inset-y-0 inset-s-0 flex items-center pointer-events-none"
+                [class]="joinedIconPadClass()"
+              >
                 <ol-icon name="calendar" [size]="iconSize()" />
               </div>
               <input
@@ -183,7 +192,7 @@
                 (input)="onEndInputChange($any($event.target).value)"
                 [placeholder]="endPlaceholder()"
                 [disabled]="disabled()"
-                class="block w-full bg-transparent text-heading placeholder:text-body-subtle ps-9 pe-2 focus:outline-hidden cursor-pointer"
+                class="block w-full bg-transparent text-heading placeholder:text-body-subtle pe-2 focus:outline-hidden cursor-pointer"
                 [class]="joinedInputClasses()"
               />
             </div>

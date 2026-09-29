@@ -16,12 +16,15 @@ import { CommonModule } from '@angular/common';
 import { OlIcon } from '../icon/icon.component';
 import {
   FIELD_HEIGHT,
-  FIELD_PADDING_X,
+  FIELD_CLEAR_RESERVE_END,
+  FIELD_PADDING_END,
+  FIELD_PADDING_START,
   FIELD_RADIUS,
   FIELD_STATE,
   FIELD_TEXT,
   FieldState,
   FloatingVariant,
+  PICKER_ICON_RESERVE_START,
 } from '../forms/shared/field-tokens';
 import { OlFieldFrame } from '../forms/shared/field-frame.component';
 import { OlFieldLabel } from '../forms/shared/field-label.component';
@@ -285,25 +288,31 @@ export class OlDatepicker implements ControlValueAccessor {
   readonly inputSizeClasses = computed(() => `${this.sizeClasses()} ${FIELD_STATE[this.state()]}`);
 
   private readonly sizeClasses = computed(() => {
-    switch (this.size()) {
-      case 'sm':
-        // Đệm và cỡ chữ lấy từ bảng chuẩn (`forms/shared/field-tokens.ts`).
-        // Đo trước khi chuẩn hoá: datepicker dùng `px-3/3.5/4` và `text-xs`
-        // trong khi `ol-input` dùng `px-2.5/3/3.5` và `text-sm` — lệch 2px cả
-        // đệm lẫn cỡ chữ, đặt cạnh nhau trong một hàng là thấy ngay.
-        //
-        // `ps-*` thay `px-*` ở phía trái để chừa chỗ cho icon lịch; phần bên
-        // phải vẫn theo bảng chuẩn.
-        return `${FIELD_HEIGHT.sm} ${FIELD_PADDING_X.sm} ps-9 ${FIELD_TEXT.sm} ${FIELD_RADIUS}`;
-      case 'lg':
-        return `${FIELD_HEIGHT.lg} ${FIELD_PADDING_X.lg} ps-11 ${FIELD_TEXT.lg} ${FIELD_RADIUS}`;
-      case 'xl':
-        return `${FIELD_HEIGHT.xl} ${FIELD_PADDING_X.xl} ps-11 ${FIELD_TEXT.xl} ${FIELD_RADIUS}`;
-      case 'base':
-      default:
-        return `${FIELD_HEIGHT.base} ${FIELD_PADDING_X.base} ps-10 ${FIELD_TEXT.base} ${FIELD_RADIUS}`;
-    }
+    const size = this.size();
+    // Icon lịch ở lề theo cỡ, chữ cách icon 8px (`PICKER_ICON_RESERVE_START`).
+    // Có nút xoá thì lề phải chừa chỗ cho nó — nút nằm `absolute`, không chừa
+    // là chữ dài chạy xuống dưới nút.
+    const end = this.showClear() ? FIELD_CLEAR_RESERVE_END[size] : FIELD_PADDING_END[size];
+    return `${FIELD_HEIGHT[size]} ${PICKER_ICON_RESERVE_START[size]} ${end} ${FIELD_TEXT[size]} ${FIELD_RADIUS}`;
   });
+
+  protected readonly showClear = computed(
+    () => this.clearable() && this.hasContent() && !this.disabled(),
+  );
+  /**
+   * `ms-px`/`me-px`: div bọc icon tính từ mép NGOÀI viền 1px của ô, còn đệm
+   * ô tính từ mép trong. Nhãn nổi `filled`/`standard` không có viền hai bên
+   * (chỉ gạch dưới) thì không bù.
+   */
+  private readonly sideBorder = computed(
+    () => !this.floatingLabel() || this.floatingVariant() === 'outlined',
+  );
+  protected readonly leadPadClass = computed(
+    () => `${this.sideBorder() ? 'ms-px ' : ''}${FIELD_PADDING_START[this.size()]}`,
+  );
+  protected readonly trailPadClass = computed(
+    () => `${this.sideBorder() ? 'me-px ' : ''}${FIELD_PADDING_END[this.size()]}`,
+  );
 
   /**
    * Cỡ icon lịch theo `size` của ô nhập.

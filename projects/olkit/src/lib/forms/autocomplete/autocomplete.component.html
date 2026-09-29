@@ -50,7 +50,7 @@
       [class.bg-disabled]="disabled() || readonly()"
       [class.cursor-not-allowed]="disabled()"
       [class.opacity-60]="disabled()"
-      [ngClass]="multiple() ? 'ps-1.5 pe-9 py-1' : fieldPaddingClass()"
+      [ngClass]="boxPaddingClass()"
     >
       <!--
       Icon kính lúp LUÔN hiện. Bản cũ ẩn nó khi `multiple` đã có giá trị
@@ -66,7 +66,7 @@
 
       `shrink-0` để icon không bị các thẻ ép bẹp khi ô chật.
     -->
-      <ol-icon name="magnifer" size="sm" class="shrink-0" />
+      <ol-icon name="magnifer" size="sm" class="shrink-0 me-0.5" />
 
       <!-- Multiple Selected Tags / Chips -->
       @if (multiple() && value() && value()?.length > 0) {
@@ -117,32 +117,18 @@
         [ngClass]="fieldTextClass() + ' ' + (hasChips() ? 'min-w-0 focus:min-w-16' : 'min-w-20')"
       />
 
-      <!-- MỘT ô điều khiển, đổi vai theo trạng thái — không xếp cạnh nhau.
-         Trước đây nút xoá và `chevron-down` CÙNG hiện: đo /autocomplete ngày
-         2026-09-16 đếm 3 phần tử chen trong cụm 44px, cộng spinner khi `loading`
-         là bốn. Ô rộng cố định `w-7` để khung không nhảy khi icon đổi vai.
-
-         `justify-end` chứ KHÔNG `justify-center`: ô rộng 28px mà icon chỉ 16px
-         nên căn giữa để dư 6px mỗi bên, đẩy icon vào trong. Đo 2026-09-17 trên
-         13 ô của /autocomplete: lề trái 15px, lề phải **21px** — lệch đúng 6px
-         ở MỌI ô, cả đơn chọn lẫn đa chọn. Con số không đổi theo nội dung nên
-         đây là lỗi cấu trúc, không phải do chữ dài ngắn.
-
-         `ol-select` đã chốt `justify-end` từ lượt trước; đây là lần sửa cho
-         hai component khớp nhau. -->
+      <!--
+        MỘT ô điều khiển, đổi vai theo trạng thái — nút xoá, chevron hoặc
+        spinner, không xếp cạnh nhau (bản cũ hiện cùng lúc 3–4 phần tử). Ô rộng
+        đúng bằng icon (`controlClass`): chữ ↔ icon 8px như Figma.
+      -->
       <!--
         Chọn nhiều: cụm nút ra khỏi luồng (absolute, như ol-select) và khung
         chừa pe-9. Để trong luồng thì cụm nút + ô gõ không vừa phần còn lại của
         dòng chip cuối, cùng rớt xuống một dòng mới chỉ chứa khoảng trống — đo
         2026-09-29: dư 31–36px ở mọi kiểu và cỡ.
       -->
-      <div
-        [class]="
-          multiple()
-            ? 'absolute inset-y-0 inset-e-0 flex items-center pe-2.5'
-            : 'ms-auto flex w-7 shrink-0 items-center justify-end'
-        "
-      >
+      <div [class]="controlClass()">
         @if (loading()) {
           <ol-spinner size="xs" color="brand" />
         } @else if (

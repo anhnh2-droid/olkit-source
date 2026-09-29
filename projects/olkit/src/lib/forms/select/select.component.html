@@ -26,7 +26,8 @@
       <div class="relative">
         @if (leftIcon()) {
           <div
-            class="absolute inset-y-0 inset-s-0 z-10 flex items-center ps-3.5 pointer-events-none text-body-subtle"
+            class="absolute inset-y-0 inset-s-0 z-10 flex items-center pointer-events-none text-body-subtle"
+            [class]="leftIconPadClass()"
           >
             <ng-content select="[leftIcon]" />
           </div>
@@ -61,7 +62,7 @@
           aria-haspopup="listbox"
           (click)="toggle()"
           (keydown)="onKeyDown($event)"
-          class="ol-field-box relative flex w-full items-center gap-1.5 border shadow-xs outline-none pe-10 font-normal"
+          class="ol-field-box relative flex w-full items-center gap-1.5 border shadow-xs outline-none font-normal"
           [class.border-default-medium]="state() === 'default' || disabled()"
           [class.rounded-base]="true"
           [class]="paddingStartClass()"
@@ -148,7 +149,7 @@
         `triggerIcon` thắng, vì nhãn cố định mà nhảy theo mục thì hết cố định.
       -->
           @if (triggerIcon()) {
-            <ol-icon [name]="triggerIcon()" size="sm" class="shrink-0 text-body-subtle" />
+            <ol-icon [name]="triggerIcon()" size="sm" class="shrink-0 me-0.5 text-body-subtle" />
           }
           @if (triggerLabel()) {
             <span [id]="triggerLabelId()" class="shrink-0 text-sm font-medium text-body">{{
@@ -184,7 +185,7 @@
                 <ol-icon
                   [name]="$any(selectedItem()).icon"
                   size="sm"
-                  class="shrink-0"
+                  class="shrink-0 me-0.5"
                   [class]="selectedItem()?.prefixClass || ''"
                 />
               } @else if (selectedItem()?.prefix && !triggerIcon()) {
@@ -222,22 +223,15 @@
         `ol-autocomplete` đã chốt lối này từ trước (ô `w-7` đổi vai
         spinner / xoá / chevron); `ol-select` phải theo cho nhất quán.
 
-        Ô rộng CỐ ĐỊNH để khung không nhảy mỗi lần icon đổi vai.
-
-        ĐỆM PHẢI là BẮT BUỘC, không phải trang trí: cụm này `absolute` nên BUNG
-        KHỎI LUỒNG, không hưởng `px-3.5` của khung như `ol-autocomplete` (cái
-        đó dùng `ms-auto`, vẫn nằm trong luồng). Bản đầu chỉ có `w-7` — đo
-        2026-09-17 ra icon cách mép phải **3px**, dính sát lề.
-
-        Figma `ol-select` Type=Default: icon `angle-down` cách mép phải **12px**.
-        Con số `pe-2` (8px) trông có vẻ hụt, nhưng nút xoá là `size-6` (24px)
-        bọc icon 16px nên dư 4px mỗi bên — 8 + 4 = 12px tới SVG thật. Đo bằng
-        mép SVG chứ không mép nút, vì mắt người nhìn thấy SVG.
-
-        `justify-end` chứ không `justify-center`: căn giữa thì icon trôi theo
-        bề rộng ô, đổi `w-*` là lệch lại.
+        Cụm này `absolute` nên BUNG KHỎI LUỒNG: lề phải lấy theo cỡ
+        (`controlPadClass`), còn khung chừa chỗ bằng `FIELD_ICON_RESERVE_END`
+        để chữ dài dừng cách icon đúng 8px. Nút xoá bọc `size-4` bằng icon, đo
+        theo mép SVG — thứ mắt người nhìn thấy.
       -->
-          <div class="absolute inset-y-0 inset-e-0 flex w-10 items-center justify-end pe-3.5">
+          <div
+            class="absolute inset-y-0 inset-e-0 flex items-center justify-end"
+            [class]="controlPadClass()"
+          >
             @if (loading()) {
               <ol-spinner size="xs" color="brand" />
             } @else if (clearable() && hasContent() && !disabled() && !readonly()) {

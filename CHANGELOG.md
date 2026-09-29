@@ -72,6 +72,22 @@ vào `ng-template` rồi dựng lại ở nhánh cần hiện.
 không có `for`, ô không có id: bấm nhãn không focus, trình đọc màn hình đọc hai
 ô không tên. Nay mỗi ô có id riêng và nhãn nối đúng.
 
+**Icon trong ô nhập cách chữ đúng 8px, nằm ở lề theo cỡ — mọi họ.** Figma
+(`ol-input`, `ol-timepicker`) ghi icon ↔ chữ 8px, icon cách viền 10 / 12 /
+14 / 16px theo cỡ. Code lệch từng họ:
+
+| họ | icon → chữ trước | ghi chú |
+|---|---|---|
+| `ol-input` | **18px** (cả icon đầu lẫn icon trạng thái cuối) | khung `gap-2` cộng đệm ô gõ `ps/pe-2.5` |
+| `ol-timepicker` | 10px | |
+| `ol-select`, `ol-autocomplete` | 6px; chữ → chevron của autocomplete 18px | |
+| `ol-datepicker`, khoảng ngày | 9px; icon lịch cách viền cố định 13px mọi cỡ | nút xoá đè lên chữ dài |
+
+Autocomplete chọn nhiều: icon kính lúp nay cách viền theo cỡ như ô đơn (trước
+là 6px). Token mới trong `field-tokens.ts`: `FIELD_PADDING_START/END`,
+`FIELD_ICON_GAP`, `FIELD_ICON_RESERVE_*`, `FIELD_CLEAR_RESERVE_END`,
+`PICKER_ICON_RESERVE_START`.
+
 ### Nội bộ
 
 **Nhãn phía trên của tám ô nhập dùng chung `ol-field-label`.** Trước đây mỗi ô
