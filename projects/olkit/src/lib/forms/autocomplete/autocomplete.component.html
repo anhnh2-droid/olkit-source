@@ -1,16 +1,10 @@
 <div class="relative w-full">
   @if (label() && !floatingLabel()) {
-    <div class="flex items-center justify-between mb-1.5">
-      <label
-        [for]="inputId()"
-        class="inline-flex items-center gap-1 text-sm font-medium text-heading"
-      >
-        <span>{{ label() }}</span>
-        @if (required() || showAsterisk()) {
-          <span class="text-fg-danger font-bold">*</span>
-        }
-      </label>
-    </div>
+    <ol-field-label
+      [text]="label()"
+      [forId]="inputId()"
+      [required]="required() || showAsterisk()"
+    />
   }
 
   <ol-field-frame

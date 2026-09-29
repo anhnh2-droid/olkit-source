@@ -3,18 +3,12 @@
      rounded-md 24px cho lg — cùng lỗi đã sửa ở `ol-input`. -->
 <div class="relative w-full">
   @if (label() && !floatingLabel()) {
-    <div class="flex items-center justify-between mb-1.5">
-      <label
-        [id]="labelId()"
-        [for]="inputId()"
-        class="inline-flex items-center gap-1 text-sm font-medium text-heading"
-      >
-        <span>{{ label() }}</span>
-        @if (required() || showAsterisk()) {
-          <span class="text-fg-danger font-bold">*</span>
-        }
-      </label>
-    </div>
+    <ol-field-label
+      [text]="label()"
+      [forId]="inputId()"
+      [labelId]="labelId()"
+      [required]="required() || showAsterisk()"
+    />
   }
 
   <!-- Trigger Box Container with Add-on Support -->

@@ -72,6 +72,15 @@ vào `ng-template` rồi dựng lại ở nhánh cần hiện.
 không có `for`, ô không có id: bấm nhãn không focus, trình đọc màn hình đọc hai
 ô không tên. Nay mỗi ô có id riêng và nhãn nối đúng.
 
+### Nội bộ
+
+**Nhãn phía trên của tám ô nhập dùng chung `ol-field-label`.** Trước đây mỗi ô
+tự chép một đoạn markup nhãn, và chúng đã lệch thành ba phiên bản. Vị trí, cỡ
+chữ, màu và dấu `*` giữ nguyên: đo 139 nhãn trước và sau, chỉ khác bề rộng
+vùng bấm. Nhãn giờ rộng vừa chữ, không còn chiếm hết hàng. Icon `?` cạnh nhãn
+"Từ" / "Đến" của khoảng ngày nay có màu `text-body-subtle` như icon `?` ở các ô
+khác.
+
 ---
 
 ## 1.1.6 — 2026-09-28

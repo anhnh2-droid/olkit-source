@@ -17,6 +17,7 @@ import {
 import { OlScrollArea } from '../../scroll-area/scroll-area.component';
 import { OlIcon } from '../../icon/icon.component';
 import { OlFieldFrame } from '../shared/field-frame.component';
+import { OlFieldLabel } from '../shared/field-label.component';
 import type { FloatingVariant } from '../shared/field-tokens';
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
@@ -47,7 +48,7 @@ export type OlTimepickerAddonType = 'none' | 'left' | 'right';
 @Component({
   selector: 'ol-timepicker',
   standalone: true,
-  imports: [CommonModule, FormsModule, OlScrollArea, OlIcon, OlFieldFrame],
+  imports: [CommonModule, FormsModule, OlScrollArea, OlIcon, OlFieldFrame, OlFieldLabel],
   templateUrl: './timepicker.component.html',
   host: {
     // Họ form dùng chung một quy ước: host `block w-full`. Không khai thì thẻ

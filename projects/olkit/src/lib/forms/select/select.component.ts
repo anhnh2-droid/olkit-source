@@ -20,6 +20,7 @@ import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { OlIcon } from '../../icon/icon.component';
 import { OlFieldFrame } from '../shared/field-frame.component';
+import { OlFieldLabel } from '../shared/field-label.component';
 import type { FloatingVariant } from '../shared/field-tokens';
 import { FIELD_PADDING_X, type FieldSize } from '../shared/field-tokens';
 import { OlSpinner } from '../../spinner/spinner.component';
@@ -122,7 +123,7 @@ let nextSelectId = 0;
 @Component({
   selector: 'ol-select',
   standalone: true,
-  imports: [CommonModule, FormsModule, OlIcon, OlSpinner, OlFieldFrame],
+  imports: [CommonModule, FormsModule, OlIcon, OlSpinner, OlFieldFrame, OlFieldLabel],
   templateUrl: './select.component.html',
   host: {
     // Họ form dùng chung một quy ước: host `block w-full`. Không khai thì thẻ

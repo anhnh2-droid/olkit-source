@@ -24,6 +24,7 @@ import {
   FloatingVariant,
 } from '../forms/shared/field-tokens';
 import { OlFieldFrame } from '../forms/shared/field-frame.component';
+import { OlFieldLabel } from '../forms/shared/field-label.component';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/forms';
 import { OlDatepickerStateService } from './services/datepicker-state.service';
 import { OlDatepickerPopup } from './components/datepicker-popup/datepicker-popup.component';
@@ -37,7 +38,7 @@ let uniqueDatepickerId = 0;
 @Component({
   selector: 'ol-datepicker',
   standalone: true,
-  imports: [CommonModule, FormsModule, OlDatepickerPopup, OlIcon, OlFieldFrame],
+  imports: [CommonModule, FormsModule, OlDatepickerPopup, OlIcon, OlFieldFrame, OlFieldLabel],
   providers: [
     OlDatepickerStateService,
     {

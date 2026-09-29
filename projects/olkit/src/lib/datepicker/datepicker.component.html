@@ -18,12 +18,12 @@
     <div class="flex flex-col gap-1.5 w-full">
       <!-- Label -->
       @if (label() && !floatingLabel()) {
-        <label [for]="inputId()" class="flex items-center gap-1 text-sm font-medium text-heading">
-          <span>{{ label() }}</span>
-          @if (required()) {
-            <span class="text-fg-danger font-bold">*</span>
-          }
-        </label>
+        <ol-field-label
+          [text]="label()"
+          [forId]="inputId()"
+          [required]="required()"
+          [flush]="true"
+        />
       }
 
       <!-- Input Trigger Field -->

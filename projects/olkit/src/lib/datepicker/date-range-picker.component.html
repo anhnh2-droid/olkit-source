@@ -28,18 +28,13 @@
           <!-- From Input -->
           <div class="flex flex-col gap-1.5">
             @if (!floatingLabel()) {
-              <label
-                [for]="startInputId"
-                class="flex items-center gap-1 text-sm font-medium text-heading select-none"
-              >
-                <span>{{ fromLabel() }}</span>
-                @if (required()) {
-                  <span class="text-fg-danger font-bold">*</span>
-                }
-                @if (showInfoIcon()) {
-                  <ol-icon name="question-circle" size="xs" />
-                }
-              </label>
+              <ol-field-label
+                [text]="fromLabel()"
+                [forId]="startInputId"
+                [required]="required()"
+                [helpIcon]="showInfoIcon()"
+                [flush]="true"
+              />
             }
             <ol-field-frame
               [enabled]="floatingLabel()"
@@ -76,18 +71,13 @@
           <!-- To Input -->
           <div class="flex flex-col gap-1.5">
             @if (!floatingLabel()) {
-              <label
-                [for]="endInputId"
-                class="flex items-center gap-1 text-sm font-medium text-heading select-none"
-              >
-                <span>{{ toLabel() }}</span>
-                @if (required()) {
-                  <span class="text-fg-danger font-bold">*</span>
-                }
-                @if (showInfoIcon()) {
-                  <ol-icon name="question-circle" size="xs" />
-                }
-              </label>
+              <ol-field-label
+                [text]="toLabel()"
+                [forId]="endInputId"
+                [required]="required()"
+                [helpIcon]="showInfoIcon()"
+                [flush]="true"
+              />
             }
             <ol-field-frame
               [enabled]="floatingLabel()"
@@ -136,15 +126,12 @@
       } @else {
         <!-- Joined Single Container Variant -->
         @if (label() && !floatingLabel()) {
-          <label
-            [for]="startInputId"
-            class="flex items-center gap-1 text-sm font-medium text-heading"
-          >
-            <span>{{ label() }}</span>
-            @if (required()) {
-              <span class="text-fg-danger font-bold">*</span>
-            }
-          </label>
+          <ol-field-label
+            [text]="label()"
+            [forId]="startInputId"
+            [required]="required()"
+            [flush]="true"
+          />
         }
 
         <ol-field-frame

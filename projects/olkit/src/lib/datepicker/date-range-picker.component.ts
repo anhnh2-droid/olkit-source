@@ -24,6 +24,7 @@ import {
   FloatingVariant,
 } from '../forms/shared/field-tokens';
 import { OlFieldFrame } from '../forms/shared/field-frame.component';
+import { OlFieldLabel } from '../forms/shared/field-label.component';
 
 let nextRangeId = 0;
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/forms';
@@ -39,7 +40,7 @@ export type OlDateRangePickerVariant = 'dual-inputs' | 'joined';
 @Component({
   selector: 'ol-date-range-picker',
   standalone: true,
-  imports: [CommonModule, FormsModule, OlDatepickerPopup, OlIcon, OlFieldFrame],
+  imports: [CommonModule, FormsModule, OlDatepickerPopup, OlIcon, OlFieldFrame, OlFieldLabel],
   providers: [
     OlDatepickerStateService,
     {

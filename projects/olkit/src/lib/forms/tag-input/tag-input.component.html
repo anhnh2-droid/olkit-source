@@ -6,9 +6,7 @@
 -->
 <div class="w-full">
   @if (label() && !floatingLabel()) {
-    <label [for]="inputId()" class="block mb-1.5 text-sm font-medium text-heading">
-      {{ label() }}
-    </label>
+    <ol-field-label [text]="label()" [forId]="inputId()" />
   }
 
   <ol-field-frame

@@ -13,6 +13,7 @@ import {
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { OlIcon } from '../../icon/icon.component';
 import { OlFieldFrame } from '../shared/field-frame.component';
+import { OlFieldLabel } from '../shared/field-label.component';
 import type { FloatingVariant } from '../shared/field-tokens';
 import { CommonModule } from '@angular/common';
 
@@ -29,7 +30,7 @@ export type TagInputSize = 'sm' | 'base' | 'lg' | 'xl';
 @Component({
   selector: 'ol-tag-input',
   standalone: true,
-  imports: [CommonModule, FormsModule, OlIcon, OlFieldFrame],
+  imports: [CommonModule, FormsModule, OlIcon, OlFieldFrame, OlFieldLabel],
   templateUrl: './tag-input.component.html',
   host: {
     // Họ form dùng chung một quy ước: host `block w-full`. Không khai thì thẻ

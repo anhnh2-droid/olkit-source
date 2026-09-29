@@ -10,6 +10,7 @@ import {
 import { OlIcon } from '../../icon/icon.component';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { OlFieldFrame } from '../shared/field-frame.component';
+import { OlFieldLabel } from '../shared/field-label.component';
 import type { FloatingVariant } from '../shared/field-tokens';
 
 export type TextareaState = 'default' | 'error' | 'success';
@@ -19,7 +20,7 @@ let nextTextareaId = 0;
 @Component({
   selector: 'ol-textarea',
   standalone: true,
-  imports: [FormsModule, OlIcon, OlFieldFrame],
+  imports: [FormsModule, OlIcon, OlFieldFrame, OlFieldLabel],
   templateUrl: './textarea.component.html',
   host: {
     // Họ form dùng chung một quy ước: host `block w-full`. Không khai thì thẻ
