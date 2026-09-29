@@ -1,7 +1,38 @@
-import { Service, inject } from '@angular/core';
+import { InjectionToken, Provider, Service, inject } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { Observable, from, of } from 'rxjs';
 import { catchError, map, shareReplay, tap } from 'rxjs/operators';
+import { ICON_ALIASES } from './icon-aliases';
+import { CORE_ICONS } from './core.icons';
+
+/**
+ * Icon nơi dùng tự đăng ký — tên → SVG. Xem `provideOlIcons`.
+ */
+export const OL_ICONS = new InjectionToken<ReadonlyArray<Record<string, string>>>('OL_ICONS');
+
+/**
+ * Đăng ký icon import RIÊNG TỪNG CÁI — cách dùng tree-shake được.
+ *
+ * \`\`\`ts
+ * import { provideOlIcons } from '@edmicro/olkit';
+ * import { SOLAR_STAR_BOLD } from '@edmicro/olkit/icons/solar';
+ *
+ * bootstrapApplication(App, {
+ *   providers: [provideOlIcons({ 'solar:star-bold': SOLAR_STAR_BOLD })],
+ * });
+ * // rồi dùng như thường: thẻ ol-icon với name bằng đúng khoá đã đăng ký.
+ * \`\`\`
+ *
+ * Bundler chỉ giữ đúng các hằng được import; tên đã đăng ký thì `ol-icon` vẽ
+ * ngay, KHÔNG tải cả bộ (bộ Solar 10 MB). Tên chưa đăng ký vẫn chạy như cũ —
+ * tải bộ tương ứng lúc cần. Gọi nhiều lần được (mỗi lần một nhóm).
+ *
+ * Khai ở cấp ỨNG DỤNG (`bootstrapApplication` / `ApplicationConfig`):
+ * `OlIconService` là service gốc, không đọc provider của component con.
+ */
+export function provideOlIcons(icons: Record<string, string>): Provider[] {
+  return [{ provide: OL_ICONS, useValue: icons, multi: true }];
+}
 // Lazy-loaded registries by collection for better tree-shaking
 type IconRegistry = Record<string, () => string>;
 // import { OL_ICONS } from './icons.data'; // REMOVED - using tree-shakeable lazy-loaded registries
@@ -22,7 +53,27 @@ export class OlIconService {
   private readonly loadedRegistries = new Map<string, IconRegistry>();
   private readonly registryLoadingPromises = new Map<string, Promise<IconRegistry>>();
 
-  constructor() {}
+  /** Icon đăng ký qua `provideOlIcons` / `register` — tên đã chuẩn hoá → SVG. */
+  private readonly registered = new Map<string, string>();
+
+  constructor() {
+    for (const group of inject(OL_ICONS, { optional: true }) ?? []) this.register(group);
+  }
+
+  /**
+   * Đăng ký icon lúc chạy — cùng tác dụng với `provideOlIcons`, cho nơi cần
+   * thêm icon sau khi ứng dụng đã khởi động. Tên trùng thì bản sau thắng.
+   */
+  register(icons: Record<string, string>): void {
+    for (const [name, svg] of Object.entries(icons)) {
+      const norm = name.trim().toLowerCase();
+      this.registered.set(norm, svg);
+      // Xoá cache của tên này: đăng ký lại phải vẽ theo SVG mới.
+      for (const key of [...this.cache.keys()]) {
+        if (key.endsWith(`:${this.aliasMap[norm] || norm}`)) this.cache.delete(key);
+      }
+    }
+  }
 
   /**
    * Lấy SVG SafeHtml tức thì đồng bộ 0ms từ Lazy-Loaded Registries
@@ -46,6 +97,16 @@ export class OlIconService {
 
     const normName = name.trim().toLowerCase();
     const resolvedName = this.aliasMap[normName] || normName;
+
+    // Icon nơi dùng đăng ký, rồi bộ lõi — cả hai có sẵn, không phải tải bộ nào.
+    // Đăng ký đứng trước để nơi dùng thay được cả icon lõi.
+    const direct =
+      this.registered.get(normName) ?? this.registered.get(resolvedName) ?? CORE_ICONS[normName];
+    if (direct) {
+      const safe = this.sanitizer.bypassSecurityTrustHtml(this.cleanSvg(direct));
+      this.cache.set(key, safe);
+      return safe;
+    }
 
     // Try loaded registries (sync only - no async loading in getIconSync)
     for (const registry of this.loadedRegistries.values()) {
@@ -203,126 +264,8 @@ export class OlIconService {
     return promise;
   }
 
-  /**
-   * Alias map: ánh xạ tên icon thay thế sang tên chuẩn trong ICONS_REGISTRY.
-   * Hỗ trợ tree-shaking - chỉ bundle icons thực sử dụng.
-   */
-  private readonly aliasMap: Record<string, string> = {
-    /**
-     * `check` phải là DẤU TÍCH THUẦN, không vòng tròn bao quanh.
-     *
-     * `solar.registry.ts` (file SINH TỰ ĐỘNG) ánh xạ `check` sang
-     * `SOLAR_CHECK_CIRCLE_LINEAR` — icon có `<circle r="10">`. Đo
-     * /checkbox-radio ngày 2026-09-16: 10/10 ô đã chọn render vòng tròn quanh
-     * dấu tích, trong khi Figma `Checkbox input, Checked=True` (#1149:54710)
-     * vẽ MỘT path đặc, không circle.
-     *
-     * Sửa ở đây chứ không sửa registry: registry do
-     * `scripts/gen-registry-metadata.js` sinh lại, vá tay sẽ mất.
-     * 19 chỗ trong repo dùng `name="check"` đều là ngữ cảnh dấu tích.
-     */
-    check: 'lucide:check',
-
-    /**
-     * `close` phải là DẤU X THUẦN, không vòng tròn bao quanh — cùng lớp lỗi
-     * với `check` ngay trên.
-     *
-     * Registry KHÔNG có khoá `close` trần (tra cả 13.064 khoá: chỉ có
-     * `close-circle`, `close-square`, và `lucide:x` / `mynaui:x`). Nên 17 chỗ
-     * trong repo phải viết `name="close-circle"` — icon có `<circle r="10">`.
-     *
-     * Đọc Figma 2026-09-17: mọi node `close` trong `ol-select`, `ol-tag-input`,
-     * `ol-autocomplete-menu`, `ol-autocomplete-item`, `ol-alert`,
-     * `ol-modal-header`, `ol-modal-footer`, `ol-drawer-header` đều có
-     * **ellipse = 0** và đúng **1 VECTOR** — dấu X trần, KHÔNG vòng tròn.
-     * Code lệch Figma ở cả 7 component đo được.
-     *
-     * Sửa ở đây chứ không sửa registry: registry do
-     * `scripts/gen-registry-metadata.js` sinh lại, vá tay sẽ mất.
-     */
-    close: 'lucide:x',
-    x: 'lucide:x',
-
-    minus: 'lucide:minus',
-
-    /**
-     * `plus` phải là DẤU CỘNG THUẦN, cặp với `minus` ngay trên — cùng lớp lỗi
-     * với `check` và `close`.
-     *
-     * Registry KHÔNG có khoá `plus` trần (tra 13.241 khoá: chỉ `plus-minus`,
-     * `user-plus`, `user-plus-rounded`, và `lucide:plus` / `mynaui:plus`). Tên
-     * `plus` rơi vào một icon CÓ VÒNG TRÒN qua đường tra khác.
-     *
-     * Đo /forms 2026-09-17 trên `ol-input-counter`: nút `minus` render 1 path
-     * trần, nút `plus` ngay cạnh render kèm `<circle>` — hai nút cùng cặp mà
-     * một có vòng một không, lệch thấy rõ.
-     */
-    plus: 'lucide:plus',
-    share: 'screen-share',
-    'share-nodes': 'screen-share',
-    print: 'printer',
-    'file-copy': 'file',
-    'file-copy-alt': 'file',
-    'floppy-disk-alt': 'bookmark',
-    'search-minimalistic': 'minimalistic-magnifer',
-    'box-shadow': 'layers',
-    'grid-ruler': 'widget',
-    sparkles: 'star-shine',
-    'avatar-user': 'user-circle',
-    pattern: 'three-squares',
-    illustration: 'photo',
-    'logo-wave': 'onluyen-logo',
-    list: 'reorder',
-    palette: 'palette',
-    sun: 'sun',
-    moon: 'moon',
-    code: 'code-file',
-    bars: 'menu',
-    hamburger: 'menu',
-    'hamburger-menu': 'menu',
-    'inbox-full': 'inbox',
-    'academic-cap': 'square-academic-cap',
-    'adjustments-horizontal': 'sort-horizontal',
-    'adjustments-vertical': 'sort-vertical',
-    'alert-circle': 'danger-circle',
-    'alert-triangle': 'danger-triangle',
-    'align-center': 'mynaui:text-align-center',
-    'align-justify': 'lucide:text-align-justify',
-    'angle-down': 'chevron-down',
-    'angle-left': 'chevron-left',
-    'angle-right': 'chevron-right',
-    'arrow-right-to-bracket': 'lucide:arrow-right-to-line',
-    'arrows-repeat': 'mynaui:repeat',
-    'backward-step': 'lucide:step-back',
-    caption: 'lucide:closed-caption',
-    'cash-register': 'solar:cash-out-outline',
-    'chevron-sort': 'sort',
-    'code-branch': 'lucide:git-branch',
-    'desktop-computer': 'lucide:computer',
-    'dots-horizontal': 'menu-dots',
-    envelope: 'letter',
-    expand: 'lucide:expand',
-    'file-circle-plus': 'mynaui:file-plus',
-    'file-lines': 'file-text',
-    'forward-step': 'lucide:step-forward',
-    'insert-table-alt': 'mynaui:table',
-    'letter-italic': 'lucide:italic',
-    'letter-underline': 'lucide:underline',
-    'life-saver': 'lucide:life-buoy',
-    'list-music': 'lucide:list-music',
-    'mail-box': 'lucide:mailbox',
-    'message-square': 'lucide:message-square',
-    messages: 'mynaui:chat-messages',
-    'ordered-list': 'lucide:list-ordered',
-    'phone-hangup': 'lucide:phone-off',
-    photograph: 'photo',
-    'share-2': 'lucide:share-2',
-    'text-size': 'lucide:type',
-    'text-slash': 'lucide:remove-formatting',
-    'user-headset': 'lucide:headset',
-    'video-camera': 'lucide:video',
-    'volume-up': 'lucide:volume-2',
-  };
+  /** Bảng bí danh — xem `icon-aliases.ts` (dùng chung với script sinh bộ lõi). */
+  private readonly aliasMap = ICON_ALIASES;
 
   private normalizeKey(name: string, variant?: string): string {
     const v = variant || 'linear';

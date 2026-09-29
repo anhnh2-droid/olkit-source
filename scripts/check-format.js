@@ -63,7 +63,8 @@ const DUOI = new Set(['.ts', '.html', '.css', '.js', '.json', '.md']);
  * File SINH TỰ ĐỘNG — prettier đã chạy trong chính script sinh, quét lại chỉ
  * tốn thời gian. Khớp theo đường dẫn con để không phụ thuộc dấu phân cách.
  */
-const BO_QUA = ['lib/icon/collections/', 'lib/icon/registries/', '.metadata.ts'];
+// `olkit/icons/`: bản sao y hệt collections (scripts/sync-icon-entries.mjs).
+const BO_QUA = ['lib/icon/collections/', 'lib/icon/registries/', 'olkit/icons/', '.metadata.ts'];
 
 function liet(dir, ra = []) {
   for (const t of fs.readdirSync(dir, { withFileTypes: true })) {

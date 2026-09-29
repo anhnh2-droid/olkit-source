@@ -351,7 +351,10 @@ const BO_QUA = new Set([
  * sinh từ Iconify — tên hằng là TÊN ICON tiếng Anh (`LUCIDE_BAN`,
  * `MYNAUI_FILE`), không phải định danh do người viết đặt.
  */
-const MIEN_TRU = /node_modules|[/\\]dist[/\\]|[/\\]icon[/\\](collections|registries)[/\\]/;
+// `olkit/icons/<bộ>/src`: bản sao y hệt `icon/collections` (scripts/sync-icon-entries.mjs),
+// tên hằng theo tên icon gốc của từng bộ (LUCIDE_HAM là icon "ham" của Lucide).
+const MIEN_TRU =
+  /node_modules|[/\\]dist[/\\]|[/\\]icon[/\\](collections|registries)[/\\]|[/\\]olkit[/\\]icons[/\\][a-z]+[/\\]src[/\\]/;
 
 /**
  * XOÁ chú thích và chuỗi, giữ nguyên số dòng.

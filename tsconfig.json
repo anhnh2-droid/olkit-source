@@ -15,6 +15,7 @@
     "module": "preserve",
     "paths": {
       "@edmicro/olkit": ["./projects/olkit/src/public-api.ts"],
+      "@edmicro/olkit/icons/*": ["./projects/olkit/icons/*/index.ts"],
       "@edmicro/olkit/*": ["./projects/olkit/src/lib/*"]
     }
   },

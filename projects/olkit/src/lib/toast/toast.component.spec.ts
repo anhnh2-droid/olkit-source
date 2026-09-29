@@ -214,11 +214,16 @@ describe('OlToast', () => {
 
       const compiled = fixture.nativeElement;
       const img = compiled.querySelector('img');
-      // Nut dong cua toast cung chua <svg>, nen chi xet vung icon noi dung
-      const svg = compiled.querySelector('ol-icon svg');
+      // Nút đóng của toast cũng là một ol-icon (dấu ✕) — chỉ xét icon NỘI DUNG,
+      // tức ol-icon không nằm trong nút. Bản cũ lấy `ol-icon svg` bất kỳ và xanh
+      // nhờ ✕ chưa kịp vẽ trong jsdom; nay ✕ thuộc bộ icon lõi, vẽ ngay.
+      const contentIcons = [...compiled.querySelectorAll('ol-icon')].filter(
+        (i: Element) => !i.closest('button'),
+      );
+      expect(compiled.querySelector('button ol-icon svg')).toBeTruthy(); // đối chứng: ✕ có vẽ
 
       expect(img).toBeTruthy();
-      expect(svg).toBeFalsy();
+      expect(contentIcons.some((i: Element) => i.querySelector('svg'))).toBe(false);
     });
   });
 

@@ -18,6 +18,8 @@
     "check:api": "node scripts/check-docs-api.js",
     "check:format": "node scripts/check-format.js",
     "check:icons": "node scripts/check-icons.js",
+    "check:icon-core": "tsx scripts/gen-core-icons.mjs --check",
+    "check:icon-entries": "node scripts/sync-icon-entries.mjs --check",
     "check:radius:docs": "node scripts/check-radius-docs.js",
     "check:api:days": "node scripts/check-api-day-du.js",
     "check:mau-bien-the": "node scripts/check-mau-bien-the.js",

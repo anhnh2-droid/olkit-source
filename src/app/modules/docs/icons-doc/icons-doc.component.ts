@@ -15,6 +15,9 @@ import { OlIcon } from '../../../../../projects/olkit/src/lib/icon/icon.componen
 import { OlToastService } from '../../../../../projects/olkit/src/lib/toast/toast.service';
 import type { IconMetadata } from '../../../../../projects/olkit/src/lib/icon/registries/solar.metadata';
 import { searchIcons } from './icon-search';
+import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
+import { OlIconService } from '../../../../../projects/olkit/src/lib/icon/icon.service';
+import { SOLAR_STAR_BOLD, SOLAR_HOME_2_LINEAR } from '@edmicro/olkit/icons/solar';
 
 type IconCollectionId = 'solar' | 'mynaui' | 'olkit' | 'lucide';
 
@@ -40,6 +43,7 @@ interface BrowserIcon {
     DocApiTableComponent,
     DocPlaygroundComponent,
     DocVariantMatrixComponent,
+    DocExampleComponent,
   ],
   template: `
     <div class="space-y-6">
@@ -118,6 +122,19 @@ interface BrowserIcon {
           </p>
         </div>
       </div>
+
+      <app-doc-example
+        title="Import từng icon — tree-shaking"
+        description='Dùng name="solar:..." chưa đăng ký thì lúc cần phải tải NGUYÊN bộ (Solar 10 MB). Import đúng hằng cần dùng từ @edmicro/olkit/icons/&lt;bộ&gt; rồi provideOlIcons: bundler bỏ phần còn lại, icon vẽ ngay, không tải bộ nào. Đo 2026-09-29 trên app production: 2 icon Solar đăng ký → main.js 167 KB, không có file icon nào. Icon mà component tự dùng (✕, ✓, mũi tên, kính lúp…) đã có sẵn trong bộ lõi — không phải làm gì.'
+        [htmlCode]="treeShakeHtml"
+        [tsCode]="treeShakeTs"
+      >
+        <div class="flex items-center gap-4 py-2 text-heading" data-testid="icon-treeshake-demo">
+          <ol-icon name="solar:star-bold" size="lg" />
+          <ol-icon name="solar:home-2-linear" size="lg" />
+          <span class="text-xs text-body-subtle">Hai icon này đăng ký bằng hằng import riêng.</span>
+        </div>
+      </app-doc-example>
 
       <section class="grid grid-cols-1 gap-3 md:grid-cols-3" aria-label="Chọn bộ icon">
         @for (collection of collectionOptions; track collection.id) {
@@ -475,6 +492,25 @@ interface BrowserIcon {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IconsDocComponent {
+  protected readonly treeShakeHtml = `<ol-icon name="solar:star-bold" />
+<ol-icon name="solar:home-2-linear" />`;
+  protected readonly treeShakeTs = `// app.config.ts
+import { ApplicationConfig } from '@angular/core';
+import { provideOlIcons } from '@edmicro/olkit';
+import { SOLAR_STAR_BOLD, SOLAR_HOME_2_LINEAR } from '@edmicro/olkit/icons/solar';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    // Khoá = tên dùng trong name="...". Chỉ hằng được import mới vào bundle.
+    provideOlIcons({
+      'solar:star-bold': SOLAR_STAR_BOLD,
+      'solar:home-2-linear': SOLAR_HOME_2_LINEAR,
+    }),
+  ],
+};
+
+// Bốn bộ: @edmicro/olkit/icons/solar · /lucide · /mynaui · /olkit
+// Tên hằng: tên icon viết HOA, gạch nối thành gạch dưới — solar:star-bold → SOLAR_STAR_BOLD`;
   /**
    * Nút lọc: class nền và màu chữ phải nằm TRONG MỘT chuỗi.
    *
@@ -747,6 +783,11 @@ export class IconsDocComponent {
   });
 
   constructor() {
+    // Demo "Import từng icon": đăng ký lúc chạy, cùng tác dụng với provideOlIcons.
+    inject(OlIconService).register({
+      'solar:star-bold': SOLAR_STAR_BOLD,
+      'solar:home-2-linear': SOLAR_HOME_2_LINEAR,
+    });
     void this.selectCollection('solar');
   }
 

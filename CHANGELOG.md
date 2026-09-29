@@ -7,6 +7,35 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ---
 
+## Chưa phát hành
+
+### Thêm mới
+
+**Icon tree-shake được — bộ lõi + import từng icon.** Đo 2026-09-29 trên app
+production tối thiểu (ô nhập + select + nút + alert): trình duyệt tải
+**12,9 MB JS**, trong đó 10,4 MB là bộ Solar — mỗi icon component tự vẽ (✕,
+mũi tên, kính lúp…) nạp NGUYÊN bộ chứa nó.
+
+- **Bộ lõi** (`core.icons.ts`, 58 icon, sinh bởi `scripts/gen-core-icons.mjs`):
+  SVG của đúng các icon thư viện dùng, đóng gói sẵn. Cùng trang đó nay tải
+  **338 KB, 0 file icon**. Không cần làm gì.
+- **Import từng icon**: bốn entry mới `@edmicro/olkit/icons/solar` · `/lucide` ·
+  `/mynaui` · `/olkit`, kèm `provideOlIcons()`. Đăng ký 2 icon Solar → main.js
+  **167 KB**, không tải bộ nào.
+
+```ts
+import { provideOlIcons } from '@edmicro/olkit';
+import { SOLAR_STAR_BOLD } from '@edmicro/olkit/icons/solar';
+providers: [provideOlIcons({ 'solar:star-bold': SOLAR_STAR_BOLD })]
+```
+
+Cách dùng cũ `name="solar:..."` không đăng ký vẫn chạy (tải bộ lúc cần). Gói
+npm lớn hơn vì SVG có hai bản (registry lazy + entry import riêng) — hai phía
+không dùng chung được một module, xem `scripts/sync-icon-entries.mjs`.
+
+Guard mới: `check:icon-core` (bộ lõi khớp icon thư viện dùng),
+`check:icon-entries` (entry import riêng khớp nguồn từng byte).
+
 ## 1.1.7 — 2026-09-29
 
 > **Số hiệu là patch nhưng có một thay đổi PHÁ VỠ** — `ol-floating-label` đã

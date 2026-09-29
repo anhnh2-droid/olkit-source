@@ -14,7 +14,7 @@ const path = require('path');
 
 const GOC = path.join(__dirname, '..');
 const THU_MUC_REGISTRY = path.join(GOC, 'projects/olkit/src/lib/icon/registries');
-const DICH_VU_ICON = path.join(GOC, 'projects/olkit/src/lib/icon/icon.service.ts');
+const BANG_BI_DANH = path.join(GOC, 'projects/olkit/src/lib/icon/icon-aliases.ts');
 
 /** Mọi khoá tra được: khoá trần lẫn khoá có tiền tố bộ. */
 function docKhoaRegistry() {
@@ -41,14 +41,19 @@ function docKhoaRegistry() {
  */
 function docBiDanh() {
   const biDanh = new Set();
-  const noiDung = fs.readFileSync(DICH_VU_ICON, 'utf8');
-  const khoi = noiDung.match(/aliasMap[^{]*\{([\s\S]*?)\n\s*\};/);
-  if (!khoi) return biDanh;
+  const noiDung = fs.readFileSync(BANG_BI_DANH, 'utf8');
+  const khoi = noiDung.match(/ICON_ALIASES[^{]*\{([\s\S]*?)\n\};/);
   // `'ten-co-gach':` hoặc `tenTran:` — bỏ qua dòng trong chú thích.
   for (const dong of khoi[1].split('\n')) {
     const sach = dong.replace(/^\s*(\*|\/\/).*$/, '');
     const m = sach.match(/^\s*(?:'([^']+)'|([A-Za-z_$][\w$]*))\s*:/);
     if (m) biDanh.add(m[1] ?? m[2]);
+  }
+  // Đọc hỏng (đổi tên biến, dời file) trông giống hệt "không có bí danh" —
+  // bản trước trả Set rỗng im lặng, guard sẽ báo ma mọi `close`/`check`.
+  if (biDanh.size < 20) {
+    console.error(`SCRIPT HỎNG — chỉ đọc được ${biDanh.size} bí danh từ ${BANG_BI_DANH}.`);
+    process.exit(2);
   }
   return biDanh;
 }
@@ -329,6 +334,22 @@ if (batDuoc.has('ten-cot-khong-phai-icon')) {
 
 const luotGoi = [];
 quet(path.join(GOC, 'projects/olkit/src'), luotGoi);
+
+/**
+ * `--lib-names`: in tên icon mà CHÍNH THƯ VIỆN dùng (đã qua mẫu thử ở trên),
+ * cho `scripts/gen-core-icons.mjs` đóng gói sẵn — component tự vẽ icon mà không
+ * phải tải cả bộ 10 MB. Chỉ lấy tên có thật trong registry.
+ */
+if (process.argv.includes('--lib-names')) {
+  const ten = [...new Set(luotGoi.map((g) => g.ten))].filter((t) => hopLe.has(t)).sort();
+  if (ten.length < 20) {
+    console.error(`SCRIPT HỎNG — chỉ ra ${ten.length} tên icon của thư viện, quá ít.`);
+    process.exit(2);
+  }
+  process.stdout.write(JSON.stringify(ten));
+  process.exit(0);
+}
+
 quet(path.join(GOC, 'src/app'), luotGoi);
 
 if (!luotGoi.length) {
