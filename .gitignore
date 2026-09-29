@@ -18,7 +18,9 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 bun-debug.log*
-package-lock.json
+# package-lock.json KHÔNG ignore: thiếu nó thì clone mới với npm 10.9 (đi kèm
+# Node 22) sập ở `npm install` — lỗi `edgesOut` của npm khi tự tính cây peer
+# (đo 2026-09-29) — và mỗi lần clone kéo phiên bản khác nhau.
 bun.lock
 bun.lockb
 
