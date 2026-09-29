@@ -42,6 +42,28 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ### Thêm mới
 
+**Tìm kiếm và trạng thái trong menu — `ol-dropdown-search`, `ol-dropdown-state`.**
+Theo Figma `ol-dropdown-header` Type=Form và `ol-dropdown` Type=Đang tải /
+Rỗng / Không có kết quả.
+
+- `ol-dropdown-search`: ô tìm (`ol-input` cỡ sm, icon tìm) ở đầu menu. Mở
+  menu là con trỏ vào ô tìm; ↓ xuống mục đầu, Enter chọn mục đầu; đóng menu
+  thì xoá từ khoá. Tự ghim trên đỉnh khi menu cuộn. KHÔNG tự lọc — nơi dùng
+  lọc theo `[(query)]`, tại chỗ hoặc gọi máy chủ.
+- `ol-dropdown-state type="loading" | "empty" | "no-results"`: ba thanh xương
+  khi đang tải; câu mặc định "Chưa có mục nào" và "Không tìm thấy “…”", đổi được
+  bằng `heading` / `description`. `role="status"` để trình đọc màn hình báo.
+
+```html
+<ol-dropdown label="Môn học">
+  <ol-dropdown-search [(query)]="query" />
+  @for (s of filtered(); track s) { <ol-dropdown-item [label]="s" /> }
+  @empty { <ol-dropdown-state type="no-results" [query]="query()" /> }
+</ol-dropdown>
+```
+
+Tìm không dấu dùng `stripDiacritics` có sẵn ("ha" khớp "Hà").
+
 **Nhãn nằm ngang — `labelPosition="left"` + `labelWidth`.** Tám ô nhập
 (`ol-input`, `ol-textarea`, `ol-select`, `ol-autocomplete`, `ol-timepicker`,
 `ol-tag-input`, `ol-datepicker`, `ol-date-range-picker`) đặt được nhãn cùng

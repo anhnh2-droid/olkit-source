@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
@@ -17,6 +17,9 @@ import {
   OlSelect,
   SelectOption,
   OlInputCounter,
+  OlDropdownSearch,
+  OlDropdownState,
+  stripDiacritics,
 } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
@@ -30,6 +33,45 @@ import {
   DocApiMethod,
   DocApiTableComponent,
 } from '../../../common/doc-api-table/doc-api-table.component';
+
+/** Tìm không dấu: "ha" khớp "Hà", "dang" khớp "Đặng". */
+const matches = (text: string, query: string) =>
+  stripDiacritics(text).includes(stripDiacritics(query.trim()));
+
+const MEMBERS = [
+  { initials: 'TB', name: 'Trần Gia Bảo' },
+  { initials: 'TH', name: 'Phạm Thu Hà' },
+  { initials: 'NG', name: 'Ngô Hoàng Giang' },
+  { initials: 'DL', name: 'Đỗ Khánh Linh' },
+  { initials: 'MA', name: 'Nguyễn Minh Anh' },
+  { initials: 'PT', name: 'Lê Phương Trang' },
+  { initials: 'QH', name: 'Vũ Quang Huy' },
+  { initials: 'TN', name: 'Hoàng Thảo Nhi' },
+];
+const SUBJECTS = [
+  'Toán học',
+  'Ngữ văn',
+  'Tiếng Anh',
+  'Vật lý',
+  'Hoá học',
+  'Sinh học',
+  'Lịch sử',
+  'Địa lý',
+  'Giáo dục công dân',
+  'Tin học',
+  'Công nghệ',
+  'Âm nhạc',
+];
+const TEACHERS = [
+  'Đặng Thị Mai',
+  'Nguyễn Văn Hùng',
+  'Trần Quốc Toản',
+  'Lê Thị Hồng',
+  'Phạm Minh Đức',
+  'Bùi Thanh Hương',
+  'Đỗ Văn Nam',
+  'Vũ Thị Lan',
+];
 
 @Component({
   selector: 'app-dropdown-doc',
@@ -49,6 +91,8 @@ import {
     OlDatepicker,
     OlSelect,
     OlInputCounter,
+    OlDropdownSearch,
+    OlDropdownState,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -60,6 +104,62 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DropdownDocComponent {
+  // ── Tìm kiếm trong menu (ol-dropdown-search + ol-dropdown-state) ──
+  // 7. Chọn nhiều thành viên — lọc tại chỗ, không đóng khi chọn.
+  readonly memberQuery = signal('');
+  readonly memberPicked = signal<string[]>(['Ngô Hoàng Giang', 'Đỗ Khánh Linh']);
+  readonly members = computed(() => MEMBERS.filter((m) => matches(m.name, this.memberQuery())));
+  toggleMember(name: string): void {
+    this.memberPicked.update((list) =>
+      list.includes(name) ? list.filter((n) => n !== name) : [...list, name],
+    );
+  }
+
+  // 8. Danh sách cuộn — ô tìm ghim trên đỉnh.
+  readonly scrollQuery = signal('');
+  readonly scrollMembers = computed(() =>
+    MEMBERS.filter((m) => matches(m.name, this.scrollQuery())),
+  );
+
+  // Mẫu đầy đủ — (a) lọc tại chỗ.
+  readonly subjectQuery = signal('');
+  readonly subject = signal('Ngữ văn');
+  readonly subjects = computed(() => SUBJECTS.filter((s) => matches(s, this.subjectQuery())));
+
+  // Mẫu đầy đủ — (b) tìm trên máy chủ: Đang tải → có kết quả / không có kết quả.
+  readonly teacherQuery = signal('');
+  readonly teacherLoading = signal(false);
+  readonly teachers = signal<string[]>(TEACHERS.slice(0, 5));
+  readonly teacher = signal('');
+  private teacherRequest = 0;
+  /**
+   * Trễ LỆCH theo độ dài từ khoá (400–900ms): gõ nhanh "ng" rồi "ngu" thì câu
+   * trả lời cũ có thể về SAU câu mới. `teacherRequest` bỏ câu trả lời cũ —
+   * thiếu nó danh sách nhảy về kết quả của từ khoá trước.
+   */
+  searchTeachers(query: string): void {
+    this.teacherQuery.set(query);
+    const request = ++this.teacherRequest;
+    this.teacherLoading.set(true);
+    setTimeout(
+      () => {
+        if (request !== this.teacherRequest) return;
+        this.teachers.set(
+          query.trim() ? TEACHERS.filter((t) => matches(t, query)) : TEACHERS.slice(0, 5),
+        );
+        this.teacherLoading.set(false);
+      },
+      900 - (query.length % 3) * 250,
+    );
+  }
+
+  // Mẫu đầy đủ — (d) giữ từ khoá khi đóng, không tự focus.
+  readonly keepQuery = signal('');
+  readonly keptSubjects = computed(() => SUBJECTS.filter((s) => matches(s, this.keepQuery())));
+
+  // Mẫu đầy đủ — (c) chưa có dữ liệu.
+  readonly emptyQuery = signal('');
+
   // ── Sự kiện mở/đóng + slot triggerIcon + mục đang chọn ───────────
   readonly classes = signal<string[]>([]);
   readonly loadingClasses = signal<boolean>(false);
@@ -528,124 +628,103 @@ export class CheckboxDropdownDemoComponent {
 }`;
 
   // 7. Users Multi-Select Dropdown with Search
-  readonly usersMultiSelectHtml = `<ol-dropdown label="Chọn thành viên" menuClass="w-64 p-0">
-  <!-- Search Header -->
-  <div class="p-2.5 border-b border-default">
-    <div class="relative">
-      <ol-icon name="search" size="xs" class="absolute left-2.5 top-1/2 -translate-y-1/2 text-fg-disabled" />
-      <input
-        type="text"
-        placeholder="Tìm người dùng..."
-        class="w-full pl-8 pr-3 py-1.5 text-xs bg-neutral-secondary border border-default rounded-lg focus:outline-hidden focus:ring-1 focus:ring-brand-subtle text-heading"
-      />
+  readonly usersMultiSelectHtml = `<ol-dropdown label="Chọn thành viên" menuClass="w-64">
+  <ol-dropdown-search placeholder="Tìm người dùng" [(query)]="query" />
+
+  @for (m of members(); track m.name) {
+    <!-- menuitemcheckbox: bấm để chọn/bỏ, menu KHÔNG đóng -->
+    <div
+      role="menuitemcheckbox"
+      tabindex="0"
+      [attr.aria-checked]="picked().includes(m.name)"
+      class="flex cursor-pointer items-center justify-between gap-2 rounded-md p-2 hover:bg-neutral-secondary"
+      (click)="toggle(m.name)"
+      (keydown.enter)="toggle(m.name)"
+      (keydown.space)="toggle(m.name); $event.preventDefault()"
+    >
+      <span class="flex min-w-0 items-center gap-2">
+        <ol-avatar [text]="m.initials" size="xs" />
+        <span class="truncate text-sm text-heading">{{ m.name }}</span>
+      </span>
+      <ol-checkbox inert [checked]="picked().includes(m.name)" />
     </div>
-  </div>
+  } @empty {
+    <ol-dropdown-state type="no-results" [query]="query()" />
+  }
 
-  <!-- User List -->
-  <div class="p-1.5 max-h-60 overflow-y-auto space-y-0.5">
-    <div class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-neutral-secondary cursor-pointer">
-      <div class="flex items-center gap-2">
-        <ol-avatar text="TB" size="xs" />
-        <span class="text-xs font-medium text-heading">Trần Gia Bảo</span>
-      </div>
-      <ol-checkbox />
-    </div>
-
-    <div class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-neutral-secondary cursor-pointer">
-      <div class="flex items-center gap-2">
-        <ol-avatar text="TH" size="xs" />
-        <span class="text-xs font-medium text-heading">Phạm Thu Hà</span>
-      </div>
-      <ol-checkbox />
-    </div>
-
-    <div class="flex items-center justify-between px-2.5 py-2 rounded-lg bg-brand-softer/70 cursor-pointer">
-      <div class="flex items-center gap-2">
-        <ol-avatar text="NG" size="xs" />
-        <span class="text-xs font-semibold text-fg-brand">Ngô Hoàng Giang</span>
-      </div>
-      <ol-checkbox [checked]="true" />
-    </div>
-
-    <div class="flex items-center justify-between px-2.5 py-2 rounded-lg bg-brand-softer/70 cursor-pointer">
-      <div class="flex items-center gap-2">
-        <ol-avatar text="DL" size="xs" />
-        <span class="text-xs font-semibold text-fg-brand">Đỗ Khánh Linh</span>
-      </div>
-      <ol-checkbox [checked]="true" />
-    </div>
-  </div>
-
-  <!-- Sticky Footer Action -->
-  <div class="p-2 border-t border-default">
-    <button class="w-full py-1.5 text-xs font-semibold text-fg-danger bg-danger-soft hover:bg-danger-soft/40 rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
-      <ol-icon name="trash" size="xs" />
-      <span>Xoá người dùng đã chọn</span>
-    </button>
-  </div>
-</ol-dropdown>`;
-
-  readonly usersMultiSelectTs = `import { Component } from '@angular/core';
-import { OlDropdown, OlAvatar, OlCheckbox, OlIcon } from '@edmicro/olkit';
-
-@Component({
-  selector: 'app-users-dropdown-demo',
-  standalone: true,
-  imports: [OlDropdown, OlAvatar, OlCheckbox, OlIcon],
-  templateUrl: './users-dropdown-demo.component.html'
-})
-export class UsersDropdownDemoComponent {}`;
-
-  // 8. With Scroll Dropdown
-  readonly withScrollHtml = `<ol-dropdown label="Danh sách cuộn (Scrollable)" menuClass="w-64 p-0">
-  <!-- Sticky Header -->
-  <div class="p-2.5 border-b border-default sticky top-0 bg-neutral-primary z-10">
-    <input
-      type="text"
-      placeholder="Tìm người dùng..."
-      class="w-full px-3 py-1.5 text-xs bg-neutral-secondary border border-default rounded-lg focus:outline-hidden focus:ring-1 focus:ring-brand-subtle text-heading"
-    />
-  </div>
-
-  <!-- Scroll Area -->
-  <div class="p-1.5 max-h-52 overflow-y-auto space-y-0.5">
-    <div class="flex items-center justify-between px-2.5 py-1.5 text-xs hover:bg-neutral-secondary rounded-lg cursor-pointer">
-      <span class="font-medium text-heading">1. Nguyễn Minh Anh</span>
-      <ol-checkbox />
-    </div>
-    <div class="flex items-center justify-between px-2.5 py-1.5 text-xs bg-brand-softer text-fg-brand font-semibold rounded-lg cursor-pointer">
-      <span>2. Phạm Thu Hà</span>
-      <ol-checkbox [checked]="true" />
-    </div>
-    <div class="flex items-center justify-between px-2.5 py-1.5 text-xs hover:bg-neutral-secondary rounded-lg cursor-pointer">
-      <span class="font-medium text-heading">3. Đỗ Khánh Linh</span>
-      <ol-checkbox />
-    </div>
-    <div class="flex items-center justify-between px-2.5 py-1.5 text-xs bg-brand-softer text-fg-brand font-semibold rounded-lg cursor-pointer">
-      <span>4. Ngô Hoàng Giang</span>
-      <ol-checkbox [checked]="true" />
-    </div>
-  </div>
-
-  <!-- Sticky Footer -->
-  <div class="p-2 border-t border-default sticky bottom-0 bg-neutral-primary">
-    <ol-button size="sm" color="brand" class="w-full justify-center">
-      <ol-icon name="plus" size="xs" class="mr-1" />
-      <span>Thêm người dùng</span>
+  <div class="border-t border-default pt-2">
+    <ol-button size="xs" color="danger" [outline]="true" class="w-full [&>button]:w-full"
+      [disabled]="!picked().length" (click)="picked.set([])">
+      Bỏ chọn tất cả ({{ picked().length }})
     </ol-button>
   </div>
 </ol-dropdown>`;
 
-  readonly withScrollTs = `import { Component } from '@angular/core';
-import { OlDropdown, OlButton, OlCheckbox, OlIcon } from '@edmicro/olkit';
+  readonly usersMultiSelectTs = `import { Component, computed, signal } from '@angular/core';
+import {
+  OlAvatar, OlButton, OlCheckbox, OlDropdown, OlDropdownSearch, OlDropdownState, stripDiacritics,
+} from '@edmicro/olkit';
+
+const MEMBERS = [
+  { initials: 'TB', name: 'Trần Gia Bảo' },
+  { initials: 'TH', name: 'Phạm Thu Hà' },
+  { initials: 'NG', name: 'Ngô Hoàng Giang' },
+];
+
+@Component({
+  selector: 'app-users-dropdown-demo',
+  standalone: true,
+  imports: [OlDropdown, OlDropdownSearch, OlDropdownState, OlAvatar, OlCheckbox, OlButton],
+  templateUrl: './users-dropdown-demo.component.html'
+})
+export class UsersDropdownDemoComponent {
+  query = signal('');
+  picked = signal<string[]>([]);
+  // Tìm không dấu: "ha" khớp "Hà".
+  members = computed(() =>
+    MEMBERS.filter((m) => stripDiacritics(m.name).includes(stripDiacritics(this.query().trim()))),
+  );
+  toggle(name: string) {
+    this.picked.update((l) => (l.includes(name) ? l.filter((n) => n !== name) : [...l, name]));
+  }
+}`;
+
+  // 8. With Scroll Dropdown
+  readonly withScrollHtml = `<!-- Menu tự cuộn; ô tìm tự ghim trên đỉnh (sticky), chân menu ghim dưới đáy -->
+<ol-dropdown label="Danh sách cuộn (Scrollable)" menuClass="w-64 max-h-72 overflow-y-auto">
+  <ol-dropdown-search placeholder="Tìm người dùng" [(query)]="query" />
+
+  @for (m of members(); track m.name; let i = $index) {
+    <ol-dropdown-item [label]="i + 1 + '. ' + m.name" />
+  } @empty {
+    <ol-dropdown-state type="no-results" [query]="query()" />
+  }
+
+  <div class="sticky -bottom-2 -mb-2 border-t border-default bg-neutral-primary py-2">
+    <ol-button size="xs" color="brand" class="w-full [&>button]:w-full">
+      <ol-icon name="plus" size="xs" />
+      Thêm người dùng
+    </ol-button>
+  </div>
+</ol-dropdown>`;
+
+  readonly withScrollTs = `import { Component, computed, signal } from '@angular/core';
+import {
+  OlButton, OlDropdown, OlDropdownItem, OlDropdownSearch, OlDropdownState, OlIcon, stripDiacritics,
+} from '@edmicro/olkit';
 
 @Component({
   selector: 'app-scroll-dropdown-demo',
   standalone: true,
-  imports: [OlDropdown, OlButton, OlCheckbox, OlIcon],
+  imports: [OlDropdown, OlDropdownItem, OlDropdownSearch, OlDropdownState, OlButton, OlIcon],
   templateUrl: './scroll-dropdown-demo.component.html'
 })
-export class ScrollDropdownDemoComponent {}`;
+export class ScrollDropdownDemoComponent {
+  query = signal('');
+  members = computed(() =>
+    MEMBERS.filter((m) => stripDiacritics(m.name).includes(stripDiacritics(this.query().trim()))),
+  );
+}`;
 
   // 9. Heading & Button Dropdown
   readonly headingButtonHtml = `<ol-dropdown label="Bộ sưu tập bài giảng" menuClass="w-64">
@@ -1170,57 +1249,117 @@ import {
 export class TriggersDropdownDemoComponent {}`;
 
   // 19. 4 System States (Ready to use)
-  readonly systemStatesHtml = `<div class="grid grid-cols-1 md:grid-cols-4 gap-4 py-2">
-  <!-- 1. Có dữ liệu -->
-  <div class="p-4 rounded-md border border-default bg-neutral-primary">
-    <div class="text-xs font-bold text-body-subtle uppercase tracking-wider mb-2">1 · Có dữ liệu</div>
-    <div class="space-y-1">
-      <div class="px-3 py-1.5 text-xs rounded-lg hover:bg-neutral-secondary cursor-pointer text-heading">Tất cả lớp</div>
-      <div class="px-3 py-1.5 text-xs rounded-lg hover:bg-neutral-secondary cursor-pointer text-heading">Lớp 12A1</div>
-      <div class="px-3 py-1.5 text-xs rounded-lg bg-brand-softer text-fg-brand font-semibold cursor-pointer">Lớp 11B1</div>
-      <div class="px-3 py-1.5 text-xs rounded-lg hover:bg-neutral-secondary cursor-pointer text-heading">Lớp 10C3</div>
-    </div>
-  </div>
+  // 8b. Tìm kiếm trong menu — mẫu đầy đủ
+  readonly searchFullHtml = `<!-- (a) Lọc tại chỗ -->
+<ol-dropdown [label]="'Môn: ' + subject()" menuClass="w-60 max-h-80 overflow-y-auto">
+  <ol-dropdown-search placeholder="Tìm môn học" [(query)]="subjectQuery" />
+  @for (s of subjects(); track s) {
+    <ol-dropdown-item [label]="s" [selected]="s === subject()" (itemClick)="subject.set(s)" />
+  } @empty {
+    <ol-dropdown-state type="no-results" [query]="subjectQuery()" />
+  }
+</ol-dropdown>
 
-  <!-- 2. Đang tải -->
-  <div class="p-4 rounded-md border border-default bg-neutral-primary">
-    <div class="text-xs font-bold text-fg-brand uppercase tracking-wider mb-2">2 · Đang tải (Skeleton)</div>
-    <div class="space-y-2.5 animate-pulse py-2">
-      <div class="h-4 bg-neutral-tertiary rounded-md w-3/4"></div>
-      <div class="h-4 bg-neutral-tertiary rounded-md w-full"></div>
-      <div class="h-4 bg-neutral-tertiary rounded-md w-5/6"></div>
-      <div class="h-4 bg-neutral-tertiary rounded-md w-2/3"></div>
-    </div>
-  </div>
+<!-- (b) Tìm trên máy chủ: Đang tải → kết quả / không có kết quả -->
+<ol-dropdown [label]="teacher() || 'Chọn giáo viên'" menuClass="w-64">
+  <ol-dropdown-search
+    placeholder="Tìm giáo viên"
+    [query]="teacherQuery()"
+    (queryChange)="searchTeachers($event)"
+  />
+  @if (loading()) {
+    <ol-dropdown-state type="loading" />
+  } @else {
+    @for (t of teachers(); track t) {
+      <ol-dropdown-item [label]="t" [selected]="t === teacher()" (itemClick)="teacher.set(t)" />
+    } @empty {
+      <ol-dropdown-state type="no-results" [query]="teacherQuery()" />
+    }
+  }
+</ol-dropdown>
 
-  <!-- 3. Rỗng -->
-  <div class="p-4 rounded-md border border-default bg-neutral-primary text-center">
-    <div class="text-xs font-bold text-fg-warning uppercase tracking-wider mb-2">3 · Rỗng (Empty)</div>
-    <div class="py-4">
-      <ol-icon name="folder" size="lg" class="text-fg-disabled mx-auto mb-1" />
-      <div class="text-xs font-semibold text-body">Chưa có dữ liệu</div>
-      <div class="text-[11px] text-body-subtle">Danh sách hiện đang trống</div>
-    </div>
-  </div>
+<!-- (d) Giữ từ khoá khi đóng, không tự đưa con trỏ vào ô tìm -->
+<ol-dropdown label="Bộ lọc môn (giữ từ khoá)" menuClass="w-60 max-h-80 overflow-y-auto">
+  <ol-dropdown-search placeholder="Lọc môn" [autofocus]="false" [clearOnClose]="false" [(query)]="keepQuery" />
+  @for (s of keptSubjects(); track s) {
+    <ol-dropdown-item [label]="s" />
+  } @empty {
+    <ol-dropdown-state type="no-results" [query]="keepQuery()" />
+  }
+</ol-dropdown>
 
-  <!-- 4. Không có kết quả -->
-  <div class="p-4 rounded-md border border-default bg-neutral-primary text-center">
-    <div class="text-xs font-bold text-fg-danger uppercase tracking-wider mb-2">4 · Không có kết quả</div>
-    <div class="py-4">
-      <ol-icon name="search" size="lg" class="text-fg-disabled mx-auto mb-1" />
-      <div class="text-xs font-semibold text-body">Không tìm thấy kết quả</div>
-      <div class="text-[11px] text-body-subtle">Thử tìm kiếm với từ khoá khác</div>
-    </div>
-  </div>
-</div>`;
+<!-- (c) Chưa có dữ liệu -->
+<ol-dropdown label="Lớp đang dạy" menuClass="w-60">
+  <ol-dropdown-search placeholder="Tìm lớp" [(query)]="classQuery" />
+  <ol-dropdown-state type="empty" heading="Chưa có lớp nào"
+    description="Lớp sẽ hiện khi nhà trường phân công." />
+</ol-dropdown>`;
+
+  readonly searchFullTs = `import { Component, computed, inject, signal } from '@angular/core';
+import {
+  OlDropdown, OlDropdownItem, OlDropdownSearch, OlDropdownState, stripDiacritics,
+} from '@edmicro/olkit';
+import { TeacherApi } from './teacher-api';
+
+const matches = (text: string, q: string) =>
+  stripDiacritics(text).includes(stripDiacritics(q.trim()));
+
+@Component({
+  selector: 'app-search-dropdown-demo',
+  standalone: true,
+  imports: [OlDropdown, OlDropdownItem, OlDropdownSearch, OlDropdownState],
+  templateUrl: './search-dropdown-demo.component.html'
+})
+export class SearchDropdownDemoComponent {
+  private api = inject(TeacherApi);
+
+  // (a) Lọc tại chỗ
+  subjectQuery = signal('');
+  subject = signal('Ngữ văn');
+  subjects = computed(() => SUBJECTS.filter((s) => matches(s, this.subjectQuery())));
+
+  // (b) Tìm trên máy chủ
+  teacherQuery = signal('');
+  teacher = signal('');
+  teachers = signal<string[]>([]);
+  loading = signal(false);
+  private request = 0;
+
+  searchTeachers(query: string) {
+    this.teacherQuery.set(query);
+    // Bỏ câu trả lời CŨ: gõ nhanh thì kết quả của từ khoá trước có thể về sau.
+    const id = ++this.request;
+    this.loading.set(true);
+    this.api.search(query).subscribe((list) => {
+      if (id !== this.request) return;
+      this.teachers.set(list);
+      this.loading.set(false);
+    });
+  }
+
+  // (c) Chưa có dữ liệu
+  classQuery = signal('');
+}`;
+
+  readonly systemStatesHtml = `<!-- Có dữ liệu: các ol-dropdown-item như thường -->
+
+<!-- Đang tải: ba thanh xương -->
+<ol-dropdown-state type="loading" />
+
+<!-- Rỗng: câu mặc định "Chưa có mục nào", đổi được bằng heading / description -->
+<ol-dropdown-state type="empty" />
+<ol-dropdown-state type="empty" heading="Chưa có lớp nào" description="Lớp sẽ hiện khi nhà trường phân công." />
+
+<!-- Không có kết quả: chèn từ khoá vào câu -->
+<ol-dropdown-state type="no-results" query="Đạo hàm" />`;
 
   readonly systemStatesTs = `import { Component } from '@angular/core';
-import { OlIcon } from '@edmicro/olkit';
+import { OlDropdownState } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-system-states-demo',
   standalone: true,
-  imports: [OlIcon],
+  imports: [OlDropdownState],
   templateUrl: './system-states-demo.component.html'
 })
 export class SystemStatesDemoComponent {}`;
@@ -1360,6 +1499,77 @@ import { OlDropdown, OlDropdownItem, OlDropdownHeader, OlAvatar } from '@edmicro
   templateUrl: './my-component.html',
 })
 export class MyComponent {}`;
+
+  readonly searchProperties: DocApiProperty[] = [
+    {
+      name: 'query',
+      type: 'model<string>',
+      default: "''",
+      description:
+        'Từ khoá đang gõ. Component KHÔNG tự lọc — nơi dùng lọc danh sách theo query (tại chỗ hoặc gọi máy chủ).',
+    },
+    {
+      name: 'placeholder',
+      type: 'string',
+      default: "'Tìm kiếm'",
+      description: 'Chữ gợi ý trong ô tìm; cũng là tên trợ năng khi không có ariaLabel.',
+    },
+    {
+      name: 'ariaLabel',
+      type: 'string',
+      default: "''",
+      description: 'Tên trợ năng của ô tìm, khi placeholder chưa đủ nghĩa.',
+    },
+    {
+      name: 'autofocus',
+      type: 'boolean',
+      default: 'true',
+      description: 'Mở menu thì đưa con trỏ vào ô tìm.',
+    },
+    {
+      name: 'clearOnClose',
+      type: 'boolean',
+      default: 'true',
+      description: 'Đóng menu thì xoá từ khoá — mở lại thấy đủ danh sách.',
+    },
+  ];
+
+  readonly searchEvents: DocApiEvent[] = [
+    {
+      name: 'queryChange',
+      type: 'string',
+      description:
+        'Phát mỗi lần từ khoá đổi (kể cả khi xoá lúc đóng menu). Dùng để gọi máy chủ; nhớ bỏ câu trả lời cũ.',
+    },
+  ];
+
+  readonly stateProperties: DocApiProperty[] = [
+    {
+      name: 'type',
+      type: "'loading' | 'empty' | 'no-results'",
+      default: "'empty'",
+      description:
+        'Đang tải (3 thanh xương) · Rỗng (chưa có dữ liệu) · Không có kết quả (đã tìm mà không ra). Figma #5266:29107.',
+    },
+    {
+      name: 'heading',
+      type: 'string',
+      default: "''",
+      description: 'Tiêu đề; bỏ trống thì dùng câu mặc định theo type.',
+    },
+    {
+      name: 'description',
+      type: 'string',
+      default: "''",
+      description: 'Dòng phụ; bỏ trống thì dùng câu mặc định theo type.',
+    },
+    {
+      name: 'query',
+      type: 'string',
+      default: "''",
+      description: 'Từ khoá vừa tìm — chèn vào câu mặc định: Không tìm thấy “…”.',
+    },
+  ];
 
   readonly headerProperties: DocApiProperty[] = [
     {

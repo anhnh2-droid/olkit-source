@@ -436,71 +436,37 @@
     [tsCode]="usersMultiSelectTs"
   >
     <div class="py-2">
-      <ol-dropdown label="Chọn thành viên" menuClass="w-64 p-0">
-        <!-- Search Header -->
-        <div class="p-2.5 border-b border-default">
-          <div class="relative">
-            <ol-icon
-              name="search"
-              size="xs"
-              class="absolute left-2.5 top-1/2 -translate-y-1/2 text-body-subtle"
-            />
-            <input
-              type="text"
-              placeholder="Tìm người dùng..."
-              class="w-full pl-8 pr-3 py-1.5 text-xs bg-neutral-secondary border border-default rounded-lg focus:outline-hidden focus:ring-1 focus:ring-brand-subtle text-heading"
-            />
-          </div>
-        </div>
-
-        <!-- User List -->
-        <div class="p-1.5 max-h-60 overflow-y-auto space-y-0.5">
+      <ol-dropdown label="Chọn thành viên" menuClass="w-64">
+        <ol-dropdown-search placeholder="Tìm người dùng" [(query)]="memberQuery" />
+        @for (m of members(); track m.name) {
           <div
-            class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-neutral-secondary cursor-pointer"
+            role="menuitemcheckbox"
+            tabindex="0"
+            [attr.aria-checked]="memberPicked().includes(m.name)"
+            class="flex cursor-pointer items-center justify-between gap-2 rounded-md p-2 hover:bg-neutral-secondary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-subtle"
+            (click)="toggleMember(m.name)"
+            (keydown.enter)="toggleMember(m.name)"
+            (keydown.space)="toggleMember(m.name); $event.preventDefault()"
           >
-            <div class="flex items-center gap-2">
-              <ol-avatar text="TB" size="xs" />
-              <span class="text-xs font-medium text-heading">Trần Gia Bảo</span>
-            </div>
-            <ol-checkbox />
+            <span class="flex min-w-0 items-center gap-2">
+              <ol-avatar [text]="m.initials" size="xs" />
+              <span class="truncate text-sm text-heading">{{ m.name }}</span>
+            </span>
+            <ol-checkbox inert [checked]="memberPicked().includes(m.name)" />
           </div>
-
-          <div
-            class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-neutral-secondary cursor-pointer"
+        } @empty {
+          <ol-dropdown-state type="no-results" [query]="memberQuery()" />
+        }
+        <div class="border-t border-default pt-2">
+          <ol-button
+            size="xs"
+            color="danger"
+            [outline]="true"
+            class="w-full [&>button]:w-full"
+            [disabled]="!memberPicked().length"
+            (click)="memberPicked.set([])"
           >
-            <div class="flex items-center gap-2">
-              <ol-avatar text="TH" size="xs" />
-              <span class="text-xs font-medium text-heading">Phạm Thu Hà</span>
-            </div>
-            <ol-checkbox />
-          </div>
-
-          <div
-            class="flex items-center justify-between px-2.5 py-2 rounded-lg bg-brand-softer/70 cursor-pointer"
-          >
-            <div class="flex items-center gap-2">
-              <ol-avatar text="NG" size="xs" />
-              <span class="text-xs font-semibold text-fg-brand">Ngô Hoàng Giang</span>
-            </div>
-            <ol-checkbox [checked]="true" />
-          </div>
-
-          <div
-            class="flex items-center justify-between px-2.5 py-2 rounded-lg bg-brand-softer/70 cursor-pointer"
-          >
-            <div class="flex items-center gap-2">
-              <ol-avatar text="DL" size="xs" />
-              <span class="text-xs font-semibold text-fg-brand">Đỗ Khánh Linh</span>
-            </div>
-            <ol-checkbox [checked]="true" />
-          </div>
-        </div>
-
-        <!-- Sticky Footer Action -->
-        <div class="p-2 border-t border-default">
-          <ol-button size="sm" color="danger" [outline]="true" class="w-full justify-center">
-            <ol-icon name="trash" size="xs" class="mr-1" />
-            <span>Xoá người dùng đã chọn</span>
+            Bỏ chọn tất cả ({{ memberPicked().length }})
           </ol-button>
         </div>
       </ol-dropdown>
@@ -515,64 +481,104 @@
     [tsCode]="withScrollTs"
   >
     <div class="py-2">
-      <ol-dropdown label="Danh sách cuộn (Scrollable)" menuClass="w-64 p-0">
-        <!-- Sticky Header -->
-        <div class="p-2.5 border-b border-default sticky top-0 bg-neutral-primary z-10">
-          <input
-            type="text"
-            placeholder="Tìm người dùng..."
-            class="w-full px-3 py-1.5 text-xs bg-neutral-secondary border border-default rounded-lg focus:outline-hidden focus:ring-1 focus:ring-brand-subtle text-heading"
-          />
-        </div>
-
-        <!-- Scroll Area (Height 200px) -->
-        <div class="p-1.5 max-h-52 overflow-y-auto space-y-0.5">
-          <div
-            class="flex items-center justify-between px-2.5 py-1.5 text-xs hover:bg-neutral-secondary rounded-lg cursor-pointer"
-          >
-            <span class="font-medium text-heading">1. Nguyễn Minh Anh</span>
-            <ol-checkbox />
-          </div>
-          <div
-            class="flex items-center justify-between px-2.5 py-1.5 text-xs bg-brand-softer text-fg-brand font-semibold rounded-lg cursor-pointer"
-          >
-            <span>2. Phạm Thu Hà</span>
-            <ol-checkbox [checked]="true" />
-          </div>
-          <div
-            class="flex items-center justify-between px-2.5 py-1.5 text-xs hover:bg-neutral-secondary rounded-lg cursor-pointer"
-          >
-            <span class="font-medium text-heading">3. Đỗ Khánh Linh</span>
-            <ol-checkbox />
-          </div>
-          <div
-            class="flex items-center justify-between px-2.5 py-1.5 text-xs bg-brand-softer text-fg-brand font-semibold rounded-lg cursor-pointer"
-          >
-            <span>4. Ngô Hoàng Giang</span>
-            <ol-checkbox [checked]="true" />
-          </div>
-          <div
-            class="flex items-center justify-between px-2.5 py-1.5 text-xs hover:bg-neutral-secondary rounded-lg cursor-pointer"
-          >
-            <span class="font-medium text-heading">5. Trần Gia Bảo</span>
-            <ol-checkbox />
-          </div>
-          <div
-            class="flex items-center justify-between px-2.5 py-1.5 text-xs hover:bg-neutral-secondary rounded-lg cursor-pointer"
-          >
-            <span class="font-medium text-heading">6. Lê Phương Trang</span>
-            <ol-checkbox />
-          </div>
-        </div>
-
-        <!-- Sticky Footer -->
-        <div class="p-2 border-t border-default sticky bottom-0 bg-neutral-primary">
-          <ol-button size="sm" color="brand" class="w-full justify-center">
-            <ol-icon name="plus" size="xs" class="mr-1" />
-            <span>Thêm người dùng</span>
+      <ol-dropdown label="Danh sách cuộn (Scrollable)" menuClass="w-64 max-h-72 overflow-y-auto">
+        <ol-dropdown-search placeholder="Tìm người dùng" [(query)]="scrollQuery" />
+        @for (m of scrollMembers(); track m.name; let i = $index) {
+          <ol-dropdown-item [label]="i + 1 + '. ' + m.name" />
+        } @empty {
+          <ol-dropdown-state type="no-results" [query]="scrollQuery()" />
+        }
+        <div class="sticky -bottom-2 -mb-2 border-t border-default bg-neutral-primary py-2">
+          <ol-button size="xs" color="brand" class="w-full [&>button]:w-full">
+            <ol-icon name="plus" size="xs" />
+            Thêm người dùng
           </ol-button>
         </div>
       </ol-dropdown>
+    </div>
+  </app-doc-example>
+
+  <!-- 8b. Tìm kiếm trong menu — mẫu đầy đủ -->
+  <app-doc-example
+    title="8b. Tìm kiếm trong menu — mẫu đầy đủ (ol-dropdown-search + ol-dropdown-state)"
+    description='Ô tìm ở đầu menu theo Figma ol-dropdown-header Type=Form: mở menu là con trỏ vào ô tìm, gõ không dấu vẫn ra ("ha" khớp "Hà"), ↓ xuống mục đầu, Enter chọn mục đầu, Esc đóng. Menu lấy dữ liệu từ máy chủ phải đủ bốn trạng thái: có dữ liệu · Đang tải · Rỗng · Không có kết quả (Figma #5266:29107). Thử gõ "xyz" ở cả ba menu.'
+    [htmlCode]="searchFullHtml"
+    [tsCode]="searchFullTs"
+  >
+    <div
+      class="grid grid-cols-1 gap-6 py-2 sm:grid-cols-2 lg:grid-cols-4"
+      data-testid="dropdown-search-demo"
+    >
+      <div class="flex flex-col gap-2">
+        <span class="text-xs font-medium text-body-subtle">Lọc tại chỗ</span>
+        <ol-dropdown [label]="'Môn: ' + subject()" menuClass="w-60 max-h-80 overflow-y-auto">
+          <ol-dropdown-search placeholder="Tìm môn học" [(query)]="subjectQuery" />
+          @for (s of subjects(); track s) {
+            <ol-dropdown-item
+              [label]="s"
+              [selected]="s === subject()"
+              (itemClick)="subject.set(s)"
+            />
+          } @empty {
+            <ol-dropdown-state type="no-results" [query]="subjectQuery()" />
+          }
+        </ol-dropdown>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <span class="text-xs font-medium text-body-subtle">Tìm trên máy chủ (có Đang tải)</span>
+        <ol-dropdown [label]="teacher() || 'Chọn giáo viên'" menuClass="w-64">
+          <ol-dropdown-search
+            placeholder="Tìm giáo viên"
+            [query]="teacherQuery()"
+            (queryChange)="searchTeachers($event)"
+          />
+          @if (teacherLoading()) {
+            <ol-dropdown-state type="loading" />
+          } @else {
+            @for (t of teachers(); track t) {
+              <ol-dropdown-item
+                [label]="t"
+                [selected]="t === teacher()"
+                (itemClick)="teacher.set(t)"
+              />
+            } @empty {
+              <ol-dropdown-state type="no-results" [query]="teacherQuery()" />
+            }
+          }
+        </ol-dropdown>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <span class="text-xs font-medium text-body-subtle">Chưa có dữ liệu</span>
+        <ol-dropdown label="Lớp đang dạy" menuClass="w-60">
+          <ol-dropdown-search placeholder="Tìm lớp" [(query)]="emptyQuery" />
+          <ol-dropdown-state
+            type="empty"
+            heading="Chưa có lớp nào"
+            description="Lớp sẽ hiện khi nhà trường phân công."
+          />
+        </ol-dropdown>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <span class="text-xs font-medium text-body-subtle"
+          >Giữ từ khoá khi đóng, không tự focus</span
+        >
+        <ol-dropdown label="Bộ lọc môn" menuClass="w-60 max-h-80 overflow-y-auto">
+          <ol-dropdown-search
+            placeholder="Lọc môn"
+            [autofocus]="false"
+            [clearOnClose]="false"
+            [(query)]="keepQuery"
+          />
+          @for (s of keptSubjects(); track s) {
+            <ol-dropdown-item [label]="s" />
+          } @empty {
+            <ol-dropdown-state type="no-results" [query]="keepQuery()" />
+          }
+        </ol-dropdown>
+      </div>
     </div>
   </app-doc-example>
 
@@ -1325,40 +1331,27 @@
       </div>
 
       <!-- 2. Đang tải -->
-      <div class="p-4 rounded-md border border-default bg-neutral-primary">
-        <div class="text-xs font-bold text-fg-brand uppercase tracking-wider mb-2">
-          2 · Đang tải (Skeleton)
+      <div class="rounded-md border border-default bg-neutral-primary p-2">
+        <div class="mb-1 px-2 pt-2 text-xs font-bold uppercase tracking-wider text-fg-brand">
+          2 · Đang tải
         </div>
-        <div class="space-y-2.5 animate-pulse py-2">
-          <div class="h-4 bg-neutral-tertiary rounded-md w-3/4"></div>
-          <div class="h-4 bg-neutral-tertiary rounded-md w-full"></div>
-          <div class="h-4 bg-neutral-tertiary rounded-md w-5/6"></div>
-          <div class="h-4 bg-neutral-tertiary rounded-md w-2/3"></div>
-        </div>
+        <ol-dropdown-state type="loading" />
       </div>
 
       <!-- 3. Rỗng -->
-      <div class="p-4 rounded-md border border-default bg-neutral-primary text-center">
-        <div class="text-xs font-bold text-fg-warning uppercase tracking-wider mb-2">
-          3 · Rỗng (Empty)
+      <div class="rounded-md border border-default bg-neutral-primary p-2">
+        <div class="mb-1 px-2 pt-2 text-xs font-bold uppercase tracking-wider text-fg-warning">
+          3 · Rỗng
         </div>
-        <div class="py-4">
-          <ol-icon name="folder" size="lg" class="text-fg-disabled mx-auto mb-1" />
-          <div class="text-xs font-semibold text-body">Chưa có dữ liệu</div>
-          <div class="text-[11px] text-body-subtle">Danh sách hiện đang trống</div>
-        </div>
+        <ol-dropdown-state type="empty" />
       </div>
 
       <!-- 4. Không có kết quả -->
-      <div class="p-4 rounded-md border border-default bg-neutral-primary text-center">
-        <div class="text-xs font-bold text-fg-danger uppercase tracking-wider mb-2">
+      <div class="rounded-md border border-default bg-neutral-primary p-2">
+        <div class="mb-1 px-2 pt-2 text-xs font-bold uppercase tracking-wider text-fg-danger">
           4 · Không có kết quả
         </div>
-        <div class="py-4">
-          <ol-icon name="search" size="lg" class="text-fg-disabled mx-auto mb-1" />
-          <div class="text-xs font-semibold text-body">Không tìm thấy kết quả</div>
-          <div class="text-[11px] text-body-subtle">Thử tìm kiếm với từ khoá khác</div>
-        </div>
+        <ol-dropdown-state type="no-results" query="Đạo hàm" />
       </div>
     </div>
   </app-doc-example>
@@ -1494,5 +1487,13 @@
     />
 
     <app-doc-api-table componentName="ol-dropdown-header" [properties]="headerProperties" />
+
+    <app-doc-api-table
+      componentName="ol-dropdown-search"
+      [properties]="searchProperties"
+      [events]="searchEvents"
+    />
+
+    <app-doc-api-table componentName="ol-dropdown-state" [properties]="stateProperties" />
   </div>
 </div>
