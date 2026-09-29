@@ -184,6 +184,14 @@ export class SelectDocComponent {
       value: 'outlined',
       default: 'outlined',
     },
+    {
+      name: 'labelPosition',
+      type: 'select',
+      options: ['top', 'left'],
+      value: 'top',
+      default: 'top',
+    },
+    { name: 'labelWidth', type: 'text', value: '', default: '' },
   ];
 
   /**
@@ -825,6 +833,20 @@ taiDeThi(): void {
       default: "'outlined'",
       description:
         'Kiểu nhãn nổi theo Figma: outlined = Bordered (nhãn đè viền) · filled = With background · standard = Default (chỉ gạch chân).',
+    },
+    {
+      name: 'labelPosition',
+      type: "'top' | 'left'",
+      default: "'top'",
+      description:
+        'Vị trí nhãn: top = trên ô · left = cùng hàng, bên trái (form dạng bảng). Nhãn nổi (floatingLabel) thắng.',
+    },
+    {
+      name: 'labelWidth',
+      type: 'input<string>',
+      default: "''",
+      description:
+        'Độ rộng cột nhãn khi labelPosition="left" — độ dài CSS bất kỳ: 140px, 10rem, 30%. Bỏ trống = 8rem. Các ô cùng một số thì mép ô thẳng hàng.',
     },
     {
       name: 'value',

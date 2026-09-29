@@ -52,6 +52,7 @@ import { DatepickerPreset, DatepickerSize, DateRange } from './datepicker.types'
 import { formatDate, parseDate, startOfDay } from './utils/date-utils';
 import { trackPopupMaxHeight } from './utils/popup-height';
 import { OlOverlayContainer } from '../shared/services/overlay-container.service';
+import { fieldLabelLayout, type LabelPosition } from '../forms/shared/field-tokens';
 
 export type OlDateRangePickerVariant = 'dual-inputs' | 'joined';
 
@@ -104,6 +105,33 @@ export class OlDateRangePicker implements ControlValueAccessor {
    * một nhãn (`fromLabel` / `toLabel`), nổi riêng theo ô đó có ngày hay không.
    */
   readonly floatingLabel = input<boolean>(false);
+  /**
+   * Nhãn `top` (trên ô, mặc định) hay `left` (cùng hàng, bên trái). Nhãn nổi
+   * (`floatingLabel`) thắng — bật nó thì bỏ qua input này.
+   */
+  readonly labelPosition = input<LabelPosition>('top');
+  /**
+   * Độ rộng cột nhãn khi `labelPosition="left"` — độ dài CSS bất kỳ: `140px`,
+   * `10rem`, `30%`. Bỏ trống = 8rem. Các ô trong cùng form đặt cùng một số thì
+   * mép ô thẳng hàng.
+   */
+  readonly labelWidth = input<string>('');
+  protected readonly labelLayout = computed(() =>
+    fieldLabelLayout(this.labelPosition(), this.floatingLabel()),
+  );
+  protected readonly labelBeside = computed(() => this.labelLayout() !== '');
+  /**
+   * `joined`: một nhãn cho cả khung → khung ngoài thành lưới. `dual-inputs`:
+   * mỗi ô một nhãn ("Từ" / "Đến") → khung ngoài giữ cột dọc, từng CỘT thành lưới.
+   */
+  protected readonly stackClasses = computed(() =>
+    this.labelBeside() && this.variant() !== 'dual-inputs'
+      ? `${this.labelLayout()} gap-y-1.5 w-full`
+      : 'flex flex-col gap-1.5 w-full',
+  );
+  protected readonly columnClasses = computed(() =>
+    this.labelBeside() ? `${this.labelLayout()} gap-y-1.5` : 'flex flex-col gap-1.5',
+  );
   /** Kiểu nhãn nổi — Figma Bordered / With background / Default. */
   readonly floatingVariant = input<FloatingVariant>('outlined');
 

@@ -4,9 +4,9 @@
     dark:bg-brand-950/50               token không mang được opacity /50
     dark:border-brand-800/60           cùng lý do
 -->
-<div class="w-full">
+<div class="w-full" [class]="labelLayout()" [style.--ol-label-w]="labelWidth() || null">
   @if (label() && !floatingLabel()) {
-    <ol-field-label [text]="label()" [forId]="inputId()" />
+    <ol-field-label [beside]="labelBeside()" [size]="size()" [text]="label()" [forId]="inputId()" />
   }
 
   <ol-field-frame

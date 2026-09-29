@@ -16,6 +16,7 @@ import { OlFieldFrame } from '../shared/field-frame.component';
 import { OlFieldLabel } from '../shared/field-label.component';
 import type { FloatingVariant } from '../shared/field-tokens';
 import { CommonModule } from '@angular/common';
+import { fieldLabelLayout, type LabelPosition } from '../shared/field-tokens';
 
 let nextTagInputId = 0;
 
@@ -76,6 +77,21 @@ export class OlTagInput implements ControlValueAccessor {
    * hoặc đã có thẻ. Khung giãn nhiều dòng — nhãn nổi không đẩy thẻ.
    */
   readonly floatingLabel = input<boolean>(false);
+  /**
+   * Nhãn `top` (trên ô, mặc định) hay `left` (cùng hàng, bên trái). Nhãn nổi
+   * (`floatingLabel`) thắng — bật nó thì bỏ qua input này.
+   */
+  readonly labelPosition = input<LabelPosition>('top');
+  /**
+   * Độ rộng cột nhãn khi `labelPosition="left"` — độ dài CSS bất kỳ: `140px`,
+   * `10rem`, `30%`. Bỏ trống = 8rem. Các ô trong cùng form đặt cùng một số thì
+   * mép ô thẳng hàng.
+   */
+  readonly labelWidth = input<string>('');
+  protected readonly labelLayout = computed(() =>
+    fieldLabelLayout(this.labelPosition(), this.floatingLabel()),
+  );
+  protected readonly labelBeside = computed(() => this.labelLayout() !== '');
   /** Kiểu nhãn nổi — Figma Bordered / With background / Default. */
   readonly floatingVariant = input<FloatingVariant>('outlined');
 

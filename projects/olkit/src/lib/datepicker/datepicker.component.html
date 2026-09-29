@@ -15,10 +15,12 @@
     />
   } @else {
     <!-- Input Trigger & Dropdown Mode -->
-    <div class="flex flex-col gap-1.5 w-full">
+    <div [class]="stackClasses()" [style.--ol-label-w]="labelWidth() || null">
       <!-- Label -->
       @if (label() && !floatingLabel()) {
         <ol-field-label
+          [beside]="labelBeside()"
+          [size]="size()"
           [text]="label()"
           [forId]="inputId()"
           [required]="required()"

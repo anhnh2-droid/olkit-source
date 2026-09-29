@@ -26,6 +26,8 @@
   <ol-input
     [floatingLabel]="$any(pgState()['floatingLabel'])"
     [floatingVariant]="$any(pgState()['floatingVariant'])"
+    [labelPosition]="$any(pgState()['labelPosition'])"
+    [labelWidth]="$any(pgState()['labelWidth'])"
     [type]="$any(pgState()['type'])"
     [value]="$any(pgState()['value'])"
     [showAsterisk]="$any(pgState()['showAsterisk'])"
@@ -299,6 +301,70 @@
       [(value)]="disabledVal"
       helperText="Tài khoản đang tạm khóa"
     />
+  </div>
+</app-doc-example>
+
+<!-- 2b. Nhãn nằm ngang — labelPosition="left" + labelWidth -->
+<app-doc-example
+  title="2b. Nhãn nằm ngang (labelPosition)"
+  description='labelPosition="left" đặt nhãn cùng hàng, bên trái ô; labelWidth đặt độ rộng cột nhãn (140px, 10rem, 30%…). Các ô cùng một labelWidth thì mép ô thẳng hàng; dòng gợi ý/lỗi nằm dưới ô, không chui xuống dưới nhãn. Dùng được cho mọi ô họ form.'
+  [htmlCode]="labelBesideCode"
+  [tsCode]="labelBesideTs"
+>
+  <div class="flex flex-col gap-4 py-2">
+    <ol-segmented
+      ariaLabel="Độ rộng cột nhãn"
+      size="sm"
+      [options]="labelWidthOptions"
+      [(value)]="besideLabelWidth"
+    />
+    <div class="flex max-w-2xl flex-col gap-4" data-testid="label-beside-demo">
+      <ol-input
+        label="Họ và tên"
+        labelPosition="left"
+        [labelWidth]="besideWidth()"
+        placeholder="Nguyễn Văn A"
+        [required]="true"
+        helperText="Nhập đầy đủ họ và tên theo giấy tờ tùy thân"
+        [(value)]="defaultVal"
+      />
+      <ol-input
+        label="Mã xác thực tài khoản"
+        labelPosition="left"
+        [labelWidth]="besideWidth()"
+        state="success"
+        [(value)]="successVal"
+        helperText="Mã xác thực chính xác"
+      />
+      <ol-input
+        label="Địa chỉ Email"
+        labelPosition="left"
+        [labelWidth]="besideWidth()"
+        state="error"
+        [(value)]="errorVal"
+        helperText="Email không đúng định dạng. Vui lòng kiểm tra lại."
+      />
+      <ol-input
+        label="Tài khoản hệ thống"
+        labelPosition="left"
+        [labelWidth]="besideWidth()"
+        [disabled]="true"
+        [(value)]="disabledVal"
+      />
+      <ol-select
+        label="Khối lớp"
+        labelPosition="left"
+        [labelWidth]="besideWidth()"
+        placeholder="Chọn khối"
+        [options]="besideGradeOptions"
+      />
+      <ol-textarea
+        label="Ghi chú cho giáo viên"
+        labelPosition="left"
+        [labelWidth]="besideWidth()"
+        placeholder="Tối đa 200 ký tự"
+      />
+    </div>
   </div>
 </app-doc-example>
 

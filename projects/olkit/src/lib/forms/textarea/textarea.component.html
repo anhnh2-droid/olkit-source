@@ -1,6 +1,7 @@
-<div class="w-full">
+<div class="w-full" [class]="labelLayout()" [style.--ol-label-w]="labelWidth() || null">
   @if (label() && (!floatingLabel() || commentBox())) {
     <ol-field-label
+      [beside]="labelBeside()"
       [text]="label()"
       [forId]="inputId()"
       [required]="required() || showAsterisk()"

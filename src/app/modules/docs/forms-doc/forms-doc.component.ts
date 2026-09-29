@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, signal, DestroyRef, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  signal,
+  DestroyRef,
+  inject,
+} from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
@@ -21,7 +28,9 @@ import {
   OlOtpInput,
   OlTagInput,
   OlRichTextEditor,
+  OlSegmented,
   type HelperRule,
+  type SegmentedOption,
 } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
@@ -63,6 +72,7 @@ import {
     OlOtpInput,
     OlTagInput,
     OlRichTextEditor,
+    OlSegmented,
     DocWhenToUseComponent,
   ],
   templateUrl: './forms-doc.component.html',
@@ -164,6 +174,14 @@ onCleared(): void {
       value: 'outlined',
       default: 'outlined',
     },
+    {
+      name: 'labelPosition',
+      type: 'select',
+      options: ['top', 'left'],
+      value: 'top',
+      default: 'top',
+    },
+    { name: 'labelWidth', type: 'text', value: '', default: '' },
   ];
 
   /**
@@ -209,6 +227,64 @@ onCleared(): void {
   readonly disabledVal = signal<string>('EDM-STUDENT-88992');
   readonly successVal = signal<string>('OL-VIP-2026');
   readonly errorVal = signal<string>('invalid-email-address');
+
+  // 2b. Nhãn nằm ngang
+  readonly besideLabelWidth = signal<string | number | null>('140px');
+  readonly besideWidth = computed(() => String(this.besideLabelWidth() ?? ''));
+  readonly labelWidthOptions: SegmentedOption[] = [
+    { label: '112px', value: '112px' },
+    { label: '140px', value: '140px' },
+    { label: '180px', value: '180px' },
+    { label: '30%', value: '30%' },
+  ];
+  readonly besideGradeOptions = [
+    { label: 'Khối 10', value: '10' },
+    { label: 'Khối 11', value: '11' },
+    { label: 'Khối 12', value: '12' },
+  ];
+  readonly labelBesideCode = `<ol-input
+  label="Họ và tên"
+  labelPosition="left"
+  labelWidth="140px"
+  placeholder="Nguyễn Văn A"
+  [required]="true"
+  helperText="Nhập đầy đủ họ và tên theo giấy tờ tùy thân"
+  [(value)]="fullName"
+/>
+
+<ol-input
+  label="Địa chỉ Email"
+  labelPosition="left"
+  labelWidth="140px"
+  state="error"
+  helperText="Email không đúng định dạng. Vui lòng kiểm tra lại."
+  [(value)]="email"
+/>
+
+<ol-select
+  label="Khối lớp"
+  labelPosition="left"
+  labelWidth="140px"
+  placeholder="Chọn khối"
+  [options]="grades"
+/>`;
+  readonly labelBesideTs = `import { Component, signal } from '@angular/core';
+import { OlInput, OlSelect } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [OlInput, OlSelect],
+  templateUrl: './my-component.html'
+})
+export class MyComponent {
+  fullName = signal('');
+  email = signal('invalid-email-address');
+  grades = [
+    { label: 'Khối 10', value: '10' },
+    { label: 'Khối 11', value: '11' },
+    { label: 'Khối 12', value: '12' },
+  ];
+}`;
 
   // 3. Icons & Addons
   readonly emailVal = signal<string>('contact@onluyen.vn');
@@ -952,6 +1028,20 @@ export class MyComponent {
         'Kiểu nhãn nổi theo Figma: outlined = Bordered (nhãn đè viền) · filled = With background · standard = Default (chỉ gạch chân).',
     },
     {
+      name: 'labelPosition',
+      type: "'top' | 'left'",
+      default: "'top'",
+      description:
+        'Vị trí nhãn: top = trên ô · left = cùng hàng, bên trái (form dạng bảng). Nhãn nổi (floatingLabel) thắng.',
+    },
+    {
+      name: 'labelWidth',
+      type: 'input<string>',
+      default: "''",
+      description:
+        'Độ rộng cột nhãn khi labelPosition="left" — độ dài CSS bất kỳ: 140px, 10rem, 30%. Bỏ trống = 8rem. Các ô cùng một số thì mép ô thẳng hàng.',
+    },
+    {
       name: 'value',
       type: 'model<string>',
       default: "''",
@@ -1077,6 +1167,20 @@ export class MyComponent {
       default: "'outlined'",
       description:
         'Kiểu nhãn nổi theo Figma: outlined = Bordered (nhãn đè viền) · filled = With background · standard = Default (chỉ gạch chân).',
+    },
+    {
+      name: 'labelPosition',
+      type: "'top' | 'left'",
+      default: "'top'",
+      description:
+        'Vị trí nhãn: top = trên ô · left = cùng hàng, bên trái (form dạng bảng). Nhãn nổi (floatingLabel) thắng.',
+    },
+    {
+      name: 'labelWidth',
+      type: 'input<string>',
+      default: "''",
+      description:
+        'Độ rộng cột nhãn khi labelPosition="left" — độ dài CSS bất kỳ: 140px, 10rem, 30%. Bỏ trống = 8rem. Các ô cùng một số thì mép ô thẳng hàng.',
     },
     {
       name: 'value',

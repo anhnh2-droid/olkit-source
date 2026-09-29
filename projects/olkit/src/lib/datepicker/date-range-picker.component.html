@@ -18,7 +18,7 @@
     />
   } @else {
     <!-- Input Trigger & Dropdown Mode -->
-    <div class="flex flex-col gap-1.5 w-full">
+    <div [class]="stackClasses()" [style.--ol-label-w]="labelWidth() || null">
       @if (variant() === 'dual-inputs') {
         <!-- Figma Variant: 2 Separate Inputs (From & To) -->
         <div
@@ -26,9 +26,11 @@
           (click)="togglePopup($event)"
         >
           <!-- From Input -->
-          <div class="flex flex-col gap-1.5">
+          <div [class]="columnClasses()">
             @if (!floatingLabel()) {
               <ol-field-label
+                [beside]="labelBeside()"
+                [size]="size()"
                 [text]="fromLabel()"
                 [forId]="startInputId"
                 [required]="required()"
@@ -70,9 +72,11 @@
           </div>
 
           <!-- To Input -->
-          <div class="flex flex-col gap-1.5">
+          <div [class]="columnClasses()">
             @if (!floatingLabel()) {
               <ol-field-label
+                [beside]="labelBeside()"
+                [size]="size()"
                 [text]="toLabel()"
                 [forId]="endInputId"
                 [required]="required()"
@@ -130,6 +134,8 @@
         <!-- Joined Single Container Variant -->
         @if (label() && !floatingLabel()) {
           <ol-field-label
+            [beside]="labelBeside()"
+            [size]="size()"
             [text]="label()"
             [forId]="startInputId"
             [required]="required()"

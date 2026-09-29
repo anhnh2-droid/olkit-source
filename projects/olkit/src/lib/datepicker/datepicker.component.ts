@@ -35,6 +35,7 @@ import { DatepickerSize } from './datepicker.types';
 import { formatDate, parseDate, startOfDay } from './utils/date-utils';
 import { trackPopupMaxHeight } from './utils/popup-height';
 import { OlOverlayContainer } from '../shared/services/overlay-container.service';
+import { fieldLabelLayout, type LabelPosition } from '../forms/shared/field-tokens';
 
 let uniqueDatepickerId = 0;
 
@@ -116,6 +117,25 @@ export class OlDatepicker implements ControlValueAccessor {
    * lịch hoặc đã có ngày (kể cả chữ đang gõ dở).
    */
   readonly floatingLabel = input<boolean>(false);
+  /**
+   * Nhãn `top` (trên ô, mặc định) hay `left` (cùng hàng, bên trái). Nhãn nổi
+   * (`floatingLabel`) thắng — bật nó thì bỏ qua input này.
+   */
+  readonly labelPosition = input<LabelPosition>('top');
+  /**
+   * Độ rộng cột nhãn khi `labelPosition="left"` — độ dài CSS bất kỳ: `140px`,
+   * `10rem`, `30%`. Bỏ trống = 8rem. Các ô trong cùng form đặt cùng một số thì
+   * mép ô thẳng hàng.
+   */
+  readonly labelWidth = input<string>('');
+  protected readonly labelLayout = computed(() =>
+    fieldLabelLayout(this.labelPosition(), this.floatingLabel()),
+  );
+  protected readonly labelBeside = computed(() => this.labelLayout() !== '');
+  /** Khung nhãn + ô: cột dọc (nhãn trên) hoặc lưới 2 cột (nhãn trái). */
+  protected readonly stackClasses = computed(() =>
+    this.labelBeside() ? `${this.labelLayout()} gap-y-1.5 w-full` : 'flex flex-col gap-1.5 w-full',
+  );
   /** Kiểu nhãn nổi — Figma Bordered / With background / Default. */
   readonly floatingVariant = input<FloatingVariant>('outlined');
   readonly helperText = input<string>('');

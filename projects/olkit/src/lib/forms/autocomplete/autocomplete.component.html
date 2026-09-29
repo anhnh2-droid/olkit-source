@@ -1,6 +1,8 @@
-<div class="relative w-full">
+<div class="relative w-full" [class]="labelLayout()" [style.--ol-label-w]="labelWidth() || null">
   @if (label() && !floatingLabel()) {
     <ol-field-label
+      [beside]="labelBeside()"
+      [size]="resolvedSize()"
       [text]="label()"
       [forId]="inputId()"
       [required]="required() || showAsterisk()"

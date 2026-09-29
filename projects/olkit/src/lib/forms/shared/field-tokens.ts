@@ -192,6 +192,32 @@ export const FIELD_LABEL = 'inline-flex items-center gap-1 text-sm font-medium t
 /** Khoảng cách nhãn → ô. */
 export const FIELD_LABEL_GAP = 'mb-1.5';
 
+/**
+ * Vị trí nhãn so với ô: `top` (mặc định, nhãn trên ô) hoặc `left` (nhãn cùng
+ * hàng, bên trái — form dạng bảng: cài đặt, hồ sơ). Nhãn nổi thắng cả hai.
+ */
+export type LabelPosition = 'top' | 'left';
+
+/**
+ * Khung ngoài của host khi nhãn `left`: lưới 2 cột. Cột 1 = nhãn, rộng theo
+ * `--ol-label-w` (input `labelWidth`, mặc định 8rem). Cột 2 = mọi thứ còn lại
+ * — khung nhập, dòng gợi ý/lỗi — nên chữ lỗi thẳng mép ô, không chui xuống
+ * dưới nhãn. `[&>ol-field-label]` cụ thể hơn `[&>*]` nên nhãn thắng cột.
+ */
+export const FIELD_LABEL_BESIDE =
+  'grid grid-cols-[var(--ol-label-w,8rem)_minmax(0,1fr)] items-start gap-x-3 [&>*]:col-start-2 [&>ol-field-label]:col-start-1 [&>ol-field-label]:row-start-1';
+
+/** Lớp khung ngoài theo vị trí nhãn — rỗng khi nhãn trên hoặc nhãn nổi. */
+export function fieldLabelLayout(position: LabelPosition, floating: boolean): string {
+  if (floating) return '';
+  switch (position) {
+    case 'left':
+      return FIELD_LABEL_BESIDE;
+    case 'top':
+      return '';
+  }
+}
+
 /** Dấu sao bắt buộc. */
 export const FIELD_ASTERISK = 'text-fg-danger font-bold';
 

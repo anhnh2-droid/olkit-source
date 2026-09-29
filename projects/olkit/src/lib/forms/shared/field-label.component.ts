@@ -1,6 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { OlIcon } from '../../icon/icon.component';
-import { FIELD_ASTERISK, FIELD_LABEL, FIELD_LABEL_GAP } from './field-tokens';
+import {
+  FIELD_ASTERISK,
+  FIELD_LABEL,
+  FIELD_LABEL_GAP,
+  FIELD_MIN_HEIGHT,
+  type FieldSize,
+} from './field-tokens';
 
 /**
  * Nhãn PHÍA TRÊN ô nhập — dùng chung cho mọi ô của họ form.
@@ -13,6 +19,10 @@ import { FIELD_ASTERISK, FIELD_LABEL, FIELD_LABEL_GAP } from './field-tokens';
  * ba token sinh ra để dùng chung nhưng chưa ô nào dùng.
  *
  * Nhãn NỔI (trong khung) là việc của `OlFieldFrame`; hai thứ loại trừ nhau.
+ *
+ * `beside`: nhãn đứng BÊN TRÁI ô (host đặt `labelPosition="left"`, khung
+ * ngoài là lưới `FIELD_LABEL_BESIDE`). Hàng nhãn cao bằng ô theo cỡ để chữ
+ * căn giữa dọc với ô một dòng; chữ dài xuống dòng trong cột nhãn.
  */
 @Component({
   selector: 'ol-field-label',
@@ -54,10 +64,15 @@ export class OlFieldLabel {
    * khoảng ngày): khung đã tạo khoảng cách, thêm `mb-1.5` là thành 12px.
    */
   readonly flush = input<boolean>(false);
+  /** Nhãn bên trái ô, cùng hàng. */
+  readonly beside = input<boolean>(false);
+  /** Cỡ ô — chỉ dùng khi `beside`, để hàng nhãn cao bằng ô. */
+  readonly size = input<FieldSize>('base');
 
   protected readonly labelClasses = FIELD_LABEL;
   protected readonly asteriskClasses = FIELD_ASTERISK;
-  protected readonly rowClasses = computed(
-    () => `flex items-center justify-between${this.flush() ? '' : ` ${FIELD_LABEL_GAP}`}`,
-  );
+  protected readonly rowClasses = computed(() => {
+    if (this.beside()) return `flex items-center ${FIELD_MIN_HEIGHT[this.size()]}`;
+    return `flex items-center justify-between${this.flush() ? '' : ` ${FIELD_LABEL_GAP}`}`;
+  });
 }

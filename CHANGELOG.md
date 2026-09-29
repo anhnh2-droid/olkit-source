@@ -42,6 +42,19 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ### Thêm mới
 
+**Nhãn nằm ngang — `labelPosition="left"` + `labelWidth`.** Tám ô nhập
+(`ol-input`, `ol-textarea`, `ol-select`, `ol-autocomplete`, `ol-timepicker`,
+`ol-tag-input`, `ol-datepicker`, `ol-date-range-picker`) đặt được nhãn cùng
+hàng, bên trái ô. `labelWidth` nhận độ dài CSS bất kỳ (`140px`, `10rem`,
+`30%`); bỏ trống là 8rem. Các ô cùng `labelWidth` thì mép ô thẳng hàng; dòng
+gợi ý/lỗi nằm dưới ô, thẳng mép ô; chữ nhãn căn giữa dọc với ô, nhãn dài
+xuống dòng trong cột. Mặc định vẫn `top` — không đổi giao diện nơi đang dùng.
+Nhãn nổi (`floatingLabel`) thắng khi bật cùng lúc.
+
+```html
+<ol-input label="Họ và tên" labelPosition="left" labelWidth="140px" />
+```
+
 **Nhãn nổi cho mọi ô nhập — `[floatingLabel]` + `floatingVariant`.** Ba kiểu
 theo Figma `ol-floating-label` (#1149:50454): `outlined` (Bordered — nhãn nổi
 đè viền), `filled` (With background), `standard` (Default — chỉ gạch chân).
