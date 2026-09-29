@@ -16,3 +16,4 @@ export * from './security.icons';
 export * from './time.icons';
 export * from './users.icons';
 export * from './weather.icons';
+export * from './added.icons';

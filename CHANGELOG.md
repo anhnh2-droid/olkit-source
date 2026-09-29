@@ -36,6 +36,21 @@ không dùng chung được một module, xem `scripts/sync-icon-entries.mjs`.
 Guard mới: `check:icon-core` (bộ lõi khớp icon thư viện dùng),
 `check:icon-entries` (entry import riêng khớp nguồn từng byte).
 
+**Bộ Solar đồng bộ với Iconify — thêm 1.158 icon và 211 bí danh.** So với
+danh sách chính thức (8.706 icon): tên của mình đúng hết, nhưng thiếu 193 icon
+Solar thêm sau này (× kiểu nét) như `chevron-first`, `arrow-down-to-line`,
+`table`, `kanban`, `file-code`. Thêm cả bí danh — tên cũ Solar đã đổi, vd
+`magnifer-linear` → `magnifier-linear`, `4k-bold` → `four-k-bold` — để tên chép
+từ tài liệu cũ vẫn vẽ được. Registry Solar 7.759 → 9.128 khoá; danh mục `/icons`
+8.766 icon. Sinh bởi `scripts/sync-solar-upstream.mjs` (chạy lại ra y hệt).
+
+### Sửa lỗi
+
+**Trang `/icons` — gõ tên có tiền tố thì icon đúng tên không lên đầu.** Gõ
+`solar:star-bold` (hay hằng `SOLAR_STAR_BOLD`) ra `star-2-bold` đầu, `star-bold`
+ngoài top 5, vì từ "solar" giữ lại làm hỏng bậc "trùng hẳn". Nay bỏ tên bộ ở
+đầu câu tìm; gõ tên bí danh thì icon gốc đứng đầu.
+
 ## 1.1.7 — 2026-09-29
 
 > **Số hiệu là patch nhưng có một thay đổi PHÁ VỠ** — `ol-floating-label` đã

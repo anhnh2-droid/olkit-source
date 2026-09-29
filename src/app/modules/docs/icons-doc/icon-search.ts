@@ -166,7 +166,7 @@ function wordsOf(icon: SearchableIcon): string[] {
 /**
  * Điểm xếp hạng, nhỏ là lên trước:
  *
- * 0. tên trùng hẳn điều người dùng gõ
+ * 0. tên — hoặc bí danh (từ khoá) — trùng hẳn điều người dùng gõ
  * 1. tên bắt đầu bằng điều người dùng gõ
  * 2. mọi từ gõ khớp nguyên văn đầu một từ trong tên
  * 3. khớp qua đồng nghĩa, ở TỪ ĐẦU của tên (`gallery-…` khi gõ "photo")
@@ -180,14 +180,34 @@ function rank(icon: SearchableIcon, typed: string[], groups: string[][]): number
   const name = normalizeSearch(icon.name);
   const nameWords = name.split(' ');
   if (name === typed.join(' ')) return 0;
+  // Bí danh (tên cũ trên Iconify, vd `magnifer-linear`) lưu thành từ khoá của icon gốc.
+  if (icon.keywords?.some((k) => normalizeSearch(k) === typed.join(' '))) return 0;
   if (name.startsWith(typed.join(' '))) return 1;
   if (typed.every((t) => nameWords.some((w) => w.startsWith(t)))) return 2;
   if (groups.some((alts) => alts.some((a) => nameWords[0].startsWith(a)))) return 3;
   return 4;
 }
 
+const COLLECTION_PREFIXES = ['solar', 'lucide', 'mynaui', 'olkit'];
+
+/**
+ * Bỏ tên bộ đứng đầu câu tìm: người dùng dán nguyên tên trong code
+ * (`solar:star-bold`, hằng `SOLAR_STAR_BOLD`), còn tên icon trong danh mục
+ * KHÔNG có tiền tố (`star-bold`). Giữ lại thì bậc "trùng hẳn" không bao giờ
+ * khớp — đo 2026-09-29: gõ `solar:star-bold` ra `star-2-bold` đầu, `star-bold`
+ * không nằm trong 5 kết quả đầu. Chỉ bỏ khi còn từ phía sau: gõ trần "olkit"
+ * vẫn là tìm chữ "olkit".
+ */
+export function stripCollectionPrefix(query: string): string {
+  const words = normalizeSearch(query).split(' ').filter(Boolean);
+  return words.length > 1 && COLLECTION_PREFIXES.includes(words[0])
+    ? words.slice(1).join(' ')
+    : words.join(' ');
+}
+
 /** Lọc và xếp hạng. Câu tìm rỗng → trả nguyên danh sách, giữ thứ tự gốc. */
-export function searchIcons<T extends SearchableIcon>(icons: T[], query: string): T[] {
+export function searchIcons<T extends SearchableIcon>(icons: T[], rawQuery: string): T[] {
+  const query = stripCollectionPrefix(rawQuery);
   const groups = searchGroups(query);
   if (!groups.length) return icons;
 

@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { SOLAR_METADATA } from '../../../../../projects/olkit/src/lib/icon/registries/solar.metadata';
 import { OLKIT_METADATA } from '../../../../../projects/olkit/src/lib/icon/registries/olkit.metadata';
-import { SearchableIcon, normalizeSearch, searchGroups, searchIcons } from './icon-search';
+import {
+  SearchableIcon,
+  normalizeSearch,
+  searchGroups,
+  searchIcons,
+  stripCollectionPrefix,
+} from './icon-search';
 
 const icon = (name: string, prefix = 'solar'): SearchableIcon => ({
   id: `${prefix}:${name}`,
@@ -23,6 +29,34 @@ describe('icon-search', () => {
     expect(normalizeSearch('Hình Ảnh')).toBe('hinh anh');
     expect(normalizeSearch('Đồng hồ')).toBe('dong ho');
     expect(normalizeSearch('solar:gallery-add_bold')).toBe('solar gallery add bold');
+  });
+
+  /**
+   * Dán nguyên tên trong code — `solar:star-bold` hay hằng `SOLAR_STAR_BOLD` —
+   * thì icon ĐÚNG TÊN phải đứng đầu. Bản cũ giữ từ "solar" nên bậc "trùng hẳn"
+   * không khớp: `star-2-bold` đứng đầu, `star-bold` ngoài top 5.
+   */
+  it('tên có tiền tố bộ hoặc dạng hằng: icon đúng tên đứng ĐẦU', () => {
+    expect(names(searchIcons(SOLAR, 'star-bold'))[0]).toBe('star-bold'); // đối chứng
+    for (const q of ['solar:star-bold', 'SOLAR_STAR_BOLD', 'Solar Star Bold']) {
+      expect(names(searchIcons(SOLAR, q))[0], q).toBe('star-bold');
+    }
+    // `magnifer-*` là BÍ DANH trên Iconify (Solar sửa chính tả thành magnifier):
+    // gõ tên cũ ra icon gốc, qua từ khoá.
+    expect(names(searchIcons(SOLAR, 'solar:magnifer-linear'))[0]).toBe('magnifier-linear');
+  });
+
+  it('chỉ bỏ tên bộ khi còn từ phía sau — gõ trần "olkit" vẫn là tìm chữ olkit', () => {
+    expect(stripCollectionPrefix('olkit')).toBe('olkit');
+    expect(stripCollectionPrefix('lucide:x')).toBe('x');
+    expect(stripCollectionPrefix('solar:alt-arrow-down')).toBe('alt arrow down');
+  });
+
+  /** Icon Solar bổ sung từ Iconify 2026-09-29 — trước đây tìm không ra. */
+  it('icon Solar mới bổ sung tìm được: chevron-first, magnifer, table', () => {
+    for (const n of ['chevron-first-linear', 'arrow-down-to-line-bold', 'table-bold']) {
+      expect(names(searchIcons(SOLAR, n)), n).toContain(n);
+    }
   });
 
   it('câu rỗng trả nguyên danh sách, giữ thứ tự', () => {

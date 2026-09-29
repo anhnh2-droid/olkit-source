@@ -649,7 +649,7 @@ export const appConfig: ApplicationConfig = {
       id: 'solar',
       label: 'Solar',
       description: 'Bộ icon chính cho sản phẩm Ôn Luyện',
-      count: '7.608',
+      count: '8.766',
       styles: '6 kiểu nét',
       license: '480 Design · CC BY 4.0',
     },
