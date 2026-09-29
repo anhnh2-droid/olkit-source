@@ -19,6 +19,8 @@ import {
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { OlIcon } from '../../icon/icon.component';
+import { stripDiacritics } from '../../shared/text/strip-diacritics';
+import { OlDropdownState } from '../../dropdown/dropdown-state.component';
 import { OlFieldFrame } from '../shared/field-frame.component';
 import { OlFieldLabel } from '../shared/field-label.component';
 import type { FloatingVariant } from '../shared/field-tokens';
@@ -131,7 +133,15 @@ let nextSelectId = 0;
 @Component({
   selector: 'ol-select',
   standalone: true,
-  imports: [CommonModule, FormsModule, OlIcon, OlSpinner, OlFieldFrame, OlFieldLabel],
+  imports: [
+    CommonModule,
+    FormsModule,
+    OlIcon,
+    OlSpinner,
+    OlFieldFrame,
+    OlFieldLabel,
+    OlDropdownState,
+  ],
   templateUrl: './select.component.html',
   host: {
     // Họ form dùng chung một quy ước: host `block w-full`. Không khai thì thẻ
@@ -203,7 +213,11 @@ export class OlSelect implements ControlValueAccessor {
   readonly labelKey = input<string>('label');
   readonly valueKey = input<string>('value');
   readonly groupBy = input<string>('');
-  readonly emptyText = input<string>('Không tìm thấy kết quả phù hợp');
+  /**
+   * Tiêu đề khi danh sách rỗng. Bỏ trống thì theo Figma: có từ khoá →
+   * "Không tìm thấy “…”", chưa có mục nào → "Chưa có mục nào".
+   */
+  readonly emptyText = input<string>('');
   readonly searchPlaceholder = input<string>('Tìm kiếm...');
 
   /**
@@ -367,6 +381,7 @@ export class OlSelect implements ControlValueAccessor {
   private readonly listboxRef = viewChild<ElementRef<HTMLElement>>('listboxRef');
   /** Ô tìm ở đầu panel, để chuyển focus vào khi mở. */
   private readonly oTimPanel = viewChild<ElementRef<HTMLInputElement>>('oTimPanel');
+  private readonly inlineSearch = viewChild<ElementRef<HTMLInputElement>>('inlineSearch');
 
   // ── Trạng thái ───────────────────────────────────────────────────
   readonly isOpen = signal(false);
@@ -746,11 +761,13 @@ export class OlSelect implements ControlValueAccessor {
       return this.waitingForTerm() ? [] : list;
     }
 
-    const q = (this.searchQuery() ?? '').trim().toLowerCase();
+    // Bỏ dấu cả hai phía: gõ "ha" ra "Hà", "dang" ra "Đặng" — người dùng
+    // hay gõ không dấu khi tìm nhanh. Bản cũ chỉ `toLowerCase()`.
+    const q = stripDiacritics((this.searchQuery() ?? '').trim());
     if (!q) return list;
     return list.filter((o) => {
-      const label = this.getItemLabel(o).toLowerCase();
-      const subLabel = `${o?.['subLabel'] ?? ''}`.toLowerCase();
+      const label = stripDiacritics(this.getItemLabel(o));
+      const subLabel = stripDiacritics(`${o?.['subLabel'] ?? ''}`);
       return label.includes(q) || subLabel.includes(q);
     });
   });
@@ -894,14 +911,22 @@ export class OlSelect implements ControlValueAccessor {
     // Đa chọn thì nhảy tới mục chọn ĐẦU TIÊN; chưa chọn gì thì về mục đầu.
     this.activeIndex.set(this.selectedOptionIndex());
 
-    // `searchPosition="panel"`: ô tìm nằm trong panel nên phải CHỦ ĐỘNG đưa
-    // focus vào, không thì người dùng gõ mà chữ không vào đâu cả. Lối
-    // `'inline'` không cần: ô nhập thay chỗ nhãn ngay trên phần tử đang focus.
+    // Đưa focus vào ô tìm ở CẢ HAI lối, không thì người dùng gõ mà chữ không
+    // vào đâu cả. Chú thích cũ ghi lối `'inline'` "không cần vì ô nhập thay
+    // chỗ nhãn ngay trên phần tử đang focus" — sai: ô nhập là phần tử RIÊNG
+    // bên trong combobox, focus ở lại `div`. Đo 2026-09-29 trên /select: bấm
+    // mở rồi gõ "van", danh sách vẫn đủ 12 mục. Phím ↑↓/Enter/Esc từ ô tìm
+    // nổi bọt lên `(keydown)` của combobox nên vẫn chạy.
     //
     // `setTimeout` vì `@if (isOpen())` chưa dựng xong DOM ở thời điểm này —
     // `viewChild` còn trả `undefined`.
-    if (this.searchable() && this.searchPosition() === 'panel') {
-      setTimeout(() => this.oTimPanel()?.nativeElement?.focus());
+    if (this.searchable()) {
+      setTimeout(() =>
+        (this.searchPosition() === 'panel'
+          ? this.oTimPanel()
+          : this.inlineSearch()
+        )?.nativeElement?.focus(),
+      );
     }
 
     // Kéo mục đang chọn vào TẦM NHÌN. Đánh dấu thôi chưa đủ: danh sách dài

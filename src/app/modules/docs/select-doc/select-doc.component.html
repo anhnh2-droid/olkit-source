@@ -212,6 +212,48 @@
 </app-doc-example>
 
 <app-doc-example
+  title="5b. Tìm kiếm — mẫu đầy đủ"
+  description='Ô tìm có sẵn (searchable mặc định bật). Gõ không dấu vẫn ra: "van" → Ngữ văn, "dang" → Đặng. Danh sách lấy từ máy chủ đủ bốn trạng thái theo Figma: có mục · Đang tải (khung xương) · Chưa có mục nào · Không tìm thấy “…”. Thử gõ "xyz".'
+  [htmlCode]="searchFullHtml"
+  [tsCode]="searchFullTs"
+>
+  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2" data-testid="select-search-demo">
+    <ol-select
+      label="Lọc tại chỗ"
+      [options]="searchSubjects"
+      [(value)]="searchSubject"
+      placeholder="Chọn môn"
+      helperText="Thử gõ: van, ly, hoa, xyz"
+    />
+    <ol-select
+      label="Tìm trên máy chủ"
+      [options]="remoteTeachers()"
+      [(value)]="remoteTeacher"
+      [remoteSearch]="true"
+      [loading]="remoteLoading()"
+      (search)="searchRemoteTeachers($event)"
+      (opened)="remoteTeachers().length || searchRemoteTeachers('')"
+      placeholder="Chọn giáo viên"
+      helperText="Có trạng thái Đang tải. Thử gõ: dang, thi, xyz"
+    />
+    <ol-select
+      label="Chưa có dữ liệu"
+      [options]="[]"
+      [(value)]="searchNoClass"
+      emptyText="Chưa có lớp nào"
+      placeholder="Chọn lớp"
+    />
+    <ol-select
+      label="Ô tìm trong danh sách"
+      [options]="searchSubjects"
+      [(value)]="searchSubjectPanel"
+      searchPosition="panel"
+      placeholder="Chọn môn"
+    />
+  </div>
+</app-doc-example>
+
+<app-doc-example
   title="6. Đặt trong modal — appendTo"
   description='Modal tạo stacking context và cắt phần tràn, nên danh sách để trong cây DOM sẽ bị lấp hoặc bị cắt. appendTo="body" đẩy nó ra ngoài. Mở modal rồi bấm ô chọn để thấy danh sách nằm trọn vẹn trên modal.'
   [htmlCode]="modalHtml"

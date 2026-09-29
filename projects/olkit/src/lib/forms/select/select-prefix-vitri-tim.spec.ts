@@ -426,7 +426,10 @@ describe('OlSelect — phần đầu mục và vị trí ô tìm', () => {
     cmp.selectItem(f.componentInstance.opts()[2]); // chọn 'Hoá'
     f.detectChanges();
     cmp.mo();
-    cmp.onSearchInput('o'); // 'Hoá' và 'Trơn' khớp, 'Toán' cũng khớp
+    // Chỉ 'Hoá' khớp → index 0 trong danh sách lọc, 2 trong gốc.
+    // KHÔNG dùng 'o': tìm không dấu làm 'o' khớp cả 'Lớp' (ớ) và 'Trơn' (ơ),
+    // 'Hoá' lại về đúng index 2 và phép so mất nghĩa.
+    cmp.onSearchInput('h');
     f.detectChanges();
 
     const filtered = cmp.selectableItems();

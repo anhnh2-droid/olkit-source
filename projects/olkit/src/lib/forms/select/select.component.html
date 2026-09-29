@@ -165,7 +165,10 @@
       -->
           @if (searchable() && isOpen() && searchPosition() === 'inline') {
             <input
+              #inlineSearch
               type="text"
+              [attr.aria-controls]="listboxId()"
+              [attr.aria-activedescendant]="activeOptionId()"
               [ngModel]="searchQuery()"
               (ngModelChange)="onSearchInput($event)"
               (click)="$event.stopPropagation()"
@@ -346,18 +349,30 @@
           (scroll)="onPanelScroll($event)"
           class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden p-2"
         >
-          @if (waitingForTerm()) {
+          <!--
+            Bốn trạng thái của danh sách lấy từ máy chủ (Figma `ol-dropdown`
+            5266:29107): Đang tải · Chưa gõ đủ · Rỗng/Không có kết quả · có mục.
+            Đang tải đứng TRƯỚC rỗng: bản cũ báo "không tìm thấy" trong lúc
+            câu trả lời còn chưa về — sai sự thật.
+          -->
+          @if (loading()) {
+            <ol-dropdown-state type="loading" />
+          } @else if (waitingForTerm()) {
             <!-- Chưa gõ đủ `minTermLength`: "không tìm thấy" là sai sự thật, vì
                chưa tìm gì cả. Cùng lối `typeToSearchText` của ng-select. -->
             <div class="p-3 text-center text-sm text-body-subtle">{{ typeToSearchText() }}</div>
           } @else if (rows().length === 0) {
-            <div class="p-3 text-center text-sm text-body-subtle">
-              <p>{{ emptyText() }}</p>
+            <div class="text-center">
+              <ol-dropdown-state
+                [type]="searchQuery().trim() ? 'no-results' : 'empty'"
+                [query]="searchQuery().trim()"
+                [heading]="emptyText()"
+              />
               @if (canCreate()) {
                 <button
                   type="button"
                   (click)="createOption()"
-                  class="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-brand-softer px-3 py-1.5 text-xs font-medium text-fg-brand transition-colors hover:bg-brand-subtle"
+                  class="-mt-2 mb-4 inline-flex items-center gap-1.5 rounded-lg bg-brand-softer px-3 py-1.5 text-xs font-medium text-fg-brand transition-colors hover:bg-brand-subtle"
                 >
                   <ol-icon name="plus" size="xs" />
                   <span>{{ createLabel() }}</span>

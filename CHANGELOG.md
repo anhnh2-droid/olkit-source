@@ -98,6 +98,21 @@ theo Figma `ol-floating-label` (#1149:50454): `outlined` (Bordered — nhãn n�
 
 ### Sửa lỗi
 
+**`ol-select` — bấm mở rồi gõ, chữ không vào ô tìm.** Ô tìm (lối `inline`,
+mặc định) hiện ra nhưng tiêu điểm ở lại khung combobox, phải bấm thêm một lần
+vào ô tìm mới gõ được. Nay mở là con trỏ vào ô tìm, ở cả hai lối `inline` và
+`panel`. Kèm theo:
+
+- Tìm **không dấu**: "van" ra "Ngữ văn", "dang" ra "Đặng" (bản cũ chỉ đổi chữ
+  thường).
+- `loading` hiện **khung xương** trong danh sách; bản cũ báo "Không tìm thấy
+  kết quả phù hợp" trong lúc câu trả lời chưa về.
+- Danh sách rỗng theo Figma (`ol-dropdown-state`): có từ khoá → "Không tìm
+  thấy “…”", chưa có mục nào → "Chưa có mục nào". `emptyText` mặc định đổi từ
+  câu cũ thành rỗng; nơi đã truyền `emptyText` vẫn thấy câu của mình.
+- `stripDiacritics` chuyển sang `shared/text`; `ol-command` vẫn export lại, API
+  công khai không đổi.
+
 **`ol-input` — icon `[leftIcon]` không bao giờ hiện.** Hai `<ng-content>` cùng
 `select="[leftIcon]"` (một trong nhánh `addOnIcon`): Angular chiếu vào slot đầu
 tiên khớp — slot nằm trong nhánh đang tắt — nên icon mất hẳn. Nay chiếu một lần

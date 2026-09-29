@@ -17,6 +17,7 @@ import { OlEmpty } from '../empty/empty.component';
 import { OlIcon } from '../icon/icon.component';
 import { OlFocusTrapService } from '../shared/services/focus-trap.service';
 import { OlOverlayContainer } from '../shared/services/overlay-container.service';
+import { stripDiacritics } from '../shared/text/strip-diacritics';
 
 /** Một lệnh trong bảng. `keywords` để tìm được bằng từ khác với chữ hiển thị. */
 export interface CommandItem {
@@ -34,19 +35,8 @@ export interface CommandGroup {
   items: CommandItem[];
 }
 
-/**
- * Bỏ dấu tiếng Việt để gõ không dấu vẫn tìm ra.
- *
- * Phải xử lý `đ`/`Đ` riêng: chúng KHÔNG phải `d` cộng dấu phụ nên `NFD` không
- * tách ra được, `đăng nhập` sẽ không khớp `dang nhap` nếu bỏ bước này.
- */
-export function stripDiacritics(text: string): string {
-  return text
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/đ/g, 'd');
-}
+/** Bỏ dấu tiếng Việt — nay ở `shared/text`, export lại để giữ API công khai. */
+export { stripDiacritics };
 
 /**
  * @deprecated Dùng `stripDiacritics`. Giữ lại vì hàm này ĐÃ publish trong
