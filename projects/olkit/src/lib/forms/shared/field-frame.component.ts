@@ -12,6 +12,9 @@ import {
 } from '@angular/core';
 import { FLOAT_LABEL_START, FieldSize, FieldState, FloatingVariant } from './field-tokens';
 
+/** `px-1` của nhãn, px. */
+const LABEL_PAD_X = 4;
+
 /**
  * Khung nhãn nổi DÙNG CHUNG cho mọi ô nhập — bọc quanh khung nhập của host.
  *
@@ -186,7 +189,7 @@ export class OlFieldFrame {
 
   protected readonly labelClasses = computed(() => {
     const motion = this.ready() ? ' transition-[top,left,color] duration-150 ease-out' : '';
-    const base = `absolute z-10 max-w-[calc(100%-1.5rem)] truncate whitespace-nowrap text-sm leading-5 font-normal cursor-text select-none${motion}`;
+    const base = `absolute z-10 px-1 max-w-[calc(100%-1.5rem)] truncate whitespace-nowrap text-sm leading-5 font-normal cursor-text select-none${motion}`;
     const color = this.disabled()
       ? 'text-fg-disabled'
       : this.state() === 'error'
@@ -216,8 +219,25 @@ export class OlFieldFrame {
     return `linear-gradient(to bottom, ${page} 50%, ${box} 50%)`;
   });
 
-  protected readonly labelLeft = computed(() =>
-    this.floated() ? (this.floatStart() ?? FLOAT_LABEL_START[this.size()]) : this.restX(),
+  /**
+   * Nhãn có `px-1` để nền cắt viền (Bordered) chừa 4px hai bên chữ — không có
+   * thì đường viền chạm sát chữ. Lùi `left` đúng 4px để CHỮ vẫn thẳng mép chữ
+   * trong ô. Đệm có ở mọi trạng thái (không bật/tắt theo `floated`) để chữ
+   * không giật 4px lúc nhãn trượt lên.
+   */
+  protected readonly labelLeft = computed(
+    () => (this.floated() ? this.floatX() : this.restX()) - LABEL_PAD_X,
+  );
+
+  /**
+   * Vị trí nổi = đệm ô, tính từ mép TRONG viền. Bordered có viền trái 1px nên
+   * cộng 1 — thiếu thì chữ nhãn lệch trái 1px so với chữ trong ô (đo
+   * 2026-09-29: 20/20 ô). Filled/Standard không có viền hai bên.
+   */
+  private readonly floatX = computed(
+    () =>
+      (this.floatStart() ?? FLOAT_LABEL_START[this.size()]) +
+      (this.variant() === 'outlined' ? 1 : 0),
   );
 
   protected readonly labelTop = computed(() => {

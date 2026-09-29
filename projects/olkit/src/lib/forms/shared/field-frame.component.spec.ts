@@ -115,6 +115,19 @@ describe('OlFieldFrame', () => {
     expect(t.label()!.style.background).toContain('50%');
   });
 
+  it('nền cắt viền chừa 4px hai bên chữ; chữ nhãn vẫn thẳng mép chữ trong ô', async () => {
+    const t = await mount();
+    t.host.hasValue.set(true);
+    await t.stable();
+    expect(t.label()!.classList).toContain('px-1');
+    // base: đệm 12 + viền 1 − px-1 4 = 9 → CHỮ bắt đầu ở 13px, như chữ trong ô.
+    expect(t.label()!.style.left).toBe('9px');
+    // Filled không có viền hai bên: đệm 12 − 4 = 8.
+    t.host.variant.set('filled');
+    await t.stable();
+    expect(t.label()!.style.left).toBe('8px');
+  });
+
   it('filled / standard nổi: nhãn ở hàng trên (top 0), khung chừa pt-5, gạch chân 2px', async () => {
     const t = await mount();
     for (const v of ['filled', 'standard'] as FloatingVariant[]) {
