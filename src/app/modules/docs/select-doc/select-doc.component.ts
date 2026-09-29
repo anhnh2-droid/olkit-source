@@ -535,6 +535,50 @@ searchTeachers(query: string): void {
     'Âm nhạc',
   ].map((label) => ({ label, value: label }));
   readonly searchSubject = signal<string | null>(null);
+  readonly floatSearchOne = signal<string | null>(null);
+  readonly floatSearchTwo = signal<string | null>('Ngữ văn');
+  readonly floatSearchThree = signal<string | null>(null);
+  readonly floatSearchMultiOne = signal<string[]>(['Toán học', 'Vật lý']);
+  readonly floatSearchMultiTwo = signal<string[]>([]);
+  readonly floatSearchMultiThree = signal<string[]>(['Ngữ văn']);
+  readonly floatingSearchHtml = `<!-- Chọn một -->
+<ol-select
+  label="Môn học"
+  [options]="subjects"
+  [(value)]="subject"
+  [floatingLabel]="true"
+  searchPosition="panel"
+  searchPlaceholder="Tìm môn học"
+/>
+
+<!-- Chọn nhiều, kiểu With background -->
+<ol-select
+  label="Môn dạy"
+  [options]="subjects"
+  [(value)]="teaching"
+  [multiple]="true"
+  [floatingLabel]="true"
+  floatingVariant="filled"
+  searchPosition="panel"
+  searchPlaceholder="Tìm môn học"
+/>`;
+  readonly floatingSearchTs = `import { Component, signal } from '@angular/core';
+import { OlSelect } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [OlSelect],
+  templateUrl: './floating-search-select-demo.component.html'
+})
+export class FloatingSearchSelectDemoComponent {
+  subjects = [
+    { label: 'Toán học', value: 'Toán học' },
+    { label: 'Ngữ văn', value: 'Ngữ văn' },
+    { label: 'Vật lý', value: 'Vật lý' },
+  ];
+  subject = signal<string | null>(null);
+  teaching = signal<string[]>(['Toán học']);
+}`;
   readonly searchSubjectPanel = signal<string | null>(null);
   readonly searchNoClass = signal<string | null>(null);
 

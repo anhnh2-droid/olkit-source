@@ -116,6 +116,71 @@
 </app-doc-example>
 
 <app-doc-example
+  title="Nhãn nổi + ô tìm trong danh sách"
+  description='floatingLabel ghép với searchPosition="panel": mở ra là nhãn nổi lên và con trỏ vào ô tìm ở đầu danh sách, ô đóng vẫn giữ giá trị đang chọn. Gõ không dấu vẫn ra; không khớp thì hiện Không tìm thấy “…”. Đủ ba kiểu nhãn nổi, chọn một và chọn nhiều.'
+  [htmlCode]="floatingSearchHtml"
+  [tsCode]="floatingSearchTs"
+>
+  <div class="grid gap-6 md:grid-cols-3" data-testid="select-floating-search-demo">
+    <ol-select
+      label="Môn học"
+      [options]="searchSubjects"
+      [(value)]="floatSearchOne"
+      [floatingLabel]="true"
+      searchPosition="panel"
+      searchPlaceholder="Tìm môn học"
+    />
+    <ol-select
+      label="Môn học"
+      [options]="searchSubjects"
+      [(value)]="floatSearchTwo"
+      [floatingLabel]="true"
+      floatingVariant="filled"
+      searchPosition="panel"
+      searchPlaceholder="Tìm môn học"
+    />
+    <ol-select
+      label="Môn học"
+      [options]="searchSubjects"
+      [(value)]="floatSearchThree"
+      [floatingLabel]="true"
+      floatingVariant="standard"
+      searchPosition="panel"
+      searchPlaceholder="Tìm môn học"
+    />
+    <ol-select
+      label="Môn dạy"
+      [options]="searchSubjects"
+      [(value)]="floatSearchMultiOne"
+      [multiple]="true"
+      [floatingLabel]="true"
+      searchPosition="panel"
+      searchPlaceholder="Tìm môn học"
+    />
+    <ol-select
+      label="Môn dạy"
+      [options]="searchSubjects"
+      [(value)]="floatSearchMultiTwo"
+      [multiple]="true"
+      [floatingLabel]="true"
+      floatingVariant="filled"
+      searchPosition="panel"
+      searchPlaceholder="Tìm môn học"
+    />
+    <ol-select
+      label="Môn dạy"
+      [options]="searchSubjects"
+      [(value)]="floatSearchMultiThree"
+      [multiple]="true"
+      [floatingLabel]="true"
+      floatingVariant="standard"
+      searchPosition="panel"
+      searchPlaceholder="Tìm môn học"
+    />
+  </div>
+</app-doc-example>
+
+<app-doc-example
   title="1. Chọn một giá trị"
   description="Dạng dùng nhiều nhất. Bind hai chiều bằng [(value)]; ô tìm tự hiện khi danh sách mở."
   [htmlCode]="coBanHtml"

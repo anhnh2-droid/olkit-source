@@ -61,3 +61,47 @@ test('chưa có dữ liệu → emptyText thay câu "Chưa có mục nào"', asy
   await expect(panel(page)).toContainText('Chưa có lớp nào');
   await expect(panel(page)).toContainText('Danh sách sẽ hiện khi có dữ liệu.');
 });
+
+/**
+ * Nhãn nổi + ô tìm trong danh sách: 3 kiểu × chọn một/chọn nhiều. Mở → nhãn
+ * nổi, con trỏ vào ô tìm; gõ không dấu lọc được; nhãn không đè chip/giá trị.
+ * Bấm vào VÙNG TRỐNG bên phải: giữa ô chọn nhiều có thể trúng nút ✕ của chip.
+ */
+test('nhãn nổi + ô tìm trong danh sách: mở là nổi và gõ được ngay, cả 6 ô', async ({ page }) => {
+  const floatDemo = page.locator('[data-testid="select-floating-search-demo"]');
+  await floatDemo.scrollIntoViewIfNeeded();
+  const hosts = floatDemo.locator('ol-select');
+  await expect(hosts).toHaveCount(6); // đối chứng
+
+  for (let i = 0; i < 6; i++) {
+    const host = hosts.nth(i);
+    const box = (await host.getByRole('combobox').boundingBox())!;
+    await page.mouse.click(box.x + box.width - 40, box.y + box.height / 2);
+    await expect(host.locator('[data-floated]'), `ô ${i}: nhãn nổi khi mở`).toHaveCount(1);
+    await expect(page.getByRole('textbox', { name: 'Tìm môn học' })).toBeFocused();
+    await page.keyboard.type('van');
+    await expect(panel(page).getByRole('option'), `ô ${i}`).toHaveText(['Ngữ văn']);
+
+    // Khe hở nhỏ nhất (px) giữa đáy chữ nhãn và chip/giá trị nằm dưới nó.
+    // Phải ≥ 1: bản lỗi cho chip CHẠM SÁT chữ nhãn (0px) ở cỡ base — tiêu chí
+    // "không lấn quá 2px" để lọt, đã thử tiêm và test vẫn xanh.
+    // Đo lặp: nhãn trượt lên mất 150ms, đo ngay lúc mở là bắt nhầm lúc đang trượt.
+    const minGap = () =>
+      host.evaluate((el) => {
+        const label = el.querySelector('ol-field-frame > div > label')!;
+        const range = document.createRange();
+        range.selectNodeContents(label);
+        const lr = range.getBoundingClientRect();
+        const gaps = [
+          ...el.querySelectorAll('.ol-field-box [class*="bg-brand"], .ol-field-box .truncate'),
+        ]
+          .map((x) => x.getBoundingClientRect())
+          .filter((r) => r.left < lr.right && r.right > lr.left)
+          .map((r) => r.top - lr.bottom);
+        return gaps.length ? Math.min(...gaps) : 99;
+      });
+    await expect.poll(minGap, { message: `ô ${i}: nhãn sát/đè giá trị` }).toBeGreaterThanOrEqual(1);
+    await page.keyboard.press('Escape');
+    await expect(panel(page)).toHaveCount(0);
+  }
+});
