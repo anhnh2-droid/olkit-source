@@ -97,3 +97,5 @@ src/assets/iconify/
 # Đo xong lấy kết quả ghi vào commit rồi bỏ file đi; muốn giữ lại cách đo thì
 # viết thành guard trong scripts/check-*.js để nó tự chạy và tự hỏng khi lạc hậu.
 *.tmp.js
+
+package-lock.json
