@@ -102,6 +102,16 @@ export const FIELD_PADDING_END: Record<FieldSize, string> = {
 export const FIELD_ICON_GAP = 'gap-2';
 
 /**
+ * Đệm dọc của khung CHỌN NHIỀU (chip cao 24px). Nhãn nổi Bordered nằm vắt
+ * qua viền trên, nửa dưới lấn vào khung ~10px — đệm 4px thường lệ để chip
+ * nằm dưới chữ nhãn (đo 2026-09-29: đè 3px, 32/96 ô). Chừa 10px thì một
+ * dòng chip vẫn cao đúng 40px: 1 + 10 + 24 + 4 + 1.
+ */
+export function multiValuePadY(floatingOutlined: boolean): string {
+  return floatingOutlined ? 'pt-2.5 pb-1' : 'py-1';
+}
+
+/**
  * Chỗ dành cho icon 16px nằm `absolute` ở đầu/cuối khung: lề cỡ + 16px +
  * `FIELD_ICON_GAP` 8px. Dùng khi icon ra khỏi luồng (select, autocomplete
  * chọn nhiều) nên khung phải tự chừa chỗ.

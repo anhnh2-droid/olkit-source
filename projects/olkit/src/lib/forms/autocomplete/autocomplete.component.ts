@@ -27,6 +27,7 @@ import {
   FIELD_ICON_RESERVE_END,
   FIELD_PADDING_END,
   FIELD_PADDING_START,
+  multiValuePadY,
   FIELD_PADDING_X,
   FIELD_TEXT,
   type FieldSize,
@@ -153,7 +154,7 @@ export class OlAutocomplete implements ControlValueAccessor {
   protected readonly boxPaddingClass = computed(() => {
     const size = this.resolvedSize();
     return this.multiple()
-      ? `${FIELD_PADDING_START[size]} ${FIELD_ICON_RESERVE_END[size]} py-1`
+      ? `${FIELD_PADDING_START[size]} ${FIELD_ICON_RESERVE_END[size]} ${multiValuePadY(this.floatingLabel() && this.floatingVariant() === 'outlined')}`
       : FIELD_PADDING_X[size];
   });
 

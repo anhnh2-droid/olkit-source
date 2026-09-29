@@ -238,18 +238,37 @@ test.describe('Nhãn nổi — chức năng', () => {
     await expect(dual.getByLabel('Đến ngày')).toBeVisible();
   });
 
-  test('chọn nhiều 3 dòng chip: nhãn nổi không đẩy chip (chip đầu cách mép trên khung như khi tắt nhãn)', async ({
-    page,
-  }) => {
-    await pickFamily(page, /^Select nhiều$/);
-    for (const v of ['outlined', 'filled', 'standard']) {
-      const c = cell(page, `select-multi-${v}-base-value`);
-      const gap = await c.evaluate((el) => {
-        const box = el.querySelector('.ol-field-box')!.getBoundingClientRect();
-        const chip = el.querySelector('.ol-field-box span')!.getBoundingClientRect();
-        return chip.top - box.top;
-      });
-      expect(gap, v).toBeLessThan(10); // chip nằm sát mép trên khung, không bị hạ xuống
+  /**
+   * Chọn nhiều + nhãn nổi: chip nằm DƯỚI chữ nhãn, nhưng không bị đẩy cả một
+   * dòng. Bản trước chỉ kiểm "chip sát mép trên < 10px" — chính điều đó làm
+   * nhãn Bordered (vắt qua viền, lấn vào khung 10px) đè lên chip 3px.
+   */
+  test('chọn nhiều: nhãn nổi không đè chip, chip vẫn ở dòng đầu', async ({ page }) => {
+    for (const [fam, prefix] of [
+      [/^Select nhiều$/, 'select-multi'],
+      [/^Autocomplete nhiều$/, 'autocomplete-multi'],
+    ] as const) {
+      await pickFamily(page, fam);
+      for (const v of ['outlined', 'filled', 'standard']) {
+        for (const size of ['sm', 'base', 'lg', 'xl']) {
+          const c = cell(page, `${prefix}-${v}-${size}-value`);
+          const m = await c.evaluate((el) => {
+            const box = el.querySelector('.ol-field-box')!.getBoundingClientRect();
+            const chip = el.querySelector('.ol-field-box [class*="bg-brand-softer"]')!;
+            const label = el.querySelector('ol-field-frame > div > label')!;
+            const range = document.createRange();
+            range.selectNodeContents(label);
+            const cr = chip.getBoundingClientRect();
+            return {
+              overlap: range.getBoundingClientRect().bottom - cr.top,
+              fromTop: cr.top - box.top,
+            };
+          });
+          const id = `${prefix}-${v}-${size}`;
+          expect(m.overlap, `${id}: chữ nhãn đè chip`).toBeLessThanOrEqual(0);
+          expect(m.fromTop, `${id}: chip bị đẩy xuống`).toBeLessThan(14);
+        }
+      }
     }
   });
 
