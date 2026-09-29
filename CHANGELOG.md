@@ -7,7 +7,12 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ---
 
-## Chưa phát hành
+## 1.1.7 — 2026-09-29
+
+> **Số hiệu là patch nhưng có một thay đổi PHÁ VỠ** — `ol-floating-label` đã
+> gỡ (xem khối ⚠ ngay dưới). Nơi còn dùng `<ol-floating-label>` mà để
+> `"@edmicro/olkit": "^1.1.x"` sẽ tự nâng lên bản này và hỏng build. Ghim
+> `1.1.6` hoặc đổi sang `[floatingLabel]` trước khi nâng.
 
 > ### ⚠ THAY ĐỔI PHÁ VỠ — `ol-floating-label` đã gỡ
 >
