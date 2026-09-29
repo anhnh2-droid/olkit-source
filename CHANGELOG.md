@@ -7,7 +7,7 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ---
 
-## Chưa phát hành
+## 1.1.8 — 2026-09-29
 
 ### Thêm mới
 
@@ -36,6 +36,10 @@ không dùng chung được một module, xem `scripts/sync-icon-entries.mjs`.
 Guard mới: `check:icon-core` (bộ lõi khớp icon thư viện dùng),
 `check:icon-entries` (entry import riêng khớp nguồn từng byte).
 
+> **Gói npm lớn hơn:** 6,0 MB → 14,3 MB (giải nén 35 → 86 MB). SVG có hai bản
+> (registry lazy + entry import riêng) kèm source map, cộng 1.158 icon Solar
+> mới. Chỉ tốn chỗ cài — dung lượng trình duyệt tải GIẢM (xem số đo trên).
+
 **Bộ Solar đồng bộ với Iconify — thêm 1.158 icon và 211 bí danh.** So với
 danh sách chính thức (8.706 icon): tên của mình đúng hết, nhưng thiếu 193 icon
 Solar thêm sau này (× kiểu nét) như `chevron-first`, `arrow-down-to-line`,
@@ -44,7 +48,20 @@ Solar thêm sau này (× kiểu nét) như `chevron-first`, `arrow-down-to-line`
 từ tài liệu cũ vẫn vẽ được. Registry Solar 7.759 → 9.128 khoá; danh mục `/icons`
 8.766 icon. Sinh bởi `scripts/sync-solar-upstream.mjs` (chạy lại ra y hệt).
 
+### Nội bộ
+
+**Repo commit `package-lock.json`.** File này từng nằm trong `.gitignore`: clone
+mới với npm 10.9 (đi kèm Node 22) sập ngay ở `npm install` — lỗi `edgesOut` của
+npm khi tự tính cây peer — và mỗi lần clone kéo bản khác (bản sạch ra Angular
+22.2.0, máy dev 22.1.6). Nay `npm ci` chạy được với npm 10.
+
 ### Sửa lỗi
+
+**`olkit.css` có một luật CSS rác (từ 1.1.7).** Tailwind v4 tự quét cả thư
+mục `e2e/`, đọc chuỗi selector `'[role="menu"]:visible'` trong test như một
+class và sinh luật sai cú pháp — build docs báo 2 cảnh báo `Unexpected "="`,
+`olkit.css` trong gói mang luật `:is()` rỗng. Nay loại `e2e/` khỏi phạm vi quét;
+`olkit.css` bớt đúng 3 luật (luật rác và 2 class chỉ có trong test).
 
 **Trang `/icons` — gõ tên có tiền tố thì icon đúng tên không lên đầu.** Gõ
 `solar:star-bold` (hay hằng `SOLAR_STAR_BOLD`) ra `star-2-bold` đầu, `star-bold`
