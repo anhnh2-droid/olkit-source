@@ -1,0 +1,170 @@
+import { test, expect, type Page } from '@playwright/test';
+
+/**
+ * Tự học › Kiểm tra — `/onluyenv4/tu-hoc/kiem-tra`. Tài liệu:
+ * `src/app/modules/onluyenv4/docs/pages/tu-hoc-kiem-tra.md`.
+ *
+ * Route con của `tu-hoc` nằm NGOÀI vòng quét của `all-pages-health` (bộ đó chỉ
+ * đọc route cấp một), nên file này gác thay: luồng bấm thật + tràn ngang ở 7
+ * bề ngang cho cả hai màn.
+ *
+ * Mock trễ 600ms/lượt → chờ bằng nội dung (`toHaveCount`, `toBeVisible`) chứ
+ * không chờ mạng.
+ */
+
+const LIST = '/onluyenv4/tu-hoc/kiem-tra';
+const PLAYER = '/onluyenv4/tu-hoc/kiem-tra/lam-bai/TOANTHPT-2';
+const WIDTHS = [320, 375, 768, 1024, 1280, 1440, 1920];
+
+/**
+ * Tràn ngang theo tiêu chí BẤM ĐƯỢC: phần tử tương tác có tâm nằm ngoài khung
+ * nhìn mà không nằm trong một vùng cuộn ngang chủ ý (dải chip, dải số câu,
+ * bảng). In cổng và đường dẫn để biết đang đo đúng trang.
+ */
+async function measure(page: Page) {
+  return page.evaluate(() => {
+    const inScroller = (el: Element) => {
+      for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+        const o = getComputedStyle(p).overflowX;
+        if (o === 'auto' || o === 'scroll') return true;
+      }
+      return false;
+    };
+    const outside = [...document.querySelectorAll('main button, main a, main input')]
+      .filter((e) => (e as HTMLElement).checkVisibility?.() && !inScroller(e))
+      .filter((e) => {
+        const b = e.getBoundingClientRect();
+        const cx = b.left + b.width / 2;
+        return b.width > 0 && (cx < 0 || cx > window.innerWidth);
+      })
+      .map((e) => (e.textContent ?? '').trim().slice(0, 30));
+    return {
+      where: `${location.port}${location.pathname}`,
+      overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      outside,
+    };
+  });
+}
+
+test.describe('Tự học › Kiểm tra — danh sách đề', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto(LIST);
+    await expect(page.locator('app-test-card')).toHaveCount(20);
+  });
+
+  test('đối chứng dương: hero, 12 môn, thẻ đề đang làm, dòng 1–20 trong 412', async ({ page }) => {
+    await expect(page.getByRole('heading', { name: 'Đề thi sát cấu trúc' })).toBeVisible();
+    await expect(page.locator('app-resume-test-card')).toContainText('13/22 câu');
+    await expect(page.getByText('1–20 trong 412')).toBeVisible();
+    // Icon môn đăng ký riêng: phải vẽ ra SVG, không phải thẻ rỗng.
+    const icons = page.locator('app-subject-list ol-sidebar-item ol-icon svg');
+    await expect(icons).toHaveCount(12);
+  });
+
+  test('lọc tỉnh ghi lên đường dẫn và đổi nhãn nút', async ({ page }) => {
+    await page.getByRole('button', { name: /Tỉnh: Mặc định/ }).click();
+    await page.getByText('Hà Nội', { exact: true }).click();
+    await expect(page).toHaveURL(/tinh=1/);
+    await expect(page.getByRole('button', { name: /Tỉnh: Hà Nội/ })).toBeVisible();
+    await expect(page.locator('app-test-card').first()).toContainText('Hà Nội');
+  });
+
+  test('tìm không dấu vẫn ra đề có dấu', async ({ page }) => {
+    await page.getByRole('searchbox', { name: 'Tìm kiếm bài kiểm tra' }).fill('chu van an');
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/q=chu/);
+    await expect(page.locator('app-test-card').first()).toContainText('Chu Văn An');
+  });
+
+  test('đổi sang bảng rồi tải lại vẫn là bảng', async ({ page }) => {
+    await page.getByRole('radio', { name: 'Bảng' }).click();
+    await expect(page.locator('app-test-table ol-table-row')).toHaveCount(20);
+    await page.reload();
+    await expect(page.locator('app-test-table ol-table-row')).toHaveCount(20);
+  });
+
+  test('chọn môn khác đổi danh sách và đường dẫn', async ({ page }) => {
+    await page.locator('app-subject-list ol-sidebar-item', { hasText: 'Ngữ văn' }).click();
+    await expect(page).toHaveURL(/kiem-tra\/VANTHPT/);
+    await expect(page.getByText('1–20 trong 318')).toBeVisible();
+  });
+
+  test('Làm ngay → modal hướng dẫn → Bắt đầu → màn làm bài', async ({ page }) => {
+    await page
+      .locator('app-test-card')
+      .getByRole('button', { name: /Làm ngay/ })
+      .first()
+      .click();
+    await expect(page.getByText('Hướng dẫn làm bài kiểm tra')).toBeVisible();
+    await expect(page.getByText(/chỉ có thể nộp bài khi đã trôi qua 2\/3 thời gian/)).toBeVisible();
+    await page.getByRole('button', { name: 'Bắt đầu' }).click();
+    await expect(page).toHaveURL(/lam-bai\//);
+    await expect(page.getByRole('timer')).toContainText(/\d{2}:\d{2}:\d{2}/);
+  });
+});
+
+test.describe('Tự học › Kiểm tra — làm bài', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto(PLAYER);
+    await expect(page.locator('app-question-view')).toContainText('Câu: 1');
+  });
+
+  test('chọn đáp án, đánh dấu, sang câu 2 — thống kê đổi theo', async ({ page }) => {
+    await page.locator('app-question-view ol-checkbox-radio-form').nth(1).click();
+    await page.getByRole('button', { name: /^Đánh dấu$/ }).click();
+    const stats = page.locator('app-question-navigator[layout="panel"] dl');
+    await expect(stats).toContainText(/Câu đã làm\s*1/);
+    await expect(stats).toContainText(/Câu đánh dấu\s*1/);
+    await page.getByRole('button', { name: /Câu tiếp/ }).click();
+    await expect(page.locator('app-question-view')).toContainText('Câu: 2');
+  });
+
+  test('vừa bắt đầu thì nút Nộp khoá (luật 2/3 thời gian)', async ({ page }) => {
+    await expect(
+      page.locator('app-player-header').getByRole('button', { name: /Nộp bài/ }),
+    ).toBeDisabled();
+  });
+
+  test('sang câu khác rồi quay lại vẫn thấy đáp án đã chọn', async ({ page }) => {
+    await page.locator('app-question-view ol-checkbox-radio-form').nth(2).click();
+    await expect(page.locator('app-player-header')).toContainText('Đã lưu');
+    await page.getByRole('button', { name: /Câu tiếp/ }).click();
+    await expect(page.locator('app-question-view')).toContainText('Câu: 2');
+    await page.getByRole('button', { name: /Câu trước/ }).click();
+    await expect(page.locator('app-question-view')).toContainText('Câu: 1');
+    await expect(
+      page.locator('app-question-view ol-checkbox-radio-form input').nth(2),
+    ).toBeChecked();
+  });
+
+  test('rời trang khi chưa nộp thì hỏi lại', async ({ page }) => {
+    await page
+      .getByRole('link', { name: /Lớp học số/ })
+      .first()
+      .click();
+    await expect(page.getByText('Thoát khi chưa nộp bài?')).toBeVisible();
+    await page.getByRole('button', { name: 'Làm tiếp' }).click();
+    await expect(page).toHaveURL(/lam-bai\//);
+  });
+});
+
+test.describe('Tự học › Kiểm tra — responsive', () => {
+  for (const [name, url, ready] of [
+    ['danh sách', LIST, 'app-test-card'],
+    ['làm bài', PLAYER, 'app-question-view'],
+  ] as const) {
+    for (const width of WIDTHS) {
+      test(`${name} ${width}px: không tràn ngang, không nút nào ra ngoài khung`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(url);
+        await expect(page.locator(ready).first()).toBeVisible();
+        const r = await measure(page);
+        expect(r.where).toContain(url);
+        expect(r.overflow, `tràn ngang ở ${r.where}`).toBe(0);
+        expect(r.outside, `nút ra ngoài khung ở ${r.where}`).toEqual([]);
+      });
+    }
+  }
+});

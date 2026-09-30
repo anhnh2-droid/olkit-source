@@ -8,16 +8,21 @@ Hợp đồng đầy đủ — endpoint, tham số, chỗ cần backend sửa �
 
 ## Bảng tra: file nào ứng endpoint nào
 
-| file                                  | endpoint                                                                   | dạng trả về             |
-| ------------------------------------- | -------------------------------------------------------------------------- | ----------------------- |
-| `dashboard/practice-report.json`      | `GET /school-online/report/practice/grades`                                | object trần             |
-| `dashboard/subjects.json`             | `GET /subject/{gradeId}`                                                   | mảng trần               |
-| `dashboard/assignments.data.ts`       | `GET /school-online/assignment/assign-student-suggest`                     | `{ data: [] }`          |
-| `dashboard/missions.data.ts`          | `GET /school-online/mission/list-mission-suggest`                          | mảng trần               |
-| `dashboard/courses.data.ts`           | `GET {ETS}Student/list-course-by-time`                                     | `{ data: [] }`          |
-| `dashboard/notifications.data.ts`     | `GET /notification/messages`                                               | `{ notifications: [] }` |
-| `bao-cao/teacher-report-context.json` | `GET /teacher/report/context`                                              | object trần             |
-| `bao-cao/teacher-report.data.ts`      | `GET /teacher/report/classes`, `/class/{id}/tasks`, `/class/{id}/students` | object trần             |
+| file                                                     | endpoint                                                                                                                            | dạng trả về             |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| `dashboard/practice-report.json`                         | `GET /school-online/report/practice/grades`                                                                                         | object trần             |
+| `dashboard/subjects.json`                                | `GET /subject/{gradeId}`                                                                                                            | mảng trần               |
+| `dashboard/assignments.data.ts`                          | `GET /school-online/assignment/assign-student-suggest`                                                                              | `{ data: [] }`          |
+| `dashboard/missions.data.ts`                             | `GET /school-online/mission/list-mission-suggest`                                                                                   | mảng trần               |
+| `dashboard/courses.data.ts`                              | `GET {ETS}Student/list-course-by-time`                                                                                              | `{ data: [] }`          |
+| `dashboard/notifications.data.ts`                        | `GET /notification/messages`                                                                                                        | `{ notifications: [] }` |
+| `bao-cao/teacher-report-context.json`                    | `GET /teacher/report/context`                                                                                                       | object trần             |
+| `bao-cao/teacher-report.data.ts`                         | `GET /teacher/report/classes`, `/class/{id}/tasks`, `/class/{id}/students`                                                          | object trần             |
+| `tu-hoc/subjects.json`                                   | `GET /api/test/subject/{gradeId}`                                                                                                   | mảng trần               |
+| `tu-hoc/provinces.json`                                  | `GET /api/common/province`                                                                                                          | mảng trần               |
+| `tu-hoc/test-groups.json`                                | ĐỀ NGHỊ — chưa có endpoint                                                                                                          | mảng trần               |
+| `tu-hoc/tests.data.ts`                                   | `GET /api/tests/config/{codeApp}/{subjectCode}`                                                                                     | `ApiEnvelope`           |
+| `tu-hoc/test-session.data.ts` + `test-questions.data.ts` | `/api/tests/start`, `/questions`, `/questions/detail`, `/sendanswer`, `/reviewlater`, `/pause`, `/done`; ĐỀ NGHỊ `/api/tests/doing` | object/mảng trần        |
 
 Ba dạng trả về khác nhau là **có thật ở backend**, không phải tuỳ tiện. Đừng
 gom về một dạng cho gọn — lúc nối HTTP thật sẽ phải sửa ngược lại.

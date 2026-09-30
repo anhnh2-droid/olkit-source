@@ -106,7 +106,7 @@ export class HomeHeroComponent {
       count: this.examCount(),
       label: 'lịch thi trực tuyến',
       action: 'Vào thi',
-      route: '/onluyenv4/kiem-tra',
+      route: '/onluyenv4/tu-hoc/kiem-tra',
     },
   ]);
 }

@@ -409,14 +409,15 @@ Xếp theo mức ảnh hưởng.
 
 ### Cần bổ sung — đang chặn tính năng
 
-| #   | việc                                      | mục                                                        |
-| --- | ----------------------------------------- | ---------------------------------------------------------- |
-| 1   | Endpoint lịch học hôm nay                 | [4](#4-thiếu-hẳn-lịch-học)                                 |
-| 2   | Endpoint đánh dấu thông báo đã đọc        | [3.6](#36-thông-báo-chắcsuy)                               |
-| 3   | Phân trang cho nhiệm vụ và bài giảng      | [3.4](#34-nhiệm-vụ-suy), [3.5](#35-bài-giảng-đang-học-suy) |
-| 3b  | Endpoint chuỗi ngày học                   | [4b](#4b-thiếu-hẳn-chuỗi-ngày-học)                         |
-| 3c  | Endpoint bài kiểm tra thịnh hành          | [4c](#4c-thiếu-hẳn-bài-kiểm-tra-thịnh-hành)                |
-| 3d  | `needSupportStudentIds` trong báo cáo lớp | [6](#6-báo-cáo-giáo-viên-bộ-môn--onluyenv4bao-cao)         |
+| #   | việc                                                   | mục                                                        |
+| --- | ------------------------------------------------------ | ---------------------------------------------------------- |
+| 1   | Endpoint lịch học hôm nay                              | [4](#4-thiếu-hẳn-lịch-học)                                 |
+| 2   | Endpoint đánh dấu thông báo đã đọc                     | [3.6](#36-thông-báo-chắcsuy)                               |
+| 3   | Phân trang cho nhiệm vụ và bài giảng                   | [3.4](#34-nhiệm-vụ-suy), [3.5](#35-bài-giảng-đang-học-suy) |
+| 3b  | Endpoint chuỗi ngày học                                | [4b](#4b-thiếu-hẳn-chuỗi-ngày-học)                         |
+| 3c  | Endpoint bài kiểm tra thịnh hành                       | [4c](#4c-thiếu-hẳn-bài-kiểm-tra-thịnh-hành)                |
+| 3d  | `needSupportStudentIds` trong báo cáo lớp              | [6](#6-báo-cáo-giáo-viên-bộ-môn--onluyenv4bao-cao)         |
+| 3e  | Kiểm tra: đề đang làm · nhóm đề · tìm · lọc trạng thái | [7](#7-tự-học--kiểm-tra--onluyenv4tu-hockiem-tra)          |
 
 ### Cần xác nhận — frontend đang đoán
 
@@ -487,3 +488,52 @@ chế chỉ backend phải sửa.
 Dữ liệu giả: `data/bao-cao/`. Context chép nguyên văn mẫu; ba endpoint còn lại
 **sinh** cho đủ 8 lớp × 6 kỳ (mẫu chỉ có 1 lớp, 1 kỳ, 4 nhiệm vụ, 5 học sinh),
 từ MỘT lượt mô phỏng để các con số khớp nhau giữa endpoint.
+
+---
+
+## 7. Tự học › Kiểm tra — `/onluyenv4/tu-hoc/kiem-tra`
+
+Nguồn: `docs-ol-web/swagger/onluyen.json` (service `ONLUYEN`). Luồng `start →
+questions → detail` từng gọi thật trên dev (`docs-ol-web/tools/corpus-fetcher.mjs`);
+các endpoint còn lại **[Chắc]** theo swagger nhưng chưa gọi thử. Kiểu ở
+`data/api.types.ts` mục "Tự học › Kiểm tra". Tài liệu màn:
+[pages/tu-hoc-kiem-tra.md](pages/tu-hoc-kiem-tra.md).
+
+| endpoint                                                                    | dùng cho                                                              | vỏ                |
+| --------------------------------------------------------------------------- | --------------------------------------------------------------------- | ----------------- |
+| `GET /api/test/subject/{gradeId}`                                           | cột môn + số đề (`count`)                                             | trần              |
+| `GET /api/common/province`                                                  | popover tỉnh                                                          | trần              |
+| `GET /api/tests/config/{codeApp}/{subjectCode}?hashtags&pageIndex&pageSize` | danh sách đề, tổng ở `totalRecords`                                   | **`ApiEnvelope`** |
+| `GET /api/tests/start/{testId}`                                             | bắt đầu / vào tiếp (ghi dữ liệu dù là GET)                            | trần              |
+| `GET /api/tests/questions/{testId}`                                         | lưới số câu (`status`: 0 chưa làm · 1 đã làm · 2 đánh dấu · 4 cả hai) | trần              |
+| `GET /api/tests/questions/detail/{testId}/{stepId}`                         | một câu + `serverTime`, `endTimeByTest` cho đồng hồ                   | trần              |
+| `POST /api/tests/sendanswer`                                                | lưu đáp án ngay khi chọn                                              | trần              |
+| `GET /api/tests/reviewlater/{stepId}`                                       | bật/tắt đánh dấu (`status` 1 bỏ · 2 đặt)                              | trần              |
+| `GET /api/tests/pause/{testId}`                                             | số câu đã/chưa làm cho hộp xác nhận nộp                               | trần              |
+| `GET /api/tests/done/{testId}`                                              | nộp bài                                                               | trần              |
+| `GET /api/tests/detail/{testId}`                                            | màn kết quả (chưa dựng)                                               | trần              |
+| `POST /api/question/report`                                                 | báo lỗi câu (`error` 0–3)                                             | trần              |
+
+Quy ước nhóm này — khác phần còn lại của tài liệu:
+
+- `duration` của đề tính bằng **PHÚT** (các nhóm khác tính giây).
+- `status` đề (`enumTestLogStatus`) có 8 giá trị; giao diện gộp về 3 nhãn — bảng
+  gộp ở `features/tu-hoc/models/test-status.ts`.
+- Đơn vị `startTime`, `startTimeByTest`, `endTimeByTest`, `serverTime` **[Suy]**
+  là epoch giây như phần còn lại — chưa đối chiếu phản hồi thật.
+
+> **[Suy] Lọc tỉnh và nhóm đề qua `hashtags`.** Swagger chỉ có `hashtags:
+string[]`; mock gắn `tinh:<cityId>` · `nhom:<code>`. Cần backend xác nhận
+> định dạng tag thật.
+
+> **[Đề nghị] Bốn thứ màn đang thiếu:**
+>
+> 1. `GET /api/tests/doing` — đề `status=1` gần nhất kèm số câu đã làm/tổng và
+>    phút còn lại, cho thẻ "Đề đang làm" ở hero. Hiện phải lọc danh sách rồi gọi
+>    thêm `/info`.
+> 2. Danh sách **nhóm đề** (giữa/cuối kì 1–2, chuyên đề) — `EnumGroupTest` không
+>    có các giá trị này.
+> 3. Tham số `q` (tìm theo tên, không dấu) và `status` cho `/api/tests/config`.
+> 4. Luật **chỉ nộp sau 2/3 thời gian** chặn ở máy chủ. Hiện chỉ Cuộc thi có
+>    (`canSubmitAnytime`); tự học đang chặn ở giao diện — gọi thẳng `/done` vẫn
+>    nộp được.

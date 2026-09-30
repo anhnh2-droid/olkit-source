@@ -39,45 +39,48 @@ cho mọi quyền.
 
 ### Đã dựng
 
-| URL                                | màn                         | quyền                      | tài liệu                                           |
-| ---------------------------------- | --------------------------- | -------------------------- | -------------------------------------------------- |
-| _(khung chung mọi route bên dưới)_ | menu · header · navbar đáy  | —                          | [pages/khung-app.md](pages/khung-app.md)           |
-| `/onluyenv4`                       | Trang chủ học sinh          | GV (mục "Trang chủ")       | [pages/trang-chu.md](pages/trang-chu.md)           |
-| `/onluyenv4/chuoi-ngay-hoc`        | Chuỗi ngày học              | — (mở từ nút lửa ở header) | [pages/chuoi-ngay-hoc.md](pages/chuoi-ngay-hoc.md) |
-| `/onluyenv4/bao-cao`               | Báo cáo giáo viên bộ môn    | GV                         | [pages/bao-cao.md](pages/bao-cao.md)               |
-| `/onluyenv4/login`                 | Đăng nhập SSO (ngoài khung) | —                          | [pages/dang-nhap.md](pages/dang-nhap.md)           |
-| `/onluyenv4/_playground/app-nav`   | Bàn thử menu                | —                          | [pages/playground.md](pages/playground.md)         |
-| `/onluyenv4/_playground/sitemap`   | Mục lục màn mẫu             | —                          | [pages/playground.md](pages/playground.md)         |
+| URL                                          | màn                              | quyền                      | tài liệu                                             |
+| -------------------------------------------- | -------------------------------- | -------------------------- | ---------------------------------------------------- |
+| _(khung chung mọi route bên dưới)_           | menu · header · navbar đáy       | —                          | [pages/khung-app.md](pages/khung-app.md)             |
+| `/onluyenv4`                                 | Trang chủ học sinh               | GV (mục "Trang chủ")       | [pages/trang-chu.md](pages/trang-chu.md)             |
+| `/onluyenv4/chuoi-ngay-hoc`                  | Chuỗi ngày học                   | — (mở từ nút lửa ở header) | [pages/chuoi-ngay-hoc.md](pages/chuoi-ngay-hoc.md)   |
+| `/onluyenv4/bao-cao`                         | Báo cáo giáo viên bộ môn         | GV                         | [pages/bao-cao.md](pages/bao-cao.md)                 |
+| `/onluyenv4/tu-hoc/kiem-tra[/:subjectId]`    | Tự học › Kiểm tra — danh sách đề | HS (sáng mục "Tự học")     | [pages/tu-hoc-kiem-tra.md](pages/tu-hoc-kiem-tra.md) |
+| `/onluyenv4/tu-hoc/kiem-tra/lam-bai/:testId` | Tự học › Kiểm tra — làm bài      | —                          | [pages/tu-hoc-kiem-tra.md](pages/tu-hoc-kiem-tra.md) |
+| `/onluyenv4/login`                           | Đăng nhập SSO (ngoài khung)      | —                          | [pages/dang-nhap.md](pages/dang-nhap.md)             |
+| `/onluyenv4/_playground/app-nav`             | Bàn thử menu                     | —                          | [pages/playground.md](pages/playground.md)           |
+| `/onluyenv4/_playground/sitemap`             | Mục lục màn mẫu                  | —                          | [pages/playground.md](pages/playground.md)           |
 
 ### Chưa dựng — đang là "Đang xây dựng"
 
-22 route dùng chung `PlaceholderPageComponent`. Chi tiết và thư mục dự kiến:
+23 route dùng chung `PlaceholderPageComponent`. Chi tiết và thư mục dự kiến:
 [pages/chua-dung.md](pages/chua-dung.md).
 
-| URL (`/onluyenv4/…`)          | màn                            | quyền                                     |
-| ----------------------------- | ------------------------------ | ----------------------------------------- |
-| `lop-hoc-so`                  | Lớp học số                     | HS · GV                                   |
-| `hoc-lieu-so`                 | Học liệu số                    | HS                                        |
-| `lich-hoc`                    | Lịch học trực tuyến            | HS                                        |
-| `lop-truc-tuyen`              | Lớp học trực tuyến             | HS · GV                                   |
-| `tu-hoc`                      | Tự học                         | HS                                        |
-| `plus`                        | Ôn luyện Plus                  | HS · PH                                   |
-| `cuoc-thi`                    | Cuộc thi                       | HS                                        |
-| `ai-convo`                    | AI Convo                       | HS · GV                                   |
-| `tien-trinh`                  | Tiến trình học tập             | HS · PH                                   |
-| `ma-kich-hoat`                | Mã kích hoạt                   | HS · PH                                   |
-| `ho-tro`                      | Hướng dẫn & Hỗ trợ             | HS · GV · PH                              |
-| `xay-dung-hoc-lieu`           | Xây dựng học liệu số           | GV                                        |
-| `kiem-tra`                    | Kiểm tra, đánh giá             | GV                                        |
-| `chuyen-mon`                  | Quản lý chuyên môn             | GV                                        |
-| `lop-chu-nhiem`               | Lớp chủ nhiệm                  | GV                                        |
-| `thanh-toan`                  | Theo dõi thanh toán            | GV                                        |
-| `ket-qua`                     | Kết quả học tập                | PH                                        |
-| `hoat-dong`                   | Hoạt động                      | PH                                        |
-| `tien-do`                     | Tiến độ hoạt động              | PH                                        |
-| `ket-qua-lop`                 | Kết quả trên lớp               | PH                                        |
-| `ket-qua-tu-hoc`              | Kết quả tự học                 | PH                                        |
-| `bao-cao/hoc-sinh/:studentId` | Quá trình học tập của học sinh | — (liên kết từ bảng học sinh ở `bao-cao`) |
+| URL (`/onluyenv4/…`)              | màn                                  | quyền                                     |
+| --------------------------------- | ------------------------------------ | ----------------------------------------- |
+| `lop-hoc-so`                      | Lớp học số                           | HS · GV                                   |
+| `hoc-lieu-so`                     | Học liệu số                          | HS                                        |
+| `lich-hoc`                        | Lịch học trực tuyến                  | HS                                        |
+| `lop-truc-tuyen`                  | Lớp học trực tuyến                   | HS · GV                                   |
+| `tu-hoc` (hub)                    | Tự học                               | HS                                        |
+| `plus`                            | Ôn luyện Plus                        | HS · PH                                   |
+| `cuoc-thi`                        | Cuộc thi                             | HS                                        |
+| `ai-convo`                        | AI Convo                             | HS · GV                                   |
+| `tien-trinh`                      | Tiến trình học tập                   | HS · PH                                   |
+| `ma-kich-hoat`                    | Mã kích hoạt                         | HS · PH                                   |
+| `ho-tro`                          | Hướng dẫn & Hỗ trợ                   | HS · GV · PH                              |
+| `xay-dung-hoc-lieu`               | Xây dựng học liệu số                 | GV                                        |
+| `kiem-tra`                        | Kiểm tra, đánh giá                   | GV                                        |
+| `chuyen-mon`                      | Quản lý chuyên môn                   | GV                                        |
+| `lop-chu-nhiem`                   | Lớp chủ nhiệm                        | GV                                        |
+| `thanh-toan`                      | Theo dõi thanh toán                  | GV                                        |
+| `ket-qua`                         | Kết quả học tập                      | PH                                        |
+| `hoat-dong`                       | Hoạt động                            | PH                                        |
+| `tien-do`                         | Tiến độ hoạt động                    | PH                                        |
+| `ket-qua-lop`                     | Kết quả trên lớp                     | PH                                        |
+| `ket-qua-tu-hoc`                  | Kết quả tự học                       | PH                                        |
+| `tu-hoc/kiem-tra/ket-qua/:testId` | Kết quả bài kiểm tra (chưa có Figma) | — (nút "Xem kết quả")                     |
+| `bao-cao/hoc-sinh/:studentId`     | Quá trình học tập của học sinh       | — (liên kết từ bảng học sinh ở `bao-cao`) |
 
 ## Nguồn sự thật
 

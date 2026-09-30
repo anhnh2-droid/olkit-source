@@ -2,33 +2,34 @@
 
 ## 1. Route
 
-22 route dùng chung `PlaceholderPageComponent` (`app-placeholder-page`), tên màn
+23 route dùng chung `PlaceholderPageComponent` (`app-placeholder-page`), tên màn
 lấy từ `data.title` của route. Tất cả nằm trong khung.
 
-| URL (`/onluyenv4/…`)          | `data.title`                   | quyền có mục menu | thư mục khi dựng                           | gợi ý dữ liệu sẵn có                           |
-| ----------------------------- | ------------------------------ | ----------------- | ------------------------------------------ | ---------------------------------------------- |
-| `lop-hoc-so`                  | Lớp học số                     | HS · GV           | `features/lop-hoc/` (đã có khuôn + README) | `getAssignments`, `getMissions`                |
-| `hoc-lieu-so`                 | Học liệu số                    | HS                | `features/hoc-lieu/`                       | —                                              |
-| `lich-hoc`                    | Lịch học trực tuyến            | HS                | `features/lich-hoc/`                       | chưa có endpoint (mục 4)                       |
-| `lop-truc-tuyen`              | Lớp học trực tuyến             | HS · GV           | `features/lop-truc-tuyen/`                 | chưa có endpoint (mục 4)                       |
-| `tu-hoc`                      | Tự học                         | HS                | `features/tu-hoc/`                         | `getCourses`, `getSubjects`                    |
-| `plus`                        | Ôn luyện Plus                  | HS · PH           | `features/plus/`                           | —                                              |
-| `cuoc-thi`                    | Cuộc thi                       | HS                | `features/cuoc-thi/`                       | —                                              |
-| `ai-convo`                    | AI Convo                       | HS · GV           | `features/ai-convo/`                       | —                                              |
-| `tien-trinh`                  | Tiến trình học tập             | HS · PH           | `features/tien-trinh/`                     | `getPracticeReport`                            |
-| `ma-kich-hoat`                | Mã kích hoạt                   | HS · PH           | `features/ma-kich-hoat/`                   | —                                              |
-| `ho-tro`                      | Hướng dẫn & Hỗ trợ             | HS · GV · PH      | `features/ho-tro/`                         | —                                              |
-| `xay-dung-hoc-lieu`           | Xây dựng học liệu số           | GV                | `features/xay-dung-hoc-lieu/`              | —                                              |
-| `kiem-tra`                    | Kiểm tra, đánh giá             | GV                | `features/kiem-tra/`                       | `getTrendingTests` (đề nghị)                   |
-| `chuyen-mon`                  | Quản lý chuyên môn             | GV                | `features/chuyen-mon/`                     | —                                              |
-| `lop-chu-nhiem`               | Lớp chủ nhiệm                  | GV                | `features/lop-chu-nhiem/`                  | —                                              |
-| `thanh-toan`                  | Theo dõi thanh toán            | GV                | `features/thanh-toan/`                     | —                                              |
-| `ket-qua`                     | Kết quả học tập                | PH                | `features/ket-qua/`                        | —                                              |
-| `hoat-dong`                   | Hoạt động                      | PH                | `features/hoat-dong/`                      | —                                              |
-| `tien-do`                     | Tiến độ hoạt động              | PH                | `features/tien-do/`                        | —                                              |
-| `ket-qua-lop`                 | Kết quả trên lớp               | PH                | `features/ket-qua-lop/`                    | —                                              |
-| `ket-qua-tu-hoc`              | Kết quả tự học                 | PH                | `features/ket-qua-tu-hoc/`                 | —                                              |
-| `bao-cao/hoc-sinh/:studentId` | Quá trình học tập của học sinh | —                 | `features/bao-cao/pages/student-report/`   | thiết kế trong dự án Claude Design `49d38907…` |
+| URL (`/onluyenv4/…`)              | `data.title`                   | quyền có mục menu     | thư mục khi dựng                               | gợi ý dữ liệu sẵn có                                      |
+| --------------------------------- | ------------------------------ | --------------------- | ---------------------------------------------- | --------------------------------------------------------- |
+| `lop-hoc-so`                      | Lớp học số                     | HS · GV               | `features/lop-hoc/` (đã có khuôn + README)     | `getAssignments`, `getMissions`                           |
+| `hoc-lieu-so`                     | Học liệu số                    | HS                    | `features/hoc-lieu/`                           | —                                                         |
+| `lich-hoc`                        | Lịch học trực tuyến            | HS                    | `features/lich-hoc/`                           | chưa có endpoint (mục 4)                                  |
+| `lop-truc-tuyen`                  | Lớp học trực tuyến             | HS · GV               | `features/lop-truc-tuyen/`                     | chưa có endpoint (mục 4)                                  |
+| `tu-hoc` (hub)                    | Tự học                         | HS                    | `features/tu-hoc/` (đã có — thêm `pages/hub/`) | `getCourses`, `getSubjects`; con `kiem-tra` đã dựng       |
+| `plus`                            | Ôn luyện Plus                  | HS · PH               | `features/plus/`                               | —                                                         |
+| `cuoc-thi`                        | Cuộc thi                       | HS                    | `features/cuoc-thi/`                           | —                                                         |
+| `ai-convo`                        | AI Convo                       | HS · GV               | `features/ai-convo/`                           | —                                                         |
+| `tien-trinh`                      | Tiến trình học tập             | HS · PH               | `features/tien-trinh/`                         | `getPracticeReport`                                       |
+| `ma-kich-hoat`                    | Mã kích hoạt                   | HS · PH               | `features/ma-kich-hoat/`                       | —                                                         |
+| `ho-tro`                          | Hướng dẫn & Hỗ trợ             | HS · GV · PH          | `features/ho-tro/`                             | —                                                         |
+| `xay-dung-hoc-lieu`               | Xây dựng học liệu số           | GV                    | `features/xay-dung-hoc-lieu/`                  | —                                                         |
+| `kiem-tra`                        | Kiểm tra, đánh giá             | GV                    | `features/kiem-tra/`                           | `getTrendingTests` (đề nghị)                              |
+| `chuyen-mon`                      | Quản lý chuyên môn             | GV                    | `features/chuyen-mon/`                         | —                                                         |
+| `lop-chu-nhiem`                   | Lớp chủ nhiệm                  | GV                    | `features/lop-chu-nhiem/`                      | —                                                         |
+| `thanh-toan`                      | Theo dõi thanh toán            | GV                    | `features/thanh-toan/`                         | —                                                         |
+| `ket-qua`                         | Kết quả học tập                | PH                    | `features/ket-qua/`                            | —                                                         |
+| `hoat-dong`                       | Hoạt động                      | PH                    | `features/hoat-dong/`                          | —                                                         |
+| `tien-do`                         | Tiến độ hoạt động              | PH                    | `features/tien-do/`                            | —                                                         |
+| `ket-qua-lop`                     | Kết quả trên lớp               | PH                    | `features/ket-qua-lop/`                        | —                                                         |
+| `ket-qua-tu-hoc`                  | Kết quả tự học                 | PH                    | `features/ket-qua-tu-hoc/`                     | —                                                         |
+| `bao-cao/hoc-sinh/:studentId`     | Quá trình học tập của học sinh | —                     | `features/bao-cao/pages/student-report/`       | thiết kế trong dự án Claude Design `49d38907…`            |
+| `tu-hoc/kiem-tra/ket-qua/:testId` | Kết quả bài kiểm tra           | — (nút "Xem kết quả") | `features/tu-hoc/pages/test-result/`           | `GET /api/tests/detail/{testId}` (swagger); chưa có Figma |
 
 Cột "gợi ý dữ liệu" là hàm đã có trong `DashboardService` — kiểm lại với thiết
 kế trước khi dùng.

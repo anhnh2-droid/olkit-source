@@ -84,6 +84,28 @@ export class DemoIndexComponent {
       ],
     },
     {
+      name: 'Tự học',
+      description: 'Học sinh tự luyện đề, tự kiểm tra ngoài bài giáo viên giao.',
+      screens: [
+        {
+          name: 'Kiểm tra — danh sách đề',
+          description:
+            'Đề thi sát cấu trúc theo môn: lọc tỉnh, nhóm đề, trạng thái, tìm không dấu; xem dạng lưới hoặc bảng.',
+          path: '/onluyenv4/tu-hoc/kiem-tra',
+          status: 'done',
+          icon: 'solar:clipboard-list-bold-duotone',
+        },
+        {
+          name: 'Kiểm tra — làm bài',
+          description:
+            'Đồng hồ đếm ngược theo giờ máy chủ, lưới số câu, đánh dấu, báo lỗi; chỉ nộp sau 2/3 thời gian.',
+          path: '/onluyenv4/tu-hoc/kiem-tra/lam-bai/TOANTHPT-0',
+          status: 'done',
+          icon: 'solar:document-text-bold-duotone',
+        },
+      ],
+    },
+    {
       name: 'Quản lý trường',
       description: 'Màn nghiệp vụ của giáo viên và nhà trường.',
       screens: [

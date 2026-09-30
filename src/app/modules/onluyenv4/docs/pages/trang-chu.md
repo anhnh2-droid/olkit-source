@@ -2,9 +2,9 @@
 
 ## 1. Route
 
-| URL            | component                                 | quyền có mục menu                                 | trong khung? |
-| -------------- | ----------------------------------------- | ---------------------------------------------------- | ------------ |
-| `/onluyenv4` | `HomePageComponent` (`app-home-page`) | GV (mục "Trang chủ"); HS/PH không có mục riêng | có          |
+| URL          | component                             | quyền có mục menu                              | trong khung? |
+| ------------ | ------------------------------------- | ---------------------------------------------- | ------------ |
+| `/onluyenv4` | `HomePageComponent` (`app-home-page`) | GV (mục "Trang chủ"); HS/PH không có mục riêng | có           |
 
 Nguồn thiết kế: Figma `OckDRYqRuFcR2w0itFWLS6` node `286:29087` (dựng lại
 2026-09-24, thay hẳn bản bảng số liệu cũ). Hero `286:27155`, thẻ khám phá gốc
@@ -30,32 +30,32 @@ src/assets/images/onluyenv4/
 
 ## 3. Dữ liệu
 
-| hàm`DashboardService` | endpoint                                                                     | file giả                                 | `api-contract.md` | trang dùng?         |
-| ------------------------ | ---------------------------------------------------------------------------- | ----------------------------------------- | ------------------- | -------------------- |
-| `getAssignments()`     | `GET /school-online/assignment/assign-student-suggest` (bọc `{ data }`) | `data/dashboard/assignments.data.ts`    | 3.3                 | ✅ đếm cho hero    |
-| `getTrendingTests()`   | **đề nghị** `GET /school-online/exam/trending?limit=10`           | `data/dashboard/trending-tests.data.ts` | 4c                  | ✅                   |
-| `getPracticeReport()`  | `GET /school-online/report/practice/grades`                                | `practice-report.json`                  | 3.1                 | ❌ giữ cho màn sau |
-| `getSubjects()`        | `GET /subject/{gradeId}`                                                   | `subjects.json`                         | 3.2                 | ❌ giữ cho màn sau |
-| `getMissions()`        | `GET /school-online/mission/list-mission-suggest`                          | `missions.data.ts`                      | 3.4                 | ❌ giữ cho màn sau |
-| `getCourses()`         | `GET {ETS}Student/list-course-by-time`                                     | `courses.data.ts`                       | 3.5                 | ❌ giữ cho màn sau |
+| hàm `DashboardService` | endpoint                                                                | file giả                                | `api-contract.md` | trang dùng?        |
+| ---------------------- | ----------------------------------------------------------------------- | --------------------------------------- | ----------------- | ------------------ |
+| `getAssignments()`     | `GET /school-online/assignment/assign-student-suggest` (bọc `{ data }`) | `data/dashboard/assignments.data.ts`    | 3.3               | ✅ đếm cho hero    |
+| `getTrendingTests()`   | **đề nghị** `GET /school-online/exam/trending?limit=10`                 | `data/dashboard/trending-tests.data.ts` | 4c                | ✅                 |
+| `getPracticeReport()`  | `GET /school-online/report/practice/grades`                             | `practice-report.json`                  | 3.1               | ❌ giữ cho màn sau |
+| `getSubjects()`        | `GET /subject/{gradeId}`                                                | `subjects.json`                         | 3.2               | ❌ giữ cho màn sau |
+| `getMissions()`        | `GET /school-online/mission/list-mission-suggest`                       | `missions.data.ts`                      | 3.4               | ❌ giữ cho màn sau |
+| `getCourses()`         | `GET {ETS}Student/list-course-by-time`                                  | `courses.data.ts`                       | 3.5               | ❌ giữ cho màn sau |
 
 Tên hiển thị lấy từ `CurrentUserService.displayName()` — không qua mạng.
 
 ## 4. Bố cục
 
-| khối                                 | component                                                    | dữ liệu                                                                                                |
-| ------------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
-| Hero: lời chào + 3 số liệu        | `app-home-hero`                                            | bài tập chưa xong (lọc bỏ`Done` và `NotOpen`); lịch học, lịch thi đang truyền **0** |
-| Gợi ý khám phá — 6 thẻ          | `app-explore-grid`                                         | hằng`EXPLORE_DEFAULT_ITEMS`, không qua API                                                           |
-| Bài kiểm tra thịnh hành           | `app-trending-tests`                                       | `trendingForView()` — đổi `duration` giây → phút ở trang                                      |
-| Chuỗi ngày học                     | **không ở trang này** — lên header từ 2026-09-25 | xem`khung-app.md`                                                                                      |
-| Ô truy cập theo ID, hoạ tiết nền | **ở khung**                                           | xem`khung-app.md`                                                                                      |
+| khối                             | component                                        | dữ liệu                                                                              |
+| -------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| Hero: lời chào + 3 số liệu       | `app-home-hero`                                  | bài tập chưa xong (lọc bỏ `Done` và `NotOpen`); lịch học, lịch thi đang truyền **0** |
+| Gợi ý khám phá — 6 thẻ           | `app-explore-grid`                               | hằng `EXPLORE_DEFAULT_ITEMS`, không qua API                                          |
+| Bài kiểm tra thịnh hành          | `app-trending-tests`                             | `trendingForView()` — đổi `duration` giây → phút ở trang                             |
+| Chuỗi ngày học                   | **không ở trang này** — lên header từ 2026-09-25 | xem `khung-app.md`                                                                   |
+| Ô truy cập theo ID, hoạ tiết nền | **ở khung**                                      | xem `khung-app.md`                                                                   |
 
 Đích điều hướng:
 
-- hero: bài tập → `lop-hoc-so`, lịch học → `lop-truc-tuyen`, lịch thi → `kiem-tra`
-- thẻ khám phá: `lop-hoc-so`, `tu-hoc` (×2), `kiem-tra`, `plus`, `hoc-lieu-so`
-- bài kiểm tra: `kiem-tra` (điều hướng ở TRANG qua `openTest`, component chỉ phát `selectTest`)
+- hero: bài tập → `lop-hoc-so`, lịch học → `lop-truc-tuyen`, lịch thi → `tu-hoc/kiem-tra`
+- thẻ khám phá: `lop-hoc-so`, `tu-hoc` (×2), `tu-hoc/kiem-tra`, `plus`, `hoc-lieu-so`
+- bài kiểm tra: `tu-hoc/kiem-tra` (điều hướng ở TRANG qua `openTest`, component chỉ phát `selectTest`)
 
 ## 5. Quyết định đã chốt
 
@@ -100,32 +100,32 @@ Ngưỡng responsive — **đã đo, đừng chép từ Figma**:
 - **Nút ghim thẻ khám phá chưa có tác dụng**: trang không truyền `pinnedIds` và
   không nghe `(pinToggle)`. Cần chỗ lưu (localStorage hoặc API).
 - Bài kiểm tra thịnh hành: endpoint là đề nghị (mục 4c).
-- Mọi bài kiểm tra đều đi tới `/onluyenv4/kiem-tra` — chưa có màn chi tiết đề.
+- Mọi bài kiểm tra thịnh hành đều đi tới danh sách `/onluyenv4/tu-hoc/kiem-tra` — id đề thịnh hành (mock riêng) chưa khớp danh sách đề nên chưa mở thẳng màn làm bài. (Trước 2026-09-30 trỏ nhầm `/onluyenv4/kiem-tra` — mục của giáo viên.)
 - Chú thích đầu `home-page.component.ts` còn ghi "năm khối" gồm chuỗi ngày học
   — lạc hậu, trang còn 3 khối.
 
 **Chưa đạt 100% olkit** (quét 2026-09-30, dựng trước luật `cau-truc.md` mục 4a):
 
-| chỗ                                              | đang tự dựng                                              | nên dùng                         |
-| ------------------------------------------------- | ------------------------------------------------------------ | ---------------------------------- |
-| `trending-tests` — nút lọc môn + danh sách | `<button>` + `@if` tự vẽ                               | `ol-dropdown`                    |
-| `trending-tests` — thẻ bài kiểm tra         | `<button>` bọc cả thẻ, `<span>` giả nút "Làm bài" | `ol-card` + `ol-button`        |
-| `explore-card` — thẻ + nút ghim              | `<article>` + `<button>` tự vẽ                         | `ol-card` + `ol-button` (icon) |
-| `home-hero` — ô số liệu                     | `<div>` tự vẽ                                            | `ol-card` / `ol-icon-shape`    |
+| chỗ                                        | đang tự dựng                                      | nên dùng                       |
+| ------------------------------------------ | ------------------------------------------------- | ------------------------------ |
+| `trending-tests` — nút lọc môn + danh sách | `<button>` + `@if` tự vẽ                          | `ol-dropdown`                  |
+| `trending-tests` — thẻ bài kiểm tra        | `<button>` bọc cả thẻ, `<span>` giả nút "Làm bài" | `ol-card` + `ol-button`        |
+| `explore-card` — thẻ + nút ghim            | `<article>` + `<button>` tự vẽ                    | `ol-card` + `ol-button` (icon) |
+| `home-hero` — ô số liệu                    | `<div>` tự vẽ                                     | `ol-card` / `ol-icon-shape`    |
 
 Trước khi đổi, kiểm component olkit có đáp ứng được thiết kế Figma không
 (bo góc 22px/27px, gradient theo tone); không đáp ứng thì báo người dùng.
 
 ## 7. Test
 
-| file                                                           | gác gì                                                                                                  |
-| -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| file                                                         | gác gì                                                                                |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
 | `pages/home/home-page.component.spec.ts`                     | khung xương trước khi dữ liệu về, lọc bài tập, đổi giây → phút, không còn khối bản cũ |
-| `components/home-hero/home-hero.component.spec.ts`           | 3 số liệu, khung xương, bố cục theo container                                                       |
-| `components/explore-grid/explore-grid.component.spec.ts`     | 6 thẻ, ghim lên đầu, sắp trên bản sao                                                              |
-| `components/explore-grid/explore-card.component.spec.ts`     | màu theo tone, nút ghim, nhãn trợ năng                                                               |
-| `components/trending-tests/trending-tests.component.spec.ts` | lọc môn, khung xương, phát`selectTest`                                                             |
-| `e2e/all-pages-health.spec.ts`                               | trang mở được, không lỗi                                                                            |
+| `components/home-hero/home-hero.component.spec.ts`           | 3 số liệu, khung xương, bố cục theo container                                         |
+| `components/explore-grid/explore-grid.component.spec.ts`     | 6 thẻ, ghim lên đầu, sắp trên bản sao                                                 |
+| `components/explore-grid/explore-card.component.spec.ts`     | màu theo tone, nút ghim, nhãn trợ năng                                                |
+| `components/trending-tests/trending-tests.component.spec.ts` | lọc môn, khung xương, phát `selectTest`                                               |
+| `e2e/all-pages-health.spec.ts`                               | trang mở được, không lỗi                                                              |
 
 ## 8. Luật khi sửa trang này
 

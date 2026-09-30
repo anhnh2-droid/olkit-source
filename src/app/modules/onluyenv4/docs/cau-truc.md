@@ -66,6 +66,7 @@ onluyenv4/
 ├── features/
 │   ├── dashboard/                /onluyenv4             → pages/trang-chu.md
 │   ├── streak/                   /chuoi-ngay-hoc        → pages/chuoi-ngay-hoc.md
+│   ├── tu-hoc/                   /tu-hoc/kiem-tra/…     → pages/tu-hoc-kiem-tra.md
 │   ├── bao-cao/                  /bao-cao               → pages/bao-cao.md
 │   ├── lop-hoc/                  KHUÔN MẪU, chưa có mã (README trong đó)
 │   └── _placeholder/             màn chưa dựng          → pages/chua-dung.md
@@ -295,6 +296,16 @@ Luật **không có guard gác** — build vẫn xanh khi phạm:
   vẫn nằm trong `classList` nhưng không sinh CSS. Màu động đi qua `[style.*]`.
 - **Không truyền thuộc tính mà component không có** (`size="md"` tĩnh) — Angular
   coi là attribute HTML, không báo lỗi.
+- **`ol-pagination` có host `block w-full`** — đặt trong hàng flex cùng thứ
+  khác thì nó chiếm trọn dòng, đẩy mọi thứ xuống. Dùng grid `1fr auto 1fr`.
+- **`ol-button` không có `fullWidth`** — giãn hết bề ngang bằng
+  `class="w-full [&>button]:w-full"`.
+- **Icon tự đăng ký** (`OlIconService.register`) guard `check:icons` không biết:
+  sinh tên icon trong file `*.icons.ts` (guard bỏ qua), không viết chuỗi tên
+  ở template. `provideOlIcons` chỉ đọc ở cấp ứng dụng — trong module dùng
+  `provideEnvironmentInitializer` của route (mẫu: `features/tu-hoc/tu-hoc.routes.ts`).
+- **SVG xuất từ Figma** có thể kèm nền canvas `#F5F5F5`, id trùng giữa các icon
+  (`clip0_8_3`) và cả lớp chữ/thẻ nằm chung symbol. Mở ra đọc trước khi dùng.
 - **Ngưỡng responsive đo theo cột nội dung**, không theo cửa sổ: sidebar hiện từ
   `md` (768px) ăn mất chỗ. Khối trong trang dùng `@container` hoặc `lg:`.
 
