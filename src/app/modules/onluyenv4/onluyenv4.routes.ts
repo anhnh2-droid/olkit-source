@@ -5,29 +5,30 @@ import { ForbiddenPageComponent } from './components/forbidden-page/forbidden-pa
 import { PlaceholderPageComponent } from './components/placeholder-page/placeholder-page.component';
 
 /**
- * Định tuyến khu Ôn Luyện v4.
+ * Định tuyến khu Ôn Luyện v4 — MỤC LỤC URL → thư mục `modules/`.
  *
- * ## Vì sao MỌI đường dẫn khai ở một file
+ * ## Mọi `path` cấp một khai ở file này
  *
- * Bộ rà tự động (`e2e/routes.ts`) đọc danh sách trang bằng cách quét thuộc
- * tính `path` trong chính file này. Tách route ra từng thư mục nghiệp vụ thì
- * bộ rà không thấy, và trang mới nằm ngoài vòng kiểm mà **không ai biết** —
- * đúng loại lỗi im lặng khó phát hiện nhất.
+ * Bộ rà `e2e/routes.ts` đọc danh sách trang bằng cách quét thuộc tính `path`
+ * trong chính file này. Tách route cấp một ra file khác thì bộ rà không thấy,
+ * trang mới nằm ngoài vòng kiểm mà không ai biết. Route con (`:id`, màn con
+ * của một nhóm) khai trong `<chức-năng>.routes.ts` của nhóm đó.
  *
- * Nên: mọi `path` cấp một nằm ở đây, phần `loadComponent` trỏ sang thư mục
- * nghiệp vụ. Route con sâu hơn (ví dụ `:id`) khai trong file route của chính
- * nghiệp vụ đó.
+ * Vì cùng lý do, route viết dạng object `{ path: … }` đầy đủ — gói vào hàm
+ * tiện ích thì bộ rà không đọc được.
  *
- * ## Ba tầng
+ * ## Hai tầng
  *
- * - **`login`** — ngoài khung, chiếm trọn màn hình như sản phẩm thật
- * - **`_playground/*`** — bàn thử component, không phải màn nghiệp vụ
- * - **còn lại** — trong khung `AppShellComponent`, có menu và thanh trên
+ * - **`login`** — ngoài khung, chiếm trọn màn hình
+ * - **còn lại** — trong khung `AppShellComponent`; mỗi route có
+ *   `canMatch: [roleGuard([...vai])]` đúng theo `layouts/nav-menus.ts`
+ *   (spec `auth/role.guard.spec.ts` đối chiếu)
+ *
+ * URL không mang vai; slug tiếng Anh = tên thư mục trong `modules/`.
  *
  * ## Thêm một màn
  *
- * Xem `docs/cau-truc.md`. Tóm tắt: thêm `route` vào `layout/nav-menus.ts`,
- * thêm một dòng ở đây, dựng thư mục trong `features/`.
+ * Xem `docs/structure.md` mục "Luồng khi có màn mới".
  */
 export const ONLUYENV4_ROUTES: Routes = [
   /**
@@ -40,18 +41,6 @@ export const ONLUYENV4_ROUTES: Routes = [
     path: 'login',
     loadComponent: () =>
       import('./modules/login/login-demo.component').then((m) => m.LoginDemoComponent),
-  },
-
-  /** Bàn thử component — giữ lại để đối chiếu khi sửa thư viện. */
-  {
-    path: '_playground/app-nav',
-    loadComponent: () =>
-      import('./_playground/app-nav/app-nav-demo.component').then((m) => m.AppNavDemoComponent),
-  },
-  {
-    path: '_playground/sitemap',
-    loadComponent: () =>
-      import('./_playground/sitemap/demo-index.component').then((m) => m.DemoIndexComponent),
   },
 
   /** Khung ứng dụng: menu trái, thanh trên, navbar đáy trên di động. */
