@@ -21,7 +21,7 @@ interface CalendarMonth {
 }
 
 /**
- * Trang chuỗi ngày học — `/chuoi-ngay-hoc`.
+ * Trang chuỗi ngày học — `/onluyenv4/streak`.
  *
  * Mở từ nút lửa ở header. Header chỉ đủ chỗ cho bảy ô; trang này cho toàn
  * cảnh: ba số liệu, lịch ba tháng, và dải bảy ngày gần nhất.

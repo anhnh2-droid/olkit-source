@@ -1,92 +1,78 @@
 # Tài liệu module Ôn Luyện v4
 
-Mọi thứ trong `src/app/modules/onluyenv4/`, gốc URL `/onluyenv4`.
+Mọi thứ trong `src/app/modules/onluyenv4/`, gốc URL `/onluyenv4`. Cấu trúc theo
+mẫu `src/app/modules/demo-v4/`.
 
 ## Đọc gì trước
 
-| khi cần                                                                         | đọc                                        |
-| ------------------------------------------------------------------------------- | ------------------------------------------ |
-| luật chung cho mọi trang, tầng thư mục, thêm màn mới, guard, kiểm trước khi gửi | [cau-truc.md](cau-truc.md)                 |
-| sửa **một trang cụ thể**                                                        | file của trang đó trong [`pages/`](pages/) |
-| endpoint, vỏ bọc phản hồi, đề nghị gửi backend                                  | [api-contract.md](api-contract.md)         |
-| file dữ liệu giả nào ứng endpoint nào                                           | [`../data/README.md`](../data/README.md)   |
+| khi cần                                                                                   | đọc                                                                             |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| cây thư mục, khuôn một màn, dữ liệu JSON, route, chia quyền, **luồng làm màn mới**, guard | [structure.md](structure.md)                                                    |
+| sửa **một màn cụ thể**                                                                    | file của màn đó trong [`pages/`](pages/)                                        |
+| dựng màn mới                                                                              | [`pages/_template.md`](pages/_template.md) + [structure.md](structure.md) mục 7 |
 
 ## Cách dùng `pages/`
 
-Mỗi file trong `pages/` là **một đơn vị giao việc**: một route (hoặc một cụm
-route dùng chung một khung), viết theo cùng một khuôn:
+Mỗi file là **một đơn vị giao việc**, viết theo cùng khuôn 8 mục: route + vai ·
+thư mục và file · dữ liệu mẫu · bố cục (component olkit, responsive) · quyết
+định đã chốt · còn nợ · test · **luật khi sửa trang này**.
 
-1. **Route** — đường dẫn, component, quyền nào thấy trong menu
-2. **Thư mục và file** — mọi file của trang
-3. **Dữ liệu** — service → endpoint → file giả → mục trong `api-contract.md`
-4. **Bố cục** — khối nào, component nào
-5. **Quyết định đã chốt** — đừng "sửa" những thứ này
-6. **Còn nợ**
-7. **Test** — spec và e2e gác trang
-8. **Luật khi sửa trang này** — từng gạch đầu dòng đứng riêng được
-
-Mục 8 viết sẵn để **chép thẳng thành memory hoặc rule**: mỗi dòng một luật, đủ
-nghĩa khi đứng một mình.
-
-Sửa trang nào thì **cập nhật file của trang đó trong cùng lượt**. Dựng màn mới
-thì tạo file mới từ khuôn [`pages/_khuon.md`](pages/_khuon.md).
+Mục 8 viết để chép thẳng thành memory hoặc rule. Sửa màn nào thì cập nhật file
+của màn đó trong cùng lượt.
 
 ## Bảng route
 
-Cột "quyền" là quyền **có mục menu** dẫn tới route đó (HS học sinh · GV giáo
-viên · PH phụ huynh). Chưa có `roleGuard` nên mọi route đều mở được bằng URL
-cho mọi quyền.
+Vai = vai được vào (`canMatch: [roleGuard([...])]`, khớp menu). HS học sinh ·
+GV giáo viên · PH phụ huynh. Chặn quyền đang **tắt** tới khi có đăng nhập thật.
 
 ### Đã dựng
 
-| URL                                          | màn                              | quyền                      | tài liệu                                             |
-| -------------------------------------------- | -------------------------------- | -------------------------- | ---------------------------------------------------- |
-| _(khung chung mọi route bên dưới)_           | menu · header · navbar đáy       | —                          | [pages/khung-app.md](pages/khung-app.md)             |
-| `/onluyenv4`                                 | Trang chủ học sinh               | GV (mục "Trang chủ")       | [pages/trang-chu.md](pages/trang-chu.md)             |
-| `/onluyenv4/chuoi-ngay-hoc`                  | Chuỗi ngày học                   | — (mở từ nút lửa ở header) | [pages/chuoi-ngay-hoc.md](pages/chuoi-ngay-hoc.md)   |
-| `/onluyenv4/bao-cao`                         | Báo cáo giáo viên bộ môn         | GV                         | [pages/bao-cao.md](pages/bao-cao.md)                 |
-| `/onluyenv4/tu-hoc/kiem-tra[/:subjectId]`    | Tự học › Kiểm tra — danh sách đề | HS (sáng mục "Tự học")     | [pages/tu-hoc-kiem-tra.md](pages/tu-hoc-kiem-tra.md) |
-| `/onluyenv4/tu-hoc/kiem-tra/lam-bai/:testId` | Tự học › Kiểm tra — làm bài      | —                          | [pages/tu-hoc-kiem-tra.md](pages/tu-hoc-kiem-tra.md) |
-| `/onluyenv4/login`                           | Đăng nhập SSO (ngoài khung)      | —                          | [pages/dang-nhap.md](pages/dang-nhap.md)             |
-| `/onluyenv4/_playground/app-nav`             | Bàn thử menu                     | —                          | [pages/playground.md](pages/playground.md)           |
-| `/onluyenv4/_playground/sitemap`             | Mục lục màn mẫu                  | —                          | [pages/playground.md](pages/playground.md)           |
+| URL (`/onluyenv4/…`)               | màn                              | vai          | thư mục                                 | tài liệu                                         |
+| ---------------------------------- | -------------------------------- | ------------ | --------------------------------------- | ------------------------------------------------ |
+| _(mọi route trong khung)_          | menu · header · navbar đáy       | —            | `layouts/`                              | [layouts.md](pages/layouts.md)                   |
+| _(gốc)_                            | Trang chủ học sinh               | HS · GV · PH | `modules/home/home-student/`            | [home-student.md](pages/home-student.md)         |
+| `streak`                           | Chuỗi ngày học                   | HS           | `modules/streak/`                       | [streak.md](pages/streak.md)                     |
+| `self-study/tests[/:subjectId]`    | Tự học › Kiểm tra — danh sách đề | HS           | `modules/self-study/tests/test-list/`   | [self-study-tests.md](pages/self-study-tests.md) |
+| `self-study/tests/:testId/attempt` | Tự học › Kiểm tra — làm bài      | HS           | `modules/self-study/tests/test-player/` | [self-study-tests.md](pages/self-study-tests.md) |
+| `reports`                          | Báo cáo giáo viên bộ môn         | GV           | `modules/reports/`                      | [reports.md](pages/reports.md)                   |
+| `login`                            | Đăng nhập SSO (ngoài khung)      | —            | `modules/login/`                        | [login.md](pages/login.md)                       |
+| `forbidden`                        | Không có quyền                   | —            | `components/forbidden-page/`            | —                                                |
 
-### Chưa dựng — đang là "Đang xây dựng"
+### Chưa dựng — "Đang xây dựng"
 
-23 route dùng chung `PlaceholderPageComponent`. Chi tiết và thư mục dự kiến:
-[pages/chua-dung.md](pages/chua-dung.md).
+Dùng chung `PlaceholderPageComponent`. Thư mục dự kiến và dữ liệu gợi ý:
+[not-built.md](pages/not-built.md).
 
-| URL (`/onluyenv4/…`)              | màn                                  | quyền                                     |
-| --------------------------------- | ------------------------------------ | ----------------------------------------- |
-| `lop-hoc-so`                      | Lớp học số                           | HS · GV                                   |
-| `hoc-lieu-so`                     | Học liệu số                          | HS                                        |
-| `lich-hoc`                        | Lịch học trực tuyến                  | HS                                        |
-| `lop-truc-tuyen`                  | Lớp học trực tuyến                   | HS · GV                                   |
-| `tu-hoc` (hub)                    | Tự học                               | HS                                        |
-| `plus`                            | Ôn luyện Plus                        | HS · PH                                   |
-| `cuoc-thi`                        | Cuộc thi                             | HS                                        |
-| `ai-convo`                        | AI Convo                             | HS · GV                                   |
-| `tien-trinh`                      | Tiến trình học tập                   | HS · PH                                   |
-| `ma-kich-hoat`                    | Mã kích hoạt                         | HS · PH                                   |
-| `ho-tro`                          | Hướng dẫn & Hỗ trợ                   | HS · GV · PH                              |
-| `xay-dung-hoc-lieu`               | Xây dựng học liệu số                 | GV                                        |
-| `kiem-tra`                        | Kiểm tra, đánh giá                   | GV                                        |
-| `chuyen-mon`                      | Quản lý chuyên môn                   | GV                                        |
-| `lop-chu-nhiem`                   | Lớp chủ nhiệm                        | GV                                        |
-| `thanh-toan`                      | Theo dõi thanh toán                  | GV                                        |
-| `ket-qua`                         | Kết quả học tập                      | PH                                        |
-| `hoat-dong`                       | Hoạt động                            | PH                                        |
-| `tien-do`                         | Tiến độ hoạt động                    | PH                                        |
-| `ket-qua-lop`                     | Kết quả trên lớp                     | PH                                        |
-| `ket-qua-tu-hoc`                  | Kết quả tự học                       | PH                                        |
-| `tu-hoc/kiem-tra/ket-qua/:testId` | Kết quả bài kiểm tra (chưa có Figma) | — (nút "Xem kết quả")                     |
-| `bao-cao/hoc-sinh/:studentId`     | Quá trình học tập của học sinh       | — (liên kết từ bảng học sinh ở `bao-cao`) |
+| URL (`/onluyenv4/…`)              | màn                            | vai          |
+| --------------------------------- | ------------------------------ | ------------ |
+| `classes`                         | Lớp học số                     | HS · GV      |
+| `materials`                       | Học liệu số                    | HS           |
+| `schedule`                        | Lịch học trực tuyến            | HS           |
+| `live-classes`                    | Lớp học trực tuyến             | HS · GV      |
+| `self-study`                      | Tự học (hub)                   | HS           |
+| `self-study/tests/:testId/result` | Kết quả bài kiểm tra           | HS           |
+| `plus`                            | Ôn luyện Plus                  | HS · PH      |
+| `contests`                        | Cuộc thi                       | HS           |
+| `ai-convo`                        | AI Convo                       | HS · GV      |
+| `progress`                        | Tiến trình học tập             | HS · PH      |
+| `activation-codes`                | Mã kích hoạt                   | HS · PH      |
+| `support`                         | Hướng dẫn & Hỗ trợ             | HS · GV · PH |
+| `material-builder`                | Xây dựng học liệu số           | GV           |
+| `assessments`                     | Kiểm tra, đánh giá             | GV           |
+| `department`                      | Quản lý chuyên môn             | GV           |
+| `homeroom`                        | Lớp chủ nhiệm                  | GV           |
+| `payments`                        | Theo dõi thanh toán            | GV           |
+| `reports/students/:studentId`     | Quá trình học tập của học sinh | GV           |
+| `results`                         | Kết quả học tập                | PH           |
+| `activities`                      | Hoạt động                      | PH           |
+| `activity-progress`               | Tiến độ hoạt động              | PH           |
+| `class-results`                   | Kết quả trên lớp               | PH           |
+| `self-study-results`              | Kết quả tự học                 | PH           |
 
 ## Nguồn sự thật
 
-- Route cấp một: [`../onluyenv4.routes.ts`](../onluyenv4.routes.ts)
-- Menu ba quyền: [`../layout/nav-menus.ts`](../layout/nav-menus.ts)
-- Route con của một feature: `features/<tên>/*.routes.ts` (hiện chỉ có `bao-cao`)
+- Route cấp một + vai: [`../onluyenv4.routes.ts`](../onluyenv4.routes.ts)
+- Menu ba vai: [`../layouts/nav-menus.ts`](../layouts/nav-menus.ts)
+- Route con: `modules/<nhóm>/<nhóm>.routes.ts`
 
-Tài liệu lệch mã thì **mã đúng**. Sửa tài liệu cho khớp, đừng sửa mã theo
-tài liệu.
+Tài liệu lệch mã thì **mã đúng** — sửa tài liệu cho khớp.

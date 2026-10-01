@@ -1,17 +1,17 @@
-# <Tên màn> — `/onluyenv4/<path>`
+# <Tên màn> — `/onluyenv4/<slug>`
 
-> Chép file này thành `pages/<ten>.md` ở **giai đoạn 2 (Chốt)**, TRƯỚC khi viết
-> code — xem `cau-truc.md` mục 4. Mục 1–4 điền trước và gửi người dùng duyệt;
-> mục 5–8 điền sau khi dựng. Mục nào chưa có thì ghi "chưa có", đừng xoá tiêu đề.
+> Chép file này thành `pages/<slug>.md` ở bước **Chốt** (`structure.md` mục 7),
+> TRƯỚC khi code. Mục 1–4 điền trước và gửi người dùng duyệt; mục 5–8 điền sau
+> khi dựng. Mục nào chưa có thì ghi "chưa có", đừng xoá tiêu đề.
 
 Trạng thái: ☐ nghiên cứu · ☐ đã chốt (người dùng duyệt ngày …) · ☐ đã dựng ·
-☐ đã đo responsive · ☐ đã merge — nhánh `future/onluyenv4/<path>`
+☐ đã đo responsive · ☐ đã merge — nhánh `future/onluyenv4/<slug>`
 
 ## 1. Route
 
-| URL                 | component | quyền có mục menu | trong khung? |
-| ------------------- | --------- | ----------------- | ------------ |
-| `/onluyenv4/<path>` | `<Class>` | HS / GV / PH      | có / không   |
+| URL                 | component | vai (`canMatch`)           | trong khung? |
+| ------------------- | --------- | -------------------------- | ------------ |
+| `/onluyenv4/<slug>` | `<Class>` | student / teacher / parent | có / không   |
 
 Nguồn thiết kế: Figma `<fileKey>` node `<id>` / Claude Design `<dự án>`. Liệt
 kê mọi khung và trạng thái thiết kế có.
@@ -19,17 +19,20 @@ kê mọi khung và trạng thái thiết kế có.
 ## 2. Thư mục và file
 
 ```
-features/<ten>/
-├── pages/<trang>/
+modules/<chức-năng>/[<màn-con>/]
+├── <tên>.component.ts|html|spec.ts
 ├── components/
-├── models/
-└── services/
+├── models/  <màn>.types.ts · <màn>-data.ts
+├── data/    <màn>.json
+└── services/  (chỉ khi có logic có trạng thái)
 ```
 
-## 3. Dữ liệu
+## 3. Dữ liệu mẫu — `data/<màn>.json`
 
-| hàm service | endpoint | file giả | `api-contract.md` | có sẵn / thiếu / đoán |
-| ----------- | -------- | -------- | ----------------- | --------------------- |
+| khoá | nội dung | ghi chú (độ lệch thời gian? sinh ra từ đâu?) |
+| ---- | -------- | -------------------------------------------- |
+
+Phủ đủ trạng thái nào: …
 
 ## 4. Bố cục
 
@@ -47,10 +50,10 @@ Mọi phần tử giao diện phải có một dòng. Cột cuối để trống
 
 Ngưỡng dùng: `@container` / `lg:` — ghi rõ từng khối.
 
-### 4c. Trạng thái
+### 4c. Trạng thái rỗng
 
-| vùng dữ liệu | đang tải | lỗi | rỗng |
-| ------------ | -------- | --- | ---- |
+| vùng | khi nào rỗng | hiện gì |
+| ---- | ------------ | ------- |
 
 ## 5. Quyết định đã chốt
 

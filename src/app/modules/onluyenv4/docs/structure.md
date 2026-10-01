@@ -1,0 +1,313 @@
+# Cấu trúc onluyenv4 — luật chung
+
+Áp dụng cho **mọi** màn trong `src/app/modules/onluyenv4/`. Luật riêng từng màn
+ở [`pages/`](pages/); bảng URL ở [README.md](README.md).
+
+Cấu trúc theo mẫu `src/app/modules/demo-v4/` (commit `c2a29c9`, 2026-10-01):
+`auth/ · common/ · components/ · layouts/ · modules/`.
+
+Bản rút gọn cho Claude Code: `.claude/rules/onluyenv4-*.md` (gốc repo, không
+lên git) — đổi luật ở đây thì sửa cả file rule tương ứng.
+
+---
+
+## 1. Phạm vi và nhánh
+
+- Chỉ sửa file trong `src/app/modules/onluyenv4/`, kèm `e2e/onluyenv4-*.spec.ts`
+  và `src/assets/images/onluyenv4/`.
+- Không sửa `projects/olkit/`, trang docs khác, token CSS, `src/app/modules/demo-v4/`.
+  Thư viện thiếu gì → dựng tạm trong module hoặc báo lại.
+- File ngoài module (ví dụ `src/app/app.routes.ts`) → hỏi trước.
+- **Mỗi màn một nhánh** `future/onluyenv4/<slug>` tách từ nhánh chính; không
+  làm hai màn trên một nhánh, không làm thẳng trên `master`. Merge/push phải
+  hỏi người dùng.
+
+---
+
+## 2. Cây thư mục
+
+```
+onluyenv4/
+├── onluyenv4.routes.ts        MỤC LỤC URL cấp một (mục 5)
+├── CLAUDE.md                  luật cho Claude Code (không lên git)
+├── docs/                      README · structure (file này) · pages/
+│
+├── auth/                      CHẶN QUYỀN
+│   └── role.guard.ts             roleGuard([...vai]) cho canMatch — đang TẮT (mục 6)
+│
+├── common/                    LOGIC DÙNG CHUNG mọi màn, không giao diện
+│   ├── services/                 current-user · dialog · loading · notify · streak
+│   ├── models/                   user-role · layout.types · layout-data (đọc JSON)
+│   ├── functions/                date.ts — đổi độ lệch thời gian ra ngày thật
+│   └── data/                     layout.json — dữ liệu mẫu của khung
+│
+├── components/                GIAO DIỆN DÙNG CHUNG ≥ 2 màn, không trạng thái
+│   ├── page-header/              tiêu đề · mô tả · slot [breadcrumb] · [actions]
+│   ├── page-state/               vùng rỗng / lỗi
+│   ├── placeholder-page/         "Đang xây dựng" cho route chưa dựng
+│   └── forbidden-page/           "Không có quyền vào trang này"
+│
+├── layouts/                   KHUNG APP — mọi vai thấy
+│   ├── app-shell.component.*     menu trái · header · <router-outlet> · navbar đáy
+│   ├── nav-menus.ts              menu 3 vai; id mục = slug URL
+│   └── streak-menu/              bảng thả xuống của nút lửa ở header
+│
+└── modules/                   MÀN THEO CHỨC NĂNG
+    ├── login/                    /login (ngoài khung)
+    ├── home/
+    │   └── home-student/         /  — trang chủ học sinh (home-teacher/ … khi dựng)
+    ├── streak/                   /streak
+    ├── self-study/               NHÓM nhiều màn
+    │   ├── self-study.routes.ts
+    │   ├── shared/               icon môn · cột môn · subjects.json
+    │   └── tests/                /self-study/tests/…
+    └── reports/                  /reports
+```
+
+Phụ thuộc chỉ đi một chiều: `modules/` → `layouts/` · `components/` · `common/`
+· `auth/`. **Không** ngược lại: khung và phần dùng chung không import từ màn.
+
+---
+
+## 3. Khuôn một màn
+
+```
+modules/<chức-năng>/[<màn-con>/]
+├── <tên>.component.ts|html|spec.ts    component chính — ở GỐC thư mục màn
+├── <trang-con>/                        trang con có route (nếu có)
+├── components/                         mảnh CHỈ màn này dùng
+├── models/
+│   ├── <màn>.types.ts                  kiểu dữ liệu của màn
+│   ├── <màn>-data.ts                   đọc data/<màn>.json → kiểu, đổi độ lệch thời gian
+│   └── *.ts                            logic thuần (định dạng, bộ lọc ↔ URL, bộ sinh…)
+├── data/
+│   └── <màn>.json                      MỘT file dữ liệu mẫu của màn
+└── services/                           chỉ LOGIC có trạng thái (phiên làm bài, đếm ngược)
+                                        — KHÔNG service lấy dữ liệu
+```
+
+Chỉ tạo thư mục có file. Mảnh dùng ở ≥ 2 màn con của một nhóm → `<nhóm>/shared/`;
+ở ≥ 2 nhóm → `components/` (giao diện) hoặc `common/` (logic).
+
+Tên file, class, selector giữ kiểu Angular hiện có: `*.component.ts`,
+`XxxComponent`, `app-xxx`. Tên định danh tiếng Anh, chú thích tiếng Việt.
+
+---
+
+## 4. Dữ liệu mẫu — mỗi màn một JSON
+
+Module **không có tầng API** (gỡ 2026-10-01). Dữ liệu là JSON đọc đồng bộ.
+
+- **Mỗi màn một** `data/<màn>.json`; nhóm nhiều màn thêm một JSON dùng chung ở
+  `<nhóm>/shared/data/`; khung ở `common/data/layout.json`.
+- **Mốc thời gian ghi ĐỘ LỆCH**, không ghim ngày: `minutesAgo`, `timeEndInHours`,
+  luật sinh ngày… — ghim `2026-09-18` thì tháng sau mọi bài "Quá hạn", ô "hôm
+  nay" không bao giờ sáng. Đổi ra ngày thật bằng `common/functions/date.ts`.
+- **Danh sách lớn SINH ra** từ dữ liệu gốc bằng hàm thuần trong `models/`
+  (412 đề Toán, báo cáo 8 lớp × 6 kỳ) — không viết tay từng dòng. Sinh theo chỉ
+  số hoặc có hạt, **không** `Math.random()`: tải lại phải ra cùng dữ liệu.
+- HTML (đề bài) để nguyên chuỗi trong JSON.
+- Component **không import JSON trực tiếp** — đi qua `models/<màn>-data.ts` để
+  có kiểu và một chỗ để đổi khi nối backend.
+- Mẫu phủ **đủ mọi trạng thái** (8 trạng thái bài tập, 3 trạng thái đề…) —
+  thiếu một trạng thái là nhánh hiển thị đó không ai thấy.
+- Không có trạng thái "đang tải" / "lỗi mạng"; giữ trạng thái **rỗng** (bộ lọc
+  không ra kết quả, đề không tồn tại).
+- Bản đồ tính năng cố định của app (ví dụ sáu thẻ khám phá) là **mã**, để trong
+  component — không phải dữ liệu mẫu.
+
+Nối backend sau này: thêm service lấy dữ liệu, `models/<màn>-data.ts` đổi sang
+gọi service; component đọc qua `computed()` nên không phải sửa nhiều.
+
+---
+
+## 5. Route
+
+- **Mọi `path` cấp một khai ở `onluyenv4.routes.ts`**, dạng object `{ path: … }`
+  đầy đủ. Bộ rà `e2e/routes.ts` quét chữ `path:` trong file này rồi
+  `e2e/all-pages-health.spec.ts` mở từng trang — tách ra file khác hoặc gói vào
+  hàm tiện ích thì trang mới nằm ngoài vòng kiểm mà không ai biết.
+- Route con của một nhóm (màn con, `:id`) khai trong `<nhóm>.routes.ts`, nạp
+  bằng `loadChildren` (mẫu: `modules/self-study/self-study.routes.ts`,
+  `modules/reports/reports.routes.ts`). Route con **không** nằm trong vòng quét
+  của `all-pages-health` → mỗi màn con phải có ca trong e2e của nhóm.
+- **Slug URL tiếng Anh kebab-case = tên thư mục.** URL không mang vai.
+- `route` trong `layouts/nav-menus.ts` khớp `path` từng ký tự; `id` mục menu =
+  slug (spec `auth/role.guard.spec.ts` gác).
+
+---
+
+## 6. Chia quyền theo vai
+
+Vai: `student` · `teacher` · `parent` (`common/models/user-role.ts`).
+
+```ts
+// onluyenv4.routes.ts — mỗi route trong khung
+{ path: 'reports', canMatch: [roleGuard(['teacher'])], loadChildren: … },
+{ path: 'classes', canMatch: [roleGuard(['student', 'teacher'])], … },
+
+// cùng URL, màn khác theo vai (khi có home-teacher):
+{ path: '', canMatch: [roleGuard(['student'])], loadComponent: … home-student },
+{ path: '', canMatch: [roleGuard(['teacher'])], loadComponent: … home-teacher },
+```
+
+- `canMatch` chứ không `canActivate`: route không khớp thì Router thử route kế
+  tiếp → cùng một URL mở được màn khác nhau theo vai.
+- `ROLE_GUARD_ENABLED = false` trong `auth/role.guard.ts` cho tới khi có đăng
+  nhập thật — hiện vai luôn là học sinh, bật lên là giáo viên không vào được
+  `/reports`.
+- Vai của từng route lấy đúng theo `nav-menus.ts`. Spec đối chiếu: mọi mục menu
+  của vai X trỏ tới route mà X được vào.
+- Màn **khác hẳn theo vai** → thư mục con `<chức-năng>-<vai>/` (như
+  `home/home-student/`). Màn **giống nhau, khác vài chỗ** → một component tự đọc
+  `CurrentUserService.role()`.
+
+---
+
+## 7. Luồng khi có màn mới
+
+### Chọn chỗ đặt
+
+```
+Màn mới
+├─ ngoài khung (chưa đăng nhập)?             → modules/<slug>/        (như login)
+├─ phần khung mọi vai thấy (header, menu)?   → layouts/<phần>/
+├─ giao diện dùng lại ≥ 2 màn?               → components/<tên>/
+├─ logic dùng lại ≥ 2 màn (service, hàm)?    → common/services|functions/
+└─ màn nghiệp vụ                             → modules/<chức-năng>/
+     ├─ thuộc nhóm đã có?   → modules/<chức-năng>/<màn-con>/
+     │                         (≥ 2 màn con dùng chung → <chức-năng>/shared/;
+     │                          nhóm đang phẳng có màn thứ 2 → tách màn cũ vào
+     │                          thư mục con + thêm <chức-năng>.routes.ts)
+     ├─ khác hẳn theo vai?  → modules/<chức-năng>/<chức-năng>-<vai>/
+     └─ còn lại             → modules/<chức-năng>/
+```
+
+### 8 bước
+
+| #   | việc                                                                                                                                                                                          | ra cái gì         |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| 1   | Tách nhánh `future/onluyenv4/<slug>`                                                                                                                                                          | nhánh             |
+| 2   | **Nghiên cứu**: đọc trọn Figma (mọi khung, trạng thái); với từng phần tử tìm component olkit, đọc API thật                                                                                    | ghi chú           |
+| 3   | **Chốt**: chép `pages/_template.md` → `pages/<slug>.md`, điền mục 1–4 (route + vai, cây file, cấu trúc `<màn>.json`, bảng component olkit, bảng responsive) → **người dùng duyệt**, chưa code | tài liệu đã duyệt |
+| 4   | Tạo thư mục theo khuôn mục 3                                                                                                                                                                  | khung thư mục     |
+| 5   | `data/<màn>.json` + `models/<màn>.types.ts` + `models/<màn>-data.ts`                                                                                                                          | dữ liệu mẫu       |
+| 6   | Dựng component bằng olkit (mục 8), test viết cùng lượt                                                                                                                                        | màn chạy được     |
+| 7   | **Nối route**: `onluyenv4.routes.ts` (hoặc `<nhóm>.routes.ts`) thay `PlaceholderPageComponent`, kèm `canMatch: [roleGuard([...])]`; `nav-menus.ts` khớp; ca e2e                               | vào được từ menu  |
+| 8   | **Kiểm** (mục 11) + đo 7 mốc; điền mục 5–8 tài liệu màn; chuyển dòng trong `README.md` sang "Đã dựng", xoá khỏi `pages/not-built.md`; hỏi rồi merge                                           | màn xong          |
+
+Ví dụ thêm Tự luyện: `modules/self-study/practice/` + dòng `'practice'` trong
+`self-study.routes.ts` + `docs/pages/self-study-practice.md`, dùng lại
+`self-study/shared/` (cột môn, icon môn, `subjects.json`).
+
+---
+
+## 8. Giao diện 100% olkit
+
+- Mọi phần tử dùng component `ol-*`: nút, ô nhập, chọn, bảng, thẻ, tab,
+  dropdown, modal, badge, icon, khung xương, rỗng, biểu đồ…
+- Không tự dựng bằng `<button>`, `<input>`, `<select>`, `<table>` thô hay
+  `<div>` giả component khi olkit đã có.
+- **olkit thiếu** → ghi vào `pages/<slug>.md` mục "Còn nợ" và **báo người dùng**
+  trước khi làm tạm. Không sửa `projects/olkit/`.
+- Ghép nhiều component olkit là đúng; dựng lại thứ `ol-*` đã có là sai.
+
+| việc cần làm          | dùng                                                          |
+| --------------------- | ------------------------------------------------------------- |
+| bảng dữ liệu          | `ol-table` + `ol-table-row` + `ol-pagination`                 |
+| không có dữ liệu      | `ol-empty` hoặc `app-page-state`                              |
+| thanh tiến trình có % | `ol-progress`                                                 |
+| thanh tải đỉnh trang  | `ol-progress-bar-top` — **đã đặt sẵn ở khung**                |
+| lớp phủ chặn thao tác | `ol-loading-overlay` — **đã đặt sẵn ở khung**                 |
+| hộp xác nhận          | `DialogService.confirm()` — **đừng tự đặt `ol-alert-dialog`** |
+| thông báo nổi         | `NotifyService`                                               |
+| hộp thoại nội dung    | `ol-modal` (+ `ol-modal-header` · `ol-modal-footer`)          |
+| ngăn kéo · menu thả   | `ol-drawer` · `ol-dropdown`                                   |
+| tab · đường dẫn       | `ol-tabs` + `ol-tab-item` · `ol-breadcrumb`                   |
+| nhãn · icon bọc nền   | `ol-badge` · `ol-icon-shape`                                  |
+| biểu đồ               | `ol-chart` (không có trục kép — xem `pages/reports.md`)       |
+| ô nhập / chọn / ngày  | `ol-input` · `ol-select` · `ol-datepicker`                    |
+
+Màn dựng trước luật này còn phần tự dựng (thẻ khám phá, nút lọc môn ở trang
+chủ; biểu đồ cột kép, phổ điểm ở báo cáo) — ghi trong tài liệu từng màn.
+
+---
+
+## 9. Service dùng chung (`common/services/`)
+
+| service              | làm gì                                                    | gọi thế nào                                 |
+| -------------------- | --------------------------------------------------------- | ------------------------------------------- |
+| `CurrentUserService` | vai hiện tại, menu, tên hiển thị, chữ cái đầu             | đọc `role()` · `config()` · `displayName()` |
+| `DialogService`      | hộp xác nhận — MỘT hộp đặt sẵn ở khung                    | `await dialog.confirm({ heading, … })`      |
+| `LoadingService`     | lớp phủ chặn thao tác; thanh tải đỉnh tự chạy theo router | `block('Đang lưu…')` / `unblock()`          |
+| `NotifyService`      | toast góc trên phải, lỗi không tự tắt                     | `success` · `error` · `warning` · `info`    |
+| `StreakService`      | chuỗi ngày học (header + `/streak`), đồng bộ              | `streakCount()` · `days()` · `history()`    |
+
+---
+
+## 10. Responsive
+
+Mọi màn dùng được ở **mọi bề ngang 320–1920px**.
+
+| mốc        | bề ngang    | khung app                                                   |
+| ---------- | ----------- | ----------------------------------------------------------- |
+| điện thoại | 320–767px   | không menu trái, navbar đáy, cột nội dung ≈ bề ngang − 32px |
+| tablet     | 768–1023px  | menu trái hiện, cột nội dung chỉ còn ~434–690px             |
+| laptop     | 1024–1439px | menu trái 270px, header đủ ô ID                             |
+| desktop    | ≥ 1440px    | cột nội dung ≥ 1106px                                       |
+
+- Ngưỡng trong trang theo **bề ngang khối** (`@container`) hoặc `lg:`, không
+  `sm:`/`md:` của cửa sổ — ở 768px menu trái vừa hiện, cột nội dung **hẹp đi**.
+- Bảng rộng cuộn ngang **trong** khối. Đích bấm tối thiểu 24px.
+- **Đo trước khi báo xong** ở 320 · 375 · 768 · 1024 · 1280 · 1440 · 1920px:
+  tràn ngang = 0px, không nút nào ra ngoài khung. In `location.port` và
+  `location.pathname` trong phép đo.
+
+---
+
+## 11. Guard và kiểm trước khi gửi
+
+Guard `npm run check:*` soi module:
+
+1. Tên định danh và tên file tiếng Anh, chú thích tiếng Việt.
+2. Không màu thô (`bg-gray-100`, hex) — chỉ token ngữ nghĩa.
+3. Không `rounded-xl` / `rounded-2xl` / `rounded-3xl` — dùng `rounded-md` / `rounded-lg`.
+4. Không `dark:text-white` cạnh token ngữ nghĩa.
+5. Không trùng `[class.X]` trên một thẻ.
+6. Không trộn lớp tĩnh với `[class.X]` cùng nhóm thuộc tính — gộp `computed()`.
+7. Chú thích HTML đặt TRƯỚC thẻ mở.
+8. Nút chỉ có icon phải có `aria-label`.
+9. Không `[value]` trên `<select>`.
+10. Chỉ dùng tên icon tra được, có tiền tố bộ — guard quét cả chú thích.
+11. Không để `[class]=""` rỗng.
+
+Luật **không có guard gác** (build vẫn xanh khi phạm):
+
+- Không ghép class Tailwind lúc chạy (`bg-[${x}]`, `grid-cols-${n}`) — không sinh CSS.
+- `[class.@[640px]:hidden]` không chạy — Angular cắt tên class ở ký tự đặc biệt; gộp vào chuỗi `computed()`.
+- Không truyền thuộc tính mà component không có (`size="md"` tĩnh).
+- `ol-pagination` có host `block w-full` — không đặt trong hàng flex cùng thứ khác, dùng grid `1fr auto 1fr`.
+- `ol-button` không có `fullWidth` — dùng `class="w-full [&>button]:w-full"`.
+- Không viết chuỗi trong `[name]="'…'"` ở template — guard icon coi là tên icon.
+- Icon tự đăng ký (`OlIconService.register`) guard không biết: sinh tên trong file `*.icons.ts`; đăng ký bằng `provideEnvironmentInitializer` của route (mẫu `self-study.routes.ts`).
+- SVG xuất từ Figma có thể kèm nền canvas `#F5F5F5`, id trùng giữa icon, cả lớp chữ/thẻ chung symbol — mở ra đọc trước khi dùng.
+
+```bash
+npm run build
+npx ng test olkit-source --watch=false --include 'src/app/modules/onluyenv4/**/*.spec.ts'
+npx playwright test e2e/all-pages-health.spec.ts e2e/onluyenv4-*.spec.ts
+
+for g in $(grep -o '"check:[a-z:-]*"' package.json | tr -d '"' | sort -u); do
+  npm run "$g" >/dev/null 2>&1 || echo "✗ $g"
+done
+```
+
+Chạy thật rồi mới ghi số; đừng chép số trong tài liệu.
+
+---
+
+## 12. Lệch Figma chung
+
+**Màu brand**: Figma `#155dfc` (xanh dương rực), code dùng token brand olkit
+`#5168ac` (xanh xám) — giữ MỘT sắc xanh cho toàn app. Còn nợ: hỏi thiết kế hệ
+brand nào chuẩn. **Đừng tự đổi sang `#155dfc`.**

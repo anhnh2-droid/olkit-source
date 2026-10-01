@@ -3,7 +3,7 @@
  * (symbol "Kiểm tra / Icon môn / …"). Đừng sửa tay.
  *
  * Bộ icon olkit không có icon môn màu, nên đăng ký riêng vào `OlIconService`
- * (xem `tu-hoc.routes.ts`). Id trong SVG đã đổi thành `mon-<môn>-…`: Figma
+ * (xem `self-study.routes.ts`). Id trong SVG đã đổi thành `mon-<môn>-…`: Figma
  * xuất mọi icon với cùng `clip0_8_3`, nhúng nhiều icon vào một trang thì
  * clip-path trỏ nhầm icon khác.
  *

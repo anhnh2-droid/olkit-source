@@ -12,11 +12,10 @@ import type { StreakDay } from '../../common/services/streak.service';
  * không ai đọc nổi. Tách ra cũng cho phép viết spec riêng cho phần hiển thị mà
  * không phải dựng cả khung ứng dụng.
  *
- * ## Vì sao ở `layout/` chứ không `features/dashboard/`
+ * ## Vì sao ở `layouts/` chứ không trong `modules/home/`
  *
  * Từ 2026-09-25 chuỗi ngày học thuộc KHUNG — nó hiện ở header nên mọi màn đều
- * thấy, không còn là mảnh riêng của trang chủ. `docs/cau-truc.md` quy định
- * "thứ không có route thì thuộc `components/`" của nơi dùng nó.
+ * thấy, không còn là mảnh riêng của trang chủ.
  *
  * ## LỆCH FIGMA CÓ CHỦ Ý
  *

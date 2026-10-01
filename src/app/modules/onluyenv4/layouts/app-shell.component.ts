@@ -80,10 +80,10 @@ export class AppShellComponent {
   readonly loading = inject(LoadingService);
 
   /**
-   * Chuỗi ngày học — ở `core/` chứ không `features/dashboard/`.
+   * Chuỗi ngày học — service ở `common/` chứ không trong `modules/`.
    *
    * Nó hiện ở HEADER nên đi theo người dùng suốt phiên, mọi màn đều thấy.
-   * Khung gọi vào `features/` là ngược tầng; xem chú thích trong chính service.
+   * Khung gọi vào `modules/` là ngược tầng.
    */
   private readonly streakService = inject(StreakService);
 
@@ -219,9 +219,8 @@ export class AppShellComponent {
   /**
    * Thông báo trong thanh trên.
    *
-   * Đọc thẳng từ tầng dữ liệu, chưa qua service vì chưa có endpoint đánh dấu
-   * đã đọc — xem đề nghị số 2 trong `../docs/api-contract.md`. Khi backend bổ
-   * sung, phần này chuyển thành một service như các màn khác.
+   * Dữ liệu mẫu từ `common/data/layout.json` (qua `common/models/layout-data.ts`).
+   * Đánh dấu đã đọc chỉ đổi trong bộ nhớ — tải lại trang là về như cũ.
    */
   readonly notifications = signal<ReadonlyArray<NotificationItem>>(NOTIFICATIONS);
 

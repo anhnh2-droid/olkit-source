@@ -7,11 +7,11 @@ import { OlEmpty } from '@edmicro/olkit';
  *
  * ## Vì sao cần
  *
- * Menu có 23 mục nhưng lượt này chỉ dựng trang chủ. Không có gì để render thì
+ * Menu có nhiều mục chưa dựng màn. Không có gì để render thì
  * bấm vào mục menu sẽ ra **trang trắng** — người xem không phân biệt được
  * "chưa làm" với "vỡ". Bộ rà tự động cũng báo đỏ vì trang rỗng.
  *
- * Một component dùng chung cho cả 23 mục, tên màn lấy từ `data.title` của
+ * Một component dùng chung cho mọi mục chưa dựng, tên màn lấy từ `data.title` của
  * route nên không phải viết 23 file giống hệt nhau.
  *
  * Khi dựng màn thật: đổi `loadComponent` của mục đó trong
@@ -26,7 +26,7 @@ import { OlEmpty } from '@edmicro/olkit';
       <ol-empty
         icon="solar:ruler-pen-bold-duotone"
         [title]="title()"
-        description="Màn hình này đang được xây dựng. Cấu trúc thư mục và tài liệu hướng dẫn đã sẵn sàng ở docs/cau-truc.md."
+        description="Màn hình này đang được xây dựng."
       />
     </div>
   `,

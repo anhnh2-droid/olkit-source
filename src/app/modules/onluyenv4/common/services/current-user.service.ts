@@ -8,8 +8,7 @@ import { ROLE_LABELS, UserRole } from '../models/user-role';
  * ## Hiện tại: chưa có đăng nhập thật
  *
  * Quyền đặt bằng tay qua `setRole()` để xem trước ba bản giao diện. Khi nối
- * xác thực thật, quyền sẽ đọc từ JWT trong `localStorage` — hợp đồng token xem
- * `../../docs/api-contract.md` mục 1.
+ * xác thực thật, quyền sẽ đọc từ JWT trong `localStorage`.
  *
  * Khi đó chỉ thân service này đổi. Component chỉ đọc `role()`, `config()`,
  * `displayName()` nên không phải sửa.

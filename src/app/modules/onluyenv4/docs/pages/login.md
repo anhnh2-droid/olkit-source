@@ -14,13 +14,13 @@ Nguồn: bản gốc `id.onluyen.io/v3/signin`, đo trên Chrome.
 ## 2. Thư mục và file
 
 ```
-auth/login/login-demo.component.ts|html|spec.ts
+modules/login/login-demo.component.ts|html|spec.ts
 ```
 
 ## 3. Dữ liệu
 
 **Chỉ mặt hiển thị, không gọi API.** Bấm "Đăng nhập": `idle` → `loading` →
-sau 1,2 giây → `error`. Hợp đồng xác thực thật: `api-contract.md` mục 1.
+sau 1,2 giây → `error`.
 
 ## 4. Bố cục
 
@@ -53,15 +53,15 @@ sau 1,2 giây → `error`. Hợp đồng xác thực thật: `api-contract.md` m
 ## 6. Còn nợ
 
 - Chưa nối xác thực; `CurrentUserService` chưa đọc JWT.
-- Chưa có màn Quên mật khẩu (có trong mục lục sitemap, `planned`).
+- Chưa có màn Quên mật khẩu.
 - Đăng nhập xong chưa điều hướng vào `/onluyenv4`.
 
 ## 7. Test
 
-| file                                      | gác gì                                                                                                                   |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `auth/login/login-demo.component.spec.ts` | đủ phần form, 5 lối SSO, nút mắt đổi `type` + tên trợ năng, ba trạng thái, bấm lại khi đang tải bị bỏ qua, không gọi API |
-| `e2e/onluyenv4-flows.spec.ts` nhóm 2      | bố cục, chọn loại tài khoản, nhập + hiện mật khẩu, ghi nhớ, bảng trạng thái, luồng nộp giả, nút SSO                      |
+| file                                         | gác gì                                                                                                                   |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `modules/login/login-demo.component.spec.ts` | đủ phần form, 5 lối SSO, nút mắt đổi `type` + tên trợ năng, ba trạng thái, bấm lại khi đang tải bị bỏ qua, không gọi API |
+| `e2e/onluyenv4-flows.spec.ts` nhóm 2         | bố cục, chọn loại tài khoản, nhập + hiện mật khẩu, ghi nhớ, bảng trạng thái, luồng nộp giả, nút SSO                      |
 
 ## 8. Luật khi sửa trang này
 

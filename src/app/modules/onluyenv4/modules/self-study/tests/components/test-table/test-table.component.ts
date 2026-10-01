@@ -16,8 +16,8 @@ interface Row {
 /**
  * Bảng đề — Figma `438:13582`, hàng `448:3412`.
  *
- * Sắp xếp TRONG TRANG hiện tại: API chưa có tham số sắp (`api-contract.md` mục
- * 7). Bấm lại cùng cột thì đảo chiều.
+ * Sắp xếp TRONG TRANG hiện tại (không sắp trên toàn bộ đề). Bấm lại cùng cột
+ * thì đảo chiều.
  *
  * Bảng rộng hơn khối thì cuộn ngang TRONG khối (`overflow-x-auto`), trang
  * không cuộn ngang.
