@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import type { ClassTaskReport, ReportThresholds } from '../../../../data/api.types';
+import type { ClassTaskReport, ReportThresholds } from '../../models/report.types';
 import { TONE_TEXT, completionTone, formatScore, scoreTone } from '../../models/report-format';
 import { ScoreHistogramComponent } from '../score-histogram/score-histogram.component';
 

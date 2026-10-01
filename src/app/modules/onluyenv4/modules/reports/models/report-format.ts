@@ -1,5 +1,5 @@
 import type { BadgeColor, ProgressColor } from '@edmicro/olkit';
-import type { ReportThresholds, StudentRating } from '../../../data/api.types';
+import type { ReportThresholds, StudentRating } from './report.types';
 
 /**
  * Định dạng và tô màu cho màn báo cáo.

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import type { ScoreBin } from '../../../../data/api.types';
+import type { ScoreBin } from '../../models/report.types';
 import { formatScore } from '../../models/report-format';
 
 interface HistogramColumn {

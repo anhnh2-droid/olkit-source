@@ -14,92 +14,38 @@ import {
   StudentSort,
   TeacherReportClasses,
   TeacherReportContext,
-} from '../api.types';
-import CONTEXT_JSON from './teacher-report-context.json';
+} from './report.types';
+import REPORTS from '../data/reports.json';
 
 /**
- * Dữ liệu giả cho màn "Báo cáo giáo viên bộ môn".
+ * Bộ sinh dữ liệu mẫu màn "Báo cáo giáo viên bộ môn" — hàm THUẦN, đồng bộ.
  *
- * ## Vì sao SINH chứ không chép JSON mẫu
+ * Đầu vào là `data/reports.json`: context (môn, kỳ, lớp, ngưỡng — nguyên văn
+ * mẫu API), tên học sinh, chủ đề, loại nhiệm vụ, nhãn xếp loại.
  *
- * `api-samples/` của thiết kế chỉ có một lớp (10A1), một kỳ (Học kỳ I), bốn
- * nhiệm vụ và năm học sinh — đủ để đọc hợp đồng, không đủ để bấm thử: chọn
- * lớp khác hay đổi kỳ là rỗng. Nên ở đây mô phỏng cả 8 lớp × 6 kỳ theo đúng
- * thuật toán của bản thiết kế, rồi GÓI thành đúng hình dạng từng endpoint.
+ * ## Vì sao SINH chứ không chép đủ dữ liệu vào JSON
  *
- * ## Vì sao mọi con số suy ra từ MỘT lượt mô phỏng
+ * Mẫu API của thiết kế chỉ có một lớp, một kỳ, bốn nhiệm vụ, năm học sinh —
+ * đủ đọc hợp đồng, không đủ bấm thử. Ở đây mô phỏng 8 lớp × 6 kỳ theo thuật
+ * toán của bản thiết kế. Viết tay ngần ấy dữ liệu vào JSON thì không ai sửa nổi.
  *
- * Tổng cả lớp, từng nhiệm vụ, từng học sinh phải khớp nhau: "10A1 hoàn thành
- * 76%" ở biểu đồ khối phải bằng đúng con số khi mở chi tiết 10A1. Sinh riêng
- * từng endpoint thì ba con số lệch nhau và màn trông như hỏng. Nên
- * `simulateClass()` chạy một lần, ba hàm `build*` chỉ đọc lại kết quả.
+ * ## Mọi con số suy ra từ MỘT lượt mô phỏng
  *
- * Ngẫu nhiên có HẠT (`seeded`) chứ không `Math.random`: cùng lớp cùng kỳ luôn
- * ra cùng số, tải lại trang không nhảy — và test viết được.
+ * "10A1 hoàn thành 76%" ở biểu đồ khối phải bằng đúng con số khi mở chi tiết
+ * 10A1. Nên `simulateClass()` chạy một lần, ba hàm `build*` chỉ đọc lại.
+ * Ngẫu nhiên có HẠT (`seeded`), không `Math.random`: cùng lớp cùng kỳ luôn ra
+ * cùng số.
  */
 
-export const TEACHER_REPORT_CONTEXT = CONTEXT_JSON as TeacherReportContext;
+export const TEACHER_REPORT_CONTEXT = REPORTS.context as TeacherReportContext;
 
-/** Trùng danh sách màn "Báo cáo quá trình học tập" của thiết kế. */
-const NAME_POOL = [
-  'Nguyễn Thị An',
-  'Ngô Khánh Linh',
-  'Đỗ Thùy Dung',
-  'Hoàng Thu Hà',
-  'Mai Ngọc Quỳnh',
-  'Lý Thảo Nguyên',
-  'Trịnh Mai Ly',
-  'Trần Minh Bảo',
-  'Vũ Minh Đức',
-  'Cao Bảo Sơn',
-  'Đặng Tuấn Kiệt',
-  'Lê Hoàng Chi',
-  'Bùi Gia Hân',
-  'Phạm Quốc Cường',
-  'Phan Văn Nam',
-  'Nguyễn Minh Anh',
-  'Trần Gia Bảo',
-  'Lê Thị Cẩm Tú',
-  'Phạm Đức Huy',
-  'Hoàng Diệu Linh',
-  'Vũ Quang Khải',
-  'Đặng Hồng Nhung',
-  'Đỗ Ngọc Ánh',
-  'Dương Thu Hà',
-  'Lưu Đăng Khoa',
-];
+const NAME_POOL: readonly string[] = REPORTS.studentNames;
 
-const TOPICS = [
-  'Mệnh đề và tập hợp',
-  'Bất phương trình bậc nhất hai ẩn',
-  'Hàm số bậc nhất',
-  'Hàm số bậc hai',
-  'Dấu của tam thức bậc hai',
-  'Giá trị lượng giác của một góc',
-  'Định lí sin và cosin',
-  'Giải tam giác',
-  'Vectơ và các phép toán',
-  'Tích vô hướng của hai vectơ',
-  'Số gần đúng và sai số',
-  'Các số đặc trưng của mẫu số liệu',
-  'Phương trình đường thẳng',
-  'Đường tròn trong mặt phẳng toạ độ',
-  'Ba đường conic',
-  'Xác suất của biến cố',
-];
+const TOPICS: readonly string[] = REPORTS.topics;
 
-const TASK_TYPES: { type: ReportTaskType; label: string }[] = [
-  { type: 'KIEM_TRA', label: 'Kiểm tra' },
-  { type: 'TU_LUYEN', label: 'Tự luyện' },
-  { type: 'ON_TAP', label: 'Ôn tập' },
-];
+const TASK_TYPES = REPORTS.taskTypes as { type: ReportTaskType; label: string }[];
 
-const RATING_LABELS: Record<StudentRating, string> = {
-  TOT: 'Tốt',
-  DAT: 'Đạt',
-  CAN_CHU_Y: 'Cần chú ý',
-  CHUA_LAM_BAI: 'Chưa làm bài',
-};
+const RATING_LABELS = REPORTS.ratingLabels as Record<StudentRating, string>;
 
 // ── Mô phỏng ────────────────────────────────────────────────────────────
 

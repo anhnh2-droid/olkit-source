@@ -1,151 +1,117 @@
-@if (contextState() !== 'ready') {
-  <app-page-state
-    [state]="contextState()"
-    errorTitle="Không tải được báo cáo"
-    (retry)="retryContext()"
-  />
-} @else {
-  @let ctx = context()!;
+@let ctx = context();
 
-  <app-page-header [title]="'Báo cáo giảng dạy · ' + ctx.subject.name" [description]="subtitle()">
-    <div actions class="w-48">
-      <ol-select
-        ariaLabel="Kỳ báo cáo"
-        size="sm"
-        [options]="periodOptions()"
-        [value]="periodId()"
-        [searchable]="false"
-        [clearable]="false"
-        (valueChange)="selectPeriod($event)"
-      />
-    </div>
-  </app-page-header>
+<app-page-header [title]="'Báo cáo giảng dạy · ' + ctx.subject.name" [description]="subtitle()">
+  <div actions class="w-48">
+    <ol-select
+      ariaLabel="Kỳ báo cáo"
+      size="sm"
+      [options]="periodOptions()"
+      [value]="periodId()"
+      [searchable]="false"
+      [clearable]="false"
+      (valueChange)="selectPeriod($event)"
+    />
+  </div>
+</app-page-header>
 
-  <!-- Chọn lớp — "Tất cả lớp" là chế độ tổng, còn lại mở chi tiết một lớp. -->
-  <div class="mb-4 flex flex-wrap items-center gap-1.5" role="group" aria-label="Chọn lớp">
-    <span class="mr-1 text-xs font-semibold text-body-subtle">Xem chi tiết lớp:</span>
+<!-- Chọn lớp — "Tất cả lớp" là chế độ tổng, còn lại mở chi tiết một lớp. -->
+<div class="mb-4 flex flex-wrap items-center gap-1.5" role="group" aria-label="Chọn lớp">
+  <span class="mr-1 text-xs font-semibold text-body-subtle">Xem chi tiết lớp:</span>
+  <ol-button
+    size="sm"
+    [pill]="true"
+    [color]="isAllClasses() ? 'brand' : 'alternative'"
+    [ariaPressed]="isAllClasses()"
+    (btnClick)="selectClass(null)"
+  >
+    Tất cả lớp
+  </ol-button>
+  @for (c of ctx.classes; track c.id) {
     <ol-button
       size="sm"
       [pill]="true"
-      [color]="isAllClasses() ? 'brand' : 'alternative'"
-      [ariaPressed]="isAllClasses()"
-      (btnClick)="selectClass(null)"
+      [color]="c.id === selectedClassId() ? 'brand' : 'alternative'"
+      [ariaPressed]="c.id === selectedClassId()"
+      (btnClick)="selectClass(c.id)"
     >
-      Tất cả lớp
+      {{ c.name }}
     </ol-button>
-    @for (c of ctx.classes; track c.id) {
-      <ol-button
-        size="sm"
-        [pill]="true"
-        [color]="c.id === selectedClassId() ? 'brand' : 'alternative'"
-        [ariaPressed]="c.id === selectedClassId()"
-        (btnClick)="selectClass(c.id)"
-      >
-        {{ c.name }}
-      </ol-button>
-    }
-  </div>
+  }
+</div>
 
-  <!-- KPI: bốn thẻ, co về hai cột trên màn hẹp. -->
-  <div class="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-    @if (kpis().length) {
-      @for (k of kpis(); track k.label) {
-        <app-report-kpi-card
-          [icon]="k.icon"
-          [iconTone]="k.iconTone"
-          [label]="k.label"
-          [value]="k.value ?? ''"
-          [unit]="k.unit ?? ''"
-          [valueTone]="k.valueTone ?? 'neutral'"
-          [note]="k.note ?? ''"
-          [items]="k.items ?? []"
-        />
-      }
-    } @else {
-      @for (i of [1, 2, 3, 4]; track i) {
-        <ol-skeleton type="custom" width="100%" height="104px" rounded="md" class="flex" />
-      }
-    }
-  </div>
+<!-- KPI: bốn thẻ, co về hai cột trên màn hẹp. -->
+<div class="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+  @for (k of kpis(); track k.label) {
+    <app-report-kpi-card
+      [icon]="k.icon"
+      [iconTone]="k.iconTone"
+      [label]="k.label"
+      [value]="k.value ?? ''"
+      [unit]="k.unit ?? ''"
+      [valueTone]="k.valueTone ?? 'neutral'"
+      [note]="k.note ?? ''"
+      [items]="k.items ?? []"
+    />
+  }
+</div>
 
-  @if (isAllClasses()) {
-    @if (classesState() === 'error') {
-      <app-page-state state="error" />
-    } @else if (classesState() === 'loading') {
-      <ol-skeleton type="custom" width="100%" height="260px" rounded="md" class="mb-4 flex" />
-    } @else {
-      @for (g of gradeCharts(); track g.label) {
-        <app-grade-completion-chart
-          class="mb-4 block"
-          [label]="g.label"
-          [bars]="g.bars"
-          [decimalSeparator]="separator()"
-          (barSelect)="selectClass($event)"
-        />
-      }
-    }
-  } @else {
-    @if (classDetailState() === 'error') {
-      <app-page-state state="error" />
-    } @else {
-      <section class="mb-4 overflow-hidden rounded-md border border-default bg-neutral-primary">
-        <header class="flex flex-wrap items-center gap-3 border-b border-default px-4 py-3">
-          <h2 class="text-base font-bold text-heading">
-            Kết quả theo từng nhiệm vụ · lớp {{ selectedClass()?.name }}
-          </h2>
-          <div class="ml-auto flex items-center gap-3.5 text-xs text-body-subtle">
-            <span class="flex items-center gap-1.5">
-              <span class="block size-2.75 rounded-xs bg-brand" aria-hidden="true"></span>
-              Tỉ lệ hoàn thành
-            </span>
-            <span class="flex items-center gap-1.5">
-              <span class="block h-0.5 w-4 rounded-xs bg-warning" aria-hidden="true"></span>
-              Điểm trung bình
-            </span>
-          </div>
-        </header>
-        <div class="px-4 pt-3.5 pb-4">
-          @if (tasksReport()) {
-            <app-task-result-chart [points]="taskPoints()" />
-          } @else {
-            <ol-skeleton type="custom" width="100%" height="210px" rounded="md" class="flex" />
-          }
-        </div>
-      </section>
+@if (isAllClasses()) {
+  @for (g of gradeCharts(); track g.label) {
+    <app-grade-completion-chart
+      class="mb-4 block"
+      [label]="g.label"
+      [bars]="g.bars"
+      [decimalSeparator]="separator()"
+      (barSelect)="selectClass($event)"
+    />
+  }
+} @else {
+  <section class="mb-4 overflow-hidden rounded-md border border-default bg-neutral-primary">
+    <header class="flex flex-wrap items-center gap-3 border-b border-default px-4 py-3">
+      <h2 class="text-base font-bold text-heading">
+        Kết quả theo từng nhiệm vụ · lớp {{ selectedClass()?.name }}
+      </h2>
+      <div class="ml-auto flex items-center gap-3.5 text-xs text-body-subtle">
+        <span class="flex items-center gap-1.5">
+          <span class="block size-2.75 rounded-xs bg-brand" aria-hidden="true"></span>
+          Tỉ lệ hoàn thành
+        </span>
+        <span class="flex items-center gap-1.5">
+          <span class="block h-0.5 w-4 rounded-xs bg-warning" aria-hidden="true"></span>
+          Điểm trung bình
+        </span>
+      </div>
+    </header>
+    <div class="px-4 pt-3.5 pb-4">
+      <app-task-result-chart [points]="taskPoints()" />
+    </div>
+  </section>
 
-      <section class="mb-4 overflow-hidden rounded-md border border-default bg-neutral-primary">
-        <header class="border-b border-default px-4 py-3">
-          <h2 class="text-base font-bold text-heading">
-            Chi tiết nhiệm vụ · lớp {{ selectedClass()?.name }}
-          </h2>
-        </header>
-        @if (tasksReport(); as tasks) {
-          <app-task-detail-table
-            [tasks]="tasks.tasks"
-            [studentCount]="tasks.meta.studentCount"
-            [thresholds]="ctx.thresholds"
-            [decimalSeparator]="separator()"
-          />
-        } @else {
-          <div class="p-4">
-            <ol-skeleton type="custom" width="100%" height="220px" rounded="md" class="flex" />
-          </div>
-        }
-      </section>
-
-      @if (studentsReport(); as students) {
-        <app-student-result-table
-          [className]="students.meta.className"
-          [students]="students.students"
-          [ratingLabels]="students.ratingLabels"
-          [thresholds]="ctx.thresholds"
-          [decimalSeparator]="separator()"
-          [(weakOnly)]="weakOnly"
-          [(sort)]="sort"
-        />
-      } @else {
-        <ol-skeleton type="custom" width="100%" height="320px" rounded="md" class="flex" />
-      }
+  <section class="mb-4 overflow-hidden rounded-md border border-default bg-neutral-primary">
+    <header class="border-b border-default px-4 py-3">
+      <h2 class="text-base font-bold text-heading">
+        Chi tiết nhiệm vụ · lớp {{ selectedClass()?.name }}
+      </h2>
+    </header>
+    @if (tasksReport(); as tasks) {
+      <app-task-detail-table
+        [tasks]="tasks.tasks"
+        [studentCount]="tasks.meta.studentCount"
+        [thresholds]="ctx.thresholds"
+        [decimalSeparator]="separator()"
+      />
     }
+  </section>
+
+  @if (studentsReport(); as students) {
+    <app-student-result-table
+      [className]="students.meta.className"
+      [students]="students.students"
+      [ratingLabels]="students.ratingLabels"
+      [thresholds]="ctx.thresholds"
+      [decimalSeparator]="separator()"
+      [(weakOnly)]="weakOnly"
+      [(sort)]="sort"
+    />
   }
 }

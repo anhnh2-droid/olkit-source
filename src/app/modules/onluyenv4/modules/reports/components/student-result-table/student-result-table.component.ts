@@ -6,7 +6,7 @@ import type {
   StudentRating,
   StudentReportRow,
   StudentSort,
-} from '../../../../data/api.types';
+} from '../../models/report.types';
 import {
   RATING_BADGE,
   TONE_PROGRESS,

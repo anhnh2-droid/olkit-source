@@ -6,7 +6,7 @@ import {
   buildClassesReport,
   isWeak,
   rateStudent,
-} from './teacher-report.data';
+} from './report-builder';
 
 const CTX = TEACHER_REPORT_CONTEXT;
 const SEM1 = 'sem_1';

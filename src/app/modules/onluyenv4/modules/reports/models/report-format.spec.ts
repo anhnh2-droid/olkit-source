@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { ReportThresholds } from '../../../data/api.types';
+import type { ReportThresholds } from './report.types';
 import {
   completionTone,
   formatDayMonth,
