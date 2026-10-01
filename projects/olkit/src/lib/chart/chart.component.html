@@ -26,8 +26,48 @@
   ai viết chúng trong mã — Tailwind chỉ emit class xuất hiện dạng chữ.
 -->
 <div
-  class="w-full bg-neutral-primary rounded-md border border-default p-5 shadow-sm space-y-4 font-sans select-none"
+  class="w-full bg-neutral-primary rounded-md border border-default p-5 shadow-sm space-y-4 font-sans select-none relative"
 >
+  <!-- Zoom Controls (Mobile-friendly, amCharts 4 style) -->
+  @if (showZoomControls()) {
+    <div
+      class="absolute top-2 right-2 z-50 flex flex-col gap-0.5 bg-white/90 dark:bg-gray-800/90 rounded shadow-md border border-default/50 p-0.5 backdrop-blur-sm touch-none"
+      style="pointer-events: auto;"
+    >
+      <button
+        type="button"
+        (click)="zoomIn(); $event.stopPropagation()"
+        [disabled]="zoomScale() >= 3"
+        class="w-6 h-6 flex items-center justify-center rounded hover:bg-neutral-secondary active:bg-neutral-tertiary disabled:opacity-30 disabled:cursor-not-allowed transition-colors text-body font-semibold text-sm touch-none"
+        title="Phóng to"
+        aria-label="Phóng to biểu đồ"
+      >
+        +
+      </button>
+      <button
+        type="button"
+        (click)="zoomOut(); $event.stopPropagation()"
+        [disabled]="zoomScale() <= 1"
+        class="w-6 h-6 flex items-center justify-center rounded hover:bg-neutral-secondary active:bg-neutral-tertiary disabled:opacity-30 disabled:cursor-not-allowed transition-colors text-body font-semibold text-sm touch-none"
+        title="Thu nhỏ"
+        aria-label="Thu nhỏ biểu đồ"
+      >
+        −
+      </button>
+      @if (zoomScale() > 1) {
+        <button
+          type="button"
+          (click)="resetZoom(); $event.stopPropagation()"
+          class="w-6 h-6 flex items-center justify-center rounded hover:bg-neutral-secondary active:bg-neutral-tertiary transition-colors text-body-subtle text-xs touch-none"
+          title="Đặt lại"
+          aria-label="Đặt lại zoom"
+        >
+          ⟲
+        </button>
+      }
+    </div>
+  }
+
   <!-- Header Title -->
   @if (title()) {
     <div class="flex items-center justify-between">
@@ -88,10 +128,18 @@
     type() === 'step-line'
   ) {
     <div class="w-full">
-      <div class="relative w-full overflow-hidden" data-plot-area [style.height.px]="height()">
+      <div class="relative w-full overflow-hidden touch-none" data-plot-area [style.height.px]="height()">
         <svg
           [attr.viewBox]="'0 0 ' + svgWidth + ' ' + svgHeight"
           class="w-full h-full overflow-visible"
+          (mousedown)="onPanStart($event)"
+          (mousemove)="onPanMove($event)"
+          (mouseup)="onPanEnd()"
+          (mouseleave)="onPanEnd()"
+          (touchstart)="onPanStart($event)"
+          (touchmove)="onPanMove($event)"
+          (touchend)="onPanEnd()"
+          [style.cursor]="zoomScale() > 1 ? 'grab' : 'default'"
         >
           <defs>
             @for (s of linePaths(); track s; let i = $index) {
@@ -102,8 +150,9 @@
             }
           </defs>
 
-          <!-- Y-Axis Title -->
-          @if (yAxisTitle()) {
+          <g [attr.transform]="svgTransform()">
+            <!-- Y-Axis Title -->
+            @if (yAxisTitle()) {
             <text
               [attr.x]="padding.left - 8"
               [attr.y]="14"
@@ -242,6 +291,7 @@
               </text>
             }
           </g>
+          </g>
         </svg>
       </div>
     </div>
@@ -250,12 +300,21 @@
   <!-- 2. VERTICAL COLUMN (BAR) & STACKED BAR -->
   @if (type() === 'bar' || type() === 'stacked-bar') {
     <div class="w-full">
-      <div class="relative w-full overflow-hidden" data-plot-area [style.height.px]="height()">
+      <div class="relative w-full overflow-hidden touch-none" data-plot-area [style.height.px]="height()">
         <svg
           [attr.viewBox]="'0 0 ' + svgWidth + ' ' + svgHeight"
           class="w-full h-full overflow-visible"
+          (mousedown)="onPanStart($event)"
+          (mousemove)="onPanMove($event)"
+          (mouseup)="onPanEnd()"
+          (mouseleave)="onPanEnd()"
+          (touchstart)="onPanStart($event)"
+          (touchmove)="onPanMove($event)"
+          (touchend)="onPanEnd()"
+          [style.cursor]="zoomScale() > 1 ? 'grab' : 'default'"
         >
-          <!-- Y-Axis Title -->
+          <g [attr.transform]="svgTransform()">
+            <!-- Y-Axis Title -->
           @if (yAxisTitle()) {
             <text
               [attr.x]="padding.left - 8"
@@ -409,6 +468,7 @@
               </text>
             }
           </g>
+          </g>
         </svg>
       </div>
     </div>
@@ -506,8 +566,20 @@
     <div class="flex flex-col sm:flex-row items-center justify-around gap-6 py-2">
       <!-- Donut Standard -->
       @if (type() === 'donut') {
-        <div class="relative w-44 h-44 flex items-center justify-center shrink-0">
-          <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+        <div class="relative w-44 h-44 flex items-center justify-center shrink-0 touch-none">
+          <svg 
+            class="w-full h-full transform -rotate-90" 
+            viewBox="0 0 100 100"
+            (mousedown)="onPanStart($event)"
+            (mousemove)="onPanMove($event)"
+            (mouseup)="onPanEnd()"
+            (mouseleave)="onPanEnd()"
+            (touchstart)="onPanStart($event)"
+            (touchmove)="onPanMove($event)"
+            (touchend)="onPanEnd()"
+            [style.cursor]="zoomScale() > 1 ? 'grab' : 'default'"
+          >
+            <g [attr.transform]="svgTransform()">
             <circle
               cx="50"
               cy="50"
@@ -530,6 +602,7 @@
                 class="transition-all duration-500 cursor-pointer hover:stroke-12"
               />
             }
+            </g>
           </svg>
           <div class="absolute flex flex-col items-center justify-center text-center">
             <span class="text-2xl font-bold text-heading">{{ totalDonutValue() }}</span>
@@ -540,8 +613,20 @@
 
       <!-- Pie / Rose SVG -->
       @if (type() === 'pie' || type() === 'rose') {
-        <div class="relative w-44 h-44 flex items-center justify-center shrink-0">
-          <svg class="w-full h-full" viewBox="0 0 200 200">
+        <div class="relative w-44 h-44 flex items-center justify-center shrink-0 touch-none">
+          <svg 
+            class="w-full h-full" 
+            viewBox="0 0 200 200"
+            (mousedown)="onPanStart($event)"
+            (mousemove)="onPanMove($event)"
+            (mouseup)="onPanEnd()"
+            (mouseleave)="onPanEnd()"
+            (touchstart)="onPanStart($event)"
+            (touchmove)="onPanMove($event)"
+            (touchend)="onPanEnd()"
+            [style.cursor]="zoomScale() > 1 ? 'grab' : 'default'"
+          >
+            <g [attr.transform]="svgTransform()">
             @for (slice of pieSlices(); track slice) {
               <g class="group/slice cursor-pointer">
                 <path
@@ -551,6 +636,7 @@
                 />
               </g>
             }
+            </g>
           </svg>
         </div>
       }
@@ -587,9 +673,21 @@
   <!-- 5. RADAR CHART -->
   @if (type() === 'radar') {
     <div class="flex flex-col items-center justify-center py-2">
-      <div class="relative w-72 h-72">
-        <svg viewBox="0 0 300 300" class="w-full h-full overflow-visible">
-          <!-- Grid Rings -->
+      <div class="relative w-72 h-72 touch-none">
+        <svg 
+          viewBox="0 0 300 300" 
+          class="w-full h-full overflow-visible"
+          (mousedown)="onPanStart($event)"
+          (mousemove)="onPanMove($event)"
+          (mouseup)="onPanEnd()"
+          (mouseleave)="onPanEnd()"
+          (touchstart)="onPanStart($event)"
+          (touchmove)="onPanMove($event)"
+          (touchend)="onPanEnd()"
+          [style.cursor]="zoomScale() > 1 ? 'grab' : 'default'"
+        >
+          <g [attr.transform]="svgTransform()">
+            <!-- Grid Rings -->
           @for (ring of radarGridRings(); track ring) {
             <polygon
               [attr.points]="ring"
@@ -647,6 +745,7 @@
               }
             </g>
           }
+          </g>
         </svg>
       </div>
     </div>
@@ -729,12 +828,21 @@
   <!-- 7. SCATTER PLOT -->
   @if (type() === 'scatter') {
     <div class="w-full">
-      <div class="relative w-full overflow-hidden" data-plot-area [style.height.px]="height()">
+      <div class="relative w-full overflow-hidden touch-none" data-plot-area [style.height.px]="height()">
         <svg
           [attr.viewBox]="'0 0 ' + svgWidth + ' ' + svgHeight"
           class="w-full h-full overflow-visible"
+          (mousedown)="onPanStart($event)"
+          (mousemove)="onPanMove($event)"
+          (mouseup)="onPanEnd()"
+          (mouseleave)="onPanEnd()"
+          (touchstart)="onPanStart($event)"
+          (touchmove)="onPanMove($event)"
+          (touchend)="onPanEnd()"
+          [style.cursor]="zoomScale() > 1 ? 'grab' : 'default'"
         >
-          <!-- Y-Axis Title -->
+          <g [attr.transform]="svgTransform()">
+            <!-- Y-Axis Title -->
           @if (yAxisTitle()) {
             <text
               [attr.x]="padding.left - 8"
@@ -861,6 +969,7 @@
               {{ xAxisTitle() }}
             </text>
           }
+          </g>
         </svg>
       </div>
     </div>
@@ -923,12 +1032,21 @@
   <!-- 9. BOXPLOT -->
   @if (type() === 'boxplot') {
     <div class="w-full">
-      <div class="relative w-full overflow-hidden" data-plot-area [style.height.px]="height()">
+      <div class="relative w-full overflow-hidden touch-none" data-plot-area [style.height.px]="height()">
         <svg
           [attr.viewBox]="'0 0 ' + svgWidth + ' ' + svgHeight"
           class="w-full h-full overflow-visible"
+          (mousedown)="onPanStart($event)"
+          (mousemove)="onPanMove($event)"
+          (mouseup)="onPanEnd()"
+          (mouseleave)="onPanEnd()"
+          (touchstart)="onPanStart($event)"
+          (touchmove)="onPanMove($event)"
+          (touchend)="onPanEnd()"
+          [style.cursor]="zoomScale() > 1 ? 'grab' : 'default'"
         >
-          <!-- Y-Axis Title -->
+          <g [attr.transform]="svgTransform()">
+            <!-- Y-Axis Title -->
           @if (yAxisTitle()) {
             <text
               [attr.x]="padding.left - 8"
@@ -1083,6 +1201,7 @@
               {{ xAxisTitle() }}
             </text>
           }
+          </g>
         </svg>
       </div>
     </div>

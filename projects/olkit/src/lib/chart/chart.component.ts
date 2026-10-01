@@ -124,6 +124,89 @@ export class OlChart {
     return this.hiddenItems().has(name);
   }
 
+  // Zoom & Pan state for mobile/touch devices (amCharts 4 style)
+  readonly zoomScale = signal<number>(1);
+  readonly panX = signal<number>(0);
+  readonly panY = signal<number>(0);
+  private isPanning = false;
+  private lastPanX = 0;
+  private lastPanY = 0;
+
+  readonly showZoomControls = computed(() => {
+    const chartType = this.type();
+    // Hiển thị zoom controls cho tất cả biểu đồ có SVG plot area
+    return (
+      chartType === 'line' ||
+      chartType === 'smooth-line' ||
+      chartType === 'area' ||
+      chartType === 'smooth-area' ||
+      chartType === 'step-line' ||
+      chartType === 'bar' ||
+      chartType === 'stacked-bar' ||
+      chartType === 'scatter' ||
+      chartType === 'boxplot' ||
+      chartType === 'radar' ||
+      chartType === 'pie' ||
+      chartType === 'donut' ||
+      chartType === 'rose'
+    );
+  });
+
+  readonly svgTransform = computed(() => {
+    const scale = this.zoomScale();
+    const x = this.panX();
+    const y = this.panY();
+    return `translate(${x}, ${y}) scale(${scale})`;
+  });
+
+  zoomIn() {
+    const current = this.zoomScale();
+    const newScale = Math.min(current + 0.3, 3);
+    console.log('Zoom In:', current, '->', newScale);
+    this.zoomScale.set(newScale);
+  }
+
+  zoomOut() {
+    const current = this.zoomScale();
+    const newScale = Math.max(current - 0.3, 1);
+    console.log('Zoom Out:', current, '->', newScale);
+    this.zoomScale.set(newScale);
+    // Reset pan nếu zoom về 1
+    if (newScale === 1) {
+      this.panX.set(0);
+      this.panY.set(0);
+    }
+  }
+
+  resetZoom() {
+    console.log('Reset Zoom');
+    this.zoomScale.set(1);
+    this.panX.set(0);
+    this.panY.set(0);
+  }
+
+  onPanStart(event: MouseEvent | TouchEvent) {
+    if (this.zoomScale() <= 1) return;
+    this.isPanning = true;
+    const clientX = 'touches' in event ? event.touches[0].clientX : event.clientX;
+    const clientY = 'touches' in event ? event.touches[0].clientY : event.clientY;
+    this.lastPanX = clientX - this.panX();
+    this.lastPanY = clientY - this.panY();
+  }
+
+  onPanMove(event: MouseEvent | TouchEvent) {
+    if (!this.isPanning || this.zoomScale() <= 1) return;
+    event.preventDefault();
+    const clientX = 'touches' in event ? event.touches[0].clientX : event.clientX;
+    const clientY = 'touches' in event ? event.touches[0].clientY : event.clientY;
+    this.panX.set(clientX - this.lastPanX);
+    this.panY.set(clientY - this.lastPanY);
+  }
+
+  onPanEnd() {
+    this.isPanning = false;
+  }
+
   readonly seriesLegendList = computed(() => {
     return this.series().map((s, i) => ({
       name: s.name,
