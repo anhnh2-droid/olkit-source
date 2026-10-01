@@ -127,7 +127,6 @@ test.describe('Tự học › Kiểm tra — làm bài', () => {
 
   test('sang câu khác rồi quay lại vẫn thấy đáp án đã chọn', async ({ page }) => {
     await page.locator('app-question-view ol-checkbox-radio-form').nth(2).click();
-    await expect(page.locator('app-player-header')).toContainText('Đã lưu');
     await page.getByRole('button', { name: /Câu tiếp/ }).click();
     await expect(page.locator('app-question-view')).toContainText('Câu: 2');
     await page.getByRole('button', { name: /Câu trước/ }).click();

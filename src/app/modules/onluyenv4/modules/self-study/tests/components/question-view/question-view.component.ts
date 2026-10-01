@@ -7,7 +7,7 @@ import {
   OlEmpty,
   OlIcon,
 } from '@edmicro/olkit';
-import { AnswerType, QuestionDetail } from '../../../../../data/api.types';
+import { AnswerType, QuestionDetail } from '../../models/test.types';
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 

@@ -1,7 +1,7 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { SidebarQuestion, StepStatus } from '../../../../../data/api.types';
+import { SidebarQuestion, StepStatus } from '../../models/test.types';
 import { QuestionNavigatorComponent } from './question-navigator.component';
 
 const q = (index: number, status: StepStatus): SidebarQuestion => ({

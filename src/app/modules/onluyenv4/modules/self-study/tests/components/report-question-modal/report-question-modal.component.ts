@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, input, model, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, model, output, signal } from '@angular/core';
 import { OlButton, OlModal, OlSelect, OlTextarea, type SelectOption } from '@edmicro/olkit';
-import type { ReportQuestionBody } from '../../../../../data/api.types';
+import type { ReportQuestionBody } from '../../models/test.types';
 
 /** Nội dung người dùng gửi — trang ghép thêm `stepId`, `numberQuestion`. */
 export type ReportDraft = Pick<ReportQuestionBody, 'error' | 'contentReport'>;
@@ -36,12 +36,7 @@ export type ReportDraft = Pick<ReportQuestionBody, 'error' | 'contentReport'>;
       </div>
       <div footer>
         <ol-button color="secondary" (btnClick)="isOpen.set(false)">Huỷ</ol-button>
-        <ol-button
-          color="brand"
-          [loading]="sending()"
-          [disabled]="!content().trim()"
-          (btnClick)="submit()"
-        >
+        <ol-button color="brand" [disabled]="!content().trim()" (btnClick)="submit()">
           Gửi báo lỗi
         </ol-button>
       </div>
@@ -51,7 +46,6 @@ export type ReportDraft = Pick<ReportQuestionBody, 'error' | 'contentReport'>;
 })
 export class ReportQuestionModalComponent {
   readonly isOpen = model<boolean>(false);
-  readonly sending = input<boolean>(false);
   readonly send = output<ReportDraft>();
 
   protected readonly errorTypes: SelectOption[] = [

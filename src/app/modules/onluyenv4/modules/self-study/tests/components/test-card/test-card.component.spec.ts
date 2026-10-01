@@ -1,7 +1,7 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { TestItem, TestStatus } from '../../../../../data/api.types';
+import { TestItem, TestStatus } from '../../models/test.types';
 import { TestCardComponent } from './test-card.component';
 
 const test = (status: TestStatus): TestItem => ({

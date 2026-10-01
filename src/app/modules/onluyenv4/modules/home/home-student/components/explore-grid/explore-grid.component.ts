@@ -4,10 +4,10 @@ import { ExploreCardComponent, type ExploreItem } from './explore-card.component
 /**
  * Sáu thẻ mặc định, đúng thứ tự Figma node `161:1965`.
  *
- * Để ở đây chứ không ở `data/dashboard/`: đây KHÔNG phải dữ liệu máy chủ trả
- * về mà là bản đồ tính năng của chính ứng dụng — sáu lối vào cố định, đổi khi
- * sản phẩm thêm bớt tính năng chứ không đổi theo người dùng. Nhét vào tầng
- * `data/` là ngụ ý sẽ có endpoint, rồi ai đó đi tìm endpoint không tồn tại.
+ * Để ở đây chứ không ở `data/home.json`: đây KHÔNG phải dữ liệu mẫu thay
+ * cho dữ liệu người dùng, mà là bản đồ tính năng của chính ứng dụng — sáu lối
+ * vào cố định, đổi khi sản phẩm thêm bớt tính năng chứ không đổi theo người
+ * dùng. Đổi thẻ là đổi mã, không đổi dữ liệu.
  *
  * Đường dẫn khớp `onluyenv4.routes.ts`; lệch thì bấm ra trang trắng và không
  * có gì báo lỗi.

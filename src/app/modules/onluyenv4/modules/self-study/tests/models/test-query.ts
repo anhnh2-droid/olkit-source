@@ -1,5 +1,5 @@
 import type { ParamMap, Params } from '@angular/router';
-import { TestListQuery, TestStatus } from '../../../../data/api.types';
+import { TestListQuery, TestStatus } from './test.types';
 
 /** Kiểu xem danh sách đề. */
 export type TestViewMode = 'grid' | 'table';

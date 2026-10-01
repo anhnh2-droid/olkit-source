@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { OlButton, OlCard, OlIcon, OlIconShape, OlProgress } from '@edmicro/olkit';
-import type { ResumeTest } from '../../../../../data/api.types';
+import type { ResumeTest } from '../../models/test.types';
 
 /**
  * Thẻ "Đề đang làm" ở hero — Figma `458:35094`.

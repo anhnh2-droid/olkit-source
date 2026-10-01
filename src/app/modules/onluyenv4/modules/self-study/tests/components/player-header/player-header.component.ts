@@ -1,9 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { OlButton, OlCard, OlIcon, OlTooltipDirective } from '@edmicro/olkit';
 
-/** Trạng thái lưu đáp án gần nhất. */
-export type SaveState = 'idle' | 'saving' | 'saved' | 'error';
-
 /**
  * Thanh trên màn làm bài — Figma `431:3721`: đồng hồ · tên đề · Nộp bài.
  *
@@ -39,9 +36,6 @@ export type SaveState = 'idle' | 'saving' | 'saved' | 'error';
           </p>
 
           <div class="ml-auto flex items-center gap-3 @[640px]:ml-0">
-            <span class="hidden text-xs text-body-subtle @[480px]:inline" aria-live="polite">{{
-              saveLabel()
-            }}</span>
             <span
               [olTooltip]="submitHint()"
               [tooltipDisabled]="!submitHint()"
@@ -66,23 +60,9 @@ export class PlayerHeaderComponent {
   readonly urgent = input<boolean>(false);
   /** Rỗng = nộp được; có chữ = lý do đang khoá, hiện trong tooltip. */
   readonly submitHint = input<string>('');
-  readonly saveState = input<SaveState>('idle');
   readonly submit = output<void>();
 
   protected readonly clockIconClass = computed(() =>
     this.urgent() ? 'shrink-0 text-fg-danger' : 'shrink-0 text-fg-warning',
   );
-
-  protected readonly saveLabel = computed(() => {
-    switch (this.saveState()) {
-      case 'saving':
-        return 'Đang lưu…';
-      case 'saved':
-        return 'Đã lưu';
-      case 'error':
-        return 'Chưa lưu được';
-      default:
-        return '';
-    }
-  });
 }

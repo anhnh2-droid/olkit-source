@@ -1,7 +1,7 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { AnswerType, QuestionDetail } from '../../../../../data/api.types';
+import { AnswerType, QuestionDetail } from '../../models/test.types';
 import { QuestionViewComponent } from './question-view.component';
 
 const detail = (over: Partial<QuestionDetail> = {}): QuestionDetail => ({

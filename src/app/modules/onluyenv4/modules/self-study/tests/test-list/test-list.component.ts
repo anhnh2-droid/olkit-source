@@ -1,34 +1,11 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  DestroyRef,
-  computed,
-  inject,
-  signal,
-} from '@angular/core';
-import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { EMPTY, catchError, combineLatest, filter, map, switchMap, tap } from 'rxjs';
-import {
-  OlButton,
-  OlEmpty,
-  OlPagination,
-  OlSelect,
-  OlSkeleton,
-  type SelectOption,
-} from '@edmicro/olkit';
-import type {
-  Province,
-  ResumeTest,
-  TestGroup,
-  TestItem,
-  TestPage,
-  TestSubject,
-} from '../../../../data/api.types';
-import {
-  PageState,
-  PageStateComponent,
-} from '../../../../components/page-state/page-state.component';
+import { map } from 'rxjs';
+import { OlButton, OlEmpty, OlPagination, OlSelect, type SelectOption } from '@edmicro/olkit';
+import TESTS from '../data/tests.json';
+import type { Province, TestGroup, TestItem } from '../models/test.types';
+import { TEST_SUBJECTS } from '../../shared/models/subjects-data';
 import { SubjectListComponent } from '../../shared/subject-list/subject-list.component';
 import { TestCardComponent } from '../components/test-card/test-card.component';
 import { TestFiltersComponent } from '../components/test-filters/test-filters.component';
@@ -44,11 +21,11 @@ import {
   writeFilters,
 } from '../models/test-query';
 import { testStatusView } from '../models/test-status';
-import { TestListService } from '../services/test-list.service';
+import { TestSessionStore } from '../services/test-session.store';
 
 /**
  * Danh sách đề — `/onluyenv4/self-study/tests[/:subjectId]`. Figma `458:35089`
- * (lưới), `438:13582` (bảng). Tài liệu: `docs/pages/tu-hoc-kiem-tra.md`.
+ * (lưới), `438:13582` (bảng). Tài liệu: `docs/pages/self-study-tests.md`.
  *
  * ## Bộ lọc sống trên đường dẫn
  *
@@ -56,10 +33,11 @@ import { TestListService } from '../services/test-list.service';
  * đường dẫn và GHI lên đường dẫn — không giữ bản sao nào trong signal riêng.
  * Nhờ vậy tải lại, nút Back, gửi link đều ra đúng trang đang xem.
  *
- * ## Một `switchMap` cho danh sách
+ * ## Dữ liệu đồng bộ
  *
- * Đổi lọc liên tiếp thì chỉ kết quả của lần CUỐI được vẽ; phản hồi cũ về muộn
- * không đè lên.
+ * Danh sách = `computed()` từ (môn, bộ lọc) qua `TestSessionStore.page()` —
+ * đọc `store.version()` để tính lại khi bắt đầu/nộp đề. Không có trạng thái
+ * đang tải hay lỗi mạng.
  */
 @Component({
   selector: 'app-test-list',
@@ -69,8 +47,6 @@ import { TestListService } from '../services/test-list.service';
     OlEmpty,
     OlPagination,
     OlSelect,
-    OlSkeleton,
-    PageStateComponent,
     SubjectListComponent,
     TestCardComponent,
     TestFiltersComponent,
@@ -82,10 +58,9 @@ import { TestListService } from '../services/test-list.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TestListComponent {
-  private readonly api = inject(TestListService);
+  private readonly store = inject(TestSessionStore);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
-  private readonly destroyRef = inject(DestroyRef);
 
   // ── Đọc từ đường dẫn ──────────────────────────────────────────────────
   private readonly routeSubject = toSignal(
@@ -96,22 +71,25 @@ export class TestListComponent {
     initialValue: DEFAULT_FILTERS,
   });
 
-  // ── Dữ liệu phụ ──────────────────────────────────────────────────────
-  readonly subjects = signal<TestSubject[]>([]);
-  readonly subjectsState = signal<PageState>('loading');
-  readonly provinces = signal<Province[]>([]);
-  readonly groups = signal<TestGroup[]>([]);
-  readonly resumeTest = signal<ResumeTest | null>(null);
-  readonly resumeLoading = signal<boolean>(true);
+  // ── Dữ liệu mẫu ──────────────────────────────────────────────────────
+  readonly subjects = TEST_SUBJECTS;
+  readonly provinces: Province[] = TESTS.provinces;
+  readonly groups: TestGroup[] = TESTS.testGroups;
 
-  // ── Danh sách đề ─────────────────────────────────────────────────────
-  readonly page = signal<TestPage>({ items: [], total: 0 });
-  readonly testsState = signal<PageState>('loading');
-  /** Tăng để gọi lại danh sách với đúng truy vấn hiện tại (nút Thử lại). */
-  private readonly retry = signal(0);
+  /** Đề đang làm dở — tính lại khi phiên đổi. */
+  readonly resumeTest = computed(() => {
+    this.store.version();
+    return this.store.resumeTest();
+  });
 
   /** Môn đang xem: môn trên đường dẫn, không có thì môn đầu tiên. */
-  readonly subjectId = computed(() => this.routeSubject() || (this.subjects()[0]?.id ?? ''));
+  readonly subjectId = computed(() => this.routeSubject() || (this.subjects[0]?.id ?? ''));
+
+  /** Trang đề theo môn + bộ lọc hiện tại. */
+  readonly page = computed(() => {
+    this.store.version();
+    return this.store.page(toQuery(this.subjectId(), this.filters()));
+  });
 
   readonly hasActiveFilter = computed(() => {
     const f = this.filters();
@@ -131,7 +109,6 @@ export class TestListComponent {
     label: String(n),
     value: n,
   }));
-  readonly skeletonCards = [1, 2, 3, 4, 5, 6];
 
   /**
    * Lớp của lưới thẻ. Đang chọn "Bảng" thì lưới ẩn từ 640px (bảng hiện thay),
@@ -147,30 +124,6 @@ export class TestListComponent {
   // ── Modal hướng dẫn ──────────────────────────────────────────────────
   readonly guideOpen = signal<boolean>(false);
   readonly pendingTest = signal<TestItem | null>(null);
-
-  constructor() {
-    this.loadSubjects();
-    this.api
-      .getProvinces()
-      .pipe(takeUntilDestroyed())
-      .subscribe((p) => this.provinces.set(p));
-    this.api
-      .getTestGroups()
-      .pipe(takeUntilDestroyed())
-      .subscribe((g) => this.groups.set(g));
-    this.api
-      .getResumeTest()
-      .pipe(takeUntilDestroyed())
-      .subscribe({
-        next: (t) => {
-          this.resumeTest.set(t);
-          this.resumeLoading.set(false);
-        },
-        // Thẻ phụ — lỗi thì ẩn thẻ, không làm hỏng trang.
-        error: () => this.resumeLoading.set(false),
-      });
-    this.watchTests();
-  }
 
   // ── Thao tác ─────────────────────────────────────────────────────────
 
@@ -209,50 +162,5 @@ export class TestListComponent {
     const test = this.pendingTest();
     this.guideOpen.set(false);
     if (test) this.resume(test.testId);
-  }
-
-  retryTests(): void {
-    this.retry.update((n) => n + 1);
-  }
-
-  // ── Nạp dữ liệu ──────────────────────────────────────────────────────
-
-  loadSubjects(): void {
-    this.subjectsState.set('loading');
-    this.api
-      .getSubjects()
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe({
-        next: (s) => {
-          this.subjects.set(s);
-          this.subjectsState.set(s.length ? 'ready' : 'empty');
-        },
-        error: () => this.subjectsState.set('error'),
-      });
-  }
-
-  private watchTests(): void {
-    combineLatest([
-      toObservable(this.subjectId),
-      toObservable(this.filters),
-      toObservable(this.retry),
-    ])
-      .pipe(
-        filter(([subjectId]) => !!subjectId),
-        tap(() => this.testsState.set('loading')),
-        switchMap(([subjectId, filters]) =>
-          this.api.getTests(toQuery(subjectId, filters)).pipe(
-            catchError(() => {
-              this.testsState.set('error');
-              return EMPTY;
-            }),
-          ),
-        ),
-        takeUntilDestroyed(this.destroyRef),
-      )
-      .subscribe((page) => {
-        this.page.set(page);
-        this.testsState.set(page.items.length ? 'ready' : 'empty');
-      });
   }
 }

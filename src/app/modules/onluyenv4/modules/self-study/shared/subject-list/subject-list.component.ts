@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { OlCard, OlSelect, OlSidebarItem, OlSkeleton, type SelectOption } from '@edmicro/olkit';
-import type { TestSubject } from '../../../../data/api.types';
+import { OlCard, OlSelect, OlSidebarItem, type SelectOption } from '@edmicro/olkit';
+import type { TestSubject } from '../models/subject.types';
 import { subjectIconName } from '../models/subject-key';
 
 /**
@@ -19,7 +19,7 @@ import { subjectIconName } from '../models/subject-key';
 @Component({
   selector: 'app-subject-list',
   standalone: true,
-  imports: [OlCard, OlSidebarItem, OlSelect, OlSkeleton],
+  imports: [OlCard, OlSidebarItem, OlSelect],
   template: `
     @if (layout() === 'select') {
       <ol-select
@@ -29,7 +29,6 @@ import { subjectIconName } from '../models/subject-key';
         [value]="activeId()"
         [searchable]="false"
         [clearable]="false"
-        [loading]="loading()"
         (valueChange)="pick($event)"
       />
     } @else {
@@ -39,26 +38,20 @@ import { subjectIconName } from '../models/subject-key';
         >
           Môn học
         </p>
-        @if (loading()) {
-          @for (i of skeletonRows; track i) {
-            <ol-skeleton type="custom" width="100%" height="40px" rounded="md" class="mb-1 flex" />
+        <nav aria-label="Môn học" class="flex flex-col gap-0.5">
+          @for (subject of subjects(); track subject.id) {
+            <ol-sidebar-item
+              [routerLink]="linkOf(subject.id)"
+              [icon]="iconOf(subject.id)"
+              [badge]="subject.count"
+              badgeColor="gray"
+              [active]="subject.id === activeId()"
+              [attr.title]="subject.name"
+            >
+              {{ subject.name }}
+            </ol-sidebar-item>
           }
-        } @else {
-          <nav aria-label="Môn học" class="flex flex-col gap-0.5">
-            @for (subject of subjects(); track subject.id) {
-              <ol-sidebar-item
-                [routerLink]="linkOf(subject.id)"
-                [icon]="iconOf(subject.id)"
-                [badge]="subject.count"
-                badgeColor="gray"
-                [active]="subject.id === activeId()"
-                [attr.title]="subject.name"
-              >
-                {{ subject.name }}
-              </ol-sidebar-item>
-            }
-          </nav>
-        }
+        </nav>
       </ol-card>
     }
   `,
@@ -67,12 +60,9 @@ import { subjectIconName } from '../models/subject-key';
 export class SubjectListComponent {
   readonly subjects = input<TestSubject[]>([]);
   readonly activeId = input<string>('');
-  readonly loading = input<boolean>(false);
   readonly layout = input<'list' | 'select'>('list');
   /** Chọn môn ở `ol-select` — trang điều hướng. Dạng `list` tự đi bằng liên kết. */
   readonly subjectChange = output<string>();
-
-  protected readonly skeletonRows = [1, 2, 3, 4, 5, 6, 7, 8];
 
   protected readonly options = computed<SelectOption[]>(() =>
     this.subjects().map((s) => ({ label: `${s.name} (${s.count})`, value: s.id })),

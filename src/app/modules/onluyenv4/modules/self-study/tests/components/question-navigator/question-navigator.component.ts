@@ -9,7 +9,7 @@ import {
   output,
 } from '@angular/core';
 import { OlBadge, OlButton, OlCard, OlIcon, type ButtonColor } from '@edmicro/olkit';
-import { SidebarQuestion, StepStatus } from '../../../../../data/api.types';
+import { SidebarQuestion, StepStatus } from '../../models/test.types';
 
 interface Cell {
   stepId: string;
@@ -20,7 +20,7 @@ interface Cell {
   label: string;
 }
 
-const ANSWERED = new Set([StepStatus.Doing, StepStatus.DoingAndReviewLater, StepStatus.Done]);
+const ANSWERED = new Set([StepStatus.Doing, StepStatus.DoingAndReviewLater]);
 const FLAGGED = new Set([StepStatus.ReviewLater, StepStatus.DoingAndReviewLater]);
 
 /**

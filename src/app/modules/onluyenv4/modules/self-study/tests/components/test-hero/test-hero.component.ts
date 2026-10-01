@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { OlSkeleton } from '@edmicro/olkit';
-import type { ResumeTest } from '../../../../../data/api.types';
+import type { ResumeTest } from '../../models/test.types';
 import { ResumeTestCardComponent } from '../resume-test-card/resume-test-card.component';
 
 /**
@@ -23,7 +22,7 @@ import { ResumeTestCardComponent } from '../resume-test-card/resume-test-card.co
 @Component({
   selector: 'app-test-hero',
   standalone: true,
-  imports: [ResumeTestCardComponent, OlSkeleton],
+  imports: [ResumeTestCardComponent],
   template: `
     <section class="@container relative overflow-hidden rounded-lg bg-brand-soft">
       <img
@@ -43,15 +42,7 @@ import { ResumeTestCardComponent } from '../resume-test-card/resume-test-card.co
           <p class="mt-2 text-sm text-body">Hơn 8.000 đề kiểm tra từ các trường và Sở GD&amp;ĐT.</p>
         </div>
 
-        @if (loading()) {
-          <ol-skeleton
-            type="custom"
-            width="100%"
-            height="200px"
-            rounded="lg"
-            class="flex @[720px]:w-80"
-          />
-        } @else if (resumeTest(); as test) {
+        @if (resumeTest(); as test) {
           <app-resume-test-card
             class="block @[720px]:w-80 @[720px]:shrink-0"
             [test]="test"
@@ -65,7 +56,6 @@ import { ResumeTestCardComponent } from '../resume-test-card/resume-test-card.co
 })
 export class TestHeroComponent {
   readonly resumeTest = input<ResumeTest | null>(null);
-  readonly loading = input<boolean>(false);
   /** Phát `testId` của đề đang làm. */
   readonly resume = output<string>();
 }

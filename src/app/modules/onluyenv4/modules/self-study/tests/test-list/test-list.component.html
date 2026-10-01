@@ -5,146 +5,123 @@
   Khung rộng tối đa 1024px như Figma, căn giữa.
 -->
 <div class="@container mx-auto flex w-full max-w-5xl flex-col gap-6">
-  <app-test-hero
-    [resumeTest]="resumeTest()"
-    [loading]="resumeLoading()"
-    (resume)="resume($event)"
-  />
+  <app-test-hero [resumeTest]="resumeTest()" (resume)="resume($event)" />
 
-  @if (subjectsState() === 'error') {
-    <app-page-state state="error" (retry)="loadSubjects()" />
-  } @else {
-    <div class="flex flex-col gap-4 @[900px]:flex-row @[900px]:items-start">
-      <!-- Môn học: ô chọn ở màn hẹp, cột trái 238px từ 900px bề ngang khối. -->
-      <app-subject-list
-        class="block @[900px]:hidden"
-        layout="select"
-        [subjects]="subjects()"
-        [activeId]="subjectId()"
-        [loading]="subjectsState() === 'loading'"
-        (subjectChange)="changeSubject($event)"
+  <div class="flex flex-col gap-4 @[900px]:flex-row @[900px]:items-start">
+    <!-- Môn học: ô chọn ở màn hẹp, cột trái 238px từ 900px bề ngang khối. -->
+    <app-subject-list
+      class="block @[900px]:hidden"
+      layout="select"
+      [subjects]="subjects"
+      [activeId]="subjectId()"
+      (subjectChange)="changeSubject($event)"
+    />
+    <app-subject-list
+      class="hidden w-60 shrink-0 @[900px]:block"
+      layout="list"
+      [subjects]="subjects"
+      [activeId]="subjectId()"
+    />
+
+    <section class="@container flex min-w-0 flex-1 flex-col gap-4" aria-label="Danh sách đề">
+      <app-test-filters
+        [filters]="filters()"
+        [provinces]="provinces"
+        [groups]="groups"
+        [total]="page().total"
+        (filtersChange)="updateFilters($event)"
       />
-      <app-subject-list
-        class="hidden w-60 shrink-0 @[900px]:block"
-        layout="list"
-        [subjects]="subjects()"
-        [activeId]="subjectId()"
-        [loading]="subjectsState() === 'loading'"
-      />
 
-      <section class="@container flex min-w-0 flex-1 flex-col gap-4" aria-label="Danh sách đề">
-        <app-test-filters
-          [filters]="filters()"
-          [provinces]="provinces()"
-          [groups]="groups()"
-          [total]="page().total"
-          (filtersChange)="updateFilters($event)"
-        />
-
-        @switch (testsState()) {
-          @case ('loading') {
-            <div class="grid grid-cols-1 gap-3 @[440px]:grid-cols-2 @[700px]:grid-cols-3">
-              @for (i of skeletonCards; track i) {
-                <ol-skeleton type="custom" width="100%" height="200px" rounded="lg" class="flex" />
-              }
-            </div>
-          }
-          @case ('error') {
-            <app-page-state state="error" (retry)="retryTests()" />
-          }
-          @case ('empty') {
-            @if (hasActiveFilter()) {
-              <ol-empty
-                icon="solar:magnifer-linear"
-                title="Không tìm thấy đề phù hợp"
-                description="Thử bỏ bớt bộ lọc hoặc đổi từ khoá."
-                size="sm"
-              >
-                <ol-button actions color="secondary" size="sm" (btnClick)="clearFilters()">
-                  Xoá bộ lọc
-                </ol-button>
-              </ol-empty>
-            } @else {
-              <ol-empty
-                icon="solar:clipboard-list-bold-duotone"
-                title="Chưa có đề kiểm tra"
-                description="Môn này chưa có đề nào. Chọn môn khác ở danh sách môn học."
-                size="sm"
-              />
-            }
-          }
-          @default {
-            <!--
+      @if (page().items.length === 0) {
+        @if (hasActiveFilter()) {
+          <ol-empty
+            icon="solar:magnifer-linear"
+            title="Không tìm thấy đề phù hợp"
+            description="Thử bỏ bớt bộ lọc hoặc đổi từ khoá."
+            size="sm"
+          >
+            <ol-button actions color="secondary" size="sm" (btnClick)="clearFilters()">
+              Xoá bộ lọc
+            </ol-button>
+          </ol-empty>
+        } @else {
+          <ol-empty
+            icon="solar:clipboard-list-bold-duotone"
+            title="Chưa có đề kiểm tra"
+            description="Môn này chưa có đề nào. Chọn môn khác ở danh sách môn học."
+            size="sm"
+          />
+        }
+      } @else {
+        <!--
               Bảng chỉ từ 640px bề ngang khối; hẹp hơn thì luôn là lưới dù đang
               chọn "Bảng" — nút đổi cũng ẩn ở ngưỡng đó.
             -->
-            @if (filters().view === 'table') {
-              <app-test-table
-                class="hidden @[640px]:block"
-                [tests]="page().items"
-                [groups]="groups()"
-                (open)="openTest($event)"
-              />
-            }
-            <ul [class]="gridClasses()">
-              @for (test of page().items; track test.testId) {
-                <li>
-                  <app-test-card class="block h-full" [test]="test" (open)="openTest($event)" />
-                </li>
-              }
-            </ul>
-          }
+        @if (filters().view === 'table') {
+          <app-test-table
+            class="hidden @[640px]:block"
+            [tests]="page().items"
+            [groups]="groups"
+            (open)="openTest($event)"
+          />
         }
+        <ul [class]="gridClasses()">
+          @for (test of page().items; track test.testId) {
+            <li>
+              <app-test-card class="block h-full" [test]="test" (open)="openTest($event)" />
+            </li>
+          }
+        </ul>
+      }
 
-        @if (page().total > 0) {
-          <!--
+      @if (page().total > 0) {
+        <!--
             Lưới 3 cột 1fr·auto·1fr: \`ol-pagination\` có host \`block w-full\` nên
             trong hàng flex nó luôn chiếm trọn dòng; ở cột \`auto\` nó chỉ rộng
             bằng nội dung và nằm giữa. Màn hẹp xếp dọc, căn giữa.
           -->
-          <div
-            class="flex flex-col items-center gap-3 pt-2 @[640px]:grid @[640px]:grid-cols-[1fr_auto_1fr]"
-          >
-            <div class="hidden items-center gap-2 @[640px]:flex @[640px]:justify-self-start">
-              <span class="whitespace-nowrap text-sm font-semibold text-body-subtle"
-                >Số lượng xem</span
-              >
-              <ol-select
-                class="w-24"
-                size="sm"
-                ariaLabel="Số đề mỗi trang"
-                [options]="pageSizeOptions"
-                [value]="filters().pageSize"
-                [searchable]="false"
-                [clearable]="false"
-                (valueChange)="updateFilters({ pageSize: $event })"
-              />
-            </div>
-
-            <ol-pagination
-              class="hidden @[640px]:block"
-              [total]="page().total"
-              [pageSize]="filters().pageSize"
-              [pageIndex]="filters().page"
-              (pageChange)="updateFilters({ page: $event })"
+        <div
+          class="flex flex-col items-center gap-3 pt-2 @[640px]:grid @[640px]:grid-cols-[1fr_auto_1fr]"
+        >
+          <div class="hidden items-center gap-2 @[640px]:flex @[640px]:justify-self-start">
+            <span class="whitespace-nowrap text-sm font-semibold text-body-subtle"
+              >Số lượng xem</span
+            >
+            <ol-select
+              class="w-24"
+              size="sm"
+              ariaLabel="Số đề mỗi trang"
+              [options]="pageSizeOptions"
+              [value]="filters().pageSize"
+              [searchable]="false"
+              [clearable]="false"
+              (valueChange)="updateFilters({ pageSize: $event })"
             />
-            <ol-pagination
-              class="@[640px]:hidden"
-              type="arrows"
-              [total]="page().total"
-              [pageSize]="filters().pageSize"
-              [pageIndex]="filters().page"
-              (pageChange)="updateFilters({ page: $event })"
-            />
-
-            <span class="text-sm font-semibold text-body-subtle @[640px]:justify-self-end">
-              {{ rangeLabel() }}
-            </span>
           </div>
-        }
-      </section>
-    </div>
-  }
+
+          <ol-pagination
+            class="hidden @[640px]:block"
+            [total]="page().total"
+            [pageSize]="filters().pageSize"
+            [pageIndex]="filters().page"
+            (pageChange)="updateFilters({ page: $event })"
+          />
+          <ol-pagination
+            class="@[640px]:hidden"
+            type="arrows"
+            [total]="page().total"
+            [pageSize]="filters().pageSize"
+            [pageIndex]="filters().page"
+            (pageChange)="updateFilters({ page: $event })"
+          />
+
+          <span class="text-sm font-semibold text-body-subtle @[640px]:justify-self-end">
+            {{ rangeLabel() }}
+          </span>
+        </div>
+      }
+    </section>
+  </div>
 </div>
 
 <app-test-guide-modal

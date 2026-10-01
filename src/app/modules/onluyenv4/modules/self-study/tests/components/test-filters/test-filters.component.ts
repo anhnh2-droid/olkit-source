@@ -9,7 +9,7 @@ import {
   OlSegmented,
   type SegmentedOption,
 } from '@edmicro/olkit';
-import type { Province, TestGroup } from '../../../../../data/api.types';
+import type { Province, TestGroup } from '../../models/test.types';
 import type { TestFilters, TestViewMode } from '../../models/test-query';
 import { STATUS_FILTERS } from '../../models/test-status';
 
