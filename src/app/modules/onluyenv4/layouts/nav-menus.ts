@@ -1,4 +1,5 @@
 import type { AppNavConfig } from '@edmicro/olkit';
+import type { UserRole } from '../common/models/user-role';
 
 /**
  * Danh sách menu ba quyền — DỮ LIỆU, không phải mã.
@@ -12,13 +13,9 @@ import type { AppNavConfig } from '@edmicro/olkit';
  * `crown` hay `lightbulb` đều là icon ma dù registry 13.062 khoá có chứa
  * chúng dưới dạng đủ tiền tố. Đo bằng `check:icons` trước khi ghi vào đây.
  */
-export type UserRole = 'student' | 'teacher' | 'parent';
-
-export const ROLE_LABELS: Record<UserRole, string> = {
-  student: 'Học sinh',
-  teacher: 'Giáo viên',
-  parent: 'Phụ huynh',
-};
+// `UserRole`, `ROLE_LABELS` nằm ở `common/models/user-role.ts` — dùng chung cho
+// menu, `CurrentUserService` và `auth/role.guard.ts`. Xuất lại để nơi cũ không vỡ.
+export { ROLE_LABELS, type UserRole } from '../common/models/user-role';
 
 export const NAV_MENUS: Record<UserRole, AppNavConfig> = {
   student: {
