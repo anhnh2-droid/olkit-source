@@ -1,0 +1,98 @@
+[
+  {
+    "id": "TOANTHPT",
+    "name": "Toán",
+    "gradeId": "C12",
+    "count": 412,
+    "order": 1,
+    "isAccess": true
+  },
+  {
+    "id": "VANTHPT",
+    "name": "Ngữ văn",
+    "gradeId": "C12",
+    "count": 318,
+    "order": 2,
+    "isAccess": true
+  },
+  {
+    "id": "ANHTHPT",
+    "name": "Tiếng Anh",
+    "gradeId": "C12",
+    "count": 386,
+    "order": 3,
+    "isAccess": true
+  },
+  {
+    "id": "LYTHPT",
+    "name": "Vật lí",
+    "gradeId": "C12",
+    "count": 264,
+    "order": 4,
+    "isAccess": true
+  },
+  {
+    "id": "HOATHPT",
+    "name": "Hoá học",
+    "gradeId": "C12",
+    "count": 251,
+    "order": 5,
+    "isAccess": true
+  },
+  {
+    "id": "SINHTHPT",
+    "name": "Sinh học",
+    "gradeId": "C12",
+    "count": 208,
+    "order": 6,
+    "isAccess": true
+  },
+  {
+    "id": "SUTHPT",
+    "name": "Lịch sử",
+    "gradeId": "C12",
+    "count": 176,
+    "order": 7,
+    "isAccess": true
+  },
+  {
+    "id": "DIATHPT",
+    "name": "Địa lí",
+    "gradeId": "C12",
+    "count": 164,
+    "order": 8,
+    "isAccess": true
+  },
+  {
+    "id": "KTPLTHPT",
+    "name": "Giáo dục kinh tế và Pháp luật",
+    "gradeId": "C12",
+    "count": 96,
+    "order": 9,
+    "isAccess": true
+  },
+  {
+    "id": "QPANTHPT",
+    "name": "Giáo dục quốc phòng và an ninh",
+    "gradeId": "C12",
+    "count": 74,
+    "order": 10,
+    "isAccess": true
+  },
+  {
+    "id": "CNTHPT",
+    "name": "Công nghệ",
+    "gradeId": "C12",
+    "count": 68,
+    "order": 11,
+    "isAccess": true
+  },
+  {
+    "id": "TINTHPT",
+    "name": "Tin học",
+    "gradeId": "C12",
+    "count": 82,
+    "order": 12,
+    "isAccess": true
+  }
+]

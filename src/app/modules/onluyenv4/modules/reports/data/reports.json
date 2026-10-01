@@ -1,0 +1,208 @@
+{
+  "context": {
+    "teacher": {
+      "id": "gv_10237",
+      "name": "Nguyễn Thu Hương",
+      "avatarUrl": null
+    },
+    "subject": {
+      "id": "sub_toan",
+      "code": "TOAN",
+      "name": "Toán",
+      "gradingScale": 10,
+      "decimalSeparator": ","
+    },
+    "schoolYear": {
+      "id": "sy_2026_2027",
+      "label": "Năm học 2026 – 2027"
+    },
+    "classes": [
+      {
+        "id": "cls_10a1",
+        "name": "10A1",
+        "grade": 10,
+        "studentCount": 22
+      },
+      {
+        "id": "cls_10a2",
+        "name": "10A2",
+        "grade": 10,
+        "studentCount": 24
+      },
+      {
+        "id": "cls_10a3",
+        "name": "10A3",
+        "grade": 10,
+        "studentCount": 21
+      },
+      {
+        "id": "cls_10a4",
+        "name": "10A4",
+        "grade": 10,
+        "studentCount": 23
+      },
+      {
+        "id": "cls_10a5",
+        "name": "10A5",
+        "grade": 10,
+        "studentCount": 20
+      },
+      {
+        "id": "cls_11b1",
+        "name": "11B1",
+        "grade": 11,
+        "studentCount": 24
+      },
+      {
+        "id": "cls_11b2",
+        "name": "11B2",
+        "grade": 11,
+        "studentCount": 22
+      },
+      {
+        "id": "cls_11b3",
+        "name": "11B3",
+        "grade": 11,
+        "studentCount": 23
+      }
+    ],
+    "periods": [
+      {
+        "id": "m_2026_08",
+        "label": "Tháng 8/2026",
+        "type": "month",
+        "weeks": 4,
+        "from": "2026-08-01",
+        "to": "2026-08-31"
+      },
+      {
+        "id": "m_2026_07",
+        "label": "Tháng 7/2026",
+        "type": "month",
+        "weeks": 4,
+        "from": "2026-07-01",
+        "to": "2026-07-31"
+      },
+      {
+        "id": "m_2026_06",
+        "label": "Tháng 6/2026",
+        "type": "month",
+        "weeks": 4,
+        "from": "2026-06-01",
+        "to": "2026-06-30"
+      },
+      {
+        "id": "sem_1",
+        "label": "Học kỳ I",
+        "type": "semester",
+        "weeks": 16,
+        "from": "2026-09-01",
+        "to": "2027-01-15",
+        "default": true
+      },
+      {
+        "id": "sem_2",
+        "label": "Học kỳ II",
+        "type": "semester",
+        "weeks": 16,
+        "from": "2027-01-16",
+        "to": "2027-05-31"
+      },
+      {
+        "id": "year",
+        "label": "Cả năm học",
+        "type": "year",
+        "weeks": 32,
+        "from": "2026-09-01",
+        "to": "2027-05-31"
+      }
+    ],
+    "thresholds": {
+      "score": {
+        "good": 8,
+        "pass": 6.5
+      },
+      "completion": {
+        "good": 80,
+        "ok": 60,
+        "warn": 40
+      },
+      "rating": {
+        "good": {
+          "completionPct": 85,
+          "score": 8
+        },
+        "pass": {
+          "completionPct": 60
+        }
+      },
+      "lowScoreTaskCount": 3,
+      "needSupportStudentCount": 3
+    }
+  },
+  "studentNames": [
+    "Nguyễn Thị An",
+    "Ngô Khánh Linh",
+    "Đỗ Thùy Dung",
+    "Hoàng Thu Hà",
+    "Mai Ngọc Quỳnh",
+    "Lý Thảo Nguyên",
+    "Trịnh Mai Ly",
+    "Trần Minh Bảo",
+    "Vũ Minh Đức",
+    "Cao Bảo Sơn",
+    "Đặng Tuấn Kiệt",
+    "Lê Hoàng Chi",
+    "Bùi Gia Hân",
+    "Phạm Quốc Cường",
+    "Phan Văn Nam",
+    "Nguyễn Minh Anh",
+    "Trần Gia Bảo",
+    "Lê Thị Cẩm Tú",
+    "Phạm Đức Huy",
+    "Hoàng Diệu Linh",
+    "Vũ Quang Khải",
+    "Đặng Hồng Nhung",
+    "Đỗ Ngọc Ánh",
+    "Dương Thu Hà",
+    "Lưu Đăng Khoa"
+  ],
+  "topics": [
+    "Mệnh đề và tập hợp",
+    "Bất phương trình bậc nhất hai ẩn",
+    "Hàm số bậc nhất",
+    "Hàm số bậc hai",
+    "Dấu của tam thức bậc hai",
+    "Giá trị lượng giác của một góc",
+    "Định lí sin và cosin",
+    "Giải tam giác",
+    "Vectơ và các phép toán",
+    "Tích vô hướng của hai vectơ",
+    "Số gần đúng và sai số",
+    "Các số đặc trưng của mẫu số liệu",
+    "Phương trình đường thẳng",
+    "Đường tròn trong mặt phẳng toạ độ",
+    "Ba đường conic",
+    "Xác suất của biến cố"
+  ],
+  "taskTypes": [
+    {
+      "type": "KIEM_TRA",
+      "label": "Kiểm tra"
+    },
+    {
+      "type": "TU_LUYEN",
+      "label": "Tự luyện"
+    },
+    {
+      "type": "ON_TAP",
+      "label": "Ôn tập"
+    }
+  ],
+  "ratingLabels": {
+    "TOT": "Tốt",
+    "DAT": "Đạt",
+    "CAN_CHU_Y": "Cần chú ý",
+    "CHUA_LAM_BAI": "Chưa làm bài"
+  }
+}

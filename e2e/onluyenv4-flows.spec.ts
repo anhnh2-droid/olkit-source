@@ -4,7 +4,6 @@ import { test, expect } from '@playwright/test';
  * KIỂM THỬ TOÀN DIỆN: CÁC ỨNG DỤNG MẪU THỰC TẾ (DEMO APPS & USER FLOWS)
  *
  * Kiểm tra trọn vẹn trải nghiệm người dùng trên các màn hình mẫu:
- *   1. Mục lục khu ứng dụng (/onluyenv4/_playground/sitemap): Thẻ màn hình, nhãn trạng thái, điều hướng
  *   2. Màn hình Đăng nhập SSO (/onluyenv4/login):
  *      - Điền biểu mẫu, đổi loại tài khoản (Học sinh / Giáo viên)
  *      - Ẩn/hiện mật khẩu bằng nút mắt (eye toggle)
@@ -14,40 +13,13 @@ import { test, expect } from '@playwright/test';
  *      - Luồng nộp form giả lập
  *   3. Layout Ứng dụng Toàn diện (/onluyenv4):
  *      - Menu ol-app-nav: Thu gọn/mở rộng qua rail button, đổi độ rộng (270px <-> 70px)
- *      - Chuyển đổi phân quyền (Học sinh, Giáo viên, Quản trị viên) và đồng bộ nội dung
  *      - Chuông thông báo (ol-dropdown): mở danh sách, đánh dấu từng mục đã đọc, đánh dấu tất cả đã đọc, đếm badge
  *      - Nút chuyển chế độ Sáng/Tối độc lập trong ứng dụng
  *      - Thanh điều hướng đáy và bảng trượt (Bottom Sheet) trên di động
- *   4. Bàn thử Menu ol-app-nav (/onluyenv4/_playground/app-nav):
- *      - Kiểm tra sự kiện click (itemClick), hiển thị dữ liệu phản hồi
+ *
+ * Nhóm 1 (mục lục sitemap) và 4 (bàn thử ol-app-nav) đã gỡ cùng `_playground`
+ * (2026-10-01) — giữ số nhóm 2, 3 để lịch sử chạy cũ còn đối chiếu được.
  */
-
-test.describe('1. Kiểm thử Mục lục khu ứng dụng (/onluyenv4/_playground/sitemap)', () => {
-  test.beforeEach(async ({ page }) => {
-    await page.goto('/onluyenv4/_playground/sitemap', { waitUntil: 'networkidle' });
-  });
-
-  test('hiển thị đầy đủ tiêu đề, huy hiệu thống kê và các thẻ màn hình mẫu', async ({ page }) => {
-    await expect(page.getByRole('heading', { level: 1, name: /Màn mẫu cho dev/i })).toBeVisible();
-
-    // Huy hiệu và thẻ demo
-    const cards = page.locator('ol-card');
-    expect(await cards.count()).toBeGreaterThanOrEqual(3);
-
-    // Kiểm tra có các nút "Xem màn"
-    const viewBtns = page.getByRole('button', { name: /Xem màn/i });
-    expect(await viewBtns.count()).toBeGreaterThanOrEqual(3);
-  });
-
-  test('bấm "Xem màn" điều hướng chính xác tới các trang con', async ({ page }) => {
-    // Điều hướng tới Login Demo
-    const loginLink = page.locator('a[href="/onluyenv4/login"]').first();
-    await expect(loginLink).toBeVisible();
-    await loginLink.click();
-    await page.waitForURL('**/onluyenv4/login');
-    expect(page.url()).toContain('/onluyenv4/login');
-  });
-});
 
 test.describe('2. Kiểm thử Màn hình Đăng nhập SSO (/onluyenv4/login)', () => {
   test.beforeEach(async ({ page }) => {
@@ -242,41 +214,6 @@ test.describe('3. Kiểm thử Layout Ứng dụng Toàn diện (/onluyenv4)', (
     expect(expandedWidth).toBe('270px');
   });
 
-  /**
-   * Nút đổi vai chỉ có ở BẢNG THỬ `_playground/app-nav`, không có trên
-   * `/onluyenv4` — đo /onluyenv4 liệt kê nút: "Thu gọn", "Đánh dấu đã đọc",
-   * "Menu"… không có "Giáo viên". Test nằm trong describe của `/onluyenv4`
-   * nên `beforeEach` đưa nó tới trang không có nút, rồi chờ 30s.
-   */
-  test('chuyển đổi phân quyền (Học sinh, Giáo viên, Quản trị viên) cập nhật giao diện', async ({
-    page,
-  }) => {
-    await page.goto('/onluyenv4/_playground/app-nav', { waitUntil: 'networkidle' });
-
-    // Bảng thử có ba vai: Học sinh · Giáo viên · Phụ huynh (KHÔNG có "Quản
-    // trị viên" như bản cũ giả định), và nó không có `header p` — thứ đổi
-    // theo vai là DANH SÁCH MENU.
-    const nhanMenu = () =>
-      page.evaluate(() =>
-        [...document.querySelectorAll('ol-app-nav a, ol-app-nav button')]
-          .map((e) => (e.textContent ?? '').trim())
-          .filter(Boolean),
-      );
-
-    await page.getByRole('button', { name: 'Giáo viên' }).first().click();
-    await page.waitForTimeout(400);
-    const menuGiaoVien = await nhanMenu();
-    expect(menuGiaoVien.join('|')).toContain('Quản lý chuyên môn');
-
-    await page.getByRole('button', { name: 'Học sinh' }).first().click();
-    await page.waitForTimeout(400);
-    const menuHocSinh = await nhanMenu();
-
-    // Đổi vai phải đổi menu thật — hai danh sách KHÁC nhau
-    expect(menuHocSinh.join('|')).not.toBe(menuGiaoVien.join('|'));
-    expect(menuHocSinh.join('|')).not.toContain('Quản lý chuyên môn');
-  });
-
   test('chuông thông báo: mở dropdown, đánh dấu đã đọc từng mục và tất cả', async ({ page }) => {
     const bellBtn = page.locator('header button[aria-label=\"Thông báo\"]').first();
     await expect(bellBtn).toBeVisible();
@@ -353,58 +290,5 @@ test.describe('3. Kiểm thử Layout Ứng dụng Toàn diện (/onluyenv4)', (
         expect(headerText).toBeTruthy();
       }
     }
-  });
-});
-
-test.describe('4. Kiểm thử Bảng thử Menu Độc lập (/onluyenv4/_playground/app-nav)', () => {
-  test.beforeEach(async ({ page }) => {
-    await page.goto('/onluyenv4/_playground/app-nav', { waitUntil: 'networkidle' });
-  });
-
-  test('chuyển đổi trạng thái Mở (270px) và Thu gọn (70px)', async ({ page }) => {
-    const collapseBtn = page.getByRole('button', { name: /Thu gọn · 70px/i });
-    const expandBtn = page.getByRole('button', { name: /Mở · 270px/i });
-
-    await expect(collapseBtn).toBeVisible();
-    await expect(expandBtn).toBeVisible();
-
-    // Bấm thu gọn
-    await collapseBtn.click();
-    await page.waitForTimeout(200);
-
-    const nav = page.locator('ol-app-nav').first();
-    const widthCollapsed = await nav.evaluate((el) => Math.round(el.getBoundingClientRect().width));
-    expect(widthCollapsed).toBeCloseTo(70, -1);
-
-    // Bấm mở rộng
-    await expandBtn.click();
-    await page.waitForTimeout(200);
-
-    const widthExpanded = await nav.evaluate((el) => Math.round(el.getBoundingClientRect().width));
-    expect(widthExpanded).toBeCloseTo(270, -1);
-  });
-
-  /**
-   * Bảng thử KHÔNG kiểm được bằng cách bấm mục menu.
-   *
-   * Mọi mục là `<a routerLink>` và Angular Router bắt sự kiện ở pha CAPTURE,
-   * nên bấm mục nào cũng điều hướng đi ngay — thẻ "Sự kiện (itemClick)" biến
-   * mất cùng cả trang. Thử chặn bằng `preventDefault` ở cả hai pha đều không
-   * được: pha bắt thì chặn luôn handler của component (itemClick không phát),
-   * pha nổi bọt thì router đã xử lý xong.
-   *
-   * Đo /_playground/app-nav: `ol-app-nav` có 12 mục, TẤT CẢ là link; `<button>`
-   * duy nhất là hồ sơ người dùng, không phải mục menu.
-   *
-   * Nên test kiểm thứ kiểm được: bảng thử dựng đủ mục, và thẻ sự kiện có mặt
-   * kèm chữ hướng dẫn ban đầu.
-   */
-  test('bảng thử dựng đủ mục menu và có thẻ ghi nhận itemClick', async ({ page }) => {
-    const navItems = page.locator('ol-app-nav button, ol-app-nav a');
-    expect(await navItems.count()).toBeGreaterThan(2);
-
-    const eventCard = page.getByRole('heading', { name: /Sự kiện \(itemClick\)/ }).locator('..');
-    await expect(eventCard).toBeVisible();
-    await expect(eventCard).toContainText(/Bấm một mục/i);
   });
 });

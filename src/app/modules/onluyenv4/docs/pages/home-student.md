@@ -1,0 +1,126 @@
+# Trang chủ học sinh — `/onluyenv4`
+
+## 1. Route
+
+| URL          | component                             | vai (`canMatch`)                                           | trong khung? |
+| ------------ | ------------------------------------- | ---------------------------------------------------------- | ------------ |
+| `/onluyenv4` | `HomePageComponent` (`app-home-page`) | cả 3 vai (GV có mục "Trang chủ"; HS/PH không có mục riêng) | có           |
+
+Khi dựng trang chủ giáo viên: thêm `modules/home/home-teacher/` và tách route
+`''` theo vai (`structure.md` mục 6).
+
+Nguồn thiết kế: Figma `OckDRYqRuFcR2w0itFWLS6` node `286:29087` (dựng lại
+2026-09-24). Hero `286:27155`, thẻ khám phá gốc `118:615`, lưới `161:1965`,
+bài kiểm tra `161:1972` + thẻ `243:3633`.
+
+## 2. Thư mục và file
+
+```
+modules/home/home-student/
+├── home-page.component.ts|html|spec.ts           chỉ LẮP RÁP + chuyển dữ liệu
+├── components/
+│   ├── home-hero/            .ts|html|css|spec.ts lời chào + 3 số liệu + mascot
+│   ├── explore-grid/
+│   │   ├── explore-grid.component.*               lưới 6 thẻ, EXPLORE_DEFAULT_ITEMS
+│   │   ├── explore-card.component.*               một thẻ, nút ghim + CTA
+│   │   └── explore-tones.ts                       6 gradient + bóng (hex ghim, có lý do)
+│   └── trending-tests/       .ts|html|css|spec.ts dải cuộn ngang + lọc môn
+├── models/
+│   ├── home.types.ts                              Assignment · AssignmentStatus · TrendingTestItem
+│   └── home-data.ts                               đọc home.json, đổi giờ lệch → epoch
+└── data/home.json
+src/assets/images/onluyenv4/
+├── hero-bg.png · hero-bg@2x.png · hero-book.png · mascot-owl.svg
+└── explore-{assignment,learn,practice,test,olplus,lab}.png
+```
+
+## 3. Dữ liệu mẫu — `data/home.json`
+
+| khoá              | nội dung                                          | ghi chú                                                                                                    |
+| ----------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `assignments[]`   | 8 bài tập, **đủ 8 trạng thái** `AssignmentStatus` | `timeStartInHours` / `timeEndInHours` là giờ lệch so với bây giờ — bài "Quá hạn" luôn có hạn trong quá khứ |
+| `trendingTests[]` | 6 bài, 5 môn                                      | `duration` tính GIÂY, trang đổi sang phút; `thumbnail` rỗng → nền gradient                                 |
+
+Tên hiển thị lấy từ `CurrentUserService.displayName()`.
+
+## 4. Bố cục
+
+| khối                             | component                  | dữ liệu                                                                              |
+| -------------------------------- | -------------------------- | ------------------------------------------------------------------------------------ |
+| Hero: lời chào + 3 số liệu       | `app-home-hero`            | bài tập chưa xong (lọc bỏ `Done` và `NotOpen`); lịch học, lịch thi đang truyền **0** |
+| Gợi ý khám phá — 6 thẻ           | `app-explore-grid`         | hằng `EXPLORE_DEFAULT_ITEMS` (mã, không phải dữ liệu mẫu)                            |
+| Bài kiểm tra thịnh hành          | `app-trending-tests`       | `trendingForView()` — đổi giây → phút ở trang                                        |
+| Chuỗi ngày học                   | **ở header** từ 2026-09-25 | `layouts.md`                                                                         |
+| Ô truy cập theo ID, hoạ tiết nền | **ở khung**                | `layouts.md`                                                                         |
+
+Đích điều hướng:
+
+- hero: bài tập → `classes`, lịch học → `live-classes`, lịch thi → `self-study/tests`
+- thẻ khám phá: `classes`, `self-study` (×2), `self-study/tests`, `plus`, `materials`
+- bài kiểm tra: `self-study/tests` (điều hướng ở TRANG qua `openTest`, component chỉ phát `selectTest`)
+
+## 5. Quyết định đã chốt
+
+- **Trang chỉ lắp ráp.** Bố cục chi tiết nằm trong từng component khối.
+- Dữ liệu đồng bộ từ JSON — không còn cờ tải từng khối (gỡ 2026-10-01).
+- Ba khối bản cũ (Bài tập + Nhiệm vụ, Bài giảng đang học, Môn học) đã gỡ
+  2026-09-24 theo Figma. Dữ liệu của chúng xoá cùng tầng API 2026-10-01.
+- Sáu thẻ khám phá là hằng trong `explore-grid`: bản đồ tính năng cố định.
+- Màu thẻ khám phá đi qua `[style.background]` từ `explore-tones.ts` — class
+  ghép lúc chạy không sinh CSS.
+- Ảnh minh hoạ thẻ khám phá là PNG **có nền nướng sẵn**; lệch ở thẻ rộng ≠ 326px
+  chữa bằng mặt nạ mờ mép trong `explore-card.component.css`.
+- Thẻ khám phá là `<article>` trơ với hai đích bấm tách bạch (nút ghim, CTA).
+- Icon ghim: `mynaui:star` / `mynaui:star-solid` (`star-fill`, `star-bold` **không có**).
+- Dải bài kiểm tra **cuộn ngang ở mọi bề ngang** — thứ tự là thứ hạng.
+- Nền hero là PNG 81 KB (bản SVG 342 KB mà 54% là raster nhúng); mascot SVG.
+- Màu brand `#5168ac` thay `#155dfc` — `structure.md` mục 12.
+
+Ngưỡng responsive — **đã đo, đừng chép từ Figma**:
+
+- Chia cột hero ở `lg`, không `sm` (ở 768px cột nội dung chỉ ~434px).
+- Lưới khám phá dùng `@container`: 1 → 2 → 3 cột; ở 768px tự rơi về 1 cột.
+  Thẻ cao 204px ở mọi mốc.
+- Mascot ẩn ở dải 640–1023px.
+
+Đo trên Chrome (2026-09-24, 320–2560px): tràn ngang 0px mọi mốc; 0 lỗi console.
+
+## 6. Còn nợ
+
+- Hero "lịch học trực tuyến" và "lịch thi trực tuyến" luôn **0** — chờ màn `schedule`.
+- **Nút ghim thẻ khám phá chưa có tác dụng**: trang không truyền `pinnedIds` và
+  không nghe `(pinToggle)`.
+- Bài kiểm tra thịnh hành đi tới danh sách `/onluyenv4/self-study/tests` — id
+  đề thịnh hành chưa khớp danh sách đề nên chưa mở thẳng màn làm bài.
+- `home-hero` còn input `loadingStats` + khung xương — trang không truyền nữa.
+- **Chưa đạt 100% olkit**:
+
+| chỗ                                        | đang tự dựng                            | nên dùng                       |
+| ------------------------------------------ | --------------------------------------- | ------------------------------ |
+| `trending-tests` — nút lọc môn + danh sách | `<button>` + `@if` tự vẽ                | `ol-dropdown`                  |
+| `trending-tests` — thẻ bài kiểm tra        | `<button>` bọc cả thẻ, `<span>` giả nút | `ol-card` + `ol-button`        |
+| `explore-card` — thẻ + nút ghim            | `<article>` + `<button>` tự vẽ          | `ol-card` + `ol-button` (icon) |
+| `home-hero` — ô số liệu                    | `<div>` tự vẽ                           | `ol-card` / `ol-icon-shape`    |
+
+## 7. Test
+
+| file                                                         | gác gì                                                                                             |
+| ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| `home-page.component.spec.ts`                                | đủ 8 trạng thái, giờ lệch → hạn thật, lọc bài tập, giây → phút, đích danh sách đề, chỉ còn ba khối |
+| `components/home-hero/home-hero.component.spec.ts`           | 3 số liệu, bố cục theo container                                                                   |
+| `components/explore-grid/explore-grid.component.spec.ts`     | 6 thẻ, ghim lên đầu, sắp trên bản sao                                                              |
+| `components/explore-grid/explore-card.component.spec.ts`     | màu theo tone, nút ghim, nhãn trợ năng                                                             |
+| `components/trending-tests/trending-tests.component.spec.ts` | lọc môn, phát `selectTest`                                                                         |
+| `e2e/all-pages-health.spec.ts`                               | trang mở được, không lỗi                                                                           |
+
+## 8. Luật khi sửa trang này
+
+- Trang chủ chỉ lắp ráp; bố cục của khối nào sửa trong component của khối đó.
+- Dữ liệu mẫu trang chủ chỉ ở `data/home.json`, đọc qua `models/home-data.ts`; mốc thời gian ghi giờ lệch, không ghim ngày.
+- `home.json` phải giữ đủ 8 trạng thái bài tập.
+- Đổi đơn vị/định dạng dữ liệu (như giây → phút) ở trang, không trong component con.
+- Component khối chỉ phát sự kiện; điều hướng do trang quyết định.
+- Màu thẻ khám phá đổi trong `explore-tones.ts` và đi qua `[style.*]`.
+- Ngưỡng responsive của khối trong trang chủ dùng `@container` hoặc `lg:`.
+- Đường dẫn trong hero và `EXPLORE_DEFAULT_ITEMS` phải có trong `onluyenv4.routes.ts`.
+- Không thêm lại chuỗi ngày học vào trang chủ — nó thuộc header.

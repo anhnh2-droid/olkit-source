@@ -1,0 +1,26 @@
+<!--
+  Trang chủ học sinh — ba khối: hero · gợi ý khám phá · bài kiểm tra thịnh hành.
+  Dữ liệu mẫu đồng bộ từ `data/home.json` (qua `models/home-data.ts`).
+-->
+
+<!-- ── Hero: lời chào + ba số liệu hôm nay ─────────────────────────
+     Toàn bộ ảnh, hoạt hoạ và responsive gom trong `components/home-hero/`. -->
+<app-home-hero
+  [displayName]="displayName()"
+  [assignmentCount]="pendingAssignments().length"
+  [liveClassCount]="0"
+  [examCount]="0"
+/>
+
+<!-- Chuỗi ngày học ĐÃ CHUYỂN LÊN HEADER (2026-09-25) — nút gọn lửa + số, bấm
+     mở bảng bảy ô. Xem `layouts/streak-menu/`. Bỏ khỏi đây theo yêu cầu. -->
+
+<!-- ── Gợi ý khám phá ──────────────────────────────────────────────
+     Sáu điểm vào tính năng. Dữ liệu ghim CỨNG trong `explore-grid`, không
+     qua API: đây là menu tính năng cố định, không đổi theo người dùng nên
+     thêm một lượt gọi mạng cho nó là thừa. -->
+<app-explore-grid />
+
+<!-- ── Bài kiểm tra thịnh hành ─────────────────────────────────────
+     Dải cuộn ngang, kèm lọc theo môn. Figma đặt ngay sau "Gợi ý khám phá". -->
+<app-trending-tests [tests]="trendingForView()" (selectTest)="openTest($event)" />
