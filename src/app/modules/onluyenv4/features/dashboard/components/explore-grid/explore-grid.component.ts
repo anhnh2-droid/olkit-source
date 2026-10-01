@@ -47,7 +47,7 @@ export const EXPLORE_DEFAULT_ITEMS: ExploreItem[] = [
     title: 'Đề thi thử',
     description: 'Đề thi bám sát cấu trúc, chấm và chữa chi tiết.',
     action: 'Làm bài',
-    route: '/onluyenv4/kiem-tra',
+    route: '/onluyenv4/tu-hoc/kiem-tra',
   },
   {
     id: 'olplus',

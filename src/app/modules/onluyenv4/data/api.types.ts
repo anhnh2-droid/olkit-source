@@ -588,3 +588,196 @@ export interface ClassStudentsReport {
   students: StudentReportRow[];
   ratingLabels: Record<StudentRating, string>;
 }
+
+// ── Tự học › Kiểm tra ────────────────────────────────────────────────
+//
+// Nguồn: swagger `docs-ol-web/swagger/onluyen.json`, nhóm `/api/tests/*` và
+// `/api/test/subject`. Chi tiết endpoint ở `../docs/api-contract.md` mục 7.
+//
+// Vỏ bọc KHÔNG thống nhất: `/api/tests/config` bọc `ApiEnvelope`, còn lại trả
+// trần. Service bóc cả hai — component không thấy vỏ.
+
+/** `enumTestLogStatus` — trạng thái bài làm của học sinh với một đề. */
+export enum TestStatus {
+  Todo = 0,
+  Doing = 1,
+  Finish = 2,
+  BackStart = 3,
+  CheckPoint = 4,
+  NotYetStart = 5,
+  RetryCheckPoint = 6,
+  CheckpointAi = 7,
+}
+
+/** `GET /api/test/subject/{gradeId}` — môn có đề kiểm tra, kèm số đề. */
+export interface TestSubject {
+  /** Mã môn, ví dụ `TOANTHPT`. */
+  id: string;
+  name: string;
+  gradeId: string;
+  /** Số đề kiểm tra của môn. */
+  count: number;
+  order: number;
+  isAccess: boolean;
+}
+
+/** `GET /api/common/province` */
+export interface Province {
+  cityId: number;
+  cityName: string;
+}
+
+/**
+ * Nhóm đề — giữa kì 1, cuối kì 1…
+ *
+ * @suyDoan Không có trong `EnumGroupTest`; đoán là hashtag. Đề nghị backend
+ * trả danh sách này (mục 7 `api-contract.md`).
+ */
+export interface TestGroup {
+  code: string;
+  name: string;
+}
+
+/** Một đề trong danh sách — `respItemTestNew`. */
+export interface TestItem {
+  testId: string;
+  title: string;
+  subjectId: string;
+  /** Thời lượng cấu hình, **PHÚT** (khác quy ước giây của phần còn lại). */
+  duration: number;
+  status: TestStatus;
+  /** Mã tỉnh và nhóm đề nằm trong đây. @suyDoan */
+  hashtags: string[];
+  isAccess: boolean;
+}
+
+/** Truy vấn danh sách đề. `q` và `status` là tham số ĐỀ NGHỊ, backend chưa có. */
+export interface TestListQuery {
+  subjectId: string;
+  province: string;
+  group: string;
+  status: TestStatus | null;
+  q: string;
+  pageIndex: number;
+  pageSize: number;
+}
+
+/** Một trang danh sách đề — đã bóc từ `ApiEnvelope<TestItem[]>`. */
+export interface TestPage {
+  items: TestItem[];
+  total: number;
+}
+
+/**
+ * Đề đang làm dở, cho thẻ ở hero.
+ *
+ * @suyDoan Endpoint ĐỀ NGHỊ `GET /api/tests/doing` — gộp `TestItem` với số câu
+ * từ `RespInfoTest`.
+ */
+export interface ResumeTest {
+  testId: string;
+  title: string;
+  subjectName: string;
+  answered: number;
+  total: number;
+  /** Số phút còn lại. */
+  remainingMinutes: number;
+}
+
+/** `enumStatusStep` — trạng thái một câu trong lưới số câu. */
+export enum StepStatus {
+  Todo = 0,
+  Doing = 1,
+  ReviewLater = 2,
+  DoingAndReviewLater = 4,
+  Done = 5,
+  Skip = 7,
+}
+
+/** `GET /api/tests/start/{testId}` — `RespInfoTest`, phần giao diện dùng. */
+export interface TestInfo {
+  testId: string;
+  title: string;
+  /** Thời lượng cấu hình, **PHÚT**. */
+  duration: number;
+  countQuestion: number;
+  /** Mốc bắt đầu, epoch GIÂY. @suyDoan đơn vị */
+  startTime: number;
+  /** Câu đang làm dở — vào lại thì mở câu này. */
+  currentIdQuestion: string;
+}
+
+/** `GET /api/tests/questions/{testId}` — `ItemSidebarQuestion`. */
+export interface SidebarQuestion {
+  index: number;
+  stepId: string;
+  status: StepStatus;
+}
+
+/** `EnumTypeAnswer` — lượt này chỉ hỗ trợ `SingleChoice`. */
+export enum AnswerType {
+  SingleChoice = 0,
+  TrueFalse = 1,
+  Essay = 3,
+}
+
+export interface QuestionOption {
+  id: string;
+  /** HTML. */
+  content: string;
+}
+
+/** `GET /api/tests/questions/detail/{testId}/{stepId}` — `DetailQuestionTest`. */
+export interface QuestionDetail {
+  stepId: string;
+  /** Câu cuối khi `stepNextId === stepId`. */
+  stepNextId: string;
+  /** Tính từ 0. */
+  stepIndex: number;
+  totalStep: number;
+  /** Mã câu hiển thị, ví dụ `13531556`. */
+  numberQuestion: number;
+  /** HTML đề bài. */
+  question: string;
+  typeAnswer: AnswerType;
+  options: QuestionOption[];
+  userOptionId: string[];
+  /** Epoch GIÂY. Đồng hồ = `endTimeByTest − serverTime`. */
+  startTimeByTest: number;
+  endTimeByTest: number;
+  serverTime: number;
+}
+
+/** `POST /api/tests/sendanswer` */
+export interface AnswerBody {
+  stepId: string;
+  dataOptionId: string[];
+  isSkip: boolean;
+}
+
+/** `resp_update_answer_test` — `status`: 1 OK · -1 bỏ qua · -2 không thấy câu. */
+export interface AnswerResult {
+  status: number;
+  stepid: string;
+}
+
+/** `GET /api/tests/reviewlater/{stepId}` — `status`: 1 đã bỏ đánh dấu · 2 đã đánh dấu. */
+export interface FlagResult {
+  status: number;
+  stepId: string;
+}
+
+/** `GET /api/tests/pause/{testId}` — số liệu cho hộp xác nhận nộp. */
+export interface TestSummary {
+  attempted: number;
+  unAttempted: number;
+  totalQuestion: number;
+}
+
+/** `POST /api/question/report` — `error`: 0 nội dung · 1 đáp án · 2 hình ảnh · 3 học liệu. */
+export interface ReportQuestionBody {
+  numberQuestion: number;
+  stepId: string;
+  contentReport: string;
+  error: 0 | 1 | 2 | 3;
+}

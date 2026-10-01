@@ -1,0 +1,246 @@
+# Tự học › Kiểm tra — `/onluyenv4/tu-hoc/kiem-tra`
+
+Trạng thái: ☑ nghiên cứu (2026-09-30) · ☑ đã chốt (người dùng duyệt 2026-09-30) ·
+☑ đã dựng · ☑ đã đo responsive (2026-09-30) · ☐ đã merge — nhánh
+`future/onluyenv4/tu-hoc-kiem-tra`
+
+## 1. Route
+
+| URL                                          | component                                                | quyền có mục menu      | trong khung? |
+| -------------------------------------------- | -------------------------------------------------------- | ---------------------- | ------------ |
+| `/onluyenv4/tu-hoc`                          | `PlaceholderPageComponent` — hub Tự học **chưa dựng**    | HS ("Tự học")          | có           |
+| `/onluyenv4/tu-hoc/kiem-tra`                 | `TestListComponent` — môn đầu tiên                       | HS (sáng mục "Tự học") | có           |
+| `/onluyenv4/tu-hoc/kiem-tra/:subjectId`      | `TestListComponent` — môn trên đường dẫn                 | —                      | có           |
+| `/onluyenv4/tu-hoc/kiem-tra/lam-bai/:testId` | `TestPlayerComponent`, `canDeactivate: leavePlayerGuard` | —                      | có           |
+| `/onluyenv4/tu-hoc/kiem-tra/ket-qua/:testId` | `PlaceholderPageComponent` — **chưa có Figma**           | —                      | có           |
+
+`tu-hoc` trong `onluyenv4.routes.ts` là `loadChildren` →
+`features/tu-hoc/tu-hoc.routes.ts` (`TU_HOC_ROUTES`).
+
+Môn là **đoạn đường dẫn** (để mỗi môn là một liên kết thật trong cột môn học);
+bộ lọc còn lại là query string, tên tiếng Việt không dấu:
+
+| tham số        | ý nghĩa                            | mặc định (không ghi lên link) |
+| -------------- | ---------------------------------- | ----------------------------- |
+| `tinh`         | `cityId` tỉnh                      | rỗng = mọi tỉnh               |
+| `nhom`         | mã nhóm đề (`CUOI_HK1`…)           | rỗng = mọi nhóm               |
+| `trangThai`    | 0 chưa làm · 1 đang làm · 2 đã làm | rỗng = mọi trạng thái         |
+| `q`            | từ khoá, so khớp không dấu         | rỗng                          |
+| `trang` · `so` | trang · số đề mỗi trang (20 / 50)  | 1 · 20                        |
+| `xem`          | `table` = bảng                     | lưới                          |
+
+**Nguồn thiết kế** — Figma `OckDRYqRuFcR2w0itFWLS6`, trang `8:3` "↳ Tự học":
+
+| khung                                 | node                                                                                                                                                            |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Danh sách đề — lưới thẻ               | `458:35089` (có ô tìm), `459:41789` (biến thể)                                                                                                                  |
+| Danh sách đề — bảng + modal hướng dẫn | `438:13582`, modal `452:22029`                                                                                                                                  |
+| Làm bài                               | `431:3607`                                                                                                                                                      |
+| Popover lọc tỉnh · nhóm đề            | `475:8053` · `452:17058`                                                                                                                                        |
+| Component                             | Subject row `448:3375` · Table row `448:3412` · Đáp án `448:3417`/`448:3422` · Ô số câu `448:3436` · Icon môn `454:3984`…`454:4239` · Hoạ tiết hero `452:29141` |
+
+Figma **chỉ có bản 1440px**; bản 375/768px theo mục 4b (đã duyệt).
+
+Đặc tả sản phẩm: `docs-ol-web/16-ui-spec/04-test-player.md`, `00-patterns.md`
+mục F1; API: `docs-ol-web/swagger/onluyen.json` nhóm `/api/tests/*`.
+
+## 2. Thư mục và file
+
+```
+features/tu-hoc/
+├── tu-hoc.routes.ts                     route + đăng ký icon môn (provideEnvironmentInitializer)
+├── subject.icons.ts                     12 icon môn SVG — SINH từ Figma, đừng sửa tay
+├── pages/
+│   ├── test-list/                       danh sách đề          .ts · .html · .spec.ts
+│   └── test-player/                     làm bài               .ts · .html · .spec.ts
+│       └── leave-player.guard.ts        rời trang khi chưa nộp → hỏi
+├── components/
+│   ├── test-hero/                       tiêu đề + hoạ tiết + thẻ đề đang làm
+│   ├── resume-test-card/                thẻ "Đề đang làm"
+│   ├── subject-list/                    cột môn (`list`) / ô chọn môn (`select`)
+│   ├── test-filters/                    3 bộ lọc + ô tìm + hàng "N đề · Lưới/Bảng"
+│   ├── test-card/                       thẻ đề                          + spec
+│   ├── test-table/                      bảng đề, sắp xếp trong trang
+│   ├── test-guide-modal/                modal "Hướng dẫn làm bài kiểm tra"
+│   ├── player-header/                   đồng hồ · tên đề · trạng thái lưu · Nộp
+│   ├── question-navigator/              thống kê + lưới số câu (`panel`) / dải (`strip`) + spec
+│   ├── question-view/                   đề + đáp án A–D + Trước/Tiếp    + spec
+│   └── report-question-modal/           Báo lỗi
+├── models/
+│   ├── test-query.ts                    bộ lọc ↔ query string            + spec
+│   ├── test-status.ts                   8 trạng thái API → 3 nhãn/nút   + spec
+│   └── subject-key.ts                   mã môn → icon môn
+└── services/
+    ├── test-list.service.ts             môn, tỉnh, nhóm đề, danh sách, đề đang làm
+    ├── test-player.service.ts           bắt đầu, câu hỏi, trả lời, đánh dấu, nộp, báo lỗi
+    └── countdown.ts                     đếm ngược theo giờ máy chủ, luật 2/3  + spec
+data/tu-hoc/
+├── subjects.json · provinces.json · test-groups.json
+├── tests.data.ts                        SINH đủ số đề từng môn (Toán 412…), không random
+├── test-questions.data.ts               22 câu trắc nghiệm dùng chung mọi đề
+├── test-session.data.ts                 "máy chủ giả" giữ bài làm trong bộ nhớ
+└── tu-hoc.data.spec.ts
+src/assets/images/onluyenv4/test-hero-pattern.svg   hoạ tiết hero (21 KB)
+e2e/onluyenv4-tu-hoc-kiem-tra.spec.ts
+```
+
+## 3. Dữ liệu
+
+Chi tiết endpoint: [api-contract.md](../api-contract.md) mục 7. Vỏ bọc KHÔNG
+thống nhất — `/api/tests/config` bọc `ApiEnvelope`, còn lại trả trần; service
+bóc, component không thấy vỏ.
+
+| hàm service                                       | endpoint                                                | trạng thái                                            |
+| ------------------------------------------------- | ------------------------------------------------------- | ----------------------------------------------------- |
+| `getSubjects()`                                   | `GET /api/test/subject/{gradeId}`                       | có sẵn                                                |
+| `getProvinces()`                                  | `GET /api/common/province`                              | có sẵn                                                |
+| `getTests(query)`                                 | `GET /api/tests/config/{codeApp}/{subjectCode}`         | có sẵn — lọc tỉnh/nhóm qua `hashtags` là **suy đoán** |
+| `getTestGroups()`                                 | —                                                       | **thiếu**, đề nghị                                    |
+| `q`, `status` trong `getTests`                    | —                                                       | **thiếu** tham số, đề nghị                            |
+| `getResumeTest()`                                 | —                                                       | **thiếu**, đề nghị `GET /api/tests/doing`             |
+| `start` · `getNavigator` · `getQuestion`          | `/api/tests/start` · `/questions` · `/questions/detail` | có sẵn                                                |
+| `answer` · `toggleFlag` · `getSummary` · `submit` | `/sendanswer` · `/reviewlater` · `/pause` · `/done`     | có sẵn                                                |
+| `report`                                          | `POST /api/question/report`                             | có sẵn                                                |
+
+Máy chủ giả (`test-session.data.ts`) giữ bài làm **trong bộ nhớ trang**: trả
+lời rồi đi câu khác, quay lại vẫn còn; nộp xong đề chuyển "Đã làm". **Tải lại
+trình duyệt là mất** — đúng giới hạn của mock, không phải lỗi.
+
+## 4. Bố cục
+
+### 4a. Khối → component olkit
+
+**Danh sách đề**
+
+| khối                 | component olkit                                                                               | lệch Figma / olkit thiếu                                                                                            |
+| -------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Khung hero           | `section` + token `bg-brand-soft` + SVG hoạ tiết                                              | `ol-card` không đổi được nền (nền ở thẻ trong), `ol-jumbotron` không có bố cục 2 cột. Nền #DBEAFE của Figma → token |
+| Thẻ "Đề đang làm"    | `ol-card` · `ol-icon-shape square brand` · `ol-progress` · `ol-button brand`                  | —                                                                                                                   |
+| Cột môn học          | `ol-card` + `ol-sidebar-item [routerLink] [icon] [badge] [active]`                            | tên dài bị cắt 1 dòng (Figma 2 dòng), tên đủ trong `title`; số đề là badge xám                                      |
+| Icon môn             | `ol-icon` + icon đăng ký riêng `mon:<môn>`                                                    | bộ icon olkit không có icon môn màu                                                                                 |
+| Ô chọn môn (màn hẹp) | `ol-select`                                                                                   | —                                                                                                                   |
+| 3 nút lọc            | `ol-dropdown [label]` (nút trigger có sẵn)                                                    | —                                                                                                                   |
+| Popover chip         | `ol-checkbox-radio-group layout="row"` + `ol-checkbox-radio-form shape="chip" control="none"` | chip chọn nền `brand-softer`, Figma viền navy                                                                       |
+| Trạng thái           | `ol-dropdown-item [selected]`                                                                 | —                                                                                                                   |
+| Ô tìm                | `ol-input [leftIcon]`                                                                         | —                                                                                                                   |
+| "412 đề" + Lưới/Bảng | `ol-segmented`                                                                                | Figma không vẽ nút đổi; hàng riêng dưới bộ lọc vì chung hàng thì ở 768px nút "Trạng thái" bị ô tìm đè               |
+| Thẻ đề               | `ol-card` · `ol-badge pill leftIcon` · `ol-button`                                            | màu nhãn thời lượng theo trạng thái — `ol-badge` không có indigo/hồng/cam                                           |
+| Bảng                 | `ol-table` + `ol-table-row` · `ol-badge` · `ol-button ghost iconOnly`                         | tiêu đề cột là `ol-button ghost` để bấm sắp xếp                                                                     |
+| Phân trang           | `ol-select` (số lượng) · `ol-pagination` · chữ "1–20 trong 412"                               | dòng "x–y trong n" olkit không có; hàng dùng grid `1fr auto 1fr` vì host `ol-pagination` là `block w-full`          |
+| Tải / rỗng / lỗi     | `ol-skeleton` · `ol-empty` · `app-page-state`                                                 | —                                                                                                                   |
+| Modal hướng dẫn      | `ol-modal` · `ol-icon-shape 2xl yellow` · `ol-button`                                         | ô minh hoạ nền phẳng, Figma gradient                                                                                |
+
+**Làm bài**
+
+| khối                     | component olkit                                                                                            | lệch Figma / olkit thiếu                                             |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Thanh trên               | `ol-card` · `ol-icon` · `ol-button warning` · `[olTooltip]`                                                | **không có `ol-countdown`** — đồng hồ là chữ, logic ở `countdown.ts` |
+| Thống kê                 | `ol-card` + `dl`                                                                                           | —                                                                    |
+| Lưới số câu              | `ol-button size="sm"`: chưa làm `light` · đã làm `brand` viền · đang xem `brand` · đánh dấu `warning`      | **không có component lưới số câu**                                   |
+| Chú giải                 | `ol-badge type="dot"`                                                                                      | —                                                                    |
+| Báo lỗi · Đánh dấu       | `ol-button ghost` (+ `ariaPressed`)                                                                        | —                                                                    |
+| Đáp án                   | `ol-checkbox-radio-group role="radiogroup"` + `ol-checkbox-radio-form shape="card"`, chữ cái ở slot `lead` | chọn là nền `brand-softer`, Figma viền navy 1,5px                    |
+| Dạng câu chưa hỗ trợ     | `ol-empty`                                                                                                 | —                                                                    |
+| Xác nhận nộp / rời trang | `DialogService.confirm()`                                                                                  | —                                                                    |
+| Báo lỗi                  | `ol-modal` · `ol-select` · `ol-textarea`                                                                   | Figma Kiểm tra không vẽ — theo MODAL-09 đặc tả                       |
+
+### 4b. Responsive
+
+Ngưỡng theo **bề ngang khối** (`@container`). Bề ngang cột nội dung ≠ cửa sổ:
+menu trái hiện từ 768px ăn ~334px.
+
+| ngưỡng khối    | danh sách                                                                       | làm bài                                     |
+| -------------- | ------------------------------------------------------------------------------- | ------------------------------------------- |
+| < 440px        | 1 cột thẻ                                                                       | dải số câu cuộn ngang, tên đề xuống hàng 2  |
+| ≥ 440px        | 2 cột thẻ                                                                       | —                                           |
+| ≥ 640px        | hiện hàng "N đề · Lưới/Bảng", bảng dùng được; phân trang đủ số + "Số lượng xem" | thanh trên một hàng                         |
+| ≥ 700px        | 3 cột thẻ                                                                       | —                                           |
+| ≥ 720px (hero) | hero 2 cột, thẻ đề đang làm 320px bên phải                                      | —                                           |
+| ≥ 900px        | cột môn học 240px bên trái (dưới ngưỡng: `ol-select`)                           | cột trái 270px: thống kê + lưới 5 cột + Nộp |
+
+Theo cửa sổ (đo 2026-09-30): cột môn và cột trái màn làm bài hiện từ **1280px**
+(ở 1024px cột nội dung chỉ ~690px). Khung tối đa 1024px như Figma.
+
+### 4c. Trạng thái
+
+| vùng         | đang tải                               | lỗi                                            | rỗng                                                             |
+| ------------ | -------------------------------------- | ---------------------------------------------- | ---------------------------------------------------------------- |
+| Đề đang làm  | khung xương 200px                      | ẩn thẻ                                         | ẩn thẻ                                                           |
+| Môn học      | 8 hàng khung xương                     | `app-page-state` + Thử lại                     | —                                                                |
+| Danh sách đề | 6 thẻ khung xương                      | `app-page-state` + Thử lại                     | "Không tìm thấy đề phù hợp" + Xoá bộ lọc · "Chưa có đề kiểm tra" |
+| Mở đề        | 2 khối khung xương                     | "Không mở được bài kiểm tra" + Thử lại         | —                                                                |
+| Câu hỏi      | khung xương / câu cũ mờ đi khi đổi câu | `app-page-state` + Thử lại                     | —                                                                |
+| Lưu đáp án   | "Đang lưu…" → "Đã lưu" ở thanh trên    | hoàn về đáp án cũ + toast lỗi, "Chưa lưu được" | —                                                                |
+| Nộp          | `loading.block('Đang nộp bài…')`       | toast lỗi, ở lại trang                         | —                                                                |
+
+## 5. Quyết định đã chốt
+
+Người dùng chốt 2026-09-30:
+
+- **Route** `/onluyenv4/tu-hoc/kiem-tra` — không dùng `/kiem-tra` (mục của giáo viên).
+- **Hai kiểu xem** lưới/bảng, mặc định lưới, dưới 640px bề ngang khối luôn lưới.
+- **Luật 2/3 thời gian áp ở giao diện**: cả hai nút Nộp khoá tới khi qua 2/3
+  `duration` tính từ `startTime`; tooltip ghi còn bao lâu. Hết giờ vẫn tự nộp.
+- **Chỉ trắc nghiệm A–D.** Dạng khác hiện "Dạng câu này chưa hỗ trợ trên web".
+
+Mặc định đã dựng:
+
+- Hết giờ **tự nộp không hỏi**, toast "Đã hết giờ, bài đã được nộp".
+- Đồng hồ = `endTimeByTest − giờ máy chủ`; độ lệch giờ máy chủ lưu lúc nhận câu,
+  `tick` đặt lại cùng lúc (không thì lệch tới 1 giây — spec bắt được).
+- Chọn đáp án **gửi ngay**, giao diện đổi trước; lỗi thì hoàn về cũ.
+- Rời màn làm bài khi chưa nộp → hỏi "Thoát khi chưa nộp bài?"; nút huỷ ghi
+  "Làm tiếp".
+- Đề chưa làm → modal hướng dẫn; đề đang làm / "Làm tiếp" → vào thẳng; đề đã
+  làm → trang kết quả.
+- Lối vào từ trang chủ học sinh (dải bài kiểm tra thịnh hành, thẻ "Đề thi thử",
+  ô "lịch thi" ở hero) trỏ `/onluyenv4/tu-hoc/kiem-tra`.
+- Icon môn đăng ký bằng `provideEnvironmentInitializer` của route — `provideOlIcons`
+  không dùng được vì `OlIconService` là service gốc.
+- Hoạ tiết hero: SVG Figma đã **cắt bỏ lớp chữ và thẻ** mà symbol `Watermarks`
+  kèm theo (bản xuất đầu làm chữ hero hiện hai lần, chồng lệch).
+
+Đo trên Chrome 2026-09-30 (cổng 4310, cả hai màn, 320 · 375 · 768 · 1024 ·
+1280 · 1440 · 1920px): tràn ngang **0px** mọi mốc, **0** nút ra ngoài khung,
+**0** lỗi console, 12/12 icon môn vẽ ra SVG.
+
+## 6. Còn nợ
+
+- Màn **Kết quả** chưa có Figma cho Kiểm tra (Tự luyện có `407:2584`).
+- Hub `/onluyenv4/tu-hoc` chưa dựng.
+- 4 endpoint/tham số thiếu (mục 3) — đang chạy bằng dữ liệu giả.
+- Chưa hỗ trợ Đúng/Sai 4 ý (`typeAnswer=1`) và code Tin học.
+- olkit thiếu: đồng hồ đếm ngược, lưới số câu, dòng "x–y trong n" của phân
+  trang, màu badge indigo/hồng/cam.
+- Sắp xếp ở bảng chỉ trong trang hiện tại — API chưa có tham số sắp.
+- Chưa có chỉ báo mất mạng liên tục (đặc tả `spec-v2/05-lam-bai.md:134`).
+
+## 7. Test
+
+| file                                    | gác gì                                                                                                                                        |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `services/countdown.spec.ts`            | định dạng giờ, lệch giờ máy, luật 2/3 đúng mốc 60′/90′                                                                                        |
+| `models/test-query.spec.ts`             | query ↔ bộ lọc hai chiều, giá trị lạ về mặc định, trạng thái 0 không bị coi là rỗng                                                           |
+| `models/test-status.spec.ts`            | 8 trạng thái API → 3 nhãn                                                                                                                     |
+| `data/tu-hoc/tu-hoc.data.spec.ts`       | 412 đề, phân trang, lọc tỉnh, tìm không dấu, đề đang làm 13/22, vào lại không đếm lại giờ, trả lời/đánh dấu/nộp                               |
+| `components/*/…spec.ts`                 | thẻ đề: nút theo trạng thái · lưới số câu: màu, nhãn trợ năng, `aria-current` · câu hỏi: HTML, chọn đáp án, khoá Trước/Tiếp, dạng chưa hỗ trợ |
+| `pages/test-list/…spec.ts`              | khung xương, 20 thẻ, modal trước khi làm, ghi bộ lọc lên đường dẫn                                                                            |
+| `pages/test-player/…spec.ts`            | khoá nộp 2/3, lưu đáp án, đánh dấu, nộp có hỏi, huỷ không nộp, **hết giờ tự nộp**, **lỗi lưu thì hoàn về**                                    |
+| `e2e/onluyenv4-tu-hoc-kiem-tra.spec.ts` | luồng bấm thật (lọc, tìm, bảng, đổi môn, modal, làm bài, rời trang) + tràn ngang 7 mốc × 2 màn                                                |
+
+Đã tiêm lỗi 2026-09-30: bỏ luật 2/3 và tắt tự nộp → 3 test đỏ; hoàn nguyên.
+
+## 8. Luật khi sửa trang này
+
+- Bộ lọc danh sách đề chỉ đọc/ghi qua đường dẫn (`test-query.ts`); không giữ bản sao trong signal riêng.
+- Đổi bất kỳ bộ lọc nào khác `trang` thì về trang 1.
+- Danh sách đề và câu hỏi đều qua `switchMap` — phản hồi cũ không được đè kết quả mới.
+- Đồng hồ làm bài tính theo giờ máy chủ; khi nhận `serverTime` mới phải đặt lại cả độ lệch lẫn `tick`.
+- Luật 2/3 thời gian khoá CẢ HAI nút Nộp (thanh trên và dưới lưới số câu); hết giờ thì bỏ qua luật và tự nộp.
+- Chọn đáp án phải hoàn về lựa chọn cũ khi gửi lỗi — không để giao diện báo đã lưu.
+- Tên icon môn chỉ sinh trong `subject.icons.ts`/`subject-key.ts`; không viết `'mon:…'` ở template hay bảng có chữ "icon" trong tên (guard `check:icons` sẽ báo ma).
+- Không viết chuỗi trong `[name]="'…'"` ở template (guard coi là tên icon) — đưa vào `computed()`.
+- `ol-pagination` có host `w-full`: không đặt nó trong hàng flex cùng thứ khác, dùng grid.
+- Ngưỡng bố cục của hai màn theo `@container`; đổi ngưỡng thì đo lại 7 mốc bằng e2e responsive.
+- Route con mới dưới `tu-hoc` phải có ca trong `e2e/onluyenv4-tu-hoc-kiem-tra.spec.ts` — `all-pages-health` không quét route con.
+- Hoạ tiết hero lấy lại từ Figma thì phải cắt nhóm chữ/thẻ trong symbol `Watermarks`.

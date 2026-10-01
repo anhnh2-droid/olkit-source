@@ -75,7 +75,10 @@ export const ONLUYENV4_ROUTES: Routes = [
         component: PlaceholderPageComponent,
         data: { title: 'Lớp học trực tuyến' },
       },
-      { path: 'tu-hoc', component: PlaceholderPageComponent, data: { title: 'Tự học' } },
+      {
+        path: 'tu-hoc',
+        loadChildren: () => import('./features/tu-hoc/tu-hoc.routes').then((m) => m.TU_HOC_ROUTES),
+      },
       { path: 'plus', component: PlaceholderPageComponent, data: { title: 'Ôn luyện Plus' } },
       { path: 'cuoc-thi', component: PlaceholderPageComponent, data: { title: 'Cuộc thi' } },
       { path: 'ai-convo', component: PlaceholderPageComponent, data: { title: 'AI Convo' } },
