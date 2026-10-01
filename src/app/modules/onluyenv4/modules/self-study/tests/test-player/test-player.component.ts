@@ -45,7 +45,7 @@ const FLAGGED = new Set([StepStatus.ReviewLater, StepStatus.DoingAndReviewLater]
 const URGENT_SECONDS = 5 * 60;
 
 /**
- * Làm bài — `/onluyenv4/tu-hoc/kiem-tra/lam-bai/:testId`. Figma `431:3607`.
+ * Làm bài — `/onluyenv4/self-study/tests/lam-bai/:testId`. Figma `431:3607`.
  * Tài liệu: `docs/pages/tu-hoc-kiem-tra.md`.
  *
  * ## Giờ lấy từ máy chủ
@@ -321,7 +321,7 @@ export class TestPlayerComponent {
           this.loading.unblock();
           if (timeUp) this.notify.info('Đã hết giờ, bài đã được nộp.');
           else this.notify.success('Đã nộp bài.');
-          void this.router.navigate(['/onluyenv4/tu-hoc/kiem-tra/ket-qua', this.testId]);
+          void this.router.navigate(['/onluyenv4/self-study/tests', this.testId, 'result']);
         },
         error: () => {
           this.loading.unblock();

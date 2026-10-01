@@ -55,7 +55,7 @@ export interface KpiView {
 }
 
 /**
- * Báo cáo giáo viên bộ môn — `/onluyenv4/bao-cao`.
+ * Báo cáo giáo viên bộ môn — `/onluyenv4/reports`.
  *
  * Dựng theo thiết kế Claude Design "Báo cáo giáo viên bộ môn - standalone"
  * (dự án `49d38907…`, 2026-09-26) và hợp đồng API trong `api-samples/` của

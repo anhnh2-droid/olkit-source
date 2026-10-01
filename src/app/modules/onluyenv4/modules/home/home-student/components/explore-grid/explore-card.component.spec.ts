@@ -32,7 +32,7 @@ describe('ExploreCardComponent', () => {
     title: 'Bài tập Nhiệm vụ',
     description: 'Bài tập và nhiệm vụ giáo viên giao.',
     action: 'Làm ngay',
-    route: '/onluyenv4/lop-hoc-so',
+    route: '/onluyenv4/classes',
   };
 
   const setItem = (patch: Partial<ExploreItem> = {}) => {
@@ -131,7 +131,7 @@ describe('ExploreCardComponent', () => {
   /** Nút CTA phải là liên kết thật, trỏ đúng route. */
   it('nút CTA là liên kết trỏ đúng đích', () => {
     const cta = el.querySelector('a') as HTMLAnchorElement;
-    expect(cta.getAttribute('href')).toBe('/onluyenv4/lop-hoc-so');
+    expect(cta.getAttribute('href')).toBe('/onluyenv4/classes');
     expect(cta.textContent).toContain('Làm ngay');
   });
 

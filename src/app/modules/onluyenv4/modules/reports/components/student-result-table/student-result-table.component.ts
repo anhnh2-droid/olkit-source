@@ -79,7 +79,7 @@ export class StudentResultTableComponent {
         selfTime: formatMinutes(s.selfStudyMinutes),
         ratingLabel: labels[s.rating],
         ratingColor: RATING_BADGE[s.rating],
-        link: ['/onluyenv4', 'bao-cao', 'hoc-sinh', s.studentId],
+        link: ['/onluyenv4', 'reports', 'students', s.studentId],
       };
     });
   });

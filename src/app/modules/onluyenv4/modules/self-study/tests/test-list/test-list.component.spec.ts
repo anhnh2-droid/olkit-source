@@ -70,7 +70,7 @@ describe('TestListComponent', { timeout: 20_000 }, () => {
     const test = cmp.page().items.find((t) => t.status === 0)!;
     cmp.openTest(test);
     cmp.startPending();
-    expect(nav).toHaveBeenCalledWith(['/onluyenv4/tu-hoc/kiem-tra/lam-bai', test.testId]);
+    expect(nav).toHaveBeenCalledWith(['/onluyenv4/self-study/tests', test.testId, 'attempt']);
   });
 
   it('đổi bộ lọc thì ghi lên đường dẫn và về trang 1', async () => {
@@ -78,14 +78,14 @@ describe('TestListComponent', { timeout: 20_000 }, () => {
     const nav = vi.spyOn(router, 'navigate').mockResolvedValue(true);
     fixture.componentInstance.updateFilters({ province: '1' });
     const params = nav.mock.calls[0][1]!.queryParams!;
-    expect(params['tinh']).toBe('1');
-    expect(params['trang']).toBeNull();
+    expect(params['province']).toBe('1');
+    expect(params['page']).toBeNull();
   });
 
   it('chuyển trang thì giữ số trang mới', async () => {
     await settle();
     const nav = vi.spyOn(router, 'navigate').mockResolvedValue(true);
     fixture.componentInstance.updateFilters({ page: 3 });
-    expect(nav.mock.calls[0][1]!.queryParams!['trang']).toBe('3');
+    expect(nav.mock.calls[0][1]!.queryParams!['page']).toBe('3');
   });
 });

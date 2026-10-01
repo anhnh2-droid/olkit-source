@@ -14,7 +14,7 @@ export const NOTIFICATIONS: NotificationItem[] = [
     content: 'Bài tập tuần 12: Nguyên hàm và tích phân còn 2 ngày nữa là hết hạn nộp.',
     time: fromNow({ minutes: -10 }),
     isRead: false,
-    link: '/onluyenv4/lop-hoc-so',
+    link: '/onluyenv4/classes',
     typeNotification: 'Assign_Class_Student_AlmostOutOfTime',
   },
   {
@@ -32,7 +32,7 @@ export const NOTIFICATIONS: NotificationItem[] = [
     content: 'Kiểm tra giữa kì I môn Vật lí đã được chấm xong.',
     time: fromNow({ days: -1 }),
     isRead: true,
-    link: '/onluyenv4/lop-hoc-so',
+    link: '/onluyenv4/classes',
     typeNotification: 'Assign_Class_Student',
   },
   {

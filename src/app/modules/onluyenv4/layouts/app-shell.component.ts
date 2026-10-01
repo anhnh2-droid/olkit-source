@@ -256,7 +256,7 @@ export class AppShellComponent {
     event.preventDefault();
     const id = this.contentId().trim();
     if (!id) return;
-    void this.router.navigateByUrl(`/onluyenv4/hoc-lieu-so`);
+    void this.router.navigateByUrl(`/onluyenv4/materials`);
   }
 
   constructor() {

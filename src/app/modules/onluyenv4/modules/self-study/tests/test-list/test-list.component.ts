@@ -47,7 +47,7 @@ import { testStatusView } from '../models/test-status';
 import { TestListService } from '../services/test-list.service';
 
 /**
- * Danh sách đề — `/onluyenv4/tu-hoc/kiem-tra[/:subjectId]`. Figma `458:35089`
+ * Danh sách đề — `/onluyenv4/self-study/tests[/:subjectId]`. Figma `458:35089`
  * (lưới), `438:13582` (bảng). Tài liệu: `docs/pages/tu-hoc-kiem-tra.md`.
  *
  * ## Bộ lọc sống trên đường dẫn
@@ -186,7 +186,7 @@ export class TestListComponent {
   }
 
   changeSubject(subjectId: string): void {
-    void this.router.navigate(['/onluyenv4/tu-hoc/kiem-tra', subjectId]);
+    void this.router.navigate(['/onluyenv4/self-study/tests', subjectId]);
   }
 
   /** Bấm nút trên thẻ/hàng: chưa làm → modal hướng dẫn; đang làm → vào tiếp; đã làm → kết quả. */
@@ -197,12 +197,12 @@ export class TestListComponent {
       this.guideOpen.set(true);
       return;
     }
-    const segment = action === 'resume' ? 'lam-bai' : 'ket-qua';
-    void this.router.navigate(['/onluyenv4/tu-hoc/kiem-tra', segment, test.testId]);
+    const segment = action === 'resume' ? 'attempt' : 'result';
+    void this.router.navigate(['/onluyenv4/self-study/tests', test.testId, segment]);
   }
 
   resume(testId: string): void {
-    void this.router.navigate(['/onluyenv4/tu-hoc/kiem-tra/lam-bai', testId]);
+    void this.router.navigate(['/onluyenv4/self-study/tests', testId, 'attempt']);
   }
 
   startPending(): void {

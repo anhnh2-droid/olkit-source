@@ -28,16 +28,14 @@ describe('test-query', () => {
     expect(Object.values(params).every((v) => v === null)).toBe(true);
   });
 
-  it('dùng tên tham số tiếng Việt không dấu', () => {
+  it('dùng tên tham số tiếng Anh', () => {
     const params = writeFilters({ ...DEFAULT_FILTERS, province: '1', page: 2 });
-    expect(params['tinh']).toBe('1');
-    expect(params['trang']).toBe('2');
+    expect(params['province']).toBe('1');
+    expect(params['page']).toBe('2');
   });
 
   it('giá trị lạ trên link sửa tay thì về mặc định, không ném lỗi', () => {
-    const f = readFilters(
-      convertToParamMap({ trang: '-4', so: '999', trangThai: '6', xem: 'lol' }),
-    );
+    const f = readFilters(convertToParamMap({ page: '-4', size: '999', status: '6', view: 'lol' }));
     expect(f.page).toBe(1);
     expect(f.pageSize).toBe(DEFAULT_FILTERS.pageSize);
     expect(f.status).toBeNull();
@@ -45,7 +43,7 @@ describe('test-query', () => {
   });
 
   it('trạng thái 0 (Chưa làm) không bị coi là rỗng', () => {
-    expect(readFilters(convertToParamMap({ trangThai: '0' })).status).toBe(TestStatus.Todo);
+    expect(readFilters(convertToParamMap({ status: '0' })).status).toBe(TestStatus.Todo);
   });
 
   it('chuyển sang truy vấn API đúng tên trường', () => {

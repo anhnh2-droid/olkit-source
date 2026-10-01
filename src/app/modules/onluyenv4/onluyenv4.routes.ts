@@ -63,28 +63,28 @@ export const ONLUYENV4_ROUTES: Routes = [
             (m) => m.HomePageComponent,
           ),
       },
-      { path: 'lop-hoc-so', component: PlaceholderPageComponent, data: { title: 'Lớp học số' } },
-      { path: 'hoc-lieu-so', component: PlaceholderPageComponent, data: { title: 'Học liệu số' } },
+      { path: 'classes', component: PlaceholderPageComponent, data: { title: 'Lớp học số' } },
+      { path: 'materials', component: PlaceholderPageComponent, data: { title: 'Học liệu số' } },
       {
-        path: 'lich-hoc',
+        path: 'schedule',
         component: PlaceholderPageComponent,
         data: { title: 'Lịch học trực tuyến' },
       },
       {
-        path: 'lop-truc-tuyen',
+        path: 'live-classes',
         component: PlaceholderPageComponent,
         data: { title: 'Lớp học trực tuyến' },
       },
       {
-        path: 'tu-hoc',
+        path: 'self-study',
         loadChildren: () =>
-          import('./modules/self-study/tu-hoc.routes').then((m) => m.TU_HOC_ROUTES),
+          import('./modules/self-study/self-study.routes').then((m) => m.SELF_STUDY_ROUTES),
       },
       { path: 'plus', component: PlaceholderPageComponent, data: { title: 'Ôn luyện Plus' } },
-      { path: 'cuoc-thi', component: PlaceholderPageComponent, data: { title: 'Cuộc thi' } },
+      { path: 'contests', component: PlaceholderPageComponent, data: { title: 'Cuộc thi' } },
       { path: 'ai-convo', component: PlaceholderPageComponent, data: { title: 'AI Convo' } },
       {
-        path: 'tien-trinh',
+        path: 'progress',
         component: PlaceholderPageComponent,
         data: { title: 'Tiến trình học tập' },
       },
@@ -97,64 +97,65 @@ export const ONLUYENV4_ROUTES: Routes = [
        * hai dẫn tới cùng chỗ, và menu trái dài thêm một dòng không cần.
        */
       {
-        path: 'chuoi-ngay-hoc',
+        path: 'streak',
         loadComponent: () =>
           import('./modules/streak/streak-page.component').then((m) => m.StreakPageComponent),
         data: { title: 'Chuỗi ngày học' },
       },
       {
-        path: 'ma-kich-hoat',
+        path: 'activation-codes',
         component: PlaceholderPageComponent,
         data: { title: 'Mã kích hoạt' },
       },
       {
-        path: 'ho-tro',
+        path: 'support',
         component: PlaceholderPageComponent,
         data: { title: 'Hướng dẫn & Hỗ trợ' },
       },
       {
-        path: 'xay-dung-hoc-lieu',
+        path: 'material-builder',
         component: PlaceholderPageComponent,
         data: { title: 'Xây dựng học liệu số' },
       },
       {
-        path: 'kiem-tra',
+        path: 'assessments',
         component: PlaceholderPageComponent,
         data: { title: 'Kiểm tra, đánh giá' },
       },
       {
-        path: 'chuyen-mon',
+        path: 'department',
         component: PlaceholderPageComponent,
         data: { title: 'Quản lý chuyên môn' },
       },
       {
-        path: 'lop-chu-nhiem',
+        path: 'homeroom',
         component: PlaceholderPageComponent,
         data: { title: 'Lớp chủ nhiệm' },
       },
       {
-        path: 'bao-cao',
-        loadChildren: () => import('./modules/reports/report.routes').then((m) => m.REPORT_ROUTES),
+        path: 'reports',
+        loadChildren: () =>
+          import('./modules/reports/reports.routes').then((m) => m.REPORTS_ROUTES),
       },
       {
-        path: 'thanh-toan',
+        path: 'payments',
         component: PlaceholderPageComponent,
         data: { title: 'Theo dõi thanh toán' },
       },
-      { path: 'ket-qua', component: PlaceholderPageComponent, data: { title: 'Kết quả học tập' } },
-      { path: 'hoat-dong', component: PlaceholderPageComponent, data: { title: 'Hoạt động' } },
+      { path: 'results', component: PlaceholderPageComponent, data: { title: 'Kết quả học tập' } },
+      { path: 'activities', component: PlaceholderPageComponent, data: { title: 'Hoạt động' } },
       {
-        path: 'tien-do',
+        path: 'activity-progress',
         component: PlaceholderPageComponent,
         data: { title: 'Tiến độ hoạt động' },
       },
       {
-        path: 'ket-qua-lop',
+        path: 'class-results',
         component: PlaceholderPageComponent,
         data: { title: 'Kết quả trên lớp' },
       },
       {
-        path: 'ket-qua-tu-hoc',
+        path: 'self-study-results',
         component: PlaceholderPageComponent,
         data: { title: 'Kết quả tự học' },
       },

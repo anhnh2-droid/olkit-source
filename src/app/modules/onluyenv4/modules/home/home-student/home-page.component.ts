@@ -105,7 +105,7 @@ export class HomePageComponent {
       durationMinutes: Math.round(item.duration / 60),
       thumbnailUrl: item.thumbnail,
       subject: item.subjectName,
-      route: `/onluyenv4/tu-hoc/kiem-tra`,
+      route: `/onluyenv4/self-study/tests`,
     })),
   );
 

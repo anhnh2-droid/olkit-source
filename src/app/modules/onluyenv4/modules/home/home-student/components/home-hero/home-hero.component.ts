@@ -92,21 +92,21 @@ export class HomeHeroComponent {
       count: this.assignmentCount(),
       label: 'bài tập cần nộp',
       action: 'Làm ngay',
-      route: '/onluyenv4/lop-hoc-so',
+      route: '/onluyenv4/classes',
     },
     {
       id: 'live-class',
       count: this.liveClassCount(),
       label: 'lịch học trực tuyến',
       action: 'Vào học',
-      route: '/onluyenv4/lop-truc-tuyen',
+      route: '/onluyenv4/live-classes',
     },
     {
       id: 'exam',
       count: this.examCount(),
       label: 'lịch thi trực tuyến',
       action: 'Vào thi',
-      route: '/onluyenv4/tu-hoc/kiem-tra',
+      route: '/onluyenv4/self-study/tests',
     },
   ]);
 }

@@ -112,7 +112,7 @@ describe('StreakMenuComponent', () => {
    */
   it('có liên kết sang trang chuỗi ngày học', () => {
     render(SEVEN_DAYS, 12);
-    const link = el.querySelector('a[href="/onluyenv4/chuoi-ngay-hoc"]');
+    const link = el.querySelector('a[href="/onluyenv4/streak"]');
     expect(link).toBeTruthy();
     expect(link!.textContent).toContain('Xem chi tiết');
   });

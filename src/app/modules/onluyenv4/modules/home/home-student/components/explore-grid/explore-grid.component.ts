@@ -20,7 +20,7 @@ export const EXPLORE_DEFAULT_ITEMS: ExploreItem[] = [
     title: 'Bài tập Nhiệm vụ',
     description: 'Bài tập và nhiệm vụ giáo viên giao.',
     action: 'Làm ngay',
-    route: '/onluyenv4/lop-hoc-so',
+    route: '/onluyenv4/classes',
   },
   {
     id: 'learn',
@@ -29,7 +29,7 @@ export const EXPLORE_DEFAULT_ITEMS: ExploreItem[] = [
     title: 'Bài giảng tương tác',
     description: 'Video bài giảng chi tiết theo chương trình học',
     action: 'Làm bài',
-    route: '/onluyenv4/tu-hoc',
+    route: '/onluyenv4/self-study',
   },
   {
     id: 'practice',
@@ -38,7 +38,7 @@ export const EXPLORE_DEFAULT_ITEMS: ExploreItem[] = [
     title: 'Luyện theo chuyên đề',
     description: '+500.000 câu hỏi, phân loại theo độ khó.',
     action: 'Luyện tập',
-    route: '/onluyenv4/tu-hoc',
+    route: '/onluyenv4/self-study',
   },
   {
     id: 'test',
@@ -47,7 +47,7 @@ export const EXPLORE_DEFAULT_ITEMS: ExploreItem[] = [
     title: 'Đề thi thử',
     description: 'Đề thi bám sát cấu trúc, chấm và chữa chi tiết.',
     action: 'Làm bài',
-    route: '/onluyenv4/tu-hoc/kiem-tra',
+    route: '/onluyenv4/self-study/tests',
   },
   {
     id: 'olplus',
@@ -65,7 +65,7 @@ export const EXPLORE_DEFAULT_ITEMS: ExploreItem[] = [
     title: 'Phòng thí nghiệm',
     description: 'Thí nghiệm ảo Lí, Hoá, Sinh — làm thử an toàn, xem kết quả ngay.',
     action: 'Khám phá',
-    route: '/onluyenv4/hoc-lieu-so',
+    route: '/onluyenv4/materials',
   },
 ];
 

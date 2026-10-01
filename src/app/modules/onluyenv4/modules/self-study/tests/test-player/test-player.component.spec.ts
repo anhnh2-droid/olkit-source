@@ -132,7 +132,11 @@ describe('TestPlayerComponent', { timeout: 20_000 }, () => {
     TestBed.inject(DialogService).accept();
     await done;
     await wait(700);
-    expect(router.navigate).toHaveBeenCalledWith(['/onluyenv4/tu-hoc/kiem-tra/ket-qua', TEST_ID]);
+    expect(router.navigate).toHaveBeenCalledWith([
+      '/onluyenv4/self-study/tests',
+      TEST_ID,
+      'result',
+    ]);
   });
 
   it('huỷ ở hộp xác nhận thì không nộp', async () => {
@@ -151,7 +155,11 @@ describe('TestPlayerComponent', { timeout: 20_000 }, () => {
     await settle();
     await settle(900);
     expect(confirm).not.toHaveBeenCalled();
-    expect(router.navigate).toHaveBeenCalledWith(['/onluyenv4/tu-hoc/kiem-tra/ket-qua', TEST_ID]);
+    expect(router.navigate).toHaveBeenCalledWith([
+      '/onluyenv4/self-study/tests',
+      TEST_ID,
+      'result',
+    ]);
   });
 
   it('gửi đáp án lỗi thì hoàn về lựa chọn cũ, không giả vờ đã lưu', async () => {

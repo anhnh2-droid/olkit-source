@@ -79,7 +79,7 @@ export class SubjectListComponent {
   );
 
   protected linkOf(subjectId: string): string {
-    return `/onluyenv4/tu-hoc/kiem-tra/${subjectId}`;
+    return `/onluyenv4/self-study/tests/${subjectId}`;
   }
 
   protected iconOf(subjectId: string): string {

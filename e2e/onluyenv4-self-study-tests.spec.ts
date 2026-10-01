@@ -1,10 +1,10 @@
 import { test, expect, type Page } from '@playwright/test';
 
 /**
- * Tự học › Kiểm tra — `/onluyenv4/tu-hoc/kiem-tra`. Tài liệu:
- * `src/app/modules/onluyenv4/docs/pages/tu-hoc-kiem-tra.md`.
+ * Tự học › Kiểm tra — `/onluyenv4/self-study/tests`. Tài liệu:
+ * `src/app/modules/onluyenv4/docs/pages/self-study-tests.md`.
  *
- * Route con của `tu-hoc` nằm NGOÀI vòng quét của `all-pages-health` (bộ đó chỉ
+ * Route con của `self-study` nằm NGOÀI vòng quét của `all-pages-health` (bộ đó chỉ
  * đọc route cấp một), nên file này gác thay: luồng bấm thật + tràn ngang ở 7
  * bề ngang cho cả hai màn.
  *
@@ -12,8 +12,8 @@ import { test, expect, type Page } from '@playwright/test';
  * không chờ mạng.
  */
 
-const LIST = '/onluyenv4/tu-hoc/kiem-tra';
-const PLAYER = '/onluyenv4/tu-hoc/kiem-tra/lam-bai/TOANTHPT-2';
+const LIST = '/onluyenv4/self-study/tests';
+const PLAYER = '/onluyenv4/self-study/tests/TOANTHPT-2/attempt';
 const WIDTHS = [320, 375, 768, 1024, 1280, 1440, 1920];
 
 /**
@@ -64,7 +64,7 @@ test.describe('Tự học › Kiểm tra — danh sách đề', () => {
   test('lọc tỉnh ghi lên đường dẫn và đổi nhãn nút', async ({ page }) => {
     await page.getByRole('button', { name: /Tỉnh: Mặc định/ }).click();
     await page.getByText('Hà Nội', { exact: true }).click();
-    await expect(page).toHaveURL(/tinh=1/);
+    await expect(page).toHaveURL(/province=1/);
     await expect(page.getByRole('button', { name: /Tỉnh: Hà Nội/ })).toBeVisible();
     await expect(page.locator('app-test-card').first()).toContainText('Hà Nội');
   });
@@ -85,7 +85,7 @@ test.describe('Tự học › Kiểm tra — danh sách đề', () => {
 
   test('chọn môn khác đổi danh sách và đường dẫn', async ({ page }) => {
     await page.locator('app-subject-list ol-sidebar-item', { hasText: 'Ngữ văn' }).click();
-    await expect(page).toHaveURL(/kiem-tra\/VANTHPT/);
+    await expect(page).toHaveURL(/tests\/VANTHPT/);
     await expect(page.getByText('1–20 trong 318')).toBeVisible();
   });
 
@@ -98,7 +98,7 @@ test.describe('Tự học › Kiểm tra — danh sách đề', () => {
     await expect(page.getByText('Hướng dẫn làm bài kiểm tra')).toBeVisible();
     await expect(page.getByText(/chỉ có thể nộp bài khi đã trôi qua 2\/3 thời gian/)).toBeVisible();
     await page.getByRole('button', { name: 'Bắt đầu' }).click();
-    await expect(page).toHaveURL(/lam-bai\//);
+    await expect(page).toHaveURL(/\/attempt$/);
     await expect(page.getByRole('timer')).toContainText(/\d{2}:\d{2}:\d{2}/);
   });
 });
@@ -144,7 +144,7 @@ test.describe('Tự học › Kiểm tra — làm bài', () => {
       .click();
     await expect(page.getByText('Thoát khi chưa nộp bài?')).toBeVisible();
     await page.getByRole('button', { name: 'Làm tiếp' }).click();
-    await expect(page).toHaveURL(/lam-bai\//);
+    await expect(page).toHaveURL(/\/attempt$/);
   });
 });
 

@@ -32,13 +32,13 @@ export const DEFAULT_FILTERS: TestFilters = {
  * khi chia sẻ link. Tên thuộc tính trong mã vẫn tiếng Anh.
  */
 const KEY = {
-  province: 'tinh',
-  group: 'nhom',
-  status: 'trangThai',
+  province: 'province',
+  group: 'group',
+  status: 'status',
   q: 'q',
-  page: 'trang',
-  pageSize: 'so',
-  view: 'xem',
+  page: 'page',
+  pageSize: 'size',
+  view: 'view',
 } as const;
 
 const STATUS_VALUES = new Set<number>([TestStatus.Todo, TestStatus.Doing, TestStatus.Finish]);
