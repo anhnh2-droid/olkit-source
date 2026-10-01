@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { OlAppNav, OlButton, OlIcon, type AppNavItem } from '@edmicro/olkit';
-import { NAV_MENUS, ROLE_LABELS, type UserRole } from '../../layout/nav-menus';
+import { NAV_MENUS, ROLE_LABELS, type UserRole } from '../../layouts/nav-menus';
 
 /**
  * Bàn thử `ol-app-nav` — menu điều hướng Ôn Luyện.

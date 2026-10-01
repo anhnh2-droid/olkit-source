@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { PlaceholderPageComponent } from './features/_placeholder/placeholder-page.component';
+import { PlaceholderPageComponent } from './components/placeholder-page/placeholder-page.component';
 
 /**
  * Định tuyến khu Ôn Luyện v4.
@@ -36,7 +36,7 @@ export const ONLUYENV4_ROUTES: Routes = [
   {
     path: 'login',
     loadComponent: () =>
-      import('./auth/login/login-demo.component').then((m) => m.LoginDemoComponent),
+      import('./modules/login/login-demo.component').then((m) => m.LoginDemoComponent),
   },
 
   /** Bàn thử component — giữ lại để đối chiếu khi sửa thư viện. */
@@ -54,12 +54,12 @@ export const ONLUYENV4_ROUTES: Routes = [
   /** Khung ứng dụng: menu trái, thanh trên, navbar đáy trên di động. */
   {
     path: '',
-    loadComponent: () => import('./layout/app-shell.component').then((m) => m.AppShellComponent),
+    loadComponent: () => import('./layouts/app-shell.component').then((m) => m.AppShellComponent),
     children: [
       {
         path: '',
         loadComponent: () =>
-          import('./features/dashboard/pages/home/home-page.component').then(
+          import('./modules/home/home-student/home-page.component').then(
             (m) => m.HomePageComponent,
           ),
       },
@@ -77,7 +77,8 @@ export const ONLUYENV4_ROUTES: Routes = [
       },
       {
         path: 'tu-hoc',
-        loadChildren: () => import('./features/tu-hoc/tu-hoc.routes').then((m) => m.TU_HOC_ROUTES),
+        loadChildren: () =>
+          import('./modules/self-study/tu-hoc.routes').then((m) => m.TU_HOC_ROUTES),
       },
       { path: 'plus', component: PlaceholderPageComponent, data: { title: 'Ôn luyện Plus' } },
       { path: 'cuoc-thi', component: PlaceholderPageComponent, data: { title: 'Cuộc thi' } },
@@ -98,9 +99,7 @@ export const ONLUYENV4_ROUTES: Routes = [
       {
         path: 'chuoi-ngay-hoc',
         loadComponent: () =>
-          import('./features/streak/pages/streak/streak-page.component').then(
-            (m) => m.StreakPageComponent,
-          ),
+          import('./modules/streak/streak-page.component').then((m) => m.StreakPageComponent),
         data: { title: 'Chuỗi ngày học' },
       },
       {
@@ -135,7 +134,7 @@ export const ONLUYENV4_ROUTES: Routes = [
       },
       {
         path: 'bao-cao',
-        loadChildren: () => import('./features/bao-cao/report.routes').then((m) => m.REPORT_ROUTES),
+        loadChildren: () => import('./modules/reports/report.routes').then((m) => m.REPORT_ROUTES),
       },
       {
         path: 'thanh-toan',
