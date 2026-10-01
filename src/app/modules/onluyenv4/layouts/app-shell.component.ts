@@ -26,8 +26,8 @@ import { StreakService } from '../common/services/streak.service';
 import { StreakMenuComponent } from './streak-menu/streak-menu.component';
 import { LoadingService } from '../common/services/loading.service';
 import { NotifyService } from '../common/services/notify.service';
-import { NOTIFICATIONS } from '../data/dashboard/notifications.data';
-import type { NotificationItem } from '../data/api.types';
+import { NOTIFICATIONS } from '../common/models/layout-data';
+import type { NotificationItem } from '../common/models/layout.types';
 
 /**
  * Khung ứng dụng — menu trái · thanh trên · vùng nội dung · navbar đáy.
@@ -260,9 +260,6 @@ export class AppShellComponent {
   }
 
   constructor() {
-    // Nạp MỘT LẦN cho cả phiên — service tự chặn gọi lại.
-    this.streakService.load();
-
     if (this.narrowScreen) {
       if (this.narrowScreen.matches) this.collapsed.set(true);
 

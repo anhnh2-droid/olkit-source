@@ -2,32 +2,19 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { HomePageComponent } from './home-page.component';
-import { AssignmentStatus } from '../../../data/api.types';
+import { AssignmentStatus } from './models/home.types';
 
 /**
  * Trang chủ học sinh — bản dựng theo Figma.
  *
- * Trang này chỉ LẮP RÁP: nạp dữ liệu rồi chuyển sang thứ bốn component con
- * cần. Phần nhìn của từng khối có spec riêng cạnh component đó.
+ * Trang chỉ LẮP RÁP: lấy dữ liệu mẫu rồi chuyển sang thứ component con cần.
+ * Phần nhìn từng khối có spec riêng cạnh component đó. Spec này khoá:
+ *   1. phép lọc bài tập chưa xong — hero chỉ cần số đếm
+ *   2. phép đổi giây → phút cho bài kiểm tra thịnh hành
+ *   3. trang chỉ còn ba khối theo Figma
  *
- * Nên spec này chỉ khoá ba việc thuộc về trang:
- *   1. ba khối tải SONG SONG, mỗi khối có cờ `loading` riêng
- *   2. phép lọc bài tập chưa xong — hero chỉ cần số đếm
- *   3. hai phép chuyển đổi: ngày -> nhãn thứ, giây -> phút
- *
- * ## Vì sao chờ bằng `await`, không dùng `fakeAsync`
- *
- * Dự án chạy **zoneless** (`provideZonelessChangeDetection`), mà `fakeAsync`
- * cần `zone.js/testing` — gọi nó ra lỗi "zone-testing.js is needed" ngay ở
- * mức nạp tệp, cả bộ test đỏ chứ không riêng một ca.
- *
- * Tầng dữ liệu giả trả `of(...).pipe(delay(600))`; độ trễ đó là CỐ Ý (xem
- * `data/mock.helper.ts`) để khung xương kịp hiện, nên test sống chung với nó.
+ * Dữ liệu đồng bộ từ `data/home.json` nên không phải chờ.
  */
-
-/** Chờ thật, vì zoneless không dùng được `tick()`. */
-const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-
 describe('HomePageComponent', () => {
   let fixture: ComponentFixture<HomePageComponent>;
   let component: HomePageComponent;
@@ -45,40 +32,30 @@ describe('HomePageComponent', () => {
   });
 
   /** Đối chứng dương: khối này đỏ thì mọi khẳng định bên dưới vô nghĩa. */
-  it('dựng được, khối bài kiểm tra bắt đầu ở trạng thái đang tải', () => {
-    expect(component).toBeTruthy();
-    expect(component.loadingTrending()).toBe(true);
-  });
-
-  it('dữ liệu chưa về thì chưa có gì để hiện — khung xương phải kịp vẽ', async () => {
-    await wait(50);
-    expect(component.trendingTests().length).toBe(0);
-    expect(component.loadingTrending()).toBe(true);
-  });
-
-  it('sau độ trễ, cả hai khối đều có dữ liệu', async () => {
-    fixture.detectChanges();
-    await wait(700);
-
-    expect(component.trendingTests().length).toBeGreaterThan(0);
-    expect(component.assignments().length).toBeGreaterThan(0);
-
-    expect(component.loadingTrending()).toBe(false);
+  it('có dữ liệu ngay: bài tập và bài kiểm tra thịnh hành', () => {
+    expect(component.assignments.length).toBeGreaterThan(0);
+    expect(component.trendingTests.length).toBeGreaterThan(0);
   });
 
   describe('bài tập — hero chỉ cần số đếm', () => {
-    it('lọc bỏ bài đã chấm xong và bài chưa mở', async () => {
-      fixture.detectChanges();
-      await wait(700);
+    it('mẫu phủ đủ 8 trạng thái — mọi nhánh hiển thị đều có dữ liệu', () => {
+      const statuses = new Set(component.assignments.map((a) => a.status));
+      expect(statuses.size).toBe(8);
+    });
 
-      const all = component.assignments();
+    it('mốc thời gian đổi từ độ lệch: bài "Quá hạn" có hạn trong quá khứ', () => {
+      const now = Date.now() / 1000;
+      const expired = component.assignments.find((a) => a.status === AssignmentStatus.Expired);
+      expect(expired!.timeEnd).toBeLessThan(now);
+      const todo = component.assignments.find((a) => a.status === AssignmentStatus.ToDo);
+      expect(todo!.timeEnd).toBeGreaterThan(now);
+    });
+
+    it('lọc bỏ bài đã chấm xong và bài chưa mở', () => {
+      const all = component.assignments;
       const pending = component.pendingAssignments();
-
-      // Đối chứng: dữ liệu mẫu PHẢI chứa cả hai loại bị lọc, nếu không phép
-      // lọc chạy qua mà không lọc gì và test vẫn xanh.
       expect(all.some((a) => a.status === AssignmentStatus.Done)).toBe(true);
       expect(pending.length).toBeLessThan(all.length);
-
       for (const item of pending) {
         expect(item.status).not.toBe(AssignmentStatus.Done);
         expect(item.status).not.toBe(AssignmentStatus.NotOpen);
@@ -87,67 +64,40 @@ describe('HomePageComponent', () => {
   });
 
   describe('bài kiểm tra — đổi giây sang phút', () => {
-    it('API trả giây, component nhận phút', async () => {
-      fixture.detectChanges();
-      await wait(700);
-
-      const raw = component.trendingTests();
+    it('dữ liệu giây, component nhận phút', () => {
+      const raw = component.trendingTests;
       const view = component.trendingForView();
       expect(view.length).toBe(raw.length);
-
       for (let i = 0; i < raw.length; i++) {
         expect(view[i].durationMinutes).toBe(Math.round(raw[i].duration / 60));
       }
-
-      // Đối chứng: có bài 3600 giây -> phải ra 60 phút, không phải 3600.
       expect(view.some((v) => v.durationMinutes === 60)).toBe(true);
       expect(view.every((v) => v.durationMinutes < 200)).toBe(true);
     });
 
-    it('giữ nguyên tiêu đề, môn và ảnh bìa', async () => {
-      fixture.detectChanges();
-      await wait(700);
-
-      const raw = component.trendingTests();
+    it('giữ nguyên tiêu đề, môn, ảnh bìa; đích là danh sách đề', () => {
+      const raw = component.trendingTests;
       const view = component.trendingForView();
-
       for (let i = 0; i < raw.length; i++) {
         expect(view[i].title).toBe(raw[i].title);
         expect(view[i].subject).toBe(raw[i].subjectName);
         expect(view[i].thumbnailUrl).toBe(raw[i].thumbnail);
+        expect(view[i].route).toBe('/onluyenv4/self-study/tests');
       }
-    });
-
-    it('chưa có dữ liệu thì trả mảng rỗng', () => {
-      expect(component.trendingForView()).toEqual([]);
     });
   });
 
   /**
-   * Ba khối của bản cũ đã gỡ (2026-09-24): "Bài tập sắp hạn + Nhiệm vụ",
-   * "Bài giảng đang học", "Môn học của bạn". Figma đánh dấu `hidden` cho cả
-   * ba; anh Vinh chốt thay hẳn theo thiết kế.
-   *
-   * Ca này khoá việc gỡ: thêm lại chúng vào trang là đi ngược thiết kế, mà
-   * build vẫn xanh nên không ai biết.
+   * Ba khối của bản cũ đã gỡ (2026-09-24) theo Figma. Ca này khoá việc gỡ:
+   * thêm lại chúng là đi ngược thiết kế, mà build vẫn xanh nên không ai biết.
    */
-  it('trang chỉ còn năm khối theo Figma, không còn khối của bản cũ', async () => {
+  it('trang chỉ còn ba khối theo Figma, không còn khối của bản cũ', () => {
     const el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
-    // Phải CHỜ dữ liệu: `app-trending-tests` nằm trong nhánh `@else` của
-    // `loadingTrending`, trước đó chỉ có khung xương. Kiểm ngay sau
-    // `detectChanges` thì nó là `null` vì lý do chẳng liên quan gì tới việc
-    // đang khoá.
-    await wait(700);
-    fixture.detectChanges();
-
     expect(el.querySelector('app-home-hero')).toBeTruthy();
-    // Chuỗi ngày học ĐÃ LÊN HEADER (2026-09-25) — không còn trong trang.
     expect(el.querySelector('app-streak-bar')).toBeNull();
     expect(el.querySelector('app-explore-grid')).toBeTruthy();
     expect(el.querySelector('app-trending-tests')).toBeTruthy();
-
-    // Ba khối cũ dựng bằng `ol-card` — không còn cái nào trong trang.
     expect(el.querySelector('ol-card')).toBeNull();
     expect(el.textContent).not.toContain('Bài giảng đang học');
     expect(el.textContent).not.toContain('Môn học của bạn');

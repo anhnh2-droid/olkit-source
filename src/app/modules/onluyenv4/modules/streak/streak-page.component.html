@@ -96,73 +96,40 @@
     -->
     <h2 class="mb-3 text-sm font-semibold text-heading">90 ngày gần nhất</h2>
 
-    @if (loading()) {
-      <!-- Khung xương: giữ đúng chiều cao lịch để trang không nhảy khi dữ liệu về. -->
-      <div class="grid grid-cols-1 gap-4 @[720px]:grid-cols-3">
-        @for (i of [1, 2, 3, 4]; track i) {
-          <ol-card padding="md">
-            <!--
-              Khung xương dựng ĐÚNG HÌNH DẠNG lịch thật: nhãn tháng, hàng nhãn
-              thứ, rồi lưới 7 cột ô vuông — không phải một khối chiều cao cứng.
+    <div class="grid grid-cols-1 gap-4 @[720px]:grid-cols-3">
+      @for (month of months(); track month.label) {
+        <ol-card padding="md">
+          <p class="mb-3 text-sm font-semibold text-heading">{{ month.label }}</p>
 
-              Chiều cao cứng không dùng được ở đây vì thẻ co giãn theo HAI thứ:
-              bề ngang (ô vuông nên cao = rộng/7) và số hàng lịch của từng
-              tháng. Đo được cùng một thẻ cao 134px ở 390px, 145px ở 768px và
-              362px ở 1440px. Bản trước đặt `h-56` rồi `268px` đều lệch, và
-              trang tụt 310px lúc dữ liệu về ở màn hẹp.
+          <!-- Hàng nhãn thứ. `aria-hidden` vì bảng ô dưới đã tự mang nhãn ngày. -->
+          <div class="mb-1 grid grid-cols-7 gap-1" aria-hidden="true">
+            @for (label of weekdayLabels; track label) {
+              <span class="text-2xs text-center font-medium text-body-subtle">{{ label }}</span>
+            }
+          </div>
 
-              Sáu hàng là số hàng TỐI ĐA một tháng cần (31 ngày + tối đa 6 ô
-              đệm đầu tháng = 37 ô, chia 7 thành 6 hàng). Đặt ít hơn thì khung
-              xương thấp hơn lịch thật ở tháng dài.
-            -->
-            <ol-skeleton type="custom" width="45%" height="20px" rounded="sm" class="flex" />
-
-            <div class="mt-3 grid grid-cols-7 gap-1" aria-hidden="true">
-              @for (cell of skeletonCells; track $index) {
-                <span class="aspect-square animate-pulse rounded bg-neutral-quaternary"></span>
+          <div class="grid grid-cols-7 gap-1">
+            @for (cell of month.cells; track $index) {
+              @if (cell.filler) {
+                <!-- Ô đệm để tháng bắt đầu đúng cột thứ. -->
+                <span class="aspect-square" aria-hidden="true"></span>
+              } @else {
+                <span
+                  class="text-2xs flex aspect-square items-center justify-center rounded font-medium"
+                  [class]="
+                    cell.done ? 'bg-brand text-fg-white' : 'bg-neutral-quaternary text-body-subtle'
+                  "
+                  [class.ring-2]="cell.today"
+                  [class.ring-fg-warning]="cell.today"
+                  [attr.aria-label]="cell.date + (cell.done ? ' — đã học' : ' — chưa học')"
+                >
+                  {{ cell.dayOfMonth }}
+                </span>
               }
-            </div>
-          </ol-card>
-        }
-      </div>
-    } @else {
-      <div class="grid grid-cols-1 gap-4 @[720px]:grid-cols-3">
-        @for (month of months(); track month.label) {
-          <ol-card padding="md">
-            <p class="mb-3 text-sm font-semibold text-heading">{{ month.label }}</p>
-
-            <!-- Hàng nhãn thứ. `aria-hidden` vì bảng ô dưới đã tự mang nhãn ngày. -->
-            <div class="mb-1 grid grid-cols-7 gap-1" aria-hidden="true">
-              @for (label of weekdayLabels; track label) {
-                <span class="text-2xs text-center font-medium text-body-subtle">{{ label }}</span>
-              }
-            </div>
-
-            <div class="grid grid-cols-7 gap-1">
-              @for (cell of month.cells; track $index) {
-                @if (cell.filler) {
-                  <!-- Ô đệm để tháng bắt đầu đúng cột thứ. -->
-                  <span class="aspect-square" aria-hidden="true"></span>
-                } @else {
-                  <span
-                    class="text-2xs flex aspect-square items-center justify-center rounded font-medium"
-                    [class]="
-                      cell.done
-                        ? 'bg-brand text-fg-white'
-                        : 'bg-neutral-quaternary text-body-subtle'
-                    "
-                    [class.ring-2]="cell.today"
-                    [class.ring-fg-warning]="cell.today"
-                    [attr.aria-label]="cell.date + (cell.done ? ' — đã học' : ' — chưa học')"
-                  >
-                    {{ cell.dayOfMonth }}
-                  </span>
-                }
-              }
-            </div>
-          </ol-card>
-        }
-      </div>
-    }
+            }
+          </div>
+        </ol-card>
+      }
+    </div>
   </section>
 </div>
