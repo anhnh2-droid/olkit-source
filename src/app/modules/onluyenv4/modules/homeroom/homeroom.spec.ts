@@ -31,7 +31,7 @@ function homeroomTestRoutes(): Routes {
  * Khoá bốn điều:
  *
  * - tab sáng và mục cuối của đường dẫn suy từ URL, vào thẳng tab nào sáng tab đó
- * - ô "Chọn lớp chủ nhiệm" chỉ có ở tab Danh sách học sinh
+ * - không có ô "Chọn lớp chủ nhiệm" (bỏ 2026-10-02); lớp đi theo `?class=`
  * - bấm tab là điều hướng và GIỮ query (`class`, `from`, `to`)
  * - chọn lớp ghi `?class=` lên URL, giữ nguyên tab
  */
@@ -84,17 +84,12 @@ describe('HomeroomComponent', () => {
     expect(selectedTab()).toContain('Báo cáo bài tập');
   });
 
-  it('ô "Chọn lớp chủ nhiệm" chỉ có ở tab Danh sách học sinh', async () => {
-    await harness.navigateByUrl('/homeroom/students');
-    expect(host().querySelector('ol-select')).toBeTruthy();
-    expect(host().textContent).toContain('Chọn lớp chủ nhiệm');
-
-    await harness.navigateByUrl('/homeroom/assignments');
-    expect(host().querySelector('ol-select')).toBeNull();
-    expect(host().textContent).not.toContain('Chọn lớp chủ nhiệm');
-
-    await harness.navigateByUrl('/homeroom/self-study');
-    expect(host().querySelector('ol-select')).toBeNull();
+  it('không có ô "Chọn lớp chủ nhiệm" ở tab nào (người dùng bỏ 2026-10-02)', async () => {
+    for (const url of ['/homeroom/students', '/homeroom/assignments', '/homeroom/self-study']) {
+      await harness.navigateByUrl(url);
+      expect(host().querySelector('ol-select')).toBeNull();
+      expect(host().textContent).not.toContain('Chọn lớp chủ nhiệm');
+    }
   });
 
   it('bấm tab Báo cáo bài tập thì đổi URL và GIỮ nguyên lớp + khoảng ngày', async () => {
@@ -116,25 +111,5 @@ describe('HomeroomComponent', () => {
 
     expect(navigate).not.toHaveBeenCalled();
     expect(router.url).toBe('/homeroom/students?class=6A1');
-  });
-
-  it('chọn lớp khác thì ghi ?class= lên URL, giữ tab và query khác; chọn lại lớp cũ thì thôi', async () => {
-    const component = await harness.navigateByUrl(
-      '/homeroom/students?from=2026-09-01&to=2026-09-30',
-      HomeroomComponent,
-    );
-    expect(component.classId()).toBe('6A1');
-
-    const navigate = vi.spyOn(router, 'navigate');
-    component.selectClass('6A1');
-    expect(navigate).not.toHaveBeenCalled();
-
-    component.selectClass('12-CP');
-    await navigate.mock.results[0].value;
-    harness.detectChanges();
-
-    expect(router.url).toBe('/homeroom/students?from=2026-09-01&to=2026-09-30&class=12-CP');
-    expect(component.classId()).toBe('12-CP');
-    expect(component.activeTab()).toBe('students');
   });
 });

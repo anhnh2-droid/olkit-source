@@ -17,7 +17,7 @@ cả lớp / từng học sinh.
 | `/onluyenv4/homeroom/assignments/:studentId` | `StudentAssignmentsComponent` — Bài tập của một học sinh (không có hàng tab)                          | teacher          | có           |
 
 - Lớp đang xem nằm trên query `?class=6A1` (giữ khi chuyển tab, khi mở học sinh).
-  Không có `class` → lớp đầu tiên của giáo viên.
+  Không có `class` → lớp đầu tiên của giáo viên. Không có ô chọn lớp trên giao diện.
 - Khoảng thời gian nằm trên query `?from=YYYY-MM-DD&to=YYYY-MM-DD`; không có → tháng này.
 - Route cấp một giữ `canMatch: [roleGuard(['teacher'])]`, đổi `component:
 PlaceholderPageComponent` thành `loadChildren` → `modules/homeroom/homeroom.routes.ts`
@@ -41,7 +41,7 @@ Nguồn thiết kế: Figma `RR7ygygDgwn77vEWj0D4Yj` "Lớp chủ nhiệm 2026",
 ```
 modules/homeroom/
 ├── homeroom.routes.ts                 HOMEROOM_ROUTES
-├── homeroom.ts|html|spec.ts           màn cha: chọn lớp + hàng tab (ô chọn trên mobile) + <router-outlet>
+├── homeroom.ts|html|spec.ts           màn cha: hàng tab (ô chọn trên mobile) + <router-outlet>
 ├── students/                          Danh sách học sinh
 │   ├── students.component.ts|html|spec.ts
 │   └── change-password-modal/         popup Đổi mật khẩu
@@ -97,7 +97,6 @@ tròn %.
 | khối         | phần tử                                                                                                                                                             | component olkit                                                                 | olkit thiếu gì                                                                                                                                                                      |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | màn cha      | 3 tab có icon, gạch dưới                                                                                                                                            | `ol-tabs variant="underline"` + `ol-tab-item [icon]`, đổi tab = điều hướng      | `ol-tab-item` không phải routerLink → bắt `(tabChange)` rồi `router.navigate`                                                                                                       |
-| Danh sách HS | "Chọn lớp chủ nhiệm" + 6A1 ▾                                                                                                                                        | `ol-select [searchable]=false [clearable]=false`                                | —                                                                                                                                                                                   |
 | Danh sách HS | ô tìm theo tài khoản                                                                                                                                                | `ol-input [leftIcon]` + `ol-icon`                                               | —                                                                                                                                                                                   |
 | Danh sách HS | nút Xuất file                                                                                                                                                       | `ol-button color="secondary" outline` + icon                                    | chưa có backend → toast "chưa nối"                                                                                                                                                  |
 | Danh sách HS | bảng STT · học sinh (avatar, tên, tài khoản, mật khẩu ẩn/hiện) · ngày sinh · mã phụ huynh · tác vụ                                                                  | `ol-table` + `ol-table-row`, `ol-avatar size="lg" [initials]`                   | bảng chỉ là vỏ: tự viết `<th>`, kiểu tiêu đề                                                                                                                                        |
@@ -140,16 +139,16 @@ Màu (token olkit, không hex):
 Không màn nào bắt kéo ngang trên điện thoại (người dùng yêu cầu 2026-10-02): bảng
 chuyển thành **thẻ**, hàng chọn nhiều mục chuyển thành **ô chọn**.
 
-| khối                                 | khối hẹp                                                                         | khối rộng                  | ngưỡng (`@container`) |
-| ------------------------------------ | -------------------------------------------------------------------------------- | -------------------------- | --------------------- |
-| hàng 3 tab (màn cha)                 | ô chọn — `ol-tabs [mobile]="true"`                                               | tab gạch dưới có icon      | 560px                 |
-| thanh lọc (chọn lớp, tìm, xuất file) | xếp dọc, ô tìm full                                                              | một hàng                   | 640px                 |
-| bảng Danh sách HS                    | thẻ mỗi HS: avatar, tài khoản, mật khẩu, ngày sinh, mã PH, nút Đổi mật khẩu full | bảng 5 cột                 | 768px                 |
-| thẻ KPI (01)                         | 1 cột → 2 cột (từ 560px)                                                         | 4 cột                      | 1000px                |
-| bảng HS × môn (01)                   | thẻ mỗi HS (bấm cả thẻ): chưa nộp / quá hạn + lưới 8 môn 4 cột                   | bảng 13 cột (cần ~866px)   | 880px                 |
-| dãy môn (05)                         | ô chọn môn — `ol-select`                                                         | `ol-button-group` nối liền | 720px                 |
-| bảng bài tập (05)                    | thẻ mỗi bài: tên + trạng thái, môn · GV, giao · hạn, điểm                        | bảng 6 cột                 | 768px                 |
-| lưới ô HS (04)                       | 2 → 3 → 4 cột                                                                    | 8 cột                      | 560 · 760 · 1100px    |
+| khối                       | khối hẹp                                                                         | khối rộng                  | ngưỡng (`@container`) |
+| -------------------------- | -------------------------------------------------------------------------------- | -------------------------- | --------------------- |
+| hàng 3 tab (màn cha)       | ô chọn — `ol-tabs [mobile]="true"`                                               | tab gạch dưới có icon      | 560px                 |
+| thanh lọc (tìm, xuất file) | xếp dọc, ô tìm full                                                              | một hàng                   | 640px                 |
+| bảng Danh sách HS          | thẻ mỗi HS: avatar, tài khoản, mật khẩu, ngày sinh, mã PH, nút Đổi mật khẩu full | bảng 5 cột                 | 768px                 |
+| thẻ KPI (01)               | 1 cột → 2 cột (từ 560px)                                                         | 4 cột                      | 1000px                |
+| bảng HS × môn (01)         | thẻ mỗi HS (bấm cả thẻ): chưa nộp / quá hạn + lưới 8 môn 4 cột                   | bảng 13 cột (cần ~866px)   | 880px                 |
+| dãy môn (05)               | ô chọn môn — `ol-select`                                                         | `ol-button-group` nối liền | 720px                 |
+| bảng bài tập (05)          | thẻ mỗi bài: tên + trạng thái, môn · GV, giao · hạn, điểm                        | bảng 6 cột                 | 768px                 |
+| lưới ô HS (04)             | 2 → 3 → 4 cột                                                                    | 8 cột                      | 560 · 760 · 1100px    |
 
 Đo 2026-10-02 (e2e, 7 mốc 320 · 375 · 768 · 1024 · 1280 · 1440 · 1920px × 3 màn):
 tràn ngang 0px, không nút nào ra ngoài khung, dưới 768px không còn `<table>`
@@ -187,6 +186,9 @@ Người dùng duyệt 2026-10-02:
   (olkit không có thẻ tô màu theo dải). Ghi Còn nợ.
 - Figma lệch giữa các khung → dùng bản mới nhất: tab gạch dưới có icon; nút
   "Tổng hợp nhanh"; bỏ thanh trên riêng của khung 05.
+- **Bỏ ô "Chọn lớp chủ nhiệm"** (người dùng 2026-10-02). Lớp vẫn đọc từ
+  `?class=` (mặc định lớp đầu, 6A1) và đi theo khi chuyển tab / mở học sinh —
+  hiện không có chỗ đổi lớp trên giao diện.
 - **Bỏ đường dẫn (breadcrumb)** ở cả màn cha lẫn màn một học sinh (người dùng
   2026-10-02). Màn một học sinh quay lại bằng nút "← Danh sách học sinh"
   (`goBack()` — giữ lớp + khoảng ngày).
@@ -235,7 +237,7 @@ bản production mở trang một HS 91 ms (đo 2026-10-02).
 | `common/data/homeroom-builder.spec.ts`                                                   | sĩ số, tài khoản/mã PH đúng dạng, hạn = giao + 6 ngày, trạng thái khớp hạn nộp, đủ 4 trạng thái, ổn định, đủ 4 dải |
 | `common/functions/homeroom-stats.spec.ts`                                                | KPI theo công thức Figma, xếp theo quá hạn, dải 90/75/50, lọc + đếm, phân trang                                    |
 | `common/functions/homeroom-query.spec.ts` · `homeroom-format.spec.ts` · `random.spec.ts` | tháng/tuần/n ngày, đọc-ghi URL, mốc nhanh; chữ cái đầu, bỏ dấu, ngày, điểm                                         |
-| `modules/homeroom/homeroom.spec.ts`                                                      | redirect `students`, tab theo URL, ô chọn lớp chỉ ở tab HS, bấm tab giữ query, không breadcrumb                    |
+| `modules/homeroom/homeroom.spec.ts`                                                      | redirect `students`, tab theo URL, không ô chọn lớp, bấm tab giữ query, không breadcrumb                           |
 | `students/*.spec.ts` · `change-password-modal/*.spec.ts`                                 | 10 dòng, tìm không dấu, hiện/ẩn mật khẩu, sao chép + toast, đổi mật khẩu (≥ 6 ký tự, khớp, mở lại sạch)            |
 | `assignments/**/*.spec.ts`                                                               | 4 KPI khớp hàm tính, bảng + thẻ HS × môn, liên kết mang query, popup 37 ô + 4 dải + rỗng                           |
 | `student-assignments/*.spec.ts`                                                          | môn mặc định Toán, lọc trạng thái, hạn đỏ, phân trang, HS lạ, nút quay lại giữ query                               |
@@ -250,4 +252,4 @@ bản production mở trang một HS 91 ms (đo 2026-10-02).
 - Hàng tab của `homeroom.html` bind `[selectedIndex]="activeIndex()"`, không `[activeTab]`.
 - Số liệu KPI, bảng, popup đều tính bằng hàm trong `common/functions/homeroom-stats.ts` từ cùng dữ liệu — không tính riêng trong component.
 - Lớp và khoảng ngày giữ trên URL (`class`, `from`, `to`); liên kết sang màn một học sinh và nút quay lại phải mang theo.
-- Không thêm breadcrumb vào các màn Lớp chủ nhiệm (người dùng bỏ 2026-10-02).
+- Không thêm breadcrumb và ô "Chọn lớp chủ nhiệm" vào các màn Lớp chủ nhiệm (người dùng bỏ 2026-10-02).

@@ -3,23 +3,10 @@
   hoạ tiết của khung app.
 -->
 <section class="@container rounded-lg bg-neutral-primary p-4 @[640px]:p-6">
-  @if (activeTab() === 'students') {
-    <div class="mb-5 flex items-center gap-3">
-      <span class="text-sm font-medium text-heading">Chọn lớp chủ nhiệm</span>
-      <div class="w-28">
-        <ol-select
-          ariaLabel="Chọn lớp chủ nhiệm"
-          [options]="classOptions"
-          [value]="classId()"
-          [searchable]="false"
-          [clearable]="false"
-          (valueChange)="selectClass($event)"
-        />
-      </div>
-    </div>
-  }
-
   <!--
+    Không có ô "Chọn lớp chủ nhiệm" — người dùng bỏ 2026-10-02. Lớp đọc từ
+    `?class=` (mặc định lớp đầu), các tab giữ query khi chuyển.
+
     Tab chỉ là hàng điều hướng: `ol-tab-item` không có nội dung, phần ruột do
     `<router-outlet>` bên dưới lo. Đổi tab = đổi URL (xem `selectTab`).
 

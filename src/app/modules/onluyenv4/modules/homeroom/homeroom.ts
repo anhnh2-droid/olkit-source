@@ -1,10 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, NavigationEnd, Router, RouterOutlet } from '@angular/router';
-import { OlSelect, OlTabItem, OlTabs, type SelectOption } from '@edmicro/olkit';
+import { OlTabItem, OlTabs } from '@edmicro/olkit';
 import { filter, map, startWith } from 'rxjs';
-import { HOMEROOM_CLASSES } from '../../common/data/homeroom-builder';
-import { readClassId, writeClassId } from '../../common/functions/homeroom-query';
 
 interface HomeroomTab {
   id: 'students' | 'assignments' | 'self-study';
@@ -20,7 +18,7 @@ const TABS: readonly HomeroomTab[] = [
 ];
 
 /**
- * Màn cha Lớp chủ nhiệm — chọn lớp, hàng 3 tab, `<router-outlet>`.
+ * Màn cha Lớp chủ nhiệm — hàng 3 tab, `<router-outlet>`.
  *
  * Không có đường dẫn (breadcrumb) — người dùng bỏ 2026-10-02.
  *
@@ -28,13 +26,13 @@ const TABS: readonly HomeroomTab[] = [
  * `/homeroom/assignments` thì tab Báo cáo bài tập sáng ngay. Bấm tab là điều
  * hướng, giữ nguyên query (`class`, `from`, `to`) để không mất lớp đang xem.
  *
- * Ô "Chọn lớp chủ nhiệm" chỉ hiện ở tab Danh sách học sinh — đúng thiết kế;
- * tab Báo cáo bài tập ghi tên lớp làm tiêu đề.
+ * Không có ô "Chọn lớp chủ nhiệm" — người dùng bỏ 2026-10-02; lớp đọc từ
+ * `?class=` ở từng tab (mặc định lớp đầu).
  */
 @Component({
   selector: 'app-homeroom',
   standalone: true,
-  imports: [RouterOutlet, OlSelect, OlTabs, OlTabItem],
+  imports: [RouterOutlet, OlTabs, OlTabItem],
   templateUrl: './homeroom.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -44,10 +42,6 @@ export class HomeroomComponent {
 
   readonly tabs = TABS;
 
-  private readonly params = toSignal(this.route.queryParamMap, {
-    initialValue: this.route.snapshot.queryParamMap,
-  });
-
   private readonly url = toSignal(
     this.router.events.pipe(
       filter((e): e is NavigationEnd => e instanceof NavigationEnd),
@@ -56,18 +50,6 @@ export class HomeroomComponent {
     ),
     { initialValue: this.router.url },
   );
-
-  readonly classId = computed(() =>
-    readClassId(
-      this.params(),
-      HOMEROOM_CLASSES.map((c) => c.id),
-    ),
-  );
-
-  readonly classOptions: SelectOption[] = HOMEROOM_CLASSES.map((c) => ({
-    label: c.id,
-    value: c.id,
-  }));
 
   /** Tab đang mở — đoạn URL ngay sau `homeroom/`. */
   readonly activeTab = computed<HomeroomTab['id']>(() => {
@@ -82,15 +64,6 @@ export class HomeroomComponent {
     void this.router.navigate([event.id], {
       relativeTo: this.route,
       queryParamsHandling: 'preserve',
-    });
-  }
-
-  selectClass(classId: string | number | null): void {
-    if (typeof classId !== 'string' || classId === this.classId()) return;
-    void this.router.navigate([], {
-      relativeTo: this.route.firstChild ?? this.route,
-      queryParams: writeClassId(classId),
-      queryParamsHandling: 'merge',
     });
   }
 }
