@@ -1,0 +1,189 @@
+{
+  "classes": [
+    { "id": "6A1", "name": "Lớp 6A1", "emailSuffix": "6a1", "parentPrefix": "HV" },
+    { "id": "12-CP", "name": "Lớp 12-CP", "emailSuffix": "12cp", "parentPrefix": "CP" }
+  ],
+  "students": {
+    "6A1": [
+      { "name": "Nguyễn Văn An", "birthday": null },
+      { "name": "Vũ Gia Bích", "birthday": "2014-03-12" },
+      { "name": "Dương Ngọc Châu", "birthday": null },
+      { "name": "Phạm Hải Dũng", "birthday": "2014-07-21" },
+      { "name": "Đặng Minh Giang", "birthday": null },
+      { "name": "Trần Đức Hà", "birthday": "2014-01-05" },
+      { "name": "Đỗ Khánh Huy", "birthday": "2014-11-30" },
+      { "name": "Lý Thị Khoa", "birthday": null },
+      { "name": "Hoàng Thu Linh", "birthday": "2014-05-17" },
+      { "name": "Ngô Quang Long", "birthday": "2014-09-02" },
+      { "name": "Đặng Khánh Tâm", "birthday": "2014-02-14" },
+      { "name": "Lý Gia Phong", "birthday": null },
+      { "name": "Lê Minh Uyên", "birthday": "2014-06-08" },
+      { "name": "Nguyễn Minh Đạt", "birthday": "2014-10-19" },
+      { "name": "Bùi Đức Việt", "birthday": null },
+      { "name": "Ngô Hải Thắng", "birthday": "2014-04-25" },
+      { "name": "Nguyễn Khánh Xuân", "birthday": "2014-12-03" },
+      { "name": "Bùi Gia Nam", "birthday": null },
+      { "name": "Trần Thị Thảo", "birthday": "2014-08-11" },
+      { "name": "Đỗ Thu Trang", "birthday": "2014-03-29" },
+      { "name": "Lý Quang Tuấn", "birthday": null },
+      { "name": "Lê Ngọc Bảo", "birthday": "2014-01-23" },
+      { "name": "Vũ Đức Hiếu", "birthday": "2014-06-30" },
+      { "name": "Dương Khánh Hương", "birthday": null },
+      { "name": "Phạm Thị Kiên", "birthday": "2014-09-14" },
+      { "name": "Trần Quang Minh", "birthday": "2014-02-02" },
+      { "name": "Hoàng Ngọc Quỳnh", "birthday": null },
+      { "name": "Hoàng Văn Vy", "birthday": "2014-07-07" },
+      { "name": "Bùi Hải Chi", "birthday": "2014-11-11" },
+      { "name": "Đỗ Văn Nhi", "birthday": null },
+      { "name": "Đặng Thu Lan", "birthday": "2014-05-01" },
+      { "name": "Lê Văn Mai", "birthday": "2014-10-10" },
+      { "name": "Nguyễn Ngọc Ngân", "birthday": null },
+      { "name": "Dương Minh Quân", "birthday": "2014-04-04" },
+      { "name": "Phạm Đức Sơn", "birthday": "2014-08-26" },
+      { "name": "Ngô Gia Yến", "birthday": null },
+      { "name": "Vũ Hải Phúc", "birthday": "2014-12-20" }
+    ],
+    "12-CP": [
+      { "name": "Nguyễn Thị Hà", "birthday": "2008-02-18" },
+      { "name": "Trần Văn Khôi", "birthday": null },
+      { "name": "Lê Thu Phương", "birthday": "2008-06-09" },
+      { "name": "Phạm Minh Tuấn", "birthday": "2008-11-27" },
+      { "name": "Hoàng Gia Huy", "birthday": null },
+      { "name": "Vũ Ngọc Ánh", "birthday": "2008-03-15" },
+      { "name": "Đỗ Đức Mạnh", "birthday": "2008-09-01" },
+      { "name": "Bùi Thanh Tâm", "birthday": null },
+      { "name": "Ngô Khánh Linh", "birthday": "2008-05-22" },
+      { "name": "Dương Văn Nam", "birthday": "2008-12-12" },
+      { "name": "Lý Thị Mai", "birthday": null },
+      { "name": "Đặng Quốc Bảo", "birthday": "2008-07-30" }
+    ]
+  },
+  "subjects": [
+    {
+      "id": "math",
+      "name": "Toán",
+      "shortName": "Toán",
+      "teacher": "Cô Nguyễn Thu Hà",
+      "everyDays": 2,
+      "titles": [
+        "Tập hợp",
+        "Phép tính số tự nhiên",
+        "Luỹ thừa",
+        "Thứ tự thực hiện phép tính",
+        "Dấu hiệu chia hết",
+        "Số nguyên tố",
+        "Ước chung lớn nhất",
+        "Bội chung nhỏ nhất"
+      ]
+    },
+    {
+      "id": "literature",
+      "name": "Ngữ văn",
+      "shortName": "Văn",
+      "teacher": "Cô Trần Mai Anh",
+      "everyDays": 3,
+      "titles": [
+        "Thánh Gióng",
+        "Sơn Tinh, Thuỷ Tinh",
+        "Bánh chưng, bánh giầy",
+        "Thạch Sanh",
+        "Em bé thông minh",
+        "Cây khế"
+      ]
+    },
+    {
+      "id": "english",
+      "name": "Tiếng Anh",
+      "shortName": "Anh",
+      "teacher": "Thầy Lê Minh Quân",
+      "everyDays": 2,
+      "titles": [
+        "My new school",
+        "My house",
+        "My friends",
+        "My neighbourhood",
+        "Natural wonders",
+        "Our Tet holiday"
+      ]
+    },
+    {
+      "id": "physics",
+      "name": "Vật lý",
+      "shortName": "Lý",
+      "teacher": "Thầy Phạm Văn Hùng",
+      "everyDays": 3,
+      "titles": [
+        "Đo chiều dài",
+        "Chuyển động thẳng đều",
+        "Đo khối lượng",
+        "Lực và tác dụng của lực",
+        "Lực ma sát"
+      ]
+    },
+    {
+      "id": "chemistry",
+      "name": "Hoá học",
+      "shortName": "Hoá",
+      "teacher": "Cô Đỗ Thị Lan",
+      "everyDays": 4,
+      "titles": [
+        "Sự đa dạng của chất",
+        "Tính chất của chất",
+        "Oxygen và không khí",
+        "Hỗn hợp và chất tinh khiết"
+      ]
+    },
+    {
+      "id": "biology",
+      "name": "Sinh học",
+      "shortName": "Sinh",
+      "teacher": "Cô Vũ Thanh Hương",
+      "everyDays": 3,
+      "titles": [
+        "Tế bào",
+        "Từ tế bào đến cơ thể",
+        "Phân loại thế giới sống",
+        "Virus và vi khuẩn",
+        "Nguyên sinh vật"
+      ]
+    },
+    {
+      "id": "history",
+      "name": "Lịch sử",
+      "shortName": "Sử",
+      "teacher": "Thầy Bùi Đức Long",
+      "everyDays": 4,
+      "titles": [
+        "Lịch sử là gì",
+        "Thời gian trong lịch sử",
+        "Nguồn gốc loài người",
+        "Xã hội nguyên thuỷ"
+      ]
+    },
+    {
+      "id": "geography",
+      "name": "Địa lý",
+      "shortName": "Địa",
+      "teacher": "Cô Hoàng Thu Trang",
+      "everyDays": 3,
+      "titles": [
+        "Hệ thống kinh, vĩ tuyến",
+        "Bản đồ",
+        "Kí hiệu bản đồ",
+        "Lược đồ trí nhớ",
+        "Trái Đất trong hệ Mặt Trời"
+      ]
+    }
+  ],
+  "assignmentRules": {
+    "historyDays": 120,
+    "dueInDays": 6
+  },
+  "submissionRules": {
+    "diligenceMin": 0.35,
+    "diligenceMax": 1,
+    "lateShare": 0.15,
+    "scoreMin": 5,
+    "scoreMax": 10
+  }
+}
