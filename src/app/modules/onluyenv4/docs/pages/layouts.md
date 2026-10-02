@@ -58,7 +58,7 @@ Menu ba vai là **mã** (`nav-menus.ts`), không phải dữ liệu mẫu.
 | Nội dung      | `<main>` chứa `<router-outlet />`                                                                                                                                                                 |
 | Navbar đáy    | `app-mobile-sidebar`, chỉ dưới `md`: 4 mục đầu nhóm `main` + nút Menu mở tấm chứa phần còn lại (cả nhóm `footer`), tài khoản, Cài đặt, Đăng xuất                                                  |
 | Đặt một lần   | `ol-progress-bar-top` · `ol-loading-overlay` · `ol-alert-dialog`                                                                                                                                  |
-| Nền           | hoạ tiết SVG lặp (`.onluyenv4-stage` trong `layout.component.css`)                                                                                                                                |
+| Nền           | `bg-neutral-secondary`; hoạ tiết SVG lặp CHỈ ở Trang chủ (`/onluyenv4`, `/onluyenv4/home-<vai>s`) — lớp `onluyenv4-stage--pattern` theo `showPattern()`                                           |
 
 Tiêu đề và mục sáng suy từ URL: `activeId` khớp `route` **dài nhất** trong menu
 của vai hiện tại; không khớp thì tiêu đề là "Trang chủ".
@@ -83,6 +83,9 @@ của vai hiện tại; không khớp thì tiêu đề là "Trang chủ".
 - Id mục menu = slug URL (spec `auth/role.guard.spec.ts` gác).
 - Icon menu dùng tên có tiền tố bộ (`solar:…-bold-duotone`).
 - Ô đã học trong streak-menu dùng `bg-brand` thay `#155dfc` — `structure.md` mục 12.
+
+- Hoạ tiết nền chỉ ở Trang chủ, các trang khác nền mặc định (người dùng 2026-10-02).
+  `showPattern()` so đường dẫn, không import route của `modules/home/`.
 
 ## 6. Còn nợ
 
@@ -120,6 +123,7 @@ của vai hiện tại; không khớp thì tiêu đề là "Trang chủ".
 
 ## 8. Luật khi sửa trang này
 
+- Hoạ tiết nền chỉ bật ở Trang chủ (`showPattern()` trong `layout.component.ts`); đổi slug trang chủ thì sửa regex ở đó và spec `hoạ tiết nền`.
 - Thêm mục menu thì sửa cả `common/models/nav-menus.ts` lẫn `onluyenv4.routes.ts`; `route` và `path` khớp từng ký tự, `id` = slug, route có `canMatch` gồm đúng các vai có mục đó.
 - Không đặt `ol-alert-dialog`, `ol-loading-overlay`, `ol-progress-bar-top` ở màn con — khung đã có một bản.
 - Đổi bề rộng menu thì đổi ở `navWidth()` trong `layout.component.ts`; mọi vùng đọc `--sidebar-width`.

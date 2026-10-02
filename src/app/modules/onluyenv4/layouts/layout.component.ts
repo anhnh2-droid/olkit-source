@@ -118,6 +118,16 @@ export class LayoutComponent {
   private readonly currentUrl = signal<string>(this.router.url);
 
   /** Id mục menu đang mở — suy từ đường dẫn, không giữ trạng thái riêng. */
+  /**
+   * Hoạ tiết nền chỉ ở Trang chủ (`/onluyenv4` và trang chủ theo vai
+   * `/onluyenv4/home-<vai>s`); mọi trang khác nền mặc định — người dùng yêu
+   * cầu 2026-10-02. So theo đường dẫn chứ không import route của `modules/`
+   * (khung không phụ thuộc màn).
+   */
+  readonly showPattern = computed(() =>
+    /^\/onluyenv4(\/home-[a-z]+)?\/?$/.test(this.currentUrl().split(/[?#]/)[0]),
+  );
+
   readonly activeId = computed(() => {
     const url = this.currentUrl().split('?')[0];
     const items = this.config().groups.flatMap((group) => group.items);
