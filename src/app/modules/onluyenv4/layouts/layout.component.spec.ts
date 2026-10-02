@@ -1,0 +1,256 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
+import { provideRouter } from '@angular/router';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { LayoutComponent } from './layout.component';
+import { MobileSidebarComponent } from './mobile-sidebar/mobile-sidebar.component';
+import { SidebarComponent } from './sidebar/sidebar.component';
+import { CurrentUserService } from '../common/services/current-user.service';
+
+/**
+ * jsdom không có `window.matchMedia`. Component gọi nó ngay lúc khởi tạo
+ * trường nên thiếu là 14/14 đỏ ở constructor, chẳng test được gì.
+ *
+ * Bản giả nhận `matches` để mỗi test tự chọn màn rộng hay hẹp, và giữ lại
+ * trình nghe để test bắn sự kiện đổi bề ngang mà không cần trình duyệt thật.
+ */
+function stubMatchMedia(matches: boolean): { fire: (next: boolean) => void } {
+  const listeners = new Set<(e: MediaQueryListEvent) => void>();
+  const list = {
+    matches,
+    media: '',
+    addEventListener: (_: string, fn: (e: MediaQueryListEvent) => void) => listeners.add(fn),
+    removeEventListener: (_: string, fn: (e: MediaQueryListEvent) => void) => listeners.delete(fn),
+  };
+  (window as unknown as { matchMedia: unknown }).matchMedia = () => list;
+  return {
+    fire: (next: boolean) => {
+      list.matches = next;
+      listeners.forEach((fn) => fn({ matches: next } as MediaQueryListEvent));
+    },
+  };
+}
+
+/**
+ * Khung app — khoá phần GHÉP: ba phần con có mặt, trạng thái dùng chung chảy
+ * đúng chiều, và những chỗ đã vỡ hoặc dễ vỡ lại.
+ *
+ * Phần riêng của từng mảnh khoá ở spec của nó: `headerbar/` (hai hành vi theo
+ * bề ngang, đếm thông báo), `mobile-sidebar/` (navbar đáy, tấm menu),
+ * `sidebar/` (nút thu gọn).
+ *
+ * ## Khe cột và điều hướng mobile
+ *
+ * `columnOffset()` trả 3rem từ `md` trở lên và **0** dưới đó — menu trái ẩn
+ * hẳn nên chừa lề cho nó là cắt mất bề ngang không vì lý do gì. Đọc
+ * `narrowScreen.matches` thẳng trong `computed` thì KHÔNG phản ứng —
+ * `MediaQueryList` không phải signal.
+ *
+ * ## Vì sao KHÔNG kiểm màu, bo góc thật, tương phản ở đây
+ *
+ * jsdom không tính CSS (`getComputedStyle` trả rỗng) và KHÔNG có `matchMedia`
+ * — chạy lần đầu ra `window.matchMedia is not a function`, 14/14 đỏ ngay ở
+ * constructor. Spec tự dựng bản giả bên trên. Những thứ jsdom không trả lời
+ * được đã đo trên Chrome ở 6 bề ngang
+ * (1440/1280/1024/768/500/375), cả sáng lẫn tối:
+ *
+ *   desktop: header `static`, nền `rgba(0,0,0,0)`, không viền, không bóng,
+ *            cuộn thì top 16 → -260 (trôi theo trang)
+ *   mobile:  header `sticky`, nền trắng, top 0 → 0 khi cuộn; navbar `fixed`
+ *            cách đáy 0px, 5 ô, 15/15 nhãn vừa ô ở cả ba quyền
+ *   8 bề ngang (1440…320): ngưỡng chuyển đúng ở 768/767, 0 tràn, 0 cuộn ngang
+ *   tương phản 19/19 đạt AA cả hai chế độ (đối chứng dương = 21)
+ *
+ * Ở đây chỉ khoá phần jsdom trả lời được: có mặt, lớp CSS, và logic signal.
+ */
+describe('LayoutComponent', () => {
+  let fixture: ComponentFixture<LayoutComponent>;
+  let component: LayoutComponent;
+  let currentUser: CurrentUserService;
+  let media: { fire: (next: boolean) => void };
+
+  beforeEach(async () => {
+    media = stubMatchMedia(false); // mặc định: màn rộng
+    await TestBed.configureTestingModule({
+      imports: [LayoutComponent],
+      // Route BẮT HẾT, không phải mảng rỗng.
+      //
+      // Bên dưới có ca `row.click()` bấm vào một `<a routerLink>` của tấm menu
+      // (trỏ `/onluyenv4/...`, xem `nav-menus.ts`). Cú bấm kích hoạt điều
+      // hướng THẬT; với `provideRouter([])` thì không route nào khớp và phép
+      // điều hướng thất bại BẤT ĐỒNG BỘ — tới nơi sau khi Vitest đã huỷ
+      // TestBed, nên nổi lên thành `NG0205: Injector has already been
+      // destroyed`, không quy được về test nào.
+      //
+      // Đã đo: chỉ DỰNG `[routerLink]` thì vô hại, kể cả route nhiều đoạn.
+      // Chính cú BẤM mới là nguyên nhân. Test vẫn xanh 34/34 nên không ai
+      // thấy, chỉ có dòng "Errors 1" kèm cảnh báo dương tính giả.
+      // `check:spec-router` gác chuyện này.
+      providers: [provideRouter([{ path: '**', children: [] }])],
+    }).compileComponents();
+
+    currentUser = TestBed.inject(CurrentUserService);
+    // Service giữ quyền ở tầng gốc nên KHÔNG tự đặt lại giữa các test —
+    // test trước đổi sang 'teacher' thì test sau thừa hưởng, và nó sẽ đỏ vì
+    // lý do chẳng liên quan.
+    currentUser.setRole('student');
+
+    fixture = TestBed.createComponent(LayoutComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  /** Đối chứng dương: nếu khối này đỏ thì mọi khẳng định bên dưới vô nghĩa. */
+  it('dựng được ba vùng: menu, thanh trên, nội dung', () => {
+    const el: HTMLElement = fixture.nativeElement;
+    expect(el.querySelector('ol-app-nav')).toBeTruthy();
+    expect(el.querySelector('header')).toBeTruthy();
+    expect(el.querySelector('main')).toBeTruthy();
+  });
+
+  /**
+   * Khung PHẢI có chỗ cắm cho màn nghiệp vụ.
+   *
+   * Không có `<router-outlet />` thì mọi đường dẫn con render ra khung rỗng:
+   * menu và thanh trên vẫn đúng, chỉ phần ruột trắng trơn. Build xanh, e2e
+   * cũng có thể xanh vì trang vẫn đủ chữ từ khung — nên phải khoá ở đây.
+   */
+  it('có router-outlet để màn nghiệp vụ cắm vào', () => {
+    const main = (fixture.nativeElement as HTMLElement).querySelector('main');
+    expect(main).toBeTruthy();
+    expect(main!.querySelector('router-outlet')).toBeTruthy();
+  });
+
+  /**
+   * Ba phần tử dùng chung, mỗi thứ CHỈ MỘT trong cả ứng dụng.
+   *
+   * Đặt ở từng màn thì chuyển trang có lúc hai cái chồng nhau. Thiếu thì
+   * `LoadingService` và `DialogService` gọi vào hư không: không lỗi, không
+   * hiệu ứng, và `await dialog.confirm()` treo mãi vì không ai bấm được nút.
+   */
+  it('có đủ ba phần tử dùng chung: thanh tải, lớp phủ, hộp xác nhận', () => {
+    const el: HTMLElement = fixture.nativeElement;
+
+    expect(el.querySelectorAll('ol-progress-bar-top').length).toBe(1);
+    expect(el.querySelectorAll('ol-loading-overlay').length).toBe(1);
+
+    // Hộp xác nhận dựng theo yêu cầu nên lúc rảnh KHÔNG có trong DOM
+    expect(el.querySelector('ol-alert-dialog')).toBeNull();
+  });
+
+  it('cột cha chừa chỗ cho navbar đáy — navbar `fixed` không chiếm chỗ', () => {
+    const header = fixture.nativeElement.querySelector('header') as HTMLElement;
+    // Host `app-headerbar` là `contents` — cột flex là cha của host
+    const column = header.closest('app-headerbar')!.parentElement as HTMLElement;
+
+    expect(column.className).toContain('pb-24');
+    expect(column.className).toContain('md:pb-4');
+  });
+
+  describe('trạng thái chảy xuống phần con', () => {
+    it('thu gọn ở menu trái ghi ngược lên khung — `[(collapsed)]` hai chiều', () => {
+      const sidebar = fixture.debugElement.query(By.directive(SidebarComponent))
+        .componentInstance as SidebarComponent;
+
+      sidebar.collapsed.set(true);
+      fixture.detectChanges();
+
+      expect(component.collapsed()).toBe(true);
+      expect(component.navWidth()).toBe('70px');
+    });
+
+    it('tiêu đề thanh trên là nhãn mục đang mở', () => {
+      const h1 = (fixture.nativeElement as HTMLElement).querySelector('header h1')!;
+      expect(h1.textContent!.trim()).toBe(component.activeLabel());
+    });
+  });
+
+  describe('tấm menu mobile — khung giữ trạng thái', () => {
+    const sheet = () =>
+      fixture.debugElement.query(By.directive(MobileSidebarComponent))
+        .componentInstance as MobileSidebarComponent;
+
+    it('bấm nút Menu thì khung thấy tấm mở — `[(menuOpen)]` hai chiều', () => {
+      const menuButton = fixture.nativeElement.querySelector(
+        'button[aria-controls="mobile-menu-sheet"]',
+      ) as HTMLButtonElement;
+
+      menuButton.click();
+      fixture.detectChanges();
+
+      expect(component.menuOpen()).toBe(true);
+      expect(sheet().menuOpen()).toBe(true);
+      expect(fixture.nativeElement.querySelector('#mobile-menu-sheet')).toBeTruthy();
+    });
+
+    it('vượt ngưỡng sang desktop thì đóng tấm', () => {
+      component.menuOpen.set(true);
+
+      media.fire(false); // sang màn rộng
+
+      // Để kẹt `true` là lớp phủ vẫn tính toán và `aria-expanded` nói dối
+      expect(component.menuOpen()).toBe(false);
+    });
+  });
+
+  describe('khe cột co theo bề ngang màn', () => {
+    it('màn rộng: khe 3rem, chừa chỗ cho nút thu gọn', () => {
+      expect(component.columnOffset()).toBe('calc(var(--sidebar-width) + 3rem)');
+    });
+
+    it('vượt ngưỡng sang màn hẹp: khe về 0 vì menu trái ẩn hẳn', () => {
+      media.fire(true);
+
+      // Chừa lề cho một menu đã ẩn là cắt mất bề ngang không vì lý do gì
+      expect(component.columnOffset()).toBe('0px');
+      expect(component.collapsed()).toBe(true);
+    });
+
+    it('quay lại màn rộng thì khe giãn ra, không kẹt ở 0', () => {
+      media.fire(true);
+      media.fire(false);
+
+      expect(component.columnOffset()).toBe('calc(var(--sidebar-width) + 3rem)');
+    });
+  });
+
+  describe('bề rộng menu', () => {
+    it('đổi theo cờ thu gọn', () => {
+      expect(component.navWidth()).toBe('270px');
+
+      component.collapsed.set(true);
+
+      expect(component.navWidth()).toBe('70px');
+    });
+  });
+
+  describe('đổi quyền', () => {
+    it('menu đổi theo quyền, lấy từ CurrentUserService', () => {
+      const beforeIds = component
+        .config()
+        .groups.flatMap((group) => group.items)
+        .map((item) => item.id);
+
+      currentUser.setRole('teacher');
+
+      const afterIds = component
+        .config()
+        .groups.flatMap((group) => group.items)
+        .map((item) => item.id);
+
+      expect(afterIds).not.toEqual(beforeIds);
+    });
+
+    /**
+     * `activeId` suy từ ĐƯỜNG DẪN, không giữ trạng thái riêng.
+     *
+     * Bản trước giữ một signal `activeId` và tự đặt khi bấm menu — hai nguồn
+     * sự thật, và vào thẳng một địa chỉ thì mục menu không sáng.
+     */
+    it('activeId suy từ đường dẫn chứ không phải trạng thái riêng', () => {
+      expect(component.activeId).toBeDefined();
+      // Ở route rỗng trong test, không mục nào khớp nên trả chuỗi rỗng
+      expect(typeof component.activeId()).toBe('string');
+    });
+  });
+});

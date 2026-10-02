@@ -1,18 +1,18 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { OlIcon } from '@edmicro/olkit';
-import type { StreakDay } from '../../common/services/streak.service';
+import type { StreakDay } from '../../../common/services/streak.service';
 
 /**
  * Ruột bảng thả xuống của nút chuỗi ngày học ở header.
  *
- * ## Vì sao tách khỏi `app-shell`
+ * ## Vì sao tách khỏi `headerbar`
  *
  * Header đã dài 148 dòng với bốn vùng; nhét thêm bảy ô và vòng lặp vào đó thì
  * không ai đọc nổi. Tách ra cũng cho phép viết spec riêng cho phần hiển thị mà
  * không phải dựng cả khung ứng dụng.
  *
- * ## Vì sao ở `layouts/` chứ không trong `modules/home/`
+ * ## Vì sao ở `layouts/headerbar/` chứ không trong `modules/home/`
  *
  * Từ 2026-09-25 chuỗi ngày học thuộc KHUNG — nó hiện ở header nên mọi màn đều
  * thấy, không còn là mảnh riêng của trang chủ.

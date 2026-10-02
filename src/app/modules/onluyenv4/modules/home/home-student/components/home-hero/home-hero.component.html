@@ -36,7 +36,7 @@
   ## Ba bậc — theo BỀ NGANG CHÍNH NÓ, không theo cửa sổ
 
   Hero đo bằng `@container`, giống `explore-grid`. Breakpoint theo cửa sổ là
-  SAI ở đây: `AppShell` cho sidebar hiện từ `md` nên hero hẹp đi ~334px kể từ
+  SAI ở đây: khung (`layouts/`) cho sidebar hiện từ `md` nên hero hẹp đi ~334px kể từ
   768px. Đo ngày 2026-09-24, cột nội dung theo bề ngang cửa sổ:
 
     cửa sổ  768 -> hero 434     cửa sổ 1024 -> hero  690
@@ -398,7 +398,7 @@
       hero  600-999px KHÔNG bản nào — cố ý, xem đoạn trên
       hero >= 1000px  bản trong khung tỷ lệ
 
-    Dải giữa rơi vào cửa sổ 1024-1200px vì sidebar của `AppShell` ăn ~334px:
+    Dải giữa rơi vào cửa sổ 1024-1200px vì sidebar của khung ăn ~334px:
     cửa sổ 1024 -> hero 690, cửa sổ 1200 -> hero 866. Đó là dải màn hình phổ
     biến, nên đừng tưởng "mất mèo" là lỗi khi nhìn thấy nó trống.
 

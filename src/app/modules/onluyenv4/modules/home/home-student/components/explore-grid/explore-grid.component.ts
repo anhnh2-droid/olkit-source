@@ -77,7 +77,7 @@ export const EXPLORE_DEFAULT_ITEMS: ExploreItem[] = [
  *
  * ## Ngưỡng cột — ĐÃ ĐO, đừng chép từ trực giác
  *
- * `AppShell` cho thanh bên hiện từ `md` (768px) và thanh đó chiếm chỗ thật,
+ * Khung (`layouts/`) cho thanh bên hiện từ `md` (768px) và thanh đó chiếm chỗ thật,
  * nên bề ngang cửa sổ KHÔNG bằng bề ngang cột nội dung. Đo trên Chrome ngày
  * 2026-09-24 (đo ở chính trang `/onluyenv4`, có in `location.port` và
  * `location.pathname` trong phép đo):

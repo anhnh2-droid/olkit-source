@@ -3,7 +3,7 @@ import { provideZonelessChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { StreakMenuComponent } from './streak-menu.component';
-import type { StreakDay } from '../../common/services/streak.service';
+import type { StreakDay } from '../../../common/services/streak.service';
 
 /**
  * Bảy ngày mẫu: bốn ngày học, HAI NGÀY NGHỈ XEN GIỮA, hôm nay đã học.

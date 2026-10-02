@@ -1,0 +1,128 @@
+<!--
+  Layout app đầy đủ: menu · thanh trên · nội dung.
+
+  `--sidebar-width` khai ở phần tử gốc, cả ba vùng đọc chung. Đổi một chỗ thì
+  thanh trên và nội dung trượt theo cùng nhịp 200ms với menu — làm bằng class
+  Tailwind thì phải khai hai nhánh ở MỌI phần tử liên quan và hiệu ứng giật.
+-->
+<!--
+  Hoạ tiết nền — 13 icon môn học lặp theo lưới 403×460.
+
+  Figma vẽ lớp này (`161:795`) bằng 192 frame rời phủ 1543×1506. Không nhúng
+  cả 192: đó là cách Figma vẽ, không phải cách web làm. Xuất MỘT ô lặp rồi để
+  `background-repeat` lo phần còn lại — 10 KB vector thuần, 0 ảnh raster.
+
+  Đặt ở khung ngoài cùng nên mọi màn trong `onluyenv4` đều có, không phải
+  khai lại ở từng trang.
+-->
+<div
+  class="onluyenv4-stage min-h-screen bg-neutral-secondary"
+  [style.--sidebar-width]="navWidth()"
+  [style.--header-height]="'64px'"
+>
+  <!--
+    Ba phần khung tách thành component con: `sidebar/` · `headerbar/` ·
+    `mobile-sidebar/` (theo mẫu `demo-v4/layouts/`).
+
+    ## Vì sao host có `contents` và `[&>*]:z-[1]`
+
+    `contents`: host không tạo hộp riêng — các khối `fixed`/`sticky` bên trong
+    vẫn là con trực tiếp của sân khấu và của cột flex như khi còn chung một
+    template, nên vị trí, `gap-4` của cột, `sticky` của header không đổi.
+
+    `[&>*]:z-[1]`: luật `.onluyenv4-stage > *` trong `layout.component.css` ép
+    MỌI con trực tiếp về `z-index: 1`, đè lên `z-30/z-40/z-50` ghi trong class.
+    Tách component thì luật đó chỉ còn chạm tới thẻ host, nên đặt lại đúng giá
+    trị ấy cho con của host — xếp lớp giữ y như trước khi tách (đo bằng
+    `getComputedStyle`: menu, nút thu gọn, navbar, lớp phủ, tấm menu đều `1`).
+    Hệ quả có sẵn từ trước: trên mobile header (`z-30`, nằm trong cột) nổi TRÊN
+    lớp phủ của tấm menu.
+  -->
+  <app-sidebar
+    class="contents [&>*]:z-[1]"
+    [config]="config()"
+    [(collapsed)]="collapsed"
+    [activeId]="activeId()"
+    (itemClick)="onItemClick($event)"
+  />
+
+  <!--
+    Cột phải: thanh trên + nội dung.
+
+    ## Desktop (từ `md`)
+
+    Lề trái = bề rộng menu + 3rem (16px lề menu + 32px chỗ nút thu gọn). Lề
+    phải và lề dưới 16px KHỚP lề menu — trước đây lề trái do biến lo còn lề
+    phải do `p-6` của `<main>` lo, ra 16px ≠ 24px, lệch sang phải thấy được.
+
+    ## Mobile (dưới `md`)
+
+    Menu trái ẩn hẳn nên `margin-inline-start` về 0 và cột chiếm trọn bề
+    ngang. `columnOffset()` lo việc đó.
+
+    `pb-24` chừa chỗ cho navbar đáy: navbar `fixed` nên KHÔNG chiếm chỗ trong
+    dòng chảy — thiếu đệm này thì nó đè lên phần cuối nội dung, và ở trang
+    dài người dùng không cuộn tới được mục cuối.
+  -->
+  <div
+    class="flex min-h-screen flex-col gap-4 p-4 pb-24 transition-[margin] duration-200 md:pb-4 md:ps-0"
+    [style.margin-inline-start]="columnOffset()"
+  >
+    <app-headerbar class="contents" [activeLabel]="activeLabel()" />
+
+    <!-- ── Nội dung ──────────────────────────────────────────────────── -->
+    <!--
+      Nội dung màn — do router quyết định.
+
+      Trước đây chỗ này nhúng cứng nội dung demo (bảng đổi quyền, thẻ số liệu,
+      khối kiểm cuộn), nên khung không dùng lại được cho màn nào khác. Nay là
+      `<router-outlet />`: khung lo menu và thanh trên, màn lo phần ruột.
+    -->
+    <main class="flex flex-1 flex-col gap-4">
+      <router-outlet />
+    </main>
+  </div>
+
+  <app-mobile-sidebar
+    class="contents [&>*]:z-[1]"
+    [activeId]="activeId()"
+    [(menuOpen)]="menuOpen"
+  />
+
+  <!--
+    ── BA PHẦN TỬ DÙNG CHUNG — mỗi thứ CHỈ MỘT trong cả ứng dụng ────────
+
+    Đặt ở khung chứ không ở từng màn. Để mỗi màn tự dựng thì chuyển trang sẽ có
+    lúc hai cái chồng nhau, và mười màn là mười bản sao của cùng một đoạn.
+  -->
+
+  <!-- Thanh tải ở đỉnh — tự chạy theo điều hướng, không chặn thao tác -->
+  <ol-progress-bar-top />
+
+  <!-- Lớp phủ chặn thao tác — chỉ khi thao tác tiếp theo sẽ hỏng nếu bấm tiếp -->
+  <ol-loading-overlay
+    [loading]="loading.blocking()"
+    [text]="loading.blockingMessage()"
+    [fullscreen]="true"
+  />
+
+  <!--
+    Hộp xác nhận dùng chung — mở bằng `DialogService.confirm()`.
+
+    Thư viện không có dialog service: `ol-alert-dialog` mở bằng `[(isOpen)]` ở
+    component cha. Một hộp ở đây thay cho mỗi màn tự khai một cái.
+  -->
+  @if (confirmDialog(); as confirm) {
+    <ol-alert-dialog
+      [isOpen]="true"
+      [heading]="confirm.heading"
+      [description]="confirm.description ?? ''"
+      [tone]="confirm.tone ?? 'danger'"
+      [confirmText]="confirm.confirmText ?? 'Xác nhận'"
+      [cancelText]="confirm.cancelText ?? 'Huỷ'"
+      (confirm)="onConfirmAccept()"
+      (cancel)="onConfirmDismiss()"
+      (closed)="onConfirmDismiss()"
+    />
+  }
+</div>

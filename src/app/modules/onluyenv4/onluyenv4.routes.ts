@@ -20,7 +20,7 @@ import { PlaceholderPageComponent } from './components/placeholder-page/placehol
  * ## Hai tầng
  *
  * - **`login`** — ngoài khung, chiếm trọn màn hình
- * - **còn lại** — trong khung `AppShellComponent`; mỗi route có
+ * - **còn lại** — trong khung `LayoutComponent`; mỗi route có
  *   `canMatch: [roleGuard([...vai])]` đúng theo `layouts/nav-menus.ts`
  *   (spec `auth/role.guard.spec.ts` đối chiếu)
  *
@@ -46,7 +46,7 @@ export const ONLUYENV4_ROUTES: Routes = [
   /** Khung ứng dụng: menu trái, thanh trên, navbar đáy trên di động. */
   {
     path: '',
-    loadComponent: () => import('./layouts/app-shell.component').then((m) => m.AppShellComponent),
+    loadComponent: () => import('./layouts/layout.component').then((m) => m.LayoutComponent),
     children: [
       {
         path: '',

@@ -16,7 +16,7 @@ import {
  *
  * Năm khối, mỗi khối một component trong `../../components/`:
  * hero · chuỗi ngày học · sáu thẻ khám phá · bài kiểm tra thịnh hành. Ô truy
- * cập theo ID và hoạ tiết nền nằm ở `AppShell` vì chúng thuộc cả khu.
+ * cập theo ID và hoạ tiết nền nằm ở khung `layouts/` vì chúng thuộc cả khu.
  *
  * ## Trang này chỉ LẮP RÁP
  *

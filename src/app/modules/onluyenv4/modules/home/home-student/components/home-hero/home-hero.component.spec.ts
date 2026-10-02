@@ -94,7 +94,7 @@ describe('HomeHeroComponent', () => {
   /**
    * Ngưỡng đo theo BỀ NGANG CHÍNH HERO (`@container`), không theo cửa sổ.
    *
-   * Breakpoint viewport SAI ở đây: `AppShell` cho sidebar hiện từ 768px nên
+   * Breakpoint viewport SAI ở đây: khung (`layouts/`) cho sidebar hiện từ 768px nên
    * hero hẹp đi ~334px. Đo 2026-09-24: cửa sổ 768 -> hero 434, cửa sổ 1024 ->
    * hero 690, cửa sổ 1200 -> hero 866. Dùng `sm:`/`lg:` thì 768px kích hoạt
    * luật của "640px trở lên" trong khi hero chỉ còn 434px — cả ba nhãn vỡ
