@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { RESUME_TEST_ID, buildTestPage, findTest } from './test-builder';
-import { type TestListQuery, TestStatus } from './test.types';
+import { type TestListQuery, TestStatus } from '../models/test.types';
 
 const query = (over: Partial<TestListQuery> = {}): TestListQuery => ({
   subjectId: 'TOANTHPT',

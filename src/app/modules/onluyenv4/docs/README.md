@@ -72,7 +72,7 @@ Dùng chung `PlaceholderPageComponent`. Thư mục dự kiến và dữ liệu g
 ## Nguồn sự thật
 
 - Route cấp một + vai: [`../onluyenv4.routes.ts`](../onluyenv4.routes.ts)
-- Menu ba vai: [`../layouts/nav-menus.ts`](../layouts/nav-menus.ts)
+- Menu ba vai: [`../common/models/nav-menus.ts`](../common/models/nav-menus.ts)
 - Route con: `modules/<nhóm>/<nhóm>.routes.ts`
 
 Tài liệu lệch mã thì **mã đúng** — sửa tài liệu cho khớp.

@@ -14,8 +14,8 @@ import {
   StudentSort,
   TeacherReportClasses,
   TeacherReportContext,
-} from './report.types';
-import REPORTS from '../data/reports.json';
+} from '../models/report.types';
+import REPORTS from './reports.json';
 
 /**
  * Bộ sinh dữ liệu mẫu màn "Báo cáo giáo viên bộ môn" — hàm THUẦN, đồng bộ.

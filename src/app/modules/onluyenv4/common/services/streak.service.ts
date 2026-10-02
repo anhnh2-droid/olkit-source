@@ -1,21 +1,6 @@
 import { Injectable, computed, signal } from '@angular/core';
-import { STREAK_HISTORY, STREAK_REPORT } from '../models/layout-data';
-import type { StreakDayItem, StreakReport } from '../models/layout.types';
-
-/**
- * Một ô trong dải bảy ngày, đã sẵn sàng để vẽ.
- *
- * Khác `StreakDayItem` (`date: string`, `isDone`): đây là kiểu VIEW, nhãn đã
- * dịch sang tiếng Việt và cờ `today` đã tính sẵn.
- */
-export interface StreakDay {
-  /** Nhãn hiện dưới ô: "T3".."CN", riêng hôm nay là "Nay". */
-  label: string;
-  /** Hôm đó có học không. */
-  done: boolean;
-  /** Đúng một ngày trong bảy ngày là hôm nay. */
-  today: boolean;
-}
+import { STREAK_HISTORY, STREAK_REPORT } from '../data/layout-data';
+import type { StreakDay, StreakDayItem, StreakReport } from '../models/layout.types';
 
 /**
  * Chuỗi ngày học của người dùng — dùng ở header (mọi màn) và trang `/streak`.

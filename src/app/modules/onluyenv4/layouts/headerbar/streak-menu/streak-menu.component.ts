@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { OlIcon } from '@edmicro/olkit';
-import type { StreakDay } from '../../../common/services/streak.service';
+import type { StreakDay } from '../../../common/models/layout.types';
 
 /**
  * Ruột bảng thả xuống của nút chuỗi ngày học ở header.

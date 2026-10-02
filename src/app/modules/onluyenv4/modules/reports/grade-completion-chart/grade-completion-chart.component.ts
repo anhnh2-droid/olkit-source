@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { formatScore } from '../../../common/models/report-format';
+import { formatScore } from '../../../common/functions/report-format';
 
 export interface GradeBar {
   id: string;

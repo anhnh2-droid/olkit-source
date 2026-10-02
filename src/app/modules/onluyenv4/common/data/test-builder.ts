@@ -1,7 +1,7 @@
-import TESTS from '../data/tests.json';
+import TESTS from './tests.json';
 import { TEST_SUBJECTS } from './subjects-data';
-import type { TestItem, TestListQuery, TestPage } from './test.types';
-import { TestStatus } from './test.types';
+import type { TestItem, TestListQuery, TestPage } from '../models/test.types';
+import { TestStatus } from '../models/test.types';
 
 /**
  * Sinh danh sách đề từ `common/data/tests.json` + `common/data/subjects.json` — hàm

@@ -1,5 +1,5 @@
 import type { BadgeColor, ButtonColor } from '@edmicro/olkit';
-import { TestStatus } from './test.types';
+import { TestStatus } from '../models/test.types';
 
 /** Việc học sinh làm tiếp với một đề. */
 export type TestAction = 'start' | 'resume' | 'result';

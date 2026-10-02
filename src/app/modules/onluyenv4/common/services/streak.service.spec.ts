@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { STREAK_HISTORY, buildStreakHistory, longestStreakIn } from '../models/layout-data';
+import { STREAK_HISTORY, buildStreakHistory, longestStreakIn } from '../data/layout-data';
 import { StreakService } from './streak.service';
 
 /**

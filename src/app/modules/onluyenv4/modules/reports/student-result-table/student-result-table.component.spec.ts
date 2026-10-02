@@ -2,7 +2,7 @@ import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { TEACHER_REPORT_CONTEXT, buildClassStudents } from '../../../common/models/report-builder';
+import { TEACHER_REPORT_CONTEXT, buildClassStudents } from '../../../common/data/report-builder';
 import type { StudentReportRow, StudentSort } from '../../../common/models/report.types';
 import { StudentResultTableComponent } from './student-result-table.component';
 

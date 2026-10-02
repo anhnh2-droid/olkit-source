@@ -1,7 +1,7 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { findTest } from '../../../../common/models/test-builder';
+import { findTest } from '../../../../common/data/test-builder';
 import { formatClock, formatWait } from '../../../../common/functions/countdown';
 import { PlayerHeaderComponent } from './player-header.component';
 

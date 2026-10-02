@@ -1,7 +1,7 @@
 import { Component, provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { RESUME_TEST_ID, findTest } from '../../../../common/models/test-builder';
+import { RESUME_TEST_ID, findTest } from '../../../../common/data/test-builder';
 import { TestGuideModalComponent } from './test-guide-modal.component';
 
 /** Tên đề thật từ bộ sinh đề — đúng thứ trang truyền vào `testTitle`. */

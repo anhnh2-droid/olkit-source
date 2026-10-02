@@ -17,7 +17,6 @@ Nguồn thiết kế: Figma `ol-app-nav` `#5303:30109` (menu); Figma
 ```
 layouts/                            theo mẫu demo-v4/layouts/
 ├── layout.component.ts|html|css|spec.ts   khung: trạng thái chung, outlet, 3 phần tử đặt một lần, nền
-├── nav-menus.ts                    NAV_MENUS (3 vai); id mục = slug URL
 ├── sidebar/sidebar.component.ts|html|spec.ts          menu trái + nút thu gọn (từ md)
 ├── headerbar/headerbar.component.ts|html|spec.ts      thanh trên
 │   └── streak-menu/streak-menu.component.ts|html|spec.ts   bảng thả xuống của nút lửa
@@ -29,9 +28,9 @@ common/
 │   ├── loading.service.ts          lớp phủ + thanh tải đỉnh
 │   ├── notify.service.ts           toast
 │   └── streak.service.ts           số ngày cho nút lửa (đồng bộ)
-├── models/  user-role.ts · layout.types.ts · layout-data.ts
+├── models/  user-role.ts · layout.types.ts · nav-menus.ts (NAV_MENUS 3 vai; id mục = slug URL)
 ├── functions/date.ts
-└── data/layout.json                thông báo + luật sinh chuỗi ngày học
+└── data/layout.json · layout-data.ts   thông báo + luật sinh chuỗi ngày học
 auth/role.guard.ts                  chặn quyền theo vai (đang tắt)
 components/forbidden-page/          đích khi vai không được vào
 src/assets/images/onluyenv4/pattern-tile.svg   hoạ tiết nền
@@ -121,7 +120,7 @@ của vai hiện tại; không khớp thì tiêu đề là "Trang chủ".
 
 ## 8. Luật khi sửa trang này
 
-- Thêm mục menu thì sửa cả `layouts/nav-menus.ts` lẫn `onluyenv4.routes.ts`; `route` và `path` khớp từng ký tự, `id` = slug, route có `canMatch` gồm đúng các vai có mục đó.
+- Thêm mục menu thì sửa cả `common/models/nav-menus.ts` lẫn `onluyenv4.routes.ts`; `route` và `path` khớp từng ký tự, `id` = slug, route có `canMatch` gồm đúng các vai có mục đó.
 - Không đặt `ol-alert-dialog`, `ol-loading-overlay`, `ol-progress-bar-top` ở màn con — khung đã có một bản.
 - Đổi bề rộng menu thì đổi ở `navWidth()` trong `layout.component.ts`; mọi vùng đọc `--sidebar-width`.
 - Phần khung mới (thanh, menu) là thư mục con của `layouts/` với đủ `.ts` · `.html` · `.spec.ts`; host đặt trong `layout.component.html` mang `contents` + `[&>*]:z-[1]` nếu chứa khối `fixed`.

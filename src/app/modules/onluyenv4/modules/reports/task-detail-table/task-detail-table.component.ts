@@ -5,7 +5,7 @@ import {
   completionTone,
   formatScore,
   scoreTone,
-} from '../../../common/models/report-format';
+} from '../../../common/functions/report-format';
 import { ScoreHistogramComponent } from '../score-histogram/score-histogram.component';
 
 interface TaskRow {

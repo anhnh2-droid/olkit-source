@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { OlCard, OlSelect, OlSidebarItem, type SelectOption } from '@edmicro/olkit';
 import type { TestSubject } from '../../../common/models/subject.types';
-import { subjectIconName } from '../../../common/models/subject-key';
+import { subjectIconName } from '../../../common/functions/subject-key';
 
 /**
  * Cột "MÔN HỌC" — Figma `458:35096`, hàng `448:3375`.

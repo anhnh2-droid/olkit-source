@@ -59,6 +59,7 @@
     "e2e": "playwright test",
     "e2e:ui": "playwright test --ui",
     "check:dong-bo-form": "node scripts/check-dong-bo-form.js",
+    "check:onluyenv4-structure": "node scripts/check-onluyenv4-structure.js",
     "check:spec-router": "node scripts/check-spec-router-rong.js"
   },
   "private": true,

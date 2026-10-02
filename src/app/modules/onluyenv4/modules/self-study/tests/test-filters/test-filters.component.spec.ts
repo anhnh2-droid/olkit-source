@@ -3,8 +3,8 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it } from 'vitest';
 import TESTS from '../../../../common/data/tests.json';
-import { DEFAULT_FILTERS, TestFilters } from '../../../../common/models/test-query';
-import { TestStatus } from '../../../../common/models/test.types';
+import { DEFAULT_FILTERS } from '../../../../common/functions/test-query';
+import { TestFilters, TestStatus } from '../../../../common/models/test.types';
 import { TestFiltersComponent } from './test-filters.component';
 
 describe('TestFiltersComponent', () => {

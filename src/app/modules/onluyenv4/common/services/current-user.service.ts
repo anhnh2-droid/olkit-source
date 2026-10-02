@@ -1,5 +1,5 @@
 import { Injectable, computed, signal } from '@angular/core';
-import { NAV_MENUS } from '../../layouts/nav-menus';
+import { NAV_MENUS } from '../models/nav-menus';
 import { ROLE_LABELS, UserRole } from '../models/user-role';
 
 /**

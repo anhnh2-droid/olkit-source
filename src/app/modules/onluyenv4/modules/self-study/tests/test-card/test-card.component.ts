@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { OlBadge, OlButton, OlCard, OlIcon } from '@edmicro/olkit';
 import type { TestItem } from '../../../../common/models/test.types';
-import { testStatusView } from '../../../../common/models/test-status';
+import { testStatusView } from '../../../../common/functions/test-status';
 
 /**
  * Một thẻ đề — Figma `458:38949`.

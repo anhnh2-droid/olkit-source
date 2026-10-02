@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { TestStatus } from './test.types';
+import { TestStatus } from '../models/test.types';
 import { testStatusView } from './test-status';
 
 describe('testStatusView', () => {

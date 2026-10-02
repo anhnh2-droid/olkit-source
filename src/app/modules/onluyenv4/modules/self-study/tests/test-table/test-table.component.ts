@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
 import { OlBadge, OlButton, OlIcon, OlTable, OlTableRow } from '@edmicro/olkit';
 import type { TestGroup, TestItem } from '../../../../common/models/test.types';
-import { testStatusView } from '../../../../common/models/test-status';
+import { testStatusView } from '../../../../common/functions/test-status';
 
 type SortKey = 'title' | 'group' | 'duration' | 'status';
 

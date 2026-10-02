@@ -1,5 +1,5 @@
 import type { BadgeColor, ProgressColor } from '@edmicro/olkit';
-import type { ReportThresholds, StudentRating } from './report.types';
+import type { ReportThresholds, ReportTone, StudentRating } from '../models/report.types';
 
 /**
  * Định dạng và tô màu cho màn báo cáo.
@@ -18,8 +18,6 @@ import type { ReportThresholds, StudentRating } from './report.types';
  * lệch cả design system của chính nó (`--success: #007A55`, `--danger:
  * #C70036`) và không đổi theo chế độ tối.
  */
-
-export type ReportTone = 'success' | 'brand' | 'warning' | 'danger' | 'neutral' | 'muted';
 
 /** Điểm thang 10, dấu thập phân theo `subject.decimalSeparator`. `null` → "—". */
 export function formatScore(value: number | null, separator = ','): string {

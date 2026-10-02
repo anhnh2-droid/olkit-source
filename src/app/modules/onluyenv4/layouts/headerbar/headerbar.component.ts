@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { OlDropdown, OlIcon, OlInput } from '@edmicro/olkit';
 import { CurrentUserService } from '../../common/services/current-user.service';
 import { StreakService } from '../../common/services/streak.service';
-import { NOTIFICATIONS } from '../../common/models/layout-data';
+import { NOTIFICATIONS } from '../../common/data/layout-data';
 import type { NotificationItem } from '../../common/models/layout.types';
 import { StreakMenuComponent } from './streak-menu/streak-menu.component';
 

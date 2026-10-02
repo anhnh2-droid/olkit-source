@@ -29,3 +29,18 @@ export interface StreakReport {
   /** Đúng bảy phần tử, cũ nhất trước. */
   days: StreakDayItem[];
 }
+
+/**
+ * Một ô trong dải bảy ngày, đã sẵn sàng để vẽ.
+ *
+ * Khác `StreakDayItem` (`date: string`, `isDone`): đây là kiểu VIEW, nhãn đã
+ * dịch sang tiếng Việt và cờ `today` đã tính sẵn.
+ */
+export interface StreakDay {
+  /** Nhãn hiện dưới ô: "T3".."CN", riêng hôm nay là "Nay". */
+  label: string;
+  /** Hôm đó có học không. */
+  done: boolean;
+  /** Đúng một ngày trong bảy ngày là hôm nay. */
+  today: boolean;
+}

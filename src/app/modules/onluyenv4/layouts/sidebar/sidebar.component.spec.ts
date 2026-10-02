@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { SidebarComponent } from './sidebar.component';
-import { NAV_MENUS } from '../nav-menus';
+import { NAV_MENUS } from '../../common/models/nav-menus';
 
 /**
  * Menu trái — khoá nút thu gọn ở khe giữa menu và nội dung.

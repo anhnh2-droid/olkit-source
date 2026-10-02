@@ -1,6 +1,6 @@
-import HOME from '../data/home.json';
+import HOME from './home.json';
 import { epochInDays } from '../functions/date';
-import type { Assignment, TrendingTestItem } from './home.types';
+import type { Assignment, TrendingTestItem } from '../models/home.types';
 
 /**
  * Dữ liệu mẫu trang chủ học sinh — đọc `common/data/home.json`.

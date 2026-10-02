@@ -1,19 +1,5 @@
 import type { ParamMap, Params } from '@angular/router';
-import { TestListQuery, TestStatus } from './test.types';
-
-/** Kiểu xem danh sách đề. */
-export type TestViewMode = 'grid' | 'table';
-
-/** Bộ lọc của màn danh sách, trừ môn học (môn nằm trên đường dẫn). */
-export interface TestFilters {
-  province: string;
-  group: string;
-  status: TestStatus | null;
-  q: string;
-  page: number;
-  pageSize: number;
-  view: TestViewMode;
-}
+import { TestFilters, TestListQuery, TestStatus, TestViewMode } from '../models/test.types';
 
 export const PAGE_SIZES = [20, 50] as const;
 

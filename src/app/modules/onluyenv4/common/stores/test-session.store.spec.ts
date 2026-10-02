@@ -1,7 +1,7 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { RESUME_TEST_ID, findTest } from '../models/test-builder';
+import { RESUME_TEST_ID, findTest } from '../data/test-builder';
 import { StepStatus, TestStatus } from '../models/test.types';
 import { TestSessionStore } from './test-session.store';
 

@@ -1,7 +1,7 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { TEACHER_REPORT_CONTEXT, buildClassTasks } from '../../../common/models/report-builder';
+import { TEACHER_REPORT_CONTEXT, buildClassTasks } from '../../../common/data/report-builder';
 import type { ClassTaskReport } from '../../../common/models/report.types';
 import { TaskDetailTableComponent } from './task-detail-table.component';
 
