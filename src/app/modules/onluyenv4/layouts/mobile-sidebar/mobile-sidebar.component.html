@@ -1,0 +1,185 @@
+<!--
+  ── NAVBAR ĐÁY — chỉ mobile ─────────────────────────────────────────
+
+  Dưới `md` menu trái ẩn hẳn, nên đây là toàn bộ điều hướng: 4 chức năng
+  chính + nút Menu gom phần còn lại.
+
+  ## Vì sao 4 mục chứ không 5
+
+  Ô thứ năm là nút Menu, luôn có. 5 ô trên màn 375px cho mỗi ô 75px — vừa
+  đủ icon 24px và một dòng chữ 10px không xuống dòng. Thêm mục thứ 5 nữa là
+  6 ô, mỗi ô 62px, nhãn bắt đầu bị cắt.
+
+  ## `fixed` chứ không `sticky`
+
+  `sticky` cần phần tử nằm trong dòng chảy cuộn; navbar phải bám đáy MÀN
+  HÌNH kể cả khi nội dung ngắn hơn một màn. Bù lại nó không chiếm chỗ, nên
+  cột nội dung có `pb-24`.
+
+  `pb-[env(safe-area-inset-bottom)]` chừa vùng thanh vuốt của iPhone — thiếu
+  thì hàng nhãn nằm dưới thanh đó, bấm vào lại vuốt ra màn hình chính.
+-->
+<nav
+  class="fixed inset-x-0 bottom-0 z-40 flex items-stretch border-t border-default bg-neutral-primary pb-[env(safe-area-inset-bottom)] md:hidden"
+  aria-label="Điều hướng chính"
+>
+  @for (item of primaryItems(); track item.id) {
+    <a
+      [routerLink]="item.route"
+      class="flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 py-2 transition-colors"
+      [class]="activeId() === item.id ? 'text-fg-brand' : 'text-body-subtle hover:text-heading'"
+      [attr.aria-current]="activeId() === item.id ? 'page' : null"
+      [attr.aria-label]="item.label"
+      (click)="onItemClick(item)"
+    >
+      <ol-icon [name]="item.icon" size="base" />
+      <!--
+        Hiện `shortLabel`, đọc `label`.
+
+        Đo ở 375px: ô rộng 75px, nhãn dài hơn ~10 ký tự bị cắt cụt — "Lịch
+        học trực tuyến" cần 95px. 8/15 nhãn của ba quyền mẫu vượt ngưỡng.
+
+        `aria-label` giữ tên đầy đủ trên nút: trình đọc màn hình đọc nó
+        thay vì chữ bên trong, nên người dùng vẫn nghe "Lịch học trực
+        tuyến" chứ không phải "Lịch học".
+      -->
+      <span class="w-full truncate px-0.5 text-center text-2xs leading-tight">
+        {{ item.shortLabel ?? item.label }}
+      </span>
+    </a>
+  }
+
+  <!--
+    Nút Menu — ô cuối bên phải, mở tấm trượt chứa phần còn lại.
+
+    Mang `aria-expanded` và `aria-controls` để trình đọc màn hình biết nó
+    điều khiển một vùng đóng/mở, không phải một liên kết điều hướng.
+  -->
+  <button
+    type="button"
+    class="flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 py-2 transition-colors"
+    [class]="menuOpen() ? 'text-fg-brand' : 'text-body-subtle hover:text-heading'"
+    [attr.aria-expanded]="menuOpen()"
+    aria-controls="mobile-menu-sheet"
+    (click)="menuOpen.set(!menuOpen())"
+  >
+    <ol-icon name="solar:hamburger-menu-bold-duotone" size="base" />
+    <span class="w-full truncate px-0.5 text-center text-2xs leading-tight">Menu</span>
+  </button>
+</nav>
+
+<!--
+  ── TẤM MENU TRƯỢT LÊN — chỉ mobile ─────────────────────────────────
+
+  Chứa: tài khoản · các chức năng KHÔNG lên navbar · cài đặt · đăng xuất.
+
+  ## Vì sao trượt từ dưới chứ không từ bên trái
+
+  Nút mở nằm ở đáy phải. Tấm trượt lên từ cùng phía là đi theo ngón tay;
+  trượt ra từ bên trái bắt mắt nhảy chéo qua màn hình.
+
+  ## Lớp phủ là `<button>` chứ không `<div>`
+
+  Bấm ra ngoài để đóng phải bấm được cả bằng bàn phím. `<div (click)>` không
+  nhận focus, người dùng bàn phím kẹt trong tấm.
+
+  `@if` chứ không ẩn bằng class: ẩn bằng `hidden` thì các nút bên trong vẫn
+  tab tới được dù không nhìn thấy — đúng lỗi đã mắc với 62 liên kết vô hình.
+-->
+@if (menuOpen()) {
+  <button
+    type="button"
+    class="fixed inset-0 z-40 cursor-default bg-black/40 md:hidden"
+    aria-label="Đóng menu"
+    (click)="menuOpen.set(false)"
+  ></button>
+
+  <div
+    id="mobile-menu-sheet"
+    class="fixed inset-x-0 bottom-0 z-50 max-h-[80vh] overflow-y-auto rounded-t-lg bg-neutral-primary pb-[env(safe-area-inset-bottom)] shadow-2xl md:hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Menu"
+  >
+    <!-- Vạch kéo: dấu hiệu quen thuộc cho biết tấm này đóng/mở được -->
+    <div class="flex justify-center pt-2.5">
+      <span class="h-1 w-10 rounded-full bg-neutral-tertiary" aria-hidden="true"></span>
+    </div>
+
+    <!-- Tài khoản -->
+    @if (config().user; as user) {
+      <button
+        type="button"
+        class="flex w-full cursor-pointer items-center gap-3 p-4 text-start transition-colors hover:bg-neutral-secondary"
+        (click)="menuOpen.set(false)"
+      >
+        <span
+          class="flex size-11 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-semibold text-white"
+        >
+          {{ userInitials() }}
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="block truncate text-sm font-semibold text-heading">{{ user.name }}</span>
+          @if (user.subtitle) {
+            <span class="block truncate text-xs text-body-subtle">{{ user.subtitle }}</span>
+          }
+        </span>
+        <ol-icon name="solar:alt-arrow-right-linear" size="sm" class="shrink-0 text-body-subtle" />
+      </button>
+    }
+
+    <!-- Chức năng còn lại: những mục KHÔNG lên navbar -->
+    @if (overflowItems().length > 0) {
+      <div class="border-t border-default py-1">
+        @for (item of overflowItems(); track item.id) {
+          <a
+            [routerLink]="item.route"
+            class="flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-start transition-colors"
+            [class]="
+              activeId() === item.id
+                ? 'bg-brand-softer text-fg-brand'
+                : 'text-body hover:bg-neutral-secondary'
+            "
+            [attr.aria-current]="activeId() === item.id ? 'page' : null"
+            (click)="onItemClick(item)"
+          >
+            <ol-icon [name]="item.icon" size="base" class="shrink-0" />
+            <span class="min-w-0 flex-1 truncate text-sm">{{ item.label }}</span>
+          </a>
+        }
+      </div>
+    }
+
+    <!-- Cài đặt · Đăng xuất -->
+    <div class="border-t border-default py-1">
+      <button
+        type="button"
+        class="flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-start text-body transition-colors hover:bg-neutral-secondary"
+        (click)="menuOpen.set(false)"
+      >
+        <ol-icon name="solar:settings-bold-duotone" size="base" class="shrink-0" />
+        <span class="min-w-0 flex-1 truncate text-sm">Cài đặt</span>
+      </button>
+
+      <!--
+        Hover đổi CẢ nền LẪN chữ.
+
+        Đo `text-fg-danger` trên `bg-danger-soft`: 4,09 sáng và 4,18 tối,
+        đều dưới ngưỡng AA 4,5 — nền sáng lên mà chữ giữ nguyên bậc thì
+        tương phản tụt. Trên nền trắng lúc không hover nó vẫn 4,84, nên
+        lỗi CHỈ hiện ở trạng thái hover, dễ lọt nếu chỉ nhìn ảnh tĩnh.
+
+        `hover:text-fg-danger-strong` kéo chữ xuống rose-900 (sáng) /
+        rose-300 (tối) cho khớp nền mới.
+      -->
+      <button
+        type="button"
+        class="flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-start text-fg-danger transition-colors hover:bg-danger-soft hover:text-fg-danger-strong"
+        (click)="onLogout()"
+      >
+        <ol-icon name="solar:logout-2-bold-duotone" size="base" class="shrink-0" />
+        <span class="min-w-0 flex-1 truncate text-sm">Đăng xuất</span>
+      </button>
+    </div>
+  </div>
+}

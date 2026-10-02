@@ -1,0 +1,25 @@
+<section class="@container relative overflow-hidden rounded-lg bg-brand-soft">
+  <img
+    src="assets/images/onluyenv4/test-hero-pattern.svg"
+    alt=""
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 h-full w-full object-cover object-right"
+  />
+  <div
+    class="relative flex flex-col gap-5 p-5 @[720px]:flex-row @[720px]:items-center @[720px]:justify-between @[720px]:p-7"
+  >
+    <div class="min-w-0 @[720px]:max-w-sm">
+      <p class="text-xs font-bold uppercase tracking-widest text-fg-brand">Kiểm tra</p>
+      <h1 class="mt-2 text-2xl font-bold text-heading @[720px]:text-3xl">Đề thi sát cấu trúc</h1>
+      <p class="mt-2 text-sm text-body">Hơn 8.000 đề kiểm tra từ các trường và Sở GD&amp;ĐT.</p>
+    </div>
+
+    @if (resumeTest(); as test) {
+      <app-resume-test-card
+        class="block @[720px]:w-80 @[720px]:shrink-0"
+        [test]="test"
+        (resume)="resume.emit(test.testId)"
+      />
+    }
+  </div>
+</section>

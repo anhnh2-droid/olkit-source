@@ -2,9 +2,9 @@
 
 ## 1. Route
 
-| URL                | component                               | quyền có mục menu | trong khung?               |
-| ------------------ | --------------------------------------- | ----------------- | -------------------------- |
-| `/onluyenv4/login` | `LoginDemoComponent` (`app-login-demo`) | —                 | **không** — chiếm trọn màn |
+| URL                | component                      | quyền có mục menu | trong khung?               |
+| ------------------ | ------------------------------ | ----------------- | -------------------------- |
+| `/onluyenv4/login` | `LoginComponent` (`app-login`) | —                 | **không** — chiếm trọn màn |
 
 Khai **trước** route khung trong `onluyenv4.routes.ts`; đặt sau thì `login` rơi
 vào nhánh con của khung và hiện kèm menu.
@@ -14,7 +14,7 @@ Nguồn: bản gốc `id.onluyen.io/v3/signin`, đo trên Chrome.
 ## 2. Thư mục và file
 
 ```
-modules/login/login-demo.component.ts|html|spec.ts
+modules/login/login.component.ts|html|spec.ts
 ```
 
 ## 3. Dữ liệu
@@ -58,15 +58,15 @@ sau 1,2 giây → `error`.
 
 ## 7. Test
 
-| file                                         | gác gì                                                                                                                   |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `modules/login/login-demo.component.spec.ts` | đủ phần form, 5 lối SSO, nút mắt đổi `type` + tên trợ năng, ba trạng thái, bấm lại khi đang tải bị bỏ qua, không gọi API |
-| `e2e/onluyenv4-flows.spec.ts` nhóm 2         | bố cục, chọn loại tài khoản, nhập + hiện mật khẩu, ghi nhớ, bảng trạng thái, luồng nộp giả, nút SSO                      |
+| file                                    | gác gì                                                                                                                   |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `modules/login/login.component.spec.ts` | đủ phần form, 5 lối SSO, nút mắt đổi `type` + tên trợ năng, ba trạng thái, bấm lại khi đang tải bị bỏ qua, không gọi API |
+| `e2e/onluyenv4-flows.spec.ts` nhóm 2    | bố cục, chọn loại tài khoản, nhập + hiện mật khẩu, ghi nhớ, bảng trạng thái, luồng nộp giả, nút SSO                      |
 
 ## 8. Luật khi sửa trang này
 
 - Route `login` luôn khai trước route khung trong `onluyenv4.routes.ts`.
-- Màn đăng nhập không dùng `AppShell`, không đổi theo `.dark`.
+- Màn đăng nhập không dùng khung `layouts/`, không đổi theo `.dark`.
 - Màu nền riêng của màn đăng nhập để cục bộ trong template, không thêm vào token thư viện.
 - Lối đăng nhập ngoài dùng chữ viết tắt; không dùng tên icon logo khi chưa kiểm có SVG thật trong `collections/`.
 - Không sửa `ol-input` để có nút mắt; dùng slot `[rightIcon]`.

@@ -3,7 +3,7 @@ import { Routes } from '@angular/router';
 import { OlIconService } from '@edmicro/olkit';
 import { PlaceholderPageComponent } from '../../components/placeholder-page/placeholder-page.component';
 import { leavePlayerGuard } from './tests/test-player/leave-player.guard';
-import { SUBJECT_ICONS } from './shared/subject.icons';
+import { SUBJECT_ICONS } from '../../common/models/subject.icons';
 
 /**
  * Route con của `/onluyenv4/self-study`.
@@ -35,13 +35,11 @@ export const SELF_STUDY_ROUTES: Routes = [
       },
       {
         path: 'tests',
-        loadComponent: () =>
-          import('./tests/test-list/test-list.component').then((m) => m.TestListComponent),
+        loadComponent: () => import('./tests/tests.component').then((m) => m.TestsComponent),
       },
       {
         path: 'tests/:subjectId',
-        loadComponent: () =>
-          import('./tests/test-list/test-list.component').then((m) => m.TestListComponent),
+        loadComponent: () => import('./tests/tests.component').then((m) => m.TestsComponent),
       },
     ],
   },

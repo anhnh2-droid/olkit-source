@@ -20,7 +20,7 @@ import { PlaceholderPageComponent } from './components/placeholder-page/placehol
  * ## Hai tầng
  *
  * - **`login`** — ngoài khung, chiếm trọn màn hình
- * - **còn lại** — trong khung `AppShellComponent`; mỗi route có
+ * - **còn lại** — trong khung `LayoutComponent`; mỗi route có
  *   `canMatch: [roleGuard([...vai])]` đúng theo `layouts/nav-menus.ts`
  *   (spec `auth/role.guard.spec.ts` đối chiếu)
  *
@@ -39,21 +39,20 @@ export const ONLUYENV4_ROUTES: Routes = [
    */
   {
     path: 'login',
-    loadComponent: () =>
-      import('./modules/login/login-demo.component').then((m) => m.LoginDemoComponent),
+    loadComponent: () => import('./modules/login/login.component').then((m) => m.LoginComponent),
   },
 
   /** Khung ứng dụng: menu trái, thanh trên, navbar đáy trên di động. */
   {
     path: '',
-    loadComponent: () => import('./layouts/app-shell.component').then((m) => m.AppShellComponent),
+    loadComponent: () => import('./layouts/layout.component').then((m) => m.LayoutComponent),
     children: [
       {
         path: '',
         canMatch: [roleGuard(ALL_ROLES)],
         loadComponent: () =>
-          import('./modules/home/home-student/home-page.component').then(
-            (m) => m.HomePageComponent,
+          import('./modules/home/home-student/home-student.component').then(
+            (m) => m.HomeStudentComponent,
           ),
       },
       {
@@ -122,7 +121,7 @@ export const ONLUYENV4_ROUTES: Routes = [
         path: 'streak',
         canMatch: [roleGuard(['student'])],
         loadComponent: () =>
-          import('./modules/streak/streak-page.component').then((m) => m.StreakPageComponent),
+          import('./modules/streak/streak.component').then((m) => m.StreakComponent),
         data: { title: 'Chuỗi ngày học' },
       },
       {

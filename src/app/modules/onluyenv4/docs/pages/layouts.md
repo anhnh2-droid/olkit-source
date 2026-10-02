@@ -5,9 +5,9 @@ nhưng mọi trang trong khung đều chịu ảnh hưởng của nó.
 
 ## 1. Route
 
-| URL                           | component                             | ghi chú                                                                                               |
-| ----------------------------- | ------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `/onluyenv4/**` (trừ `login`) | `AppShellComponent` (`app-app-shell`) | route `path: ''` có `children` trong `onluyenv4.routes.ts`; mỗi con có `canMatch: [roleGuard([...])]` |
+| URL                           | component                        | ghi chú                                                                                               |
+| ----------------------------- | -------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `/onluyenv4/**` (trừ `login`) | `LayoutComponent` (`app-layout`) | route `path: ''` có `children` trong `onluyenv4.routes.ts`; mỗi con có `canMatch: [roleGuard([...])]` |
 
 Nguồn thiết kế: Figma `ol-app-nav` `#5303:30109` (menu); Figma
 `OckDRYqRuFcR2w0itFWLS6` (header, hoạ tiết nền `161:795`, ô ID `191:15277`).
@@ -15,10 +15,13 @@ Nguồn thiết kế: Figma `ol-app-nav` `#5303:30109` (menu); Figma
 ## 2. Thư mục và file
 
 ```
-layouts/
-├── app-shell.component.ts|html|css|spec.ts
+layouts/                            theo mẫu demo-v4/layouts/
+├── layout.component.ts|html|css|spec.ts   khung: trạng thái chung, outlet, 3 phần tử đặt một lần, nền
 ├── nav-menus.ts                    NAV_MENUS (3 vai); id mục = slug URL
-└── streak-menu/streak-menu.component.ts|html|spec.ts
+├── sidebar/sidebar.component.ts|html|spec.ts          menu trái + nút thu gọn (từ md)
+├── headerbar/headerbar.component.ts|html|spec.ts      thanh trên
+│   └── streak-menu/streak-menu.component.ts|html|spec.ts   bảng thả xuống của nút lửa
+└── mobile-sidebar/mobile-sidebar.component.ts|html|spec.ts navbar đáy + tấm menu (dưới md)
 common/
 ├── services/
 │   ├── current-user.service.ts     vai hiện tại → menu
@@ -49,14 +52,14 @@ Menu ba vai là **mã** (`nav-menus.ts`), không phải dữ liệu mẫu.
 
 ## 4. Bố cục
 
-| vùng          | chi tiết                                                                                                                                                                         |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Menu trái     | `ol-app-nav`, `fixed`, ẩn dưới `md`. Rộng 270px / thu gọn 70px qua biến `--sidebar-width`                                                                                        |
-| Header (64px) | dòng nhỏ "`<Vai>` · Ôn Luyện" (ẩn dưới `sm`) + `h1` = nhãn mục menu đang mở · ô "truy cập theo ID" (chỉ từ `lg`) · nút lửa + `app-streak-menu` · chuông thông báo · nút sáng/tối |
-| Nội dung      | `<main>` chứa `<router-outlet />`                                                                                                                                                |
-| Navbar đáy    | chỉ dưới `md`: 4 mục đầu nhóm `main` + nút Menu mở tấm chứa phần còn lại (cả nhóm `footer`), tài khoản, Cài đặt, Đăng xuất                                                       |
-| Đặt một lần   | `ol-progress-bar-top` · `ol-loading-overlay` · `ol-alert-dialog`                                                                                                                 |
-| Nền           | hoạ tiết SVG lặp (`.onluyenv4-stage` trong `app-shell.component.css`)                                                                                                            |
+| vùng          | chi tiết                                                                                                                                                                                          |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Menu trái     | `app-sidebar`: `ol-app-nav`, `fixed`, ẩn dưới `md`. Rộng 270px / thu gọn 70px qua biến `--sidebar-width`                                                                                          |
+| Header (64px) | `app-headerbar`: dòng nhỏ "`<Vai>` · Ôn Luyện" (ẩn dưới `sm`) + `h1` = nhãn mục menu đang mở · ô "truy cập theo ID" (chỉ từ `lg`) · nút lửa + `app-streak-menu` · chuông thông báo · nút sáng/tối |
+| Nội dung      | `<main>` chứa `<router-outlet />`                                                                                                                                                                 |
+| Navbar đáy    | `app-mobile-sidebar`, chỉ dưới `md`: 4 mục đầu nhóm `main` + nút Menu mở tấm chứa phần còn lại (cả nhóm `footer`), tài khoản, Cài đặt, Đăng xuất                                                  |
+| Đặt một lần   | `ol-progress-bar-top` · `ol-loading-overlay` · `ol-alert-dialog`                                                                                                                                  |
+| Nền           | hoạ tiết SVG lặp (`.onluyenv4-stage` trong `layout.component.css`)                                                                                                                                |
 
 Tiêu đề và mục sáng suy từ URL: `activeId` khớp `route` **dài nhất** trong menu
 của vai hiện tại; không khớp thì tiêu đề là "Trang chủ".
@@ -70,7 +73,13 @@ của vai hiện tại; không khớp thì tiêu đề là "Trang chủ".
   lấy thẳng từ đầu nhóm `main`.
 - `ol-progress-bar-top`, `ol-loading-overlay`, `ol-alert-dialog` chỉ ở khung.
 - Chuỗi ngày học ở header (từ 2026-09-25): service ở `common/`, component ở
-  `layouts/streak-menu/` — khung không import từ `modules/`.
+  `layouts/headerbar/streak-menu/` — khung không import từ `modules/`.
+- Khung chia ba phần con theo `demo-v4/layouts/` (2026-10-02). Trạng thái dùng
+  chung (thu gọn, tấm menu mobile, mục đang mở) giữ ở `layout.component.ts`,
+  phần con nhận qua `input()` / `model()` hai chiều.
+- Host ba phần con mang `contents` + `[&>*]:z-[1]` (trong `layout.component.html`):
+  giữ y vị trí và xếp lớp như khi còn một template — luật `.onluyenv4-stage > *`
+  ép mọi con trực tiếp về `z-index: 1`.
 - Menu giáo viên có mục "Trang chủ" (`id: 'home'`) trỏ `/onluyenv4` (gốc).
 - Id mục menu = slug URL (spec `auth/role.guard.spec.ts` gác).
 - Icon menu dùng tên có tiền tố bộ (`solar:…-bold-duotone`).
@@ -86,26 +95,36 @@ của vai hiện tại; không khớp thì tiêu đề là "Trang chủ".
 - Đăng xuất chỉ hiện toast "chưa nối xác thực".
 - Ô truy cập theo ID luôn điều hướng sang `/onluyenv4/materials`, chưa tra ID.
 - Đánh dấu thông báo đã đọc chỉ trong bộ nhớ.
-- **Chưa đạt 100% olkit**: `app-shell.component.html` có 11 `<button>` thô
+- **Lỗi xếp lớp có sẵn**: luật `.onluyenv4-stage > *` ép menu, navbar, lớp phủ,
+  tấm menu về `z-index: 1`, nên trên mobile header (`z-30`) nổi TRÊN lớp phủ tối
+  khi mở tấm menu. Giữ nguyên khi tách khung (2026-10-02) để không đổi giao
+  diện trong đợt dời file; sửa là việc riêng.
+- **Chưa đạt 100% olkit**: `sidebar`/`headerbar`/`mobile-sidebar` có 11 `<button>` thô
   (thu gọn menu, nút mở của nút lửa và chuông, đánh dấu đã đọc, sáng/tối,
   navbar đáy, tấm menu mobile, lớp phủ).
 
 ## 7. Test
 
-| file                                                | gác gì                                                                                                                                                                        |
-| --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `layouts/app-shell.component.spec.ts`               | ba vùng + ba phần tử đặt một lần, header theo bề ngang, ô ID ẩn dưới `lg`, đếm thông báo chưa đọc, navbar đáy 4+1, tấm menu mobile, khe cột, bề rộng menu, đổi vai → đổi menu |
-| `layouts/streak-menu/streak-menu.component.spec.ts` | bảy ô, câu nhắc theo số ngày                                                                                                                                                  |
-| `common/services/*.spec.ts`                         | hộp xác nhận, lớp phủ, chuỗi ngày học (đồng bộ, luật sinh lịch)                                                                                                               |
-| `auth/role.guard.spec.ts`                           | guard tắt cho qua; mọi mục menu của từng vai trỏ tới route vai đó được vào; id = slug                                                                                         |
-| `e2e/onluyenv4-flows.spec.ts` nhóm 3                | thu gọn menu, chuông, sáng/tối, tiêu đề theo mục menu                                                                                                                         |
-| `e2e/all-pages-health.spec.ts`                      | mọi route cấp một đọc từ `onluyenv4.routes.ts`                                                                                                                                |
+| file                                                          | gác gì                                                                                                                                                          |
+| ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `layouts/layout.component.spec.ts`                            | ba vùng + ba phần tử đặt một lần, router-outlet, `[(collapsed)]`/`[(menuOpen)]` hai chiều, đóng tấm khi sang desktop, khe cột, bề rộng menu, đổi vai → đổi menu |
+| `layouts/headerbar/headerbar.component.spec.ts`               | header theo bề ngang, ô ID ẩn dưới `lg` + điều hướng, sáng/tối, đếm thông báo chưa đọc, tiêu đề + vai                                                           |
+| `layouts/sidebar/sidebar.component.spec.ts`                   | nút thu gọn ngoài menu, đảo `collapsed`, nhãn + `aria-expanded`                                                                                                 |
+| `layouts/mobile-sidebar/mobile-sidebar.component.spec.ts`     | navbar đáy 4+1, `shortLabel`, tấm menu mở/đóng, nhóm phụ vào tấm, chữ cái tài khoản                                                                             |
+| `layouts/headerbar/streak-menu/streak-menu.component.spec.ts` | bảy ô, câu nhắc theo số ngày                                                                                                                                    |
+| `common/services/*.spec.ts`                                   | hộp xác nhận, lớp phủ, chuỗi ngày học (đồng bộ, luật sinh lịch)                                                                                                 |
+| `auth/role.guard.spec.ts`                                     | guard tắt cho qua; mọi mục menu của từng vai trỏ tới route vai đó được vào; id = slug                                                                           |
+| `components/forbidden-page/*.spec.ts`                         | ô rỗng "không có quyền", nút về `/onluyenv4`                                                                                                                    |
+| `components/page-header/*.spec.ts` · `page-state/*.spec.ts`   | `h1` tiêu đề, mô tả rỗng không để `<p>`, hai slot đúng chỗ; vùng rỗng / lỗi                                                                                     |
+| `e2e/onluyenv4-flows.spec.ts` nhóm 3                          | thu gọn menu, chuông, sáng/tối, tiêu đề theo mục menu                                                                                                           |
+| `e2e/all-pages-health.spec.ts`                                | mọi route cấp một đọc từ `onluyenv4.routes.ts`                                                                                                                  |
 
 ## 8. Luật khi sửa trang này
 
 - Thêm mục menu thì sửa cả `layouts/nav-menus.ts` lẫn `onluyenv4.routes.ts`; `route` và `path` khớp từng ký tự, `id` = slug, route có `canMatch` gồm đúng các vai có mục đó.
 - Không đặt `ol-alert-dialog`, `ol-loading-overlay`, `ol-progress-bar-top` ở màn con — khung đã có một bản.
-- Đổi bề rộng menu thì đổi ở `navWidth()`; mọi vùng đọc `--sidebar-width`.
+- Đổi bề rộng menu thì đổi ở `navWidth()` trong `layout.component.ts`; mọi vùng đọc `--sidebar-width`.
+- Phần khung mới (thanh, menu) là thư mục con của `layouts/` với đủ `.ts` · `.html` · `.spec.ts`; host đặt trong `layout.component.html` mang `contents` + `[&>*]:z-[1]` nếu chứa khối `fixed`.
 - Thứ tự mục đầu nhóm `main` quyết định 4 mục của navbar đáy di động.
 - Thứ hiện ở header cho mọi màn: service vào `common/`, component vào `layouts/`; không import từ `modules/`.
 - Icon trong `nav-menus.ts` phải có tiền tố bộ và đã chạy `check:icons`.

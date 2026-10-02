@@ -25,29 +25,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 @Component({
   selector: 'app-page-header',
   standalone: true,
-  template: `
-    <div class="mb-4">
-      <ng-content select="[breadcrumb]" />
-
-      <div class="mt-1 flex flex-wrap items-start justify-between gap-3">
-        <div class="min-w-0">
-          <h1 class="text-xl font-bold text-heading">{{ title() }}</h1>
-          @if (description()) {
-            <p class="mt-1 text-sm text-body-subtle">{{ description() }}</p>
-          }
-        </div>
-
-        <!--
-          Hàng nút KHÔNG co: nút giữ nguyên bề rộng và đẩy tiêu đề co lại,
-          chứ không phải ngược lại. Tiêu đề cắt bớt vẫn đọc được, nút cắt bớt
-          thì mất chữ trên nhãn.
-        -->
-        <div class="flex shrink-0 flex-wrap items-center gap-2">
-          <ng-content select="[actions]" />
-        </div>
-      </div>
-    </div>
-  `,
+  templateUrl: './page-header.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PageHeaderComponent {

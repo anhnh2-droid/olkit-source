@@ -5,9 +5,9 @@ tiết**.
 
 ## 1. Route
 
-| URL                 | component                                 | vai (`canMatch`)                                                                       | trong khung? |
-| ------------------- | ----------------------------------------- | -------------------------------------------------------------------------------------- | ------------ |
-| `/onluyenv4/streak` | `StreakPageComponent` (`app-streak-page`) | student — **không có mục menu**, mở từ "xem chi tiết" trong bảng thả xuống của nút lửa | có           |
+| URL                 | component                        | vai (`canMatch`)                                                                       | trong khung? |
+| ------------------- | -------------------------------- | -------------------------------------------------------------------------------------- | ------------ |
+| `/onluyenv4/streak` | `StreakComponent` (`app-streak`) | student — **không có mục menu**, mở từ "xem chi tiết" trong bảng thả xuống của nút lửa | có           |
 
 Không có trong `nav-menus.ts` là chủ ý: menu trái là các khu nghiệp vụ, đây là
 màn chi tiết của một chỉ số trên header.
@@ -15,8 +15,8 @@ màn chi tiết của một chỉ số trên header.
 ## 2. Thư mục và file
 
 ```
-modules/streak/streak-page.component.ts|html|spec.ts      trang
-layouts/streak-menu/streak-menu.component.ts|html|spec.ts bảng thả xuống ở header
+modules/streak/streak.component.ts|html|spec.ts           trang
+layouts/headerbar/streak-menu/streak-menu.component.ts|html|spec.ts bảng thả xuống ở header
 common/services/streak.service.ts|spec.ts                  dữ liệu, dùng chung
 common/models/layout-data.ts                               sinh STREAK_REPORT · STREAK_HISTORY
 common/data/layout.json                                    luật sinh chuỗi ngày học
@@ -68,11 +68,11 @@ dịch nhãn — chính là 7 ngày cuối của lịch sử), `history` (90 ng�
 
 ## 7. Test
 
-| file                                                | gác gì                                                                                                                   |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `modules/streak/streak-page.component.spec.ts`      | 90 ô lịch, cột đầu tháng đúng thứ, đúng một ô hôm nay, 7 ô tuần này, ba thẻ số liệu                                      |
-| `common/services/streak.service.spec.ts`            | nhãn thứ, bảy ô = 7 ngày cuối lịch sử, `doneLast30` cắt từ cuối, kỷ lục tính lại khớp, luật sinh tất định, nghỉ Chủ nhật |
-| `layouts/streak-menu/streak-menu.component.spec.ts` | bảy ô, câu nhắc theo số ngày                                                                                             |
+| file                                                          | gác gì                                                                                                                   |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `modules/streak/streak.component.spec.ts`                     | 90 ô lịch, cột đầu tháng đúng thứ, đúng một ô hôm nay, 7 ô tuần này, ba thẻ số liệu                                      |
+| `common/services/streak.service.spec.ts`                      | nhãn thứ, bảy ô = 7 ngày cuối lịch sử, `doneLast30` cắt từ cuối, kỷ lục tính lại khớp, luật sinh tất định, nghỉ Chủ nhật |
+| `layouts/headerbar/streak-menu/streak-menu.component.spec.ts` | bảy ô, câu nhắc theo số ngày                                                                                             |
 
 ## 8. Luật khi sửa trang này
 

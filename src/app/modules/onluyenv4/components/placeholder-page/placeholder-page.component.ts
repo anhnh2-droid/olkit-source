@@ -21,15 +21,7 @@ import { OlEmpty } from '@edmicro/olkit';
   selector: 'app-placeholder-page',
   standalone: true,
   imports: [OlEmpty],
-  template: `
-    <div class="flex min-h-[60vh] items-center justify-center">
-      <ol-empty
-        icon="solar:ruler-pen-bold-duotone"
-        [title]="title()"
-        description="Màn hình này đang được xây dựng."
-      />
-    </div>
-  `,
+  templateUrl: './placeholder-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PlaceholderPageComponent {

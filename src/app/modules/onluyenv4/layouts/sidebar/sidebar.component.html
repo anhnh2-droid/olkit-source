@@ -1,0 +1,70 @@
+<!--
+  Menu cố định bên trái.
+
+  `fixed` chứ không `sticky`: menu phải đứng yên khi cuộn nội dung, và chiều
+  cao bằng đúng màn hình trừ hai lề 16px.
+-->
+<div
+  class="fixed bottom-4 start-4 top-4 z-30 hidden transition-[width] duration-200 md:block"
+  [style.width]="'var(--sidebar-width)'"
+>
+  <ol-app-nav
+    class="h-full"
+    [config]="config()"
+    [(collapsed)]="collapsed"
+    [activeId]="activeId()"
+    (itemClick)="itemClick.emit($event)"
+  />
+</div>
+
+<!--
+  NÚT THU GỌN — đặt ở KHE GIỮA menu và nội dung, không nằm trong menu.
+
+  Trong menu thì nó bị gradient và bo góc 24px của `<nav>` nuốt: vạch chìm
+  vào nền navy, tooltip đè lên chính menu. Ra khe giữa thì nó nằm trên nền
+  trang, thấy rõ và không đụng vào đâu.
+
+  Khe rộng 32px (lề cột = menu + 3rem, trong đó 1rem là lề trái menu): nút
+  32px lọt VỪA KHÍT, không đè lên menu lẫn nội dung. Đo lần đầu với khe 16px:
+  nút tràn sang cột nội dung 20px.
+
+  `left` = lề trái 16px + bề rộng menu → nút bắt đầu đúng mép phải menu.
+  `fixed` vì menu cũng `fixed` — cùng hệ quy chiếu thì hai cái dịch cùng nhau.
+-->
+<button
+  type="button"
+  class="group/rail fixed top-1/2 z-40 hidden h-12 w-8 -translate-y-1/2 cursor-pointer items-center justify-center outline-none transition-[left] duration-200 focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-brand md:flex"
+  [style.left]="'calc(1rem + var(--sidebar-width))'"
+  [attr.aria-label]="collapsed() ? 'Mở rộng menu' : 'Thu gọn menu'"
+  [attr.aria-expanded]="!collapsed()"
+  (click)="collapsed.set(!collapsed())"
+>
+  <!--
+    Hai vạch xoay NGƯỢC CHIỀU nhau theo trạng thái — mũi tên phải chỉ hướng
+    SẼ ĐI, không chỉ hướng đang đứng:
+
+      menu đang mở     mũi tên chỉ TRÁI   (bấm là thu gọn)
+      menu đang thu    mũi tên chỉ PHẢI   (bấm là mở rộng)
+
+    Vạch trên xoay `+40°` thì vạch dưới phải `-40°` và ngược lại, nếu không
+    hai vạch cùng nghiêng một bên thành hình chữ V nằm, không ra mũi tên.
+  -->
+  <span class="flex flex-col items-center">
+    <span
+      aria-hidden="true"
+      class="block h-2.5 w-0.5 origin-bottom rounded-t-full bg-body-subtle transition-all duration-100 ease-linear group-hover/rail:bg-heading"
+      [class]="collapsed() ? 'group-hover/rail:-rotate-[40deg]' : 'group-hover/rail:rotate-[40deg]'"
+    ></span>
+    <span
+      aria-hidden="true"
+      class="block h-2.5 w-0.5 origin-top rounded-b-full bg-body-subtle transition-all duration-100 ease-linear group-hover/rail:bg-heading"
+      [class]="collapsed() ? 'group-hover/rail:rotate-[40deg]' : 'group-hover/rail:-rotate-[40deg]'"
+    ></span>
+  </span>
+
+  <span
+    class="pointer-events-none absolute start-full ms-1 -translate-x-0.5 whitespace-nowrap rounded-md bg-heading px-2 py-0.5 text-xs font-medium text-neutral-primary opacity-0 shadow-lg transition-all duration-200 ease-out group-hover/rail:translate-x-0 group-hover/rail:opacity-100"
+  >
+    {{ collapsed() ? 'Mở rộng' : 'Thu gọn' }}
+  </span>
+</button>

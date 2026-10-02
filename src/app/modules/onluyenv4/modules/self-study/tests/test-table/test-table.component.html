@@ -1,0 +1,56 @@
+<div
+  class="overflow-x-auto rounded-lg border border-default bg-neutral-primary"
+  role="region"
+  aria-label="Danh sách đề kiểm tra"
+  tabindex="0"
+>
+  <ol-table [hoverable]="true" class="block min-w-[640px]">
+    <thead>
+      <tr class="border-b border-default">
+        @for (col of columns; track col.key) {
+          <th scope="col" class="px-3 py-2 text-left" [attr.aria-sort]="ariaSort(col.key)">
+            <ol-button color="ghost" size="xs" (btnClick)="sortBy(col.key)">
+              <span class="text-xs font-semibold uppercase tracking-wide text-body-subtle">{{
+                col.label
+              }}</span>
+              <ol-icon
+                rightIcon
+                name="solar:sort-vertical-linear"
+                size="xs"
+                class="text-body-subtle"
+              />
+            </ol-button>
+          </th>
+        }
+        <th scope="col" class="w-12"><span class="sr-only">Mở đề</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows(); track row.test.testId) {
+        <ol-table-row>
+          <td class="px-4 py-3 text-sm font-semibold text-heading">{{ row.test.title }}</td>
+          <td class="px-4 py-3 text-xs whitespace-nowrap text-body-subtle">{{ row.group }}</td>
+          <td class="px-4 py-3 text-xs whitespace-nowrap text-body-subtle">
+            <span class="inline-flex items-center gap-1.5">
+              <ol-icon name="solar:clock-circle-linear" size="xs" />{{ row.test.duration }}′
+            </span>
+          </td>
+          <td class="px-4 py-3">
+            <ol-badge size="sm" [color]="row.badge">{{ row.statusLabel }}</ol-badge>
+          </td>
+          <td class="px-2 py-3 text-right">
+            <ol-button
+              color="ghost"
+              size="sm"
+              [iconOnly]="true"
+              [ariaLabel]="row.actionLabel + ': ' + row.test.title"
+              (btnClick)="open.emit(row.test)"
+            >
+              <ol-icon leftIcon name="solar:arrow-right-linear" size="sm" class="text-fg-brand" />
+            </ol-button>
+          </td>
+        </ol-table-row>
+      }
+    </tbody>
+  </ol-table>
+</div>

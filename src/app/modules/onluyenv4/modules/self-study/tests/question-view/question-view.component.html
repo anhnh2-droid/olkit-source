@@ -1,0 +1,65 @@
+<ol-card padding="lg" rounded="lg" shadow="none">
+  <div class="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-default pb-3">
+    <h2 class="text-sm font-bold text-heading">Câu: {{ question().stepIndex + 1 }}</h2>
+    <span class="text-sm text-body-subtle">#{{ question().numberQuestion }}</span>
+    <ol-button color="ghost" size="xs" class="text-fg-danger" (btnClick)="report.emit()">
+      <ol-icon leftIcon name="solar:danger-triangle-bold" size="xs" class="text-fg-danger" />
+      <span class="text-fg-danger">Báo lỗi</span>
+    </ol-button>
+    <ol-button
+      color="ghost"
+      size="sm"
+      class="ml-auto"
+      [ariaPressed]="flagged()"
+      (btnClick)="toggleFlag.emit()"
+    >
+      <ol-icon leftIcon [name]="flagIcon()" size="sm" [class]="flagIconClass()" />
+      {{ flagged() ? 'Đã đánh dấu' : 'Đánh dấu' }}
+    </ol-button>
+  </div>
+
+  <div class="mt-4 text-base leading-7 text-heading" [innerHTML]="question().question"></div>
+
+  @if (supported()) {
+    <ol-checkbox-radio-group
+      role="radiogroup"
+      layout="stack"
+      class="mt-4 block"
+      [attr.aria-label]="'Đáp án câu ' + (question().stepIndex + 1)"
+    >
+      @for (option of question().options; track option.id; let i = $index) {
+        <ol-checkbox-radio-form
+          shape="card"
+          control="none"
+          [name]="answerGroup()"
+          [value]="option.id"
+          [ariaLabel]="letters[i] + '. ' + plain(option.content)"
+          [checked]="option.id === selectedId()"
+          (changed)="choose.emit(option.id)"
+        >
+          <span lead [class]="letterClass(option.id)" aria-hidden="true">{{ letters[i] }}</span>
+          <span class="text-base text-heading" [innerHTML]="option.content"></span>
+        </ol-checkbox-radio-form>
+      }
+    </ol-checkbox-radio-group>
+  } @else {
+    <ol-empty
+      class="mt-4 block"
+      icon="solar:ruler-pen-bold-duotone"
+      title="Dạng câu này chưa hỗ trợ trên web"
+      description="Bạn có thể sang câu tiếp và quay lại làm trên ứng dụng Ôn Luyện."
+      size="sm"
+    />
+  }
+
+  <div class="mt-6 flex items-center justify-between gap-3">
+    <ol-button color="secondary" [disabled]="isFirst()" (btnClick)="prev.emit()">
+      <ol-icon leftIcon name="solar:alt-arrow-left-linear" size="sm" />
+      Câu trước
+    </ol-button>
+    <ol-button color="brand" [disabled]="isLast()" (btnClick)="next.emit()">
+      Câu tiếp
+      <ol-icon rightIcon name="solar:alt-arrow-right-linear" size="sm" />
+    </ol-button>
+  </div>
+</ol-card>
