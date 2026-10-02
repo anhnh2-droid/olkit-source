@@ -94,6 +94,13 @@ export interface StudentProgressRow {
   overdue: number;
 }
 
+/** Một cột môn: nhãn + số bài đã giao trong khoảng ngày. */
+export interface SubjectColumn {
+  id: string;
+  label: string;
+  assigned: number;
+}
+
 /** Bốn dải hoàn thành của popup Tổng hợp nhanh. */
 export type CompletionBand = 'excellent' | 'good' | 'improve' | 'weak';
 

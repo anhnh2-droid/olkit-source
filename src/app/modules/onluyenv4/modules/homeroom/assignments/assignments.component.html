@@ -1,0 +1,87 @@
+<div class="@container flex flex-col gap-5">
+  <!-- Tiêu đề lớp + Tổng hợp nhanh + khoảng ngày -->
+  <div class="flex flex-col gap-3 @[720px]:flex-row @[720px]:items-center @[720px]:justify-between">
+    <h2 class="text-2xl font-bold text-heading">{{ className() }}</h2>
+    <div class="flex flex-wrap items-center gap-3">
+      <ol-button color="brand" (btnClick)="summaryOpen.set(true)">
+        <ol-icon leftIcon name="solar:magic-wand-2-bold-duotone" size="sm" />
+        Tổng hợp nhanh
+      </ol-button>
+      <app-date-range-filter [range]="range()" [today]="today" (rangeChange)="setRange($event)" />
+    </div>
+  </div>
+
+  <!-- Bốn thẻ số liệu: 1 cột → 2 cột → 4 cột theo bề ngang khối -->
+  <div class="grid grid-cols-1 gap-4 @[560px]:grid-cols-2 @[1000px]:grid-cols-4">
+    @for (card of kpiCards(); track card.label) {
+      <app-homeroom-kpi-card
+        [icon]="card.icon"
+        [iconColor]="card.iconColor"
+        [label]="card.label"
+        [value]="card.value"
+        [unit]="card.unit"
+        [note]="card.note"
+        [valueClass]="card.valueClass"
+      />
+    }
+  </div>
+
+  <ol-card padding="none">
+    <div
+      class="flex flex-col gap-3 border-b border-default px-5 py-4 @[720px]:flex-row @[720px]:items-center @[720px]:justify-between"
+    >
+      <div>
+        <h3 class="text-base font-semibold text-heading">Danh sách học sinh</h3>
+        <p class="text-xs text-body-subtle">Sắp xếp theo số bài quá hạn, nhiều nhất lên đầu</p>
+      </div>
+      <ol-input
+        class="block w-full @[720px]:max-w-75"
+        type="search"
+        placeholder="Tìm theo tên học sinh"
+        ariaLabel="Tìm theo tên học sinh"
+        [leftIcon]="true"
+        [value]="query()"
+        (valueChange)="query.set($event)"
+      >
+        <ol-icon leftIcon name="solar:magnifier-linear" size="sm" class="text-body-subtle" />
+      </ol-input>
+    </div>
+
+    @if (filteredRows().length) {
+      <app-assignment-matrix
+        [rows]="rows()"
+        [subjects]="subjectColumns()"
+        [offset]="offset()"
+        [linkQuery]="linkQuery()"
+      />
+      <div
+        class="flex flex-col gap-3 border-t border-default px-5 py-4 @[720px]:grid @[720px]:grid-cols-[1fr_auto] @[720px]:items-center"
+      >
+        <p class="text-sm text-body-subtle">{{ info() }}</p>
+        <ol-pagination
+          [total]="filteredRows().length"
+          [pageSize]="pageSize"
+          [showText]="false"
+          [pageIndex]="page()"
+          (pageChange)="page.set($event)"
+        />
+      </div>
+    } @else {
+      <div class="p-5">
+        <app-page-state
+          state="empty"
+          emptyIcon="solar:users-group-rounded-bold-duotone"
+          emptyTitle="Không có học sinh khớp"
+          emptyDescription="Thử tìm bằng tên khác."
+        />
+      </div>
+    }
+  </ol-card>
+</div>
+
+<app-weekly-summary-modal
+  [(isOpen)]="summaryOpen"
+  [classId]="classId()"
+  [className]="className()"
+  [today]="today"
+/>
