@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import type { Route } from '@angular/router';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { ONLUYENV4_ROUTES } from '../onluyenv4.routes';
-import { NAV_MENUS } from '../layouts/nav-menus';
+import { NAV_MENUS } from '../common/models/nav-menus';
 import { CurrentUserService } from '../common/services/current-user.service';
 import type { UserRole } from '../common/models/user-role';
 import { ROLE_GUARD_ENABLED, isRoleAllowed, roleGuard, type RoleGuardFn } from './role.guard';

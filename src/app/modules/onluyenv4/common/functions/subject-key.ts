@@ -1,4 +1,9 @@
-import { SubjectIconKey, subjectIcon } from './subject.icons';
+import { SUBJECT_ICON_PREFIX, type SubjectIconKey } from '../models/subject.icons';
+
+/** Tên icon đã đăng ký của một môn. */
+export function subjectIcon(key: SubjectIconKey): string {
+  return SUBJECT_ICON_PREFIX + key;
+}
 
 /**
  * Mã môn của API → khoá hình môn học.

@@ -8,7 +8,7 @@
  * clip-path trỏ nhầm icon khác.
  *
  * File đuôi `.icons.ts` nên `check:icons` bỏ qua — nó không biết icon tự
- * đăng ký. Tên icon môn chỉ được sinh ở đây, qua `subjectIcon()`.
+ * đăng ký. Tên icon môn chỉ được sinh qua `subjectIcon()` (`functions/subject-key.ts`).
  */
 
 /** Mã môn của giao diện → node Figma nguồn. */
@@ -26,12 +26,9 @@ export type SubjectIconKey =
   | 'technology'
   | 'informatics';
 
-const PREFIX = 'mon:';
-
-/** Tên icon đã đăng ký của một môn. */
-export function subjectIcon(key: SubjectIconKey): string {
-  return PREFIX + key;
-}
+/** Tiền tố tên icon môn đã đăng ký: `mon:<khoá>`. */
+export const SUBJECT_ICON_PREFIX = 'mon:';
+const PREFIX = SUBJECT_ICON_PREFIX;
 
 export const SUBJECT_ICONS: Record<string, string> = {
   // 454:3984

@@ -9,9 +9,13 @@ import {
   OlSegmented,
   type SegmentedOption,
 } from '@edmicro/olkit';
-import type { Province, TestGroup } from '../../../../common/models/test.types';
-import type { TestFilters, TestViewMode } from '../../../../common/models/test-query';
-import { STATUS_FILTERS } from '../../../../common/models/test-status';
+import type {
+  Province,
+  TestFilters,
+  TestGroup,
+  TestViewMode,
+} from '../../../../common/models/test.types';
+import { STATUS_FILTERS } from '../../../../common/functions/test-status';
 
 /** Một chip trong popover lọc. Giá trị rỗng = "Mặc định"/"Tất cả". */
 interface Chip {

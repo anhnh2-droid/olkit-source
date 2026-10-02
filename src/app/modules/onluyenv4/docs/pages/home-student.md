@@ -2,12 +2,14 @@
 
 ## 1. Route
 
-| URL          | component                                   | vai (`canMatch`)                                           | trong khung? |
-| ------------ | ------------------------------------------- | ---------------------------------------------------------- | ------------ |
-| `/onluyenv4` | `HomeStudentComponent` (`app-home-student`) | cả 3 vai (GV có mục "Trang chủ"; HS/PH không có mục riêng) | có           |
+| URL                        | component                                                                             | vai (`canMatch`)                                           | trong khung? |
+| -------------------------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------ |
+| `/onluyenv4/home-students` | `HomeStudentComponent` (`app-home-student`)                                           | student                                                    | có           |
+| `/onluyenv4`               | `HomeComponent` (`modules/home/home.ts`) — chuyển sang `home-<vai>s` của vai hiện tại | cả 3 vai (GV có mục "Trang chủ"; HS/PH không có mục riêng) | có           |
 
-Khi dựng trang chủ giáo viên: thêm `modules/home/home-teacher/` và tách route
-`''` theo vai (`structure.md` mục 6).
+Route nằm ở `modules/home/home.routes.ts` (`HOME_ROUTES`). Trang chủ giáo viên /
+phụ huynh (`home-teachers` · `home-parents`) hiện là trang chờ; khi dựng thì thêm
+`modules/home/home-teacher/` và đổi route đó sang `loadComponent`.
 
 Nguồn thiết kế: Figma `OckDRYqRuFcR2w0itFWLS6` node `286:29087` (dựng lại
 2026-09-24). Hero `286:27155`, thẻ khám phá gốc `118:615`, lưới `161:1965`,
@@ -26,9 +28,8 @@ modules/home/home-student/
 common/
 ├── models/
 │   ├── home.types.ts                              Assignment · AssignmentStatus · TrendingTestItem
-│   ├── home-data.ts                               đọc home.json, đổi giờ lệch → epoch
 │   └── explore-tones.ts                           6 gradient + bóng (hex ghim, có lý do)
-└── data/home.json
+└── data/home.json · home-data.ts                  đọc home.json, đổi giờ lệch → epoch
 src/assets/images/onluyenv4/
 ├── hero-bg.png · hero-bg@2x.png · hero-book.png · mascot-owl.svg
 └── explore-{assignment,learn,practice,test,olplus,lab}.png
@@ -116,7 +117,7 @@ Ngưỡng responsive — **đã đo, đừng chép từ Figma**:
 ## 8. Luật khi sửa trang này
 
 - Trang chủ chỉ lắp ráp; bố cục của khối nào sửa trong component của khối đó.
-- Dữ liệu mẫu trang chủ chỉ ở `common/data/home.json`, đọc qua `common/models/home-data.ts`; mốc thời gian ghi giờ lệch, không ghim ngày.
+- Dữ liệu mẫu trang chủ chỉ ở `common/data/home.json`, đọc qua `common/data/home-data.ts`; mốc thời gian ghi giờ lệch, không ghim ngày.
 - `home.json` phải giữ đủ 8 trạng thái bài tập.
 - Đổi đơn vị/định dạng dữ liệu (như giây → phút) ở trang, không trong component con.
 - Component khối chỉ phát sự kiện; điều hướng do trang quyết định.

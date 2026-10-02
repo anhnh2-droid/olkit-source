@@ -138,3 +138,17 @@ export interface ReportQuestionBody {
   contentReport: string;
   error: 0 | 1 | 2 | 3;
 }
+
+/** Kiểu xem danh sách đề. */
+export type TestViewMode = 'grid' | 'table';
+
+/** Bộ lọc của màn danh sách, trừ môn học (môn nằm trên đường dẫn). */
+export interface TestFilters {
+  province: string;
+  group: string;
+  status: TestStatus | null;
+  q: string;
+  page: number;
+  pageSize: number;
+  view: TestViewMode;
+}

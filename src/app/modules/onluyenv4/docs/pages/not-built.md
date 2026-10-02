@@ -32,9 +32,10 @@ khung, đã gắn `canMatch: [roleGuard([...])]` theo menu.
 | `class-results`                   | Kết quả trên lớp               | PH      | `modules/class-results/`                |                                                                                          |
 | `self-study-results`              | Kết quả tự học                 | PH      | `modules/self-study-results/`           |                                                                                          |
 
-Trang chủ giáo viên / phụ huynh: khi dựng thì thêm `modules/home/home-teacher/`
-· `home-parent/` và một route `''` mới với `canMatch` theo vai (`structure.md`
-mục 6).
+Trang chủ giáo viên / phụ huynh: `/onluyenv4/home-teachers` · `/home-parents`
+(khai trong `modules/home/home.routes.ts`, đã có `canMatch` theo vai). Khi dựng
+thì thêm `modules/home/home-teacher/` · `home-parent/` và đổi route đó sang
+`loadComponent`.
 
 ## 2. Thư mục và file
 
@@ -57,8 +58,8 @@ mô tả "Màn hình này đang được xây dựng."
   phân biệt "chưa làm" với "vỡ", bộ rà e2e báo đỏ).
 - Dựng màn thật: đổi route sang `loadComponent`, không sửa placeholder.
 - Màn ≥ 2 vai cùng có: MỘT URL; khác vài chỗ thì một component đọc vai, khác
-  hẳn thì thư mục con `<chức-năng>-<vai>/` và route `''` theo vai trong
-  `<chức-năng>.routes.ts`.
+  hẳn thì màn cha + thư mục con `<chức-năng>-<vai>/` ở URL riêng theo vai trong
+  `<chức-năng>.routes.ts` (mẫu `modules/home/`).
 
 ## 6. Còn nợ
 

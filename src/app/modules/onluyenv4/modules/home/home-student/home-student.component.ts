@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { AssignmentStatus } from '../../../common/models/home.types';
-import { ASSIGNMENTS, TRENDING_TESTS } from '../../../common/models/home-data';
+import { ASSIGNMENTS, TRENDING_TESTS } from '../../../common/data/home-data';
 import { CurrentUserService } from '../../../common/services/current-user.service';
 import { HomeHeroComponent } from './home-hero/home-hero.component';
 import { ExploreGridComponent } from './explore-grid/explore-grid.component';

@@ -33,15 +33,18 @@ onluyenv4/
 ├── docs/                      README · structure (file này) · pages/
 │
 ├── auth/                      CHẶN QUYỀN
-│   └── role.guard.ts             roleGuard([...vai]) cho canMatch — đang TẮT (mục 6)
+│   ├── role.guard.ts             roleGuard([...vai]) cho canMatch — đang TẮT (mục 6)
+│   └── leave-player.guard.ts     canDeactivate: rời màn làm bài khi chưa nộp → hỏi
 │
-├── common/                    MỌI THỨ KHÔNG PHẢI GIAO DIỆN — của khung lẫn của từng màn
-│   ├── models/                   kiểu · đọc JSON · bộ sinh · định dạng · icon tự đăng ký
-│   │                                (user-role, layout-*, home-*, report-*, test-*, subject-*…)
-│   ├── data/                     JSON mẫu: layout · home · reports · tests · subjects
-│   ├── services/                 current-user · dialog · loading · notify · streak
-│   │                                · countdown · test-session.store
-│   └── functions/                date.ts — đổi độ lệch thời gian ra ngày thật
+├── common/                    MỌI THỨ KHÔNG PHẢI GIAO DIỆN — xếp theo NỘI DUNG file (mục 3)
+│   ├── models/                   CHỈ kiểu + hằng: *.types.ts · user-role · nav-menus
+│   │                                · explore-tones · subject.icons
+│   ├── data/                     JSON + file import JSON: *.json · *-data.ts · *-builder.ts
+│   ├── functions/                hàm thuần: date · countdown · report-format · test-query
+│   │                                · test-status · subject-key
+│   ├── services/                 @Injectable *.service.ts: current-user · dialog · loading
+│   │                                · notify · streak
+│   └── stores/                   @Injectable *.store.ts giữ trạng thái phiên: test-session
 │
 ├── components/                GIAO DIỆN DÙNG CHUNG ≥ 2 màn, không trạng thái
 │   ├── page-header/              tiêu đề · mô tả · slot [breadcrumb] · [actions]
@@ -51,7 +54,6 @@ onluyenv4/
 │
 ├── layouts/                   KHUNG APP — mọi vai thấy (theo demo-v4/layouts/)
 │   ├── layout.component.*        khung: trạng thái chung · <router-outlet> · 3 phần tử đặt một lần
-│   ├── nav-menus.ts              menu 3 vai; id mục = slug URL
 │   ├── sidebar/                  menu trái + nút thu gọn (từ md)
 │   ├── headerbar/                thanh trên
 │   │   └── streak-menu/          bảng thả xuống của nút lửa
@@ -59,9 +61,11 @@ onluyenv4/
 │
 └── modules/                   MÀN THEO CHỨC NĂNG
     ├── login/                    /login (ngoài khung)            login.component.*
-    ├── home/
-    │   └── home-student/         /  — trang chủ học sinh        home-student.component.*
-    │                                (home-teacher/ … khi dựng)
+    ├── home/                     /  — màn cha, chuyển sang trang chủ theo vai
+    │   ├── home.ts|html|spec.ts      chỉ <router-outlet>
+    │   ├── home.routes.ts            HOME_ROUTES: '' → home-<vai>s, canMatch từng vai
+    │   └── home-student/         /home-students                  home-student.component.*
+    │                                (home-teacher/ … khi dựng; nay là trang chờ)
     ├── streak/                   /streak                         streak.component.*
     ├── self-study/               NHÓM nhiều màn
     │   ├── self-study.routes.ts
@@ -96,6 +100,30 @@ Giống thư viện (`projects/olkit/src/lib/alert/`) và `demo-v4`:
   `@keyframes`, `:host-context`). Hiện có 4: `layout`, `home-hero`,
   `explore-card`, `trending-tests`.
 - Áp cho mọi chỗ: `layouts/`, `components/`, màn và mảnh trong `modules/`.
+- Ngoại lệ tên: màn cha chỉ có `<router-outlet>` đặt `<tên>.ts|html|spec.ts`
+  không đuôi `.component` (`modules/home/home.ts`, như `demo-v4/layouts/layout.ts`).
+
+### File không phải component — xếp theo NỘI DUNG, không theo cảm nhận
+
+Xét theo thứ tự, gặp dòng nào khớp trước thì dừng. Guard
+`npm run check:onluyenv4-structure` kiểm đúng bảng này.
+
+| file chứa gì                                               | đặt ở               | tên                                  | cần spec          |
+| ---------------------------------------------------------- | ------------------- | ------------------------------------ | ----------------- |
+| `@Component`                                               | thư mục component   | `<tên>.component.ts`                 | có                |
+| guard (`CanMatchFn` · `CanActivateFn` · `CanDeactivateFn`) | `auth/`             | `<x>.guard.ts`                       | có                |
+| `@Injectable` giữ trạng thái phiên                         | `common/stores/`    | `<x>.store.ts`                       | có                |
+| `@Injectable` còn lại                                      | `common/services/`  | `<x>.service.ts`                     | có                |
+| import file `.json` (đọc / sinh dữ liệu mẫu)               | `common/data/`      | `<màn>-data.ts` · `<màn>-builder.ts` | có nếu export hàm |
+| export hàm, KHÔNG import JSON                              | `common/functions/` | `<màn>-<việc>.ts`                    | có                |
+| chỉ `interface` · `type` · `enum` · hằng                   | `common/models/`    | `<màn>.types.ts` …                   | không             |
+
+- **Kiểu dùng ở file khác** → khai ở `common/models/<màn>.types.ts`, không
+  export từ file hàm / service / guard rồi import chéo.
+- **Spec luôn CẠNH file nó kiểm**, cùng tên — không gom vào thư mục khác.
+- **Phụ thuộc một chiều** `common → auth → components → layouts → modules`:
+  file chỉ import từ tầng của mình hoặc tầng dưới (spec được miễn).
+- Không chắc một file thuộc đâu → chạy guard, nó nói đúng thư mục.
 
 ### Một màn — PHẲNG như `demo-v4`
 
@@ -165,8 +193,9 @@ gọi service; component đọc qua `computed()` nên không phải sửa nhiề
   bằng `loadChildren` (mẫu: `modules/self-study/self-study.routes.ts`,
   `modules/reports/reports.routes.ts`). Route con **không** nằm trong vòng quét
   của `all-pages-health` → mỗi màn con phải có ca trong e2e của nhóm.
-- **Slug URL tiếng Anh kebab-case = tên thư mục.** URL không mang vai.
-- `route` trong `layouts/nav-menus.ts` khớp `path` từng ký tự; `id` mục menu =
+- **Slug URL tiếng Anh kebab-case = tên thư mục.** URL không mang vai — trừ
+  trang chủ: `/home-students` · `/home-teachers` · `/home-parents` (mục 6).
+- `route` trong `common/models/nav-menus.ts` khớp `path` từng ký tự; `id` mục menu =
   slug (spec `auth/role.guard.spec.ts` gác).
 
 ---
@@ -180,9 +209,12 @@ Vai: `student` · `teacher` · `parent` (`common/models/user-role.ts`).
 { path: 'reports', canMatch: [roleGuard(['teacher'])], loadChildren: … },
 { path: 'classes', canMatch: [roleGuard(['student', 'teacher'])], … },
 
-// cùng URL, màn khác theo vai (khi có home-teacher):
-{ path: '', canMatch: [roleGuard(['student'])], loadComponent: … home-student },
-{ path: '', canMatch: [roleGuard(['teacher'])], loadComponent: … home-teacher },
+// màn khác HẲN theo vai — màn cha + route con theo vai (modules/home/home.routes.ts):
+{ path: '', component: HomeComponent, children: [
+  { path: '', pathMatch: 'full', redirectTo: () => HOME_SLUGS[inject(CurrentUserService).role()] },
+  { path: 'home-students', canMatch: [roleGuard(['student'])], loadComponent: … home-student },
+  { path: 'home-teachers', canMatch: [roleGuard(['teacher'])], component: PlaceholderPageComponent, … },
+]}
 ```
 
 - `canMatch` chứ không `canActivate`: route không khớp thì Router thử route kế
@@ -192,9 +224,10 @@ Vai: `student` · `teacher` · `parent` (`common/models/user-role.ts`).
   `/reports`.
 - Vai của từng route lấy đúng theo `nav-menus.ts`. Spec đối chiếu: mọi mục menu
   của vai X trỏ tới route mà X được vào.
-- Màn **khác hẳn theo vai** → thư mục con `<chức-năng>-<vai>/` (như
-  `home/home-student/`, component `home-student.component.ts`). Không thêm
-  `home.component` điều phối: chọn vai bằng `canMatch` ở route. Màn **giống
+- Màn **khác hẳn theo vai** → màn cha `<chức-năng>.ts|html|spec.ts` chỉ có
+  `<router-outlet>`, `<chức-năng>.routes.ts` chuyển `''` sang màn của vai hiện
+  tại, mỗi vai một thư mục con `<chức-năng>-<vai>/` ở URL riêng có `canMatch`
+  đúng vai (mẫu `modules/home/`). Màn **giống
   nhau, khác vài chỗ** → một component tự đọc
   `CurrentUserService.role()`.
 
@@ -316,11 +349,12 @@ Guard `npm run check:*` soi module:
 9. Không `[value]` trên `<select>`.
 10. Chỉ dùng tên icon tra được, có tiền tố bộ — guard quét cả chú thích.
 11. Không để `[class]=""` rỗng.
+12. Cấu trúc thư mục: bộ ba component, thư mục giao diện không có lớp
+    `components/ data/ models/…`, `common/` xếp theo nội dung (mục 3), spec
+    cạnh file, phụ thuộc một chiều — `npm run check:onluyenv4-structure`.
 
 Luật **không có guard gác** (build vẫn xanh khi phạm):
 
-- Mỗi `*.component.ts` có `.html` và `.spec.ts` cùng tên (mục 3) — kiểm bằng
-  vòng `for` cuối mục này.
 - Không ghép class Tailwind lúc chạy (`bg-[${x}]`, `grid-cols-${n}`) — không sinh CSS.
 - `[class.@[640px]:hidden]` không chạy — Angular cắt tên class ở ký tự đặc biệt; gộp vào chuỗi `computed()`.
 - Không truyền thuộc tính mà component không có (`size="md"` tĩnh).
@@ -331,17 +365,13 @@ Luật **không có guard gác** (build vẫn xanh khi phạm):
 - SVG xuất từ Figma có thể kèm nền canvas `#F5F5F5`, id trùng giữa icon, cả lớp chữ/thẻ chung symbol — mở ra đọc trước khi dùng.
 
 ```bash
+npm run check:onluyenv4-structure   # cấu trúc thư mục — chạy TRƯỚC, sai chỗ là đỏ
 npm run build
 npx ng test olkit-source --watch=false --include 'src/app/modules/onluyenv4/**/*.spec.ts'
 npx playwright test e2e/all-pages-health.spec.ts e2e/onluyenv4-*.spec.ts
 
 for g in $(grep -o '"check:[a-z:-]*"' package.json | tr -d '"' | sort -u); do
   npm run "$g" >/dev/null 2>&1 || echo "✗ $g"
-done
-
-# bộ ba của mọi component — in ra là thiếu
-for f in $(find src/app/modules/onluyenv4 -name '*.component.ts'); do
-  b=${f%.ts}; [ -f "$b.html" ] || echo "thiếu html: $f"; [ -f "$b.spec.ts" ] || echo "thiếu spec: $f"
 done
 ```
 

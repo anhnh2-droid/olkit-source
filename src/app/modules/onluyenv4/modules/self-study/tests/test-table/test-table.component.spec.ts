@@ -2,8 +2,8 @@ import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 import TESTS from '../../../../common/data/tests.json';
-import { RESUME_TEST_ID, buildTestPage } from '../../../../common/models/test-builder';
-import { DEFAULT_FILTERS, toQuery } from '../../../../common/models/test-query';
+import { RESUME_TEST_ID, buildTestPage } from '../../../../common/data/test-builder';
+import { DEFAULT_FILTERS, toQuery } from '../../../../common/functions/test-query';
 import { TestItem, TestStatus } from '../../../../common/models/test.types';
 import { TestTableComponent } from './test-table.component';
 

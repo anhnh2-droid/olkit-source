@@ -18,7 +18,7 @@ màn chi tiết của một chỉ số trên header.
 modules/streak/streak.component.ts|html|spec.ts           trang
 layouts/headerbar/streak-menu/streak-menu.component.ts|html|spec.ts bảng thả xuống ở header
 common/services/streak.service.ts|spec.ts                  dữ liệu, dùng chung
-common/models/layout-data.ts                               sinh STREAK_REPORT · STREAK_HISTORY
+common/data/layout-data.ts                               sinh STREAK_REPORT · STREAK_HISTORY
 common/data/layout.json                                    luật sinh chuỗi ngày học
 ```
 

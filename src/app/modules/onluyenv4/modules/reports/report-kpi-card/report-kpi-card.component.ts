@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { OlIcon } from '@edmicro/olkit';
-import { ReportTone, TONE_TEXT } from '../../../common/models/report-format';
+import { TONE_TEXT } from '../../../common/functions/report-format';
+import type { ReportTone } from '../../../common/models/report.types';
 
 /** Một dòng ở chế độ danh sách: tên bên trái, điểm tô màu bên phải. */
 export interface KpiListItem {

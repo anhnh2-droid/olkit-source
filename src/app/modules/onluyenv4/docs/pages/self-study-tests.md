@@ -51,8 +51,7 @@ modules/self-study/
 ├── subject-list/                        cột môn (`list`) / ô chọn môn (`select`) — ≥ 2 màn con dùng
 └── tests/                               mỗi thư mục: .ts · .html · .spec.ts
     ├── tests.component.ts|html|spec.ts  danh sách đề — component chính ở gốc thư mục màn
-    ├── test-player/                     làm bài
-    │   └── leave-player.guard.ts        rời trang khi chưa nộp → hỏi
+    ├── test-player/                     làm bài (rời trang khi chưa nộp → auth/leave-player.guard.ts)
     ├── test-hero/                       tiêu đề + hoạ tiết + thẻ đề đang làm
     ├── resume-test-card/                thẻ "Đề đang làm"
     ├── test-filters/                    3 bộ lọc + ô tìm + hàng "N đề · Lưới/Bảng"
@@ -66,16 +65,17 @@ modules/self-study/
 common/
 ├── models/
 │   ├── subject.icons.ts                 12 icon môn SVG — SINH từ Figma, đừng sửa tay
-│   ├── subject.types.ts · subject-key.ts · subjects-data.ts
-│   ├── test.types.ts                    TestItem · TestStatus · StepStatus · QuestionDetail…
-│   ├── test-builder.ts|spec.ts          sinh + lọc đề, hàm thuần
-│   ├── test-query.ts|spec.ts            bộ lọc ↔ query string
-│   └── test-status.ts|spec.ts           8 trạng thái → 3 nhãn/nút
+│   ├── subject.types.ts
+│   └── test.types.ts                    TestItem · TestStatus · TestFilters · TestViewMode…
 ├── data/
-│   ├── tests.json
-│   └── subjects.json                    12 môn + số đề
-└── services/
-    ├── countdown.ts|spec.ts             đếm ngược theo giờ "máy chủ", luật 2/3
+│   ├── tests.json · test-builder.ts|spec.ts   sinh + lọc đề, hàm thuần
+│   └── subjects.json · subjects-data.ts       12 môn + số đề
+├── functions/
+│   ├── countdown.ts|spec.ts             đếm ngược theo giờ "máy chủ", luật 2/3
+│   ├── test-query.ts|spec.ts            bộ lọc ↔ query string
+│   ├── test-status.ts|spec.ts           8 trạng thái → 3 nhãn/nút
+│   └── subject-key.ts|spec.ts           mã môn → tên icon môn
+└── stores/
     └── test-session.store.ts|spec.ts    phiên làm bài trong bộ nhớ (@Injectable)
 src/assets/images/onluyenv4/test-hero-pattern.svg   hoạ tiết hero (21 KB)
 e2e/onluyenv4-self-study-tests.spec.ts
@@ -213,11 +213,11 @@ Mặc định đã dựng:
 
 | file                                                                                                                       | gác gì                                                                                                                                                        |
 | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `common/services/countdown.spec.ts`                                                                                        | định dạng giờ, lệch giờ máy, luật 2/3 đúng mốc 60′/90′                                                                                                        |
-| `common/services/test-session.store.spec.ts`                                                                               | đề đang làm 13/22, vào lại không đếm lại giờ, bắt đầu → Đang làm, trả lời/đánh dấu/nộp, câu cuối, đề không tồn tại                                            |
-| `common/models/test-builder.spec.ts`                                                                                       | 412 đề, phân trang, lọc tỉnh, đề An Giang không lọt lọc Hà Nội, tìm không dấu, overrides, ổn định khi tải lại                                                 |
-| `common/models/test-query.spec.ts`                                                                                         | query ↔ bộ lọc hai chiều, giá trị lạ về mặc định, khoá tiếng Anh                                                                                              |
-| `common/models/test-status.spec.ts`                                                                                        | 8 trạng thái → 3 nhãn                                                                                                                                         |
+| `common/functions/countdown.spec.ts`                                                                                       | định dạng giờ, lệch giờ máy, luật 2/3 đúng mốc 60′/90′                                                                                                        |
+| `common/stores/test-session.store.spec.ts`                                                                                 | đề đang làm 13/22, vào lại không đếm lại giờ, bắt đầu → Đang làm, trả lời/đánh dấu/nộp, câu cuối, đề không tồn tại                                            |
+| `common/data/test-builder.spec.ts`                                                                                         | 412 đề, phân trang, lọc tỉnh, đề An Giang không lọt lọc Hà Nội, tìm không dấu, overrides, ổn định khi tải lại                                                 |
+| `common/functions/test-query.spec.ts`                                                                                      | query ↔ bộ lọc hai chiều, giá trị lạ về mặc định, khoá tiếng Anh                                                                                              |
+| `common/functions/test-status.spec.ts`                                                                                     | 8 trạng thái → 3 nhãn                                                                                                                                         |
 | `tests/*/…spec.ts`                                                                                                         | thẻ đề: nút theo trạng thái · lưới số câu: màu, nhãn trợ năng, `aria-current` · câu hỏi: HTML, chọn đáp án, khoá Trước/Tiếp, dạng chưa hỗ trợ                 |
 | `tests/{test-filters,test-table,test-hero,resume-test-card,player-header,test-guide-modal,report-question-modal}/…spec.ts` | nhãn + phát bộ lọc, tìm khi nộp; sắp theo cột + `aria-sort`; thẻ đề đang làm 13/22; đồng hồ + khoá nút Nộp; modal mở/đóng hai chiều, Báo lỗi cắt khoảng trắng |
 | `subject-list/…spec.ts`                                                                                                    | `list`: liên kết theo môn, mục đang chọn; `select`: nhãn "Tên (số đề)", chỉ phát khi đổi môn                                                                  |
@@ -237,7 +237,7 @@ tắt tự nộp → 3 test đỏ; hoàn nguyên.
 - Luật 2/3 thời gian khoá CẢ HAI nút Nộp (thanh trên và dưới lưới số câu); hết giờ thì bỏ qua luật và tự nộp.
 - Dữ liệu mẫu chỉ ở `common/data/tests.json` và `common/data/subjects.json`; đề sinh bằng `test-builder.ts`, không viết tay.
 - Trạng thái đề đổi trong phiên chỉ nằm trong `TestSessionStore`; `test-builder.ts` giữ thuần (nhận overrides làm tham số).
-- Tên icon môn chỉ sinh trong `common/models/subject.icons.ts`/`common/models/subject-key.ts`; không viết `'mon:…'` ở template hay bảng có chữ "icon" trong tên (guard `check:icons` sẽ báo ma).
+- Tên icon môn chỉ sinh trong `common/models/subject.icons.ts`/`common/functions/subject-key.ts`; không viết `'mon:…'` ở template hay bảng có chữ "icon" trong tên (guard `check:icons` sẽ báo ma).
 - Không viết chuỗi trong `[name]="'…'"` ở template (guard coi là tên icon) — đưa vào `computed()`.
 - `ol-pagination` có host `w-full`: không đặt nó trong hàng flex cùng thứ khác, dùng grid.
 - Ngưỡng bố cục của hai màn theo `@container`; đổi ngưỡng thì đo lại 7 mốc bằng e2e responsive.

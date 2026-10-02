@@ -1,6 +1,6 @@
 import { convertToParamMap } from '@angular/router';
 import { describe, expect, it } from 'vitest';
-import { TestStatus } from './test.types';
+import { TestStatus } from '../models/test.types';
 import { DEFAULT_FILTERS, readFilters, toQuery, writeFilters } from './test-query';
 
 describe('test-query', () => {

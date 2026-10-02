@@ -2,7 +2,7 @@ import { inject, provideEnvironmentInitializer } from '@angular/core';
 import { Routes } from '@angular/router';
 import { OlIconService } from '@edmicro/olkit';
 import { PlaceholderPageComponent } from '../../components/placeholder-page/placeholder-page.component';
-import { leavePlayerGuard } from './tests/test-player/leave-player.guard';
+import { leavePlayerGuard } from '../../auth/leave-player.guard';
 import { SUBJECT_ICONS } from '../../common/models/subject.icons';
 
 /**

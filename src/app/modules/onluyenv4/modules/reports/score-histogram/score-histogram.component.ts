@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import type { ScoreBin } from '../../../common/models/report.types';
-import { formatScore } from '../../../common/models/report-format';
+import { formatScore } from '../../../common/functions/report-format';
 
 interface HistogramColumn {
   /** Chiều cao cột, % của ô. 0 khi không ai ở khoảng điểm này. */

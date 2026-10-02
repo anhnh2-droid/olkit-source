@@ -208,3 +208,6 @@ export interface ClassStudentsReport {
   students: StudentReportRow[];
   ratingLabels: Record<StudentRating, string>;
 }
+
+/** Tông màu của số liệu báo cáo — `TONE_TEXT` (`functions/report-format.ts`) đổi sang class token. */
+export type ReportTone = 'success' | 'brand' | 'warning' | 'danger' | 'neutral' | 'muted';

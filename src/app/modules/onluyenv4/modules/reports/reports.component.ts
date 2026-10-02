@@ -23,19 +23,19 @@ import {
   TaskPoint,
   TaskResultChartComponent,
 } from './task-result-chart/task-result-chart.component';
+import type { ReportTone } from '../../common/models/report.types';
 import {
-  ReportTone,
   completionTone,
   formatDayMonth,
   formatScore,
   scoreTone,
-} from '../../common/models/report-format';
+} from '../../common/functions/report-format';
 import {
   TEACHER_REPORT_CONTEXT,
   buildClassStudents,
   buildClassTasks,
   buildClassesReport,
-} from '../../common/models/report-builder';
+} from '../../common/data/report-builder';
 
 /** Một thẻ KPI — hoặc giá trị, hoặc danh sách (`items` có phần tử). */
 export interface KpiView {

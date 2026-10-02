@@ -1,6 +1,6 @@
-import LAYOUT from '../data/layout.json';
+import LAYOUT from './layout.json';
 import { dateKeyDaysAgo, epochMinutesAgo } from '../functions/date';
-import type { NotificationItem, StreakDayItem, StreakReport } from './layout.types';
+import type { NotificationItem, StreakDayItem, StreakReport } from '../models/layout.types';
 
 /**
  * Dữ liệu mẫu của khung — đọc `common/data/layout.json`, đổi độ lệch ra ngày

@@ -1,7 +1,7 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { buildClassesReport } from '../../../common/models/report-builder';
+import { buildClassesReport } from '../../../common/data/report-builder';
 import { GradeBar, GradeCompletionChartComponent } from './grade-completion-chart.component';
 
 /** Cột của Khối 10 ở Học kỳ I — dựng y như `ReportsComponent.gradeCharts`. */

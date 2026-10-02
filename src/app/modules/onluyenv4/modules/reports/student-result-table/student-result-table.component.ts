@@ -16,7 +16,7 @@ import {
   formatScore,
   initialOf,
   scoreTone,
-} from '../../../common/models/report-format';
+} from '../../../common/functions/report-format';
 
 interface StudentRow {
   id: string;

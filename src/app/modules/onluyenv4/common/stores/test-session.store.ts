@@ -1,7 +1,7 @@
 import { Injectable, signal } from '@angular/core';
 import TESTS from '../data/tests.json';
-import { TEST_SUBJECTS } from '../models/subjects-data';
-import { RESUME_TEST_ID, buildTestPage, findTest } from '../models/test-builder';
+import { TEST_SUBJECTS } from '../data/subjects-data';
+import { RESUME_TEST_ID, buildTestPage, findTest } from '../data/test-builder';
 import {
   AnswerType,
   type QuestionDetail,

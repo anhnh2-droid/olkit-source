@@ -1,5 +1,5 @@
 import type { AppNavConfig } from '@edmicro/olkit';
-import type { UserRole } from '../common/models/user-role';
+import type { UserRole } from './user-role';
 
 /**
  * Danh sách menu ba quyền — DỮ LIỆU, không phải mã.
@@ -15,7 +15,7 @@ import type { UserRole } from '../common/models/user-role';
  */
 // `UserRole`, `ROLE_LABELS` nằm ở `common/models/user-role.ts` — dùng chung cho
 // menu, `CurrentUserService` và `auth/role.guard.ts`. Xuất lại để nơi cũ không vỡ.
-export { ROLE_LABELS, type UserRole } from '../common/models/user-role';
+export { ROLE_LABELS, type UserRole } from './user-role';
 
 export const NAV_MENUS: Record<UserRole, AppNavConfig> = {
   student: {
