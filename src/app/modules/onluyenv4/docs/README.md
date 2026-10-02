@@ -27,16 +27,17 @@ GV giáo viên · PH phụ huynh. Chặn quyền đang **tắt** tới khi có �
 
 ### Đã dựng
 
-| URL (`/onluyenv4/…`)               | màn                              | vai          | thư mục                                 | tài liệu                                         |
-| ---------------------------------- | -------------------------------- | ------------ | --------------------------------------- | ------------------------------------------------ |
-| _(mọi route trong khung)_          | menu · header · navbar đáy       | —            | `layouts/`                              | [layouts.md](pages/layouts.md)                   |
-| _(gốc)_ → `home-students`          | Trang chủ học sinh               | HS · GV · PH | `modules/home/home-student/`            | [home-student.md](pages/home-student.md)         |
-| `streak`                           | Chuỗi ngày học                   | HS           | `modules/streak/`                       | [streak.md](pages/streak.md)                     |
-| `self-study/tests[/:subjectId]`    | Tự học › Kiểm tra — danh sách đề | HS           | `modules/self-study/tests/`             | [self-study-tests.md](pages/self-study-tests.md) |
-| `self-study/tests/:testId/attempt` | Tự học › Kiểm tra — làm bài      | HS           | `modules/self-study/tests/test-player/` | [self-study-tests.md](pages/self-study-tests.md) |
-| `reports`                          | Báo cáo giáo viên bộ môn         | GV           | `modules/reports/`                      | [reports.md](pages/reports.md)                   |
-| `login`                            | Đăng nhập SSO (ngoài khung)      | —            | `modules/login/`                        | [login.md](pages/login.md)                       |
-| `forbidden`                        | Không có quyền                   | —            | `components/forbidden-page/`            | —                                                |
+| URL (`/onluyenv4/…`)                                           | màn                                                           | vai          | thư mục                                 | tài liệu                                         |
+| -------------------------------------------------------------- | ------------------------------------------------------------- | ------------ | --------------------------------------- | ------------------------------------------------ |
+| _(mọi route trong khung)_                                      | menu · header · navbar đáy                                    | —            | `layouts/`                              | [layouts.md](pages/layouts.md)                   |
+| _(gốc)_ → `home-students`                                      | Trang chủ học sinh                                            | HS · GV · PH | `modules/home/home-student/`            | [home-student.md](pages/home-student.md)         |
+| `streak`                                                       | Chuỗi ngày học                                                | HS           | `modules/streak/`                       | [streak.md](pages/streak.md)                     |
+| `self-study/tests[/:subjectId]`                                | Tự học › Kiểm tra — danh sách đề                              | HS           | `modules/self-study/tests/`             | [self-study-tests.md](pages/self-study-tests.md) |
+| `self-study/tests/:testId/attempt`                             | Tự học › Kiểm tra — làm bài                                   | HS           | `modules/self-study/tests/test-player/` | [self-study-tests.md](pages/self-study-tests.md) |
+| `reports`                                                      | Báo cáo giáo viên bộ môn                                      | GV           | `modules/reports/`                      | [reports.md](pages/reports.md)                   |
+| `homeroom/students` · `assignments` · `assignments/:studentId` | Lớp chủ nhiệm — danh sách HS, báo cáo bài tập, bài tập một HS | GV           | `modules/homeroom/`                     | [homeroom.md](pages/homeroom.md)                 |
+| `login`                                                        | Đăng nhập SSO (ngoài khung)                                   | —            | `modules/login/`                        | [login.md](pages/login.md)                       |
+| `forbidden`                                                    | Không có quyền                                                | —            | `components/forbidden-page/`            | —                                                |
 
 ### Chưa dựng — "Đang xây dựng"
 
@@ -60,7 +61,6 @@ Dùng chung `PlaceholderPageComponent`. Thư mục dự kiến và dữ liệu g
 | `material-builder`                | Xây dựng học liệu số           | GV           |
 | `assessments`                     | Kiểm tra, đánh giá             | GV           |
 | `department`                      | Quản lý chuyên môn             | GV           |
-| `homeroom`                        | Lớp chủ nhiệm                  | GV           |
 | `payments`                        | Theo dõi thanh toán            | GV           |
 | `reports/students/:studentId`     | Quá trình học tập của học sinh | GV           |
 | `results`                         | Kết quả học tập                | PH           |

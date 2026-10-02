@@ -23,7 +23,6 @@ khung, đã gắn `canMatch: [roleGuard([...])]` theo menu.
 | `material-builder`                | Xây dựng học liệu số           | GV      | `modules/material-builder/`             |                                                                                          |
 | `assessments`                     | Kiểm tra, đánh giá             | GV      | `modules/assessments/`                  |                                                                                          |
 | `department`                      | Quản lý chuyên môn             | GV      | `modules/department/`                   |                                                                                          |
-| `homeroom`                        | Lớp chủ nhiệm                  | GV      | `modules/homeroom/`                     |                                                                                          |
 | `payments`                        | Theo dõi thanh toán            | GV      | `modules/payments/`                     |                                                                                          |
 | `reports/students/:studentId`     | Quá trình học tập của học sinh | GV      | `modules/reports/student-report/`       | thiết kế trong dự án Claude Design `49d38907…`; route ở `reports.routes.ts`              |
 | `results`                         | Kết quả học tập                | PH      | `modules/results/`                      |                                                                                          |
