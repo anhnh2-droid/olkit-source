@@ -20,13 +20,14 @@ Nguồn thiết kế: Claude Design "Báo cáo giáo viên bộ môn - standalon
 modules/reports/
 ├── reports.routes.ts
 ├── reports.component.ts|html|spec.ts
-├── components/                     mỗi thư mục: .ts · .html · .spec.ts
-│   ├── report-kpi-card/            thẻ KPI: giá trị HOẶC danh sách
-│   ├── grade-completion-chart/     cột kép theo khối (tự vẽ, không ol-chart)
-│   ├── task-result-chart/          % hoàn thành + đường điểm theo nhiệm vụ
-│   ├── task-detail-table/          bảng nhiệm vụ, mỗi dòng một phổ điểm
-│   ├── score-histogram/            phổ điểm 20 cột
-│   └── student-result-table/       bảng học sinh, lọc/sắp là model()
+│                                   mỗi mảnh dưới đây: .ts · .html · .spec.ts
+├── report-kpi-card/                thẻ KPI: giá trị HOẶC danh sách
+├── grade-completion-chart/         cột kép theo khối (tự vẽ, không ol-chart)
+├── task-result-chart/              % hoàn thành + đường điểm theo nhiệm vụ
+├── task-detail-table/              bảng nhiệm vụ, mỗi dòng một phổ điểm
+├── score-histogram/                phổ điểm 20 cột
+└── student-result-table/           bảng học sinh, lọc/sắp là model()
+common/
 ├── models/
 │   ├── report.types.ts             TeacherReportContext · ClassTasksReport · StudentSort…
 │   ├── report-builder.ts|spec.ts   bộ sinh THUẦN 8 lớp × 6 kỳ từ reports.json
@@ -34,7 +35,7 @@ modules/reports/
 └── data/reports.json
 ```
 
-## 3. Dữ liệu mẫu — `data/reports.json`
+## 3. Dữ liệu mẫu — `common/data/reports.json`
 
 | khoá             | nội dung                                   | ghi chú                                              |
 | ---------------- | ------------------------------------------ | ---------------------------------------------------- |
@@ -101,21 +102,21 @@ nguyên 0–100; `scoreBins` đúng 20 cột bước 0,5; ngưỡng tô màu đ�
 
 ## 7. Test
 
-| file                                                                   | gác gì                                                                                                                                                                                                    |
-| ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `reports.component.spec.ts`                                            | kỳ mặc định, 4 KPI + biểu đồ mỗi khối, bấm cột mở lớp, chế độ một lớp (22 HS), lọc `weakOnly` thu hẹp bảng còn thẻ "cần hỗ trợ" tính cả lớp, đổi kỳ, đổi lớp số theo lớp mới, về "Tất cả lớp" bỏ chi tiết |
-| `models/report-builder.spec.ts`                                        | 8 lớp, sĩ số khớp, số khớp giữa các báo cáo, 20 cột phổ, `null` không phải 0, ổn định khi tải lại, `weakOnly`, sắp tiếng Việt                                                                             |
-| `models/report-format.spec.ts`                                         | định dạng điểm, ngày, tông theo ngưỡng                                                                                                                                                                    |
-| `components/score-histogram/*.spec.ts` · `task-result-chart/*.spec.ts` | cột tối thiểu, ngắt đường ở `null`                                                                                                                                                                        |
-| `components/grade-completion-chart/*.spec.ts`                          | một cột mỗi lớp, chiều cao theo % và điểm, điểm `null` → "—", `aria-pressed` lớp đang chọn, bấm cột phát id lớp                                                                                           |
-| `components/student-result-table/*.spec.ts`                            | 22 dòng, liên kết sang học sinh, "2h05", nút lọc/sắp phát `model()`, rỗng theo `weakOnly`                                                                                                                 |
-| `components/task-detail-table/*.spec.ts`                               | dòng mỗi nhiệm vụ, phổ 20 cột, màu theo ngưỡng, nhiệm vụ chưa ai nộp, dấu thập phân                                                                                                                       |
-| `components/report-kpi-card/*.spec.ts`                                 | chế độ giá trị / danh sách, tông màu giá trị và icon                                                                                                                                                      |
+| file                                                        | gác gì                                                                                                                                                                                                    |
+| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `reports.component.spec.ts`                                 | kỳ mặc định, 4 KPI + biểu đồ mỗi khối, bấm cột mở lớp, chế độ một lớp (22 HS), lọc `weakOnly` thu hẹp bảng còn thẻ "cần hỗ trợ" tính cả lớp, đổi kỳ, đổi lớp số theo lớp mới, về "Tất cả lớp" bỏ chi tiết |
+| `common/models/report-builder.spec.ts`                      | 8 lớp, sĩ số khớp, số khớp giữa các báo cáo, 20 cột phổ, `null` không phải 0, ổn định khi tải lại, `weakOnly`, sắp tiếng Việt                                                                             |
+| `common/models/report-format.spec.ts`                       | định dạng điểm, ngày, tông theo ngưỡng                                                                                                                                                                    |
+| `score-histogram/*.spec.ts` · `task-result-chart/*.spec.ts` | cột tối thiểu, ngắt đường ở `null`                                                                                                                                                                        |
+| `grade-completion-chart/*.spec.ts`                          | một cột mỗi lớp, chiều cao theo % và điểm, điểm `null` → "—", `aria-pressed` lớp đang chọn, bấm cột phát id lớp                                                                                           |
+| `student-result-table/*.spec.ts`                            | 22 dòng, liên kết sang học sinh, "2h05", nút lọc/sắp phát `model()`, rỗng theo `weakOnly`                                                                                                                 |
+| `task-detail-table/*.spec.ts`                               | dòng mỗi nhiệm vụ, phổ 20 cột, màu theo ngưỡng, nhiệm vụ chưa ai nộp, dấu thập phân                                                                                                                       |
+| `report-kpi-card/*.spec.ts`                                 | chế độ giá trị / danh sách, tông màu giá trị và icon                                                                                                                                                      |
 
 ## 8. Luật khi sửa trang này
 
 - Số liệu báo cáo là `computed()` từ lựa chọn (kỳ, lớp, sắp xếp, lọc); không giữ bản sao trong signal ghi tay.
-- Dữ liệu mẫu báo cáo chỉ ở `data/reports.json`; danh sách lớn sinh bằng `models/report-builder.ts`, không viết tay.
+- Dữ liệu mẫu báo cáo chỉ ở `common/data/reports.json`; danh sách lớn sinh bằng `common/models/report-builder.ts`, không viết tay.
 - Sửa `report-builder.ts` phải giữ số khớp giữa tổng lớp, nhiệm vụ và học sinh (spec gác).
 - Ngưỡng tô màu điểm/hoàn thành đọc từ `context.thresholds`; không viết cứng 8 / 6,5.
 - Hàm định dạng trả tên tông; màu chữ lấy qua `TONE_TEXT`, không trả hex.

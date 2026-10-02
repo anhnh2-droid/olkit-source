@@ -35,11 +35,13 @@ onluyenv4/
 ├── auth/                      CHẶN QUYỀN
 │   └── role.guard.ts             roleGuard([...vai]) cho canMatch — đang TẮT (mục 6)
 │
-├── common/                    LOGIC DÙNG CHUNG mọi màn, không giao diện
+├── common/                    MỌI THỨ KHÔNG PHẢI GIAO DIỆN — của khung lẫn của từng màn
+│   ├── models/                   kiểu · đọc JSON · bộ sinh · định dạng · icon tự đăng ký
+│   │                                (user-role, layout-*, home-*, report-*, test-*, subject-*…)
+│   ├── data/                     JSON mẫu: layout · home · reports · tests · subjects
 │   ├── services/                 current-user · dialog · loading · notify · streak
-│   ├── models/                   user-role · layout.types · layout-data (đọc JSON)
-│   ├── functions/                date.ts — đổi độ lệch thời gian ra ngày thật
-│   └── data/                     layout.json — dữ liệu mẫu của khung
+│   │                                · countdown · test-session.store
+│   └── functions/                date.ts — đổi độ lệch thời gian ra ngày thật
 │
 ├── components/                GIAO DIỆN DÙNG CHUNG ≥ 2 màn, không trạng thái
 │   ├── page-header/              tiêu đề · mô tả · slot [breadcrumb] · [actions]
@@ -63,8 +65,8 @@ onluyenv4/
     ├── streak/                   /streak                         streak.component.*
     ├── self-study/               NHÓM nhiều màn
     │   ├── self-study.routes.ts
-    │   ├── shared/               icon môn · cột môn · subjects.json
-    │   └── tests/                /self-study/tests/…             tests.component.* + test-player/
+    │   ├── subject-list/         cột môn — mảnh ≥ 2 màn con của nhóm dùng
+    │   └── tests/                /self-study/tests/…             tests.component.* + test-player/ + mảnh
     └── reports/                  /reports                        reports.component.*
 ```
 
@@ -89,31 +91,37 @@ Giống thư viện (`projects/olkit/src/lib/alert/`) và `demo-v4`:
 - **Tên file = tên thư mục** (`streak/streak.component.ts`, không
   `streak/streak-page.component.ts`). Class `<Tên>Component`, selector `app-<tên>`.
 - **Không `template:` inline** — kể cả template ba dòng.
-- **Mỗi thư mục một component.** Mảnh con thì thư mục anh em trong `components/`.
+- **Mỗi thư mục một component.** Mảnh con là thư mục con trực tiếp của màn.
 - File thứ tư `<tên>.component.css` CHỈ khi Tailwind không làm được (`::before`,
   `@keyframes`, `:host-context`). Hiện có 4: `layout`, `home-hero`,
   `explore-card`, `trending-tests`.
 - Áp cho mọi chỗ: `layouts/`, `components/`, màn và mảnh trong `modules/`.
 
-### Một màn
+### Một màn — PHẲNG như `demo-v4`
+
+Thư mục màn chỉ có bộ ba file của màn và **thư mục con** — không lớp
+`components/`, `data/`, `models/`, `services/`, `shared/` bên trong
+(mẫu: `demo-v4/modules/school/teachers/assignments/`).
 
 ```
 modules/<chức-năng>/[<màn-con>/]
 ├── <tên>.component.ts|html|spec.ts    component chính — ở GỐC thư mục màn, <tên> = tên thư mục
-├── <trang-con>/                        trang con có route (nếu có)
-├── components/<mảnh>/                 mảnh CHỈ màn này dùng — mỗi mảnh đủ bộ ba
-├── models/
-│   ├── <màn>.types.ts                  kiểu dữ liệu của màn
-│   ├── <màn>-data.ts                   đọc data/<màn>.json → kiểu, đổi độ lệch thời gian
-│   └── *.ts                            logic thuần (định dạng, bộ lọc ↔ URL, bộ sinh…)
-├── data/
-│   └── <màn>.json                      MỘT file dữ liệu mẫu của màn
-└── services/                           chỉ LOGIC có trạng thái (phiên làm bài, đếm ngược)
+├── <mảnh>/                             mảnh CHỈ màn này dùng — thư mục con trực tiếp, đủ bộ ba
+├── <trang-con>/                        trang con có route (nếu có) — cũng đủ bộ ba
+└── <nhóm>.routes.ts                    chỉ ở thư mục nhóm có route con
+
+common/                                 phần KHÔNG phải giao diện của màn
+├── models/<màn>.types.ts               kiểu dữ liệu của màn
+├── models/<màn>-data.ts                đọc data/<màn>.json → kiểu, đổi độ lệch thời gian
+├── models/<logic>.ts                   logic thuần (định dạng, bộ lọc ↔ URL, bộ sinh…)
+├── data/<màn>.json                     MỘT file dữ liệu mẫu của màn
+└── services/<x>.ts                     chỉ LOGIC có trạng thái (phiên làm bài, đếm ngược)
                                         — KHÔNG service lấy dữ liệu
 ```
 
-Chỉ tạo thư mục có file. Mảnh dùng ở ≥ 2 màn con của một nhóm → `<nhóm>/shared/`;
-ở ≥ 2 nhóm → `components/` (giao diện) hoặc `common/` (logic).
+Đặt tên file trong `common/` theo màn (`report-*`, `test-*`, `home-*`) để nhìn
+là biết của màn nào. Mảnh giao diện dùng ở ≥ 2 màn con của một nhóm → thư mục
+con của nhóm (`self-study/subject-list/`); ở ≥ 2 nhóm → `components/`.
 
 Tên file, class, selector giữ kiểu Angular hiện có: `*.component.ts`,
 `XxxComponent`, `app-xxx`. Tên định danh tiếng Anh, chú thích tiếng Việt.
@@ -124,16 +132,16 @@ Tên file, class, selector giữ kiểu Angular hiện có: `*.component.ts`,
 
 Module **không có tầng API** (gỡ 2026-10-01). Dữ liệu là JSON đọc đồng bộ.
 
-- **Mỗi màn một** `data/<màn>.json`; nhóm nhiều màn thêm một JSON dùng chung ở
-  `<nhóm>/shared/data/`; khung ở `common/data/layout.json`.
+- **Mỗi màn một** `common/data/<màn>.json`; nhóm nhiều màn thêm một JSON dùng
+  chung (`subjects.json`); khung ở `common/data/layout.json`.
 - **Mốc thời gian ghi ĐỘ LỆCH**, không ghim ngày: `minutesAgo`, `timeEndInHours`,
   luật sinh ngày… — ghim `2026-09-18` thì tháng sau mọi bài "Quá hạn", ô "hôm
   nay" không bao giờ sáng. Đổi ra ngày thật bằng `common/functions/date.ts`.
-- **Danh sách lớn SINH ra** từ dữ liệu gốc bằng hàm thuần trong `models/`
+- **Danh sách lớn SINH ra** từ dữ liệu gốc bằng hàm thuần trong `common/models/`
   (412 đề Toán, báo cáo 8 lớp × 6 kỳ) — không viết tay từng dòng. Sinh theo chỉ
   số hoặc có hạt, **không** `Math.random()`: tải lại phải ra cùng dữ liệu.
 - HTML (đề bài) để nguyên chuỗi trong JSON.
-- Component **không import JSON trực tiếp** — đi qua `models/<màn>-data.ts` để
+- Component **không import JSON trực tiếp** — đi qua `common/models/<màn>-data.ts` để
   có kiểu và một chỗ để đổi khi nối backend.
 - Mẫu phủ **đủ mọi trạng thái** (8 trạng thái bài tập, 3 trạng thái đề…) —
   thiếu một trạng thái là nhánh hiển thị đó không ai thấy.
@@ -142,7 +150,7 @@ Module **không có tầng API** (gỡ 2026-10-01). Dữ liệu là JSON đọc 
 - Bản đồ tính năng cố định của app (ví dụ sáu thẻ khám phá) là **mã**, để trong
   component — không phải dữ liệu mẫu.
 
-Nối backend sau này: thêm service lấy dữ liệu, `models/<màn>-data.ts` đổi sang
+Nối backend sau này: thêm service lấy dữ liệu, `common/models/<màn>-data.ts` đổi sang
 gọi service; component đọc qua `computed()` nên không phải sửa nhiều.
 
 ---
@@ -186,7 +194,8 @@ Vai: `student` · `teacher` · `parent` (`common/models/user-role.ts`).
   của vai X trỏ tới route mà X được vào.
 - Màn **khác hẳn theo vai** → thư mục con `<chức-năng>-<vai>/` (như
   `home/home-student/`, component `home-student.component.ts`). Không thêm
-  `home.component` điều phối: chọn vai bằng `canMatch` ở route. Màn **giống nhau, khác vài chỗ** → một component tự đọc
+  `home.component` điều phối: chọn vai bằng `canMatch` ở route. Màn **giống
+  nhau, khác vài chỗ** → một component tự đọc
   `CurrentUserService.role()`.
 
 ---
@@ -200,10 +209,10 @@ Màn mới
 ├─ ngoài khung (chưa đăng nhập)?             → modules/<slug>/        (như login)
 ├─ phần khung mọi vai thấy (header, menu)?   → layouts/<phần>/
 ├─ giao diện dùng lại ≥ 2 màn?               → components/<tên>/
-├─ logic dùng lại ≥ 2 màn (service, hàm)?    → common/services|functions/
+├─ kiểu, JSON, hàm thuần, service (kể cả của MỘT màn)? → common/models|data|services|functions/
 └─ màn nghiệp vụ                             → modules/<chức-năng>/
      ├─ thuộc nhóm đã có?   → modules/<chức-năng>/<màn-con>/
-     │                         (≥ 2 màn con dùng chung → <chức-năng>/shared/;
+     │                         (mảnh ≥ 2 màn con dùng chung → modules/<chức-năng>/<mảnh>/;
      │                          nhóm đang phẳng có màn thứ 2 → tách màn cũ vào
      │                          thư mục con + thêm <chức-năng>.routes.ts)
      ├─ khác hẳn theo vai?  → modules/<chức-năng>/<chức-năng>-<vai>/
@@ -218,14 +227,14 @@ Màn mới
 | 2   | **Nghiên cứu**: đọc trọn Figma (mọi khung, trạng thái); với từng phần tử tìm component olkit, đọc API thật                                                                                    | ghi chú           |
 | 3   | **Chốt**: chép `pages/_template.md` → `pages/<slug>.md`, điền mục 1–4 (route + vai, cây file, cấu trúc `<màn>.json`, bảng component olkit, bảng responsive) → **người dùng duyệt**, chưa code | tài liệu đã duyệt |
 | 4   | Tạo thư mục theo khuôn mục 3                                                                                                                                                                  | khung thư mục     |
-| 5   | `data/<màn>.json` + `models/<màn>.types.ts` + `models/<màn>-data.ts`                                                                                                                          | dữ liệu mẫu       |
+| 5   | `common/data/<màn>.json` + `common/models/<màn>.types.ts` + `common/models/<màn>-data.ts`                                                                                                     | dữ liệu mẫu       |
 | 6   | Dựng component bằng olkit (mục 8), test viết cùng lượt                                                                                                                                        | màn chạy được     |
 | 7   | **Nối route**: `onluyenv4.routes.ts` (hoặc `<nhóm>.routes.ts`) thay `PlaceholderPageComponent`, kèm `canMatch: [roleGuard([...])]`; `nav-menus.ts` khớp; ca e2e                               | vào được từ menu  |
 | 8   | **Kiểm** (mục 11) + đo 7 mốc; điền mục 5–8 tài liệu màn; chuyển dòng trong `README.md` sang "Đã dựng", xoá khỏi `pages/not-built.md`; hỏi rồi merge                                           | màn xong          |
 
 Ví dụ thêm Tự luyện: `modules/self-study/practice/` + dòng `'practice'` trong
 `self-study.routes.ts` + `docs/pages/self-study-practice.md`, dùng lại
-`self-study/shared/` (cột môn, icon môn, `subjects.json`).
+`self-study/subject-list/`, `common/models/subject-*.ts`, `common/data/subjects.json`.
 
 ---
 

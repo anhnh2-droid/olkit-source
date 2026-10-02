@@ -21,13 +21,14 @@ kê mọi khung và trạng thái thiết kế có.
 ```
 modules/<chức-năng>/[<màn-con>/]
 ├── <tên>.component.ts|html|spec.ts
-├── components/
-├── models/  <màn>.types.ts · <màn>-data.ts
+└── <mảnh>/<mảnh>.component.ts|html|spec.ts   mỗi mảnh một thư mục con
+common/
+├── models/  <màn>.types.ts · <màn>-data.ts · <logic>.ts
 ├── data/    <màn>.json
 └── services/  (chỉ khi có logic có trạng thái)
 ```
 
-## 3. Dữ liệu mẫu — `data/<màn>.json`
+## 3. Dữ liệu mẫu — `common/data/<màn>.json`
 
 | khoá | nội dung | ghi chú (độ lệch thời gian? sinh ra từ đâu?) |
 | ---- | -------- | -------------------------------------------- |
