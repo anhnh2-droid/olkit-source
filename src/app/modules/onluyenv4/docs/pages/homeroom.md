@@ -1,0 +1,195 @@
+# Lớp chủ nhiệm — `/onluyenv4/homeroom`
+
+Trạng thái: ☑ nghiên cứu · ☑ đã chốt (người dùng duyệt ngày 2026-10-02) · ☐ đã dựng ·
+☐ đã đo responsive · ☐ đã merge — nhánh `future/onluyenv4/homeroom`
+
+Giáo viên chủ nhiệm xem danh sách học sinh lớp mình và tình hình làm bài tập của
+cả lớp / từng học sinh.
+
+## 1. Route
+
+| URL                                          | component                                                                                             | vai (`canMatch`) | trong khung? |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ---------------- | ------------ |
+| `/onluyenv4/homeroom`                        | chuyển sang `students`                                                                                | teacher          | có           |
+| `/onluyenv4/homeroom/students`               | `HomeroomComponent` (tab) › `StudentsComponent` — Danh sách HS                                        | teacher          | có           |
+| `/onluyenv4/homeroom/assignments`            | `HomeroomComponent` (tab) › `AssignmentsComponent` — Báo cáo bài tập; popup Tổng hợp nhanh mở tại chỗ | teacher          | có           |
+| `/onluyenv4/homeroom/self-study`             | `HomeroomComponent` (tab) › `PlaceholderPageComponent` — Báo cáo tự học, **chưa dựng**                | teacher          | có           |
+| `/onluyenv4/homeroom/assignments/:studentId` | `StudentAssignmentsComponent` — Bài tập của một học sinh (không có hàng tab)                          | teacher          | có           |
+
+- Lớp đang xem nằm trên query `?class=6A1` (giữ khi chuyển tab, khi mở học sinh).
+  Không có `class` → lớp đầu tiên của giáo viên.
+- Khoảng thời gian nằm trên query `?from=YYYY-MM-DD&to=YYYY-MM-DD`; không có → tháng này.
+- Route cấp một giữ `canMatch: [roleGuard(['teacher'])]`, đổi `component:
+PlaceholderPageComponent` thành `loadChildren` → `modules/homeroom/homeroom.routes.ts`
+  (`HOMEROOM_ROUTES`). Menu giáo viên đã có mục `homeroom`.
+
+Nguồn thiết kế: Figma `RR7ygygDgwn77vEWj0D4Yj` "Lớp chủ nhiệm 2026", section
+`13:1992` "Báo cáo bài tập theo học sinh — GVCN · Lớp 6A1":
+
+| khung                                                                                                                    | node                                          | dựng ở                                     |
+| ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------- | ------------------------------------------ |
+| Lớp chủ nhiệm · Danh sách học sinh                                                                                       | `28:5933`                                     | `students/`                                |
+| Lớp chủ nhiệm · Đổi mật khẩu (popup)                                                                                     | `72:8471` (modal `72:8680`)                   | `students/change-password-modal/`          |
+| 01 · Danh sách học sinh (báo cáo bài tập) — "Màn vào. Lớp 6A1, tất cả môn, tháng này. Học sinh xếp theo số bài quá hạn." | `4:2650`                                      | `assignments/`                             |
+| 04 · Tổng hợp nhanh — (Tuần) — popup trên màn 01                                                                         | `15:1481` (popup `15:1711`)                   | `assignments/weekly-summary-modal/`        |
+| 05 · Bài tập của học sinh — Nguyễn Văn An                                                                                | `12:1053`                                     | `student-assignments/`                     |
+| Dropdown panel — Tuỳ chọn · 7 ngày qua · 30 ngày qua · 3 tháng gần nhất                                                  | `65:7402` · `65:7651` · `65:7781` · `65:7911` | bộ chọn khoảng ngày (xem 4a, **cần chốt**) |
+| Ảnh công thức "Tỉ lệ nộp = lượt đã nộp ÷ tổng lượt được giao"                                                            | `79:8985`                                     | `common/functions/homeroom-stats.ts`       |
+
+## 2. Thư mục và file
+
+```
+modules/homeroom/
+├── homeroom.routes.ts                 HOMEROOM_ROUTES
+├── homeroom.ts|html|spec.ts           màn cha: đường dẫn + hàng tab (routerLink) + <router-outlet>
+├── students/                          Danh sách học sinh
+│   ├── students.component.ts|html|spec.ts
+│   └── change-password-modal/         popup Đổi mật khẩu
+├── assignments/                       01 Báo cáo bài tập
+│   ├── assignments.component.ts|html|spec.ts
+│   ├── homeroom-kpi-card/             thẻ số liệu (ô icon màu + số + đơn vị + ghi chú)
+│   ├── assignment-matrix/             bảng học sinh × môn, ô "nộp/giao" tô màu
+│   └── weekly-summary-modal/          04 popup Tổng hợp nhanh — lưới ô học sinh theo dải
+├── student-assignments/               05 Bài tập của một học sinh
+│   └── student-assignments.component.ts|html|spec.ts
+└── date-range-filter/                 nút chọn khoảng ngày (dùng ở 01, 04, 05)
+common/
+├── models/homeroom.types.ts           HomeroomClass · HomeroomStudent · HomeroomAssignment · SubmissionStatus · CompletionBand…
+├── data/homeroom.json                 dữ liệu mẫu (mục 3)
+├── data/homeroom-builder.ts|spec.ts   sinh bài tập + bài nộp theo chỉ số (không random)
+└── functions/homeroom-stats.ts|spec.ts  KPI, tỉ lệ nộp, dải hoàn thành, sắp xếp, lọc theo khoảng ngày
+```
+
+Tái dùng: `components/page-state/` (rỗng), `common/functions/report-format.ts`
+(`formatScore`, `initialOf`), `common/functions/date.ts`, `NotifyService`,
+`DialogService`. Mảnh chỉ màn này dùng → thư mục con của màn; chưa đưa lên `components/`.
+
+## 3. Dữ liệu mẫu — `common/data/homeroom.json`
+
+| khoá              | nội dung                                                                                                                                      | ghi chú                                                                     |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `classes[]`       | 2 lớp chủ nhiệm: `6A1` (37 HS), `12-CP` (12 HS)                                                                                               | lớp đầu là mặc định                                                         |
+| `students[]`      | họ tên, `account` (`<tên>.6a1@onluyen.vn`), `password` mẫu, `parentCode` (HVANB…), `birthday` (có em `null` → hiện "dd/mm/yyyy" mờ như Figma) | 37 tên lấy từ Figma (Nguyễn Văn An, Vũ Gia Bích…)                           |
+| `subjects[]`      | 8 môn: Toán · Văn · Anh · Lý · Hoá · Sinh · Sử · Địa, mỗi môn một giáo viên + danh sách tên bài                                               | Figma ghi mọi bài là "Toán · Cô Nguyễn Thu Hà" — lỗi mẫu, sửa theo môn thật |
+| `assignmentRules` | số bài mỗi môn / tháng, giao cách nhau `everyDays`, hạn nộp `+dueInDays`                                                                      | ngày giao ghi **độ lệch** so với hôm nay                                    |
+| `submissionRules` | tỉ lệ nộp đúng hạn / nộp muộn / chưa nộp theo từng học sinh, khoảng điểm                                                                      | sinh theo chỉ số học sinh × bài — tải lại ra cùng dữ liệu                   |
+
+`homeroom-builder.ts` sinh từ đó: danh sách bài đã giao trong khoảng ngày, và với
+mỗi học sinh × bài: `submitted` (có điểm) · `late-submitted` · `missing` (chưa
+nộp, còn hạn) · `overdue` (quá hạn, chưa nộp).
+
+Phủ đủ trạng thái: cả 4 trạng thái bài nộp; ô "nộp/giao" đủ (xanh) và thiếu
+(đỏ); đủ 4 dải hoàn thành ở popup 04 (≥ 90 · 75–89 · 50–74 · < 50); học sinh
+không có bài quá hạn; lớp `12-CP` ít học sinh để thử phân trang 1 trang; khoảng
+ngày không có bài → rỗng.
+
+Số liệu KPI (theo ảnh công thức `79:8985`): tổng lượt giao = số bài × sĩ số; lượt
+chưa nộp gồm cả quá hạn; tỉ lệ nộp = (tổng lượt − lượt chưa nộp) ÷ tổng lượt, làm
+tròn %.
+
+## 4. Bố cục
+
+### 4a. Khối → component olkit
+
+| khối         | phần tử                                                                                                                                                             | component olkit                                                                 | olkit thiếu gì                                                                                                                                                          |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| màn cha      | đường dẫn "Trang chủ › Lớp chủ nhiệm › <tab>"                                                                                                                       | `ol-breadcrumb` + `ol-breadcrumb-item`                                          | —                                                                                                                                                                       |
+| màn cha      | 3 tab có icon, gạch dưới                                                                                                                                            | `ol-tabs variant="underline"` + `ol-tab-item [icon]`, đổi tab = điều hướng      | `ol-tab-item` không phải routerLink → bắt `(tabChange)` rồi `router.navigate`                                                                                           |
+| Danh sách HS | "Chọn lớp chủ nhiệm" + 6A1 ▾                                                                                                                                        | `ol-select [searchable]=false [clearable]=false`                                | —                                                                                                                                                                       |
+| Danh sách HS | ô tìm theo tài khoản                                                                                                                                                | `ol-input [leftIcon]` + `ol-icon`                                               | —                                                                                                                                                                       |
+| Danh sách HS | nút Xuất file                                                                                                                                                       | `ol-button color="secondary" outline` + icon                                    | chưa có backend → toast "chưa nối"                                                                                                                                      |
+| Danh sách HS | bảng STT · học sinh (avatar, tên, tài khoản, mật khẩu ẩn/hiện) · ngày sinh · mã phụ huynh · tác vụ                                                                  | `ol-table` + `ol-table-row`, `ol-avatar size="lg" [initials]`                   | bảng chỉ là vỏ: tự viết `<th>`, kiểu tiêu đề                                                                                                                            |
+| Danh sách HS | nút sao chép tài khoản / mã phụ huynh                                                                                                                               | `ol-button iconOnly color="ghost"` + `navigator.clipboard` + toast              | `ol-clipboard` không phát sự kiện, không toast được                                                                                                                     |
+| Danh sách HS | mắt hiện/ẩn mật khẩu                                                                                                                                                | `ol-button iconOnly color="ghost"`                                              | —                                                                                                                                                                       |
+| Danh sách HS | "Đổi mật khẩu"                                                                                                                                                      | `ol-button color="ghost"` + icon khoá                                           | không có biến thể "link"                                                                                                                                                |
+| Danh sách HS | phân trang                                                                                                                                                          | `ol-pagination`                                                                 | —                                                                                                                                                                       |
+| Đổi mật khẩu | hộp thoại                                                                                                                                                           | `ol-modal size="sm"` (max-w-md ≈ 448px; Figma 480px) + `ol-modal-footer`        | không có độ rộng tuỳ ý                                                                                                                                                  |
+| Đổi mật khẩu | 2 ô mật khẩu có ổ khoá                                                                                                                                              | `ol-input type="password" [leftIcon]`                                           | —                                                                                                                                                                       |
+| Đổi mật khẩu | Hủy · Cập nhật mật khẩu                                                                                                                                             | `ol-button color="secondary"` · `ol-button` (brand)                             | —                                                                                                                                                                       |
+| 01           | tiêu đề "Lớp 6A1" + nút Tổng hợp nhanh + khoảng ngày                                                                                                                | `ol-button` (brand, icon) + bộ chọn khoảng ngày                                 | xem dòng "bộ chọn khoảng ngày"                                                                                                                                          |
+| 01           | 4 thẻ KPI (ô icon màu + nhãn + số + đơn vị + ghi chú)                                                                                                               | `ol-card` + `ol-icon-shape type="square"`                                       | không có `ol-stat` → mảnh `homeroom-kpi-card` ghép từ 2 component trên                                                                                                  |
+| 01           | khối "Danh sách học sinh" + ô tìm                                                                                                                                   | `ol-card` + `ol-input [leftIcon]`                                               | —                                                                                                                                                                       |
+| 01           | bảng HS × 8 môn, ô "11/14"                                                                                                                                          | `ol-table` + `ol-badge size="sm" color="success"                                | "danger"`                                                                                                                                                               | —   |
+| 01           | cột Chưa nộp · Quá hạn (đỏ) · mũi tên mở HS                                                                                                                         | `<td>` + `ol-icon`; cả dòng bấm được (routerLink)                               | `ol-table-row` không có output click                                                                                                                                    |
+| 01           | "Hiển thị 1–10 trên 37 học sinh" + phân trang                                                                                                                       | `ol-pagination`                                                                 | —                                                                                                                                                                       |
+| 04           | popup                                                                                                                                                               | `ol-modal size="2xl"` (≈ 1280px; Figma 1408px)                                  | không có độ rộng tuỳ ý                                                                                                                                                  |
+| 04           | chú thích 4 dải + khoảng ngày                                                                                                                                       | ô màu token + chữ; bộ chọn khoảng ngày                                          | —                                                                                                                                                                       |
+| 04           | lưới ô học sinh (tên, "19/20 bài", "Thiếu 1 · Quá hạn 0") tô theo dải                                                                                               | lưới `<div>` + class token                                                      | **không có thẻ tô màu**: `ol-card` ép nền trắng → dựng lưới bằng class token, ghi "Còn nợ"                                                                              |
+| 05           | đường dẫn "Danh sách học sinh › Nguyễn Văn An"                                                                                                                      | `ol-breadcrumb`                                                                 | —                                                                                                                                                                       |
+| 05           | avatar + tên + khoảng ngày                                                                                                                                          | `ol-avatar size="xl"`                                                           | —                                                                                                                                                                       |
+| 05           | dãy môn nối liền, môn đang chọn nền brand                                                                                                                           | `ol-button-group` + `ol-button` đổi `color` brand/secondary                     | `ol-tabs variant="button-group"` có ô chọn xám, không brand                                                                                                             |
+| 05           | Tất cả (81) · Chưa nộp (23) · Đã nộp (58)                                                                                                                           | `ol-segmented`                                                                  | —                                                                                                                                                                       |
+| 05           | bảng tên bài · môn·GV · ngày giao · hạn nộp (đỏ khi quá hạn) · trạng thái · điểm                                                                                    | `ol-table`, `ol-badge` (Đã nộp `success` · Quá hạn `danger` · Chưa nộp `white`) | —                                                                                                                                                                       |
+| 01 · 04 · 05 | **bộ chọn khoảng ngày** có cột mốc (Tuỳ chọn · Tuần · 7 ngày qua · 30 ngày · Tháng · Hôm nay), lịch chọn khoảng, lưới tháng "Năm học 2024–2025", chân Hủy · Áp dụng | `ol-date-range-picker [presets]`                                                | **thiếu**: không tô mốc đang chọn, tiêu đề cột cố định "Phím tắt", không có lưới tháng/năm học, chân cố định Hủy · Xóa · Xác nhận, không đổi được nút mở → **cần chốt** |
+
+Màu (token olkit, không hex):
+
+| dùng ở                   | nền                 | viền                                                       | chữ                                                     |
+| ------------------------ | ------------------- | ---------------------------------------------------------- | ------------------------------------------------------- |
+| ô "nộp/giao" đủ          | `bg-success-soft`   | `border-success-subtle`                                    | `text-success`                                          |
+| ô "nộp/giao" thiếu       | `bg-danger-soft`    | `border-danger-subtle`                                     | `text-danger` (Figma `#b91c1c` không có trong bảng màu) |
+| dải tốt ≥ 90%            | `bg-success-medium` | `border-success-subtle` (Figma emerald-300 không có token) | `text-success-strong`                                   |
+| dải khá 75–89%           | `bg-success-soft`   | `border-success-subtle`                                    | `text-success`                                          |
+| dải cần cải thiện 50–74% | `bg-warning-soft`   | `border-warning-subtle`                                    | `text-warning`                                          |
+| dải cần cố gắng < 50%    | `bg-danger-soft`    | `border-danger-subtle`                                     | `text-danger-strong`                                    |
+
+### 4b. Responsive
+
+| khối                                 | 375px                 | 768px (có menu trái)  | 1024px   | 1440px   |
+| ------------------------------------ | --------------------- | --------------------- | -------- | -------- |
+| hàng tab                             | cuộn ngang            | đủ 3 tab              | đủ       | đủ       |
+| thanh lọc (chọn lớp, tìm, xuất file) | xếp dọc, ô tìm full   | một hàng              | một hàng | một hàng |
+| thẻ KPI                              | 1 cột                 | 2 cột                 | 4 cột    | 4 cột    |
+| bảng (cả 3 màn)                      | cuộn ngang TRONG khối | cuộn ngang trong khối | đủ cột   | đủ cột   |
+| dãy môn (05)                         | cuộn ngang            | cuộn ngang            | đủ       | đủ       |
+| lưới ô HS (04)                       | 2 cột                 | 3 cột                 | 4 cột    | 8 cột    |
+| popup 04                             | gần full màn          | full bề ngang − lề    | `2xl`    | `2xl`    |
+
+Ngưỡng: `@container` theo bề ngang khối nội dung (từ 768px menu trái làm cột hẹp đi).
+
+### 4c. Trạng thái rỗng
+
+| vùng         | khi nào rỗng                                | hiện gì                                   |
+| ------------ | ------------------------------------------- | ----------------------------------------- |
+| Danh sách HS | tìm không ra tài khoản                      | `app-page-state` "Không có học sinh khớp" |
+| 01 bảng      | tìm không ra tên / khoảng ngày không có bài | `app-page-state`; KPI về 0                |
+| 05 bảng      | môn hoặc bộ lọc trạng thái không có bài     | `app-page-state` "Không có bài tập"       |
+| 04 lưới      | khoảng ngày không có bài                    | `ol-empty` trong popup                    |
+| 05           | `studentId` không có trong lớp              | `app-page-state` + liên kết về danh sách  |
+
+Lệch giữa các khung Figma (chọn bản mới nhất, cần xác nhận):
+
+- Tab: khung 01 và Danh sách HS dùng **gạch dưới + icon**; khung 04 và Đổi mật
+  khẩu (nền) dùng **viên thuốc**. → dùng gạch dưới.
+- Nút: "Tổng hợp nhanh" (01) vs "Tổng hợp tình hình lớp" (04 nền). → "Tổng hợp nhanh".
+- Khung 05 có thanh trên riêng "← Báo cáo bài tập theo học sinh" + chuông + "…"
+  — trùng thanh trên của khung app. → bỏ, dùng thanh trên sẵn có + đường dẫn.
+- Số liệu mẫu trong Figma không khớp nhau (KPI ghi 01/09–30/09, ô ngày ghi
+  01/05–31/05; mọi bài ở 05 đều "Toán") → số liệu tính từ dữ liệu mẫu.
+
+## 5. Quyết định đã chốt
+
+Người dùng duyệt 2026-10-02:
+
+- **Bộ chọn khoảng ngày dùng `ol-date-range-picker` như hiện có** + mốc (Tuần này ·
+  7 ngày qua · 30 ngày qua · Tháng này · Hôm nay). Lệch Figma có chủ ý: cột mốc ghi
+  "Phím tắt" và không tô mốc đang chọn, chân Hủy · Xóa · Xác nhận (Figma: Hủy ·
+  Áp dụng), không có lưới tháng "Năm học". Không tự dựng bảng chọn ngày riêng.
+- **Lưới ô học sinh ở popup Tổng hợp nhanh dựng bằng lưới `<div>` + class token**
+  (olkit không có thẻ tô màu theo dải). Ghi Còn nợ.
+- Figma lệch giữa các khung → dùng bản mới nhất: tab gạch dưới có icon; nút
+  "Tổng hợp nhanh"; bỏ thanh trên riêng của khung 05.
+
+## 6. Còn nợ
+
+chưa có — dự kiến: lưới ô tô màu không có trong olkit; bộ chọn khoảng ngày (tuỳ
+quyết định); Xuất file, Đổi mật khẩu, "bấm một bài để xem chi tiết" chưa nối
+backend / chưa có thiết kế; tab Báo cáo tự học chưa dựng.
+
+## 7. Test
+
+chưa có.
+
+## 8. Luật khi sửa trang này
+
+chưa có.
