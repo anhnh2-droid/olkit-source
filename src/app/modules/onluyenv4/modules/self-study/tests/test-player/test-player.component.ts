@@ -14,17 +14,17 @@ import {
   type SidebarQuestion,
   StepStatus,
   type TestInfo,
-} from '../models/test.types';
+} from '../../../../common/models/test.types';
 import { DialogService } from '../../../../common/services/dialog.service';
 import { NotifyService } from '../../../../common/services/notify.service';
 import { PageStateComponent } from '../../../../components/page-state/page-state.component';
-import { PlayerHeaderComponent } from '../components/player-header/player-header.component';
-import { QuestionNavigatorComponent } from '../components/question-navigator/question-navigator.component';
-import { QuestionViewComponent } from '../components/question-view/question-view.component';
+import { PlayerHeaderComponent } from '../player-header/player-header.component';
+import { QuestionNavigatorComponent } from '../question-navigator/question-navigator.component';
+import { QuestionViewComponent } from '../question-view/question-view.component';
 import {
   ReportDraft,
   ReportQuestionModalComponent,
-} from '../components/report-question-modal/report-question-modal.component';
+} from '../report-question-modal/report-question-modal.component';
 import {
   clockOffset,
   formatClock,
@@ -32,8 +32,8 @@ import {
   remainingSeconds,
   secondsUntilSubmit,
   serverNow,
-} from '../services/countdown';
-import { TestSessionStore } from '../services/test-session.store';
+} from '../../../../common/services/countdown';
+import { TestSessionStore } from '../../../../common/services/test-session.store';
 
 const ANSWERED = new Set([StepStatus.Doing, StepStatus.DoingAndReviewLater]);
 const FLAGGED = new Set([StepStatus.ReviewLater, StepStatus.DoingAndReviewLater]);
@@ -52,7 +52,7 @@ const URGENT_SECONDS = 5 * 60;
  *
  * Mỗi lần nhận câu: lưu độ lệch giờ "máy chủ" (`serverTime`) với giờ máy và
  * đặt lại `tick` cùng lúc — giữ `tick` cũ thì đồng hồ trễ tới 1 giây. Xem
- * `services/countdown.ts`.
+ * `common/services/countdown.ts`.
  *
  * ## Luật nộp
  *

@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { HomeStudentComponent } from './home-student.component';
-import { AssignmentStatus } from './models/home.types';
+import { AssignmentStatus } from '../../../common/models/home.types';
 
 /**
  * Trang chủ học sinh — bản dựng theo Figma.
@@ -13,7 +13,7 @@ import { AssignmentStatus } from './models/home.types';
  *   2. phép đổi giây → phút cho bài kiểm tra thịnh hành
  *   3. trang chỉ còn ba khối theo Figma
  *
- * Dữ liệu đồng bộ từ `data/home.json` nên không phải chờ.
+ * Dữ liệu đồng bộ từ `common/data/home.json` nên không phải chờ.
  */
 describe('HomeStudentComponent', () => {
   let fixture: ComponentFixture<HomeStudentComponent>;

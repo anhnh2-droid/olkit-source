@@ -6,36 +6,36 @@ import type {
   StudentSort,
   TeacherReportClasses,
   TeacherReportContext,
-} from './models/report.types';
+} from '../../common/models/report.types';
 import { PageHeaderComponent } from '../../components/page-header/page-header.component';
 import {
   GradeBar,
   GradeCompletionChartComponent,
-} from './components/grade-completion-chart/grade-completion-chart.component';
+} from './grade-completion-chart/grade-completion-chart.component';
 import {
   KpiIconTone,
   KpiListItem,
   ReportKpiCardComponent,
-} from './components/report-kpi-card/report-kpi-card.component';
-import { StudentResultTableComponent } from './components/student-result-table/student-result-table.component';
-import { TaskDetailTableComponent } from './components/task-detail-table/task-detail-table.component';
+} from './report-kpi-card/report-kpi-card.component';
+import { StudentResultTableComponent } from './student-result-table/student-result-table.component';
+import { TaskDetailTableComponent } from './task-detail-table/task-detail-table.component';
 import {
   TaskPoint,
   TaskResultChartComponent,
-} from './components/task-result-chart/task-result-chart.component';
+} from './task-result-chart/task-result-chart.component';
 import {
   ReportTone,
   completionTone,
   formatDayMonth,
   formatScore,
   scoreTone,
-} from './models/report-format';
+} from '../../common/models/report-format';
 import {
   TEACHER_REPORT_CONTEXT,
   buildClassStudents,
   buildClassTasks,
   buildClassesReport,
-} from './models/report-builder';
+} from '../../common/models/report-builder';
 
 /** Một thẻ KPI — hoặc giá trị, hoặc danh sách (`items` có phần tử). */
 export interface KpiView {
@@ -65,7 +65,7 @@ export interface KpiView {
  * ## Dữ liệu
  *
  * Mọi số liệu là `computed()` từ (kỳ, lớp, sắp xếp, lọc) qua bộ sinh thuần
- * `models/report-builder.ts` ← `data/reports.json`. Đồng bộ nên không có
+ * `common/models/report-builder.ts` ← `common/data/reports.json`. Đồng bộ nên không có
  * trạng thái đang tải, và không còn chuyện phản hồi lớp cũ đè lên lớp mới.
  */
 @Component({

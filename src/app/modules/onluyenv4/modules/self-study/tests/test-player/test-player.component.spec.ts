@@ -2,9 +2,9 @@ import { Injectable, provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router, convertToParamMap, provideRouter } from '@angular/router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { StepStatus } from '../models/test.types';
+import { StepStatus } from '../../../../common/models/test.types';
 import { DialogService } from '../../../../common/services/dialog.service';
-import { TestSessionStore } from '../services/test-session.store';
+import { TestSessionStore } from '../../../../common/services/test-session.store';
 import { TestPlayerComponent } from './test-player.component';
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));

@@ -1,10 +1,10 @@
 <!--
   Trang chủ học sinh — ba khối: hero · gợi ý khám phá · bài kiểm tra thịnh hành.
-  Dữ liệu mẫu đồng bộ từ `data/home.json` (qua `models/home-data.ts`).
+  Dữ liệu mẫu đồng bộ từ `common/data/home.json` (qua `common/models/home-data.ts`).
 -->
 
 <!-- ── Hero: lời chào + ba số liệu hôm nay ─────────────────────────
-     Toàn bộ ảnh, hoạt hoạ và responsive gom trong `components/home-hero/`. -->
+     Toàn bộ ảnh, hoạt hoạ và responsive gom trong `home-hero/`. -->
 <app-home-hero
   [displayName]="displayName()"
   [assignmentCount]="pendingAssignments().length"

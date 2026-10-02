@@ -3,15 +3,15 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { map } from 'rxjs';
 import { OlButton, OlEmpty, OlPagination, OlSelect, type SelectOption } from '@edmicro/olkit';
-import TESTS from './data/tests.json';
-import type { Province, TestGroup, TestItem } from './models/test.types';
-import { TEST_SUBJECTS } from '../shared/models/subjects-data';
-import { SubjectListComponent } from '../shared/subject-list/subject-list.component';
-import { TestCardComponent } from './components/test-card/test-card.component';
-import { TestFiltersComponent } from './components/test-filters/test-filters.component';
-import { TestGuideModalComponent } from './components/test-guide-modal/test-guide-modal.component';
-import { TestHeroComponent } from './components/test-hero/test-hero.component';
-import { TestTableComponent } from './components/test-table/test-table.component';
+import TESTS from '../../../common/data/tests.json';
+import type { Province, TestGroup, TestItem } from '../../../common/models/test.types';
+import { TEST_SUBJECTS } from '../../../common/models/subjects-data';
+import { SubjectListComponent } from '../subject-list/subject-list.component';
+import { TestCardComponent } from './test-card/test-card.component';
+import { TestFiltersComponent } from './test-filters/test-filters.component';
+import { TestGuideModalComponent } from './test-guide-modal/test-guide-modal.component';
+import { TestHeroComponent } from './test-hero/test-hero.component';
+import { TestTableComponent } from './test-table/test-table.component';
 import {
   DEFAULT_FILTERS,
   PAGE_SIZES,
@@ -19,9 +19,9 @@ import {
   readFilters,
   toQuery,
   writeFilters,
-} from './models/test-query';
-import { testStatusView } from './models/test-status';
-import { TestSessionStore } from './services/test-session.store';
+} from '../../../common/models/test-query';
+import { testStatusView } from '../../../common/models/test-status';
+import { TestSessionStore } from '../../../common/services/test-session.store';
 
 /**
  * Danh sách đề — `/onluyenv4/self-study/tests[/:subjectId]`. Figma `458:35089`

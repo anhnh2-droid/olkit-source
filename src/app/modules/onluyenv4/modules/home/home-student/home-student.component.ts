@@ -1,14 +1,14 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { AssignmentStatus } from './models/home.types';
-import { ASSIGNMENTS, TRENDING_TESTS } from './models/home-data';
+import { AssignmentStatus } from '../../../common/models/home.types';
+import { ASSIGNMENTS, TRENDING_TESTS } from '../../../common/models/home-data';
 import { CurrentUserService } from '../../../common/services/current-user.service';
-import { HomeHeroComponent } from './components/home-hero/home-hero.component';
-import { ExploreGridComponent } from './components/explore-grid/explore-grid.component';
+import { HomeHeroComponent } from './home-hero/home-hero.component';
+import { ExploreGridComponent } from './explore-grid/explore-grid.component';
 import {
   TrendingTestsComponent,
   type TrendingTest,
-} from './components/trending-tests/trending-tests.component';
+} from './trending-tests/trending-tests.component';
 
 /**
  * Trang chủ học sinh — dựng theo Figma `OckDRYqRuFcR2w0itFWLS6` node
@@ -21,7 +21,7 @@ import {
  * ## Trang này chỉ LẮP RÁP
  *
  * Không chứa bố cục chi tiết — mỗi khối tự lo phần nhìn của mình. Trang lo hai
- * việc: lấy dữ liệu mẫu (`models/home-data.ts` ← `data/home.json`), và chuyển
+ * việc: lấy dữ liệu mẫu (`common/models/home-data.ts` ← `common/data/home.json`), và chuyển
  * bản ghi sang thứ component cần.
  *
  * Dữ liệu đồng bộ — không có trạng thái đang tải (tầng API đã gỡ 2026-10-01).

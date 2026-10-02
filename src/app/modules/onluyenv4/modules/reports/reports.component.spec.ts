@@ -7,7 +7,7 @@ import { ReportsComponent } from './reports.component';
 /**
  * Trang báo cáo giáo viên bộ môn.
  *
- * Dữ liệu đồng bộ từ bộ sinh `models/report-builder.ts` ← `data/reports.json`:
+ * Dữ liệu đồng bộ từ bộ sinh `common/models/report-builder.ts` ← `common/data/reports.json`:
  * đổi kỳ/lớp/lọc là số liệu tính lại ngay, không phải chờ.
  *
  * ## Vì sao ngưỡng 20 giây
