@@ -47,21 +47,25 @@ onluyenv4/
 │   ├── placeholder-page/         "Đang xây dựng" cho route chưa dựng
 │   └── forbidden-page/           "Không có quyền vào trang này"
 │
-├── layouts/                   KHUNG APP — mọi vai thấy
-│   ├── app-shell.component.*     menu trái · header · <router-outlet> · navbar đáy
+├── layouts/                   KHUNG APP — mọi vai thấy (theo demo-v4/layouts/)
+│   ├── layout.component.*        khung: trạng thái chung · <router-outlet> · 3 phần tử đặt một lần
 │   ├── nav-menus.ts              menu 3 vai; id mục = slug URL
-│   └── streak-menu/              bảng thả xuống của nút lửa ở header
+│   ├── sidebar/                  menu trái + nút thu gọn (từ md)
+│   ├── headerbar/                thanh trên
+│   │   └── streak-menu/          bảng thả xuống của nút lửa
+│   └── mobile-sidebar/           navbar đáy + tấm menu (dưới md)
 │
 └── modules/                   MÀN THEO CHỨC NĂNG
-    ├── login/                    /login (ngoài khung)
+    ├── login/                    /login (ngoài khung)            login.component.*
     ├── home/
-    │   └── home-student/         /  — trang chủ học sinh (home-teacher/ … khi dựng)
-    ├── streak/                   /streak
+    │   └── home-student/         /  — trang chủ học sinh        home-student.component.*
+    │                                (home-teacher/ … khi dựng)
+    ├── streak/                   /streak                         streak.component.*
     ├── self-study/               NHÓM nhiều màn
     │   ├── self-study.routes.ts
     │   ├── shared/               icon môn · cột môn · subjects.json
-    │   └── tests/                /self-study/tests/…
-    └── reports/                  /reports
+    │   └── tests/                /self-study/tests/…             tests.component.* + test-player/
+    └── reports/                  /reports                        reports.component.*
 ```
 
 Phụ thuộc chỉ đi một chiều: `modules/` → `layouts/` · `components/` · `common/`
@@ -69,13 +73,35 @@ Phụ thuộc chỉ đi một chiều: `modules/` → `layouts/` · `components/
 
 ---
 
-## 3. Khuôn một màn
+## 3. Khuôn một component và một màn
+
+### Một component = một thư mục, đủ bộ ba
+
+Giống thư viện (`projects/olkit/src/lib/alert/`) và `demo-v4`:
+
+```
+<tên>/
+├── <tên>.component.ts        LOGIC: input/output/computed, xử lý sự kiện — không chuỗi template
+├── <tên>.component.html      GIAO DIỆN: chỉ template
+└── <tên>.component.spec.ts   TEST
+```
+
+- **Tên file = tên thư mục** (`streak/streak.component.ts`, không
+  `streak/streak-page.component.ts`). Class `<Tên>Component`, selector `app-<tên>`.
+- **Không `template:` inline** — kể cả template ba dòng.
+- **Mỗi thư mục một component.** Mảnh con thì thư mục anh em trong `components/`.
+- File thứ tư `<tên>.component.css` CHỈ khi Tailwind không làm được (`::before`,
+  `@keyframes`, `:host-context`). Hiện có 4: `layout`, `home-hero`,
+  `explore-card`, `trending-tests`.
+- Áp cho mọi chỗ: `layouts/`, `components/`, màn và mảnh trong `modules/`.
+
+### Một màn
 
 ```
 modules/<chức-năng>/[<màn-con>/]
-├── <tên>.component.ts|html|spec.ts    component chính — ở GỐC thư mục màn
+├── <tên>.component.ts|html|spec.ts    component chính — ở GỐC thư mục màn, <tên> = tên thư mục
 ├── <trang-con>/                        trang con có route (nếu có)
-├── components/                         mảnh CHỈ màn này dùng
+├── components/<mảnh>/                 mảnh CHỈ màn này dùng — mỗi mảnh đủ bộ ba
 ├── models/
 │   ├── <màn>.types.ts                  kiểu dữ liệu của màn
 │   ├── <màn>-data.ts                   đọc data/<màn>.json → kiểu, đổi độ lệch thời gian
@@ -159,7 +185,8 @@ Vai: `student` · `teacher` · `parent` (`common/models/user-role.ts`).
 - Vai của từng route lấy đúng theo `nav-menus.ts`. Spec đối chiếu: mọi mục menu
   của vai X trỏ tới route mà X được vào.
 - Màn **khác hẳn theo vai** → thư mục con `<chức-năng>-<vai>/` (như
-  `home/home-student/`). Màn **giống nhau, khác vài chỗ** → một component tự đọc
+  `home/home-student/`, component `home-student.component.ts`). Không thêm
+  `home.component` điều phối: chọn vai bằng `canMatch` ở route. Màn **giống nhau, khác vài chỗ** → một component tự đọc
   `CurrentUserService.role()`.
 
 ---
@@ -283,6 +310,8 @@ Guard `npm run check:*` soi module:
 
 Luật **không có guard gác** (build vẫn xanh khi phạm):
 
+- Mỗi `*.component.ts` có `.html` và `.spec.ts` cùng tên (mục 3) — kiểm bằng
+  vòng `for` cuối mục này.
 - Không ghép class Tailwind lúc chạy (`bg-[${x}]`, `grid-cols-${n}`) — không sinh CSS.
 - `[class.@[640px]:hidden]` không chạy — Angular cắt tên class ở ký tự đặc biệt; gộp vào chuỗi `computed()`.
 - Không truyền thuộc tính mà component không có (`size="md"` tĩnh).
@@ -299,6 +328,11 @@ npx playwright test e2e/all-pages-health.spec.ts e2e/onluyenv4-*.spec.ts
 
 for g in $(grep -o '"check:[a-z:-]*"' package.json | tr -d '"' | sort -u); do
   npm run "$g" >/dev/null 2>&1 || echo "✗ $g"
+done
+
+# bộ ba của mọi component — in ra là thiếu
+for f in $(find src/app/modules/onluyenv4 -name '*.component.ts'); do
+  b=${f%.ts}; [ -f "$b.html" ] || echo "thiếu html: $f"; [ -f "$b.spec.ts" ] || echo "thiếu spec: $f"
 done
 ```
 

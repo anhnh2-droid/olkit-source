@@ -9,8 +9,8 @@ Trạng thái: ☑ nghiên cứu (2026-09-30) · ☑ đã chốt (2026-09-30) ·
 | URL (`/onluyenv4/…`)               | component                                                | vai (`canMatch`) | trong khung? |
 | ---------------------------------- | -------------------------------------------------------- | ---------------- | ------------ |
 | `self-study`                       | `PlaceholderPageComponent` — hub Tự học **chưa dựng**    | student          | có           |
-| `self-study/tests`                 | `TestListComponent` — môn đầu tiên                       | student          | có           |
-| `self-study/tests/:subjectId`      | `TestListComponent` — môn trên đường dẫn                 | student          | có           |
+| `self-study/tests`                 | `TestsComponent` — môn đầu tiên                          | student          | có           |
+| `self-study/tests/:subjectId`      | `TestsComponent` — môn trên đường dẫn                    | student          | có           |
 | `self-study/tests/:testId/attempt` | `TestPlayerComponent`, `canDeactivate: leavePlayerGuard` | student          | có           |
 | `self-study/tests/:testId/result`  | `PlaceholderPageComponent` — **chưa có Figma**           | student          | có           |
 
@@ -50,23 +50,23 @@ modules/self-study/
 ├── self-study.routes.ts                 route cả nhóm + đăng ký icon môn (provideEnvironmentInitializer)
 ├── shared/                              thứ ≥ 2 màn con Tự học cùng dùng
 │   ├── subject.icons.ts                 12 icon môn SVG — SINH từ Figma, đừng sửa tay
-│   ├── subject-list/                    cột môn (`list`) / ô chọn môn (`select`)
+│   ├── subject-list/                    cột môn (`list`) / ô chọn môn (`select`)   .ts · .html · .spec.ts
 │   ├── models/  subject.types.ts · subject-key.ts · subjects-data.ts
 │   └── data/subjects.json               12 môn + số đề
 └── tests/
-    ├── test-list/                       danh sách đề          .ts · .html · .spec.ts
+    ├── tests.component.ts|html|spec.ts  danh sách đề — component chính ở gốc thư mục màn
     ├── test-player/                     làm bài               .ts · .html · .spec.ts
     │   └── leave-player.guard.ts        rời trang khi chưa nộp → hỏi
-    ├── components/
+    ├── components/                      mỗi thư mục: .ts · .html · .spec.ts
     │   ├── test-hero/                   tiêu đề + hoạ tiết + thẻ đề đang làm
     │   ├── resume-test-card/            thẻ "Đề đang làm"
     │   ├── test-filters/                3 bộ lọc + ô tìm + hàng "N đề · Lưới/Bảng"
-    │   ├── test-card/                   thẻ đề                          + spec
+    │   ├── test-card/                   thẻ đề
     │   ├── test-table/                  bảng đề, sắp xếp trong trang
     │   ├── test-guide-modal/            modal "Hướng dẫn làm bài kiểm tra"
     │   ├── player-header/               đồng hồ · tên đề · Nộp
-    │   ├── question-navigator/          thống kê + lưới số câu (`panel`) / dải (`strip`) + spec
-    │   ├── question-view/               đề + đáp án A–D + Trước/Tiếp    + spec
+    │   ├── question-navigator/          thống kê + lưới số câu (`panel`) / dải (`strip`)
+    │   ├── question-view/               đề + đáp án A–D + Trước/Tiếp
     │   └── report-question-modal/       Báo lỗi
     ├── models/
     │   ├── test.types.ts                TestItem · TestStatus · StepStatus · QuestionDetail…
@@ -211,17 +211,19 @@ Mặc định đã dựng:
 
 ## 7. Test
 
-| file                                        | gác gì                                                                                                                                        |
-| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tests/services/countdown.spec.ts`          | định dạng giờ, lệch giờ máy, luật 2/3 đúng mốc 60′/90′                                                                                        |
-| `tests/services/test-session.store.spec.ts` | đề đang làm 13/22, vào lại không đếm lại giờ, bắt đầu → Đang làm, trả lời/đánh dấu/nộp, câu cuối, đề không tồn tại                            |
-| `tests/models/test-builder.spec.ts`         | 412 đề, phân trang, lọc tỉnh, đề An Giang không lọt lọc Hà Nội, tìm không dấu, overrides, ổn định khi tải lại                                 |
-| `tests/models/test-query.spec.ts`           | query ↔ bộ lọc hai chiều, giá trị lạ về mặc định, khoá tiếng Anh                                                                              |
-| `tests/models/test-status.spec.ts`          | 8 trạng thái → 3 nhãn                                                                                                                         |
-| `tests/components/*/…spec.ts`               | thẻ đề: nút theo trạng thái · lưới số câu: màu, nhãn trợ năng, `aria-current` · câu hỏi: HTML, chọn đáp án, khoá Trước/Tiếp, dạng chưa hỗ trợ |
-| `tests/test-list/…spec.ts`                  | 20 thẻ, "1–20 trong 412", modal trước khi làm, ghi bộ lọc lên đường dẫn                                                                       |
-| `tests/test-player/…spec.ts`                | khoá nộp 2/3, lưu đáp án vào store, đánh dấu, nộp có hỏi, huỷ không nộp, **hết giờ tự nộp**, đề không tồn tại                                 |
-| `e2e/onluyenv4-self-study-tests.spec.ts`    | luồng bấm thật (lọc, tìm, bảng, đổi môn, modal, làm bài, rời trang) + tràn ngang 7 mốc × 2 màn                                                |
+| file                                                                                                                                  | gác gì                                                                                                                                                        |
+| ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/services/countdown.spec.ts`                                                                                                    | định dạng giờ, lệch giờ máy, luật 2/3 đúng mốc 60′/90′                                                                                                        |
+| `tests/services/test-session.store.spec.ts`                                                                                           | đề đang làm 13/22, vào lại không đếm lại giờ, bắt đầu → Đang làm, trả lời/đánh dấu/nộp, câu cuối, đề không tồn tại                                            |
+| `tests/models/test-builder.spec.ts`                                                                                                   | 412 đề, phân trang, lọc tỉnh, đề An Giang không lọt lọc Hà Nội, tìm không dấu, overrides, ổn định khi tải lại                                                 |
+| `tests/models/test-query.spec.ts`                                                                                                     | query ↔ bộ lọc hai chiều, giá trị lạ về mặc định, khoá tiếng Anh                                                                                              |
+| `tests/models/test-status.spec.ts`                                                                                                    | 8 trạng thái → 3 nhãn                                                                                                                                         |
+| `tests/components/*/…spec.ts`                                                                                                         | thẻ đề: nút theo trạng thái · lưới số câu: màu, nhãn trợ năng, `aria-current` · câu hỏi: HTML, chọn đáp án, khoá Trước/Tiếp, dạng chưa hỗ trợ                 |
+| `tests/components/{test-filters,test-table,test-hero,resume-test-card,player-header,test-guide-modal,report-question-modal}/…spec.ts` | nhãn + phát bộ lọc, tìm khi nộp; sắp theo cột + `aria-sort`; thẻ đề đang làm 13/22; đồng hồ + khoá nút Nộp; modal mở/đóng hai chiều, Báo lỗi cắt khoảng trắng |
+| `shared/subject-list/…spec.ts`                                                                                                        | `list`: liên kết theo môn, mục đang chọn; `select`: nhãn "Tên (số đề)", chỉ phát khi đổi môn                                                                  |
+| `tests/tests.component.spec.ts`                                                                                                       | 20 thẻ, "1–20 trong 412", modal trước khi làm, ghi bộ lọc lên đường dẫn                                                                                       |
+| `tests/test-player/…spec.ts`                                                                                                          | khoá nộp 2/3, lưu đáp án vào store, đánh dấu, nộp có hỏi, huỷ không nộp, **hết giờ tự nộp**, đề không tồn tại                                                 |
+| `e2e/onluyenv4-self-study-tests.spec.ts`                                                                                              | luồng bấm thật (lọc, tìm, bảng, đổi môn, modal, làm bài, rời trang) + tràn ngang 7 mốc × 2 màn                                                                |
 
 Đã tiêm lỗi (2026-09-30 và lại 2026-10-01 sau khi bỏ tầng API): bỏ luật 2/3 và
 tắt tự nộp → 3 test đỏ; hoàn nguyên.

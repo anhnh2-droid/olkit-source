@@ -39,7 +39,7 @@ mục 6).
 ## 2. Thư mục và file
 
 ```
-components/placeholder-page/placeholder-page.component.ts   template inline, ol-empty
+components/placeholder-page/placeholder-page.component.ts|html|spec.ts   ol-empty
 ```
 
 ## 3. Dữ liệu mẫu
@@ -69,6 +69,9 @@ Cả bảng ở mục 1.
 `e2e/all-pages-health.spec.ts` mở mọi route cấp một đọc từ
 `onluyenv4.routes.ts`. Route con (`self-study/tests/:testId/result`,
 `reports/students/:studentId`) không nằm trong vòng quét.
+
+`components/placeholder-page/placeholder-page.component.spec.ts`: tên màn lấy
+từ `data.title`, thiếu thì về "Đang xây dựng".
 
 ## 8. Luật khi dựng một màn trong danh sách này
 
