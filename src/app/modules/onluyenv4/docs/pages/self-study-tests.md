@@ -74,8 +74,9 @@ common/
 ├── data/
 │   ├── tests.json
 │   └── subjects.json                    12 môn + số đề
-└── services/
-    ├── countdown.ts|spec.ts             đếm ngược theo giờ "máy chủ", luật 2/3
+├── functions/
+│   └── countdown.ts|spec.ts             đếm ngược theo giờ "máy chủ", luật 2/3 — hàm thuần
+└── stores/
     └── test-session.store.ts|spec.ts    phiên làm bài trong bộ nhớ (@Injectable)
 src/assets/images/onluyenv4/test-hero-pattern.svg   hoạ tiết hero (21 KB)
 e2e/onluyenv4-self-study-tests.spec.ts
@@ -213,8 +214,8 @@ Mặc định đã dựng:
 
 | file                                                                                                                       | gác gì                                                                                                                                                        |
 | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `common/services/countdown.spec.ts`                                                                                        | định dạng giờ, lệch giờ máy, luật 2/3 đúng mốc 60′/90′                                                                                                        |
-| `common/services/test-session.store.spec.ts`                                                                               | đề đang làm 13/22, vào lại không đếm lại giờ, bắt đầu → Đang làm, trả lời/đánh dấu/nộp, câu cuối, đề không tồn tại                                            |
+| `common/functions/countdown.spec.ts`                                                                                       | định dạng giờ, lệch giờ máy, luật 2/3 đúng mốc 60′/90′                                                                                                        |
+| `common/stores/test-session.store.spec.ts`                                                                                 | đề đang làm 13/22, vào lại không đếm lại giờ, bắt đầu → Đang làm, trả lời/đánh dấu/nộp, câu cuối, đề không tồn tại                                            |
 | `common/models/test-builder.spec.ts`                                                                                       | 412 đề, phân trang, lọc tỉnh, đề An Giang không lọt lọc Hà Nội, tìm không dấu, overrides, ổn định khi tải lại                                                 |
 | `common/models/test-query.spec.ts`                                                                                         | query ↔ bộ lọc hai chiều, giá trị lạ về mặc định, khoá tiếng Anh                                                                                              |
 | `common/models/test-status.spec.ts`                                                                                        | 8 trạng thái → 3 nhãn                                                                                                                                         |

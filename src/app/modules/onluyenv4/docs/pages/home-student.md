@@ -2,12 +2,14 @@
 
 ## 1. Route
 
-| URL          | component                                   | vai (`canMatch`)                                           | trong khung? |
-| ------------ | ------------------------------------------- | ---------------------------------------------------------- | ------------ |
-| `/onluyenv4` | `HomeStudentComponent` (`app-home-student`) | cả 3 vai (GV có mục "Trang chủ"; HS/PH không có mục riêng) | có           |
+| URL                        | component                                                                             | vai (`canMatch`)                                           | trong khung? |
+| -------------------------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------ |
+| `/onluyenv4/home-students` | `HomeStudentComponent` (`app-home-student`)                                           | student                                                    | có           |
+| `/onluyenv4`               | `HomeComponent` (`modules/home/home.ts`) — chuyển sang `home-<vai>s` của vai hiện tại | cả 3 vai (GV có mục "Trang chủ"; HS/PH không có mục riêng) | có           |
 
-Khi dựng trang chủ giáo viên: thêm `modules/home/home-teacher/` và tách route
-`''` theo vai (`structure.md` mục 6).
+Route nằm ở `modules/home/home.routes.ts` (`HOME_ROUTES`). Trang chủ giáo viên /
+phụ huynh (`home-teachers` · `home-parents`) hiện là trang chờ; khi dựng thì thêm
+`modules/home/home-teacher/` và đổi route đó sang `loadComponent`.
 
 Nguồn thiết kế: Figma `OckDRYqRuFcR2w0itFWLS6` node `286:29087` (dựng lại
 2026-09-24). Hero `286:27155`, thẻ khám phá gốc `118:615`, lưới `161:1965`,

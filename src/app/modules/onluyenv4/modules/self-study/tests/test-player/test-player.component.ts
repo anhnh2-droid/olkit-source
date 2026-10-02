@@ -32,7 +32,7 @@ import {
   remainingSeconds,
   secondsUntilSubmit,
   serverNow,
-} from '../../../../common/stores/countdown';
+} from '../../../../common/functions/countdown';
 import { TestSessionStore } from '../../../../common/stores/test-session.store';
 
 const ANSWERED = new Set([StepStatus.Doing, StepStatus.DoingAndReviewLater]);
@@ -52,7 +52,7 @@ const URGENT_SECONDS = 5 * 60;
  *
  * Mỗi lần nhận câu: lưu độ lệch giờ "máy chủ" (`serverTime`) với giờ máy và
  * đặt lại `tick` cùng lúc — giữ `tick` cũ thì đồng hồ trễ tới 1 giây. Xem
- * `common/services/countdown.ts`.
+ * `common/functions/countdown.ts`.
  *
  * ## Luật nộp
  *

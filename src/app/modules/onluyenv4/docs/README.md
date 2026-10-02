@@ -30,7 +30,7 @@ GV giáo viên · PH phụ huynh. Chặn quyền đang **tắt** tới khi có �
 | URL (`/onluyenv4/…`)               | màn                              | vai          | thư mục                                 | tài liệu                                         |
 | ---------------------------------- | -------------------------------- | ------------ | --------------------------------------- | ------------------------------------------------ |
 | _(mọi route trong khung)_          | menu · header · navbar đáy       | —            | `layouts/`                              | [layouts.md](pages/layouts.md)                   |
-| _(gốc)_                            | Trang chủ học sinh               | HS · GV · PH | `modules/home/home-student/`            | [home-student.md](pages/home-student.md)         |
+| _(gốc)_ → `home-students`          | Trang chủ học sinh               | HS · GV · PH | `modules/home/home-student/`            | [home-student.md](pages/home-student.md)         |
 | `streak`                           | Chuỗi ngày học                   | HS           | `modules/streak/`                       | [streak.md](pages/streak.md)                     |
 | `self-study/tests[/:subjectId]`    | Tự học › Kiểm tra — danh sách đề | HS           | `modules/self-study/tests/`             | [self-study-tests.md](pages/self-study-tests.md) |
 | `self-study/tests/:testId/attempt` | Tự học › Kiểm tra — làm bài      | HS           | `modules/self-study/tests/test-player/` | [self-study-tests.md](pages/self-study-tests.md) |

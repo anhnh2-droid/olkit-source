@@ -50,10 +50,7 @@ export const ONLUYENV4_ROUTES: Routes = [
       {
         path: '',
         canMatch: [roleGuard(ALL_ROLES)],
-        loadChildren: () =>
-          import('./modules/home/home.routes').then(
-            (m) => m.routes, 
-          ),
+        loadChildren: () => import('./modules/home/home.routes').then((m) => m.HOME_ROUTES),
       },
       {
         path: 'classes',
