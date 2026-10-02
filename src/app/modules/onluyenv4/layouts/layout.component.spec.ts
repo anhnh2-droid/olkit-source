@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { LayoutComponent } from './layout.component';
 import { MobileSidebarComponent } from './mobile-sidebar/mobile-sidebar.component';
@@ -251,6 +251,45 @@ describe('LayoutComponent', () => {
       expect(component.activeId).toBeDefined();
       // Ở route rỗng trong test, không mục nào khớp nên trả chuỗi rỗng
       expect(typeof component.activeId()).toBe('string');
+    });
+  });
+
+  /**
+   * Hoạ tiết nền CHỈ ở Trang chủ — người dùng yêu cầu 2026-10-02.
+   *
+   * Lớp `onluyenv4-stage--pattern` bật `::before` vẽ hoạ tiết (xem
+   * `layout.component.css`); thiếu lớp thì nền là `bg-neutral-secondary` mặc định.
+   */
+  describe('hoạ tiết nền', () => {
+    const stage = () =>
+      (fixture.nativeElement as HTMLElement).querySelector('.onluyenv4-stage') as HTMLElement;
+
+    async function go(url: string) {
+      await TestBed.inject(Router).navigateByUrl(url);
+      fixture.detectChanges();
+    }
+
+    it('đối chứng dương: Trang chủ và trang chủ theo vai có hoạ tiết', async () => {
+      for (const url of [
+        '/onluyenv4',
+        '/onluyenv4/home-students',
+        '/onluyenv4/home-teachers?x=1',
+      ]) {
+        await go(url);
+        expect(stage().classList.contains('onluyenv4-stage--pattern'), url).toBe(true);
+      }
+    });
+
+    it('các trang khác nền mặc định, không hoạ tiết', async () => {
+      for (const url of [
+        '/onluyenv4/reports',
+        '/onluyenv4/homeroom/students',
+        '/onluyenv4/streak',
+      ]) {
+        await go(url);
+        expect(stage().classList.contains('onluyenv4-stage--pattern'), url).toBe(false);
+        expect(stage().className).toContain('bg-neutral-secondary');
+      }
     });
   });
 });

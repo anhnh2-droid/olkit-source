@@ -12,11 +12,13 @@
   cả 192: đó là cách Figma vẽ, không phải cách web làm. Xuất MỘT ô lặp rồi để
   `background-repeat` lo phần còn lại — 10 KB vector thuần, 0 ảnh raster.
 
-  Đặt ở khung ngoài cùng nên mọi màn trong `onluyenv4` đều có, không phải
-  khai lại ở từng trang.
+  Đặt ở khung ngoài cùng nhưng CHỈ BẬT ở Trang chủ (`showPattern()`, lớp
+  `onluyenv4-stage--pattern`) — các trang khác nền mặc định (người dùng
+  2026-10-02).
 -->
 <div
   class="onluyenv4-stage min-h-screen bg-neutral-secondary"
+  [class.onluyenv4-stage--pattern]="showPattern()"
   [style.--sidebar-width]="navWidth()"
   [style.--header-height]="'64px'"
 >
