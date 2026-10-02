@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { DialogService } from './dialog.service';
+import { DialogService } from '../services/dialog.service';
 
 /**
  * Hộp xác nhận dùng chung.

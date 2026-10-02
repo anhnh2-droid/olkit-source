@@ -21,7 +21,7 @@ import {
   writeFilters,
 } from '../../../common/models/test-query';
 import { testStatusView } from '../../../common/models/test-status';
-import { TestSessionStore } from '../../../common/services/test-session.store';
+import { TestSessionStore } from '../../../common/stores/test-session.store';
 
 /**
  * Danh sách đề — `/onluyenv4/self-study/tests[/:subjectId]`. Figma `458:35089`

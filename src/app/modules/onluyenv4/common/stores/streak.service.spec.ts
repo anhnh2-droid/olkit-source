@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { STREAK_HISTORY, buildStreakHistory, longestStreakIn } from '../models/layout-data';
-import { StreakService } from './streak.service';
+import { StreakService } from '../services/streak.service';
 
 /**
  * `StreakService` — chuỗi ngày học cho header và trang `/streak`.

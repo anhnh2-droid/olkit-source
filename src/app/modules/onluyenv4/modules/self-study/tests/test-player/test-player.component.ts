@@ -32,8 +32,8 @@ import {
   remainingSeconds,
   secondsUntilSubmit,
   serverNow,
-} from '../../../../common/services/countdown';
-import { TestSessionStore } from '../../../../common/services/test-session.store';
+} from '../../../../common/stores/countdown';
+import { TestSessionStore } from '../../../../common/stores/test-session.store';
 
 const ANSWERED = new Set([StepStatus.Doing, StepStatus.DoingAndReviewLater]);
 const FLAGGED = new Set([StepStatus.ReviewLater, StepStatus.DoingAndReviewLater]);

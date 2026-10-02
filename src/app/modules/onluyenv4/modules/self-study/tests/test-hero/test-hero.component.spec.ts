@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { RESUME_TEST_ID } from '../../../../common/models/test-builder';
 import type { ResumeTest } from '../../../../common/models/test.types';
-import { TestSessionStore } from '../../../../common/services/test-session.store';
+import { TestSessionStore } from '../../../../common/stores/test-session.store';
 import { TestHeroComponent } from './test-hero.component';
 
 describe('TestHeroComponent', () => {

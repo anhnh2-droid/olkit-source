@@ -4,7 +4,7 @@ import { ActivatedRoute, Router, convertToParamMap, provideRouter } from '@angul
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { StepStatus } from '../../../../common/models/test.types';
 import { DialogService } from '../../../../common/services/dialog.service';
-import { TestSessionStore } from '../../../../common/services/test-session.store';
+import { TestSessionStore } from '../../../../common/stores/test-session.store';
 import { TestPlayerComponent } from './test-player.component';
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));

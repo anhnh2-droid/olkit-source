@@ -2,7 +2,7 @@ import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { ResumeTest } from '../../../../common/models/test.types';
-import { TestSessionStore } from '../../../../common/services/test-session.store';
+import { TestSessionStore } from '../../../../common/stores/test-session.store';
 import { ResumeTestCardComponent } from './resume-test-card.component';
 
 describe('ResumeTestCardComponent', () => {

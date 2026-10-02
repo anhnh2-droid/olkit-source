@@ -2,7 +2,7 @@ import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { findTest } from '../../../../common/models/test-builder';
-import { formatClock, formatWait } from '../../../../common/services/countdown';
+import { formatClock, formatWait } from '../../../../common/stores/countdown';
 import { PlayerHeaderComponent } from './player-header.component';
 
 const TITLE = findTest('TOANTHPT-1')!.title;
