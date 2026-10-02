@@ -38,37 +38,7 @@ const ICON_TONE: Record<KpiIconTone, string> = {
   selector: 'app-report-kpi-card',
   standalone: true,
   imports: [OlIcon],
-  template: `
-    <div class="h-full rounded-md border border-default bg-neutral-primary px-4 py-3.5">
-      <div class="mb-2.5 flex items-center gap-2">
-        <ol-icon [name]="icon()" [size]="17" [class]="iconClass()" />
-        <span class="text-xs font-semibold text-body-subtle">{{ label() }}</span>
-      </div>
-
-      @if (items().length) {
-        <ul class="flex flex-col gap-1.5">
-          @for (it of items(); track it.label) {
-            <li class="flex items-center gap-2">
-              <span class="min-w-0 flex-1 truncate text-xs font-semibold text-heading">
-                {{ it.label }}
-              </span>
-              <span [class]="toneClass(it.tone) + ' text-sm font-bold'">{{ it.value }}</span>
-            </li>
-          } @empty {
-            <li class="text-xs text-body-subtle">Chưa có dữ liệu</li>
-          }
-        </ul>
-      } @else {
-        <div class="flex items-baseline gap-1.5">
-          <span [class]="valueClass()">{{ value() }}</span>
-          <span class="text-xs font-semibold text-body-subtle">{{ unit() }}</span>
-        </div>
-        @if (note()) {
-          <p class="mt-1.5 text-xs text-body-subtle">{{ note() }}</p>
-        }
-      }
-    </div>
-  `,
+  templateUrl: './report-kpi-card.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ReportKpiCardComponent {

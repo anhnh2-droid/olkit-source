@@ -1,0 +1,27 @@
+<ol-modal [(isOpen)]="isOpen" title="Báo lỗi câu hỏi" size="sm" (closed)="reset()">
+  <div class="flex flex-col gap-4">
+    <ol-select
+      label="Loại lỗi"
+      [options]="errorTypes"
+      [value]="errorType()"
+      [searchable]="false"
+      [clearable]="false"
+      (valueChange)="errorType.set($event)"
+    />
+    <ol-textarea
+      label="Mô tả"
+      placeholder="Ví dụ: đáp án B và C giống nhau"
+      [rows]="4"
+      [maxLength]="500"
+      [showCharCount]="true"
+      [value]="content()"
+      (valueChange)="content.set($event)"
+    />
+  </div>
+  <div footer>
+    <ol-button color="secondary" (btnClick)="isOpen.set(false)">Huỷ</ol-button>
+    <ol-button color="brand" [disabled]="!content().trim()" (btnClick)="submit()">
+      Gửi báo lỗi
+    </ol-button>
+  </div>
+</ol-modal>

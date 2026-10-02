@@ -17,33 +17,7 @@ import { testStatusView } from '../../models/test-status';
   selector: 'app-test-card',
   standalone: true,
   imports: [OlCard, OlBadge, OlButton, OlIcon],
-  template: `
-    <ol-card padding="md" rounded="lg" shadow="none" class="block h-full">
-      <ol-badge
-        shape="pill"
-        size="sm"
-        leftIcon="solar:clock-circle-bold"
-        [color]="view().badge"
-        [attr.aria-label]="'Thời gian làm bài ' + test().duration + ' phút'"
-      >
-        {{ test().duration }}′
-      </ol-badge>
-
-      <h3 class="mt-3 line-clamp-3 min-h-[4.5rem] text-base font-semibold leading-6 text-heading">
-        {{ test().title }}
-      </h3>
-
-      <ol-button
-        class="mt-4 w-full [&>button]:w-full"
-        [color]="view().buttonColor"
-        [outline]="view().action === 'resume'"
-        (btnClick)="open.emit(test())"
-      >
-        {{ view().actionLabel }}
-        <ol-icon rightIcon [name]="view().actionIcon" size="sm" />
-      </ol-button>
-    </ol-card>
-  `,
+  templateUrl: './test-card.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TestCardComponent {

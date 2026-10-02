@@ -35,20 +35,7 @@ export function histogramColumns(bins: ScoreBin[], separator = ','): HistogramCo
 @Component({
   selector: 'app-score-histogram',
   standalone: true,
-  template: `
-    <div class="flex h-10 items-end gap-px" role="img" [attr.aria-label]="summary()">
-      @for (c of columns(); track $index) {
-        <span
-          class="flex h-10 flex-1 items-end overflow-hidden rounded-xs bg-neutral-tertiary"
-          [title]="c.title"
-        >
-          @if (c.height) {
-            <span class="block w-full rounded-t-xs bg-brand" [style.height.%]="c.height"></span>
-          }
-        </span>
-      }
-    </div>
-  `,
+  templateUrl: './score-histogram.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ScoreHistogramComponent {

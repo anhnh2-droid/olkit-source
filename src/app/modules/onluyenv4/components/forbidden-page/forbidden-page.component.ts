@@ -10,17 +10,7 @@ import { OlButton, OlEmpty } from '@edmicro/olkit';
   selector: 'app-forbidden-page',
   standalone: true,
   imports: [OlEmpty, OlButton],
-  template: `
-    <div class="flex min-h-[60vh] items-center justify-center">
-      <ol-empty
-        icon="solar:lock-keyhole-minimalistic-bold-duotone"
-        title="Bạn không có quyền vào trang này"
-        description="Trang này dành cho vai khác. Quay về trang chủ để tiếp tục."
-      >
-        <ol-button actions color="brand" (btnClick)="goHome()">Về trang chủ</ol-button>
-      </ol-empty>
-    </div>
-  `,
+  templateUrl: './forbidden-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ForbiddenPageComponent {

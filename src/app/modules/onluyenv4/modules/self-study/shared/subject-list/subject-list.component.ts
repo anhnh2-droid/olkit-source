@@ -20,41 +20,7 @@ import { subjectIconName } from '../models/subject-key';
   selector: 'app-subject-list',
   standalone: true,
   imports: [OlCard, OlSidebarItem, OlSelect],
-  template: `
-    @if (layout() === 'select') {
-      <ol-select
-        size="sm"
-        ariaLabel="Chọn môn học"
-        [options]="options()"
-        [value]="activeId()"
-        [searchable]="false"
-        [clearable]="false"
-        (valueChange)="pick($event)"
-      />
-    } @else {
-      <ol-card padding="sm" rounded="lg" shadow="none">
-        <p
-          class="pb-2 pt-1 text-center text-xs font-bold uppercase tracking-wider text-body-subtle"
-        >
-          Môn học
-        </p>
-        <nav aria-label="Môn học" class="flex flex-col gap-0.5">
-          @for (subject of subjects(); track subject.id) {
-            <ol-sidebar-item
-              [routerLink]="linkOf(subject.id)"
-              [icon]="iconOf(subject.id)"
-              [badge]="subject.count"
-              badgeColor="gray"
-              [active]="subject.id === activeId()"
-              [attr.title]="subject.name"
-            >
-              {{ subject.name }}
-            </ol-sidebar-item>
-          }
-        </nav>
-      </ol-card>
-    }
-  `,
+  templateUrl: './subject-list.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SubjectListComponent {

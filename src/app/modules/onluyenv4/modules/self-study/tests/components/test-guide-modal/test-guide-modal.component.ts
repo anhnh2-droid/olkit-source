@@ -13,35 +13,7 @@ import { OlButton, OlIconShape, OlModal } from '@edmicro/olkit';
   selector: 'app-test-guide-modal',
   standalone: true,
   imports: [OlModal, OlButton, OlIconShape],
-  template: `
-    <ol-modal [(isOpen)]="isOpen" title="Hướng dẫn làm bài kiểm tra" size="base">
-      <div class="@container">
-        <div class="flex gap-6">
-          <ol class="flex min-w-0 flex-1 flex-col gap-3">
-            @for (rule of rules; track $index) {
-              <li class="flex gap-2 text-sm text-body">
-                <span class="shrink-0 font-bold text-fg-brand">#{{ $index + 1 }}:</span>
-                <span>{{ rule }}</span>
-              </li>
-            }
-          </ol>
-          <div class="hidden shrink-0 items-center @[480px]:flex">
-            <ol-icon-shape icon="solar:medal-star-bold" type="square" color="yellow" size="2xl" />
-          </div>
-        </div>
-        @if (testTitle()) {
-          <p class="mt-4 border-t border-default pt-3 text-sm text-body-subtle">
-            Đề: <span class="font-semibold text-heading">{{ testTitle() }}</span>
-          </p>
-        }
-      </div>
-
-      <div footer>
-        <ol-button color="secondary" (btnClick)="isOpen.set(false)">Thoát</ol-button>
-        <ol-button color="brand" (btnClick)="start.emit()">Bắt đầu</ol-button>
-      </div>
-    </ol-modal>
-  `,
+  templateUrl: './test-guide-modal.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TestGuideModalComponent {
