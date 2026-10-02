@@ -69,7 +69,7 @@ export interface KpiView {
  * trạng thái đang tải, và không còn chuyện phản hồi lớp cũ đè lên lớp mới.
  */
 @Component({
-  selector: 'app-teacher-report',
+  selector: 'app-reports',
   standalone: true,
   imports: [
     OlButton,
@@ -81,10 +81,10 @@ export interface KpiView {
     TaskDetailTableComponent,
     StudentResultTableComponent,
   ],
-  templateUrl: './teacher-report.component.html',
+  templateUrl: './reports.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TeacherReportComponent {
+export class ReportsComponent {
   // ── Dữ liệu mẫu cố định ───────────────────────────────────────────────
   readonly context = signal<TeacherReportContext>(TEACHER_REPORT_CONTEXT).asReadonly();
 

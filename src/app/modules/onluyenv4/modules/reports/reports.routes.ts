@@ -12,7 +12,7 @@ import { PlaceholderPageComponent } from '../../components/placeholder-page/plac
 export const REPORTS_ROUTES: Routes = [
   {
     path: '',
-    loadComponent: () => import('./teacher-report.component').then((m) => m.TeacherReportComponent),
+    loadComponent: () => import('./reports.component').then((m) => m.ReportsComponent),
   },
   {
     path: 'students/:studentId',

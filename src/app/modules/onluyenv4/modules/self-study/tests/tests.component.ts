@@ -3,15 +3,15 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { map } from 'rxjs';
 import { OlButton, OlEmpty, OlPagination, OlSelect, type SelectOption } from '@edmicro/olkit';
-import TESTS from '../data/tests.json';
-import type { Province, TestGroup, TestItem } from '../models/test.types';
-import { TEST_SUBJECTS } from '../../shared/models/subjects-data';
-import { SubjectListComponent } from '../../shared/subject-list/subject-list.component';
-import { TestCardComponent } from '../components/test-card/test-card.component';
-import { TestFiltersComponent } from '../components/test-filters/test-filters.component';
-import { TestGuideModalComponent } from '../components/test-guide-modal/test-guide-modal.component';
-import { TestHeroComponent } from '../components/test-hero/test-hero.component';
-import { TestTableComponent } from '../components/test-table/test-table.component';
+import TESTS from './data/tests.json';
+import type { Province, TestGroup, TestItem } from './models/test.types';
+import { TEST_SUBJECTS } from '../shared/models/subjects-data';
+import { SubjectListComponent } from '../shared/subject-list/subject-list.component';
+import { TestCardComponent } from './components/test-card/test-card.component';
+import { TestFiltersComponent } from './components/test-filters/test-filters.component';
+import { TestGuideModalComponent } from './components/test-guide-modal/test-guide-modal.component';
+import { TestHeroComponent } from './components/test-hero/test-hero.component';
+import { TestTableComponent } from './components/test-table/test-table.component';
 import {
   DEFAULT_FILTERS,
   PAGE_SIZES,
@@ -19,9 +19,9 @@ import {
   readFilters,
   toQuery,
   writeFilters,
-} from '../models/test-query';
-import { testStatusView } from '../models/test-status';
-import { TestSessionStore } from '../services/test-session.store';
+} from './models/test-query';
+import { testStatusView } from './models/test-status';
+import { TestSessionStore } from './services/test-session.store';
 
 /**
  * Danh sách đề — `/onluyenv4/self-study/tests[/:subjectId]`. Figma `458:35089`
@@ -40,7 +40,7 @@ import { TestSessionStore } from '../services/test-session.store';
  * đang tải hay lỗi mạng.
  */
 @Component({
-  selector: 'app-test-list',
+  selector: 'app-tests',
   standalone: true,
   imports: [
     OlButton,
@@ -54,10 +54,10 @@ import { TestSessionStore } from '../services/test-session.store';
     TestHeroComponent,
     TestTableComponent,
   ],
-  templateUrl: './test-list.component.html',
+  templateUrl: './tests.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TestListComponent {
+export class TestsComponent {
   private readonly store = inject(TestSessionStore);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);

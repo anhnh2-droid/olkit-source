@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { ExploreCardComponent, type ExploreItem } from './explore-card.component';
+import { ExploreCardComponent, type ExploreItem } from '../explore-card/explore-card.component';
 
 /**
  * Sáu thẻ mặc định, đúng thứ tự Figma node `161:1965`.
@@ -104,7 +104,7 @@ export const EXPLORE_DEFAULT_ITEMS: ExploreItem[] = [
  * đó — bảng trên cho thấy 768px tự rơi về 1 cột.
  *
  * Cách đo (giữ lại để đo lại được): mở `/onluyenv4` thật trên Chrome, tiêm
- * markup vào đúng `<app-home-page>` rồi đọc `getBoundingClientRect`. Tiêm vào
+ * markup vào đúng `<app-home-student>` rồi đọc `getBoundingClientRect`. Tiêm vào
  * `document.body` là SAI — lượt đo đầu làm vậy và ra cột nội dung bằng đúng bề
  * ngang cửa sổ ở cả tám mốc, tức là thanh bên chưa bao giờ được tính vào.
  */

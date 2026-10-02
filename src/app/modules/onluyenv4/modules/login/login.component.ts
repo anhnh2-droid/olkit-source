@@ -38,13 +38,13 @@ export type LoginState = 'idle' | 'loading' | 'error';
  * thật cũng vậy. Chữ và ô nhập đã đo tương phản trên đúng nền xanh đó.
  */
 @Component({
-  selector: 'app-login-demo',
+  selector: 'app-login',
   standalone: true,
   imports: [RouterLink, OlInput, OlSelect, OlCheckbox, OlButton, OlAlert, OlIcon],
-  templateUrl: './login-demo.component.html',
+  templateUrl: './login.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class LoginDemoComponent {
+export class LoginComponent {
   // ── Dữ liệu form ────────────────────────────────────────────────────
   readonly accountType = signal<string>('student');
   readonly username = signal<string>('');

@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { HomePageComponent } from './home-page.component';
+import { HomeStudentComponent } from './home-student.component';
 import { AssignmentStatus } from './models/home.types';
 
 /**
@@ -15,19 +15,19 @@ import { AssignmentStatus } from './models/home.types';
  *
  * Dữ liệu đồng bộ từ `data/home.json` nên không phải chờ.
  */
-describe('HomePageComponent', () => {
-  let fixture: ComponentFixture<HomePageComponent>;
-  let component: HomePageComponent;
+describe('HomeStudentComponent', () => {
+  let fixture: ComponentFixture<HomeStudentComponent>;
+  let component: HomeStudentComponent;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HomePageComponent],
+      imports: [HomeStudentComponent],
       // Route BẮT HẾT: `openTest()` gọi `navigateByUrl`. Mảng rỗng làm phép
       // điều hướng thất bại bất đồng bộ sau khi TestBed đã huỷ (`NG0205`).
       providers: [provideRouter([{ path: '**', children: [] }])],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(HomePageComponent);
+    fixture = TestBed.createComponent(HomeStudentComponent);
     component = fixture.componentInstance;
   });
 

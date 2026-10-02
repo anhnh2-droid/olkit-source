@@ -2,11 +2,11 @@ import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { TestListComponent } from './test-list.component';
+import { TestsComponent } from './tests.component';
 
 /** Dữ liệu đồng bộ từ `TestSessionStore` + `tests.json` — vẽ một lần là đủ. */
-describe('TestListComponent', { timeout: 20_000 }, () => {
-  let fixture: ComponentFixture<TestListComponent>;
+describe('TestsComponent', { timeout: 20_000 }, () => {
+  let fixture: ComponentFixture<TestsComponent>;
   let el: HTMLElement;
   let router: Router;
 
@@ -15,11 +15,11 @@ describe('TestListComponent', { timeout: 20_000 }, () => {
   beforeEach(() => {
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({
-      imports: [TestListComponent],
+      imports: [TestsComponent],
       providers: [provideZonelessChangeDetection(), provideRouter([])],
     });
     router = TestBed.inject(Router);
-    fixture = TestBed.createComponent(TestListComponent);
+    fixture = TestBed.createComponent(TestsComponent);
     el = fixture.nativeElement;
   });
 

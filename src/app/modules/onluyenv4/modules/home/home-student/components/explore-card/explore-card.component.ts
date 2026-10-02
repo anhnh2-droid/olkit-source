@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { OlIcon } from '@edmicro/olkit';
-import { EXPLORE_TEXT, EXPLORE_TONES, type ExploreTone } from './explore-tones';
+import { EXPLORE_TEXT, EXPLORE_TONES, type ExploreTone } from '../../models/explore-tones';
 
 /** Một thẻ trong khối "Gợi ý khám phá". */
 export interface ExploreItem {

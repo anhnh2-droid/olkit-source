@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { LoginDemoComponent } from './login-demo.component';
+import { LoginComponent } from './login.component';
 
 /**
  * Màn đăng nhập mẫu — khoá ba thứ dễ vỡ nhất.
@@ -33,16 +33,16 @@ import { LoginDemoComponent } from './login-demo.component';
  *   5 nút SSO                cùng cao 40px
  */
 describe('Màn đăng nhập mẫu', () => {
-  let fixture: ComponentFixture<LoginDemoComponent>;
-  let component: LoginDemoComponent;
+  let fixture: ComponentFixture<LoginComponent>;
+  let component: LoginComponent;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LoginDemoComponent],
+      imports: [LoginComponent],
       providers: [provideRouter([])],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(LoginDemoComponent);
+    fixture = TestBed.createComponent(LoginComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

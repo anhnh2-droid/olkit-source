@@ -38,13 +38,13 @@ interface CalendarMonth {
  * ngày cho lịch, `days()` bảy ô cho dải "Tuần này" — cùng nguồn với header.
  */
 @Component({
-  selector: 'app-streak-page',
+  selector: 'app-streak',
   standalone: true,
   imports: [OlCard, OlIcon],
-  templateUrl: './streak-page.component.html',
+  templateUrl: './streak.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class StreakPageComponent {
+export class StreakComponent {
   private readonly streakService = inject(StreakService);
 
   protected readonly streakCount = this.streakService.streakCount;

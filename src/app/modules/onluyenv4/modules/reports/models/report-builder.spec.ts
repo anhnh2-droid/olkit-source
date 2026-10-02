@@ -16,7 +16,7 @@ const SEM1 = 'sem_1';
  * bằng con số khi mở chi tiết lớp. Lệch là màn trông như hỏng, và lỗi đó sẽ
  * bị đổ oan cho giao diện.
  */
-describe('teacher-report.data', () => {
+describe('report-builder', () => {
   it('đối chứng dương: đủ 8 lớp, 2 khối', () => {
     const r = buildClassesReport(SEM1);
     expect(r.classes).toHaveLength(8);

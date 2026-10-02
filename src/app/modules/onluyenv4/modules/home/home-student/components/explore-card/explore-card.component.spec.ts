@@ -4,7 +4,7 @@ import { provideRouter } from '@angular/router';
 import { OlIconService } from '@edmicro/olkit';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { ExploreCardComponent, type ExploreItem } from './explore-card.component';
-import { EXPLORE_TONES } from './explore-tones';
+import { EXPLORE_TONES } from '../../models/explore-tones';
 
 /**
  * Spec thẻ "Gợi ý khám phá".

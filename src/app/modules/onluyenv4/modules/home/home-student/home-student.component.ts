@@ -32,13 +32,13 @@ import {
  * Figma đánh dấu `hidden` cho cả ba, anh Vinh chốt thay hẳn theo thiết kế.
  */
 @Component({
-  selector: 'app-home-page',
+  selector: 'app-home-student',
   standalone: true,
   imports: [HomeHeroComponent, ExploreGridComponent, TrendingTestsComponent],
-  templateUrl: './home-page.component.html',
+  templateUrl: './home-student.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class HomePageComponent {
+export class HomeStudentComponent {
   private readonly currentUser = inject(CurrentUserService);
   private readonly router = inject(Router);
 

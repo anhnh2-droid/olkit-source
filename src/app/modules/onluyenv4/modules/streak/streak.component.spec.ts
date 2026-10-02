@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { StreakPageComponent } from './streak-page.component';
+import { StreakComponent } from './streak.component';
 
 /**
  * Trang chuỗi ngày học.
@@ -11,8 +11,8 @@ import { StreakPageComponent } from './streak-page.component';
  * nằm ở chỗ nối service với lịch — gom ngày theo tháng, đếm ô đệm — và bản giả
  * sẽ giấu đúng loại lỗi đó.
  */
-describe('StreakPageComponent', () => {
-  let fixture: ComponentFixture<StreakPageComponent>;
+describe('StreakComponent', () => {
+  let fixture: ComponentFixture<StreakComponent>;
   let el: HTMLElement;
 
   const render = () => fixture.detectChanges();
@@ -20,10 +20,10 @@ describe('StreakPageComponent', () => {
   beforeEach(() => {
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({
-      imports: [StreakPageComponent],
+      imports: [StreakComponent],
       providers: [provideZonelessChangeDetection(), provideRouter([])],
     });
-    fixture = TestBed.createComponent(StreakPageComponent);
+    fixture = TestBed.createComponent(StreakComponent);
     el = fixture.nativeElement as HTMLElement;
   });
 

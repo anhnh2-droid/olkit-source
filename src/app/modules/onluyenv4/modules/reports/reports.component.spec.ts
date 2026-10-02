@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { TeacherReportComponent } from './teacher-report.component';
+import { ReportsComponent } from './reports.component';
 
 /**
  * Trang báo cáo giáo viên bộ môn.
@@ -16,10 +16,10 @@ import { TeacherReportComponent } from './teacher-report.component';
  * mất vài giây (trên Chromium thật ~190ms, đo 2026-09-26). Ngưỡng 5 giây mặc
  * định làm ca này đỏ chập chờn tuỳ máy.
  */
-describe('TeacherReportComponent', { timeout: 20_000 }, () => {
-  let fixture: ComponentFixture<TeacherReportComponent>;
+describe('ReportsComponent', { timeout: 20_000 }, () => {
+  let fixture: ComponentFixture<ReportsComponent>;
   let el: HTMLElement;
-  let cmp: TeacherReportComponent;
+  let cmp: ReportsComponent;
 
   const render = () => fixture.detectChanges();
   const text = () => el.textContent ?? '';
@@ -27,10 +27,10 @@ describe('TeacherReportComponent', { timeout: 20_000 }, () => {
   beforeEach(() => {
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({
-      imports: [TeacherReportComponent],
+      imports: [ReportsComponent],
       providers: [provideZonelessChangeDetection(), provideRouter([])],
     });
-    fixture = TestBed.createComponent(TeacherReportComponent);
+    fixture = TestBed.createComponent(ReportsComponent);
     el = fixture.nativeElement as HTMLElement;
     cmp = fixture.componentInstance;
   });

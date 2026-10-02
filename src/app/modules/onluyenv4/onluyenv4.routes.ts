@@ -39,8 +39,7 @@ export const ONLUYENV4_ROUTES: Routes = [
    */
   {
     path: 'login',
-    loadComponent: () =>
-      import('./modules/login/login-demo.component').then((m) => m.LoginDemoComponent),
+    loadComponent: () => import('./modules/login/login.component').then((m) => m.LoginComponent),
   },
 
   /** Khung ứng dụng: menu trái, thanh trên, navbar đáy trên di động. */
@@ -52,8 +51,8 @@ export const ONLUYENV4_ROUTES: Routes = [
         path: '',
         canMatch: [roleGuard(ALL_ROLES)],
         loadComponent: () =>
-          import('./modules/home/home-student/home-page.component').then(
-            (m) => m.HomePageComponent,
+          import('./modules/home/home-student/home-student.component').then(
+            (m) => m.HomeStudentComponent,
           ),
       },
       {
@@ -122,7 +121,7 @@ export const ONLUYENV4_ROUTES: Routes = [
         path: 'streak',
         canMatch: [roleGuard(['student'])],
         loadComponent: () =>
-          import('./modules/streak/streak-page.component').then((m) => m.StreakPageComponent),
+          import('./modules/streak/streak.component').then((m) => m.StreakComponent),
         data: { title: 'Chuỗi ngày học' },
       },
       {

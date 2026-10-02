@@ -35,13 +35,11 @@ export const SELF_STUDY_ROUTES: Routes = [
       },
       {
         path: 'tests',
-        loadComponent: () =>
-          import('./tests/test-list/test-list.component').then((m) => m.TestListComponent),
+        loadComponent: () => import('./tests/tests.component').then((m) => m.TestsComponent),
       },
       {
         path: 'tests/:subjectId',
-        loadComponent: () =>
-          import('./tests/test-list/test-list.component').then((m) => m.TestListComponent),
+        loadComponent: () => import('./tests/tests.component').then((m) => m.TestsComponent),
       },
     ],
   },
