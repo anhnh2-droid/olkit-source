@@ -1,0 +1,60 @@
+<ol-modal
+  [(isOpen)]="isOpen"
+  [title]="'Tổng hợp bài tập ' + className()"
+  [description]="subtitle()"
+  size="2xl"
+>
+  <div class="@container flex flex-col gap-4">
+    <!-- Chú thích bốn dải + khoảng ngày riêng của popup -->
+    <div
+      class="flex flex-col gap-3 rounded-lg border border-default px-3 py-2 @[960px]:flex-row @[960px]:items-center"
+    >
+      <ul class="flex flex-1 flex-wrap gap-x-4 gap-y-1.5">
+        @for (item of bands; track item.band) {
+          <li class="flex items-center gap-1.5 text-sm font-medium text-heading">
+            <span class="size-3.5 shrink-0 rounded-sm border" [class]="item.tile"></span>
+            {{ item.label }}
+          </li>
+        }
+      </ul>
+      <app-date-range-filter
+        ariaLabel="Khoảng thời gian tổng hợp"
+        [range]="range()"
+        [today]="today()"
+        (rangeChange)="range.set($event)"
+      />
+    </div>
+
+    @if (tiles().length && tiles()[0].total) {
+      <ul
+        class="grid grid-cols-2 gap-2 @[560px]:grid-cols-3 @[760px]:grid-cols-4 @[1100px]:grid-cols-8"
+      >
+        @for (tile of tiles(); track tile.student.id) {
+          <li class="rounded-md border px-3 py-2" [class]="styles[tile.band].tile">
+            <p class="truncate text-sm font-semibold text-heading">{{ tile.student.name }}</p>
+            <p class="flex items-baseline gap-1">
+              <span class="text-lg font-bold" [class]="styles[tile.band].value"
+                >{{ tile.done }}/{{ tile.total }}</span
+              >
+              <span class="text-xs text-body">bài</span>
+            </p>
+            <p class="text-xs text-body">Thiếu {{ tile.missing }} · Quá hạn {{ tile.overdue }}</p>
+          </li>
+        }
+      </ul>
+    } @else {
+      <ol-empty
+        icon="solar:clipboard-list-bold-duotone"
+        title="Không có bài nào trong khoảng này"
+        description="Chọn khoảng thời gian khác để xem tổng hợp."
+        size="sm"
+      />
+    }
+  </div>
+
+  <!--
+    Figma không có chân popup. `ol-modal` tự thêm nút "Đóng" khi không có
+    [footer] → chiếu một [footer] rỗng; đóng bằng nút X hoặc Esc.
+  -->
+  <span footer></span>
+</ol-modal>

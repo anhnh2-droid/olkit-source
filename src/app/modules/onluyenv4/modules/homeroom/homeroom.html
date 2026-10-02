@@ -1,0 +1,48 @@
+<!--
+  Khung trắng bo góc chứa cả màn — như khung "Main" của thiết kế, nổi trên nền
+  hoạ tiết của khung app.
+-->
+<section class="@container rounded-lg bg-neutral-primary p-4 @[640px]:p-6">
+  <!--
+    Không có ô "Chọn lớp chủ nhiệm" — người dùng bỏ 2026-10-02. Lớp đọc từ
+    `?class=` (mặc định lớp đầu), các tab giữ query khi chuyển.
+
+    Tab chỉ là hàng điều hướng: `ol-tab-item` không có nội dung, phần ruột do
+    `<router-outlet>` bên dưới lo. Đổi tab = đổi URL (xem `selectTab`).
+
+    `[selectedIndex]` chứ không `[activeTab]`: bấm tab thì `ol-tabs` tự đặt
+    `selectedIndex`, và chỉ số đó THẮNG `activeTab` truyền vào sau — đi lại bằng
+    nút Back thì URL đổi mà tab sáng đứng yên. Truyền chỉ số suy từ URL thì hai
+    bên luôn cùng một nguồn.
+  -->
+  <!-- Khối rộng: hàng tab gạch dưới như thiết kế -->
+  <ol-tabs
+    class="hidden @[560px]:block"
+    variant="underline"
+    [selectedIndex]="activeIndex()"
+    (tabChange)="selectTab($event)"
+  >
+    @for (tab of tabs; track tab.id) {
+      <ol-tab-item [tabId]="tab.id" [label]="tab.label" [icon]="tab.icon" />
+    }
+  </ol-tabs>
+  <!--
+    Khối hẹp: 3 tab không vừa một hàng (~480px) → `[mobile]` biến hàng tab
+    gạch dưới thành ô chọn của chính `ol-tabs`, khỏi phải vuốt ngang.
+  -->
+  <ol-tabs
+    class="block @[560px]:hidden"
+    variant="underline"
+    [mobile]="true"
+    [selectedIndex]="activeIndex()"
+    (tabChange)="selectTab($event)"
+  >
+    @for (tab of tabs; track tab.id) {
+      <ol-tab-item [tabId]="tab.id" [label]="tab.label" [icon]="tab.icon" />
+    }
+  </ol-tabs>
+
+  <div class="mt-6">
+    <router-outlet />
+  </div>
+</section>

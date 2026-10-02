@@ -1,0 +1,181 @@
+<section class="@container rounded-lg bg-neutral-primary p-4 @[640px]:p-6">
+  @if (student(); as s) {
+    <!-- Quay lại bảng Báo cáo bài tập, giữ lớp + khoảng ngày (nút "←" của khung 05) -->
+    <ol-button color="ghost" size="sm" (btnClick)="goBack()">
+      <ol-icon leftIcon name="solar:arrow-left-linear" size="sm" />
+      Danh sách học sinh
+    </ol-button>
+
+    <!-- Avatar + tên + khoảng ngày -->
+    <div
+      class="mt-5 flex flex-col gap-3 @[720px]:flex-row @[720px]:items-center @[720px]:justify-between"
+    >
+      <div class="flex items-center gap-4">
+        <ol-avatar size="xl" [initials]="s.initials" [alt]="s.name" />
+        <h1 class="text-2xl font-bold text-heading">{{ s.name }}</h1>
+      </div>
+      <app-date-range-filter [range]="range()" [today]="today" (rangeChange)="setRange($event)" />
+    </div>
+
+    <!-- Dãy môn nối liền khi khối rộng; khối hẹp dùng ô chọn môn — không vuốt ngang -->
+    <div class="mt-5 w-full @[720px]:hidden">
+      <ol-select
+        ariaLabel="Chọn môn"
+        [options]="subjectOptions"
+        [value]="subjectId()"
+        [searchable]="false"
+        [clearable]="false"
+        (valueChange)="onSubjectSelect($event)"
+      />
+    </div>
+    <div class="mt-5 hidden @[720px]:block">
+      <ol-button-group color="white" size="sm" role="group" aria-label="Chọn môn">
+        @for (subject of subjects; track subject.id) {
+          <ol-button
+            size="sm"
+            [color]="subject.id === subjectId() ? 'brand' : 'alternative'"
+            [ariaPressed]="subject.id === subjectId()"
+            (btnClick)="selectSubject(subject.id)"
+          >
+            {{ subject.name }}
+          </ol-button>
+        }
+      </ol-button-group>
+    </div>
+
+    <ol-card class="mt-5 block" padding="none">
+      <div
+        class="flex flex-col gap-3 border-b border-default px-5 py-4 @[720px]:flex-row @[720px]:items-center @[720px]:justify-between"
+      >
+        <div>
+          <h2 class="text-base font-semibold text-heading">Bài tập của học sinh</h2>
+          <p class="text-xs text-body-subtle">Sắp xếp theo hạn nộp</p>
+        </div>
+        <ol-segmented
+          size="sm"
+          ariaLabel="Lọc theo trạng thái nộp"
+          [options]="filterOptions()"
+          [value]="filter()"
+          (valueChange)="setFilter($event)"
+        />
+      </div>
+
+      @if (filtered().length) {
+        <!--
+          Khối rộng (≥ 768px): bảng như thiết kế. Khối hẹp: mỗi bài một thẻ —
+          không bắt kéo ngang.
+        -->
+        <div class="hidden overflow-x-auto @[768px]:block">
+          <table class="w-full border-collapse">
+            <thead class="bg-brand-softer">
+              <tr class="text-sm font-semibold uppercase text-body">
+                <th scope="col" class="px-5 py-3 text-left">Tên bài</th>
+                <th scope="col" class="px-3 py-3 text-left">Môn · Giáo viên</th>
+                <th scope="col" class="px-3 py-3 text-center">Ngày giao</th>
+                <th scope="col" class="px-3 py-3 text-center">Hạn nộp</th>
+                <th scope="col" class="px-3 py-3 text-center">Trạng thái</th>
+                <th scope="col" class="px-5 py-3 text-center">Điểm</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of rows(); track row.assignment.id) {
+                <tr class="border-t border-default even:bg-neutral-secondary">
+                  <td class="px-5 py-3 text-sm text-heading">{{ row.assignment.title }}</td>
+                  <td class="px-3 py-3">
+                    <p class="text-sm text-heading">{{ row.subject.name }}</p>
+                    <p class="text-xs text-body-subtle">{{ row.subject.teacher }}</p>
+                  </td>
+                  <td class="px-3 py-3 text-center text-sm text-body">
+                    {{ dayMonth(row.assignment.assignedAt) }}
+                  </td>
+                  <td
+                    class="px-3 py-3 text-center text-sm"
+                    [class]="missedDue(row.status) ? 'text-fg-danger' : 'text-body'"
+                  >
+                    {{ dayMonth(row.assignment.dueAt) }}
+                  </td>
+                  <td class="px-3 py-3 text-center">
+                    <ol-badge size="sm" [color]="statusBadge[row.status].color">
+                      {{ statusBadge[row.status].label }}
+                    </ol-badge>
+                  </td>
+                  <td
+                    class="px-5 py-3 text-center text-sm font-semibold"
+                    [class]="row.score === null ? 'text-fg-disabled' : 'text-heading'"
+                  >
+                    {{ score(row.score) }}
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <ul class="flex flex-col gap-3 p-4 @[768px]:hidden" aria-label="Bài tập của học sinh">
+          @for (row of rows(); track row.assignment.id) {
+            <li class="rounded-lg border border-default p-4">
+              <div class="flex items-start justify-between gap-3">
+                <p class="min-w-0 text-sm font-semibold text-heading">{{ row.assignment.title }}</p>
+                <ol-badge class="shrink-0" size="sm" [color]="statusBadge[row.status].color">
+                  {{ statusBadge[row.status].label }}
+                </ol-badge>
+              </div>
+              <p class="mt-1 text-xs text-body-subtle">
+                {{ row.subject.name }} · {{ row.subject.teacher }}
+              </p>
+              <div class="mt-3 flex items-center justify-between text-xs">
+                <span class="text-body-subtle">
+                  Giao {{ dayMonth(row.assignment.assignedAt) }} · Hạn
+                  <span [class]="missedDue(row.status) ? 'text-fg-danger' : 'text-body'">{{
+                    dayMonth(row.assignment.dueAt)
+                  }}</span>
+                </span>
+                <span
+                  class="text-sm"
+                  [class]="row.score === null ? 'text-fg-disabled' : 'font-semibold text-heading'"
+                >
+                  Điểm {{ score(row.score) }}
+                </span>
+              </div>
+            </li>
+          }
+        </ul>
+        <div
+          class="flex flex-col gap-3 border-t border-default px-5 py-4 @[720px]:grid @[720px]:grid-cols-[1fr_auto] @[720px]:items-center"
+        >
+          <p class="text-sm text-body-subtle">{{ info() }}</p>
+          <ol-pagination
+            [total]="filtered().length"
+            [pageSize]="pageSize"
+            [showText]="false"
+            [pageIndex]="page()"
+            (pageChange)="page.set($event)"
+          />
+        </div>
+      } @else {
+        <div class="p-5">
+          <app-page-state
+            state="empty"
+            emptyIcon="solar:clipboard-list-bold-duotone"
+            emptyTitle="Không có bài tập"
+            emptyDescription="Môn này không có bài nào khớp bộ lọc trong khoảng thời gian đã chọn."
+          />
+        </div>
+      }
+    </ol-card>
+  } @else {
+    <app-page-state
+      state="empty"
+      emptyIcon="solar:users-group-rounded-bold-duotone"
+      emptyTitle="Không tìm thấy học sinh"
+      emptyDescription="Học sinh này không có trong lớp chủ nhiệm."
+    />
+    <div class="mt-4 flex justify-center">
+      <a
+        class="text-sm font-semibold text-fg-brand hover:underline"
+        routerLink="/onluyenv4/homeroom/assignments"
+      >
+        Về danh sách học sinh
+      </a>
+    </div>
+  }
+</section>

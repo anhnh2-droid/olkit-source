@@ -154,8 +154,8 @@ export const ONLUYENV4_ROUTES: Routes = [
       {
         path: 'homeroom',
         canMatch: [roleGuard(['teacher'])],
-        component: PlaceholderPageComponent,
-        data: { title: 'Lớp chủ nhiệm' },
+        loadChildren: () =>
+          import('./modules/homeroom/homeroom.routes').then((m) => m.HOMEROOM_ROUTES),
       },
       {
         path: 'reports',

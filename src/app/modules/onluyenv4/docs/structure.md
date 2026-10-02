@@ -169,7 +169,7 @@ Module **không có tầng API** (gỡ 2026-10-01). Dữ liệu là JSON đọc 
   (412 đề Toán, báo cáo 8 lớp × 6 kỳ) — không viết tay từng dòng. Sinh theo chỉ
   số hoặc có hạt, **không** `Math.random()`: tải lại phải ra cùng dữ liệu.
 - HTML (đề bài) để nguyên chuỗi trong JSON.
-- Component **không import JSON trực tiếp** — đi qua `common/models/<màn>-data.ts` để
+- Component **không import JSON trực tiếp** — đi qua `common/data/<màn>-data.ts` để
   có kiểu và một chỗ để đổi khi nối backend.
 - Mẫu phủ **đủ mọi trạng thái** (8 trạng thái bài tập, 3 trạng thái đề…) —
   thiếu một trạng thái là nhánh hiển thị đó không ai thấy.
@@ -178,7 +178,7 @@ Module **không có tầng API** (gỡ 2026-10-01). Dữ liệu là JSON đọc 
 - Bản đồ tính năng cố định của app (ví dụ sáu thẻ khám phá) là **mã**, để trong
   component — không phải dữ liệu mẫu.
 
-Nối backend sau này: thêm service lấy dữ liệu, `common/models/<màn>-data.ts` đổi sang
+Nối backend sau này: thêm service lấy dữ liệu, `common/data/<màn>-data.ts` đổi sang
 gọi service; component đọc qua `computed()` nên không phải sửa nhiều.
 
 ---
@@ -260,7 +260,7 @@ Màn mới
 | 2   | **Nghiên cứu**: đọc trọn Figma (mọi khung, trạng thái); với từng phần tử tìm component olkit, đọc API thật                                                                                    | ghi chú           |
 | 3   | **Chốt**: chép `pages/_template.md` → `pages/<slug>.md`, điền mục 1–4 (route + vai, cây file, cấu trúc `<màn>.json`, bảng component olkit, bảng responsive) → **người dùng duyệt**, chưa code | tài liệu đã duyệt |
 | 4   | Tạo thư mục theo khuôn mục 3                                                                                                                                                                  | khung thư mục     |
-| 5   | `common/data/<màn>.json` + `common/models/<màn>.types.ts` + `common/models/<màn>-data.ts`                                                                                                     | dữ liệu mẫu       |
+| 5   | `common/data/<màn>.json` + `common/models/<màn>.types.ts` + `common/data/<màn>-data.ts`                                                                                                       | dữ liệu mẫu       |
 | 6   | Dựng component bằng olkit (mục 8), test viết cùng lượt                                                                                                                                        | màn chạy được     |
 | 7   | **Nối route**: `onluyenv4.routes.ts` (hoặc `<nhóm>.routes.ts`) thay `PlaceholderPageComponent`, kèm `canMatch: [roleGuard([...])]`; `nav-menus.ts` khớp; ca e2e                               | vào được từ menu  |
 | 8   | **Kiểm** (mục 11) + đo 7 mốc; điền mục 5–8 tài liệu màn; chuyển dòng trong `README.md` sang "Đã dựng", xoá khỏi `pages/not-built.md`; hỏi rồi merge                                           | màn xong          |

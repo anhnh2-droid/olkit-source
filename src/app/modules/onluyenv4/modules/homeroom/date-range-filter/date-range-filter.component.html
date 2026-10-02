@@ -1,0 +1,9 @@
+<ol-date-range-picker
+  variant="joined"
+  [attr.aria-label]="ariaLabel()"
+  [value]="value()"
+  [presets]="presets()"
+  [dualMonth]="false"
+  [clearable]="false"
+  (rangeChange)="onChange($event)"
+/>

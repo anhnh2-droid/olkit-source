@@ -16,6 +16,7 @@ import {
   TeacherReportContext,
 } from '../models/report.types';
 import REPORTS from './reports.json';
+import { seeded } from '../functions/random';
 
 /**
  * Bộ sinh dữ liệu mẫu màn "Báo cáo giáo viên bộ môn" — hàm THUẦN, đồng bộ.
@@ -74,12 +75,6 @@ interface SimClass {
   ref: ReportClassRef;
   students: SimStudent[];
   tasks: SimTask[];
-}
-
-/** Số giả ngẫu nhiên 0–1 có hạt — cùng đầu vào luôn cùng kết quả. */
-export function seeded(a: number, b: number, c: number): number {
-  const x = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453;
-  return x - Math.floor(x);
 }
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
