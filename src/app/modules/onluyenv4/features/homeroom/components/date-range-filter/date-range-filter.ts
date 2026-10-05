@@ -13,10 +13,12 @@ import type { DateRangeKeys } from '../../../../shared/models/homeroom.types';
  * Hủy · Áp dụng — olkit chưa có, dùng nguyên `ol-date-range-picker` thay vì tự
  * dựng bảng riêng.
  *
- * Bề ngang GHIM `max-w-80` (320px) ở host: `ol-date-range-picker` kiểu `joined`
- * giãn hai ô ngày (`flex-1`) ra hết chỗ (tới 576px), hai ngày cách xa nhau một
- * khoảng trống lớn quanh chữ "đến". Người dùng yêu cầu 2026-10-05 cho hai ngày
- * gần nhau lại; 320px vừa đủ hai ngày `dd/mm/yyyy` + icon + "đến".
+ * Ô ÔM NỘI DUNG (người dùng yêu cầu 2026-10-05): `ol-date-range-picker` kiểu
+ * `joined` giãn hai ô ngày (`flex-1`, input `w-full`) ra hết chỗ, hai ngày cách
+ * xa nhau quanh chữ "đến". Host `w-fit` + mỗi input TRẦN bề ngang
+ * `dd/mm/yyyy` (10ch) + lề icon `ps-8` + `pe-2` = `10ch + 2.5rem` — olkit chưa
+ * có tuỳ chọn ôm nội dung, chỉnh từ ngoài thay vì sửa `projects/olkit/`.
+ * Dùng `max-w` chứ không `w`: ghim cứng thì ở 320px ô không co được, tràn 24px.
  *
  * Chỉ phát `rangeChange` khi đủ HAI đầu: chọn được một ngày rồi đóng lịch thì
  * giữ khoảng cũ, không để màn rơi vào trạng thái "từ ngày X tới ?".
@@ -26,7 +28,7 @@ import type { DateRangeKeys } from '../../../../shared/models/homeroom.types';
   standalone: true,
   imports: [OlDateRangePicker],
   templateUrl: './date-range-filter.html',
-  host: { class: 'block w-full max-w-80' },
+  host: { class: 'block w-fit max-w-full [&_input]:max-w-[calc(10ch+2.5rem)]' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DateRangeFilter {
