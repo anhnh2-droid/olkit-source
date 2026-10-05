@@ -1,0 +1,32 @@
+<!--
+  Khối "Gợi ý khám phá".
+
+  `@container` chứ không breakpoint theo cửa sổ: thanh bên của khung hiện từ
+  768px và ăn mất chỗ, nên tại 768px cột nội dung HẸP HƠN tại 640px. Ngưỡng
+  theo cửa sổ sẽ tăng số cột đúng lúc chỗ chứa co lại. Xem bảng đo trong
+  `explore-grid.ts`.
+-->
+<section class="@container">
+  <h2 class="mb-3 text-sm font-semibold text-heading">Gợi ý khám phá</h2>
+
+  <!--
+    Khoảng cách Figma: cột 18px, hàng 27px (đo từ toạ độ node 161:1965 —
+    344-326 và 231-204). `gap-x-[18px] gap-y-[27px]` giữ đúng hai số đó.
+
+    Ngưỡng cột lấy theo bề ngang CỦA KHỐI, không phải của cửa sổ:
+      - dưới 560px  -> 1 cột  (thẻ hẹp nhất đo được là 288px ở cửa sổ 320px)
+      - 560..839px  -> 2 cột
+      - từ 840px    -> 3 cột  (3 x 264 + 2 x 18 = 828, còn dư cho đệm)
+  -->
+  <ul
+    class="grid list-none grid-cols-1 gap-x-[18px] gap-y-[27px] p-0 @[560px]:grid-cols-2 @[840px]:grid-cols-3"
+  >
+    @for (item of orderedItems(); track item.id) {
+      <!-- `min-w-0` để thẻ co được dưới bề ngang nội dung của nó — thiếu nó
+           thì ô lưới nở theo chữ dài nhất và lưới tràn ngang. -->
+      <li class="min-w-0">
+        <app-explore-card [item]="item" (pinToggle)="pinToggle.emit($event)" />
+      </li>
+    }
+  </ul>
+</section>

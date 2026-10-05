@@ -66,7 +66,7 @@ common/
 ├── models/
 │   ├── subject.icons.ts                 12 icon môn SVG — SINH từ Figma, đừng sửa tay
 │   ├── subject.types.ts
-│   └── test.types.ts                    TestItem · TestStatus · TestFilters · TestViewMode…
+│   └── test.types.ts                    TestItem · TestStatus · TestFilterValues · TestViewMode…
 ├── data/
 │   ├── tests.json · test-builder.ts|spec.ts   sinh + lọc đề, hàm thuần
 │   └── subjects.json · subjects-data.ts       12 môn + số đề
