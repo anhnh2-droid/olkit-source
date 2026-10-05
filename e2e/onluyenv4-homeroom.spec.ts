@@ -65,18 +65,36 @@ test.describe('Lớp chủ nhiệm — danh sách học sinh', () => {
     ).toBeVisible();
   });
 
-  test('hiện/ẩn mật khẩu và đổi mật khẩu', async ({ page }) => {
+  test('không hiện mật khẩu, có "Đăng nhập gần nhất"; đổi mật khẩu bằng mật khẩu đề xuất + sao chép gửi Zalo', async ({
+    page,
+    context,
+  }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.goto(STUDENTS);
-    const first = page.locator('app-students tbody tr').first();
-    await first.getByRole('button', { name: /Hiện mật khẩu/ }).click();
-    await expect(first).toContainText(/Ol@\d{4}/);
+    const table = page.locator('app-students table');
+    await expect(table.locator('thead')).toContainText('Đăng nhập gần nhất', FIRST_LOAD);
+    await expect(table.locator('thead')).not.toContainText('Mật khẩu');
+    await expect(table).not.toContainText('••••••••');
 
+    const first = page.locator('app-students tbody tr').first();
     await first.getByRole('button', { name: 'Đổi mật khẩu' }).click();
-    await page.getByLabel('Mật khẩu mới', { exact: true }).fill('matkhau1');
-    await page.getByLabel('Nhập lại mật khẩu mới').fill('matkhau1');
-    await page.getByRole('button', { name: 'Cập nhật mật khẩu' }).click();
+    const dialog = page.getByRole('dialog');
+    const field = dialog.getByLabel('Mật khẩu mới đề xuất');
+    await expect(field).toHaveValue(/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d).{8}$/);
+    const suggested = await field.inputValue();
+
+    await dialog.getByRole('button', { name: 'Tạo mật khẩu khác' }).click();
+    await expect(field).not.toHaveValue(suggested);
+    const password = await field.inputValue();
+
+    await dialog.getByRole('button', { name: 'Sao chép gửi Zalo' }).click();
+    await expect(page.getByText(/Đã sao chép tin nhắn/)).toBeVisible();
+    const clip = await page.evaluate(() => navigator.clipboard.readText());
+    expect(clip).toContain('Tài khoản: nguyenvanan.6a1@onluyen.vn');
+    expect(clip).toContain(`Mật khẩu: ${password}`);
+
+    await dialog.getByRole('button', { name: 'Cập nhật mật khẩu' }).click();
     await expect(page.getByText(/Đã đổi mật khẩu cho Nguyễn Văn An/)).toBeVisible();
-    await expect(first).toContainText('matkhau1');
   });
 
   test('đổi lớp giữ trên URL, tab khác giữ lớp', async ({ page }) => {
@@ -98,6 +116,21 @@ test.describe('Lớp chủ nhiệm — báo cáo bài tập', () => {
     await expect(page.locator('app-homeroom-kpi-card')).toHaveCount(4);
     await expect(page.locator('app-assignment-matrix thead th')).toHaveCount(13);
     await expect(page.getByText('Hiển thị 1–10 trên 37 học sinh')).toBeVisible();
+  });
+
+  test('nút Xuất file tải CSV của lớp, đủ 37 học sinh', async ({ page }) => {
+    const [download] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('button', { name: 'Xuất file' }).click(),
+    ]);
+    expect(download.suggestedFilename()).toMatch(
+      /^bao-cao-bai-tap-6a1-\d{4}-\d{2}-\d{2}_\d{4}-\d{2}-\d{2}\.csv$/,
+    );
+    const path = await download.path();
+    const csv = (await import('node:fs')).readFileSync(path!, 'utf8').replace(/^\uFEFF/, '');
+    const lines = csv.split('\r\n');
+    expect(lines[0]).toMatch(/^STT,Học sinh,Tài khoản,/);
+    expect(lines).toHaveLength(38);
   });
 
   test('popup Tổng hợp nhanh: 37 ô học sinh, đóng bằng nút X', async ({ page }) => {

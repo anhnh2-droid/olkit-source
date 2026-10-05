@@ -3,6 +3,7 @@
     { "id": "6A1", "name": "Lớp 6A1", "emailSuffix": "6a1", "parentPrefix": "HV" },
     { "id": "12-CP", "name": "Lớp 12-CP", "emailSuffix": "12cp", "parentPrefix": "CP" }
   ],
+  "loginRules": { "neverRate": 0.08, "maxDaysAgo": 14 },
   "students": {
     "6A1": [
       { "name": "Nguyễn Văn An", "birthday": null },

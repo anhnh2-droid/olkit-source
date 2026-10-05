@@ -27,7 +27,7 @@ const student = (id: string, name: string): HomeroomStudent => ({
   name,
   initials: '',
   account: '',
-  password: '',
+  lastLoginMinutesAgo: null,
   parentCode: '',
   birthday: null,
 });
