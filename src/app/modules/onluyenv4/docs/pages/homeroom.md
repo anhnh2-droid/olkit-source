@@ -184,6 +184,9 @@ Người dùng duyệt 2026-10-02:
   7 ngày qua · 30 ngày qua · Tháng này · Hôm nay). Lệch Figma có chủ ý: cột mốc ghi
   "Phím tắt" và không tô mốc đang chọn, chân Hủy · Xóa · Xác nhận (Figma: Hủy ·
   Áp dụng), không có lưới tháng "Năm học". Không tự dựng bảng chọn ngày riêng.
+- **Ô khoảng ngày ôm nội dung** (người dùng 2026-10-05): host `w-fit`, mỗi ô
+  ngày trần `max-w-[calc(10ch+2.5rem)]` → cả ô 312px ở cả ba chỗ dùng (trước
+  giãn tới 572px). Ở 320px ô co lại, ngày bị cắt chữ như trước.
 - **Lưới ô học sinh ở popup Tổng hợp nhanh dựng bằng lưới `<div>` + class token**
   (olkit không có thẻ tô màu theo dải). Ghi Còn nợ.
 - Figma lệch giữa các khung → dùng bản mới nhất: tab gạch dưới có icon; nút
