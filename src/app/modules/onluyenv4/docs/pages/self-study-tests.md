@@ -1,21 +1,21 @@
 # Tự học › Kiểm tra — `/onluyenv4/self-study/tests`
 
 Trạng thái: ☑ nghiên cứu (2026-09-30) · ☑ đã chốt (2026-09-30) · ☑ đã dựng ·
-☑ đã đo responsive (2026-09-30) · ☑ chuyển cấu trúc demo-v4 (2026-10-01) ·
+☑ đã đo responsive (2026-09-30) · ☑ chuyển cấu trúc core/shared/features (2026-10-05) ·
 ☐ đã merge
 
 ## 1. Route
 
-| URL (`/onluyenv4/…`)               | component                                                | vai (`canMatch`) | trong khung? |
-| ---------------------------------- | -------------------------------------------------------- | ---------------- | ------------ |
-| `self-study`                       | `PlaceholderPageComponent` — hub Tự học **chưa dựng**    | student          | có           |
-| `self-study/tests`                 | `TestsComponent` — môn đầu tiên                          | student          | có           |
-| `self-study/tests/:subjectId`      | `TestsComponent` — môn trên đường dẫn                    | student          | có           |
-| `self-study/tests/:testId/attempt` | `TestPlayerComponent`, `canDeactivate: leavePlayerGuard` | student          | có           |
-| `self-study/tests/:testId/result`  | `PlaceholderPageComponent` — **chưa có Figma**           | student          | có           |
+| URL (`/onluyenv4/…`)               | component                                       | vai (`canMatch`) | trong khung? |
+| ---------------------------------- | ----------------------------------------------- | ---------------- | ------------ |
+| `self-study`                       | `PlaceholderPage` — hub Tự học **chưa dựng**    | student          | có           |
+| `self-study/tests`                 | `Tests` — môn đầu tiên                          | student          | có           |
+| `self-study/tests/:subjectId`      | `Tests` — môn trên đường dẫn                    | student          | có           |
+| `self-study/tests/:testId/attempt` | `TestPlayer`, `canDeactivate: leavePlayerGuard` | student          | có           |
+| `self-study/tests/:testId/result`  | `PlaceholderPage` — **chưa có Figma**           | student          | có           |
 
 `self-study` trong `onluyenv4.routes.ts` có `canMatch: [roleGuard(['student'])]`
-và `loadChildren` → `modules/self-study/self-study.routes.ts`
+và `loadChildren` → `features/self-study/self-study.routes.ts`
 (`SELF_STUDY_ROUTES`). Màn con mới của Tự học thêm dòng vào file này.
 
 Môn là **đoạn đường dẫn** (mỗi môn là một liên kết thật trong cột môn học);
@@ -46,44 +46,39 @@ Figma **chỉ có bản 1440px**; bản 375/768px theo mục 4b (đã duyệt).
 ## 2. Thư mục và file
 
 ```
-modules/self-study/
+features/self-study/
 ├── self-study.routes.ts                 route cả nhóm + đăng ký icon môn (provideEnvironmentInitializer)
-├── subject-list/                        cột môn (`list`) / ô chọn môn (`select`) — ≥ 2 màn con dùng
-└── tests/                               mỗi thư mục: .ts · .html · .spec.ts
-    ├── tests.component.ts|html|spec.ts  danh sách đề — component chính ở gốc thư mục màn
-    ├── test-player/                     làm bài (rời trang khi chưa nộp → auth/leave-player.guard.ts)
-    ├── test-hero/                       tiêu đề + hoạ tiết + thẻ đề đang làm
-    ├── resume-test-card/                thẻ "Đề đang làm"
-    ├── test-filters/                    3 bộ lọc + ô tìm + hàng "N đề · Lưới/Bảng"
-    ├── test-card/                       thẻ đề
-    ├── test-table/                      bảng đề, sắp xếp trong trang
-    ├── test-guide-modal/                modal "Hướng dẫn làm bài kiểm tra"
-    ├── player-header/                   đồng hồ · tên đề · Nộp
-    ├── question-navigator/              thống kê + lưới số câu (`panel`) / dải (`strip`)
-    ├── question-view/                   đề + đáp án A–D + Trước/Tiếp
-    └── report-question-modal/           Báo lỗi
-common/
-├── models/
-│   ├── subject.icons.ts                 12 icon môn SVG — SINH từ Figma, đừng sửa tay
-│   ├── subject.types.ts
-│   └── test.types.ts                    TestItem · TestStatus · TestFilters · TestViewMode…
-├── data/
-│   ├── tests.json · test-builder.ts|spec.ts   sinh + lọc đề, hàm thuần
-│   └── subjects.json · subjects-data.ts       12 môn + số đề
-├── functions/
-│   ├── countdown.ts|spec.ts             đếm ngược theo giờ "máy chủ", luật 2/3
-│   ├── test-query.ts|spec.ts            bộ lọc ↔ query string
-│   ├── test-status.ts|spec.ts           8 trạng thái → 3 nhãn/nút
-│   └── subject-key.ts|spec.ts           mã môn → tên icon môn
-└── stores/
-    └── test-session.store.ts|spec.ts    phiên làm bài trong bộ nhớ (@Injectable)
+└── pages/                               mỗi thư mục: <tên>.ts · .html · .spec.ts
+    ├── tests/                           danh sách đề
+    │   ├── subject-list/                cột môn (`list`) / ô chọn môn (`select`)
+    │   ├── test-hero/                   tiêu đề + hoạ tiết + thẻ đề đang làm
+    │   ├── resume-test-card/            thẻ "Đề đang làm"
+    │   ├── test-filters/                3 bộ lọc + ô tìm + hàng "N đề · Lưới/Bảng"
+    │   ├── test-card/                   thẻ đề
+    │   ├── test-table/                  bảng đề, sắp xếp trong trang
+    │   └── test-guide-modal/            modal "Hướng dẫn làm bài kiểm tra"
+    └── test-player/                     làm bài (rời trang khi chưa nộp → core/guards/leave-player.guard.ts)
+        ├── player-header/               đồng hồ · tên đề · Nộp
+        ├── question-navigator/          thống kê + lưới số câu (`panel`) / dải (`strip`)
+        ├── question-view/               đề + đáp án A–D + Trước/Tiếp
+        └── report-question-modal/       Báo lỗi
+shared/models/subject.icons.ts           12 icon môn SVG — SINH từ Figma, đừng sửa tay
+shared/models/subject.types.ts
+shared/models/test.types.ts              TestItem · TestStatus · TestFilterValues · TestViewMode…
+core/data/tests.json · test-builder.ts|spec.ts   sinh + lọc đề, hàm thuần
+core/data/subjects.json · subjects-data.ts       12 môn + số đề
+shared/utils/countdown.ts|spec.ts        đếm ngược theo giờ "máy chủ", luật 2/3
+shared/utils/test-query.ts|spec.ts       bộ lọc ↔ query string
+shared/utils/test-status.ts|spec.ts      8 trạng thái → 3 nhãn/nút
+shared/utils/subject-key.ts|spec.ts      mã môn → tên icon môn
+core/services/test-session.store.ts|spec.ts   phiên làm bài trong bộ nhớ (@Injectable)
 src/assets/images/onluyenv4/test-hero-pattern.svg   hoạ tiết hero (21 KB)
 e2e/onluyenv4-self-study-tests.spec.ts
 ```
 
 ## 3. Dữ liệu mẫu
 
-**`common/data/tests.json`**
+**`core/data/tests.json`**
 
 | khoá                        | nội dung                                                                                | ghi chú                              |
 | --------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------ |
@@ -93,7 +88,7 @@ e2e/onluyenv4-self-study-tests.spec.ts
 | `resumeTest`                | đề mẫu đang làm: Nguyễn Khuyến – An Giang, cuối kì 1, `answered: 13`, `minutesLeft: 42` | khớp Figma                           |
 | `questions[]`               | 22 câu trắc nghiệm A–D, HTML                                                            | dùng chung mọi đề                    |
 
-**`common/data/subjects.json`** — 12 môn THPT + số đề (Toán 412…).
+**`core/data/subjects.json`** — 12 môn THPT + số đề (Toán 412…).
 
 Đề **SINH** bằng `test-builder.ts` theo chỉ số (không random): ~2.500 đề cho 12
 môn; cứ 7 đề có 1 đề "Đã làm", đề mẫu "Đang làm". Tỉnh và nhóm đề nằm trong
@@ -213,15 +208,15 @@ Mặc định đã dựng:
 
 | file                                                                                                                       | gác gì                                                                                                                                                        |
 | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `common/functions/countdown.spec.ts`                                                                                       | định dạng giờ, lệch giờ máy, luật 2/3 đúng mốc 60′/90′                                                                                                        |
-| `common/stores/test-session.store.spec.ts`                                                                                 | đề đang làm 13/22, vào lại không đếm lại giờ, bắt đầu → Đang làm, trả lời/đánh dấu/nộp, câu cuối, đề không tồn tại                                            |
-| `common/data/test-builder.spec.ts`                                                                                         | 412 đề, phân trang, lọc tỉnh, đề An Giang không lọt lọc Hà Nội, tìm không dấu, overrides, ổn định khi tải lại                                                 |
-| `common/functions/test-query.spec.ts`                                                                                      | query ↔ bộ lọc hai chiều, giá trị lạ về mặc định, khoá tiếng Anh                                                                                              |
-| `common/functions/test-status.spec.ts`                                                                                     | 8 trạng thái → 3 nhãn                                                                                                                                         |
+| `shared/utils/countdown.spec.ts`                                                                                           | định dạng giờ, lệch giờ máy, luật 2/3 đúng mốc 60′/90′                                                                                                        |
+| `core/services/test-session.store.spec.ts`                                                                                 | đề đang làm 13/22, vào lại không đếm lại giờ, bắt đầu → Đang làm, trả lời/đánh dấu/nộp, câu cuối, đề không tồn tại                                            |
+| `core/data/test-builder.spec.ts`                                                                                           | 412 đề, phân trang, lọc tỉnh, đề An Giang không lọt lọc Hà Nội, tìm không dấu, overrides, ổn định khi tải lại                                                 |
+| `shared/utils/test-query.spec.ts`                                                                                          | query ↔ bộ lọc hai chiều, giá trị lạ về mặc định, khoá tiếng Anh                                                                                              |
+| `shared/utils/test-status.spec.ts`                                                                                         | 8 trạng thái → 3 nhãn                                                                                                                                         |
 | `tests/*/…spec.ts`                                                                                                         | thẻ đề: nút theo trạng thái · lưới số câu: màu, nhãn trợ năng, `aria-current` · câu hỏi: HTML, chọn đáp án, khoá Trước/Tiếp, dạng chưa hỗ trợ                 |
 | `tests/{test-filters,test-table,test-hero,resume-test-card,player-header,test-guide-modal,report-question-modal}/…spec.ts` | nhãn + phát bộ lọc, tìm khi nộp; sắp theo cột + `aria-sort`; thẻ đề đang làm 13/22; đồng hồ + khoá nút Nộp; modal mở/đóng hai chiều, Báo lỗi cắt khoảng trắng |
 | `subject-list/…spec.ts`                                                                                                    | `list`: liên kết theo môn, mục đang chọn; `select`: nhãn "Tên (số đề)", chỉ phát khi đổi môn                                                                  |
-| `tests/tests.component.spec.ts`                                                                                            | 20 thẻ, "1–20 trong 412", modal trước khi làm, ghi bộ lọc lên đường dẫn                                                                                       |
+| `pages/tests/tests.spec.ts`                                                                                                | 20 thẻ, "1–20 trong 412", modal trước khi làm, ghi bộ lọc lên đường dẫn                                                                                       |
 | `tests/test-player/…spec.ts`                                                                                               | khoá nộp 2/3, lưu đáp án vào store, đánh dấu, nộp có hỏi, huỷ không nộp, **hết giờ tự nộp**, đề không tồn tại                                                 |
 | `e2e/onluyenv4-self-study-tests.spec.ts`                                                                                   | luồng bấm thật (lọc, tìm, bảng, đổi môn, modal, làm bài, rời trang) + tràn ngang 7 mốc × 2 màn                                                                |
 
@@ -235,9 +230,9 @@ tắt tự nộp → 3 test đỏ; hoàn nguyên.
 - Danh sách đề và thẻ "Đề đang làm" là `computed()` đọc `store.version()` — thay đổi phiên phải `bump()` để danh sách tính lại.
 - Đồng hồ làm bài tính theo `serverTime` của câu; mỗi lần mở câu phải đặt lại cả độ lệch lẫn `tick`.
 - Luật 2/3 thời gian khoá CẢ HAI nút Nộp (thanh trên và dưới lưới số câu); hết giờ thì bỏ qua luật và tự nộp.
-- Dữ liệu mẫu chỉ ở `common/data/tests.json` và `common/data/subjects.json`; đề sinh bằng `test-builder.ts`, không viết tay.
+- Dữ liệu mẫu chỉ ở `core/data/tests.json` và `core/data/subjects.json`; đề sinh bằng `test-builder.ts`, không viết tay.
 - Trạng thái đề đổi trong phiên chỉ nằm trong `TestSessionStore`; `test-builder.ts` giữ thuần (nhận overrides làm tham số).
-- Tên icon môn chỉ sinh trong `common/models/subject.icons.ts`/`common/functions/subject-key.ts`; không viết `'mon:…'` ở template hay bảng có chữ "icon" trong tên (guard `check:icons` sẽ báo ma).
+- Tên icon môn chỉ sinh trong `shared/models/subject.icons.ts`/`shared/utils/subject-key.ts`; không viết `'mon:…'` ở template hay bảng có chữ "icon" trong tên (guard `check:icons` sẽ báo ma).
 - Không viết chuỗi trong `[name]="'…'"` ở template (guard coi là tên icon) — đưa vào `computed()`.
 - `ol-pagination` có host `w-full`: không đặt nó trong hàng flex cùng thứ khác, dùng grid.
 - Ngưỡng bố cục của hai màn theo `@container`; đổi ngưỡng thì đo lại 7 mốc bằng e2e responsive.

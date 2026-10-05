@@ -4,33 +4,45 @@
  *
  * Luật đầy đủ: `src/app/modules/onluyenv4/docs/structure.md` mục 2–3. Guard
  * này biến luật thành phép kiểm máy làm được, để chỗ đặt một file KHÔNG còn
- * tuỳ cảm nhận người viết ("logic", "dữ liệu"…) — đợt 2026-10-02 đã phải dời
- * hơn 40 file vì mỗi lần một người chia một kiểu.
+ * tuỳ cảm nhận người viết — đợt 2026-10-02 đã phải dời hơn 40 file, đợt
+ * 2026-10-05 dời cả cây sang `core/ shared/ layouts/ features/`.
+ *
+ * ## Cây gốc
+ *
+ *   core/{data,services,guards,interceptors}/   shared/{components,directives,pipes,models,utils}/
+ *   layouts/<khung>/   features/<x>/{<x>.routes.ts, pages/, components/}
+ *   environments/   onluyenv4.routes.ts   CLAUDE.md   docs/
  *
  * ## Năm luật được kiểm
  *
- * 1. **Bộ ba component.** Mọi file có `@Component(` nằm trong thư mục cùng
- *    tên (`<tên>/<tên>.component.ts`, hoặc `<tên>/<tên>.ts` cho màn cha chỉ
- *    có router-outlet), có `.html` và `.spec.ts` cùng tên, không `template:`
- *    inline. `.css` thứ tư được phép. Ngoại lệ duy nhất: khung app
- *    `layouts/layout.component.*` ở gốc `layouts/` (như `demo-v4/layouts/layout.ts`).
- * 2. **Thư mục giao diện chỉ có component.** Trong `modules/`, `layouts/`,
- *    `components/` không có thư mục `components|data|models|services|stores|
- *    functions|shared|pages`, không file nào khác ngoài bộ ba (+ `.css`) và
- *    `*.routes.ts` (chỉ trong `modules/`).
- * 3. **`common/` xếp theo NỘI DUNG file** — xét theo thứ tự, gặp đâu dừng đó:
- *      guard (`CanMatchFn` / `CanActivateFn` / `CanDeactivateFn`) → `auth/`
- *      `@Injectable` tên `*.store.ts`                         → `common/stores/`
- *      `@Injectable` tên `*.service.ts`                       → `common/services/`
- *      import file `.json`                                    → `common/data/`
- *      export hàm                                             → `common/functions/`
- *      chỉ kiểu / hằng                                        → `common/models/`
- * 4. **Có spec cạnh file** cho mọi file trong `functions/ services/ stores/
- *    auth/`, và file `data/` có export hàm.
- * 5. **Phụ thuộc một chiều** `common → auth → components → layouts → modules`:
- *    file chỉ import từ tầng của mình hoặc tầng dưới. Kiểu dùng ở file khác
- *    phải khai ở `common/models/` — không lấy kiểu từ file hàm/service/guard.
- *    Spec được miễn cả hai: spec chỉ kiểm, không phải tầng của ứng dụng.
+ * 1. **Bộ ba component tên trần.** Mọi file có `@Component(` là
+ *    `<tên>/<tên>.ts`, có `<tên>.html` và `<tên>.spec.ts` cạnh, không
+ *    `template:` inline. `.css` thứ tư được phép. Chỉ nằm trong
+ *    `shared/components/`, `layouts/`, `features/`.
+ * 2. **Thư mục giao diện chỉ có component.** `features/<x>/` chỉ có
+ *    `*.routes.ts`, `pages/`, `components/`. Mỗi thư mục component chỉ chứa
+ *    bộ ba của chính nó và thư mục component con — không thư mục
+ *    `components|pages|data|models|services|utils|…` lồng bên trong.
+ * 3. **File không phải component xếp theo NỘI DUNG** — xét theo thứ tự, gặp đâu dừng đó:
+ *      guard (`CanMatchFn` / `CanActivateFn` / `CanDeactivateFn`) → `core/guards/`
+ *      `HttpInterceptorFn`                                    → `core/interceptors/`
+ *      `@Pipe`                                                → `shared/pipes/`
+ *      `@Directive`                                           → `shared/directives/`
+ *      `@Injectable` tên `*.service.ts` / `*.store.ts`        → `core/services/`
+ *      import file `.json`                                    → `core/data/`
+ *      export hàm                                             → `shared/utils/`
+ *      chỉ kiểu / hằng                                        → `shared/models/`
+ *    (`environments/environment*.ts` chỉ chứa hằng.)
+ * 4. **Có spec cạnh file** cho mọi file trong `shared/utils`, `core/services`,
+ *    `core/guards`, `core/interceptors`, `shared/pipes`, `shared/directives`,
+ *    và file `core/data/` có export hàm.
+ * 5. **Phụ thuộc một chiều**, tầng thấp → cao:
+ *    `shared/models`·`environments` → `shared/utils` → `core/data` →
+ *    `core/services` → `core/guards`·`core/interceptors` →
+ *    `shared/components|directives|pipes` → `layouts` → `features`.
+ *    File chỉ import từ tầng của mình hoặc tầng dưới. Kiểu dùng ở file khác
+ *    phải khai ở `shared/models/` — không lấy kiểu từ file hàm/service/guard.
+ *    Spec được miễn: spec chỉ kiểm, không phải tầng của ứng dụng.
  *
  * ## Đối chứng dương
  *
@@ -40,23 +52,78 @@
 const fs = require('fs');
 const path = require('path');
 
-const ROOT = 'src/app/modules/onluyenv4';
-const UI_DIRS = ['modules', 'layouts', 'components'];
-const COMMON_DIRS = ['data', 'functions', 'models', 'services', 'stores'];
-const FORBIDDEN_UI_SUBDIRS = new Set([
+const ROOT = process.env.ONLUYENV4_ROOT || 'src/app/modules/onluyenv4';
+
+/** Mục được phép ở gốc module. */
+const ROOT_ENTRIES = new Set([
+  'core',
+  'shared',
+  'layouts',
+  'features',
+  'environments',
+  'docs',
+  'onluyenv4.routes.ts',
+  'CLAUDE.md',
+]);
+/** Thư mục không phải giao diện — mỗi cái một loại nội dung (luật 3). */
+const NON_UI = [
+  'core/data',
+  'core/services',
+  'core/guards',
+  'core/interceptors',
+  'shared/models',
+  'shared/utils',
+  'shared/pipes',
+  'shared/directives',
+];
+/** Thư mục giao diện — chỉ chứa component. */
+const UI = ['shared/components', 'layouts', 'features'];
+const SUBDIRS = {
+  core: ['data', 'services', 'guards', 'interceptors'],
+  shared: ['components', 'directives', 'pipes', 'models', 'utils'],
+};
+/** Tên thư mục cấm lồng trong một thư mục component. */
+const FORBIDDEN_NESTED = new Set([
   'components',
+  'pages',
   'data',
   'models',
   'services',
   'stores',
   'functions',
+  'utils',
   'shared',
-  'pages',
+  'core',
+  'guards',
+  'interceptors',
+  'pipes',
+  'directives',
 ]);
-/** Thư mục gốc giao diện → tên component được đặt thẳng ở đó (khung app). */
-const ROOT_COMPONENT = { layouts: 'layout' };
-/** Tầng phụ thuộc — số nhỏ là tầng dưới. File gốc `onluyenv4.routes.ts` ở trên cùng. */
-const LAYERS = { common: 0, auth: 1, components: 2, layouts: 3, modules: 4 };
+/** Tầng phụ thuộc — số nhỏ là tầng dưới. `onluyenv4.routes.ts` ở trên cùng. */
+const LAYERS = [
+  ['shared/models', 0],
+  ['environments', 0],
+  ['shared/utils', 1],
+  ['core/data', 2],
+  ['core/services', 3],
+  ['core/guards', 4],
+  ['core/interceptors', 4],
+  ['shared/components', 5],
+  ['shared/directives', 5],
+  ['shared/pipes', 5],
+  ['layouts', 6],
+  ['features', 7],
+];
+const LAYER_TEXT =
+  'shared/models → shared/utils → core/data → core/services → core/guards|interceptors → shared/components → layouts → features';
+const NEEDS_SPEC = new Set([
+  'shared/utils',
+  'core/services',
+  'core/guards',
+  'core/interceptors',
+  'shared/pipes',
+  'shared/directives',
+]);
 
 function walk(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -74,39 +141,49 @@ function stripComments(s) {
     .replace(/(^|[^:'"`])\/\/[^\n]*/g, (m) => m.replace(/[^\n]/g, ' '));
 }
 
-/** Luật 3: thư mục ĐÚNG của một file `.ts` trong `common/` hoặc `auth/`. */
+/** Luật 3: thư mục ĐÚNG của một file `.ts` không phải component. */
 function expectedHome(fileName, source) {
   const s = stripComments(source);
-  if (/\b(CanMatchFn|CanActivateFn|CanDeactivateFn|CanActivateChildFn)\b/.test(s)) return 'auth';
+  if (/\b(CanMatchFn|CanActivateFn|CanDeactivateFn|CanActivateChildFn)\b/.test(s))
+    return 'core/guards';
+  if (/\bHttpInterceptorFn\b/.test(s)) return 'core/interceptors';
+  if (/@Pipe\s*\(/.test(s)) return 'shared/pipes';
+  if (/@Directive\s*\(/.test(s)) return 'shared/directives';
   if (/@Injectable\s*\(/.test(s)) {
-    if (fileName.endsWith('.store.ts')) return 'common/stores';
-    if (fileName.endsWith('.service.ts')) return 'common/services';
-    return 'common/(services|stores) — đặt tên *.service.ts hoặc *.store.ts';
+    if (fileName.endsWith('.store.ts') || fileName.endsWith('.service.ts')) return 'core/services';
+    return 'core/services — đặt tên *.service.ts hoặc *.store.ts';
   }
-  if (/from\s+['"][^'"]+\.json['"]/.test(s)) return 'common/data';
+  if (/from\s+['"][^'"]+\.json['"]/.test(s)) return 'core/data';
   if (
     /^export\s+(async\s+)?function\b/m.test(s) ||
     /^export\s+const\s+\w+\s*=\s*(async\s*)?\(/m.test(s)
   )
-    return 'common/functions';
-  return 'common/models';
+    return 'shared/utils';
+  return 'shared/models';
 }
 
 /** Đối chứng dương cho bộ xếp loại. */
 function selfTest() {
   const samples = [
-    ['a.guard.ts', 'export const g: CanMatchFn = () => true;', 'auth'],
-    ['a.store.ts', "@Injectable({ providedIn: 'root' })\nexport class A {}", 'common/stores'],
-    ['a.service.ts', "@Injectable({ providedIn: 'root' })\nexport class A {}", 'common/services'],
-    ['a-data.ts', "import X from './a.json';\nexport const A = X;", 'common/data'],
-    ['a-builder.ts', "import X from './a.json';\nexport function build() {}", 'common/data'],
-    ['a-format.ts', "export function format(x: number) { return ''; }", 'common/functions'],
-    ['a.ts', 'export const f = (x: number) => x;', 'common/functions'],
-    ['a.types.ts', 'export interface A { x: number }\nexport type B = 1;', 'common/models'],
+    ['a.guard.ts', 'export const g: CanMatchFn = () => true;', 'core/guards'],
+    [
+      'a.interceptor.ts',
+      'export const i: HttpInterceptorFn = (req, next) => next(req);',
+      'core/interceptors',
+    ],
+    ['a.pipe.ts', "@Pipe({ name: 'a' })\nexport class A {}", 'shared/pipes'],
+    ['a.directive.ts', "@Directive({ selector: '[a]' })\nexport class A {}", 'shared/directives'],
+    ['a.store.ts', "@Injectable({ providedIn: 'root' })\nexport class A {}", 'core/services'],
+    ['a.service.ts', "@Injectable({ providedIn: 'root' })\nexport class A {}", 'core/services'],
+    ['a-data.ts', "import X from './a.json';\nexport const A = X;", 'core/data'],
+    ['a-builder.ts', "import X from './a.json';\nexport function build() {}", 'core/data'],
+    ['a-format.ts', "export function format(x: number) { return ''; }", 'shared/utils'],
+    ['a.ts', 'export const f = (x: number) => x;', 'shared/utils'],
+    ['a.types.ts', 'export interface A { x: number }\nexport type B = 1;', 'shared/models'],
     [
       'a.ts',
       '// export function trong chú thích không tính\nexport const A = { x: 1 };',
-      'common/models',
+      'shared/models',
     ],
   ];
   const wrong = samples.filter(([n, s, want]) => expectedHome(n, s) !== want);
@@ -128,104 +205,146 @@ function resolveImport(fromFile, spec) {
   return null;
 }
 
+const rel = (f) => path.relative(ROOT, f).split(path.sep).join('/');
+/** Vùng (`core/data`, `features`…) của một file, theo tiền tố đường dẫn. */
+const zoneOf = (f) =>
+  [...NON_UI, ...UI, 'environments'].find((z) => rel(f) === z || rel(f).startsWith(z + '/')) ??
+  null;
 function layerOf(file) {
-  const top = path.relative(ROOT, file).split(path.sep)[0];
-  return top in LAYERS ? LAYERS[top] : null;
+  const z = zoneOf(file);
+  const hit = LAYERS.find(([name]) => name === z);
+  return hit ? hit[1] : null;
 }
 
 const positives = selfTest();
 const errors = [];
-const all = walk(ROOT).filter((f) => !f.includes(`${path.sep}docs${path.sep}`));
+if (!fs.existsSync(ROOT)) {
+  console.error(`KHÔNG ĐẠT: không thấy ${ROOT}`);
+  process.exit(1);
+}
+const all = walk(ROOT).filter((f) => !rel(f).startsWith('docs/'));
 const tsFiles = all.filter((f) => f.endsWith('.ts'));
-const rel = (f) => path.relative(ROOT, f);
 
-// ── Luật 1: bộ ba component ──────────────────────────────────────────────
+// ── Cây gốc: chỉ những mục đã biết ───────────────────────────────────────
+for (const e of fs.readdirSync(ROOT)) {
+  if (!ROOT_ENTRIES.has(e)) errors.push(`${e}: gốc module chỉ có ${[...ROOT_ENTRIES].join(' · ')}`);
+}
+for (const [top, subs] of Object.entries(SUBDIRS)) {
+  const dir = path.join(ROOT, top);
+  if (!fs.existsSync(dir)) continue;
+  for (const e of fs.readdirSync(dir)) {
+    if (!subs.includes(e)) errors.push(`${top}/${e}: ${top}/ chỉ có ${subs.join(' · ')}`);
+  }
+}
+
+// ── Luật 1: bộ ba component tên trần ─────────────────────────────────────
 let components = 0;
 for (const f of tsFiles) {
   if (f.endsWith('.spec.ts')) continue;
   const src = fs.readFileSync(f, 'utf8');
   if (!/@Component\s*\(/.test(stripComments(src))) continue;
   components++;
-  const top = rel(f).split(path.sep)[0];
-  const atRoot = path.dirname(rel(f)) === top;
-  const dirName = atRoot ? (ROOT_COMPONENT[top] ?? top) : path.basename(path.dirname(f));
-  const base = path.basename(f, '.ts');
-  if (!UI_DIRS.includes(top))
-    errors.push(`${rel(f)}: component phải nằm trong modules/ layouts/ components/`);
-  if (base !== `${dirName}.component` && base !== dirName)
-    errors.push(`${rel(f)}: tên file phải là ${dirName}.component.ts (trùng tên thư mục)`);
+  const r = rel(f);
+  if (!UI.includes(zoneOf(f)))
+    errors.push(`${r}: component chỉ nằm trong shared/components/ · layouts/ · features/`);
+  const dirName = path.basename(path.dirname(f));
+  if (path.basename(f, '.ts') !== dirName)
+    errors.push(
+      `${r}: tên file phải là ${dirName}.ts (trùng tên thư mục, không hậu tố .component)`,
+    );
   const stem = f.slice(0, -3);
-  if (!fs.existsSync(stem + '.html')) errors.push(`${rel(f)}: thiếu ${path.basename(stem)}.html`);
-  if (!fs.existsSync(stem + '.spec.ts'))
-    errors.push(`${rel(f)}: thiếu ${path.basename(stem)}.spec.ts`);
+  if (!fs.existsSync(stem + '.html')) errors.push(`${r}: thiếu ${path.basename(stem)}.html`);
+  if (!fs.existsSync(stem + '.spec.ts')) errors.push(`${r}: thiếu ${path.basename(stem)}.spec.ts`);
   if (/\btemplate\s*:\s*[`'"]/.test(stripComments(src)))
-    errors.push(`${rel(f)}: không viết template inline — tách ra .html`);
+    errors.push(`${r}: không viết template inline — tách ra .html`);
 }
 
 // ── Luật 2: thư mục giao diện chỉ có component ───────────────────────────
-for (const top of UI_DIRS) {
-  const dir = path.join(ROOT, top);
-  if (!fs.existsSync(dir)) continue;
-  for (const f of walk(dir)) {
-    const parts = path.relative(dir, f).split(path.sep);
-    const bad = parts.slice(0, -1).find((p) => FORBIDDEN_UI_SUBDIRS.has(p));
-    if (bad) {
+const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/** File `f` nằm trong thư mục component: chỉ là bộ ba của chính thư mục đó. */
+function checkComponentDir(f, nestedParts, where) {
+  const r = rel(f);
+  const bad = nestedParts.slice(0, -1).find((p) => FORBIDDEN_NESTED.has(p));
+  if (bad) {
+    errors.push(`${r}: không có thư mục ${bad}/ lồng trong ${where} — xếp theo luật 3`);
+    return;
+  }
+  const dirName = path.basename(path.dirname(f));
+  const ok = new RegExp(`^${escape(dirName)}\\.(ts|html|css|spec\\.ts)$`).test(path.basename(f));
+  if (!ok)
+    errors.push(
+      `${r}: thư mục component chỉ chứa ${dirName}.ts|html|spec.ts(|css) — file khác xếp theo luật 3`,
+    );
+}
+for (const f of all) {
+  const r = rel(f);
+  const parts = r.split('/');
+  if (parts[0] === 'layouts') {
+    if (parts.length < 3)
+      errors.push(`${r}: layouts/ chỉ chứa thư mục khung (main-layout/, auth-layout/…)`);
+    else checkComponentDir(f, parts.slice(1), 'layouts/');
+  } else if (r.startsWith('shared/components/')) {
+    if (parts.length < 4) errors.push(`${r}: shared/components/ chỉ chứa thư mục component`);
+    else checkComponentDir(f, parts.slice(2), 'shared/components/');
+  } else if (parts[0] === 'features') {
+    if (parts.length < 3) {
+      errors.push(`${r}: features/ chỉ chứa thư mục chức năng`);
+    } else if (parts.length === 3) {
+      if (!parts[2].endsWith('.routes.ts'))
+        errors.push(`${r}: features/${parts[1]}/ chỉ có *.routes.ts, pages/, components/`);
+    } else if (parts[2] !== 'pages' && parts[2] !== 'components') {
       errors.push(
-        `${rel(f)}: không có thư mục ${bad}/ trong ${top}/ — kiểu, JSON, hàm, service vào common/`,
+        `${r}: features/${parts[1]}/ chỉ có *.routes.ts, pages/, components/ (gặp ${parts[2]}/)`,
       );
-      continue;
+    } else if (parts.length < 5) {
+      errors.push(`${r}: ${parts[2]}/ chỉ chứa thư mục component`);
+    } else {
+      checkComponentDir(f, parts.slice(3), `features/${parts[1]}/${parts[2]}/`);
     }
-    const name = path.basename(f);
-    const dirName =
-      parts.length === 1 ? (ROOT_COMPONENT[top] ?? top) : path.basename(path.dirname(f));
-    const isTrio = new RegExp(
-      `^${dirName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(\\.component)?\\.(ts|html|css|spec\\.ts)$`,
-    ).test(name);
-    const isRoutes = top === 'modules' && name.endsWith('.routes.ts');
-    if (!isTrio && !isRoutes)
-      errors.push(
-        `${rel(f)}: thư mục giao diện chỉ chứa bộ ba của chính nó — xếp file này theo luật 3 vào common/ hoặc auth/`,
-      );
   }
 }
 
-// ── Luật 3 + 4: common/ và auth/ ─────────────────────────────────────────
+// ── Luật 3 + 4: file không phải component ────────────────────────────────
 for (const f of all) {
   const r = rel(f);
-  const top = r.split(path.sep)[0];
-  if (top !== 'common' && top !== 'auth') continue;
-  const parts = r.split(path.sep);
-  if (top === 'common' && (parts.length !== 3 || !COMMON_DIRS.includes(parts[1]))) {
-    errors.push(`${r}: common/ chỉ có thư mục con ${COMMON_DIRS.join(' · ')}, không lồng sâu hơn`);
+  const zone = zoneOf(f);
+  if (zone === 'environments') {
+    if (!/^environments\/environment(\.\w+)?\.ts$/.test(r))
+      errors.push(`${r}: environments/ chỉ có environment.ts, environment.<môi-trường>.ts`);
+    else if (expectedHome(path.basename(f), fs.readFileSync(f, 'utf8')) !== 'shared/models')
+      errors.push(`${r}: environment chỉ chứa hằng cấu hình`);
+    continue;
+  }
+  if (!NON_UI.includes(zone)) continue;
+  if (r.split('/').length !== 3) {
+    errors.push(`${r}: ${zone}/ không lồng thư mục con`);
     continue;
   }
   if (f.endsWith('.json')) {
-    if (parts[1] !== 'data') errors.push(`${r}: file JSON chỉ nằm ở common/data/`);
+    if (zone !== 'core/data') errors.push(`${r}: file JSON chỉ nằm ở core/data/`);
     continue;
   }
-  if (!f.endsWith('.ts') || f.endsWith('.spec.ts')) {
-    if (!f.endsWith('.spec.ts'))
-      errors.push(`${r}: common/ và auth/ chỉ chứa .ts (+ .json ở data/)`);
+  if (!f.endsWith('.ts')) {
+    errors.push(`${r}: ${zone}/ chỉ chứa .ts (+ .json ở core/data/)`);
     continue;
   }
+  if (f.endsWith('.spec.ts')) continue;
   const src = fs.readFileSync(f, 'utf8');
   const want = expectedHome(path.basename(f), src);
-  const actual = top === 'auth' ? 'auth' : `common/${parts[1]}`;
-  if (want !== actual) errors.push(`${r}: theo nội dung thì thuộc ${want}/ (đang ở ${actual}/)`);
+  if (want !== zone) errors.push(`${r}: theo nội dung thì thuộc ${want}/ (đang ở ${zone}/)`);
 
   const needsSpec =
-    ['common/functions', 'common/services', 'common/stores', 'auth'].includes(actual) ||
-    (actual === 'common/data' && /^export\s+(async\s+)?function\b/m.test(stripComments(src)));
+    NEEDS_SPEC.has(zone) ||
+    (zone === 'core/data' && /^export\s+(async\s+)?function\b/m.test(stripComments(src)));
   if (needsSpec && !fs.existsSync(f.slice(0, -3) + '.spec.ts'))
     errors.push(`${r}: thiếu ${path.basename(f, '.ts')}.spec.ts cạnh file`);
 }
 
-// ── Luật 5: phụ thuộc một chiều + kiểu dùng chung ở models/ ──────────────
+// ── Luật 5: phụ thuộc một chiều + kiểu dùng chung ở shared/models ────────
 const exportedTypes = new Map();
 for (const f of tsFiles) {
-  const r = rel(f);
-  if (f.endsWith('.spec.ts') || !/^(common|auth)\//.test(r) || r.startsWith('common/models/'))
-    continue;
+  const zone = zoneOf(f);
+  if (f.endsWith('.spec.ts') || !NON_UI.includes(zone) || zone === 'shared/models') continue;
   const names = [
     ...stripComments(fs.readFileSync(f, 'utf8')).matchAll(
       /^export\s+(?:interface|type|enum)\s+(\w+)/gm,
@@ -244,9 +363,7 @@ for (const f of tsFiles) {
     if (!target) continue;
     const toLayer = layerOf(target);
     if (fromLayer !== null && toLayer !== null && toLayer > fromLayer)
-      errors.push(
-        `${rel(f)}: import ngược tầng từ ${rel(target)} (common → auth → components → layouts → modules)`,
-      );
+      errors.push(`${rel(f)}: import ngược tầng từ ${rel(target)} (${LAYER_TEXT})`);
     const types = exportedTypes.get(path.normalize(target));
     if (!types || path.normalize(target) === path.normalize(f)) continue;
     const named = (m[1].match(/\{([\s\S]*)\}/)?.[1] ?? '')
@@ -262,7 +379,7 @@ for (const f of tsFiles) {
     for (const n of named) {
       if (types.has(n))
         errors.push(
-          `${rel(f)}: kiểu ${n} lấy từ ${rel(target)} — kiểu dùng ở file khác phải khai ở common/models/*.types.ts`,
+          `${rel(f)}: kiểu ${n} lấy từ ${rel(target)} — kiểu dùng ở file khác phải khai ở shared/models/`,
         );
     }
   }
@@ -282,5 +399,5 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(
-  'ĐẠT: cấu trúc onluyenv4 đúng luật (bộ ba, thư mục giao diện, xếp common/ theo nội dung, spec, phụ thuộc một chiều).',
+  'ĐẠT: cấu trúc onluyenv4 đúng luật (cây gốc, bộ ba tên trần, thư mục giao diện, xếp file theo nội dung, spec, phụ thuộc một chiều).',
 );

@@ -1,7 +1,7 @@
 # Tài liệu module Ôn Luyện v4
 
-Mọi thứ trong `src/app/modules/onluyenv4/`, gốc URL `/onluyenv4`. Cấu trúc theo
-mẫu `src/app/modules/demo-v4/`.
+Mọi thứ trong `src/app/modules/onluyenv4/`, gốc URL `/onluyenv4`. Cấu trúc
+`core/ · shared/ · layouts/ · features/` — luật ở [structure.md](structure.md).
 
 ## Đọc gì trước
 
@@ -27,21 +27,21 @@ GV giáo viên · PH phụ huynh. Chặn quyền đang **tắt** tới khi có �
 
 ### Đã dựng
 
-| URL (`/onluyenv4/…`)                                           | màn                                                           | vai          | thư mục                                 | tài liệu                                         |
-| -------------------------------------------------------------- | ------------------------------------------------------------- | ------------ | --------------------------------------- | ------------------------------------------------ |
-| _(mọi route trong khung)_                                      | menu · header · navbar đáy                                    | —            | `layouts/`                              | [layouts.md](pages/layouts.md)                   |
-| _(gốc)_ → `home-students`                                      | Trang chủ học sinh                                            | HS · GV · PH | `modules/home/home-student/`            | [home-student.md](pages/home-student.md)         |
-| `streak`                                                       | Chuỗi ngày học                                                | HS           | `modules/streak/`                       | [streak.md](pages/streak.md)                     |
-| `self-study/tests[/:subjectId]`                                | Tự học › Kiểm tra — danh sách đề                              | HS           | `modules/self-study/tests/`             | [self-study-tests.md](pages/self-study-tests.md) |
-| `self-study/tests/:testId/attempt`                             | Tự học › Kiểm tra — làm bài                                   | HS           | `modules/self-study/tests/test-player/` | [self-study-tests.md](pages/self-study-tests.md) |
-| `reports`                                                      | Báo cáo giáo viên bộ môn                                      | GV           | `modules/reports/`                      | [reports.md](pages/reports.md)                   |
-| `homeroom/students` · `assignments` · `assignments/:studentId` | Lớp chủ nhiệm — danh sách HS, báo cáo bài tập, bài tập một HS | GV           | `modules/homeroom/`                     | [homeroom.md](pages/homeroom.md)                 |
-| `login`                                                        | Đăng nhập SSO (ngoài khung)                                   | —            | `modules/login/`                        | [login.md](pages/login.md)                       |
-| `forbidden`                                                    | Không có quyền                                                | —            | `components/forbidden-page/`            | —                                                |
+| URL (`/onluyenv4/…`)                                           | màn                                                           | vai          | thư mục                                  | tài liệu                                         |
+| -------------------------------------------------------------- | ------------------------------------------------------------- | ------------ | ---------------------------------------- | ------------------------------------------------ |
+| _(mọi route trong khung)_                                      | menu · header · navbar đáy                                    | —            | `layouts/main-layout/`                   | [layouts.md](pages/layouts.md)                   |
+| _(gốc)_ → `home-students`                                      | Trang chủ học sinh                                            | HS · GV · PH | `features/home/pages/home-student/`      | [home-student.md](pages/home-student.md)         |
+| `streak`                                                       | Chuỗi ngày học                                                | HS           | `features/streak/pages/streak/`          | [streak.md](pages/streak.md)                     |
+| `self-study/tests[/:subjectId]`                                | Tự học › Kiểm tra — danh sách đề                              | HS           | `features/self-study/pages/tests/`       | [self-study-tests.md](pages/self-study-tests.md) |
+| `self-study/tests/:testId/attempt`                             | Tự học › Kiểm tra — làm bài                                   | HS           | `features/self-study/pages/test-player/` | [self-study-tests.md](pages/self-study-tests.md) |
+| `reports`                                                      | Báo cáo giáo viên bộ môn                                      | GV           | `features/reports/pages/reports/`        | [reports.md](pages/reports.md)                   |
+| `homeroom/students` · `assignments` · `assignments/:studentId` | Lớp chủ nhiệm — danh sách HS, báo cáo bài tập, bài tập một HS | GV           | `features/homeroom/pages/homeroom/`      | [homeroom.md](pages/homeroom.md)                 |
+| `login`                                                        | Đăng nhập SSO (ngoài khung)                                   | —            | `features/auth/pages/login/`             | [login.md](pages/login.md)                       |
+| `forbidden`                                                    | Không có quyền                                                | —            | `shared/components/forbidden-page/`      | —                                                |
 
 ### Chưa dựng — "Đang xây dựng"
 
-Dùng chung `PlaceholderPageComponent`. Thư mục dự kiến và dữ liệu gợi ý:
+Dùng chung `PlaceholderPage`. Thư mục dự kiến và dữ liệu gợi ý:
 [not-built.md](pages/not-built.md).
 
 | URL (`/onluyenv4/…`)              | màn                            | vai          |
@@ -72,7 +72,7 @@ Dùng chung `PlaceholderPageComponent`. Thư mục dự kiến và dữ liệu g
 ## Nguồn sự thật
 
 - Route cấp một + vai: [`../onluyenv4.routes.ts`](../onluyenv4.routes.ts)
-- Menu ba vai: [`../common/models/nav-menus.ts`](../common/models/nav-menus.ts)
-- Route con: `modules/<nhóm>/<nhóm>.routes.ts`
+- Menu ba vai: [`../shared/models/nav-menus.ts`](../shared/models/nav-menus.ts)
+- Route con: `features/<feature>/<feature>.routes.ts`
 
 Tài liệu lệch mã thì **mã đúng** — sửa tài liệu cho khớp.

@@ -60,7 +60,8 @@
     "e2e:ui": "playwright test --ui",
     "check:dong-bo-form": "node scripts/check-dong-bo-form.js",
     "check:onluyenv4-structure": "node scripts/check-onluyenv4-structure.js",
-    "check:spec-router": "node scripts/check-spec-router-rong.js"
+    "check:spec-router": "node scripts/check-spec-router-rong.js",
+    "new:onluyenv4": "node scripts/new-onluyenv4-page.js"
   },
   "private": true,
   "packageManager": "npm@11.16.0",

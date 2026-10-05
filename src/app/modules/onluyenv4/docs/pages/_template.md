@@ -19,16 +19,19 @@ kê mọi khung và trạng thái thiết kế có.
 ## 2. Thư mục và file
 
 ```
-modules/<chức-năng>/[<màn-con>/]
-├── <tên>.component.ts|html|spec.ts
-└── <mảnh>/<mảnh>.component.ts|html|spec.ts   mỗi mảnh một thư mục con
-common/
-├── models/  <màn>.types.ts · <màn>-data.ts · <logic>.ts
-├── data/    <màn>.json
-└── services/  (chỉ khi có logic có trạng thái)
+features/<feature>/
+├── <feature>.routes.ts                       route của feature (nạp bằng loadChildren)
+├── pages/<màn>/
+│   ├── <màn>.ts|html|spec.ts                 tên = thư mục, không hậu tố .component
+│   └── <mảnh>/<mảnh>.ts|html|spec.ts         mảnh CHỈ màn này dùng
+└── components/<mảnh>/                        mảnh ≥ 2 màn của feature cùng dùng
+shared/models/<màn>.types.ts                  kiểu, hằng
+shared/utils/<màn>-<việc>.ts|spec.ts          hàm thuần
+core/data/<màn>.json · <màn>-data.ts|spec.ts  dữ liệu mẫu + bộ đọc
+core/services/<x>.service.ts|spec.ts          (chỉ khi có logic có trạng thái)
 ```
 
-## 3. Dữ liệu mẫu — `common/data/<màn>.json`
+## 3. Dữ liệu mẫu — `core/data/<màn>.json`
 
 | khoá | nội dung | ghi chú (độ lệch thời gian? sinh ra từ đâu?) |
 | ---- | -------- | -------------------------------------------- |

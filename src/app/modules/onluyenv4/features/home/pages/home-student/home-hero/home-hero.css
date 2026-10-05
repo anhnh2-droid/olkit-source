@@ -1,0 +1,278 @@
+/**
+ * Hoạt hoạ hero — TẤT CẢ nằm trong file này.
+ *
+ * Chỉ dùng `transform` và `opacity`: hai thuộc tính duy nhất trình duyệt chạy
+ * trên GPU mà không phải tính lại bố cục. Dùng `top`/`left`/`width` thì mỗi
+ * khung hình là một lượt reflow.
+ *
+ * CHỈ MASCOT chạy vòng lặp. Mây và các hình trang trí nay nằm trong ảnh nền
+ * (xem chú thích đầu `home-hero.html`) nên không tách ra hoạt hoạ
+ * riêng được — đổi lại nền khớp Figma từng pixel. Đánh đổi có chủ ý.
+ *
+ * `prefers-reduced-motion` PHẢI khai ở đây, xem cuối file.
+ *
+ * Bản đầu bỏ qua vì tưởng olkit đã tắt toàn cục ở
+ * `projects/olkit/src/lib/shared/styles/animations.css` (dòng 319). Đo bằng
+ * Playwright với `reducedMotion: 'reduce'` thì thời lượng vẫn 3s — file đó
+ * KHÔNG được nạp toàn cục, chỉ từng component olkit tự `import` nó. Giả định
+ * sai, phép đo bắt được.
+ *
+ * Thời lượng lấy theo token `--anim-*` của olkit ở những chỗ khớp; bốn hoạt
+ * hoạ vòng lặp dưới đây dài hơn thang token (3–7 giây) nên ghi thẳng số —
+ * token dừng ở 500ms, thêm bậc mới vào thư viện chỉ để phục vụ một màn là sai
+ * chỗ.
+ */
+
+/**
+ * Nền gradient hero — GHIM CỨNG hex theo yêu cầu (anh Vinh chốt 2026-09-23).
+ *
+ * Lấy nguyên từ Figma `hero-bg.svg`: `linearGradient` từ (0.76, 5.50) tới
+ * (1016.30, 274.93) trên khung 1026×282, tức nghiêng 14,85° dưới phương
+ * ngang — CSS `104.85deg` (CSS lấy 0deg = hướng lên, 90deg = sang phải).
+ *
+ * Bốn điểm dừng đúng bằng Figma. Dùng CSS thay vì thẻ `<img>` nền: một phần
+ * tử ít hơn, và gradient CSS co giãn theo khung mà không cần `object-fit`.
+ *
+ * KHÔNG token hoá bốn màu này: chúng chỉ dùng ở một màn, đưa vào `tokens.css`
+ * là làm phình hệ thống dùng chung. Thiết kế cũng chưa khai biến màu cho
+ * chúng — CÒN NỢ: hỏi thiết kế bổ sung biến.
+ */
+.hero-stage {
+  background-image: linear-gradient(104.85deg, #dbedfe 0%, #e1f0fe 31%, #bae1fe 59%, #a2d6fd 93%);
+}
+
+/* Cú mèo nhấp nhô. Biên độ 7px trên tổng chiều cao 285px ≈ 2,5% — đủ thấy là
+   đang "thở", chưa tới mức làm người đọc mất tập trung khỏi phần chữ. */
+@keyframes mascot-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.mascot {
+  animation: mascot-float 3s ease-in-out infinite;
+  /* Nâng lên lớp riêng của trình duyệt. Không có dòng này thì mỗi khung hình
+     trình duyệt vẽ lại cả vùng hero chứ không riêng con mèo. */
+  will-change: transform;
+}
+
+/**
+ * Bốn mục chữ hiện lần lượt, lệch 80ms.
+ *
+ * `both` giữ trạng thái đầu trước khi hoạt hoạ chạy — thiếu nó thì phần tử
+ * loé lên ở opacity 1 rồi mới tụt về 0, thấy rõ một nháy.
+ */
+.enter {
+  animation: enter-up var(--anim-duration-normal, 300ms) var(--anim-spring, ease-out) both;
+}
+
+.enter-1 {
+  animation-delay: 0ms;
+}
+.enter-2 {
+  animation-delay: 80ms;
+}
+.enter-3 {
+  animation-delay: 160ms;
+}
+.enter-4 {
+  animation-delay: 240ms;
+}
+
+/**
+ * Tắt hoạt hoạ cho người dùng đã chọn giảm chuyển động.
+ *
+ * Bắt buộc khai tại đây, không thừa: `animations.css` của olkit có khối tương
+ * tự nhưng chỉ được nạp bởi các component olkit tự import nó — không phải một
+ * lớp toàn cục. Đo ngày 2026-09-23: bỏ khối này thì `reducedMotion: 'reduce'`
+ * vẫn cho `animation-duration: 3s`.
+ *
+ * Dùng `0.01ms` chứ không `none`: hoạt hoạ vẫn chạy xong đúng một lần nên
+ * trạng thái cuối (`enter-up` để lại opacity 1) được giữ. Đặt `none` thì phần
+ * tử kẹt ở opacity 0 — chữ biến mất hoàn toàn với chính người dùng cần nó nhất.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .mascot,
+  .enter {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/**
+ * Mép TRÊN của ảnh trang trí phải tan dần, không cắt ngang.
+ *
+ * `hero-bg.png` ĐỤC 100% — đo 285.417/285.417 pixel, không một pixel trong
+ * suốt — và **bốn góc của nó là TRẮNG**: Figma xuất kèm khung bo góc của hero,
+ * phần nằm ngoài bán kính thành nền trắng.
+ *
+ * Với `object-cover` bốn góc ảnh trùng bốn góc hero nên `overflow-hidden` cắt
+ * mất, không ai thấy. Với `object-contain` ảnh chỉ còn là dải đáy, nên HAI GÓC
+ * TRÊN của nó rơi vào giữa hero thành hai vệt trắng.
+ *
+ * Đo ngày 2026-09-24: so hai hàng pixel cách mép ảnh 3px, đã ẩn chữ. Chỗ lệch
+ * nhất luôn nằm sát mép PHẢI — xanh (162,214,253) bên trên, trắng
+ * (255,255,255) bên dưới, lệch tới 93/255 ở cửa sổ 1280.
+ *
+ * Phép đo này ban đầu SAI: quên ẩn chữ nên "chỗ lệch nhất" toàn là màu glyph
+ * (28,39,76 là màu tiêu đề), chỉ vào giữa hero chứ không vào mép ảnh.
+ *
+ * Tan dần 14% đầu vừa xoá được hai góc trắng (rộng ~7px, tức ~3% chiều cao
+ * dải) vừa nối liền ảnh với gradient CSS bên trên.
+ *
+ * ĐIỀU KIỆN để mask có tác dụng: hộp của thẻ `<img>` phải TRÙNG ảnh đã vẽ.
+ *
+ * Bản đầu để `inset-0 h-full w-full object-contain`, tức hộp cao bằng cả hero
+ * còn ảnh chỉ chiếm dải đáy. Mask phủ theo HỘP nên 14% của nó rơi ở đỉnh hero,
+ * cách mép ảnh rất xa — đo trước và sau ra số giống hệt từng chữ số, mask khai
+ * đúng trong `getComputedStyle` mà không đổi được gì.
+ *
+ * Nay dưới 1000px dùng `inset-x-0 bottom-0 w-full`: preflight của Tailwind cho
+ * `img { height: auto }` nên ảnh tự giữ tỷ lệ và hộp trùng đúng ảnh. Không cần
+ * `object-fit` nữa. Từ 1000px mới quay lại `top-0 h-full object-cover`.
+ *
+ * Từ 1000px trở lên bỏ mask: ở đó ảnh phủ kín khung, mép trên nằm ngoài vùng
+ * nhìn, mask chỉ làm nhạt mất phần mây phía trên.
+ */
+.hero-decor {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 14%);
+}
+
+@container (min-width: 1000px) {
+  .hero-decor {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/**
+ * Cuốn sách tím cạnh tên học sinh.
+ *
+ * Dựng bằng CSS theo đúng số đo Figma node `286:27096` (khung 45×52 trong
+ * khung hero 1024×279). Figma cũng vẽ nó bằng CSS chứ không phải ảnh — không
+ * có node nào xuất ra được.
+ *
+ * Bản trước dùng PNG 54×67. Đo bằng canvas: **3618/3618 pixel đều đục**, viền
+ * trắng đặc 7px ở cạnh dưới và phải — trên nền xanh thấy rõ khung trắng.
+ *
+ * Tỉ lệ giữ theo `em` để sách lớn nhỏ theo cỡ chữ của tên bên cạnh, không
+ * phải khai lại ở từng breakpoint.
+ */
+.book {
+  /*
+   * Kích thước TUYỆT ĐỐI, không dùng `em`.
+   *
+   * `em` tính theo cỡ chữ của chính `<span>` này — 16px kế thừa từ khối cha,
+   * KHÔNG phải 30px của thẻ `<p>` tên bên cạnh. Đo hai lần: 0,98em ra 16×19px
+   * và 1,43em ra 23×24px, trong khi Figma là 43×46px.
+   *
+   * Cỡ mobile nhỏ hơn cho cân với chữ `text-2xl` (24px).
+   */
+  width: 32px;
+  height: 34px;
+}
+
+/* Container query, KHÔNG phải media query: cỡ sách phải theo cỡ chữ của tên
+   bên cạnh, mà cỡ chữ đó nay đổi theo bề ngang của chính hero (`@[600px]`).
+   Để `min-width: 640px` thì ở cửa sổ 768px chữ còn 24px mà sách đã nhảy lên
+   43px — lệch đúng dải mà sidebar bóp hero lại. */
+@container (min-width: 600px) {
+  .book {
+    width: 43px;
+    height: 46px;
+  }
+}
+
+.book > span {
+  position: absolute;
+  display: block;
+}
+
+/* Bìa: gradient 150deg, bo góc phải nhiều hơn góc trái (gáy sách). */
+.book-cover {
+  inset: 0 0 0 11%;
+  border-radius: 7% 14% 14% 7%;
+  background-image: linear-gradient(150deg, #a78bfa 0%, #6d28d9 100%);
+  box-shadow: 0 1px 3px rgb(45 15 95 / 0.4);
+}
+
+/* Gáy sách bên trái, sẫm hơn bìa. */
+.book-spine {
+  inset: 0 auto 0 0;
+  width: 22%;
+  border-radius: 7% 0 0 7%;
+  background-image: linear-gradient(150deg, #8b5cf6 0%, #5b21b6 100%);
+}
+
+/* Nhãn trắng trên bìa. */
+.book-label {
+  top: 16%;
+  left: 22%;
+  width: 46%;
+  height: 26%;
+  border-radius: 2px;
+  background-image: linear-gradient(160deg, #ffffff 0%, #edefea 100%);
+  box-shadow: 0 1px 2px rgb(45 15 95 / 0.35);
+}
+
+/* Ruy băng đỏ thò xuống dưới mép sách. */
+.book-ribbon {
+  bottom: -12%;
+  left: 62%;
+  width: 17%;
+  height: 34%;
+  background: #e7000b;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+}
+
+/**
+ * Màu chữ trong hero — KHÔNG lật theo chế độ tối.
+ *
+ * Hero tự tô gradient xanh nhạt cố định ở CẢ HAI chế độ (`.hero-stage`). Dùng
+ * token ngữ nghĩa ở đây là sai: `text-heading` lật thành trắng ở chế độ tối,
+ * nên "Xin chào," và "Hôm nay bạn có" thành chữ trắng trên nền xanh nhạt.
+ *
+ * Đo ngày 2026-09-24 ở chế độ tối, 9 lượt dưới chuẩn:
+ *   "Xin chào," / "Hôm nay bạn có"   trắng trên #dbedfe -> 1,20  (cần 3,0 / 4,5)
+ *   "Nguyễn Nhật Linh"               #8c9ed4 trên #dbedfe -> 2,21 (cần 3,0)
+ *   ba số liệu + ba liên kết          #d1d5db trên #dbedfe -> 1,23 (cần 4,5)
+ * Chụp ảnh xác nhận: hai dòng đầu gần như vô hình.
+ *
+ * Cùng loại lỗi với BUG-035 (`ol-jumbotron`) và với chính khối `explore-card`
+ * bên cạnh — token lật theo nền TRANG trong khi component có nền riêng.
+ *
+ * Hex lấy đúng từ Figma node `286:27155`, không suy từ token.
+ *
+ * PHÉP ĐO CŨNG TỪNG SAI ở đây: hàm đọc nền chỉ xét `backgroundColor` nên
+ * xuyên qua mọi gradient, báo nền là `rgb(3,7,18)` của trang và cho 24 lượt
+ * sai dương ở `explore-grid`. Phải xét cả `backgroundImage`.
+ */
+.hero-title {
+  color: #1c274c;
+}
+
+.hero-name {
+  color: #2b4182;
+}
+
+/**
+ * Chữ của mục KHÔNG có việc ("0 lịch học trực tuyến").
+ *
+ * `#4a5565` chứ không `#6b7280` như Figma vẽ: đo trên nền gradient của hero
+ * thì `#6b7280` chỉ được **4,04**, thiếu 0,46 so với chuẩn AA 4,5 cho chữ
+ * 12-14px. `#4a5565` cho 6,32.
+ *
+ * Vẫn nhạt hơn rõ rệt so với mục có việc (`#1c274c`) nên vai trò "mờ đi" giữ
+ * nguyên — chỉ là mờ vừa đủ để đọc được.
+ *
+ * LỆCH FIGMA CÓ CHỦ Ý (2026-09-24), lý do là trợ năng. CÒN NỢ: báo thiết kế
+ * để họ chỉnh lại trong Figma.
+ */
+.hero-muted {
+  color: #4a5565;
+}
