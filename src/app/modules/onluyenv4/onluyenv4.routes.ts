@@ -1,4 +1,8 @@
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { Routes } from '@angular/router';
+import { authInterceptor } from './core/interceptors/auth.interceptor';
+import { errorInterceptor } from './core/interceptors/error.interceptor';
+import { ApiService } from './core/services/api.service';
 import { roleGuard } from './core/guards/role.guard';
 import { ALL_ROLES } from './shared/models/user-role';
 import { ForbiddenPage } from './shared/components/forbidden-page/forbidden-page';
@@ -32,174 +36,190 @@ import { PlaceholderPage } from './shared/components/placeholder-page/placeholde
  */
 export const ONLUYENV4_ROUTES: Routes = [
   /**
-   * Đăng nhập — NGOÀI khung ứng dụng.
+   * Gốc của cả khu — cấp `HttpClient` kèm hai interceptor và `ApiService`.
    *
-   * Khai trước route khung để khớp sớm hơn; nếu đặt sau, đường dẫn `login` sẽ
-   * rơi vào nhánh con của khung và hiện kèm menu.
+   * Cấp ở đây chứ không ở `app.config.ts`: file đó của docs app, nằm ngoài
+   * module. Route có `providers` tạo injector riêng, mọi route con (kể cả
+   * `loadChildren`) thấy được. Chưa màn nào gọi API — xem `core/services/api.service.ts`.
    */
   {
-    path: 'login',
-    loadComponent: () => import('./features/auth/pages/login/login').then((m) => m.Login),
-  },
-
-  /** Khung ứng dụng: menu trái, thanh trên, navbar đáy trên di động. */
-  {
     path: '',
-    loadComponent: () => import('./layouts/main-layout/main-layout').then((m) => m.MainLayout),
+    providers: [
+      provideHttpClient(withInterceptors([authInterceptor, errorInterceptor])),
+      ApiService,
+    ],
     children: [
-      {
-        path: '',
-        canMatch: [roleGuard(ALL_ROLES)],
-        loadChildren: () => import('./features/home/home.routes').then((m) => m.HOME_ROUTES),
-      },
-      {
-        path: 'classes',
-        canMatch: [roleGuard(['student', 'teacher'])],
-        component: PlaceholderPage,
-        data: { title: 'Lớp học số' },
-      },
-      {
-        path: 'materials',
-        canMatch: [roleGuard(['student'])],
-        component: PlaceholderPage,
-        data: { title: 'Học liệu số' },
-      },
-      {
-        path: 'schedule',
-        canMatch: [roleGuard(['student'])],
-        component: PlaceholderPage,
-        data: { title: 'Lịch học trực tuyến' },
-      },
-      {
-        path: 'live-classes',
-        canMatch: [roleGuard(['student', 'teacher'])],
-        component: PlaceholderPage,
-        data: { title: 'Lớp học trực tuyến' },
-      },
-      {
-        path: 'self-study',
-        canMatch: [roleGuard(['student'])],
-        loadChildren: () =>
-          import('./features/self-study/self-study.routes').then((m) => m.SELF_STUDY_ROUTES),
-      },
-      {
-        path: 'plus',
-        canMatch: [roleGuard(['student', 'parent'])],
-        component: PlaceholderPage,
-        data: { title: 'Ôn luyện Plus' },
-      },
-      {
-        path: 'contests',
-        canMatch: [roleGuard(['student'])],
-        component: PlaceholderPage,
-        data: { title: 'Cuộc thi' },
-      },
-      {
-        path: 'ai-convo',
-        canMatch: [roleGuard(['student', 'teacher'])],
-        component: PlaceholderPage,
-        data: { title: 'AI Convo' },
-      },
-      {
-        path: 'progress',
-        canMatch: [roleGuard(['student', 'parent'])],
-        component: PlaceholderPage,
-        data: { title: 'Tiến trình học tập' },
-      },
-
       /**
-       * Chuỗi ngày học — mở từ nút lửa ở header, KHÔNG có trong menu trái.
+       * Đăng nhập — NGOÀI khung ứng dụng.
        *
-       * Không thêm vào `nav-menus.ts`: menu trái là các khu nghiệp vụ, còn đây
-       * là màn chi tiết của một chỉ số trên header. Thêm vào đó sẽ là mục thứ
-       * hai dẫn tới cùng chỗ, và menu trái dài thêm một dòng không cần.
+       * Khai trước route khung để khớp sớm hơn; nếu đặt sau, đường dẫn `login` sẽ
+       * rơi vào nhánh con của khung và hiện kèm menu.
        */
       {
-        path: 'streak',
-        canMatch: [roleGuard(['student'])],
-        loadComponent: () => import('./features/streak/pages/streak/streak').then((m) => m.Streak),
-        data: { title: 'Chuỗi ngày học' },
+        path: 'login',
+        loadChildren: () => import('./features/auth/auth.routes').then((m) => m.AUTH_ROUTES),
       },
+
+      /** Khung ứng dụng: menu trái, thanh trên, navbar đáy trên di động. */
       {
-        path: 'activation-codes',
-        canMatch: [roleGuard(['student', 'parent'])],
-        component: PlaceholderPage,
-        data: { title: 'Mã kích hoạt' },
+        path: '',
+        loadComponent: () => import('./layouts/main-layout/main-layout').then((m) => m.MainLayout),
+        children: [
+          {
+            path: '',
+            canMatch: [roleGuard(ALL_ROLES)],
+            loadChildren: () => import('./features/home/home.routes').then((m) => m.HOME_ROUTES),
+          },
+          {
+            path: 'classes',
+            canMatch: [roleGuard(['student', 'teacher'])],
+            component: PlaceholderPage,
+            data: { title: 'Lớp học số' },
+          },
+          {
+            path: 'materials',
+            canMatch: [roleGuard(['student'])],
+            component: PlaceholderPage,
+            data: { title: 'Học liệu số' },
+          },
+          {
+            path: 'schedule',
+            canMatch: [roleGuard(['student'])],
+            component: PlaceholderPage,
+            data: { title: 'Lịch học trực tuyến' },
+          },
+          {
+            path: 'live-classes',
+            canMatch: [roleGuard(['student', 'teacher'])],
+            component: PlaceholderPage,
+            data: { title: 'Lớp học trực tuyến' },
+          },
+          {
+            path: 'self-study',
+            canMatch: [roleGuard(['student'])],
+            loadChildren: () =>
+              import('./features/self-study/self-study.routes').then((m) => m.SELF_STUDY_ROUTES),
+          },
+          {
+            path: 'plus',
+            canMatch: [roleGuard(['student', 'parent'])],
+            component: PlaceholderPage,
+            data: { title: 'Ôn luyện Plus' },
+          },
+          {
+            path: 'contests',
+            canMatch: [roleGuard(['student'])],
+            component: PlaceholderPage,
+            data: { title: 'Cuộc thi' },
+          },
+          {
+            path: 'ai-convo',
+            canMatch: [roleGuard(['student', 'teacher'])],
+            component: PlaceholderPage,
+            data: { title: 'AI Convo' },
+          },
+          {
+            path: 'progress',
+            canMatch: [roleGuard(['student', 'parent'])],
+            component: PlaceholderPage,
+            data: { title: 'Tiến trình học tập' },
+          },
+
+          /**
+           * Chuỗi ngày học — mở từ nút lửa ở header, KHÔNG có trong menu trái.
+           *
+           * Không thêm vào `nav-menus.ts`: menu trái là các khu nghiệp vụ, còn đây
+           * là màn chi tiết của một chỉ số trên header. Thêm vào đó sẽ là mục thứ
+           * hai dẫn tới cùng chỗ, và menu trái dài thêm một dòng không cần.
+           */
+          {
+            path: 'streak',
+            canMatch: [roleGuard(['student'])],
+            loadChildren: () =>
+              import('./features/streak/streak.routes').then((m) => m.STREAK_ROUTES),
+          },
+          {
+            path: 'activation-codes',
+            canMatch: [roleGuard(['student', 'parent'])],
+            component: PlaceholderPage,
+            data: { title: 'Mã kích hoạt' },
+          },
+          {
+            path: 'support',
+            canMatch: [roleGuard(ALL_ROLES)],
+            component: PlaceholderPage,
+            data: { title: 'Hướng dẫn & Hỗ trợ' },
+          },
+          {
+            path: 'material-builder',
+            canMatch: [roleGuard(['teacher'])],
+            component: PlaceholderPage,
+            data: { title: 'Xây dựng học liệu số' },
+          },
+          {
+            path: 'assessments',
+            canMatch: [roleGuard(['teacher'])],
+            component: PlaceholderPage,
+            data: { title: 'Kiểm tra, đánh giá' },
+          },
+          {
+            path: 'department',
+            canMatch: [roleGuard(['teacher'])],
+            component: PlaceholderPage,
+            data: { title: 'Quản lý chuyên môn' },
+          },
+          {
+            path: 'homeroom',
+            canMatch: [roleGuard(['teacher'])],
+            loadChildren: () =>
+              import('./features/homeroom/homeroom.routes').then((m) => m.HOMEROOM_ROUTES),
+          },
+          {
+            path: 'reports',
+            canMatch: [roleGuard(['teacher'])],
+            loadChildren: () =>
+              import('./features/reports/reports.routes').then((m) => m.REPORTS_ROUTES),
+          },
+          {
+            path: 'payments',
+            canMatch: [roleGuard(['teacher'])],
+            component: PlaceholderPage,
+            data: { title: 'Theo dõi thanh toán' },
+          },
+          {
+            path: 'results',
+            canMatch: [roleGuard(['parent'])],
+            component: PlaceholderPage,
+            data: { title: 'Kết quả học tập' },
+          },
+          {
+            path: 'activities',
+            canMatch: [roleGuard(['parent'])],
+            component: PlaceholderPage,
+            data: { title: 'Hoạt động' },
+          },
+          {
+            path: 'activity-progress',
+            canMatch: [roleGuard(['parent'])],
+            component: PlaceholderPage,
+            data: { title: 'Tiến độ hoạt động' },
+          },
+          {
+            path: 'class-results',
+            canMatch: [roleGuard(['parent'])],
+            component: PlaceholderPage,
+            data: { title: 'Kết quả trên lớp' },
+          },
+          {
+            path: 'self-study-results',
+            canMatch: [roleGuard(['parent'])],
+            component: PlaceholderPage,
+            data: { title: 'Kết quả tự học' },
+          },
+          /** Đích khi vai hiện tại không được vào URL nào khớp — xem `core/guards/role.guard.ts`. */
+          { path: 'forbidden', component: ForbiddenPage },
+        ],
       },
-      {
-        path: 'support',
-        canMatch: [roleGuard(ALL_ROLES)],
-        component: PlaceholderPage,
-        data: { title: 'Hướng dẫn & Hỗ trợ' },
-      },
-      {
-        path: 'material-builder',
-        canMatch: [roleGuard(['teacher'])],
-        component: PlaceholderPage,
-        data: { title: 'Xây dựng học liệu số' },
-      },
-      {
-        path: 'assessments',
-        canMatch: [roleGuard(['teacher'])],
-        component: PlaceholderPage,
-        data: { title: 'Kiểm tra, đánh giá' },
-      },
-      {
-        path: 'department',
-        canMatch: [roleGuard(['teacher'])],
-        component: PlaceholderPage,
-        data: { title: 'Quản lý chuyên môn' },
-      },
-      {
-        path: 'homeroom',
-        canMatch: [roleGuard(['teacher'])],
-        loadChildren: () =>
-          import('./features/homeroom/homeroom.routes').then((m) => m.HOMEROOM_ROUTES),
-      },
-      {
-        path: 'reports',
-        canMatch: [roleGuard(['teacher'])],
-        loadChildren: () =>
-          import('./features/reports/reports.routes').then((m) => m.REPORTS_ROUTES),
-      },
-      {
-        path: 'payments',
-        canMatch: [roleGuard(['teacher'])],
-        component: PlaceholderPage,
-        data: { title: 'Theo dõi thanh toán' },
-      },
-      {
-        path: 'results',
-        canMatch: [roleGuard(['parent'])],
-        component: PlaceholderPage,
-        data: { title: 'Kết quả học tập' },
-      },
-      {
-        path: 'activities',
-        canMatch: [roleGuard(['parent'])],
-        component: PlaceholderPage,
-        data: { title: 'Hoạt động' },
-      },
-      {
-        path: 'activity-progress',
-        canMatch: [roleGuard(['parent'])],
-        component: PlaceholderPage,
-        data: { title: 'Tiến độ hoạt động' },
-      },
-      {
-        path: 'class-results',
-        canMatch: [roleGuard(['parent'])],
-        component: PlaceholderPage,
-        data: { title: 'Kết quả trên lớp' },
-      },
-      {
-        path: 'self-study-results',
-        canMatch: [roleGuard(['parent'])],
-        component: PlaceholderPage,
-        data: { title: 'Kết quả tự học' },
-      },
-      /** Đích khi vai hiện tại không được vào URL nào khớp — xem `core/guards/role.guard.ts`. */
-      { path: 'forbidden', component: ForbiddenPage },
     ],
   },
 ];

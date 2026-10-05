@@ -8,9 +8,15 @@ import { AuthService } from '../services/auth.service';
 import type { UserRole } from '../../shared/models/user-role';
 import { ROLE_GUARD_ENABLED, isRoleAllowed, roleGuard, type RoleGuardFn } from './role.guard';
 
-/** Các route con của khung app (route `''` có `children`). */
+/**
+ * Các route con của khung app.
+ *
+ * Gốc của khu là một route `''` cấp `HttpClient` (`providers`); trong đó khung
+ * `MainLayout` là route `''` có `loadComponent` và `children`.
+ */
 const shellChildren = (): Route[] =>
-  ONLUYENV4_ROUTES.find((r) => r.path === '' && r.children)?.children ?? [];
+  (ONLUYENV4_ROUTES[0]?.children ?? []).find((r) => r.path === '' && r.loadComponent && r.children)
+    ?.children ?? [];
 
 /** Vai được vào một route, đọc từ guard gắn ở `canMatch`. `null` = không chặn. */
 const rolesOf = (route: Route): readonly UserRole[] | null =>
