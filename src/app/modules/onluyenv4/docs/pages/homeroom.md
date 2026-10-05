@@ -8,19 +8,19 @@ cả lớp / từng học sinh.
 
 ## 1. Route
 
-| URL                                          | component                                                                                             | vai (`canMatch`) | trong khung? |
-| -------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ---------------- | ------------ |
-| `/onluyenv4/homeroom`                        | chuyển sang `students`                                                                                | teacher          | có           |
-| `/onluyenv4/homeroom/students`               | `HomeroomComponent` (tab) › `StudentsComponent` — Danh sách HS                                        | teacher          | có           |
-| `/onluyenv4/homeroom/assignments`            | `HomeroomComponent` (tab) › `AssignmentsComponent` — Báo cáo bài tập; popup Tổng hợp nhanh mở tại chỗ | teacher          | có           |
-| `/onluyenv4/homeroom/self-study`             | `HomeroomComponent` (tab) › `PlaceholderPageComponent` — Báo cáo tự học, **chưa dựng**                | teacher          | có           |
-| `/onluyenv4/homeroom/assignments/:studentId` | `StudentAssignmentsComponent` — Bài tập của một học sinh (không có hàng tab)                          | teacher          | có           |
+| URL                                          | component                                                                           | vai (`canMatch`) | trong khung? |
+| -------------------------------------------- | ----------------------------------------------------------------------------------- | ---------------- | ------------ |
+| `/onluyenv4/homeroom`                        | chuyển sang `students`                                                              | teacher          | có           |
+| `/onluyenv4/homeroom/students`               | `Homeroom` (tab) › `Students` — Danh sách HS                                        | teacher          | có           |
+| `/onluyenv4/homeroom/assignments`            | `Homeroom` (tab) › `Assignments` — Báo cáo bài tập; popup Tổng hợp nhanh mở tại chỗ | teacher          | có           |
+| `/onluyenv4/homeroom/self-study`             | `Homeroom` (tab) › `PlaceholderPage` — Báo cáo tự học, **chưa dựng**                | teacher          | có           |
+| `/onluyenv4/homeroom/assignments/:studentId` | `StudentAssignments` — Bài tập của một học sinh (không có hàng tab)                 | teacher          | có           |
 
 - Lớp đang xem nằm trên query `?class=6A1` (giữ khi chuyển tab, khi mở học sinh).
   Không có `class` → lớp đầu tiên của giáo viên. Không có ô chọn lớp trên giao diện.
 - Khoảng thời gian nằm trên query `?from=YYYY-MM-DD&to=YYYY-MM-DD`; không có → tháng này.
 - Route cấp một giữ `canMatch: [roleGuard(['teacher'])]`, đổi `component:
-PlaceholderPageComponent` thành `loadChildren` → `modules/homeroom/homeroom.routes.ts`
+PlaceholderPage` thành `loadChildren` → `features/homeroom/homeroom.routes.ts`
   (`HOMEROOM_ROUTES`). Menu giáo viên đã có mục `homeroom`.
 
 Nguồn thiết kế: Figma `RR7ygygDgwn77vEWj0D4Yj` "Lớp chủ nhiệm 2026", section
@@ -34,40 +34,39 @@ Nguồn thiết kế: Figma `RR7ygygDgwn77vEWj0D4Yj` "Lớp chủ nhiệm 2026",
 | 04 · Tổng hợp nhanh — (Tuần) — popup trên màn 01                                                                         | `15:1481` (popup `15:1711`)                   | `assignments/weekly-summary-modal/`                  |
 | 05 · Bài tập của học sinh — Nguyễn Văn An                                                                                | `12:1053`                                     | `student-assignments/`                               |
 | Dropdown panel — Tuỳ chọn · 7 ngày qua · 30 ngày qua · 3 tháng gần nhất                                                  | `65:7402` · `65:7651` · `65:7781` · `65:7911` | `date-range-filter/` (`ol-date-range-picker`, mục 5) |
-| Ảnh công thức "Tỉ lệ nộp = lượt đã nộp ÷ tổng lượt được giao"                                                            | `79:8985`                                     | `common/functions/homeroom-stats.ts`                 |
+| Ảnh công thức "Tỉ lệ nộp = lượt đã nộp ÷ tổng lượt được giao"                                                            | `79:8985`                                     | `shared/utils/homeroom-stats.ts`                     |
 
 ## 2. Thư mục và file
 
 ```
-modules/homeroom/
-├── homeroom.routes.ts                 HOMEROOM_ROUTES
-├── homeroom.ts|html|spec.ts           màn cha: hàng tab (ô chọn trên mobile) + <router-outlet>
-├── students/                          Danh sách học sinh
-│   ├── students.component.ts|html|spec.ts
-│   └── change-password-modal/         popup Đổi mật khẩu
-├── assignments/                       01 Báo cáo bài tập
-│   ├── assignments.component.ts|html|spec.ts
-│   ├── homeroom-kpi-card/             thẻ số liệu (ô icon màu + số + đơn vị + ghi chú)
-│   ├── assignment-matrix/             bảng học sinh × môn, ô "nộp/giao" tô màu
-│   └── weekly-summary-modal/          04 popup Tổng hợp nhanh — lưới ô học sinh theo dải
-├── student-assignments/               05 Bài tập của một học sinh
-│   └── student-assignments.component.ts|html|spec.ts
-└── date-range-filter/                 nút chọn khoảng ngày (dùng ở 01, 04, 05)
-common/
-├── models/homeroom.icons.ts           17 icon Solar của màn — đăng ký ở HOMEROOM_ROUTES
-├── models/homeroom.types.ts           HomeroomClass · HomeroomStudent · HomeroomAssignment · SubmissionStatus · CompletionBand…
-├── data/homeroom.json                 dữ liệu mẫu (mục 3)
-├── data/homeroom-builder.ts|spec.ts   sinh bài tập + bài nộp theo chỉ số (không random)
-├── functions/homeroom-stats.ts|spec.ts  KPI, tỉ lệ nộp, dải hoàn thành, sắp xếp, lọc theo khoảng ngày
-├── functions/homeroom-query.ts|spec.ts  lớp + khoảng ngày ↔ URL, mốc nhanh
-├── functions/homeroom-format.ts|spec.ts chữ cái đầu, tài khoản bỏ dấu, ngày, điểm
-└── functions/random.ts|spec.ts       seeded() — dùng chung với report-builder
+features/homeroom/
+├── homeroom.routes.ts                 HOMEROOM_ROUTES (+ đăng ký HOMEROOM_ICONS)
+├── pages/
+│   ├── homeroom/                      màn cha: hàng tab (ô chọn trên mobile) + <router-outlet>
+│   ├── students/                      Danh sách học sinh
+│   │   └── change-password-modal/     popup Đổi mật khẩu
+│   ├── assignments/                   01 Báo cáo bài tập
+│   │   ├── homeroom-kpi-card/         thẻ số liệu (ô icon màu + số + đơn vị + ghi chú)
+│   │   ├── assignment-matrix/         bảng học sinh × môn, ô "nộp/giao" tô màu
+│   │   └── weekly-summary-modal/      04 popup Tổng hợp nhanh — lưới ô học sinh theo dải
+│   └── student-assignments/           05 Bài tập của một học sinh
+└── components/
+    └── date-range-filter/             nút chọn khoảng ngày — ≥ 2 màn dùng (01, 04, 05)
+                                       mỗi thư mục: <tên>.ts|html|spec.ts
+shared/models/homeroom.icons.ts        17 icon Solar của màn
+shared/models/homeroom.types.ts        HomeroomClass · HomeroomStudent · HomeroomAssignment · SubmissionStatus · CompletionBand…
+core/data/homeroom.json                dữ liệu mẫu (mục 3)
+core/data/homeroom-builder.ts|spec.ts  sinh bài tập + bài nộp theo chỉ số (không random)
+shared/utils/homeroom-stats.ts|spec.ts   KPI, tỉ lệ nộp, dải hoàn thành, sắp xếp, lọc theo khoảng ngày
+shared/utils/homeroom-query.ts|spec.ts   lớp + khoảng ngày ↔ URL, mốc nhanh
+shared/utils/homeroom-format.ts|spec.ts  chữ cái đầu, tài khoản bỏ dấu, ngày, điểm
+shared/utils/random.ts|spec.ts           seeded() — dùng chung với report-builder
 ```
 
-Tái dùng: `components/page-state/` (rỗng), `components/placeholder-page/`
-(tab Báo cáo tự học), `common/functions/date.ts`, `NotifyService`. Mảnh chỉ màn này dùng → thư mục con của màn; chưa đưa lên `components/`.
+Tái dùng: `shared/components/page-state/` (rỗng), `shared/components/placeholder-page/`
+(tab Báo cáo tự học), `shared/utils/date.ts`, `NotifyService`. Mảnh chỉ một màn dùng → thư mục con của màn; ≥ 2 màn của feature → `features/homeroom/components/`; chưa đưa lên `shared/components/`.
 
-## 3. Dữ liệu mẫu — `common/data/homeroom.json`
+## 3. Dữ liệu mẫu — `core/data/homeroom.json`
 
 | khoá              | nội dung                                                                                                                                      | ghi chú                                                                     |
 | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
@@ -197,7 +196,7 @@ Người dùng duyệt 2026-10-02:
 - Hàng tab bind `[selectedIndex]` (suy từ URL), không `[activeTab]`: bấm tab thì
   `ol-tabs` tự đặt `selectedIndex` và nó thắng `activeTab` → bấm Back URL đổi mà
   tab sáng đứng yên.
-- Icon Solar của màn đăng ký từng cái (`common/models/homeroom.icons.ts`, ở
+- Icon Solar của màn đăng ký từng cái (`shared/models/homeroom.icons.ts`, ở
   `HOMEROOM_ROUTES`): tên lạ thì `OlIconService` tải nguyên bộ Solar 12 MB.
   Nút Tổng hợp nhanh dùng `solar:magic-wand-2-bold-duotone` — `magic-stick-3-bold`
   của Figma không có hằng nhập lẻ.
@@ -232,24 +231,24 @@ bản production mở trang một HS 91 ms (đo 2026-10-02).
 
 ## 7. Test
 
-| file                                                                                     | gác gì                                                                                                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `common/data/homeroom-builder.spec.ts`                                                   | sĩ số, tài khoản/mã PH đúng dạng, hạn = giao + 6 ngày, trạng thái khớp hạn nộp, đủ 4 trạng thái, ổn định, đủ 4 dải |
-| `common/functions/homeroom-stats.spec.ts`                                                | KPI theo công thức Figma, xếp theo quá hạn, dải 90/75/50, lọc + đếm, phân trang                                    |
-| `common/functions/homeroom-query.spec.ts` · `homeroom-format.spec.ts` · `random.spec.ts` | tháng/tuần/n ngày, đọc-ghi URL, mốc nhanh; chữ cái đầu, bỏ dấu, ngày, điểm                                         |
-| `modules/homeroom/homeroom.spec.ts`                                                      | redirect `students`, tab theo URL, không ô chọn lớp, bấm tab giữ query, không breadcrumb                           |
-| `students/*.spec.ts` · `change-password-modal/*.spec.ts`                                 | 10 dòng, tìm không dấu, hiện/ẩn mật khẩu, sao chép + toast, đổi mật khẩu (≥ 6 ký tự, khớp, mở lại sạch)            |
-| `assignments/**/*.spec.ts`                                                               | 4 KPI khớp hàm tính, bảng + thẻ HS × môn, liên kết mang query, popup 37 ô + 4 dải + rỗng                           |
-| `student-assignments/*.spec.ts`                                                          | môn mặc định Toán, lọc trạng thái, hạn đỏ, phân trang, HS lạ, nút quay lại giữ query                               |
-| `e2e/onluyenv4-homeroom.spec.ts`                                                         | luồng bấm thật 3 màn + popup + đổi mật khẩu; tràn ngang 7 mốc × 3 màn; dưới 768px không bảng; ô chọn tab mobile    |
+| file                                                                                 | gác gì                                                                                                             |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| `core/data/homeroom-builder.spec.ts`                                                 | sĩ số, tài khoản/mã PH đúng dạng, hạn = giao + 6 ngày, trạng thái khớp hạn nộp, đủ 4 trạng thái, ổn định, đủ 4 dải |
+| `shared/utils/homeroom-stats.spec.ts`                                                | KPI theo công thức Figma, xếp theo quá hạn, dải 90/75/50, lọc + đếm, phân trang                                    |
+| `shared/utils/homeroom-query.spec.ts` · `homeroom-format.spec.ts` · `random.spec.ts` | tháng/tuần/n ngày, đọc-ghi URL, mốc nhanh; chữ cái đầu, bỏ dấu, ngày, điểm                                         |
+| `features/homeroom/pages/homeroom/homeroom.spec.ts`                                  | redirect `students`, tab theo URL, không ô chọn lớp, bấm tab giữ query, không breadcrumb                           |
+| `students/*.spec.ts` · `change-password-modal/*.spec.ts`                             | 10 dòng, tìm không dấu, hiện/ẩn mật khẩu, sao chép + toast, đổi mật khẩu (≥ 6 ký tự, khớp, mở lại sạch)            |
+| `assignments/**/*.spec.ts`                                                           | 4 KPI khớp hàm tính, bảng + thẻ HS × môn, liên kết mang query, popup 37 ô + 4 dải + rỗng                           |
+| `student-assignments/*.spec.ts`                                                      | môn mặc định Toán, lọc trạng thái, hạn đỏ, phân trang, HS lạ, nút quay lại giữ query                               |
+| `e2e/onluyenv4-homeroom.spec.ts`                                                     | luồng bấm thật 3 màn + popup + đổi mật khẩu; tràn ngang 7 mốc × 3 màn; dưới 768px không bảng; ô chọn tab mobile    |
 
 ## 8. Luật khi sửa trang này
 
 - Bảng nào thêm vào màn Lớp chủ nhiệm cũng phải có dạng thẻ cho khối hẹp — e2e kiểm dưới 768px không còn `<table>` hiện.
 - Hàng chọn nhiều mục (tab, môn) trên khối hẹp chuyển thành ô chọn, không cuộn ngang.
 - Ngưỡng bảng HS × môn (`assignment-matrix`) là 880px vì bảng cần ~866px; thêm cột thì đo lại và nâng ngưỡng.
-- Thêm icon `solar:` mới vào màn thì thêm hằng vào `common/models/homeroom.icons.ts`, nếu không mỗi lần mở màn tải nguyên bộ Solar.
+- Thêm icon `solar:` mới vào màn thì thêm hằng vào `shared/models/homeroom.icons.ts`, nếu không mỗi lần mở màn tải nguyên bộ Solar.
 - Hàng tab của `homeroom.html` bind `[selectedIndex]="activeIndex()"`, không `[activeTab]`.
-- Số liệu KPI, bảng, popup đều tính bằng hàm trong `common/functions/homeroom-stats.ts` từ cùng dữ liệu — không tính riêng trong component.
+- Số liệu KPI, bảng, popup đều tính bằng hàm trong `shared/utils/homeroom-stats.ts` từ cùng dữ liệu — không tính riêng trong component.
 - Lớp và khoảng ngày giữ trên URL (`class`, `from`, `to`); liên kết sang màn một học sinh và nút quay lại phải mang theo.
 - Không thêm breadcrumb và ô "Chọn lớp chủ nhiệm" vào các màn Lớp chủ nhiệm (người dùng bỏ 2026-10-02).
