@@ -13,6 +13,11 @@ import type { DateRangeKeys } from '../../../../shared/models/homeroom.types';
  * Hủy · Áp dụng — olkit chưa có, dùng nguyên `ol-date-range-picker` thay vì tự
  * dựng bảng riêng.
  *
+ * Bề ngang GHIM `max-w-80` (320px) ở host: `ol-date-range-picker` kiểu `joined`
+ * giãn hai ô ngày (`flex-1`) ra hết chỗ (tới 576px), hai ngày cách xa nhau một
+ * khoảng trống lớn quanh chữ "đến". Người dùng yêu cầu 2026-10-05 cho hai ngày
+ * gần nhau lại; 320px vừa đủ hai ngày `dd/mm/yyyy` + icon + "đến".
+ *
  * Chỉ phát `rangeChange` khi đủ HAI đầu: chọn được một ngày rồi đóng lịch thì
  * giữ khoảng cũ, không để màn rơi vào trạng thái "từ ngày X tới ?".
  */
@@ -21,6 +26,7 @@ import type { DateRangeKeys } from '../../../../shared/models/homeroom.types';
   standalone: true,
   imports: [OlDateRangePicker],
   templateUrl: './date-range-filter.html',
+  host: { class: 'block w-full max-w-80' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DateRangeFilter {
