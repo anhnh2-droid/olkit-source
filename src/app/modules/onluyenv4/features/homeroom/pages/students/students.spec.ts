@@ -111,26 +111,29 @@ describe('Students', () => {
     expect(el.querySelector('app-page-state')?.textContent).toContain('Không có học sinh khớp');
   });
 
-  it('mật khẩu che mặc định; bấm con mắt thì hiện mật khẩu, bấm lại thì che', async () => {
+  it('không hiện mật khẩu; có cột "Đăng nhập gần nhất" ở bảng và ở thẻ', async () => {
     await setup();
-    const row = () => rows()[0];
 
-    expect(row().textContent).toContain('••••••••');
-    expect(row().textContent).not.toContain(AN.password);
+    expect(el.querySelector('thead')?.textContent).toContain('Đăng nhập gần nhất');
+    expect(el.querySelector('thead')?.textContent).not.toContain('Mật khẩu');
+    expect(el.textContent).not.toContain('••••••••');
+    expect(el.querySelector('[aria-label*="mật khẩu của"]')).toBeNull();
 
-    byLabel('Hiện mật khẩu của Nguyễn Văn An').click();
-    fixture.detectChanges();
+    const card = el.querySelector('ul[aria-label="Danh sách học sinh"] li')!;
+    expect(card.textContent).toContain('Đăng nhập gần nhất');
+    expect(card.textContent).not.toContain('Mật khẩu');
+  });
 
-    expect(row().textContent).toContain(AN.password);
-    expect(row().textContent).not.toContain('••••••••');
-    const eye = byLabel('Ẩn mật khẩu của Nguyễn Văn An');
-    expect(eye.getAttribute('aria-pressed')).toBe('true');
-    // Dòng khác vẫn che
-    expect(rows()[1].textContent).toContain('••••••••');
+  it('ô đăng nhập gần nhất khớp dữ liệu từng em; em chưa đăng nhập ghi "Chưa đăng nhập"', async () => {
+    await setup();
 
-    eye.click();
-    fixture.detectChanges();
-    expect(row().textContent).toContain('••••••••');
+    const cells = rows().map((r) => r.querySelectorAll('td')[4].textContent!.trim());
+    rows().forEach((_, i) => {
+      const s = component.rows()[i];
+      expect(cells[i]).toBe(component.lastLogin(s));
+    });
+    expect(component.lastLogin({ ...AN, lastLoginMinutesAgo: null })).toBe('Chưa đăng nhập');
+    expect(component.lastLogin({ ...AN, lastLoginMinutesAgo: 7 })).toBe('7 phút trước');
   });
 
   it('nút sao chép ghi tài khoản vào clipboard rồi báo thành công', async () => {
@@ -147,7 +150,7 @@ describe('Students', () => {
     expect(notify.error).not.toHaveBeenCalled();
   });
 
-  it('bấm "Đổi mật khẩu" mở popup cho đúng học sinh; đổi xong thì hiện mật khẩu mới', async () => {
+  it('bấm "Đổi mật khẩu" mở popup cho đúng học sinh; cập nhật xong thì báo thành công', async () => {
     await setup();
     expect(component.modalOpen()).toBe(false);
 
@@ -161,12 +164,8 @@ describe('Students', () => {
     expect(component.editing()?.id).toBe(AN.id);
     expect(el.querySelector('[role="dialog"]')?.textContent).toContain('Học sinh Nguyễn Văn An');
 
-    component.onPasswordChanged('newpass1');
-    component.toggleReveal(AN);
-    fixture.detectChanges();
+    component.onPasswordChanged();
 
-    expect(rows()[0].textContent).toContain('newpass1');
-    expect(rows()[0].textContent).not.toContain(AN.password);
     expect(notify.success).toHaveBeenCalledWith('Đã đổi mật khẩu cho Nguyễn Văn An.');
   });
 });

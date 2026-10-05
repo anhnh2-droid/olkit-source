@@ -19,8 +19,11 @@ export interface HomeroomStudent {
   initials: string;
   /** Tài khoản đăng nhập, ví dụ `nguyenvanan.6a1@onluyen.vn`. */
   account: string;
-  /** Mật khẩu mẫu — chỉ để thử nút hiện/ẩn, không phải dữ liệu thật. */
-  password: string;
+  /**
+   * Lần đăng nhập gần nhất, tính bằng PHÚT TRƯỚC lúc mở màn (độ lệch, không
+   * ghim ngày). `null` = chưa đăng nhập lần nào.
+   */
+  lastLoginMinutesAgo: number | null;
   parentCode: string;
   /** `null` → bảng hiện chỗ trống "dd/mm/yyyy" như thiết kế. */
   birthday: string | null;

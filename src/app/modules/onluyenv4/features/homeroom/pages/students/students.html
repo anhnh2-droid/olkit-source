@@ -31,6 +31,7 @@
             <th scope="col" class="px-3 py-3">Danh sách học sinh</th>
             <th scope="col" class="px-3 py-3">Ngày sinh</th>
             <th scope="col" class="px-3 py-3">Mã phụ huynh</th>
+            <th scope="col" class="px-3 py-3">Đăng nhập gần nhất</th>
             <th scope="col" class="px-3 py-3">Tác vụ</th>
           </tr>
         </thead>
@@ -44,7 +45,6 @@
                   <div class="min-w-0">
                     <p class="text-sm font-medium text-heading">{{ s.name }}</p>
                     <ng-container *ngTemplateOutlet="account; context: { $implicit: s }" />
-                    <ng-container *ngTemplateOutlet="password; context: { $implicit: s }" />
                   </div>
                 </div>
               </td>
@@ -53,6 +53,9 @@
               </td>
               <td class="px-3 py-3">
                 <ng-container *ngTemplateOutlet="parentCode; context: { $implicit: s }" />
+              </td>
+              <td class="px-3 py-3 text-sm">
+                <ng-container *ngTemplateOutlet="lastLoginText; context: { $implicit: s }" />
               </td>
               <td class="px-3 py-3">
                 <ol-button size="sm" color="ghost" (btnClick)="openChangePassword(s)">
@@ -81,16 +84,16 @@
             <dd class="min-w-0">
               <ng-container *ngTemplateOutlet="account; context: { $implicit: s }" />
             </dd>
-            <dt class="text-xs text-body-subtle">Mật khẩu</dt>
-            <dd>
-              <ng-container *ngTemplateOutlet="password; context: { $implicit: s, bare: true }" />
-            </dd>
             <dt class="text-xs text-body-subtle">Ngày sinh</dt>
             <dd [class]="s.birthday ? 'text-body' : 'text-fg-disabled'">
               {{ formatDate(s.birthday) }}
             </dd>
             <dt class="text-xs text-body-subtle">Mã phụ huynh</dt>
             <dd><ng-container *ngTemplateOutlet="parentCode; context: { $implicit: s }" /></dd>
+            <dt class="text-xs text-body-subtle">Đăng nhập gần nhất</dt>
+            <dd>
+              <ng-container *ngTemplateOutlet="lastLoginText; context: { $implicit: s }" />
+            </dd>
           </dl>
           <ol-button
             class="mt-3 block w-full [&>button]:w-full"
@@ -128,11 +131,11 @@
 
 <app-change-password-modal
   [(isOpen)]="modalOpen"
-  [studentName]="editing()?.name ?? ''"
-  (changed)="onPasswordChanged($event)"
+  [student]="editing()"
+  (changed)="onPasswordChanged()"
 />
 
-<!-- Ba dòng dùng chung cho bảng và thẻ -->
+<!-- Ba mẩu dùng chung cho bảng và thẻ -->
 <ng-template #account let-s>
   <p class="flex min-w-0 items-center gap-1 text-xs text-body-subtle">
     <span class="truncate">{{ s.account }}</span>
@@ -148,23 +151,10 @@
   </p>
 </ng-template>
 
-<ng-template #password let-s let-bare="bare">
-  <p class="flex items-center gap-1 text-xs text-body-subtle">
-    @if (!bare) {
-      Mật khẩu:
-    }
-    <span class="font-semibold text-heading">{{ isRevealed(s) ? passwordOf(s) : mask }}</span>
-    <ol-button
-      size="xs"
-      color="ghost"
-      [iconOnly]="true"
-      [ariaPressed]="isRevealed(s)"
-      [ariaLabel]="(isRevealed(s) ? 'Ẩn' : 'Hiện') + ' mật khẩu của ' + s.name"
-      (btnClick)="toggleReveal(s)"
-    >
-      <ol-icon [name]="isRevealed(s) ? 'solar:eye-closed-linear' : 'solar:eye-linear'" size="xs" />
-    </ol-button>
-  </p>
+<ng-template #lastLoginText let-s>
+  <span [class]="s.lastLoginMinutesAgo === null ? 'text-fg-disabled' : 'text-body'">
+    {{ lastLogin(s) }}
+  </span>
 </ng-template>
 
 <ng-template #parentCode let-s>

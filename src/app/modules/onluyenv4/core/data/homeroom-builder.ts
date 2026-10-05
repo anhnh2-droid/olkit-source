@@ -60,6 +60,19 @@ function parentCode(prefix: string, index: number): string {
   return prefix + letters;
 }
 
+const LOGIN_RULES = HOMEROOM.loginRules as { neverRate: number; maxDaysAgo: number };
+
+/**
+ * Lần đăng nhập gần nhất — phút trước, theo hạt (tải lại ra cùng số).
+ *
+ * Lập phương hạt dồn phần lớn học sinh về gần đây (vài giờ, vài ngày), chỉ ít
+ * em lâu không vào — giống lớp thật hơn chia đều. `neverRate` em chưa đăng nhập.
+ */
+function lastLoginMinutesAgo(ci: number, i: number): number | null {
+  if (seeded(ci + 1, i, 13) < LOGIN_RULES.neverRate) return null;
+  return Math.floor(seeded(ci + 1, i, 17) ** 3 * LOGIN_RULES.maxDaysAgo * 24 * 60);
+}
+
 const classIndexOf = (classId: string) => CLASS_SOURCES.findIndex((c) => c.id === classId);
 
 const studentCache = new Map<string, HomeroomStudent[]>();
@@ -77,7 +90,7 @@ export function homeroomStudents(classId: string): HomeroomStudent[] {
     name: s.name,
     initials: nameInitials(s.name),
     account: `${accountSlug(s.name)}.${source.emailSuffix}@onluyen.vn`,
-    password: `Ol@${1000 + Math.floor(seeded(ci + 1, i, 11) * 9000)}`,
+    lastLoginMinutesAgo: lastLoginMinutesAgo(ci, i),
     parentCode: parentCode(source.parentPrefix, i),
     birthday: s.birthday,
   }));

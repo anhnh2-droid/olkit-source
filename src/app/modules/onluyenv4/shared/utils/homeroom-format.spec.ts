@@ -4,6 +4,7 @@ import {
   formatDateKey,
   formatDayMonthKey,
   formatHomeroomScore,
+  formatLastLogin,
   nameInitials,
 } from './homeroom-format';
 
@@ -30,5 +31,26 @@ describe('homeroom-format', () => {
     expect(formatHomeroomScore(8.8)).toBe('8,8');
     expect(formatHomeroomScore(9)).toBe('9,0');
     expect(formatHomeroomScore(null)).toBe('—');
+  });
+
+  describe('formatLastLogin', () => {
+    const NOW = new Date(2026, 9, 5, 15, 30); // 15:30 05/10/2026
+
+    it('đối chứng dương: dưới một giờ nói số phút', () => {
+      expect(formatLastLogin(12, NOW)).toBe('12 phút trước');
+    });
+
+    it('chưa đăng nhập, vừa xong, số giờ', () => {
+      expect(formatLastLogin(null, NOW)).toBe('Chưa đăng nhập');
+      expect(formatLastLogin(0, NOW)).toBe('Vừa xong');
+      expect(formatLastLogin(59, NOW)).toBe('59 phút trước');
+      expect(formatLastLogin(60, NOW)).toBe('1 giờ trước');
+      expect(formatLastLogin(23 * 60 + 59, NOW)).toBe('23 giờ trước');
+    });
+
+    it('từ một ngày trở lên ghi giờ và ngày cụ thể', () => {
+      expect(formatLastLogin(24 * 60, NOW)).toBe('15:30 04/10/2026');
+      expect(formatLastLogin(3 * 24 * 60 + 90, NOW)).toBe('14:00 02/10/2026');
+    });
   });
 });

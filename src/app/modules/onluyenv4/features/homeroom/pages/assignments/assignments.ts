@@ -25,6 +25,7 @@ import {
   homeroomSubmissions,
 } from '../../../../core/data/homeroom-builder';
 import { accountSlug } from '../../../../shared/utils/homeroom-format';
+import { progressCsv, progressCsvFileName } from '../../../../shared/utils/homeroom-export';
 import {
   rangeLabel,
   readClassId,
@@ -201,6 +202,20 @@ export class Assignments {
   }));
 
   readonly summaryOpen = signal(false);
+
+  /**
+   * Xuất file CSV của bảng: mọi học sinh đang khớp ô tìm (không chỉ trang
+   * đang xem), cùng thứ tự, trong lớp + khoảng ngày đang chọn.
+   */
+  exportFile(): void {
+    const csv = progressCsv(this.filteredRows(), this.subjectColumns());
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = progressCsvFileName(this.classId(), this.range());
+    a.click();
+    URL.revokeObjectURL(url);
+  }
 
   setRange(range: DateRangeKeys): void {
     void this.router.navigate([], {

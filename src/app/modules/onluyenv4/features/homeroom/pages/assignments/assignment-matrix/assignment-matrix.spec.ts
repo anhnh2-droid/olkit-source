@@ -27,7 +27,7 @@ function student(n: number, name: string): HomeroomStudent {
     name,
     initials: '',
     account: `${id}@onluyen.vn`,
-    password: 'Ol@1234',
+    lastLoginMinutesAgo: null,
     parentCode: 'HVANB',
     birthday: null,
   };

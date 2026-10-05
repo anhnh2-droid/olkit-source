@@ -161,4 +161,37 @@ describe('Assignments', { timeout: 20_000 }, () => {
       queryParamsHandling: 'merge',
     });
   });
+
+  it('bấm "Xuất file" tải CSV tên theo lớp + khoảng ngày, đủ mọi học sinh (không chỉ trang 1)', async () => {
+    const blobs: Blob[] = [];
+    const createUrl = vi.spyOn(URL, 'createObjectURL').mockImplementation((b) => {
+      blobs.push(b as Blob);
+      return 'blob:x';
+    });
+    const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined);
+    let download = '';
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
+      this: HTMLAnchorElement,
+    ) {
+      download = this.download;
+    });
+
+    const button = [...el.querySelectorAll('ol-button button')].find((b) =>
+      b.textContent!.includes('Xuất file'),
+    ) as HTMLButtonElement;
+    button.click();
+
+    expect(click).toHaveBeenCalledTimes(1);
+    expect(download).toBe('bao-cao-bai-tap-6a1-2026-09-01_2026-09-30.csv');
+    const csv = await blobs[0].text();
+    const lines = csv.replace('\uFEFF', '').split('\r\n');
+    expect(lines[0].startsWith('STT,Học sinh,Tài khoản,')).toBe(true);
+    expect(lines).toHaveLength(37 + 1);
+    expect(lines[1]).toContain(expectedData().rows[0].student.name);
+    expect(revoke).toHaveBeenCalledWith('blob:x');
+
+    createUrl.mockRestore();
+    revoke.mockRestore();
+    click.mockRestore();
+  });
 });

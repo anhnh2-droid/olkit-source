@@ -111,4 +111,21 @@ describe('homeroom-builder', () => {
     );
     expect(bands).toEqual(new Set(['excellent', 'good', 'improve', 'weak']));
   });
+
+  it('lần đăng nhập gần nhất: có em chưa đăng nhập, còn lại trong 14 ngày, tải lại ra cùng số', () => {
+    const all = [...homeroomStudents('6A1'), ...homeroomStudents('12-CP')];
+    const logins = all.map((s) => s.lastLoginMinutesAgo);
+
+    expect(logins.some((m) => m === null)).toBe(true);
+    expect(logins.some((m) => m !== null && m < 60)).toBe(true);
+    expect(logins.some((m) => m !== null && m >= 60 && m < 24 * 60)).toBe(true);
+    expect(logins.some((m) => m !== null && m >= 24 * 60)).toBe(true);
+    for (const m of logins) {
+      if (m !== null) {
+        expect(m).toBeGreaterThanOrEqual(0);
+        expect(m).toBeLessThanOrEqual(14 * 24 * 60);
+      }
+    }
+    expect(homeroomStudents('6A1').map((s) => s.lastLoginMinutesAgo)).toEqual(logins.slice(0, 37));
+  });
 });

@@ -12,7 +12,11 @@ import { ActivatedRoute } from '@angular/router';
 import { OlAvatar, OlButton, OlIcon, OlInput, OlPagination } from '@edmicro/olkit';
 import { PageState } from '../../../../shared/components/page-state/page-state';
 import { HOMEROOM_CLASSES, homeroomStudents } from '../../../../core/data/homeroom-builder';
-import { accountSlug, formatDateKey } from '../../../../shared/utils/homeroom-format';
+import {
+  accountSlug,
+  formatDateKey,
+  formatLastLogin,
+} from '../../../../shared/utils/homeroom-format';
 import { readClassId } from '../../../../shared/utils/homeroom-query';
 import { pageOf } from '../../../../shared/utils/homeroom-stats';
 import type { HomeroomStudent } from '../../../../shared/models/homeroom.types';
@@ -20,16 +24,18 @@ import { NotifyService } from '../../../../core/services/notify.service';
 import { ChangePasswordModal } from './change-password-modal/change-password-modal';
 
 const PAGE_SIZE = 10;
-const MASK = '••••••••';
 
 /**
  * Tab Danh sách học sinh — Figma `28:5933`.
  *
  * Bảng tài khoản học sinh của lớp chủ nhiệm: sao chép tài khoản / mã phụ
- * huynh, hiện/ẩn mật khẩu, đổi mật khẩu (popup `72:8680`).
+ * huynh, lần đăng nhập gần nhất, đổi mật khẩu (popup `72:8680`).
  *
- * Bản mẫu chưa nối backend: đổi mật khẩu chỉ đổi trong bộ nhớ của màn (tải lại
- * là về mật khẩu mẫu), Xuất file báo "chưa nối".
+ * Không hiện mật khẩu đang dùng (người dùng 2026-10-05): giáo viên chỉ cần
+ * cấp mật khẩu MỚI — popup đề xuất sẵn và sao chép tin nhắn gửi Zalo.
+ *
+ * Bản mẫu chưa nối backend: đổi mật khẩu chỉ báo thành công, Xuất file báo
+ * "chưa nối".
  */
 @Component({
   selector: 'app-students',
@@ -52,8 +58,13 @@ export class Students {
   private readonly notify = inject(NotifyService);
 
   readonly pageSize = PAGE_SIZE;
-  readonly mask = MASK;
   readonly formatDate = formatDateKey;
+
+  /** Mốc "bây giờ" cố định lúc mở màn — mọi dòng tính "x phút trước" cùng một gốc. */
+  private readonly now = new Date();
+  lastLogin(student: HomeroomStudent): string {
+    return formatLastLogin(student.lastLoginMinutesAgo, this.now);
+  }
 
   private readonly params = toSignal(this.route.queryParamMap, {
     initialValue: this.route.snapshot.queryParamMap,
@@ -90,31 +101,8 @@ export class Students {
   /** STT của dòng đầu trang. */
   readonly offset = computed(() => (this.page() - 1) * PAGE_SIZE);
 
-  /** Học sinh đang hiện mật khẩu. */
-  readonly revealed = signal<ReadonlySet<string>>(new Set());
-
-  /** Mật khẩu đã đổi trong phiên — đè mật khẩu mẫu. */
-  private readonly changedPasswords = signal<ReadonlyMap<string, string>>(new Map());
-
   readonly editing = signal<HomeroomStudent | null>(null);
   readonly modalOpen = signal(false);
-
-  passwordOf(student: HomeroomStudent): string {
-    return this.changedPasswords().get(student.id) ?? student.password;
-  }
-
-  isRevealed(student: HomeroomStudent): boolean {
-    return this.revealed().has(student.id);
-  }
-
-  toggleReveal(student: HomeroomStudent): void {
-    this.revealed.update((set) => {
-      const next = new Set(set);
-      if (next.has(student.id)) next.delete(student.id);
-      else next.add(student.id);
-      return next;
-    });
-  }
 
   async copy(text: string, what: string): Promise<void> {
     try {
@@ -134,10 +122,9 @@ export class Students {
     this.modalOpen.set(true);
   }
 
-  onPasswordChanged(password: string): void {
+  onPasswordChanged(): void {
     const student = this.editing();
     if (!student) return;
-    this.changedPasswords.update((map) => new Map(map).set(student.id, password));
     this.notify.success(`Đã đổi mật khẩu cho ${student.name}.`);
   }
 }
