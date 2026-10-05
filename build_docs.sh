@@ -60,10 +60,6 @@ git ls-remote "$DEPLOY_REPO" >/dev/null 2>&1 ||
   fail "Không vào được repo deploy $DEPLOY_REPO — kiểm SSH key / quyền GitLab."
 ok "vào được repo deploy"
 
-if [ ! -f "$ROOT/public/favicon.ico" ]; then
-  warn "Thiếu public/ (bị .gitignore) — favicon và icon tĩnh sẽ giữ lại từ bản deploy trước"
-fi
-
 # ── 2. Build ─────────────────────────────────────────────────────────────
 step "2/5 Build docs app ($SOURCE_SHA)"
 rm -rf "$ROOT/dist/olkit-source"
@@ -93,34 +89,6 @@ step "4/5 Chép bản build vào dist/ và đẩy lên"
 rm -rf dist
 mkdir dist
 cp -R "$BUILD_DIR/." dist/
-
-# File tĩnh (favicon, icons/…) đến từ public/ — thư mục bị .gitignore nên máy
-# nào không có thì bản build thiếu chúng (deploy 2026-10-05 đã mất favicon vì
-# vậy). Khi đó lấy lại từ LỊCH SỬ repo deploy: bản gần nhất từng có file đó.
-# File băm tên (chunk/main/…), index.html và assets/ luôn theo bản build mới.
-is_static() {
-  case "$1" in
-  dist/index.html | dist/assets/* | dist/chunk-*.js | dist/main-*.js | dist/polyfills-*.js | dist/styles-*.css) return 1 ;;
-  esac
-  return 0
-}
-if [ ! -d "$ROOT/public" ]; then
-  RESTORED=" "
-  while IFS= read -r line; do
-    case "$line" in
-    "") continue ;;
-    commit\ *) commit="${line#commit }" ;;
-    *)
-      f="$line"
-      if is_static "$f" && [ ! -e "$f" ] && [ "${RESTORED#* "$f" }" = "$RESTORED" ]; then
-        git checkout -q "$commit^" -- "$f"
-        RESTORED="$RESTORED$f "
-        warn "lấy lại $f từ bản deploy ${commit:0:7}^ (máy không có public/)"
-      fi
-      ;;
-    esac
-  done < <(git log --diff-filter=D --format='commit %H' --name-only -- dist/)
-fi
 
 git add -A
 if git diff --cached --quiet; then
