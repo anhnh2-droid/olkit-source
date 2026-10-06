@@ -21,6 +21,14 @@
                     <code class="shrink-0 text-xs text-body-subtle">{{ change.commit }}</code>
                   }
                 </div>
+                @if (change.details?.length) {
+                  <!-- Chi tiết: làm gì, vì sao, đo được gì -->
+                  <ul class="ms-1 flex list-disc flex-col gap-0.5 ps-5 text-sm text-body">
+                    @for (line of change.details; track $index) {
+                      <li>{{ line }}</li>
+                    }
+                  </ul>
+                }
                 @if (change.files.length) {
                   <!-- File đã sửa — đường dẫn tính từ gốc module onluyenv4 -->
                   <ul class="ms-1 border-s border-default ps-3 font-mono text-xs text-body-subtle">

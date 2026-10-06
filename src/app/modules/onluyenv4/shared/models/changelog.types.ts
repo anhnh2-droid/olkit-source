@@ -16,6 +16,8 @@ export const CHANGE_TYPE_LABELS: Record<ChangeType, string> = {
 export interface ChangeEntry {
   type: ChangeType;
   text: string;
+  /** Chi tiết từng ý: làm gì, vì sao, đo được gì (phần thân commit). */
+  details?: string[];
   /** 8 ký tự đầu mã commit; bỏ trống khi chưa commit. */
   commit?: string;
   files: string[];
