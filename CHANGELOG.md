@@ -7,7 +7,10 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ---
 
-## Chưa phát hành
+## 1.2.0 — 2026-10-06
+
+Bản minor: chỉ THÊM input/export, không gỡ gì. Vài thay đổi hành vi và kích
+thước của `ol-app-nav` — xem mục **Cần biết khi nâng cấp**.
 
 ### Thêm mới
 
@@ -24,12 +27,61 @@ không phải chép ảnh vào `assets/`.
 `tone` chọn theo **màu nền**: `color` trên nền sáng, `white` trên nền tối/brand,
 `auto` khi nền đổi theo chế độ (màu ở sáng, trắng ở `.dark`).
 
-### Thay đổi
+**`ol-app-nav` — khe `ng-template` cho từng vùng.** Đều không bắt buộc; gom sẵn
+`OL_APP_NAV_TEMPLATES` để import một lần:
 
-**`ol-app-nav` dùng logo thật thay chữ "Ônluyện" / "ÔL".** Mở → bản dài cao
-32px; thu gọn → bản vuông 40px. Input mới `logoMarkSrc` (ảnh vuông khi thu gọn)
-và `logoTone` (mặc định `auto` — chế độ sáng logo màu, tối logo trắng). `logoSrc` và
-`<ng-template olAppNavLogo>` giữ nguyên, vẫn thắng logo của kit.
+| template | thay |
+| --- | --- |
+| `olAppNavItem` | ruột mỗi mục (menu dọc · khay · thanh đáy), ngữ cảnh có `active`, `variant`, `level`, `expanded` |
+| `olAppNavLogo` | logo, `let-collapsed` |
+| `olAppNavHeader` · `olAppNavFooter` | khe dưới logo / cuối danh sách (bộ chọn vai, ô niên khoá…) |
+| `olAppNavUser` · `olAppNavUserMenu` | thẻ tài khoản / ruột popup tài khoản |
+
+Vỏ mục (`<a>`/`<button>`, mục đang chọn, tooltip khi thu gọn) vẫn do component giữ.
+
+**`ol-app-nav` — menu tài khoản.** Bấm thẻ tài khoản mở popup sang phải, cạnh
+menu: đầu popup là avatar + tên + email, mặc định Trang cá nhân · Đổi mật khẩu
+· Đăng xuất (`APP_NAV_DEFAULT_USER_ACTIONS`). Tự khai bằng `config.user.actions`
+(`AppNavUserAction`: `id`, `label`, `icon`, `route`, `danger`, `dividerBefore`).
+Output `userAction`, `[(userMenuOpen)]`.
+
+**`ol-app-nav` — bố cục mobile.** `layout`: `'desktop'` (mặc định, như cũ) ·
+`'auto'` (dưới `md`: thanh đáy + khay trượt) · `'mobile'`. Kèm
+`mobilePrimaryCount`, `[(mobileMenuOpen)]`, `mobileMenuLabel`. Khay vào ngăn
+xếp Escape chung (`OlOverlayContainer`).
+
+**`ol-app-nav` — menu nhiều cấp.**
+- `AppNavGroup.label`: tiêu đề nhóm (ẩn khi thu gọn); vùng mục cuộn được.
+- `AppNavItem.children` tới 3 cấp, kiểu accordion: mỗi cấp chỉ một nhánh mở,
+  nhánh chứa trang đang xem tự mở; mục cha đang mở có nền nổi + chữ đậm.
+- Thu gọn + mục cha: rê chuột / bấm / Enter mở menu con NỔI bên phải.
+- `AppNavItem.extraText` (nhãn phụ, vd. "beta"), `activeRoutes`, `shortLabel`.
+- Mục đang chọn tính từ URL (`route` · `activeRoutes` · `activeId`), khớp theo
+  đoạn đường dẫn.
+
+**`ol-app-nav` — logo.** Mặc định dùng `ol-logo`: mở → bản dài cao 32px, thu gọn
+→ bản vuông 40px. Input mới `logoMarkSrc` (ảnh vuông khi thu gọn) và `logoTone`
+(mặc định `auto` — chế độ sáng logo màu, tối logo trắng). `logoSrc` và
+`olAppNavLogo` vẫn thắng logo của kit.
+
+**`ol-dropdown`:** 4 vị trí mới `right-start` · `right-end` · `left-start` ·
+`left-end`; input `offset` (px, mặc định 8 — giữ khoảng cách cũ).
+
+**`ol-segmented`:** `variant="inverse"` cho nền tối / màu (rãnh trắng 15% lộ
+màu nền, mục chọn nền trắng); `trackClass` để truyền nền rãnh tuỳ ý.
+
+### Cần biết khi nâng cấp
+
+- **Bấm thẻ tài khoản của `ol-app-nav` giờ mở popup** thay vì chỉ phát
+  `userClick`. Muốn hành vi cũ: `config.user.actions = []` — khi đó bấm thẻ chỉ
+  phát `userClick` như trước.
+- **Mục menu cao 40px, chữ 16px**, mọi cấp bằng nhau; khi thu gọn ô vuông 40px.
+  Khe giữa các mục 4px, logo → danh sách 20px. Gọn hơn bản trước (Figma 44px) —
+  chỉnh có chủ ý theo sản phẩm.
+- **Logo mặc định là `ol-logo`** thay chữ "Ônluyện" / "ÔL" — nơi không truyền
+  `logoSrc` sẽ thấy logo đổi.
+- **Thu gọn rồi bấm mục cha không còn mở rộng cả menu** — menu con hiện nổi bên
+  cạnh.
 
 ---
 
