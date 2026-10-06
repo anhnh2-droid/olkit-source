@@ -25,7 +25,20 @@ export interface AppNavItemContext {
   collapsed: boolean;
   /** Mục đang chọn — theo `activeId` hoặc router. */
   active: boolean;
+  /** Cấp trong cây: 1 = mục gốc, 2 = con, 3 = cháu. */
+  level: number;
+  /** Mục có con và đang mở. */
+  expanded: boolean;
   variant: AppNavItemVariant;
+}
+
+/** Ngữ cảnh khe đầu / chân menu (`olAppNavHeader` · `olAppNavFooter`). */
+export interface AppNavSlotContext {
+  /** Menu dọc đang thu gọn (luôn `false` trong khay mobile). */
+  $implicit: boolean;
+  collapsed: boolean;
+  /** `rail`: trong menu dọc. `sheet`: trong khay mobile. */
+  variant: 'rail' | 'sheet';
 }
 
 /** Ngữ cảnh template logo. */
@@ -66,6 +79,30 @@ export class OlAppNavItemDef {
   }
 }
 
+/**
+ * `<ng-template olAppNavHeader let-collapsed>` — vùng ngay dưới logo, trên
+ * các mục (ví dụ bộ chọn vai Quản trị / Giảng dạy). Cũng hiện ở đầu khay mobile.
+ */
+@Directive({ selector: 'ng-template[olAppNavHeader]', standalone: true })
+export class OlAppNavHeaderDef {
+  readonly template = inject<TemplateRef<AppNavSlotContext>>(TemplateRef);
+  static ngTemplateContextGuard(_dir: OlAppNavHeaderDef, ctx: unknown): ctx is AppNavSlotContext {
+    return true;
+  }
+}
+
+/**
+ * `<ng-template olAppNavFooter let-collapsed>` — vùng cuối danh sách mục chính,
+ * trên đường kẻ (ví dụ ô "Niên khoá 2026 - 2027"). Cũng hiện cuối khay mobile.
+ */
+@Directive({ selector: 'ng-template[olAppNavFooter]', standalone: true })
+export class OlAppNavFooterDef {
+  readonly template = inject<TemplateRef<AppNavSlotContext>>(TemplateRef);
+  static ngTemplateContextGuard(_dir: OlAppNavFooterDef, ctx: unknown): ctx is AppNavSlotContext {
+    return true;
+  }
+}
+
 /** `<ng-template olAppNavLogo let-collapsed>` */
 @Directive({ selector: 'ng-template[olAppNavLogo]', standalone: true })
 export class OlAppNavLogoDef {
@@ -96,9 +133,11 @@ export class OlAppNavUserMenuDef {
   }
 }
 
-/** Gom bốn directive để nơi dùng nhập một lần: `imports: [OlAppNav, OL_APP_NAV_TEMPLATES]`. */
+/** Gom sáu directive để nơi dùng nhập một lần: `imports: [OlAppNav, OL_APP_NAV_TEMPLATES]`. */
 export const OL_APP_NAV_TEMPLATES = [
   OlAppNavItemDef,
+  OlAppNavHeaderDef,
+  OlAppNavFooterDef,
   OlAppNavLogoDef,
   OlAppNavUserDef,
   OlAppNavUserMenuDef,

@@ -48,6 +48,26 @@ export interface AppNavItem {
 
   /** Mờ 40% và không bấm được — theo Figma State=Disabled. */
   disabled?: boolean;
+
+  /**
+   * Nhãn phụ nhỏ cạnh tên, viền trắng — ví dụ `beta`. Khác `badge` (đếm số,
+   * nền đỏ): đây là chú thích tính chất của mục.
+   */
+  extraText?: string;
+
+  /**
+   * Menu con — tối đa 3 cấp (mục → con → cháu). Mục có con là NÚT mở/đóng,
+   * không điều hướng; `route` của nó (nếu có) chỉ dùng để nhận diện nhánh.
+   * Nhánh chứa trang đang mở tự mở ra khi vào trang.
+   */
+  children?: AppNavItem[];
+
+  /**
+   * Đường dẫn khác cũng tính là "đang ở mục này" — ví dụ trang chi tiết
+   * `/manage-exam/detail` thuộc mục "Quản lý kỳ thi" (`/manage-exam/list-exam`).
+   * So khớp đúng hoặc theo tiền tố `<route>/`.
+   */
+  activeRoutes?: string[];
 }
 
 /**
@@ -61,6 +81,11 @@ export interface AppNavItem {
  */
 export interface AppNavGroup {
   section: 'main' | 'footer';
+  /**
+   * Tiêu đề nhóm, in hoa nhỏ phía trên các mục — ví dụ "QUẢN LÝ TRƯỜNG HỌC".
+   * Ẩn khi menu thu gọn. Bỏ trống thì nhóm không có tiêu đề (như bản cũ).
+   */
+  label?: string;
   items: AppNavItem[];
 }
 

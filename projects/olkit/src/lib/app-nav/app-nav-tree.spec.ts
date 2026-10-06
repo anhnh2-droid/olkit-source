@@ -1,0 +1,286 @@
+import { Component, signal } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Router, provideRouter } from '@angular/router';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { OlAppNav } from './app-nav.component';
+import { OL_APP_NAV_TEMPLATES } from './app-nav-templates';
+import type { AppNavConfig, AppNavLayout } from './app-nav.types';
+
+/**
+ * `ol-app-nav` — nhóm có tiêu đề, menu con 3 cấp, khe đầu/chân menu
+ * (2026-10-06, theo cấu trúc sidebar code-demo của loop-web).
+ *
+ * Router thật + route bắt mọi URL: mục đang chọn và nhánh tự mở đều tính từ
+ * URL, nên phải điều hướng thật mới kiểm được.
+ */
+@Component({ standalone: true, template: '' })
+class Blank {}
+
+const CONFIG: AppNavConfig = {
+  groups: [
+    {
+      section: 'main',
+      label: 'Quản lý trường học',
+      items: [
+        {
+          id: 'account',
+          label: 'Quản lý tài khoản',
+          icon: 'calendar-add',
+          children: [
+            { id: 'teacher', label: 'Quản lý giáo viên', icon: '', route: '/school/teacher' },
+            { id: 'student', label: 'Quản lý học sinh', icon: '', route: '/school/student' },
+          ],
+        },
+        { id: 'schedule', label: 'Thời khoá biểu', icon: 'calendar-add', route: '/schedule' },
+      ],
+    },
+    {
+      section: 'main',
+      label: 'Báo cáo và thống kê',
+      items: [
+        {
+          id: 'report',
+          label: 'Báo cáo',
+          icon: 'calendar-add',
+          children: [
+            {
+              id: 'assignment',
+              label: 'Bài tập',
+              icon: '',
+              children: [
+                { id: 'by-class', label: 'Theo lớp', icon: '', route: '/report/assignment/class' },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'exam',
+          label: 'Quản lý kỳ thi',
+          icon: 'calendar-add',
+          route: '/exam/list',
+          activeRoutes: ['/exam/detail'],
+          extraText: 'beta',
+        },
+      ],
+    },
+    {
+      section: 'footer',
+      items: [{ id: 'help', label: 'Hỗ trợ', icon: 'question-circle', route: '/help' }],
+    },
+  ],
+  user: { name: 'Nguyễn Nhật Linh' },
+};
+
+@Component({
+  standalone: true,
+  imports: [OlAppNav, OL_APP_NAV_TEMPLATES],
+  template: `
+    <ol-app-nav
+      [config]="config"
+      [layout]="layout()"
+      [(collapsed)]="collapsed"
+      [(mobileMenuOpen)]="sheetOpen"
+    >
+      @if (slots()) {
+        <ng-template olAppNavHeader let-collapsed let-variant="variant">
+          <div class="slot-header" [attr.data-variant]="variant">
+            {{ collapsed ? 'h' : 'HEADER' }}
+          </div>
+        </ng-template>
+        <ng-template olAppNavFooter let-variant="variant">
+          <div class="slot-footer" [attr.data-variant]="variant">Niên khoá 2026 - 2027</div>
+        </ng-template>
+      }
+    </ol-app-nav>
+  `,
+})
+class Host {
+  readonly config = CONFIG;
+  readonly layout = signal<AppNavLayout>('desktop');
+  readonly collapsed = signal(false);
+  readonly sheetOpen = signal(false);
+  readonly slots = signal(false);
+}
+
+describe('OlAppNav — nhóm, menu con, khe đầu/chân', () => {
+  let fixture: ComponentFixture<Host>;
+  let host: Host;
+  let router: Router;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Host],
+      providers: [provideRouter([{ path: '**', component: Blank }])],
+    }).compileComponents();
+    fixture = TestBed.createComponent(Host);
+    host = fixture.componentInstance;
+    router = TestBed.inject(Router);
+    fixture.detectChanges();
+  });
+
+  const el = () => fixture.nativeElement as HTMLElement;
+  const rail = () => el().querySelector('nav[aria-label="Menu điều hướng"]') as HTMLElement;
+  const render = () => fixture.detectChanges();
+  const go = async (url: string) => {
+    await router.navigateByUrl(url);
+    render();
+  };
+  const byText = (root: HTMLElement, text: string) =>
+    [...root.querySelectorAll<HTMLElement>('a, button')].find((e) => e.textContent?.includes(text));
+
+  describe('nhóm có tiêu đề', () => {
+    it('đối chứng dương: hai tiêu đề nhóm hiện khi menu mở', () => {
+      expect(rail().textContent).toContain('Quản lý trường học');
+      expect(rail().textContent).toContain('Báo cáo và thống kê');
+    });
+
+    it('thu gọn thì tiêu đề nhóm biến mất khỏi DOM', () => {
+      host.collapsed.set(true);
+      render();
+      expect(rail().textContent).not.toContain('Quản lý trường học');
+    });
+
+    it('nhãn phụ extraText hiện cạnh tên', () => {
+      expect(byText(rail(), 'Quản lý kỳ thi')!.textContent).toContain('beta');
+    });
+  });
+
+  describe('menu con', () => {
+    it('đối chứng dương: mục cha là nút aria-expanded, con chưa vẽ khi đóng', () => {
+      const parent = byText(rail(), 'Quản lý tài khoản')!;
+      expect(parent.tagName).toBe('BUTTON');
+      expect(parent.getAttribute('aria-expanded')).toBe('false');
+      expect(rail().textContent).not.toContain('Quản lý giáo viên');
+    });
+
+    it('bấm mục cha thì mở nhánh, con thụt cấp 2 (ps-10), bấm lại thì đóng', () => {
+      byText(rail(), 'Quản lý tài khoản')!.click();
+      render();
+
+      const child = byText(rail(), 'Quản lý giáo viên')!;
+      expect(child.tagName).toBe('A');
+      expect(child.className).toContain('ps-10');
+      expect(byText(rail(), 'Quản lý tài khoản')!.getAttribute('aria-expanded')).toBe('true');
+
+      byText(rail(), 'Quản lý tài khoản')!.click();
+      render();
+      expect(byText(rail(), 'Quản lý giáo viên')).toBeUndefined();
+    });
+
+    it('cấp 3 thụt ps-14', () => {
+      byText(rail(), 'Báo cáo')!.click();
+      render();
+      byText(rail(), 'Bài tập')!.click();
+      render();
+      expect(byText(rail(), 'Theo lớp')!.className).toContain('ps-14');
+    });
+  });
+
+  describe('mục đang chọn theo URL', () => {
+    it('đối chứng dương: vào trang con thì nhánh tự mở, con mang active + aria-current', async () => {
+      await go('/school/student');
+
+      const child = byText(rail(), 'Quản lý học sinh')!;
+      expect(child.className).toContain('ol-app-nav-item-active');
+      expect(child.getAttribute('aria-current')).toBe('page');
+      expect(byText(rail(), 'Quản lý giáo viên')!.className).not.toContain(
+        'ol-app-nav-item-active',
+      );
+    });
+
+    it('mục cha chứa trang đang mở: menu mở thì chỉ đậm chữ, thu gọn thì tô như mục chọn', async () => {
+      await go('/school/student');
+      const parent = () => byText(rail(), 'Quản lý tài khoản')!;
+      expect(parent().className).toContain('font-semibold');
+      expect(parent().className).not.toContain('ol-app-nav-item-active');
+
+      host.collapsed.set(true);
+      render();
+      expect(rail().querySelector('button[aria-label="Quản lý tài khoản"]')!.className).toContain(
+        'ol-app-nav-item-active',
+      );
+    });
+
+    it('trang cháu (cấp 3) mở cả hai tầng cha', async () => {
+      await go('/report/assignment/class?tab=2');
+      expect(byText(rail(), 'Theo lớp')!.className).toContain('ol-app-nav-item-active');
+    });
+
+    it('activeRoutes: trang chi tiết tính là mục "Quản lý kỳ thi"', async () => {
+      await go('/exam/detail/42');
+      expect(byText(rail(), 'Quản lý kỳ thi')!.className).toContain('ol-app-nav-item-active');
+    });
+
+    it('khớp theo đoạn đường dẫn, không theo chuỗi con: /schedule-x không sáng /schedule', async () => {
+      await go('/schedule-x');
+      expect(byText(rail(), 'Thời khoá biểu')!.className).not.toContain('ol-app-nav-item-active');
+    });
+
+    it('bấm mục cha khi thu gọn thì menu mở rộng và nhánh mở luôn', () => {
+      host.collapsed.set(true);
+      render();
+      (rail().querySelector('button[aria-label="Quản lý tài khoản"]') as HTMLButtonElement).click();
+      render();
+
+      expect(host.collapsed()).toBe(false);
+      expect(byText(rail(), 'Quản lý giáo viên')).toBeTruthy();
+    });
+  });
+
+  describe('khe đầu / chân menu', () => {
+    beforeEach(() => {
+      host.slots.set(true);
+      render();
+    });
+
+    it('đối chứng dương: olAppNavHeader dưới logo, olAppNavFooter cuối danh sách, variant rail', () => {
+      const header = rail().querySelector('.slot-header')!;
+      expect(header.getAttribute('data-variant')).toBe('rail');
+      expect(header.textContent!.trim()).toBe('HEADER');
+      expect(rail().querySelector('.slot-footer')!.textContent).toContain('Niên khoá');
+    });
+
+    it('khe đầu nhận trạng thái thu gọn', () => {
+      host.collapsed.set(true);
+      render();
+      expect(rail().querySelector('.slot-header')!.textContent!.trim()).toBe('h');
+    });
+
+    it('khay mobile cũng hiện hai khe, variant sheet', () => {
+      host.layout.set('mobile');
+      host.sheetOpen.set(true);
+      render();
+      const sheet = el().querySelector('[role="dialog"]')!;
+      expect(sheet.querySelector('.slot-header')!.getAttribute('data-variant')).toBe('sheet');
+      expect(sheet.querySelector('.slot-footer')).toBeTruthy();
+    });
+  });
+
+  describe('mobile', () => {
+    beforeEach(() => {
+      host.layout.set('mobile');
+      render();
+    });
+
+    it('đối chứng dương: thanh đáy chỉ nhận mục có route và KHÔNG có con', () => {
+      const bar = el().querySelector('nav[aria-label="Điều hướng chính"]')!;
+      const labels = [...bar.querySelectorAll('a')].map((a) => a.getAttribute('aria-label'));
+      expect(labels).toEqual(['Thời khoá biểu', 'Quản lý kỳ thi']);
+    });
+
+    it('khay giữ tiêu đề nhóm và mở được menu con mà KHÔNG đổi trạng thái thu gọn', () => {
+      host.collapsed.set(true);
+      host.sheetOpen.set(true);
+      render();
+      const sheet = el().querySelector('[role="dialog"]') as HTMLElement;
+      expect(sheet.textContent).toContain('Quản lý trường học');
+
+      byText(sheet, 'Quản lý tài khoản')!.click();
+      render();
+
+      expect(byText(sheet, 'Quản lý giáo viên')).toBeTruthy();
+      expect(host.collapsed()).toBe(true);
+      expect(host.sheetOpen()).toBe(true);
+    });
+  });
+});

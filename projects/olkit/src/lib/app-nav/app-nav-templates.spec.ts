@@ -23,11 +23,11 @@ const CONFIG: AppNavConfig = {
     {
       section: 'main',
       items: [
-        { id: 'a', label: 'Mục A', shortLabel: 'A', icon: 'calendar-add' },
-        { id: 'b', label: 'Mục B', icon: 'calendar-add' },
-        { id: 'c', label: 'Mục C', icon: 'calendar-add' },
-        { id: 'd', label: 'Mục D', icon: 'calendar-add' },
-        { id: 'e', label: 'Mục E', icon: 'calendar-add' },
+        { id: 'a', route: '/a', label: 'Mục A', shortLabel: 'A', icon: 'calendar-add' },
+        { id: 'b', route: '/b', label: 'Mục B', icon: 'calendar-add' },
+        { id: 'c', route: '/c', label: 'Mục C', icon: 'calendar-add' },
+        { id: 'd', route: '/d', label: 'Mục D', icon: 'calendar-add' },
+        { id: 'e', route: '/e', label: 'Mục E', icon: 'calendar-add' },
       ],
     },
     { section: 'footer', items: [{ id: 'z', label: 'Mục Z', icon: 'question-circle' }] },
@@ -138,7 +138,7 @@ describe('OlAppNav — template, menu tài khoản, mobile', () => {
       expect(el().textContent).toContain('Mục A');
     });
 
-    it('olAppNavItem thay ruột mọi mục menu dọc, vỏ <button> và tooltip vẫn của component', () => {
+    it('olAppNavItem thay ruột mọi mục menu dọc, vỏ <a>/<button> và tooltip vẫn của component', () => {
       host.customItem.set(true);
       render();
 
@@ -146,7 +146,7 @@ describe('OlAppNav — template, menu tài khoản, mobile', () => {
       expect(custom).toHaveLength(6);
       expect(custom[0].textContent).toContain('★ Mục A');
       expect(custom[0].getAttribute('data-variant')).toBe('rail');
-      expect(custom[0].closest('button')).toBeTruthy();
+      expect(custom[0].closest('a, button')).toBeTruthy();
     });
 
     it('ngữ cảnh mục báo đúng mục đang chọn theo activeId', () => {
@@ -331,9 +331,9 @@ describe('OlAppNav — template, menu tài khoản, mobile', () => {
     it('bấm một mục trong khay thì đóng khay', () => {
       host.sheetOpen.set(true);
       render();
-      const item = [...sheet()!.querySelectorAll('li button')].find((b) =>
+      const item = [...sheet()!.querySelectorAll('li a, li button')].find((b) =>
         b.textContent?.includes('Mục E'),
-      ) as HTMLButtonElement;
+      ) as HTMLElement;
       item.click();
       render();
 
