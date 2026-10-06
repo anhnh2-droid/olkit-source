@@ -85,9 +85,9 @@
   }
   <!-- ── Phần trên: logo + menu chính ───────────────────────────────── -->
   <!--
-    Đệm ngang 17px khi thu gọn: `<ul>` là flex-col nên `<li>` kéo giãn mục
-    con hết bề rộng, `size-9` một mình không thắng được. 70 − 17×2 = 36, đúng
-    ô vuông bằng chiều cao mục (36px — bản gọn 2026-10-06, trước 44px / 13px).
+    Đệm ngang 15px khi thu gọn: `<ul>` là flex-col nên `<li>` kéo giãn mục
+    con hết bề rộng, `size-10` một mình không thắng được. 70 − 15×2 = 40, đúng
+    ô vuông bằng chiều cao mục (40px — bản gọn 2026-10-06, Figma 44px / 13px).
 
     `overflow-hidden` đặt ở VÙNG CON, không ở `<nav>`: `<nav>` phải cho tooltip
     của thanh kéo tràn ra ngoài mép, nhưng nội dung vẫn cần bị cắt theo bo góc
@@ -95,7 +95,7 @@
   -->
   <div
     class="flex min-h-0 flex-1 flex-col gap-5 overflow-hidden rounded-t-2xl"
-    [class]="collapsed() ? 'px-[17px]' : 'px-4'"
+    [class]="collapsed() ? 'px-[15px]' : 'px-4'"
   >
     <div class="flex items-center justify-center">
       @if (logoDef(); as logo) {
@@ -164,7 +164,7 @@
   <!-- ── Phần dưới: menu phụ + thẻ tài khoản ────────────────────────── -->
   <div
     class="flex shrink-0 flex-col gap-1 overflow-hidden rounded-b-2xl pt-2 pb-4"
-    [class]="collapsed() ? 'px-[17px]' : 'px-4'"
+    [class]="collapsed() ? 'px-[15px]' : 'px-4'"
   >
     @if (showDivider()) {
       <!-- `aria-hidden`: đường kẻ là dấu hiệu nhìn, trình đọc màn hình không cần -->

@@ -181,14 +181,14 @@ describe('OlAppNav — nhóm, menu con, khe đầu/chân', () => {
       expect(byText(rail(), 'Quản lý giáo viên')).toBeUndefined();
     });
 
-    it('cha và con CÙNG cỡ: cao 36px (h-9), chữ 14px — người dùng yêu cầu 2026-10-06', () => {
+    it('cha và con CÙNG cỡ: cao 40px (h-10), chữ 16px — người dùng yêu cầu 2026-10-06', () => {
       byText(rail(), 'Quản lý tài khoản')!.click();
       render();
       const parent = byText(rail(), 'Quản lý tài khoản')!.className;
       const child = byText(rail(), 'Quản lý giáo viên')!.className;
       for (const cls of [parent, child]) {
-        expect(cls).toContain('h-9');
-        expect(cls).toContain('text-sm');
+        expect(cls).toContain('h-10');
+        expect(cls).toContain('text-base');
       }
     });
 

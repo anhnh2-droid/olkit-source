@@ -298,10 +298,10 @@ export class OlAppNav {
   /**
    * Khoảng cách popup tài khoản → thẻ, để popup nằm HẲN ngoài sidebar, cách
    * mép 8px. Thẻ thụt trong sidebar: mở rộng đệm 16px (`px-4`, bản gọn);
-   * thu gọn nút giữa khung 70px còn 17px. Đo 2026-10-06 sau bản gọn: khe 8px
+   * thu gọn nút giữa khung 70px còn 15px. Đo 2026-10-06 sau bản gọn: khe 8px
    * ở cả hai trạng thái (offset 8 cố định từng làm popup chồng mép sidebar).
    */
-  readonly userMenuOffset = computed(() => (this.collapsed() ? 25 : 24));
+  readonly userMenuOffset = computed(() => (this.collapsed() ? 23 : 24));
 
   /** Menu tài khoản đã chốt: `user.actions`, hoặc mặc định khi không khai. */
   readonly userActions = computed<readonly AppNavUserAction[]>(
@@ -511,17 +511,17 @@ export class OlAppNav {
      * vuông 44px cho đều với chiều cao.
      */
     /**
-     * GỌN (người dùng yêu cầu 2026-10-06, lệch Figma 44px có chủ ý): MỌI cấp
-     * cao 36px (`h-9`), chữ 14px — cha và con bằng nhau. Cấp 1 đệm ngang 10px;
-     * cấp 2 · 3 không icon, thụt 40 · 56px để chữ thẳng hàng chữ cấp 1
-     * (đệm 10 + icon 20 + khe 10 = 40). Thu gọn: ô vuông 36px.
+     * GỌN (người dùng chọn 2026-10-06, lệch Figma 44px có chủ ý; bản 36px/14px
+     * "bé quá"): MỌI cấp cao 40px (`h-10`), chữ 16px — cha và con bằng nhau.
+     * Cấp 1 đệm ngang 10px; cấp 2 · 3 không icon, thụt 40 · 56px để chữ thẳng
+     * hàng chữ cấp 1 (đệm 10 + icon 20 + khe 10 = 40). Thu gọn: ô vuông 40px.
      */
     const base =
       level > 1
-        ? `flex h-9 items-center gap-2.5 rounded-md pe-2.5 text-sm transition-colors ol-app-nav-item ${level === 2 ? 'ps-10' : 'ps-14'}`
+        ? `flex h-10 items-center gap-2.5 rounded-md pe-2.5 text-base transition-colors ol-app-nav-item ${level === 2 ? 'ps-10' : 'ps-14'}`
         : this.collapsed()
-          ? 'mx-auto flex size-9 shrink-0 items-center justify-center rounded-md text-sm transition-colors ol-app-nav-item'
-          : 'flex h-9 items-center gap-2.5 rounded-md px-2.5 text-sm transition-colors ol-app-nav-item';
+          ? 'mx-auto flex size-10 shrink-0 items-center justify-center rounded-md text-base transition-colors ol-app-nav-item'
+          : 'flex h-10 items-center gap-2.5 rounded-md px-2.5 text-base transition-colors ol-app-nav-item';
     if (item.disabled) return `${base} opacity-40 pointer-events-none`;
 
     /**
