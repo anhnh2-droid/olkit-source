@@ -28,6 +28,7 @@ import {
 import { AuthService } from '../../../../core/services/auth.service';
 import { SchoolYearStore } from '../../../../core/services/school-year.store';
 import { ColorSchemeService } from '../../../../core/services/color-scheme.service';
+import { APP_VERSION } from '../../../../shared/models/app-version';
 import { COLOR_SCHEME_LABELS, type ColorSchemeMode } from '../../../../shared/models/color-scheme';
 import {
   ALL_ROLES,
@@ -114,6 +115,17 @@ export class SidebarNav {
 
   /** Niên khoá đang chọn — đổi ở popup "Đổi niên khoá" (`SchoolYearStore`). */
   readonly schoolYear = inject(SchoolYearStore).label;
+
+  // ── Có gì mới (nhật ký thay đổi) ────────────────────────────────────
+
+  /** Phiên bản app — hiện cạnh "Có gì mới". */
+  readonly appVersion = APP_VERSION;
+  /** Mục giả để phát qua `select()` — `MainLayout.onUserAction` mở popup. */
+  readonly changelogAction: AppNavUserAction = {
+    id: 'changelog',
+    label: 'Có gì mới',
+    icon: 'solar:notes-linear',
+  };
 
   // ── Giao diện Sáng / Tối / Hệ thống ─────────────────────────────────
 

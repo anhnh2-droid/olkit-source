@@ -23,6 +23,7 @@ import { DialogService } from '../../core/services/dialog.service';
 import { LoadingService } from '../../core/services/loading.service';
 import { NotifyService } from '../../core/services/notify.service';
 import { AccountPasswordModal } from './account-password-modal/account-password-modal';
+import { ChangelogModal } from './changelog-modal/changelog-modal';
 import { Headerbar } from './headerbar/headerbar';
 import { SchoolYearModal } from './school-year-modal/school-year-modal';
 import { NAV_MENUS, USER_ACTIONS } from './sidebars/menus/nav-menus';
@@ -71,6 +72,7 @@ import { Sidebars } from './sidebars/sidebars';
     Headerbar,
     AccountPasswordModal,
     SchoolYearModal,
+    ChangelogModal,
   ],
   templateUrl: './main-layout.html',
   styleUrl: './main-layout.css',
@@ -126,6 +128,8 @@ export class MainLayout {
   /** Popup Đổi mật khẩu / Đổi niên khoá — mở từ menu tài khoản. */
   readonly passwordOpen = signal<boolean>(false);
   readonly schoolYearOpen = signal<boolean>(false);
+  /** Popup "Có gì mới" — nhật ký thay đổi app. */
+  readonly changelogOpen = signal<boolean>(false);
 
   // ── Người dùng và menu ─────────────────────────────────────────────
 
@@ -263,6 +267,9 @@ export class MainLayout {
         return;
       case 'change-school-year':
         this.schoolYearOpen.set(true);
+        return;
+      case 'changelog':
+        this.changelogOpen.set(true);
         return;
       case 'logout': {
         const confirmed = await this.dialog.confirm({

@@ -153,7 +153,8 @@ function expectedHome(fileName, source) {
     if (fileName.endsWith('.store.ts') || fileName.endsWith('.service.ts')) return 'core/services';
     return 'core/services — đặt tên *.service.ts hoặc *.store.ts';
   }
-  if (/from\s+['"][^'"]+\.json['"]/.test(s)) return 'core/data';
+  // Đọc JSON: import tĩnh `from './x.json'` hoặc nạp lười `import('./x.json')`.
+  if (/(from\s+|import\s*\(\s*)['"][^'"]+\.json['"]/.test(s)) return 'core/data';
   if (
     /^export\s+(async\s+)?function\b/m.test(s) ||
     /^export\s+const\s+\w+\s*=\s*(async\s*)?\(/m.test(s)
@@ -190,6 +191,7 @@ function selfTest() {
     ['a.service.ts', "@Injectable({ providedIn: 'root' })\nexport class A {}", 'core/services'],
     ['a-data.ts', "import X from './a.json';\nexport const A = X;", 'core/data'],
     ['a-builder.ts', "import X from './a.json';\nexport function build() {}", 'core/data'],
+    ['a-data.ts', "export async function load() { return import('./a.json'); }", 'core/data'],
     ['a-format.ts', "export function format(x: number) { return ''; }", 'shared/utils'],
     ['a.ts', 'export const f = (x: number) => x;', 'shared/utils'],
     ['a.types.ts', 'export interface A { x: number }\nexport type B = 1;', 'shared/models'],

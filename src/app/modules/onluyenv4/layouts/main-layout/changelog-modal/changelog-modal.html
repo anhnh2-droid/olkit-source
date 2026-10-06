@@ -1,0 +1,39 @@
+<ol-modal
+  [(isOpen)]="isOpen"
+  title="Có gì mới"
+  [description]="'Ôn Luyện v4 · phiên bản ' + version"
+  size="lg"
+>
+  @if (releases(); as list) {
+    <ol-accordion variant="bordered">
+      @for (release of list; track release.version) {
+        <ol-accordion-item [title]="releaseTitle(release)" [isOpen]="$first">
+          <p class="mb-3 text-sm text-body">{{ release.summary }}</p>
+          <ul class="flex flex-col gap-3">
+            @for (change of release.changes; track $index) {
+              <li class="flex flex-col gap-1">
+                <div class="flex items-start gap-2">
+                  <ol-badge size="xs" [color]="typeColors[change.type]" class="shrink-0">
+                    {{ typeLabels[change.type] }}
+                  </ol-badge>
+                  <span class="min-w-0 flex-1 text-sm text-heading">{{ change.text }}</span>
+                  @if (change.commit) {
+                    <code class="shrink-0 text-xs text-body-subtle">{{ change.commit }}</code>
+                  }
+                </div>
+                @if (change.files.length) {
+                  <!-- File đã sửa — đường dẫn tính từ gốc module onluyenv4 -->
+                  <ul class="ms-1 border-s border-default ps-3 font-mono text-xs text-body-subtle">
+                    @for (file of change.files; track file) {
+                      <li class="break-all">{{ file }}</li>
+                    }
+                  </ul>
+                }
+              </li>
+            }
+          </ul>
+        </ol-accordion-item>
+      }
+    </ol-accordion>
+  }
+</ol-modal>

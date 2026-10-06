@@ -190,6 +190,9 @@ describe('MainLayout', () => {
       await component.onUserAction({ id: 'change-school-year', label: 'Đổi niên khoá', icon: 'x' });
       expect(component.schoolYearOpen()).toBe(true);
 
+      await component.onUserAction({ id: 'changelog', label: 'Có gì mới', icon: 'x' });
+      expect(component.changelogOpen()).toBe(true);
+
       expect(navigate).not.toHaveBeenCalled();
     });
 

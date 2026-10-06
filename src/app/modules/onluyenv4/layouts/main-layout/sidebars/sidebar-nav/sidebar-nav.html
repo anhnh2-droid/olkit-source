@@ -188,6 +188,17 @@
       }
 
       <!--
+        Có gì mới · phiên bản app — mở popup nhật ký thay đổi (`MainLayout`
+        bắt id `changelog`). Nằm trên Đăng xuất (popup) / cuối khay (mobile).
+      -->
+      <ol-dropdown-item
+        icon="solar:notes-linear"
+        label="Có gì mới"
+        [secondaryText]="'v' + appVersion"
+        (itemClick)="select(changelogAction)"
+      />
+
+      <!--
         Đăng xuất (mục danger) ở DƯỚI CÙNG popup desktop. Khay mobile (`part:
         'bottom'`) KHÔNG vẽ: `ol-app-nav` đã đặt nó thành nút icon đỏ cạnh avatar
         ở đầu khay (người dùng 2026-10-06).
