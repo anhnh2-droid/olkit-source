@@ -26,6 +26,14 @@ const TEACHER_MENU: AppNavConfig = {
 
 ### Sửa lỗi
 
+**Nút chỉ-icon không bấm được trên điện thoại.** `olTooltip` gọi
+`preventDefault()` ở `touchstart` — trình duyệt huỷ luôn cú `click` sinh từ cú
+chạm. Mọi `ol-button` chỉ-icon tự gắn tooltip từ `ariaLabel`, nên chạm vào không
+có tác dụng (gặp ở bộ chọn Giao diện trong khay menu). Nay: chạm nhanh là bấm,
+không hiện tooltip; **nhấn giữ 500ms** mới hiện tooltip (tự ẩn sau 2s); vuốt huỷ
+nhấn giữ; `mouseenter`/`focus` trình duyệt tự sinh ngay sau cú chạm không bật
+tooltip.
+
 **`ol-app-nav` — khay mobile không còn dải trống.** Khe `olAppNavHeader` /
 `olAppNavFooter` có template nhưng không vẽ gì (vd. bộ chọn vai chỉ hiện với
 tài khoản hai vai) để lại một dải 24px kẹp giữa hai đường kẻ; khung bọc nay ẩn

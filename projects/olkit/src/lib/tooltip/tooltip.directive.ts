@@ -61,6 +61,10 @@ export class OlTooltipDirective implements OnDestroy {
   private showTimeout?: ReturnType<typeof setTimeout>;
   private hideTimeout?: ReturnType<typeof setTimeout>;
   private touchTimeout?: ReturnType<typeof setTimeout>;
+  /** Hẹn hiện tooltip khi NHẤN GIỮ — huỷ nếu nhấc tay sớm (chạm nhanh). */
+  private longPressTimeout?: ReturnType<typeof setTimeout>;
+  /** Mốc chạm gần nhất — bỏ qua mouseenter/focus trình duyệt tự sinh sau cú chạm. */
+  private lastTouchAt = 0;
   private tooltipComponent?: ComponentRef<OlTooltip>;
   private tooltipElement?: HTMLElement;
   private cleanupAutoUpdate?: () => void;
@@ -72,6 +76,7 @@ export class OlTooltipDirective implements OnDestroy {
   private blurListener?: () => void;
   private touchStartListener?: () => void;
   private touchEndListener?: () => void;
+  private touchCancelListeners: (() => void)[] = [];
 
   constructor() {
     // Setup event listeners
@@ -98,7 +103,7 @@ export class OlTooltipDirective implements OnDestroy {
 
     // Mouse events
     this.mouseEnterListener = this.renderer.listen(element, 'mouseenter', () => {
-      if (!this.tooltipDisabled()) {
+      if (!this.tooltipDisabled() && !this.fromRecentTouch()) {
         this.scheduleShow();
       }
     });
@@ -109,7 +114,7 @@ export class OlTooltipDirective implements OnDestroy {
 
     // Focus events (keyboard accessibility)
     this.focusListener = this.renderer.listen(element, 'focus', () => {
-      if (!this.tooltipDisabled()) {
+      if (!this.tooltipDisabled() && !this.fromRecentTouch()) {
         this.show(); // Show immediately on focus
       }
     });
@@ -118,30 +123,49 @@ export class OlTooltipDirective implements OnDestroy {
       this.hide(true); // Hide immediately on blur
     });
 
-    // Touch events (mobile support)
+    // Touch: chạm NHANH là bấm — không hiện tooltip, KHÔNG preventDefault.
+    // Bản trước gọi `preventDefault()` ở touchstart: trình duyệt huỷ luôn cú
+    // `click` sinh từ cú chạm, nên MỌI `ol-button` chỉ-icon (tự gắn tooltip
+    // từ `ariaLabel`) không bấm được trên điện thoại (đo 2026-10-06: bộ chọn
+    // Giao diện trong khay menu onluyenv4). Tooltip chỉ hiện khi NHẤN GIỮ
+    // 500ms, tự ẩn sau 2s.
     this.touchStartListener = this.renderer.listen(
       element,
       'touchstart',
-      (event: TouchEvent) => {
-        if (!this.tooltipDisabled()) {
-          event.preventDefault();
+      () => {
+        this.lastTouchAt = Date.now();
+        if (this.tooltipDisabled()) return;
+        this.clearLongPress();
+        this.longPressTimeout = setTimeout(() => {
+          this.longPressTimeout = undefined;
           this.show();
-          // Auto-hide after 2s on touch
-          this.touchTimeout = setTimeout(() => {
-            this.hide();
-          }, 2000);
-        }
+          this.touchTimeout = setTimeout(() => this.hide(), 2000);
+        }, 500);
       },
-      { passive: false },
+      { passive: true },
     );
 
-    this.touchEndListener = this.renderer.listen(element, 'touchend', () => {
-      // Clear touch timeout if user lifts finger early
-      if (this.touchTimeout) {
-        clearTimeout(this.touchTimeout);
-        this.touchTimeout = undefined;
-      }
-    });
+    const endTouch = () => {
+      this.lastTouchAt = Date.now();
+      this.clearLongPress();
+    };
+    this.touchEndListener = this.renderer.listen(element, 'touchend', endTouch);
+    this.touchCancelListeners = [
+      this.renderer.listen(element, 'touchcancel', endTouch),
+      this.renderer.listen(element, 'touchmove', endTouch, { passive: true }),
+    ];
+  }
+
+  /** Sự kiện chuột/focus này có phải do cú chạm vừa rồi sinh ra không (≤ 800ms). */
+  private fromRecentTouch(): boolean {
+    return Date.now() - this.lastTouchAt < 800;
+  }
+
+  private clearLongPress(): void {
+    if (this.longPressTimeout) {
+      clearTimeout(this.longPressTimeout);
+      this.longPressTimeout = undefined;
+    }
   }
 
   /**
@@ -154,6 +178,7 @@ export class OlTooltipDirective implements OnDestroy {
     this.blurListener?.();
     this.touchStartListener?.();
     this.touchEndListener?.();
+    this.touchCancelListeners.forEach((off) => off());
   }
 
   /**
@@ -370,6 +395,7 @@ export class OlTooltipDirective implements OnDestroy {
       clearTimeout(this.touchTimeout);
       this.touchTimeout = undefined;
     }
+    this.clearLongPress();
 
     // Destroy tooltip
     this.destroyTooltip();
