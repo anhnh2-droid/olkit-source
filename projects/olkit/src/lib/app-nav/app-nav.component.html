@@ -21,7 +21,7 @@
 -->
 <nav
   [class]="
-    'relative h-full flex-col justify-between rounded-2xl pt-6 transition-[width] duration-200 ' +
+    'relative h-full flex-col justify-between rounded-2xl pt-5 transition-[width] duration-200 ' +
     railDisplay()
   "
   style="
@@ -85,17 +85,17 @@
   }
   <!-- ── Phần trên: logo + menu chính ───────────────────────────────── -->
   <!--
-    Đệm ngang 13px khi thu gọn, KHÔNG phải 12px: `<ul>` là flex-col nên `<li>`
-    kéo giãn mục con hết bề rộng, `size-11` không thắng được. 70 − 13×2 = 44,
-    đúng ô vuông bằng chiều cao mục. Đệm 12px cho ra 46×44, lệch một chiều.
+    Đệm ngang 17px khi thu gọn: `<ul>` là flex-col nên `<li>` kéo giãn mục
+    con hết bề rộng, `size-9` một mình không thắng được. 70 − 17×2 = 36, đúng
+    ô vuông bằng chiều cao mục (36px — bản gọn 2026-10-06, trước 44px / 13px).
 
     `overflow-hidden` đặt ở VÙNG CON, không ở `<nav>`: `<nav>` phải cho tooltip
     của thanh kéo tràn ra ngoài mép, nhưng nội dung vẫn cần bị cắt theo bo góc
     24px — nhãn dài ở bề rộng 70px sẽ thò ra khỏi khung bo.
   -->
   <div
-    class="flex min-h-0 flex-1 flex-col gap-7 overflow-hidden rounded-t-2xl"
-    [class]="collapsed() ? 'px-[13px]' : 'px-5'"
+    class="flex min-h-0 flex-1 flex-col gap-5 overflow-hidden rounded-t-2xl"
+    [class]="collapsed() ? 'px-[17px]' : 'px-4'"
   >
     <div class="flex items-center justify-center">
       @if (logoDef(); as logo) {
@@ -136,12 +136,12 @@
       biết còn nữa. Thanh mặc định xám đặc thì chướng trên nền navy.
     -->
     <div
-      class="-me-3 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto pe-2 [scrollbar-color:rgb(255_255_255/0.3)_transparent] [scrollbar-width:thin]"
+      class="-me-3 flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto pe-2 [scrollbar-color:rgb(255_255_255/0.3)_transparent] [scrollbar-width:thin]"
     >
       @for (group of mainGroups(); track $index) {
-        <div class="flex flex-col gap-2">
+        <div class="flex flex-col gap-1">
           @if (group.label && !collapsed()) {
-            <p class="px-2.5 pt-1 text-xs font-bold uppercase tracking-wide text-white/70">
+            <p class="px-2.5 pt-1 pb-0.5 text-xs font-bold uppercase tracking-wide text-white/70">
               {{ group.label }}
             </p>
           }
@@ -163,8 +163,8 @@
 
   <!-- ── Phần dưới: menu phụ + thẻ tài khoản ────────────────────────── -->
   <div
-    class="flex shrink-0 flex-col gap-[7px] overflow-hidden rounded-b-2xl pt-3 pb-5"
-    [class]="collapsed() ? 'px-[13px]' : 'px-5'"
+    class="flex shrink-0 flex-col gap-1 overflow-hidden rounded-b-2xl pt-2 pb-4"
+    [class]="collapsed() ? 'px-[17px]' : 'px-4'"
   >
     @if (showDivider()) {
       <!-- `aria-hidden`: đường kẻ là dấu hiệu nhìn, trình đọc màn hình không cần -->
@@ -193,7 +193,7 @@
       Mục hành động tự đóng qua `select()` / `close()` của ngữ cảnh.
     -->
     @if (config().user; as user) {
-      <div class="mt-[30px] flex" [class]="collapsed() ? 'justify-center' : ''">
+      <div class="mt-2 flex" [class]="collapsed() ? 'justify-center' : ''">
         @if (userActions().length > 0 || userMenuDef()) {
           <ol-dropdown
             class="min-w-0"
@@ -425,7 +425,7 @@
   thu gọn; thu gọn thì menu con hiện NỔI cạnh mục cha (xem `#navItem`).
 -->
 <ng-template #navTree let-items let-level="level">
-  <ul class="flex flex-col" [class]="level === 1 ? 'gap-2' : 'mt-1 gap-1'">
+  <ul class="flex flex-col gap-1" [class]="level === 1 ? '' : 'mt-1'">
     @for (item of items; track item.id) {
       <li>
         <ng-container

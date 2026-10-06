@@ -297,11 +297,11 @@ export class OlAppNav {
 
   /**
    * Khoảng cách popup tài khoản → thẻ, để popup nằm HẲN ngoài sidebar, cách
-   * mép 8px. Thẻ thụt trong sidebar: mở rộng đệm 20px (`px-5`); thu gọn nút
-   * 48px giữa khung 70px, đo thực còn 15px. Đo 2026-10-06: offset 8 cố định làm popup
-   * chồng lên mép sidebar 12px / 7px.
+   * mép 8px. Thẻ thụt trong sidebar: mở rộng đệm 16px (`px-4`, bản gọn);
+   * thu gọn nút giữa khung 70px còn 17px. Đo 2026-10-06 sau bản gọn: khe 8px
+   * ở cả hai trạng thái (offset 8 cố định từng làm popup chồng mép sidebar).
    */
-  readonly userMenuOffset = computed(() => (this.collapsed() ? 23 : 28));
+  readonly userMenuOffset = computed(() => (this.collapsed() ? 25 : 24));
 
   /** Menu tài khoản đã chốt: `user.actions`, hoặc mặc định khi không khai. */
   readonly userActions = computed<readonly AppNavUserAction[]>(
@@ -511,16 +511,17 @@ export class OlAppNav {
      * vuông 44px cho đều với chiều cao.
      */
     /**
-     * Cấp 2 · 3: cao 36px, chữ 14px, thụt vào 40 · 56px (thẳng hàng chữ cấp
-     * trên: icon 24 + khe 8 + đệm 10 ≈ 40), không icon — theo code-demo
-     * loop-web (`.school-admin-child` / `-grandchild`).
+     * GỌN (người dùng yêu cầu 2026-10-06, lệch Figma 44px có chủ ý): MỌI cấp
+     * cao 36px (`h-9`), chữ 14px — cha và con bằng nhau. Cấp 1 đệm ngang 10px;
+     * cấp 2 · 3 không icon, thụt 40 · 56px để chữ thẳng hàng chữ cấp 1
+     * (đệm 10 + icon 20 + khe 10 = 40). Thu gọn: ô vuông 36px.
      */
     const base =
       level > 1
-        ? `flex min-h-9 items-center gap-2 rounded-md py-1.5 pe-2.5 text-sm transition-colors ol-app-nav-item ${level === 2 ? 'ps-10' : 'ps-14'}`
+        ? `flex h-9 items-center gap-2.5 rounded-md pe-2.5 text-sm transition-colors ol-app-nav-item ${level === 2 ? 'ps-10' : 'ps-14'}`
         : this.collapsed()
-          ? 'mx-auto flex size-11 shrink-0 items-center justify-center rounded-md text-base transition-colors ol-app-nav-item'
-          : 'flex h-11 items-center gap-2 rounded-md p-2.5 text-base transition-colors ol-app-nav-item';
+          ? 'mx-auto flex size-9 shrink-0 items-center justify-center rounded-md text-sm transition-colors ol-app-nav-item'
+          : 'flex h-9 items-center gap-2.5 rounded-md px-2.5 text-sm transition-colors ol-app-nav-item';
     if (item.disabled) return `${base} opacity-40 pointer-events-none`;
 
     /**

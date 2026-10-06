@@ -181,6 +181,17 @@ describe('OlAppNav — nhóm, menu con, khe đầu/chân', () => {
       expect(byText(rail(), 'Quản lý giáo viên')).toBeUndefined();
     });
 
+    it('cha và con CÙNG cỡ: cao 36px (h-9), chữ 14px — người dùng yêu cầu 2026-10-06', () => {
+      byText(rail(), 'Quản lý tài khoản')!.click();
+      render();
+      const parent = byText(rail(), 'Quản lý tài khoản')!.className;
+      const child = byText(rail(), 'Quản lý giáo viên')!.className;
+      for (const cls of [parent, child]) {
+        expect(cls).toContain('h-9');
+        expect(cls).toContain('text-sm');
+      }
+    });
+
     it('cấp 3 thụt ps-14', () => {
       byText(rail(), 'Báo cáo')!.click();
       render();
