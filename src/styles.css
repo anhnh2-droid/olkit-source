@@ -1,11 +1,18 @@
 @import 'tailwindcss';
 /*
   Tailwind v4 tự quét MỌI file không bị gitignore để tìm class — kể cả test.
-  Chuỗi selector trong e2e (`'[role="menu"]:visible'`) bị đọc như class tuỳ ý
-  và sinh ra CSS sai cú pháp: build báo 2 cảnh báo `Unexpected "="` (đo
-  2026-09-29). Test không vẽ giao diện nên loại khỏi phạm vi quét.
+  Selector Playwright trong e2e (thuộc tính role bằng menu, kèm hậu tố
+  visible) bị đọc như class tuỳ ý và sinh ra CSS sai cú pháp: build báo
+  cảnh báo `Unexpected "="` (đo 2026-09-29). Test không vẽ giao diện nên loại
+  khỏi phạm vi quét.
+
+  KHÔNG chép nguyên chuỗi selector đó vào chú thích này: Tailwind quét cả
+  file CSS, và chính chú thích bản trước (có chuỗi trong ngoặc) làm cảnh báo
+  còn nguyên sau khi đã loại e2e — đo 2026-10-06.
 */
 @source not '../e2e';
+/* CHANGELOG ghi lại đúng chuỗi selector đó khi mô tả bản sửa — cũng bị quét. */
+@source not '../CHANGELOG.md';
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* Năm lớp token nay nằm TRONG thư viện để vào được gói NPM — docs app dùng
