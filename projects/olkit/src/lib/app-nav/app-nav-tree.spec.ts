@@ -57,6 +57,14 @@ const CONFIG: AppNavConfig = {
                 { id: 'by-class', label: 'Theo lớp', icon: '', route: '/report/assignment/class' },
               ],
             },
+            {
+              id: 'mastery',
+              label: 'Tự luyện',
+              icon: '',
+              children: [
+                { id: 'by-grade', label: 'Theo mức độ', icon: '', route: '/report/mastery/grade' },
+              ],
+            },
           ],
         },
         {
@@ -220,6 +228,87 @@ describe('OlAppNav — nhóm, menu con, khe đầu/chân', () => {
     it('khớp theo đoạn đường dẫn, không theo chuỗi con: /schedule-x không sáng /schedule', async () => {
       await go('/schedule-x');
       expect(byText(rail(), 'Thời khoá biểu')!.className).not.toContain('ol-app-nav-item-active');
+    });
+  });
+
+  describe('chỉ mở một nhánh mỗi cấp (accordion)', () => {
+    const open = (label: string) => {
+      byText(rail(), label)!.click();
+      render();
+    };
+    const expanded = (label: string) => byText(rail(), label)!.getAttribute('aria-expanded');
+
+    it('đối chứng dương: mở hai mục cha khác nhóm thì mục mở trước tự đóng', () => {
+      open('Quản lý tài khoản');
+      expect(expanded('Quản lý tài khoản')).toBe('true');
+
+      open('Báo cáo');
+      expect(expanded('Báo cáo')).toBe('true');
+      expect(expanded('Quản lý tài khoản')).toBe('false');
+      expect(byText(rail(), 'Quản lý giáo viên')).toBeUndefined();
+    });
+
+    it('mục cha đang mở giữ nền nổi + chữ đậm; đóng thì mất', () => {
+      open('Quản lý tài khoản');
+      const cls = () => byText(rail(), 'Quản lý tài khoản')!.className;
+      expect(cls()).toContain('ol-app-nav-item-open');
+      expect(cls()).toContain('font-semibold');
+      expect(cls()).toMatch(/(^| )bg-\[var\(--bg-app-nav-hover/);
+      expect(cls()).not.toContain('ol-app-nav-item-active');
+
+      open('Quản lý tài khoản');
+      expect(cls()).not.toContain('ol-app-nav-item-open');
+    });
+
+    it('cấp 2 đang mở dùng nền nhạt hơn cấp 1 (bg-white/10)', () => {
+      open('Báo cáo');
+      open('Bài tập');
+      expect(byText(rail(), 'Bài tập')!.className).toContain('bg-white/10');
+    });
+
+    it('cấp 2: mở "Tự luyện" thì "Bài tập" cùng cha đóng', () => {
+      open('Báo cáo');
+      open('Bài tập');
+      expect(byText(rail(), 'Theo lớp')).toBeTruthy();
+
+      open('Tự luyện');
+      expect(byText(rail(), 'Theo mức độ')).toBeTruthy();
+      expect(byText(rail(), 'Theo lớp')).toBeUndefined();
+      expect(expanded('Báo cáo')).toBe('true');
+    });
+
+    it('đóng mục cha thì đóng luôn nhánh con — mở lại thấy con đang đóng', () => {
+      open('Báo cáo');
+      open('Bài tập');
+      open('Báo cáo');
+      open('Báo cáo');
+
+      expect(expanded('Bài tập')).toBe('false');
+      expect(byText(rail(), 'Theo lớp')).toBeUndefined();
+    });
+
+    it('đổi trang thì chỉ còn mở đúng đường tới trang đó', async () => {
+      open('Quản lý tài khoản');
+      await go('/report/assignment/class');
+
+      expect(expanded('Quản lý tài khoản')).toBe('false');
+      expect(expanded('Báo cáo')).toBe('true');
+      expect(expanded('Bài tập')).toBe('true');
+      expect(expanded('Tự luyện')).toBe('false');
+    });
+
+    it('khay mobile theo cùng luật', () => {
+      host.layout.set('mobile');
+      host.sheetOpen.set(true);
+      render();
+      const sheet = el().querySelector('[role="dialog"]') as HTMLElement;
+      byText(sheet, 'Quản lý tài khoản')!.click();
+      render();
+      byText(sheet, 'Báo cáo')!.click();
+      render();
+
+      expect(byText(sheet, 'Quản lý giáo viên')).toBeUndefined();
+      expect(byText(sheet, 'Bài tập')).toBeTruthy();
     });
   });
 

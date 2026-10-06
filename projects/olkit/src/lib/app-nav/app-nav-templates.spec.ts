@@ -103,7 +103,7 @@ describe('OlAppNav — template, menu tài khoản, mobile', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Host],
-      providers: [provideRouter([])],
+      providers: [provideRouter([{ path: '**', children: [] }])],
     }).compileComponents();
     fixture = TestBed.createComponent(Host);
     host = fixture.componentInstance;

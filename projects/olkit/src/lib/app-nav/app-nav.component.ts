@@ -136,17 +136,18 @@ export class OlAppNav {
   constructor() {
     /**
      * Vào trang nào thì mở sẵn nhánh chứa trang đó — người dùng mở link trực
-     * tiếp vẫn thấy mình đang ở đâu trong cây. Chỉ THÊM, không đóng nhánh
-     * người dùng tự mở.
+     * tiếp vẫn thấy mình đang ở đâu trong cây.
+     *
+     * Mỗi lần ĐỔI TRANG, các nhánh mở = đúng đường tới trang đó (THAY, không
+     * cộng dồn) — giữ luật "chỉ một nhánh mở mỗi cấp" kể cả khi điều hướng
+     * từ menu nổi, liên kết trong trang hay nút Back.
      */
     effect(() => {
       this.currentUrl();
       const ids = this.activeAncestorIds(this.allGroups().flatMap((g) => g.items));
-      if (ids.length === 0) return;
-      this.expandedIds.update((set) => {
-        if (ids.every((id) => set.has(id))) return set;
-        return new Set([...set, ...ids]);
-      });
+      this.expandedIds.update((set) =>
+        set.size === ids.length && ids.every((id) => set.has(id)) ? set : new Set(ids),
+      );
     });
 
     /**
@@ -369,12 +370,27 @@ export class OlAppNav {
     return !!item.children?.length && this.expandedIds().has(item.id);
   }
 
-  /** Mở / đóng một nhánh (menu dọc đang mở, hoặc khay mobile). */
+  /**
+   * Mở / đóng một nhánh (menu dọc đang mở, hoặc khay mobile).
+   *
+   * Kiểu ACCORDION — mỗi cấp chỉ một nhánh mở: mở một mục thì đóng các mục
+   * CÙNG CẤP (kèm mọi nhánh con của chúng). Cấp 1 tính chung mọi nhóm, cả
+   * nhóm `footer`; cấp 2 · 3 tính trong cùng mục cha. Menu dài (Quản trị
+   * trường 5 nhóm) mà mở nhiều nhánh một lúc thì cuộn mãi không hết.
+   */
   toggleExpand(item: AppNavItem): void {
     this.expandedIds.update((set) => {
       const next = new Set(set);
-      if (next.has(item.id)) next.delete(item.id);
-      else next.add(item.id);
+      if (next.has(item.id)) {
+        for (const id of AppNavTreeIds.subtree(item)) next.delete(id);
+        return next;
+      }
+      const roots = this.allGroups().flatMap((g) => g.items);
+      for (const sibling of AppNavTreeIds.siblings(roots, item.id)) {
+        if (sibling.id === item.id) continue;
+        for (const id of AppNavTreeIds.subtree(sibling)) next.delete(id);
+      }
+      next.add(item.id);
       return next;
     });
   }
@@ -500,14 +516,30 @@ export class OlAppNav {
     if (item.disabled) return `${base} opacity-40 pointer-events-none`;
 
     /**
-     * Mục cha chứa trang đang mở: đang thu gọn thì tô như mục chọn (con bị
-     * giấu, chỉ còn cha để chỉ chỗ); đang mở thì chỉ đậm chữ — nền vàng để
-     * cho đúng mục con.
+     * Mục CHA — ba trạng thái, nền vàng luôn để dành cho trang đang xem:
+     *
+     *   thu gọn + chứa trang đang xem   tô như mục chọn (con bị giấu, chỉ còn
+     *                                   cha để chỉ chỗ)
+     *   đang MỞ                         giữ nền nổi + chữ đậm — người dùng
+     *                                   yêu cầu 2026-10-06: trước chỉ có nền
+     *                                   khi rê chuột, rời chuột là không thấy
+     *                                   nhánh nào đang mở. Cấp 1 nền
+     *                                   brand-600 (như hover); cấp 2 nền trắng
+     *                                   10% để phân cấp
+     *   đóng + chứa trang đang xem      chữ đậm
      */
-    if (item.children?.length && this.hasActiveChild(item)) {
-      return this.collapsed() && level === 1
-        ? `${base} ol-app-nav-item-active font-medium`
-        : `${base} cursor-pointer font-semibold hover:bg-[var(--bg-app-nav-hover,#5168ac)]`;
+    if (item.children?.length) {
+      if (this.collapsed() && level === 1 && this.hasActiveChild(item)) {
+        return `${base} ol-app-nav-item-active font-medium`;
+      }
+      if (this.isExpanded(item) && !this.collapsed()) {
+        return level === 1
+          ? `${base} ol-app-nav-item-open cursor-pointer font-semibold bg-[var(--bg-app-nav-hover,#5168ac)]`
+          : `${base} ol-app-nav-item-open cursor-pointer font-semibold bg-white/10 hover:bg-[var(--bg-app-nav-hover,#5168ac)]`;
+      }
+      return this.hasActiveChild(item)
+        ? `${base} cursor-pointer font-semibold hover:bg-[var(--bg-app-nav-hover,#5168ac)]`
+        : `${base} cursor-pointer hover:bg-[var(--bg-app-nav-hover,#5168ac)]`;
     }
 
     return this.isItemActive(item)
@@ -554,6 +586,8 @@ export class OlAppNav {
     const base = `flex w-full cursor-pointer items-center gap-3 py-3 pe-4 text-start transition-colors ${indent}`;
     if (item.disabled) return `${base} opacity-40 pointer-events-none text-body`;
     if (item.children?.length) {
+      // Đang mở: nền xám nhạt + chữ đậm (cùng luật với menu dọc).
+      if (this.isExpanded(item)) return `${base} bg-neutral-secondary font-semibold text-heading`;
       return this.hasActiveChild(item)
         ? `${base} font-semibold text-heading hover:bg-neutral-secondary`
         : `${base} text-body hover:bg-neutral-secondary`;
@@ -601,3 +635,21 @@ export class OlAppNav {
     this.collapsed.update((v) => !v);
   }
 }
+
+/** Tra cứu trong cây mục — tách khỏi component để đọc gọn. */
+const AppNavTreeIds = {
+  /** Id của mục và mọi con cháu. */
+  subtree(item: AppNavItem): string[] {
+    return [item.id, ...(item.children ?? []).flatMap((c) => AppNavTreeIds.subtree(c))];
+  },
+
+  /** Danh sách anh em (cùng cấp, cùng cha) chứa mục `id`; rỗng nếu không thấy. */
+  siblings(items: readonly AppNavItem[], id: string): readonly AppNavItem[] {
+    if (items.some((i) => i.id === id)) return items;
+    for (const item of items) {
+      const found = AppNavTreeIds.siblings(item.children ?? [], id);
+      if (found.length) return found;
+    }
+    return [];
+  },
+};
