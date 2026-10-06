@@ -13,6 +13,12 @@ import type { AppNavConfig } from '@edmicro/olkit';
 
 /** Giáo viên — `SchoolTeacherFeatures` + `settingsTeacher` + `settingUserTeacher`. */
 export const TEACHER_MENU: AppNavConfig = {
+  /**
+   * Thanh đáy MOBILE — id theo đúng thứ tự hiện, độc lập với thứ tự desktop
+   * (`groups`). Sửa danh sách này để sắp lại; tối đa 4 ô (+ nút Menu).
+   * Nhận mục mọi cấp có `route` và không có con. Hiện: Trang chủ · Lớp học số · Trực tuyến · Học liệu.
+   */
+  mobileBar: ['home-teachers', 'classes', 'live-classes', 'material-builder'],
   groups: [
     {
       section: 'main',

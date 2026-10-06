@@ -25,12 +25,10 @@ export class QrFloatingButtonComponent {
 
   constructor() {
     // Cập nhật URL khi routing thay đổi
-    this.router.events
-      .pipe(filter((event) => event instanceof NavigationEnd))
-      .subscribe(() => {
-        this.currentUrl.set(this.router.url);
-        this.updateQrCode();
-      });
+    this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe(() => {
+      this.currentUrl.set(this.router.url);
+      this.updateQrCode();
+    });
 
     // Set URL ban đầu
     this.currentUrl.set(this.router.url);
@@ -71,7 +69,7 @@ export class QrFloatingButtonComponent {
     this.hasMoved = true;
     const x = Math.max(0, Math.min(event.clientX - this.dragOffset.x, window.innerWidth - 56));
     const y = Math.max(0, Math.min(event.clientY - this.dragOffset.y, window.innerHeight - 56));
-    
+
     this.position.set({ x, y });
   }
 
@@ -82,7 +80,7 @@ export class QrFloatingButtonComponent {
 
   protected onTouchStart(event: TouchEvent): void {
     if (event.touches.length !== 1) return;
-    
+
     this.isDragging = true;
     this.hasMoved = false;
     const touch = event.touches[0];
@@ -100,7 +98,7 @@ export class QrFloatingButtonComponent {
     const touch = event.touches[0];
     const x = Math.max(0, Math.min(touch.clientX - this.dragOffset.x, window.innerWidth - 56));
     const y = Math.max(0, Math.min(touch.clientY - this.dragOffset.y, window.innerHeight - 56));
-    
+
     this.position.set({ x, y });
   }
 

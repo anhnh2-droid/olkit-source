@@ -73,6 +73,14 @@ export interface AppNavUserMenuContext {
    * `sheet` (khay mobile — không có chỗ ngang, nên xổ xuống tại chỗ).
    */
   variant: 'popup' | 'sheet';
+  /**
+   * Phần nào của menu đang vẽ. `all`: trọn menu (popup; khay khi
+   * `mobileUserMenu="bottom"`). Khay với `mobileUserMenu="split"` vẽ template
+   * HAI lần: `top` ngay dưới thẻ tài khoản (việc thường, cài đặt), `bottom`
+   * cuối khay (mục phụ). Mục `danger` ở `split` do component vẽ thành nút icon
+   * trên thẻ tài khoản — template đừng vẽ lại ở `bottom`.
+   */
+  part: 'all' | 'top' | 'bottom';
 }
 
 /** `<ng-template olAppNavItem let-item let-active="active" let-variant="variant">` */

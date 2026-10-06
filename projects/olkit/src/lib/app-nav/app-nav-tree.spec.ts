@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { OlAppNav } from './app-nav.component';
 import { OL_APP_NAV_TEMPLATES } from './app-nav-templates';
 import type { AppNavConfig, AppNavLayout } from './app-nav.types';
@@ -90,7 +90,7 @@ const CONFIG: AppNavConfig = {
   imports: [OlAppNav, OL_APP_NAV_TEMPLATES],
   template: `
     <ol-app-nav
-      [config]="config"
+      [config]="config()"
       [layout]="layout()"
       [(collapsed)]="collapsed"
       [(mobileMenuOpen)]="sheetOpen"
@@ -109,7 +109,7 @@ const CONFIG: AppNavConfig = {
   `,
 })
 class Host {
-  readonly config = CONFIG;
+  readonly config = signal<AppNavConfig>(CONFIG);
   readonly layout = signal<AppNavLayout>('desktop');
   readonly collapsed = signal(false);
   readonly sheetOpen = signal(false);
@@ -434,6 +434,45 @@ describe('OlAppNav — nhóm, menu con, khe đầu/chân', () => {
       expect(sheet.querySelector('.slot-header')!.getAttribute('data-variant')).toBe('sheet');
       expect(sheet.querySelector('.slot-footer')).toBeTruthy();
     });
+
+    it('khay nằm TRÊN thanh đáy: thanh z-50 vẫn thấy, khay + lớp phủ dừng ở mép trên thanh; dòng khay cao 40px', () => {
+      host.layout.set('mobile');
+      host.sheetOpen.set(true);
+      render();
+      const bar = el().querySelector('nav[aria-label="Điều hướng chính"]') as HTMLElement;
+      const sheet = el().querySelector('[role="dialog"]') as HTMLElement;
+      const overlay = el().querySelector('button[aria-label="Đóng menu"]') as HTMLElement;
+      const BAR = 'calc(3.5rem+env(safe-area-inset-bottom))';
+      expect(bar).toBeTruthy();
+      expect(bar.className).toContain('z-50');
+      expect(bar.className).toContain(`h-[${BAR}]`);
+      // khung như cũ: kéo hết bề ngang, dính mép trên thanh đáy, bo 2 góc trên
+      expect(sheet.className).toContain(`bottom-[${BAR}]`);
+      expect(sheet.className).toContain('inset-x-0');
+      expect(sheet.className).toContain('rounded-t-lg');
+      expect(overlay.className).toContain(`bottom-[${BAR}]`);
+      expect(overlay.className).not.toContain('inset-0');
+      const rows = [
+        ...sheet.querySelectorAll('nav ~ * a, [role="dialog"] li > a, [role="dialog"] li > button'),
+      ];
+      expect(rows.length).toBeGreaterThan(0);
+      for (const r of rows) {
+        expect(r.className).toContain('h-10');
+        expect(r.className).toContain('rounded-md'); // mỗi dòng bo riêng
+      }
+    });
+
+    it('khay: khung bọc khe mang empty:hidden — template không vẽ gì thì không còn dải trống', () => {
+      host.layout.set('mobile');
+      host.sheetOpen.set(true);
+      render();
+      const sheet = el().querySelector('[role="dialog"]')!;
+      for (const sel of ['.slot-header', '.slot-footer']) {
+        const wrap = sheet.querySelector(sel)!.parentElement!;
+        expect(wrap.className).toContain('empty:hidden');
+        expect(wrap.matches(':empty')).toBe(false); // có nội dung thì vẫn hiện
+      }
+    });
   });
 
   describe('mobile', () => {
@@ -446,6 +485,45 @@ describe('OlAppNav — nhóm, menu con, khe đầu/chân', () => {
       const bar = el().querySelector('nav[aria-label="Điều hướng chính"]')!;
       const labels = [...bar.querySelectorAll('a')].map((a) => a.getAttribute('aria-label'));
       expect(labels).toEqual(['Thời khoá biểu', 'Quản lý kỳ thi']);
+    });
+
+    describe('config.mobileBar — sắp thanh đáy riêng, desktop giữ nguyên', () => {
+      const barLabels = () =>
+        [...el().querySelectorAll('nav[aria-label="Điều hướng chính"] a')].map((a) =>
+          a.getAttribute('aria-label'),
+        );
+
+      it('đúng id, đúng thứ tự khai — lấy được cả mục con và mục nhóm footer', () => {
+        host.config.set({ ...CONFIG, mobileBar: ['help', 'by-class', 'schedule'] });
+        render();
+        expect(barLabels()).toEqual(['Hỗ trợ', 'Theo lớp', 'Thời khoá biểu']);
+      });
+
+      it('bỏ qua id lạ / mục cha / mục không route, báo console.warn', () => {
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+        host.config.set({ ...CONFIG, mobileBar: ['nope', 'report', 'exam'] });
+        render();
+        expect(barLabels()).toEqual(['Quản lý kỳ thi']);
+        expect(warn).toHaveBeenCalledTimes(2);
+        warn.mockRestore();
+      });
+
+      it('mục gốc đã lên thanh đáy không lặp trong khay; mục gốc khác vẫn ở khay', () => {
+        host.config.set({ ...CONFIG, mobileBar: ['help'] });
+        host.sheetOpen.set(true);
+        render();
+        const sheet = el().querySelector('[role="dialog"]') as HTMLElement;
+        expect(byText(sheet, 'Hỗ trợ')).toBeUndefined();
+        expect(byText(sheet, 'Thời khoá biểu')).toBeTruthy();
+      });
+
+      it('desktop không đổi: menu dọc vẫn theo thứ tự groups', () => {
+        host.layout.set('desktop');
+        host.config.set({ ...CONFIG, mobileBar: ['help', 'schedule'] });
+        render();
+        const rail = el().querySelector('nav[aria-label="Menu điều hướng"]')!.textContent!;
+        expect(rail.indexOf('Thời khoá biểu')).toBeLessThan(rail.indexOf('Hỗ trợ'));
+      });
     });
 
     it('khay giữ tiêu đề nhóm và mở được menu con mà KHÔNG đổi trạng thái thu gọn', () => {

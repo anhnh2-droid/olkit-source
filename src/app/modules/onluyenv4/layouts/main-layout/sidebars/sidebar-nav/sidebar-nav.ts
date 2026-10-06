@@ -26,6 +26,7 @@ import {
   type SegmentedOption,
 } from '@edmicro/olkit';
 import { AuthService } from '../../../../core/services/auth.service';
+import { SchoolYearStore } from '../../../../core/services/school-year.store';
 import { ColorSchemeService } from '../../../../core/services/color-scheme.service';
 import { COLOR_SCHEME_LABELS, type ColorSchemeMode } from '../../../../shared/models/color-scheme';
 import {
@@ -98,19 +99,21 @@ export class SidebarNav {
     if (value !== 'MANAGING' && value !== 'TEACHING') return;
     if (value === this.workspace()) return;
     this.auth.setWorkspace(value as Workspace);
-    void this.router.navigateByUrl('/onluyenv4');
+    // Về trang chủ của không gian mới (trang đang xem có thể không có ở không
+    // gian kia). Khung đóng khay mobile mỗi lần chuyển trang — nhưng ở đây
+    // người dùng đang đứng TRONG khay để xem menu mới, nên báo khung GIỮ khay
+    // (`info.keepMenuOpen`, đọc ở `MainLayout`; người dùng 2026-10-06: "ấn tab
+    // tự ẩn menu là sai"). Mở lại sau khi chuyển KHÔNG được: `menuOpen` đi qua
+    // ba tầng, lúc lời hứa xong tầng này còn giữ `true` cũ nên set(true) im lặng.
+    void this.router.navigateByUrl('/onluyenv4', { info: { keepMenuOpen: true } });
   }
 
   // ── Ô niên khoá (code-demo `semester-container`, chỉ không gian Quản trị — đầu menu) ──
 
   readonly showSchoolYear = computed(() => this.auth.role() === 'school-admin');
 
-  /** Năm học bắt đầu tháng 8: tháng 10/2026 → "2026 - 2027"; tháng 3/2026 → "2025 - 2026". */
-  readonly schoolYear = computed(() => {
-    const now = new Date();
-    const start = now.getMonth() >= 7 ? now.getFullYear() : now.getFullYear() - 1;
-    return `${start} - ${start + 1}`;
-  });
+  /** Niên khoá đang chọn — đổi ở popup "Đổi niên khoá" (`SchoolYearStore`). */
+  readonly schoolYear = inject(SchoolYearStore).label;
 
   // ── Giao diện Sáng / Tối / Hệ thống ─────────────────────────────────
 

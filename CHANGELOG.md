@@ -7,6 +7,75 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ---
 
+## Chưa phát hành
+
+### Thêm mới
+
+**`ol-app-nav` — `mobileUserMenu="split"`.** Trong khay mobile, việc thường của
+tài khoản (Trang cá nhân, Đổi mật khẩu… — mục không `danger`) lên ĐẦU khay ngay
+dưới thẻ tài khoản; mục `danger` (Đăng xuất) thành nút chỉ-icon đỏ bên phải thẻ
+tài khoản. Template `olAppNavUserMenu` nhận thêm `part: 'all' | 'top' |
+'bottom'` để tự chia. Mặc định `"bottom"` — giữ như cũ.
+
+**`AppNavConfig.mobileBar` — sắp thanh đáy mobile riêng, desktop giữ nguyên.**
+Danh sách `id` theo đúng thứ tự muốn hiện; lấy được mục mọi cấp, mọi nhóm (kể
+cả con của mục cha), miễn có `route` và không có con. Mục gốc đã lên thanh đáy
+không lặp trong khay. Khai thì `mobilePrimaryCount` bị bỏ qua; không khai thì
+chạy như cũ. Id lạ / mục cha bị bỏ qua kèm `console.warn` (chế độ dev).
+
+```ts
+const TEACHER_MENU: AppNavConfig = {
+  mobileBar: ['home-teachers', 'homeroom', 'live-classes', 'material-builder'],
+  groups: [/* thứ tự desktop */],
+};
+```
+
+### Sửa lỗi
+
+**`ol-button` màu `ghost` / disabled còn bóng mờ.** Lớp nền gắn `shadow-xs`,
+biến thể gắn `shadow-none`, `shadow-xs` thắng theo thứ tự CSS. Nay bỏ
+`shadow-xs` khi biến thể đã chọn `shadow-none`.
+
+**Nút chỉ-icon không bấm được trên điện thoại.** `olTooltip` gọi
+`preventDefault()` ở `touchstart` — trình duyệt huỷ luôn cú `click` sinh từ cú
+chạm. Mọi `ol-button` chỉ-icon tự gắn tooltip từ `ariaLabel`, nên chạm vào không
+có tác dụng (gặp ở bộ chọn Giao diện trong khay menu). Nay: chạm nhanh là bấm,
+không hiện tooltip; **nhấn giữ 500ms** mới hiện tooltip (tự ẩn sau 2s); vuốt huỷ
+nhấn giữ; `mouseenter`/`focus` trình duyệt tự sinh ngay sau cú chạm không bật
+tooltip.
+
+**`ol-app-nav` — khay mobile không còn dải trống.** Khe `olAppNavHeader` /
+`olAppNavFooter` có template nhưng không vẽ gì (vd. bộ chọn vai chỉ hiện với
+tài khoản hai vai) để lại một dải 24px kẹp giữa hai đường kẻ; khung bọc nay ẩn
+khi rỗng (`empty:hidden`).
+
+### Thay đổi
+
+**Icon Đăng xuất mặc định đổi sang `solar:logout-linear`** (mũi tên chỉ RA
+ngoài; bản cũ `logout-2-linear` chỉ vào trong) — `APP_NAV_DEFAULT_USER_ACTIONS`.
+Nút Đăng xuất trên thẻ tài khoản ở khay (`split`) là `ol-button` `danger`
+viền (`outline`), không còn ghost nhạt.
+
+**`ol-app-nav` — khay mobile đẹp hơn bên trong, trượt lên/xuống, đầu khay đứng yên.**
+Khung giữ như cũ (kéo hết bề ngang, bo 2 góc trên). Bên trong `px-2`: mỗi dòng
+bo 12px, nền rê chuột / đang chọn là một viên bo tròn. Mở thì trượt LÊN, đóng
+thì trượt XUỐNG (200ms — `@starting-style` + `animate.leave`), lớp phủ hiện /
+mờ dần. Menu dài: phần ĐẦU (thẻ tài khoản, nút Đăng xuất, phần `top` của menu
+tài khoản) đứng yên, chỉ phần THÂN cuộn.
+
+**`ol-app-nav` — khay mobile nằm TRÊN thanh đáy.** Khi khay mở, thanh đáy vẫn
+thấy và bấm được (thanh z-50, khay và lớp phủ dừng ở mép trên thanh); bấm
+"Menu" lần nữa thì đóng, mục khác chuyển trang luôn. Khay cao tối đa
+`100dvh − thanh đáy − 4rem`.
+
+**Khay gọn lại, một nhịp:** mọi dòng cao 40px, chữ 14px `font-medium`, icon
+16px (trước ~48px, icon 20px); cấp 2 · 3 thụt `ps-10` · `ps-14` thẳng hàng chữ
+cấp 1; thẻ tài khoản đầu khay avatar 32px. Mục `role="menuitem"` trong
+`olAppNavUserMenu` (vd. `ol-dropdown-item`, 36px) được ép `min-h-10` cho bằng
+dòng khay.
+
+---
+
 ## 1.2.0 — 2026-10-06
 
 Bản minor: chỉ THÊM input/export, không gỡ gì. Vài thay đổi hành vi và kích

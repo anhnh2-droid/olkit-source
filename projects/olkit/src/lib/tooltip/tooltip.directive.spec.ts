@@ -177,51 +177,75 @@ describe('OlTooltipDirective', () => {
   });
 
   describe('Touch Events', () => {
-    it('should show tooltip on touchstart', () => {
-      const touchEvent = new TouchEvent('touchstart', {
-        bubbles: true,
-        cancelable: true,
-      });
+    const touch = (type: string) => {
+      const e = new TouchEvent(type, { bubbles: true, cancelable: true });
+      triggerElement.nativeElement.dispatchEvent(e);
+      return e;
+    };
+    const tip = () => document.querySelector('[role="tooltip"]');
 
-      triggerElement.nativeElement.dispatchEvent(touchEvent);
-      vi.advanceTimersByTime(0);
+    it('chạm NHANH: không preventDefault (click đi qua), không hiện tooltip', () => {
+      const start = touch('touchstart');
+      expect(start.defaultPrevented).toBe(false);
+      vi.advanceTimersByTime(100);
+      touch('touchend');
+      vi.advanceTimersByTime(1000);
       fixture.detectChanges();
-      expect(document.querySelector('[role="tooltip"]')).toBeTruthy();
+      expect(tip()).toBeNull();
     });
-    it('should auto-hide tooltip after 2s on touch', () => {
-      const touchEvent = new TouchEvent('touchstart', {
-        bubbles: true,
-        cancelable: true,
-      });
 
-      triggerElement.nativeElement.dispatchEvent(touchEvent);
-      vi.advanceTimersByTime(0);
-      fixture.detectChanges();
-      expect(document.querySelector('[role="tooltip"]')).toBeTruthy();
-
-      vi.advanceTimersByTime(2000); // Auto-hide after 2s
-      vi.advanceTimersByTime(150); // Animation
-      expect(document.querySelector('[role="tooltip"]')).toBeNull();
+    it('click sau cú chạm vẫn tới nút (bản cũ huỷ click → nút icon không bấm được)', () => {
+      const clicked = vi.fn();
+      triggerElement.nativeElement.addEventListener('click', clicked);
+      const start = touch('touchstart');
+      touch('touchend');
+      // trình duyệt chỉ sinh click khi touchstart KHÔNG bị preventDefault
+      if (!start.defaultPrevented) triggerElement.nativeElement.click();
+      expect(clicked).toHaveBeenCalledTimes(1);
     });
-    it('should clear auto-hide on touchend', () => {
-      const touchStartEvent = new TouchEvent('touchstart', {
-        bubbles: true,
-        cancelable: true,
-      });
-      const touchEndEvent = new TouchEvent('touchend', {
-        bubbles: true,
-        cancelable: true,
-      });
 
-      triggerElement.nativeElement.dispatchEvent(touchStartEvent);
-      vi.advanceTimersByTime(0);
+    it('NHẤN GIỮ 500ms thì hiện tooltip, tự ẩn sau 2s', () => {
+      touch('touchstart');
+      vi.advanceTimersByTime(499);
       fixture.detectChanges();
-      triggerElement.nativeElement.dispatchEvent(touchEndEvent);
+      expect(tip()).toBeNull();
+      vi.advanceTimersByTime(1);
+      fixture.detectChanges();
+      expect(tip()).toBeTruthy();
+
+      touch('touchend');
       vi.advanceTimersByTime(2000);
-      fixture.detectChanges();
+      vi.advanceTimersByTime(150); // animation
+      expect(tip()).toBeNull();
+    });
 
-      // Tooltip should still be visible (no auto-hide)
-      expect(document.querySelector('[role="tooltip"]')).toBeTruthy();
+    it('vuốt (touchmove) huỷ nhấn giữ', () => {
+      touch('touchstart');
+      vi.advanceTimersByTime(200);
+      touch('touchmove');
+      vi.advanceTimersByTime(1000);
+      fixture.detectChanges();
+      expect(tip()).toBeNull();
+    });
+
+    it('mouseenter / focus trình duyệt tự sinh ngay sau cú chạm không bật tooltip', () => {
+      touch('touchstart');
+      touch('touchend');
+      triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
+      triggerElement.nativeElement.dispatchEvent(new Event('focus'));
+      vi.advanceTimersByTime(1000);
+      fixture.detectChanges();
+      expect(tip()).toBeNull();
+    });
+
+    it('đối chứng: hết 800ms sau cú chạm thì focus bàn phím vẫn hiện tooltip', () => {
+      touch('touchstart');
+      touch('touchend');
+      vi.advanceTimersByTime(900);
+      triggerElement.nativeElement.dispatchEvent(new Event('focus'));
+      vi.advanceTimersByTime(0);
+      fixture.detectChanges();
+      expect(tip()).toBeTruthy();
     });
   });
 

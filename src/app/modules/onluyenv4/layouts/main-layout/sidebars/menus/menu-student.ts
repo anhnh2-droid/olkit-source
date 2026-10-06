@@ -1,7 +1,7 @@
 import type { AppNavConfig } from '@edmicro/olkit';
 
 /**
- * Menu Học sinh và Phụ huynh.
+ * Menu Học sinh. Phụ huynh tách riêng ở `menu-parent.ts` (2026-10-06).
  *
  * Chuyển từ `code-demo/features/student.ts` (sidebar loop-web). Icon SVG của
  * loop-web (`/assets/svg-v3/nav-bar/*.svg`) đổi sang icon Solar tương ứng;
@@ -13,6 +13,12 @@ import type { AppNavConfig } from '@edmicro/olkit';
 
 /** Học sinh — `SchoolStudentFeatures` + `settingsStudent`. */
 export const STUDENT_MENU: AppNavConfig = {
+  /**
+   * Thanh đáy MOBILE — id theo đúng thứ tự hiện, độc lập với thứ tự desktop
+   * (`groups`). Sửa danh sách này để sắp lại; tối đa 4 ô (+ nút Menu).
+   * Nhận mục mọi cấp có `route` và không có con. Hiện: Trang chủ · Trực tuyến · Bài tập · Ôn tập hè.
+   */
+  mobileBar: ['home-students', 'live-classes', 'assignments', 'summer-review'],
   groups: [
     {
       section: 'main',
@@ -111,71 +117,6 @@ export const STUDENT_MENU: AppNavConfig = {
           icon: 'solar:chart-2-bold-duotone',
           route: '/onluyenv4/progress',
         },
-        {
-          id: 'activation-codes',
-          label: 'Mã kích hoạt',
-          icon: 'solar:hashtag-circle-bold-duotone',
-          route: '/onluyenv4/activation-codes',
-        },
-        {
-          id: 'support',
-          label: 'Hướng dẫn & Hỗ trợ',
-          icon: 'solar:question-circle-bold-duotone',
-          route: '/onluyenv4/support',
-        },
-      ],
-    },
-  ],
-};
-
-/** Phụ huynh — `ParentFeatures`. */
-export const PARENT_MENU: AppNavConfig = {
-  groups: [
-    {
-      section: 'main',
-      items: [
-        {
-          id: 'schedule',
-          label: 'Thời khoá biểu',
-          icon: 'solar:calendar-bold-duotone',
-          route: '/onluyenv4/schedule',
-        },
-        {
-          id: 'results',
-          label: 'Kết quả học tập',
-          icon: 'solar:diploma-verified-bold-duotone',
-          route: '/onluyenv4/results',
-        },
-        {
-          id: 'activities',
-          label: 'Hoạt động',
-          icon: 'solar:graph-new-bold-duotone',
-          route: '/onluyenv4/activities',
-        },
-        {
-          id: 'activity-progress',
-          label: 'Tiến độ học tập',
-          icon: 'solar:chart-square-bold-duotone',
-          route: '/onluyenv4/activity-progress',
-          shortLabel: 'Tiến độ',
-        },
-        {
-          id: 'class-results',
-          label: 'Kết quả trên lớp',
-          icon: 'solar:clipboard-check-bold-duotone',
-          route: '/onluyenv4/class-results',
-        },
-        {
-          id: 'self-study-results',
-          label: 'Kết quả tự học',
-          icon: 'solar:notebook-bookmark-bold-duotone',
-          route: '/onluyenv4/self-study-results',
-        },
-      ],
-    },
-    {
-      section: 'footer',
-      items: [
         {
           id: 'activation-codes',
           label: 'Mã kích hoạt',

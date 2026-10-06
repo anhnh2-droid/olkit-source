@@ -9,6 +9,7 @@
   [config]="config()"
   [collapsed]="collapsed()"
   [activeId]="activeId()"
+  mobileUserMenu="split"
   [(mobileMenuOpen)]="menuOpen"
   (itemClick)="itemClick.emit($event)"
   (userAction)="userAction.emit($event)"
@@ -62,6 +63,10 @@
     (`user.actions` hoặc mặc định, trừ mục danger), rồi Giao diện (nhóm nút
     icon), "Xem thử với vai" (xem đủ sáu loại tài khoản khi chưa có đăng nhập
     thật), và Đăng xuất ở DƯỚI CÙNG.
+
+    Khay mobile (`mobileUserMenu="split"`, người dùng 2026-10-06): template vẽ
+    HAI lần — `part: 'top'` ngay dưới thẻ tài khoản (việc thường + Giao diện),
+    `part: 'bottom'` cuối khay (Xem thử với vai + Đăng xuất). Popup: `all`.
   -->
   <ng-template
     olAppNavUserMenu
@@ -71,58 +76,71 @@
     let-close="close"
     let-initials="initials"
     let-variant="variant"
+    let-part="part"
   >
-    <div class="flex items-center gap-3 px-2 py-1.5">
-      <ol-avatar size="base" [initials]="initials" [alt]="user.name" class="shrink-0" />
-      <span class="min-w-0 flex-1">
-        <span class="block truncate text-sm font-semibold text-heading">{{ user.name }}</span>
-        @if (user.subtitle) {
-          <span class="block truncate text-xs text-body-subtle">{{ user.subtitle }}</span>
-        }
-      </span>
-    </div>
-    <div class="h-px bg-neutral-tertiary" role="separator"></div>
-
-    <!-- Việc thường (Trang cá nhân, Đổi mật khẩu…) — mục `danger` (Đăng xuất) để cuối popup -->
-    @for (action of actions; track action.id) {
-      @if (!action.danger) {
-        <ol-dropdown-item
-          [icon]="action.icon"
-          [label]="action.label"
-          (itemClick)="select(action)"
-        />
-      }
-    }
-
     <!--
+      Đầu popup (avatar + tên) CHỈ ở popup desktop: khay mobile đã có thẻ tài
+      khoản ở đỉnh khay, vẽ lại ở đây thì tên hiện hai lần.
+    -->
+    @if (part !== 'bottom') {
+      @if (variant === 'popup') {
+        <div class="flex items-center gap-3 px-2 py-1.5">
+          <ol-avatar size="base" [initials]="initials" [alt]="user.name" class="shrink-0" />
+          <span class="min-w-0 flex-1">
+            <span class="block truncate text-sm font-semibold text-heading">{{ user.name }}</span>
+            @if (user.subtitle) {
+              <span class="block truncate text-xs text-body-subtle">{{ user.subtitle }}</span>
+            }
+          </span>
+        </div>
+        <div class="h-px bg-neutral-tertiary" role="separator"></div>
+      }
+
+      <!-- Việc thường (Trang cá nhân, Đổi mật khẩu…) — mục `danger` (Đăng xuất) để cuối popup -->
+      @for (action of actions; track action.id) {
+        @if (!action.danger) {
+          <ol-dropdown-item
+            [icon]="action.icon"
+            [label]="action.label"
+            (itemClick)="select(action)"
+          />
+        }
+      }
+
+      <!--
       Giao diện — thay nút sáng/tối ở thanh trên (người dùng 2026-10-06). Popup
       tài khoản `autoClose="outside"` nên bấm ở đây không đóng popup: thấy
       ngay giao diện đổi.
     -->
-    <div class="h-px bg-neutral-tertiary" role="separator"></div>
-    <div class="flex items-center justify-between gap-3 px-2 py-1.5">
-      <span class="text-sm text-body">Giao diện</span>
-      <!--
+      <div class="h-px bg-neutral-tertiary" role="separator"></div>
+      <!-- Khay mobile: cao 40px như mọi dòng khay (`ol-app-nav` ép mục menu min-h-10) -->
+      <div
+        class="flex items-center justify-between gap-3 px-2 py-1.5"
+        [class.min-h-10]="variant === 'sheet'"
+      >
+        <span class="text-sm font-medium text-body">Giao diện</span>
+        <!--
         Nhóm nút CHỈ ICON (ol-button-group, mẫu "căn lề" trang docs Button
         Group): nút đang chọn brand, còn lại viền xám. Tên đọc + tooltip lấy từ
         `ariaLabel`; `ariaPressed` báo nút nào đang bật.
       -->
-      <ol-button-group size="xs" [shadow]="false" class="shrink-0">
-        @for (option of colorSchemeOptions; track option.value) {
-          <ol-button
-            size="xs"
-            [iconOnly]="true"
-            [color]="colorSchemeMode() === option.value ? 'brand' : 'secondary'"
-            [outline]="colorSchemeMode() !== option.value"
-            [ariaLabel]="option.label"
-            [ariaPressed]="colorSchemeMode() === option.value"
-            (btnClick)="selectColorScheme(option.value)"
-          >
-            <ol-icon leftIcon [name]="option.icon" size="xs" />
-          </ol-button>
-        }
-      </ol-button-group>
-    </div>
+        <ol-button-group size="xs" [shadow]="false" class="shrink-0">
+          @for (option of colorSchemeOptions; track option.value) {
+            <ol-button
+              size="xs"
+              [iconOnly]="true"
+              [color]="colorSchemeMode() === option.value ? 'brand' : 'secondary'"
+              [outline]="colorSchemeMode() !== option.value"
+              [ariaLabel]="option.label"
+              [ariaPressed]="colorSchemeMode() === option.value"
+              (btnClick)="selectColorScheme(option.value)"
+            >
+              <ol-icon leftIcon [name]="option.icon" size="xs" />
+            </ol-button>
+          }
+        </ol-button-group>
+      </div>
+    }
 
     <!--
       Xem thử với vai (bản mẫu) — GỌN thành MỘT dòng, 6 vai mở thêm một cấp:
@@ -130,51 +148,60 @@
         sheet  → khay mobile không có chỗ ngang: xổ xuống tại chỗ
       (người dùng yêu cầu 2026-10-06; bản trước liệt kê 6 dòng ngay trong popup)
     -->
-    <div class="h-px bg-neutral-tertiary" role="separator"></div>
-    @if (variant === 'popup') {
-      <div (mouseenter)="openRoles()" (mouseleave)="scheduleCloseRoles()">
-        <ol-dropdown
-          class="w-full"
-          placement="right-start"
-          [offset]="14"
-          menuClass="w-56"
-          [isOpen]="rolesOpen()"
-          (isOpenChange)="onRolesOpenChange($event)"
-        >
-          <!--
+    @if (part !== 'top') {
+      <!-- phần `bottom` của khay đã có đường kẻ trên của khối — không kẻ đôi -->
+      @if (part === 'all') {
+        <div class="h-px bg-neutral-tertiary" role="separator"></div>
+      }
+      @if (variant === 'popup') {
+        <div (mouseenter)="openRoles()" (mouseleave)="scheduleCloseRoles()">
+          <ol-dropdown
+            class="w-full"
+            placement="right-start"
+            [offset]="14"
+            menuClass="w-56"
+            [isOpen]="rolesOpen()"
+            (isOpenChange)="onRolesOpenChange($event)"
+          >
+            <!--
             `ngProjectAs`: ol-dropdown nhận nút mở qua `select="[trigger]"` lúc
             biên dịch — nút vẽ qua ngTemplateOutlet không mang thuộc tính đó ra
             ngoài, nên thiếu dòng này thì nút rơi vào khe panel.
           -->
-          <ng-container ngProjectAs="[trigger]" *ngTemplateOutlet="rolesRow" />
-          @if (rolesOpen()) {
-            <div (mouseenter)="cancelCloseRoles()" (mouseleave)="scheduleCloseRoles()">
-              <ng-container *ngTemplateOutlet="rolesList; context: { close: close }" />
-            </div>
-          }
-        </ol-dropdown>
-      </div>
-    } @else {
-      <div (click)="rolesOpen.set(!rolesOpen())">
-        <ng-container *ngTemplateOutlet="rolesRow; context: { inline: true }" />
-      </div>
-      @if (rolesOpen()) {
-        <div class="ps-4">
-          <ng-container *ngTemplateOutlet="rolesList; context: { close: close }" />
+            <ng-container ngProjectAs="[trigger]" *ngTemplateOutlet="rolesRow" />
+            @if (rolesOpen()) {
+              <div (mouseenter)="cancelCloseRoles()" (mouseleave)="scheduleCloseRoles()">
+                <ng-container *ngTemplateOutlet="rolesList; context: { close: close }" />
+              </div>
+            }
+          </ol-dropdown>
         </div>
+      } @else {
+        <div (click)="rolesOpen.set(!rolesOpen())">
+          <ng-container *ngTemplateOutlet="rolesRow; context: { inline: true }" />
+        </div>
+        @if (rolesOpen()) {
+          <div class="ps-4">
+            <ng-container *ngTemplateOutlet="rolesList; context: { close: close }" />
+          </div>
+        }
       }
-    }
 
-    <!-- Đăng xuất (mục danger) ở DƯỚI CÙNG — người dùng yêu cầu 2026-10-06 -->
-    @for (action of actions; track action.id) {
-      @if (action.danger) {
-        <div class="h-px bg-neutral-tertiary" role="separator"></div>
-        <ol-dropdown-item
-          [icon]="action.icon"
-          [label]="action.label"
-          [danger]="true"
-          (itemClick)="select(action)"
-        />
+      <!--
+        Đăng xuất (mục danger) ở DƯỚI CÙNG popup desktop. Khay mobile (`part:
+        'bottom'`) KHÔNG vẽ: `ol-app-nav` đã đặt nó thành nút icon đỏ cạnh avatar
+        ở đầu khay (người dùng 2026-10-06).
+      -->
+      @for (action of actions; track action.id) {
+        @if (action.danger && part === 'all') {
+          <div class="h-px bg-neutral-tertiary" role="separator"></div>
+          <ol-dropdown-item
+            [icon]="action.icon"
+            [label]="action.label"
+            [danger]="true"
+            (itemClick)="select(action)"
+          />
+        }
       }
     }
   </ng-template>
@@ -185,9 +212,10 @@
   <button
     trigger
     type="button"
-    class="flex w-full cursor-pointer items-center gap-2 rounded px-2 py-1.5 text-sm text-body transition-colors hover:bg-neutral-secondary hover:text-heading"
+    class="flex w-full cursor-pointer items-center gap-2 rounded px-2 py-1.5 text-sm font-medium text-body transition-colors hover:bg-neutral-secondary hover:text-heading"
     aria-haspopup="menu"
     [attr.aria-expanded]="rolesOpen()"
+    [class.min-h-10]="inline"
   >
     <ol-icon name="solar:users-group-rounded-linear" size="sm" class="shrink-0" />
     <span class="min-w-0 flex-1 truncate text-start">Xem thử với vai</span>

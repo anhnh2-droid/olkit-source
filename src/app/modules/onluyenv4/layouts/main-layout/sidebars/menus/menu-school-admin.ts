@@ -13,6 +13,12 @@ import type { AppNavConfig } from '@edmicro/olkit';
 
 /** Quản trị trường (không gian "Quản trị") — `SCHOOL_ADMIN_MENU`: 5 nhóm có tiêu đề, menu con tới 3 cấp. */
 export const SCHOOL_ADMIN_MENU: AppNavConfig = {
+  /**
+   * Thanh đáy MOBILE — id theo đúng thứ tự hiện, độc lập với thứ tự desktop
+   * (`groups`). Sửa danh sách này để sắp lại; tối đa 4 ô (+ nút Menu).
+   * Nhận mục mọi cấp có `route` và không có con. Hiện: Thời khoá biểu · Kỳ thi · IELTS · BC bài giảng.
+   */
+  mobileBar: ['timetable', 'exams', 'ielts-exams', 'course-report'],
   groups: [
     {
       section: 'main',

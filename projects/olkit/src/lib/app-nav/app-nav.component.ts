@@ -6,6 +6,7 @@ import {
   effect,
   inject,
   input,
+  isDevMode,
   model,
   output,
   signal,
@@ -18,6 +19,7 @@ import { OlAvatar } from '../avatar/avatar.component';
 import { OlBadge } from '../badge/badge.component';
 import { OlDropdown } from '../dropdown/dropdown.component';
 import { OlDropdownItem } from '../dropdown/dropdown-item.component';
+import { OlButton } from '../button/button.component';
 import { OlIcon } from '../icon/icon.component';
 import { OlLogo, type LogoTone } from '../logo/logo.component';
 import { OlOverlayContainer } from '../shared/services/overlay-container.service';
@@ -97,6 +99,7 @@ let nextId = 0;
     NgTemplateOutlet,
     RouterLink,
     OlIcon,
+    OlButton,
     OlLogo,
     OlAvatar,
     OlBadge,
@@ -239,6 +242,7 @@ export class OlAppNav {
 
   /**
    * Số mục lên thanh đáy mobile (đầu nhóm `main`); ô cuối luôn là nút Menu.
+   * Bỏ qua khi `config.mobileBar` có khai — khi đó danh sách quyết định.
    *
    * Bốn: màn 375px chia 5 ô mỗi ô 75px — vừa icon 24px và một dòng nhãn 10px.
    * Sáu ô thì mỗi ô 62px, nhãn bắt đầu bị cắt.
@@ -247,6 +251,16 @@ export class OlAppNav {
 
   /** Khay menu mobile đang mở. Hai chiều: `[(mobileMenuOpen)]` — khung đóng khi chuyển trang. */
   readonly mobileMenuOpen = model<boolean>(false);
+
+  /**
+   * Chỗ đặt menu tài khoản trong khay mobile:
+   * - `bottom` (mặc định, như các bản trước): trọn menu ở cuối khay.
+   * - `split`: việc thường (Trang cá nhân, Đổi mật khẩu… — mục không `danger`)
+   *   lên ĐẦU khay ngay dưới thẻ tài khoản; mục `danger` (Đăng xuất) thành nút
+   *   CHỈ ICON đỏ bên phải thẻ tài khoản. Template `olAppNavUserMenu` nhận
+   *   `part: 'top' | 'bottom'` để tự chia — và KHÔNG vẽ mục danger ở `bottom`.
+   */
+  readonly mobileUserMenu = input<'bottom' | 'split'>('bottom');
 
   /** Chữ trên nút Menu của thanh đáy. */
   readonly mobileMenuLabel = input<string>('Menu');
@@ -292,15 +306,37 @@ export class OlAppNav {
   );
 
   /**
-   * Mục lên thanh đáy mobile: `mobilePrimaryCount` mục gốc ĐẦU TIÊN của phần
-   * trên mà có `route` và KHÔNG có con — ô thanh đáy là một cú chạm điều
-   * hướng, không chứa được menu con. Mục cha vào khay.
+   * Mục lên thanh đáy mobile. Có `config.mobileBar` → đúng các id đó, đúng
+   * thứ tự đó (mọi nhóm, mọi cấp). Không có → `mobilePrimaryCount` mục gốc ĐẦU
+   * TIÊN của phần trên. Cả hai chỉ nhận mục có `route` và KHÔNG có con — ô
+   * thanh đáy là một cú chạm điều hướng, không chứa được menu con.
    */
-  readonly primaryItems = computed(() =>
-    this.mainItems()
-      .filter((i) => !!i.route && !i.children?.length)
-      .slice(0, this.mobilePrimaryCount()),
-  );
+  readonly primaryItems = computed(() => {
+    const ids = this.config().mobileBar;
+    if (!ids) {
+      return this.mainItems()
+        .filter((i) => !!i.route && !i.children?.length)
+        .slice(0, this.mobilePrimaryCount());
+    }
+    // `mobileBar`: theo đúng thứ tự khai, tìm ở mọi nhóm, mọi cấp.
+    const byId = new Map<string, AppNavItem>();
+    const collect = (items: readonly AppNavItem[]) =>
+      items.forEach((i) => {
+        byId.set(i.id, i);
+        if (i.children) collect(i.children);
+      });
+    collect(this.allGroups().flatMap((g) => g.items));
+    return ids.flatMap((id) => {
+      const item = byId.get(id);
+      const ok = !!item?.route && !item.children?.length;
+      if (!ok && isDevMode()) {
+        console.warn(
+          `[ol-app-nav] mobileBar: "${id}" ${item ? 'không có route hoặc là mục cha' : 'không có trong groups'} — bỏ qua.`,
+        );
+      }
+      return ok ? [item!] : [];
+    });
+  });
 
   /**
    * Nhóm vào khay mobile: mọi nhóm (kể cả `footer` — dưới `md` không còn menu
@@ -483,10 +519,30 @@ export class OlAppNav {
   }
 
   /** Ngữ cảnh template menu tài khoản — popup desktop và khay mobile. */
-  readonly userMenuPopupContext = computed(() => this.buildUserMenuContext('popup'));
-  readonly userMenuSheetContext = computed(() => this.buildUserMenuContext('sheet'));
+  readonly userMenuPopupContext = computed(() => this.buildUserMenuContext('popup', 'all'));
+  readonly userMenuSheetContext = computed(() =>
+    this.buildUserMenuContext('sheet', this.mobileUserMenu() === 'split' ? 'bottom' : 'all'),
+  );
+  readonly userMenuSheetTopContext = computed(() => this.buildUserMenuContext('sheet', 'top'));
 
-  private buildUserMenuContext(variant: 'popup' | 'sheet'): AppNavUserMenuContext | null {
+  /** Mục `danger` (Đăng xuất) — `split`: nút icon đỏ trên thẻ tài khoản đầu khay. */
+  readonly cardActions = computed(() => this.userActions().filter((a) => a.danger));
+
+  /**
+   * Mục tài khoản mặc định (không template) cho phần khay đang vẽ. `split`:
+   * việc thường ở `top`, mục danger đã lên thẻ tài khoản nên `bottom` rỗng.
+   */
+  sheetActionsFor(part: 'all' | 'top' | 'bottom'): readonly AppNavUserAction[] {
+    const all = this.userActions();
+    if (part === 'top') return all.filter((a) => !a.danger);
+    if (part === 'bottom') return [];
+    return all;
+  }
+
+  private buildUserMenuContext(
+    variant: 'popup' | 'sheet',
+    part: 'all' | 'top' | 'bottom',
+  ): AppNavUserMenuContext | null {
     const user = this.config().user;
     if (!user) return null;
     return {
@@ -497,6 +553,7 @@ export class OlAppNav {
       close: () =>
         variant === 'popup' ? this.userMenuOpen.set(false) : this.mobileMenuOpen.set(false),
       variant,
+      part,
     };
   }
 
@@ -628,8 +685,12 @@ export class OlAppNav {
 
   /** Một dòng trong khay mobile. */
   sheetItemClasses(item: AppNavItem, level = 1): string {
-    const indent = level === 1 ? 'ps-4' : level === 2 ? 'ps-12' : 'ps-16';
-    const base = `flex w-full cursor-pointer items-center gap-3 py-3 pe-4 text-start transition-colors ${indent}`;
+    // 40px · chữ 14px · icon 16px — cùng nhịp với ol-dropdown-item của menu tài
+    // khoản trong khay. Thẻ nổi (2026-10-06): mỗi dòng bo `rounded-md` riêng,
+    // nền rê chuột / đang chọn là một viên bo tròn chứ không kéo hết bề ngang.
+    // Cấp 2 thụt ps-8 = 8 + icon 16 + khe 8: chữ thẳng hàng chữ cấp 1.
+    const indent = level === 1 ? 'ps-2' : level === 2 ? 'ps-8' : 'ps-12';
+    const base = `flex h-10 w-full cursor-pointer items-center gap-2 rounded-md pe-2 text-start text-sm font-medium transition-colors ${indent}`;
     if (item.disabled) return `${base} opacity-40 pointer-events-none text-body`;
     if (item.children?.length) {
       // Đang mở: nền xám nhạt + chữ đậm (cùng luật với menu dọc).
@@ -650,7 +711,7 @@ export class OlAppNav {
    */
   sheetActionClasses(action: AppNavUserAction): string {
     const base =
-      'flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-start transition-colors';
+      'flex h-10 w-full cursor-pointer items-center gap-2 rounded-md px-2 text-start text-sm font-medium transition-colors';
     return action.danger
       ? `${base} text-fg-danger hover:bg-danger-soft hover:text-fg-danger-strong`
       : `${base} text-body hover:bg-neutral-secondary`;

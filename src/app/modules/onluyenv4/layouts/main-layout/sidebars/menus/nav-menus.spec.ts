@@ -91,3 +91,26 @@ describe('menu tài khoản theo vai', () => {
     for (const role of ALL_ROLES) expect(NAV_MENUS[role].user).toBeUndefined();
   });
 });
+
+describe('mobileBar — thanh đáy mobile khai riêng từng vai', () => {
+  type Node = { id: string; route?: string; children?: Node[] };
+  const flat = (items: readonly Node[]): Node[] =>
+    items.flatMap((i) => [i, ...flat(i.children ?? [])]);
+
+  for (const role of ALL_ROLES) {
+    it(`${role}: có mobileBar, 1–4 mục, không trùng; mọi id có thật, có route, không phải mục cha`, () => {
+      const bar = NAV_MENUS[role].mobileBar;
+      expect(bar, `${role} chưa khai mobileBar`).toBeTruthy();
+      expect(bar!.length).toBeGreaterThan(0);
+      expect(bar!.length).toBeLessThanOrEqual(4);
+      expect(new Set(bar).size).toBe(bar!.length);
+      const all = flat(NAV_MENUS[role].groups.flatMap((g) => g.items));
+      for (const id of bar!) {
+        const item = all.find((i) => i.id === id);
+        expect(item, `${role} › mobileBar "${id}": không có trong menu`).toBeTruthy();
+        expect(item!.route, `${role} › "${id}" không có route`).toBeTruthy();
+        expect(item!.children?.length ?? 0, `${role} › "${id}" là mục cha`).toBe(0);
+      }
+    });
+  }
+});

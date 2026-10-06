@@ -23,6 +23,17 @@ export type ButtonSize = 'xs' | 'sm' | 'base' | 'l' | 'xl';
 
 export type OlButtonType = 'button' | 'submit' | 'reset';
 
+/**
+ * Ghép class, bỏ `shadow-xs` của lớp nền khi biến thể đã chọn `shadow-none`
+ * (ghost, disabled). Để cả hai thì `shadow-xs` thắng theo thứ tự CSS — nút
+ * ghost từng mang bóng mờ dù khai `shadow-none` (đo 2026-10-06, nút Đăng xuất
+ * chỉ-icon trong khay menu mobile).
+ */
+function joinButtonClasses(classes: string[]): string {
+  const out = classes.includes('shadow-none') ? classes.filter((c) => c !== 'shadow-xs') : classes;
+  return out.join(' ');
+}
+
 @Component({
   selector: 'ol-button',
   standalone: true,
@@ -291,7 +302,7 @@ export class OlButton {
         'cursor-not-allowed',
         'pointer-events-none',
       );
-      return classes.join(' ');
+      return joinButtonClasses(classes);
     }
 
     // Colors & Outline Modes (Matching Figma Ôn Luyện Design System)
@@ -532,7 +543,7 @@ export class OlButton {
       }
     }
 
-    return classes.join(' ');
+    return joinButtonClasses(classes);
   });
 
   handleClick(event: MouseEvent): void {

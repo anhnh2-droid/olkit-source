@@ -74,7 +74,14 @@ describe('SidebarNav', () => {
       component.selectWorkspace('TEACHING');
 
       expect(auth.role()).toBe('teacher');
-      expect(navigate).toHaveBeenCalledWith('/onluyenv4');
+      expect(navigate).toHaveBeenCalledWith('/onluyenv4', expect.anything());
+    });
+
+    it('đổi tab: điều hướng về trang chủ KÈM info.keepMenuOpen để khung không đóng khay', () => {
+      auth.setRole('school-admin');
+      render();
+      component.selectWorkspace('TEACHING');
+      expect(navigate).toHaveBeenCalledWith('/onluyenv4', { info: { keepMenuOpen: true } });
     });
 
     it('menu thu gọn thì ẩn bộ chọn (70px không đủ chỗ hai nhãn)', () => {
@@ -173,6 +180,34 @@ describe('SidebarNav', () => {
       fixture.detectChanges();
       expect(document.documentElement.classList.contains('dark')).toBe(false);
       expect(schemeButton('Sáng').getAttribute('aria-pressed')).toBe('true');
+    });
+
+    it('khay mobile: tên người dùng hiện MỘT lần (thẻ đỉnh khay), menu tài khoản không lặp lại', () => {
+      component.menuOpen.set(true);
+      fixture.detectChanges();
+      const sheet = el().querySelector('[role="dialog"]') as HTMLElement;
+      expect(sheet.textContent).toContain('Trang cá nhân');
+      expect(sheet.textContent!.split('Nguyễn Nhật Linh').length - 1).toBe(1);
+    });
+
+    it('khay mobile: Trang cá nhân · Đổi mật khẩu · Giao diện lên ĐẦU; Đăng xuất là icon đỏ cạnh avatar; Xem thử vai cuối', () => {
+      component.menuOpen.set(true);
+      fixture.detectChanges();
+      const sheet = el().querySelector('[role="dialog"]') as HTMLElement;
+      const text = sheet.textContent!;
+      const at = (s: string) => text.indexOf(s);
+      const firstNav = at('Lớp học số'); // mục menu đầu tiên của học sinh trong khay
+      expect(at('Trang cá nhân')).toBeGreaterThan(-1);
+      expect(at('Trang cá nhân')).toBeLessThan(firstNav);
+      expect(at('Đổi mật khẩu')).toBeLessThan(firstNav);
+      expect(at('Giao diện')).toBeLessThan(firstNav);
+      expect(at('Xem thử với vai')).toBeGreaterThan(firstNav);
+
+      // Đăng xuất: KHÔNG còn dòng chữ; là nút icon cùng hàng tên người dùng
+      expect(text).not.toContain('Đăng xuất');
+      const logout = sheet.querySelector('button[aria-label="Đăng xuất"]') as HTMLButtonElement;
+      expect(logout).toBeTruthy();
+      expect(logout.closest('div')!.textContent).toContain('Nguyễn Nhật Linh');
     });
 
     it('Đăng xuất nằm DƯỚI CÙNG popup, sau "Xem thử với vai"', () => {
