@@ -4,7 +4,8 @@ import { MANAGER_ACTIONS, TEACHER_ACTIONS } from './menu-common';
 import { ADMIN_MENU } from './menu-admin';
 import { MANAGER_MENU } from './menu-manager';
 import { SCHOOL_ADMIN_MENU } from './menu-school-admin';
-import { PARENT_MENU, STUDENT_MENU } from './menu-student';
+import { PARENT_MENU } from './menu-parent';
+import { STUDENT_MENU } from './menu-student';
 import { TEACHER_MENU } from './menu-teacher';
 
 /**
