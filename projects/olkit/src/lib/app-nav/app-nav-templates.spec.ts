@@ -3,6 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { OlDropdown } from '../dropdown/dropdown.component';
+import type { LogoTone } from '../logo/logo.component';
 import { OlAppNav } from './app-nav.component';
 import { OL_APP_NAV_TEMPLATES } from './app-nav-templates';
 import {
@@ -44,6 +45,9 @@ const CONFIG: AppNavConfig = {
       [config]="config()"
       [layout]="layout()"
       [activeId]="activeId()"
+      [logoSrc]="logoSrc()"
+      [logoMarkSrc]="logoMarkSrc()"
+      [logoTone]="logoTone()"
       [(collapsed)]="collapsed"
       [(mobileMenuOpen)]="sheetOpen"
       [(userMenuOpen)]="userMenuOpen"
@@ -91,6 +95,9 @@ class Host {
   readonly userMenuOpen = signal(false);
   readonly customItem = signal(false);
   readonly customLogo = signal(false);
+  readonly logoSrc = signal('');
+  readonly logoMarkSrc = signal('');
+  readonly logoTone = signal<LogoTone>('white');
   readonly customUser = signal(false);
   readonly customMenu = signal(false);
   readonly actions: AppNavUserAction[] = [];
@@ -166,6 +173,61 @@ describe('OlAppNav — template, menu tài khoản, mobile', () => {
 
       host.collapsed.set(true);
       expect(render().querySelector('.custom-logo')!.textContent!.trim()).toBe('L');
+    });
+
+    describe('logo', () => {
+      const logo = () => el().querySelector('nav ol-logo') as HTMLElement | null;
+      const tones = () =>
+        [...logo()!.querySelectorAll('[data-tone]')].map((t) => t.getAttribute('data-tone'));
+
+      it('mặc định: logo của kit, bản DÀI trắng cao 32px khi mở', () => {
+        expect(logo()).toBeTruthy();
+        expect(logo()!.getAttribute('aria-label')).toBe('Ôn Luyện');
+        expect(logo()!.style.height).toBe('32px');
+        expect(tones()).toEqual(['white']);
+        expect(logo()!.querySelector('svg')!.getAttribute('viewBox')).toBe('0 0 1000 197');
+      });
+
+      it('thu gọn: đổi sang bản VUÔNG 40px', () => {
+        host.collapsed.set(true);
+        render();
+        expect(logo()!.style.height).toBe('40px');
+        expect(logo()!.querySelector('svg')!.getAttribute('viewBox')).toBe('0 0 200 200');
+      });
+
+      it('logoTone đổi bản màu: color chỉ vẽ bản màu, auto vẽ cả hai', () => {
+        host.logoTone.set('color');
+        render();
+        expect(tones()).toEqual(['color']);
+        host.logoTone.set('auto');
+        render();
+        expect(tones()).toEqual(['color', 'white']);
+      });
+
+      it('logoSrc thay logo kit; thu gọn dùng logoMarkSrc nếu có', () => {
+        host.logoSrc.set('/full.svg');
+        render();
+        expect(logo()).toBeNull();
+        const img = () => el().querySelector('nav img') as HTMLImageElement;
+        expect(img().getAttribute('src')).toBe('/full.svg');
+
+        host.collapsed.set(true);
+        render();
+        expect(img().getAttribute('src')).toBe('/full.svg');
+
+        host.logoMarkSrc.set('/mark.svg');
+        render();
+        expect(img().getAttribute('src')).toBe('/mark.svg');
+        expect(img().className).toContain('size-10');
+      });
+
+      it('olAppNavLogo thắng cả logoSrc lẫn logo kit', () => {
+        host.logoSrc.set('/full.svg');
+        host.customLogo.set(true);
+        render();
+        expect(el().querySelector('.custom-logo')).toBeTruthy();
+        expect(el().querySelector('nav img, nav ol-logo')).toBeNull();
+      });
     });
 
     it('olAppNavUser thay ruột thẻ tài khoản, có chữ cái đầu dựng sẵn', () => {

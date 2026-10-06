@@ -316,7 +316,21 @@ export class ViDuComponent {
       type: 'input<string>',
       default: "''",
       description:
-        'Ảnh logo. Bỏ trống thì dựng chữ Ônluyện; ở trạng thái thu gọn rút còn ÔL vì logo đầy đủ rộng 155px không lọt khung 70px.',
+        'Ảnh logo của bạn (khi mở). Bỏ trống thì dùng ol-logo của kit: mở → bản dài cao 32px, thu gọn → bản vuông 40px.',
+    },
+    {
+      name: 'logoMarkSrc',
+      type: 'input<string>',
+      default: "''",
+      description:
+        'Ảnh logo vuông khi thu gọn — khung 70px không lọt logo dài. Bỏ trống thì thu gọn vẫn dùng logoSrc, co vừa ô 40px.',
+    },
+    {
+      name: 'logoTone',
+      type: "input<'auto' | 'color' | 'white'>",
+      default: "'white'",
+      description:
+        'Tông logo của kit. Menu nền navy ở cả chế độ sáng lẫn tối nên mặc định trắng; đổi nền menu sang sáng thì truyền color hoặc auto. Xem trang Logo.',
     },
     {
       name: 'showRail',
@@ -397,7 +411,7 @@ export class ViDuComponent {
       name: 'ng-template olAppNavLogo',
       type: 'AppNavLogoContext',
       default: '—',
-      description: 'Thay logo: `let-collapsed`. Thắng `logoSrc` khi có cả hai.',
+      description: 'Thay logo: `let-collapsed`. Thắng cả `logoSrc` lẫn logo của kit.',
     },
     {
       name: 'ng-template olAppNavUser',

@@ -113,6 +113,8 @@ export * from './lib/kbd/kbd.component';
 // 19. List Group
 export * from './lib/list-group/list-group.component';
 export * from './lib/list-group/list-group-item.component';
+export * from './lib/logo/logo.component';
+export * from './lib/logo/logo.art';
 
 // 20. Modal
 export * from './lib/modal/modal.component';

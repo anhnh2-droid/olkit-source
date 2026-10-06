@@ -7,6 +7,32 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ---
 
+## Chưa phát hành
+
+### Thêm mới
+
+**`ol-logo` — logo Ôn Luyện thật, 4 bản** (Figma `Logo ol` #6603:1269): dài /
+vuông × màu / trắng, SVG nhúng sẵn trong gói (bản dài ~14 KB, vuông ~4 KB) —
+không phải chép ảnh vào `assets/`.
+
+```html
+<!-- dài, tone="auto", cao 32px -->
+<ol-logo />
+<ol-logo variant="mark" tone="white" [height]="40" />
+```
+
+`tone` chọn theo **màu nền**: `color` trên nền sáng, `white` trên nền tối/brand,
+`auto` khi nền đổi theo chế độ (màu ở sáng, trắng ở `.dark`).
+
+### Thay đổi
+
+**`ol-app-nav` dùng logo thật thay chữ "Ônluyện" / "ÔL".** Mở → bản dài trắng cao
+32px; thu gọn → bản vuông 40px. Input mới `logoMarkSrc` (ảnh vuông khi thu gọn)
+và `logoTone` (mặc định `white` — nền menu navy ở cả hai chế độ). `logoSrc` và
+`<ng-template olAppNavLogo>` giữ nguyên, vẫn thắng logo của kit.
+
+---
+
 ## 1.1.8 — 2026-09-29
 
 ### Thêm mới

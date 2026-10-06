@@ -19,6 +19,7 @@ import { OlBadge } from '../badge/badge.component';
 import { OlDropdown } from '../dropdown/dropdown.component';
 import { OlDropdownItem } from '../dropdown/dropdown-item.component';
 import { OlIcon } from '../icon/icon.component';
+import { OlLogo, type LogoTone } from '../logo/logo.component';
 import { OlOverlayContainer } from '../shared/services/overlay-container.service';
 import { OlTooltipDirective } from '../tooltip/tooltip.directive';
 import {
@@ -96,6 +97,7 @@ let nextId = 0;
     NgTemplateOutlet,
     RouterLink,
     OlIcon,
+    OlLogo,
     OlAvatar,
     OlBadge,
     OlDropdown,
@@ -186,8 +188,27 @@ export class OlAppNav {
    */
   readonly activeId = input<string | null>(null);
 
-  /** Ảnh logo. Bỏ trống thì dựng chữ "Ôn luyện" bằng text. */
+  /**
+   * Logo — ba cách, theo thứ tự ưu tiên:
+   *
+   * 1. `<ng-template olAppNavLogo let-collapsed>` — tự vẽ hoàn toàn.
+   * 2. `logoSrc` (+ `logoMarkSrc` khi thu gọn) — ảnh của nơi dùng.
+   * 3. Mặc định: `ol-logo` của kit — mở thì bản DÀI, thu gọn thì bản VUÔNG.
+   */
   readonly logoSrc = input<string>('');
+
+  /**
+   * Ảnh logo vuông khi thu gọn (khung 70px không đủ chỗ logo dài). Bỏ trống
+   * thì thu gọn vẫn dùng `logoSrc`, co vừa ô 40px.
+   */
+  readonly logoMarkSrc = input<string>('');
+
+  /**
+   * Tông logo của kit. Mặc định `white`: menu nền navy ở CẢ chế độ sáng lẫn
+   * tối, bản màu (chữ "Ôn" xanh nhạt) chìm trên nền đó. Đổi nền menu sang
+   * sáng thì truyền `color` hoặc `auto`.
+   */
+  readonly logoTone = input<LogoTone>('white');
 
   /** Chiều rộng khi mở. Figma: 270px. */
   readonly width = input<string>('270px');

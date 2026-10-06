@@ -104,19 +104,22 @@
           [ngTemplateOutletContext]="{ $implicit: collapsed(), collapsed: collapsed() }"
         />
       } @else if (logoSrc()) {
-        <img [src]="logoSrc()" alt="Ôn Luyện" class="h-10 w-auto max-w-full object-contain" />
-      } @else if (collapsed()) {
-        <!--
-          Thu gọn: chỉ chữ tắt. Logo đầy đủ rộng 155px (Figma) nên ở khung 70px
-          nó tràn hẳn ra ngoài — đo được trên trình duyệt, chữ "Ônluyện" bị cắt
-          giữa chừng ở mép trái.
-        -->
-        <span class="text-2xl font-bold text-warning" aria-label="Ôn Luyện">ÔL</span>
+        <img
+          [src]="collapsed() && logoMarkSrc() ? logoMarkSrc() : logoSrc()"
+          alt="Ôn Luyện"
+          [class]="collapsed() ? 'size-10 object-contain' : 'h-10 w-auto max-w-full object-contain'"
+        />
       } @else {
-        <!-- Dự phòng khi chưa truyền ảnh: chữ giữ đúng hai màu của logo -->
-        <span class="whitespace-nowrap text-2xl font-bold text-white">
-          Ôn<span class="text-warning">luyện</span>
-        </span>
+        <!--
+          Logo của kit (Figma `Logo ol` #6603:1269). Thu gọn: bản VUÔNG 40px —
+          bản dài rộng ~164px, ở khung 70px tràn hẳn ra ngoài. Mở: bản dài cao
+          32px (~164px, Figma app-nav đặt logo rộng 155px).
+        -->
+        @if (collapsed()) {
+          <ol-logo variant="mark" [tone]="logoTone()" [height]="40" />
+        } @else {
+          <ol-logo variant="full" [tone]="logoTone()" [height]="32" />
+        }
       }
     </div>
 
