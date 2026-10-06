@@ -1,6 +1,32 @@
 {
   "releases": [
     {
+      "version": "0.6.1",
+      "date": "2026-10-06",
+      "olkit": "1.3.0",
+      "summary": "Nhật ký thay đổi ghi đầy đủ hơn: mỗi thay đổi có thêm phần chi tiết — làm gì, vì sao, đo được gì.",
+      "changes": [
+        {
+          "type": "changed",
+          "text": "Mỗi thay đổi có trường details (danh sách ý chi tiết), hiện dưới nội dung trong popup \"Có gì mới\"",
+          "details": [
+            "Chi tiết các phiên bản cũ lấy từ phần thân commit (77/80 commit có): giữ nguyên từng gạch đầu dòng và danh sách đánh số, gộp dòng bị ngắt, bỏ dấu ** in đậm và dòng ký tên Co-Authored-By",
+            "Chi tiết 0.6.0 viết tay (chưa có commit lúc ghi)",
+            "Popup: chi tiết là danh sách chấm đầu dòng giữa nội dung và danh sách file",
+            "changelog-data.spec gác details: nếu có thì là mảng chuỗi không rỗng"
+          ],
+          "files": [
+            "core/data/changelog.json",
+            "core/data/changelog-data.spec.ts",
+            "shared/models/changelog.types.ts",
+            "shared/models/app-version.ts",
+            "layouts/main-layout/changelog-modal/changelog-modal.html",
+            "layouts/main-layout/changelog-modal/changelog-modal.spec.ts"
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.6.0",
       "date": "2026-10-06",
       "olkit": "1.3.0",
@@ -9,6 +35,13 @@
         {
           "type": "added",
           "text": "Nhật ký thay đổi core/data/changelog.json (5 phiên bản cũ dựng lại từ git: mỗi commit một mục, kèm file đã sửa) + phiên bản app APP_VERSION",
+          "details": [
+            "Mỗi phiên bản: version, date, olkit (thư viện đi kèm), summary, changes[]; mỗi thay đổi: type (Thêm / Thay đổi / Sửa lỗi), text, commit, files (đường dẫn tính từ gốc module)",
+            "Dựng lại 5 phiên bản cũ từ git theo đợt làm: 0.1.0 (23–26/9), 0.2.0 (30/9–1/10), 0.3.0 (2/10), 0.4.0 (5/10), 0.5.0 (6/10) — mỗi commit đụng module thành một mục, file lấy đúng theo commit",
+            "APP_VERSION tách khỏi JSON (shared/models/app-version.ts) để không tải cả nhật ký ~100 KB chỉ để hiện một con số",
+            "loadReleases() nạp JSON LƯỜI (import()) khi mở popup; guard check:onluyenv4-structure mở rộng để nhận import('….json') là đọc JSON → core/data",
+            "changelog-data.spec gác: APP_VERSION = mục đầu, phiên bản giảm dần không trùng, ngày không tăng, khuôn semver / ngày, loại hợp lệ"
+          ],
           "files": [
             "core/data/changelog.json",
             "core/data/changelog-data.ts",
@@ -20,6 +53,12 @@
         {
           "type": "added",
           "text": "Menu tài khoản: dòng \"Có gì mới · v<phiên bản>\" (trên Đăng xuất; cuối khay mobile) mở popup nhật ký — mỗi phiên bản một mục gập, mỗi thay đổi ghi loại, nội dung, commit, file",
+          "details": [
+            "Popup desktop: dòng \"Có gì mới · v<phiên bản>\" nằm trên Đăng xuất; khay mobile: cuối khay, sau Xem thử với vai",
+            "Bấm dòng đó phát userAction id changelog — MainLayout mở popup tại chỗ, không chuyển trang",
+            "Popup (ol-modal lg): mỗi phiên bản một mục ol-accordion, mới nhất mở sẵn; mỗi thay đổi có ol-badge loại (Thêm xanh lá · Thay đổi xanh brand · Sửa lỗi vàng), nội dung, mã commit, danh sách file",
+            "Đo desktop 1280 + mobile 375: popup mở, 6 mục gập, 0 lỗi console"
+          ],
           "files": [
             "layouts/main-layout/changelog-modal/changelog-modal.ts",
             "layouts/main-layout/changelog-modal/changelog-modal.html",
@@ -35,6 +74,11 @@
         {
           "type": "changed",
           "text": "Luật module: mỗi lần thay đổi thêm mục đầu changelog.json + nâng APP_VERSION; guard cấu trúc nhận import('….json') (nạp lười) là đọc JSON → core/data",
+          "details": [
+            "Luật 8 trong onluyenv4/CLAUDE.md: mỗi lần sửa module thêm mục ĐẦU changelog.json + nâng APP_VERSION; semver — thêm chức năng tăng số giữa, chỉ sửa lỗi tăng số cuối",
+            "Ghi cùng luật vào .claude/rules/onluyenv4-verify.md và bước 8 của onluyenv4-new-screen.md",
+            "docs/pages/layouts.md: mục \"Có gì mới — phiên bản app\""
+          ],
           "files": ["CLAUDE.md", "docs/pages/layouts.md"]
         }
       ]
@@ -48,6 +92,12 @@
         {
           "type": "fixed",
           "text": "Đổi tab Quản trị/Giảng dạy không đóng khay; nút Đăng xuất mũi tên ra ngoài, viền đỏ",
+          "details": [
+            "Sidebar-nav điều hướng về trang chủ kèm info.keepMenuOpen; MainLayout đọc router.lastSuccessfulNavigation() và không đóng khay khi có cờ (mở lại sau then() không được: menuOpen qua 3 tầng, tầng dưới còn true cũ → set im lặng)",
+            "APP_NAV_DEFAULT_USER_ACTIONS: logout icon solar:logout-linear (mũi tên ra); sinh lại core.icons (62 icon, check:icon-core đạt)",
+            "Nút Đăng xuất trên thẻ tài khoản khay: ol-button danger outline",
+            "Đo 375px chạm: Giảng dạy → khay mở, /onluyenv4/home-teachers; Quản trị → khay mở; chạm mục menu → khay đóng; viền nút rgb(236,0,63) 1px. Test: thư viện 2475, app 678 (+2 test: router thật giữ/đóng khay, cờ info)."
+          ],
           "commit": "5a0ce72b",
           "files": [
             "layouts/main-layout/main-layout.spec.ts",
@@ -59,6 +109,17 @@
         {
           "type": "added",
           "text": "Menu tài khoản lên đầu khay, Đăng xuất là icon đỏ cạnh avatar; popup Đổi mật khẩu + Đổi niên khoá",
+          "details": [
+            "Ol-app-nav:",
+            "Input mobileUserMenu 'bottom' (mặc định, như cũ) | 'split': việc thường lên ĐẦU khay, mục danger thành ol-button ghost chỉ-icon đỏ bên phải thẻ tài khoản",
+            "Ngữ cảnh olAppNavUserMenu thêm part 'all' | 'top' | 'bottom'",
+            "Docs sidebar: hai khung bottom / split + dòng API",
+            "Ol-button: ghost / disabled bỏ shadow-xs khi đã shadow-none (shadow-xs thắng theo thứ tự CSS, nút ghost mang bóng mờ)",
+            "Onluyenv4:",
+            "Sidebar-nav mobileUserMenu=\"split\": Trang cá nhân · Đổi niên khoá · Đổi mật khẩu · Giao diện đầu khay; Xem thử với vai cuối; Đăng xuất icon cạnh avatar",
+            "Popup Đổi mật khẩu (account-password-modal, checkPasswordChange) và Đổi niên khoá (school-year-modal, SchoolYearStore, school-year utils) mở tại chỗ thay vì chuyển trang; ô niên khoá menu đọc từ store",
+            "Đo 375px chạm: popup mở, lỗi hiện khi gửi trống, niên khoá áp dụng → menu đổi (2023 - 2024), Đăng xuất icon 36px đỏ → hộp xác nhận; 0 lỗi console. Test: thư viện 2474, app 676."
+          ],
           "commit": "ba542f95",
           "files": [
             "core/services/school-year.store.spec.ts",
@@ -86,6 +147,9 @@
         {
           "type": "changed",
           "text": "Menu Phụ huynh tách riêng menu-parent.ts",
+          "details": [
+            "PARENT_MENU trước nằm chung menu-student.ts; nay mỗi vai một tệp. Vai parent, trang chủ home-parents, roleGuard vốn đã riêng — chỉ dời dữ liệu menu."
+          ],
           "commit": "b4c91db4",
           "files": [
             "layouts/main-layout/sidebars/menus/menu-parent.ts",
@@ -96,6 +160,13 @@
         {
           "type": "added",
           "text": "Config.mobileBar — sắp thanh đáy mobile riêng từng vai",
+          "details": [
+            "AppNavConfig.mobileBar: id theo thứ tự, mọi nhóm mọi cấp (mục có route, không có con); mục gốc đã lên thanh đáy không lặp trong khay; khai thì bỏ qua mobilePrimaryCount; id lạ / mục cha bỏ qua + console.warn (dev)",
+            "Onluyenv4: khai sẵn mobileBar đầu mỗi menu-<vai>.ts = đúng thanh đáy hiện tại (giao diện không đổi), desktop giữ thứ tự groups",
+            "Nav-menus.spec: 6 vai có mobileBar, 1–4 mục, không trùng, id có thật/có route/không phải mục cha; app-nav-tree.spec: 4 test mobileBar",
+            "Docs sidebar (config, mobilePrimaryCount), layouts.md, CHANGELOG",
+            "Thử thật: mobileBar học sinh ['assignments','self-study-practice','home-students'] → thanh đáy Bài tập · Tự luyện · Trang chủ, menu desktop không đổi."
+          ],
           "commit": "7664c3ec",
           "files": [
             "docs/pages/layouts.md",
@@ -110,12 +181,24 @@
         {
           "type": "fixed",
           "text": "Khay menu nằm trên thanh đáy, mọi dòng 40px — đủ 6 vai",
+          "details": [
+            "Ol-app-nav: thanh đáy z-50 cao 56px + vùng vuốt; khay và lớp phủ dừng ở mép trên thanh — khay mở vẫn thấy/bấm được thanh đáy, bấm Menu lần nữa đóng",
+            "Dòng khay 40px · chữ 14px font-medium · icon 16px (trước ~48px, icon 20px); cấp 2 · 3 thụt ps-10 · ps-14; thẻ tài khoản avatar 32px; menuitem trong olAppNavUserMenu ép min-h-10 cho bằng dòng khay",
+            "Onluyenv4: dòng Giao diện + Xem thử với vai 40px trong khay, font-medium",
+            "Đo 375px cả 6 vai: mọi dòng 40px, khay đáy = đỉnh thanh (704), bấm trúng Menu khi khay mở, tràn ngang 0, 0 lỗi console."
+          ],
           "commit": "5814d665",
           "files": ["layouts/main-layout/sidebars/sidebar-nav/sidebar-nav.html"]
         },
         {
           "type": "fixed",
           "text": "Chú thích bảng, icon KPI theo Figma, ngày sinh trống ghi --",
+          "details": [
+            "Bảng HS × môn: bỏ tổng số bài dưới tên môn, thêm dòng chú thích x/y",
+            "Thẻ Tỉ lệ nộp: diễn giải \"Tỉ lệ nộp bài trung bình\"",
+            "Thẻ KPI: icon Solar Bold 36px, không ô nền, cùng màu số",
+            "Danh sách HS: thiếu ngày sinh hiện \"--\""
+          ],
           "commit": "cb141f52",
           "files": [
             "docs/pages/homeroom.md",
@@ -135,6 +218,12 @@
         {
           "type": "fixed",
           "text": "Khay menu — bỏ dải trống, tên không lặp; ẩn nút QR dưới md",
+          "details": [
+            "Ol-app-nav: khung bọc khe header/footer trong khay mang empty:hidden (template không vẽ gì để lại dải 24px giữa hai đường kẻ)",
+            "Onluyenv4 sidebar-nav: đầu menu tài khoản (avatar + tên) chỉ ở popup desktop — khay đã có thẻ tài khoản ở đỉnh, trước đó tên hiện hai lần",
+            "Docs app qr-floating-button: ẩn dưới 768px — đè nút Menu của thanh đáy và nhóm nút Giao diện trong khay; trên điện thoại cũng không cần mã QR",
+            "Đo 320/375px: khay cuộn tới Đăng xuất (bấm trúng), 0 dải trống, tên 1 lần, tràn ngang 0, 0 lỗi console."
+          ],
           "commit": "ae5d186d",
           "files": [
             "layouts/main-layout/sidebars/sidebar-nav/sidebar-nav.html",
@@ -144,6 +233,12 @@
         {
           "type": "changed",
           "text": "Menu 6 vai dời về layouts/main-layout/sidebars/menus/",
+          "details": [
+            "Nav-menus.ts + menu-<vai>.ts cạnh sidebar; guard luật 2b cho phép thư mục menus/ trong layouts/ (chỉ hằng/kiểu + spec), 5 mẫu đối chứng mới",
+            "Core/ không import layouts/: AuthService bỏ config/allowedIds, tên người dùng mẫu sang shared/models/demo-users.ts; MainLayout ghép config",
+            "Spec menu ↔ route chuyển từ role.guard.spec sang menus/nav-menus.spec.ts",
+            "Tài liệu, luật, script tạo trang trỏ đường mới"
+          ],
           "commit": "3072e8bc",
           "files": [
             "core/guards/role.guard.spec.ts",
@@ -182,6 +277,12 @@
         {
           "type": "added",
           "text": "\"Xem thử với vai\" gọn một dòng, 6 vai mở thêm một cấp sang ngang",
+          "details": [
+            "Menu tài khoản: thay 6 dòng vai bằng MỘT dòng \"Xem thử với vai · <vai> ›\"; popup desktop: rê chuột / bấm mở menu con SANG PHẢI (ol-dropdown right-start), giữ mở khi chuột băng sang panel; khay mobile: xổ xuống tại chỗ",
+            "Ol-app-nav: ngữ cảnh olAppNavUserMenu thêm variant ('popup' | 'sheet'); close() trong khay đóng khay",
+            "NgProjectAs=\"[trigger]\" cho nút vẽ qua ngTemplateOutlet (thiếu thì nút rơi vào khe panel của ol-dropdown)",
+            "Test app 91 file / 646 xanh; app-nav 76 xanh."
+          ],
           "commit": "1a0e0883",
           "files": [
             "layouts/main-layout/sidebars/sidebar-nav/sidebar-nav.html",
@@ -192,6 +293,13 @@
         {
           "type": "added",
           "text": "Variant inverse + trackClass để truyền màu khung theo nền",
+          "details": [
+            "Ol-segmented: input variant ('default' | 'inverse') — inverse cho nền tối/màu: rãnh trắng 15% lộ màu nền, chữ mục chưa chọn trắng, mục chọn nền trắng chữ brand-900 ghim (đọc được cả chế độ tối); input trackClass — class nền tuỳ ý cho rãnh, thay nền của variant",
+            "Onluyenv4 sidebar-nav: bộ chọn Quản trị / Giảng dạy trên menu dọc dùng variant=\"inverse\" (theo mẫu người dùng); khay mobile giữ mặc định",
+            "Docs Toggle: ví dụ inverse trên nền navy, dòng API variant · trackClass",
+            "Spec: 3 test variant/trackClass (segmented), 1 test sidebar-nav",
+            "Test thư viện 191 file / 2445 xanh; app 645 xanh."
+          ],
           "commit": "5710854d",
           "files": [
             "layouts/main-layout/sidebars/sidebar-nav/sidebar-nav.html",
@@ -201,6 +309,11 @@
         {
           "type": "changed",
           "text": "Ô niên khoá lên đầu menu, tông xanh trong suốt",
+          "details": [
+            "Chuyển từ khe chân (cuối danh sách, phải cuộn mới thấy) lên khe đầu olAppNavHeader, ngay dưới bộ chọn Quản trị / Giảng dạy",
+            "Menu dọc: nền trắng 15% trên navy + chữ trắng, bo rounded-lg, cao 36px, căn giữa — theo mẫu người dùng gửi; khay mobile giữ nền brand-softer",
+            "Spec: khoá vị trí (sau bộ chọn, trước mục đầu tiên) và màu"
+          ],
           "commit": "a1afdf8c",
           "files": [
             "layouts/main-layout/sidebars/sidebar-nav/sidebar-nav.html",
@@ -211,12 +324,27 @@
         {
           "type": "added",
           "text": "Menu tài khoản mở sang phải, cạnh sidebar",
+          "details": [
+            "Popup tài khoản luôn placement right-end (mép dưới thẳng thẻ, mọc lên trên), cách mép sidebar 8px ở cả hai trạng thái (offset 28 mở / 23 thu gọn — thẻ thụt trong sidebar); bản trước mở lên trên đè lên chính menu khi mở rộng",
+            "Ol-dropdown: DropdownPlacement thêm right-start/right-end/left-start/left-end; input offset (mặc định 8, giữ hành vi cũ)",
+            "Bộ chọn Giao diện chỉ chữ: \"Hệ thống\" in đậm kèm icon cần ~104px > ô 90px",
+            "Docs: dropdown — dòng API offset + 4 vị trí mới, control playground; sidebar — mẫu (userClick) + bộ đếm, khung xem trước mobile rounded-lg (24px không có trong Figma)",
+            "Check:gia-tri-union: BO_QUA AppNavItemVariant (giá trị đi vào ngữ cảnh template)",
+            "Test thư viện 191 file / 2441 xanh; app 643 xanh. Guard: chỉ còn 4 guard đỏ sẵn từ master (chuoi-viet, format — 4 file ngoài phạm vi, tokens, tokens:docs)."
+          ],
           "commit": "d69000f1",
           "files": ["layouts/main-layout/sidebars/sidebar-nav/sidebar-nav.ts"]
         },
         {
           "type": "added",
           "text": "Giao diện Sáng / Tối / Hệ thống trong menu tài khoản",
+          "details": [
+            "ColorSchemeService (core/services): light · dark · system, gắn/gỡ lớp .dark, lưu qua StorageService, 'Hệ thống' đổi theo prefers-color-scheme ngay lúc đang mở trang; khởi tạo ở main-layout",
+            "Sidebar-nav: bộ chọn ol-segmented (icon + nhãn) trong template olAppNavUserMenu — hiện ở popup desktop và khay mobile",
+            "Bỏ nút sáng/tối ở thanh trên (chuyển vào menu tài khoản theo yêu cầu)",
+            "Ol-app-nav: popup tài khoản autoClose=\"outside\" (bấm điều khiển trong popup không đóng), rộng w-72 cho đủ ba nhãn; khay: lề px-2 cho ruột tuỳ biến",
+            "Test app 91 file / 643 xanh; app-nav 74 xanh."
+          ],
           "commit": "5333e675",
           "files": [
             "core/services/color-scheme.service.spec.ts",
@@ -234,6 +362,12 @@
         {
           "type": "added",
           "text": "Thu gọn thì menu con hiện nổi; bỏ rê chuột mở rộng sidebar",
+          "details": [
+            "Ol-app-nav: menu dọc thu gọn + mục cha → rê chuột / bấm / Enter mở menu con NỔI bên phải (ol-dropdown); con có cháu thành nhãn nhóm, cháu là liên kết, mục đang chọn mang selected; tự giữ mở khi chuột băng từ nút sang panel (panel ol-dropdown treo ra body nên trigger=\"hover\" đóng giữa đường)",
+            "Bấm mục cha khi thu gọn KHÔNG còn mở rộng cả menu",
+            "Onluyenv4 sidebars: bỏ \"rê chuột để mở rộng tạm\" (peek, z-40, collapsedChange) theo yêu cầu người dùng",
+            "Test app-nav 67, app 636 xanh."
+          ],
           "commit": "69a75b8b",
           "files": [
             "docs/pages/layouts.md",
@@ -248,6 +382,15 @@
         {
           "type": "added",
           "text": "Menu theo cấu trúc sidebar code-demo (loop-web) — 6 vai, olkit",
+          "details": [
+            "Layouts/main-layout/sidebars/ (khung: md:fixed, rê chuột mở rộng tạm khi thu gọn, nút thu gọn) + sidebars/sidebar-nav/ (ol-app-nav layout=\"auto\" + ng-template: bộ chọn Quản trị/Giảng dạy, ô niên khoá, menu tài khoản kèm \"Xem thử với vai\") thay sidebar/ cũ",
+            "Menu 6 vai ở shared/models/menu-{student,teacher,manager,admin,school-admin, common}.ts — chuyển từ code-demo/features/*.ts, icon SVG → Solar; Quản trị trường 5 nhóm có tiêu đề, menu con tới 3 cấp",
+            "UserRole 6 loại + Workspace (MANAGING/TEACHING); AuthService: accountType, workspace(s), role() theo không gian, setWorkspace",
+            "Route trang chờ cho mục chưa dựng (menu con: children '**'), trang chủ 3 vai mới, self-study/lessons · practice; vai được vào cập nhật theo menu",
+            "Ol-app-nav: thanh cuộn mảnh trắng mờ (menu giáo viên dài hơn màn 900px)",
+            "Spec: sidebars, sidebar-nav, AuthService không gian, role.guard 6 vai + menu con cùng nhánh URL; tài liệu module",
+            "Test app 90 file / 638 xanh; app-nav 62 xanh."
+          ],
           "commit": "58d19ada",
           "files": [
             "core/guards/role.guard.spec.ts",
@@ -283,6 +426,12 @@
         {
           "type": "changed",
           "text": "Dùng ol-app-nav layout=\"auto\" cho mobile + menu tài khoản",
+          "details": [
+            "Sidebar: ol-app-nav layout=\"auto\" lo cả menu dọc (md:fixed trên host) lẫn thanh đáy + khay (dưới md); bỏ khối bọc hidden md:block (giấu luôn thanh đáy)",
+            "Xoá layouts/main-layout/mobile-sidebar/ tự dựng (thư viện đã có)",
+            "Main-layout.onUserAction: Trang cá nhân → /profile, Đổi mật khẩu → /change-password (hai trang chờ mới, mọi vai), Đăng xuất → xác nhận + báo bản mẫu",
+            "Spec + tài liệu (CLAUDE.md, structure.md, pages/layouts.md) theo cấu trúc mới"
+          ],
           "commit": "85cbdea3",
           "files": [
             "docs/pages/layouts.md",
@@ -320,6 +469,11 @@
         {
           "type": "fixed",
           "text": "Ô khoảng ngày gọn lại, Xuất file ra ngoài cùng bên phải",
+          "details": [
+            "Date-range-filter ghim max-w-80 (320px): hai ngày không còn cách xa nhau",
+            "Báo cáo bài tập: thứ tự Tổng hợp nhanh · khoảng ngày · Xuất file",
+            "Theo góp ý chị Hồng Anh 2026-10-05."
+          ],
           "commit": "c3702ed6",
           "files": [
             "features/homeroom/components/date-range-filter/date-range-filter.ts",
@@ -329,6 +483,14 @@
         {
           "type": "added",
           "text": "Đăng nhập gần nhất, mật khẩu đề xuất + gửi Zalo, xuất CSV",
+          "details": [
+            "Danh sách HS: thêm cột/ô \"Đăng nhập gần nhất\" (x phút / x giờ / giờ + ngày, chưa đăng nhập mờ); bỏ dòng mật khẩu và nút hiện/ẩn",
+            "Popup Đổi mật khẩu: mật khẩu đề xuất sẵn (8 ký tự, đủ hoa/thường/số, bỏ ký tự dễ nhầm), Tạo mật khẩu khác, Sao chép, Sao chép gửi Zalo (tin nhắn tên + tài khoản + mật khẩu); bỏ hai ô nhập tay",
+            "Báo cáo bài tập: nút Xuất file tải CSV (BOM UTF-8) mọi HS đang khớp ô tìm",
+            "Dữ liệu: loginRules trong homeroom.json, lastLoginMinutesAgo sinh theo hạt",
+            "Hàm thuần + spec: formatLastLogin, password.ts, homeroom-export.ts",
+            "631 unit test xanh; e2e homeroom 30 xanh."
+          ],
           "commit": "9020c419",
           "files": [
             "core/data/homeroom-builder.spec.ts",
@@ -359,6 +521,10 @@
         {
           "type": "changed",
           "text": "Tài liệu và luồng tạo trang theo cây core/shared/features",
+          "details": [
+            "Structure.md: cây mới (§2), khuôn component tên trần + khuôn feature + bảng xếp file theo nội dung (§3), dữ liệu + khung API (§4, §9), luồng màn mới với cây quyết định, script new:onluyenv4 và 8 bước (§7), guard (§11)",
+            "CLAUDE.md của module, README, _template và tài liệu từng màn: đường dẫn và cây file mới"
+          ],
           "commit": "a8b9201f",
           "files": [
             "docs/README.md",
@@ -377,6 +543,15 @@
         {
           "type": "added",
           "text": "Khung API, auth-layout, route riêng cho auth và streak",
+          "details": [
+            "Core/interceptors: authInterceptor (Bearer từ StorageService), errorInterceptor (401 → xoá token, về /onluyenv4/login)",
+            "Core/services: ApiService (CRUD quanh environment.apiUrl), StorageService (localStorage, try/catch)",
+            "Shared/models: ApiResponse, PagedResponse, User, TOKEN_KEY",
+            "Environments/ trong module (chưa có fileReplacements — cần sửa angular.json)",
+            "HttpClient + interceptor + ApiService cấp ở route gốc ONLUYENV4_ROUTES",
+            "Layouts/auth-layout bọc trang đăng nhập; features/auth/auth.routes.ts, features/streak/streak.routes.ts",
+            "Chưa màn nào gọi API — màn vẫn đọc core/data. 88 file test / 609 test xanh."
+          ],
           "commit": "0408d116",
           "files": [
             "core/guards/role.guard.spec.ts",
@@ -404,6 +579,15 @@
         {
           "type": "changed",
           "text": "Dời sang core/ shared/ layouts/ features/, tên file trần",
+          "details": [
+            "Auth → core/guards; common/services+stores → core/services (current-user.service → auth.service, CurrentUserService → AuthService)",
+            "Common/data → core/data; common/models → shared/models; common/functions → shared/utils; components → shared/components",
+            "Layouts/layout → layouts/main-layout (sidebar, headerbar, mobile-sidebar lồng trong)",
+            "Modules/<x> → features/<x>/{<x>.routes.ts, pages/<màn>/, components/}",
+            "Bỏ hậu tố .component: <tên>.ts|html|spec.ts, class XxxComponent → Xxx",
+            "Kiểu trùng tên component: PageState → PageStateKind, TestFilters → TestFilterValues",
+            "Không đổi URL, selector hay giao diện. 83 file test / 593 test xanh như trước."
+          ],
           "commit": "e5724f81",
           "files": [
             "core/data/home-data.ts",
@@ -630,6 +814,10 @@
         {
           "type": "added",
           "text": "Hoạ tiết nền chỉ ở Trang chủ",
+          "details": [
+            "Người dùng yêu cầu: chỉ trang chủ có nền hoạ tiết, các trang khác nền mặc định (bg-neutral-secondary). LayoutComponent.showPattern() so đường dẫn (/onluyenv4, /onluyenv4/home-<vai>s) và bật lớp onluyenv4-stage--pattern; CSS ::before chỉ vẽ khi có lớp đó.",
+            "Spec 'hoạ tiết nền' (tiêm lỗi bật mọi trang → đỏ); module 54 file / 364 test xanh; chụp /onluyenv4 có hoạ tiết, /reports và /streak không."
+          ],
           "commit": "73f2b27f",
           "files": [
             "docs/pages/layouts.md",
@@ -642,6 +830,9 @@
         {
           "type": "changed",
           "text": "Bỏ ô Chọn lớp chủ nhiệm",
+          "details": [
+            "Người dùng yêu cầu bỏ. Lớp vẫn đọc từ ?class= (mặc định 6A1) và giữ khi chuyển tab / mở học sinh. Spec: thay ca ô chọn lớp bằng ca 'không có ô chọn lớp ở tab nào'. Tài liệu homeroom.md cập nhật."
+          ],
           "commit": "0db3b843",
           "files": [
             "docs/pages/homeroom.md",
@@ -653,6 +844,11 @@
         {
           "type": "changed",
           "text": "Tài liệu Lớp chủ nhiệm — đã dựng, responsive, còn nợ, test, luật",
+          "details": [
+            "Homeroom.md mục 4b (bảng ngưỡng thẻ / ô chọn + số đo), 5–8",
+            "README: Lớp chủ nhiệm \"Đã dựng\"; not-built.md bỏ dòng homeroom",
+            "Structure.md: common/data/<màn>-data.ts (sửa đường dẫn cũ)"
+          ],
           "commit": "4073f59a",
           "files": [
             "docs/README.md",
@@ -664,6 +860,17 @@
         {
           "type": "added",
           "text": "Màn Lớp chủ nhiệm — danh sách HS, báo cáo bài tập, bài tập một HS",
+          "details": [
+            "Figma RR7ygygDgwn77vEWj0D4Yj section 13:1992, đúng tài liệu đã duyệt (docs/pages/homeroom.md):",
+            "/homeroom/students: bảng tài khoản HS, sao chép tài khoản / mã phụ huynh, hiện/ẩn mật khẩu, popup Đổi mật khẩu (≥ 6 ký tự, nhập lại khớp)",
+            "/homeroom/assignments: 4 thẻ KPI (công thức Figma 79:8985), bảng HS × 8 môn xếp theo quá hạn, popup Tổng hợp nhanh (lưới ô tô theo 4 dải)",
+            "/homeroom/assignments/:studentId: bài tập một HS theo môn, lọc trạng thái",
+            "Lớp + khoảng ngày trên URL; bộ chọn khoảng ngày = ol-date-range-picker + mốc",
+            "Bỏ breadcrumb (người dùng yêu cầu); quay lại bằng nút \"← Danh sách học sinh\"",
+            "Mobile không kéo ngang: bảng → thẻ, hàng tab / dãy môn → ô chọn",
+            "17 icon Solar đăng ký từng cái ở HOMEROOM_ROUTES (không tải bộ 12 MB)",
+            "Kiểm: 83 file / 592 test toàn app xanh; e2e homeroom 29/29 (luồng bấm, tràn ngang 0 ở 7 mốc × 3 màn, dưới 768px không còn bảng); build + guard cấu trúc đạt."
+          ],
           "commit": "827bc7a5",
           "files": [
             "common/models/homeroom.icons.ts",
@@ -702,6 +909,15 @@
         {
           "type": "added",
           "text": "Dữ liệu mẫu + hàm tính màn Lớp chủ nhiệm",
+          "details": [
+            "Common/data/homeroom.json: 2 lớp (6A1 37 HS theo tên Figma, 12-CP 12 HS), 8 môn + tên bài, luật giao bài (độ lệch ngày) và luật nộp bài",
+            "Common/data/homeroom-builder.ts: sinh học sinh (tài khoản, mã phụ huynh HVANB…), bài giao, bài nộp 4 trạng thái — có hạt, ổn định khi gọi lại",
+            "Common/functions/homeroom-stats.ts: KPI theo công thức Figma 79:8985, bảng học sinh × môn (xếp theo quá hạn), dải hoàn thành, bài của một HS",
+            "Common/functions/homeroom-query.ts: lớp + khoảng ngày ↔ URL, mốc nhanh",
+            "Common/functions/homeroom-format.ts; common/models/homeroom.types.ts",
+            "Seeded() dời từ data/report-builder.ts sang functions/random.ts (hàm thuần)",
+            "Spec cạnh từng file: 20 file / 129 test common/ xanh."
+          ],
           "commit": "35a088b2",
           "files": [
             "common/data/homeroom-builder.spec.ts",
@@ -722,12 +938,29 @@
         {
           "type": "changed",
           "text": "Tài liệu màn Lớp chủ nhiệm — đã duyệt",
+          "details": [
+            "Figma RR7ygygDgwn77vEWj0D4Yj section 13:1992: Danh sách học sinh (+ Đổi mật khẩu), Báo cáo bài tập (+ Tổng hợp nhanh), Bài tập của một học sinh. Route, dữ liệu mẫu, bảng khối → ol-*, responsive, quyết định đã chốt."
+          ],
           "commit": "e8d6c267",
           "files": ["docs/pages/homeroom.md"]
         },
         {
           "type": "changed",
           "text": "Xếp file theo NỘI DUNG + guard check:onluyenv4-structure",
+          "details": [
+            "Trước đây chỗ đặt file tuỳ cảm nhận (\"logic\", \"dữ liệu\"): hàm thuần nằm cả ở functions/ lẫn models/, kiểu dùng chung khai trong file hàm, common/ import ngược lên layouts/, guard nằm lẫn trong thư mục component. Nay một luật máy kiểm được (structure.md mục 3), xét theo thứ tự:",
+            "Guard → auth/ · @Injectable *.store → common/stores/ · @Injectable *.service → common/services/ · import .json → common/data/ · export hàm → common/functions/ · chỉ kiểu/hằng → common/models/",
+            "Dời theo luật:",
+            "Report-format, test-query, test-status, subject-key → common/functions/",
+            "Home-data, layout-data, report-builder, subjects-data, test-builder → common/data/",
+            "Layouts/nav-menus.ts → common/models/ (hết import ngược common → layouts)",
+            "Leave-player.guard.ts → auth/, nhận interface CanLeave thay vì import TestPlayerComponent (hết import ngược auth → modules)",
+            "ReportTone, TestFilters, TestViewMode, StreakDay → common/models/*.types.ts",
+            "SubjectIcon() → functions/subject-key.ts; subject.icons.ts chỉ còn hằng",
+            "Spec mới cho file logic chưa có: date, subject-key, notify.service, current-user.service, layout-data, leave-player.guard.",
+            "Guard scripts/check-onluyenv4-structure.js (npm run check:onluyenv4-structure): bộ ba component, thư mục giao diện không có lớp components/data/models…, common/ xếp theo nội dung, spec cạnh file logic, phụ thuộc một chiều, kiểu dùng chung ở models/. Đối chứng dương 9/9; tiêm 7 loại lỗi — bắt đủ 7.",
+            "Toàn app 69 file / 505 test xanh; build đạt; e2e onluyenv4 49/49; 42 ảnh chụp không lệch ngoài nhiễu."
+          ],
           "commit": "f024a6f6",
           "files": [
             "auth/leave-player.guard.spec.ts",
@@ -800,6 +1033,15 @@
         {
           "type": "changed",
           "text": "Hoàn thiện route trang chủ theo vai và common/stores",
+          "details": [
+            "Tiếp commit 56173497 (anh Sâm: màn cha home + common/stores/):",
+            "Home.routes.ts: export `HOME_ROUTES` (như REPORTS_ROUTES); `''` chuyển sang trang chủ của vai hiện tại (`redirectTo` dạng hàm đọc CurrentUserService.role()); mỗi vai một route con có `canMatch` đúng vai: home-students (HomeStudentComponent, lazy) · home-teachers · home-parents (trang chờ). Giữ URL `home-students` và file `home.ts`.",
+            "Home.ts: OnPush + chú thích; home.html format; thêm home.spec.ts (6 ca: outlet, chuyển hướng 3 vai, màn đúng vai, canMatch khớp HOME_SLUGS — tiêm lỗi đổi vai của home-teachers thì đỏ).",
+            "Spec dialog/loading/streak về lại CẠNH service ở common/services/.",
+            "Countdown.ts là hàm thuần → common/functions/; stores/ còn test-session.store (trạng thái phiên).",
+            "Tài liệu + luật: common/{functions,services,stores}, màn khác hẳn theo vai = màn cha + route con theo vai, ngoại lệ tên home.ts, vòng kiểm bộ ba quét mọi file có @Component.",
+            "Module 48 file / 340 test, toàn app 63 / 483 xanh; build đạt; e2e onluyenv4 49/49; 42 ảnh chụp giống bản trước."
+          ],
           "commit": "cda54d61",
           "files": [
             "common/functions/countdown.spec.ts",
@@ -848,6 +1090,10 @@
         {
           "type": "changed",
           "text": "Luật thư mục màn phẳng — kiểu, JSON, service ở common/",
+          "details": [
+            "Structure.md mục 2–4, 7: thư mục màn chỉ có bộ ba + thư mục con; không lớp components/ data/ models/ services/ shared/; phần không phải giao diện (kể cả của một màn) vào common/, đặt tên theo màn",
+            "_template.md và cây file của home-student, reports, self-study-tests theo chỗ mới"
+          ],
           "commit": "9416ebe2",
           "files": [
             "docs/pages/_template.md",
@@ -860,6 +1106,15 @@
         {
           "type": "changed",
           "text": "Bỏ lớp components/ data/ models/ trong màn — phẳng như demo-v4",
+          "details": [
+            "Thư mục màn nay chỉ có bộ ba file của màn và thư mục con (mảnh, màn con), như `demo-v4/modules/school/teachers/assignments/`:",
+            "`<màn>/components/<mảnh>/` → `<màn>/<mảnh>/`",
+            "`self-study/shared/subject-list/` → `self-study/subject-list/`",
+            "`<màn>/models/*.ts`, `shared/models/*`, `shared/subject.icons.ts` → `common/models/`",
+            "`<màn>/data/*.json`, `shared/data/*` → `common/data/`",
+            "`tests/services/*` → `common/services/`",
+            "Import tự sửa theo chỗ mới; `common/` vẫn không import từ `modules/`. 47 file / 334 test xanh, build đạt, 42 ảnh chụp không lệch ngoài nhiễu."
+          ],
           "commit": "9c74490e",
           "files": [
             "common/data/home.json",
@@ -969,6 +1224,11 @@
         {
           "type": "changed",
           "text": "Cây thư mục theo cấu trúc mới",
+          "details": [
+            "Structure.md: cây layouts/ mới, mục 3 \"một component = một thư mục, đủ bộ ba .ts · .html · .spec.ts\", tên file = tên thư mục, không template inline, .css chỉ khi Tailwind không làm được; vòng kiểm bộ ba ở mục 11",
+            "Pages/*.md: tên component, cây file, bảng Test theo tên mới",
+            "Layouts.md: ghi lại lỗi xếp lớp có sẵn (header nổi trên lớp phủ tấm menu mobile) — giữ nguyên trong đợt dời file"
+          ],
           "commit": "bd1f3ee0",
           "files": [
             "docs/README.md",
@@ -985,6 +1245,11 @@
         {
           "type": "changed",
           "text": "Spec cho 15 component chưa có test",
+          "details": [
+            "Mỗi component nay đủ bộ ba .ts · .html · .spec.ts như thư viện: forbidden-page, page-header, placeholder-page, report-kpi-card, grade-completion-chart, student-result-table, task-detail-table, subject-list, player-header, report-question-modal, resume-test-card, test-filters, test-guide-modal, test-hero, test-table.",
+            "Kiểm hành vi thật (vẽ theo input, phát output khi bấm, nhánh rỗng/khoá), dữ liệu lấy từ bộ sinh của module. Tiêm lỗi thử (đảo aria-sort của test-table, đổi đích của forbidden-page): ca tương ứng đỏ, đã hoàn nguyên.",
+            "Module: 47 file / 334 test xanh, chạy hai lượt liên tiếp."
+          ],
           "commit": "3c2a37d6",
           "files": [
             "components/forbidden-page/forbidden-page.component.spec.ts",
@@ -1007,6 +1272,10 @@
         {
           "type": "changed",
           "text": "Tách template inline ra .html",
+          "details": [
+            "19 component còn viết `template:` trong file .ts nay có `<tên>.component.html` riêng, như mọi component trong thư viện và demo-v4: file .ts chỉ còn logic. Nội dung template giữ nguyên, chỉ bỏ lề thụt chung.",
+            "32 file / 258 test xanh; 42 ảnh chụp không lệch ngoài nhiễu khử răng cưa."
+          ],
           "commit": "37c65ae2",
           "files": [
             "components/forbidden-page/forbidden-page.component.html",
@@ -1052,6 +1321,16 @@
         {
           "type": "changed",
           "text": "Tên file component trùng tên thư mục",
+          "details": [
+            "Theo mẫu demo-v4 (`classroom/classroom.component.ts`):",
+            "Login/login-demo → login/login (LoginComponent)",
+            "Streak/streak-page → streak/streak (StreakComponent)",
+            "Reports/teacher-report → reports/reports (ReportsComponent)",
+            "Home-student/home-page → home-student/home-student (HomeStudentComponent)",
+            "Tests/test-list/ → tests/tests (TestsComponent) — component chính ở gốc thư mục màn, như luật \"khuôn một màn\" đã ghi",
+            "Explore-grid/explore-card → components/explore-card/ (mỗi thư mục một component); explore-tones.ts → home-student/models/",
+            "Chỉ dời và đổi tên, không đổi hành vi: 32 file / 258 test xanh, 42 ảnh chụp giống hệt bản trước."
+          ],
           "commit": "dd2cbab3",
           "files": [
             "modules/home/home-student/components/explore-card/explore-card.component.css",
@@ -1084,6 +1363,12 @@
         {
           "type": "changed",
           "text": "Tách khung thành layout + headerbar/sidebar/mobile-sidebar",
+          "details": [
+            "Theo mẫu demo-v4/layouts/: app-shell.component.* (html 557 dòng) tách thành layout.component.* (khung, outlet, ba phần tử dùng chung, trạng thái chung) và ba phần con sidebar/ · headerbar/ (kèm streak-menu/) · mobile-sidebar/.",
+            "Trạng thái chung (thu gọn, tấm menu mobile) chảy qua model() hai chiều; mục đang mở và tiêu đề suy từ URL ở khung rồi truyền xuống.",
+            "Host con dùng `contents` + `[&>*]:z-[1]` để giữ y xếp lớp cũ: luật `.onluyenv4-stage > *` ép mọi con trực tiếp về z-index 1. Đã đo getComputedStyle trước/sau giống nhau; 42 ảnh chụp (6 trang × 3 bề ngang × sáng/tối + thao tác) không lệch ngoài nhiễu khử răng cưa.",
+            "Spec khung chia theo phần: 54 test ở layouts/ (trước 44: khung 35 + streak-menu 9; 10 ca mới, không ca cũ nào mất)."
+          ],
           "commit": "628b3fd8",
           "files": [
             "layouts/app-shell.component.html",
@@ -1124,6 +1409,11 @@
         {
           "type": "changed",
           "text": "Tài liệu theo cấu trúc demo-v4 — structure, template, trang từng màn",
+          "details": [
+            "Cau-truc → structure (cây, khuôn màn, JSON mẫu, route, quyền, 8 bước màn mới)",
+            "Đổi tên docs/pages/* sang slug tiếng Anh, viết lại theo code mới",
+            "Xoá api-contract.md, playground.md"
+          ],
           "commit": "5616f3bd",
           "files": [
             "common/services/current-user.service.ts",
@@ -1157,6 +1447,15 @@
         {
           "type": "changed",
           "text": "Tự học › Kiểm tra bỏ tầng API, xoá data/ gốc",
+          "details": [
+            "Tests/data/tests.json: tỉnh · nhóm đề · trường · thời lượng · đề mẫu đang làm · 22 câu; shared/data/subjects.json: 12 môn",
+            "Models/test-builder.ts: sinh + lọc đề, hàm thuần (trạng thái phiên truyền vào, không biến toàn cục); models/test.types.ts tách khỏi api.types",
+            "Services/test-session.store.ts: phiên làm bài @Injectable, signal version để danh sách tự tính lại sau khi bắt đầu/nộp",
+            "Test-list/test-player đồng bộ: bỏ khung xương, lỗi, Thử lại, 'Đang lưu…', hoàn đáp án khi lưu lỗi; giữ đồng hồ, luật 2/3, hết giờ tự nộp, đánh dấu, báo lỗi; đề không tồn tại → trạng thái rỗng",
+            "Xoá data/ gốc: api.types.ts · mock.helper.ts · README · dữ liệu không màn nào dùng",
+            "E2e: bỏ ca 'Đã lưu'",
+            "Ng test olkit-source 44 file / 391 test xanh · e2e onluyenv4 35/35 · tiêm bỏ luật 2/3 + tắt tự nộp → 3 test đỏ, đã hoàn nguyên."
+          ],
           "commit": "23618664",
           "files": [
             "data/README.md",
@@ -1216,6 +1515,12 @@
         {
           "type": "changed",
           "text": "Báo cáo giáo viên bỏ tầng API",
+          "details": [
+            "Data/reports.json: context nguyên văn mẫu API + tên HS, chủ đề, loại nhiệm vụ, nhãn xếp loại",
+            "Models/report-builder.ts (← data/bao-cao/teacher-report.data.ts): bộ sinh thuần đọc JSON; models/report.types.ts tách khỏi api.types",
+            "Trang: 3 luồng switchMap → computed() theo kỳ/lớp/sắp xếp/lọc; bỏ khung xương + lỗi; bỏ TeacherReportService",
+            "Spec: bỏ ca đua switchMap + ca đang tải; thêm ca về 'Tất cả lớp' bỏ dữ liệu chi tiết, ca thẻ 'cần hỗ trợ' tính trên cả lớp khi đang lọc"
+          ],
           "commit": "149a5538",
           "files": [
             "data/bao-cao/teacher-report-context.json",
@@ -1237,6 +1542,13 @@
         {
           "type": "changed",
           "text": "Khung + trang chủ + chuỗi ngày học bỏ tầng API",
+          "details": [
+            "Common/data/layout.json: thông báo (minutesAgo) + luật sinh chuỗi ngày học (7 ngày gần nhất, đợt nghỉ dài, ngày nghỉ trong tuần) — không ghim ngày",
+            "Common/models/layout-data.ts · layout.types.ts · functions/date.ts",
+            "StreakService đồng bộ: bỏ load/reload/loadHistory/loading",
+            "Trang /streak bỏ khung xương; trang chủ đọc modules/home/home-student/data/ home.json (giờ lệch thay mốc cố định, đủ 8 trạng thái), bỏ DashboardService",
+            "Spec viết lại cho dữ liệu đồng bộ; đổi tên ca 'có liên kết quay lại' thành đúng thứ nó kiểm (ba thẻ số liệu)"
+          ],
           "commit": "0f4b4507",
           "files": [
             "common/data/layout.json",
@@ -1261,6 +1573,12 @@
         {
           "type": "changed",
           "text": "Gỡ _playground (sitemap, app-nav)",
+          "details": [
+            "Xoá 2 bàn thử + 2 route _playground/*",
+            "E2e onluyenv4-flows: bỏ nhóm 1 (sitemap), nhóm 4 (app-nav) và ca đổi vai dùng app-nav — còn 11 ca, xanh",
+            "Docs ol-sidebar: link \"Xem đủ 3 quyền\" → \"Xem trong khung app\" (/onluyenv4) — người dùng chọn 2026-10-01",
+            "Chú thích onluyenv4.routes.ts theo cấu trúc mới"
+          ],
           "commit": "b27bf067",
           "files": [
             "_playground/app-nav/app-nav-demo.component.html",
@@ -1273,6 +1591,14 @@
         {
           "type": "added",
           "text": "Chặn quyền theo vai bằng canMatch (đang tắt)",
+          "details": [
+            "Auth/role.guard.ts: roleGuard(roles) cho canMatch, mang theo roles để đối chiếu; ROLE_GUARD_ENABLED = false tới khi có đăng nhập thật",
+            "Common/models/user-role.ts: UserRole · ROLE_LABELS · ALL_ROLES",
+            "Components/forbidden-page: đích khi vai không được vào",
+            "Onluyenv4.routes.ts: 24 route gắn vai theo menu + route forbidden",
+            "Spec: mọi mục menu của từng vai trỏ tới route vai đó được vào; id = slug. Tiêm lệch vai ở reports → 2 test đỏ.",
+            "Build xanh · ng test 43 file / 393 test xanh."
+          ],
           "commit": "71bc3e15",
           "files": [
             "auth/role.guard.spec.ts",
@@ -1287,6 +1613,10 @@
         {
           "type": "changed",
           "text": "Slug URL và khoá query sang tiếng Anh",
+          "details": [
+            "/tu-hoc/kiem-tra → /self-study/tests · /lam-bai/:id → /tests/:id/attempt · /ket-qua/:id → /tests/:id/result · /bao-cao → /reports (students/:id) · /chuoi-ngay-hoc → /streak · 20 mục menu khác theo bảng trong kế hoạch; id menu = slug. Query: province · group · status · q · page · size · view. tu-hoc.routes.ts → self-study.routes.ts, report.routes.ts → reports.routes.ts. e2e onluyenv4-tu-hoc-kiem-tra → onluyenv4-self-study-tests.",
+            "Build xanh · e2e onluyenv4 40/40 · ng test 384/385 (1 ca chập chờn có từ trước, chỉ khi chạy cả bộ — bỏ ở bước gỡ tầng API)."
+          ],
           "commit": "f445f23f",
           "files": [
             "data/dashboard/notifications.data.ts",
@@ -1315,6 +1645,10 @@
         {
           "type": "changed",
           "text": "Dời thư mục theo mẫu demo-v4 — chưa đổi hành vi",
+          "details": [
+            "Core/services → common/services · shared/components + features/_placeholder → components/ · layout → layouts · auth/login → modules/login · features/dashboard → modules/home/home-student · features/streak → modules/streak · features/tu-hoc → modules/self-study (shared/ + tests/) · features/bao-cao → modules/reports. Giữ tên file + class; import tương đối tính lại bằng script từ bảng chuyển.",
+            "Build xanh · ng test olkit-source 42 file / 385 test xanh."
+          ],
           "commit": "312e8132",
           "files": [
             "_playground/app-nav/app-nav-demo.component.ts",
@@ -1423,6 +1757,15 @@
         {
           "type": "added",
           "text": "Tự học › Kiểm tra — danh sách đề + làm bài",
+          "details": [
+            "Figma OckDRYqRuFcR2w0itFWLS6 trang 8:3. Tài liệu: src/app/modules/onluyenv4/docs/pages/tu-hoc-kiem-tra.md",
+            "/tu-hoc/kiem-tra[/:subjectId]: hero + đề đang làm, cột môn (icon môn đăng ký riêng), lọc tỉnh/nhóm đề/trạng thái, tìm không dấu, lưới ↔ bảng, phân trang; bộ lọc sống trên query string",
+            "/tu-hoc/kiem-tra/lam-bai/:testId: đồng hồ theo giờ máy chủ, lưới số câu 4 trạng thái, đánh dấu, báo lỗi, lưu đáp án ngay (lỗi thì hoàn về), chỉ nộp sau 2/3 thời gian, hết giờ tự nộp, hỏi khi rời trang",
+            "Giao diện ghép từ component olkit; 4 chỗ olkit thiếu ghi trong tài liệu",
+            "Dữ liệu giả theo swagger /api/tests/*; 4 đề nghị backend ở api-contract §7",
+            "Lối vào từ trang chủ học sinh trỏ /tu-hoc/kiem-tra (trước trỏ nhầm /kiem-tra của giáo viên)",
+            "Kiểm: ng test olkit-source 42 file/385 test · e2e 229/229 (all-pages-health + onluyenv4-flows + onluyenv4-tu-hoc-kiem-tra, tràn ngang 0px ở 7 mốc) · 46 guard check:* đạt · ng build xanh."
+          ],
           "commit": "05ef70ab",
           "files": [
             "_playground/sitemap/demo-index.component.ts",
@@ -1482,6 +1825,12 @@
         {
           "type": "changed",
           "text": "Tài liệu theo từng trang + bản chốt Tự học › Kiểm tra",
+          "details": [
+            "Docs/README.md: mục lục, bảng route đã dựng / chưa dựng",
+            "Docs/cau-truc.md: luật chung, mỗi màn một nhánh, quy trình 4 giai đoạn, giao diện 100% olkit, responsive 320–1920px",
+            "Docs/pages/: một file mỗi trang, mục 8 là luật riêng từng trang",
+            "Docs/pages/tu-hoc-kiem-tra.md: bản chốt đã duyệt"
+          ],
           "commit": "2584102c",
           "files": [
             "docs/README.md",
@@ -1508,6 +1857,30 @@
         {
           "type": "added",
           "text": "Màn Báo cáo giáo viên bộ môn — /onluyenv4/bao-cao",
+          "details": [
+            "Dựng theo thiết kế Claude Design \"Báo cáo giáo viên bộ môn - standalone\" (dự án 49d38907-a18d-43cd-bef0-ac3e87e1fa92) và hợp đồng API trong `api-samples/` của chính dự án đó.",
+            "## Chức năng",
+            "Chọn kỳ (6 kỳ từ context, mở sẵn kỳ `default`) và chọn lớp (pill)",
+            "Tất cả lớp: 4 KPI tổng + biểu đồ cột ghép theo khối (hoàn thành / điểm TB, hai trục chung lưới); bấm cột lớp là mở chi tiết lớp đó",
+            "Một lớp: 4 KPI (2 dạng giá trị, 2 dạng danh sách) + biểu đồ theo nhiệm vụ (cột + đường điểm) + bảng nhiệm vụ có phổ điểm 20 cột + bảng học sinh có lọc \"chỉ HS cần chú ý\" và sắp \"yếu lên đầu / theo tên\"",
+            "## Dữ liệu",
+            "Bốn endpoint đúng hợp đồng, kiểu ở `api.types.ts`, ghi ở `api-contract.md` mục 6. Context chép nguyên văn mẫu; ba endpoint còn lại SINH cho đủ 8 lớp × 6 kỳ (mẫu chỉ có 1 lớp, 1 kỳ) từ MỘT lượt mô phỏng, để con số ở biểu đồ khối bằng đúng con số khi mở chi tiết lớp. Sắp/lọc học sinh làm ở tầng dữ liệu như backend (danh sách phân trang).",
+            "Mỗi luồng một `switchMap`: bấm hai lớp liền tay thì phản hồi cũ không đè phản hồi mới. Đổi lớp thì xoá số cũ ngay, không để tiêu đề lớp mới đi kèm học sinh lớp cũ trong 600ms chờ.",
+            "## Khác thiết kế — có chủ ý",
+            "Ngưỡng tô màu đọc từ `thresholds` của API; thiết kế viết cứng `>= 8`.",
+            "Màu điểm/hoàn thành theo token olkit (`text-fg-success/danger/warning`). Mã `#166534`/`#B42318` trong script thiết kế lệch cả DS của chính nó (`--success: #007A55`) và không đổi theo chế độ tối.",
+            "Cột phổ điểm `bg-brand` thay cho `#93B4E8`: màu thiết kế trên nền ô chỉ ~1,9:1, dưới ngưỡng 3:1 cho đồ hoạ (WCAG 1.4.11).",
+            "Cột biểu đồ khối là `<button>` có `aria-label`, `aria-pressed`; thiết kế dùng `<div onClick>` nên bàn phím không bấm được. Biểu đồ nhiệm vụ kèm bảng ẩn cho trình đọc màn hình.",
+            "Nhiệm vụ chưa ai nộp (`avgScore: null`) NGẮT đường điểm thay vì cắm xuống 0.",
+            "\"Xem quá trình học tập\" dẫn tới `bao-cao/hoc-sinh/:studentId` → trang \"Đang xây dựng\": màn đó có thiết kế nhưng chưa dựng.",
+            "Đề nghị backend (api-contract 6, mục 3d): trả sẵn `summary.needSupportStudentIds` — hiện phải gọi `/students` thêm một lượt không lọc chỉ để tính thẻ \"Học sinh cần hỗ trợ\".",
+            "## Kiểm",
+            "33 spec mới xanh. Ca \"đổi lớp liền tay\" bản đầu VÔ DỤNG: tiêm `mergeMap` vẫn xanh, vì mock trễ cố định 600ms nên yêu cầu cũ luôn về trước. Viết lại bằng service giả cho 10A1 trả chậm hơn; tiêm lại thì đỏ đúng ca đó.",
+            "Chromium cổng 4201: dữ liệu về → vẽ xong ~190ms; tràn ngang 0 ở 7 cỡ màn 320→1920 × 2 chế độ; Enter trên cột lớp mở đúng chi tiết; chế độ tối đổi màu; console sạch.",
+            "E2e `all-pages-health` cho trang này: 2/2 (1440px và 375px).",
+            "44/44 guard. Guard bắt và đã sửa: `BAO_CAO_ROUTES` (tên tiếng Việt → `REPORT_ROUTES`), bậc số thang brand ở phổ điểm, và chính chú thích có ghi nguyên tên class đó.",
+            "Toàn bộ test docs: 284/308 ở lượt chạy chung, 24 ca đỏ đều là `timed out` (tải máy 130–190 do phiên khác chạy vitest --coverage), 0 sai khẳng định. Chạy lại riêng 9 file đó: 102/102 xanh."
+          ],
           "commit": "0e0b9743",
           "files": [
             "data/README.md",
@@ -1540,12 +1913,28 @@
         {
           "type": "added",
           "text": "Guard check:format — nợ format không còn tích im lặng",
+          "details": [
+            "`package.json` KHÔNG có script `format` hay `lint`, và không guard nào gác format. Nợ vì thế tích qua nhiều phiên: quét hôm nay ra 28 file lệch, ba trong đó là component vừa thêm ở đợt reui.",
+            "Guard khoanh vùng `projects/olkit/src`, `src/app`, `scripts` — không quét `dist/`, `node_modules/` hay 56 file icon sinh tự động (`collections/`, `registries/`, `*.metadata.ts`; prettier đã chạy trong chính script sinh).",
+            "Nó bắt thêm 4 file mà lệnh prettier tay của tôi bỏ sót, vì lệnh đó chỉ quét `.ts`/`.html` trong hai thư mục: một README.md, và ba script trong `scripts/` — trong đó có chính file guard này.",
+            "In \"so được / bỏ qua\" cạnh nhau theo nếp các guard khác: con số dễ chịu thường là dấu hiệu bỏ qua im lặng.",
+            "Mẫu thử nhúng 4 ca, neo vào chuỗi TỰ DỰNG chứ không vào file thật — neo vào file thật thì ai sửa file đó là mẫu thử đỏ, guard exit 2, lỗi thật bị che.",
+            "Tiêm `const tiem = 1;` vào `item.component.ts`: guard đỏ, nêu đúng tên file. Hoàn nguyên: xanh.",
+            "44/44 guard · olkit 2145 xanh · docs 275 xanh."
+          ],
           "commit": "ccc4ece9",
           "files": ["shared/components/README.md"]
         },
         {
           "type": "changed",
           "text": "Prettier 27 file — nợ format cũ, 3 trong đó là component đợt reui",
+          "details": [
+            "`npx prettier --check` trên toàn `projects/olkit/src` và `src/app` ra 28 file lệch. Không có script `format` hay `lint` nào trong `package.json`, cũng không guard nào gác việc này — nên nợ tích lại im lặng.",
+            "Ba file là component của đợt bổ sung reui, lệch vì phiên trước chỉ chạy prettier trên thư mục vừa sửa chứ không quét lại: `item.component.ts`, `scrollspy.component.ts`, `nav-dropdown.component.ts`.",
+            "Chỉ đổi format. Kiểm bằng cách bỏ hết khoảng trắng VÀ dấu phẩy treo rồi so với `HEAD`: 27/27 file giống nhau. Phép so đầu (chỉ bỏ khoảng trắng) báo 7 file \"đổi nội dung\" — sai, vì prettier gộp nhiều dòng thành một và bỏ dấu phẩy cuối.",
+            "Lần tiêm đối chứng đầu TRƯỢT mà tôi suýt tin: `perl -0pi -e 's/computed/…/'` trên một file không chứa `computed` nên không đổi gì, và `perl` vẫn trả 0 nên nhánh `||` không chạy — \"HỎNG\" đọc ra như phép so hỏng trong khi thật ra là phép tiêm hỏng. Tiêm lại bằng `printf >>` rồi `grep -q` xác nhận mới có kết luận dùng được.",
+            "Olkit 2145 xanh · docs 275 xanh · 43/43 guard · 0 cảnh báo NG."
+          ],
           "commit": "fec937f1",
           "files": [
             "core/services/streak.service.ts",
@@ -1558,18 +1947,45 @@
         {
           "type": "changed",
           "text": "Bỏ 4 import không dùng — build hết cảnh báo NG8113",
+          "details": [
+            "`ng build olkit-source` báo ba NG8113 do tôi để lại:",
+            "`ResizableDocComponent`: `OlButton`, `OlIcon` và `CommonModule`. Template không có `ol-button`, `ol-icon`, cũng không có `*ngIf`/`*ngFor`/pipe nào — Angular 22 dùng `@if`/`@for` nên `CommonModule` cũng thừa.",
+            "`HomePageComponent`: `OlSkeleton`. Khung xương nằm trong hai component CON (`home-hero`, `trending-tests`), trang cha chỉ truyền cờ xuống.",
+            "`explore-grid` không có khung xương — kiểm rồi, đúng thiết kế: dữ liệu ghim cứng trong `EXPLORE_DEFAULT_ITEMS`, không qua API nên không có gì để chờ.",
+            "Nghiệm thu trang chủ `/onluyenv4` (KHÔNG phải `/v4/trang-chu` — đường đó chuyển hướng về `/dashboard` và trang rỗng): lấy mẫu mỗi 150ms trong 2,5s ra `0,18,18,18,18,0,0,...` — 18 khung xương hiện ~600ms rồi mất, khớp `MOCK_DELAY_MS = 600`. Đối chứng dương trên `/skeleton`: 69 phần tử.",
+            "Phép đo đầu của tôi báo \"skeleton 0\" là SAI: nó chờ 3000ms rồi mới đếm, lúc đó khung xương đã biến mất từ lâu. Trạng thái tạm thời phải lấy mẫu theo thời gian, không đọc một lần.",
+            "Còn 2 cảnh báo budget CSS `anyComponentStyle` (tooltip, backdrop — 4.24 kB/4 kB) có từ trước, KHÔNG do phiên này: 5 component cùng `@import` trọn `shared/styles/animations.css` (6,6 kB, 28 class) trong khi mỗi cái chỉ dùng 2-3 class. Ghi nhận, chưa sửa — việc đó đụng 5 component đang chạy.",
+            "Olkit 2145 xanh · docs 275 xanh · 43/43 guard · 0 cảnh báo NG."
+          ],
           "commit": "b445ed82",
           "files": ["features/dashboard/pages/home/home-page.component.ts"]
         },
         {
           "type": "fixed",
           "text": "LongestStreak TÍNH từ dữ liệu, không ghim số",
+          "details": [
+            "Spec `longestStreak khớp chuỗi dài nhất trong lịch sử` đỏ hôm nay mà không ai đụng vào mã: dữ liệu giả sinh từ ĐỒNG HỒ, nên chuỗi dài nhất đổi theo hôm nay là thứ mấy — đo được 9 ngày 2026-09-25, rồi 10 ngày 2026-09-26.",
+            "Ghim một con số đúng hôm nay là nợ chờ sẵn: nó sai vào ngày mai và spec đỏ theo lịch, không theo lỗi. Nay `longestStreak` gọi `longestStreakIn(buildHistory())`.",
+            "Kèm gộp HAI hàm `isRestDay` trùng tên trong cùng file — một cho `longestStreak`, một cho `STREAK_HISTORY`, quy tắc chép tay giống nhau. Sửa một chỗ mà quên chỗ kia thì kỷ lục và lịch nói khác nhau.",
+            "275 test docs xanh, 42/42 guard."
+          ],
           "commit": "c91a0c2f",
           "files": ["data/dashboard/streak.data.ts"]
         },
         {
           "type": "added",
           "text": "Khung xương cho hero, chuẩn hoá sang ol-skeleton",
+          "details": [
+            "Hero CHƯA có khung xương nào: trong ~1,5 giây đầu nó hiện \"0 bài tập cần nộp\" rồi nhảy sang \"6 bài tập cần nộp\" — đo được. Số 0 trông y hệt dữ liệu thật nên người dùng đọc phải con số SAI, tệ hơn một khung xương nói rõ đang tải.",
+            "Chỉ ba số liệu có khung xương, KHÔNG phải cả hero: tên hiển thị lấy từ `CurrentUserService` (có sẵn trong cấu hình, không qua mạng) nên vẽ khung xương cho nó là bắt người dùng chờ thứ đã sẵn sàng.",
+            "Ba chỗ tự viết `animate-pulse` đổi sang `ol-skeleton` của thư viện. Cả ba đều LỆCH so với nội dung thật, và lệch làm bố cục nhảy đúng lúc dữ liệu về:",
+            "· trending-tests khung 260px / thẻ thật 296px — nay 296 = 296 ✓ · streak (lịch) khung 266px / thẻ thật 362px · hero (mới) 0 nhảy ở 390, 768 và 1440px ✓",
+            "Kèm hai lỗi sẵn có ở trang chuỗi ngày học:",
+            "· tiêu đề ghi \"Ba tháng gần nhất\" nhưng vẽ ra BỐN thẻ — 90 ngày trải qua 4 tháng dương lịch. Đổi thành \"90 ngày gần nhất\": đúng bất kể hôm nay ngày mấy. · khung xương chỉ vẽ 3 thẻ trong khi có 4.",
+            "Khung xương lịch KHÔNG khớp tuyệt đối được, và chú thích trong mã ghi rõ vì sao: số hàng mỗi tháng là 1, 5, 6, 4 — tháng đầu và cuối của quãng 90 ngày chỉ có vài ngày. Đo ba lựa chọn rồi chốt 4 hàng (lệch tối đa 101px, đều ở mọi bề ngang) thay vì 5 hàng (2px ở 1440 nhưng 327px ở màn hẹp — nơi cuộn nhiều nhất).",
+            "MỘT CHI TIẾT PHẢI ĐO MỚI THẤY: `class=\"block\"` trên `ol-skeleton` cho host cao hơn ruột 6px, vì ruột là `inline-block` và inline-block sinh khoảng trống dòng dưới đáy. Dùng `flex`.",
+            "275 test docs xanh, 14 e2e trợ năng xanh, 40/40 guard."
+          ],
           "commit": "3e7a1a52",
           "files": [
             "features/dashboard/components/home-hero/home-hero.component.html",
@@ -1586,6 +2002,15 @@
         {
           "type": "fixed",
           "text": "Trang chủ có h1, vùng bấm \"Làm ngay\" đạt sàn 24px",
+          "details": [
+            "Hai lỗi trợ năng đo được trên trang chủ:",
+            "1. KHÔNG có `<h1>` nào trong `<main>`. Chữ to nhất trang — tên người dùng 36px — là `<p>`, còn `<h1>` duy nhất là \"Trang chủ\" ở header, ngoài vùng nội dung. Trình đọc màn hình dựng mục lục theo cấp tiêu đề nên trang nhảy thẳng vào `<h2>` là mất mốc trên cùng. Đổi sang `<h1>`, cỡ chữ giữ nguyên `text-2xl`/`text-4xl`.",
+            "2. Liên kết \"Làm ngay\" cao 16px — dưới sàn WCAG 2.5.8 (24px), rất khó trúng bằng ngón tay. Thêm `py-1`.",
+            "Bù `-my-1` cho phần đệm vừa thêm nên bố cục không đổi. Bản đầu bù mỗi cạnh trên (`-mt-0.5`) là CHƯA ĐỦ: đo được hero cao thêm 2px ở 390, 768 và 1024px. Sau khi bù đủ hai cạnh, chiều cao hero khớp hệt bản cũ ở cả 15 kích thước (318/318/365/279...).",
+            "Đã rà và SẠCH, không cần sửa: 0 tràn ngang ở 15 kích thước 320-2560 · 0 chữ dưới 10px · 0 nút thiếu tên trợ năng · 0 ảnh thiếu alt · 0 icon trống · console sạch.",
+            "MỘT PHÉP ĐO CỦA TÔI HỎNG: bản đầu báo \"cột chữ 2226px, 278 ký tự/dòng, QUÁ DÀI\" ở 2560px. Nó chia bề rộng `<main>` cho bề rộng ký tự, giả định chữ trải hết chiều ngang. Đo lại bằng `Range.getClientRects()` trên từng đoạn: tối đa 64 ký tự/dòng, nằm TRONG chuẩn 60-75 — mọi đoạn chữ dài đều ở trong thẻ explore rộng cố định 690px, không giãn theo màn.",
+            "275 test docs xanh, 40/40 guard, tiêm lỗi cả hai ca đều đỏ đúng chỗ."
+          ],
           "commit": "a9c5cef7",
           "files": [
             "features/dashboard/components/home-hero/home-hero.component.html",
@@ -1595,6 +2020,17 @@
         {
           "type": "added",
           "text": "Trang chuỗi ngày học, nối từ nút lửa ở header",
+          "details": [
+            "Ba số liệu (chuỗi hiện tại · kỷ lục · 30 ngày qua), dải bảy ngày gần nhất, và lịch ba tháng đánh dấu từng ngày đã học.",
+            "Dữ liệu tách hai lượt nạp: header vẫn `load()` bảy ô ở mọi màn, trang gọi thêm `loadHistory()` 90 ngày. Nhồi 90 phần tử vào lượt chung là bắt mọi người tải thứ 89/90 phần tử không ai xem.",
+            "Nút \"Xem chi tiết\" thay chỗ chừa trong dropdown — route đã có nên bấm không còn ra trang trắng.",
+            "Ba lỗi tìm được khi đo, không phải khi đọc mã:",
+            "1. `mynaui:trophy` KHÔNG tồn tại — bộ mynaui 2.658 icon không có cúp nào, chỉ có `cupcake`. Render ra ô trống, build xanh, console sạch. Đổi sang `solar:medal-ribbon-star-bold`. Ba phép grep trước đó đều sai vì icon khai dạng `export const MYNAUI_X`, không phải khoá object.",
+            "2. Dữ liệu giả để đợt nghỉ ở ngày 40-46 làm \"30 ngày gần nhất\" và \"30 ngày xa nhất\" cùng ra 25 — tiêm lỗi `slice(-30)` -> `slice(0,30)` mà spec vẫn xanh. Dời sang ngày 62-75: hai quãng ra 25 và 13, tiêm lỗi đỏ đúng ca.",
+            "3. `longestStreak` khai 12 trong khi chuỗi dài nhất tính từ lịch sử là 9 — trang sẽ hiện kỷ lục mâu thuẫn với chính lịch nó vẽ.",
+            "Đo tại cổng 4201: 90 ô lịch · 64 ô đã học (khớp dữ liệu) · 0 icon trống · 0 tràn ngang ở 15 kích thước 320-2560 · console sạch.",
+            "CÒN NỢ: Tab không vào được panel dropdown, nên người dùng bàn phím không tới được nút \"Xem chi tiết\". Lỗi CHUNG của `ol-dropdown` trong thư viện — chuông thông báo cũng vậy. Chưa sửa vì nằm ngoài phạm vi và chạm mã đã publish."
+          ],
           "commit": "e0cff345",
           "files": [
             "core/services/streak.service.spec.ts",
@@ -1612,12 +2048,50 @@
         {
           "type": "fixed",
           "text": "Ảnh nền hero thêm bản @2x cho màn Retina",
+          "details": [
+            "Việc cuối của đợt rà Figma. `hero-bg.png` gốc 1023×279 nhưng ảnh hiển thị tới 3506px ở 4K; trên màn `devicePixelRatio: 2` nó phóng 2,16× nên mờ — cần 2212 pixel thật, chỉ có 1023. Repo không có bản @2x nào.",
+            "Xuất từ Figma node `286:26664` ở tỷ lệ 2 → 2045×558, 210 KB. Nối bằng `srcset` 1x/2x nên màn thường vẫn chỉ tải bản 79 KB.",
+            "Giữ PNG chứ không WebP: 210 KB dưới ngưỡng 300 KB đã đặt, và `srcset` đã lo phần màn thường không phải tải bản lớn. Trang hiện tải 9 ảnh / 442 KB.",
+            "Đo trên hai loại màn:",
+            "DPR 1 dùng hero-bg.png · pixel thật 1023 · cần 1106 · phóng 1,08× DPR 2 dùng hero-bg@2x.png · pixel thật 2045 · cần 2212 · phóng 1,08×",
+            "Từ 2,16× xuống 1,08× — còn thiếu 8% vì hero rộng 1106px trong khi Figma vẽ 1024px, ảnh phải giãn nhẹ. Chênh đó không đáng xuất thêm bản 3x.",
+            "`mascot-owl.svg` không cần @2x — vector nét ở mọi cỡ.",
+            "BẪY ĐO ghi lại: `naturalWidth` của ảnh khai `srcset ... 2x` trả kích thước ĐÃ CHIA cho density — trình duyệt coi ảnh 2045px khai `2x` là \"ảnh 1022px dày gấp đôi\". Phép đo đầu vì thế báo \"vẫn thiếu, phóng 2,16×\" dù file đã đúng. Muốn biết pixel thật phải fetch file rồi đọc IHDR của PNG.",
+            "Kiểm: 256/256 test docs app · 40/40 guard · build sạch."
+          ],
           "commit": "7d5ff1e3",
           "files": ["features/dashboard/components/home-hero/home-hero.component.html"]
         },
         {
           "type": "fixed",
           "text": "Chữ hero đúng Figma, mascot vừa khung, hoạ tiết đủ 3 icon",
+          "details": [
+            "Ba lỗi đo được khi đối chiếu Figma và rà responsive tới 2K.",
+            "## 1. Chữ hero lệch Figma 5/5",
+            "Đọc node `286:27155` bằng Plugin API, so DOM khi hero rộng đúng 1024px:",
+            "\"Xin chào,\" Figma 24px/600/lh40 · code 30px/700/lh36 \"Hôm nay bạn có\" Figma 18px/600/lh28 · code 16px/600/lh24 nhãn số liệu Figma 16px/600/lh24 · code 14px/600/lh20",
+            "Không chú thích nào nói đây là chủ ý (chỉ MÀU mới có ghi lệch), nên là lệch không chủ ý.",
+            "Sửa bằng BẬC của design system, không ghim giá trị thô: 4/5 bậc khớp thẳng (`text-4xl` `text-lg` `text-base` `text-xs`), chỉ \"Xin chào,\" cần thêm `leading-10` vì `text-2xl` mặc định lh 32. Bậc nhỏ hơn giữ cho dải hẹp — Figma chỉ vẽ bản 1024px, hero dưới 600px còn ~358px.",
+            "Đo lại: 3/3 khớp Figma ở hero 1024px.",
+            "## 2. Nhãn số liệu vỡ dòng sau khi tăng cỡ chữ",
+            "Tăng 14→16px làm lộ lỗi có sẵn: cột giữa mất 32px cho `px-4` còn cột đầu chỉ mất 16px (`first:ps-0`), nên BA CỘT KHÔNG BẰNG NHAU dù lưới chia đều — 151px vs 167px. \"0 lịch học trực tuyến\" vượt đúng vài px nên vỡ 2 dòng, còn \"0 lịch thi trực tuyến\" ngắn hơn một chút thì không. Hai nhãn cùng vai trò mà một vỡ một không.",
+            "Hai cách đã thử và ĐO RA TỆ HƠN, ghi lại: · `last:pe-0` — chỉ trả chỗ cho cột CUỐI, cột giữa vẫn 151px · `gap-x-8` + `ps-8` — cột giữa còn 129px, CẢ HAI nhãn vỡ",
+            "Chốt `ps-3` (12px) chỉ ở cột không phải đầu: đủ cho đường kẻ `divide-x` không dính chữ, cột còn 171px — thừa cho nhãn dài nhất cần ~139px. Đo lại 3/3 nhãn một dòng, và chụp ảnh xác nhận.",
+            "## 3. Mascot phóng tới 200%, bị cắt hơn nửa",
+            "Figma: mèo 305×285 trong hero 1024×279 → rộng 29,79% · CAO 102,2%. Chính Figma cố ý cho mèo thò đáy 32px rồi cắt.",
+            "Code dùng `w-[29.79%]` nên mèo phóng theo BỀ NGANG trong khi hero cao gần cố định: 1440px → 107%, 1920px → 143%, 2560px → 200% (tràn đáy 336px). `.hero-stage` có `overflow:hidden` nên cắt thật — `elementFromPoint` ở đáy mèo không thấy được.",
+            "`h-[102.2%] w-auto` giữ đúng tỷ lệ ở MỌI bề rộng, và ở 1024px cho kết quả y hệt cách cũ nên không lệch thiết kế. Đo lại: 102% ở cả 1358/1440/1920/2560px, phần cắt ổn định 13-14% (trước là 54% ở 2560px).",
+            "## 4. Hoạ tiết nền: 1/3 icon không bao giờ hiện",
+            "Ba icon vẽ trong ba hệ toạ độ dọc khác nhau (A y 34..97 · B y 363..426 · C y 145..214) nhưng transform dùng chung `translate(-40 -60)` — chỉ đúng với icon A.",
+            "Xác nhận bằng pixel: vẽ SVG lên canvas 760×760, quét độ trong suốt, gom cụm — KHAI 3 ICON CHỈ VẼ RA 2. Icon B nằm trọn ở y 813..925, hoàn toàn ngoài viewBox; icon C tràn đáy 59px.",
+            "Nay mỗi nhóm trừ đúng TÂM HÌNH HỌC của chính nó. Đo lại: 3/3 cụm, không cụm nào chạm mép.",
+            "Hai chú thích lạc hậu sửa luôn: `app-shell.component.css` ghi \"403×460, 13 icon\" (thật: 760×760, 3 icon) và \"10 KB\" (thật: 4,7 KB); chú thích SVG ghi opacity 0,04 (CSS thật khai 0,06).",
+            "## Đo lại toàn bộ",
+            "27 kích thước từ 320×568 tới 2560×1440: 0 tràn · 0 vỡ dòng · mascot 102%.",
+            "Một sai dương đã loại trong chính phép đo: nó áp ngưỡng 102% cho CẢ hai bản mascot, mà bản nổi dùng `w-32` cố định — so nhầm hai thứ khác nhau, báo \"37%\" ở 12 kích thước hẹp.",
+            "Kiểm: 256/256 test docs app · 40/40 guard · build sạch.",
+            "CÒN LẠI: `hero-bg.png` gốc 1023px, trên Retina phóng 2,16× nên mờ — cần xuất bản @2x từ Figma, làm lượt sau."
+          ],
           "commit": "76b01246",
           "files": [
             "features/dashboard/components/home-hero/home-hero.component.html",
@@ -1627,6 +2101,32 @@
         {
           "type": "added",
           "text": "Chuỗi ngày học lên header, bỏ khỏi trang chủ",
+          "details": [
+            "Người dùng yêu cầu: đưa streak lên header dạng nút gọn, bấm mở popup; bỏ khối streak ở trang chủ. Trang streak riêng HOÃN — làm sau.",
+            "## Nút gọn ở header",
+            "Chỉ lửa + số ngày, rộng 48px. Đo 27 kích thước từ 320×568 tới 2560×1440: nút hiện ở CẢ 27, 0 tràn header, 0 đè lên nút khác — nên không phải kèm breakpoint ẩn/hiện như ô tìm kiếm bên trái. Header cao 64px và dưới 1024px chỉ còn ~430px trống, bảy ô cũ (viên thuốc 488px) không thể vừa.",
+            "Bảy ô dọn vào `ol-dropdown`, bê nguyên khuôn của chuông thông báo đã có.",
+            "## `layout/streak-menu/` — component mới",
+            "Bố cục DỌC thay vì ngang: panel rộng 288px nên cụm chữ và bảy ô xếp chồng. Bảng màu và cách gộp class ba-ngôi bê nguyên từ `streak-bar` cũ.",
+            "Đặt ở `layout/` chứ không `features/dashboard/`: streak nay thuộc KHUNG, mọi màn đều thấy, không còn là mảnh riêng của trang chủ.",
+            "CHỪA SẴN chỗ cho nút \"Xem chi tiết\" — chưa thêm vì trang streak chưa tồn tại, thêm nút dẫn tới route chưa khai thì bấm ra trang trắng mà không gì báo lỗi.",
+            "## `core/services/streak.service.ts` — đổi tầng",
+            "`getStreak()` vốn ở `features/dashboard/services/`. Khung gọi vào `features/` là ngược tầng (`docs/cau-truc.md` mục bốn tầng), nên chuyển sang `core/`: streak là dữ liệu người dùng, sống suốt phiên — đúng định nghĩa tầng đó.",
+            "Service nạp MỘT LẦN cho cả phiên (`load()` có cờ chặn), `reload()` khi cần làm mới. Header sống suốt phiên nên gọi lại mỗi lần đổi màn là lãng phí.",
+            "Hàm map `StreakReport → StreakDay[]` chuyển nguyên vẹn từ `home-page`, gồm cả chú thích về `getDay()` trả 0 cho Chủ nhật và vì sao dùng `toLocaleDateString('sv-SE')` thay `toISOString()`.",
+            "## Dọn mã chết",
+            "Xoá `features/dashboard/components/streak-bar/` (3 file, 8 test) — không còn nơi dùng; `streak-menu` đã bê nguyên khuôn hiển thị",
+            "Xoá `getStreak()` khỏi `DashboardService` — không ai gọi nữa",
+            "`home-page`: xoá `streak`, `loadingStreak`, `streakDays()`, lời gọi service",
+            "`home-page.component.spec.ts`: 6 test streak gián tiếp gỡ bỏ, và ca khoá \"năm khối\" đổi từ `toBeTruthy()` sang `toBeNull()` cho `app-streak-bar` — khoá chiều ngược lại, để ai thêm nó về trang là đỏ",
+            "## Spec mới: 15 test",
+            "`streak.service.spec.ts` (8) — gồm ca \"gọi load nhiều lần chỉ tải MỘT lượt\" (so THAM CHIẾU bản ghi, thiếu ca này thì bản vá bỏ cờ chặn vẫn xanh) và ca `reload()` buộc tải lại.",
+            "`streak-menu.component.spec.ts` (7) — bê từ spec cũ, giữ nguyên cách đếm cả hai phía rồi so tổng (chỉ đếm một phía thì ô mang CẢ HAI class vẫn lọt).",
+            "## Đo trên trình duyệt",
+            "Nút header 48px · con trỏ pointer · aria \"Chuỗi 1 ngày học liên tiếp\" trang chủ 0 app-streak-bar còn lại panel 7 ô · nhãn cuối \"Nay\" · rộng 274px · nằm trọn trong màn 7 nhãn T7 CN T2 T3 T4 T5 Nay — đúng thứ tự (hôm nay là T6) Escape đóng ✓ bấm ra ngoài đóng ✓",
+            "Một sai dương đã loại: phép đo đầu báo \"Escape không đóng\" vì đếm thẻ trong DOM. Thẻ ở lại DOM nhưng kích thước 0×0 — tiêu chí đúng là NHÌN THẤY được, không phải có trong DOM.",
+            "Kiểm: 256/256 test docs app · 40/40 guard · build sạch."
+          ],
           "commit": "62646d57",
           "files": [
             "core/services/streak.service.spec.ts",
@@ -1649,6 +2149,26 @@
         {
           "type": "fixed",
           "text": "Hero đo theo bề ngang chính nó, spec bám container query",
+          "details": [
+            "Phần dở dang của phiên song song: template đã chuyển từ breakpoint VIEWPORT sang CONTAINER QUERY nhưng spec còn neo vào cách cũ, để lại 2 test đỏ suốt phiên.",
+            "## Vì sao phải đổi",
+            "`AppShell` cho sidebar hiện từ 768px nên hero hẹp đi ~334px. Đo 2026-09-24:",
+            "Cửa sổ 768 -> hero 434 cửa sổ 1024 -> hero 690 cửa sổ 900 -> hero 566 cửa sổ 1200 -> hero 866",
+            "Dùng `sm:`/`lg:` thì 768px kích hoạt luật của \"640px trở lên\" trong khi hero chỉ còn 434px — cả ba nhãn vỡ 2 dòng.",
+            "Quét mã thật (đã bỏ chú thích): 0 breakpoint viewport, 23 container query. Template xong từ trước; commit này chỉ sửa spec và chú thích.",
+            "## Spec: đổi ngưỡng + thêm đối chứng",
+            "Sm:hidden -> @[600px]:hidden lg:block -> @[1000px]:block sm:grid-cols-3 -> @[600px]:grid-cols-3",
+            "Thêm một khẳng định quét toàn hero: KHÔNG còn class nào khớp `/^(sm|md|lg|xl|2xl):/`. Thiếu nó thì lần sau ai thêm lại một breakpoint viewport vẫn xanh.",
+            "## Sửa một mô tả SAI trong spec và chú thích",
+            "Cả hai đều nói hai bản mascot \"loại trừ nhau, luôn có đúng một bản hiện\". Vế sau SAI — đo 8 bề rộng thì có BA dải:",
+            "Hero < 600px bản đặt-tuyệt-đối hero 600-999px KHÔNG bản nào hero >= 1000px bản trong khung tỷ lệ",
+            "Dải giữa là CỐ Ý (chú thích trong template giải thích: ba số liệu đã xếp ngang chiếm trọn bề ngang, mèo đặt vào là chen giữa chữ), nhưng nó rơi đúng vào cửa sổ 1024-1200px — dải màn hình phổ biến. Đã ghi rõ ba dải kèm số đo ở cả spec lẫn template để lần sau không ai tưởng \"mất mèo\" là lỗi.",
+            "Tiêm lỗi (quay lại `sm:hidden`) => 2 test đỏ; khôi phục => 12/12 xanh.",
+            "## Đo lại toàn trang, 9 bề rộng",
+            "360-1600px: 0 tràn ngang · 0/3 nhãn vỡ dòng · hero cao 279-386px",
+            "Tiêu chí tràn dùng TÂM phần tử trong viewport, không dùng `rect.right`. Lần đo đầu báo \"0/0 nhãn\" — tức không tìm thấy nhãn nào nên kết quả vô nghĩa; selector tìm `span`/`div` trong khi nhãn nằm trong `<p>`. Sửa rồi mới có 3/3.",
+            "Kiểm: 253/253 test docs app (hết 2 test đỏ tồn từ đầu phiên) · 40/40 guard · build sạch."
+          ],
           "commit": "b5ba9e22",
           "files": [
             "features/dashboard/components/home-hero/home-hero.component.css",
@@ -1659,18 +2179,43 @@
         {
           "type": "changed",
           "text": "Hoạ tiết nền nhạt hơn, thưa hơn, icon to hơn",
+          "details": [
+            "Anh Vinh xem trang chủ và yêu cầu nền \"nhạt hơn, ít icon hơn, to hơn\". Ba thay đổi đi cùng nhau: icon to mà vẫn dày thì nền lấn nội dung, thưa mà vẫn đậm thì thành hình trang trí chứ không phải hoạ tiết.",
+            "Số icon mỗi ô 6 -> 3 ô lặp 403×460 -> 760×760 (diện tích gấp 3,1 lần) cỡ icon 1,0 -> 1,7-1,9 lần độ đậm 0,07 -> 0,06 file 10,2 KB -> 4,5 KB",
+            "Độ đậm chuyển từ `stroke-opacity` trong SVG sang `opacity` ở CSS: chỉnh một số ở một chỗ dễ hơn sửa 12 thuộc tính rải rác. Nét mảnh đi (5,2 -> 4) vì icon phóng to thì nét dày lên theo.",
+            "Chụp so ba mức trên cùng khung 1600×1000 rồi mới chốt: 0,04 gần như mất hẳn hoạ tiết, 0,08 vẫn còn nặng, 0,06 vừa.",
+            "LỖI TÌM ĐƯỢC KHI ĐO — chế độ tối ĐẬM GẤP 6,7 LẦN chế độ sáng.",
+            "Luật `.dark` ghi `opacity: 0.4` kèm chú thích \"giảm còn 40%\". Nhưng CSS THAY THẾ chứ không nhân, nên tối thành 0,4 tuyệt đối trong khi sáng là 0,06 — ngược hẳn ý đồ \"mờ hơn nữa\" của chính chú thích đó. Lỗi có từ lúc viết (khi đó 0,07 so 0,4, gấp 5,7 lần) nhưng chưa ai đo.",
+            "Sửa thành 0,035, tức khoảng 60% mức sáng. Đo lại: sáng 0,06 · tối 0,035.",
+            "App-shell 35/35 · guard 40/40 · build sạch",
+            "Hai ca đỏ ở `home-hero` là của phiên khác đang sửa dở (198 dòng chưa commit), không liên quan commit này — đã kiểm bằng cách chạy riêng spec app-shell."
+          ],
           "commit": "f5641bfc",
           "files": ["layout/app-shell.component.css"]
         },
         {
           "type": "changed",
           "text": "Sửa ba con số lạc hậu trong mục \"Kiểm trước khi gửi\"",
+          "details": [
+            "Mốc test 254 -> 253 (vừa gộp 16 ca trang chủ thành 12).",
+            "Vòng lặp guard: `[a-z-]*` -> `[a-z:-]*`. Lớp ký tự cũ thiếu dấu hai chấm nên lặng lẽ bỏ qua ba guard `check:api:days`, `check:radius:docs`, `check:tokens:docs` — đúng loại bỏ qua im lặng mà chính tài liệu này cảnh báo ở chỗ khác. Chạy đủ mới lộ `check:api:days` đang đỏ (ba bảng API thiếu cột `xl`, đã sửa ở commit trước).",
+            "Số guard 34 -> 39. Đếm bằng cách đọc `scripts` trong package.json chứ không đếm kết quả grep: 39 khoá `check:*` thật sự có, regex mới bắt đủ 39, không sót khoá nào. Chạy cả 39: qua hết."
+          ],
           "commit": "39e2d818",
           "files": ["docs/cau-truc.md"]
         },
         {
           "type": "changed",
           "text": "Gỡ ba khối của bản cũ khỏi trang chủ học sinh",
+          "details": [
+            "Figma node 161:1888 đánh dấu `hidden` cho cả ba: \"Bài tập sắp hạn + Nhiệm vụ\", \"Bài giảng đang học\", \"Môn học của bạn\". Anh Vinh chốt thay hẳn theo thiết kế, nên gỡ chứ không giữ lại phía dưới.",
+            "Trang từ 224 xuống 40 dòng, đúng bốn khối Figma. Đo trên Chrome cổng 4201: chiều cao trang 1317px (trước ~3000px), 0 `ol-card` còn sót, 0px tràn ngang.",
+            "`.ts` dọn theo cảnh báo NG8113 của trình biên dịch — import và signal nào không còn ai dùng thì nó chỉ ra, không phải tự đoán. Còn lại năm import, ba signal dữ liệu, hai cờ loading.",
+            "DỮ LIỆU VÀ SERVICE GIỮ NGUYÊN: `getAssignments`, `getMissions`, `getCourses`, `getSubjects` vẫn nằm trong `DashboardService`. 22 màn còn lại trong bảng tra `cau-truc.md` sẽ cần; xoá đi thì lúc dựng màn \"Lớp học số\" phải viết lại từ đầu. `getAssignments` vẫn được gọi ở trang này vì hero cần đếm bài tập chưa nộp.",
+            "Spec viết lại 16 -> 12 ca, thêm một ca khoá việc gỡ (thêm lại ba khối thì build vẫn xanh, không ai biết). Ca đó lúc đầu đỏ vì `app-streak-bar` nằm trong nhánh `@else` của `loadingStreak` — phải chờ dữ liệu về, kiểm ngay sau `detectChanges` thì nó là `null` vì lý do chẳng liên quan.",
+            "Đổi hai tên định danh tiếng Việt guard bắt được: `coMau` -> `fixedColorNodes`, `HOP_LE` -> `WEEKDAY_LABELS`.",
+            "Đã chạy: 253/253 test xanh, 40/40 guard qua, build sạch không cảnh báo."
+          ],
           "commit": "d78bf7b9",
           "files": [
             "features/dashboard/components/home-hero/home-hero.component.spec.ts",
@@ -1682,6 +2227,19 @@
         {
           "type": "fixed",
           "text": "Chữ hero đọc được ở chế độ tối, cập nhật cau-truc.md",
+          "details": [
+            "Đo tương phản bốn khối mới ở CẢ HAI chế độ — thứ chưa ai kiểm sau khi dựng xong trang chủ.",
+            "KẾT QUẢ: chế độ sáng sạch 0/63, chế độ tối 9 lượt dưới chuẩn, toàn bộ ở hero:",
+            "\"Xin chào,\" / \"Hôm nay bạn có\" trắng trên #dbedfe -> 1,20 (cần 3,0 / 4,5) \"Nguyễn Nhật Linh\" #8c9ed4 trên #dbedfe -> 2,21 (cần 3,0) ba số liệu + ba liên kết #d1d5db trên #dbedfe -> 1,23 (cần 4,5)",
+            "Chụp ảnh xác nhận: hai dòng đầu gần như vô hình.",
+            "NGUYÊN NHÂN — cùng loại BUG-035. Hero tự tô gradient xanh nhạt cố định ở cả hai chế độ, nhưng chữ dùng token ngữ nghĩa (`text-heading`, `text-fg-brand`, `text-body-subtle`) vốn lật theo nền TRANG. Lật xong thành trắng trên xanh nhạt.",
+            "Thay sáu chỗ bằng ba class màu cố định lấy đúng hex Figma node `286:27155`. Đo lại: 0/63 ở cả hai chế độ, và hai chế độ nay giống hệt nhau — đúng ý đồ, hero không lật.",
+            "LỆCH FIGMA CÓ CHỦ Ý: chữ mục rỗng dùng `#4a5565` thay vì `#6b7280` như Figma vẽ. `#6b7280` trên gradient hero chỉ được 4,04, thiếu 0,46 so với chuẩn AA. `#4a5565` cho 6,32 mà vẫn nhạt hơn rõ rệt so với mục có việc (`#1c274c`) nên giữ nguyên vai trò \"mờ đi\". CÒN NỢ: báo thiết kế chỉnh lại trong Figma.",
+            "PHÉP ĐO CỦA TÔI TỪNG SAI, ghi lại để khỏi lặp: hàm đọc nền chỉ xét `backgroundColor` nên XUYÊN QUA mọi gradient — báo nền là `rgb(3,7,18)` của trang và cho 24 lượt sai dương ở `explore-grid`, trong khi thẻ vẫn giữ nguyên gradient pastel. Phải xét cả `backgroundImage` và lấy điểm dừng đầu.",
+            "Spec thêm ca khoá hai chiều: phải CÓ class màu cố định, và KHÔNG được có token lật. Thiếu vế thứ hai thì thêm lại `text-heading` vẫn xanh. Tiêm lỗi (trả `text-heading` vào) thì spec đỏ, hoàn nguyên thì xanh.",
+            "`cau-truc.md` cập nhật: mốc test 191 -> 254, và thay mô tả trang chủ cũ bằng bảng sáu khối mới kèm ba ngưỡng responsive phải ĐO mới biết.",
+            "Test 254/254 docs · guard 40/40 · build sạch"
+          ],
           "commit": "5b119853",
           "files": [
             "docs/cau-truc.md",
@@ -1693,6 +2251,21 @@
         {
           "type": "added",
           "text": "Ô truy cập theo ID và hoạ tiết nền trang",
+          "details": [
+            "Hai khối cuối của trang chủ mới theo Figma.",
+            "Ô TRUY CẬP THEO ID — Figma node `191:15277`. Chú thích thiết kế ghi rõ chức năng: \"Thanh truy cập bài học từ ID trong bộ sách Ôn luyện\". Dùng `ol-input` của olkit, không dựng mới.",
+            "Chỉ hiện từ `lg`: dưới đó header còn ~430px cho cả tiêu đề hai dòng, chuông và nút sáng/tối — nhét thêm ô nhập thì ô nào cũng bị bóp tới mức không gõ nổi. Người dùng điện thoại vào bài qua menu, không gõ ID.",
+            "Spec cũ khoá `ol-input` phải là `null` (\"bỏ ô tìm kiếm\" — quyết định cũ của anh Vinh). Ô mới KHÁC CHỨC NĂNG: gõ ID vào thẳng bài, không phải tìm kiếm chung. Spec cập nhật theo, vẫn giữ phần khoá \"không có avatar ở header\" và thêm ca khoá nhãn trợ năng phải nói \"ID\".",
+            "CÒN NỢ: backend chưa có endpoint tra ID ra bài học. Tạm điều hướng sang màn học liệu.",
+            "HOẠ TIẾT NỀN — Figma node `161:795` vẽ bằng 192 frame rời phủ 1543×1506, mỗi loại icon lặp 8 lần. Đọc toạ độ qua Plugin API thấy chu kỳ đúng 403px ngang và 907px dọc.",
+            "Xuất MỘT ô lặp 403×460 (13 icon) rồi để `background-repeat` lo phần còn lại: 10 KB, 29 path, 0 ảnh raster — vector thuần, phủ mọi kích thước màn. Nhúng cả 192 frame là chép cách Figma vẽ chứ không phải cách web làm.",
+            "Dùng `::before` chứ không đặt thẳng `background-image`: khung đã có `bg-neutral-secondary` từ Tailwind, đặt chung một phần tử thì một trong hai bị đè tuỳ thứ tự luật CSS trong bản build.",
+            "LỖI ĐO ĐƯỢC: bản đầu đặt `position: relative` cho MỌI con để nâng z-index. Nó phá vỡ `position: fixed` của menu trái và thanh trên — hai khối rời khỏi vị trí neo, nội dung bị đẩy xuống dưới màn hình chừa 800px trống. Đã chụp và thấy. Nay chỉ nâng `z-index`; các con đã `fixed`/`sticky` nên tự tạo ngữ cảnh xếp lớp.",
+            "`pointer-events: none` bắt buộc trên lớp giả: `fixed inset-0` phủ kín màn, thiếu dòng đó thì không bấm được gì. Đã kiểm bằng `elementFromPoint` ở 5 bề ngang.",
+            "Chế độ tối giảm opacity còn 40%: icon `#2684FC` ở 0,07 trên nền sáng là vừa, trên nền `#030712` thì nổi rõ hơn hẳn vì tương phản lớn hơn.",
+            "Đo 5 bề ngang (390 · 768 · 1024 · 1440 · 1920): ô ID ẩn đúng dưới 1024, hoạ tiết hiện ở tất cả, tràn ngang 0px, trang vẫn bấm được.",
+            "Test 254/254 docs (253 -> 254) · guard 40/40 · build sạch"
+          ],
           "commit": "62481ab7",
           "files": [
             "layout/app-shell.component.css",
@@ -1704,6 +2277,20 @@
         {
           "type": "added",
           "text": "Khối \"Bài kiểm tra thịnh hành\" — dải cuộn ngang",
+          "details": [
+            "Khối thứ tư của trang chủ mới, theo Figma node `161:1972` (header) và `243:3633` (thẻ). Thẻ 302px, bo 27px, viền 1,5px, ảnh bìa 142px bo 18px, hàng dưới có đồng hồ + thời lượng và nút \"Làm bài\".",
+            "CUỘN NGANG Ở MỌI BỀ NGANG, không xuống dòng thành lưới. Figma vẽ bốn thẻ tràn khỏi mép phải — đó là chủ ý: dải này để lướt, thứ tự có nghĩa (thịnh hành nhất trước). Xuống dòng thì thẻ thứ tư tụt xuống hàng hai và mất thứ hạng.",
+            "HAI LỖI ĐO ĐƯỢC, sửa rồi mới commit:",
+            "1. `margin-inline` âm để kéo dải ra sát mép — nghe hợp lý nhưng phần tử cha không có `overflow-hidden` nên lề âm tràn thẳng ra ngoài: đo ở 1440px thấy trang tràn ngang 8px và thanh cuộn hiện ở toàn trang. Bỏ.",
+            "2. Ảnh Unsplash trong mock — kiểm 5 đường dẫn thì 1 cái trả 404. Bỏ hết ảnh ngoài, để `thumbnail` rỗng: thẻ hiện nền gradient, vừa sạch vừa chạy đúng nhánh \"backend chưa có ảnh\" vốn dễ quên kiểm nhất.",
+            "3. Tiêu đề vỡ hai dòng ở 390px và đội nút lọc lên. `min-w-0` + `truncate`.",
+            "BỘ LỌC MÔN rút danh sách TỪ dữ liệu, không ghim cứng — môn backend thêm sau vẫn lọc được, môn hết bài thì tự biến khỏi menu. Ẩn nút lọc khi chỉ một môn.",
+            "CẢ THẺ LÀ MỘT `<button>`, không chỉ riêng chữ \"Làm bài\": vùng bấm 302×280px so với nút 90×31px — trên điện thoại chênh lệch đó quyết định bấm trúng hay trượt. \"Làm bài\" là `<span>` trông như nút; `<button>` lồng nhau là HTML không hợp lệ.",
+            "`duration` API tính bằng GIÂY như mọi trường thời lượng khác của hệ thống; trang đổi sang phút ở `computed`, component chỉ vẽ. Endpoint đề nghị `GET /school-online/exam/trending` ghi vào `api-contract.md` mục 4c.",
+            "Điều hướng ở TRANG, component chỉ phát `selectTest` — nhờ vậy dùng lại được ở màn khác với đích khác.",
+            "Đo 3 bề ngang: 6 thẻ, 0 ảnh lỗi, 0 tràn ngang. Tiêu đề 28px một dòng ở 320/390/640.",
+            "Test 253/253 docs (242 -> 253) · guard 40/40 · build sạch"
+          ],
           "commit": "c5c09276",
           "files": [
             "data/api.types.ts",
@@ -1721,6 +2308,17 @@
         {
           "type": "added",
           "text": "Khối \"Gợi ý khám phá\" — 6 thẻ màu pastel",
+          "details": [
+            "Khối thứ ba của trang chủ mới, theo Figma node `161:1965`. Component gốc `118:615` (\"Explore Card\") có 12 biến thể = 6 tone × 2 size.",
+            "Dựng bởi một agent chạy song song, giới hạn trong `components/explore-grid/` và `assets/images/onluyenv4/explore-*` để không đụng hero đang sửa cùng lúc.",
+            "SÁU TONE GHIM HEX trong `explore-tones.ts`, cố ý không đưa vào token olkit — anh Vinh chốt: chỉ một màn dùng, đưa vào `tokens.css` là thêm 30 token mà 120 component khác không bao giờ đọc, mỗi token lại phải có cả khối sáng lẫn `.dark`.",
+            "Số đo đọc lại từ Figma, khác bản mô tả ban đầu của tôi: gradient góc 167,172° chứ không phải 178°. Điểm dừng đầu LỆCH NHAU từng tone (43% · 56% · 55% · 45% · 55% · 0%) — không gộp thành một giá trị chung, đó là chủ ý thiết kế. Bóng đổ dùng chính sắc tối của tone ở alpha .5 nên bóng thẻ vàng ngả nâu, bóng thẻ xanh ngọc ngả lam; bóng xám chung làm sáu thẻ rời rạc.",
+            "`@container` CHỨ KHÔNG breakpoint theo cửa sổ. Đo 10 bề ngang cho thấy vì sao: ở 768px cửa sổ rộng hơn 640px nhưng cột nội dung chỉ còn 434px (sidebar AppShell hiện từ `md` và ăn mất chỗ) — ngưỡng theo cửa sổ sẽ tăng số cột đúng lúc chỗ chứa co lại.",
+            "Vw 320 390 480 640 768 900 1024 1280 1440 1920 khối 288 358 448 608 434 566 690 946 1106 1586 cột 1 1 1 2 1 2 2 3 3 3",
+            "Tràn ngang 0px ở cả mười.",
+            "Thẻ ghim nổi lên đầu, `sort` trên BẢN SAO: `sort` sửa tại chỗ mà mảng là giá trị của `input()` — sắp tại chỗ là lặng lẽ đổi dữ liệu của trang cha, và với `OnPush` thì cha không hay biết để vẽ lại.",
+            "Test 242/242 docs (223 -> 242) · guard 40/40 · build sạch"
+          ],
           "commit": "5b0b77fa",
           "files": [
             "features/dashboard/components/explore-grid/explore-card.component.css",
@@ -1738,6 +2336,23 @@
         {
           "type": "fixed",
           "text": "Hero hết hụt nền ở màn rộng, ghi rõ vì sao nền là PNG",
+          "details": [
+            "Anh Vinh gửi ba ảnh chụp thật: chữ \"0 lịch thi trực tuyến\" chìm vào mũ tốt nghiệp, mèo đè lên chữ ở mobile, và một dải trắng bên phải hero.",
+            "HAI PHÉP ĐO CỦA TÔI ĐỀU SAI, ghi lại để khỏi lặp:",
+            "1. `elementFromPoint` để tìm chữ bị che -> báo 0 lượt. Ảnh nền mang `pointer-events-none` nên tia bắn xuyên qua như không có.",
+            "2. Giao nhau hình học + so `z-index` -> cũng báo 0. Ảnh nền và chữ nằm khác nhánh DOM nên `z-index` không so trực tiếp được.",
+            "Cả hai đều cho con số \"sạch\" trong khi ảnh chụp rõ ràng có lỗi. Thứ tìm ra được là chụp đúng bề ngang anh Vinh dùng rồi NHÌN.",
+            "LỖI HỤT NỀN — `.hero-stage` có `aspect-[1024/279]` cộng `max-h-[340px]`. Hai thuộc tính này xung khắc: trình duyệt ưu tiên chiều cao rồi tự BÓP BỀ NGANG cho khớp tỷ lệ. Đo ở 1940px: khung tụt còn 1248px trong khi hero rộng 1606px — hụt đúng 358px thành dải trắng.",
+            "Bỏ `aspect`, từ `xl` chỉ nâng `min-h` lên 300px. Khung rộng ra thì ảnh nền có thêm chiều cao để `object-cover` không phải phóng quá lớn (trước đó phóng 1,57 lần rồi cắt trên dưới nên cú mèo MẤT ĐẦU), mà bề ngang vẫn phủ đủ.",
+            "Ảnh nền neo `object-right-bottom` để giữ cụm mèo khi khung dẹt hơn ảnh.",
+            "NỀN LÀ PNG, KHÔNG PHẢI SVG — anh Vinh hỏi sao không dùng hết SVG. Đo bằng Figma Plugin API, xuất node `286:26664`:",
+            "SVG 342 KB — trong đó 184 KB (54%) là ẢNH RASTER nhúng base64 qua 43 thẻ `<image>` PNG 81 KB",
+            "Chính thiết kế Figma đã dùng ảnh bitmap cho bóng đổ mềm và chuyển màu phức tạp ở bút chì, sách, mũ tốt nghiệp. Xuất SVG KHÔNG biến chúng thành vector — chỉ bọc đúng những ảnh đó vào SVG rồi cộng thêm phần đầu. Nặng gấp 4 mà không nét hơn. Anh Vinh chốt giữ PNG; lý do và số đo ghi vào chú thích đầu template.",
+            "Mascot thì ngược lại: vector thuần 36 path, giữ SVG 11 KB, luôn nét.",
+            "Spec cập nhật: khoá \"khung nền KHÔNG có aspect-ratio\" thay vì khoá có.",
+            "Đo 12 bề ngang (320 · 390 · 480 · 640 · 768 · 900 · 1024 · 1280 · 1440 · 1600 · 1940 · 2560): cao 234-338px · nền hụt 0px · chữ tràn 0px · trang tràn ngang 0px ở tất cả.",
+            "Test 223/223 docs · guard 40/40 · build sạch"
+          ],
           "commit": "4fae1fbe",
           "files": [
             "features/dashboard/components/home-hero/home-hero.component.html",
@@ -1747,6 +2362,21 @@
         {
           "type": "fixed",
           "text": "Hero bớt cao, mascot lấp ló, đo 20 bề ngang",
+          "details": [
+            "Anh Vinh gửi ảnh chụp thật: hero quá cao, mascot lơ lửng giữa khoảng trống lớn, nền chỉ phủ nửa dưới.",
+            "TÔI ĐO SAI CHỖ. Lượt trước chỉ đo `innerWidth`, nhưng sidebar chiếm ~270px nên CỘT NỘI DUNG mới là thứ quyết định. Đo lại theo cột thì lộ: hở 424px ở 390px, 456px ở 768px, 182px ở 1024px — nền giữ tỷ lệ cứng 1024:279 nên cột hẹp thì nó thấp tè trong khi khung cao theo chữ.",
+            "BA LẦN THỬ SAI:",
+            "1. Nền phủ kín khung bằng `object-cover` — phóng ảnh quá to, bút chì và bóng vàng khổng lồ đè lên chữ. Chụp 768px thấy rõ.",
+            "2. Nền `min-h-[62%]` — vẫn hở 198-218px.",
+            "3. Mascot `z-0 opacity-80` để nằm sau chữ ở 768px — chữ đọc được nhưng mèo chen vào giữa ba cột số liệu, trông rối.",
+            "BA THAY ĐỔI THẬT SỰ GIẢI QUYẾT:",
+            "· Ba số liệu chuyển sang LƯỚI 3 cột từ `sm`, thay vì đổi chiều flex ở `xl`. Xếp dọc tới 1280px nghĩa là 6 dòng chữ, đẩy hero lên 575px ở 768px.",
+            "· Mascot màn hẹp ĐẶT TUYỆT ĐỐI, thò ra ngoài khung (`-bottom-8 -right-8`), `overflow-hidden` cắt phần thừa — đúng ý anh Vinh \"cho con cú lấp ló đi cũng được, tối ưu diện tích\". Nó không còn chiếm chiều cao nào.",
+            "· Mascot chỉ hiện DƯỚI `sm`. Dải 640-1023px ba số liệu đã xếp ngang và chiếm trọn bề ngang cột; mèo chen vào là che chữ, kể cả khi cho `z-0`. Dải đó để ảnh nền lo phần trang trí.",
+            "KẾT QUẢ — đo 20 bề ngang (320 · 360 · 390 · 414 · 480 · 540 · 640 · 700 · 768 · 834 · 900 · 1024 · 1180 · 1280 · 1366 · 1440 · 1600 · 1728 · 1920 · 2560):",
+            "Chiều cao hero 454-575px -> 234-322px tràn ngang 0px ở tất cả 20 bề ngang từ 1366px trở lên nền phủ kín, không hở",
+            "Test 223/223 docs · guard 40/40 · build sạch"
+          ],
           "commit": "8e72b232",
           "files": [
             "features/dashboard/components/home-hero/home-hero.component.html",
@@ -1756,6 +2386,20 @@
         {
           "type": "fixed",
           "text": "Hero hiện trang trí ở MỌI bề ngang, mascot khớp nền",
+          "details": [
+            "Anh Vinh hỏi đã kiểm responsive chưa. Đo 15 bề ngang (320 · 375 · 390 · 414 · 480 · 639 · 640 · 768 · 900 · 1023 · 1024 · 1279 · 1280 · 1440 · 1920) thì lộ lỗi mà ba bậc trước đó không thấy.",
+            "LỖI — ảnh nền trang trí bị ẩn dưới 1280px, nên CẢ DẢI 640-1279px hero trống trơn: không mây, không bút chì, không bóng vàng, chỉ gradient phẳng và con mèo. Đúng dải màn tablet và laptop nhỏ.",
+            "Bản trước ẩn nó vì `object-cover` phóng ảnh rồi cắt giữa, làm lộ mũ tốt nghiệp và đồng hồ vốn phải khuất sau cú mèo. Đó là lý do thật, nhưng ẩn hẳn là chữa bệnh bằng cách bỏ luôn bộ phận.",
+            "BA LẦN THỬ, ghi lại để khỏi lặp:",
+            "1. `h-full w-auto` neo mép phải — ảnh cao hơn khung, phần giữa trồi lên và lộ nguyên mũ tốt nghiệp, đồng hồ, sách mở. Chụp 1024px thấy rõ.",
+            "2. `w-full h-auto` dán đáy — khá hơn, nhưng mascot vẫn lệch: nó neo `top: 12,3%` theo CHIỀU CAO KHUNG (370px ở 1024px) trong khi nền chỉ cao 188px. Hai hệ quy chiếu khác nhau.",
+            "3. Cho khung hero `aspect-[1024/279]` để hai hệ trùng nhau — chữ tràn 146px ra ngoài và bị cắt mất hai dòng cuối. Đo được, không đoán.",
+            "CÁCH LÀM CUỐI — bọc nền và mascot trong MỘT khung `aspect-[1024/279]` neo đáy. Mọi toạ độ phần trăm của mascot quy theo đúng hệ 1024×279 mà Figma vẽ, bất kể khung hero cao bao nhiêu. Khung hero giữ `min-h` để chữ không bị cắt; phần cao hơn tỷ lệ ảnh là gradient CSS lo, đúng như Figma (nửa trên hero vốn là nền trơn để đặt chữ).",
+            "Mascot nay có HAI bản loại trừ nhau: bản trong luồng cho màn hẹp (`lg:hidden`), bản trong khung tỷ lệ cho màn rộng (`lg:block`). Đo cả bốn bậc: luôn đúng MỘT bản hiện, hoạt hoạ 3s chạy ở tất cả.",
+            "Thêm `aria-hidden` cho hai ảnh mới — spec bắt được, chúng là ảnh trang trí.",
+            "Spec cập nhật theo cấu trúc mới, thêm ca khoá \"hai bản mascot không bao giờ cùng hiện\". Thứ tự trong DOM ngược với giả định ban đầu (bản khung-tỷ-lệ khai trước) — spec đỏ và bắt đúng chỗ đó.",
+            "15/15 bề ngang: tràn ngang 0px, không phần tử nào có tâm ngoài viewport test 223/223 docs · guard 40/40 · build sạch"
+          ],
           "commit": "130808f9",
           "files": [
             "features/dashboard/components/home-hero/home-hero.component.html",
@@ -1765,6 +2409,15 @@
         {
           "type": "fixed",
           "text": "Sách tím hero dựng bằng CSS, bỏ ảnh có viền trắng",
+          "details": [
+            "Cuốn sách tím cạnh tên học sinh trước đây dùng `hero-book.png` 54×67 xuất từ Figma. Trên nền xanh của hero thấy rõ một khung trắng quanh nó.",
+            "ĐO BẰNG CANVAS — không đoán: 3618/3618 pixel đều ĐỤC, không có vùng trong suốt nào; viền trắng đặc 7px ở cạnh dưới và cạnh phải.",
+            "Hai lần đo trước đó SAI, ghi lại để khỏi lặp: tôi giải nén IDAT rồi đọc thẳng byte, ra \"7/3618 pixel đục\" — PNG lọc từng hàng (filter byte đầu mỗi dòng), giải nén thô không cho pixel thật. Tệ hơn, tôi còn ghi đè file theo phép đọc sai đó và làm hỏng ảnh, phải `git checkout` hoàn nguyên. Phải đọc qua `canvas.getImageData()`.",
+            "CÁCH SỬA — dựng bằng CSS, không dùng ảnh. Figma cũng vẽ nó bằng CSS chứ không phải ảnh: node `286:27097` là `linear-gradient(150deg, #a78bfa, #6d28d9)`, `286:27107` là nhãn trắng `linear-gradient(160deg, #fff, #edefea)`. Không có node ảnh nào để xuất. Bốn lớp: bìa, gáy sẫm, nhãn trắng, ruy băng đỏ.",
+            "KÍCH THƯỚC TUYỆT ĐỐI, không `em`. Hai lần thử `em` đều nhỏ hơn nửa: 0,98em ra 16×19px, 1,43em ra 23×24px. `em` tính theo cỡ chữ của chính `<span>` đó (16px kế thừa), KHÔNG phải 30px của thẻ tên bên cạnh. Đặt 43×46px (mobile 32×34) — đo lại đúng 43×46, khớp Figma.",
+            "Hết viền trắng, và nét ở mọi kích thước vì không còn raster.",
+            "Test 222/222 docs · guard 40/40 · build sạch Đo 3 bậc: 1440 hero 1106×279 · 1024 → 690×370 · 390 → 358×522, tràn 0px cả ba"
+          ],
           "commit": "6803cad5",
           "files": [
             "features/dashboard/components/home-hero/home-hero.component.css",
@@ -1775,6 +2428,23 @@
         {
           "type": "fixed",
           "text": "Hero khớp Figma từng pixel, sửa bốn lỗi đo được",
+          "details": [
+            "Anh Vinh đối chiếu ảnh và chỉ ra hero thiếu rất nhiều so với thiết kế. Đúng: bản trước chỉ có 3 cụm mây, thiếu mũ tốt nghiệp, đồng hồ, sách mở, bút chì, máy bay giấy, ngôi sao, quả cầu, ba bóng vàng và cuốn sách tím cạnh tên.",
+            "NGUYÊN NHÂN — tôi lấy nhầm cụm. Nhóm trang trí Figma (`286:26664`) có 202 node, không phải 3. Cú mèo che khuất phần lớn nên nhìn ảnh hero không thấy chúng; chỉ khi xuất riêng nhóm nền (ẩn mèo) mới lộ đủ.",
+            "BỐN LẦN THỬ SAI, ghi lại để khỏi lặp:",
+            "1. Ghép 168 mảnh SVG theo `inset` phần trăm từ JSX → mèo phóng to tràn khung. Toạ độ trong JSX LỒNG NHAU nhiều tầng, quét phẳng là mất tầng.",
+            "2. Lật `scaleX(-1)` cho khớp → sách và bút chì chạy sang trái.",
+            "3. Ghép 26 mảnh cụm \"bút chì\" bằng `<g transform>` → ra cuốn sách phóng to. Truy lại: những mảnh đó phần lớn là THÂN MÈO, không phải bút chì. Đã cắt đúng vùng từ ảnh Figma để xác nhận.",
+            "4. Xuất trọn nhóm nền ra SVG → 350 KB, gấp 4 lần ảnh, và không lấy ra được qua công cụ mà không tràn ngữ cảnh.",
+            "CÁCH LÀM CUỐI — đọc cây node qua Plugin API thì thấy artboard có đúng HAI con: nhóm trang trí và mascot. Nên xuất nhóm trang trí thành một ảnh nền (81 KB, đúng từng pixel) và giữ mascot dạng SVG riêng (11 KB) để hoạt hoạ độc lập và luôn nét — nó là điểm nhìn chính, 305px, mắt sắc nét.",
+            "Chín asset rời trước đây rút còn ba. Kiểm bằng ảnh HIỆU SỐ chồng lên bản Figma: nền đen gần hoàn toàn = khớp.",
+            "LỆCH 8px CỦA MASCOT — ảnh hiệu số lộ viền vàng quanh toàn thân mèo. Node Figma cỡ 305×285 nhưng SVG xuất ra chỉ 305,091×276,68: Figma cắt 8,32px khoảng trống phía trên (cây node cho thấy nhóm ảnh nằm ở y=8 trong instance). `top` phải là 12,3% chứ không phải 26/279 = 9,32%. Sửa xong viền biến mất.",
+            "ẢNH NỀN CHỈ TỪ `xl`, không phải `lg`. Ở viewport 1024px hero chỉ rộng 690px và cao 368px (chữ xuống dòng) — tỷ lệ 1,88:1 so với 3,7:1 của ảnh, nên `object-cover` phóng gấp đôi rồi cắt, làm lộ mũ tốt nghiệp và đồng hồ vốn phải khuất sau mèo. Đã chụp và thấy.",
+            "HOẠT HOẠ MASCOT TỪNG MẤT — regex dọn hai luật `.cloud-*` ăn luôn `.mascot`, `@keyframes` còn mà không ai dùng. Phép đo bắt được (`anim 0s`), đã khôi phục. Mây nay nằm trong ảnh nền nên không tách hoạt hoạ riêng được — đánh đổi có chủ ý, đổi lại nền khớp Figma từng pixel.",
+            "Mobile: mèo xuống SAU phần chữ. Trước đó nó khai trước nên người đọc phải cuộn qua một hình trang trí mới tới lời chào.",
+            "Đo 5 bề ngang (390 · 768 · 1024 · 1280 · 1600): tràn ngang 0px ở tất cả, hoạt hoạ 3s, `reducedMotion: reduce` → 0,00001s.",
+            "Test 221/221 docs · guard 40/40 · build sạch"
+          ],
           "commit": "203c259a",
           "files": [
             "features/dashboard/components/home-hero/home-hero.component.css",
@@ -1785,6 +2455,17 @@
         {
           "type": "added",
           "text": "Thanh chuỗi ngày học trên trang chủ",
+          "details": [
+            "Khối thứ hai của trang chủ mới, theo Figma node `286:28392`: \"Chuỗi N ngày\" kèm bảy ô đánh dấu bảy ngày gần nhất.",
+            "DỮ LIỆU — backend CHƯA có endpoint này. Theo đúng quy trình `cau-truc.md`: kiểu vào `api.types.ts`, mock vào `data/dashboard/streak.data.ts`, và ghi đề nghị `GET /school-online/streak/current` vào `api-contract.md` mục 4b — cùng lượt, không để sau.",
+            "MOCK SINH NGÀY LÚC CHẠY, không ghi cứng bảy chuỗi ngày. Ghi cứng `'2026-09-18'` thì hôm nay không bao giờ trùng ngày cuối, ô \"Nay\" không bao giờ sáng, và nhánh đánh dấu hôm nay không được kiểm lần nào.",
+            "Mock có hai ngày `isDone: false` XEN GIỮA là cố ý: chuỗi thật hay đứt cuối tuần, và không có ca đó thì nhánh vẽ ô \"chưa học\" không bao giờ chạy. Spec dựa vào chính điều này — dữ liệu toàn `done: true` thì phép so hai loại ô không kiểm được gì.",
+            "`toLocaleDateString('sv-SE')` chứ không `toISOString()`: hàm sau quy về UTC nên lệch một ngày với người dùng ở GMT+7 vào buổi tối.",
+            "NHÃN THỨ frontend tự dựng từ `date`, không để backend trả — backend trả sẵn nhãn tiếng Việt thì phải biết ngôn ngữ giao diện. `getDay()` trả 0 cho Chủ nhật nên bảng tra bắt đầu bằng 'CN'; viết nhầm thứ tự thì lệch đúng một ngày mà nhìn bảy ô vẫn thấy \"hợp lý\".",
+            "Khung `w-fit mx-auto` ôm nội dung và căn giữa như Figma, không giãn hết bề ngang. Mobile cuộn ngang thay vì xuống dòng — bảy ô vỡ hai hàng trông như lỗi. Đo 390px: tràn trang 0px, thanh tự cuộn trong khung.",
+            "LỆCH FIGMA CÓ CHỦ Ý: ô đã học dùng `bg-brand` olkit `#5168ac`, Figma vẽ `#155dfc`. Cùng lý do với hero — anh Vinh chốt giữ một sắc xanh.",
+            "Test 220/220 docs (212 -> 220) · guard 40/40 · build sạch"
+          ],
           "commit": "d59d757e",
           "files": [
             "data/api.types.ts",
@@ -1801,6 +2482,21 @@
         {
           "type": "added",
           "text": "Hero trang chủ học sinh theo Figma, có hoạt hoạ",
+          "details": [
+            "Dựng lại khối đầu trang chủ theo thiết kế Figma `OckDRYqRuFcR2w0itFWLS6` node `286:27155`, thay khối \"lời chào + 4 thẻ thống kê\" cũ.",
+            "GOM MỘT CHỖ — ảnh, hoạt hoạ, bố cục đều nằm trong `components/home-hero/`. Sau này sửa hero hay mang sang màn khác chỉ đụng bốn file cạnh nhau, không phải lần theo ảnh rải trong assets và CSS nằm ở chỗ khác.",
+            "ẢNH SVG, không PNG — 5 file tổng 12,7 KB: mascot-owl.svg 10,8 KB · 36 path · 21 màu hero-bg.svg 598 B · gradient nền hero-cloud-1/2/3 ~1,3 KB · ba cụm mây",
+            "Hero phải nét từ 390px tới 1440px mà riêng mascot đã 305px, nên vector.",
+            "HOẠT HOẠ — bốn lớp, chỉ dùng `transform` + `opacity` (chạy GPU, không reflow). Mascot nhấp nhô 3s; hai lớp mây trôi 7s và 5s lệch pha để có chiều sâu; chữ hiện lần lượt lệch 80ms.",
+            "`prefers-reduced-motion` — GIẢ ĐỊNH BAN ĐẦU CỦA TÔI SAI. Tôi tưởng olkit đã tắt toàn cục ở `shared/styles/animations.css:319` nên bỏ qua. Đo bằng Playwright `reducedMotion: 'reduce'` thì thời lượng vẫn 3s — file đó KHÔNG nạp toàn cục, chỉ component olkit nào tự `import` mới có. Thêm khối riêng: đo lại 3s -> 0,00001s.",
+            "RESPONSIVE — ngưỡng ĐO ĐƯỢC, không chọn bừa. Bản đầu chia cột ở `sm`, chụp 768px thấy chữ vỡ từng từ (\"Xin / chào,\", \"6 bài / tập / cần / nộp\"): AppShell cho sidebar hiện từ `md` nên ở 768px cột nội dung chỉ còn ~434px.",
+            "< 1024px một cột, mèo dưới 176-208px, ẨN mây >= 1024px hai cột, mèo 305px, hiện mây >= 1280px ba số liệu mới xếp ngang — ở 1024px chúng vẫn vỡ dòng",
+            "Đo 5 bề ngang (390 · 768 · 1024 · 1280 · 1440): tràn ngang 0px ở tất cả.",
+            "`xl:divide-default` KHÔNG sinh CSS — guard `check:class-vo-hieu` bắt. Cả repo chưa chỗ nào dùng màu này kèm biến thể breakpoint nên luật không tồn tại trong bản build. Để màu dạng trần, chỉ `divide-x` gắn `xl:`.",
+            "LỆCH FIGMA CÓ CHỦ Ý: dùng brand olkit `#5168ac` thay vì v4 `#155dfc` — anh Vinh chốt giữ một sắc xanh cho toàn ứng dụng. Chữ tên và liên kết xỉn hơn ảnh Figma. CÒN NỢ: hỏi thiết kế hệ nào chuẩn.",
+            "Ô số liệu bằng 0 sinh `<span>` chứ không `<a>`: đổi mỗi màu chữ mà giữ thẻ `a` thì nhìn giống nhau nhưng bàn phím vẫn tab vào liên kết không dẫn đi đâu.",
+            "Test 212/212 docs (204 -> 212) · guard 40/40 · build sạch"
+          ],
           "commit": "65bdfa62",
           "files": [
             "features/dashboard/components/home-hero/home-hero.component.css",
@@ -1814,12 +2510,38 @@
         {
           "type": "fixed",
           "text": "Sửa NG0205 ở app-shell, thêm guard, và ba bảng API thiếu `xl`",
+          "details": [
+            "NG0205 — `app-shell.component.spec.ts` báo 34/34 XANH nhưng Vitest kèm \"Errors 1\" và cảnh báo \"This might cause false positive tests\".",
+            "Phỏng đoán đầu của tôi SAI. Tôi đoán cứ có `[routerLink]` với `provideRouter([])` là vỡ; dựng hai component mẫu để đo thì cả route gốc `/` lẫn route nhiều đoạn `/onluyenv4/lop-hoc-so` đều SẠCH khi chỉ dựng.",
+            "Nguyên nhân thật là cú BẤM: ca ở dòng 392 gọi `row.click()` lên một `<a routerLink>` của tấm menu. Bấm kích hoạt điều hướng THẬT, mảng route rỗng làm nó thất bại BẤT ĐỒNG BỘ, và lỗi tới nơi sau khi Vitest đã huỷ TestBed. Đổi sang `provideRouter([{ path: '**', children: [] }])`. Tiêm lại mảng rỗng thì NG0205 quay về, hoàn nguyên thì sạch.",
+            "GUARD `check:spec-router` — suýt thành guard báo oan, ghi lại cả hai lượt sai:",
+            "Bản 1, hỏi 2 vế (rỗng + có routerLink): bắt 15 ca, chỉ 1 ca vỡ thật. 14 ca oan — đã kiểm chéo lib 2033/2033 và docs 204/204 đều sạch với chúng.",
+            "Bản 2, thêm vế \"có bấm\": vẫn oan `app-nav.component.spec.ts` vì ghép `querySelectorAll('li a, li button')` ở dòng 55 với `.click()` lên `button[aria-expanded]` ở dòng 209 — hai thứ chẳng liên quan nhau.",
+            "Bản 3: truy CHÍNH biến được bấm, tìm nơi khai nó rồi hỏi nguồn có phải thẻ neo không. Hỗ trợ cả bấm thẳng trên truy vấn lẫn bấm qua biến.",
+            "8 mẫu thử nhúng, trong đó ca \"bấm BUTTON không phải thẻ a\" và ca \"chỉ dựng, không bấm\" khoá đúng hai lượt sai ở trên. Một mẫu thử đã tự bắt được lỗi của tôi giữa chừng (exit 2). Tiêm lại lỗi gốc thì guard chỉ đúng file đã vỡ.",
+            "BA GUARD CHƯA TỪNG CHẠY — phát hiện ngoài phạm vi, nhưng là lỗi thật.",
+            "Vòng lặp gọi guard dùng `grep -o '\"check:[a-z-]*\"'`, KHÔNG khớp tên có hai dấu hai chấm. Nên `check:api:days`, `check:radius:docs`, `check:tokens:docs` bị bỏ qua mọi lượt kiểm trước — báo \"35/35 ĐẠT\" trong khi thực tế là 36 guard và 3 cái chưa ai chạy.",
+            "Chạy đủ thì `check:api:days` đỏ: ba bảng API thiếu giá trị `xl` cho `size`. Truy ra gốc là một chú thích LẠC HẬU trong `select.component.ts` ghi \"`ol-select` thiếu `xl`\"; ba trang docs chép theo nó.",
+            "Đo thật trên `/select` qua playground, đủ bốn cỡ: sm 36px · base 40px · lg 48px · xl 52px — khớp `FIELD_HEIGHT`",
+            "`xl` hoạt động đầy đủ qua bảng chuẩn `forms/shared/field-tokens.ts`. Sửa ba bảng API và gỡ chú thích lạc hậu. Mô tả cũ của autocomplete còn ghi sai cả con số lẫn tên cỡ (\"sm 32px, md 40px\" — `md` là bí danh deprecated).",
+            "Hai guard kia (`radius:docs`, `tokens:docs`) chạy ra xanh, có ngưỡng nợ sẵn.",
+            "Test 2033/2033 lib · 204/204 docs (hết dòng \"Errors\") · e2e 215/215 (5,7p) guard 39/39 — lần đầu chạy ĐỦ bộ, trước chỉ chạy 36"
+          ],
           "commit": "30092298",
           "files": ["layout/app-shell.component.spec.ts"]
         },
         {
           "type": "added",
           "text": "Color thay theme, thêm màu ghost",
+          "details": [
+            "BREAKING: `theme` của ol-badge thành bí danh deprecated, `color` là tên chính. Đây là trục màu duy nhất trong thư viện từng gọi là `theme` — ol-button và 9 component khác đều dùng `color`. Sau đổi, `theme` chỉ còn mang nghĩa sáng/tối (ol-tooltip, ol-download-app-button).",
+            "Bản cũ hoà giải hai input bằng cách SO VỚI GIÁ TRỊ MẶC ĐỊNH — `theme` thắng trừ khi bằng 'gray' — nên `[color]=\"'brand'\"` kèm `theme=\"danger\"` thì color bị nuốt IM LẶNG, không build đỏ, không cảnh báo, chỉ ra sai màu. Nay bí danh mặc định là chuỗi rỗng nên \"không truyền\" phân biệt được với \"truyền đúng giá trị mặc định\"; cái nào được truyền thì thắng.",
+            "Phạm vi: 185 lượt `theme=`/`[theme]=` trên 37 file, 34 lượt `badgeTheme` -> `badgeColor` (4 input công khai ở sidebar/tabs/bottom-nav + field OlTreeNode). Sửa bằng script bắt TRỌN thẻ <ol-badge> rồi chỉ thay trong nhóm thuộc tính — `theme` trần còn là input của hai component khác.",
+            "GHOST — màu thứ bảy, CHƯA CÓ TRONG FIGMA (#1146:22250 chỉ có 6: Gray, White, Brand, Danger, Warning, Success). Bê khuôn từ ol-button. Giữ `border-transparent` chứ không bỏ hẳn `border`: badge khai 'border' cứng nên bỏ đi là ghost thấp hơn badge thường 2px — đo /badge xác nhận cả hai đều 20px. Còn nợ vẽ biến thể Theme=Ghost vào Figma.",
+            "Ba guard bắt được lỗi thật khi làm: check:input-chet — playground còn hai [color] trên cùng thẻ, Angular gộp và cái sau thắng check:input-undefined— .toLowerCase() trên input chưa chặn undefined check:mac-dinh — mẫu thử nhúng neo vào ol-badge.theme='gray'; đổi sang `color` vì nó kiểm CƠ CHẾ đọc mặc định, không kiểm giá trị của riêng badge",
+            "Đo /badge cổng 4201: ghost nền rgba(0,0,0,0) · viền 1px trong suốt · cao 20px bằng đúng badge thường · 0 thẻ còn thuộc tính theme.",
+            "Test 1937/1937 (1934 -> 1937) · 196/196 docs · guard 35/35 · build sạch"
+          ],
           "commit": "c36f1399",
           "files": [
             "_playground/sitemap/demo-index.component.html",
@@ -1829,12 +2551,50 @@
         {
           "type": "added",
           "text": "Thanh kéo thu gọn, màu brand nhạt, mẫu Ôn Luyện",
+          "details": [
+            "## Thanh kéo `showRail`",
+            "`ol-sidebar` trước đây KHÔNG có nút nào: `toggle()` tồn tại nhưng không template nào gọi, nơi dùng phải tự dựng nút bên ngoài.",
+            "Nay có thanh kéo ở mép phải, bê khuôn từ `ol-app-nav` (cùng tên input `showRail`, cùng `railLabel`) và markup từ `app-shell` — bản đó có logic đảo chiều mũi tên mà bản thư viện chưa có: mũi tên chỉ hướng SẼ ĐI, không chỉ hướng đang đứng.",
+            "Mặc định TẮT — bật sẵn là thêm nút vào mọi sidebar đang chạy",
+            "KHÔNG vẽ khi `collapsible=false`: nút bấm vào không làm gì là mời người dùng bấm vào chỗ chết",
+            "Ẩn dưới `md` — màn hẹp thường thay sidebar bằng ngăn kéo trượt, và một vạch 8px sát mép rất khó trúng bằng ngón tay",
+            "`<aside>` thêm `relative`, nếu không `absolute end-0` neo theo `body` và nút văng ra mép màn hình",
+            "## Màu hover và active",
+            "Ba đời màu active, ghi lại để không quay vòng:",
+            "1. `bg-neutral-secondary-medium` — xám, nổi bật chỉ 1.06 lần, không rõ",
+            "2. `bg-brand` + chữ trắng — rõ nhưng nặng, một hàng đặc giữa nền trắng",
+            "3. nay `bg-brand-soft` (#E3EAFF) + `text-fg-brand`",
+            "Hover đổi từ xám sang `bg-brand-softer` (#F5F8FF) — cùng họ với active, nhạt hơn đúng một bậc.",
+            "Chữ PHẢI đổi theo nền: `text-white` trên nền nhạt tương phản 1.9, không đọc nổi.",
+            "Dùng lớp ngữ nghĩa `brand-soft`/`brand-softer` chứ KHÔNG `brand-100`/ `brand-50`: hai bậc số không lật theo `.dark` nên chế độ tối sẽ ra nền trắng-xanh trên nền đen.",
+            "`ol-sidebar-submenu` sửa cùng: nó dùng hover TRẦN, chưa lộ lỗi chỉ vì active lúc đó là chữ brand không có nền — thêm nền vào là hover nuốt ngay.",
+            "## Đo trên Chrome (cổng 4201, `/sidebar`)",
+            "Hover mục thường #F5F8FF = Brand 50 ✓ đúng yêu cầu active #E3EAFF = Brand 100 ✓ đúng yêu cầu hover mục active #D2DCFA Brand 200, đậm hơn một bậc",
+            "Tương phản chữ: 8.01 (sáng) · 5.94 (tối) — vượt AA đối chứng dương: chữ đen trên trắng = 21",
+            "## Kiểm",
+            "Guard 34/34 (trả luôn nợ `rounded-2xl` trong app-shell) test 1889/1889 thư viện (1881 → 1889, +8 spec rail) 196/196 docs app",
+            "Tiêm lỗi: bỏ `not-[.active]:` khỏi hover → spec đỏ đúng 1 ca."
+          ],
           "commit": "c978f103",
           "files": ["layout/app-shell.component.html"]
         },
         {
           "type": "added",
           "text": "Hai component dùng chung và cấu hình router",
+          "details": [
+            "Phần hạ tầng còn thiếu của khung, để lượt sau dựng màn nghiệp vụ là dùng được ngay.",
+            "## `shared/components/`",
+            "`page-header` — tiêu đề · mô tả · hàng nút · chỗ cắm đường dẫn phân cấp. Chép tay mỗi màn thì khoảng cách và cỡ chữ trôi khỏi nhau sau vài màn, và không ai thấy cho tới lúc xem hai màn cạnh nhau.",
+            "`page-state` — gộp ba trạng thái KHÔNG có nội dung: đang tải · lỗi · rỗng. Viết tay từng màn thì nhánh lỗi hay bị quên: nó hiếm xảy ra lúc dựng nên không ai thấy thiếu, và khi mạng hỏng thật thì màn hình trắng trơn không nói gì. Ở đây `state` là kiểu hợp nên quên một nhánh là TypeScript bắt.",
+            "Không bao nội dung: nhánh `ready` để màn tự lo. Bao cả vào thì mọi màn phải nhét template của mình qua `ng-content`, và bố cục lưới bên ngoài không còn tác dụng lên thẻ con.",
+            "Hộp xác nhận KHÔNG nằm ở đây — nó ở khung ứng dụng, gọi qua `DialogService.confirm()`. Một hộp cho cả ứng dụng, không phải mỗi màn tự đặt một cái.",
+            "## `withComponentInputBinding()`",
+            "Tham số đường dẫn vào thẳng `input()` của component. Không bật thì màn có `:id` phải tự đọc `ActivatedRoute.snapshot` — mà snapshot chỉ đọc MỘT LẦN, nên điều hướng giữa hai bản ghi mà router dùng lại component sẽ giữ nguyên dữ liệu cũ: tên mới, nội dung cũ.",
+            "## `e2e/routes.ts` lọc route có tham số",
+            "Route dạng `lop-hoc-so/:classId` lọt vào bộ rà thì Playwright mở URL chứa dấu hai chấm, không khớp route nào, và báo đỏ vì trang rỗng — trong khi màn đó hoàn toàn bình thường. Muốn rà màn chi tiết thì viết test riêng với một mã thật.",
+            "## Kiểm",
+            "Guard 34/34 test 196/196 (191 → 196, +5 spec page-state) route 26, không còn route tham số lọt vào bộ rà build sạch"
+          ],
           "commit": "d79a3214",
           "files": [
             "shared/components/README.md",
@@ -1846,6 +2606,32 @@
         {
           "type": "added",
           "text": "Dựng khung ứng dụng và trang chủ",
+          "details": [
+            "Đổi `modules/demo/` → `modules/onluyenv4/`, route `/demo` → `/onluyenv4`.",
+            "Khu cũ là 4 trang rời rạc dựng để XEM THỬ. Nay là khung của một ứng dụng: có tầng rõ ràng, dev mới biết màn mới code vào đâu, mọi màn dùng chung một bộ loading/modal/toast, và cấu trúc bê nguyên sang project thật được.",
+            "## Cấu trúc",
+            "Core/services/ dialog · loading · notify · current-user data/ hợp đồng API + dữ liệu giả có độ trễ 600ms docs/ api-contract.md (bàn giao BE) · cau-truc.md (dev đọc) layout/ khung app, nay CÓ router-outlet features/ dashboard (làm thật) · _placeholder (22 màn còn lại) auth/login/ ngoài khung, chiếm trọn màn _playground/ bàn thử component",
+            "## Ba tầng chung — chỉ bù chỗ thư viện THIẾU",
+            "Thư viện đã có `OlProgressBarTop`, `OlLoadingOverlay`, `OlToastService` — không tự viết lại. Chỗ thiếu là dialog service: `ol-alert-dialog` mở bằng `[(isOpen)]` ở component cha, nên mười màn là mười bản sao cùng một đoạn. `DialogService.confirm()` giữ MỘT hộp ở tầng khung, trả Promise.",
+            "Ba phần tử dùng chung đặt ở khung, mỗi thứ đúng một bản trong cả ứng dụng.",
+            "## Khung: bóc 115 dòng nội dung demo, cắm router-outlet",
+            "Trước đây `<main>` nhúng cứng bảng đổi quyền, thẻ số liệu, khối kiểm cuộn — khung không dùng lại được cho màn nào. Nay khung lo menu và thanh trên, màn lo phần ruột.",
+            "`activeId` nay SUY TỪ ĐƯỜNG DẪN thay vì giữ signal riêng: hai nguồn sự thật thì vào thẳng một địa chỉ là mục menu không sáng. `ol-app-nav` đã hỗ trợ `routerLink` + `routerLinkActive` sẵn, chỉ cần khai `route` cho 31 mục.",
+            "Quyền chuyển từ signal cục bộ sang `CurrentUserService`: quyền quyết định cả menu, cả nội dung màn, cả việc màn nào vào được — ba tầng khác nhau.",
+            "## Dữ liệu theo hợp đồng API thật",
+            "Khảo sát `loop-web` (Angular 19, 3524 file) rồi dựng hợp đồng cho 6 endpoint trang chủ. Ba điều phải theo:",
+            "Backend trả BA dạng vỏ bọc khác nhau — giữ đúng từng endpoint, gom về một dạng là lúc nối HTTP phải sửa ngược lại",
+            "`status: 1` là thành công, KHÔNG phải 0",
+            "Mọi mốc thời gian là epoch GIÂY",
+            "Dữ liệu có mốc thời gian viết `.ts` + `fromNow()` chứ không `.json`: ghim ngày cố định thì tháng sau mở lên mọi bài tập đều quá hạn, 7 trạng thái còn lại không bao giờ hiện ra để nhìn.",
+            "`docs/api-contract.md` có 16 đề nghị backend, chia ba nhóm: cần bổ sung (lịch học, đánh dấu đã đọc, phân trang) · cần xác nhận (nhiệm vụ và bài giảng KHÔNG có interface nào, toàn suy từ template) · nên dọn (thống nhất vỏ bọc, `totalProgess` sai chính tả). Mỗi mục ghi rõ đâu là đọc được chắc chắn, đâu là suy đoán.",
+            "## Trang chủ",
+            "Năm khối, năm endpoint, tải SONG SONG và mỗi khối có trạng thái tải riêng — một cờ chung nghĩa là một endpoint chậm giữ cả bốn khối kia trong khung xương.",
+            "Nhiệm vụ quá hạn phải tự suy lại trạng thái: backend không cập nhật theo thời gian, trả \"đang làm\" cho việc hết hạn từ hôm qua.",
+            "## Đo và kiểm",
+            "Guard 34/34 đạt (check:radius:docs vốn đỏ sẵn, nay sạch) test 191/191 (160 → 191, +31 spec mới) e2e 90/90 — cả 26 route mới vào bộ rà và qua đủ 6 phép kiểm Chrome khung xương 51 → 0 · 11/11 mục điều hướng đúng · 0 lỗi console",
+            "Tiêm 3 lỗi: bỏ `delay` khỏi mock → đỏ; nhiệm vụ không suy lại trạng thái → đỏ; bỏ `router-outlet` → KHÔNG đỏ, nên thêm test rồi tiêm lại mới bắt."
+          ],
           "commit": "674dd3ac",
           "files": [
             "_playground/app-nav/app-nav-demo.component.html",

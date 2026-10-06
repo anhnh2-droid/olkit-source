@@ -60,12 +60,14 @@ describe('ChangelogModal', () => {
     expect(dialog.textContent).toContain(releases[0].summary);
   });
 
-  it('mỗi thay đổi hiện loại + nội dung + file đã sửa', async () => {
+  it('mỗi thay đổi hiện loại + nội dung + chi tiết + file đã sửa', async () => {
     await openAndLoad();
     const first = (await loadReleases())[0].changes.find((c) => c.files.length)!;
     const text = el().querySelector('[role="dialog"]')!.textContent!;
     expect(text).toContain(first.text);
     expect(text).toContain(first.files[0]);
+    const detailed = (await loadReleases())[0].changes.find((c) => c.details?.length)!;
+    expect(text).toContain(detailed.details![0]);
   });
 
   it('ngày dạng dd/mm/yyyy', () => {

@@ -49,7 +49,17 @@ describe('changelog', () => {
         expect(c.text.trim().length).toBeGreaterThan(0);
         expect(Array.isArray(c.files)).toBe(true);
         for (const f of c.files) expect(f.startsWith('src/'), f).toBe(false);
+        if (c.details !== undefined) {
+          expect(Array.isArray(c.details), c.text).toBe(true);
+          for (const line of c.details) expect(line.trim().length, c.text).toBeGreaterThan(0);
+        }
       }
     }
+  });
+
+  it('ghi đầy đủ: phần lớn thay đổi có chi tiết (details)', async () => {
+    const all = (await loadReleases()).flatMap((r) => r.changes);
+    const withDetails = all.filter((c) => c.details?.length).length;
+    expect(withDetails / all.length).toBeGreaterThan(0.9);
   });
 });
