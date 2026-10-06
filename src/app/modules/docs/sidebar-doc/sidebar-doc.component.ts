@@ -295,7 +295,7 @@ export class ViDuComponent {
       type: 'input.required<AppNavConfig>',
       default: '—',
       description:
-        'Danh sách menu và thẻ tài khoản. Tách hai vùng bằng `section: "main" | "footer"`, KHÔNG theo thứ tự mảng. Component không nhúng danh sách nào — nơi dùng nạp từ hằng số, JSON, hay API theo quyền. `user.actions` (`{ id, label, icon, route?, danger?, dividerBefore? }[]`) là menu tài khoản: bỏ trống → `APP_NAV_DEFAULT_USER_ACTIONS` (Trang cá nhân · Đổi mật khẩu · Đăng xuất), `[]` → tắt popup, bấm thẻ chỉ phát `userClick`.',
+        'Danh sách menu và thẻ tài khoản. Tách hai vùng bằng `section: "main" | "footer"`, KHÔNG theo thứ tự mảng. Component không nhúng danh sách nào — nơi dùng nạp từ hằng số, JSON, hay API theo quyền. `user.actions` (`{ id, label, icon, route?, danger?, dividerBefore? }[]`) là menu tài khoản: bỏ trống → `APP_NAV_DEFAULT_USER_ACTIONS` (Trang cá nhân · Đổi mật khẩu · Đăng xuất), `[]` → tắt popup, bấm thẻ chỉ phát `userClick`. `mobileBar` (`string[]`, id theo thứ tự) sắp thanh đáy mobile riêng, desktop giữ thứ tự `groups` — nhận mục mọi cấp có `route` và không có con.',
     },
     {
       name: 'collapsed',
@@ -385,7 +385,7 @@ export class ViDuComponent {
       type: 'input<number>',
       default: '4',
       description:
-        'Số mục đầu nhóm `main` lên thanh đáy; ô cuối luôn là nút Menu. Bốn vì màn 375px chia 5 ô mỗi ô 75px — vừa icon và một dòng nhãn. Thanh đáy hiện `shortLabel` nếu có, `aria-label` giữ `label` đầy đủ.',
+        'Số mục đầu nhóm `main` lên thanh đáy; ô cuối luôn là nút Menu. Bị bỏ qua khi `config.mobileBar` có khai. Bốn vì màn 375px chia 5 ô mỗi ô 75px — vừa icon và một dòng nhãn. Thanh đáy hiện `shortLabel` nếu có, `aria-label` giữ `label` đầy đủ.',
     },
     {
       name: 'mobileMenuOpen',

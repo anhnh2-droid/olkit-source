@@ -13,6 +13,12 @@ import type { AppNavConfig } from '@edmicro/olkit';
 
 /** Ban giám hiệu — `AdminFeatures` (+ menu con `HTFeatures`) + `settingsAdmin`. */
 export const ADMIN_MENU: AppNavConfig = {
+  /**
+   * Thanh đáy MOBILE — id theo đúng thứ tự hiện, độc lập với thứ tự desktop
+   * (`groups`). Sửa danh sách này để sắp lại; tối đa 4 ô (+ nút Menu).
+   * Nhận mục mọi cấp có `route` và không có con. Hiện: Trang chủ · Học liệu · Báo cáo.
+   */
+  mobileBar: ['home-admins', 'material-library', 'admin-reports'],
   groups: [
     {
       section: 'main',

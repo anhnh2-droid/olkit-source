@@ -134,7 +134,7 @@ của vai hiện tại; không khớp thì tiêu đề là "Trang chủ".
 - Không đặt `ol-alert-dialog`, `ol-loading-overlay`, `ol-progress-bar-top` ở màn con — khung đã có một bản.
 - Đổi bề rộng menu thì đổi ở `navWidth()` trong `main-layout.ts`; mọi vùng đọc `--sidebar-width`.
 - Phần khung mới (thanh, menu) là thư mục con của `layouts/main-layout/` với đủ `.ts` · `.html` · `.spec.ts`; host đặt trong `main-layout.html` mang `contents` + `[&>*]:z-[1]` nếu chứa khối `fixed`.
-- Thứ tự mục đầu nhóm `main` quyết định 4 mục của navbar đáy di động.
+- Navbar đáy di động theo `mobileBar` khai đầu mỗi `menu-<vai>.ts` (id theo thứ tự, ≤ 4 mục có `route` không có con, lấy được cả mục con) — sắp riêng, menu desktop giữ thứ tự `groups`. Mục gốc đã lên thanh đáy không lặp trong khay.
 - Thứ hiện ở header cho mọi màn: service vào `core/` · `shared/`, component vào `layouts/main-layout/`; không import từ `features/`.
 - Icon trong `nav-menus.ts` phải có tiền tố bộ và đã chạy `check:icons`.
 - Đo responsive của khung ở 375px, 768px (sidebar vừa hiện) và 1440px; in `location.port` trong phép đo.

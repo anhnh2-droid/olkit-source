@@ -13,6 +13,12 @@ import type { AppNavConfig } from '@edmicro/olkit';
 
 /** Học sinh — `SchoolStudentFeatures` + `settingsStudent`. */
 export const STUDENT_MENU: AppNavConfig = {
+  /**
+   * Thanh đáy MOBILE — id theo đúng thứ tự hiện, độc lập với thứ tự desktop
+   * (`groups`). Sửa danh sách này để sắp lại; tối đa 4 ô (+ nút Menu).
+   * Nhận mục mọi cấp có `route` và không có con. Hiện: Trang chủ · Trực tuyến · Bài tập · Ôn tập hè.
+   */
+  mobileBar: ['home-students', 'live-classes', 'assignments', 'summer-review'],
   groups: [
     {
       section: 'main',
@@ -130,6 +136,12 @@ export const STUDENT_MENU: AppNavConfig = {
 
 /** Phụ huynh — `ParentFeatures`. */
 export const PARENT_MENU: AppNavConfig = {
+  /**
+   * Thanh đáy MOBILE — id theo đúng thứ tự hiện, độc lập với thứ tự desktop
+   * (`groups`). Sửa danh sách này để sắp lại; tối đa 4 ô (+ nút Menu).
+   * Nhận mục mọi cấp có `route` và không có con. Hiện: Thời khoá biểu · Kết quả học tập · Hoạt động · Tiến độ.
+   */
+  mobileBar: ['schedule', 'results', 'activities', 'activity-progress'],
   groups: [
     {
       section: 'main',

@@ -13,6 +13,12 @@ import type { AppNavConfig } from '@edmicro/olkit';
 
 /** Phòng / Sở GD — `ManagerFeatures` + `settingsManager` + `settingUserManager`. */
 export const MANAGER_MENU: AppNavConfig = {
+  /**
+   * Thanh đáy MOBILE — id theo đúng thứ tự hiện, độc lập với thứ tự desktop
+   * (`groups`). Sửa danh sách này để sắp lại; tối đa 4 ô (+ nút Menu).
+   * Nhận mục mọi cấp có `route` và không có con. Hiện: Bài giảng số · Học liệu số · Báo cáo · Đồng bộ.
+   */
+  mobileBar: ['elearning-approval', 'document-approval', 'manager-reports', 'data-sync'],
   groups: [
     {
       section: 'main',

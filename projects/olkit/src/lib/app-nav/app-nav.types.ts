@@ -178,4 +178,21 @@ export type AppNavItemVariant = 'rail' | 'sheet' | 'bar';
 export interface AppNavConfig {
   groups: AppNavGroup[];
   user?: AppNavUser;
+  /**
+   * Thanh đáy mobile: `id` các mục theo ĐÚNG thứ tự muốn hiện — sắp mobile
+   * độc lập với menu desktop (`groups` giữ nguyên thứ tự desktop).
+   *
+   * - Lấy được mục ở mọi cấp và mọi nhóm (kể cả `footer`, kể cả con của một
+   *   mục cha), miễn có `route` và không có con — ô thanh đáy là một cú chạm.
+   * - Mục gốc đã lên thanh đáy không lặp lại trong khay; mục con vẫn ở trong
+   *   menu con của cha nó.
+   * - Khai thì `mobilePrimaryCount` bị bỏ qua — số ô là độ dài danh sách. Nên
+   *   ≤ 4 (màn 375px: 4 ô + nút Menu).
+   * - Không khai: `mobilePrimaryCount` mục đầu nhóm `main` như trước.
+   *
+   * ```ts
+   * mobileBar: ['home', 'assignments', 'live-classes', 'self-study-practice'],
+   * ```
+   */
+  mobileBar?: readonly string[];
 }

@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { OlAppNav } from './app-nav.component';
 import { OL_APP_NAV_TEMPLATES } from './app-nav-templates';
 import type { AppNavConfig, AppNavLayout } from './app-nav.types';
@@ -90,7 +90,7 @@ const CONFIG: AppNavConfig = {
   imports: [OlAppNav, OL_APP_NAV_TEMPLATES],
   template: `
     <ol-app-nav
-      [config]="config"
+      [config]="config()"
       [layout]="layout()"
       [(collapsed)]="collapsed"
       [(mobileMenuOpen)]="sheetOpen"
@@ -109,7 +109,7 @@ const CONFIG: AppNavConfig = {
   `,
 })
 class Host {
-  readonly config = CONFIG;
+  readonly config = signal<AppNavConfig>(CONFIG);
   readonly layout = signal<AppNavLayout>('desktop');
   readonly collapsed = signal(false);
   readonly sheetOpen = signal(false);
@@ -479,6 +479,45 @@ describe('OlAppNav — nhóm, menu con, khe đầu/chân', () => {
       const bar = el().querySelector('nav[aria-label="Điều hướng chính"]')!;
       const labels = [...bar.querySelectorAll('a')].map((a) => a.getAttribute('aria-label'));
       expect(labels).toEqual(['Thời khoá biểu', 'Quản lý kỳ thi']);
+    });
+
+    describe('config.mobileBar — sắp thanh đáy riêng, desktop giữ nguyên', () => {
+      const barLabels = () =>
+        [...el().querySelectorAll('nav[aria-label="Điều hướng chính"] a')].map((a) =>
+          a.getAttribute('aria-label'),
+        );
+
+      it('đúng id, đúng thứ tự khai — lấy được cả mục con và mục nhóm footer', () => {
+        host.config.set({ ...CONFIG, mobileBar: ['help', 'by-class', 'schedule'] });
+        render();
+        expect(barLabels()).toEqual(['Hỗ trợ', 'Theo lớp', 'Thời khoá biểu']);
+      });
+
+      it('bỏ qua id lạ / mục cha / mục không route, báo console.warn', () => {
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+        host.config.set({ ...CONFIG, mobileBar: ['nope', 'report', 'exam'] });
+        render();
+        expect(barLabels()).toEqual(['Quản lý kỳ thi']);
+        expect(warn).toHaveBeenCalledTimes(2);
+        warn.mockRestore();
+      });
+
+      it('mục gốc đã lên thanh đáy không lặp trong khay; mục gốc khác vẫn ở khay', () => {
+        host.config.set({ ...CONFIG, mobileBar: ['help'] });
+        host.sheetOpen.set(true);
+        render();
+        const sheet = el().querySelector('[role="dialog"]') as HTMLElement;
+        expect(byText(sheet, 'Hỗ trợ')).toBeUndefined();
+        expect(byText(sheet, 'Thời khoá biểu')).toBeTruthy();
+      });
+
+      it('desktop không đổi: menu dọc vẫn theo thứ tự groups', () => {
+        host.layout.set('desktop');
+        host.config.set({ ...CONFIG, mobileBar: ['help', 'schedule'] });
+        render();
+        const rail = el().querySelector('nav[aria-label="Menu điều hướng"]')!.textContent!;
+        expect(rail.indexOf('Thời khoá biểu')).toBeLessThan(rail.indexOf('Hỗ trợ'));
+      });
     });
 
     it('khay giữ tiêu đề nhóm và mở được menu con mà KHÔNG đổi trạng thái thu gọn', () => {

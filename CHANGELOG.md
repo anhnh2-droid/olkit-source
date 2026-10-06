@@ -9,6 +9,21 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ## Chưa phát hành
 
+### Thêm mới
+
+**`AppNavConfig.mobileBar` — sắp thanh đáy mobile riêng, desktop giữ nguyên.**
+Danh sách `id` theo đúng thứ tự muốn hiện; lấy được mục mọi cấp, mọi nhóm (kể
+cả con của mục cha), miễn có `route` và không có con. Mục gốc đã lên thanh đáy
+không lặp trong khay. Khai thì `mobilePrimaryCount` bị bỏ qua; không khai thì
+chạy như cũ. Id lạ / mục cha bị bỏ qua kèm `console.warn` (chế độ dev).
+
+```ts
+const TEACHER_MENU: AppNavConfig = {
+  mobileBar: ['home-teachers', 'homeroom', 'live-classes', 'material-builder'],
+  groups: [/* thứ tự desktop */],
+};
+```
+
 ### Sửa lỗi
 
 **`ol-app-nav` — khay mobile không còn dải trống.** Khe `olAppNavHeader` /

@@ -6,6 +6,7 @@ import {
   effect,
   inject,
   input,
+  isDevMode,
   model,
   output,
   signal,
@@ -239,6 +240,7 @@ export class OlAppNav {
 
   /**
    * Số mục lên thanh đáy mobile (đầu nhóm `main`); ô cuối luôn là nút Menu.
+   * Bỏ qua khi `config.mobileBar` có khai — khi đó danh sách quyết định.
    *
    * Bốn: màn 375px chia 5 ô mỗi ô 75px — vừa icon 24px và một dòng nhãn 10px.
    * Sáu ô thì mỗi ô 62px, nhãn bắt đầu bị cắt.
@@ -292,15 +294,37 @@ export class OlAppNav {
   );
 
   /**
-   * Mục lên thanh đáy mobile: `mobilePrimaryCount` mục gốc ĐẦU TIÊN của phần
-   * trên mà có `route` và KHÔNG có con — ô thanh đáy là một cú chạm điều
-   * hướng, không chứa được menu con. Mục cha vào khay.
+   * Mục lên thanh đáy mobile. Có `config.mobileBar` → đúng các id đó, đúng
+   * thứ tự đó (mọi nhóm, mọi cấp). Không có → `mobilePrimaryCount` mục gốc ĐẦU
+   * TIÊN của phần trên. Cả hai chỉ nhận mục có `route` và KHÔNG có con — ô
+   * thanh đáy là một cú chạm điều hướng, không chứa được menu con.
    */
-  readonly primaryItems = computed(() =>
-    this.mainItems()
-      .filter((i) => !!i.route && !i.children?.length)
-      .slice(0, this.mobilePrimaryCount()),
-  );
+  readonly primaryItems = computed(() => {
+    const ids = this.config().mobileBar;
+    if (!ids) {
+      return this.mainItems()
+        .filter((i) => !!i.route && !i.children?.length)
+        .slice(0, this.mobilePrimaryCount());
+    }
+    // `mobileBar`: theo đúng thứ tự khai, tìm ở mọi nhóm, mọi cấp.
+    const byId = new Map<string, AppNavItem>();
+    const collect = (items: readonly AppNavItem[]) =>
+      items.forEach((i) => {
+        byId.set(i.id, i);
+        if (i.children) collect(i.children);
+      });
+    collect(this.allGroups().flatMap((g) => g.items));
+    return ids.flatMap((id) => {
+      const item = byId.get(id);
+      const ok = !!item?.route && !item.children?.length;
+      if (!ok && isDevMode()) {
+        console.warn(
+          `[ol-app-nav] mobileBar: "${id}" ${item ? 'không có route hoặc là mục cha' : 'không có trong groups'} — bỏ qua.`,
+        );
+      }
+      return ok ? [item!] : [];
+    });
+  });
 
   /**
    * Nhóm vào khay mobile: mọi nhóm (kể cả `footer` — dưới `md` không còn menu
