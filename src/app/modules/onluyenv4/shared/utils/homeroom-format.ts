@@ -30,9 +30,12 @@ export function formatDayMonthKey(key: string): string {
   return `${d}/${m}`;
 }
 
-/** `YYYY-MM-DD` → `dd/mm/yyyy`; `null` → chỗ trống như thiết kế. */
+/**
+ * `YYYY-MM-DD` → `dd/mm/yyyy`; `null` → "--" (người dùng 2026-10-06; Figma ghi
+ * "dd/mm/yyyy" trông như ô nhập trống).
+ */
 export function formatDateKey(key: string | null): string {
-  if (!key) return 'dd/mm/yyyy';
+  if (!key) return '--';
   const [y, m, d] = key.split('-');
   return `${d}/${m}/${y}`;
 }

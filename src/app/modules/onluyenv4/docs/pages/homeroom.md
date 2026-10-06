@@ -70,14 +70,14 @@ Tái dùng: `shared/components/page-state/` (rỗng), `shared/components/placeho
 
 ## 3. Dữ liệu mẫu — `core/data/homeroom.json`
 
-| khoá              | nội dung                                                                                                                      | ghi chú                                                                     |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| `classes[]`       | 2 lớp chủ nhiệm: `6A1` (37 HS), `12-CP` (12 HS)                                                                               | lớp đầu là mặc định                                                         |
-| `loginRules`      | `neverRate` 0,08 · `maxDaysAgo` 14 → lần đăng nhập gần nhất SINH theo hạt (lập phương, dồn về gần đây)                        | phủ đủ: chưa đăng nhập · x phút · x giờ · ngày giờ cụ thể                   |
-| `students[]`      | họ tên, `account` (`<tên>.6a1@onluyen.vn`), `parentCode` (HVANB…), `birthday` (có em `null` → hiện "dd/mm/yyyy" mờ như Figma) | 37 tên lấy từ Figma (Nguyễn Văn An, Vũ Gia Bích…)                           |
-| `subjects[]`      | 8 môn: Toán · Văn · Anh · Lý · Hoá · Sinh · Sử · Địa, mỗi môn một giáo viên + danh sách tên bài                               | Figma ghi mọi bài là "Toán · Cô Nguyễn Thu Hà" — lỗi mẫu, sửa theo môn thật |
-| `assignmentRules` | số bài mỗi môn / tháng, giao cách nhau `everyDays`, hạn nộp `+dueInDays`                                                      | ngày giao ghi **độ lệch** so với hôm nay                                    |
-| `submissionRules` | tỉ lệ nộp đúng hạn / nộp muộn / chưa nộp theo từng học sinh, khoảng điểm                                                      | sinh theo chỉ số học sinh × bài — tải lại ra cùng dữ liệu                   |
+| khoá              | nội dung                                                                                                                                                       | ghi chú                                                                     |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `classes[]`       | 2 lớp chủ nhiệm: `6A1` (37 HS), `12-CP` (12 HS)                                                                                                                | lớp đầu là mặc định                                                         |
+| `loginRules`      | `neverRate` 0,08 · `maxDaysAgo` 14 → lần đăng nhập gần nhất SINH theo hạt (lập phương, dồn về gần đây)                                                         | phủ đủ: chưa đăng nhập · x phút · x giờ · ngày giờ cụ thể                   |
+| `students[]`      | họ tên, `account` (`<tên>.6a1@onluyen.vn`), `parentCode` (HVANB…), `birthday` (có em `null` → hiện "--" mờ; Figma ghi "dd/mm/yyyy", người dùng đổi 2026-10-06) | 37 tên lấy từ Figma (Nguyễn Văn An, Vũ Gia Bích…)                           |
+| `subjects[]`      | 8 môn: Toán · Văn · Anh · Lý · Hoá · Sinh · Sử · Địa, mỗi môn một giáo viên + danh sách tên bài                                                                | Figma ghi mọi bài là "Toán · Cô Nguyễn Thu Hà" — lỗi mẫu, sửa theo môn thật |
+| `assignmentRules` | số bài mỗi môn / tháng, giao cách nhau `everyDays`, hạn nộp `+dueInDays`                                                                                       | ngày giao ghi **độ lệch** so với hôm nay                                    |
+| `submissionRules` | tỉ lệ nộp đúng hạn / nộp muộn / chưa nộp theo từng học sinh, khoảng điểm                                                                                       | sinh theo chỉ số học sinh × bài — tải lại ra cùng dữ liệu                   |
 
 `homeroom-builder.ts` sinh từ đó: danh sách bài đã giao trong khoảng ngày, và với
 mỗi học sinh × bài: `submitted` (có điểm) · `late-submitted` · `missing` (chưa
@@ -110,7 +110,7 @@ tròn %.
 | Đổi mật khẩu | mật khẩu ĐỀ XUẤT sẵn (chỉ đọc) + Tạo mật khẩu khác · Sao chép; khối "Sao chép gửi Zalo" chép tin nhắn tài khoản + mật khẩu                                          | `ol-input [readonly]` + `ol-button` outline                                     | lệch Figma có chủ ý (người dùng 2026-10-05): Figma có 2 ô nhập tay                                                                                                                  |
 | Đổi mật khẩu | Hủy · Cập nhật mật khẩu                                                                                                                                             | `ol-button color="secondary"` · `ol-button` (brand)                             | —                                                                                                                                                                                   |
 | 01           | tiêu đề "Lớp 6A1" + nút Tổng hợp nhanh + **Xuất file** (CSV) + khoảng ngày                                                                                          | `ol-button` (brand, icon) · `ol-button` secondary outline + bộ chọn khoảng ngày | xem dòng "bộ chọn khoảng ngày"                                                                                                                                                      |
-| 01           | 4 thẻ KPI (ô icon màu + nhãn + số + đơn vị + ghi chú)                                                                                                               | `ol-card` + `ol-icon-shape type="square"`                                       | không có `ol-stat` → mảnh `homeroom-kpi-card` ghép từ 2 component trên                                                                                                              |
+| 01           | 4 thẻ KPI (icon Solar Bold 36px cùng màu số, không ô nền + nhãn + số + đơn vị + ghi chú)                                                                            | `ol-card` + `ol-icon [size]="36"`                                               | không có `ol-stat` → mảnh `homeroom-kpi-card` ghép từ 2 component trên                                                                                                              |
 | 01           | khối "Danh sách học sinh" + ô tìm                                                                                                                                   | `ol-card` + `ol-input [leftIcon]`                                               | —                                                                                                                                                                                   |
 | 01           | bảng HS × 8 môn, ô "11/14"                                                                                                                                          | `<table>` + `ol-badge size="lg" color="success"/"danger"`                       | —                                                                                                                                                                                   |
 | 01           | cột Chưa nộp · Quá hạn (đỏ) · mũi tên mở HS                                                                                                                         | `<td>` + `ol-icon`; cả dòng bấm được (routerLink)                               | `ol-table-row` không có output click                                                                                                                                                |
@@ -187,6 +187,16 @@ Người dùng duyệt 2026-10-02:
 - **Ô khoảng ngày ôm nội dung** (người dùng 2026-10-05): host `w-fit`, mỗi ô
   ngày trần `max-w-[calc(10ch+2.5rem)]` → cả ô 312px ở cả ba chỗ dùng (trước
   giãn tới 572px). Ở 320px ô co lại, ngày bị cắt chữ như trước.
+- **Bảng HS × môn: chú thích thay cho tổng số bài** (người dùng 2026-10-06). Tiêu
+  đề cột môn chỉ ghi tên môn, bỏ dòng "{n} bài". Trên bảng (và trên dạng thẻ) có
+  dòng chú thích (không ghi số cụ thể): `x/y` = số bài đã làm / số bài đã giao · badge xanh đã làm đủ
+  bài · badge đỏ còn bài chưa làm · "—" môn không có bài được giao.
+- **Thẻ KPI "Tỉ lệ nộp"** ghi diễn giải "Tỉ lệ nộp bài trung bình" thay cho
+  "Toàn lớp · {n} học sinh" (người dùng 2026-10-06).
+- **Icon thẻ KPI đúng Figma** (người dùng 2026-10-06): Solar **Bold** đặc —
+  `clipboard-list-bold` · `chart-square-bold` · `document-text-bold` ·
+  `danger-triangle-bold` — cỡ 36px, không ô nền, cùng màu số lớn. Trước dùng bản
+  `-bold-duotone` trong `ol-icon-shape`.
 - **Lưới ô học sinh ở popup Tổng hợp nhanh dựng bằng lưới `<div>` + class token**
   (olkit không có thẻ tô màu theo dải). Ghi Còn nợ.
 - Figma lệch giữa các khung → dùng bản mới nhất: tab gạch dưới có icon; nút

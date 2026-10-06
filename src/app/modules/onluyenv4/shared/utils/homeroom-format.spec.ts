@@ -21,10 +21,10 @@ describe('homeroom-format', () => {
     expect(accountSlug('Ngô Quang Long')).toBe('ngoquanglong');
   });
 
-  it('ngày: dd/mm, dd/mm/yyyy, thiếu thì chỗ trống như thiết kế', () => {
+  it('ngày: dd/mm, dd/mm/yyyy, thiếu thì "--"', () => {
     expect(formatDayMonthKey('2026-09-07')).toBe('07/09');
     expect(formatDateKey('2014-03-12')).toBe('12/03/2014');
-    expect(formatDateKey(null)).toBe('dd/mm/yyyy');
+    expect(formatDateKey(null)).toBe('--');
   });
 
   it('điểm một chữ số thập phân, dấu phẩy; chưa có điểm là "—"', () => {

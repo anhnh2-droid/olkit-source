@@ -13,6 +13,9 @@ import type {
  * Ô "nộp/giao": ĐỦ bài → xanh, thiếu dù một bài → đỏ (thiết kế chỉ có hai
  * màu, không chia ngưỡng). Cột Quá hạn chữ đỏ. Tên và mũi tên mở trang bài
  * tập của học sinh — hai liên kết thật, không bắt `(click)` trên `<tr>`.
+ *
+ * Dòng chú thích trên bảng giải nghĩa ô "đã làm/đã giao" và hai màu; tiêu đề
+ * cột môn KHÔNG ghi tổng số bài (người dùng 2026-10-06).
  */
 @Component({
   selector: 'app-assignment-matrix',

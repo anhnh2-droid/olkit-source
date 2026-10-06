@@ -3,6 +3,26 @@
   thẻ, các môn xếp lưới — không bắt kéo ngang.
 -->
 <div class="@container">
+  <!-- Chú thích ô môn: chung cho cả bảng lẫn dạng thẻ -->
+  <ul
+    class="flex flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3 text-xs text-body @[880px]:px-5"
+    aria-label="Chú thích"
+  >
+    <li><span class="font-semibold text-heading">x/y</span> = số bài đã làm / số bài đã giao</li>
+    <li class="flex items-center gap-1.5">
+      <ol-badge size="sm" color="success">x/y</ol-badge>
+      Đã làm đủ bài
+    </li>
+    <li class="flex items-center gap-1.5">
+      <ol-badge size="sm" color="danger">x/y</ol-badge>
+      Còn bài chưa làm
+    </li>
+    <li class="flex items-center gap-1.5">
+      <span class="font-semibold text-fg-disabled">—</span>
+      Môn không có bài được giao
+    </li>
+  </ul>
+
   <div class="hidden overflow-x-auto @[880px]:block">
     <table class="w-full border-collapse">
       <thead class="bg-brand-softer">
@@ -10,12 +30,7 @@
           <th scope="col" class="w-14 px-5 py-3 text-left">STT</th>
           <th scope="col" class="px-3 py-3 text-left">Học sinh</th>
           @for (subject of subjects(); track subject.id) {
-            <th scope="col" class="px-2 py-3 text-center">
-              {{ subject.label }}
-              <span class="block text-xs font-normal normal-case text-body-subtle"
-                >{{ subject.assigned }} bài</span
-              >
-            </th>
+            <th scope="col" class="px-2 py-3 text-center">{{ subject.label }}</th>
           }
           <th scope="col" class="px-3 py-3 text-center">Chưa nộp</th>
           <th scope="col" class="px-3 py-3 text-center">Quá hạn</th>
