@@ -589,21 +589,38 @@
   >
     <div class="rounded-lg border border-default bg-neutral-secondary p-6">
       <div class="mb-4 flex flex-wrap items-center gap-2">
-        <span class="text-xs font-medium text-body-subtle">Trạng thái:</span>
+        <span class="text-xs font-medium text-body-subtle">Xem trước:</span>
         <ol-button
           size="xs"
-          [color]="!appNavCollapsed() ? 'brand' : 'secondary'"
-          (btnClick)="appNavCollapsed.set(false)"
+          [color]="appNavPreview() === 'desktop' ? 'brand' : 'secondary'"
+          (btnClick)="appNavPreview.set('desktop')"
         >
-          Mở · 270px
+          Desktop
         </ol-button>
         <ol-button
           size="xs"
-          [color]="appNavCollapsed() ? 'brand' : 'secondary'"
-          (btnClick)="appNavCollapsed.set(true)"
+          [color]="appNavPreview() === 'mobile' ? 'brand' : 'secondary'"
+          (btnClick)="appNavPreview.set('mobile')"
         >
-          Thu gọn · 70px
+          Mobile · 375px
         </ol-button>
+        @if (appNavPreview() === 'desktop') {
+          <span class="ms-2 text-xs font-medium text-body-subtle">Trạng thái:</span>
+          <ol-button
+            size="xs"
+            [color]="!appNavCollapsed() ? 'brand' : 'secondary'"
+            (btnClick)="appNavCollapsed.set(false)"
+          >
+            Mở · 270px
+          </ol-button>
+          <ol-button
+            size="xs"
+            [color]="appNavCollapsed() ? 'brand' : 'secondary'"
+            (btnClick)="appNavCollapsed.set(true)"
+          >
+            Thu gọn · 70px
+          </ol-button>
+        }
         <a routerLink="/onluyenv4" class="ms-auto">
           <ol-button size="xs" color="ghost">
             <span>Xem trong khung app</span>
@@ -612,29 +629,51 @@
         </a>
       </div>
 
-      <!--
-        Khung cao cố định: `ol-app-nav` cao 100% của cha, nên không đặt trần
-        thì nó co về đúng chiều cao nội dung và ba vùng dính vào nhau.
-      -->
-      <div class="h-[560px]">
+      @if (appNavPreview() === 'desktop') {
         <!--
-          `(itemClick)` và `(userClick)` là hai output duy nhất, và là cách
-          DUY NHẤT để biết người dùng bấm gì: `config` là `input.required` nên
-          danh sách mục do nơi dùng truyền vào, còn điều hướng thì component
-          không tự làm.
+          Khung cao cố định: `ol-app-nav` cao 100% của cha, nên không đặt trần
+          thì nó co về đúng chiều cao nội dung và ba vùng dính vào nhau.
+          680px vì menu mẫu (7 + 2 mục) cần ~660px — khung 560px cũ cắt mất
+          mục "Cuộc thi" và đường kẻ.
 
           `activeId` bind vào signal chứ không ghi cứng — không thì bấm mục
-          nào cũng thấy mục cũ sáng, trông như bấm hụt.
+          nào cũng thấy mục cũ sáng, trông như bấm hụt. Bấm thẻ tài khoản mở
+          popup Trang cá nhân · Đổi mật khẩu · Đăng xuất → `(userAction)`.
         -->
-        <ol-app-nav
-          class="h-full"
-          [config]="appNavConfig"
-          [collapsed]="appNavCollapsed()"
-          [activeId]="appNavActive()"
-          (itemClick)="onAppNavItem($event)"
-          (userClick)="appNavUserClicks.set(appNavUserClicks() + 1)"
-        />
-      </div>
+        <div class="h-[680px]">
+          <ol-app-nav
+            class="h-full"
+            [config]="appNavConfig"
+            [collapsed]="appNavCollapsed()"
+            [activeId]="appNavActive()"
+            (itemClick)="onAppNavItem($event)"
+            (userAction)="onAppNavUserAction($event)"
+          />
+        </div>
+      } @else {
+        <!--
+          Khung điện thoại 375×640. `transform` biến khung thành gốc toạ độ
+          của phần tử `fixed` bên trong — thanh đáy và khay của ol-app-nav
+          `fixed` theo màn hình, không có nó thì chúng dính đáy cửa sổ trình
+          duyệt thay vì đáy khung.
+
+          `layout="mobile"` ép bố cục mobile ở mọi bề ngang (khung xem trước);
+          app thật dùng `layout="auto"` để tự đổi ở mốc `md`.
+        -->
+        <div
+          class="relative mx-auto h-[640px] w-[375px] max-w-full overflow-hidden rounded-xl border border-default bg-neutral-primary-soft [transform:translateZ(0)]"
+        >
+          <div class="p-4 text-sm text-body">Nội dung trang…</div>
+          <ol-app-nav
+            layout="mobile"
+            [config]="appNavConfig"
+            [activeId]="appNavActive()"
+            [(mobileMenuOpen)]="appNavSheetOpen"
+            (itemClick)="onAppNavItem($event)"
+            (userAction)="onAppNavUserAction($event)"
+          />
+        </div>
+      }
 
       <div class="mt-3 rounded-lg border border-default bg-neutral-secondary/40 p-3">
         <p class="text-xs text-body">
@@ -642,8 +681,64 @@
           <span class="font-mono text-fg-brand">{{ appNavLastItem() || '(chưa bấm)' }}</span>
         </p>
         <p class="mt-1 text-xs text-body">
-          Số lần bấm khối người dùng: <span class="font-mono">{{ appNavUserClicks() }}</span>
+          Menu tài khoản vừa chọn:
+          <span class="font-mono text-fg-brand">{{ appNavLastAction() || '(chưa chọn)' }}</span>
         </p>
+      </div>
+    </div>
+  </app-doc-example>
+
+  <app-doc-example
+    title="5b. Tuỳ biến bằng ng-template (ol-app-nav)"
+    description="Danh sách mục vẫn đi qua [config]; phần RUỘT của bốn vùng thay được bằng <ng-template> truyền vào: olAppNavItem (một mục — dùng chung menu dọc, khay và thanh đáy mobile), olAppNavLogo, olAppNavUser (thẻ tài khoản), olAppNavUserMenu (ruột popup tài khoản). Vỏ — liên kết, mục đang chọn, tooltip khi thu gọn, mở/đóng popup — vẫn do component giữ."
+    [htmlCode]="appNavTemplateCode"
+  >
+    <div class="rounded-lg border border-default bg-neutral-secondary p-6">
+      <div class="h-[680px]">
+        <ol-app-nav
+          class="h-full"
+          [config]="appNavConfig"
+          [activeId]="appNavActive()"
+          (itemClick)="onAppNavItem($event)"
+          (userAction)="onAppNavUserAction($event)"
+        >
+          <ng-template olAppNavLogo let-collapsed>
+            <span class="text-xl font-bold text-white">{{
+              collapsed ? 'OL' : 'OlKit · Demo'
+            }}</span>
+          </ng-template>
+
+          <ng-template olAppNavItem let-item let-collapsed="collapsed" let-active="active">
+            <ol-icon [name]="item.icon" size="base" class="shrink-0 text-white" />
+            @if (!collapsed) {
+              <span class="min-w-0 flex-1 truncate text-white">{{ item.label }}</span>
+              @if (active) {
+                <span class="text-2xs font-semibold uppercase">đang mở</span>
+              }
+            }
+          </ng-template>
+
+          <ng-template
+            olAppNavUserMenu
+            let-user
+            let-actions="actions"
+            let-select="select"
+            let-initials="initials"
+          >
+            <div class="px-2 py-1.5">
+              <p class="text-xs text-body-subtle">Đăng nhập với</p>
+              <p class="truncate text-sm font-semibold text-heading">{{ user.name }}</p>
+            </div>
+            @for (action of actions; track action.id) {
+              <ol-dropdown-item
+                [icon]="action.icon"
+                [label]="action.label"
+                [danger]="action.danger ?? false"
+                (itemClick)="select(action)"
+              />
+            }
+          </ng-template>
+        </ol-app-nav>
       </div>
     </div>
   </app-doc-example>
