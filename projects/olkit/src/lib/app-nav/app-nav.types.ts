@@ -64,6 +64,27 @@ export interface AppNavGroup {
   items: AppNavItem[];
 }
 
+/**
+ * Một mục trong menu tài khoản — mở ra khi bấm thẻ tài khoản (popup trên
+ * desktop, khay menu trên mobile).
+ *
+ * Component chỉ PHÁT `userAction` kèm mục được bấm; đăng xuất thật, mở hộp
+ * đổi mật khẩu… là việc của nơi dùng. Có `route` thì router điều hướng luôn.
+ */
+export interface AppNavUserAction {
+  /** Khoá để nơi dùng phân nhánh: `profile`, `change-password`, `logout`… */
+  id: string;
+  label: string;
+  /** Tên icon theo `OlIconService`. */
+  icon: string;
+  /** Đường dẫn router. Bỏ trống thì chỉ phát `userAction`. */
+  route?: string;
+  /** Tô đỏ — dùng cho hành động phá vỡ phiên như Đăng xuất. */
+  danger?: boolean;
+  /** Kẻ một đường ngăn phía trên mục này. */
+  dividerBefore?: boolean;
+}
+
 /** Thẻ tài khoản dưới cùng. */
 export interface AppNavUser {
   name: string;
@@ -71,7 +92,50 @@ export interface AppNavUser {
   subtitle?: string;
   /** Ảnh đại diện. Bỏ trống thì `ol-avatar` tự dựng chữ cái đầu từ `name`. */
   avatarSrc?: string;
+  /**
+   * Menu tài khoản. Bỏ trống thì dùng `APP_NAV_DEFAULT_USER_ACTIONS`
+   * (Trang cá nhân · Đổi mật khẩu · Đăng xuất). Truyền `[]` để tắt menu —
+   * bấm thẻ khi đó chỉ phát `userClick` như bản cũ.
+   */
+  actions?: AppNavUserAction[];
 }
+
+/**
+ * Menu tài khoản mặc định — ba việc mọi tài khoản đều cần.
+ *
+ * Không có `route`: đường dẫn trang cá nhân, cách đổi mật khẩu (trang riêng
+ * hay hộp thoại) khác nhau giữa các sản phẩm. Nơi dùng bắt `userAction` theo
+ * `id`, hoặc tự khai `user.actions` có `route`.
+ */
+export const APP_NAV_DEFAULT_USER_ACTIONS: readonly AppNavUserAction[] = [
+  { id: 'profile', label: 'Trang cá nhân', icon: 'solar:user-circle-linear' },
+  { id: 'change-password', label: 'Đổi mật khẩu', icon: 'solar:lock-password-linear' },
+  {
+    id: 'logout',
+    label: 'Đăng xuất',
+    icon: 'solar:logout-2-linear',
+    danger: true,
+    dividerBefore: true,
+  },
+];
+
+/**
+ * Bố cục theo bề ngang màn hình.
+ *
+ *   `desktop` menu dọc, mọi bề ngang (mặc định — giữ hành vi các bản trước)
+ *   `auto`    từ `md` (768px) là menu dọc; dưới `md` là thanh đáy + khay menu
+ *   `mobile`  luôn thanh đáy + khay menu (xem trước trên trang docs)
+ */
+export type AppNavLayout = 'desktop' | 'auto' | 'mobile';
+
+/**
+ * Chỗ một mục được vẽ — template tuỳ biến đọc để vẽ khác nhau:
+ *
+ *   `rail`  menu dọc nền navy (chữ trắng)
+ *   `sheet` một dòng trong khay menu mobile (nền sáng)
+ *   `bar`   một ô trên thanh đáy mobile (icon + nhãn ngắn)
+ */
+export type AppNavItemVariant = 'rail' | 'sheet' | 'bar';
 
 /**
  * Trọn bộ dữ liệu một menu — đúng thứ nơi dùng nạp từ JSON.

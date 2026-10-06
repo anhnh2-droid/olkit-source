@@ -183,7 +183,11 @@ describe('OlAppNav — menu điều hướng Ôn Luyện', () => {
    * chiều dọc, sát mép phải menu, tooltip `opacity: 0` chờ hover.
    */
   describe('thanh kéo (rail)', () => {
-    const rail = () => el().querySelector('button[aria-expanded]');
+    /**
+     * Con TRỰC TIẾP của `<nav>`: thẻ tài khoản cũng mang `aria-expanded` (nút
+     * mở popup tài khoản) nhưng nằm sâu trong vùng dưới.
+     */
+    const rail = () => el().querySelector('nav > button[aria-expanded]');
 
     it('tắt mặc định — menu rời thì thanh này lơ lửng vô nghĩa', () => {
       expect(rail()).toBeNull();
