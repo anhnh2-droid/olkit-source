@@ -32,14 +32,21 @@ describe('Sidebar', () => {
     fixture.detectChanges();
   });
 
-  it('dựng `ol-app-nav` trong khối cố định, ẩn dưới `md`', () => {
-    const nav = (fixture.nativeElement as HTMLElement).querySelector('ol-app-nav');
+  it('dựng `ol-app-nav` layout="auto": cố định bên trái từ `md`, dưới `md` thư viện vẽ thanh đáy', () => {
+    const nav = (fixture.nativeElement as HTMLElement).querySelector('ol-app-nav') as HTMLElement;
     expect(nav).toBeTruthy();
 
-    const frame = nav!.parentElement as HTMLElement;
-    expect(frame.className).toContain('fixed');
-    expect(frame.className).toContain('hidden');
-    expect(frame.className).toContain('md:block');
+    // Vị trí cố định nằm TRÊN host với tiền tố md: — bọc trong khối `hidden`
+    // như trước thì thanh đáy mobile (con của host) cũng bị giấu theo.
+    expect(nav.className).toContain('md:fixed');
+    expect(nav.parentElement!.className).not.toContain('hidden');
+
+    const rail = nav.querySelector('nav[aria-label="Menu điều hướng"]')!;
+    expect(rail.className).toContain('hidden');
+    expect(rail.className).toContain('md:flex');
+    expect(nav.querySelector('nav[aria-label="Điều hướng chính"]')!.className).toContain(
+      'md:hidden',
+    );
   });
 
   it('nút thu gọn nằm NGOÀI menu', () => {

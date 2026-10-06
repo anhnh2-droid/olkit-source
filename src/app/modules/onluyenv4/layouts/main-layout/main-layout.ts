@@ -9,12 +9,18 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
-import { OlAlertDialog, OlLoadingOverlay, OlProgressBarTop, type AppNavItem } from '@edmicro/olkit';
+import {
+  OlAlertDialog,
+  OlLoadingOverlay,
+  OlProgressBarTop,
+  type AppNavItem,
+  type AppNavUserAction,
+} from '@edmicro/olkit';
 import { AuthService } from '../../core/services/auth.service';
 import { DialogService } from '../../core/services/dialog.service';
 import { LoadingService } from '../../core/services/loading.service';
+import { NotifyService } from '../../core/services/notify.service';
 import { Headerbar } from './headerbar/headerbar';
-import { MobileSidebar } from './mobile-sidebar/mobile-sidebar';
 import { Sidebar } from './sidebar/sidebar';
 
 /**
@@ -27,7 +33,7 @@ import { Sidebar } from './sidebar/sidebar';
  *
  * - `sidebar/` — menu trái + nút thu gọn (từ `md`)
  * - `headerbar/` — thanh trên: tiêu đề, ô ID, chuỗi ngày học, thông báo, sáng/tối
- * - `mobile-sidebar/` — navbar đáy + tấm menu trượt (dưới `md`)
+ * - dưới `md`: thanh đáy + khay menu do chính `ol-app-nav` vẽ (`layout="auto"` ở `sidebar/`)
  *
  * File này giữ trạng thái DÙNG CHUNG giữa các phần: thu gọn menu, bề ngang
  * màn, mục đang mở (suy từ URL), tấm menu mobile mở hay đóng. Phần con nhận
@@ -51,15 +57,7 @@ import { Sidebar } from './sidebar/sidebar';
 @Component({
   selector: 'app-layout',
   standalone: true,
-  imports: [
-    RouterOutlet,
-    OlProgressBarTop,
-    OlLoadingOverlay,
-    OlAlertDialog,
-    Sidebar,
-    Headerbar,
-    MobileSidebar,
-  ],
+  imports: [RouterOutlet, OlProgressBarTop, OlLoadingOverlay, OlAlertDialog, Sidebar, Headerbar],
   templateUrl: './main-layout.html',
   styleUrl: './main-layout.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -70,6 +68,7 @@ export class MainLayout {
 
   private readonly currentUser = inject(AuthService);
   private readonly dialog = inject(DialogService);
+  private readonly notify = inject(NotifyService);
   readonly loading = inject(LoadingService);
 
   readonly collapsed = signal<boolean>(false);
@@ -205,6 +204,35 @@ export class MainLayout {
   /** Bấm một mục menu. Điều hướng do `routerLink` lo, đây chỉ đóng tấm menu. */
   onItemClick(_item: AppNavItem): void {
     this.menuOpen.set(false);
+  }
+
+  /**
+   * Menu tài khoản (popup desktop / khay mobile) — `APP_NAV_DEFAULT_USER_ACTIONS`.
+   *
+   * Chưa nối xác thực: Trang cá nhân và Đổi mật khẩu sang trang chờ
+   * (`profile`, `change-password` trong `onluyenv4.routes.ts`); Đăng xuất hỏi
+   * xác nhận rồi báo bản mẫu — giữ đúng hành vi nút Đăng xuất của khay cũ.
+   */
+  async onUserAction(action: AppNavUserAction): Promise<void> {
+    this.menuOpen.set(false);
+    switch (action.id) {
+      case 'profile':
+        await this.router.navigateByUrl('/onluyenv4/profile');
+        return;
+      case 'change-password':
+        await this.router.navigateByUrl('/onluyenv4/change-password');
+        return;
+      case 'logout': {
+        const confirmed = await this.dialog.confirm({
+          heading: 'Đăng xuất?',
+          description: 'Bạn sẽ cần đăng nhập lại để tiếp tục học.',
+          confirmText: 'Đăng xuất',
+          tone: 'warning',
+        });
+        if (confirmed) this.notify.info('Bản mẫu chưa nối xác thực nên chưa đăng xuất thật.');
+        return;
+      }
+    }
   }
 
   /** Người dùng bấm xác nhận trong hộp thoại dùng chung. */

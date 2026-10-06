@@ -1,9 +1,14 @@
 import { ChangeDetectionStrategy, Component, input, model, output } from '@angular/core';
-import { OlAppNav, type AppNavConfig, type AppNavItem } from '@edmicro/olkit';
+import {
+  OlAppNav,
+  type AppNavConfig,
+  type AppNavItem,
+  type AppNavUserAction,
+} from '@edmicro/olkit';
 
 /**
  * Menu trái — `ol-app-nav` cố định bên trái + nút thu gọn ở khe giữa menu và
- * nội dung. Chỉ hiện từ `md`; dưới đó điều hướng là `mobile-sidebar/`.
+ * nội dung từ `md`; dưới `md` chính `ol-app-nav` (`layout="auto"`) vẽ thanh đáy + khay menu.
  *
  * Không tự giữ trạng thái: thu gọn hay không do khung quyết (`collapsed` là
  * `model()` — dưới 768px khung tự thu gọn), mục đang mở suy từ URL ở khung.
@@ -30,4 +35,10 @@ export class Sidebar {
 
   /** Bấm một mục menu — điều hướng do `routerLink` của `ol-app-nav` lo. */
   readonly itemClick = output<AppNavItem>();
+
+  /** Khay menu mobile đang mở — khung giữ trạng thái để đóng khi chuyển trang. */
+  readonly menuOpen = model<boolean>(false);
+
+  /** Chọn một mục menu tài khoản (Trang cá nhân · Đổi mật khẩu · Đăng xuất). */
+  readonly userAction = output<AppNavUserAction>();
 }

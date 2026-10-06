@@ -144,6 +144,22 @@ export const ONLUYENV4_ROUTES: Routes = [
             component: PlaceholderPage,
             data: { title: 'Mã kích hoạt' },
           },
+          /**
+           * Menu tài khoản của `ol-app-nav` (Trang cá nhân · Đổi mật khẩu) — mọi vai.
+           * Chưa dựng màn; `main-layout.ts` `onUserAction` điều hướng tới đây.
+           */
+          {
+            path: 'profile',
+            canMatch: [roleGuard(ALL_ROLES)],
+            component: PlaceholderPage,
+            data: { title: 'Trang cá nhân' },
+          },
+          {
+            path: 'change-password',
+            canMatch: [roleGuard(ALL_ROLES)],
+            component: PlaceholderPage,
+            data: { title: 'Đổi mật khẩu' },
+          },
           {
             path: 'support',
             canMatch: [roleGuard(ALL_ROLES)],

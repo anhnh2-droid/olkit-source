@@ -1,21 +1,28 @@
 <!--
-  Menu cố định bên trái.
+  Menu — `ol-app-nav` với `layout="auto"` lo CẢ HAI bề ngang:
 
-  `fixed` chứ không `sticky`: menu phải đứng yên khi cuộn nội dung, và chiều
-  cao bằng đúng màn hình trừ hai lề 16px.
+    từ `md`    menu dọc cố định bên trái (host `md:fixed`, cao bằng màn trừ hai lề 16px)
+    dưới `md`  thanh đáy 4 mục + nút Menu và khay trượt lên (thư viện vẽ, `fixed` theo màn)
+
+  Trước 2026-10-06 phần mobile là component tự dựng `mobile-sidebar/`, còn menu
+  dọc bọc trong khối `hidden md:block` — khối đó giờ sẽ giấu luôn thanh đáy,
+  nên vị trí cố định chuyển thẳng lên host với tiền tố `md:`.
+
+  `[(mobileMenuOpen)]`: khung đóng khay khi chuyển trang và khi vượt ngưỡng
+  sang desktop. `(userAction)`: Trang cá nhân · Đổi mật khẩu · Đăng xuất —
+  khung xử lý (`main-layout.ts` `onUserAction`).
 -->
-<div
-  class="fixed bottom-4 start-4 top-4 z-30 hidden transition-[width] duration-200 md:block"
+<ol-app-nav
+  layout="auto"
+  class="md:fixed md:bottom-4 md:start-4 md:top-4 md:z-30 md:transition-[width] md:duration-200"
   [style.width]="'var(--sidebar-width)'"
->
-  <ol-app-nav
-    class="h-full"
-    [config]="config()"
-    [(collapsed)]="collapsed"
-    [activeId]="activeId()"
-    (itemClick)="itemClick.emit($event)"
-  />
-</div>
+  [config]="config()"
+  [(collapsed)]="collapsed"
+  [(mobileMenuOpen)]="menuOpen"
+  [activeId]="activeId()"
+  (itemClick)="itemClick.emit($event)"
+  (userAction)="userAction.emit($event)"
+/>
 
 <!--
   NÚT THU GỌN — đặt ở KHE GIỮA menu và nội dung, không nằm trong menu.

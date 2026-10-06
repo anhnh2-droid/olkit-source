@@ -31,8 +31,6 @@ describe('AuthLayout', () => {
   it('không có menu, thanh trên hay navbar', async () => {
     const el = await render();
 
-    expect(
-      el.querySelector('app-sidebar, app-headerbar, app-mobile-sidebar, ol-app-nav'),
-    ).toBeNull();
+    expect(el.querySelector('app-sidebar, app-headerbar, ol-app-nav')).toBeNull();
   });
 });

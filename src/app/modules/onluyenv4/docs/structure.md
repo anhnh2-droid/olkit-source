@@ -49,8 +49,7 @@ onluyenv4/
 │   └── utils/                    hàm thuần: date · countdown · report-format · test-query …
 │
 ├── layouts/                   KHUNG
-│   ├── main-layout/              khung app: main-layout.* + sidebar/ · headerbar/(streak-menu/)
-│   │                                · mobile-sidebar/
+│   ├── main-layout/              khung app: main-layout.* + sidebar/ (ol-app-nav layout="auto": menu dọc từ md, thanh đáy + khay dưới md) · headerbar/(streak-menu/)
 │   └── auth-layout/              khung trang ngoài ứng dụng (đăng nhập) — chỉ <router-outlet>
 │
 └── features/                  CHỨC NĂNG — slug tiếng Anh = URL = thư mục

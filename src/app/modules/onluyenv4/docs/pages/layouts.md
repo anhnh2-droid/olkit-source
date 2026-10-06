@@ -18,10 +18,10 @@ Nguồn thiết kế: Figma `ol-app-nav` `#5303:30109` (menu); Figma
 layouts/
 ├── main-layout/
 │   ├── main-layout.ts|html|css|spec.ts   khung: trạng thái chung, outlet, 3 phần tử đặt một lần, nền
-│   ├── sidebar/                          menu trái + nút thu gọn (từ md)
+│   ├── sidebar/                          ol-app-nav layout="auto": menu trái + nút thu gọn (từ md),
+│   │                                     thanh đáy + khay menu (dưới md), menu tài khoản
 │   ├── headerbar/                        thanh trên
 │   │   └── streak-menu/                  bảng thả xuống của nút lửa
-│   └── mobile-sidebar/                   navbar đáy + tấm menu (dưới md)
 │                                         mỗi thư mục: <tên>.ts|html|spec.ts
 └── auth-layout/auth-layout.ts|html|spec.ts   khung trang ngoài ứng dụng (đăng nhập) — chỉ <router-outlet>
 core/services/
@@ -53,14 +53,15 @@ Menu ba vai là **mã** (`nav-menus.ts`), không phải dữ liệu mẫu.
 
 ## 4. Bố cục
 
-| vùng          | chi tiết                                                                                                                                                                                          |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Menu trái     | `app-sidebar`: `ol-app-nav`, `fixed`, ẩn dưới `md`. Rộng 270px / thu gọn 70px qua biến `--sidebar-width`                                                                                          |
-| Header (64px) | `app-headerbar`: dòng nhỏ "`<Vai>` · Ôn Luyện" (ẩn dưới `sm`) + `h1` = nhãn mục menu đang mở · ô "truy cập theo ID" (chỉ từ `lg`) · nút lửa + `app-streak-menu` · chuông thông báo · nút sáng/tối |
-| Nội dung      | `<main>` chứa `<router-outlet />`                                                                                                                                                                 |
-| Navbar đáy    | `app-mobile-sidebar`, chỉ dưới `md`: 4 mục đầu nhóm `main` + nút Menu mở tấm chứa phần còn lại (cả nhóm `footer`), tài khoản, Cài đặt, Đăng xuất                                                  |
-| Đặt một lần   | `ol-progress-bar-top` · `ol-loading-overlay` · `ol-alert-dialog`                                                                                                                                  |
-| Nền           | `bg-neutral-secondary`; hoạ tiết SVG lặp CHỈ ở Trang chủ (`/onluyenv4`, `/onluyenv4/home-<vai>s`) — lớp `onluyenv4-stage--pattern` theo `showPattern()`                                           |
+| vùng           | chi tiết                                                                                                                                                                                                                                     |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Menu trái      | `app-sidebar`: `ol-app-nav`, `fixed`, ẩn dưới `md`. Rộng 270px / thu gọn 70px qua biến `--sidebar-width`                                                                                                                                     |
+| Header (64px)  | `app-headerbar`: dòng nhỏ "`<Vai>` · Ôn Luyện" (ẩn dưới `sm`) + `h1` = nhãn mục menu đang mở · ô "truy cập theo ID" (chỉ từ `lg`) · nút lửa + `app-streak-menu` · chuông thông báo · nút sáng/tối                                            |
+| Nội dung       | `<main>` chứa `<router-outlet />`                                                                                                                                                                                                            |
+| Navbar đáy     | `ol-app-nav` `layout="auto"` (thư viện, từ 2026-10-06), chỉ dưới `md`: 4 mục đầu nhóm `main` + nút Menu mở khay chứa phần còn lại (cả nhóm `footer`), tài khoản, menu tài khoản (Trang cá nhân · Đổi mật khẩu · Đăng xuất)                   |
+| Menu tài khoản | bấm thẻ tài khoản (desktop) mở popup `ol-dropdown`; cùng ba mục ở cuối khay mobile. `main-layout.ts` `onUserAction`: Trang cá nhân → `/profile`, Đổi mật khẩu → `/change-password` (hai trang chờ), Đăng xuất → hộp xác nhận rồi báo bản mẫu |
+| Đặt một lần    | `ol-progress-bar-top` · `ol-loading-overlay` · `ol-alert-dialog`                                                                                                                                                                             |
+| Nền            | `bg-neutral-secondary`; hoạ tiết SVG lặp CHỈ ở Trang chủ (`/onluyenv4`, `/onluyenv4/home-<vai>s`) — lớp `onluyenv4-stage--pattern` theo `showPattern()`                                                                                      |
 
 Tiêu đề và mục sáng suy từ URL: `activeId` khớp `route` **dài nhất** trong menu
 của vai hiện tại; không khớp thì tiêu đề là "Trang chủ".
@@ -103,7 +104,7 @@ của vai hiện tại; không khớp thì tiêu đề là "Trang chủ".
   tấm menu về `z-index: 1`, nên trên mobile header (`z-30`) nổi TRÊN lớp phủ tối
   khi mở tấm menu. Giữ nguyên khi tách khung (2026-10-02) để không đổi giao
   diện trong đợt dời file; sửa là việc riêng.
-- **Chưa đạt 100% olkit**: `sidebar`/`headerbar`/`mobile-sidebar` có 11 `<button>` thô
+- **Chưa đạt 100% olkit**: `sidebar`/`headerbar` còn `<button>` thô (phần mobile đã chuyển vào `ol-app-nav` của thư viện)
   (thu gọn menu, nút mở của nút lửa và chuông, đánh dấu đã đọc, sáng/tối,
   navbar đáy, tấm menu mobile, lớp phủ).
 
@@ -114,7 +115,6 @@ của vai hiện tại; không khớp thì tiêu đề là "Trang chủ".
 | `layouts/main-layout/main-layout.spec.ts`                          | ba vùng + ba phần tử đặt một lần, router-outlet, `[(collapsed)]`/`[(menuOpen)]` hai chiều, đóng tấm khi sang desktop, khe cột, bề rộng menu, đổi vai → đổi menu |
 | `layouts/main-layout/headerbar/headerbar.spec.ts`                  | header theo bề ngang, ô ID ẩn dưới `lg` + điều hướng, sáng/tối, đếm thông báo chưa đọc, tiêu đề + vai                                                           |
 | `layouts/main-layout/sidebar/sidebar.spec.ts`                      | nút thu gọn ngoài menu, đảo `collapsed`, nhãn + `aria-expanded`                                                                                                 |
-| `layouts/main-layout/mobile-sidebar/mobile-sidebar.spec.ts`        | navbar đáy 4+1, `shortLabel`, tấm menu mở/đóng, nhóm phụ vào tấm, chữ cái tài khoản                                                                             |
 | `layouts/main-layout/headerbar/streak-menu/streak-menu.spec.ts`    | bảy ô, câu nhắc theo số ngày                                                                                                                                    |
 | `core/services/*.spec.ts`                                          | hộp xác nhận, lớp phủ, chuỗi ngày học (đồng bộ, luật sinh lịch)                                                                                                 |
 | `core/guards/role.guard.spec.ts`                                   | guard tắt cho qua; mọi mục menu của từng vai trỏ tới route vai đó được vào; id = slug                                                                           |
