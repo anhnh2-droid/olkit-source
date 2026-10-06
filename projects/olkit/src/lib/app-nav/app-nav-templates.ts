@@ -66,8 +66,13 @@ export interface AppNavUserMenuContext {
   initials: string;
   /** Phát `userAction` + đóng popup — gọi khi người dùng chọn một mục. */
   select: (action: AppNavUserAction) => void;
-  /** Chỉ đóng popup. */
+  /** Chỉ đóng popup (trong khay mobile: đóng khay). */
   close: () => void;
+  /**
+   * Nơi vẽ: `popup` (nổi cạnh sidebar, mở được menu con SANG NGANG) hoặc
+   * `sheet` (khay mobile — không có chỗ ngang, nên xổ xuống tại chỗ).
+   */
+  variant: 'popup' | 'sheet';
 }
 
 /** `<ng-template olAppNavItem let-item let-active="active" let-variant="variant">` */

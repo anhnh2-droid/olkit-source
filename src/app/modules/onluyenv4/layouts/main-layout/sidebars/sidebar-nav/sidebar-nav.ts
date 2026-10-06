@@ -6,12 +6,15 @@ import {
   input,
   model,
   output,
+  signal,
 } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { Router } from '@angular/router';
 import {
   OL_APP_NAV_TEMPLATES,
   OlAppNav,
   OlAvatar,
+  OlDropdown,
   OlDropdownItem,
   OlIcon,
   OlSegmented,
@@ -52,7 +55,16 @@ import {
 @Component({
   selector: 'app-sidebar-nav',
   standalone: true,
-  imports: [OlAppNav, OL_APP_NAV_TEMPLATES, OlAvatar, OlDropdownItem, OlIcon, OlSegmented],
+  imports: [
+    NgTemplateOutlet,
+    OlAppNav,
+    OL_APP_NAV_TEMPLATES,
+    OlAvatar,
+    OlDropdown,
+    OlDropdownItem,
+    OlIcon,
+    OlSegmented,
+  ],
   templateUrl: './sidebar-nav.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -120,7 +132,41 @@ export class SidebarNav {
   readonly roleLabels = ROLE_LABELS;
   readonly accountType = this.auth.accountType;
 
+  /**
+   * Menu con "Xem thử với vai". Popup: nổi sang phải, giữ mở khi chuột băng
+   * từ dòng sang panel (panel `ol-dropdown` treo ra `body`, rời dòng là rời
+   * vùng nghe — cùng cách `ol-app-nav` làm menu nổi khi thu gọn). Khay mobile:
+   * xổ xuống tại chỗ.
+   */
+  readonly rolesOpen = signal<boolean>(false);
+  private rolesCloseTimer: ReturnType<typeof setTimeout> | null = null;
+
+  openRoles(): void {
+    this.cancelCloseRoles();
+    this.rolesOpen.set(true);
+  }
+
+  cancelCloseRoles(): void {
+    if (this.rolesCloseTimer) clearTimeout(this.rolesCloseTimer);
+    this.rolesCloseTimer = null;
+  }
+
+  scheduleCloseRoles(): void {
+    this.cancelCloseRoles();
+    this.rolesCloseTimer = setTimeout(() => {
+      this.rolesCloseTimer = null;
+      this.rolesOpen.set(false);
+    }, 150);
+  }
+
+  onRolesOpenChange(open: boolean): void {
+    this.cancelCloseRoles();
+    this.rolesOpen.set(open);
+  }
+
   switchRole(role: UserRole, close: () => void): void {
+    this.cancelCloseRoles();
+    this.rolesOpen.set(false);
     close();
     this.menuOpen.set(false);
     if (role === this.accountType()) return;

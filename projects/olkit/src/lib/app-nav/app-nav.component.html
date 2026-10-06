@@ -233,7 +233,7 @@
               @if (userMenuDef(); as menu) {
                 <ng-container
                   [ngTemplateOutlet]="menu.template"
-                  [ngTemplateOutletContext]="userMenuContext()"
+                  [ngTemplateOutletContext]="userMenuPopupContext()"
                 />
               } @else {
                 <ng-container [ngTemplateOutlet]="userMenuBody" />
@@ -382,7 +382,7 @@
           <div class="border-t border-default px-2 py-1">
             <ng-container
               [ngTemplateOutlet]="menu.template"
-              [ngTemplateOutletContext]="userMenuContext()"
+              [ngTemplateOutletContext]="userMenuSheetContext()"
             />
           </div>
         } @else if (userActions().length > 0) {

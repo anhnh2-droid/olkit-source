@@ -114,23 +114,13 @@ describe('SidebarNav', () => {
       fixture.detectChanges();
     };
 
-    it('đối chứng dương: tên, các việc của vai, và sáu vai để xem thử', () => {
+    it('đối chứng dương: tên, các việc của vai, và dòng xem thử vai', () => {
       openMenu();
       const text = panel()!.textContent!;
       expect(text).toContain('Nguyễn Nhật Linh');
       expect(text).toContain('Trang cá nhân');
       expect(text).toContain('Đăng xuất');
       expect(text).toContain('Xem thử với vai');
-      for (const label of [
-        'Học sinh',
-        'Phụ huynh',
-        'Giáo viên',
-        'Phòng / Sở GD',
-        'Ban giám hiệu',
-        'Quản trị trường',
-      ]) {
-        expect(text).toContain(label);
-      }
     });
 
     it('giáo viên có thêm "Đổi niên khoá" (settingUserTeacher)', () => {
@@ -171,9 +161,36 @@ describe('SidebarNav', () => {
       expect(panel()).toBeTruthy();
     });
 
-    it('chọn một vai thì đổi loại tài khoản, về trang chủ, đóng popup', () => {
+    it('"Xem thử với vai" gọn thành MỘT dòng; 6 vai chưa nằm trong popup khi chưa mở', () => {
       openMenu();
-      const admin = [...panel()!.querySelectorAll('button, a')].find((b) =>
+      const text = panel()!.textContent!;
+      expect(text).toContain('Xem thử với vai');
+      expect(text).toContain('Học sinh'); // vai hiện tại ghi trên dòng
+      expect(text).not.toContain('Ban giám hiệu');
+    });
+
+    it('bấm dòng vai thì menu con mở SANG PHẢI (right-start) với đủ 6 vai; chọn vai thì đổi, về trang chủ, đóng hết', () => {
+      openMenu();
+      const row = [...panel()!.querySelectorAll('button')].find((b) =>
+        b.textContent?.includes('Xem thử với vai'),
+      ) as HTMLButtonElement;
+      row.click();
+      fixture.detectChanges();
+
+      expect(component.rolesOpen()).toBe(true);
+      const menus = [...document.querySelectorAll('[role="menu"]:not(.hidden)')] as HTMLElement[];
+      const sub = menus.find((m) => m.textContent?.includes('Ban giám hiệu'))!;
+      for (const label of [
+        'Học sinh',
+        'Phụ huynh',
+        'Giáo viên',
+        'Phòng / Sở GD',
+        'Ban giám hiệu',
+        'Quản trị trường',
+      ]) {
+        expect(sub.textContent).toContain(label);
+      }
+      const admin = [...sub.querySelectorAll('button, a')].find((b) =>
         b.textContent?.includes('Ban giám hiệu'),
       ) as HTMLElement;
       admin.click();
@@ -181,7 +198,7 @@ describe('SidebarNav', () => {
 
       expect(auth.accountType()).toBe('admin');
       expect(navigate).toHaveBeenCalledWith('/onluyenv4');
-      expect(panel()).toBeNull();
+      expect(component.rolesOpen()).toBe(false);
     });
   });
 });

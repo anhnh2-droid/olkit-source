@@ -70,6 +70,7 @@
     let-select="select"
     let-close="close"
     let-initials="initials"
+    let-variant="variant"
   >
     <div class="flex items-center gap-3 px-2 py-1.5">
       <ol-avatar size="base" [initials]="initials" [alt]="user.name" class="shrink-0" />
@@ -112,16 +113,78 @@
       />
     </div>
 
+    <!--
+      Xem thử với vai (bản mẫu) — GỌN thành MỘT dòng, 6 vai mở thêm một cấp:
+        popup  → menu con nổi SANG PHẢI (rê chuột / bấm / Enter)
+        sheet  → khay mobile không có chỗ ngang: xổ xuống tại chỗ
+      (người dùng yêu cầu 2026-10-06; bản trước liệt kê 6 dòng ngay trong popup)
+    -->
     <div class="h-px bg-neutral-tertiary" role="separator"></div>
-    <p class="px-2 pt-1.5 pb-0.5 text-xs font-semibold text-body-subtle">
-      Xem thử với vai (bản mẫu)
-    </p>
-    @for (role of roles; track role) {
-      <ol-dropdown-item
-        [label]="roleLabels[role]"
-        [selected]="role === accountType()"
-        (itemClick)="switchRole(role, close)"
-      />
+    @if (variant === 'popup') {
+      <div (mouseenter)="openRoles()" (mouseleave)="scheduleCloseRoles()">
+        <ol-dropdown
+          class="w-full"
+          placement="right-start"
+          [offset]="14"
+          menuClass="w-56"
+          [isOpen]="rolesOpen()"
+          (isOpenChange)="onRolesOpenChange($event)"
+        >
+          <!--
+            `ngProjectAs`: ol-dropdown nhận nút mở qua `select="[trigger]"` lúc
+            biên dịch — nút vẽ qua ngTemplateOutlet không mang thuộc tính đó ra
+            ngoài, nên thiếu dòng này thì nút rơi vào khe panel.
+          -->
+          <ng-container ngProjectAs="[trigger]" *ngTemplateOutlet="rolesRow" />
+          @if (rolesOpen()) {
+            <div (mouseenter)="cancelCloseRoles()" (mouseleave)="scheduleCloseRoles()">
+              <ng-container *ngTemplateOutlet="rolesList; context: { close: close }" />
+            </div>
+          }
+        </ol-dropdown>
+      </div>
+    } @else {
+      <div (click)="rolesOpen.set(!rolesOpen())">
+        <ng-container *ngTemplateOutlet="rolesRow; context: { inline: true }" />
+      </div>
+      @if (rolesOpen()) {
+        <div class="ps-4">
+          <ng-container *ngTemplateOutlet="rolesList; context: { close: close }" />
+        </div>
+      }
     }
   </ng-template>
 </ol-app-nav>
+
+<!-- Dòng mở menu vai: icon · nhãn · vai hiện tại · mũi tên -->
+<ng-template #rolesRow let-inline="inline">
+  <button
+    trigger
+    type="button"
+    class="flex w-full cursor-pointer items-center gap-2 rounded px-2 py-1.5 text-sm text-body transition-colors hover:bg-neutral-secondary hover:text-heading"
+    aria-haspopup="menu"
+    [attr.aria-expanded]="rolesOpen()"
+  >
+    <ol-icon name="solar:users-group-rounded-linear" size="sm" class="shrink-0" />
+    <span class="min-w-0 flex-1 truncate text-start">Xem thử với vai</span>
+    <span class="shrink-0 text-xs text-body-subtle">{{ roleLabels[accountType()] }}</span>
+    <ol-icon
+      name="alt-arrow-right"
+      size="xs"
+      class="shrink-0 transition-transform duration-200"
+      [class.rotate-90]="inline && rolesOpen()"
+    />
+  </button>
+</ng-template>
+
+<!-- Sáu vai — vai đang xem mang selected -->
+<ng-template #rolesList let-close="close">
+  <p class="px-2 pt-1 pb-1 text-xs font-semibold text-body-subtle">Xem thử với vai (bản mẫu)</p>
+  @for (role of roles; track role) {
+    <ol-dropdown-item
+      [label]="roleLabels[role]"
+      [selected]="role === accountType()"
+      (itemClick)="switchRole(role, close)"
+    />
+  }
+</ng-template>

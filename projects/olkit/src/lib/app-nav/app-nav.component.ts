@@ -461,8 +461,11 @@ export class OlAppNav {
     return out;
   }
 
-  /** Ngữ cảnh template menu tài khoản. */
-  readonly userMenuContext = computed<AppNavUserMenuContext | null>(() => {
+  /** Ngữ cảnh template menu tài khoản — popup desktop và khay mobile. */
+  readonly userMenuPopupContext = computed(() => this.buildUserMenuContext('popup'));
+  readonly userMenuSheetContext = computed(() => this.buildUserMenuContext('sheet'));
+
+  private buildUserMenuContext(variant: 'popup' | 'sheet'): AppNavUserMenuContext | null {
     const user = this.config().user;
     if (!user) return null;
     return {
@@ -470,9 +473,11 @@ export class OlAppNav {
       actions: this.userActions(),
       initials: this.userInitials(),
       select: (action) => this.onUserAction(action),
-      close: () => this.userMenuOpen.set(false),
+      close: () =>
+        variant === 'popup' ? this.userMenuOpen.set(false) : this.mobileMenuOpen.set(false),
+      variant,
     };
-  });
+  }
 
   /** Đường kẻ chỉ vẽ khi phần dưới có mục — không thì thừa một vạch. */
   readonly showDivider = computed(() => this.footerItems().length > 0);
