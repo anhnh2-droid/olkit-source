@@ -124,4 +124,8 @@
       (closed)="onConfirmDismiss()"
     />
   }
+
+  <!-- Popup của menu tài khoản — mở ở `onUserAction` -->
+  <app-account-password-modal [(isOpen)]="passwordOpen" />
+  <app-school-year-modal [(isOpen)]="schoolYearOpen" />
 </div>

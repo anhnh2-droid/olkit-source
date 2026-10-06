@@ -1,3 +1,5 @@
+import type { PasswordChangeErrors, PasswordChangeInput } from '../models/account.types';
+
 /**
  * Mật khẩu đề xuất khi giáo viên đổi mật khẩu cho học sinh — hàm thuần.
  *
@@ -52,4 +54,31 @@ export function passwordMessage(
     `Mật khẩu: ${password}`,
     'Đăng nhập tại onluyen.vn và đổi lại mật khẩu nếu cần.',
   ].join('\n');
+}
+
+/** Độ dài tối thiểu khi người dùng TỰ đặt mật khẩu mới. */
+export const MIN_PASSWORD_LENGTH = 6;
+
+/**
+ * Kiểm ba ô của popup Đổi mật khẩu — hàm thuần, trả lỗi theo từng ô.
+ *
+ * Luật: nhập mật khẩu hiện tại; mật khẩu mới ≥ `MIN_PASSWORD_LENGTH` ký tự, có
+ * cả chữ và số, khác mật khẩu hiện tại; ô nhập lại trùng mật khẩu mới.
+ * Chỉ báo MỘT lỗi mỗi ô (lỗi đầu tiên gặp) — đủ để người dùng sửa.
+ */
+export function checkPasswordChange(input: PasswordChangeInput): PasswordChangeErrors {
+  const errors: PasswordChangeErrors = {};
+  if (!input.current) errors.current = 'Nhập mật khẩu hiện tại.';
+
+  if (!input.next) errors.next = 'Nhập mật khẩu mới.';
+  else if (input.next.length < MIN_PASSWORD_LENGTH)
+    errors.next = `Mật khẩu mới cần ít nhất ${MIN_PASSWORD_LENGTH} ký tự.`;
+  else if (!/[A-Za-zÀ-ỹ]/.test(input.next) || !/\d/.test(input.next))
+    errors.next = 'Mật khẩu mới cần có cả chữ và số.';
+  else if (input.next === input.current) errors.next = 'Mật khẩu mới phải khác mật khẩu hiện tại.';
+
+  if (!input.confirm) errors.confirm = 'Nhập lại mật khẩu mới.';
+  else if (input.confirm !== input.next) errors.confirm = 'Mật khẩu nhập lại không khớp.';
+
+  return errors;
 }

@@ -11,6 +11,12 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ### Thêm mới
 
+**`ol-app-nav` — `mobileUserMenu="split"`.** Trong khay mobile, việc thường của
+tài khoản (Trang cá nhân, Đổi mật khẩu… — mục không `danger`) lên ĐẦU khay ngay
+dưới thẻ tài khoản; mục `danger` (Đăng xuất) thành nút chỉ-icon đỏ bên phải thẻ
+tài khoản. Template `olAppNavUserMenu` nhận thêm `part: 'all' | 'top' |
+'bottom'` để tự chia. Mặc định `"bottom"` — giữ như cũ.
+
 **`AppNavConfig.mobileBar` — sắp thanh đáy mobile riêng, desktop giữ nguyên.**
 Danh sách `id` theo đúng thứ tự muốn hiện; lấy được mục mọi cấp, mọi nhóm (kể
 cả con của mục cha), miễn có `route` và không có con. Mục gốc đã lên thanh đáy
@@ -25,6 +31,10 @@ const TEACHER_MENU: AppNavConfig = {
 ```
 
 ### Sửa lỗi
+
+**`ol-button` màu `ghost` / disabled còn bóng mờ.** Lớp nền gắn `shadow-xs`,
+biến thể gắn `shadow-none`, `shadow-xs` thắng theo thứ tự CSS. Nay bỏ
+`shadow-xs` khi biến thể đã chọn `shadow-none`.
 
 **Nút chỉ-icon không bấm được trên điện thoại.** `olTooltip` gọi
 `preventDefault()` ở `touchstart` — trình duyệt huỷ luôn cú `click` sinh từ cú

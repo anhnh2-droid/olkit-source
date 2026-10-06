@@ -661,18 +661,43 @@
           `layout="mobile"` ép bố cục mobile ở mọi bề ngang (khung xem trước);
           app thật dùng `layout="auto"` để tự đổi ở mốc `md`.
         -->
-        <div
-          class="relative mx-auto h-[640px] w-[375px] max-w-full overflow-hidden rounded-lg border border-default bg-neutral-primary-soft [transform:translateZ(0)]"
-        >
-          <div class="p-4 text-sm text-body">Nội dung trang…</div>
-          <ol-app-nav
-            layout="mobile"
-            [config]="appNavConfig"
-            [activeId]="appNavActive()"
-            [(mobileMenuOpen)]="appNavSheetOpen"
-            (itemClick)="onAppNavItem($event)"
-            (userAction)="onAppNavUserAction($event)"
-          />
+        <!--
+          Hai khung: `mobileUserMenu="bottom"` (mặc định — trọn menu tài khoản
+          cuối khay) và `"split"` (việc thường lên đầu khay, Đăng xuất thành
+          nút icon đỏ cạnh avatar). Bấm "Menu" ở thanh đáy từng khung để so.
+        -->
+        <div class="flex flex-wrap justify-center gap-4">
+          @for (mode of appNavMobileModes; track mode) {
+            <div class="flex flex-col items-center gap-2">
+              <code class="text-xs text-body-subtle">mobileUserMenu="{{ mode }}"</code>
+              <div
+                class="relative h-[640px] w-[375px] max-w-full overflow-hidden rounded-lg border border-default bg-neutral-primary-soft [transform:translateZ(0)]"
+              >
+                <div class="p-4 text-sm text-body">Nội dung trang…</div>
+                @if (mode === 'bottom') {
+                  <ol-app-nav
+                    layout="mobile"
+                    mobileUserMenu="bottom"
+                    [config]="appNavConfig"
+                    [activeId]="appNavActive()"
+                    [(mobileMenuOpen)]="appNavSheetOpen"
+                    (itemClick)="onAppNavItem($event)"
+                    (userAction)="onAppNavUserAction($event)"
+                  />
+                } @else {
+                  <ol-app-nav
+                    layout="mobile"
+                    mobileUserMenu="split"
+                    [config]="appNavConfig"
+                    [activeId]="appNavActive()"
+                    [(mobileMenuOpen)]="appNavSplitSheetOpen"
+                    (itemClick)="onAppNavItem($event)"
+                    (userAction)="onAppNavUserAction($event)"
+                  />
+                }
+              </div>
+            </div>
+          }
         </div>
       }
 

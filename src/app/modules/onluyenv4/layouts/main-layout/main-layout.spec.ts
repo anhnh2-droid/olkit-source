@@ -178,15 +178,19 @@ describe('MainLayout', () => {
       expect(fixture.nativeElement.querySelector(`#${sheetId}`)).toBeTruthy();
     });
 
-    it('chọn Đổi mật khẩu trong menu tài khoản thì điều hướng tới trang chờ và đóng khay', async () => {
+    it('Đổi mật khẩu / Đổi niên khoá mở POPUP tại chỗ, không chuyển trang, đóng khay', async () => {
       const router = TestBed.inject(Router);
       const navigate = vi.spyOn(router, 'navigateByUrl').mockResolvedValue(true);
       component.menuOpen.set(true);
 
       await component.onUserAction({ id: 'change-password', label: 'Đổi mật khẩu', icon: 'x' });
-
-      expect(navigate).toHaveBeenCalledWith('/onluyenv4/change-password');
+      expect(component.passwordOpen()).toBe(true);
       expect(component.menuOpen()).toBe(false);
+
+      await component.onUserAction({ id: 'change-school-year', label: 'Đổi niên khoá', icon: 'x' });
+      expect(component.schoolYearOpen()).toBe(true);
+
+      expect(navigate).not.toHaveBeenCalled();
     });
 
     it('vượt ngưỡng sang desktop thì đóng tấm', () => {

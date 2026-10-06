@@ -22,7 +22,9 @@ import { ColorSchemeService } from '../../core/services/color-scheme.service';
 import { DialogService } from '../../core/services/dialog.service';
 import { LoadingService } from '../../core/services/loading.service';
 import { NotifyService } from '../../core/services/notify.service';
+import { AccountPasswordModal } from './account-password-modal/account-password-modal';
 import { Headerbar } from './headerbar/headerbar';
+import { SchoolYearModal } from './school-year-modal/school-year-modal';
 import { NAV_MENUS, USER_ACTIONS } from './sidebars/menus/nav-menus';
 import { Sidebars } from './sidebars/sidebars';
 
@@ -60,7 +62,16 @@ import { Sidebars } from './sidebars/sidebars';
 @Component({
   selector: 'app-layout',
   standalone: true,
-  imports: [RouterOutlet, OlProgressBarTop, OlLoadingOverlay, OlAlertDialog, Sidebars, Headerbar],
+  imports: [
+    RouterOutlet,
+    OlProgressBarTop,
+    OlLoadingOverlay,
+    OlAlertDialog,
+    Sidebars,
+    Headerbar,
+    AccountPasswordModal,
+    SchoolYearModal,
+  ],
   templateUrl: './main-layout.html',
   styleUrl: './main-layout.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -111,6 +122,10 @@ export class MainLayout {
 
   /** Tấm menu mobile đang mở hay không. */
   readonly menuOpen = signal<boolean>(false);
+
+  /** Popup Đổi mật khẩu / Đổi niên khoá — mở từ menu tài khoản. */
+  readonly passwordOpen = signal<boolean>(false);
+  readonly schoolYearOpen = signal<boolean>(false);
 
   // ── Người dùng và menu ─────────────────────────────────────────────
 
@@ -238,11 +253,13 @@ export class MainLayout {
       case 'profile':
         await this.router.navigateByUrl('/onluyenv4/profile');
         return;
+      // Hai việc nhỏ mở POPUP tại chỗ, không rời trang đang xem (người dùng
+      // yêu cầu 2026-10-06; bản trước chuyển sang trang chờ riêng).
       case 'change-password':
-        await this.router.navigateByUrl('/onluyenv4/change-password');
+        this.passwordOpen.set(true);
         return;
       case 'change-school-year':
-        await this.router.navigateByUrl('/onluyenv4/change-school-year');
+        this.schoolYearOpen.set(true);
         return;
       case 'logout': {
         const confirmed = await this.dialog.confirm({

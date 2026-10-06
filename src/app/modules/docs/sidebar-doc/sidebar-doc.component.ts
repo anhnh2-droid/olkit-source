@@ -130,6 +130,8 @@ export class ViDuComponent {
   readonly appNavUserClicks = signal<number>(0);
   readonly appNavPreview = signal<'desktop' | 'mobile'>('desktop');
   readonly appNavSheetOpen = signal<boolean>(false);
+  readonly appNavSplitSheetOpen = signal(false);
+  readonly appNavMobileModes = ['bottom', 'split'] as const;
 
   /** Mục menu tài khoản vừa chọn — nơi dùng phân nhánh theo `id` (đăng xuất, đổi mật khẩu…). */
   onAppNavUserAction(action: AppNavUserAction): void {
@@ -393,6 +395,13 @@ export class ViDuComponent {
       default: 'false',
       description:
         'Khay menu mobile đang mở. Khay chứa thẻ tài khoản, các mục không lên thanh đáy (kể cả nhóm `footer`) và menu tài khoản. Tự đóng khi bấm mục, chọn hành động, bấm lớp phủ hoặc nhấn Esc.',
+    },
+    {
+      name: 'mobileUserMenu',
+      type: "input<'bottom' | 'split'>",
+      default: "'bottom'",
+      description:
+        "Chỗ đặt menu tài khoản trong khay mobile. `bottom`: trọn menu ở cuối khay. `split`: việc thường (Trang cá nhân, Đổi mật khẩu…) lên ĐẦU khay ngay dưới thẻ tài khoản; mục `danger` (Đăng xuất) thành nút chỉ icon đỏ bên phải thẻ tài khoản. Template `olAppNavUserMenu` nhận `part: 'all' | 'top' | 'bottom'` để tự chia — không vẽ mục danger ở `bottom`.",
     },
     {
       name: 'mobileMenuLabel',

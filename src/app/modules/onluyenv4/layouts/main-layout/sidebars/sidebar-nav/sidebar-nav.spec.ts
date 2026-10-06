@@ -183,6 +183,26 @@ describe('SidebarNav', () => {
       expect(sheet.textContent!.split('Nguyễn Nhật Linh').length - 1).toBe(1);
     });
 
+    it('khay mobile: Trang cá nhân · Đổi mật khẩu · Giao diện lên ĐẦU; Đăng xuất là icon đỏ cạnh avatar; Xem thử vai cuối', () => {
+      component.menuOpen.set(true);
+      fixture.detectChanges();
+      const sheet = el().querySelector('[role="dialog"]') as HTMLElement;
+      const text = sheet.textContent!;
+      const at = (s: string) => text.indexOf(s);
+      const firstNav = at('Lớp học số'); // mục menu đầu tiên của học sinh trong khay
+      expect(at('Trang cá nhân')).toBeGreaterThan(-1);
+      expect(at('Trang cá nhân')).toBeLessThan(firstNav);
+      expect(at('Đổi mật khẩu')).toBeLessThan(firstNav);
+      expect(at('Giao diện')).toBeLessThan(firstNav);
+      expect(at('Xem thử với vai')).toBeGreaterThan(firstNav);
+
+      // Đăng xuất: KHÔNG còn dòng chữ; là nút icon cùng hàng tên người dùng
+      expect(text).not.toContain('Đăng xuất');
+      const logout = sheet.querySelector('button[aria-label="Đăng xuất"]') as HTMLButtonElement;
+      expect(logout).toBeTruthy();
+      expect(logout.closest('div')!.textContent).toContain('Nguyễn Nhật Linh');
+    });
+
     it('Đăng xuất nằm DƯỚI CÙNG popup, sau "Xem thử với vai"', () => {
       openMenu();
       // ol-dropdown-item vẽ `<a role="menuitem">`, dòng vai là `<button>` — gom cả hai theo thứ tự DOM

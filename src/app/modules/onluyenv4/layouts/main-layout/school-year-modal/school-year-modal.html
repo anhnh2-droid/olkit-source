@@ -1,0 +1,24 @@
+<ol-modal
+  [(isOpen)]="isOpen"
+  title="Đổi niên khoá"
+  description="Dữ liệu lớp, bài tập và báo cáo hiển thị theo niên khoá đã chọn."
+  size="sm"
+>
+  <ol-checkbox-radio-group label="Niên khoá" role="radiogroup">
+    @for (option of options; track option.start) {
+      <ol-radio
+        name="school-year"
+        [value]="option.start"
+        [(selectedValue)]="draft"
+        [label]="option.label"
+        [description]="$first ? 'Năm học hiện tại' : ''"
+        [card]="true"
+      />
+    }
+  </ol-checkbox-radio-group>
+
+  <div footer>
+    <ol-button color="secondary" (btnClick)="cancel()">Huỷ</ol-button>
+    <ol-button color="brand" (btnClick)="apply()">Áp dụng</ol-button>
+  </div>
+</ol-modal>

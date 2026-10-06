@@ -26,6 +26,7 @@ import {
   type SegmentedOption,
 } from '@edmicro/olkit';
 import { AuthService } from '../../../../core/services/auth.service';
+import { SchoolYearStore } from '../../../../core/services/school-year.store';
 import { ColorSchemeService } from '../../../../core/services/color-scheme.service';
 import { COLOR_SCHEME_LABELS, type ColorSchemeMode } from '../../../../shared/models/color-scheme';
 import {
@@ -105,12 +106,8 @@ export class SidebarNav {
 
   readonly showSchoolYear = computed(() => this.auth.role() === 'school-admin');
 
-  /** Năm học bắt đầu tháng 8: tháng 10/2026 → "2026 - 2027"; tháng 3/2026 → "2025 - 2026". */
-  readonly schoolYear = computed(() => {
-    const now = new Date();
-    const start = now.getMonth() >= 7 ? now.getFullYear() : now.getFullYear() - 1;
-    return `${start} - ${start + 1}`;
-  });
+  /** Niên khoá đang chọn — đổi ở popup "Đổi niên khoá" (`SchoolYearStore`). */
+  readonly schoolYear = inject(SchoolYearStore).label;
 
   // ── Giao diện Sáng / Tối / Hệ thống ─────────────────────────────────
 

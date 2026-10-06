@@ -138,3 +138,18 @@ của vai hiện tại; không khớp thì tiêu đề là "Trang chủ".
 - Thứ hiện ở header cho mọi màn: service vào `core/` · `shared/`, component vào `layouts/main-layout/`; không import từ `features/`.
 - Icon trong `nav-menus.ts` phải có tiền tố bộ và đã chạy `check:icons`.
 - Đo responsive của khung ở 375px, 768px (sidebar vừa hiện) và 1440px; in `location.port` trong phép đo.
+
+## Menu tài khoản trên mobile và popup (2026-10-06)
+
+- Khay mobile `mobileUserMenu="split"`: Trang cá nhân · Đổi niên khoá (giáo
+  viên) · Đổi mật khẩu · Giao diện ở ĐẦU khay; Đăng xuất là nút icon đỏ cạnh
+  avatar; "Xem thử với vai" cuối khay. Popup desktop giữ trọn menu (`part: 'all'`).
+- **Đổi mật khẩu** và **Đổi niên khoá** mở POPUP tại chỗ (`main-layout.ts`
+  `onUserAction`), không chuyển trang:
+  - `layouts/main-layout/account-password-modal/` — 3 ô (hiện tại · mới · nhập
+    lại), luật ở `shared/utils/password.ts` `checkPasswordChange` (≥ 6 ký tự,
+    có chữ và số, khác mật khẩu cũ, nhập lại khớp). Lỗi hiện sau lần gửi đầu.
+  - `layouts/main-layout/school-year-modal/` — 5 năm học gần nhất
+    (`shared/utils/school-year.ts`), lưu ở `core/services/school-year.store.ts`;
+    ô "Niên khoá" trên menu đọc từ store nên đổi theo.
+- Chưa có API: hai popup báo thành công (bản mẫu) rồi đóng.

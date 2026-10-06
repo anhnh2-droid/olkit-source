@@ -346,4 +346,33 @@ describe('OlButton outline — hover success cũng lật chữ ở dark', () => 
   it('danger outline KHÔNG lật — nền hover tối ở cả hai chế độ', () => {
     expect(cls('danger')).not.toContain('dark:hover:text-fg-black');
   });
+
+  describe('bóng: ghost / disabled không mang shadow-xs (shadow-none mới có hiệu lực)', () => {
+    let fixture: ComponentFixture<OlButton>;
+    beforeEach(async () => {
+      await TestBed.configureTestingModule({ imports: [OlButton] }).compileComponents();
+      fixture = TestBed.createComponent(OlButton);
+    });
+    const cls = () => fixture.componentInstance.buttonClasses().split(' ');
+
+    it('đối chứng dương: nút brand có shadow-xs', () => {
+      fixture.componentRef.setInput('color', 'brand');
+      fixture.detectChanges();
+      expect(cls()).toContain('shadow-xs');
+    });
+
+    it('ghost: chỉ shadow-none', () => {
+      fixture.componentRef.setInput('color', 'ghost');
+      fixture.detectChanges();
+      expect(cls()).toContain('shadow-none');
+      expect(cls()).not.toContain('shadow-xs');
+    });
+
+    it('disabled: chỉ shadow-none', () => {
+      fixture.componentRef.setInput('disabled', true);
+      fixture.detectChanges();
+      expect(cls()).toContain('shadow-none');
+      expect(cls()).not.toContain('shadow-xs');
+    });
+  });
 });

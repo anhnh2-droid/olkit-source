@@ -48,6 +48,7 @@ const CONFIG: AppNavConfig = {
       [logoSrc]="logoSrc()"
       [logoMarkSrc]="logoMarkSrc()"
       [logoTone]="logoTone()"
+      [mobileUserMenu]="mobileUserMenu()"
       [(collapsed)]="collapsed"
       [(mobileMenuOpen)]="sheetOpen"
       [(userMenuOpen)]="userMenuOpen"
@@ -74,8 +75,14 @@ const CONFIG: AppNavConfig = {
         </ng-template>
       }
       @if (customMenu()) {
-        <ng-template olAppNavUserMenu let-user let-actions="actions" let-select="select">
-          <div class="custom-menu">
+        <ng-template
+          olAppNavUserMenu
+          let-user
+          let-actions="actions"
+          let-select="select"
+          let-part="part"
+        >
+          <div class="custom-menu" [attr.data-part]="part">
             <p>Xin chào {{ user.name }}</p>
             @for (a of actions; track a.id) {
               <button type="button" class="custom-action" (click)="select(a)">{{ a.label }}</button>
@@ -98,6 +105,7 @@ class Host {
   readonly logoSrc = signal('');
   readonly logoMarkSrc = signal('');
   readonly logoTone = signal<LogoTone>('auto');
+  readonly mobileUserMenu = signal<'bottom' | 'split'>('bottom');
   readonly customUser = signal(false);
   readonly customMenu = signal(false);
   readonly actions: AppNavUserAction[] = [];
@@ -361,6 +369,68 @@ describe('OlAppNav — template, menu tài khoản, mobile', () => {
       const rail = el().querySelector('nav[aria-label="Menu điều hướng"]')!;
       expect(rail.className.split(' ')).toContain('hidden');
       expect(bar()!.className).not.toContain('md:hidden');
+    });
+  });
+
+  describe('mobileUserMenu="split" — việc thường lên đầu khay', () => {
+    const openSheet = () => {
+      host.layout.set('mobile');
+      host.mobileUserMenu.set('split');
+      host.sheetOpen.set(true);
+      render();
+      return el().querySelector('[role="dialog"]') as HTMLElement;
+    };
+    const rows = (sheet: HTMLElement) =>
+      [...sheet.querySelectorAll('li a, li button')].map((b) => b.textContent!.trim());
+
+    it('đối chứng: mặc định "bottom" — trọn menu tài khoản ở cuối khay', () => {
+      host.layout.set('mobile');
+      host.sheetOpen.set(true);
+      render();
+      const r = rows(el().querySelector('[role="dialog"]') as HTMLElement);
+      expect(r.indexOf('Trang cá nhân')).toBeGreaterThan(r.indexOf('Mục Z'));
+    });
+
+    it('mặc định không template: Trang cá nhân · Đổi mật khẩu TRÊN mục menu; Đăng xuất là nút icon đỏ trên thẻ tài khoản', () => {
+      const sheet = openSheet();
+      const r = rows(sheet);
+      expect(r.indexOf('Trang cá nhân')).toBeLessThan(r.indexOf('Mục E'));
+      expect(r.indexOf('Đổi mật khẩu')).toBeLessThan(r.indexOf('Mục E'));
+      expect(r).not.toContain('Đăng xuất');
+
+      const logout = sheet.querySelector('button[aria-label="Đăng xuất"]') as HTMLButtonElement;
+      expect(logout).toBeTruthy();
+      expect(logout.textContent!.trim()).toBe(''); // chỉ icon
+      // cùng hàng với tên người dùng
+      expect(logout.closest('div')!.textContent).toContain('Nguyễn Nhật Linh');
+      expect(logout.querySelector('ol-icon')).toBeTruthy();
+
+      logout.click();
+      render();
+      expect(host.actions.map((a) => a.id)).toEqual(['logout']);
+    });
+
+    it('đối chứng: mặc định "bottom" không có nút icon trên thẻ tài khoản', () => {
+      host.layout.set('mobile');
+      host.sheetOpen.set(true);
+      render();
+      const sheet = el().querySelector('[role="dialog"]') as HTMLElement;
+      expect(sheet.querySelector('button[aria-label="Đăng xuất"]')).toBeNull();
+    });
+
+    it('template nhận part: top dưới thẻ tài khoản, bottom cuối khay; popup nhận all', () => {
+      host.customMenu.set(true);
+      const sheet = openSheet();
+      const parts = [...sheet.querySelectorAll('.custom-menu')].map((m) =>
+        m.getAttribute('data-part'),
+      );
+      expect(parts).toEqual(['top', 'bottom']);
+
+      host.layout.set('desktop');
+      host.sheetOpen.set(false);
+      render();
+      openUserMenu();
+      expect(menuPanel()!.querySelector('.custom-menu')!.getAttribute('data-part')).toBe('all');
     });
   });
 

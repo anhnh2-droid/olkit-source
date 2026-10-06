@@ -19,6 +19,7 @@ import { OlAvatar } from '../avatar/avatar.component';
 import { OlBadge } from '../badge/badge.component';
 import { OlDropdown } from '../dropdown/dropdown.component';
 import { OlDropdownItem } from '../dropdown/dropdown-item.component';
+import { OlButton } from '../button/button.component';
 import { OlIcon } from '../icon/icon.component';
 import { OlLogo, type LogoTone } from '../logo/logo.component';
 import { OlOverlayContainer } from '../shared/services/overlay-container.service';
@@ -98,6 +99,7 @@ let nextId = 0;
     NgTemplateOutlet,
     RouterLink,
     OlIcon,
+    OlButton,
     OlLogo,
     OlAvatar,
     OlBadge,
@@ -249,6 +251,16 @@ export class OlAppNav {
 
   /** Khay menu mobile đang mở. Hai chiều: `[(mobileMenuOpen)]` — khung đóng khi chuyển trang. */
   readonly mobileMenuOpen = model<boolean>(false);
+
+  /**
+   * Chỗ đặt menu tài khoản trong khay mobile:
+   * - `bottom` (mặc định, như các bản trước): trọn menu ở cuối khay.
+   * - `split`: việc thường (Trang cá nhân, Đổi mật khẩu… — mục không `danger`)
+   *   lên ĐẦU khay ngay dưới thẻ tài khoản; mục `danger` (Đăng xuất) thành nút
+   *   CHỈ ICON đỏ bên phải thẻ tài khoản. Template `olAppNavUserMenu` nhận
+   *   `part: 'top' | 'bottom'` để tự chia — và KHÔNG vẽ mục danger ở `bottom`.
+   */
+  readonly mobileUserMenu = input<'bottom' | 'split'>('bottom');
 
   /** Chữ trên nút Menu của thanh đáy. */
   readonly mobileMenuLabel = input<string>('Menu');
@@ -507,10 +519,30 @@ export class OlAppNav {
   }
 
   /** Ngữ cảnh template menu tài khoản — popup desktop và khay mobile. */
-  readonly userMenuPopupContext = computed(() => this.buildUserMenuContext('popup'));
-  readonly userMenuSheetContext = computed(() => this.buildUserMenuContext('sheet'));
+  readonly userMenuPopupContext = computed(() => this.buildUserMenuContext('popup', 'all'));
+  readonly userMenuSheetContext = computed(() =>
+    this.buildUserMenuContext('sheet', this.mobileUserMenu() === 'split' ? 'bottom' : 'all'),
+  );
+  readonly userMenuSheetTopContext = computed(() => this.buildUserMenuContext('sheet', 'top'));
 
-  private buildUserMenuContext(variant: 'popup' | 'sheet'): AppNavUserMenuContext | null {
+  /** Mục `danger` (Đăng xuất) — `split`: nút icon đỏ trên thẻ tài khoản đầu khay. */
+  readonly cardActions = computed(() => this.userActions().filter((a) => a.danger));
+
+  /**
+   * Mục tài khoản mặc định (không template) cho phần khay đang vẽ. `split`:
+   * việc thường ở `top`, mục danger đã lên thẻ tài khoản nên `bottom` rỗng.
+   */
+  sheetActionsFor(part: 'all' | 'top' | 'bottom'): readonly AppNavUserAction[] {
+    const all = this.userActions();
+    if (part === 'top') return all.filter((a) => !a.danger);
+    if (part === 'bottom') return [];
+    return all;
+  }
+
+  private buildUserMenuContext(
+    variant: 'popup' | 'sheet',
+    part: 'all' | 'top' | 'bottom',
+  ): AppNavUserMenuContext | null {
     const user = this.config().user;
     if (!user) return null;
     return {
@@ -521,6 +553,7 @@ export class OlAppNav {
       close: () =>
         variant === 'popup' ? this.userMenuOpen.set(false) : this.mobileMenuOpen.set(false),
       variant,
+      part,
     };
   }
 
