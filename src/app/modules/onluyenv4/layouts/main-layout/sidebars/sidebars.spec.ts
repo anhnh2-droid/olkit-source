@@ -2,7 +2,8 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { NAV_MENUS } from '../../../shared/models/nav-menus';
+import { DEMO_USERS } from '../../../shared/models/demo-users';
+import { NAV_MENUS } from './menus/nav-menus';
 import { SidebarNav } from './sidebar-nav/sidebar-nav';
 import { Sidebars } from './sidebars';
 
@@ -27,7 +28,7 @@ describe('Sidebars', () => {
     }).compileComponents();
     fixture = TestBed.createComponent(Sidebars);
     component = fixture.componentInstance;
-    fixture.componentRef.setInput('config', NAV_MENUS.student);
+    fixture.componentRef.setInput('config', { ...NAV_MENUS.student, user: DEMO_USERS.student });
     fixture.detectChanges();
   });
 

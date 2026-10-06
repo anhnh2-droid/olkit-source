@@ -1,5 +1,4 @@
 import type { AppNavConfig } from '@edmicro/olkit';
-import { MANAGER_ACTIONS } from './menu-common';
 
 /**
  * Menu Phòng / Sở giáo dục.
@@ -9,7 +8,7 @@ import { MANAGER_ACTIONS } from './menu-common';
  * link chưa có màn trỏ vào trang chờ (`onluyenv4.routes.ts`). Bỏ các nhánh
  * riêng của loop-web (gói dùng thử, IELTS theo trường, đối tác MOBIEDU…).
  *
- * `id` mục gốc = đoạn đầu URL sau `/onluyenv4/` (spec `role.guard.spec.ts`).
+ * `id` mục gốc = đoạn đầu URL sau `/onluyenv4/` (spec `nav-menus.spec.ts`).
  */
 
 /** Phòng / Sở GD — `ManagerFeatures` + `settingsManager` + `settingUserManager`. */
@@ -58,9 +57,4 @@ export const MANAGER_MENU: AppNavConfig = {
       ],
     },
   ],
-  user: {
-    name: 'Lê Văn Hùng',
-    subtitle: 'phong.demo@onluyen.vn',
-    actions: MANAGER_ACTIONS,
-  },
 };

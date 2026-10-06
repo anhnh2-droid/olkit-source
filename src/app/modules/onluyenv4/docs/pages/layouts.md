@@ -33,7 +33,8 @@ core/services/
 ├── loading.service.ts          lớp phủ + thanh tải đỉnh
 ├── notify.service.ts           toast
 └── streak.service.ts           số ngày cho nút lửa (đồng bộ)
-shared/models/  user-role.ts · layout.types.ts · nav-menus.ts (NAV_MENUS 3 vai; id mục = slug URL)
+shared/models/  user-role.ts · layout.types.ts · demo-users.ts (tên người dùng mẫu theo vai)
+layouts/main-layout/sidebars/menus/  nav-menus.ts (NAV_MENUS 6 vai, USER_ACTIONS; id mục = slug URL) · menu-<vai>.ts · nav-menus.spec.ts
 shared/utils/date.ts
 core/data/layout.json · layout-data.ts   thông báo + luật sinh chuỗi ngày học
 core/guards/role.guard.ts                chặn quyền theo vai (đang tắt)
@@ -52,13 +53,13 @@ src/assets/images/onluyenv4/pattern-tile.svg   hoạ tiết nền
 | `streak.restWeekday`   | 0 = nghỉ Chủ nhật                                        | ô trống rải đều làm lộ lỗi căn lịch                      |
 | `streak.historyDays`   | 90                                                       |                                                          |
 
-Menu ba vai là **mã** (`nav-menus.ts`), không phải dữ liệu mẫu.
+Menu sáu vai là **mã** (`sidebars/menus/nav-menus.ts`), không phải dữ liệu mẫu.
 
 ## 4. Bố cục
 
 | vùng           | chi tiết                                                                                                                                                                                                                                     |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Menu trái      | `app-sidebars` › `app-sidebar-nav` › `ol-app-nav` (nhóm có tiêu đề, menu con 3 cấp), `md:fixed`; menu 6 vai ở `shared/models/menu-*.ts` (chuyển từ `code-demo/features/*.ts`). Rộng 270px / thu gọn 70px qua biến `--sidebar-width`          |
+| Menu trái      | `app-sidebars` › `app-sidebar-nav` › `ol-app-nav` (nhóm có tiêu đề, menu con 3 cấp), `md:fixed`; menu 6 vai ở `sidebars/menus/menu-*.ts` (chuyển từ `code-demo/features/*.ts`). Rộng 270px / thu gọn 70px qua biến `--sidebar-width`         |
 | Header (64px)  | `app-headerbar`: dòng nhỏ "`<Vai>` · Ôn Luyện" (ẩn dưới `sm`) + `h1` = nhãn mục menu đang mở · ô "truy cập theo ID" (chỉ từ `lg`) · nút lửa + `app-streak-menu` · chuông thông báo · nút sáng/tối                                            |
 | Nội dung       | `<main>` chứa `<router-outlet />`                                                                                                                                                                                                            |
 | Navbar đáy     | `ol-app-nav` `layout="auto"` (thư viện, từ 2026-10-06), chỉ dưới `md`: 4 mục đầu nhóm `main` + nút Menu mở khay chứa phần còn lại (cả nhóm `footer`), tài khoản, menu tài khoản (Trang cá nhân · Đổi mật khẩu · Đăng xuất)                   |
@@ -86,7 +87,7 @@ của vai hiện tại; không khớp thì tiêu đề là "Trang chủ".
   giữ y vị trí và xếp lớp như khi còn một template — luật `.onluyenv4-stage > *`
   ép mọi con trực tiếp về `z-index: 1`.
 - Menu giáo viên có mục "Trang chủ" (`id: 'home'`) trỏ `/onluyenv4` (gốc).
-- Id mục menu = slug URL (spec `core/guards/role.guard.spec.ts` gác).
+- Id mục menu = slug URL (spec `sidebars/menus/nav-menus.spec.ts` gác).
 - Icon menu dùng tên có tiền tố bộ (`solar:…-bold-duotone`).
 - Ô đã học trong streak-menu dùng `bg-brand` thay `#155dfc` — `structure.md` mục 12.
 
@@ -120,7 +121,7 @@ của vai hiện tại; không khớp thì tiêu đề là "Trang chủ".
 | `layouts/main-layout/sidebars/sidebars.spec.ts` · `sidebar-nav/sidebar-nav.spec.ts` | nút thu gọn ngoài menu, rê chuột KHÔNG mở rộng menu; bộ chọn Quản trị/Giảng dạy, ô niên khoá, menu tài khoản + xem thử 6 vai                                    |
 | `layouts/main-layout/headerbar/streak-menu/streak-menu.spec.ts`                     | bảy ô, câu nhắc theo số ngày                                                                                                                                    |
 | `core/services/*.spec.ts`                                                           | hộp xác nhận, lớp phủ, chuỗi ngày học (đồng bộ, luật sinh lịch)                                                                                                 |
-| `core/guards/role.guard.spec.ts`                                                    | guard tắt cho qua; mọi mục menu của từng vai trỏ tới route vai đó được vào; id = slug                                                                           |
+| `core/guards/role.guard.spec.ts` · `sidebars/menus/nav-menus.spec.ts`               | guard tắt cho qua; mọi mục menu của từng vai trỏ tới route vai đó được vào; id = slug                                                                           |
 | `shared/components/forbidden-page/*.spec.ts`                                        | ô rỗng "không có quyền", nút về `/onluyenv4`                                                                                                                    |
 | `shared/components/page-header/*.spec.ts` · `page-state/*.spec.ts`                  | `h1` tiêu đề, mô tả rỗng không để `<p>`, hai slot đúng chỗ; vùng rỗng / lỗi                                                                                     |
 | `e2e/onluyenv4-flows.spec.ts` nhóm 3                                                | thu gọn menu, chuông, sáng/tối, tiêu đề theo mục menu                                                                                                           |
@@ -129,7 +130,7 @@ của vai hiện tại; không khớp thì tiêu đề là "Trang chủ".
 ## 8. Luật khi sửa trang này
 
 - Hoạ tiết nền chỉ bật ở Trang chủ (`showPattern()` trong `main-layout.ts`); đổi slug trang chủ thì sửa regex ở đó và spec `hoạ tiết nền`.
-- Thêm mục menu thì sửa cả `shared/models/nav-menus.ts` lẫn `onluyenv4.routes.ts`; `route` và `path` khớp từng ký tự, `id` = slug, route có `canMatch` gồm đúng các vai có mục đó.
+- Thêm mục menu thì sửa cả `layouts/main-layout/sidebars/menus/nav-menus.ts` lẫn `onluyenv4.routes.ts`; `route` và `path` khớp từng ký tự, `id` = slug, route có `canMatch` gồm đúng các vai có mục đó.
 - Không đặt `ol-alert-dialog`, `ol-loading-overlay`, `ol-progress-bar-top` ở màn con — khung đã có một bản.
 - Đổi bề rộng menu thì đổi ở `navWidth()` trong `main-layout.ts`; mọi vùng đọc `--sidebar-width`.
 - Phần khung mới (thanh, menu) là thư mục con của `layouts/main-layout/` với đủ `.ts` · `.html` · `.spec.ts`; host đặt trong `main-layout.html` mang `contents` + `[&>*]:z-[1]` nếu chứa khối `fixed`.

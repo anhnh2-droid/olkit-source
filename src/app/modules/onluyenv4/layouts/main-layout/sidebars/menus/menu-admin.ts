@@ -8,7 +8,7 @@ import type { AppNavConfig } from '@edmicro/olkit';
  * link chưa có màn trỏ vào trang chờ (`onluyenv4.routes.ts`). Bỏ các nhánh
  * riêng của loop-web (gói dùng thử, IELTS theo trường, đối tác MOBIEDU…).
  *
- * `id` mục gốc = đoạn đầu URL sau `/onluyenv4/` (spec `role.guard.spec.ts`).
+ * `id` mục gốc = đoạn đầu URL sau `/onluyenv4/` (spec `nav-menus.spec.ts`).
  */
 
 /** Ban giám hiệu — `AdminFeatures` (+ menu con `HTFeatures`) + `settingsAdmin`. */
@@ -83,8 +83,4 @@ export const ADMIN_MENU: AppNavConfig = {
       ],
     },
   ],
-  user: {
-    name: 'Phạm Quốc Bảo',
-    subtitle: 'hieutruong.demo@onluyen.vn',
-  },
 };

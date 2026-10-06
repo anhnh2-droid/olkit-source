@@ -1,5 +1,5 @@
 import { Injectable, computed, signal } from '@angular/core';
-import { NAV_MENUS } from '../../shared/models/nav-menus';
+import { DEMO_USERS } from '../../shared/models/demo-users';
 import {
   ACCOUNT_WORKSPACES,
   ROLE_LABELS,
@@ -15,8 +15,12 @@ import {
  * Quyền đặt bằng tay qua `setRole()` để xem trước sáu loại tài khoản. Khi nối
  * xác thực thật, quyền sẽ đọc từ JWT trong `localStorage`.
  *
- * Khi đó chỉ thân service này đổi. Component chỉ đọc `role()`, `config()`,
+ * Khi đó chỉ thân service này đổi. Component chỉ đọc `role()`, `user()`,
  * `displayName()` nên không phải sửa.
+ *
+ * Menu KHÔNG nằm ở đây: nó là dữ liệu của khung
+ * (`layouts/main-layout/sidebars/menus/`), `core/` không import `layouts/`.
+ * `MainLayout` ghép menu theo `role()` với `user()` thành `config`.
  *
  * ## Vì sao quyền nằm ở đây chứ không trong khung ứng dụng
  *
@@ -55,11 +59,11 @@ export class AuthService {
   /** Nhãn tiếng Việt của loại tài khoản, ví dụ `Học sinh`. */
   readonly roleLabel = computed(() => ROLE_LABELS[this.account()]);
 
-  /** Cấu hình menu của vai hiện tại — nguồn cho `ol-app-nav`. */
-  readonly config = computed(() => NAV_MENUS[this.role()]);
+  /** Người dùng của vai hiện tại — mẫu ở `DEMO_USERS`; sau này lấy từ JWT. */
+  readonly user = computed(() => DEMO_USERS[this.role()]);
 
-  /** Tên hiển thị. Lấy từ dữ liệu menu; sau này lấy từ JWT. */
-  readonly displayName = computed(() => this.config().user?.name ?? '');
+  /** Tên hiển thị. */
+  readonly displayName = computed(() => this.user().name);
 
   /**
    * Chữ cái đầu cho ô tròn đại diện.
@@ -78,11 +82,6 @@ export class AuthService {
       .map((word) => word[0]?.toUpperCase() ?? '')
       .join('');
   });
-
-  /** Mọi id mục menu quyền này được vào — dùng cho `roleGuard`. */
-  readonly allowedIds = computed(
-    () => new Set(this.config().groups.flatMap((group) => group.items.map((item) => item.id))),
-  );
 
   /**
    * Đổi loại tài khoản. Tạm thời cho bản xem trước ("Xem thử với vai" trong

@@ -25,7 +25,7 @@ import { PlaceholderPage } from './shared/components/placeholder-page/placeholde
  *
  * - **`login`** — ngoài khung, chiếm trọn màn hình
  * - **còn lại** — trong khung `MainLayout`; mỗi route có
- *   `canMatch: [roleGuard([...vai])]` đúng theo `shared/models/nav-menus.ts`
+ *   `canMatch: [roleGuard([...vai])]` đúng theo `layouts/main-layout/sidebars/menus/nav-menus.ts`
  *   (spec `core/guards/role.guard.spec.ts` đối chiếu)
  *
  * URL không mang vai; slug tiếng Anh = tên thư mục trong `features/`.

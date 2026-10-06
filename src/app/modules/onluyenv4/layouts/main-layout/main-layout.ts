@@ -13,6 +13,7 @@ import {
   OlAlertDialog,
   OlLoadingOverlay,
   OlProgressBarTop,
+  type AppNavConfig,
   type AppNavItem,
   type AppNavUserAction,
 } from '@edmicro/olkit';
@@ -22,6 +23,7 @@ import { DialogService } from '../../core/services/dialog.service';
 import { LoadingService } from '../../core/services/loading.service';
 import { NotifyService } from '../../core/services/notify.service';
 import { Headerbar } from './headerbar/headerbar';
+import { NAV_MENUS, USER_ACTIONS } from './sidebars/menus/nav-menus';
 import { Sidebars } from './sidebars/sidebars';
 
 /**
@@ -112,7 +114,17 @@ export class MainLayout {
 
   // ── Người dùng và menu ─────────────────────────────────────────────
 
-  readonly config = this.currentUser.config;
+  /**
+   * Cấu hình `ol-app-nav`: menu của vai (`sidebars/menus/`) + thẻ tài khoản
+   * (người dùng từ `AuthService`, menu tài khoản riêng của vai nếu có).
+   */
+  readonly config = computed<AppNavConfig>(() => {
+    const role = this.currentUser.role();
+    return {
+      ...NAV_MENUS[role],
+      user: { ...this.currentUser.user(), actions: USER_ACTIONS[role] },
+    };
+  });
 
   /**
    * Đường dẫn hiện tại, để tô sáng mục menu và dựng tiêu đề trang.

@@ -139,7 +139,7 @@ if (shared || parent) {
         loadChildren: () =>
           import('./features/${feature}/${feature}.routes').then((m) => m.${CONST}),
       },
-và thêm mục menu ở shared/models/nav-menus.ts nếu trang có trên menu.`);
+và thêm mục menu ở layouts/main-layout/sidebars/menus/nav-menus.ts nếu trang có trên menu.`);
 } else {
   console.log(`\nDán vào features/${feature}/${feature}.routes.ts:
   {

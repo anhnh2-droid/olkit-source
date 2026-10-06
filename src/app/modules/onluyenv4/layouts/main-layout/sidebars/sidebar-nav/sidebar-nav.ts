@@ -48,7 +48,7 @@ import {
  *   ô "Niên khoá" của Quản trị trường             → template `olAppNavHeader` (đầu menu)
  *   khối tài khoản (Hồ sơ · Đổi niên khoá · Đăng xuất) → template `olAppNavUserMenu`
  *   (+ bộ chọn giao diện Sáng / Tối / Hệ thống)
- *   menu theo vai (`features/*.ts`)               → `shared/models/menu-*.ts`
+ *   menu theo vai (`features/*.ts`)               → `../menus/menu-*.ts`
  *   `role.directive.ts` (ẩn mục theo quyền)        → bỏ: menu đã lọc theo vai từ dữ liệu
  *
  * Mobile: `ol-app-nav layout="auto"` tự vẽ thanh đáy + khay; ba template trên

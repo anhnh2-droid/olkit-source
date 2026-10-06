@@ -72,7 +72,7 @@ Dùng chung `PlaceholderPage`. Thư mục dự kiến và dữ liệu gợi ý:
 ## Nguồn sự thật
 
 - Route cấp một + vai: [`../onluyenv4.routes.ts`](../onluyenv4.routes.ts)
-- Menu ba vai: [`../shared/models/nav-menus.ts`](../shared/models/nav-menus.ts)
+- Menu ba vai: [`../layouts/main-layout/sidebars/menus/nav-menus.ts`](../layouts/main-layout/sidebars/menus/nav-menus.ts) (6 vai, mỗi vai một `menu-<vai>.ts`)
 - Route con: `features/<feature>/<feature>.routes.ts`
 
 Tài liệu lệch mã thì **mã đúng** — sửa tài liệu cho khớp.

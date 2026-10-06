@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AuthService } from '../../../../core/services/auth.service';
+import { NAV_MENUS, USER_ACTIONS } from '../menus/nav-menus';
 import { SidebarNav } from './sidebar-nav';
 
 /**
@@ -17,7 +18,12 @@ describe('SidebarNav', () => {
   const el = () => fixture.nativeElement as HTMLElement;
   const rail = () => el().querySelector('nav[aria-label="Menu điều hướng"]') as HTMLElement;
   const render = () => {
-    fixture.componentRef.setInput('config', auth.config());
+    // ghép như `MainLayout.config`: menu của vai + thẻ tài khoản
+    const role = auth.role();
+    fixture.componentRef.setInput('config', {
+      ...NAV_MENUS[role],
+      user: { ...auth.user(), actions: USER_ACTIONS[role] },
+    });
     fixture.detectChanges();
   };
   const panel = () => document.querySelector('[role="menu"]:not(.hidden)') as HTMLElement | null;
