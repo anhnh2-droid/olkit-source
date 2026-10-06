@@ -137,9 +137,11 @@ test.describe('Tự học › Kiểm tra — làm bài', () => {
   });
 
   test('rời trang khi chưa nộp thì hỏi lại', async ({ page }) => {
+    // "Lớp học số" của học sinh nay là mục cha có menu con (nút, không điều
+    // hướng) — rời trang bằng một liên kết lá trong menu dọc.
     await page
-      .getByRole('link', { name: /Lớp học số/ })
-      .first()
+      .locator('nav[aria-label="Menu điều hướng"]')
+      .getByRole('link', { name: /Lớp học trực tuyến/ })
       .click();
     await expect(page.getByText('Thoát khi chưa nộp bài?')).toBeVisible();
     await page.getByRole('button', { name: 'Làm tiếp' }).click();
