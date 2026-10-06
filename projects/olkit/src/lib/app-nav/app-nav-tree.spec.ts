@@ -435,6 +435,27 @@ describe('OlAppNav — nhóm, menu con, khe đầu/chân', () => {
       expect(sheet.querySelector('.slot-footer')).toBeTruthy();
     });
 
+    it('khay nằm TRÊN thanh đáy: thanh z-50 vẫn thấy, khay + lớp phủ dừng ở mép trên thanh; dòng khay cao 40px', () => {
+      host.layout.set('mobile');
+      host.sheetOpen.set(true);
+      render();
+      const bar = el().querySelector('nav[aria-label="Điều hướng chính"]') as HTMLElement;
+      const sheet = el().querySelector('[role="dialog"]') as HTMLElement;
+      const overlay = el().querySelector('button[aria-label="Đóng menu"]') as HTMLElement;
+      const BAR = 'calc(3.5rem+env(safe-area-inset-bottom))';
+      expect(bar).toBeTruthy();
+      expect(bar.className).toContain('z-50');
+      expect(bar.className).toContain(`h-[${BAR}]`);
+      expect(sheet.className).toContain(`bottom-[${BAR}]`);
+      expect(overlay.className).toContain(`bottom-[${BAR}]`);
+      expect(overlay.className).not.toContain('inset-0');
+      const rows = [
+        ...sheet.querySelectorAll('nav ~ * a, [role="dialog"] li > a, [role="dialog"] li > button'),
+      ];
+      expect(rows.length).toBeGreaterThan(0);
+      for (const r of rows) expect(r.className).toContain('h-10');
+    });
+
     it('khay: khung bọc khe mang empty:hidden — template không vẽ gì thì không còn dải trống', () => {
       host.layout.set('mobile');
       host.sheetOpen.set(true);

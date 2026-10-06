@@ -277,7 +277,7 @@
 -->
 @if (hasMobile()) {
   <nav
-    class="fixed inset-x-0 bottom-0 z-40 flex items-stretch border-t border-default bg-neutral-primary pb-[env(safe-area-inset-bottom)]"
+    class="fixed inset-x-0 bottom-0 z-50 flex h-[calc(3.5rem+env(safe-area-inset-bottom))] items-stretch border-t border-default bg-neutral-primary pb-[env(safe-area-inset-bottom)]"
     [class]="mobileDisplay()"
     aria-label="Điều hướng chính"
   >
@@ -311,10 +311,16 @@
     </button>
   </nav>
 
+  <!--
+    Khay và lớp phủ DỪNG trên thanh đáy (cao 56px + vùng vuốt iPhone): thanh
+    đáy luôn thấy được và bấm được khi khay mở — nút "Menu" bấm lần nữa thì
+    đóng, các mục khác chuyển trang luôn (người dùng yêu cầu 2026-10-06). Thanh
+    đáy z-50, trên lớp phủ z-40.
+  -->
   @if (mobileMenuOpen()) {
     <button
       type="button"
-      class="fixed inset-0 z-40 cursor-default bg-black/40"
+      class="fixed inset-x-0 top-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-40 cursor-default bg-black/40"
       [class]="mobileDisplay()"
       aria-label="Đóng menu"
       (click)="mobileMenuOpen.set(false)"
@@ -322,7 +328,7 @@
 
     <div
       [id]="sheetId"
-      class="fixed inset-x-0 bottom-0 z-50 max-h-[80vh] overflow-y-auto rounded-t-lg bg-neutral-primary pb-[env(safe-area-inset-bottom)] shadow-2xl"
+      class="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-40 max-h-[calc(100dvh-3.5rem-env(safe-area-inset-bottom)-4rem)] overflow-y-auto rounded-t-lg bg-neutral-primary pb-1 shadow-2xl"
       [class]="mobileDisplay()"
       role="dialog"
       aria-modal="true"
@@ -333,7 +339,7 @@
       </div>
 
       @if (config().user; as user) {
-        <div class="flex items-center gap-3 p-4">
+        <div class="flex items-center gap-3 px-4 pt-2 pb-3">
           <ng-container
             [ngTemplateOutlet]="userDef()?.template ?? sheetUserBody"
             [ngTemplateOutletContext]="{
@@ -386,8 +392,12 @@
       <!-- Menu tài khoản: template tuỳ biến nếu có, không thì danh sách mục -->
       @if (config().user) {
         @if (userMenuDef(); as menu) {
-          <!-- `px-2`: ruột tuỳ biến (ol-dropdown-item…) không tự có lề ngang như dòng khay -->
-          <div class="border-t border-default px-2 py-1">
+          <!--
+            `px-2`: ruột tuỳ biến (ol-dropdown-item…) không tự có lề ngang như dòng khay.
+            `min-h-10` cho mục menu: ol-dropdown-item cao 36px, dòng khay 40px — ép
+            bằng nhau để cả khay một nhịp.
+          -->
+          <div class="border-t border-default px-2 py-1 [&_[role=menuitem]]:min-h-10">
             <ng-container
               [ngTemplateOutlet]="menu.template"
               [ngTemplateOutletContext]="userMenuSheetContext()"
@@ -406,8 +416,8 @@
                     [class]="sheetActionClasses(action)"
                     (click)="onUserAction(action)"
                   >
-                    <ol-icon [name]="action.icon" size="base" class="shrink-0" />
-                    <span class="min-w-0 flex-1 truncate text-sm">{{ action.label }}</span>
+                    <ol-icon [name]="action.icon" size="sm" class="shrink-0" />
+                    <span class="min-w-0 flex-1 truncate">{{ action.label }}</span>
                   </a>
                 } @else {
                   <button
@@ -415,8 +425,8 @@
                     [class]="sheetActionClasses(action)"
                     (click)="onUserAction(action)"
                   >
-                    <ol-icon [name]="action.icon" size="base" class="shrink-0" />
-                    <span class="min-w-0 flex-1 truncate text-sm">{{ action.label }}</span>
+                    <ol-icon [name]="action.icon" size="sm" class="shrink-0" />
+                    <span class="min-w-0 flex-1 truncate">{{ action.label }}</span>
                   </button>
                 }
               </li>
@@ -668,9 +678,9 @@
 <!-- Ruột một dòng trong khay mobile: nền sáng nên chữ theo token, không trắng -->
 <ng-template #sheetBody let-item let-level="level" let-expanded="expanded">
   @if (level === 1) {
-    <ol-icon [name]="item.icon" size="base" class="shrink-0" />
+    <ol-icon [name]="item.icon" size="sm" class="shrink-0" />
   }
-  <span class="min-w-0 flex-1 truncate text-sm">{{ item.label }}</span>
+  <span class="min-w-0 flex-1 truncate">{{ item.label }}</span>
   @if (item.extraText) {
     <span class="shrink-0 rounded-sm border border-default px-1 text-2xs leading-tight">{{
       item.extraText
@@ -722,7 +732,7 @@
 <!-- Khối tài khoản đầu khay mobile -->
 <ng-template #sheetUserBody let-user>
   <ol-avatar
-    size="lg"
+    size="base"
     [src]="user.avatarSrc ?? ''"
     [initials]="userInitials()"
     [alt]="user.name"

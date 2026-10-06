@@ -16,6 +16,19 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 tài khoản hai vai) để lại một dải 24px kẹp giữa hai đường kẻ; khung bọc nay ẩn
 khi rỗng (`empty:hidden`).
 
+### Thay đổi
+
+**`ol-app-nav` — khay mobile nằm TRÊN thanh đáy.** Khi khay mở, thanh đáy vẫn
+thấy và bấm được (thanh z-50, khay và lớp phủ dừng ở mép trên thanh); bấm
+"Menu" lần nữa thì đóng, mục khác chuyển trang luôn. Khay cao tối đa
+`100dvh − thanh đáy − 4rem`.
+
+**Khay gọn lại, một nhịp:** mọi dòng cao 40px, chữ 14px `font-medium`, icon
+16px (trước ~48px, icon 20px); cấp 2 · 3 thụt `ps-10` · `ps-14` thẳng hàng chữ
+cấp 1; thẻ tài khoản đầu khay avatar 32px. Mục `role="menuitem"` trong
+`olAppNavUserMenu` (vd. `ol-dropdown-item`, 36px) được ép `min-h-10` cho bằng
+dòng khay.
+
 ---
 
 ## 1.2.0 — 2026-10-06
