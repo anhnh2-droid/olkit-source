@@ -320,26 +320,30 @@
   @if (mobileMenuOpen()) {
     <button
       type="button"
-      class="fixed inset-x-0 top-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-40 cursor-default bg-black/40"
+      class="fixed inset-x-0 top-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-40 cursor-default bg-black/40 transition-opacity duration-200 starting:opacity-0"
       [class]="mobileDisplay()"
       aria-label="Đóng menu"
       (click)="mobileMenuOpen.set(false)"
     ></button>
 
+    <!--
+      THẺ NỔI bo tròn đủ 4 góc (người dùng 2026-10-06, theo ảnh mẫu): cách mép
+      màn 12px, cách thanh đáy 12px; bóng `shadow-popover` (mềm, rộng) + viền
+      mờ `ring-black/5` thay viền xám — tối thì `ring-white/10` vì bóng không
+      thấy trên nền tối. Mở ra trượt lên + phóng nhẹ (`starting:` =
+      `@starting-style`, phần tử mới chèn vào DOM đi từ trạng thái này).
+      Bản trước: tấm kéo hết bề ngang dính đáy, chỉ bo 2 góc trên.
+    -->
     <div
       [id]="sheetId"
-      class="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-40 max-h-[calc(100dvh-3.5rem-env(safe-area-inset-bottom)-4rem)] overflow-y-auto rounded-t-lg bg-neutral-primary pb-1 shadow-2xl"
+      class="fixed inset-x-3 bottom-[calc(3.5rem+env(safe-area-inset-bottom)+0.75rem)] z-40 max-h-[calc(100dvh-3.5rem-env(safe-area-inset-bottom)-5rem)] origin-bottom overflow-y-auto rounded-xl bg-neutral-primary p-2 shadow-popover ring-1 ring-black/5 transition-[opacity,transform] duration-200 ease-out starting:translate-y-3 starting:scale-[0.98] starting:opacity-0 dark:ring-white/10"
       [class]="mobileDisplay()"
       role="dialog"
       aria-modal="true"
       [attr.aria-label]="mobileMenuLabel()"
     >
-      <div class="flex justify-center pt-2.5">
-        <span class="h-1 w-10 rounded-full bg-neutral-tertiary" aria-hidden="true"></span>
-      </div>
-
       @if (config().user; as user) {
-        <div class="flex items-center gap-3 px-4 pt-2 pb-3">
+        <div class="flex items-center gap-3 px-2 pt-1 pb-2">
           <ng-container
             [ngTemplateOutlet]="userDef()?.template ?? sheetUserBody"
             [ngTemplateOutletContext]="{
@@ -388,7 +392,7 @@
         giữa hai đường kẻ. `:empty` bỏ qua nút chú thích Angular chèn vào.
       -->
       @if (headerDef(); as header) {
-        <div class="border-t border-default px-4 py-3 empty:hidden">
+        <div class="mt-1 border-t border-default px-2 pt-3 pb-2 empty:hidden">
           <ng-container
             [ngTemplateOutlet]="header.template"
             [ngTemplateOutletContext]="slotContext('sheet')"
@@ -397,9 +401,9 @@
       }
 
       @for (group of sheetGroups(); track $index) {
-        <div class="border-t border-default py-1">
+        <div class="mt-1 border-t border-default pt-1">
           @if (group.label) {
-            <p class="px-4 pt-2 pb-1 text-xs font-bold uppercase tracking-wide text-body-subtle">
+            <p class="px-2 pt-2 pb-1 text-xs font-bold uppercase tracking-wide text-body-subtle">
               {{ group.label }}
             </p>
           }
@@ -411,7 +415,7 @@
       }
 
       @if (footerDef(); as footer) {
-        <div class="border-t border-default px-4 py-3 empty:hidden">
+        <div class="mt-1 border-t border-default px-2 pt-3 pb-2 empty:hidden">
           <ng-container
             [ngTemplateOutlet]="footer.template"
             [ngTemplateOutletContext]="slotContext('sheet')"
@@ -441,11 +445,13 @@
         `min-h-10` cho mục menu: ol-dropdown-item cao 36px, dòng khay 40px — ép
         bằng nhau để cả khay một nhịp.
       -->
-      <div class="border-t border-default px-2 py-1 empty:hidden [&_[role=menuitem]]:min-h-10">
+      <div
+        class="mt-1 border-t border-default pt-1 empty:hidden [&_[role=menuitem]]:min-h-10 [&_[role=menuitem]]:rounded-md"
+      >
         <ng-container [ngTemplateOutlet]="menu.template" [ngTemplateOutletContext]="ctx" />
       </div>
     } @else if (sheetActionsFor(ctx.part).length > 0) {
-      <ul class="border-t border-default py-1">
+      <ul class="mt-1 border-t border-default pt-1">
         @for (action of sheetActionsFor(ctx.part); track action.id) {
           @if (action.dividerBefore && !$first) {
             <li class="my-1 h-px bg-neutral-tertiary" aria-hidden="true"></li>

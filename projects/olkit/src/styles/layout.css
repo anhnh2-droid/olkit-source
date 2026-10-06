@@ -78,6 +78,10 @@
   --shadow-2xl: 0px 25px 50px -12px rgba(30, 41, 57, 0.25);
   --shadow-inner: inset 0px 2px 4px 0px rgba(30, 41, 57, 0.06);
   --shadow-top: 0px -2px 6px 0px rgba(30, 41, 57, 0.08);
+  /* Thẻ nổi (khay menu mobile của ol-app-nav, 2026-10-06): bóng mềm, rộng,
+     đậm hơn shadow-lg (10%) để thẻ "nổi" khỏi lớp phủ. Ngoài Figma — chờ
+     thiết kế bổ sung effect style. */
+  --shadow-popover: 0px 12px 32px -4px rgba(30, 41, 57, 0.18), 0px 4px 8px -2px rgba(30, 41, 57, 0.08);
 
   /* 6. Container Max Widths */
   --container-xs: 20rem; /* 320px */

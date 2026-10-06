@@ -686,10 +686,11 @@ export class OlAppNav {
   /** Một dòng trong khay mobile. */
   sheetItemClasses(item: AppNavItem, level = 1): string {
     // 40px · chữ 14px · icon 16px — cùng nhịp với ol-dropdown-item của menu tài
-    // khoản trong khay (2026-10-06; bản trước ~48px, icon 20px, lệch hai cỡ).
-    // Cấp 2 thụt ps-10 = 16 + icon 16 + khe 8: chữ thẳng hàng chữ cấp 1.
-    const indent = level === 1 ? 'ps-4' : level === 2 ? 'ps-10' : 'ps-14';
-    const base = `flex h-10 w-full cursor-pointer items-center gap-2 pe-4 text-start text-sm font-medium transition-colors ${indent}`;
+    // khoản trong khay. Thẻ nổi (2026-10-06): mỗi dòng bo `rounded-md` riêng,
+    // nền rê chuột / đang chọn là một viên bo tròn chứ không kéo hết bề ngang.
+    // Cấp 2 thụt ps-8 = 8 + icon 16 + khe 8: chữ thẳng hàng chữ cấp 1.
+    const indent = level === 1 ? 'ps-2' : level === 2 ? 'ps-8' : 'ps-12';
+    const base = `flex h-10 w-full cursor-pointer items-center gap-2 rounded-md pe-2 text-start text-sm font-medium transition-colors ${indent}`;
     if (item.disabled) return `${base} opacity-40 pointer-events-none text-body`;
     if (item.children?.length) {
       // Đang mở: nền xám nhạt + chữ đậm (cùng luật với menu dọc).
@@ -710,7 +711,7 @@ export class OlAppNav {
    */
   sheetActionClasses(action: AppNavUserAction): string {
     const base =
-      'flex h-10 w-full cursor-pointer items-center gap-2 px-4 text-start text-sm font-medium transition-colors';
+      'flex h-10 w-full cursor-pointer items-center gap-2 rounded-md px-2 text-start text-sm font-medium transition-colors';
     return action.danger
       ? `${base} text-fg-danger hover:bg-danger-soft hover:text-fg-danger-strong`
       : `${base} text-body hover:bg-neutral-secondary`;

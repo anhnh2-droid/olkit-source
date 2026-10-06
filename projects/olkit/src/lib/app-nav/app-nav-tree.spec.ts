@@ -446,14 +446,24 @@ describe('OlAppNav — nhóm, menu con, khe đầu/chân', () => {
       expect(bar).toBeTruthy();
       expect(bar.className).toContain('z-50');
       expect(bar.className).toContain(`h-[${BAR}]`);
-      expect(sheet.className).toContain(`bottom-[${BAR}]`);
+      // thẻ nổi: cách thanh đáy 12px, cách mép màn 12px, bo đủ 4 góc, bóng nổi
+      expect(sheet.className).toContain(
+        'bottom-[calc(3.5rem+env(safe-area-inset-bottom)+0.75rem)]',
+      );
+      expect(sheet.className).toContain('inset-x-3');
+      expect(sheet.className).toContain('rounded-xl');
+      expect(sheet.className).not.toContain('rounded-t-');
+      expect(sheet.className).toContain('shadow-popover');
       expect(overlay.className).toContain(`bottom-[${BAR}]`);
       expect(overlay.className).not.toContain('inset-0');
       const rows = [
         ...sheet.querySelectorAll('nav ~ * a, [role="dialog"] li > a, [role="dialog"] li > button'),
       ];
       expect(rows.length).toBeGreaterThan(0);
-      for (const r of rows) expect(r.className).toContain('h-10');
+      for (const r of rows) {
+        expect(r.className).toContain('h-10');
+        expect(r.className).toContain('rounded-md'); // mỗi dòng bo riêng
+      }
     });
 
     it('khay: khung bọc khe mang empty:hidden — template không vẽ gì thì không còn dải trống', () => {
