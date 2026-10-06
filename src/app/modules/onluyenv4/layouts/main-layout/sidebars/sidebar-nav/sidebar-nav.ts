@@ -21,6 +21,8 @@ import {
   type SegmentedOption,
 } from '@edmicro/olkit';
 import { AuthService } from '../../../../core/services/auth.service';
+import { ColorSchemeService } from '../../../../core/services/color-scheme.service';
+import { COLOR_SCHEME_LABELS, type ColorSchemeMode } from '../../../../shared/models/color-scheme';
 import {
   ALL_ROLES,
   ROLE_LABELS,
@@ -40,6 +42,7 @@ import {
  *   bộ chọn vai Quản trị / Giảng dạy (`ROLE_MAP`)  → template `olAppNavHeader`
  *   ô "Niên khoá" của Quản trị trường             → template `olAppNavFooter`
  *   khối tài khoản (Hồ sơ · Đổi niên khoá · Đăng xuất) → template `olAppNavUserMenu`
+ *   (+ bộ chọn giao diện Sáng / Tối / Hệ thống)
  *   menu theo vai (`features/*.ts`)               → `shared/models/menu-*.ts`
  *   `role.directive.ts` (ẩn mục theo quyền)        → bỏ: menu đã lọc theo vai từ dữ liệu
  *
@@ -56,6 +59,7 @@ import {
 export class SidebarNav {
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly colorScheme = inject(ColorSchemeService);
 
   readonly config = input.required<AppNavConfig>();
   readonly activeId = input<string>('');
@@ -91,6 +95,23 @@ export class SidebarNav {
     const start = now.getMonth() >= 7 ? now.getFullYear() : now.getFullYear() - 1;
     return `${start} - ${start + 1}`;
   });
+
+  // ── Giao diện Sáng / Tối / Hệ thống ─────────────────────────────────
+
+  readonly colorSchemeMode = this.colorScheme.mode;
+  readonly colorSchemeOptions: SegmentedOption[] = (
+    [
+      ['light', 'solar:sun-2-linear'],
+      ['dark', 'solar:moon-linear'],
+      ['system', 'solar:monitor-linear'],
+    ] as const
+  ).map(([value, icon]) => ({ value, icon, label: COLOR_SCHEME_LABELS[value] }));
+
+  selectColorScheme(value: string | number | null): void {
+    if (value === 'light' || value === 'dark' || value === 'system') {
+      this.colorScheme.setMode(value as ColorSchemeMode);
+    }
+  }
 
   // ── Xem thử với vai (bản mẫu chưa có đăng nhập thật) ────────────────
 

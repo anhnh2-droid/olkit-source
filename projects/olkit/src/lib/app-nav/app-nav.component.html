@@ -185,6 +185,10 @@
 
       `user.actions = []` thì không có popup — bấm thẻ chỉ phát `userClick`
       như các bản trước.
+
+      `autoClose="outside"`: bấm TRONG popup không tự đóng — ruột tuỳ biến có
+      thể chứa điều khiển (bộ chọn Sáng/Tối) mà người dùng cần thấy kết quả.
+      Mục hành động tự đóng qua `select()` / `close()` của ngữ cảnh.
     -->
     @if (config().user; as user) {
       <div class="mt-[30px] flex" [class]="collapsed() ? 'justify-center' : ''">
@@ -193,7 +197,8 @@
             class="min-w-0"
             [class]="collapsed() ? '' : 'w-full'"
             [placement]="collapsed() ? 'right' : 'top-start'"
-            menuClass="w-64"
+            menuClass="w-72"
+            autoClose="outside"
             [(isOpen)]="userMenuOpen"
           >
             <button
@@ -370,7 +375,8 @@
       <!-- Menu tài khoản: template tuỳ biến nếu có, không thì danh sách mục -->
       @if (config().user) {
         @if (userMenuDef(); as menu) {
-          <div class="border-t border-default py-1">
+          <!-- `px-2`: ruột tuỳ biến (ol-dropdown-item…) không tự có lề ngang như dòng khay -->
+          <div class="border-t border-default px-2 py-1">
             <ng-container
               [ngTemplateOutlet]="menu.template"
               [ngTemplateOutletContext]="userMenuContext()"

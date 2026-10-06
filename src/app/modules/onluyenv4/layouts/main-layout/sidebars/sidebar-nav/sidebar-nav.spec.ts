@@ -35,7 +35,11 @@ describe('SidebarNav', () => {
     render();
   });
 
-  afterEach(() => document.querySelectorAll('[role="menu"]').forEach((m) => m.remove()));
+  afterEach(() => {
+    document.querySelectorAll('[role="menu"]').forEach((m) => m.remove());
+    document.documentElement.classList.remove('dark');
+    localStorage.clear();
+  });
 
   describe('bộ chọn không gian (Quản trị / Giảng dạy)', () => {
     it('đối chứng dương: tài khoản một vai không có bộ chọn', () => {
@@ -112,6 +116,37 @@ describe('SidebarNav', () => {
       render();
       openMenu();
       expect(panel()!.textContent).toContain('Đổi niên khoá');
+    });
+
+    it('có bộ chọn Giao diện Sáng / Tối / Hệ thống; chọn Tối thì gắn lớp dark và popup VẪN mở', () => {
+      openMenu();
+      const seg = panel()!.querySelector(
+        'ol-segmented[aria-label="Giao diện"], ol-segmented',
+      ) as HTMLElement;
+      expect(seg.textContent).toContain('Sáng');
+      expect(seg.textContent).toContain('Tối');
+      expect(seg.textContent).toContain('Hệ thống');
+
+      component.selectColorScheme('dark');
+      TestBed.tick();
+      fixture.detectChanges();
+
+      expect(document.documentElement.classList.contains('dark')).toBe(true);
+      expect(component.colorSchemeMode()).toBe('dark');
+
+      component.selectColorScheme('light');
+      TestBed.tick();
+      expect(document.documentElement.classList.contains('dark')).toBe(false);
+    });
+
+    it('bấm vào bộ chọn Giao diện không đóng popup (autoClose="outside")', () => {
+      openMenu();
+      const btn = [...panel()!.querySelectorAll('ol-segmented button')].find((b) =>
+        b.textContent?.includes('Tối'),
+      ) as HTMLButtonElement;
+      btn.click();
+      fixture.detectChanges();
+      expect(panel()).toBeTruthy();
     });
 
     it('chọn một vai thì đổi loại tài khoản, về trang chủ, đóng popup', () => {

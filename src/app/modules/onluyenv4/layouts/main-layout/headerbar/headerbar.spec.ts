@@ -76,16 +76,11 @@ describe('Headerbar', () => {
     expect(navigate).toHaveBeenCalledWith('/onluyenv4/materials');
   });
 
-  it('nút sáng/tối bật tắt class `dark` trên <html>', () => {
-    const html = document.documentElement;
-    const before = html.classList.contains('dark');
-
-    component.toggleDark();
-    expect(html.classList.contains('dark')).toBe(!before);
-    expect(component.darkMode()).toBe(!before);
-
-    component.toggleDark();
-    expect(html.classList.contains('dark')).toBe(before);
+  it('không còn nút sáng/tối — đã chuyển vào menu tài khoản (2026-10-06)', () => {
+    const header = fixture.nativeElement.querySelector('header') as HTMLElement;
+    expect(
+      header.querySelector('[aria-label*="chế độ sáng"], [aria-label*="chế độ tối"]'),
+    ).toBeNull();
   });
 
   describe('thanh trên: hai hành vi theo bề ngang', () => {
@@ -148,19 +143,6 @@ describe('Headerbar', () => {
       expect(form).toBeTruthy();
       expect(form.className).toContain('hidden');
       expect(form.className).toContain('lg:block');
-    });
-
-    it('nút sáng/tối nằm NGOÀI dropdown và dùng icon duotone', () => {
-      const header = fixture.nativeElement.querySelector('header') as HTMLElement;
-      const toggle = [...header.querySelectorAll('button')].find((b) =>
-        (b.getAttribute('aria-label') ?? '').includes('chế độ'),
-      );
-      expect(toggle).toBeTruthy();
-      expect(toggle!.closest('ol-dropdown')).toBeNull();
-
-      // Có đúng một ol-icon trong nút; TÊN icon là binding `[name]` nên jsdom
-      // không đọc được — đổi tên icon đã có guard `check:icons` gác.
-      expect(toggle!.querySelectorAll('ol-icon').length).toBe(1);
     });
 
     it('thông báo nằm TRONG dropdown', () => {

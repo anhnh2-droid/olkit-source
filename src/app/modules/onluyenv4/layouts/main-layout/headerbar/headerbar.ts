@@ -54,10 +54,6 @@ export class Headerbar {
 
   readonly unreadCount = computed(() => this.notifications().filter((n) => !n.isRead).length);
 
-  readonly darkMode = signal<boolean>(
-    typeof document !== 'undefined' && document.documentElement.classList.contains('dark'),
-  );
-
   /**
    * ID nội dung người dùng gõ ở thanh trên.
    *
@@ -90,11 +86,5 @@ export class Headerbar {
 
   markAllRead(): void {
     this.notifications.update((list) => list.map((item) => ({ ...item, isRead: true })));
-  }
-
-  toggleDark(): void {
-    const next = !this.darkMode();
-    this.darkMode.set(next);
-    document.documentElement.classList.toggle('dark', next);
   }
 }

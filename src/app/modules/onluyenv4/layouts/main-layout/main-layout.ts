@@ -17,6 +17,7 @@ import {
   type AppNavUserAction,
 } from '@edmicro/olkit';
 import { AuthService } from '../../core/services/auth.service';
+import { ColorSchemeService } from '../../core/services/color-scheme.service';
 import { DialogService } from '../../core/services/dialog.service';
 import { LoadingService } from '../../core/services/loading.service';
 import { NotifyService } from '../../core/services/notify.service';
@@ -70,6 +71,12 @@ export class MainLayout {
   private readonly dialog = inject(DialogService);
   private readonly notify = inject(NotifyService);
   readonly loading = inject(LoadingService);
+
+  /**
+   * Áp chế độ màu đã lưu NGAY khi vào khu app — không đợi người dùng mở menu
+   * tài khoản (nơi đặt bộ chọn).
+   */
+  private readonly colorScheme = inject(ColorSchemeService);
 
   readonly collapsed = signal<boolean>(false);
 
