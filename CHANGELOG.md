@@ -7,7 +7,11 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ---
 
-## Chưa phát hành
+## 1.3.0 — 2026-10-06
+
+Bản minor: thêm `config.mobileBar`, `mobileUserMenu`, ngữ cảnh `part` cho
+`olAppNavUserMenu` — không gỡ gì. **Nên nâng sớm:** sửa lỗi nút chỉ-icon không
+bấm được trên điện thoại (`ol-tooltip`).
 
 ### Thêm mới
 
