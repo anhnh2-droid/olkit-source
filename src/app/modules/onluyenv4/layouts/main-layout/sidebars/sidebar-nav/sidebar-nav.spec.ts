@@ -79,6 +79,20 @@ describe('SidebarNav', () => {
       expect(rail().textContent).toContain(`Niên khoá: ${component.schoolYear()}`);
     });
 
+    it('nằm ĐẦU menu: ngay dưới bộ chọn không gian, trước mục menu đầu tiên', () => {
+      auth.setRole('school-admin');
+      render();
+      const seg = rail().querySelector('ol-segmented')!;
+      const year = [...rail().querySelectorAll('div')].find((d) =>
+        d.textContent?.trim().startsWith('Niên khoá'),
+      )!;
+      const firstItem = rail().querySelector('li a, li button')!;
+      const FOLLOWING = Node.DOCUMENT_POSITION_FOLLOWING;
+      expect(seg.compareDocumentPosition(year) & FOLLOWING).toBeTruthy();
+      expect(year.compareDocumentPosition(firstItem) & FOLLOWING).toBeTruthy();
+      expect(year.className).toContain('bg-white/15');
+    });
+
     it('năm học dạng "YYYY - YYYY+1"', () => {
       expect(component.schoolYear()).toMatch(/^(\d{4}) - (\d{4})$/);
       const [a, b] = component.schoolYear().split(' - ').map(Number);

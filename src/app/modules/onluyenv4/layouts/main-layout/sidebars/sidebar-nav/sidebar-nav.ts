@@ -40,7 +40,7 @@ import {
  *   danh sách mục, nhóm có tiêu đề, menu con 3 cấp,
  *   tooltip / menu con nổi khi thu gọn, mục đang chọn → `ol-app-nav` (thư viện)
  *   bộ chọn vai Quản trị / Giảng dạy (`ROLE_MAP`)  → template `olAppNavHeader`
- *   ô "Niên khoá" của Quản trị trường             → template `olAppNavFooter`
+ *   ô "Niên khoá" của Quản trị trường             → template `olAppNavHeader` (đầu menu)
  *   khối tài khoản (Hồ sơ · Đổi niên khoá · Đăng xuất) → template `olAppNavUserMenu`
  *   (+ bộ chọn giao diện Sáng / Tối / Hệ thống)
  *   menu theo vai (`features/*.ts`)               → `shared/models/menu-*.ts`
@@ -85,7 +85,7 @@ export class SidebarNav {
     void this.router.navigateByUrl('/onluyenv4');
   }
 
-  // ── Ô niên khoá (code-demo `semester-container`, chỉ không gian Quản trị) ──
+  // ── Ô niên khoá (code-demo `semester-container`, chỉ không gian Quản trị — đầu menu) ──
 
   readonly showSchoolYear = computed(() => this.auth.role() === 'school-admin');
 

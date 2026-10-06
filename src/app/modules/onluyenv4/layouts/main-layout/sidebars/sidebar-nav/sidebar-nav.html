@@ -18,31 +18,35 @@
     hai không gian VÀ menu đang mở (thu gọn 70px không đủ chỗ hai nhãn).
   -->
   <ng-template olAppNavHeader let-collapsed let-variant="variant">
-    @if (workspaceOptions().length > 1 && !collapsed) {
-      <ol-segmented
-        [options]="workspaceOptions()"
-        [value]="workspace()"
-        [fullWidth]="true"
-        size="sm"
-        ariaLabel="Không gian làm việc"
-        (valueChange)="selectWorkspace($event)"
-      />
-    }
-  </ng-template>
-
-  <!-- Ô niên khoá — code-demo `.semester-container`, chỉ không gian Quản trị -->
-  <ng-template olAppNavFooter let-collapsed let-variant="variant">
-    @if (showSchoolYear() && !collapsed) {
-      <div
-        class="flex items-center gap-2 rounded-md border px-3 py-2 text-sm"
-        [class]="
-          variant === 'rail'
-            ? 'border-white/30 bg-white/10 text-white'
-            : 'border-brand-subtle bg-brand-softer text-fg-brand-strong'
-        "
-      >
-        <ol-icon name="solar:calendar-mark-linear" size="sm" class="shrink-0" />
-        <span>Niên khoá: {{ schoolYear() }}</span>
+    @if (!collapsed && (workspaceOptions().length > 1 || showSchoolYear())) {
+      <div class="flex flex-col gap-2">
+        @if (workspaceOptions().length > 1) {
+          <ol-segmented
+            [options]="workspaceOptions()"
+            [value]="workspace()"
+            [fullWidth]="true"
+            size="sm"
+            ariaLabel="Không gian làm việc"
+            (valueChange)="selectWorkspace($event)"
+          />
+        }
+        <!--
+          Ô niên khoá — code-demo `.semester-container`, chỉ không gian Quản
+          trị. Đặt LÊN ĐẦU, ngay dưới bộ chọn (người dùng 2026-10-06; bản trước
+          nằm cuối danh sách, phải cuộn mới thấy). Trên menu dọc: nền trắng 15%
+          trên navy + chữ trắng — cùng tông khung bộ chọn Quản trị / Giảng dạy.
+        -->
+        @if (showSchoolYear()) {
+          <div
+            class="flex h-9 items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium"
+            [class]="
+              variant === 'rail' ? 'bg-white/15 text-white' : 'bg-brand-softer text-fg-brand-strong'
+            "
+          >
+            <ol-icon name="solar:calendar-mark-linear" size="sm" class="shrink-0" />
+            <span>Niên khoá: {{ schoolYear() }}</span>
+          </div>
+        }
       </div>
     }
   </ng-template>
