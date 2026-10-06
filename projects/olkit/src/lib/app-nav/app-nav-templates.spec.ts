@@ -2,6 +2,7 @@ import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { OlDropdown } from '../dropdown/dropdown.component';
 import { OlAppNav } from './app-nav.component';
 import { OL_APP_NAV_TEMPLATES } from './app-nav-templates';
 import {
@@ -186,6 +187,19 @@ describe('OlAppNav — template, menu tài khoản, mobile', () => {
       expect(panel.textContent).toContain('Nguyễn Nhật Linh');
       expect(panel.textContent).toContain('hocsinh.demo@onluyen.vn');
       for (const a of APP_NAV_DEFAULT_USER_ACTIONS) expect(panel.textContent).toContain(a.label);
+    });
+
+    it('popup mở SANG PHẢI cạnh sidebar (right-end), vượt mép sidebar: offset 28 mở / 23 thu gọn', () => {
+      const dd = () =>
+        fixture.debugElement.query((d) => d.componentInstance instanceof OlDropdown)
+          .componentInstance as OlDropdown;
+      expect(dd().placement()).toBe('right-end');
+      expect(dd().offset()).toBe(28);
+
+      host.collapsed.set(true);
+      render();
+      expect(dd().placement()).toBe('right-end');
+      expect(dd().offset()).toBe(23);
     });
 
     it('bấm thẻ vẫn phát userClick như bản cũ', () => {

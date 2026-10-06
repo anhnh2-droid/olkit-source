@@ -234,10 +234,15 @@ loadClasses(): void {
         'top-end',
         'left',
         'right',
+        'right-start',
+        'right-end',
+        'left-start',
+        'left-end',
       ],
       value: 'bottom-start',
       default: 'bottom-start',
     },
+    { name: 'offset', type: 'number', value: 8, default: 8 },
     {
       name: 'trigger',
       type: 'select',
@@ -1390,7 +1395,14 @@ export class SystemStatesDemoComponent {}`;
       type: 'DropdownPlacement',
       default: "'bottom-start'",
       description:
-        'Vị trí thả menu: "bottom", "top", "left", "right", "bottom-start", "bottom-end", "top-start", "top-end".',
+        'Vị trí thả menu: "bottom", "top", "left", "right", "bottom-start", "bottom-end", "top-start", "top-end", "right-start", "right-end", "left-start", "left-end". Hai chiều ngang kèm -start/-end căn mép trên/dưới theo nút — vd. menu tài khoản ở đáy sidebar dùng "right-end".',
+    },
+    {
+      name: 'offset',
+      type: 'input<number>',
+      default: '8',
+      description:
+        'Khoảng cách (px) từ nút tới menu. Tăng khi nút nằm thụt trong một khung mà menu phải mọc ra NGOÀI khung — vd. thẻ tài khoản trong ol-app-nav (đệm 20px) mở sang phải phải vượt qua mép sidebar.',
     },
     {
       name: 'trigger',

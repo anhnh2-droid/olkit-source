@@ -648,6 +648,7 @@
             [activeId]="appNavActive()"
             (itemClick)="onAppNavItem($event)"
             (userAction)="onAppNavUserAction($event)"
+            (userClick)="appNavUserClicks.update((n) => n + 1)"
           />
         </div>
       } @else {
@@ -661,7 +662,7 @@
           app thật dùng `layout="auto"` để tự đổi ở mốc `md`.
         -->
         <div
-          class="relative mx-auto h-[640px] w-[375px] max-w-full overflow-hidden rounded-xl border border-default bg-neutral-primary-soft [transform:translateZ(0)]"
+          class="relative mx-auto h-[640px] w-[375px] max-w-full overflow-hidden rounded-lg border border-default bg-neutral-primary-soft [transform:translateZ(0)]"
         >
           <div class="p-4 text-sm text-body">Nội dung trang…</div>
           <ol-app-nav
@@ -683,6 +684,10 @@
         <p class="mt-1 text-xs text-body">
           Menu tài khoản vừa chọn:
           <span class="font-mono text-fg-brand">{{ appNavLastAction() || '(chưa chọn)' }}</span>
+        </p>
+        <p class="mt-1 text-xs text-body">
+          Số lần bấm thẻ tài khoản (<code>userClick</code>):
+          <span class="font-mono">{{ appNavUserClicks() }}</span>
         </p>
       </div>
     </div>

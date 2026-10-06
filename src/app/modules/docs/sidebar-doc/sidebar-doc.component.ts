@@ -127,6 +127,7 @@ export class ViDuComponent {
   readonly appNavActive = signal<string>('lop-hoc-so');
   readonly appNavLastItem = signal<string>('');
   readonly appNavLastAction = signal<string>('');
+  readonly appNavUserClicks = signal<number>(0);
   readonly appNavPreview = signal<'desktop' | 'mobile'>('desktop');
   readonly appNavSheetOpen = signal<boolean>(false);
 

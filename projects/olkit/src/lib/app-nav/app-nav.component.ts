@@ -295,6 +295,14 @@ export class OlAppNav {
   /** Phần còn lại, phẳng — giữ cho nơi dùng đã đọc trước đây. */
   readonly overflowItems = computed(() => this.sheetGroups().flatMap((g) => g.items));
 
+  /**
+   * Khoảng cách popup tài khoản → thẻ, để popup nằm HẲN ngoài sidebar, cách
+   * mép 8px. Thẻ thụt trong sidebar: mở rộng đệm 20px (`px-5`); thu gọn nút
+   * 48px giữa khung 70px, đo thực còn 15px. Đo 2026-10-06: offset 8 cố định làm popup
+   * chồng lên mép sidebar 12px / 7px.
+   */
+  readonly userMenuOffset = computed(() => (this.collapsed() ? 23 : 28));
+
   /** Menu tài khoản đã chốt: `user.actions`, hoặc mặc định khi không khai. */
   readonly userActions = computed<readonly AppNavUserAction[]>(
     () => this.config().user?.actions ?? APP_NAV_DEFAULT_USER_ACTIONS,

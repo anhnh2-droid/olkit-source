@@ -181,7 +181,9 @@
 
       Popup chứ không đổi danh sách tại chỗ: ở bề rộng 70px (thu gọn) không có
       chỗ cho ba dòng chữ; popup nổi ra ngoài menu thì đọc được ở cả hai trạng
-      thái. Thu gọn → mở sang PHẢI; mở rộng → mở lên TRÊN (thẻ nằm sát đáy).
+      thái. Luôn mở SANG PHẢI, cạnh sidebar (`right-end`: mép dưới popup thẳng
+      mép dưới thẻ, popup mọc lên trên vì thẻ nằm sát đáy) — người dùng yêu
+      cầu 2026-10-06, bản trước mở lên trên đè lên chính menu khi mở rộng.
 
       `user.actions = []` thì không có popup — bấm thẻ chỉ phát `userClick`
       như các bản trước.
@@ -196,7 +198,8 @@
           <ol-dropdown
             class="min-w-0"
             [class]="collapsed() ? '' : 'w-full'"
-            [placement]="collapsed() ? 'right' : 'top-start'"
+            placement="right-end"
+            [offset]="userMenuOffset()"
             menuClass="w-72"
             autoClose="outside"
             [(isOpen)]="userMenuOpen"

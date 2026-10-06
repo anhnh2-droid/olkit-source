@@ -99,13 +99,14 @@ export class SidebarNav {
   // ── Giao diện Sáng / Tối / Hệ thống ─────────────────────────────────
 
   readonly colorSchemeMode = this.colorScheme.mode;
-  readonly colorSchemeOptions: SegmentedOption[] = (
-    [
-      ['light', 'solar:sun-2-linear'],
-      ['dark', 'solar:moon-linear'],
-      ['system', 'solar:monitor-linear'],
-    ] as const
-  ).map(([value, icon]) => ({ value, icon, label: COLOR_SCHEME_LABELS[value] }));
+  /**
+   * Chỉ chữ, không icon: popup rộng 288px chia ba ô 90px; "Hệ thống" in đậm
+   * kèm icon cần ~104px nên bị cắt thành "Hệ th…" (đo 2026-10-06). Chữ trơn
+   * cần ~82px.
+   */
+  readonly colorSchemeOptions: SegmentedOption[] = (['light', 'dark', 'system'] as const).map(
+    (value) => ({ value, label: COLOR_SCHEME_LABELS[value] }),
+  );
 
   selectColorScheme(value: string | number | null): void {
     if (value === 'light' || value === 'dark' || value === 'system') {
