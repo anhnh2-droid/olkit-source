@@ -97,7 +97,7 @@ class Host {
   readonly customLogo = signal(false);
   readonly logoSrc = signal('');
   readonly logoMarkSrc = signal('');
-  readonly logoTone = signal<LogoTone>('white');
+  readonly logoTone = signal<LogoTone>('auto');
   readonly customUser = signal(false);
   readonly customMenu = signal(false);
   readonly actions: AppNavUserAction[] = [];
@@ -180,12 +180,20 @@ describe('OlAppNav — template, menu tài khoản, mobile', () => {
       const tones = () =>
         [...logo()!.querySelectorAll('[data-tone]')].map((t) => t.getAttribute('data-tone'));
 
-      it('mặc định: logo của kit, bản DÀI trắng cao 32px khi mở', () => {
+      it('mặc định logoTone="auto": sáng logo MÀU, .dark logo trắng', () => {
+        expect(TestBed.createComponent(OlAppNav).componentInstance.logoTone()).toBe('auto');
+        const [color, white] = [...logo()!.querySelectorAll('[data-tone]')];
+        expect(color.getAttribute('data-tone')).toBe('color');
+        expect(color.className).toContain('dark:hidden');
+        expect(white.getAttribute('data-tone')).toBe('white');
+        expect(white.className).toContain('dark:block');
+      });
+
+      it('mặc định: logo của kit, bản DÀI cao 32px khi mở', () => {
         expect(logo()).toBeTruthy();
         expect(logo()!.getAttribute('aria-label')).toBe('Ôn Luyện');
         expect(logo()!.style.height).toBe('32px');
-        expect(tones()).toEqual(['white']);
-        expect(logo()!.querySelector('svg')!.getAttribute('viewBox')).toBe('0 0 1000 197');
+        expect(logo()!.querySelector('svg')!.getAttribute('viewBox')).toBe('0 0 1000 195');
       });
 
       it('thu gọn: đổi sang bản VUÔNG 40px', () => {
@@ -195,13 +203,13 @@ describe('OlAppNav — template, menu tài khoản, mobile', () => {
         expect(logo()!.querySelector('svg')!.getAttribute('viewBox')).toBe('0 0 200 200');
       });
 
-      it('logoTone đổi bản màu: color chỉ vẽ bản màu, auto vẽ cả hai', () => {
+      it('logoTone đổi bản màu: color chỉ bản màu, white chỉ bản trắng', () => {
         host.logoTone.set('color');
         render();
         expect(tones()).toEqual(['color']);
-        host.logoTone.set('auto');
+        host.logoTone.set('white');
         render();
-        expect(tones()).toEqual(['color', 'white']);
+        expect(tones()).toEqual(['white']);
       });
 
       it('logoSrc thay logo kit; thu gọn dùng logoMarkSrc nếu có', () => {

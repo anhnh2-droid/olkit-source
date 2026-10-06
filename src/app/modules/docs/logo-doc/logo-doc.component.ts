@@ -50,11 +50,12 @@ export class MyHeader {}`;
 <!-- Nền đổi theo chế độ (bg-neutral-primary…): sáng → màu, .dark → trắng -->
 <ol-logo tone="auto" />`;
 
-  readonly appNavCode = `<!-- 1. Mặc định: logo của kit — mở = bản dài, thu gọn = bản vuông, tông trắng -->
+  readonly appNavCode = `<!-- 1. Mặc định: logo của kit — mở = bản dài, thu gọn = bản vuông;
+     logoTone="auto": chế độ sáng logo màu, chế độ tối logo trắng -->
 <ol-app-nav [config]="config" [(collapsed)]="collapsed" />
 
-<!-- 2. Đổi tông khi menu nền sáng -->
-<ol-app-nav [config]="config" logoTone="color" />
+<!-- 2. Luôn trắng ở cả hai chế độ -->
+<ol-app-nav [config]="config" logoTone="white" />
 
 <!-- 3. Ảnh của bạn: logoSrc khi mở, logoMarkSrc khi thu gọn -->
 <ol-app-nav

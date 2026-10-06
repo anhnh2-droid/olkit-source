@@ -35,9 +35,10 @@
       Nền luôn sáng (thẻ trắng, email, trang in) → <code>tone="color"</code>, kể cả khi người dùng
       bật chế độ tối.
     </li>
+    <li>Nền luôn tối hoặc màu brand → <code>tone="white"</code>.</li>
     <li>
-      Nền luôn tối hoặc màu brand → <code>tone="white"</code>. Menu <code>ol-app-nav</code> nền navy
-      ở CẢ hai chế độ nên luôn trắng — chữ "Ôn" xanh nhạt của bản màu chìm trên navy.
+      Menu <code>ol-app-nav</code> mặc định <code>logoTone="auto"</code>: chế độ sáng logo màu, chế
+      độ tối logo trắng.
     </li>
     <li>
       Nền đổi theo chế độ (<code>bg-neutral-primary</code>, header trang) →
@@ -84,10 +85,10 @@
       class="flex h-16 w-[270px] items-center justify-center rounded-lg"
       [style.background]="navyBg"
     >
-      <ol-logo variant="full" tone="white" [height]="32" />
+      <ol-logo variant="full" tone="auto" [height]="32" />
     </div>
     <div class="flex size-16 items-center justify-center rounded-lg" [style.background]="navyBg">
-      <ol-logo variant="mark" tone="white" [height]="40" />
+      <ol-logo variant="mark" tone="auto" [height]="40" />
     </div>
   </div>
 </app-doc-example>

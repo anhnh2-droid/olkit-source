@@ -26,9 +26,9 @@ không phải chép ảnh vào `assets/`.
 
 ### Thay đổi
 
-**`ol-app-nav` dùng logo thật thay chữ "Ônluyện" / "ÔL".** Mở → bản dài trắng cao
+**`ol-app-nav` dùng logo thật thay chữ "Ônluyện" / "ÔL".** Mở → bản dài cao
 32px; thu gọn → bản vuông 40px. Input mới `logoMarkSrc` (ảnh vuông khi thu gọn)
-và `logoTone` (mặc định `white` — nền menu navy ở cả hai chế độ). `logoSrc` và
+và `logoTone` (mặc định `auto` — chế độ sáng logo màu, tối logo trắng). `logoSrc` và
 `<ng-template olAppNavLogo>` giữ nguyên, vẫn thắng logo của kit.
 
 ---

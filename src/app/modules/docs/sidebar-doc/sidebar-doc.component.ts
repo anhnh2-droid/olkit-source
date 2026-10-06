@@ -328,9 +328,9 @@ export class ViDuComponent {
     {
       name: 'logoTone',
       type: "input<'auto' | 'color' | 'white'>",
-      default: "'white'",
+      default: "'auto'",
       description:
-        'Tông logo của kit. Menu nền navy ở cả chế độ sáng lẫn tối nên mặc định trắng; đổi nền menu sang sáng thì truyền color hoặc auto. Xem trang Logo.',
+        'Tông logo của kit. Mặc định auto: chế độ sáng logo màu, chế độ tối logo trắng. Truyền white để luôn trắng, color để luôn màu. Xem trang Logo.',
     },
     {
       name: 'showRail',

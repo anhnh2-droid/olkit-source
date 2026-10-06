@@ -204,11 +204,11 @@ export class OlAppNav {
   readonly logoMarkSrc = input<string>('');
 
   /**
-   * Tông logo của kit. Mặc định `white`: menu nền navy ở CẢ chế độ sáng lẫn
-   * tối, bản màu (chữ "Ôn" xanh nhạt) chìm trên nền đó. Đổi nền menu sang
-   * sáng thì truyền `color` hoặc `auto`.
+   * Tông logo của kit. Mặc định `auto`: chế độ sáng dùng logo MÀU, `.dark`
+   * dùng logo trắng (người dùng chốt 2026-10-06 — bản trước mặc định `white`
+   * ở cả hai chế độ). Muốn luôn trắng thì truyền `white`.
    */
-  readonly logoTone = input<LogoTone>('white');
+  readonly logoTone = input<LogoTone>('auto');
 
   /** Chiều rộng khi mở. Figma: 270px. */
   readonly width = input<string>('270px');
