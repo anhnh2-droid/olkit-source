@@ -321,113 +321,128 @@
     <button
       type="button"
       class="fixed inset-x-0 top-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-40 cursor-default bg-black/40 transition-opacity duration-200 starting:opacity-0"
+      animate.leave="opacity-0"
       [class]="mobileDisplay()"
       aria-label="Đóng menu"
       (click)="mobileMenuOpen.set(false)"
     ></button>
 
     <!--
-      THẺ NỔI bo tròn đủ 4 góc (người dùng 2026-10-06, theo ảnh mẫu): cách mép
-      màn 12px, cách thanh đáy 12px; bóng `shadow-popover` (mềm, rộng) + viền
-      mờ `ring-black/5` thay viền xám — tối thì `ring-white/10` vì bóng không
-      thấy trên nền tối. Mở ra trượt lên + phóng nhẹ (`starting:` =
-      `@starting-style`, phần tử mới chèn vào DOM đi từ trạng thái này).
-      Bản trước: tấm kéo hết bề ngang dính đáy, chỉ bo 2 góc trên.
+      Khung như bản cũ: kéo hết bề ngang, dính mép trên thanh đáy, bo 2 góc
+      trên (người dùng 2026-10-06 — không thẻ nổi cách mép). Bên trong `px-2`
+      để mỗi dòng bo tròn riêng. Mở: trượt LÊN từ đáy (`starting:` =
+      `@starting-style`). Đóng: trượt XUỐNG — `animate.leave` gắn
+      `translate-y-full opacity-0`, Angular chờ transition 200ms xong mới gỡ
+      khỏi DOM (`@if` gỡ ngay thì không kịp chạy).
+
+      Hai phần: ĐẦU đứng yên (vạch kéo, thẻ tài khoản + Đăng xuất, và phần `top`
+      của menu tài khoản — Trang cá nhân, Đổi mật khẩu, Giao diện…), THÂN cuộn
+      (khe, nhóm mục, phần `bottom`). Menu dài thì chỉ thân cuộn (người dùng
+      2026-10-06).
     -->
     <div
       [id]="sheetId"
-      class="fixed inset-x-3 bottom-[calc(3.5rem+env(safe-area-inset-bottom)+0.75rem)] z-40 max-h-[calc(100dvh-3.5rem-env(safe-area-inset-bottom)-5rem)] origin-bottom overflow-y-auto rounded-xl bg-neutral-primary p-2 shadow-popover ring-1 ring-black/5 transition-[opacity,transform] duration-200 ease-out starting:translate-y-3 starting:scale-[0.98] starting:opacity-0 dark:ring-white/10"
+      class="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-40 flex max-h-[calc(100dvh-3.5rem-env(safe-area-inset-bottom)-4rem)] flex-col rounded-t-lg bg-neutral-primary px-2 pb-2 shadow-2xl transition-[opacity,translate] duration-200 ease-out starting:translate-y-full starting:opacity-0"
+      animate.leave="translate-y-full opacity-0"
       [class]="mobileDisplay()"
       role="dialog"
       aria-modal="true"
       [attr.aria-label]="mobileMenuLabel()"
     >
-      @if (config().user; as user) {
-        <div class="flex items-center gap-3 px-2 pt-1 pb-2">
-          <ng-container
-            [ngTemplateOutlet]="userDef()?.template ?? sheetUserBody"
-            [ngTemplateOutletContext]="{
-              $implicit: user,
-              collapsed: false,
-              initials: userInitials(),
-              variant: 'sheet',
-            }"
-          />
-          <!--
+      <div class="shrink-0">
+        <div class="flex justify-center pt-2.5">
+          <span class="h-1 w-10 rounded-full bg-neutral-tertiary" aria-hidden="true"></span>
+        </div>
+
+        @if (config().user; as user) {
+          <div class="flex items-center gap-3 px-2 pt-2 pb-2">
+            <ng-container
+              [ngTemplateOutlet]="userDef()?.template ?? sheetUserBody"
+              [ngTemplateOutletContext]="{
+                $implicit: user,
+                collapsed: false,
+                initials: userInitials(),
+                variant: 'sheet',
+              }"
+            />
+            <!--
             `split`: mục danger (Đăng xuất) thành nút CHỈ ICON đỏ bên phải thẻ
             tài khoản — một chạm, không phải cuộn xuống cuối khay (người dùng
             2026-10-06). Tên đọc + tooltip (nhấn giữ) từ `label`.
           -->
-          @if (mobileUserMenu() === 'split') {
-            @for (action of cardActions(); track action.id) {
-              <ol-button
-                class="ms-auto shrink-0"
-                color="ghost"
-                size="sm"
-                [iconOnly]="true"
-                [ariaLabel]="action.label"
-                (btnClick)="onUserAction(action)"
-              >
-                <ol-icon leftIcon [name]="action.icon" size="base" color="danger" />
-              </ol-button>
+            @if (mobileUserMenu() === 'split') {
+              @for (action of cardActions(); track action.id) {
+                <ol-button
+                  class="ms-auto shrink-0"
+                  color="ghost"
+                  size="sm"
+                  [iconOnly]="true"
+                  [ariaLabel]="action.label"
+                  (btnClick)="onUserAction(action)"
+                >
+                  <ol-icon leftIcon [name]="action.icon" size="base" color="danger" />
+                </ol-button>
+              }
             }
-          }
-        </div>
-      }
+          </div>
+        }
 
-      <!--
+        <!--
         `mobileUserMenu="split"`: việc thường của tài khoản (Trang cá nhân, Đổi
         mật khẩu, cài đặt…) lên ĐẦU khay, ngay dưới thẻ tài khoản.
       -->
-      @if (mobileUserMenu() === 'split') {
-        <ng-container
-          [ngTemplateOutlet]="sheetAccount"
-          [ngTemplateOutletContext]="{ $implicit: userMenuSheetTopContext() }"
-        />
-      }
+        @if (mobileUserMenu() === 'split') {
+          <ng-container
+            [ngTemplateOutlet]="sheetAccount"
+            [ngTemplateOutletContext]="{ $implicit: userMenuSheetTopContext() }"
+          />
+        }
+      </div>
 
-      <!--
+      <div class="-mx-2 min-h-0 flex-1 overflow-y-auto overscroll-contain px-2">
+        <!--
         `empty:hidden`: template khe có thể không vẽ gì (bộ chọn vai chỉ hiện
         với tài khoản hai vai). Không có nó, khay còn một dải trống 24px kẹp
         giữa hai đường kẻ. `:empty` bỏ qua nút chú thích Angular chèn vào.
       -->
-      @if (headerDef(); as header) {
-        <div class="mt-1 border-t border-default px-2 pt-3 pb-2 empty:hidden">
-          <ng-container
-            [ngTemplateOutlet]="header.template"
-            [ngTemplateOutletContext]="slotContext('sheet')"
-          />
-        </div>
-      }
+        @if (headerDef(); as header) {
+          <div class="mt-1 border-t border-default px-2 pt-3 pb-2 empty:hidden">
+            <ng-container
+              [ngTemplateOutlet]="header.template"
+              [ngTemplateOutletContext]="slotContext('sheet')"
+            />
+          </div>
+        }
 
-      @for (group of sheetGroups(); track $index) {
-        <div class="mt-1 border-t border-default pt-1">
-          @if (group.label) {
-            <p class="px-2 pt-2 pb-1 text-xs font-bold uppercase tracking-wide text-body-subtle">
-              {{ group.label }}
-            </p>
-          }
-          <ng-container
-            [ngTemplateOutlet]="sheetTree"
-            [ngTemplateOutletContext]="{ $implicit: group.items, level: 1 }"
-          />
-        </div>
-      }
+        @for (group of sheetGroups(); track $index) {
+          <div class="mt-1 border-t border-default pt-1">
+            @if (group.label) {
+              <p class="px-2 pt-2 pb-1 text-xs font-bold uppercase tracking-wide text-body-subtle">
+                {{ group.label }}
+              </p>
+            }
+            <ng-container
+              [ngTemplateOutlet]="sheetTree"
+              [ngTemplateOutletContext]="{ $implicit: group.items, level: 1 }"
+            />
+          </div>
+        }
 
-      @if (footerDef(); as footer) {
-        <div class="mt-1 border-t border-default px-2 pt-3 pb-2 empty:hidden">
-          <ng-container
-            [ngTemplateOutlet]="footer.template"
-            [ngTemplateOutletContext]="slotContext('sheet')"
-          />
-        </div>
-      }
+        @if (footerDef(); as footer) {
+          <div class="mt-1 border-t border-default px-2 pt-3 pb-2 empty:hidden">
+            <ng-container
+              [ngTemplateOutlet]="footer.template"
+              [ngTemplateOutletContext]="slotContext('sheet')"
+            />
+          </div>
+        }
 
-      <!-- Menu tài khoản (cuối khay): trọn menu, hoặc chỉ phần `bottom` khi `mobileUserMenu="split"` -->
-      <ng-container
-        [ngTemplateOutlet]="sheetAccount"
-        [ngTemplateOutletContext]="{ $implicit: userMenuSheetContext() }"
-      />
+        <!-- Menu tài khoản (cuối khay): trọn menu, hoặc chỉ phần `bottom` khi `mobileUserMenu="split"` -->
+        <ng-container
+          [ngTemplateOutlet]="sheetAccount"
+          [ngTemplateOutletContext]="{ $implicit: userMenuSheetContext() }"
+        />
+      </div>
     </div>
   }
 }

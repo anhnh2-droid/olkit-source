@@ -446,14 +446,10 @@ describe('OlAppNav — nhóm, menu con, khe đầu/chân', () => {
       expect(bar).toBeTruthy();
       expect(bar.className).toContain('z-50');
       expect(bar.className).toContain(`h-[${BAR}]`);
-      // thẻ nổi: cách thanh đáy 12px, cách mép màn 12px, bo đủ 4 góc, bóng nổi
-      expect(sheet.className).toContain(
-        'bottom-[calc(3.5rem+env(safe-area-inset-bottom)+0.75rem)]',
-      );
-      expect(sheet.className).toContain('inset-x-3');
-      expect(sheet.className).toContain('rounded-xl');
-      expect(sheet.className).not.toContain('rounded-t-');
-      expect(sheet.className).toContain('shadow-popover');
+      // khung như cũ: kéo hết bề ngang, dính mép trên thanh đáy, bo 2 góc trên
+      expect(sheet.className).toContain(`bottom-[${BAR}]`);
+      expect(sheet.className).toContain('inset-x-0');
+      expect(sheet.className).toContain('rounded-t-lg');
       expect(overlay.className).toContain(`bottom-[${BAR}]`);
       expect(overlay.className).not.toContain('inset-0');
       const rows = [

@@ -418,6 +418,22 @@ describe('OlAppNav — template, menu tài khoản, mobile', () => {
       expect(sheet.querySelector('button[aria-label="Đăng xuất"]')).toBeNull();
     });
 
+    it('menu dài: phần ĐẦU (thẻ tài khoản + việc thường) đứng yên, chỉ phần THÂN cuộn', () => {
+      const sheet = openSheet();
+      expect(sheet.className).not.toContain('overflow-y-auto');
+      const [head, body] = [...sheet.children] as HTMLElement[];
+      expect(head.className).toContain('shrink-0');
+      expect(head.textContent).toContain('Nguyễn Nhật Linh');
+      expect(head.textContent).toContain('Trang cá nhân');
+      expect(head.querySelector('button[aria-label="Đăng xuất"]')).toBeTruthy();
+      expect(head.textContent).not.toContain('Mục E');
+
+      expect(body.className).toContain('overflow-y-auto');
+      expect(body.className).toContain('flex-1');
+      expect(body.textContent).toContain('Mục E');
+      expect(body.textContent).not.toContain('Trang cá nhân');
+    });
+
     it('template nhận part: top dưới thẻ tài khoản, bottom cuối khay; popup nhận all', () => {
       host.customMenu.set(true);
       const sheet = openSheet();

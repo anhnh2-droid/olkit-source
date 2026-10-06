@@ -51,12 +51,12 @@ khi rỗng (`empty:hidden`).
 
 ### Thay đổi
 
-**`ol-app-nav` — khay mobile thành THẺ NỔI bo tròn.** Cách mép màn 12px, cách
-thanh đáy 12px, bo đủ 4 góc 24px (trước: tấm kéo hết bề ngang dính đáy, bo 2
-góc trên 16px, bóng `shadow-2xl` đổ xuống dưới nên bị che). Mỗi dòng bo 12px,
-nền rê chuột / đang chọn là một viên bo tròn. Bóng mới `shadow-popover`
-(`--shadow-popover`, đậm 18%) + `ring-black/5` (tối: `ring-white/10`). Mở ra
-trượt lên + phóng nhẹ 200ms (`@starting-style`), lớp phủ hiện dần. Bỏ vạch kéo.
+**`ol-app-nav` — khay mobile đẹp hơn bên trong, trượt lên/xuống, đầu khay đứng yên.**
+Khung giữ như cũ (kéo hết bề ngang, bo 2 góc trên). Bên trong `px-2`: mỗi dòng
+bo 12px, nền rê chuột / đang chọn là một viên bo tròn. Mở thì trượt LÊN, đóng
+thì trượt XUỐNG (200ms — `@starting-style` + `animate.leave`), lớp phủ hiện /
+mờ dần. Menu dài: phần ĐẦU (thẻ tài khoản, nút Đăng xuất, phần `top` của menu
+tài khoản) đứng yên, chỉ phần THÂN cuộn.
 
 **`ol-app-nav` — khay mobile nằm TRÊN thanh đáy.** Khi khay mở, thanh đáy vẫn
 thấy và bấm được (thanh z-50, khay và lớp phủ dừng ở mép trên thanh); bấm
