@@ -153,3 +153,11 @@ của vai hiện tại; không khớp thì tiêu đề là "Trang chủ".
     (`shared/utils/school-year.ts`), lưu ở `core/services/school-year.store.ts`;
     ô "Niên khoá" trên menu đọc từ store nên đổi theo.
 - Chưa có API: hai popup báo thành công (bản mẫu) rồi đóng.
+
+## Có gì mới — phiên bản app (2026-10-06)
+
+- Menu tài khoản có dòng "Có gì mới · v<phiên bản>" (popup: trên Đăng xuất;
+  khay mobile: cuối khay) → popup `layouts/main-layout/changelog-modal/`.
+- Dữ liệu: `core/data/changelog.json` (nạp lười qua `loadReleases()`), phiên
+  bản: `shared/models/app-version.ts` `APP_VERSION`. Luật cập nhật: luật 8 trong
+  `onluyenv4/CLAUDE.md`.

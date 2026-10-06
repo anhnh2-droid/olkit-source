@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AuthService } from '../../../../core/services/auth.service';
+import { APP_VERSION } from '../../../../shared/models/app-version';
 import { NAV_MENUS, USER_ACTIONS } from '../menus/nav-menus';
 import { SidebarNav } from './sidebar-nav';
 
@@ -208,6 +209,20 @@ describe('SidebarNav', () => {
       const logout = sheet.querySelector('button[aria-label="Đăng xuất"]') as HTMLButtonElement;
       expect(logout).toBeTruthy();
       expect(logout.closest('div')!.textContent).toContain('Nguyễn Nhật Linh');
+    });
+
+    it('popup có "Có gì mới" kèm phiên bản app, nằm TRÊN Đăng xuất; bấm thì phát userAction changelog', () => {
+      const emitted: string[] = [];
+      component.userAction.subscribe((a) => emitted.push(a.id));
+      openMenu();
+      const items = [...panel()!.querySelectorAll('[role="menuitem"]')];
+      const news = items.find((i) => i.textContent?.includes('Có gì mới')) as HTMLElement;
+      expect(news.textContent).toContain(`v${APP_VERSION}`);
+      const logout = items.find((i) => i.textContent?.includes('Đăng xuất'))!;
+      expect(news.compareDocumentPosition(logout) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      news.click();
+      fixture.detectChanges();
+      expect(emitted).toEqual(['changelog']);
     });
 
     it('Đăng xuất nằm DƯỚI CÙNG popup, sau "Xem thử với vai"', () => {
