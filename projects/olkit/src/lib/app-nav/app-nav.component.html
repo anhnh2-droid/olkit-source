@@ -366,7 +366,7 @@
               }"
             />
             <!--
-            `split`: mục danger (Đăng xuất) thành nút CHỈ ICON đỏ bên phải thẻ
+            `split`: mục danger (Đăng xuất) thành nút CHỈ ICON viền đỏ bên phải thẻ
             tài khoản — một chạm, không phải cuộn xuống cuối khay (người dùng
             2026-10-06). Tên đọc + tooltip (nhấn giữ) từ `label`.
           -->
@@ -374,13 +374,14 @@
               @for (action of cardActions(); track action.id) {
                 <ol-button
                   class="ms-auto shrink-0"
-                  color="ghost"
+                  color="danger"
+                  [outline]="true"
                   size="sm"
                   [iconOnly]="true"
                   [ariaLabel]="action.label"
                   (btnClick)="onUserAction(action)"
                 >
-                  <ol-icon leftIcon [name]="action.icon" size="base" color="danger" />
+                  <ol-icon leftIcon [name]="action.icon" size="base" />
                 </ol-button>
               }
             }

@@ -74,7 +74,14 @@ describe('SidebarNav', () => {
       component.selectWorkspace('TEACHING');
 
       expect(auth.role()).toBe('teacher');
-      expect(navigate).toHaveBeenCalledWith('/onluyenv4');
+      expect(navigate).toHaveBeenCalledWith('/onluyenv4', expect.anything());
+    });
+
+    it('đổi tab: điều hướng về trang chủ KÈM info.keepMenuOpen để khung không đóng khay', () => {
+      auth.setRole('school-admin');
+      render();
+      component.selectWorkspace('TEACHING');
+      expect(navigate).toHaveBeenCalledWith('/onluyenv4', { info: { keepMenuOpen: true } });
     });
 
     it('menu thu gọn thì ẩn bộ chọn (70px không đủ chỗ hai nhãn)', () => {

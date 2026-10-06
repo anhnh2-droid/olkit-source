@@ -99,7 +99,13 @@ export class SidebarNav {
     if (value !== 'MANAGING' && value !== 'TEACHING') return;
     if (value === this.workspace()) return;
     this.auth.setWorkspace(value as Workspace);
-    void this.router.navigateByUrl('/onluyenv4');
+    // Về trang chủ của không gian mới (trang đang xem có thể không có ở không
+    // gian kia). Khung đóng khay mobile mỗi lần chuyển trang — nhưng ở đây
+    // người dùng đang đứng TRONG khay để xem menu mới, nên báo khung GIỮ khay
+    // (`info.keepMenuOpen`, đọc ở `MainLayout`; người dùng 2026-10-06: "ấn tab
+    // tự ẩn menu là sai"). Mở lại sau khi chuyển KHÔNG được: `menuOpen` đi qua
+    // ba tầng, lúc lời hứa xong tầng này còn giữ `true` cũ nên set(true) im lặng.
+    void this.router.navigateByUrl('/onluyenv4', { info: { keepMenuOpen: true } });
   }
 
   // ── Ô niên khoá (code-demo `semester-container`, chỉ không gian Quản trị — đầu menu) ──

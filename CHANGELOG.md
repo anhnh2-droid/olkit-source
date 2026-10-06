@@ -51,6 +51,11 @@ khi rỗng (`empty:hidden`).
 
 ### Thay đổi
 
+**Icon Đăng xuất mặc định đổi sang `solar:logout-linear`** (mũi tên chỉ RA
+ngoài; bản cũ `logout-2-linear` chỉ vào trong) — `APP_NAV_DEFAULT_USER_ACTIONS`.
+Nút Đăng xuất trên thẻ tài khoản ở khay (`split`) là `ol-button` `danger`
+viền (`outline`), không còn ghost nhạt.
+
 **`ol-app-nav` — khay mobile đẹp hơn bên trong, trượt lên/xuống, đầu khay đứng yên.**
 Khung giữ như cũ (kéo hết bề ngang, bo 2 góc trên). Bên trong `px-2`: mỗi dòng
 bo 12px, nền rê chuột / đang chọn là một viên bo tròn. Mở thì trượt LÊN, đóng

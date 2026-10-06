@@ -193,6 +193,17 @@ describe('MainLayout', () => {
       expect(navigate).not.toHaveBeenCalled();
     });
 
+    it('chuyển trang thì đóng khay; điều hướng kèm info.keepMenuOpen (đổi tab trong khay) thì GIỮ', async () => {
+      const router = TestBed.inject(Router);
+      component.menuOpen.set(true);
+      await router.navigateByUrl('/onluyenv4/a');
+      expect(component.menuOpen()).toBe(false);
+
+      component.menuOpen.set(true);
+      await router.navigateByUrl('/onluyenv4/b', { info: { keepMenuOpen: true } });
+      expect(component.menuOpen()).toBe(true);
+    });
+
     it('vượt ngưỡng sang desktop thì đóng tấm', () => {
       component.menuOpen.set(true);
 

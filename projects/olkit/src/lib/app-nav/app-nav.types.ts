@@ -138,7 +138,7 @@ export const APP_NAV_DEFAULT_USER_ACTIONS: readonly AppNavUserAction[] = [
   {
     id: 'logout',
     label: 'Đăng xuất',
-    icon: 'solar:logout-2-linear',
+    icon: 'solar:logout-linear',
     danger: true,
     dividerBefore: true,
   },

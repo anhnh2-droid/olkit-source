@@ -230,8 +230,11 @@ export class MainLayout {
       .subscribe((url) => {
         this.currentUrl.set(url);
         // Chuyển trang thì đóng tấm menu: người dùng vừa chọn xong, để nó mở
-        // là che mất chính màn họ vừa mở.
-        this.menuOpen.set(false);
+        // là che mất chính màn họ vừa mở. Trừ khi lệnh điều hướng xin giữ
+        // (`info.keepMenuOpen` — đổi tab Quản trị / Giảng dạy ngay trong khay).
+        const info = this.router.lastSuccessfulNavigation()?.extras.info as
+          { keepMenuOpen?: boolean } | undefined;
+        if (!info?.keepMenuOpen) this.menuOpen.set(false);
       });
   }
 
