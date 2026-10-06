@@ -369,22 +369,61 @@ export class OlAppNav {
     return !!item.children?.length && this.expandedIds().has(item.id);
   }
 
-  /**
-   * Mở / đóng một nhánh. Menu dọc đang thu gọn thì MỞ RỘNG menu trước: ở bề
-   * rộng 70px không có chỗ cho menu con.
-   */
-  toggleExpand(item: AppNavItem, variant: AppNavItemVariant = 'rail'): void {
-    if (variant === 'rail' && this.collapsed()) {
-      this.collapsed.set(false);
-      this.expandedIds.update((set) => new Set([...set, item.id]));
-      return;
-    }
+  /** Mở / đóng một nhánh (menu dọc đang mở, hoặc khay mobile). */
+  toggleExpand(item: AppNavItem): void {
     this.expandedIds.update((set) => {
       const next = new Set(set);
       if (next.has(item.id)) next.delete(item.id);
       else next.add(item.id);
       return next;
     });
+  }
+
+  // ── Menu nổi khi thu gọn ─────────────────────────────────────────────
+  //
+  // Thu gọn 70px không có chỗ cho menu con. Rê chuột (hoặc bấm / Enter) vào
+  // mục cha thì menu con hiện NỔI bên phải. Không mở rộng cả menu dọc.
+  //
+  // Tự giữ trạng thái mở thay vì `trigger="hover"` của `ol-dropdown`: panel
+  // của nó treo ra `body`, nên chuột đi từ nút sang panel là rời vùng nghe
+  // của dropdown và panel đóng giữa đường. Ở đây cả nút lẫn ruột panel (ruột
+  // là template của chính component này) cùng huỷ hẹn giờ đóng.
+
+  /** Id mục cha đang mở menu nổi. */
+  readonly flyoutId = signal<string | null>(null);
+  private flyoutCloseTimer: ReturnType<typeof setTimeout> | null = null;
+
+  /** Rê vào nút hoặc panel: mở (và huỷ hẹn đóng). */
+  openFlyout(id: string): void {
+    this.cancelFlyoutClose();
+    this.flyoutId.set(id);
+  }
+
+  cancelFlyoutClose(): void {
+    if (this.flyoutCloseTimer) clearTimeout(this.flyoutCloseTimer);
+    this.flyoutCloseTimer = null;
+  }
+
+  /** Rời nút hoặc panel: đóng sau 150ms — đủ để chuột băng qua khe giữa hai cái. */
+  scheduleFlyoutClose(): void {
+    this.cancelFlyoutClose();
+    this.flyoutCloseTimer = setTimeout(() => {
+      this.flyoutCloseTimer = null;
+      this.flyoutId.set(null);
+    }, 150);
+  }
+
+  /** `ol-dropdown` báo mở/đóng (bấm nút, bấm ra ngoài, Esc). */
+  onFlyoutOpenChange(id: string, open: boolean): void {
+    this.cancelFlyoutClose();
+    this.flyoutId.set(open ? id : this.flyoutId() === id ? null : this.flyoutId());
+  }
+
+  /** Chọn một mục trong menu nổi: đóng menu, phát `itemClick` (router lo điều hướng). */
+  onFlyoutSelect(item: AppNavItem): void {
+    this.cancelFlyoutClose();
+    this.flyoutId.set(null);
+    this.onItemClick(item);
   }
 
   /** Id mọi mục cha nằm trên đường tới mục đang chọn. */
@@ -537,10 +576,10 @@ export class OlAppNav {
       : `${base} text-body hover:bg-neutral-secondary`;
   }
 
-  onItemClick(item: AppNavItem, variant: AppNavItemVariant = 'rail'): void {
+  onItemClick(item: AppNavItem): void {
     if (item.disabled) return;
     if (item.children?.length) {
-      this.toggleExpand(item, variant);
+      this.toggleExpand(item);
       return;
     }
     this.mobileMenuOpen.set(false);

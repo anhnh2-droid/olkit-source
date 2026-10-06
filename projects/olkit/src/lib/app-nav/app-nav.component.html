@@ -276,7 +276,7 @@
         [class]="barItemClasses(item)"
         [attr.aria-current]="isItemActive(item) ? 'page' : null"
         [attr.aria-label]="item.label"
-        (click)="onItemClick(item, 'bar')"
+        (click)="onItemClick(item)"
       >
         <ng-container
           [ngTemplateOutlet]="itemDef()?.template ?? barBody"
@@ -413,8 +413,7 @@
 
 <!--
   Cây mục (đệ quy) — cấp 1 · 2 · 3. Nhánh con chỉ vẽ khi mở và menu không
-  thu gọn (70px không có chỗ cho menu con; bấm mục cha khi thu gọn thì menu
-  tự mở rộng — xem `toggleExpand`).
+  thu gọn; thu gọn thì menu con hiện NỔI cạnh mục cha (xem `#navItem`).
 -->
 <ng-template #navTree let-items let-level="level">
   <ul class="flex flex-col" [class]="level === 1 ? 'gap-2' : 'mt-1 gap-1'">
@@ -443,7 +442,51 @@
     còn lại     → `<button>` chỉ phát `itemClick` (disabled lo trong class)
 -->
 <ng-template #navItem let-item let-level="level">
-  @if (item.children?.length) {
+  @if (item.children?.length && collapsed() && level === 1) {
+    <!--
+      THU GỌN + mục cha: rê chuột / bấm / Enter mở menu con NỔI bên phải
+      (`ol-dropdown`). Không tooltip — đầu panel đã ghi tên mục.
+    -->
+    <div
+      class="flex justify-center"
+      (mouseenter)="openFlyout(item.id)"
+      (mouseleave)="scheduleFlyoutClose()"
+    >
+      <ol-dropdown
+        placement="right"
+        menuClass="w-64"
+        [isOpen]="flyoutId() === item.id"
+        (isOpenChange)="onFlyoutOpenChange(item.id, $event)"
+      >
+        <button
+          trigger
+          type="button"
+          [class]="itemClasses(item, level)"
+          [attr.aria-label]="item.label"
+          aria-haspopup="menu"
+          [attr.aria-expanded]="flyoutId() === item.id"
+          [disabled]="item.disabled ?? false"
+        >
+          <ng-container
+            [ngTemplateOutlet]="itemDef()?.template ?? itemBody"
+            [ngTemplateOutletContext]="itemContext(item, 'rail', level)"
+          />
+        </button>
+
+        @if (flyoutId() === item.id) {
+          <div (mouseenter)="cancelFlyoutClose()" (mouseleave)="scheduleFlyoutClose()">
+            <p class="px-2 pt-1 pb-1.5 text-xs font-bold uppercase tracking-wide text-body-subtle">
+              {{ item.label }}
+            </p>
+            <ng-container
+              [ngTemplateOutlet]="flyoutTree"
+              [ngTemplateOutletContext]="{ $implicit: item.children, level: 2 }"
+            />
+          </div>
+        }
+      </ol-dropdown>
+    </div>
+  } @else if (item.children?.length) {
     <button
       type="button"
       [class]="itemClasses(item, level) + ' w-full text-start'"
@@ -492,6 +535,34 @@
         [ngTemplateOutletContext]="itemContext(item, 'rail', level)"
       />
     </button>
+  }
+</ng-template>
+
+<!--
+  Ruột menu nổi: con là liên kết (`ol-dropdown-item`); con có cháu thì thành
+  nhãn nhóm, cháu thụt vào dưới nó. Mục đang chọn mang `selected`.
+-->
+<ng-template #flyoutTree let-items let-level="level">
+  @for (child of items; track child.id) {
+    @if (child.children?.length) {
+      <p class="px-2 pt-2 pb-1 text-sm font-semibold text-heading" [class.ps-5]="level > 2">
+        {{ child.label }}
+      </p>
+      <div class="ps-3">
+        <ng-container
+          [ngTemplateOutlet]="flyoutTree"
+          [ngTemplateOutletContext]="{ $implicit: child.children, level: level + 1 }"
+        />
+      </div>
+    } @else {
+      <ol-dropdown-item
+        [label]="child.label"
+        [routerLink]="child.route ?? null"
+        [selected]="isItemActive(child)"
+        [disabled]="child.disabled ?? false"
+        (itemClick)="onFlyoutSelect(child)"
+      />
+    }
   }
 </ng-template>
 
@@ -545,7 +616,7 @@
             [routerLink]="item.route"
             [class]="sheetItemClasses(item, level)"
             [attr.aria-current]="isItemActive(item) ? 'page' : null"
-            (click)="onItemClick(item, 'sheet')"
+            (click)="onItemClick(item)"
           >
             <ng-container
               [ngTemplateOutlet]="itemDef()?.template ?? sheetBody"
@@ -558,7 +629,7 @@
             [class]="sheetItemClasses(item, level)"
             [attr.aria-expanded]="item.children?.length ? isExpanded(item) : null"
             [disabled]="item.disabled ?? false"
-            (click)="onItemClick(item, 'sheet')"
+            (click)="onItemClick(item)"
           >
             <ng-container
               [ngTemplateOutlet]="itemDef()?.template ?? sheetBody"

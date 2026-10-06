@@ -1,38 +1,30 @@
 <!--
   KHUNG MENU — `sidebars` của code-demo (loop-web), dựng bằng olkit.
 
-    sidebars/              khung: vị trí cố định, rê chuột để mở rộng tạm,
+    sidebars/              khung: vị trí cố định,
                            nút thu gọn ở khe giữa menu và nội dung
     sidebars/sidebar-nav/  ruột: `ol-app-nav` + ng-template (bộ chọn
                            Quản trị/Giảng dạy, ô Niên khoá, menu tài khoản)
     shared/models/menu-*.ts  menu theo vai (`features/*.ts` của code-demo)
 
-  ## Rê chuột để mở rộng tạm (code-demo: `mouseenter` / `mouseleave`)
+  ## Thu gọn: menu con hiện NỔI
 
-  Menu đang thu gọn 70px thì rê chuột vào là hiện đủ 270px ĐÈ lên nội dung —
-  khung không đổi `--sidebar-width`, nên cột nội dung đứng yên, không giật.
-  Rời chuột là thu lại. Chỉ từ `md`: dưới đó menu là thanh đáy + khay.
-
-  `md:z-40!` khi đang xem tạm: luật `[&>*]:z-[1]` của khung ép mọi con về
-  z-index 1, và cột nội dung (thanh trên) đứng SAU trong DOM nên đè lên menu
-  đang mở rộng — đo thấy tiêu đề trang chồng lên logo. `!` để thắng luật đó.
+  Menu thu gọn 70px thì rê chuột vào mục có menu con là menu con hiện nổi bên
+  phải (thư viện `ol-app-nav` lo). KHÔNG mở rộng cả menu khi rê chuột — đã bỏ
+  theo yêu cầu người dùng 2026-10-06 (code-demo có `mouseenter`/`mouseleave`).
 
   Host `md:fixed` (không bọc khối `hidden md:block`): `ol-app-nav`
   `layout="auto"` vẽ thanh đáy mobile BÊN TRONG nó — bọc khối ẩn là giấu luôn.
 -->
 <app-sidebar-nav
   class="block md:fixed md:bottom-4 md:start-4 md:top-4 md:z-30 md:transition-[width] md:duration-200"
-  [class]="peek() ? 'md:z-40!' : ''"
   [style.width]="'var(--sidebar-width)'"
   [config]="config()"
   [activeId]="activeId()"
-  [collapsed]="collapsed() && !peek()"
+  [collapsed]="collapsed()"
   [(menuOpen)]="menuOpen"
-  (collapsedChange)="onNavCollapsedChange($event)"
   (itemClick)="itemClick.emit($event)"
   (userAction)="userAction.emit($event)"
-  (mouseenter)="onPointerEnter()"
-  (mouseleave)="peek.set(false)"
 />
 
 <!--

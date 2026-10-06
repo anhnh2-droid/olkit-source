@@ -18,7 +18,7 @@ Nguồn thiết kế: Figma `ol-app-nav` `#5303:30109` (menu); Figma
 layouts/
 ├── main-layout/
 │   ├── main-layout.ts|html|css|spec.ts   khung: trạng thái chung, outlet, 3 phần tử đặt một lần, nền
-│   ├── sidebars/                         khung menu (code-demo `sidebars`): md:fixed, rê chuột mở rộng tạm,
+│   ├── sidebars/                         khung menu (code-demo `sidebars`): md:fixed, thu gọn thì menu con hiện nổi,
 │   │   │                                 nút thu gọn ở khe giữa
 │   │   └── sidebar-nav/                  ol-app-nav layout="auto" + ng-template (code-demo `sidebar-nav`):
 │   │                                     bộ chọn Quản trị/Giảng dạy, ô niên khoá, menu tài khoản + xem thử vai,
@@ -117,7 +117,7 @@ của vai hiện tại; không khớp thì tiêu đề là "Trang chủ".
 | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `layouts/main-layout/main-layout.spec.ts`                                           | ba vùng + ba phần tử đặt một lần, router-outlet, `[(collapsed)]`/`[(menuOpen)]` hai chiều, đóng tấm khi sang desktop, khe cột, bề rộng menu, đổi vai → đổi menu |
 | `layouts/main-layout/headerbar/headerbar.spec.ts`                                   | header theo bề ngang, ô ID ẩn dưới `lg` + điều hướng, sáng/tối, đếm thông báo chưa đọc, tiêu đề + vai                                                           |
-| `layouts/main-layout/sidebars/sidebars.spec.ts` · `sidebar-nav/sidebar-nav.spec.ts` | nút thu gọn ngoài menu, rê chuột mở rộng tạm; bộ chọn Quản trị/Giảng dạy, ô niên khoá, menu tài khoản + xem thử 6 vai                                           |
+| `layouts/main-layout/sidebars/sidebars.spec.ts` · `sidebar-nav/sidebar-nav.spec.ts` | nút thu gọn ngoài menu, rê chuột KHÔNG mở rộng menu; bộ chọn Quản trị/Giảng dạy, ô niên khoá, menu tài khoản + xem thử 6 vai                                    |
 | `layouts/main-layout/headerbar/streak-menu/streak-menu.spec.ts`                     | bảy ô, câu nhắc theo số ngày                                                                                                                                    |
 | `core/services/*.spec.ts`                                                           | hộp xác nhận, lớp phủ, chuỗi ngày học (đồng bộ, luật sinh lịch)                                                                                                 |
 | `core/guards/role.guard.spec.ts`                                                    | guard tắt cho qua; mọi mục menu của từng vai trỏ tới route vai đó được vào; id = slug                                                                           |

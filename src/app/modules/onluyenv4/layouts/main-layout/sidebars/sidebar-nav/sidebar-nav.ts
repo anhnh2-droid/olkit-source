@@ -36,7 +36,7 @@ import {
  * Phần code-demo tự vẽ → ở đây:
  *
  *   danh sách mục, nhóm có tiêu đề, menu con 3 cấp,
- *   tooltip khi thu gọn, mục đang chọn            → `ol-app-nav` (thư viện)
+ *   tooltip / menu con nổi khi thu gọn, mục đang chọn → `ol-app-nav` (thư viện)
  *   bộ chọn vai Quản trị / Giảng dạy (`ROLE_MAP`)  → template `olAppNavHeader`
  *   ô "Niên khoá" của Quản trị trường             → template `olAppNavFooter`
  *   khối tài khoản (Hồ sơ · Đổi niên khoá · Đăng xuất) → template `olAppNavUserMenu`
@@ -59,12 +59,10 @@ export class SidebarNav {
 
   readonly config = input.required<AppNavConfig>();
   readonly activeId = input<string>('');
-  /** Thu gọn — khung (`sidebars`) quyết, kể cả trạng thái "rê chuột xem tạm". */
+  /** Thu gọn — khung (`sidebars`) quyết. */
   readonly collapsed = input<boolean>(false);
   readonly menuOpen = model<boolean>(false);
 
-  /** `ol-app-nav` muốn đổi thu gọn (bấm mục cha khi thu gọn → mở rộng). */
-  readonly collapsedChange = output<boolean>();
   readonly itemClick = output<AppNavItem>();
   readonly userAction = output<AppNavUserAction>();
 

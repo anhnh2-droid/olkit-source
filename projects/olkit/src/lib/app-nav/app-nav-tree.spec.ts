@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { OlAppNav } from './app-nav.component';
 import { OL_APP_NAV_TEMPLATES } from './app-nav-templates';
 import type { AppNavConfig, AppNavLayout } from './app-nav.types';
@@ -48,6 +48,12 @@ const CONFIG: AppNavConfig = {
               label: 'Bài tập',
               icon: '',
               children: [
+                {
+                  id: 'by-teacher',
+                  label: 'Theo giáo viên',
+                  icon: '',
+                  route: '/report/assignment/teacher',
+                },
                 { id: 'by-class', label: 'Theo lớp', icon: '', route: '/report/assignment/class' },
               ],
             },
@@ -215,15 +221,89 @@ describe('OlAppNav — nhóm, menu con, khe đầu/chân', () => {
       await go('/schedule-x');
       expect(byText(rail(), 'Thời khoá biểu')!.className).not.toContain('ol-app-nav-item-active');
     });
+  });
 
-    it('bấm mục cha khi thu gọn thì menu mở rộng và nhánh mở luôn', () => {
+  describe('menu nổi khi thu gọn', () => {
+    const trigger = () =>
+      rail().querySelector('button[aria-label="Quản lý tài khoản"]') as HTMLButtonElement;
+    const wrap = () => trigger().closest('ol-dropdown')!.parentElement as HTMLElement;
+    const panel = () => document.querySelector('[role="menu"]:not(.hidden)') as HTMLElement | null;
+
+    beforeEach(() => {
       host.collapsed.set(true);
       render();
-      (rail().querySelector('button[aria-label="Quản lý tài khoản"]') as HTMLButtonElement).click();
+    });
+
+    afterEach(() => document.querySelectorAll('[role="menu"]').forEach((m) => m.remove()));
+
+    it('đối chứng dương: rê chuột vào mục cha thì menu con hiện nổi, menu dọc VẪN thu gọn', () => {
+      expect(panel()).toBeNull();
+      wrap().dispatchEvent(new MouseEvent('mouseenter'));
       render();
 
-      expect(host.collapsed()).toBe(false);
-      expect(byText(rail(), 'Quản lý giáo viên')).toBeTruthy();
+      expect(trigger().getAttribute('aria-expanded')).toBe('true');
+      const text = panel()!.textContent!;
+      expect(text).toContain('Quản lý tài khoản');
+      expect(text).toContain('Quản lý giáo viên');
+      expect(text).toContain('Quản lý học sinh');
+      expect(host.collapsed()).toBe(true);
+    });
+
+    it('rời chuột thì đóng sau ~150ms (đủ băng qua khe sang panel)', async () => {
+      wrap().dispatchEvent(new MouseEvent('mouseenter'));
+      render();
+      wrap().dispatchEvent(new MouseEvent('mouseleave'));
+      render();
+      expect(panel()).toBeTruthy();
+
+      await new Promise((r) => setTimeout(r, 200));
+      render();
+      expect(panel()).toBeNull();
+    });
+
+    it('rê sang panel thì huỷ hẹn đóng', async () => {
+      wrap().dispatchEvent(new MouseEvent('mouseenter'));
+      render();
+      wrap().dispatchEvent(new MouseEvent('mouseleave'));
+      panel()!.firstElementChild!.dispatchEvent(new MouseEvent('mouseenter'));
+      await new Promise((r) => setTimeout(r, 200));
+      render();
+      expect(panel()).toBeTruthy();
+    });
+
+    it('bấm mục cha (không rê chuột) cũng mở — cho bàn phím / màn cảm ứng', () => {
+      trigger().click();
+      render();
+      expect(panel()).toBeTruthy();
+    });
+
+    it('menu con 3 cấp: con có cháu thành nhãn nhóm, cháu là liên kết; mục đang chọn mang selected', async () => {
+      await go('/report/assignment/class');
+      const t = rail().querySelector('button[aria-label="Báo cáo"]') as HTMLButtonElement;
+      t.closest('ol-dropdown')!.parentElement!.dispatchEvent(new MouseEvent('mouseenter'));
+      render();
+
+      const p = panel()!;
+      expect(p.textContent).toContain('Bài tập');
+      const link = [...p.querySelectorAll('a')].find((a) => a.textContent?.includes('Theo lớp'))!;
+      expect(link.getAttribute('href')).toBe('/report/assignment/class');
+      // `selected` của ol-dropdown-item: nền brand-soft + chữ đậm
+      expect(link.className).toContain('bg-brand-soft');
+      const other = [...p.querySelectorAll('a')].find((a) =>
+        a.textContent?.includes('Theo giáo viên'),
+      )!;
+      expect(other.className).not.toContain('bg-brand-soft');
+    });
+
+    it('chọn một mục trong menu nổi thì menu đóng', () => {
+      trigger().click();
+      render();
+      const link = [...panel()!.querySelectorAll('a')].find((a) =>
+        a.textContent?.includes('Quản lý học sinh'),
+      ) as HTMLElement;
+      link.click();
+      render();
+      expect(panel()).toBeNull();
     });
   });
 

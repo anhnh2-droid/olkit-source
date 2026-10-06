@@ -7,8 +7,8 @@ import { SidebarNav } from './sidebar-nav/sidebar-nav';
 import { Sidebars } from './sidebars';
 
 /**
- * Khung menu — vị trí cố định, nút thu gọn ở khe giữa, rê chuột để mở rộng tạm
- * (code-demo `sidebars.component`: `mouseenter` / `mouseleave`).
+ * Khung menu — vị trí cố định, nút thu gọn ở khe giữa. KHÔNG mở rộng khi rê
+ * chuột (code-demo có, người dùng bỏ 2026-10-06): thu gọn thì menu con hiện nổi.
  */
 describe('Sidebars', () => {
   let fixture: ComponentFixture<Sidebars>;
@@ -49,36 +49,14 @@ describe('Sidebars', () => {
     expect(button.getAttribute('aria-expanded')).toBe('false');
   });
 
-  describe('rê chuột để mở rộng tạm', () => {
-    it('đối chứng dương: menu đang mở thì rê chuột không đổi gì', () => {
-      navHost().dispatchEvent(new MouseEvent('mouseenter'));
-      fixture.detectChanges();
-      expect(component.peek()).toBe(false);
-    });
+  it('đối chứng dương: thu gọn rồi rê chuột vào menu KHÔNG mở rộng menu (đã bỏ theo yêu cầu)', () => {
+    component.collapsed.set(true);
+    fixture.detectChanges();
 
-    it('menu thu gọn: rê vào thì ruột hiện đủ, rời ra thì thu lại — collapsed của khung GIỮ NGUYÊN', () => {
-      component.collapsed.set(true);
-      fixture.detectChanges();
-      expect(nav().collapsed()).toBe(true);
+    navHost().dispatchEvent(new MouseEvent('mouseenter'));
+    fixture.detectChanges();
 
-      navHost().dispatchEvent(new MouseEvent('mouseenter'));
-      fixture.detectChanges();
-      expect(nav().collapsed()).toBe(false);
-      expect(component.collapsed()).toBe(true);
-
-      navHost().dispatchEvent(new MouseEvent('mouseleave'));
-      fixture.detectChanges();
-      expect(nav().collapsed()).toBe(true);
-    });
-
-    it('ol-app-nav xin mở rộng (bấm mục cha khi thu gọn) thì mở rộng hẳn', () => {
-      component.collapsed.set(true);
-      component.peek.set(true);
-
-      component.onNavCollapsedChange(false);
-
-      expect(component.collapsed()).toBe(false);
-      expect(component.peek()).toBe(false);
-    });
+    expect(nav().collapsed()).toBe(true);
+    expect(component.collapsed()).toBe(true);
   });
 });
