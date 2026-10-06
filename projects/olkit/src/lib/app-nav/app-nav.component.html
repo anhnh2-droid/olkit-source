@@ -130,10 +130,13 @@
     <!--
       Vùng mục CUỘN ĐƯỢC: menu nhiều nhóm (quản trị trường: 5 nhóm, menu con 3
       cấp) cao hơn màn hình. Logo và thẻ tài khoản đứng yên, chỉ danh sách cuộn.
-      `[scrollbar-width:none]`: thanh cuộn trắng xám trên nền navy rất chướng.
+
+      Thanh cuộn MẢNH, trắng mờ — KHÔNG ẩn hẳn: đo menu giáo viên (10 + 5 mục)
+      ở màn cao 900px, 3 mục cuối nằm dưới mép mà không có dấu hiệu gì cho
+      biết còn nữa. Thanh mặc định xám đặc thì chướng trên nền navy.
     -->
     <div
-      class="-mx-1 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-1 [scrollbar-width:none]"
+      class="-me-3 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto pe-2 [scrollbar-color:rgb(255_255_255/0.3)_transparent] [scrollbar-width:thin]"
     >
       @for (group of mainGroups(); track $index) {
         <div class="flex flex-col gap-2">

@@ -1,0 +1,99 @@
+<!--
+  `ol-app-nav` + ba ng-template — vỏ (mục, mục đang chọn, menu con, tooltip,
+  mobile) do thư viện lo; ở đây chỉ truyền dữ liệu và ruột ba vùng riêng của
+  sản phẩm. Xem chú thích đầu `sidebar-nav.ts`.
+-->
+<ol-app-nav
+  class="h-full"
+  layout="auto"
+  [config]="config()"
+  [collapsed]="collapsed()"
+  [activeId]="activeId()"
+  [(mobileMenuOpen)]="menuOpen"
+  (collapsedChange)="collapsedChange.emit($event)"
+  (itemClick)="itemClick.emit($event)"
+  (userAction)="userAction.emit($event)"
+>
+  <!--
+    Bộ chọn không gian — code-demo `.role-selector`: hiện khi tài khoản có
+    hai không gian VÀ menu đang mở (thu gọn 70px không đủ chỗ hai nhãn).
+  -->
+  <ng-template olAppNavHeader let-collapsed let-variant="variant">
+    @if (workspaceOptions().length > 1 && !collapsed) {
+      <ol-segmented
+        [options]="workspaceOptions()"
+        [value]="workspace()"
+        [fullWidth]="true"
+        size="sm"
+        ariaLabel="Không gian làm việc"
+        (valueChange)="selectWorkspace($event)"
+      />
+    }
+  </ng-template>
+
+  <!-- Ô niên khoá — code-demo `.semester-container`, chỉ không gian Quản trị -->
+  <ng-template olAppNavFooter let-collapsed let-variant="variant">
+    @if (showSchoolYear() && !collapsed) {
+      <div
+        class="flex items-center gap-2 rounded-md border px-3 py-2 text-sm"
+        [class]="
+          variant === 'rail'
+            ? 'border-white/30 bg-white/10 text-white'
+            : 'border-brand-subtle bg-brand-softer text-fg-brand-strong'
+        "
+      >
+        <ol-icon name="solar:calendar-mark-linear" size="sm" class="shrink-0" />
+        <span>Niên khoá: {{ schoolYear() }}</span>
+      </div>
+    }
+  </ng-template>
+
+  <!--
+    Menu tài khoản — đầu là avatar + tên, giữa là các việc của vai
+    (`user.actions` hoặc mặc định), cuối là "Xem thử với vai" để xem đủ sáu
+    loại tài khoản khi chưa có đăng nhập thật.
+  -->
+  <ng-template
+    olAppNavUserMenu
+    let-user
+    let-actions="actions"
+    let-select="select"
+    let-close="close"
+    let-initials="initials"
+  >
+    <div class="flex items-center gap-3 px-2 py-1.5">
+      <ol-avatar size="base" [initials]="initials" [alt]="user.name" class="shrink-0" />
+      <span class="min-w-0 flex-1">
+        <span class="block truncate text-sm font-semibold text-heading">{{ user.name }}</span>
+        @if (user.subtitle) {
+          <span class="block truncate text-xs text-body-subtle">{{ user.subtitle }}</span>
+        }
+      </span>
+    </div>
+    <div class="h-px bg-neutral-tertiary" role="separator"></div>
+
+    @for (action of actions; track action.id) {
+      @if (action.dividerBefore && !$first) {
+        <div class="h-px bg-neutral-tertiary" role="separator"></div>
+      }
+      <ol-dropdown-item
+        [icon]="action.icon"
+        [label]="action.label"
+        [danger]="action.danger ?? false"
+        (itemClick)="select(action)"
+      />
+    }
+
+    <div class="h-px bg-neutral-tertiary" role="separator"></div>
+    <p class="px-2 pt-1.5 pb-0.5 text-xs font-semibold text-body-subtle">
+      Xem thử với vai (bản mẫu)
+    </p>
+    @for (role of roles; track role) {
+      <ol-dropdown-item
+        [label]="roleLabels[role]"
+        [selected]="role === accountType()"
+        (itemClick)="switchRole(role, close)"
+      />
+    }
+  </ng-template>
+</ol-app-nav>

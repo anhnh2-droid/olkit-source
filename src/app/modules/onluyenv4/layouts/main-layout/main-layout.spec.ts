@@ -3,7 +3,7 @@ import { By } from '@angular/platform-browser';
 import { Router, provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { MainLayout } from './main-layout';
-import { Sidebar } from './sidebar/sidebar';
+import { Sidebars } from './sidebars/sidebars';
 import { AuthService } from '../../core/services/auth.service';
 
 /**
@@ -148,8 +148,8 @@ describe('MainLayout', () => {
 
   describe('trạng thái chảy xuống phần con', () => {
     it('thu gọn ở menu trái ghi ngược lên khung — `[(collapsed)]` hai chiều', () => {
-      const sidebar = fixture.debugElement.query(By.directive(Sidebar))
-        .componentInstance as Sidebar;
+      const sidebar = fixture.debugElement.query(By.directive(Sidebars))
+        .componentInstance as Sidebars;
 
       sidebar.collapsed.set(true);
       fixture.detectChanges();

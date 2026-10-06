@@ -11,6 +11,9 @@ export const HOME_SLUGS: Record<UserRole, string> = {
   student: 'home-students',
   teacher: 'home-teachers',
   parent: 'home-parents',
+  manager: 'home-managers',
+  admin: 'home-admins',
+  'school-admin': 'home-school-admins',
 };
 
 /**
@@ -52,6 +55,24 @@ export const HOME_ROUTES: Routes = [
         canMatch: [roleGuard(['parent'])],
         component: PlaceholderPage,
         data: { title: 'Trang chủ phụ huynh' },
+      },
+      {
+        path: HOME_SLUGS.manager,
+        canMatch: [roleGuard(['manager'])],
+        component: PlaceholderPage,
+        data: { title: 'Trang chủ Phòng / Sở' },
+      },
+      {
+        path: HOME_SLUGS.admin,
+        canMatch: [roleGuard(['admin'])],
+        component: PlaceholderPage,
+        data: { title: 'Trang chủ Ban giám hiệu' },
+      },
+      {
+        path: HOME_SLUGS['school-admin'],
+        canMatch: [roleGuard(['school-admin'])],
+        component: PlaceholderPage,
+        data: { title: 'Trang chủ Quản trị trường' },
       },
     ],
   },

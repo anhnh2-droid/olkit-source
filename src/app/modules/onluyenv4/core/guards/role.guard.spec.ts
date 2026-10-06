@@ -5,7 +5,8 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { ONLUYENV4_ROUTES } from '../../onluyenv4.routes';
 import { NAV_MENUS } from '../../shared/models/nav-menus';
 import { AuthService } from '../services/auth.service';
-import type { UserRole } from '../../shared/models/user-role';
+import { ALL_ROLES, type UserRole } from '../../shared/models/user-role';
+import { HOME_SLUGS } from '../../features/home/home.routes';
 import { ROLE_GUARD_ENABLED, isRoleAllowed, roleGuard, type RoleGuardFn } from './role.guard';
 
 /**
@@ -56,12 +57,19 @@ describe('menu ↔ route', () => {
     expect(rolesOf(children.find((r) => r.path === 'reports')!)).toEqual(['teacher']);
   });
 
-  for (const role of ['student', 'teacher', 'parent'] as UserRole[]) {
+  /**
+   * Trang chủ từng vai nằm trong `HOME_ROUTES` (route cấp một `''`), không phải
+   * route cấp một riêng — `home.spec.ts` kiểm vai của chúng.
+   */
+  const HOME = new Set(Object.values(HOME_SLUGS));
+
+  for (const role of ALL_ROLES) {
     it(`mọi mục menu của ${role} trỏ tới route mà ${role} được vào`, () => {
       const items = NAV_MENUS[role].groups.flatMap((g) => g.items);
       expect(items.length).toBeGreaterThan(0);
       for (const item of items) {
         const path = (item.route ?? '').replace(/^\/onluyenv4\/?/, '').split('/')[0];
+        if (HOME.has(path)) continue;
         const route = children.find((r) => r.path === path);
         expect(route, `menu ${role} › ${item.id}: không có route "${path}"`).toBeTruthy();
         const roles = rolesOf(route!);
@@ -71,11 +79,29 @@ describe('menu ↔ route', () => {
     });
   }
 
-  it('id mục menu trùng slug URL', () => {
-    for (const role of ['student', 'teacher', 'parent'] as UserRole[]) {
+  it('id mục menu gốc trùng đoạn đầu URL', () => {
+    for (const role of ALL_ROLES) {
       for (const item of NAV_MENUS[role].groups.flatMap((g) => g.items)) {
-        const slug = (item.route ?? '').replace(/^\/onluyenv4\/?/, '') || 'home';
-        expect(item.id).toBe(slug);
+        const slug = (item.route ?? '').replace(/^\/onluyenv4\/?/, '').split('/')[0] || 'home';
+        expect(item.id, `menu ${role}`).toBe(slug);
+      }
+    }
+  });
+
+  it('menu con nằm CÙNG nhánh URL với mục cha — route cấp một của cha phục vụ được', () => {
+    const check = (
+      parentSlug: string,
+      children: readonly { route?: string; id: string; children?: unknown[] }[],
+    ) => {
+      for (const child of children) {
+        const slug = (child.route ?? '').replace(/^\/onluyenv4\/?/, '').split('/')[0];
+        expect(slug, `con ${child.id}`).toBe(parentSlug);
+        if (child.children) check(parentSlug, child.children as typeof children);
+      }
+    };
+    for (const role of ALL_ROLES) {
+      for (const item of NAV_MENUS[role].groups.flatMap((g) => g.items)) {
+        if (item.children) check(item.id, item.children);
       }
     }
   });

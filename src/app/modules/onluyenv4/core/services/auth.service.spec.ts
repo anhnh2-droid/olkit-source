@@ -37,4 +37,37 @@ describe('AuthService', () => {
     expect(service.displayName()).toBe('Nguyễn Nhật Linh');
     expect(service.initials()).toBe('NL');
   });
+
+  describe('tài khoản nhiều không gian (Quản trị trường)', () => {
+    it('đối chứng dương: tài khoản một vai không có bộ chọn không gian', () => {
+      service.setRole('teacher');
+      expect(service.workspaces()).toEqual([]);
+      expect(service.workspace()).toBeNull();
+    });
+
+    it('Quản trị trường mở ở "Quản trị" — menu quản trị, nhãn vẫn là loại tài khoản', () => {
+      service.setRole('school-admin');
+
+      expect(service.workspaces()).toEqual(['MANAGING', 'TEACHING']);
+      expect(service.workspace()).toBe('MANAGING');
+      expect(service.role()).toBe('school-admin');
+      expect(service.config()).toBe(NAV_MENUS['school-admin']);
+      expect(service.roleLabel()).toBe('Quản trị trường');
+    });
+
+    it('đổi sang "Giảng dạy" thì dùng menu giáo viên, loại tài khoản giữ nguyên', () => {
+      service.setRole('school-admin');
+      service.setWorkspace('TEACHING');
+
+      expect(service.role()).toBe('teacher');
+      expect(service.config()).toBe(NAV_MENUS.teacher);
+      expect(service.accountType()).toBe('school-admin');
+    });
+
+    it('tài khoản không có không gian thì setWorkspace bị bỏ qua', () => {
+      service.setRole('student');
+      service.setWorkspace('MANAGING');
+      expect(service.role()).toBe('student');
+    });
+  });
 });

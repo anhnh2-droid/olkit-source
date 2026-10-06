@@ -21,7 +21,7 @@ import { DialogService } from '../../core/services/dialog.service';
 import { LoadingService } from '../../core/services/loading.service';
 import { NotifyService } from '../../core/services/notify.service';
 import { Headerbar } from './headerbar/headerbar';
-import { Sidebar } from './sidebar/sidebar';
+import { Sidebars } from './sidebars/sidebars';
 
 /**
  * Khung ứng dụng — menu trái · thanh trên · vùng nội dung · navbar đáy.
@@ -57,7 +57,7 @@ import { Sidebar } from './sidebar/sidebar';
 @Component({
   selector: 'app-layout',
   standalone: true,
-  imports: [RouterOutlet, OlProgressBarTop, OlLoadingOverlay, OlAlertDialog, Sidebar, Headerbar],
+  imports: [RouterOutlet, OlProgressBarTop, OlLoadingOverlay, OlAlertDialog, Sidebars, Headerbar],
   templateUrl: './main-layout.html',
   styleUrl: './main-layout.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -221,6 +221,9 @@ export class MainLayout {
         return;
       case 'change-password':
         await this.router.navigateByUrl('/onluyenv4/change-password');
+        return;
+      case 'change-school-year':
+        await this.router.navigateByUrl('/onluyenv4/change-school-year');
         return;
       case 'logout': {
         const confirmed = await this.dialog.confirm({

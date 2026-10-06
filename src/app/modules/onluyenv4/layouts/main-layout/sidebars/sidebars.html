@@ -1,27 +1,38 @@
 <!--
-  Menu — `ol-app-nav` với `layout="auto"` lo CẢ HAI bề ngang:
+  KHUNG MENU — `sidebars` của code-demo (loop-web), dựng bằng olkit.
 
-    từ `md`    menu dọc cố định bên trái (host `md:fixed`, cao bằng màn trừ hai lề 16px)
-    dưới `md`  thanh đáy 4 mục + nút Menu và khay trượt lên (thư viện vẽ, `fixed` theo màn)
+    sidebars/              khung: vị trí cố định, rê chuột để mở rộng tạm,
+                           nút thu gọn ở khe giữa menu và nội dung
+    sidebars/sidebar-nav/  ruột: `ol-app-nav` + ng-template (bộ chọn
+                           Quản trị/Giảng dạy, ô Niên khoá, menu tài khoản)
+    shared/models/menu-*.ts  menu theo vai (`features/*.ts` của code-demo)
 
-  Trước 2026-10-06 phần mobile là component tự dựng `mobile-sidebar/`, còn menu
-  dọc bọc trong khối `hidden md:block` — khối đó giờ sẽ giấu luôn thanh đáy,
-  nên vị trí cố định chuyển thẳng lên host với tiền tố `md:`.
+  ## Rê chuột để mở rộng tạm (code-demo: `mouseenter` / `mouseleave`)
 
-  `[(mobileMenuOpen)]`: khung đóng khay khi chuyển trang và khi vượt ngưỡng
-  sang desktop. `(userAction)`: Trang cá nhân · Đổi mật khẩu · Đăng xuất —
-  khung xử lý (`main-layout.ts` `onUserAction`).
+  Menu đang thu gọn 70px thì rê chuột vào là hiện đủ 270px ĐÈ lên nội dung —
+  khung không đổi `--sidebar-width`, nên cột nội dung đứng yên, không giật.
+  Rời chuột là thu lại. Chỉ từ `md`: dưới đó menu là thanh đáy + khay.
+
+  `md:z-40!` khi đang xem tạm: luật `[&>*]:z-[1]` của khung ép mọi con về
+  z-index 1, và cột nội dung (thanh trên) đứng SAU trong DOM nên đè lên menu
+  đang mở rộng — đo thấy tiêu đề trang chồng lên logo. `!` để thắng luật đó.
+
+  Host `md:fixed` (không bọc khối `hidden md:block`): `ol-app-nav`
+  `layout="auto"` vẽ thanh đáy mobile BÊN TRONG nó — bọc khối ẩn là giấu luôn.
 -->
-<ol-app-nav
-  layout="auto"
-  class="md:fixed md:bottom-4 md:start-4 md:top-4 md:z-30 md:transition-[width] md:duration-200"
+<app-sidebar-nav
+  class="block md:fixed md:bottom-4 md:start-4 md:top-4 md:z-30 md:transition-[width] md:duration-200"
+  [class]="peek() ? 'md:z-40!' : ''"
   [style.width]="'var(--sidebar-width)'"
   [config]="config()"
-  [(collapsed)]="collapsed"
-  [(mobileMenuOpen)]="menuOpen"
   [activeId]="activeId()"
+  [collapsed]="collapsed() && !peek()"
+  [(menuOpen)]="menuOpen"
+  (collapsedChange)="onNavCollapsedChange($event)"
   (itemClick)="itemClick.emit($event)"
   (userAction)="userAction.emit($event)"
+  (mouseenter)="onPointerEnter()"
+  (mouseleave)="peek.set(false)"
 />
 
 <!--
@@ -44,7 +55,7 @@
   [style.left]="'calc(1rem + var(--sidebar-width))'"
   [attr.aria-label]="collapsed() ? 'Mở rộng menu' : 'Thu gọn menu'"
   [attr.aria-expanded]="!collapsed()"
-  (click)="collapsed.set(!collapsed())"
+  (click)="toggleCollapsed()"
 >
   <!--
     Hai vạch xoay NGƯỢC CHIỀU nhau theo trạng thái — mũi tên phải chỉ hướng

@@ -73,8 +73,7 @@ export const ONLUYENV4_ROUTES: Routes = [
           {
             path: 'classes',
             canMatch: [roleGuard(['student', 'teacher'])],
-            component: PlaceholderPage,
-            data: { title: 'Lớp học số' },
+            children: [{ path: '**', component: PlaceholderPage, data: { title: 'Lớp học số' } }],
           },
           {
             path: 'materials',
@@ -84,7 +83,7 @@ export const ONLUYENV4_ROUTES: Routes = [
           },
           {
             path: 'schedule',
-            canMatch: [roleGuard(['student'])],
+            canMatch: [roleGuard(['student', 'parent'])],
             component: PlaceholderPage,
             data: { title: 'Lịch học trực tuyến' },
           },
@@ -102,7 +101,7 @@ export const ONLUYENV4_ROUTES: Routes = [
           },
           {
             path: 'plus',
-            canMatch: [roleGuard(['student', 'parent'])],
+            canMatch: [roleGuard(['student', 'parent', 'teacher'])],
             component: PlaceholderPage,
             data: { title: 'Ôn luyện Plus' },
           },
@@ -180,9 +179,10 @@ export const ONLUYENV4_ROUTES: Routes = [
           },
           {
             path: 'department',
-            canMatch: [roleGuard(['teacher'])],
-            component: PlaceholderPage,
-            data: { title: 'Quản lý chuyên môn' },
+            canMatch: [roleGuard(['teacher', 'admin'])],
+            children: [
+              { path: '**', component: PlaceholderPage, data: { title: 'Quản lý chuyên môn' } },
+            ],
           },
           {
             path: 'homeroom',
@@ -198,7 +198,7 @@ export const ONLUYENV4_ROUTES: Routes = [
           },
           {
             path: 'payments',
-            canMatch: [roleGuard(['teacher'])],
+            canMatch: [roleGuard(['teacher', 'manager', 'admin'])],
             component: PlaceholderPage,
             data: { title: 'Theo dõi thanh toán' },
           },
@@ -233,6 +233,161 @@ export const ONLUYENV4_ROUTES: Routes = [
             data: { title: 'Kết quả tự học' },
           },
           /** Đích khi vai hiện tại không được vào URL nào khớp — xem `core/guards/role.guard.ts`. */
+          /**
+           * Menu sáu vai (sidebar code-demo loop-web, 2026-10-06) — các mục CHƯA dựng
+           * màn. Mục có menu con dùng `children: [{ path: '**' }]`: mọi đường dẫn con
+           * (`/school-accounts/teachers`…) cùng vào trang chờ của nhóm.
+           */
+          // ── Học sinh
+          {
+            path: 'assignments',
+            canMatch: [roleGuard(['student'])],
+            component: PlaceholderPage,
+            data: { title: 'Bài tập' },
+          },
+          {
+            path: 'summer-review',
+            canMatch: [roleGuard(['student'])],
+            component: PlaceholderPage,
+            data: { title: 'Ôn tập hè' },
+          },
+          // ── Giáo viên
+          {
+            path: 'ielts',
+            canMatch: [roleGuard(['teacher'])],
+            component: PlaceholderPage,
+            data: { title: 'Luyện thi IELTS' },
+          },
+          {
+            path: 'ai-assistant',
+            canMatch: [roleGuard(['teacher'])],
+            component: PlaceholderPage,
+            data: { title: 'Trợ lý AI' },
+          },
+          {
+            path: 'laboratory',
+            canMatch: [roleGuard(['teacher'])],
+            component: PlaceholderPage,
+            data: { title: 'Phòng thí nghiệm' },
+          },
+          {
+            path: 'change-school-year',
+            canMatch: [roleGuard(['teacher'])],
+            component: PlaceholderPage,
+            data: { title: 'Đổi niên khoá' },
+          },
+          // ── Phòng / Sở GD
+          {
+            path: 'elearning-approval',
+            canMatch: [roleGuard(['manager'])],
+            component: PlaceholderPage,
+            data: { title: 'Bài giảng số' },
+          },
+          {
+            path: 'document-approval',
+            canMatch: [roleGuard(['manager'])],
+            component: PlaceholderPage,
+            data: { title: 'Học liệu số' },
+          },
+          {
+            path: 'manager-reports',
+            canMatch: [roleGuard(['manager'])],
+            component: PlaceholderPage,
+            data: { title: 'Báo cáo, thống kê' },
+          },
+          {
+            path: 'data-sync',
+            canMatch: [roleGuard(['manager'])],
+            component: PlaceholderPage,
+            data: { title: 'Đồng bộ CSDL TP.HCM' },
+          },
+          // ── Ban giám hiệu
+          {
+            path: 'material-library',
+            canMatch: [roleGuard(['admin'])],
+            component: PlaceholderPage,
+            data: { title: 'Kho học liệu số' },
+          },
+          {
+            path: 'admin-reports',
+            canMatch: [roleGuard(['admin'])],
+            component: PlaceholderPage,
+            data: { title: 'Báo cáo thống kê' },
+          },
+          // ── Quản trị trường — 5 nhóm, menu con tới 3 cấp (`menu-school-admin.ts`)
+          {
+            path: 'system',
+            canMatch: [roleGuard(['school-admin'])],
+            children: [
+              { path: '**', component: PlaceholderPage, data: { title: 'Quản lý hệ thống' } },
+            ],
+          },
+          {
+            path: 'school-accounts',
+            canMatch: [roleGuard(['school-admin'])],
+            children: [
+              { path: '**', component: PlaceholderPage, data: { title: 'Quản lý tài khoản' } },
+            ],
+          },
+          {
+            path: 'school-classes',
+            canMatch: [roleGuard(['school-admin'])],
+            children: [{ path: '**', component: PlaceholderPage, data: { title: 'Quản lý lớp' } }],
+          },
+          {
+            path: 'curriculum',
+            canMatch: [roleGuard(['school-admin'])],
+            children: [
+              { path: '**', component: PlaceholderPage, data: { title: 'Môn học - giáo trình' } },
+            ],
+          },
+          {
+            path: 'timetable',
+            canMatch: [roleGuard(['school-admin'])],
+            component: PlaceholderPage,
+            data: { title: 'Thời khoá biểu' },
+          },
+          {
+            path: 'exams',
+            canMatch: [roleGuard(['school-admin'])],
+            children: [
+              { path: '**', component: PlaceholderPage, data: { title: 'Quản lý kỳ thi' } },
+            ],
+          },
+          {
+            path: 'ielts-exams',
+            canMatch: [roleGuard(['school-admin'])],
+            component: PlaceholderPage,
+            data: { title: 'Kỳ thi IELTS' },
+          },
+          {
+            path: 'school-reports',
+            canMatch: [roleGuard(['school-admin'])],
+            children: [{ path: '**', component: PlaceholderPage, data: { title: 'Báo cáo' } }],
+          },
+          {
+            path: 'exam-reports',
+            canMatch: [roleGuard(['school-admin'])],
+            children: [
+              {
+                path: '**',
+                component: PlaceholderPage,
+                data: { title: 'Báo cáo kiểm tra đánh giá' },
+              },
+            ],
+          },
+          {
+            path: 'course-report',
+            canMatch: [roleGuard(['school-admin'])],
+            component: PlaceholderPage,
+            data: { title: 'Báo cáo chi tiết bài giảng số' },
+          },
+          {
+            path: 'document-report',
+            canMatch: [roleGuard(['school-admin'])],
+            component: PlaceholderPage,
+            data: { title: 'Báo cáo chi tiết học liệu số' },
+          },
           { path: 'forbidden', component: ForbiddenPage },
         ],
       },
