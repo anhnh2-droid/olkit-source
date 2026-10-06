@@ -183,7 +183,11 @@ describe('OlAppNav — menu điều hướng Ôn Luyện', () => {
    * chiều dọc, sát mép phải menu, tooltip `opacity: 0` chờ hover.
    */
   describe('thanh kéo (rail)', () => {
-    const rail = () => el().querySelector('button[aria-expanded]');
+    /**
+     * Con TRỰC TIẾP của `<nav>`: thẻ tài khoản cũng mang `aria-expanded` (nút
+     * mở popup tài khoản) nhưng nằm sâu trong vùng dưới.
+     */
+    const rail = () => el().querySelector('nav > button[aria-expanded]');
 
     it('tắt mặc định — menu rời thì thanh này lơ lửng vô nghĩa', () => {
       expect(rail()).toBeNull();
@@ -240,35 +244,40 @@ describe('OlAppNav — menu điều hướng Ôn Luyện', () => {
    * còn `padding: 0 20px` nên mục chỉ rộng **30px** — icon 24px không lọt vào
    * phần trong 10px, bị đẩy **lệch 5px** khỏi tâm. Đo trên Chrome.
    *
-   * Sau khi sửa: mục vuông 44×44, lệch tâm 0 ở icon, mục, avatar và logo.
+   * Sau khi sửa: mục vuông, lệch tâm 0 ở icon, mục, avatar và logo.
+   *
+   * Bản GỌN (người dùng 2026-10-06): mục cao 40px (`h-10`) mọi cấp, thu gọn ô
+   * vuông 40px (`size-10`), đệm ngang 10px (`px-2.5`) — trước 44px / `p-2.5`.
    */
   describe('căn giữa khi thu gọn', () => {
     it('mở: mục trải ngang, có đệm và khe icon–chữ', () => {
       const cls = items()[0].className;
-      expect(cls).toContain('p-2.5');
-      expect(cls).toContain('gap-2');
-      expect(cls, 'không ép ô vuông khi đang mở').not.toContain('size-11');
+      expect(cls, 'cao 40px').toContain('h-10');
+      expect(cls).toContain('px-2.5');
+      expect(cls).toContain('gap-2.5');
+      expect(cls, 'chữ 16px').toContain('text-base');
+      expect(cls, 'không ép ô vuông khi đang mở').not.toContain('size-10');
     });
 
     /**
-     * Thu gọn phải ĐỔI class, không chỉ ẩn nhãn: giữ `p-2.5` thì icon lệch
-     * tâm, giữ `gap-2` thì thừa khe cho chữ đã biến mất.
+     * Thu gọn phải ĐỔI class, không chỉ ẩn nhãn: giữ `px-2.5` thì icon lệch
+     * tâm, giữ `gap-2.5` thì thừa khe cho chữ đã biến mất.
      */
     it('thu gọn: ô vuông, căn giữa, bỏ đệm ngang và khe', () => {
       component.collapsed.set(true);
       fixture.detectChanges();
 
       const cls = items()[0].className;
-      expect(cls, 'ô vuông 44px').toContain('size-11');
+      expect(cls, 'ô vuông 40px').toContain('size-10');
       expect(cls).toContain('justify-center');
       expect(cls).toContain('mx-auto');
-      expect(cls, 'bỏ đệm ngang').not.toContain('p-2.5');
-      expect(cls, 'bỏ khe icon–chữ').not.toContain('gap-2');
+      expect(cls, 'bỏ đệm ngang').not.toContain('px-2.5');
+      expect(cls, 'bỏ khe icon–chữ').not.toContain('gap-2.5');
     });
 
     /**
      * `shrink-0` là bắt buộc: `<ul>` là flex-col nên `<li>` kéo giãn mục con
-     * hết bề rộng, `size-11` một mình không thắng được.
+     * hết bề rộng, `size-10` một mình không thắng được.
      */
     it('thu gọn: có shrink-0 để không bị flex kéo giãn', () => {
       component.collapsed.set(true);

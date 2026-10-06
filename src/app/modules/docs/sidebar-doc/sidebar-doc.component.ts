@@ -15,9 +15,12 @@ import {
   OlAvatar,
   OlAppNav,
   OlButton,
+  OlDropdownItem,
   OlIcon,
+  OL_APP_NAV_TEMPLATES,
   type AppNavConfig,
   type AppNavItem,
+  type AppNavUserAction,
 } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
@@ -36,7 +39,9 @@ import {
     OlSidebarSubmenu,
     OlAvatar,
     OlAppNav,
+    OL_APP_NAV_TEMPLATES,
     OlButton,
+    OlDropdownItem,
     OlIcon,
     RouterLink,
     DocExampleComponent,
@@ -121,7 +126,15 @@ export class ViDuComponent {
   readonly appNavCollapsed = signal<boolean>(false);
   readonly appNavActive = signal<string>('lop-hoc-so');
   readonly appNavLastItem = signal<string>('');
+  readonly appNavLastAction = signal<string>('');
   readonly appNavUserClicks = signal<number>(0);
+  readonly appNavPreview = signal<'desktop' | 'mobile'>('desktop');
+  readonly appNavSheetOpen = signal<boolean>(false);
+
+  /** Mục menu tài khoản vừa chọn — nơi dùng phân nhánh theo `id` (đăng xuất, đổi mật khẩu…). */
+  onAppNavUserAction(action: AppNavUserAction): void {
+    this.appNavLastAction.set(`${action.label} (${action.id})`);
+  }
 
   /**
    * `ol-app-nav` KHÔNG tự điều hướng — nó chỉ báo mục nào được bấm.
@@ -142,8 +155,8 @@ export class ViDuComponent {
    * Dữ liệu mẫu cho `ol-app-nav` — lấy quyền Học sinh của Figma.
    *
    * Để ở đây chứ không trong component vì đó là điểm chính: `ol-app-nav`
-   * KHÔNG nhúng danh sách nào, nơi dùng truyền vào. Trang `/onluyenv4/_playground/app-nav` có
-   * đủ ba quyền.
+   * KHÔNG nhúng danh sách nào, nơi dùng truyền vào. Ba quyền đầy đủ ở
+   * `src/app/modules/onluyenv4/shared/models/nav-menus.ts`.
    */
   readonly appNavConfig: AppNavConfig = {
     groups: [
@@ -152,10 +165,16 @@ export class ViDuComponent {
         items: [
           { id: 'lop-hoc-so', label: 'Lớp học số', icon: 'solar:calendar-add-bold-duotone' },
           { id: 'hoc-lieu-so', label: 'Học liệu số', icon: 'solar:notes-bold-duotone' },
-          { id: 'lich-hoc', label: 'Lịch học trực tuyến', icon: 'solar:calendar-bold-duotone' },
+          {
+            id: 'lich-hoc',
+            label: 'Lịch học trực tuyến',
+            shortLabel: 'Lịch học',
+            icon: 'solar:calendar-bold-duotone',
+          },
           {
             id: 'lop-truc-tuyen',
             label: 'Lớp học trực tuyến',
+            shortLabel: 'Lớp online',
             icon: 'solar:videocamera-bold-duotone',
           },
           { id: 'tu-hoc', label: 'Tự học', icon: 'solar:lightbulb-bold-duotone' },
@@ -174,28 +193,66 @@ export class ViDuComponent {
     user: { name: 'Nguyễn Nhật Linh', subtitle: 'hocsinh.demo@onluyen.vn' },
   };
 
-  readonly appNavCode = `<!-- Cao 100% của cha, nên cha phải có chiều cao -->
+  readonly appNavCode = `<!--
+  layout="auto": từ md là menu dọc; dưới md là thanh đáy + khay menu.
+  Cao 100% của cha, nên cha phải có chiều cao.
+-->
 <div class="h-screen">
   <ol-app-nav
     class="h-full"
+    layout="auto"
     [config]="navConfig"
     [(collapsed)]="collapsed"
+    [(mobileMenuOpen)]="menuOpen"
     activeId="lop-hoc-so"
     (itemClick)="onNavigate($event)"
+    (userAction)="onUserAction($event)"
   />
 </div>`;
 
+  readonly appNavTemplateCode = `<ol-app-nav [config]="navConfig" (userAction)="onUserAction($event)">
+  <!-- Logo: nhận trạng thái thu gọn -->
+  <ng-template olAppNavLogo let-collapsed>
+    <img [src]="collapsed ? 'logo-mini.svg' : 'logo.svg'" alt="Ôn Luyện" />
+  </ng-template>
+
+  <!-- Ruột một mục — dùng cho menu dọc, khay và thanh đáy (đọc 'variant') -->
+  <ng-template olAppNavItem let-item let-collapsed="collapsed" let-active="active" let-variant="variant">
+    <ol-icon [name]="item.icon" />
+    @if (!collapsed) { <span>{{ item.label }}</span> }
+  </ng-template>
+
+  <!-- Thẻ tài khoản (đáy menu dọc / đầu khay mobile) -->
+  <ng-template olAppNavUser let-user let-initials="initials">
+    <ol-avatar [initials]="initials" /> {{ user.name }}
+  </ng-template>
+
+  <!-- Ruột popup tài khoản: select(action) phát (userAction) và đóng popup -->
+  <ng-template olAppNavUserMenu let-user let-actions="actions" let-select="select">
+    @for (a of actions; track a.id) {
+      <ol-dropdown-item [icon]="a.icon" [label]="a.label" (itemClick)="select(a)" />
+    }
+  </ng-template>
+</ol-app-nav>`;
+
   readonly appNavTs = `import { Component, signal } from '@angular/core';
-import { OlAppNav, type AppNavConfig, type AppNavItem } from '@edmicro/olkit';
+import {
+  OlAppNav,
+  OL_APP_NAV_TEMPLATES,
+  type AppNavConfig,
+  type AppNavItem,
+  type AppNavUserAction,
+} from '@edmicro/olkit';
 
 @Component({
   selector: 'app-vi-du',
   standalone: true,
-  imports: [OlAppNav],
+  imports: [OlAppNav, OL_APP_NAV_TEMPLATES],
   templateUrl: './vi-du.component.html',
 })
 export class ViDuComponent {
   readonly collapsed = signal(false);
+  readonly menuOpen = signal(false);
 
   // Dữ liệu từ ngoài — hằng số, tệp JSON, hay API theo quyền tài khoản.
   // Tách vùng bằng \`section\`, không theo thứ tự mảng.
@@ -215,11 +272,20 @@ export class ViDuComponent {
         ],
       },
     ],
+    // Không khai \`actions\` → mặc định Trang cá nhân · Đổi mật khẩu · Đăng xuất
     user: { name: 'Nguyễn Nhật Linh', subtitle: 'hocsinh.demo@onluyen.vn' },
   };
 
   onNavigate(item: AppNavItem): void {
     console.log('Bấm mục:', item.id);
+  }
+
+  onUserAction(action: AppNavUserAction): void {
+    switch (action.id) {
+      case 'profile':         /* router.navigate(['/profile']) */ break;
+      case 'change-password': /* mở hộp đổi mật khẩu */ break;
+      case 'logout':          /* xác nhận rồi đăng xuất */ break;
+    }
   }
 }`;
 
@@ -229,7 +295,7 @@ export class ViDuComponent {
       type: 'input.required<AppNavConfig>',
       default: '—',
       description:
-        'Danh sách menu và thẻ tài khoản. Tách hai vùng bằng `section: "main" | "footer"`, KHÔNG theo thứ tự mảng. Component không nhúng danh sách nào — nơi dùng nạp từ hằng số, JSON, hay API theo quyền.',
+        'Danh sách menu và thẻ tài khoản. Tách hai vùng bằng `section: "main" | "footer"`, KHÔNG theo thứ tự mảng. Component không nhúng danh sách nào — nơi dùng nạp từ hằng số, JSON, hay API theo quyền. `user.actions` (`{ id, label, icon, route?, danger?, dividerBefore? }[]`) là menu tài khoản: bỏ trống → `APP_NAV_DEFAULT_USER_ACTIONS` (Trang cá nhân · Đổi mật khẩu · Đăng xuất), `[]` → tắt popup, bấm thẻ chỉ phát `userClick`.',
     },
     {
       name: 'collapsed',
@@ -250,7 +316,21 @@ export class ViDuComponent {
       type: 'input<string>',
       default: "''",
       description:
-        'Ảnh logo. Bỏ trống thì dựng chữ Ônluyện; ở trạng thái thu gọn rút còn ÔL vì logo đầy đủ rộng 155px không lọt khung 70px.',
+        'Ảnh logo của bạn (khi mở). Bỏ trống thì dùng ol-logo của kit: mở → bản dài cao 32px, thu gọn → bản vuông 40px.',
+    },
+    {
+      name: 'logoMarkSrc',
+      type: 'input<string>',
+      default: "''",
+      description:
+        'Ảnh logo vuông khi thu gọn — khung 70px không lọt logo dài. Bỏ trống thì thu gọn vẫn dùng logoSrc, co vừa ô 40px.',
+    },
+    {
+      name: 'logoTone',
+      type: "input<'auto' | 'color' | 'white'>",
+      default: "'auto'",
+      description:
+        'Tông logo của kit. Mặc định auto: chế độ sáng logo màu, chế độ tối logo trắng. Truyền white để luôn trắng, color để luôn màu. Xem trang Logo.',
     },
     {
       name: 'showRail',
@@ -276,7 +356,76 @@ export class ViDuComponent {
       name: 'userClick',
       type: 'output<void>',
       default: '—',
-      description: 'Phát khi bấm thẻ tài khoản — nơi dùng mở menu đổi tài khoản, đăng xuất.',
+      description:
+        'Phát khi bấm thẻ tài khoản (cả khi popup tài khoản mở ra sau đó). Giữ để tương thích; chọn một mục trong menu tài khoản thì nghe `userAction`.',
+    },
+    {
+      name: 'userAction',
+      type: 'output<AppNavUserAction>',
+      default: '—',
+      description:
+        'Phát khi chọn một mục menu tài khoản (popup desktop hoặc khay mobile), rồi đóng popup/khay. Mặc định có `profile` · `change-password` · `logout` — component chỉ báo, đăng xuất thật là việc nơi dùng.',
+    },
+    {
+      name: 'userMenuOpen',
+      type: 'model<boolean>',
+      default: 'false',
+      description:
+        'Popup tài khoản đang mở. Thu gọn thì popup mở sang phải, mở rộng thì mở lên trên. Ruột popup chỉ dựng khi mở.',
+    },
+    {
+      name: 'layout',
+      type: "input<'desktop' | 'auto' | 'mobile'>",
+      default: "'desktop'",
+      description:
+        '`desktop`: menu dọc mọi bề ngang (như các bản trước). `auto`: dưới `md` (768px) đổi sang thanh đáy + khay menu. `mobile`: luôn thanh đáy + khay (xem trước). Thanh đáy và khay `fixed` theo màn hình — bọc khung bằng `transform` để neo trong khung.',
+    },
+    {
+      name: 'mobilePrimaryCount',
+      type: 'input<number>',
+      default: '4',
+      description:
+        'Số mục đầu nhóm `main` lên thanh đáy; ô cuối luôn là nút Menu. Bốn vì màn 375px chia 5 ô mỗi ô 75px — vừa icon và một dòng nhãn. Thanh đáy hiện `shortLabel` nếu có, `aria-label` giữ `label` đầy đủ.',
+    },
+    {
+      name: 'mobileMenuOpen',
+      type: 'model<boolean>',
+      default: 'false',
+      description:
+        'Khay menu mobile đang mở. Khay chứa thẻ tài khoản, các mục không lên thanh đáy (kể cả nhóm `footer`) và menu tài khoản. Tự đóng khi bấm mục, chọn hành động, bấm lớp phủ hoặc nhấn Esc.',
+    },
+    {
+      name: 'mobileMenuLabel',
+      type: 'input<string>',
+      default: "'Menu'",
+      description: 'Chữ trên nút mở khay ở thanh đáy, cũng là tên trợ năng của khay.',
+    },
+    {
+      name: 'ng-template olAppNavItem',
+      type: 'AppNavItemContext',
+      default: '—',
+      description:
+        'Ruột một mục: `let-item` · `collapsed` · `active` · `variant` (`rail` | `sheet` | `bar`). Dùng chung cho menu dọc, khay và thanh đáy. Vỏ `<a>`/`<button>`, tooltip và mục đang chọn vẫn do component giữ.',
+    },
+    {
+      name: 'ng-template olAppNavLogo',
+      type: 'AppNavLogoContext',
+      default: '—',
+      description: 'Thay logo: `let-collapsed`. Thắng cả `logoSrc` lẫn logo của kit.',
+    },
+    {
+      name: 'ng-template olAppNavUser',
+      type: 'AppNavUserContext',
+      default: '—',
+      description:
+        'Ruột thẻ tài khoản: `let-user` · `collapsed` · `initials` · `variant` (`rail` ở đáy menu dọc, `sheet` ở đầu khay mobile).',
+    },
+    {
+      name: 'ng-template olAppNavUserMenu',
+      type: 'AppNavUserMenuContext',
+      default: '—',
+      description:
+        'Ruột popup tài khoản (và phần tài khoản trong khay mobile): `let-user` · `actions` · `initials` · `select(action)` (phát `userAction` + đóng) · `close()`. Nhập `OL_APP_NAV_TEMPLATES` để dùng bốn directive.',
     },
   ];
 

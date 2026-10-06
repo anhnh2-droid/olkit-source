@@ -1,10 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { Router, provideRouter } from '@angular/router';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { MainLayout } from './main-layout';
-import { MobileSidebar } from './mobile-sidebar/mobile-sidebar';
-import { Sidebar } from './sidebar/sidebar';
+import { Sidebars } from './sidebars/sidebars';
 import { AuthService } from '../../core/services/auth.service';
 
 /**
@@ -36,7 +35,7 @@ function stubMatchMedia(matches: boolean): { fire: (next: boolean) => void } {
  * đúng chiều, và những chỗ đã vỡ hoặc dễ vỡ lại.
  *
  * Phần riêng của từng mảnh khoá ở spec của nó: `headerbar/` (hai hành vi theo
- * bề ngang, đếm thông báo), `mobile-sidebar/` (navbar đáy, tấm menu),
+ * bề ngang, đếm thông báo), `ol-app-nav` layout="auto" (thanh đáy, khay menu dưới `md`),
  * `sidebar/` (nút thu gọn).
  *
  * ## Khe cột và điều hướng mobile
@@ -149,8 +148,8 @@ describe('MainLayout', () => {
 
   describe('trạng thái chảy xuống phần con', () => {
     it('thu gọn ở menu trái ghi ngược lên khung — `[(collapsed)]` hai chiều', () => {
-      const sidebar = fixture.debugElement.query(By.directive(Sidebar))
-        .componentInstance as Sidebar;
+      const sidebar = fixture.debugElement.query(By.directive(Sidebars))
+        .componentInstance as Sidebars;
 
       sidebar.collapsed.set(true);
       fixture.detectChanges();
@@ -165,21 +164,29 @@ describe('MainLayout', () => {
     });
   });
 
-  describe('tấm menu mobile — khung giữ trạng thái', () => {
-    const sheet = () =>
-      fixture.debugElement.query(By.directive(MobileSidebar)).componentInstance as MobileSidebar;
-
-    it('bấm nút Menu thì khung thấy tấm mở — `[(menuOpen)]` hai chiều', () => {
+  describe('khay menu mobile — khung giữ trạng thái', () => {
+    it('bấm nút Menu của ol-app-nav thì khung thấy khay mở — `[(menuOpen)]` hai chiều qua sidebar', () => {
       const menuButton = fixture.nativeElement.querySelector(
-        'button[aria-controls="mobile-menu-sheet"]',
+        'ol-app-nav nav[aria-label="Điều hướng chính"] button[aria-controls]',
       ) as HTMLButtonElement;
 
       menuButton.click();
       fixture.detectChanges();
 
       expect(component.menuOpen()).toBe(true);
-      expect(sheet().menuOpen()).toBe(true);
-      expect(fixture.nativeElement.querySelector('#mobile-menu-sheet')).toBeTruthy();
+      const sheetId = menuButton.getAttribute('aria-controls')!;
+      expect(fixture.nativeElement.querySelector(`#${sheetId}`)).toBeTruthy();
+    });
+
+    it('chọn Đổi mật khẩu trong menu tài khoản thì điều hướng tới trang chờ và đóng khay', async () => {
+      const router = TestBed.inject(Router);
+      const navigate = vi.spyOn(router, 'navigateByUrl').mockResolvedValue(true);
+      component.menuOpen.set(true);
+
+      await component.onUserAction({ id: 'change-password', label: 'Đổi mật khẩu', icon: 'x' });
+
+      expect(navigate).toHaveBeenCalledWith('/onluyenv4/change-password');
+      expect(component.menuOpen()).toBe(false);
     });
 
     it('vượt ngưỡng sang desktop thì đóng tấm', () => {

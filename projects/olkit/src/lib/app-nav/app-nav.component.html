@@ -20,7 +20,10 @@
   phần dưới dính đáy, khoảng trống ở giữa.
 -->
 <nav
-  class="relative flex h-full flex-col justify-between rounded-2xl pt-6 transition-[width] duration-200"
+  [class]="
+    'relative h-full flex-col justify-between rounded-2xl pt-5 transition-[width] duration-200 ' +
+    railDisplay()
+  "
   style="
     background-image: linear-gradient(
       164.52deg,
@@ -82,150 +85,685 @@
   }
   <!-- ── Phần trên: logo + menu chính ───────────────────────────────── -->
   <!--
-    Đệm ngang 13px khi thu gọn, KHÔNG phải 12px: `<ul>` là flex-col nên `<li>`
-    kéo giãn mục con hết bề rộng, `size-11` không thắng được. 70 − 13×2 = 44,
-    đúng ô vuông bằng chiều cao mục. Đệm 12px cho ra 46×44, lệch một chiều.
+    Đệm ngang 15px khi thu gọn: `<ul>` là flex-col nên `<li>` kéo giãn mục
+    con hết bề rộng, `size-10` một mình không thắng được. 70 − 15×2 = 40, đúng
+    ô vuông bằng chiều cao mục (40px — bản gọn 2026-10-06, Figma 44px / 13px).
 
     `overflow-hidden` đặt ở VÙNG CON, không ở `<nav>`: `<nav>` phải cho tooltip
     của thanh kéo tràn ra ngoài mép, nhưng nội dung vẫn cần bị cắt theo bo góc
     24px — nhãn dài ở bề rộng 70px sẽ thò ra khỏi khung bo.
   -->
   <div
-    class="flex flex-col gap-7 overflow-hidden rounded-t-2xl"
-    [class]="collapsed() ? 'px-[13px]' : 'px-5'"
+    class="flex min-h-0 flex-1 flex-col gap-5 overflow-hidden rounded-t-2xl"
+    [class]="collapsed() ? 'px-[15px]' : 'px-4'"
   >
     <div class="flex items-center justify-center">
-      @if (logoSrc()) {
-        <img [src]="logoSrc()" alt="Ôn Luyện" class="h-10 w-auto max-w-full object-contain" />
-      } @else if (collapsed()) {
-        <!--
-          Thu gọn: chỉ chữ tắt. Logo đầy đủ rộng 155px (Figma) nên ở khung 70px
-          nó tràn hẳn ra ngoài — đo được trên trình duyệt, chữ "Ônluyện" bị cắt
-          giữa chừng ở mép trái.
-        -->
-        <span class="text-2xl font-bold text-warning" aria-label="Ôn Luyện">ÔL</span>
+      @if (logoDef(); as logo) {
+        <ng-container
+          [ngTemplateOutlet]="logo.template"
+          [ngTemplateOutletContext]="{ $implicit: collapsed(), collapsed: collapsed() }"
+        />
+      } @else if (logoSrc()) {
+        <img
+          [src]="collapsed() && logoMarkSrc() ? logoMarkSrc() : logoSrc()"
+          alt="Ôn Luyện"
+          [class]="collapsed() ? 'size-10 object-contain' : 'h-10 w-auto max-w-full object-contain'"
+        />
       } @else {
-        <!-- Dự phòng khi chưa truyền ảnh: chữ giữ đúng hai màu của logo -->
-        <span class="whitespace-nowrap text-2xl font-bold text-white">
-          Ôn<span class="text-warning">luyện</span>
-        </span>
+        <!--
+          Logo của kit (Figma `Logo ol` #6603:1269). Thu gọn: bản VUÔNG 40px —
+          bản dài rộng ~164px, ở khung 70px tràn hẳn ra ngoài. Mở: bản dài cao
+          32px (~164px, Figma app-nav đặt logo rộng 155px).
+        -->
+        @if (collapsed()) {
+          <ol-logo variant="mark" [tone]="logoTone()" [height]="40" />
+        } @else {
+          <ol-logo variant="full" [tone]="logoTone()" [height]="32" />
+        }
       }
     </div>
 
-    <ul class="flex flex-col gap-2">
-      @for (item of mainItems(); track item.id) {
-        <li>
+    @if (headerDef(); as header) {
+      <ng-container
+        [ngTemplateOutlet]="header.template"
+        [ngTemplateOutletContext]="slotContext('rail')"
+      />
+    }
+
+    <!--
+      Vùng mục CUỘN ĐƯỢC: menu nhiều nhóm (quản trị trường: 5 nhóm, menu con 3
+      cấp) cao hơn màn hình. Logo và thẻ tài khoản đứng yên, chỉ danh sách cuộn.
+
+      Thanh cuộn MẢNH, trắng mờ — KHÔNG ẩn hẳn: đo menu giáo viên (10 + 5 mục)
+      ở màn cao 900px, 3 mục cuối nằm dưới mép mà không có dấu hiệu gì cho
+      biết còn nữa. Thanh mặc định xám đặc thì chướng trên nền navy.
+    -->
+    <div
+      class="-me-3 flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto pe-2 [scrollbar-color:rgb(255_255_255/0.3)_transparent] [scrollbar-width:thin]"
+    >
+      @for (group of mainGroups(); track $index) {
+        <div class="flex flex-col gap-1">
+          @if (group.label && !collapsed()) {
+            <p class="px-2.5 pt-1 pb-0.5 text-xs font-bold uppercase tracking-wide text-white/70">
+              {{ group.label }}
+            </p>
+          }
           <ng-container
-            [ngTemplateOutlet]="navItem"
-            [ngTemplateOutletContext]="{ $implicit: item }"
+            [ngTemplateOutlet]="navTree"
+            [ngTemplateOutletContext]="{ $implicit: group.items, level: 1 }"
           />
-        </li>
+        </div>
       }
-    </ul>
+
+      @if (footerDef(); as footer) {
+        <ng-container
+          [ngTemplateOutlet]="footer.template"
+          [ngTemplateOutletContext]="slotContext('rail')"
+        />
+      }
+    </div>
   </div>
 
   <!-- ── Phần dưới: menu phụ + thẻ tài khoản ────────────────────────── -->
   <div
-    class="flex flex-col gap-[7px] overflow-hidden rounded-b-2xl pb-5"
-    [class]="collapsed() ? 'px-[13px]' : 'px-5'"
+    class="flex shrink-0 flex-col gap-1 overflow-hidden rounded-b-2xl pt-2 pb-4"
+    [class]="collapsed() ? 'px-[15px]' : 'px-4'"
   >
     @if (showDivider()) {
       <!-- `aria-hidden`: đường kẻ là dấu hiệu nhìn, trình đọc màn hình không cần -->
       <div class="h-px w-full bg-white/60" aria-hidden="true"></div>
     }
 
-    <ul class="flex flex-col gap-[7px]">
-      @for (item of footerItems(); track item.id) {
-        <li>
-          <ng-container
-            [ngTemplateOutlet]="navItem"
-            [ngTemplateOutletContext]="{ $implicit: item }"
-          />
-        </li>
-      }
-    </ul>
+    <ng-container
+      [ngTemplateOutlet]="navTree"
+      [ngTemplateOutletContext]="{ $implicit: footerItems(), level: 1 }"
+    />
 
+    <!--
+      THẺ TÀI KHOẢN — bấm mở menu tài khoản (popup nổi `ol-dropdown`).
+
+      Popup chứ không đổi danh sách tại chỗ: ở bề rộng 70px (thu gọn) không có
+      chỗ cho ba dòng chữ; popup nổi ra ngoài menu thì đọc được ở cả hai trạng
+      thái. Luôn mở SANG PHẢI, cạnh sidebar (`right-end`: mép dưới popup thẳng
+      mép dưới thẻ, popup mọc lên trên vì thẻ nằm sát đáy) — người dùng yêu
+      cầu 2026-10-06, bản trước mở lên trên đè lên chính menu khi mở rộng.
+
+      `user.actions = []` thì không có popup — bấm thẻ chỉ phát `userClick`
+      như các bản trước.
+
+      `autoClose="outside"`: bấm TRONG popup không tự đóng — ruột tuỳ biến có
+      thể chứa điều khiển (bộ chọn Sáng/Tối) mà người dùng cần thấy kết quả.
+      Mục hành động tự đóng qua `select()` / `close()` của ngữ cảnh.
+    -->
     @if (config().user; as user) {
-      <button
-        type="button"
-        class="mt-[30px] flex cursor-pointer items-center rounded-md transition-colors hover:bg-[var(--bg-app-nav-hover,#5168ac)]"
-        [class]="collapsed() ? 'mx-auto justify-center p-1' : 'w-full gap-2 p-1 text-start'"
-        (click)="userClick.emit()"
-      >
-        <ol-avatar
-          size="base"
-          [src]="user.avatarSrc ?? ''"
-          [initials]="userInitials()"
-          [alt]="user.name"
-          class="shrink-0"
-        />
+      <div class="mt-2 flex" [class]="collapsed() ? 'justify-center' : ''">
+        @if (userActions().length > 0 || userMenuDef()) {
+          <ol-dropdown
+            class="min-w-0"
+            [class]="collapsed() ? '' : 'w-full'"
+            placement="right-end"
+            [offset]="userMenuOffset()"
+            menuClass="w-72"
+            autoClose="outside"
+            [(isOpen)]="userMenuOpen"
+          >
+            <button
+              trigger
+              type="button"
+              [class]="userCardClasses()"
+              aria-haspopup="menu"
+              [attr.aria-expanded]="userMenuOpen()"
+              [attr.aria-label]="collapsed() ? 'Tài khoản ' + user.name : null"
+              (click)="userClick.emit()"
+            >
+              <ng-container
+                [ngTemplateOutlet]="userDef()?.template ?? userCardBody"
+                [ngTemplateOutletContext]="{
+                  $implicit: user,
+                  collapsed: collapsed(),
+                  initials: userInitials(),
+                  variant: 'rail',
+                }"
+              />
+            </button>
 
-        <!--
-          Khối tên và email chỉ hiện khi mở. Dùng `@if` chứ không ẩn bằng class:
-          ẩn bằng `hidden` thì trình đọc màn hình vẫn đọc, và chữ vẫn chiếm chỗ
-          trong tính toán bố cục ở bề rộng 70px.
-        -->
-        @if (!collapsed()) {
-          <span class="flex min-w-0 flex-1 flex-col gap-0.5 text-white">
-            <span class="truncate text-sm font-semibold">{{ user.name }}</span>
-            @if (user.subtitle) {
-              <span class="truncate text-xs">{{ user.subtitle }}</span>
+            <!--
+              Ruột popup chỉ dựng khi mở: `ol-dropdown` ẩn panel bằng class
+              `hidden`, nên dựng sẵn thì tên + email nằm trong DOM cả khi menu
+              thu gọn — trình đọc màn hình và tìm kiếm trang vẫn thấy chúng.
+            -->
+            @if (userMenuOpen()) {
+              @if (userMenuDef(); as menu) {
+                <ng-container
+                  [ngTemplateOutlet]="menu.template"
+                  [ngTemplateOutletContext]="userMenuPopupContext()"
+                />
+              } @else {
+                <ng-container [ngTemplateOutlet]="userMenuBody" />
+              }
             }
-          </span>
-          <ol-icon name="alt-arrow-down" size="xs" class="shrink-0 text-white" />
+          </ol-dropdown>
+        } @else {
+          <button type="button" [class]="userCardClasses()" (click)="userClick.emit()">
+            <ng-container
+              [ngTemplateOutlet]="userDef()?.template ?? userCardBody"
+              [ngTemplateOutletContext]="{
+                $implicit: user,
+                collapsed: collapsed(),
+                initials: userInitials(),
+                variant: 'rail',
+              }"
+            />
+          </button>
         }
-      </button>
+      </div>
     }
   </div>
 </nav>
 
 <!--
-  Một mục menu — dùng chung cho cả phần trên lẫn phần dưới.
+  ── MOBILE: THANH ĐÁY + KHAY MENU (`layout="auto"` dưới `md`, hoặc `"mobile"`) ──
 
-  Ba nhánh vì ba loại hành vi khác nhau, không gộp được:
-    có `route`  → `<a routerLink>` để router lo điều hướng và trạng thái active
-    không route → `<button>` chỉ phát sự kiện
-    disabled    → vẫn `<button>` nhưng `pointer-events-none` (lo trong class)
+  Chuyển từ phần tự dựng của onluyenv4 vào thư viện (2026-10-06):
+
+  · thanh đáy `mobilePrimaryCount` mục đầu nhóm chính + nút Menu ở ô cuối
+  · khay trượt lên từ đáy (nút mở nằm ở đáy phải — đi theo ngón tay), chứa
+    thẻ tài khoản, các mục KHÔNG lên thanh đáy, và menu tài khoản
+  · `fixed` theo màn hình; `pb-[env(safe-area-inset-bottom)]` chừa thanh vuốt iPhone
+
+  Khay dùng `@if` chứ không ẩn bằng class: ẩn bằng `hidden` thì nút bên trong
+  vẫn tab tới được dù không nhìn thấy. Lớp phủ là `<button>` để đóng được
+  bằng bàn phím.
 -->
-<ng-template #navItem let-item>
-  @if (item.route) {
-    <a
-      [routerLink]="item.route"
-      routerLinkActive="ol-app-nav-item-active font-medium"
-      [class]="itemClasses(item)"
-      [olTooltip]="collapsed() ? item.label : ''"
+@if (hasMobile()) {
+  <nav
+    class="fixed inset-x-0 bottom-0 z-40 flex items-stretch border-t border-default bg-neutral-primary pb-[env(safe-area-inset-bottom)]"
+    [class]="mobileDisplay()"
+    aria-label="Điều hướng chính"
+  >
+    @for (item of primaryItems(); track item.id) {
+      <a
+        [routerLink]="item.route"
+        [class]="barItemClasses(item)"
+        [attr.aria-current]="isItemActive(item) ? 'page' : null"
+        [attr.aria-label]="item.label"
+        (click)="onItemClick(item)"
+      >
+        <ng-container
+          [ngTemplateOutlet]="itemDef()?.template ?? barBody"
+          [ngTemplateOutletContext]="itemContext(item, 'bar')"
+        />
+      </a>
+    }
+
+    <button
+      type="button"
+      class="flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 py-2 transition-colors"
+      [class]="mobileMenuOpen() ? 'text-fg-brand' : 'text-body-subtle hover:text-heading'"
+      [attr.aria-expanded]="mobileMenuOpen()"
+      [attr.aria-controls]="sheetId"
+      (click)="toggleMobileMenu()"
+    >
+      <ol-icon name="solar:hamburger-menu-linear" size="base" />
+      <span class="w-full truncate px-0.5 text-center text-2xs leading-tight">
+        {{ mobileMenuLabel() }}
+      </span>
+    </button>
+  </nav>
+
+  @if (mobileMenuOpen()) {
+    <button
+      type="button"
+      class="fixed inset-0 z-40 cursor-default bg-black/40"
+      [class]="mobileDisplay()"
+      aria-label="Đóng menu"
+      (click)="mobileMenuOpen.set(false)"
+    ></button>
+
+    <div
+      [id]="sheetId"
+      class="fixed inset-x-0 bottom-0 z-50 max-h-[80vh] overflow-y-auto rounded-t-lg bg-neutral-primary pb-[env(safe-area-inset-bottom)] shadow-2xl"
+      [class]="mobileDisplay()"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="mobileMenuLabel()"
+    >
+      <div class="flex justify-center pt-2.5">
+        <span class="h-1 w-10 rounded-full bg-neutral-tertiary" aria-hidden="true"></span>
+      </div>
+
+      @if (config().user; as user) {
+        <div class="flex items-center gap-3 p-4">
+          <ng-container
+            [ngTemplateOutlet]="userDef()?.template ?? sheetUserBody"
+            [ngTemplateOutletContext]="{
+              $implicit: user,
+              collapsed: false,
+              initials: userInitials(),
+              variant: 'sheet',
+            }"
+          />
+        </div>
+      }
+
+      @if (headerDef(); as header) {
+        <div class="border-t border-default px-4 py-3">
+          <ng-container
+            [ngTemplateOutlet]="header.template"
+            [ngTemplateOutletContext]="slotContext('sheet')"
+          />
+        </div>
+      }
+
+      @for (group of sheetGroups(); track $index) {
+        <div class="border-t border-default py-1">
+          @if (group.label) {
+            <p class="px-4 pt-2 pb-1 text-xs font-bold uppercase tracking-wide text-body-subtle">
+              {{ group.label }}
+            </p>
+          }
+          <ng-container
+            [ngTemplateOutlet]="sheetTree"
+            [ngTemplateOutletContext]="{ $implicit: group.items, level: 1 }"
+          />
+        </div>
+      }
+
+      @if (footerDef(); as footer) {
+        <div class="border-t border-default px-4 py-3">
+          <ng-container
+            [ngTemplateOutlet]="footer.template"
+            [ngTemplateOutletContext]="slotContext('sheet')"
+          />
+        </div>
+      }
+
+      <!-- Menu tài khoản: template tuỳ biến nếu có, không thì danh sách mục -->
+      @if (config().user) {
+        @if (userMenuDef(); as menu) {
+          <!-- `px-2`: ruột tuỳ biến (ol-dropdown-item…) không tự có lề ngang như dòng khay -->
+          <div class="border-t border-default px-2 py-1">
+            <ng-container
+              [ngTemplateOutlet]="menu.template"
+              [ngTemplateOutletContext]="userMenuSheetContext()"
+            />
+          </div>
+        } @else if (userActions().length > 0) {
+          <ul class="border-t border-default py-1">
+            @for (action of userActions(); track action.id) {
+              @if (action.dividerBefore && !$first) {
+                <li class="my-1 h-px bg-neutral-tertiary" aria-hidden="true"></li>
+              }
+              <li>
+                @if (action.route) {
+                  <a
+                    [routerLink]="action.route"
+                    [class]="sheetActionClasses(action)"
+                    (click)="onUserAction(action)"
+                  >
+                    <ol-icon [name]="action.icon" size="base" class="shrink-0" />
+                    <span class="min-w-0 flex-1 truncate text-sm">{{ action.label }}</span>
+                  </a>
+                } @else {
+                  <button
+                    type="button"
+                    [class]="sheetActionClasses(action)"
+                    (click)="onUserAction(action)"
+                  >
+                    <ol-icon [name]="action.icon" size="base" class="shrink-0" />
+                    <span class="min-w-0 flex-1 truncate text-sm">{{ action.label }}</span>
+                  </button>
+                }
+              </li>
+            }
+          </ul>
+        }
+      }
+    </div>
+  }
+}
+
+<!--
+  Cây mục (đệ quy) — cấp 1 · 2 · 3. Nhánh con chỉ vẽ khi mở và menu không
+  thu gọn; thu gọn thì menu con hiện NỔI cạnh mục cha (xem `#navItem`).
+-->
+<ng-template #navTree let-items let-level="level">
+  <ul class="flex flex-col gap-1" [class]="level === 1 ? '' : 'mt-1'">
+    @for (item of items; track item.id) {
+      <li>
+        <ng-container
+          [ngTemplateOutlet]="navItem"
+          [ngTemplateOutletContext]="{ $implicit: item, level: level }"
+        />
+        @if (item.children?.length && isExpanded(item) && !collapsed() && level < 3) {
+          <ng-container
+            [ngTemplateOutlet]="navTree"
+            [ngTemplateOutletContext]="{ $implicit: item.children, level: level + 1 }"
+          />
+        }
+      </li>
+    }
+  </ul>
+</ng-template>
+
+<!--
+  Một mục menu. Ba loại hành vi, không gộp được:
+    có con      → `<button aria-expanded>` mở/đóng nhánh, không điều hướng
+    có `route`  → `<a routerLink>`; mục đang chọn tính bằng `isItemActive`
+                  (route · activeRoutes · activeId), không `routerLinkActive`
+    còn lại     → `<button>` chỉ phát `itemClick` (disabled lo trong class)
+-->
+<ng-template #navItem let-item let-level="level">
+  @if (item.children?.length && collapsed() && level === 1) {
+    <!--
+      THU GỌN + mục cha: rê chuột / bấm / Enter mở menu con NỔI bên phải
+      (`ol-dropdown`). Không tooltip — đầu panel đã ghi tên mục.
+    -->
+    <div
+      class="flex justify-center"
+      (mouseenter)="openFlyout(item.id)"
+      (mouseleave)="scheduleFlyoutClose()"
+    >
+      <ol-dropdown
+        placement="right"
+        menuClass="w-64"
+        [isOpen]="flyoutId() === item.id"
+        (isOpenChange)="onFlyoutOpenChange(item.id, $event)"
+      >
+        <button
+          trigger
+          type="button"
+          [class]="itemClasses(item, level)"
+          [attr.aria-label]="item.label"
+          aria-haspopup="menu"
+          [attr.aria-expanded]="flyoutId() === item.id"
+          [disabled]="item.disabled ?? false"
+        >
+          <ng-container
+            [ngTemplateOutlet]="itemDef()?.template ?? itemBody"
+            [ngTemplateOutletContext]="itemContext(item, 'rail', level)"
+          />
+        </button>
+
+        @if (flyoutId() === item.id) {
+          <div (mouseenter)="cancelFlyoutClose()" (mouseleave)="scheduleFlyoutClose()">
+            <p class="px-2 pt-1 pb-1.5 text-xs font-bold uppercase tracking-wide text-body-subtle">
+              {{ item.label }}
+            </p>
+            <ng-container
+              [ngTemplateOutlet]="flyoutTree"
+              [ngTemplateOutletContext]="{ $implicit: item.children, level: 2 }"
+            />
+          </div>
+        }
+      </ol-dropdown>
+    </div>
+  } @else if (item.children?.length) {
+    <button
+      type="button"
+      [class]="itemClasses(item, level) + ' w-full text-start'"
+      [olTooltip]="collapsed() && level === 1 ? item.label : ''"
       tooltipPosition="right"
-      [tooltipDisabled]="!collapsed()"
-      [attr.aria-label]="collapsed() ? item.label : null"
+      [tooltipDisabled]="!(collapsed() && level === 1)"
+      [attr.aria-label]="collapsed() && level === 1 ? item.label : null"
+      [attr.aria-expanded]="isExpanded(item)"
+      [disabled]="item.disabled ?? false"
       (click)="onItemClick(item)"
     >
-      <ng-container [ngTemplateOutlet]="itemBody" [ngTemplateOutletContext]="{ $implicit: item }" />
+      <ng-container
+        [ngTemplateOutlet]="itemDef()?.template ?? itemBody"
+        [ngTemplateOutletContext]="itemContext(item, 'rail', level)"
+      />
+    </button>
+  } @else if (item.route) {
+    <a
+      [routerLink]="item.route"
+      [class]="itemClasses(item, level)"
+      [olTooltip]="collapsed() && level === 1 ? item.label : ''"
+      tooltipPosition="right"
+      [tooltipDisabled]="!(collapsed() && level === 1)"
+      [attr.aria-label]="collapsed() && level === 1 ? item.label : null"
+      [attr.aria-current]="isItemActive(item) ? 'page' : null"
+      (click)="onItemClick(item)"
+    >
+      <ng-container
+        [ngTemplateOutlet]="itemDef()?.template ?? itemBody"
+        [ngTemplateOutletContext]="itemContext(item, 'rail', level)"
+      />
     </a>
   } @else {
     <button
       type="button"
-      [class]="itemClasses(item) + ' w-full text-start'"
-      [olTooltip]="collapsed() ? item.label : ''"
+      [class]="itemClasses(item, level) + ' w-full text-start'"
+      [olTooltip]="collapsed() && level === 1 ? item.label : ''"
       tooltipPosition="right"
-      [tooltipDisabled]="!collapsed()"
-      [attr.aria-label]="collapsed() ? item.label : null"
+      [tooltipDisabled]="!(collapsed() && level === 1)"
+      [attr.aria-label]="collapsed() && level === 1 ? item.label : null"
       [disabled]="item.disabled ?? false"
       (click)="onItemClick(item)"
     >
-      <ng-container [ngTemplateOutlet]="itemBody" [ngTemplateOutletContext]="{ $implicit: item }" />
+      <ng-container
+        [ngTemplateOutlet]="itemDef()?.template ?? itemBody"
+        [ngTemplateOutletContext]="itemContext(item, 'rail', level)"
+      />
     </button>
   }
 </ng-template>
 
-<!-- Ruột một mục: icon 24px + nhãn + huy hiệu. Nhãn ẩn khi thu gọn. -->
-<ng-template #itemBody let-item>
-  <ol-icon [name]="item.icon" size="base" class="shrink-0 text-white" />
+<!--
+  Ruột menu nổi: con là liên kết (`ol-dropdown-item`); con có cháu thì thành
+  nhãn nhóm, cháu thụt vào dưới nó. Mục đang chọn mang `selected`.
+-->
+<ng-template #flyoutTree let-items let-level="level">
+  @for (child of items; track child.id) {
+    @if (child.children?.length) {
+      <p class="px-2 pt-2 pb-1 text-sm font-semibold text-heading" [class.ps-5]="level > 2">
+        {{ child.label }}
+      </p>
+      <div class="ps-3">
+        <ng-container
+          [ngTemplateOutlet]="flyoutTree"
+          [ngTemplateOutletContext]="{ $implicit: child.children, level: level + 1 }"
+        />
+      </div>
+    } @else {
+      <ol-dropdown-item
+        [label]="child.label"
+        [routerLink]="child.route ?? null"
+        [selected]="isItemActive(child)"
+        [disabled]="child.disabled ?? false"
+        (itemClick)="onFlyoutSelect(child)"
+      />
+    }
+  }
+</ng-template>
 
-  @if (!collapsed()) {
+<!--
+  Ruột một mục ở menu dọc: icon 24px (chỉ cấp 1) + nhãn + nhãn phụ + huy hiệu
+  + mũi tên (mục cha). Nhãn ẩn khi thu gọn.
+-->
+<ng-template #itemBody let-item let-level="level" let-expanded="expanded">
+  @if (level === 1) {
+    <ol-icon [name]="item.icon" size="base" class="shrink-0 text-white" />
+  }
+
+  @if (!collapsed() || level > 1) {
     <span class="min-w-0 flex-1 truncate text-white">{{ item.label }}</span>
 
+    @if (item.extraText) {
+      <span
+        class="shrink-0 rounded-sm border border-white px-1 text-2xs leading-tight text-white"
+        >{{ item.extraText }}</span
+      >
+    }
     @if (item.badge) {
       <ol-badge color="danger" size="xs" class="shrink-0">{{ item.badge }}</ol-badge>
+    }
+    @if (item.children?.length) {
+      <ol-icon
+        name="alt-arrow-right"
+        size="xs"
+        class="shrink-0 text-white transition-transform duration-200"
+        [class.rotate-90]="expanded"
+      />
+    }
+  }
+</ng-template>
+
+<!-- Ruột một mục ở thanh đáy mobile: icon + nhãn ngắn (đọc nhãn đầy đủ qua aria-label) -->
+<ng-template #barBody let-item>
+  <ol-icon [name]="item.icon" size="base" />
+  <span class="w-full truncate px-0.5 text-center text-2xs leading-tight">
+    {{ item.shortLabel ?? item.label }}
+  </span>
+</ng-template>
+
+<!-- Cây mục trong khay mobile — cùng luật mở/đóng với menu dọc -->
+<ng-template #sheetTree let-items let-level="level">
+  <ul>
+    @for (item of items; track item.id) {
+      <li>
+        @if (item.route && !item.children?.length) {
+          <a
+            [routerLink]="item.route"
+            [class]="sheetItemClasses(item, level)"
+            [attr.aria-current]="isItemActive(item) ? 'page' : null"
+            (click)="onItemClick(item)"
+          >
+            <ng-container
+              [ngTemplateOutlet]="itemDef()?.template ?? sheetBody"
+              [ngTemplateOutletContext]="itemContext(item, 'sheet', level)"
+            />
+          </a>
+        } @else {
+          <button
+            type="button"
+            [class]="sheetItemClasses(item, level)"
+            [attr.aria-expanded]="item.children?.length ? isExpanded(item) : null"
+            [disabled]="item.disabled ?? false"
+            (click)="onItemClick(item)"
+          >
+            <ng-container
+              [ngTemplateOutlet]="itemDef()?.template ?? sheetBody"
+              [ngTemplateOutletContext]="itemContext(item, 'sheet', level)"
+            />
+          </button>
+        }
+        @if (item.children?.length && isExpanded(item) && level < 3) {
+          <ng-container
+            [ngTemplateOutlet]="sheetTree"
+            [ngTemplateOutletContext]="{ $implicit: item.children, level: level + 1 }"
+          />
+        }
+      </li>
+    }
+  </ul>
+</ng-template>
+
+<!-- Ruột một dòng trong khay mobile: nền sáng nên chữ theo token, không trắng -->
+<ng-template #sheetBody let-item let-level="level" let-expanded="expanded">
+  @if (level === 1) {
+    <ol-icon [name]="item.icon" size="base" class="shrink-0" />
+  }
+  <span class="min-w-0 flex-1 truncate text-sm">{{ item.label }}</span>
+  @if (item.extraText) {
+    <span class="shrink-0 rounded-sm border border-default px-1 text-2xs leading-tight">{{
+      item.extraText
+    }}</span>
+  }
+  @if (item.badge) {
+    <ol-badge color="danger" size="xs" class="shrink-0">{{ item.badge }}</ol-badge>
+  }
+  @if (item.children?.length) {
+    <ol-icon
+      name="alt-arrow-right"
+      size="xs"
+      class="shrink-0 transition-transform duration-200"
+      [class.rotate-90]="expanded"
+    />
+  }
+</ng-template>
+
+<!-- Ruột thẻ tài khoản ở đáy menu dọc: avatar + tên/email (ẩn khi thu gọn) + mũi tên -->
+<ng-template #userCardBody let-user>
+  <ol-avatar
+    size="base"
+    [src]="user.avatarSrc ?? ''"
+    [initials]="userInitials()"
+    [alt]="user.name"
+    class="shrink-0"
+  />
+  @if (!collapsed()) {
+    <span class="flex min-w-0 flex-1 flex-col gap-0.5 text-white">
+      <span class="truncate text-sm font-semibold">{{ user.name }}</span>
+      @if (user.subtitle) {
+        <span class="truncate text-xs text-white/80">{{ user.subtitle }}</span>
+      }
+    </span>
+    <!--
+      Mũi tên CHỈ SANG PHẢI — menu tài khoản mở sang phải cạnh sidebar
+      (`right-end`); mũi tên xuống của bản trước chỉ sai hướng. Rê chuột / đang
+      mở thì nhích 2px sang phải báo hướng mở.
+    -->
+    <ol-icon
+      name="alt-arrow-right"
+      size="xs"
+      class="shrink-0 text-white/80 transition-transform duration-200 group-hover/user:translate-x-0.5"
+      [class.translate-x-0.5]="userMenuOpen()"
+    />
+  }
+</ng-template>
+
+<!-- Khối tài khoản đầu khay mobile -->
+<ng-template #sheetUserBody let-user>
+  <ol-avatar
+    size="lg"
+    [src]="user.avatarSrc ?? ''"
+    [initials]="userInitials()"
+    [alt]="user.name"
+    class="shrink-0"
+  />
+  <span class="min-w-0 flex-1">
+    <span class="block truncate text-sm font-semibold text-heading">{{ user.name }}</span>
+    @if (user.subtitle) {
+      <span class="block truncate text-xs text-body-subtle">{{ user.subtitle }}</span>
+    }
+  </span>
+</ng-template>
+
+<!--
+  Ruột popup tài khoản mặc định: đầu là avatar + tên + email để người dùng
+  biết đang ở tài khoản nào, dưới là các mục `userActions()`.
+-->
+<ng-template #userMenuBody>
+  @if (config().user; as user) {
+    <div class="flex items-center gap-3 px-2 py-1.5">
+      <ol-avatar
+        size="base"
+        [src]="user.avatarSrc ?? ''"
+        [initials]="userInitials()"
+        [alt]="user.name"
+        class="shrink-0"
+      />
+      <span class="min-w-0 flex-1">
+        <span class="block truncate text-sm font-semibold text-heading">{{ user.name }}</span>
+        @if (user.subtitle) {
+          <span class="block truncate text-xs text-body-subtle">{{ user.subtitle }}</span>
+        }
+      </span>
+    </div>
+    <div class="h-px bg-neutral-tertiary" role="separator"></div>
+    @for (action of userActions(); track action.id) {
+      @if (action.dividerBefore && !$first) {
+        <div class="h-px bg-neutral-tertiary" role="separator"></div>
+      }
+      <ol-dropdown-item
+        [icon]="action.icon"
+        [label]="action.label"
+        [routerLink]="action.route ?? null"
+        [danger]="action.danger ?? false"
+        (itemClick)="onUserAction(action)"
+      />
     }
   }
 </ng-template>

@@ -51,6 +51,8 @@ const BO_QUA = {
   DrawerPlacement: "'bottom' rơi vào default của hiddenTransform",
   StepState: 'trạng thái suy từ chỉ số bước, không nhận từ ngoài',
   OlDateRangePickerVariant: "'joined' dựng bằng @if trong template con",
+  AppNavItemVariant:
+    "truyền vào ngữ cảnh template (itemContext(item, 'bar' | 'sheet')) cho nơi dùng tự phân nhánh — component chọn ruột mặc định theo nơi vẽ, không switch",
   OlGalleryRatio: "'auto' cố ý KHÔNG đặt class aspect-* nào — khối co theo ảnh, khác ba ratio kia",
   FileRejectReason:
     'dữ liệu thư viện PHÁT RA trong (rejected) cho nơi gọi đọc — validateFiles() gán, không nhận vào để phân nhánh',

@@ -180,16 +180,5 @@
     </div>
   </ol-dropdown>
 
-  <!-- Nút sáng/tối ở NGOÀI, icon duotone -->
-  <button
-    type="button"
-    class="flex size-9 cursor-pointer items-center justify-center rounded-md text-body transition-colors hover:bg-neutral-secondary hover:text-heading"
-    [attr.aria-label]="darkMode() ? 'Chuyển sang chế độ sáng' : 'Chuyển sang chế độ tối'"
-    (click)="toggleDark()"
-  >
-    <ol-icon
-      [name]="darkMode() ? 'solar:sun-bold-duotone' : 'solar:moon-bold-duotone'"
-      size="base"
-    />
-  </button>
+  <!-- Sáng / Tối / Hệ thống: chuyển vào menu tài khoản (sidebar-nav) — 2026-10-06 -->
 </header>

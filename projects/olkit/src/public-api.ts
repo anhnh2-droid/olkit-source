@@ -113,6 +113,8 @@ export * from './lib/kbd/kbd.component';
 // 19. List Group
 export * from './lib/list-group/list-group.component';
 export * from './lib/list-group/list-group-item.component';
+export * from './lib/logo/logo.component';
+export * from './lib/logo/logo.art';
 
 // 20. Modal
 export * from './lib/modal/modal.component';
@@ -145,6 +147,7 @@ export * from './lib/resizable/resizable.component';
 // 26. Sidebar
 export * from './lib/app-nav/app-nav.component';
 export * from './lib/app-nav/app-nav.types';
+export * from './lib/app-nav/app-nav-templates';
 export * from './lib/sidebar/sidebar.component';
 export * from './lib/sidebar/sidebar-item.component';
 export * from './lib/sidebar/sidebar-group.component';

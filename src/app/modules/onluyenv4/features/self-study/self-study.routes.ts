@@ -22,6 +22,9 @@ export const SELF_STUDY_ROUTES: Routes = [
     children: [
       /** Hub Tự học — chưa dựng. */
       { path: '', component: PlaceholderPage, data: { title: 'Tự học' } },
+      /** Menu con "Tự học" (sidebar code-demo): Bài giảng · Tự luyện — chưa dựng. */
+      { path: 'lessons', component: PlaceholderPage, data: { title: 'Bài giảng' } },
+      { path: 'practice', component: PlaceholderPage, data: { title: 'Tự luyện' } },
       {
         path: 'tests/:testId/attempt',
         loadComponent: () => import('./pages/test-player/test-player').then((m) => m.TestPlayer),

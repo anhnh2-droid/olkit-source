@@ -1,0 +1,96 @@
+<header class="mb-8">
+  <div class="mb-2">
+    <app-figma-link nodeId="6603:1269" />
+  </div>
+  <h1 class="mb-2 text-3xl font-extrabold tracking-tight text-heading">Logo</h1>
+  <p class="text-base leading-relaxed text-body">
+    <code>ol-logo</code> — logo Ôn Luyện nhúng sẵn trong gói, 4 bản: dài / vuông × màu / trắng.
+    Không phải chép file ảnh vào <code>assets/</code>.
+  </p>
+</header>
+
+<!-- Bốn bản trên hai nền -->
+<section class="mb-8 grid grid-cols-1 gap-4 lg:grid-cols-2">
+  <div class="flex flex-col gap-4 rounded-lg border border-default bg-neutral-primary p-6">
+    <span class="text-xs font-semibold text-body-subtle">tone="color" — nền sáng</span>
+    <div class="flex flex-wrap items-center gap-6">
+      <ol-logo variant="full" tone="color" [height]="40" />
+      <ol-logo variant="mark" tone="color" [height]="40" />
+    </div>
+  </div>
+  <div class="flex flex-col gap-4 rounded-lg p-6" [style.background]="navyBg">
+    <span class="text-xs font-semibold text-white/80">tone="white" — nền tối / navy</span>
+    <div class="flex flex-wrap items-center gap-6">
+      <ol-logo variant="full" tone="white" [height]="40" />
+      <ol-logo variant="mark" tone="white" [height]="40" />
+    </div>
+  </div>
+</section>
+
+<!-- Chọn bản theo nền, không theo chế độ -->
+<section class="mb-8 rounded-lg border border-default bg-neutral-primary p-6">
+  <h2 class="mb-3 text-lg font-semibold text-heading">Chọn bản màu theo NỀN, không theo chế độ</h2>
+  <ul class="list-disc space-y-1 ps-5 text-sm text-body">
+    <li>
+      Nền luôn sáng (thẻ trắng, email, trang in) → <code>tone="color"</code>, kể cả khi người dùng
+      bật chế độ tối.
+    </li>
+    <li>Nền luôn tối hoặc màu brand → <code>tone="white"</code>.</li>
+    <li>
+      Menu <code>ol-app-nav</code> mặc định <code>logoTone="auto"</code>: chế độ sáng logo màu, chế
+      độ tối logo trắng.
+    </li>
+    <li>
+      Nền đổi theo chế độ (<code>bg-neutral-primary</code>, header trang) →
+      <code>tone="auto"</code>: sáng thì bản màu, <code>.dark</code> thì bản trắng.
+    </li>
+    <li>
+      Dài hay vuông: chỗ rộng dùng bản dài; ô hẹp (menu thu gọn 70px, favicon, avatar ứng dụng) dùng
+      bản vuông. Bản dài nhỏ dưới 24px thì chữ khó đọc — chuyển sang bản vuông.
+    </li>
+  </ul>
+</section>
+
+<app-doc-example
+  title="1. Dài và vuông"
+  description='variant="full" cho chỗ rộng, variant="mark" cho ô hẹp.'
+  [htmlCode]="variantsCode"
+  [tsCode]="importTs"
+>
+  <div class="flex flex-wrap items-center gap-6 py-2">
+    <ol-logo variant="full" tone="color" [height]="40" />
+    <ol-logo variant="mark" tone="color" [height]="40" />
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title='2. tone="auto" — đổi theo chế độ sáng/tối'
+  description="Bật chế độ tối của trang docs để thấy logo đổi sang bản trắng."
+  [htmlCode]="toneCode"
+  [tsCode]="importTs"
+>
+  <div class="flex flex-wrap items-center gap-6 py-2">
+    <ol-logo tone="auto" [height]="36" />
+    <ol-logo variant="mark" tone="auto" [height]="36" />
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="3. Logo trong ol-app-nav"
+  description="Mặc định dùng logo của kit (mở → dài, thu gọn → vuông). Đổi bằng logoTone, ảnh riêng qua logoSrc/logoMarkSrc, hoặc tự vẽ bằng ng-template olAppNavLogo — xem trang Sidebar."
+  [htmlCode]="appNavCode"
+>
+  <div class="flex flex-wrap items-start gap-4 py-2">
+    <div
+      class="flex h-16 w-[270px] items-center justify-center rounded-lg"
+      [style.background]="navyBg"
+    >
+      <ol-logo variant="full" tone="auto" [height]="32" />
+    </div>
+    <div class="flex size-16 items-center justify-center rounded-lg" [style.background]="navyBg">
+      <ol-logo variant="mark" tone="auto" [height]="40" />
+    </div>
+  </div>
+</app-doc-example>
+
+<app-doc-api-table componentName="OlLogo (ol-logo)" [properties]="api" />

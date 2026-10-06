@@ -24,7 +24,8 @@
 >
   <!--
     Ba phần khung tách thành component con: `sidebar/` · `headerbar/` ·
-    `mobile-sidebar/` (mỗi phần một thư mục con trong `main-layout/`).
+    (mỗi phần một thư mục con trong `main-layout/`); phần mobile (thanh đáy +
+    khay menu) do `ol-app-nav` vẽ trong `sidebar/`.
 
     ## Vì sao host có `contents` và `[&>*]:z-[1]`
 
@@ -40,12 +41,14 @@
     Hệ quả có sẵn từ trước: trên mobile header (`z-30`, nằm trong cột) nổi TRÊN
     lớp phủ của tấm menu.
   -->
-  <app-sidebar
+  <app-sidebars
     class="contents [&>*]:z-[1]"
     [config]="config()"
     [(collapsed)]="collapsed"
     [activeId]="activeId()"
+    [(menuOpen)]="menuOpen"
     (itemClick)="onItemClick($event)"
+    (userAction)="onUserAction($event)"
   />
 
   <!--
@@ -84,12 +87,6 @@
       <router-outlet />
     </main>
   </div>
-
-  <app-mobile-sidebar
-    class="contents [&>*]:z-[1]"
-    [activeId]="activeId()"
-    [(menuOpen)]="menuOpen"
-  />
 
   <!--
     ── BA PHẦN TỬ DÙNG CHUNG — mỗi thứ CHỈ MỘT trong cả ứng dụng ────────

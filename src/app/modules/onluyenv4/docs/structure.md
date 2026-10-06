@@ -49,8 +49,7 @@ onluyenv4/
 │   └── utils/                    hàm thuần: date · countdown · report-format · test-query …
 │
 ├── layouts/                   KHUNG
-│   ├── main-layout/              khung app: main-layout.* + sidebar/ · headerbar/(streak-menu/)
-│   │                                · mobile-sidebar/
+│   ├── main-layout/              khung app: main-layout.* + sidebars/ (khung; thu gọn thì menu con hiện nổi) + sidebars/sidebar-nav/ (ol-app-nav layout="auto" + ng-template: bộ chọn Quản trị/Giảng dạy, ô niên khoá, menu tài khoản) · headerbar/(streak-menu/); sidebars/menus/ = menu 6 vai (nav-menus.ts + menu-<vai>.ts, chỉ hằng — guard luật 2b)
 │   └── auth-layout/              khung trang ngoài ứng dụng (đăng nhập) — chỉ <router-outlet>
 │
 └── features/                  CHỨC NĂNG — slug tiếng Anh = URL = thư mục
@@ -182,8 +181,8 @@ thay cho `core/data/<màn>-data.ts`; component đọc qua `computed()` nên khô
   của `all-pages-health` → mỗi màn con phải có ca trong e2e của nhóm.
 - **Slug URL tiếng Anh kebab-case = tên thư mục.** URL không mang vai — trừ
   trang chủ: `/home-students` · `/home-teachers` · `/home-parents` (mục 6).
-- `route` trong `shared/models/nav-menus.ts` khớp `path` từng ký tự; `id` mục menu =
-  slug (spec `core/guards/role.guard.spec.ts` gác).
+- `route` trong `layouts/main-layout/sidebars/menus/nav-menus.ts` khớp `path` từng ký tự; `id` mục menu =
+  slug (spec `layouts/main-layout/sidebars/menus/nav-menus.spec.ts` gác).
 
 ---
 
@@ -209,7 +208,7 @@ Vai: `student` · `teacher` · `parent` (`shared/models/user-role.ts`).
 - `ROLE_GUARD_ENABLED = false` trong `core/guards/role.guard.ts` cho tới khi có đăng
   nhập thật — hiện vai luôn là học sinh, bật lên là giáo viên không vào được
   `/reports`.
-- Vai của từng route lấy đúng theo `nav-menus.ts`. Spec đối chiếu: mọi mục menu
+- Vai của từng route lấy đúng theo `nav-menus.ts`. Spec đối chiếu (`sidebars/menus/nav-menus.spec.ts`): mọi mục menu
   của vai X trỏ tới route mà X được vào.
 - Màn **khác hẳn theo vai** → màn cha `pages/<feature>/` chỉ có
   `<router-outlet>`, `<feature>.routes.ts` chuyển `''` sang màn của vai hiện

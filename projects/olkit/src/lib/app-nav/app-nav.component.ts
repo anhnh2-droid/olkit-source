@@ -1,11 +1,48 @@
-import { ChangeDetectionStrategy, Component, computed, input, model, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  contentChild,
+  effect,
+  inject,
+  input,
+  model,
+  output,
+  signal,
+} from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
+import { filter, map } from 'rxjs';
 import { OlAvatar } from '../avatar/avatar.component';
 import { OlBadge } from '../badge/badge.component';
+import { OlDropdown } from '../dropdown/dropdown.component';
+import { OlDropdownItem } from '../dropdown/dropdown-item.component';
 import { OlIcon } from '../icon/icon.component';
+import { OlLogo, type LogoTone } from '../logo/logo.component';
+import { OlOverlayContainer } from '../shared/services/overlay-container.service';
 import { OlTooltipDirective } from '../tooltip/tooltip.directive';
-import type { AppNavConfig, AppNavItem } from './app-nav.types';
+import {
+  OlAppNavFooterDef,
+  OlAppNavHeaderDef,
+  OlAppNavItemDef,
+  OlAppNavLogoDef,
+  OlAppNavUserDef,
+  OlAppNavUserMenuDef,
+  type AppNavItemContext,
+  type AppNavUserMenuContext,
+} from './app-nav-templates';
+import {
+  APP_NAV_DEFAULT_USER_ACTIONS,
+  type AppNavConfig,
+  type AppNavGroup,
+  type AppNavItem,
+  type AppNavItemVariant,
+  type AppNavLayout,
+  type AppNavUserAction,
+} from './app-nav.types';
+
+let nextId = 0;
 
 /**
  * `ol-app-nav` — menu điều hướng dọc của Ôn Luyện.
@@ -22,6 +59,21 @@ import type { AppNavConfig, AppNavItem } from './app-nav.types';
  *
  * Không gộp hai cái làm một: gộp thì `ol-sidebar` phải mang theo nền gradient
  * và bố cục ba vùng mà 90% nơi dùng không cần.
+ *
+ * ## Dữ liệu + template từng vùng
+ *
+ * Danh sách mục vẫn đi qua `config` (nạp từ JSON/API theo vai). Phần RUỘT của
+ * bốn vùng thay được bằng `<ng-template>` truyền vào — xem `app-nav-templates.ts`:
+ * `olAppNavItem` · `olAppNavLogo` · `olAppNavUser` · `olAppNavUserMenu`. Vỏ
+ * (liên kết, mục đang chọn, tooltip, mở/đóng popup) vẫn do component giữ.
+ *
+ * ## Mobile
+ *
+ * `layout="auto"`: dưới `md` menu dọc ẩn, thay bằng thanh đáy (`mobilePrimaryCount`
+ * mục đầu nhóm chính + nút Menu) và khay menu trượt lên chứa phần còn lại, thẻ
+ * tài khoản và menu tài khoản. Hai phần này `position: fixed` theo màn hình;
+ * muốn xem trước trong khung (trang docs) thì bọc khung bằng `transform` —
+ * phần tử `fixed` khi đó neo theo khung thay vì màn hình.
  *
  * ## Dữ liệu từ ngoài, không nhúng cứng
  *
@@ -44,10 +96,12 @@ import type { AppNavConfig, AppNavItem } from './app-nav.types';
   imports: [
     NgTemplateOutlet,
     RouterLink,
-    RouterLinkActive,
     OlIcon,
+    OlLogo,
     OlAvatar,
     OlBadge,
+    OlDropdown,
+    OlDropdownItem,
     OlTooltipDirective,
   ],
   templateUrl: './app-nav.component.html',
@@ -57,6 +111,64 @@ import type { AppNavConfig, AppNavItem } from './app-nav.types';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OlAppNav {
+  private readonly overlayContainer = inject(OlOverlayContainer);
+  private readonly router = inject(Router);
+
+  /**
+   * URL hiện tại (bỏ query/hash) — nguồn của mục đang chọn và nhánh tự mở.
+   *
+   * Không dùng `routerLinkActive` nữa: nó không biết `activeRoutes`, không cho
+   * biết mục CHA có con đang mở, và không chạy với mục cha (là nút, không có
+   * `routerLink`). Tự so URL thì một luật áp cho cả cây.
+   */
+  private readonly currentUrl = toSignal(
+    this.router.events.pipe(
+      filter((e): e is NavigationEnd => e instanceof NavigationEnd),
+      map((e) => e.urlAfterRedirects),
+    ),
+    { initialValue: this.router.url },
+  );
+
+  /** Id các mục cha đang mở. */
+  private readonly expandedIds = signal<ReadonlySet<string>>(new Set());
+
+  /** Hàm gỡ khay mobile khỏi ngăn xếp Escape. `null` khi khay đóng. */
+  private releaseEscape: (() => void) | null = null;
+
+  constructor() {
+    /**
+     * Vào trang nào thì mở sẵn nhánh chứa trang đó — người dùng mở link trực
+     * tiếp vẫn thấy mình đang ở đâu trong cây.
+     *
+     * Mỗi lần ĐỔI TRANG, các nhánh mở = đúng đường tới trang đó (THAY, không
+     * cộng dồn) — giữ luật "chỉ một nhánh mở mỗi cấp" kể cả khi điều hướng
+     * từ menu nổi, liên kết trong trang hay nút Back.
+     */
+    effect(() => {
+      this.currentUrl();
+      const ids = this.activeAncestorIds(this.allGroups().flatMap((g) => g.items));
+      this.expandedIds.update((set) =>
+        set.size === ids.length && ids.every((id) => set.has(id)) ? set : new Set(ids),
+      );
+    });
+
+    /**
+     * Khay mobile vào ngăn xếp Escape chung của thư viện khi mở, ra khi đóng.
+     *
+     * Không tự nghe `document:keydown.escape`: trình nghe chung chạy ở pha
+     * capture và chặn lan truyền, nên trình nghe riêng không bao giờ nhận
+     * được phím; và nếu có nhận thì một phím đóng MỌI lớp đang mở.
+     */
+    effect(() => {
+      if (this.mobileMenuOpen()) {
+        this.releaseEscape ??= this.overlayContainer.register(() => this.mobileMenuOpen.set(false));
+      } else {
+        this.releaseEscape?.();
+        this.releaseEscape = null;
+      }
+    });
+  }
+
   /** Danh sách menu và thẻ tài khoản. Xem `AppNavConfig`. */
   readonly config = input.required<AppNavConfig>();
 
@@ -76,8 +188,27 @@ export class OlAppNav {
    */
   readonly activeId = input<string | null>(null);
 
-  /** Ảnh logo. Bỏ trống thì dựng chữ "Ôn luyện" bằng text. */
+  /**
+   * Logo — ba cách, theo thứ tự ưu tiên:
+   *
+   * 1. `<ng-template olAppNavLogo let-collapsed>` — tự vẽ hoàn toàn.
+   * 2. `logoSrc` (+ `logoMarkSrc` khi thu gọn) — ảnh của nơi dùng.
+   * 3. Mặc định: `ol-logo` của kit — mở thì bản DÀI, thu gọn thì bản VUÔNG.
+   */
   readonly logoSrc = input<string>('');
+
+  /**
+   * Ảnh logo vuông khi thu gọn (khung 70px không đủ chỗ logo dài). Bỏ trống
+   * thì thu gọn vẫn dùng `logoSrc`, co vừa ô 40px.
+   */
+  readonly logoMarkSrc = input<string>('');
+
+  /**
+   * Tông logo của kit. Mặc định `auto`: chế độ sáng dùng logo MÀU, `.dark`
+   * dùng logo trắng (người dùng chốt 2026-10-06 — bản trước mặc định `white`
+   * ở cả hai chế độ). Muốn luôn trắng thì truyền `white`.
+   */
+  readonly logoTone = input<LogoTone>('auto');
 
   /** Chiều rộng khi mở. Figma: 270px. */
   readonly width = input<string>('270px');
@@ -88,8 +219,48 @@ export class OlAppNav {
   /** Phát khi bấm một mục. Mục có `route` thì router đã lo điều hướng. */
   readonly itemClick = output<AppNavItem>();
 
-  /** Phát khi bấm thẻ tài khoản — nơi dùng mở menu đổi tài khoản, đăng xuất. */
+  /**
+   * Phát khi bấm thẻ tài khoản (cả khi menu tài khoản mở ra sau đó). Giữ để
+   * tương thích các bản trước; chọn một mục trong menu thì nghe `userAction`.
+   */
   readonly userClick = output<void>();
+
+  /** Phát khi chọn một mục trong menu tài khoản — `profile`, `change-password`, `logout`… */
+  readonly userAction = output<AppNavUserAction>();
+
+  /** Popup tài khoản (desktop) đang mở. Hai chiều: `[(userMenuOpen)]`. */
+  readonly userMenuOpen = model<boolean>(false);
+
+  /**
+   * Bố cục theo bề ngang. Mặc định `desktop` — giữ nguyên hành vi các bản
+   * trước. `auto`: dưới `md` chuyển sang thanh đáy + khay menu. Xem `AppNavLayout`.
+   */
+  readonly layout = input<AppNavLayout>('desktop');
+
+  /**
+   * Số mục lên thanh đáy mobile (đầu nhóm `main`); ô cuối luôn là nút Menu.
+   *
+   * Bốn: màn 375px chia 5 ô mỗi ô 75px — vừa icon 24px và một dòng nhãn 10px.
+   * Sáu ô thì mỗi ô 62px, nhãn bắt đầu bị cắt.
+   */
+  readonly mobilePrimaryCount = input<number>(4);
+
+  /** Khay menu mobile đang mở. Hai chiều: `[(mobileMenuOpen)]` — khung đóng khi chuyển trang. */
+  readonly mobileMenuOpen = model<boolean>(false);
+
+  /** Chữ trên nút Menu của thanh đáy. */
+  readonly mobileMenuLabel = input<string>('Menu');
+
+  // ── Template truyền vào ─────────────────────────────────────────────
+  readonly itemDef = contentChild(OlAppNavItemDef);
+  readonly headerDef = contentChild(OlAppNavHeaderDef);
+  readonly footerDef = contentChild(OlAppNavFooterDef);
+  readonly logoDef = contentChild(OlAppNavLogoDef);
+  readonly userDef = contentChild(OlAppNavUserDef);
+  readonly userMenuDef = contentChild(OlAppNavUserMenuDef);
+
+  /** Id khay mobile — `aria-controls` của nút Menu trỏ vào. */
+  readonly sheetId = `ol-app-nav-sheet-${nextId++}`;
 
   /**
    * Hiện thanh kéo (rail) ở mép phải để thu gọn / mở lại.
@@ -102,12 +273,16 @@ export class OlAppNav {
   /** Chữ trên tooltip của thanh kéo, đổi theo trạng thái. */
   readonly railLabel = computed(() => (this.collapsed() ? 'Mở rộng' : 'Thu gọn'));
 
-  /** Mục của phần trên. */
-  readonly mainItems = computed<AppNavItem[]>(() =>
-    this.config()
-      .groups.filter((g) => g.section === 'main')
-      .flatMap((g) => g.items),
+  /** Mọi nhóm, giữ thứ tự khai. */
+  private readonly allGroups = computed<AppNavGroup[]>(() => this.config().groups);
+
+  /** Nhóm phần trên — vẽ theo nhóm để hiện `label`. */
+  readonly mainGroups = computed<AppNavGroup[]>(() =>
+    this.allGroups().filter((g) => g.section === 'main' && g.items.length > 0),
   );
+
+  /** Mục gốc của phần trên, phẳng (cho thanh đáy mobile). */
+  readonly mainItems = computed<AppNavItem[]>(() => this.mainGroups().flatMap((g) => g.items));
 
   /** Mục của phần dưới, nằm sát thẻ tài khoản. */
   readonly footerItems = computed<AppNavItem[]>(() =>
@@ -115,6 +290,215 @@ export class OlAppNav {
       .groups.filter((g) => g.section === 'footer')
       .flatMap((g) => g.items),
   );
+
+  /**
+   * Mục lên thanh đáy mobile: `mobilePrimaryCount` mục gốc ĐẦU TIÊN của phần
+   * trên mà có `route` và KHÔNG có con — ô thanh đáy là một cú chạm điều
+   * hướng, không chứa được menu con. Mục cha vào khay.
+   */
+  readonly primaryItems = computed(() =>
+    this.mainItems()
+      .filter((i) => !!i.route && !i.children?.length)
+      .slice(0, this.mobilePrimaryCount()),
+  );
+
+  /**
+   * Nhóm vào khay mobile: mọi nhóm (kể cả `footer` — dưới `md` không còn menu
+   * dọc nào chứa chúng), bỏ các mục đã lên thanh đáy, giữ tiêu đề nhóm.
+   */
+  readonly sheetGroups = computed<AppNavGroup[]>(() => {
+    const onBar = new Set(this.primaryItems().map((i) => i.id));
+    return [...this.mainGroups(), ...this.allGroups().filter((g) => g.section === 'footer')]
+      .map((g) => ({ ...g, items: g.items.filter((i) => !onBar.has(i.id)) }))
+      .filter((g) => g.items.length > 0);
+  });
+
+  /** Phần còn lại, phẳng — giữ cho nơi dùng đã đọc trước đây. */
+  readonly overflowItems = computed(() => this.sheetGroups().flatMap((g) => g.items));
+
+  /**
+   * Khoảng cách popup tài khoản → thẻ, để popup nằm HẲN ngoài sidebar, cách
+   * mép 8px. Thẻ thụt trong sidebar: mở rộng đệm 16px (`px-4`, bản gọn);
+   * thu gọn nút giữa khung 70px còn 15px. Đo 2026-10-06 sau bản gọn: khe 8px
+   * ở cả hai trạng thái (offset 8 cố định từng làm popup chồng mép sidebar).
+   */
+  readonly userMenuOffset = computed(() => (this.collapsed() ? 23 : 24));
+
+  /** Menu tài khoản đã chốt: `user.actions`, hoặc mặc định khi không khai. */
+  readonly userActions = computed<readonly AppNavUserAction[]>(
+    () => this.config().user?.actions ?? APP_NAV_DEFAULT_USER_ACTIONS,
+  );
+
+  /** Class menu dọc theo `layout`. */
+  readonly railDisplay = computed(() => {
+    switch (this.layout()) {
+      case 'mobile':
+        return 'hidden';
+      case 'auto':
+        return 'hidden md:flex';
+      default:
+        return 'flex';
+    }
+  });
+
+  /** Có vẽ thanh đáy + khay không, và ẩn từ `md` khi `auto`. */
+  readonly hasMobile = computed(() => this.layout() !== 'desktop');
+  readonly mobileDisplay = computed(() => (this.layout() === 'auto' ? 'md:hidden' : ''));
+
+  /** Ngữ cảnh template một mục. */
+  itemContext(item: AppNavItem, variant: AppNavItemVariant, level = 1): AppNavItemContext {
+    return {
+      $implicit: item,
+      collapsed: variant === 'rail' && this.collapsed(),
+      active: this.isItemActive(item),
+      variant,
+      level,
+      expanded: this.isExpanded(item),
+    };
+  }
+
+  /** Ngữ cảnh khe đầu / chân menu. */
+  slotContext(variant: 'rail' | 'sheet') {
+    const collapsed = variant === 'rail' && this.collapsed();
+    return { $implicit: collapsed, collapsed, variant };
+  }
+
+  // ── Cây: đang chọn · nhánh mở ────────────────────────────────────────
+
+  /** Bỏ query/hash và `/` cuối — `/a/b/?x=1#y` → `/a/b`. */
+  private static normalize(url: string): string {
+    const path = url.split(/[?#]/)[0].replace(/\/+$/, '');
+    return path || '/';
+  }
+
+  /** `route` khớp URL hiện tại: đúng hệt, hoặc URL nằm dưới nó (`route/…`). `/` chỉ khớp đúng. */
+  isRouteActive(route: string): boolean {
+    const current = OlAppNav.normalize(this.currentUrl());
+    const target = OlAppNav.normalize(route);
+    if (target === '/') return current === '/';
+    return current === target || current.startsWith(target + '/');
+  }
+
+  /**
+   * Mục đang chọn: `activeId` trùng, hoặc `route` / `activeRoutes` khớp URL.
+   * Mục CHA không bao giờ "đang chọn" — trang nằm ở con; cha chỉ được đánh
+   * dấu "chứa mục đang chọn" (`hasActiveChild`).
+   */
+  isItemActive(item: AppNavItem): boolean {
+    if (item.children?.length) return false;
+    if (this.activeId() === item.id) return true;
+    return [item.route, ...(item.activeRoutes ?? [])].some((r) => !!r && this.isRouteActive(r));
+  }
+
+  /** Mục có con (cháu…) đang chọn. */
+  hasActiveChild(item: AppNavItem): boolean {
+    return (item.children ?? []).some((c) => this.isItemActive(c) || this.hasActiveChild(c));
+  }
+
+  isExpanded(item: AppNavItem): boolean {
+    return !!item.children?.length && this.expandedIds().has(item.id);
+  }
+
+  /**
+   * Mở / đóng một nhánh (menu dọc đang mở, hoặc khay mobile).
+   *
+   * Kiểu ACCORDION — mỗi cấp chỉ một nhánh mở: mở một mục thì đóng các mục
+   * CÙNG CẤP (kèm mọi nhánh con của chúng). Cấp 1 tính chung mọi nhóm, cả
+   * nhóm `footer`; cấp 2 · 3 tính trong cùng mục cha. Menu dài (Quản trị
+   * trường 5 nhóm) mà mở nhiều nhánh một lúc thì cuộn mãi không hết.
+   */
+  toggleExpand(item: AppNavItem): void {
+    this.expandedIds.update((set) => {
+      const next = new Set(set);
+      if (next.has(item.id)) {
+        for (const id of AppNavTreeIds.subtree(item)) next.delete(id);
+        return next;
+      }
+      const roots = this.allGroups().flatMap((g) => g.items);
+      for (const sibling of AppNavTreeIds.siblings(roots, item.id)) {
+        if (sibling.id === item.id) continue;
+        for (const id of AppNavTreeIds.subtree(sibling)) next.delete(id);
+      }
+      next.add(item.id);
+      return next;
+    });
+  }
+
+  // ── Menu nổi khi thu gọn ─────────────────────────────────────────────
+  //
+  // Thu gọn 70px không có chỗ cho menu con. Rê chuột (hoặc bấm / Enter) vào
+  // mục cha thì menu con hiện NỔI bên phải. Không mở rộng cả menu dọc.
+  //
+  // Tự giữ trạng thái mở thay vì `trigger="hover"` của `ol-dropdown`: panel
+  // của nó treo ra `body`, nên chuột đi từ nút sang panel là rời vùng nghe
+  // của dropdown và panel đóng giữa đường. Ở đây cả nút lẫn ruột panel (ruột
+  // là template của chính component này) cùng huỷ hẹn giờ đóng.
+
+  /** Id mục cha đang mở menu nổi. */
+  readonly flyoutId = signal<string | null>(null);
+  private flyoutCloseTimer: ReturnType<typeof setTimeout> | null = null;
+
+  /** Rê vào nút hoặc panel: mở (và huỷ hẹn đóng). */
+  openFlyout(id: string): void {
+    this.cancelFlyoutClose();
+    this.flyoutId.set(id);
+  }
+
+  cancelFlyoutClose(): void {
+    if (this.flyoutCloseTimer) clearTimeout(this.flyoutCloseTimer);
+    this.flyoutCloseTimer = null;
+  }
+
+  /** Rời nút hoặc panel: đóng sau 150ms — đủ để chuột băng qua khe giữa hai cái. */
+  scheduleFlyoutClose(): void {
+    this.cancelFlyoutClose();
+    this.flyoutCloseTimer = setTimeout(() => {
+      this.flyoutCloseTimer = null;
+      this.flyoutId.set(null);
+    }, 150);
+  }
+
+  /** `ol-dropdown` báo mở/đóng (bấm nút, bấm ra ngoài, Esc). */
+  onFlyoutOpenChange(id: string, open: boolean): void {
+    this.cancelFlyoutClose();
+    this.flyoutId.set(open ? id : this.flyoutId() === id ? null : this.flyoutId());
+  }
+
+  /** Chọn một mục trong menu nổi: đóng menu, phát `itemClick` (router lo điều hướng). */
+  onFlyoutSelect(item: AppNavItem): void {
+    this.cancelFlyoutClose();
+    this.flyoutId.set(null);
+    this.onItemClick(item);
+  }
+
+  /** Id mọi mục cha nằm trên đường tới mục đang chọn. */
+  private activeAncestorIds(items: readonly AppNavItem[]): string[] {
+    const out: string[] = [];
+    for (const item of items) {
+      if (!item.children?.length) continue;
+      if (this.hasActiveChild(item)) out.push(item.id);
+      out.push(...this.activeAncestorIds(item.children));
+    }
+    return out;
+  }
+
+  /** Ngữ cảnh template menu tài khoản — popup desktop và khay mobile. */
+  readonly userMenuPopupContext = computed(() => this.buildUserMenuContext('popup'));
+  readonly userMenuSheetContext = computed(() => this.buildUserMenuContext('sheet'));
+
+  private buildUserMenuContext(variant: 'popup' | 'sheet'): AppNavUserMenuContext | null {
+    const user = this.config().user;
+    if (!user) return null;
+    return {
+      $implicit: user,
+      actions: this.userActions(),
+      initials: this.userInitials(),
+      select: (action) => this.onUserAction(action),
+      close: () =>
+        variant === 'popup' ? this.userMenuOpen.set(false) : this.mobileMenuOpen.set(false),
+      variant,
+    };
+  }
 
   /** Đường kẻ chỉ vẽ khi phần dưới có mục — không thì thừa một vạch. */
   readonly showDivider = computed(() => this.footerItems().length > 0);
@@ -134,7 +518,7 @@ export class OlAppNav {
    * Gộp vào MỘT chuỗi thay vì nhiều `[class.x]`: hai binding cùng tên thuộc
    * tính thì cái sau thắng, cái trước mất im lặng.
    */
-  itemClasses(item: AppNavItem): string {
+  itemClasses(item: AppNavItem, level = 1): string {
     /**
      * `rounded-md` = 12px theo Figma `ol-app-sidebar-item` (#5301:338).
      *
@@ -152,13 +536,48 @@ export class OlAppNav {
      * Nên khi thu gọn: đệm ngang về 0, `justify-center`, và mục rộng đúng ô
      * vuông 44px cho đều với chiều cao.
      */
-    const base = this.collapsed()
-      ? 'mx-auto flex size-11 shrink-0 items-center justify-center rounded-md text-base transition-colors ol-app-nav-item'
-      : 'flex h-11 items-center gap-2 rounded-md p-2.5 text-base transition-colors ol-app-nav-item';
+    /**
+     * GỌN (người dùng chọn 2026-10-06, lệch Figma 44px có chủ ý; bản 36px/14px
+     * "bé quá"): MỌI cấp cao 40px (`h-10`), chữ 16px — cha và con bằng nhau.
+     * Cấp 1 đệm ngang 10px; cấp 2 · 3 không icon, thụt 40 · 56px để chữ thẳng
+     * hàng chữ cấp 1 (đệm 10 + icon 20 + khe 10 = 40). Thu gọn: ô vuông 40px.
+     */
+    const base =
+      level > 1
+        ? `flex h-10 items-center gap-2.5 rounded-md pe-2.5 text-base transition-colors ol-app-nav-item ${level === 2 ? 'ps-10' : 'ps-14'}`
+        : this.collapsed()
+          ? 'mx-auto flex size-10 shrink-0 items-center justify-center rounded-md text-base transition-colors ol-app-nav-item'
+          : 'flex h-10 items-center gap-2.5 rounded-md px-2.5 text-base transition-colors ol-app-nav-item';
     if (item.disabled) return `${base} opacity-40 pointer-events-none`;
 
-    const active = this.activeId() === item.id;
-    return active
+    /**
+     * Mục CHA — ba trạng thái, nền vàng luôn để dành cho trang đang xem:
+     *
+     *   thu gọn + chứa trang đang xem   tô như mục chọn (con bị giấu, chỉ còn
+     *                                   cha để chỉ chỗ)
+     *   đang MỞ                         giữ nền nổi + chữ đậm — người dùng
+     *                                   yêu cầu 2026-10-06: trước chỉ có nền
+     *                                   khi rê chuột, rời chuột là không thấy
+     *                                   nhánh nào đang mở. Cấp 1 nền
+     *                                   brand-600 (như hover); cấp 2 nền trắng
+     *                                   10% để phân cấp
+     *   đóng + chứa trang đang xem      chữ đậm
+     */
+    if (item.children?.length) {
+      if (this.collapsed() && level === 1 && this.hasActiveChild(item)) {
+        return `${base} ol-app-nav-item-active font-medium`;
+      }
+      if (this.isExpanded(item) && !this.collapsed()) {
+        return level === 1
+          ? `${base} ol-app-nav-item-open cursor-pointer font-semibold bg-[var(--bg-app-nav-hover,#5168ac)]`
+          : `${base} ol-app-nav-item-open cursor-pointer font-semibold bg-white/10 hover:bg-[var(--bg-app-nav-hover,#5168ac)]`;
+      }
+      return this.hasActiveChild(item)
+        ? `${base} cursor-pointer font-semibold hover:bg-[var(--bg-app-nav-hover,#5168ac)]`
+        : `${base} cursor-pointer hover:bg-[var(--bg-app-nav-hover,#5168ac)]`;
+    }
+
+    return this.isItemActive(item)
       ? `${base} ol-app-nav-item-active font-medium`
       : `${base} cursor-pointer hover:bg-[var(--bg-app-nav-hover,#5168ac)]`;
   }
@@ -179,12 +598,104 @@ export class OlAppNav {
     return lastTwo.map((w) => w[0]?.toUpperCase() ?? '').join('');
   });
 
+  /** Nút thẻ tài khoản ở đáy menu dọc. */
+  /**
+   * Nút thẻ tài khoản ở đáy menu dọc.
+   *
+   * Mở rộng: đệm phải 10px (`pe-2.5`, bằng đệm mục menu phía trên) — bản trước
+   * `p-1` 4px làm mũi tên dính sát viền bo (người dùng chỉ ra 2026-10-06).
+   * Đang mở menu tài khoản thì GIỮ nền nổi như mục cha đang mở.
+   */
+  userCardClasses(): string {
+    const open = this.userMenuOpen() ? ' bg-[var(--bg-app-nav-hover,#5168ac)]' : '';
+    const base =
+      'group/user flex cursor-pointer items-center rounded-md transition-colors hover:bg-[var(--bg-app-nav-hover,#5168ac)]' +
+      open;
+    return this.collapsed()
+      ? `${base} justify-center p-1`
+      : `${base} w-full gap-2.5 py-1.5 ps-1.5 pe-2.5 text-start`;
+  }
+
+  /** Một ô thanh đáy mobile. Mục có route thì `routerLinkActive` tô thêm `text-fg-brand`. */
+  barItemClasses(item: AppNavItem): string {
+    const base =
+      'flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 py-2 transition-colors';
+    if (item.disabled) return `${base} opacity-40 pointer-events-none text-body-subtle`;
+    return this.isItemActive(item)
+      ? `${base} text-fg-brand`
+      : `${base} text-body-subtle hover:text-heading`;
+  }
+
+  /** Một dòng trong khay mobile. */
+  sheetItemClasses(item: AppNavItem, level = 1): string {
+    const indent = level === 1 ? 'ps-4' : level === 2 ? 'ps-12' : 'ps-16';
+    const base = `flex w-full cursor-pointer items-center gap-3 py-3 pe-4 text-start transition-colors ${indent}`;
+    if (item.disabled) return `${base} opacity-40 pointer-events-none text-body`;
+    if (item.children?.length) {
+      // Đang mở: nền xám nhạt + chữ đậm (cùng luật với menu dọc).
+      if (this.isExpanded(item)) return `${base} bg-neutral-secondary font-semibold text-heading`;
+      return this.hasActiveChild(item)
+        ? `${base} font-semibold text-heading hover:bg-neutral-secondary`
+        : `${base} text-body hover:bg-neutral-secondary`;
+    }
+    return this.isItemActive(item)
+      ? `${base} bg-brand-softer text-fg-brand`
+      : `${base} text-body hover:bg-neutral-secondary`;
+  }
+
+  /**
+   * Một mục menu tài khoản trong khay. Mục `danger` đổi CẢ nền lẫn chữ khi
+   * hover: `text-fg-danger` trên `bg-danger-soft` chỉ đạt 4,09 (dưới AA 4,5),
+   * nên chữ kéo xuống `fg-danger-strong` cho khớp nền.
+   */
+  sheetActionClasses(action: AppNavUserAction): string {
+    const base =
+      'flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-start transition-colors';
+    return action.danger
+      ? `${base} text-fg-danger hover:bg-danger-soft hover:text-fg-danger-strong`
+      : `${base} text-body hover:bg-neutral-secondary`;
+  }
+
   onItemClick(item: AppNavItem): void {
     if (item.disabled) return;
+    if (item.children?.length) {
+      this.toggleExpand(item);
+      return;
+    }
+    this.mobileMenuOpen.set(false);
     this.itemClick.emit(item);
+  }
+
+  /** Chọn một mục menu tài khoản — đóng popup/khay rồi phát cho nơi dùng. */
+  onUserAction(action: AppNavUserAction): void {
+    this.userMenuOpen.set(false);
+    this.mobileMenuOpen.set(false);
+    this.userAction.emit(action);
+  }
+
+  toggleMobileMenu(): void {
+    this.mobileMenuOpen.update((v) => !v);
   }
 
   toggle(): void {
     this.collapsed.update((v) => !v);
   }
 }
+
+/** Tra cứu trong cây mục — tách khỏi component để đọc gọn. */
+const AppNavTreeIds = {
+  /** Id của mục và mọi con cháu. */
+  subtree(item: AppNavItem): string[] {
+    return [item.id, ...(item.children ?? []).flatMap((c) => AppNavTreeIds.subtree(c))];
+  },
+
+  /** Danh sách anh em (cùng cấp, cùng cha) chứa mục `id`; rỗng nếu không thấy. */
+  siblings(items: readonly AppNavItem[], id: string): readonly AppNavItem[] {
+    if (items.some((i) => i.id === id)) return items;
+    for (const item of items) {
+      const found = AppNavTreeIds.siblings(item.children ?? [], id);
+      if (found.length) return found;
+    }
+    return [];
+  },
+};

@@ -18,7 +18,19 @@ import { OlPositioningService } from '../shared/services/positioning.service';
 import { OlOverlayContainer } from '../shared/services/overlay-container.service';
 
 export type DropdownPlacement =
-  'bottom' | 'top' | 'left' | 'right' | 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end';
+  | 'bottom'
+  | 'top'
+  | 'left'
+  | 'right'
+  | 'bottom-start'
+  | 'bottom-end'
+  | 'top-start'
+  | 'top-end'
+  /** Mở sang bên, căn mép trên / dưới theo nút — vd. menu tài khoản ở đáy sidebar (`right-end`). */
+  | 'right-start'
+  | 'right-end'
+  | 'left-start'
+  | 'left-end';
 /**
  * `context` là menu chuột phải. Nó KHÔNG neo vào nút trigger như hai kiểu kia
  * mà neo vào chỗ con trỏ — nên có thêm một mốc ẩn 0×0 di chuyển theo chuột.
@@ -83,6 +95,12 @@ export class OlDropdown {
   readonly appendTo = input<'body' | null>('body');
 
   readonly placement = input<DropdownPlacement>('bottom-start');
+  /**
+   * Khoảng cách (px) từ nút tới panel. Mặc định 8. Tăng khi nút nằm thụt
+   * trong một khung mà panel phải mọc RA NGOÀI khung — vd. thẻ tài khoản trong
+   * `ol-app-nav` (đệm 20px) mở sang phải phải vượt qua mép sidebar.
+   */
+  readonly offset = input<number>(8);
   readonly trigger = input<DropdownTrigger>('click');
   readonly autoClose = input<DropdownAutoClose>(true);
   readonly disabled = input<boolean>(false);
@@ -140,7 +158,7 @@ export class OlDropdown {
 
       const options = {
         placement: this.placement(),
-        offset: 8,
+        offset: this.offset(),
         flip: true,
         shift: true,
       };

@@ -2,7 +2,7 @@ import { Component, provideZonelessChangeDetection, signal } from '@angular/core
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { OlSegmented, SegmentedOption } from './segmented.component';
+import { OlSegmented, SegmentedOption, type SegmentedVariant } from './segmented.component';
 
 const OPTIONS: SegmentedOption[] = [
   { value: 'off', label: 'Bật tắt' },
@@ -35,6 +35,22 @@ class Host {
 class FormHost {
   options = OPTIONS;
   ctrl = new FormControl<string | number | null>('a');
+}
+
+@Component({
+  standalone: true,
+  imports: [OlSegmented],
+  template: `<ol-segmented
+    [options]="options"
+    value="off"
+    [variant]="variant()"
+    [trackClass]="trackClass()"
+  />`,
+})
+class ColorHost {
+  options = OPTIONS;
+  variant = signal<SegmentedVariant>('default');
+  trackClass = signal('');
 }
 
 describe('OlSegmented', () => {
@@ -178,6 +194,49 @@ describe('OlSegmented', () => {
         expect.arrayContaining(['bg-danger-soft', 'text-fg-danger-strong', 'ring-danger-subtle']),
       );
       expect(radios()[0].classList).not.toContain('bg-success-soft');
+    });
+  });
+
+  describe('variant / trackClass — màu khung theo nền', () => {
+    const parts = (el: HTMLElement) => {
+      const radios = [...el.querySelectorAll<HTMLElement>('[role=radio]')];
+      return {
+        track: el.querySelector('[role=radiogroup]') as HTMLElement,
+        checked: radios.find((r) => r.getAttribute('aria-checked') === 'true')!,
+        idle: radios.find(
+          (r) => r.getAttribute('aria-checked') === 'false' && !r.hasAttribute('disabled'),
+        )!,
+      };
+    };
+    const mountColor = async (variant: SegmentedVariant, trackClass = '') => {
+      const { fixture, el } = await mount(ColorHost);
+      fixture.componentInstance.variant.set(variant);
+      fixture.componentInstance.trackClass.set(trackClass);
+      await fixture.whenStable();
+      return parts(el);
+    };
+
+    it('đối chứng dương: mặc định rãnh xám, chữ mục chưa chọn text-body', async () => {
+      const { track, idle } = await mountColor('default');
+      expect(track.className).toContain('bg-neutral-tertiary');
+      expect(idle.className).toContain('text-body');
+    });
+
+    it('inverse: rãnh trắng 15% lộ nền; mục chọn nền trắng + chữ brand-900 ghim; mục khác chữ trắng', async () => {
+      const { track, checked, idle } = await mountColor('inverse');
+      expect(track.className).toContain('bg-white/15');
+      expect(track.className).not.toContain('bg-neutral-tertiary');
+      expect(checked.className).toContain('bg-white');
+      expect(checked.className).toContain('text-[var(--color-brand-900');
+      expect(idle.className).toContain('text-white/85');
+      expect(idle.className).not.toContain('text-body');
+    });
+
+    it('trackClass thay nền khung của variant, mục chọn giữ nguyên', async () => {
+      const { track, checked } = await mountColor('inverse', 'bg-brand');
+      expect(track.className).toContain('bg-brand');
+      expect(track.className).not.toContain('bg-white/15');
+      expect(checked.className).toContain('bg-white');
     });
   });
 });

@@ -1,0 +1,11 @@
+<!--
+  `auto` vẽ cả hai bản: bản màu ẩn trong `.dark`, bản trắng chỉ hiện trong
+  `.dark`. Hai bản có id gradient khác nhau nên bản bị ẩn không kéo bản đang
+  hiện mất màu.
+-->
+@if (colorSvg(); as svg) {
+  <span [class]="colorClass()" data-tone="color" [innerHTML]="svg"></span>
+}
+@if (whiteSvg(); as svg) {
+  <span [class]="whiteClass()" data-tone="white" [innerHTML]="svg"></span>
+}

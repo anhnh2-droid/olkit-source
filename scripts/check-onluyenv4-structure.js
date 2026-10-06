@@ -162,6 +162,19 @@ function expectedHome(fileName, source) {
   return 'shared/models';
 }
 
+/**
+ * Luật 2b: `layouts/<khung>/…/menus/` — dữ liệu menu đặt CẠNH sidebar (người
+ * dùng chọn 2026-10-06). Chỉ chứa hằng/kiểu (cùng loại `shared/models`) và
+ * spec; component, hàm, service, JSON vẫn xếp theo luật 3. Trả lỗi hoặc null.
+ */
+function menusFileError(fileName, source) {
+  if (fileName.endsWith('.spec.ts')) return null;
+  if (!fileName.endsWith('.ts')) return 'menus/ chỉ chứa .ts';
+  if (/@Component\s*\(/.test(stripComments(source))) return 'menus/ không chứa component';
+  const home = expectedHome(fileName, source);
+  return home === 'shared/models' ? null : `menus/ chỉ chứa hằng/kiểu — file này thuộc ${home}/`;
+}
+
 /** Đối chứng dương cho bộ xếp loại. */
 function selfTest() {
   const samples = [
@@ -187,12 +200,22 @@ function selfTest() {
     ],
   ];
   const wrong = samples.filter(([n, s, want]) => expectedHome(n, s) !== want);
+  const menuSamples = [
+    ['menu-a.ts', 'export const A_MENU: AppNavConfig = { groups: [] };', true],
+    ['nav-menus.spec.ts', "it('x', () => {});", true],
+    ['menu-b.ts', 'export function build() {}', false],
+    ['menu-c.ts', "@Component({ selector: 'x' })\nexport class C {}", false],
+    ['menu.json', '{}', false],
+  ];
+  for (const [n, src, ok] of menuSamples)
+    if ((menusFileError(n, src) === null) !== ok)
+      wrong.push([n, src, ok ? 'menus/ nhận' : 'menus/ chặn']);
   if (wrong.length) {
     console.error('KHÔNG ĐẠT: bộ xếp loại sai trên mẫu đối chứng:');
     for (const [n, , want] of wrong) console.error(`  ${n}: muốn ${want}`);
     process.exit(1);
   }
-  return samples.length;
+  return samples.length + menuSamples.length;
 }
 
 /** Đường dẫn import tương đối → file `.ts` thật (hoặc null). */
@@ -279,7 +302,10 @@ function checkComponentDir(f, nestedParts, where) {
 for (const f of all) {
   const r = rel(f);
   const parts = r.split('/');
-  if (parts[0] === 'layouts') {
+  if (parts[0] === 'layouts' && parts.length >= 4 && parts[parts.length - 2] === 'menus') {
+    const err = menusFileError(path.basename(f), fs.readFileSync(f, 'utf8'));
+    if (err) errors.push(`${r}: ${err}`);
+  } else if (parts[0] === 'layouts') {
     if (parts.length < 3)
       errors.push(`${r}: layouts/ chỉ chứa thư mục khung (main-layout/, auth-layout/…)`);
     else checkComponentDir(f, parts.slice(1), 'layouts/');
