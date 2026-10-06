@@ -694,14 +694,19 @@
     <span class="flex min-w-0 flex-1 flex-col gap-0.5 text-white">
       <span class="truncate text-sm font-semibold">{{ user.name }}</span>
       @if (user.subtitle) {
-        <span class="truncate text-xs">{{ user.subtitle }}</span>
+        <span class="truncate text-xs text-white/80">{{ user.subtitle }}</span>
       }
     </span>
+    <!--
+      Mũi tên CHỈ SANG PHẢI — menu tài khoản mở sang phải cạnh sidebar
+      (`right-end`); mũi tên xuống của bản trước chỉ sai hướng. Rê chuột / đang
+      mở thì nhích 2px sang phải báo hướng mở.
+    -->
     <ol-icon
-      name="alt-arrow-down"
+      name="alt-arrow-right"
       size="xs"
-      class="shrink-0 text-white transition-transform duration-200"
-      [class.rotate-180]="userMenuOpen()"
+      class="shrink-0 text-white/80 transition-transform duration-200 group-hover/user:translate-x-0.5"
+      [class.translate-x-0.5]="userMenuOpen()"
     />
   }
 </ng-template>

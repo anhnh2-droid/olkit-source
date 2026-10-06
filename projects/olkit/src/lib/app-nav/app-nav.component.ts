@@ -572,10 +572,21 @@ export class OlAppNav {
   });
 
   /** Nút thẻ tài khoản ở đáy menu dọc. */
+  /**
+   * Nút thẻ tài khoản ở đáy menu dọc.
+   *
+   * Mở rộng: đệm phải 10px (`pe-2.5`, bằng đệm mục menu phía trên) — bản trước
+   * `p-1` 4px làm mũi tên dính sát viền bo (người dùng chỉ ra 2026-10-06).
+   * Đang mở menu tài khoản thì GIỮ nền nổi như mục cha đang mở.
+   */
   userCardClasses(): string {
+    const open = this.userMenuOpen() ? ' bg-[var(--bg-app-nav-hover,#5168ac)]' : '';
     const base =
-      'flex cursor-pointer items-center rounded-md transition-colors hover:bg-[var(--bg-app-nav-hover,#5168ac)]';
-    return this.collapsed() ? `${base} justify-center p-1` : `${base} w-full gap-2 p-1 text-start`;
+      'group/user flex cursor-pointer items-center rounded-md transition-colors hover:bg-[var(--bg-app-nav-hover,#5168ac)]' +
+      open;
+    return this.collapsed()
+      ? `${base} justify-center p-1`
+      : `${base} w-full gap-2.5 py-1.5 ps-1.5 pe-2.5 text-start`;
   }
 
   /** Một ô thanh đáy mobile. Mục có route thì `routerLinkActive` tô thêm `text-fg-brand`. */
