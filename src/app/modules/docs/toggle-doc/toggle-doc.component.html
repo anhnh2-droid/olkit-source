@@ -260,6 +260,20 @@
         <ol-segmented [options]="gradeOptions" [(value)]="grade" ariaLabel="Kết quả chấm" />
       </div>
       <div>
+        <span class="block text-xs font-semibold text-body-subtle mb-2"
+          >variant="inverse" — trên nền tối / màu</span
+        >
+        <!-- Nền navy của ol-app-nav: rãnh trong suốt lộ màu nền, mục chọn nền trắng -->
+        <div class="rounded-lg bg-[var(--bg-app-nav-to,#0f2977)] p-3">
+          <ol-segmented
+            variant="inverse"
+            [options]="workspaceOptions"
+            [(value)]="workspace"
+            ariaLabel="Không gian làm việc"
+          />
+        </div>
+      </div>
+      <div>
         <span class="block text-xs font-semibold text-body-subtle mb-2">disabled cả nhóm</span>
         <ol-segmented
           [options]="viewOptions"

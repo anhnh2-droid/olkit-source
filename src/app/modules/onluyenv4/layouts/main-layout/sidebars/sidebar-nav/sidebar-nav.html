@@ -21,9 +21,15 @@
     @if (!collapsed && (workspaceOptions().length > 1 || showSchoolYear())) {
       <div class="flex flex-col gap-2">
         @if (workspaceOptions().length > 1) {
+          <!--
+            Menu dọc nền navy: `variant="inverse"` — rãnh trong suốt lộ màu nền,
+            mục chọn nền trắng (theo mẫu người dùng 2026-10-06). Khay mobile nền
+            sáng: kiểu mặc định.
+          -->
           <ol-segmented
             [options]="workspaceOptions()"
             [value]="workspace()"
+            [variant]="variant === 'rail' ? 'inverse' : 'default'"
             [fullWidth]="true"
             size="sm"
             ariaLabel="Không gian làm việc"

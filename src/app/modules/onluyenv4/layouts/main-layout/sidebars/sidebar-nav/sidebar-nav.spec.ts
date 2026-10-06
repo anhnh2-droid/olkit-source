@@ -54,6 +54,14 @@ describe('SidebarNav', () => {
       expect(seg.textContent).toContain('Giảng dạy');
     });
 
+    it('trên menu dọc dùng tông inverse: rãnh trong suốt lộ nền navy, mục chọn nền trắng', () => {
+      auth.setRole('school-admin');
+      render();
+      const seg = rail().querySelector('ol-segmented')!;
+      expect(seg.querySelector('[role=radiogroup]')!.className).toContain('bg-white/15');
+      expect(seg.querySelector('[aria-checked="true"]')!.className).toContain('bg-white');
+    });
+
     it('chọn "Giảng dạy" thì đổi sang menu giáo viên và về trang chủ', () => {
       auth.setRole('school-admin');
       render();

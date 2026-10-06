@@ -45,6 +45,17 @@ const SELECTED_COLOR: Record<SegmentedColor, string> = {
 export type SegmentedSize = 'sm' | 'base';
 
 /**
+ * Tông của khung theo NỀN đặt nó lên.
+ *
+ *   `default`  rãnh xám `bg-neutral-tertiary`, mục chọn nổi nền trắng — nền sáng
+ *   `inverse`  cho nền TỐI / màu (thanh menu navy): rãnh trắng 15% để LỘ màu nền
+ *              bên dưới, chữ mục chưa chọn trắng; mục chọn vẫn nền trắng, chữ
+ *              brand-900 GHIM (không đổi theo `.dark`: nền trắng ở cả hai chế
+ *              độ — `--text-fg-brand-strong` lật sang brand-300 sẽ chìm)
+ */
+export type SegmentedVariant = 'default' | 'inverse';
+
+/**
  * Chọn MỘT trong vài chế độ loại trừ nhau, đặt cạnh nhau trên một rãnh xám;
  * mục đang chọn nổi lên nền trắng (segmented control).
  *
@@ -79,6 +90,13 @@ export class OlSegmented implements ControlValueAccessor {
   readonly disabled = model<boolean>(false);
   /** Tên nhóm cho bộ đọc màn hình — nên đặt, vì nhóm không có nhãn nhìn thấy. */
   readonly ariaLabel = input<string>('');
+  /** Tông khung theo nền — xem `SegmentedVariant`. */
+  readonly variant = input<SegmentedVariant>('default');
+  /**
+   * Class màu nền tuỳ ý cho khung (rãnh), thay nền của `variant` — ví dụ
+   * `bg-brand` hay `bg-[var(--bg-app-nav-hover)]`. Mục đang chọn giữ nguyên.
+   */
+  readonly trackClass = input<string>('');
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private onChange: (v: string | number | null) => void = () => {};
@@ -91,7 +109,9 @@ export class OlSegmented implements ControlValueAccessor {
   protected readonly trackClasses = computed(() => {
     const width = this.fullWidth() ? 'flex w-full' : 'inline-flex max-w-full';
     const state = this.disabled() ? 'opacity-50' : '';
-    return `${width} items-center gap-1 p-1 rounded-md bg-neutral-tertiary overflow-x-auto ${state}`;
+    const bg =
+      this.trackClass() || (this.variant() === 'inverse' ? 'bg-white/15' : 'bg-neutral-tertiary');
+    return `${width} items-center gap-1 p-1 rounded-md ${bg} overflow-x-auto ${state}`;
   });
 
   /** Mục đang Tab vào được: mục đang chọn, không có thì mục bật đầu tiên. */
@@ -105,11 +125,18 @@ export class OlSegmented implements ControlValueAccessor {
     const size = this.size() === 'sm' ? 'h-7 px-3 text-xs' : 'h-8 px-4 text-sm';
     const grow = this.fullWidth() ? 'flex-1 min-w-0' : 'shrink-0';
     const base = `${size} ${grow} inline-flex items-center justify-center gap-1.5 rounded whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-subtle`;
+    const inverse = this.variant() === 'inverse';
     if (option.value === this.value()) {
-      return `${base} font-semibold ${SELECTED_COLOR[option.color ?? 'neutral']}`;
+      const selected =
+        inverse && !option.color
+          ? 'bg-white text-[var(--color-brand-900,#152147)] shadow-xs'
+          : SELECTED_COLOR[option.color ?? 'neutral'];
+      return `${base} font-semibold ${selected}`;
     }
     const blocked = option.disabled || this.disabled();
-    return `${base} text-body font-medium ${blocked ? 'cursor-not-allowed opacity-50' : 'cursor-pointer hover:text-heading'}`;
+    const idle = inverse ? 'text-white/85' : 'text-body';
+    const hover = inverse ? 'hover:text-white' : 'hover:text-heading';
+    return `${base} ${idle} font-medium ${blocked ? 'cursor-not-allowed opacity-50' : `cursor-pointer ${hover}`}`;
   }
 
   select(option: SegmentedOption): void {

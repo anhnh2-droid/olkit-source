@@ -103,6 +103,11 @@ export class ToggleDocComponent {
     { value: 'year', label: 'Năm học', disabled: true },
   ];
   /** Mỗi mục một màu theo nghĩa — chỉ tô khi đang chọn. */
+  readonly workspaceOptions: SegmentedOption[] = [
+    { value: 'MANAGING', label: 'Quản trị' },
+    { value: 'TEACHING', label: 'Giảng dạy' },
+  ];
+  readonly workspace = signal<string | number | null>('MANAGING');
   readonly gradeOptions: SegmentedOption[] = [
     { value: 'pass', label: 'Đạt', icon: 'lucide:check', color: 'success' },
     { value: 'retry', label: 'Làm lại', color: 'warning' },
@@ -177,7 +182,10 @@ export class MyComponent {
 <ol-segmented size="sm" [options]="rangeOptions" [(value)]="range" ariaLabel="Khoảng thời gian" />
 
 <!-- Trong Reactive Forms -->
-<ol-segmented [options]="modeOptions" [formControl]="modeControl" ariaLabel="Chế độ" />`;
+<ol-segmented [options]="modeOptions" [formControl]="modeControl" ariaLabel="Chế độ" />
+
+<!-- Trên nền tối / màu: rãnh trong suốt lộ màu nền, mục chọn nền trắng -->
+<ol-segmented variant="inverse" [options]="workspaceOptions" [(value)]="workspace" />`;
 
   readonly segmentedTs = `import { Component, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
@@ -253,6 +261,20 @@ export class MyComponent {
       type: 'input<string>',
       default: "''",
       description: 'Tên nhóm cho bộ đọc màn hình — nên đặt, vì nhóm không có nhãn nhìn thấy.',
+    },
+    {
+      name: 'variant',
+      type: "'default' | 'inverse'",
+      default: "'default'",
+      description:
+        'Tông khung theo nền. default: rãnh xám, mục chọn nền trắng (nền sáng). inverse: cho nền tối / màu (vd. menu navy của ol-app-nav) — rãnh trắng 15% lộ màu nền, chữ mục chưa chọn trắng, mục chọn vẫn nền trắng với chữ brand-900 ghim (đọc được cả ở chế độ tối).',
+    },
+    {
+      name: 'trackClass',
+      type: 'string',
+      default: "''",
+      description:
+        'Class màu nền tuỳ ý cho khung (rãnh), thay nền của variant — vd. "bg-brand". Mục đang chọn giữ nguyên.',
     },
   ];
 
