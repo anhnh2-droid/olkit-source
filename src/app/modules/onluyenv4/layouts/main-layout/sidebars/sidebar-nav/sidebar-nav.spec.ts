@@ -130,35 +130,55 @@ describe('SidebarNav', () => {
       expect(panel()!.textContent).toContain('Đổi niên khoá');
     });
 
-    it('có bộ chọn Giao diện Sáng / Tối / Hệ thống; chọn Tối thì gắn lớp dark và popup VẪN mở', () => {
-      openMenu();
-      const seg = panel()!.querySelector(
-        'ol-segmented[aria-label="Giao diện"], ol-segmented',
-      ) as HTMLElement;
-      expect(seg.textContent).toContain('Sáng');
-      expect(seg.textContent).toContain('Tối');
-      expect(seg.textContent).toContain('Hệ thống');
+    /** Ba nút CHỈ ICON trong `ol-button-group` — tên đọc nằm ở aria-label. */
+    const schemeButtons = () =>
+      [...panel()!.querySelectorAll('ol-button-group button')] as HTMLButtonElement[];
+    const schemeButton = (label: string) =>
+      schemeButtons().find((b) => b.getAttribute('aria-label') === label)!;
 
-      component.selectColorScheme('dark');
+    it('Giao diện là nhóm 3 nút CHỈ ICON Sáng / Tối / Hệ thống, không có chữ', () => {
+      openMenu();
+      expect(schemeButtons().map((b) => b.getAttribute('aria-label'))).toEqual([
+        'Sáng',
+        'Tối',
+        'Hệ thống',
+      ]);
+      for (const b of schemeButtons()) {
+        expect(b.textContent!.trim()).toBe('');
+        expect(b.querySelector('ol-icon')).toBeTruthy();
+      }
+      expect(panel()!.querySelector('ol-segmented')).toBeNull();
+    });
+
+    it('bấm nút Tối: gắn lớp dark, nút Tối aria-pressed, popup VẪN mở (autoClose="outside")', () => {
+      openMenu();
+      schemeButton('Tối').click();
       TestBed.tick();
       fixture.detectChanges();
 
       expect(document.documentElement.classList.contains('dark')).toBe(true);
       expect(component.colorSchemeMode()).toBe('dark');
+      expect(panel()).toBeTruthy();
+      expect(schemeButton('Tối').getAttribute('aria-pressed')).toBe('true');
+      expect(schemeButton('Sáng').getAttribute('aria-pressed')).toBe('false');
 
-      component.selectColorScheme('light');
+      schemeButton('Sáng').click();
       TestBed.tick();
+      fixture.detectChanges();
       expect(document.documentElement.classList.contains('dark')).toBe(false);
+      expect(schemeButton('Sáng').getAttribute('aria-pressed')).toBe('true');
     });
 
-    it('bấm vào bộ chọn Giao diện không đóng popup (autoClose="outside")', () => {
+    it('Đăng xuất nằm DƯỚI CÙNG popup, sau "Xem thử với vai"', () => {
       openMenu();
-      const btn = [...panel()!.querySelectorAll('ol-segmented button')].find((b) =>
-        b.textContent?.includes('Tối'),
-      ) as HTMLButtonElement;
-      btn.click();
-      fixture.detectChanges();
-      expect(panel()).toBeTruthy();
+      // ol-dropdown-item vẽ `<a role="menuitem">`, dòng vai là `<button>` — gom cả hai theo thứ tự DOM
+      const items = [...panel()!.querySelectorAll('[role="menuitem"], button')].filter(
+        (b) => !b.closest('ol-button-group'),
+      );
+      const last = items[items.length - 1];
+      expect(last.textContent).toContain('Đăng xuất');
+      const roles = items.find((b) => b.textContent?.includes('Xem thử với vai'))!;
+      expect(roles.compareDocumentPosition(last) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
 
     it('"Xem thử với vai" gọn thành MỘT dòng; 6 vai chưa nằm trong popup khi chưa mở', () => {

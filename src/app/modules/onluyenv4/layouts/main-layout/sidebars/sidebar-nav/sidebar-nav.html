@@ -59,9 +59,9 @@
 
   <!--
     Menu tài khoản — đầu là avatar + tên, giữa là các việc của vai
-    (`user.actions` hoặc mặc định), rồi Giao diện Sáng/Tối/Hệ thống, cuối là
-    "Xem thử với vai" để xem đủ sáu
-    loại tài khoản khi chưa có đăng nhập thật.
+    (`user.actions` hoặc mặc định, trừ mục danger), rồi Giao diện (nhóm nút
+    icon), "Xem thử với vai" (xem đủ sáu loại tài khoản khi chưa có đăng nhập
+    thật), và Đăng xuất ở DƯỚI CÙNG.
   -->
   <ng-template
     olAppNavUserMenu
@@ -83,16 +83,15 @@
     </div>
     <div class="h-px bg-neutral-tertiary" role="separator"></div>
 
+    <!-- Việc thường (Trang cá nhân, Đổi mật khẩu…) — mục `danger` (Đăng xuất) để cuối popup -->
     @for (action of actions; track action.id) {
-      @if (action.dividerBefore && !$first) {
-        <div class="h-px bg-neutral-tertiary" role="separator"></div>
+      @if (!action.danger) {
+        <ol-dropdown-item
+          [icon]="action.icon"
+          [label]="action.label"
+          (itemClick)="select(action)"
+        />
       }
-      <ol-dropdown-item
-        [icon]="action.icon"
-        [label]="action.label"
-        [danger]="action.danger ?? false"
-        (itemClick)="select(action)"
-      />
     }
 
     <!--
@@ -101,16 +100,28 @@
       ngay giao diện đổi.
     -->
     <div class="h-px bg-neutral-tertiary" role="separator"></div>
-    <div class="flex flex-col gap-1.5 px-2 py-1.5">
-      <p class="text-xs font-semibold text-body-subtle">Giao diện</p>
-      <ol-segmented
-        [options]="colorSchemeOptions"
-        [value]="colorSchemeMode()"
-        [fullWidth]="true"
-        size="sm"
-        ariaLabel="Giao diện"
-        (valueChange)="selectColorScheme($event)"
-      />
+    <div class="flex items-center justify-between gap-3 px-2 py-1.5">
+      <span class="text-sm text-body">Giao diện</span>
+      <!--
+        Nhóm nút CHỈ ICON (ol-button-group, mẫu "căn lề" trang docs Button
+        Group): nút đang chọn brand, còn lại viền xám. Tên đọc + tooltip lấy từ
+        `ariaLabel`; `ariaPressed` báo nút nào đang bật.
+      -->
+      <ol-button-group size="xs" [shadow]="false" class="shrink-0">
+        @for (option of colorSchemeOptions; track option.value) {
+          <ol-button
+            size="xs"
+            [iconOnly]="true"
+            [color]="colorSchemeMode() === option.value ? 'brand' : 'secondary'"
+            [outline]="colorSchemeMode() !== option.value"
+            [ariaLabel]="option.label"
+            [ariaPressed]="colorSchemeMode() === option.value"
+            (btnClick)="selectColorScheme(option.value)"
+          >
+            <ol-icon leftIcon [name]="option.icon" size="xs" />
+          </ol-button>
+        }
+      </ol-button-group>
     </div>
 
     <!--
@@ -151,6 +162,19 @@
         <div class="ps-4">
           <ng-container *ngTemplateOutlet="rolesList; context: { close: close }" />
         </div>
+      }
+    }
+
+    <!-- Đăng xuất (mục danger) ở DƯỚI CÙNG — người dùng yêu cầu 2026-10-06 -->
+    @for (action of actions; track action.id) {
+      @if (action.danger) {
+        <div class="h-px bg-neutral-tertiary" role="separator"></div>
+        <ol-dropdown-item
+          [icon]="action.icon"
+          [label]="action.label"
+          [danger]="true"
+          (itemClick)="select(action)"
+        />
       }
     }
   </ng-template>

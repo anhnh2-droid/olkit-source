@@ -14,6 +14,8 @@ import {
   OL_APP_NAV_TEMPLATES,
   OlAppNav,
   OlAvatar,
+  OlButton,
+  OlButtonGroup,
   OlDropdown,
   OlDropdownItem,
   OlIcon,
@@ -60,6 +62,8 @@ import {
     OlAppNav,
     OL_APP_NAV_TEMPLATES,
     OlAvatar,
+    OlButton,
+    OlButtonGroup,
     OlDropdown,
     OlDropdownItem,
     OlIcon,
@@ -111,16 +115,16 @@ export class SidebarNav {
   // ── Giao diện Sáng / Tối / Hệ thống ─────────────────────────────────
 
   readonly colorSchemeMode = this.colorScheme.mode;
-  /**
-   * Chỉ chữ, không icon: popup rộng 288px chia ba ô 90px; "Hệ thống" in đậm
-   * kèm icon cần ~104px nên bị cắt thành "Hệ th…" (đo 2026-10-06). Chữ trơn
-   * cần ~82px.
-   */
-  readonly colorSchemeOptions: SegmentedOption[] = (['light', 'dark', 'system'] as const).map(
-    (value) => ({ value, label: COLOR_SCHEME_LABELS[value] }),
-  );
+  /** Nhóm nút chỉ icon — nhãn làm tên đọc + tooltip. */
+  readonly colorSchemeOptions = (
+    [
+      ['light', 'solar:sun-2-linear'],
+      ['dark', 'solar:moon-linear'],
+      ['system', 'solar:monitor-linear'],
+    ] as const
+  ).map(([value, icon]) => ({ value, icon, label: COLOR_SCHEME_LABELS[value] }));
 
-  selectColorScheme(value: string | number | null): void {
+  selectColorScheme(value: ColorSchemeMode | string | number | null): void {
     if (value === 'light' || value === 'dark' || value === 'system') {
       this.colorScheme.setMode(value as ColorSchemeMode);
     }
