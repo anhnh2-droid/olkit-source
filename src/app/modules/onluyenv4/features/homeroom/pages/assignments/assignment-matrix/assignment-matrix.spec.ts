@@ -89,16 +89,36 @@ describe('AssignmentMatrix', () => {
   /** Cột Quá hạn: sau các cột môn và cột Chưa nộp. */
   const overdueCell = (row: number) => cells(row)[2 + SUBJECTS.length + 1];
 
-  it('đối chứng dương: mỗi môn một cột tiêu đề kèm "{n} bài", đủ dòng học sinh', () => {
+  it('đối chứng dương: mỗi môn một cột tiêu đề chỉ ghi tên môn, đủ dòng học sinh', () => {
     render();
     const heads = [...el.querySelectorAll('thead th')].map((th) =>
       th.textContent!.replace(/\s+/g, ' ').trim(),
     );
     // STT · Học sinh · 3 môn · Chưa nộp · Quá hạn · Mở
     expect(heads).toHaveLength(2 + SUBJECTS.length + 3);
-    expect(heads.slice(2, 2 + SUBJECTS.length)).toEqual(['Toán 3 bài', 'Văn 2 bài', 'Lý 0 bài']);
+    // Không ghi tổng số bài dưới tên môn (người dùng 2026-10-06)
+    expect(heads.slice(2, 2 + SUBJECTS.length)).toEqual(['Toán', 'Văn', 'Lý']);
     expect(bodyRows()).toHaveLength(2);
     expect(bodyRows()[0].textContent).toContain('Nguyễn Văn An');
+  });
+
+  it('chú thích giải nghĩa ô "đã làm/đã giao", hai màu badge và dấu "—"', () => {
+    render();
+    const legend = el.querySelector('ul[aria-label="Chú thích"]') as HTMLElement;
+    const items = [...legend.querySelectorAll(':scope > li')].map((li) =>
+      li.textContent!.replace(/\s+/g, ' ').trim(),
+    );
+    expect(items).toEqual([
+      'x/y = số bài đã làm / số bài đã giao',
+      'x/y Đã làm đủ bài',
+      'x/y Còn bài chưa làm',
+      '— Môn không có bài được giao',
+    ]);
+    const colors = fixture.debugElement
+      .queryAll(By.directive(OlBadge))
+      .filter((d) => legend.contains(d.nativeElement))
+      .map((d) => (d.componentInstance as OlBadge).color());
+    expect(colors).toEqual(['success', 'danger']);
   });
 
   it('ô đủ bài là badge success, thiếu dù một bài là danger; môn chưa giao hiện "—"', () => {

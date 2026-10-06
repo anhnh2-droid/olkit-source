@@ -95,7 +95,7 @@ describe('Assignments', { timeout: 20_000 }, () => {
       { label: 'Bài chưa nộp', value: String(k.pendingCount) },
       { label: 'Lượt quá hạn', value: String(k.overdueCount) },
     ]);
-    expect(text()).toContain(`Toàn lớp · ${k.studentCount} học sinh`);
+    expect(text()).toContain('Tỉ lệ nộp bài trung bình');
     expect(text()).toContain('01/09 – 30/09');
   });
 

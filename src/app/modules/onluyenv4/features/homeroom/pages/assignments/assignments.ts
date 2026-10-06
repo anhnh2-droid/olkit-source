@@ -8,14 +8,7 @@ import {
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import {
-  OlButton,
-  OlCard,
-  OlIcon,
-  OlInput,
-  OlPagination,
-  type IconShapeColor,
-} from '@edmicro/olkit';
+import { OlButton, OlCard, OlIcon, OlInput, OlPagination } from '@edmicro/olkit';
 import { PageState } from '../../../../shared/components/page-state/page-state';
 import {
   HOMEROOM_CLASSES,
@@ -51,7 +44,6 @@ const PAGE_SIZE = 10;
 
 interface KpiView {
   icon: string;
-  iconColor: IconShapeColor;
   label: string;
   value: string;
   unit: string;
@@ -124,8 +116,7 @@ export class Assignments {
     const k = this.kpis();
     return [
       {
-        icon: 'solar:clipboard-list-bold-duotone',
-        iconColor: 'brand',
+        icon: 'solar:clipboard-list-bold',
         label: 'Bài đã giao',
         value: String(k.assignmentCount),
         unit: 'bài',
@@ -133,17 +124,15 @@ export class Assignments {
         valueClass: 'text-fg-brand',
       },
       {
-        icon: 'solar:chart-square-bold-duotone',
-        iconColor: 'green',
+        icon: 'solar:chart-square-bold',
         label: 'Tỉ lệ nộp',
         value: `${k.submitRatePct}%`,
         unit: '',
-        note: `Toàn lớp · ${k.studentCount} học sinh`,
+        note: 'Tỉ lệ nộp bài trung bình',
         valueClass: 'text-fg-success',
       },
       {
-        icon: 'solar:document-text-bold-duotone',
-        iconColor: 'yellow',
+        icon: 'solar:document-text-bold',
         label: 'Bài chưa nộp',
         value: String(k.pendingCount),
         unit: 'lượt',
@@ -151,8 +140,7 @@ export class Assignments {
         valueClass: 'text-fg-warning',
       },
       {
-        icon: 'solar:danger-triangle-bold-duotone',
-        iconColor: 'red',
+        icon: 'solar:danger-triangle-bold',
         label: 'Lượt quá hạn',
         value: String(k.overdueCount),
         unit: 'lượt',

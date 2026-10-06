@@ -1,12 +1,12 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { OlIconShape } from '@edmicro/olkit';
+import { OlIcon, OlIconShape } from '@edmicro/olkit';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { HomeroomKpiCard } from './homeroom-kpi-card';
 
 /**
- * Thẻ số liệu màn Báo cáo bài tập: ô icon màu + nhãn · số lớn + đơn vị · ghi chú.
+ * Thẻ số liệu màn Báo cáo bài tập: icon + nhãn · số lớn + đơn vị · ghi chú.
  *
  * Đơn vị và ghi chú là tuỳ chọn — thẻ "Tỉ lệ nộp" không có đơn vị, nên chuỗi
  * rỗng phải BỎ HẲN phần tử chứ không để lại một `<span>` trống chiếm khoảng cách.
@@ -22,7 +22,7 @@ describe('HomeroomKpiCard', () => {
     });
     fixture = TestBed.createComponent(HomeroomKpiCard);
     el = fixture.nativeElement;
-    fixture.componentRef.setInput('icon', 'solar:clipboard-list-bold-duotone');
+    fixture.componentRef.setInput('icon', 'solar:clipboard-list-bold');
     fixture.componentRef.setInput('label', 'Bài đã giao');
     fixture.componentRef.setInput('value', '85');
   });
@@ -63,22 +63,21 @@ describe('HomeroomKpiCard', () => {
     expect(valueSpan().classList).toContain('text-xl');
   });
 
-  it('ol-icon-shape nhận đúng icon và màu, ô vuông cỡ sm', () => {
-    fixture.componentRef.setInput('icon', 'solar:danger-triangle-bold-duotone');
-    fixture.componentRef.setInput('iconColor', 'red');
+  it('icon theo Figma: ol-icon đúng tên, cỡ 36px, cùng màu số lớn, không ô nền', () => {
+    fixture.componentRef.setInput('icon', 'solar:danger-triangle-bold');
+    fixture.componentRef.setInput('valueClass', 'text-fg-danger');
     render();
-    const shape = fixture.debugElement.query(By.directive(OlIconShape))
-      .componentInstance as OlIconShape;
-    expect(shape.icon()).toBe('solar:danger-triangle-bold-duotone');
-    expect(shape.color()).toBe('red');
-    expect(shape.type()).toBe('square');
-    expect(shape.size()).toBe('sm');
+    const icon = fixture.debugElement.query(By.directive(OlIcon));
+    const inst = icon.componentInstance as OlIcon;
+    expect(inst.name()).toBe('solar:danger-triangle-bold');
+    expect(inst.size()).toBe(36);
+    expect((icon.nativeElement as HTMLElement).classList).toContain('text-fg-danger');
+    expect(fixture.debugElement.query(By.directive(OlIconShape))).toBeNull();
   });
 
-  it('không truyền iconColor thì ô icon màu brand', () => {
+  it('không truyền valueClass thì icon màu brand như số lớn', () => {
     render();
-    const shape = fixture.debugElement.query(By.directive(OlIconShape))
-      .componentInstance as OlIconShape;
-    expect(shape.color()).toBe('brand');
+    const icon = fixture.debugElement.query(By.directive(OlIcon)).nativeElement as HTMLElement;
+    expect(icon.classList).toContain('text-fg-brand');
   });
 });
