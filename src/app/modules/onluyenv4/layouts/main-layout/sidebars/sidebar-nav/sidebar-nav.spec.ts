@@ -175,6 +175,14 @@ describe('SidebarNav', () => {
       expect(schemeButton('Sáng').getAttribute('aria-pressed')).toBe('true');
     });
 
+    it('khay mobile: tên người dùng hiện MỘT lần (thẻ đỉnh khay), menu tài khoản không lặp lại', () => {
+      component.menuOpen.set(true);
+      fixture.detectChanges();
+      const sheet = el().querySelector('[role="dialog"]') as HTMLElement;
+      expect(sheet.textContent).toContain('Trang cá nhân');
+      expect(sheet.textContent!.split('Nguyễn Nhật Linh').length - 1).toBe(1);
+    });
+
     it('Đăng xuất nằm DƯỚI CÙNG popup, sau "Xem thử với vai"', () => {
       openMenu();
       // ol-dropdown-item vẽ `<a role="menuitem">`, dòng vai là `<button>` — gom cả hai theo thứ tự DOM

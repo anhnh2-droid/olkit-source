@@ -7,6 +7,17 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ---
 
+## Chưa phát hành
+
+### Sửa lỗi
+
+**`ol-app-nav` — khay mobile không còn dải trống.** Khe `olAppNavHeader` /
+`olAppNavFooter` có template nhưng không vẽ gì (vd. bộ chọn vai chỉ hiện với
+tài khoản hai vai) để lại một dải 24px kẹp giữa hai đường kẻ; khung bọc nay ẩn
+khi rỗng (`empty:hidden`).
+
+---
+
 ## 1.2.0 — 2026-10-06
 
 Bản minor: chỉ THÊM input/export, không gỡ gì. Vài thay đổi hành vi và kích

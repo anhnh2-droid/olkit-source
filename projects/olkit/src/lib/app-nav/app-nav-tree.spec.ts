@@ -434,6 +434,18 @@ describe('OlAppNav — nhóm, menu con, khe đầu/chân', () => {
       expect(sheet.querySelector('.slot-header')!.getAttribute('data-variant')).toBe('sheet');
       expect(sheet.querySelector('.slot-footer')).toBeTruthy();
     });
+
+    it('khay: khung bọc khe mang empty:hidden — template không vẽ gì thì không còn dải trống', () => {
+      host.layout.set('mobile');
+      host.sheetOpen.set(true);
+      render();
+      const sheet = el().querySelector('[role="dialog"]')!;
+      for (const sel of ['.slot-header', '.slot-footer']) {
+        const wrap = sheet.querySelector(sel)!.parentElement!;
+        expect(wrap.className).toContain('empty:hidden');
+        expect(wrap.matches(':empty')).toBe(false); // có nội dung thì vẫn hiện
+      }
+    });
   });
 
   describe('mobile', () => {

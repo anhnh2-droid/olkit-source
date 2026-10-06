@@ -72,16 +72,22 @@
     let-initials="initials"
     let-variant="variant"
   >
-    <div class="flex items-center gap-3 px-2 py-1.5">
-      <ol-avatar size="base" [initials]="initials" [alt]="user.name" class="shrink-0" />
-      <span class="min-w-0 flex-1">
-        <span class="block truncate text-sm font-semibold text-heading">{{ user.name }}</span>
-        @if (user.subtitle) {
-          <span class="block truncate text-xs text-body-subtle">{{ user.subtitle }}</span>
-        }
-      </span>
-    </div>
-    <div class="h-px bg-neutral-tertiary" role="separator"></div>
+    <!--
+      Đầu popup (avatar + tên) CHỈ ở popup desktop: khay mobile đã có thẻ tài
+      khoản ở đỉnh khay, vẽ lại ở đây thì tên hiện hai lần.
+    -->
+    @if (variant === 'popup') {
+      <div class="flex items-center gap-3 px-2 py-1.5">
+        <ol-avatar size="base" [initials]="initials" [alt]="user.name" class="shrink-0" />
+        <span class="min-w-0 flex-1">
+          <span class="block truncate text-sm font-semibold text-heading">{{ user.name }}</span>
+          @if (user.subtitle) {
+            <span class="block truncate text-xs text-body-subtle">{{ user.subtitle }}</span>
+          }
+        </span>
+      </div>
+      <div class="h-px bg-neutral-tertiary" role="separator"></div>
+    }
 
     <!-- Việc thường (Trang cá nhân, Đổi mật khẩu…) — mục `danger` (Đăng xuất) để cuối popup -->
     @for (action of actions; track action.id) {

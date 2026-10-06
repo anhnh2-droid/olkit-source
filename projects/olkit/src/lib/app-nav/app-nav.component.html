@@ -346,8 +346,13 @@
         </div>
       }
 
+      <!--
+        `empty:hidden`: template khe có thể không vẽ gì (bộ chọn vai chỉ hiện
+        với tài khoản hai vai). Không có nó, khay còn một dải trống 24px kẹp
+        giữa hai đường kẻ. `:empty` bỏ qua nút chú thích Angular chèn vào.
+      -->
       @if (headerDef(); as header) {
-        <div class="border-t border-default px-4 py-3">
+        <div class="border-t border-default px-4 py-3 empty:hidden">
           <ng-container
             [ngTemplateOutlet]="header.template"
             [ngTemplateOutletContext]="slotContext('sheet')"
@@ -370,7 +375,7 @@
       }
 
       @if (footerDef(); as footer) {
-        <div class="border-t border-default px-4 py-3">
+        <div class="border-t border-default px-4 py-3 empty:hidden">
           <ng-container
             [ngTemplateOutlet]="footer.template"
             [ngTemplateOutletContext]="slotContext('sheet')"
