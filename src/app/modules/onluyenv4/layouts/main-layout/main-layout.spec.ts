@@ -207,6 +207,37 @@ describe('MainLayout', () => {
       expect(component.menuOpen()).toBe(true);
     });
 
+    it('header theo màn: route data.header gộp từ ngoài vào trong; none thì không vẽ thanh trên', async () => {
+      const router = TestBed.inject(Router);
+      router.resetConfig([
+        {
+          path: 'khu',
+          data: { header: { sticky: true } },
+          children: [
+            { path: 'toan-trang', children: [], data: { header: { variant: 'none' } } },
+            { path: 'lam-bai', children: [], data: { header: { variant: 'custom' } } },
+          ],
+        },
+        { path: '**', children: [] },
+      ]);
+      const headerbar = () => fixture.nativeElement.querySelector('app-headerbar');
+
+      await router.navigateByUrl('/khu/lam-bai');
+      fixture.detectChanges();
+      // con ghi đè cha, cha vẫn góp phần của nó
+      expect(component.headerConfig()).toEqual({ sticky: true, variant: 'custom' });
+      expect(headerbar()).toBeTruthy();
+
+      await router.navigateByUrl('/khu/toan-trang');
+      fixture.detectChanges();
+      expect(headerbar()).toBeNull();
+
+      await router.navigateByUrl('/bat-ky');
+      fixture.detectChanges();
+      expect(component.headerConfig()).toEqual({});
+      expect(headerbar()).toBeTruthy();
+    });
+
     it('vượt ngưỡng sang desktop thì đóng tấm', () => {
       component.menuOpen.set(true);
 

@@ -1,30 +1,64 @@
-<ol-card padding="sm" rounded="lg" shadow="none">
-  <div class="@container">
-    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 px-1">
-      <div
-        class="flex items-center gap-2"
-        role="timer"
-        [attr.aria-label]="'Thời gian còn lại ' + clock()"
-      >
-        <ol-icon name="solar:clock-circle-bold" size="base" [class]="clockIconClass()" />
-        <span class="text-lg font-bold tabular-nums text-heading">{{ clock() }}</span>
-      </div>
+<!--
+  Một hàng trong header (khung của `ol-app-header`): ← · đồng hồ · tên đề ·
+  tiến trình · Nộp bài. `@container` đo theo bề ngang header: dưới 640px ẩn
+  tên đề (đã có ở danh sách đề), giữ đồng hồ + tiến trình + Nộp.
+-->
+<div class="@container flex min-w-0 flex-1 items-center gap-3">
+  <ol-button
+    class="shrink-0"
+    color="ghost"
+    [iconOnly]="true"
+    ariaLabel="Thoát bài làm"
+    (btnClick)="exit.emit()"
+  >
+    <ol-icon leftIcon name="solar:arrow-left-linear" size="base" />
+  </ol-button>
 
-      <p
-        class="order-last line-clamp-2 w-full text-sm font-semibold text-heading @[640px]:order-none @[640px]:w-auto @[640px]:flex-1 @[640px]:truncate @[640px]:text-center"
-        [attr.title]="title()"
-      >
-        {{ title() }}
-      </p>
-
-      <div class="ml-auto flex items-center gap-3 @[640px]:ml-0">
-        <span [olTooltip]="submitHint()" [tooltipDisabled]="!submitHint()" tooltipPosition="bottom">
-          <ol-button color="warning" [disabled]="!!submitHint()" (btnClick)="submit.emit()">
-            Nộp bài
-            <ol-icon rightIcon name="solar:arrow-right-up-linear" size="sm" />
-          </ol-button>
-        </span>
-      </div>
-    </div>
+  <div
+    class="flex shrink-0 items-center gap-2"
+    role="timer"
+    [attr.aria-label]="'Thời gian còn lại ' + clock()"
+  >
+    <!-- Icon ẩn dưới 480px bề ngang header; bọc span vì `hidden` trên host ol-icon bị CSS của icon đè -->
+    <span class="hidden @[480px]:inline-flex">
+      <ol-icon name="solar:clock-circle-bold" size="base" [class]="clockIconClass()" />
+    </span>
+    <span class="text-base font-bold tabular-nums text-heading @[400px]:text-lg">{{
+      clock()
+    }}</span>
   </div>
-</ol-card>
+
+  <p
+    class="hidden min-w-0 flex-1 truncate text-sm font-semibold text-heading @[640px]:block"
+    [attr.title]="title()"
+  >
+    {{ title() }}
+  </p>
+
+  <!-- Tiến trình: đã trả lời / tổng câu -->
+  <div
+    class="flex min-w-0 flex-1 flex-col gap-1 @[640px]:max-w-56 @[640px]:flex-none @[640px]:basis-56"
+  >
+    <!-- Hẹp (< 640px bề ngang header): nhãn rút còn "X/Y" -->
+    <span class="truncate text-xs font-medium text-body">
+      <span class="@[640px]:hidden">{{ answered() }}/{{ total() }}</span>
+      <span class="hidden @[640px]:inline">{{ progressLabel() }}</span>
+    </span>
+    <ol-progress [progress]="percent()" size="sm" [attr.aria-label]="progressLabel()" />
+  </div>
+
+  <span
+    class="shrink-0"
+    [olTooltip]="submitHint()"
+    [tooltipDisabled]="!submitHint()"
+    tooltipPosition="bottom"
+  >
+    <ol-button color="warning" [disabled]="!!submitHint()" (btnClick)="submit.emit()">
+      Nộp bài
+      <!-- Mũi tên ẩn dưới 480px — nhường chỗ cho thanh tiến trình -->
+      <span rightIcon class="hidden @[480px]:inline-flex">
+        <ol-icon name="solar:arrow-right-up-linear" size="sm" />
+      </span>
+    </ol-button>
+  </span>
+</div>

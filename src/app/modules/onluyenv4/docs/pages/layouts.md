@@ -161,3 +161,37 @@ của vai hiện tại; không khớp thì tiêu đề là "Trang chủ".
 - Dữ liệu: `core/data/changelog.json` (nạp lười qua `loadReleases()`), phiên
   bản: `shared/models/app-version.ts` `APP_VERSION`. Luật cập nhật: luật 8 trong
   `onluyenv4/CLAUDE.md`.
+
+## Header theo từng màn (2026-10-07)
+
+Thanh trên dựng trên `ol-app-header` (kit). Mỗi màn chọn kiểu ở route:
+
+| `data.header.variant` | dùng khi                     | khung                     | ruột                                                                              |
+| --------------------- | ---------------------------- | ------------------------- | --------------------------------------------------------------------------------- |
+| `full` (mặc định)     | màn thường                   | chung                     | tiêu đề · ô ID · khe `appHeaderActions` · chip chuỗi ngày (chỉ học sinh) · chuông |
+| `custom`              | màn có thanh riêng (làm bài) | giữ, dính đỉnh cả desktop | `<ng-template appHeaderContent>` của màn                                          |
+| `none`                | màn toàn trang tự lo         | không vẽ                  | —                                                                                 |
+
+Thêm: `search: false` tắt ô ID; `sticky`; `back` (`'/đường-dẫn'` hoặc `'history'`) + `backLabel`.
+
+```ts
+{ path: 'tests/:testId/attempt', …, data: { header: { variant: 'custom' } } }
+{ path: 'tests/:testId/result', …, data: { header: { back: '/onluyenv4/self-study/tests', backLabel: 'Danh sách đề' } } }
+```
+
+```html
+<!-- nút riêng của màn lên cụm phải header -->
+<ng-template appHeaderActions><ol-button …>Xuất file</ol-button></ng-template>
+<!-- ruột header khi route khai custom -->
+<ng-template appHeaderContent><app-player-header … /></ng-template>
+```
+
+```ts
+// nút ← có đích phụ thuộc trạng thái (giữ bộ lọc) — tự gỡ khi rời màn
+inject(HeaderSlotStore).setBack(
+  { label: 'Danh sách học sinh', onBack: () => this.goBack() },
+  inject(DestroyRef),
+);
+```
+
+Ưu tiên nút ←: màn (`setBack`) > route `back` > không có. Route con ghi đè route cha.

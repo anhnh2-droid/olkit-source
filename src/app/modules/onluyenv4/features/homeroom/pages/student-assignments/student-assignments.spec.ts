@@ -15,6 +15,7 @@ import {
   submissionCounts,
 } from '../../../../shared/utils/homeroom-stats';
 import type { StudentAssignmentRow } from '../../../../shared/models/homeroom.types';
+import { HeaderSlotStore } from '../../../../core/services/header-slot.store';
 import { StudentAssignments } from './student-assignments';
 
 /**
@@ -38,11 +39,8 @@ describe('StudentAssignments', { timeout: 20_000 }, () => {
 
   const render = () => fixture.detectChanges();
   const bodyRows = () => [...el.querySelectorAll<HTMLTableRowElement>('tbody tr')];
-  /** Nút "← Danh sách học sinh" — `<button>` thật bên trong `ol-button`. */
-  const backButton = () =>
-    [...el.querySelectorAll<HTMLButtonElement>('ol-button button')].find((b) =>
-      b.textContent?.includes('Danh sách học sinh'),
-    );
+  /** Nút ← nằm trên HEADER (2026-10-07): màn khai qua `HeaderSlotStore.setBack`. */
+  const headerBack = () => TestBed.inject(HeaderSlotStore).back();
   const cell = (row: HTMLTableRowElement, i: number) => row.querySelectorAll('td')[i];
   const cellText = (row: HTMLTableRowElement, i: number) => cell(row, i)?.textContent?.trim() ?? '';
 
@@ -95,9 +93,11 @@ describe('StudentAssignments', { timeout: 20_000 }, () => {
     render();
     expect(el.querySelector('h1')?.textContent?.trim()).toBe('Nguyễn Văn An');
     expect(el.querySelector('ol-avatar')?.textContent).toContain('VA');
-    // Breadcrumb đã bỏ (người dùng 2026-10-02) — quay lại bằng nút "← Danh sách học sinh"
+    // Breadcrumb đã bỏ (người dùng 2026-10-02); nút ← lên HEADER (2026-10-07) —
+    // thân trang không còn nút quay lại, màn khai nhãn cho header
     expect(el.querySelector('ol-breadcrumb')).toBeNull();
-    expect(backButton()?.textContent).toContain('Danh sách học sinh');
+    expect(el.textContent).not.toContain('Danh sách học sinh');
+    expect(headerBack()?.label).toBe('Danh sách học sinh');
     // Có dữ liệu thật trong khoảng — không thì mọi ca dưới xanh giả.
     expect(bodyRows().length).toBeGreaterThan(0);
   });
@@ -210,7 +210,7 @@ describe('StudentAssignments', { timeout: 20_000 }, () => {
     expect(back?.getAttribute('href')).toBe('/onluyenv4/homeroom/assignments');
   });
 
-  it('goBack quay về bảng Báo cáo bài tập, giữ lớp và khoảng ngày (gọi thẳng và qua chặng đầu)', () => {
+  it('goBack quay về bảng Báo cáo bài tập, giữ lớp và khoảng ngày (gọi thẳng và qua nút ← header)', () => {
     create(STUDENT_ID);
     render();
     const nav = vi.spyOn(router, 'navigate').mockResolvedValue(true);
@@ -224,8 +224,16 @@ describe('StudentAssignments', { timeout: 20_000 }, () => {
     expect(nav).toHaveBeenCalledTimes(1);
     expect(nav).toHaveBeenLastCalledWith(...expected);
 
-    backButton()!.click();
+    headerBack()!.onBack();
     expect(nav).toHaveBeenCalledTimes(2);
     expect(nav).toHaveBeenLastCalledWith(...expected);
+  });
+
+  it('rời màn thì gỡ nút ← khỏi header', () => {
+    create(STUDENT_ID);
+    render();
+    expect(headerBack()).not.toBeNull();
+    fixture.destroy();
+    expect(headerBack()).toBeNull();
   });
 });

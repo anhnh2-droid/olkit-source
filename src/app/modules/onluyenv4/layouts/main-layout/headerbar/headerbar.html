@@ -1,184 +1,154 @@
 <!--
-  ── Thanh trên: HAI HÀNH VI theo bề ngang ───────────────────────
+  Thanh trên — dựng trên `ol-app-header` của kit (xem `headerbar.ts`).
 
-  ## Desktop (từ `md`): trong suốt, trôi theo trang
+  ## Hai hành vi theo bề ngang (kit lo — `mobileSolid`)
 
-  Không viền, không nền riêng, không bóng, không `sticky`. Header chỉ còn
-  là vùng chứa tiêu đề và hai icon; nền trang nhìn xuyên qua.
+  Desktop (từ `md`): `variant="plain"` trong suốt, trôi theo trang — trừ khi
+  màn khai `sticky` (thanh làm bài). Mobile: dính đỉnh, nền đặc, viền dưới —
+  header là mốc duy nhất khi không còn menu trái; dính mà trong suốt thì chữ
+  chồng chữ.
 
-  Bỏ `sticky` nghĩa là nó cuộn đi mất — chấp nhận được trên desktop vì màn
-  cao, nội dung không bị che, và menu trái vẫn đứng yên làm mốc điều hướng.
-
-  ## Mobile (dưới `md`): dính đỉnh, CÓ nền
-
-  Ngược lại hoàn toàn: `sticky top-0` và nền đặc. Ở màn hẹp không có menu
-  trái, header là mốc duy nhất cho biết đang ở màn nào — trôi mất là mất
-  luôn ngữ cảnh.
-
-  Nền đặc là BẮT BUỘC khi dính: header trong suốt mà dính thì nội dung
-  cuộn qua bên dưới hiện xuyên lên, chữ chồng chữ.
-
-  `-mx-4 -mt-4 px-4` kéo header ra sát mép ngang ở mobile: cha có `p-4`,
-  không bù lại thì dải nền dừng cách mép 16px, hở hai khe nội dung chạy
-  qua. Desktop có `md:mx-0 md:mt-0 md:px-0` trả về như cũ.
+  `headerClass` `-mx-4 -mt-4`: kéo header ra sát mép ở mobile — cột cha có
+  `p-4`, không bù thì dải nền dừng cách mép 16px. Desktop trả về `md:mx-0
+  md:mt-0 md:px-0`.
 -->
-<header
-  class="-mx-4 -mt-4 sticky top-0 z-30 flex items-center gap-3 border-b border-default bg-neutral-primary px-4 md:static md:mx-0 md:mt-0 md:border-0 md:bg-transparent md:px-0"
-  [style.height]="'var(--header-height)'"
+<ol-app-header
+  variant="plain"
+  headerClass="-mx-4 -mt-4 md:mx-0 md:mt-0 md:px-0"
+  [sticky]="sticky()"
+  [title]="activeLabel()"
+  [subtitle]="subtitle()"
+  [showBack]="!!back()"
+  [backLabel]="back()?.label ?? ''"
+  [showSearch]="showSearch()"
+  searchCollapseAt="xl"
+  searchPlaceholder="Nhập ID nội dung từ bộ sách Ôn luyện tại đây"
+  searchAriaLabel="Nhập ID nội dung từ bộ sách Ôn Luyện"
+  [(searchValue)]="contentId"
+  (back)="goBack()"
+  (search)="openContentById($event)"
 >
-  <!--
-    Tiêu đề + đường dẫn. Header cũ chỉ có một dòng tiêu đề nên 900px giữa
-    bỏ trống; hai dòng lấp đủ chiều cao 64px mà không phải nhét thêm nút.
+  <!-- `custom`: ruột của màn (thanh làm bài) — khung vẫn của header -->
+  @if (customContent(); as content) {
+    <ng-template olAppHeaderContent>
+      <ng-container [ngTemplateOutlet]="content" />
+    </ng-template>
+  }
 
-    Đường dẫn ẩn dưới `sm`: ở 375px bề ngang cột chỉ còn 241px, hai dòng
-    chữ chen nhau thành rối chứ không thành thông tin.
-  -->
-  <div class="min-w-0 flex-1">
-    <p
-      class="hidden truncate text-2xs font-medium uppercase tracking-wide text-body-subtle sm:block"
-    >
-      {{ roleLabel() }} · Ôn Luyện
-    </p>
-    <h1 class="truncate text-base font-semibold leading-tight text-heading">
-      {{ activeLabel() }}
-    </h1>
-  </div>
+  <ng-template olAppHeaderActions>
+    <!-- Nút riêng của màn (`<ng-template appHeaderActions>`) -->
+    @if (slot.actions(); as actions) {
+      <ng-container [ngTemplateOutlet]="actions" />
+    }
 
-  <!--
-    Ô truy cập nhanh bài học theo ID trong bộ sách Ôn Luyện.
-
-    Figma node `191:15277`, chú thích thiết kế ghi rõ: "Thanh truy cập bài
-    học từ ID trong bộ sách Ôn luyện".
-
-    Chỉ hiện từ `lg`: dưới đó header còn ~430px cho cả tiêu đề hai dòng,
-    chuông và nút sáng/tối — nhét thêm ô nhập thì ô nào cũng bị bóp tới
-    mức không gõ nổi. Người dùng điện thoại vào bài qua menu, không gõ ID.
-
-    `[(value)]` chứ không `(input)`: cần đọc lại giá trị khi bấm Enter.
-  -->
-  <form class="hidden min-w-0 max-w-sm flex-1 lg:block" (submit)="openContentById($event)">
-    <ol-input
-      class="block"
-      ariaLabel="Nhập ID nội dung từ bộ sách Ôn Luyện"
-      placeholder="Nhập ID nội dung từ bộ sách Ôn luyện tại đây"
-      [rightIcon]="true"
-      [(value)]="contentId"
-    >
-      <ol-icon rightIcon name="mynaui:search" size="base" class="text-body-subtle" />
-    </ol-input>
-  </form>
-
-  <!--
-    Chuỗi ngày học — NÚT GỌN, chỉ lửa + số.
-
-    Chuyển lên đây từ trang chủ (2026-09-25). Trước đó nó là viên thuốc
-    ngang 488px giữa trang; header cao 64px và dưới 1024px chỉ còn ~430px
-    trống nên bảy ô không vừa. Nút gọn thì vừa MỌI bề rộng, không phải kèm
-    breakpoint ẩn/hiện như ô tìm kiếm bên trái.
-
-    Bảy ô dọn vào bảng thả xuống — xem `app-streak-menu`.
-  -->
-  <ol-dropdown placement="bottom-end" menuClass="w-72 !rounded-lg mt-2">
-    <button
-      trigger
-      type="button"
-      class="flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-md px-2 text-body transition-colors hover:bg-neutral-secondary hover:text-heading"
-      [attr.aria-label]="'Chuỗi ' + streakCount() + ' ngày học liên tiếp'"
-    >
-      <ol-icon name="mynaui:fire" size="base" class="text-fg-warning" />
-      <span class="text-sm font-semibold text-heading">{{ streakCount() }}</span>
-    </button>
-
-    <app-streak-menu [days]="streakDays()" [streakCount]="streakCount()" />
-  </ol-dropdown>
-
-  <!--
-    Thông báo nằm TRONG dropdown, không phải nút chết ở ngoài.
-    `appendTo="body"` mặc định nên panel thoát khỏi `overflow` của header.
-  -->
-  <ol-dropdown placement="bottom-end" menuClass="w-80 !rounded-lg mt-2">
-    <button
-      trigger
-      type="button"
-      class="relative flex size-9 cursor-pointer items-center justify-center rounded-md text-body transition-colors hover:bg-neutral-secondary hover:text-heading"
-      aria-label="Thông báo"
-    >
-      <ol-icon name="solar:bell-bold-duotone" size="base" />
-      @if (unreadCount() > 0) {
-        <!--
-          Badge ra GÓC nút, không nằm trong lòng nút. Đo bản đầu đặt
-          `end-1.5 top-1.5`: nút 36px, badge 16px nên nó rơi vào giữa, đè
-          lên chính cái chuông. Ra mép thì icon còn nguyên.
-
-          `ring-2` tách badge khỏi icon bằng một vòng cùng màu NỀN PHÍA
-          SAU — không có nó, số đỏ dính vào nét chuông.
-
-          Màu vòng đổi theo màn vì nền sau nó đổi: mobile header có nền
-          trắng (`ring-neutral-primary`), desktop header trong suốt nên
-          nền sau là nền trang (`md:ring-neutral-secondary`). Để nguyên
-          một màu thì ở desktop hiện ra một vòng trắng trên nền xám.
-        -->
-        <span
-          class="absolute -end-0.5 -top-0.5 flex size-4 items-center justify-center rounded-full bg-danger text-2xs font-bold leading-none text-white ring-2 ring-neutral-primary md:ring-neutral-secondary"
-          [attr.aria-label]="unreadCount() + ' thông báo chưa đọc'"
+    <!--
+      Chuỗi ngày học — CHIP bo tròn nền cam nhạt, lửa duotone (2026-10-07).
+      Chỉ học sinh (`HEADER_STREAK_ROLES`). Chữ "ngày" ẩn dưới `sm` cho gọn.
+      Bảy ô nằm trong bảng thả xuống — xem `app-streak-menu`.
+    -->
+    @if (showStreak()) {
+      <ol-dropdown placement="bottom-end" menuClass="w-72 !rounded-lg mt-2">
+        <button
+          trigger
+          type="button"
+          class="flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-warning-soft px-3 text-fg-warning-strong transition-colors hover:bg-warning-medium"
+          [attr.aria-label]="'Chuỗi ' + streakCount() + ' ngày học liên tiếp'"
         >
-          {{ unreadCount() }}
-        </span>
-      }
-    </button>
+          <ol-icon name="solar:fire-bold-duotone" size="base" class="text-fg-warning" />
+          <span class="text-sm font-semibold">{{ streakCount() }}</span>
+          <span class="hidden text-sm font-medium sm:inline">ngày</span>
+        </button>
 
-    <div class="p-1">
-      <div class="flex items-center justify-between px-2.5 py-2">
-        <span class="text-sm font-semibold text-heading">Thông báo</span>
+        <app-streak-menu [days]="streakDays()" [streakCount]="streakCount()" />
+      </ol-dropdown>
+    }
+
+    <!--
+        Thông báo nằm TRONG dropdown, không phải nút chết ở ngoài.
+        `appendTo="body"` mặc định nên panel thoát khỏi `overflow` của header.
+      -->
+    <ol-dropdown placement="bottom-end" menuClass="w-80 !rounded-lg mt-2">
+      <button
+        trigger
+        type="button"
+        class="relative flex size-9 cursor-pointer items-center justify-center rounded-md text-body transition-colors hover:bg-neutral-secondary hover:text-heading"
+        aria-label="Thông báo"
+      >
+        <ol-icon name="solar:bell-bold-duotone" size="base" />
         @if (unreadCount() > 0) {
-          <button
-            type="button"
-            class="cursor-pointer text-xs font-medium text-fg-brand hover:underline"
-            (click)="markAllRead()"
-          >
-            Đánh dấu đã đọc
-          </button>
-        }
-      </div>
+          <!--
+              Badge ra GÓC nút, không nằm trong lòng nút. Đo bản đầu đặt
+              `end-1.5 top-1.5`: nút 36px, badge 16px nên nó rơi vào giữa, đè
+              lên chính cái chuông. Ra mép thì icon còn nguyên.
 
-      <ul class="max-h-80 overflow-y-auto">
-        @for (n of notifications(); track n.id) {
-          <li>
+              `ring-2` tách badge khỏi icon bằng một vòng cùng màu NỀN PHÍA
+              SAU — không có nó, số đỏ dính vào nét chuông.
+
+              Màu vòng đổi theo màn vì nền sau nó đổi: mobile header có nền
+              trắng (`ring-neutral-primary`), desktop header trong suốt nên
+              nền sau là nền trang (`md:ring-neutral-secondary`). Để nguyên
+              một màu thì ở desktop hiện ra một vòng trắng trên nền xám.
+            -->
+          <span
+            class="absolute -end-0.5 -top-0.5 flex size-4 items-center justify-center rounded-full bg-danger text-2xs font-bold leading-none text-white ring-2 ring-neutral-primary md:ring-neutral-secondary"
+            [attr.aria-label]="unreadCount() + ' thông báo chưa đọc'"
+          >
+            {{ unreadCount() }}
+          </span>
+        }
+      </button>
+
+      <div class="p-1">
+        <div class="flex items-center justify-between px-2.5 py-2">
+          <span class="text-sm font-semibold text-heading">Thông báo</span>
+          @if (unreadCount() > 0) {
             <button
               type="button"
-              class="flex w-full cursor-pointer items-start gap-2.5 rounded-md p-2.5 text-start transition-colors hover:bg-neutral-secondary"
-              (click)="markRead(n.id)"
+              class="cursor-pointer text-xs font-medium text-fg-brand hover:underline"
+              (click)="markAllRead()"
             >
-              <span
-                class="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md bg-brand-softer text-fg-brand"
-              >
-                <ol-icon name="solar:bell-bold-duotone" size="sm" />
-              </span>
-              <span class="min-w-0 flex-1">
-                <span
-                  class="block truncate text-xs"
-                  [class]="n.isRead ? 'font-normal text-body' : 'font-semibold text-heading'"
-                >
-                  {{ n.title }}
-                </span>
-                <span class="mt-0.5 block text-2xs text-body-subtle">{{
-                  n.time * 1000 | date: 'HH:mm · dd/MM'
-                }}</span>
-              </span>
-              @if (!n.isRead) {
-                <span
-                  class="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand"
-                  aria-hidden="true"
-                ></span>
-              }
+              Đánh dấu đã đọc
             </button>
-          </li>
-        } @empty {
-          <li class="px-2.5 py-6 text-center text-xs text-body-subtle">Chưa có thông báo nào</li>
-        }
-      </ul>
-    </div>
-  </ol-dropdown>
+          }
+        </div>
 
-  <!-- Sáng / Tối / Hệ thống: chuyển vào menu tài khoản (sidebar-nav) — 2026-10-06 -->
-</header>
+        <ul class="max-h-80 overflow-y-auto">
+          @for (n of notifications(); track n.id) {
+            <li>
+              <button
+                type="button"
+                class="flex w-full cursor-pointer items-start gap-2.5 rounded-md p-2.5 text-start transition-colors hover:bg-neutral-secondary"
+                (click)="markRead(n.id)"
+              >
+                <span
+                  class="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md bg-brand-softer text-fg-brand"
+                >
+                  <ol-icon name="solar:bell-bold-duotone" size="sm" />
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span
+                    class="block truncate text-xs"
+                    [class]="n.isRead ? 'font-normal text-body' : 'font-semibold text-heading'"
+                  >
+                    {{ n.title }}
+                  </span>
+                  <span class="mt-0.5 block text-2xs text-body-subtle">{{
+                    n.time * 1000 | date: 'HH:mm · dd/MM'
+                  }}</span>
+                </span>
+                @if (!n.isRead) {
+                  <span
+                    class="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand"
+                    aria-hidden="true"
+                  ></span>
+                }
+              </button>
+            </li>
+          } @empty {
+            <li class="px-2.5 py-6 text-center text-xs text-body-subtle">Chưa có thông báo nào</li>
+          }
+        </ul>
+      </div>
+    </ol-dropdown>
+  </ng-template>
+</ol-app-header>

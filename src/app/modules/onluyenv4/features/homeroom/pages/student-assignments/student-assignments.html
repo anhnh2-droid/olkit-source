@@ -1,14 +1,10 @@
 <section class="@container rounded-lg bg-neutral-primary p-4 @[640px]:p-6">
   @if (student(); as s) {
-    <!-- Quay lại bảng Báo cáo bài tập, giữ lớp + khoảng ngày (nút "←" của khung 05) -->
-    <ol-button color="ghost" size="sm" (btnClick)="goBack()">
-      <ol-icon leftIcon name="solar:arrow-left-linear" size="sm" />
-      Danh sách học sinh
-    </ol-button>
+    <!-- Nút ← "Danh sách học sinh" nằm trên HEADER (`setBack` ở .ts, 2026-10-07) -->
 
     <!-- Avatar + tên + khoảng ngày -->
     <div
-      class="mt-5 flex flex-col gap-3 @[720px]:flex-row @[720px]:items-center @[720px]:justify-between"
+      class="flex flex-col gap-3 @[720px]:flex-row @[720px]:items-center @[720px]:justify-between"
     >
       <div class="flex items-center gap-4">
         <ol-avatar size="xl" [initials]="s.initials" [alt]="s.name" />

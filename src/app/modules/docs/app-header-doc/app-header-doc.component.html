@@ -1,0 +1,134 @@
+<header class="mb-8">
+  <h1 class="mb-2 text-3xl font-extrabold tracking-tight text-heading">App Header (Thanh trên)</h1>
+  <p class="text-base leading-relaxed text-body">
+    <code>ol-app-header</code> — thanh trên của trang trong app, đi cặp <code>ol-app-nav</code>. Một
+    hàng: [←] [tiêu đề] [ô tìm co theo chỗ] [hành động]. Khác <code>ol-navbar</code> (navbar trang
+    web: logo + liên kết).
+  </p>
+  <p class="mt-2 text-sm text-body-subtle">
+    Dưới 768px (<code>mobileSolid</code>, mặc định) header dính đỉnh, nền đặc — thu cửa sổ trình
+    duyệt để thấy; khung xem trước không đổi được bề ngang cửa sổ.
+  </p>
+</header>
+
+<app-doc-example
+  title="1. Ba kiểu nhìn"
+  description="plain trong suốt trên nền trang · solid nền trắng + viền dưới · floating thẻ bo góc (size sm cao 56px)."
+  [htmlCode]="variantsCode"
+  [tsCode]="importTs"
+>
+  <div class="flex flex-col gap-4 rounded-lg bg-neutral-secondary p-4">
+    <ol-app-header
+      variant="plain"
+      title="Trang chủ"
+      subtitle="Học sinh · Ôn Luyện"
+      [mobileSolid]="false"
+    />
+    <ol-app-header
+      variant="solid"
+      title="Báo cáo"
+      subtitle="Giáo viên · Ôn Luyện"
+      [mobileSolid]="false"
+    />
+    <ol-app-header variant="floating" size="sm" title="Quản lý lớp" [mobileSolid]="false" />
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="2. Nút quay lại"
+  description="backLink cho đích cố định; showBack + (back) khi đích phụ thuộc trạng thái (giữ bộ lọc)."
+  [htmlCode]="backCode"
+>
+  <div class="flex flex-col gap-4 rounded-lg bg-neutral-secondary p-4">
+    <ol-app-header
+      variant="solid"
+      title="Kết quả bài thi"
+      backLink="/app-header"
+      backLabel="Danh sách đề"
+      [mobileSolid]="false"
+    />
+    <ol-app-header
+      variant="solid"
+      title="Nguyễn Văn An"
+      [showBack]="true"
+      backLabel="Danh sách học sinh"
+      [mobileSolid]="false"
+      (back)="lastBack.update((n) => n + 1)"
+    />
+    <p class="text-xs text-body">
+      Số lần bấm ← (showBack): <span class="font-mono">{{ lastBack() }}</span>
+    </p>
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="3. Ô tìm co giãn"
+  description="Từ mốc searchCollapseAt ô nằm giữa hàng và co theo chỗ; dưới mốc thành nút kính lúp — thu cửa sổ để thấy."
+  [htmlCode]="searchCode"
+>
+  <div class="flex flex-col gap-4 rounded-lg bg-neutral-secondary p-4">
+    <ol-app-header
+      variant="solid"
+      title="Trang chủ"
+      subtitle="Học sinh · Ôn Luyện"
+      [showSearch]="true"
+      searchCollapseAt="xl"
+      searchPlaceholder="Nhập ID nội dung từ bộ sách Ôn Luyện"
+      searchAriaLabel="Tìm theo ID nội dung"
+      [mobileSolid]="false"
+      (search)="lastSearch.set($event)"
+    />
+    <ol-app-header
+      variant="solid"
+      title="Học liệu"
+      [showSearch]="true"
+      searchCollapseAt="lg"
+      [mobileSolid]="false"
+      (search)="lastSearch.set($event)"
+    />
+    <p class="text-xs text-body">
+      Vừa tìm: <span class="font-mono">{{ lastSearch() || '(chưa)' }}</span>
+    </p>
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="4. Cụm hành động"
+  description="olAppHeaderActions — chip chuỗi ngày, chuông, nút riêng của màn."
+  [htmlCode]="actionsCode"
+>
+  <div class="rounded-lg bg-neutral-secondary p-4">
+    <ol-app-header title="Trang chủ" subtitle="Học sinh · Ôn Luyện" [mobileSolid]="false">
+      <ng-template olAppHeaderActions>
+        <ol-badge color="warning" shape="pill">7 ngày</ol-badge>
+        <ol-button color="ghost" [iconOnly]="true" ariaLabel="Thông báo">
+          <ol-icon leftIcon name="solar:bell-bold-duotone" />
+        </ol-button>
+      </ng-template>
+    </ol-app-header>
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="5. Thanh làm bài — olAppHeaderContent"
+  description="Thay TOÀN BỘ ruột: đồng hồ + tiến trình + Nộp bài. Khung (solid, sticky, mobileSolid) vẫn của component — một header duy nhất, luôn thấy giờ khi cuộn."
+  [htmlCode]="contentCode"
+>
+  <div class="rounded-lg bg-neutral-secondary p-4">
+    <ol-app-header variant="solid" [mobileSolid]="false">
+      <ng-template olAppHeaderContent>
+        <span role="timer" class="shrink-0 text-lg font-bold tabular-nums text-heading"
+          >00:42:15</span
+        >
+        <ol-progress class="min-w-0 flex-1" [progress]="40" size="sm" label="Đã làm 8/20 câu" />
+        <ol-button color="warning">Nộp bài</ol-button>
+      </ng-template>
+    </ol-app-header>
+  </div>
+</app-doc-example>
+
+<app-doc-api-table
+  componentName="OlAppHeader (ol-app-header)"
+  [properties]="api"
+  [events]="events"
+/>

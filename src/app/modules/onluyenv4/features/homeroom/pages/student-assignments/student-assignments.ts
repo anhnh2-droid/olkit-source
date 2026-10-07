@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   computed,
   inject,
   linkedSignal,
@@ -22,6 +23,7 @@ import {
   type SegmentedOption,
   type SelectOption,
 } from '@edmicro/olkit';
+import { HeaderSlotStore } from '../../../../core/services/header-slot.store';
 import { PageState } from '../../../../shared/components/page-state/page-state';
 import {
   HOMEROOM_SUBJECTS,
@@ -98,6 +100,16 @@ const STATUS_BADGE: Record<SubmissionStatus, { label: string; color: BadgeColor 
 export class StudentAssignments {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+
+  constructor() {
+    // Nút ← trên HEADER (2026-10-07; trước nằm trong thân trang). Khai lúc
+    // chạy vì đích phụ thuộc trạng thái: về bảng Báo cáo bài tập GIỮ lớp +
+    // khoảng ngày (`backQuery`). Tự gỡ khi rời màn.
+    inject(HeaderSlotStore).setBack(
+      { label: 'Danh sách học sinh', onBack: () => this.goBack() },
+      inject(DestroyRef),
+    );
+  }
 
   readonly today = new Date();
   readonly pageSize = PAGE_SIZE;

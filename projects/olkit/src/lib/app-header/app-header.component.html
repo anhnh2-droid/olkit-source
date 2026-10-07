@@ -1,0 +1,79 @@
+<!--
+  Thanh trên của trang trong app. Khung (`headerClasses`) luôn của component;
+  ruột mặc định là [←] [tiêu đề] [ô tìm] [hành động], hoặc trọn khe
+  `olAppHeaderContent`.
+-->
+<header [class]="headerClasses()">
+  @if (contentDef(); as content) {
+    <div class="flex min-w-0 flex-1 items-center gap-3">
+      <ng-container [ngTemplateOutlet]="content.template" />
+    </div>
+  } @else {
+    @if (hasBack()) {
+      <ol-button
+        class="shrink-0"
+        color="ghost"
+        [iconOnly]="true"
+        [ariaLabel]="backAriaLabel()"
+        (btnClick)="onBack()"
+      >
+        <ol-icon leftIcon name="solar:arrow-left-linear" size="base" />
+      </ol-button>
+    }
+
+    <div [class]="titleClasses()">
+      @if (titleDef(); as titleTpl) {
+        <ng-container [ngTemplateOutlet]="titleTpl.template" />
+      } @else {
+        @if (subtitle()) {
+          <p
+            class="hidden truncate text-2xs font-medium uppercase tracking-wide text-body-subtle sm:block"
+          >
+            {{ subtitle() }}
+          </p>
+        }
+        @if (title()) {
+          <h1 class="truncate text-base font-semibold leading-tight text-heading">
+            {{ title() }}
+          </h1>
+        }
+      }
+    </div>
+
+    @if (showSearch()) {
+      <!-- Ô tìm đầy đủ — từ mốc `searchCollapseAt`, giữa hàng, co theo chỗ -->
+      <form [class]="searchInlineClasses()" role="search" (submit)="submitSearch($event)">
+        <ol-input
+          class="block"
+          [ariaLabel]="searchAriaLabel()"
+          [placeholder]="searchPlaceholder()"
+          [rightIcon]="true"
+          [(value)]="searchValue"
+        >
+          <ol-icon rightIcon name="solar:magnifer-linear" size="base" class="text-body-subtle" />
+        </ol-input>
+      </form>
+    }
+
+    <div class="ms-auto flex shrink-0 items-center gap-2">
+      @if (showSearch()) {
+        <!-- Dưới mốc: nút kính lúp mở ô tìm trong bảng thả xuống -->
+        <ol-dropdown [class]="searchToggleClasses()" placement="bottom-end" menuClass="w-80">
+          <ol-button trigger color="ghost" [iconOnly]="true" [ariaLabel]="searchAriaLabel()">
+            <ol-icon leftIcon name="solar:magnifer-linear" size="base" />
+          </ol-button>
+          <form class="p-1" role="search" (submit)="submitSearch($event)">
+            <ol-input
+              [ariaLabel]="searchAriaLabel()"
+              [placeholder]="searchPlaceholder()"
+              [(value)]="searchValue"
+            />
+          </form>
+        </ol-dropdown>
+      }
+      @if (actionsDef(); as actions) {
+        <ng-container [ngTemplateOutlet]="actions.template" />
+      }
+    </div>
+  }
+</header>

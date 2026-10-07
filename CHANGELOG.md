@@ -7,6 +7,27 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ---
 
+## Chưa phát hành
+
+### Thêm mới
+
+**`ol-app-header` — thanh trên của trang trong app** (đi cặp `ol-app-nav`; khác
+`ol-navbar` là navbar trang web). Một hàng [←] [tiêu đề] [ô tìm co theo chỗ]
+[hành động].
+
+- `variant`: `plain` (trong suốt) · `solid` (nền trắng + viền dưới) · `floating`
+  (thẻ bo góc + bóng nhẹ); `size` `base` 64px · `sm` 56px.
+- `mobileSolid` (mặc định bật): dưới `md` dính đỉnh + nền đặc + viền dưới.
+  `sticky`: dính cả desktop. Host `display: contents` để `sticky` dính theo cột
+  trang; `headerClass` gắn class lên `<header>`.
+- Quay lại: `backLink` (tự điều hướng) hoặc `showBack` + `(back)`; `backLabel`.
+- Ô tìm co giãn: `showSearch`, `searchCollapseAt` `lg`|`xl` — từ mốc nằm giữa
+  hàng, dưới mốc là nút kính lúp mở ô; `[(searchValue)]`, `(search)`.
+- Khe `olAppHeaderTitle` · `olAppHeaderActions` · `olAppHeaderContent` (thay
+  toàn bộ ruột, khung giữ — thanh làm bài); gom trong `OL_APP_HEADER_TEMPLATES`.
+
+---
+
 ## 1.3.0 — 2026-10-06
 
 Bản minor: thêm `config.mobileBar`, `mobileUserMenu`, ngữ cảnh `part` cho

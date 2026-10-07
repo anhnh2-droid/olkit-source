@@ -1,6 +1,93 @@
 {
   "releases": [
     {
+      "version": "0.7.0",
+      "date": "2026-10-07",
+      "olkit": "1.3.0",
+      "summary": "Header làm lại trên ol-app-header mới của kit; header theo từng màn (full / custom / none), nút quay lại trên header; thanh làm bài lên header kèm tiến trình; chip chuỗi ngày lửa duotone chỉ cho học sinh. (ol-app-header nằm trong bản olkit chưa phát hành kế tiếp.)",
+      "changes": [
+        {
+          "type": "added",
+          "text": "Header theo từng màn — ba kiểu khai ở route data.header, khe cho màn, nút quay lại",
+          "details": [
+            "shared/models/header.types.ts: HeaderConfig { variant: 'full' | 'custom' | 'none', search, sticky, back, backLabel }; HeaderBack; HEADER_STREAK_ROLES = ['student']",
+            "full: header chung · custom: GIỮ khung header (dính đỉnh, nền, cao 64px), màn thay toàn bộ ruột · none: không vẽ header",
+            "MainLayout gộp data.header của các route đang khớp từ ngoài vào trong (route con ghi đè cha) trong subscription NavigationEnd sẵn có → signal headerConfig; none thì không vẽ <app-headerbar>",
+            "core/services/header-slot.store.ts: ba khe actions / content / back; release(tpl) chỉ gỡ khi đúng template đang giữ — màn mới đăng ký TRƯỚC khi màn cũ huỷ thì không bị xoá nhầm",
+            "shared/directives: <ng-template appHeaderActions> (nút riêng chèn cụm phải) và <ng-template appHeaderContent> (ruột custom) — đăng ký lúc tạo, gỡ lúc huỷ",
+            "Nút ←: màn khai lúc chạy (HeaderSlotStore.setBack(spec, destroyRef), tự gỡ khi rời màn) thắng route back; back: 'history' về trang trước — trang ĐẦU TIÊN mở (vào thẳng bằng link) thì về trang chủ chứ không thoát app",
+            "Spec: store (gỡ nhầm), hai directive, MainLayout router thật (gộp cha-con, none không có header), headerbar (ưu tiên ←, history trang đầu)"
+          ],
+          "files": [
+            "shared/models/header.types.ts",
+            "core/services/header-slot.store.ts",
+            "core/services/header-slot.store.spec.ts",
+            "shared/directives/header-actions.directive.ts",
+            "shared/directives/header-actions.directive.spec.ts",
+            "shared/directives/header-content.directive.ts",
+            "shared/directives/header-content.directive.spec.ts",
+            "layouts/main-layout/main-layout.ts",
+            "layouts/main-layout/main-layout.html",
+            "layouts/main-layout/main-layout.spec.ts"
+          ]
+        },
+        {
+          "type": "changed",
+          "text": "Header dựng lại trên ol-app-header (kit): chip chuỗi ngày lửa duotone chỉ học sinh, ô ID giữa hàng co theo chỗ",
+          "details": [
+            "ol-app-header variant plain + mobileSolid: desktop trong suốt trôi theo trang, mobile dính đỉnh nền đặc viền dưới (giữ luật cũ); headerClass -mx-4 -mt-4 kéo tràn mép mobile",
+            "Chip chuỗi ngày: viên bo tròn bg-warning-soft, icon solar:fire-bold-duotone (trước mynaui:fire nét), số đậm, chữ \"ngày\" từ sm; vẫn mở app-streak-menu — CHỈ vai học sinh (người dùng 2026-10-07), vai khác chỉ có chuông",
+            "Bảng chuỗi ngày (streak-menu) icon 32px cũng đổi sang solar:fire-bold-duotone",
+            "Ô truy cập theo ID: từ 1280px nằm giữa hàng, flex-1, co theo chỗ (đo 448px ở 1280 và 1440); dưới 1280px thành nút kính lúp mở ô trong bảng thả xuống — mobile giờ cũng gõ ID được (trước ẩn hẳn dưới lg)",
+            "openContentById nhận giá trị từ (search) của ol-app-header (đã cắt khoảng trắng, bỏ ô rỗng)",
+            "Đo 375 · 768 · 1024 · 1280 · 1440px: cao 64px, tràn ngang 0, 0 lỗi console; giáo viên 0 chip"
+          ],
+          "files": [
+            "layouts/main-layout/headerbar/headerbar.ts",
+            "layouts/main-layout/headerbar/headerbar.html",
+            "layouts/main-layout/headerbar/headerbar.spec.ts",
+            "layouts/main-layout/headerbar/streak-menu/streak-menu.html"
+          ]
+        },
+        {
+          "type": "changed",
+          "text": "Màn làm bài: thanh đồng hồ + tiến trình + Nộp bài lên HEADER (kiểu custom), bỏ thẻ thứ hai",
+          "details": [
+            "Route tests/:testId/attempt khai header: { variant: 'custom' }; test-player bọc <app-player-header> trong <ng-template appHeaderContent>",
+            "Một header duy nhất, dính đỉnh khi cuộn ở cả desktop (custom mặc định sticky) và mobile — đo: cuộn xuống thì đỉnh header = 0",
+            "player-header bỏ vỏ ol-card; một hàng: ← Thoát (về danh sách đề, leavePlayerGuard có sẵn hỏi khi chưa nộp) · đồng hồ · tên đề · ol-progress \"Đã làm X/Y câu\" (đếm câu Doing / DoingAndReviewLater) · Nộp bài",
+            "Host player-header flex min-w-0 flex-1: mặc định inline làm khối flex-1 bên trong co về 0, tên đề và tiến trình biến mất (đo được rồi sửa)",
+            "Hẹp theo bề ngang header (@container): < 640px ẩn tên đề, nhãn rút \"X/Y\"; < 480px ẩn icon đồng hồ và mũi tên Nộp bài; < 400px đồng hồ text-base — tiến trình 79px ở 375, 24px ở 320, tràn ngang 0",
+            "Spec: thanh ở header không ở thân màn, X tăng khi trả lời, ← Thoát điều hướng, rời màn gỡ khe; player-header: nhãn, phần trăm, 0% khi chưa có câu, exit"
+          ],
+          "files": [
+            "features/self-study/self-study.routes.ts",
+            "features/self-study/pages/test-player/test-player.ts",
+            "features/self-study/pages/test-player/test-player.html",
+            "features/self-study/pages/test-player/test-player.spec.ts",
+            "features/self-study/pages/test-player/player-header/player-header.ts",
+            "features/self-study/pages/test-player/player-header/player-header.html",
+            "features/self-study/pages/test-player/player-header/player-header.spec.ts"
+          ]
+        },
+        {
+          "type": "changed",
+          "text": "Nút quay lại lên header: chi tiết bài tập học sinh và kết quả bài kiểm tra",
+          "details": [
+            "student-assignments: bỏ nút \"← Danh sách học sinh\" trong thân trang; khai setBack dùng goBack() có sẵn — vẫn giữ lớp + khoảng ngày (đo: về /homeroom/assignments?class=6A1&from=…&to=…)",
+            "Kết quả bài kiểm tra (tests/:testId/result): route khai back về danh sách đề",
+            "Spec: thân trang không còn nút; header nhận nhãn; onBack điều hướng giữ bộ lọc; rời màn gỡ nút"
+          ],
+          "files": [
+            "features/homeroom/pages/student-assignments/student-assignments.ts",
+            "features/homeroom/pages/student-assignments/student-assignments.html",
+            "features/homeroom/pages/student-assignments/student-assignments.spec.ts",
+            "features/self-study/self-study.routes.ts"
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.6.1",
       "date": "2026-10-06",
       "olkit": "1.3.0",

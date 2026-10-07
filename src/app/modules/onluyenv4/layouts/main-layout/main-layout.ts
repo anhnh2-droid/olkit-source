@@ -7,7 +7,7 @@ import {
   signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { ActivatedRouteSnapshot, NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
 import {
   OlAlertDialog,
@@ -28,6 +28,7 @@ import { Headerbar } from './headerbar/headerbar';
 import { SchoolYearModal } from './school-year-modal/school-year-modal';
 import { NAV_MENUS, USER_ACTIONS } from './sidebars/menus/nav-menus';
 import { Sidebars } from './sidebars/sidebars';
+import type { HeaderConfig } from '../../shared/models/header.types';
 
 /**
  * Khung ứng dụng — menu trái · thanh trên · vùng nội dung · navbar đáy.
@@ -154,6 +155,24 @@ export class MainLayout {
    */
   private readonly currentUrl = signal<string>(this.router.url);
 
+  /**
+   * Header của màn đang mở — gộp `data.header` của các route đang khớp, từ
+   * ngoài vào trong (route con ghi đè route cha). `variant: 'none'` thì không
+   * vẽ thanh trên. Xem `shared/models/header.types.ts`.
+   */
+  readonly headerConfig = signal<HeaderConfig>({});
+
+  private readHeaderConfig(): HeaderConfig {
+    let config: HeaderConfig = {};
+    let route: ActivatedRouteSnapshot | null = this.router.routerState.snapshot.root;
+    while (route) {
+      const own = route.routeConfig?.data?.['header'] as HeaderConfig | undefined;
+      if (own) config = { ...config, ...own };
+      route = route.firstChild;
+    }
+    return config;
+  }
+
   /** Id mục menu đang mở — suy từ đường dẫn, không giữ trạng thái riêng. */
   /**
    * Hoạ tiết nền chỉ ở Trang chủ (`/onluyenv4` và trang chủ theo vai
@@ -233,6 +252,7 @@ export class MainLayout {
       )
       .subscribe((url) => {
         this.currentUrl.set(url);
+        this.headerConfig.set(this.readHeaderConfig());
         // Chuyển trang thì đóng tấm menu: người dùng vừa chọn xong, để nó mở
         // là che mất chính màn họ vừa mở. Trừ khi lệnh điều hướng xin giữ
         // (`info.keepMenuOpen` — đổi tab Quản trị / Giảng dạy ngay trong khay).

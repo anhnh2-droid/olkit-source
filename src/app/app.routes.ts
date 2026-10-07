@@ -84,6 +84,13 @@ export const routes: Routes = [
           import('./modules/docs/alert-doc/alert-doc.routes').then((m) => m.ALERT_DOC_ROUTES),
       },
       {
+        path: 'app-header',
+        loadComponent: () =>
+          import('./modules/docs/app-header-doc/app-header-doc.component').then(
+            (m) => m.AppHeaderDocComponent,
+          ),
+      },
+      {
         path: 'banner',
         loadChildren: () =>
           import('./modules/docs/banner-doc/banner-doc.routes').then((m) => m.BANNER_DOC_ROUTES),
