@@ -266,6 +266,19 @@ describe('MainLayout', () => {
       expect(labels().at(-1)).toBe('Kết quả bài kiểm tra');
     });
 
+    it('ô ID chỉ ở trang chủ: route trang chủ thật khai header.search = true, trang khác không', async () => {
+      const { ONLUYENV4_ROUTES } = await import('../../onluyenv4.routes');
+      const shell = (ONLUYENV4_ROUTES[0].children ?? []).find(
+        (r) => r.loadComponent && r.children,
+      )!;
+      const home = shell.children!.find((r) => r.path === '' && r.loadChildren)!;
+      expect(home.data?.['header']).toEqual({ search: true });
+      const others = shell.children!.filter((r) => r !== home);
+      expect(others.length).toBeGreaterThan(10);
+      for (const r of others)
+        expect((r.data?.['header'] as { search?: boolean })?.search).not.toBe(true);
+    });
+
     it('vượt ngưỡng sang desktop thì đóng tấm', () => {
       component.menuOpen.set(true);
 

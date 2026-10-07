@@ -1,6 +1,32 @@
 {
   "releases": [
     {
+      "version": "0.8.1",
+      "date": "2026-10-07",
+      "olkit": "1.3.0",
+      "summary": "Ô \"Nhập ID nội dung từ bộ sách\" chỉ hiện ở trang chủ.",
+      "changes": [
+        {
+          "type": "changed",
+          "text": "Ô truy cập theo ID chỉ ở trang chủ — các trang khác không có ô, không có nút kính lúp",
+          "details": [
+            "HeaderConfig.search mặc định TẮT (trước mặc định bật, trang nào muốn tắt phải khai search: false)",
+            "Route trang chủ trong onluyenv4.routes.ts khai data: { header: { search: true } } — cấu hình gộp cha → con nên trang chủ theo vai (home-students, home-teachers…) cũng có ô",
+            "Headerbar showSearch = config.search === true",
+            "Đo 1280 + 375px: /onluyenv4 và /onluyenv4/home-students có ô (giữa hàng / nút kính lúp); /self-study/tests, /live-classes, /streak không có",
+            "Spec: route trang chủ thật khai search: true, hơn 10 route khác không khai; headerbar không khai thì không có ô"
+          ],
+          "files": [
+            "onluyenv4.routes.ts",
+            "shared/models/header.types.ts",
+            "layouts/main-layout/headerbar/headerbar.ts",
+            "layouts/main-layout/headerbar/headerbar.spec.ts",
+            "layouts/main-layout/main-layout.spec.ts"
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.8.0",
       "date": "2026-10-07",
       "olkit": "1.3.0",

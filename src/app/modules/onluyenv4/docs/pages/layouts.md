@@ -172,7 +172,7 @@ Thanh trên dựng trên `ol-app-header` (kit). Mỗi màn chọn kiểu ở rou
 | `custom`              | màn có thanh riêng (làm bài) | giữ, dính đỉnh cả desktop | `<ng-template appHeaderContent>` của màn                                          |
 | `none`                | màn toàn trang tự lo         | không vẽ                  | —                                                                                 |
 
-Thêm: `search: false` tắt ô ID; `sticky`; `back` (`'/đường-dẫn'` hoặc `'history'`) + `backLabel`.
+Thêm: `search: true` bật ô ID — CHỈ route trang chủ khai (mặc định tắt, 2026-10-07); `sticky`; `back` (`'/đường-dẫn'` hoặc `'history'`) + `backLabel`.
 
 ```ts
 { path: 'tests/:testId/attempt', …, data: { header: { variant: 'custom' } } }

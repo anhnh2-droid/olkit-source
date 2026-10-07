@@ -86,7 +86,8 @@ export class Headerbar {
   readonly isCustom = computed(() => this.config().variant === 'custom');
   /** `custom` mặc định dính đỉnh cả desktop (luôn thấy đồng hồ khi cuộn). */
   readonly sticky = computed(() => this.config().sticky ?? this.isCustom());
-  readonly showSearch = computed(() => this.config().search !== false);
+  /** Ô truy cập theo ID — chỉ khi route khai `search: true` (trang chủ). */
+  readonly showSearch = computed(() => this.config().search === true);
 
   /** Ruột `custom` — màn chưa đăng ký thì rơi về ruột `full`. */
   readonly customContent = computed(() => (this.isCustom() ? this.slot.content() : null));

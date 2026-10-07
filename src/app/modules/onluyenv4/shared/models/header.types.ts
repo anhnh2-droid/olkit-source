@@ -13,7 +13,7 @@ export type HeaderVariant = 'full' | 'custom' | 'none';
 
 export interface HeaderConfig {
   variant?: HeaderVariant;
-  /** Ô truy cập theo ID (`full`). Mặc định bật. */
+  /** Ô truy cập theo ID (`full`). Mặc định TẮT — chỉ trang chủ bật (2026-10-07). */
   search?: boolean;
   /** Dính đỉnh cả desktop. `custom` mặc định bật (luôn thấy đồng hồ). */
   sticky?: boolean;

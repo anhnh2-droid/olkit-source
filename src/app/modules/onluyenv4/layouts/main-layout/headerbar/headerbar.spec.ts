@@ -58,6 +58,8 @@ describe('Headerbar', () => {
     fixture = TestBed.createComponent(Headerbar);
     component = fixture.componentInstance;
     fixture.componentRef.setInput('activeLabel', 'Tự học');
+    // Ô ID chỉ ở trang chủ: route trang chủ khai `header: { search: true }`
+    fixture.componentRef.setInput('config', { search: true });
     fixture.detectChanges();
   });
 
@@ -219,8 +221,8 @@ describe('Headerbar', () => {
   describe('header theo màn (route data.header + khe của màn)', () => {
     const header = () => fixture.nativeElement.querySelector('header') as HTMLElement;
 
-    it('search: false — không có ô ID, không có nút kính lúp', () => {
-      fixture.componentRef.setInput('config', { search: false });
+    it('route không khai search (mọi trang trừ trang chủ) — không có ô ID, không có nút kính lúp', () => {
+      fixture.componentRef.setInput('config', {});
       fixture.detectChanges();
       expect(header().querySelector('form[role="search"]')).toBeNull();
       expect(header().querySelector('button[aria-label*="ID"]')).toBeNull();
