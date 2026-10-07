@@ -75,7 +75,12 @@
   >
     <!-- Header theo màn: `none` không vẽ; `full` / `custom` truyền cấu hình xuống -->
     @if (headerConfig().variant !== 'none') {
-      <app-headerbar class="contents" [activeLabel]="activeLabel()" [config]="headerConfig()" />
+      <app-headerbar
+        class="contents"
+        [activeLabel]="activeLabel()"
+        [breadcrumbs]="breadcrumbs()"
+        [config]="headerConfig()"
+      />
     }
 
     <!-- ── Nội dung ──────────────────────────────────────────────────── -->

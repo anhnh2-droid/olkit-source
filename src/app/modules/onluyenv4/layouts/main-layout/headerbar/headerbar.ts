@@ -10,6 +10,7 @@ import {
   HEADER_STREAK_ROLES,
   type HeaderBack,
   type HeaderConfig,
+  type HeaderCrumb,
 } from '../../../shared/models/header.types';
 import type { NotificationItem } from '../../../shared/models/layout.types';
 import { StreakMenu } from './streak-menu/streak-menu';
@@ -62,6 +63,16 @@ export class Headerbar {
 
   /** Nhãn mục menu đang mở, làm tiêu đề trang. */
   readonly activeLabel = input<string>('Trang chủ');
+
+  /**
+   * Đường dẫn (khung dựng từ menu + route + màn). ≥ 2 mục thì thay dòng vai
+   * phía trên tiêu đề, và TIÊU ĐỀ là mục cuối (trang đang xem).
+   */
+  readonly breadcrumbs = input<HeaderCrumb[]>([]);
+  readonly title = computed(() => {
+    const crumbs = this.breadcrumbs();
+    return crumbs.length >= 2 ? crumbs[crumbs.length - 1].label : this.activeLabel();
+  });
 
   /** Cấu hình header của màn đang mở (route `data.header`). */
   readonly config = input<HeaderConfig>({});

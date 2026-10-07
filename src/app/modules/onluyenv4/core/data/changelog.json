@@ -1,6 +1,40 @@
 {
   "releases": [
     {
+      "version": "0.8.0",
+      "date": "2026-10-07",
+      "olkit": "1.3.0",
+      "summary": "Breadcrumb trên header: Trang chủ › mục menu › trang con › mục màn khai; tiêu đề là trang đang xem. (ol-app-header thêm input breadcrumbs — bản olkit chưa phát hành.)",
+      "changes": [
+        {
+          "type": "added",
+          "text": "Header hiện đường dẫn (breadcrumb) thay dòng vai, tiêu đề là mục cuối",
+          "details": [
+            "MainLayout dựng breadcrumbs: Trang chủ (/onluyenv4) › các mục menu khớp URL theo cây cha › con › cháu (shared/utils/menu-trail.ts, route DÀI nhất thắng, khớp theo đoạn) › data.title của route sâu nhất nếu khác mục cuối › mục cuối do màn khai",
+            "HeaderSlotStore.setCrumb(label: () => string, destroyRef): màn nối mục cuối lúc chạy, nhãn là hàm đọc signal nên đổi theo dữ liệu, tự gỡ khi rời màn — chi tiết bài tập học sinh dùng cho tên học sinh",
+            "Trang chủ không có breadcrumb — giữ dòng \"VAI · ÔN LUYỆN\"; ≥ 2 mục thì breadcrumb thay dòng vai và h1 là mục cuối",
+            "ol-app-header (kit) thêm input breadcrumbs ({ label, link? }[]): vẽ ol-breadcrumb chữ xs phía trên tiêu đề, mục trước là liên kết, mục cuối là trang hiện tại, ẩn dưới sm",
+            "Đo: /self-study/tests → Trang chủ › Tự học › Kiểm tra; kết quả bài → … › Kiểm tra › Kết quả bài kiểm tra; giáo viên chi tiết học sinh → Trang chủ › Lớp chủ nhiệm › Lê Minh Uyên; header vẫn 64px, 0 lỗi console",
+            "Spec: menuTrail (cha › con, trang sâu hơn, route dài nhất, khớp theo đoạn, rỗng), setCrumb tự gỡ, MainLayout router thật, headerbar h1 = mục cuối; thư viện 2 test breadcrumb"
+          ],
+          "files": [
+            "shared/utils/menu-trail.ts",
+            "shared/utils/menu-trail.spec.ts",
+            "shared/models/header.types.ts",
+            "core/services/header-slot.store.ts",
+            "core/services/header-slot.store.spec.ts",
+            "layouts/main-layout/main-layout.ts",
+            "layouts/main-layout/main-layout.html",
+            "layouts/main-layout/main-layout.spec.ts",
+            "layouts/main-layout/headerbar/headerbar.ts",
+            "layouts/main-layout/headerbar/headerbar.html",
+            "layouts/main-layout/headerbar/headerbar.spec.ts",
+            "features/homeroom/pages/student-assignments/student-assignments.ts"
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.7.0",
       "date": "2026-10-07",
       "olkit": "1.3.0",

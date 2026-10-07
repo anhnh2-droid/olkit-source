@@ -20,6 +20,8 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 - `mobileSolid` (mặc định bật): dưới `md` dính đỉnh + nền đặc + viền dưới.
   `sticky`: dính cả desktop. Host `display: contents` để `sticky` dính theo cột
   trang; `headerClass` gắn class lên `<header>`.
+- `breadcrumbs` (`{ label, link? }[]`): đường dẫn phía trên tiêu đề, thay
+  `subtitle` khi ≥ 2 mục; mục cuối là trang hiện tại.
 - Quay lại: `backLink` (tự điều hướng) hoặc `showBack` + `(back)`; `backLabel`.
 - Ô tìm co giãn: `showSearch`, `searchCollapseAt` `lg`|`xl` — từ mốc nằm giữa
   hàng, dưới mốc là nút kính lúp mở ô; `[(searchValue)]`, `(search)`.

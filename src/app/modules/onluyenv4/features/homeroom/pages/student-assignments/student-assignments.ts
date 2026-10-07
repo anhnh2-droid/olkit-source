@@ -105,10 +105,11 @@ export class StudentAssignments {
     // Nút ← trên HEADER (2026-10-07; trước nằm trong thân trang). Khai lúc
     // chạy vì đích phụ thuộc trạng thái: về bảng Báo cáo bài tập GIỮ lớp +
     // khoảng ngày (`backQuery`). Tự gỡ khi rời màn.
-    inject(HeaderSlotStore).setBack(
-      { label: 'Danh sách học sinh', onBack: () => this.goBack() },
-      inject(DestroyRef),
-    );
+    const header = inject(HeaderSlotStore);
+    const destroyRef = inject(DestroyRef);
+    header.setBack({ label: 'Danh sách học sinh', onBack: () => this.goBack() }, destroyRef);
+    // Mục cuối đường dẫn trên header: tên học sinh (đọc signal — đổi theo dữ liệu)
+    header.setCrumb(() => this.student()?.name ?? '', destroyRef);
   }
 
   readonly today = new Date();

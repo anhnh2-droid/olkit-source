@@ -25,7 +25,18 @@
       @if (titleDef(); as titleTpl) {
         <ng-container [ngTemplateOutlet]="titleTpl.template" />
       } @else {
-        @if (subtitle()) {
+        @if (showBreadcrumbs()) {
+          <!-- Đường dẫn: mục cuối là trang hiện tại; chữ xs để tiêu đề nổi hơn; ẩn dưới sm -->
+          <ol-breadcrumb class="hidden sm:block [&_a]:text-xs [&_span]:text-xs" separator="chevron">
+            @for (crumb of breadcrumbs(); track $index) {
+              <ol-breadcrumb-item
+                [label]="crumb.label"
+                [routerLink]="$last ? null : (crumb.link ?? null)"
+                [current]="$last"
+              />
+            }
+          </ol-breadcrumb>
+        } @else if (subtitle()) {
           <p
             class="hidden truncate text-2xs font-medium uppercase tracking-wide text-body-subtle sm:block"
           >

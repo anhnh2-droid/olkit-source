@@ -8,4 +8,4 @@
  *
  * Semver: thêm chức năng → tăng số giữa; chỉ sửa lỗi / chỉnh nhỏ → tăng số cuối.
  */
-export const APP_VERSION = '0.7.0';
+export const APP_VERSION = '0.8.0';

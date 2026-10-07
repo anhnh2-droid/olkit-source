@@ -22,6 +22,7 @@ import type {
       headerClass="-mx-4 md:mx-0"
       [title]="title()"
       [subtitle]="subtitle()"
+      [breadcrumbs]="crumbs()"
       [backLink]="backLink()"
       [showBack]="showBack()"
       backLabel="Danh sách"
@@ -50,6 +51,7 @@ class Host {
   readonly sticky = signal(false);
   readonly title = signal('Trang chủ');
   readonly subtitle = signal('Học sinh · Ôn Luyện');
+  readonly crumbs = signal<{ label: string; link?: string }[]>([]);
   readonly backLink = signal('');
   readonly showBack = signal(false);
   readonly showSearch = signal(false);
@@ -144,6 +146,31 @@ describe('OlAppHeader', () => {
     expect(el().querySelector('ol-app-header')!.className).toContain('contents');
     expect(header().className).toContain('-mx-4');
     expect(header().className).toContain('md:mx-0');
+  });
+
+  describe('breadcrumb', () => {
+    it('đối chứng: < 2 mục thì không vẽ, giữ subtitle', () => {
+      host.crumbs.set([{ label: 'Trang chủ' }]);
+      render();
+      expect(header().querySelector('ol-breadcrumb')).toBeNull();
+      expect(header().textContent).toContain('Học sinh · Ôn Luyện');
+    });
+
+    it('≥ 2 mục: thay subtitle, mục trước là liên kết, mục cuối là trang hiện tại; ẩn dưới sm', () => {
+      host.crumbs.set([
+        { label: 'Trang chủ', link: '/' },
+        { label: 'Tự học', link: '/tu-hoc' },
+        { label: 'Kiểm tra' },
+      ]);
+      render();
+      const bc = header().querySelector('ol-breadcrumb') as HTMLElement;
+      expect(bc.className).toContain('hidden');
+      expect(bc.className).toContain('sm:block');
+      expect(header().textContent).not.toContain('Học sinh · Ôn Luyện');
+      const links = [...bc.querySelectorAll('a')].map((a) => a.textContent!.trim());
+      expect(links).toEqual(['Trang chủ', 'Tự học']);
+      expect(bc.textContent).toContain('Kiểm tra');
+    });
   });
 
   describe('quay lại', () => {

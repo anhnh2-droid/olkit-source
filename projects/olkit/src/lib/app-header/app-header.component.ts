@@ -10,6 +10,8 @@ import {
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { Router } from '@angular/router';
+import { OlBreadcrumb } from '../breadcrumb/breadcrumb.component';
+import { OlBreadcrumbItem } from '../breadcrumb/breadcrumb-item.component';
 import { OlButton } from '../button/button.component';
 import { OlDropdown } from '../dropdown/dropdown.component';
 import { OlIcon } from '../icon/icon.component';
@@ -20,6 +22,7 @@ import {
   OlAppHeaderTitleDef,
 } from './app-header-templates';
 import type {
+  AppHeaderCrumb,
   AppHeaderSearchCollapseAt,
   AppHeaderSize,
   AppHeaderVariant,
@@ -52,7 +55,15 @@ import type {
 @Component({
   selector: 'ol-app-header',
   standalone: true,
-  imports: [NgTemplateOutlet, OlButton, OlDropdown, OlIcon, OlInput],
+  imports: [
+    NgTemplateOutlet,
+    OlBreadcrumb,
+    OlBreadcrumbItem,
+    OlButton,
+    OlDropdown,
+    OlIcon,
+    OlInput,
+  ],
   templateUrl: './app-header.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   // `contents`: host không tạo hộp — `<header>` là con trực tiếp của cột
@@ -78,6 +89,12 @@ export class OlAppHeader {
   readonly title = input<string>('');
   /** Dòng nhỏ phía trên tiêu đề, ví dụ "HỌC SINH · ÔN LUYỆN". Ẩn dưới `sm`. */
   readonly subtitle = input<string>('');
+  /**
+   * Đường dẫn phía trên tiêu đề, thay `subtitle` khi có ≥ 2 mục. Mục cuối là
+   * trang hiện tại (không bấm được). Ẩn dưới `sm` như `subtitle`.
+   */
+  readonly breadcrumbs = input<readonly AppHeaderCrumb[]>([]);
+  readonly showBreadcrumbs = computed(() => (this.breadcrumbs() ?? []).length >= 2);
 
   // ── Quay lại ──────────────────────────────────────────────────────
   /** Đường dẫn quay lại — bấm thì `router.navigateByUrl`. */

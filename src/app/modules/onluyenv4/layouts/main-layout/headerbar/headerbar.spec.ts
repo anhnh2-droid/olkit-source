@@ -180,6 +180,19 @@ describe('Headerbar', () => {
     });
   });
 
+  it('breadcrumb ≥ 2 mục: thay dòng vai, tiêu đề là mục cuối', () => {
+    fixture.componentRef.setInput('breadcrumbs', [
+      { label: 'Trang chủ', link: '/onluyenv4' },
+      { label: 'Tự học' },
+      { label: 'Kiểm tra', link: '/onluyenv4/self-study/tests' },
+    ]);
+    fixture.detectChanges();
+    const header = fixture.nativeElement.querySelector('header') as HTMLElement;
+    expect(header.querySelector('ol-breadcrumb')).toBeTruthy();
+    expect(header.querySelector('h1')!.textContent!.trim()).toBe('Kiểm tra');
+    expect(header.textContent).not.toContain('Học sinh · Ôn Luyện');
+  });
+
   describe('chip chuỗi ngày (chỉ học sinh)', () => {
     const chip = () =>
       fixture.nativeElement.querySelector('button[aria-label^="Chuỗi"]') as HTMLElement | null;

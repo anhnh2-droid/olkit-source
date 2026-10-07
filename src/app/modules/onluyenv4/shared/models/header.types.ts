@@ -28,5 +28,11 @@ export interface HeaderBack {
   onBack: () => void;
 }
 
+/** Một mục đường dẫn trên header. Không có `link` = không bấm được. */
+export interface HeaderCrumb {
+  label: string;
+  link?: string;
+}
+
 /** Vai có chip chuỗi ngày học ở header (người dùng 2026-10-07: chỉ học sinh). */
 export const HEADER_STREAK_ROLES: readonly UserRole[] = ['student'];

@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { Router, provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { HeaderSlotStore } from '../../core/services/header-slot.store';
 import { MainLayout } from './main-layout';
 import { Sidebars } from './sidebars/sidebars';
 import { AuthService } from '../../core/services/auth.service';
@@ -236,6 +237,33 @@ describe('MainLayout', () => {
       fixture.detectChanges();
       expect(component.headerConfig()).toEqual({});
       expect(headerbar()).toBeTruthy();
+    });
+
+    it('breadcrumb: Trang chủ › menu cha › con › data.title › mục màn khai; trang chủ thì rỗng', async () => {
+      const router = TestBed.inject(Router);
+      router.resetConfig([
+        {
+          path: 'onluyenv4/self-study/tests',
+          children: [{ path: ':id/result', children: [], data: { title: 'Kết quả bài kiểm tra' } }],
+        },
+        { path: '**', children: [] },
+      ]);
+      const labels = () => component.breadcrumbs().map((c) => c.label);
+
+      await router.navigateByUrl('/onluyenv4');
+      expect(component.breadcrumbs()).toEqual([]);
+
+      await router.navigateByUrl('/onluyenv4/self-study/tests/TOAN-1/result');
+      expect(labels()).toEqual(['Trang chủ', 'Tự học', 'Kiểm tra', 'Kết quả bài kiểm tra']);
+      expect(component.breadcrumbs()[2].link).toBe('/onluyenv4/self-study/tests');
+
+      const destroyFns: (() => void)[] = [];
+      TestBed.inject(HeaderSlotStore).setCrumb(() => 'Đề số 1', {
+        onDestroy: (fn: () => void) => (destroyFns.push(fn), () => {}),
+      } as never);
+      expect(labels().at(-1)).toBe('Đề số 1');
+      destroyFns.forEach((f) => f());
+      expect(labels().at(-1)).toBe('Kết quả bài kiểm tra');
     });
 
     it('vượt ngưỡng sang desktop thì đóng tấm', () => {

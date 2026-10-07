@@ -35,6 +35,16 @@
 </app-doc-example>
 
 <app-doc-example
+  title="1b. Breadcrumb"
+  description="breadcrumbs (≥ 2 mục) thay dòng subtitle phía trên tiêu đề; mục cuối là trang hiện tại. Ẩn dưới sm."
+  [htmlCode]="breadcrumbCode"
+>
+  <div class="rounded-lg bg-neutral-secondary p-4">
+    <ol-app-header variant="solid" title="Kiểm tra" [breadcrumbs]="crumbs" [mobileSolid]="false" />
+  </div>
+</app-doc-example>
+
+<app-doc-example
   title="2. Nút quay lại"
   description="backLink cho đích cố định; showBack + (back) khi đích phụ thuộc trạng thái (giữ bộ lọc)."
   [htmlCode]="backCode"

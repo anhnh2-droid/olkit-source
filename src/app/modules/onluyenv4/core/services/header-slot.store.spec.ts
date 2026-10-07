@@ -53,4 +53,13 @@ describe('HeaderSlotStore', () => {
     second.destroy();
     expect(store.back()).toBeNull();
   });
+
+  it('setCrumb: có ngay, tự gỡ khi màn huỷ', () => {
+    const d = fakeDestroyRef();
+    const label = () => 'Nguyễn Văn An';
+    store.setCrumb(label, d.ref);
+    expect(store.crumb()?.()).toBe('Nguyễn Văn An');
+    d.destroy();
+    expect(store.crumb()).toBeNull();
+  });
 });

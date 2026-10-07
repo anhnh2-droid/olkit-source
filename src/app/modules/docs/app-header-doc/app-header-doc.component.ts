@@ -60,6 +60,19 @@ export class Page {}`;
 <!-- floating: thẻ bo góc + bóng nhẹ; size sm cao 56px -->
 <ol-app-header variant="floating" size="sm" title="Quản lý lớp" />`;
 
+  readonly crumbs = [
+    { label: 'Trang chủ', link: '/app-header' },
+    { label: 'Tự học', link: '/app-header' },
+    { label: 'Kiểm tra' },
+  ];
+
+  readonly breadcrumbCode = `<!-- Đường dẫn thay dòng subtitle; mục cuối = trang hiện tại -->
+<ol-app-header title="Kiểm tra" [breadcrumbs]="[
+  { label: 'Trang chủ', link: '/' },
+  { label: 'Tự học', link: '/self-study' },
+  { label: 'Kiểm tra' },
+]" />`;
+
   readonly backCode = `<!-- Đích cố định: backLink — bấm là điều hướng -->
 <ol-app-header title="Kết quả bài thi" backLink="/self-study/tests" backLabel="Danh sách đề" />
 
@@ -133,6 +146,13 @@ export class Page {}`;
       type: 'string',
       default: "''",
       description: 'Dòng nhỏ phía trên tiêu đề, ẩn dưới sm.',
+    },
+    {
+      name: 'breadcrumbs',
+      type: 'AppHeaderCrumb[] ({ label, link? }[])',
+      default: '[]',
+      description:
+        'Đường dẫn phía trên tiêu đề, thay subtitle khi có ≥ 2 mục. Mục cuối là trang hiện tại (không bấm được). Ẩn dưới sm.',
     },
     {
       name: 'backLink',

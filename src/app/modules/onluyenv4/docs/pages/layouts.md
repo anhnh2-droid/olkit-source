@@ -195,3 +195,14 @@ inject(HeaderSlotStore).setBack(
 ```
 
 Ưu tiên nút ←: màn (`setBack`) > route `back` > không có. Route con ghi đè route cha.
+
+### Breadcrumb (2026-10-07)
+
+Header tự dựng đường dẫn: Trang chủ › mục menu khớp URL (cha › con) ›
+`data.title` của route (nếu khác) › mục màn khai lúc chạy. Trang chủ không có
+breadcrumb (giữ dòng vai); ≥ 2 mục thì tiêu đề là mục cuối.
+
+```ts
+// màn nối mục cuối (nhãn đổi theo dữ liệu), tự gỡ khi rời màn
+inject(HeaderSlotStore).setCrumb(() => this.student()?.name ?? '', inject(DestroyRef));
+```
