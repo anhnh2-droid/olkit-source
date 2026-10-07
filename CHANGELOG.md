@@ -7,9 +7,15 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ---
 
-## Chưa phát hành
+## 1.3.0 — 2026-10-07
 
-### Thêm mới
+Bản minor: thêm `ol-app-header`, `ol-pattern` (20 hoạ tiết Figma),
+`config.mobileBar`, `mobileUserMenu`, ngữ cảnh `part` cho `olAppNavUserMenu` —
+không gỡ gì. **Nên nâng sớm:** sửa lỗi nút chỉ-icon không
+bấm được trên điện thoại (`ol-tooltip`).
+
+
+### Thêm mới (header, hoạ tiết)
 
 **`ol-app-header` — thanh trên của trang trong app** (đi cặp `ol-app-nav`; khác
 `ol-navbar` là navbar trang web). Một hàng [←] [tiêu đề] [ô tìm co theo chỗ]
@@ -45,14 +51,6 @@ lines-oblique · technology-top (`OL_PATTERN_TYPES`).
 - Guard `check:patterns`: đủ SVG + luật CSS, SVG không còn nền frame, gói chép SVG.
 - Trang docs Patterns viết lại bằng 20 kiểu thật (bản cũ là 2 mẫu viết tay
   không có trong Figma).
-
----
-
-## 1.3.0 — 2026-10-06
-
-Bản minor: thêm `config.mobileBar`, `mobileUserMenu`, ngữ cảnh `part` cho
-`olAppNavUserMenu` — không gỡ gì. **Nên nâng sớm:** sửa lỗi nút chỉ-icon không
-bấm được trên điện thoại (`ol-tooltip`).
 
 ### Thêm mới
 
