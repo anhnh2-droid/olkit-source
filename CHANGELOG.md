@@ -28,6 +28,24 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 - Khe `olAppHeaderTitle` · `olAppHeaderActions` · `olAppHeaderContent` (thay
   toàn bộ ruột, khung giữ — thanh làm bài); gom trong `OL_APP_HEADER_TEMPLATES`.
 
+**`ol-pattern` — 20 hoạ tiết nền của Figma "Pattern"** (#1240:55097): lines ·
+rounded-lines · creative · diamond-right · diamond-left · vertical-lines ·
+oblique-lines · dots · lines-modern · squares · modern · comb · tech ·
+tech-square · tech-squares · technology · comb-linear · big-comb ·
+lines-oblique · technology-top (`OL_PATTERN_TYPES`).
+
+- Vẽ bằng CSS `mask-image` → màu theo `currentColor` (class `text-*`), độ
+  đậm `opacity`; `fit` `cover`|`contain`|`repeat`; `position`
+  `absolute`|`fixed`.
+- 20 SVG (lọc nền frame Figma, nén SVGO: 2,8 MB → 1,1 MB) là file RIÊNG
+  trong `styles/patterns/`, kèm `styles/patterns.css` — **không** nằm trong
+  `olkit.css`. Muốn dùng thì thêm vào `angular.json`:
+  `"node_modules/@edmicro/olkit/styles/patterns.css"`. Trình duyệt chỉ tải
+  kiểu đang hiện.
+- Guard `check:patterns`: đủ SVG + luật CSS, SVG không còn nền frame, gói chép SVG.
+- Trang docs Patterns viết lại bằng 20 kiểu thật (bản cũ là 2 mẫu viết tay
+  không có trong Figma).
+
 ---
 
 ## 1.3.0 — 2026-10-06

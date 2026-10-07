@@ -151,6 +151,7 @@ export * from './lib/app-nav/app-nav-templates';
 export * from './lib/app-header/app-header.component';
 export * from './lib/app-header/app-header-templates';
 export * from './lib/app-header/app-header.types';
+export * from './lib/pattern/pattern.component';
 export * from './lib/sidebar/sidebar.component';
 export * from './lib/sidebar/sidebar-item.component';
 export * from './lib/sidebar/sidebar-group.component';

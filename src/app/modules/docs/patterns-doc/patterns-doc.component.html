@@ -1,0 +1,97 @@
+<header class="mb-8">
+  <div class="mb-2">
+    <app-figma-link nodeId="1240:55097" label="Hoạ tiết (Patterns)" />
+  </div>
+  <h1 class="mb-2 text-3xl font-extrabold tracking-tight text-heading">Hoạ tiết (Patterns)</h1>
+  <p class="text-base leading-relaxed text-body">
+    <code>ol-pattern</code> — 20 hoạ tiết nền của Figma component "Pattern", phủ banner, thẻ hay nền
+    trang. Màu theo <code>currentColor</code> (class <code>text-*</code>), độ đậm qua
+    <code>opacity</code>. Cần import riêng <code>styles/patterns.css</code> — xem cuối trang.
+  </p>
+</header>
+
+<!-- Bộ trưng bày: 20 kiểu trên nền navy (nét trắng) -->
+<section class="mb-10">
+  <h2 class="mb-3 text-lg font-semibold text-heading">20 kiểu — nền tối, nét trắng</h2>
+  <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    @for (type of types; track type) {
+      <div class="relative h-32 overflow-hidden rounded-lg" [style.background]="navyBg">
+        <ol-pattern [type]="type" class="text-white" [opacity]="0.6" />
+        <code class="absolute bottom-2 start-2 rounded-sm bg-black/30 px-1.5 text-xs text-white">{{
+          type
+        }}</code>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="mb-10">
+  <h2 class="mb-3 text-lg font-semibold text-heading">20 kiểu — nền sáng, nét brand</h2>
+  <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    @for (type of types; track type) {
+      <div
+        class="relative h-32 overflow-hidden rounded-lg border border-default bg-neutral-primary"
+      >
+        <ol-pattern [type]="type" class="text-fg-brand" [opacity]="0.35" />
+        <code class="absolute bottom-2 start-2 text-xs text-body">{{ type }}</code>
+      </div>
+    }
+  </div>
+</section>
+
+<app-doc-example
+  title="1. Phủ banner và thẻ"
+  description="Khối cha relative + overflow-hidden; nội dung đặt relative để nổi trên hoạ tiết."
+  [htmlCode]="bannerCode"
+>
+  <div class="grid gap-4 md:grid-cols-2">
+    <div class="relative overflow-hidden rounded-lg bg-brand p-6 text-white">
+      <ol-pattern type="tech" class="text-white" [opacity]="0.25" />
+      <div class="relative">
+        <p class="text-lg font-semibold">Luyện thi THPT</p>
+        <p class="text-sm opacity-90">Nền tối: nét trắng, đậm 0,25</p>
+      </div>
+    </div>
+    <div class="relative overflow-hidden rounded-lg border border-default bg-neutral-primary p-6">
+      <ol-pattern type="big-comb" class="text-fg-brand" [opacity]="0.12" />
+      <div class="relative">
+        <p class="text-lg font-semibold text-heading">Thẻ khoá học</p>
+        <p class="text-sm text-body">Nền sáng: nét brand, nhạt 0,12</p>
+      </div>
+    </div>
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="2. Cách phủ (fit) và vị trí (position)"
+  description="cover / contain / repeat; position fixed cho nền cả trang (đứng yên khi cuộn)."
+  [htmlCode]="fitCode"
+>
+  <div class="grid gap-4 md:grid-cols-3">
+    <div class="relative h-36 overflow-hidden rounded-lg bg-neutral-secondary">
+      <ol-pattern type="creative" fit="cover" class="text-fg-brand" [opacity]="0.5" />
+      <code class="absolute bottom-2 start-2 text-xs text-body">fit="cover"</code>
+    </div>
+    <div class="relative h-36 overflow-hidden rounded-lg bg-neutral-secondary">
+      <ol-pattern type="creative" fit="contain" class="text-fg-brand" [opacity]="0.5" />
+      <code class="absolute bottom-2 start-2 text-xs text-body">fit="contain"</code>
+    </div>
+    <div class="relative h-36 overflow-hidden rounded-lg bg-neutral-secondary">
+      <ol-pattern type="lines-modern" fit="repeat" class="text-fg-brand" [opacity]="0.5" />
+      <code class="absolute bottom-2 start-2 text-xs text-body">fit="repeat"</code>
+    </div>
+  </div>
+  <!-- position="fixed" vẽ ra thì phủ cả trang docs — chỉ ghi trong mã mẫu, không vẽ ở đây -->
+</app-doc-example>
+
+<app-doc-example
+  title="3. Cài đặt — import patterns.css"
+  description="File RIÊNG, không nằm trong olkit.css: Angular CLI chép 20 SVG theo, trình duyệt chỉ tải kiểu đang hiện."
+  [htmlCode]="setupCode"
+>
+  <p class="text-sm text-body">
+    Thiếu file này thì <code>ol-pattern</code> không hiện gì (không lỗi) — mask không có hình.
+  </p>
+</app-doc-example>
+
+<app-doc-api-table componentName="OlPattern (ol-pattern)" [properties]="api" />

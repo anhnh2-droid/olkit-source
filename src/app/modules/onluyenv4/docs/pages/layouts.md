@@ -206,3 +206,12 @@ breadcrumb (giữ dòng vai); ≥ 2 mục thì tiêu đề là mục cuối.
 // màn nối mục cuối (nhãn đổi theo dữ liệu), tự gỡ khi rời màn
 inject(HeaderSlotStore).setCrumb(() => this.student()?.name ?? '', inject(DestroyRef));
 ```
+
+## Hoạ tiết nền trang chủ — đang THỬ (2026-10-07)
+
+Trang chủ có bộ chọn tạm (`layouts/main-layout/pattern-picker/`, góc dưới
+trái): hoạ tiết cũ (icon môn học, `main-layout.css`) hoặc 1 trong 20 kiểu
+`ol-pattern` của kit (Figma "Pattern" #1240:55097), chỉnh độ đậm. Lựa chọn lưu
+`localStorage` (`HomePatternStore`). **Chốt kiểu xong:** ghi vào
+`HOME_PATTERN_DEFAULT` (`shared/models/home-pattern.types.ts`), gỡ
+`pattern-picker` khỏi `main-layout.html`.

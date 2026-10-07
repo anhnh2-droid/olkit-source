@@ -13,6 +13,7 @@ import {
   OlAlertDialog,
   OlLoadingOverlay,
   OlProgressBarTop,
+  OlPattern,
   type AppNavConfig,
   type AppNavItem,
   type AppNavUserAction,
@@ -24,6 +25,7 @@ import { LoadingService } from '../../core/services/loading.service';
 import { NotifyService } from '../../core/services/notify.service';
 import { AccountPasswordModal } from './account-password-modal/account-password-modal';
 import { ChangelogModal } from './changelog-modal/changelog-modal';
+import { PatternPicker } from './pattern-picker/pattern-picker';
 import { Headerbar } from './headerbar/headerbar';
 import { SchoolYearModal } from './school-year-modal/school-year-modal';
 import { NAV_MENUS, USER_ACTIONS } from './sidebars/menus/nav-menus';
@@ -31,6 +33,7 @@ import { Sidebars } from './sidebars/sidebars';
 import type { HeaderConfig, HeaderCrumb } from '../../shared/models/header.types';
 import { menuTrail } from '../../shared/utils/menu-trail';
 import { HeaderSlotStore } from '../../core/services/header-slot.store';
+import { HomePatternStore } from '../../core/services/home-pattern.store';
 
 /**
  * Khung ứng dụng — menu trái · thanh trên · vùng nội dung · navbar đáy.
@@ -76,6 +79,8 @@ import { HeaderSlotStore } from '../../core/services/header-slot.store';
     AccountPasswordModal,
     SchoolYearModal,
     ChangelogModal,
+    PatternPicker,
+    OlPattern,
   ],
   templateUrl: './main-layout.html',
   styleUrl: './main-layout.css',
@@ -218,6 +223,18 @@ export class MainLayout {
    * cầu 2026-10-02. So theo đường dẫn chứ không import route của `features/`
    * (khung không phụ thuộc màn).
    */
+  /** Hoạ tiết trang chủ đang thử (bộ chọn tạm `app-pattern-picker`). */
+  readonly homePattern = inject(HomePatternStore).setting;
+  /** Kiểu kit đang chọn (`null` = hoạ tiết cũ — môn học, vẽ bằng CSS). */
+  readonly kitPattern = computed(() => {
+    const type = this.homePattern().type;
+    return this.showPattern() && type !== 'subjects' ? type : null;
+  });
+  /** Lớp CSS hoạ tiết cũ — chỉ khi trang chủ VÀ đang chọn `subjects`. */
+  readonly showSubjectsPattern = computed(
+    () => this.showPattern() && this.homePattern().type === 'subjects',
+  );
+
   readonly showPattern = computed(() =>
     /^\/onluyenv4(\/home-[a-z]+)?\/?$/.test(this.currentUrl().split(/[?#]/)[0]),
   );

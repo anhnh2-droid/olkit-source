@@ -1,6 +1,36 @@
 {
   "releases": [
     {
+      "version": "0.9.0",
+      "date": "2026-10-07",
+      "olkit": "1.3.0",
+      "summary": "Thử 20 hoạ tiết Figma (ol-pattern mới của kit) làm nền trang chủ — bộ chọn tạm ở góc dưới trái, chốt xong sẽ gỡ.",
+      "changes": [
+        {
+          "type": "added",
+          "text": "Bộ chọn TẠM thử hoạ tiết nền trang chủ: hoạ tiết cũ (môn học) + 20 kiểu ol-pattern, đổi nhanh ‹ ›, chỉnh độ đậm",
+          "details": [
+            "layouts/main-layout/pattern-picker: nút \"Hoạ tiết\" góc dưới TRÁI vùng nội dung (góc phải là nút QR của docs; mobile nâng lên trên thanh đáy) — mở ra ol-card gồm ol-select 21 lựa chọn, nút ‹ › đổi vòng tròn, ol-range độ đậm 1–40%, \"Về hoạ tiết cũ\"",
+            "core/services/home-pattern.store.ts: lưu lựa chọn vào localStorage (StorageService, khoá onluyenv4.home-pattern) — tải lại trang vẫn giữ kiểu đang xem; giá trị lạ (kiểu đã gỡ) về mặc định; độ đậm kẹp 0–1",
+            "shared/models/home-pattern.types.ts: HomePatternChoice = 'subjects' | PatternType; mặc định { type: 'subjects', opacity: 0.08 } — giao diện chưa đổi cho tới khi chọn",
+            "MainLayout: kiểu kit thì vẽ <ol-pattern position=\"fixed\" class=\"text-fg-brand\"> làm con ĐẦU của sân khấu (nằm dưới mọi khối); kiểu cũ vẫn vẽ bằng ::before của main-layout.css. Chỉ trang chủ có hoạ tiết và bộ chọn",
+            "Đo: vào trang với kiểu cũ thì 0 file SVG hoạ tiết được tải; chọn kiểu nào chỉ tải đúng file kiểu đó (tech, big-comb, creative, squares, technology-top, diamond-right); trang khác 0 hoạ tiết, 0 bộ chọn; 0 lỗi console",
+            "Spec: store (mặc định, lưu/đọc lại, kẹp, giá trị lạ), picker (21 lựa chọn, ‹ › vòng, thanh độ đậm chỉ với kiểu kit, đặt lại)"
+          ],
+          "files": [
+            "layouts/main-layout/pattern-picker/pattern-picker.ts",
+            "layouts/main-layout/pattern-picker/pattern-picker.html",
+            "layouts/main-layout/pattern-picker/pattern-picker.spec.ts",
+            "core/services/home-pattern.store.ts",
+            "core/services/home-pattern.store.spec.ts",
+            "shared/models/home-pattern.types.ts",
+            "layouts/main-layout/main-layout.ts",
+            "layouts/main-layout/main-layout.html"
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.8.1",
       "date": "2026-10-07",
       "olkit": "1.3.0",

@@ -1,0 +1,59 @@
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import {
+  OL_PATTERN_TYPES,
+  OlButton,
+  OlCard,
+  OlIcon,
+  OlRange,
+  OlSelect,
+  type SelectOption,
+} from '@edmicro/olkit';
+import { HomePatternStore } from '../../../core/services/home-pattern.store';
+import type { HomePatternChoice } from '../../../shared/models/home-pattern.types';
+
+/**
+ * Bộ chọn TẠM để thử hoạ tiết nền trang chủ (người dùng 2026-10-07: "thử
+ * các pattern ở màn trang chủ"). Chỉ hiện ở trang chủ. Chốt kiểu xong thì gỡ
+ * component này, ghi kiểu đã chốt vào `HOME_PATTERN_DEFAULT`.
+ */
+@Component({
+  selector: 'app-pattern-picker',
+  standalone: true,
+  imports: [OlButton, OlCard, OlIcon, OlRange, OlSelect],
+  templateUrl: './pattern-picker.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class PatternPicker {
+  private readonly store = inject(HomePatternStore);
+
+  readonly open = signal(false);
+  readonly setting = this.store.setting;
+
+  readonly options: SelectOption[] = [
+    { label: 'Môn học (hiện tại)', value: 'subjects' },
+    ...OL_PATTERN_TYPES.map((t) => ({ label: t, value: t })),
+  ];
+
+  /** Độ đậm theo phần trăm cho thanh trượt (1–40%). */
+  readonly opacityPercent = computed(() => Math.round(this.setting().opacity * 100));
+  readonly isSubjects = computed(() => this.setting().type === 'subjects');
+
+  selectType(value: unknown): void {
+    if (typeof value === 'string') this.store.setType(value as HomePatternChoice);
+  }
+
+  setOpacityPercent(value: number): void {
+    this.store.setOpacity(value / 100);
+  }
+
+  /** Chuyển sang kiểu kế / trước trong danh sách — thử nhanh không phải mở ô chọn. */
+  step(delta: number): void {
+    const values = this.options.map((o) => o.value as HomePatternChoice);
+    const i = values.indexOf(this.setting().type);
+    this.store.setType(values[(i + delta + values.length) % values.length]);
+  }
+
+  reset(): void {
+    this.store.reset();
+  }
+}
