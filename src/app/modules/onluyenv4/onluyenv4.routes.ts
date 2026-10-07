@@ -69,6 +69,8 @@ export const ONLUYENV4_ROUTES: Routes = [
             path: '',
             canMatch: [roleGuard(ALL_ROLES)],
             loadChildren: () => import('./features/home/home.routes').then((m) => m.HOME_ROUTES),
+            // Ô "Nhập ID nội dung từ bộ sách" CHỈ ở trang chủ (người dùng 2026-10-07)
+            data: { header: { search: true } },
           },
           {
             path: 'classes',

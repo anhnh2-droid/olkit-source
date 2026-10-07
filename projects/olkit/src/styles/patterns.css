@@ -1,0 +1,163 @@
+/*
+ * Hoạ tiết nền Ôn Luyện — 20 kiểu của Figma component "Pattern"
+ * (canvas "▒ Hoạ tiết" #1240:55097), dùng qua `<ol-pattern type="…">`.
+ *
+ * ## Vì sao file riêng, KHÔNG gộp vào olkit.css
+ *
+ * 20 file SVG nặng 1,1 MB (đã nén SVGO; bản xuất Figma 2,8 MB). Nhúng vào
+ * JS hay vào olkit.css thì app nào import kit cũng mang theo. Ở đây mỗi kiểu
+ * là một file SVG RIÊNG, CSS `mask-image: url(...)` trỏ tới — Angular CLI chép
+ * file theo, trình duyệt chỉ TẢI kiểu đang hiện trên trang.
+ *
+ *   angular.json → "styles": [..., "node_modules/@edmicro/olkit/styles/patterns.css"]
+ *
+ * ## Vì sao mask, không background-image
+ *
+ * Mask lấy KÊNH ALPHA của SVG làm khuôn, màu là `background-color:
+ * currentColor` — một hoạ tiết dùng được mọi màu (trắng trên navy, brand trên
+ * nền sáng) qua class `text-*`, không cần 20 × N bản màu. Độ mờ từng nét trong
+ * Figma (stroke-opacity) vẫn giữ vì nằm trong kênh alpha.
+ *
+ * Bản xuất Figma kèm nền xám #F0F0F0, khung nền tối #101828 và viền #E5E7EB
+ * của frame — đã lọc, chỉ giữ nhóm `Type=…`.
+ */
+.ol-pattern {
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: cover;
+  mask-size: cover;
+}
+.ol-pattern--fit-contain {
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+/* Lặp ô gốc theo kích thước thật của hình Figma (~1512×776). */
+.ol-pattern--fit-repeat {
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+  -webkit-mask-size: auto;
+  mask-size: auto;
+}
+
+/* Figma: Type=Lines */
+.ol-pattern--lines {
+  -webkit-mask-image: url('./patterns/lines.svg');
+  mask-image: url('./patterns/lines.svg');
+}
+
+/* Figma: Type=Rounded Lines */
+.ol-pattern--rounded-lines {
+  -webkit-mask-image: url('./patterns/rounded-lines.svg');
+  mask-image: url('./patterns/rounded-lines.svg');
+}
+
+/* Figma: Type=Creative */
+.ol-pattern--creative {
+  -webkit-mask-image: url('./patterns/creative.svg');
+  mask-image: url('./patterns/creative.svg');
+}
+
+/* Figma: Type=Diamond right */
+.ol-pattern--diamond-right {
+  -webkit-mask-image: url('./patterns/diamond-right.svg');
+  mask-image: url('./patterns/diamond-right.svg');
+}
+
+/* Figma: Type=Diamond left */
+.ol-pattern--diamond-left {
+  -webkit-mask-image: url('./patterns/diamond-left.svg');
+  mask-image: url('./patterns/diamond-left.svg');
+}
+
+/* Figma: Type=Vertical lines */
+.ol-pattern--vertical-lines {
+  -webkit-mask-image: url('./patterns/vertical-lines.svg');
+  mask-image: url('./patterns/vertical-lines.svg');
+}
+
+/* Figma: Type=oblique lines */
+.ol-pattern--oblique-lines {
+  -webkit-mask-image: url('./patterns/oblique-lines.svg');
+  mask-image: url('./patterns/oblique-lines.svg');
+}
+
+/* Figma: Type=Dots */
+.ol-pattern--dots {
+  -webkit-mask-image: url('./patterns/dots.svg');
+  mask-image: url('./patterns/dots.svg');
+}
+
+/* Figma: Type=Lines modern */
+.ol-pattern--lines-modern {
+  -webkit-mask-image: url('./patterns/lines-modern.svg');
+  mask-image: url('./patterns/lines-modern.svg');
+}
+
+/* Figma: Type=Squares */
+.ol-pattern--squares {
+  -webkit-mask-image: url('./patterns/squares.svg');
+  mask-image: url('./patterns/squares.svg');
+}
+
+/* Figma: Type=Modern */
+.ol-pattern--modern {
+  -webkit-mask-image: url('./patterns/modern.svg');
+  mask-image: url('./patterns/modern.svg');
+}
+
+/* Figma: Type=comb */
+.ol-pattern--comb {
+  -webkit-mask-image: url('./patterns/comb.svg');
+  mask-image: url('./patterns/comb.svg');
+}
+
+/* Figma: Type=tech */
+.ol-pattern--tech {
+  -webkit-mask-image: url('./patterns/tech.svg');
+  mask-image: url('./patterns/tech.svg');
+}
+
+/* Figma: Type=tech-square */
+.ol-pattern--tech-square {
+  -webkit-mask-image: url('./patterns/tech-square.svg');
+  mask-image: url('./patterns/tech-square.svg');
+}
+
+/* Figma: Type=tech-squares */
+.ol-pattern--tech-squares {
+  -webkit-mask-image: url('./patterns/tech-squares.svg');
+  mask-image: url('./patterns/tech-squares.svg');
+}
+
+/* Figma: Type=technology */
+.ol-pattern--technology {
+  -webkit-mask-image: url('./patterns/technology.svg');
+  mask-image: url('./patterns/technology.svg');
+}
+
+/* Figma: Type=comb-linear */
+.ol-pattern--comb-linear {
+  -webkit-mask-image: url('./patterns/comb-linear.svg');
+  mask-image: url('./patterns/comb-linear.svg');
+}
+
+/* Figma: Type=big-comb */
+.ol-pattern--big-comb {
+  -webkit-mask-image: url('./patterns/big-comb.svg');
+  mask-image: url('./patterns/big-comb.svg');
+}
+
+/* Figma: Type=lines-oblique */
+.ol-pattern--lines-oblique {
+  -webkit-mask-image: url('./patterns/lines-oblique.svg');
+  mask-image: url('./patterns/lines-oblique.svg');
+}
+
+/* Figma: Type=technology-top */
+.ol-pattern--technology-top {
+  -webkit-mask-image: url('./patterns/technology-top.svg');
+  mask-image: url('./patterns/technology-top.svg');
+}

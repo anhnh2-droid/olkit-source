@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { Router, provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { HeaderSlotStore } from '../../core/services/header-slot.store';
 import { MainLayout } from './main-layout';
 import { Sidebars } from './sidebars/sidebars';
 import { AuthService } from '../../core/services/auth.service';
@@ -205,6 +206,77 @@ describe('MainLayout', () => {
       component.menuOpen.set(true);
       await router.navigateByUrl('/onluyenv4/b', { info: { keepMenuOpen: true } });
       expect(component.menuOpen()).toBe(true);
+    });
+
+    it('header theo màn: route data.header gộp từ ngoài vào trong; none thì không vẽ thanh trên', async () => {
+      const router = TestBed.inject(Router);
+      router.resetConfig([
+        {
+          path: 'khu',
+          data: { header: { sticky: true } },
+          children: [
+            { path: 'toan-trang', children: [], data: { header: { variant: 'none' } } },
+            { path: 'lam-bai', children: [], data: { header: { variant: 'custom' } } },
+          ],
+        },
+        { path: '**', children: [] },
+      ]);
+      const headerbar = () => fixture.nativeElement.querySelector('app-headerbar');
+
+      await router.navigateByUrl('/khu/lam-bai');
+      fixture.detectChanges();
+      // con ghi đè cha, cha vẫn góp phần của nó
+      expect(component.headerConfig()).toEqual({ sticky: true, variant: 'custom' });
+      expect(headerbar()).toBeTruthy();
+
+      await router.navigateByUrl('/khu/toan-trang');
+      fixture.detectChanges();
+      expect(headerbar()).toBeNull();
+
+      await router.navigateByUrl('/bat-ky');
+      fixture.detectChanges();
+      expect(component.headerConfig()).toEqual({});
+      expect(headerbar()).toBeTruthy();
+    });
+
+    it('breadcrumb: Trang chủ › menu cha › con › data.title › mục màn khai; trang chủ thì rỗng', async () => {
+      const router = TestBed.inject(Router);
+      router.resetConfig([
+        {
+          path: 'onluyenv4/self-study/tests',
+          children: [{ path: ':id/result', children: [], data: { title: 'Kết quả bài kiểm tra' } }],
+        },
+        { path: '**', children: [] },
+      ]);
+      const labels = () => component.breadcrumbs().map((c) => c.label);
+
+      await router.navigateByUrl('/onluyenv4');
+      expect(component.breadcrumbs()).toEqual([]);
+
+      await router.navigateByUrl('/onluyenv4/self-study/tests/TOAN-1/result');
+      expect(labels()).toEqual(['Trang chủ', 'Tự học', 'Kiểm tra', 'Kết quả bài kiểm tra']);
+      expect(component.breadcrumbs()[2].link).toBe('/onluyenv4/self-study/tests');
+
+      const destroyFns: (() => void)[] = [];
+      TestBed.inject(HeaderSlotStore).setCrumb(() => 'Đề số 1', {
+        onDestroy: (fn: () => void) => (destroyFns.push(fn), () => {}),
+      } as never);
+      expect(labels().at(-1)).toBe('Đề số 1');
+      destroyFns.forEach((f) => f());
+      expect(labels().at(-1)).toBe('Kết quả bài kiểm tra');
+    });
+
+    it('ô ID chỉ ở trang chủ: route trang chủ thật khai header.search = true, trang khác không', async () => {
+      const { ONLUYENV4_ROUTES } = await import('../../onluyenv4.routes');
+      const shell = (ONLUYENV4_ROUTES[0].children ?? []).find(
+        (r) => r.loadComponent && r.children,
+      )!;
+      const home = shell.children!.find((r) => r.path === '' && r.loadChildren)!;
+      expect(home.data?.['header']).toEqual({ search: true });
+      const others = shell.children!.filter((r) => r !== home);
+      expect(others.length).toBeGreaterThan(10);
+      for (const r of others)
+        expect((r.data?.['header'] as { search?: boolean })?.search).not.toBe(true);
     });
 
     it('vượt ngưỡng sang desktop thì đóng tấm', () => {

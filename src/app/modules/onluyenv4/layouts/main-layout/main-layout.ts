@@ -7,12 +7,13 @@ import {
   signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { ActivatedRouteSnapshot, NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
 import {
   OlAlertDialog,
   OlLoadingOverlay,
   OlProgressBarTop,
+  OlPattern,
   type AppNavConfig,
   type AppNavItem,
   type AppNavUserAction,
@@ -24,10 +25,15 @@ import { LoadingService } from '../../core/services/loading.service';
 import { NotifyService } from '../../core/services/notify.service';
 import { AccountPasswordModal } from './account-password-modal/account-password-modal';
 import { ChangelogModal } from './changelog-modal/changelog-modal';
+import { PatternPicker } from './pattern-picker/pattern-picker';
 import { Headerbar } from './headerbar/headerbar';
 import { SchoolYearModal } from './school-year-modal/school-year-modal';
 import { NAV_MENUS, USER_ACTIONS } from './sidebars/menus/nav-menus';
 import { Sidebars } from './sidebars/sidebars';
+import type { HeaderConfig, HeaderCrumb } from '../../shared/models/header.types';
+import { menuTrail } from '../../shared/utils/menu-trail';
+import { HeaderSlotStore } from '../../core/services/header-slot.store';
+import { HomePatternStore } from '../../core/services/home-pattern.store';
 
 /**
  * Khung ứng dụng — menu trái · thanh trên · vùng nội dung · navbar đáy.
@@ -73,6 +79,8 @@ import { Sidebars } from './sidebars/sidebars';
     AccountPasswordModal,
     SchoolYearModal,
     ChangelogModal,
+    PatternPicker,
+    OlPattern,
   ],
   templateUrl: './main-layout.html',
   styleUrl: './main-layout.css',
@@ -154,6 +162,60 @@ export class MainLayout {
    */
   private readonly currentUrl = signal<string>(this.router.url);
 
+  /**
+   * Header của màn đang mở — gộp `data.header` của các route đang khớp, từ
+   * ngoài vào trong (route con ghi đè route cha). `variant: 'none'` thì không
+   * vẽ thanh trên. Xem `shared/models/header.types.ts`.
+   */
+  readonly headerConfig = signal<HeaderConfig>({});
+
+  /** `data.title` của route sâu nhất (trang chờ, tab con…) — một mục đường dẫn. */
+  private readonly routeTitle = signal<string>('');
+  private readonly headerSlot = inject(HeaderSlotStore);
+
+  /**
+   * Đường dẫn trên header: Trang chủ › mục menu (cha › con, khớp URL) ›
+   * `data.title` của route nếu khác mục cuối › mục cuối do màn khai
+   * (`HeaderSlotStore.setCrumb`, ví dụ tên học sinh). Trang chủ: rỗng —
+   * header giữ dòng vai.
+   */
+  readonly breadcrumbs = computed<HeaderCrumb[]>(() => {
+    if (this.showPattern()) return [];
+    const crumbs: HeaderCrumb[] = [{ label: 'Trang chủ', link: '/onluyenv4' }];
+    for (const item of menuTrail(this.config().groups, this.currentUrl())) {
+      if (item.route === '/onluyenv4') continue;
+      crumbs.push({ label: item.label, link: item.route });
+    }
+    const title = this.routeTitle();
+    if (title && title !== crumbs[crumbs.length - 1].label) crumbs.push({ label: title });
+    const tail = this.headerSlot.crumb()?.();
+    if (tail) crumbs.push({ label: tail });
+    return crumbs;
+  });
+
+  private readHeaderConfig(): HeaderConfig {
+    let config: HeaderConfig = {};
+    let route: ActivatedRouteSnapshot | null = this.router.routerState.snapshot.root;
+    while (route) {
+      const own = route.routeConfig?.data?.['header'] as HeaderConfig | undefined;
+      if (own) config = { ...config, ...own };
+      route = route.firstChild;
+    }
+    return config;
+  }
+
+  /** `data.title` khai ở route SÂU nhất có title (dữ liệu route con kế thừa cha). */
+  private readRouteTitle(): string {
+    let title = '';
+    let route: ActivatedRouteSnapshot | null = this.router.routerState.snapshot.root;
+    while (route) {
+      const own = route.routeConfig?.data?.['title'];
+      if (typeof own === 'string') title = own;
+      route = route.firstChild;
+    }
+    return title;
+  }
+
   /** Id mục menu đang mở — suy từ đường dẫn, không giữ trạng thái riêng. */
   /**
    * Hoạ tiết nền chỉ ở Trang chủ (`/onluyenv4` và trang chủ theo vai
@@ -161,6 +223,18 @@ export class MainLayout {
    * cầu 2026-10-02. So theo đường dẫn chứ không import route của `features/`
    * (khung không phụ thuộc màn).
    */
+  /** Hoạ tiết trang chủ đang thử (bộ chọn tạm `app-pattern-picker`). */
+  readonly homePattern = inject(HomePatternStore).setting;
+  /** Kiểu kit đang chọn (`null` = hoạ tiết cũ — môn học, vẽ bằng CSS). */
+  readonly kitPattern = computed(() => {
+    const type = this.homePattern().type;
+    return this.showPattern() && type !== 'subjects' ? type : null;
+  });
+  /** Lớp CSS hoạ tiết cũ — chỉ khi trang chủ VÀ đang chọn `subjects`. */
+  readonly showSubjectsPattern = computed(
+    () => this.showPattern() && this.homePattern().type === 'subjects',
+  );
+
   readonly showPattern = computed(() =>
     /^\/onluyenv4(\/home-[a-z]+)?\/?$/.test(this.currentUrl().split(/[?#]/)[0]),
   );
@@ -233,6 +307,8 @@ export class MainLayout {
       )
       .subscribe((url) => {
         this.currentUrl.set(url);
+        this.headerConfig.set(this.readHeaderConfig());
+        this.routeTitle.set(this.readRouteTitle());
         // Chuyển trang thì đóng tấm menu: người dùng vừa chọn xong, để nó mở
         // là che mất chính màn họ vừa mở. Trừ khi lệnh điều hướng xin giữ
         // (`info.keepMenuOpen` — đổi tab Quản trị / Giảng dạy ngay trong khay).

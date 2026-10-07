@@ -1,0 +1,76 @@
+<!--
+  Bộ chọn TẠM — góc dưới TRÁI vùng nội dung, cạnh menu (góc phải là nút QR của
+  docs); mobile nâng lên trên thanh đáy.
+  Gập: một nút "Hoạ tiết". Mở: ô chọn 21 kiểu (môn học + 20 kiểu kit), ‹ ›
+  đổi nhanh, thanh độ đậm, nút về mặc định.
+-->
+<div class="fixed bottom-20 start-4 z-40 md:bottom-4 md:start-[calc(var(--sidebar-width)+3rem)]">
+  @if (open()) {
+    <ol-card padding="sm" rounded="lg" class="block w-72">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-sm font-semibold text-heading">Thử hoạ tiết nền</span>
+        <ol-button
+          color="ghost"
+          size="sm"
+          [iconOnly]="true"
+          ariaLabel="Đóng bộ chọn hoạ tiết"
+          (btnClick)="open.set(false)"
+        >
+          <ol-icon leftIcon name="solar:close-circle-linear" size="sm" />
+        </ol-button>
+      </div>
+
+      <div class="mt-3 flex items-end gap-2">
+        <ol-button
+          color="secondary"
+          [outline]="true"
+          size="sm"
+          [iconOnly]="true"
+          ariaLabel="Kiểu trước"
+          (btnClick)="step(-1)"
+        >
+          <ol-icon leftIcon name="solar:alt-arrow-left-linear" size="sm" />
+        </ol-button>
+        <ol-select
+          class="min-w-0 flex-1"
+          size="sm"
+          ariaLabel="Kiểu hoạ tiết"
+          [options]="options"
+          [value]="setting().type"
+          (valueChange)="selectType($event)"
+        />
+        <ol-button
+          color="secondary"
+          [outline]="true"
+          size="sm"
+          [iconOnly]="true"
+          ariaLabel="Kiểu sau"
+          (btnClick)="step(1)"
+        >
+          <ol-icon leftIcon name="solar:alt-arrow-right-linear" size="sm" />
+        </ol-button>
+      </div>
+
+      @if (!isSubjects()) {
+        <ol-range
+          class="mt-3 block"
+          label="Độ đậm (%)"
+          [min]="1"
+          [max]="40"
+          [showValue]="true"
+          [value]="opacityPercent()"
+          (valueChange)="setOpacityPercent($event)"
+        />
+      }
+
+      <ol-button class="mt-3 block" color="ghost" size="sm" (btnClick)="reset()">
+        Về hoạ tiết cũ
+      </ol-button>
+    </ol-card>
+  } @else {
+    <ol-button color="secondary" size="sm" (btnClick)="open.set(true)">
+      <ol-icon leftIcon name="solar:palette-2-linear" size="sm" />
+      Hoạ tiết
+    </ol-button>
+  }
+</div>

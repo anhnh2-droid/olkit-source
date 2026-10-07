@@ -85,6 +85,7 @@ THIEU=0
 for f in olkit.css README.md LICENSE THIRD-PARTY-NOTICES version.txt \
          styles/primitives.css styles/layout.css styles/tokens.css \
          styles/theme.css styles/isolation.css \
+         styles/patterns.css styles/patterns/lines.svg styles/patterns/technology.svg \
          fesm2022 package.json; do
   if [ ! -e "dist/olkit/$f" ]; then
     echo "✖ Gói thiếu: $f" >&2

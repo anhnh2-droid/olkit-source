@@ -80,4 +80,32 @@ describe('PlayerHeader', () => {
     expect(urgent.classList).toContain('text-fg-danger');
     expect(urgent.classList).not.toContain('text-fg-warning');
   });
+
+  it('tiến trình: "Đã làm X/Y câu" (hẹp: "X/Y"), thanh theo phần trăm, có tên đọc', () => {
+    const fixture = render();
+    fixture.componentRef.setInput('answered', 6);
+    fixture.componentRef.setInput('total', 24);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.textContent).toContain('Đã làm 6/24 câu');
+    expect(el.textContent).toContain('6/24');
+    const bar = el.querySelector('ol-progress') as HTMLElement;
+    expect(bar.getAttribute('aria-label')).toBe('Đã làm 6/24 câu');
+    expect(el.querySelector('[role="progressbar"]')!.getAttribute('aria-valuenow')).toBe('25');
+  });
+
+  it('đối chứng: chưa có câu nào thì 0% (không chia cho 0)', () => {
+    const el = render().nativeElement as HTMLElement;
+    expect(el.querySelector('[role="progressbar"]')!.getAttribute('aria-valuenow')).toBe('0');
+  });
+
+  it('← Thoát phát exit', () => {
+    const fixture = render();
+    let exits = 0;
+    fixture.componentInstance.exit.subscribe(() => exits++);
+    (
+      fixture.nativeElement.querySelector('button[aria-label="Thoát bài làm"]') as HTMLButtonElement
+    ).click();
+    expect(exits).toBe(1);
+  });
 });

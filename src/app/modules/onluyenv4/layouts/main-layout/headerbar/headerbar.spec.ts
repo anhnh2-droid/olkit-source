@@ -1,8 +1,23 @@
+import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Headerbar } from './headerbar';
 import { AuthService } from '../../../core/services/auth.service';
+import { HeaderSlotStore } from '../../../core/services/header-slot.store';
+import { HeaderActionsDirective } from '../../../shared/directives/header-actions.directive';
+import { HeaderContentDirective } from '../../../shared/directives/header-content.directive';
+
+/** Một "màn" giả đưa nút riêng + ruột custom lên header qua hai directive. */
+@Component({
+  standalone: true,
+  imports: [HeaderActionsDirective, HeaderContentDirective],
+  template: `<ng-template appHeaderActions
+      ><button class="page-action">Xuất file</button></ng-template
+    >
+    <ng-template appHeaderContent><div class="page-content">00:42:15</div></ng-template>`,
+})
+class FakePage {}
 
 /**
  * Thanh trên — khoá những chỗ đã vỡ hoặc dễ vỡ lại.
@@ -43,6 +58,8 @@ describe('Headerbar', () => {
     fixture = TestBed.createComponent(Headerbar);
     component = fixture.componentInstance;
     fixture.componentRef.setInput('activeLabel', 'Tự học');
+    // Ô ID chỉ ở trang chủ: route trang chủ khai `header: { search: true }`
+    fixture.componentRef.setInput('config', { search: true });
     fixture.detectChanges();
   });
 
@@ -59,8 +76,11 @@ describe('Headerbar', () => {
 
   it('ô ID: rỗng thì Enter không đi đâu, có ID thì sang học liệu, không tải lại trang', () => {
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
-    const form = fixture.nativeElement.querySelector('header form') as HTMLFormElement;
+    const form = fixture.nativeElement.querySelector(
+      'header form[role="search"]',
+    ) as HTMLFormElement;
     const submit = () => {
+      fixture.detectChanges(); // contentId → [(searchValue)] của ol-app-header
       const event = new Event('submit', { cancelable: true });
       form.dispatchEvent(event);
       return event;
@@ -84,13 +104,15 @@ describe('Headerbar', () => {
   });
 
   describe('thanh trên: hai hành vi theo bề ngang', () => {
-    it('desktop trong suốt, không viền, KHÔNG dính', () => {
+    it('desktop trong suốt, không viền, KHÔNG dính (ol-app-header variant plain)', () => {
       const header = fixture.nativeElement.querySelector('header') as HTMLElement;
-      const cls = header.className;
+      const tokens = header.className.split(/\s+/);
 
-      expect(cls).toContain('md:static');
-      expect(cls).toContain('md:bg-transparent');
-      expect(cls).toContain('md:border-0');
+      expect(tokens).toContain('bg-transparent');
+      // dính / nền / viền chỉ có ở mobile (tiền tố max-md:), desktop không
+      expect(tokens).not.toContain('sticky');
+      expect(tokens).not.toContain('border-b');
+      const cls = header.className;
 
       // Thẻ nổi cũ: bo góc + bóng. Không còn.
       expect(cls).not.toContain('rounded-2xl');
@@ -101,10 +123,10 @@ describe('Headerbar', () => {
       const header = fixture.nativeElement.querySelector('header') as HTMLElement;
       const cls = header.className;
 
-      expect(cls).toContain('sticky');
-      expect(cls).toContain('top-0');
-      expect(cls).toContain('bg-neutral-primary');
-      expect(cls).toContain('border-b');
+      expect(cls).toContain('max-md:sticky');
+      expect(cls).toContain('max-md:top-0');
+      expect(cls).toContain('max-md:bg-neutral-primary');
+      expect(cls).toContain('max-md:border-b');
     });
 
     it('mobile kéo header ra sát mép ngang, bù `p-4` của cột cha', () => {
@@ -131,18 +153,23 @@ describe('Headerbar', () => {
       const header = fixture.nativeElement.querySelector('header') as HTMLElement;
       expect(header.querySelector('ol-avatar')).toBeNull();
 
-      const input = header.querySelector('ol-input');
+      const input = header.querySelector('form[role="search"] ol-input input');
       expect(input).toBeTruthy();
       // Nhãn trợ năng phải nói rõ là ID, không phải "tìm kiếm".
-      expect(input!.getAttribute('arialabel') ?? '').toContain('ID');
+      expect(input!.getAttribute('aria-label') ?? '').toContain('ID');
     });
 
-    /** Ô ID chỉ hiện từ `lg` — dưới đó header không đủ chỗ. */
-    it('ô truy cập ID ẩn dưới ngưỡng lg', () => {
-      const form = fixture.nativeElement.querySelector('header form') as HTMLElement;
-      expect(form).toBeTruthy();
+    /**
+     * Ô ID nằm giữa hàng, co theo chỗ, từ 1280px (`xl`); dưới đó là nút kính
+     * lúp mở ô (người dùng 2026-10-07) — cụm phải có chip + chuông chiếm chỗ.
+     */
+    it('ô truy cập ID: giữa hàng từ xl (flex-1), dưới xl là nút kính lúp', () => {
+      const form = fixture.nativeElement.querySelector('header form[role="search"]') as HTMLElement;
       expect(form.className).toContain('hidden');
-      expect(form.className).toContain('lg:block');
+      expect(form.className).toContain('xl:block');
+      expect(form.className).toContain('flex-1');
+      const toggle = fixture.nativeElement.querySelector('header ol-dropdown.xl\\:hidden');
+      expect(toggle?.querySelector('button[aria-label*="ID"]')).toBeTruthy();
     });
 
     it('thông báo nằm TRONG dropdown', () => {
@@ -152,6 +179,114 @@ describe('Headerbar', () => {
       );
       expect(bell).toBeTruthy();
       expect(bell!.closest('ol-dropdown')).toBeTruthy();
+    });
+  });
+
+  it('breadcrumb ≥ 2 mục: thay dòng vai, tiêu đề là mục cuối', () => {
+    fixture.componentRef.setInput('breadcrumbs', [
+      { label: 'Trang chủ', link: '/onluyenv4' },
+      { label: 'Tự học' },
+      { label: 'Kiểm tra', link: '/onluyenv4/self-study/tests' },
+    ]);
+    fixture.detectChanges();
+    const header = fixture.nativeElement.querySelector('header') as HTMLElement;
+    expect(header.querySelector('ol-breadcrumb')).toBeTruthy();
+    expect(header.querySelector('h1')!.textContent!.trim()).toBe('Kiểm tra');
+    expect(header.textContent).not.toContain('Học sinh · Ôn Luyện');
+  });
+
+  describe('chip chuỗi ngày (chỉ học sinh)', () => {
+    const chip = () =>
+      fixture.nativeElement.querySelector('button[aria-label^="Chuỗi"]') as HTMLElement | null;
+
+    it('học sinh: chip bo tròn nền cam nhạt, lửa DUOTONE solar:fire-bold-duotone', () => {
+      expect(chip()).toBeTruthy();
+      expect(chip()!.className).toContain('rounded-full');
+      expect(chip()!.className).toContain('bg-warning-soft');
+      expect(chip()!.querySelector('ol-icon')!.getAttribute('name')).toBe(
+        'solar:fire-bold-duotone',
+      );
+    });
+
+    it('giáo viên / quản trị: không có chip, chuông vẫn còn', () => {
+      for (const role of ['teacher', 'school-admin'] as const) {
+        currentUser.setRole(role);
+        fixture.detectChanges();
+        expect(chip()).toBeNull();
+        expect(fixture.nativeElement.querySelector('button[aria-label="Thông báo"]')).toBeTruthy();
+      }
+    });
+  });
+
+  describe('header theo màn (route data.header + khe của màn)', () => {
+    const header = () => fixture.nativeElement.querySelector('header') as HTMLElement;
+
+    it('route không khai search (mọi trang trừ trang chủ) — không có ô ID, không có nút kính lúp', () => {
+      fixture.componentRef.setInput('config', {});
+      fixture.detectChanges();
+      expect(header().querySelector('form[role="search"]')).toBeNull();
+      expect(header().querySelector('button[aria-label*="ID"]')).toBeNull();
+    });
+
+    it('khe appHeaderActions: nút riêng của màn hiện ở cụm phải', () => {
+      const page = TestBed.createComponent(FakePage);
+      page.detectChanges();
+      fixture.detectChanges();
+      expect(header().querySelector('.page-action')).toBeTruthy();
+      page.destroy();
+      fixture.detectChanges();
+      expect(header().querySelector('.page-action')).toBeNull();
+    });
+
+    it('custom: ruột là template của màn, khung giữ + dính cả desktop; chưa có template thì về ruột full', () => {
+      fixture.componentRef.setInput('config', { variant: 'custom' });
+      fixture.detectChanges();
+      // chưa có màn đăng ký → ruột full (tiêu đề còn)
+      expect(header().querySelector('h1')).toBeTruthy();
+
+      const page = TestBed.createComponent(FakePage);
+      page.detectChanges();
+      fixture.detectChanges();
+      expect(header().querySelector('.page-content')!.textContent).toBe('00:42:15');
+      expect(header().querySelector('h1')).toBeNull();
+      expect(header().querySelector('button[aria-label="Thông báo"]')).toBeNull();
+      expect(header().className.split(/\s+/)).toContain('sticky');
+      page.destroy();
+    });
+
+    it('nút ←: màn khai (setBack) thắng route; route back điều hướng; không khai thì không có', () => {
+      const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+      const back = () =>
+        header().querySelector('button[aria-label^="Quay lại"]') as HTMLButtonElement | null;
+      expect(back()).toBeNull();
+
+      fixture.componentRef.setInput('config', {
+        back: '/onluyenv4/self-study/tests',
+        backLabel: 'Danh sách đề',
+      });
+      fixture.detectChanges();
+      expect(back()!.getAttribute('aria-label')).toBe('Quay lại Danh sách đề');
+      back()!.click();
+      expect(navigate).toHaveBeenCalledWith('/onluyenv4/self-study/tests');
+
+      const onBack = vi.fn();
+      const destroyFns: (() => void)[] = [];
+      TestBed.inject(HeaderSlotStore).setBack({ label: 'Danh sách học sinh', onBack }, {
+        onDestroy: (fn: () => void) => (destroyFns.push(fn), () => {}),
+      } as never);
+      fixture.detectChanges();
+      expect(back()!.getAttribute('aria-label')).toBe('Quay lại Danh sách học sinh');
+      back()!.click();
+      expect(onBack).toHaveBeenCalledTimes(1);
+      destroyFns.forEach((f) => f());
+    });
+
+    it("back: 'history' ở trang ĐẦU TIÊN mở thì về trang chủ, không thoát khỏi app", () => {
+      const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+      fixture.componentRef.setInput('config', { back: 'history' });
+      fixture.detectChanges();
+      (header().querySelector('button[aria-label^="Quay lại"]') as HTMLButtonElement).click();
+      expect(navigate).toHaveBeenCalledWith('/onluyenv4');
     });
   });
 

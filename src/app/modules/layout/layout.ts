@@ -169,6 +169,13 @@ export class LayoutComponent {
     { id: 'accordion', name: 'Accordion (Xếp gọn)', path: '/accordion', icon: 'list' },
     { id: 'alerts', name: 'Alerts (Cảnh báo)', path: '/alerts', icon: 'danger-triangle' },
     {
+      id: 'app-header',
+      name: 'App Header (Thanh trên)',
+      path: '/app-header',
+      badge: 'New',
+      icon: 'lucide:panel-top',
+    },
+    {
       id: 'autocomplete',
       name: 'Autocomplete (Gợi ý)',
       path: '/autocomplete',

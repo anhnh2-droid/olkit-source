@@ -29,11 +29,16 @@ export const SELF_STUDY_ROUTES: Routes = [
         path: 'tests/:testId/attempt',
         loadComponent: () => import('./pages/test-player/test-player').then((m) => m.TestPlayer),
         canDeactivate: [leavePlayerGuard],
+        // Header của khung giữ khung, ruột là thanh làm bài (`appHeaderContent`)
+        data: { header: { variant: 'custom' } },
       },
       {
         path: 'tests/:testId/result',
         component: PlaceholderPage,
-        data: { title: 'Kết quả bài kiểm tra' },
+        data: {
+          title: 'Kết quả bài kiểm tra',
+          header: { back: '/onluyenv4/self-study/tests', backLabel: 'Danh sách đề' },
+        },
       },
       {
         path: 'tests',

@@ -16,6 +16,7 @@ import {
   type TestInfo,
 } from '../../../../shared/models/test.types';
 import { DialogService } from '../../../../core/services/dialog.service';
+import { HeaderContentDirective } from '../../../../shared/directives/header-content.directive';
 import { NotifyService } from '../../../../core/services/notify.service';
 import { PageState } from '../../../../shared/components/page-state/page-state';
 import { PlayerHeader } from './player-header/player-header';
@@ -59,7 +60,14 @@ const URGENT_SECONDS = 5 * 60;
 @Component({
   selector: 'app-test-player',
   standalone: true,
-  imports: [PageState, PlayerHeader, QuestionNavigator, QuestionView, ReportQuestionModal],
+  imports: [
+    PageState,
+    PlayerHeader,
+    QuestionNavigator,
+    QuestionView,
+    ReportQuestionModal,
+    HeaderContentDirective,
+  ],
   templateUrl: './test-player.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -100,6 +108,17 @@ export class TestPlayer {
     const r = this.remaining();
     return r === null ? '--:--:--' : formatClock(r);
   });
+
+  /** Số câu đã trả lời / tổng — thanh tiến trình trên header. */
+  readonly answeredCount = computed(
+    () => this.questions().filter((s) => ANSWERED.has(s.status)).length,
+  );
+  readonly totalCount = computed(() => this.questions().length);
+
+  /** ← Thoát: về danh sách đề — `leavePlayerGuard` hỏi khi chưa nộp. */
+  exit(): void {
+    void this.router.navigate(['/onluyenv4/self-study/tests']);
+  }
 
   readonly urgent = computed(() => (this.remaining() ?? Infinity) <= URGENT_SECONDS);
 
@@ -201,8 +220,8 @@ export class TestPlayer {
         this.notify.warning(hint);
         return;
       }
-      const answered = this.questions().filter((s) => ANSWERED.has(s.status)).length;
-      const total = this.questions().length;
+      const answered = this.answeredCount();
+      const total = this.totalCount();
       const ok = await this.dialog.confirm({
         heading: 'Nộp bài?',
         description:

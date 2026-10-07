@@ -10,6 +10,11 @@
       "input": "./src/styles",
       "glob": "**/*.css",
       "output": "./styles"
+    },
+    {
+      "input": "./src/styles/patterns",
+      "glob": "**/*.svg",
+      "output": "./styles/patterns"
     }
   ]
 }

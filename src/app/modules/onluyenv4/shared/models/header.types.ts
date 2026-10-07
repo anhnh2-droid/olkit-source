@@ -1,0 +1,38 @@
+import type { UserRole } from './user-role';
+
+/**
+ * Header theo từng màn — khai ở route: `data: { header: HeaderConfig }`.
+ * Route con ghi đè route cha (`MainLayout` gộp từ ngoài vào trong).
+ *
+ *   full    header chung (mặc định)
+ *   custom  giữ KHUNG header (dính đỉnh, nền, cao 64px), màn thay TOÀN BỘ ruột
+ *           bằng `<ng-template appHeaderContent>` — ví dụ thanh làm bài
+ *   none    không vẽ header — màn tự lo hết
+ */
+export type HeaderVariant = 'full' | 'custom' | 'none';
+
+export interface HeaderConfig {
+  variant?: HeaderVariant;
+  /** Ô truy cập theo ID (`full`). Mặc định TẮT — chỉ trang chủ bật (2026-10-07). */
+  search?: boolean;
+  /** Dính đỉnh cả desktop. `custom` mặc định bật (luôn thấy đồng hồ). */
+  sticky?: boolean;
+  /** Nút ← : đường dẫn cố định, hoặc `'history'` = trang trước. */
+  back?: string;
+  backLabel?: string;
+}
+
+/** Nút ← do màn khai lúc chạy (đích phụ thuộc trạng thái) — `HeaderSlotStore.setBack`. */
+export interface HeaderBack {
+  label: string;
+  onBack: () => void;
+}
+
+/** Một mục đường dẫn trên header. Không có `link` = không bấm được. */
+export interface HeaderCrumb {
+  label: string;
+  link?: string;
+}
+
+/** Vai có chip chuỗi ngày học ở header (người dùng 2026-10-07: chỉ học sinh). */
+export const HEADER_STREAK_ROLES: readonly UserRole[] = ['student'];
