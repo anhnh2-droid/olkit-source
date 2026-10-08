@@ -1,0 +1,6 @@
+/**
+ * Auto-generated individual icon file
+ * This allows optimal tree-shaking
+ */
+
+export const MYNAUI_CODEPEN = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 14.8V9.2L12 4L4 9.2v5.6l8 5.2zM12 4v5.2m8 0l-8 5.6m8 0l-8-5.6M12 20v-5.2m-8 0l8-5.6m-8 0l8 5.6"/></svg>`;

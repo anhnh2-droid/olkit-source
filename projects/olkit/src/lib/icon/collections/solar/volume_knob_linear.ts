@@ -1,0 +1,6 @@
+/**
+ * Auto-generated individual icon file
+ * This allows optimal tree-shaking
+ */
+
+export const SOLAR_VOLUME_KNOB_LINEAR = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="5"/><path stroke-linecap="round" d="M12 7V11"/><path stroke-linecap="round" stroke-linejoin="round" d="M6 6H6.0001"/><path stroke-linecap="round" stroke-linejoin="round" d="M6 18H6.0001"/><path stroke-linecap="round" stroke-linejoin="round" d="M3.5 12H3.5001"/><path stroke-linecap="round" stroke-linejoin="round" d="M20.5 12H20.5001"/><path stroke-linecap="round" stroke-linejoin="round" d="M18 18H18.0001"/><path stroke-linecap="round" stroke-linejoin="round" d="M18 6H18.0001"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 3.5H12.0001"/></g></svg>`;

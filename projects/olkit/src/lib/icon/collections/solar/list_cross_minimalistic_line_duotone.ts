@@ -1,0 +1,6 @@
+/**
+ * Auto-generated individual icon file
+ * This allows optimal tree-shaking
+ */
+
+export const SOLAR_LIST_CROSS_MINIMALISTIC_LINE_DUOTONE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M20 6L3 6" opacity=".5"/><path d="M11 11L3 11" opacity=".5"/><path d="M11 16H3" opacity=".5"/><path stroke-linejoin="round" d="M15 16L20 11M20 16L15 11"/></g></svg>`;

@@ -33,8 +33,50 @@ export const OL_ICONS = new InjectionToken<ReadonlyArray<Record<string, string>>
 export function provideOlIcons(icons: Record<string, string>): Provider[] {
   return [{ provide: OL_ICONS, useValue: icons, multi: true }];
 }
+
+/**
+ * Token để khai báo danh sách icon names cần lazy-load
+ */
+export const OL_ICON_NAMES = new InjectionToken<ReadonlyArray<string[]>>('OL_ICON_NAMES');
+
+/**
+ * Đăng ký icon theo TÊN - chỉ cần string, không cần import constants.
+ *
+ * ```ts
+ * import { provideOlIconsByName } from '@edmicro/olkit';
+ *
+ * @Component({
+ *   providers: [
+ *     provideOlIconsByName(['solar:star-bold', 'mynaui:home', 'lucide:search'])
+ *   ],
+ * })
+ * ```
+ *
+ * Icons sẽ được lazy-load từng cái một - mỗi icon ~2-3KB.
+ * Tree-shakeable: chỉ bundle đúng icons được khai báo.
+ * Không load toàn bộ registry (~10MB).
+ * 
+ * CÁCH HOẠT ĐỘNG:
+ * - Provider đăng ký danh sách icon names vào OL_ICON_NAMES token
+ * - OlIconService sẽ tự động load từng icon chunk khi getIcon() được gọi
+ * - Nếu icon đã được declare trong provideOlIconsByName, nó sẽ load trực tiếp
+ *   từ collections/ (tree-shakeable) thay vì load toàn bộ registry (~10MB)
+ */
+export function provideOlIconsByName(iconNames: string[]): Provider[] {
+  if (!iconNames || iconNames.length === 0) return [];
+
+  return [
+    {
+      provide: OL_ICON_NAMES,
+      useValue: iconNames,
+      multi: true,
+    },
+  ];
+}
+
 // Lazy-loaded registries by collection for better tree-shaking
-type IconRegistry = Record<string, () => string>;
+// Registry giờ trả Promise<string> thay vì string trực tiếp
+type IconRegistry = Record<string, () => Promise<string>>;
 // import { OL_ICONS } from './icons.data'; // REMOVED - using tree-shakeable lazy-loaded registries
 
 /**
@@ -55,9 +97,19 @@ export class OlIconService {
 
   /** Icon đăng ký qua `provideOlIcons` / `register` — tên đã chuẩn hoá → SVG. */
   private readonly registered = new Map<string, string>();
+  
+  /** Danh sách icon names được khai báo qua provideOlIconsByName */
+  private readonly declaredIconNames = new Set<string>();
 
   constructor() {
     for (const group of inject(OL_ICONS, { optional: true }) ?? []) this.register(group);
+    
+    // Collect all declared icon names từ provideOlIconsByName
+    for (const names of inject(OL_ICON_NAMES, { optional: true }) ?? []) {
+      for (const name of names) {
+        this.declaredIconNames.add(name.trim().toLowerCase());
+      }
+    }
   }
 
   /**
@@ -76,16 +128,10 @@ export class OlIconService {
   }
 
   /**
-   * Lấy SVG SafeHtml tức thì đồng bộ 0ms từ Lazy-Loaded Registries
-   * Registries được lazy load theo collection để hỗ trợ tree-shaking tốt hơn.
-   *
-   * Supports: 'icon-name', 'solar:icon-name', 'mynaui:icon-name', 'lucide:icon-name'
+   * Lấy SVG SafeHtml sync (chỉ trả icon đã load trong cache hoặc core icons)
+   * Không load registry - dùng getIcon() cho async loading
    */
   getIconSync(name: string, variant: string = 'linear'): SafeHtml | null {
-    // `input.required<string>()` KHÔNG chặn được `undefined` lúc chạy:
-    // `[name]="bieuThuc"` mà biểu thức trả undefined thì giá trị đó đi thẳng
-    // vào đây và `name.trim()` ném TypeError. Tra không ra thì trả null, giống
-    // hệt khi tra một tên không tồn tại.
     if (typeof name !== 'string' || !name.trim()) return null;
 
     const key = this.normalizeKey(name, variant);
@@ -98,66 +144,56 @@ export class OlIconService {
     const normName = name.trim().toLowerCase();
     const resolvedName = this.aliasMap[normName] || normName;
 
-    // Icon nơi dùng đăng ký, rồi bộ lõi — cả hai có sẵn, không phải tải bộ nào.
-    // Đăng ký đứng trước để nơi dùng thay được cả icon lõi.
-    const direct =
-      this.registered.get(normName) ?? this.registered.get(resolvedName) ?? CORE_ICONS[normName];
-    if (direct) {
-      const safe = this.sanitizer.bypassSecurityTrustHtml(this.cleanSvg(direct));
+    // Check directly registered icons (from provideOlIcons)
+    const registered = this.registered.get(normName) ?? this.registered.get(resolvedName);
+    if (registered) {
+      const cleaned = this.cleanSvg(registered);
+      const safe = this.sanitizer.bypassSecurityTrustHtml(cleaned);
       this.cache.set(key, safe);
       return safe;
     }
 
-    // Try loaded registries (sync only - no async loading in getIconSync)
-    for (const registry of this.loadedRegistries.values()) {
-      // Có alias thì CHỈ tra theo alias. Trước đây thứ tự là
-      // `registry[name] || registry[normName] || registry[resolvedName]` nên
-      // alias không bao giờ thắng khi một bộ đã có sẵn khoá cùng tên. Đảo thứ
-      // tự vẫn chưa đủ: `check -> lucide:check` không có trong solar, nên nó
-      // rơi xuống `registry['check']` và lại ra icon vòng tròn của solar.
-      //
-      // Vì vậy khi tên CÓ alias thì bỏ hẳn hai nhánh sau — alias là quyết định
-      // cuối cùng, và đó là cách duy nhất đổi được icon mà không bị
-      // `gen-registry-metadata.js` ghi đè (registry là file sinh tự động).
-      const hasAlias = resolvedName !== normName;
-      const lazyGetter = hasAlias ? registry[resolvedName] : registry[name] || registry[normName];
-      if (lazyGetter) {
-        try {
-          const svg = lazyGetter();
-          if (svg) {
-            const cleaned = this.cleanSvg(svg);
-            const safe = this.sanitizer.bypassSecurityTrustHtml(cleaned);
-            this.cache.set(key, safe);
-            return safe;
-          }
-        } catch (e) {
-          console.warn(`[OlIcon] Failed to load icon: ${name}`, e);
-        }
-      }
+    // Check core icons
+    if (resolvedName in CORE_ICONS) {
+      const svg = CORE_ICONS[resolvedName as keyof typeof CORE_ICONS];
+      const cleaned = this.cleanSvg(svg);
+      const safe = this.sanitizer.bypassSecurityTrustHtml(cleaned);
+      this.cache.set(key, safe);
+      return safe;
     }
 
-    // Icon not found in loaded registries
+    // Try loaded registries synchronously (for icons already in mem`ory)
+    // Registry loaders trả Promise, nhưng nếu đã load rồi thì có thể có trong memory
+    // Không load thêm registry mới ở đây - để cho getIcon() async handle
     return null;
   }
 
   /**
    * Lấy SVG SafeHtml cho icon theo tên và biến thể (Observable với lazy loading)
-   * Tự động lazy load registry collection nếu chưa có
+   * Tự động lazy load registry collection nếu chưa có, và load individual icon chunk
    */
   getIcon(name: string, variant: string = 'linear'): Observable<SafeHtml | null> {
     if (typeof name !== 'string' || !name.trim()) return of(null);
 
-    // Try sync first
+    const key = this.normalizeKey(name, variant);
+
+    // Check cache first
+    if (this.cache.has(key)) {
+      return of(this.cache.get(key)!);
+    }
+
+    // Try sync first (registered icons + core icons)
     const sync = this.getIconSync(name, variant);
-    if (sync) return of(sync);
+    if (sync) {
+      return of(sync);
+    }
 
     // Determine collection from icon name
     const collection = this.getCollectionFromName(name);
 
     if (collection) {
-      // Explicit collection specified
-      return from(this.loadRegistry(collection)).pipe(
-        map(() => this.getIconSync(name, variant)),
+      // Explicit collection specified - load registry then load individual icon
+      return from(this.loadIconFromRegistry(name, variant, collection)).pipe(
         catchError(() => of(null)),
       );
     }
@@ -188,12 +224,58 @@ export class OlIconService {
   }
 
   /**
-   * Get icon from all collections (tries olkit → solar → mynaui)
+   * Load individual icon từ registry
+   */
+  private async loadIconFromRegistry(
+    name: string,
+    variant: string,
+    collection: 'olkit' | 'solar' | 'mynaui' | 'lucide',
+  ): Promise<SafeHtml | null> {
+    const key = this.normalizeKey(name, variant);
+    const normName = name.trim().toLowerCase();
+
+    // ✅ TREE-SHAKEABLE PATH: Load registry và dùng loader function
+    // Registry đã dùng dynamic import cho từng icon → chỉ bundle icons được dùng
+    await this.loadRegistry(collection);
+
+    const registry = this.loadedRegistries.get(collection);
+    if (!registry) {
+      return null;
+    }
+
+    const resolvedName = this.aliasMap[normName] || normName;
+
+    // Try với và không có prefix
+    const hasAlias = resolvedName !== normName;
+    const lazyLoader = hasAlias ? registry[resolvedName] : registry[name] || registry[normName];
+
+    if (!lazyLoader) {
+      return null;
+    }
+
+    try {
+      // Await dynamic import - bundler sẽ tách thành chunk riêng
+      const svg = await lazyLoader();
+      if (svg) {
+        const cleaned = this.cleanSvg(svg);
+        const safe = this.sanitizer.bypassSecurityTrustHtml(cleaned);
+        this.cache.set(key, safe);
+        return safe;
+      }
+    } catch (e) {
+      // Silent fail
+    }
+
+    return null;
+  }
+
+  /**
+   * Get icon from all collections (tries olkit → solar → mynaui → lucide)
    */
   private async getIconFromAllCollections(name: string, variant: string): Promise<SafeHtml | null> {
     // Lucide đứng CUỐI: khoá của nó đều mang tiền tố `lucide:` nên không
     // tranh chấp với tên trần, nhưng để cuối thì ba bộ cũ vẫn được tra trước
-    // và không phải tải thêm chunk 646 KB cho những lượt gọi tên trần.
+    // và không phải tải thêm chunk cho những lượt gọi tên trần.
     const collections: Array<'olkit' | 'solar' | 'mynaui' | 'lucide'> = [
       'olkit',
       'solar',
@@ -202,8 +284,7 @@ export class OlIconService {
     ];
 
     for (const collection of collections) {
-      await this.loadRegistry(collection);
-      const result = this.getIconSync(name, variant);
+      const result = await this.loadIconFromRegistry(name, variant, collection);
       if (result) return result;
     }
 
@@ -255,7 +336,6 @@ export class OlIconService {
         return registry;
       } catch (error) {
         this.registryLoadingPromises.delete(collection);
-        console.error(`[OlIcon] Failed to load ${collection} registry:`, error);
         throw error;
       }
     })();

@@ -10,6 +10,7 @@ import {
   IconShapeType,
   OlIcon,
   OlIconStack,
+  provideOlIconsByName,
 } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
@@ -37,6 +38,16 @@ import {
     FigmaLinkComponent,
     DocWhenToUseComponent,
     OlIconStack,
+  ],
+  providers: [
+    provideOlIconsByName([
+      'widget',
+      'layers',
+      'info',
+      'document',
+      'play',
+      'chart-bar',
+    ]),
   ],
   templateUrl: './icon-shape-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

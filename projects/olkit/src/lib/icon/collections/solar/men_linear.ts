@@ -1,0 +1,6 @@
+/**
+ * Auto-generated individual icon file
+ * This allows optimal tree-shaking
+ */
+
+export const SOLAR_MEN_LINEAR = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="14" r="8"/><path stroke-linecap="round" stroke-linejoin="round" d="M15.6357 8.33427L21.9998 2M16.9998 2H21.9998V7"/></g></svg>`;

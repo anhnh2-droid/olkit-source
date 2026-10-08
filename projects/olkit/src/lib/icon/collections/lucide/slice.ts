@@ -1,0 +1,6 @@
+/**
+ * Auto-generated individual icon file
+ * This allows optimal tree-shaking
+ */
+
+export const LUCIDE_SLICE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16.586V19a1 1 0 0 1-1 1H2L18.37 3.63a1 1 0 1 1 3 3l-9.663 9.663a1 1 0 0 1-1.414 0L8 14"/></svg>`;

@@ -214,23 +214,48 @@ export class DocPlaygroundComponent {
     // Chỉ import `OlIcon` khi code HTML THẬT SỰ sinh thẻ `<ol-icon>` —
     // control icon đang rỗng thì không sinh thẻ, import vào là thừa và người
     // copy sẽ nhận cảnh báo "imported but not used".
-    const usesIcon = this.activeAttrs().some(
+    const iconAttrs = this.activeAttrs().filter(
       ({ control, value }) =>
         (control.slot || control.type === 'icon') &&
         value !== '' &&
         value !== null &&
         value !== undefined,
     );
+    const usesIcon = iconAttrs.length > 0;
     if (usesIcon) names.push('OlIcon');
     for (const x of this.extraImports()) if (!names.includes(x)) names.push(x);
-    const list = names.join(', ');
-    return `import { Component } from '@angular/core';
-import { ${list} } from '@edmicro/olkit';
+    
+    // Loại bỏ duplicate names
+    const uniqueNames = Array.from(new Set(names));
+    const list = uniqueNames.join(', ');
+    
+    // Thu thập tất cả icon names để sinh provideOlIconsByName
+    const iconNames = new Set<string>();
+    for (const { value } of iconAttrs) {
+      if (typeof value === 'string' && value.trim()) {
+        iconNames.add(value.trim());
+      }
+    }
+    
+    // Sinh providers cho icons nếu có
+    const iconProviders = iconNames.size > 0
+      ? `
+  providers: [
+    provideOlIconsByName([
+${Array.from(iconNames).map(name => `      '${name}',`).join('\n')}
+    ]),
+  ],`
+      : '';
+
+    // Component file với providers ngay trong component
+    return `// vi-du.component.ts
+import { Component } from '@angular/core';
+import { ${list}${iconNames.size > 0 ? ', provideOlIconsByName' : ''} } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-vi-du',
   standalone: true,
-  imports: [${list}],
+  imports: [${list}],${iconProviders}
   templateUrl: './vi-du.component.html',
 })
 export class ViDuComponent {}`;

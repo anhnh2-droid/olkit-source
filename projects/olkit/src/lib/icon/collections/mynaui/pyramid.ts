@@ -1,0 +1,6 @@
+/**
+ * Auto-generated individual icon file
+ * This allows optimal tree-shaking
+ */
+
+export const MYNAUI_PYRAMID = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11.998 21V3l8.418 12.561c.16.24.083.56-.169.705zl-8.244-4.734a.493.493 0 0 1-.17-.705l8.415-12.559V3"/></svg>`;

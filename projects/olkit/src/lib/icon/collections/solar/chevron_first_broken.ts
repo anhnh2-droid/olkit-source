@@ -1,0 +1,6 @@
+/**
+ * Auto-generated individual icon file
+ * This allows optimal tree-shaking
+ */
+
+export const SOLAR_CHEVRON_FIRST_BROKEN = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path stroke-linejoin="round" d="M12 10.25L10.5 12L16.5 19"/><path d="M15 6.75L16.5 5"/><path d="M7.5 5L7.49998 19.0004"/></g></svg>`;

@@ -187,6 +187,7 @@ export * from './lib/tooltip';
 
 // 35. Icon & Vector Asset System
 export * from './lib/icon';
+export { provideOlIconsByName } from './lib/icon/icon.service';
 export * from './lib/icon-shape/icon-shape.component';
 export * from './lib/icon-stack/icon-stack.component';
 export * from './lib/item/item.component';

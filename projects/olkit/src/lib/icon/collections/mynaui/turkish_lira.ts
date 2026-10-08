@@ -1,0 +1,6 @@
+/**
+ * Auto-generated individual icon file
+ * This allows optimal tree-shaking
+ */
+
+export const MYNAUI_TURKISH_LIRA = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.843 3.5v4.887m0 0V20.5l.168-.037A12.47 12.47 0 0 0 18.5 13.89M9.843 8.388l-4.093 2.55m4.093-2.55l6.139-3.825M5.75 15.719l4.093-2.55l6.139-3.825"/></svg>`;

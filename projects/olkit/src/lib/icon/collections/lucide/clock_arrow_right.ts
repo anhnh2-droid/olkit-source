@@ -1,0 +1,6 @@
+/**
+ * Auto-generated individual icon file
+ * This allows optimal tree-shaking
+ */
+
+export const LUCIDE_CLOCK_ARROW_RIGHT = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 6v6l2 1"/><path d="M13.5 21.885A10 10 0 1 1 22 12m-8 6h8"/><path d="m18 22l4-4l-4-4"/></g></svg>`;

@@ -1,0 +1,6 @@
+/**
+ * Auto-generated individual icon file
+ * This allows optimal tree-shaking
+ */
+
+export const MYNAUI_ARROW_DIAGONAL_TWO = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m11.293 4.929l7.778 7.778m0-4.95v4.95h-4.95m-1.414 6.364L4.93 11.293m4.95 0H4.93v4.95"/></svg>`;
