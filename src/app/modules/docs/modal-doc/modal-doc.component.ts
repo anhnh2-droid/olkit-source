@@ -2,24 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, signal, viewChild } from 
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import {
-  OlModal,
-  ModalPlacement,
-  ModalSize,
-  OlButton,
-  OlAlertDialog,
-  OlIcon,
-  OlDatepicker,
-  OlDateRangePicker,
-  OlTimepicker,
-  OlToggle,
-  DateRange,
-  OlModalHeader,
-  OlInput,
-  OlSelect,
-  OlTextarea,
-  SelectOption,
-} from '@edmicro/olkit';
+import { OlModal, ModalPlacement, ModalSize, OlButton, OlAlertDialog, OlDatepicker, OlDateRangePicker, OlTimepicker, OlToggle, DateRange, OlModalHeader, OlInput, OlSelect, OlTextarea, SelectOption,  } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import {
   DocPlaygroundComponent,
   PlaygroundControl,

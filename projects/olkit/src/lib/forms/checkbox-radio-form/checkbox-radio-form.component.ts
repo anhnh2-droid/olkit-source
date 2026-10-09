@@ -9,8 +9,8 @@ import {
   forwardRef,
   effect,
 } from '@angular/core';
-import { OlIcon } from '../../icon/icon.component';
-import { OlIconShape } from '../../icon-shape/icon-shape.component';
+import { OlIcon } from '@edmicro/olkit-icons';
+import { OlIconShape } from '@edmicro/olkit-icons';
 import { OlHelper } from '../helper/helper.component';
 import { OlLabel } from '../label/label.component';
 

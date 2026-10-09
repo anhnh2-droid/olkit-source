@@ -9,7 +9,7 @@ import {
   output,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlIcon } from '../icon';
+import { OlIcon } from '@edmicro/olkit-icons';
 import { OlAccordion } from './accordion.component';
 let nextItemId = 0;
 @Component({

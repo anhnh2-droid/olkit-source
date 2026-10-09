@@ -1,12 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import {
-  OlButton,
-  OlCard,
-  OlCheckboxRadioForm,
-  OlCheckboxRadioGroup,
-  OlEmpty,
-  OlIcon,
-} from '@edmicro/olkit';
+import { OlButton, OlCard, OlCheckboxRadioForm, OlCheckboxRadioGroup, OlEmpty,  } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import { AnswerType, QuestionDetail } from '../../../../../shared/models/test.types';
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];

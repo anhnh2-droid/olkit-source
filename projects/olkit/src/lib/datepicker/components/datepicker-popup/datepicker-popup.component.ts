@@ -8,7 +8,7 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { OlIcon } from '../../../icon/icon.component';
+import { OlIcon } from '@edmicro/olkit-icons';
 import { CommonModule } from '@angular/common';
 import { OlDatepickerStateService } from '../../services/datepicker-state.service';
 import { OlDatepickerHeader } from '../datepicker-header/datepicker-header.component';

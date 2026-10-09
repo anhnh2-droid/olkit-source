@@ -1,6 +1,0 @@
-/**
- * Auto-generated individual icon file
- * This allows optimal tree-shaking
- */
-
-export const SOLAR_SEPARATOR_HORIZONTAL_LINE_DUOTONE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M18 15L12 21L6 15M18 9L12 3L6 9" opacity=".5"/><path d="M2 12L22 12"/></g></svg>`;

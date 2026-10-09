@@ -10,7 +10,7 @@ import {
   effect,
 } from '@angular/core';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { OlIcon } from '../../icon/icon.component';
+import { OlIcon } from '@edmicro/olkit-icons';
 import { CommonModule } from '@angular/common';
 
 let nextRichTextEditorId = 0;

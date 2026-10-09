@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { OlIcon } from '../icon/icon.component';
+import { OlIcon } from '@edmicro/olkit-icons';
 import { OlDropdown } from './dropdown.component';
 
 @Component({

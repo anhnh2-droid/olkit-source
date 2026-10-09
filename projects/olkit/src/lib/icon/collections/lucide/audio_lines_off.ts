@@ -1,6 +1,0 @@
-/**
- * Auto-generated individual icon file
- * This allows optimal tree-shaking
- */
-
-export const LUCIDE_AUDIO_LINES_OFF = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 10v11m0-18v1.35M14 14v1m0-7v.35M18 5v7.35M2 10v3M2 2l20 20m0-12v3M6 6v11"/></svg>`;

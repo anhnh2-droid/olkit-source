@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { OlIcon } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import type { StreakDay } from '../../../../shared/models/layout.types';
 
 /**

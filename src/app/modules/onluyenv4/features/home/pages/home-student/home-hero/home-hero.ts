@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { OlIcon, OlSkeleton } from '@edmicro/olkit';
+import { OlSkeleton } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 /** Một ô số liệu trong hero: "6 bài tập cần nộp" + liên kết "Làm ngay". */
 export interface HeroStat {

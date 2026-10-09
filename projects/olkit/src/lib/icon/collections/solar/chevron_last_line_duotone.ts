@@ -1,6 +1,0 @@
-/**
- * Auto-generated individual icon file
- * This allows optimal tree-shaking
- */
-
-export const SOLAR_CHEVRON_LAST_LINE_DUOTONE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path stroke-linejoin="round" d="M7.5 5L13.5 12L7.5 19" opacity=".5"/><path d="M16.5 19L16.5 4.9996"/></g></svg>`;

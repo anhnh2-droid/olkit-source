@@ -1,6 +1,0 @@
-/**
- * Auto-generated individual icon file
- * This allows optimal tree-shaking
- */
-
-export const LUCIDE_ARROW_UP_FROM_LINE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m18 9l-6-6l-6 6m6-6v14m-7 4h14"/></svg>`;

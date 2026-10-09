@@ -16,7 +16,7 @@ import {
   SOLAR_NOTEBOOK_BOOKMARK_BOLD_DUOTONE,
   SOLAR_REFRESH_LINEAR,
   SOLAR_USERS_GROUP_ROUNDED_BOLD_DUOTONE,
-} from '@edmicro/olkit/icons/solar';
+} from '@edmicro/olkit-icons/icons/solar';
 
 /**
  * Icon Solar màn Lớp chủ nhiệm dùng mà bộ lõi của olkit không có.

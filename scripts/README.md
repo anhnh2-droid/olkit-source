@@ -1,63 +1,40 @@
-# VERIFICATION SCRIPT
+# Scripts
 
-## Mục đích
+## convert-icons-to-json.js
 
-Tự động verify 28 components của Ôn Luyện Design System so với Figma specs.
+Converts TypeScript icon files to consolidated JSON format to improve ng-packagr build performance.
 
-## Cách chạy
-
-### Option 1: Chạy đơn giản (Mock data)
+### Usage
 
 ```bash
-node scripts/verify-design-system.js
+# Convert all collections (production mode)
+node scripts/convert-icons-to-json.js
+
+# Dry run - preview without writing files
+node scripts/convert-icons-to-json.js --dry-run
+
+# Test mode - process only first 5 files per collection
+node scripts/convert-icons-to-json.js --test
 ```
 
-### Option 2: Chạy với Figma API thật (Cần cấu hình token)
+### What it does
 
-**Bước 1: Cài đặt dependencies**
+1. Reads all TypeScript icon files from `projects/olkit/src/lib/icon/collections/{collection}/`
+2. Extracts SVG strings from each file
+3. Creates consolidated JSON files: `{collection}.json`
+4. Reduces 13,847+ TypeScript files → 4 JSON files
 
-```bash
-npm install node-fetch
-```
+### Results
 
-**Bước 2: Tạo file `.env`**
+- **solar.json**: 8,931 icons
+- **mynaui.json**: 2,660 icons
+- **lucide.json**: 1,847 icons
+- **olkit.json**: 453 icons
+- **Total size**: ~14.5 MB (all 4 JSON files combined)
 
-```env
-FIGMA_ACCESS_TOKEN=your_figma_token_here
-```
+### Benefits
 
-**Bước 3: Chạy script**
-
-```bash
-node scripts/verify-design-system-with-api.js
-```
-
-## Output
-
-Report sẽ được tạo tại:
-
-```
-documents/verification/verification-report-YYYY-MM-DD.md
-```
-
-## Lưu ý
-
-- Script hiện tại dùng **mock data** để demo cấu trúc
-- Để kết nối Figma API thật, cần:
-  1. Figma Access Token (Personal Access Token)
-  2. Cài `node-fetch` để gọi API
-  3. Parse response JSON từ Figma REST API
-
-## Tích hợp với MCP Figma (Tương lai)
-
-Nếu muốn dùng MCP Figma AI Bridge đã có:
-
-1. Export MCP sang REST endpoint
-2. Gọi từ Node.js script
-3. Parse response và compare
-
-## Timeline ước tính
-
-- Full 28 components: ~10-15 phút (tùy Figma API response time)
-- Không giới hạn chat session tokens
-- Có thể chạy background qua đêm
+- Significantly reduces ng-packagr memory usage
+- Faster build times (23s vs previous timeout issues)
+- Cleaner repository structure
+- Same runtime performance with lazy-loaded JSON

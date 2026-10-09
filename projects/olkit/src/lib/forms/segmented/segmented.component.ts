@@ -9,7 +9,7 @@ import {
   model,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { OlIcon } from '../../icon/icon.component';
+import { OlIcon } from '@edmicro/olkit-icons';
 
 /**
  * Một lựa chọn của `ol-segmented`. `value` là thứ đổ vào model — dùng chuỗi

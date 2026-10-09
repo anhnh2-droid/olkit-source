@@ -1,13 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { CommonModule } from '@angular/common';
-import {
-  OlPopover,
-  OlPopoverContent,
-  OlButton,
-  OlIcon,
-  type PopoverPlacement,
-} from '@edmicro/olkit';
+import { OlPopover, OlPopoverContent, OlButton, type PopoverPlacement,  } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {

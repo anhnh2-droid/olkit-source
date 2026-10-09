@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlButton, ButtonColor, ButtonSize, OlDownloadAppButton, OlIcon } from '@edmicro/olkit';
+import { OlButton, ButtonColor, ButtonSize, OlDownloadAppButton } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {

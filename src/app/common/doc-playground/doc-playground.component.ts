@@ -9,9 +9,9 @@ import {
   signal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { OlIcon } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
-import type { IconMetadata } from '../../../../projects/olkit/src/lib/icon/registries/solar.metadata';
+import type { IconMetadata } from '../../../../projects/olkit-icons/solar/solar.metadata';
 
 /** Một prop có thể chỉnh trong playground. */
 export interface PlaygroundControl {
@@ -248,9 +248,13 @@ ${Array.from(iconNames).map(name => `      '${name}',`).join('\n')}
       : '';
 
     // Component file với providers ngay trong component
+    const iconImport = iconNames.size > 0 
+      ? `\nimport { provideOlIconsByName } from '@edmicro/olkit-icons';`
+      : '';
+    
     return `// vi-du.component.ts
 import { Component } from '@angular/core';
-import { ${list}${iconNames.size > 0 ? ', provideOlIconsByName' : ''} } from '@edmicro/olkit';
+import { ${list} } from '@edmicro/olkit';${iconImport}
 
 @Component({
   selector: 'app-vi-du',
@@ -389,22 +393,22 @@ export class ViDuComponent {}`;
     switch (collection) {
       case 'solar': {
         const { SOLAR_METADATA } =
-          await import('../../../../projects/olkit/src/lib/icon/registries/solar.metadata');
+          await import('../../../../projects/olkit-icons/solar/solar.metadata');
         return SOLAR_METADATA;
       }
       case 'mynaui': {
         const { MYNAUI_METADATA } =
-          await import('../../../../projects/olkit/src/lib/icon/registries/mynaui.metadata');
+          await import('../../../../projects/olkit-icons/mynaui/mynaui.metadata');
         return MYNAUI_METADATA;
       }
       case 'olkit': {
         const { OLKIT_METADATA } =
-          await import('../../../../projects/olkit/src/lib/icon/registries/olkit.metadata');
+          await import('../../../../projects/olkit-icons/olkit/olkit.metadata');
         return OLKIT_METADATA;
       }
       case 'lucide': {
         const { LUCIDE_METADATA } =
-          await import('../../../../projects/olkit/src/lib/icon/registries/lucide.metadata');
+          await import('../../../../projects/olkit-icons/lucide/lucide.metadata');
         return LUCIDE_METADATA;
       }
       default:

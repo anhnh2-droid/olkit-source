@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { OlIcon } from '../icon/icon.component';
+import { OlIcon } from '@edmicro/olkit-icons';
 
 @Component({
   selector: 'ol-navbar-item',

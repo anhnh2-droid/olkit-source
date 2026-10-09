@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { OlIcon } from '../../icon/icon.component';
+import { OlIcon } from '@edmicro/olkit-icons';
 
 /**
  * Nhãn cho ô nhập — khớp Figma `ol-label` (#1149:94727), trục

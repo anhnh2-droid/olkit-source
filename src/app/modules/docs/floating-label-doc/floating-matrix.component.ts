@@ -1,18 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import {
-  OlAutocomplete,
-  OlDatepicker,
-  OlDateRangePicker,
-  OlIcon,
-  OlInput,
-  OlSegmented,
-  OlSelect,
-  OlTagInput,
-  OlTextarea,
-  OlTimepicker,
-  SegmentedOption,
-  SelectOption,
-} from '@edmicro/olkit';
+import { OlAutocomplete, OlDatepicker, OlDateRangePicker, OlInput, OlSegmented, OlSelect, OlTagInput, OlTextarea, OlTimepicker, SegmentedOption, SelectOption,  } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 type Variant = 'outlined' | 'filled' | 'standard';
 type Size = 'sm' | 'base' | 'lg' | 'xl';

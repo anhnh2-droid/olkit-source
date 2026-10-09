@@ -1,21 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {
-  OlSeparator,
-  OlAspectRatio,
-  OlEmpty,
-  OlCommand,
-  OlScrollArea,
-  OlButton,
-  OlIcon,
-  type CommandGroup,
-  type ScrollAreaScrollbar,
-  type CommandItem,
-  OlScrollspy,
-  type OlScrollspyItem,
-  OlFrame,
-  OlCard,
-} from '@edmicro/olkit';
+import { OlSeparator, OlAspectRatio, OlEmpty, OlCommand, OlScrollArea, OlButton, type CommandGroup, type ScrollAreaScrollbar, type CommandItem, OlScrollspy, type OlScrollspyItem, OlFrame, OlCard,  } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {

@@ -14,7 +14,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { OlEmpty } from '../empty/empty.component';
-import { OlIcon } from '../icon/icon.component';
+import { OlIcon } from '@edmicro/olkit-icons';
 import { OlFocusTrapService } from '../shared/services/focus-trap.service';
 import { OlOverlayContainer } from '../shared/services/overlay-container.service';
 import { stripDiacritics } from '../shared/text/strip-diacritics';
@@ -110,7 +110,7 @@ export class OlCommand {
   /** Danh sách phẳng để phím mũi tên đi xuyên nhóm. Bỏ mục đã khoá. */
   readonly flatItems = computed<CommandItem[]>(() =>
     this.filteredGroups()
-      .flatMap((g) => g.items)
+      .map((g) => g.items).reduce((a, b) => a.concat(b), [])
       .filter((it) => !it.disabled),
   );
 

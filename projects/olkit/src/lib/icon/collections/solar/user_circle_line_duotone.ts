@@ -1,6 +1,0 @@
-/**
- * Auto-generated individual icon file
- * This allows optimal tree-shaking
- */
-
-export const SOLAR_USER_CIRCLE_LINE_DUOTONE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="9" r="3" opacity=".5"/><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" d="M17.9691 20C17.81 17.1085 16.9247 15 11.9999 15C7.07521 15 6.18991 17.1085 6.03076 20" opacity=".5"/></g></svg>`;

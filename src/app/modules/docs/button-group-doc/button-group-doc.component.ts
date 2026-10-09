@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlBadge, OlButtonGroup, OlIcon, OlButton } from '@edmicro/olkit';
+import { OlBadge, OlButtonGroup, OlButton } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -164,7 +165,8 @@ export class ButtonGroupDocComponent {
 
   // TS Code Snippets
   readonly buttonGroupTs = `import { Component } from '@angular/core';
-import { OlButtonGroup, OlIcon, OlBadge } from '@edmicro/olkit';
+import { OlButtonGroup, OlBadge } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-button-group-demo',
@@ -175,7 +177,8 @@ import { OlButtonGroup, OlIcon, OlBadge } from '@edmicro/olkit';
 export class ButtonGroupDemoComponent {}`;
 
   readonly counterTs = `import { Component, signal } from '@angular/core';
-import { OlButtonGroup, OlIcon } from '@edmicro/olkit';
+import { OlButtonGroup } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-counter-demo',
@@ -354,7 +357,8 @@ export class FilterGroupDemoComponent {
 </ol-button-group>`;
 
   readonly onlyIconsTs = `import { Component, signal } from '@angular/core';
-import { OlButtonGroup, OlButton, OlIcon } from '@edmicro/olkit';
+import { OlButtonGroup, OlButton } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-vi-du',

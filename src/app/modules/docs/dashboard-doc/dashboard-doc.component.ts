@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { OlIcon } from '../../../../../projects/olkit/src/lib/icon/icon.component';
+import { OlIcon } from '@edmicro/olkit-icons';
 
 export interface ComponentCard {
   name: string;

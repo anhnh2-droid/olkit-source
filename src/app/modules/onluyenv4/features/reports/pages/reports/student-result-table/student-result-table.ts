@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { OlAvatar, OlBadge, OlButton, OlIcon, OlProgress } from '@edmicro/olkit';
+import { OlAvatar, OlBadge, OlButton, OlProgress } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import type {
   ReportThresholds,
   StudentRating,

@@ -1,38 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import {
-  OlAccordion,
-  OlAccordionItem,
-  OlAspectRatio,
-  OlAvatar,
-  OlAvatarGroup,
-  OlBadge,
-  OlBreadcrumb,
-  OlBreadcrumbItem,
-  OlButton,
-  OlButtonGroup,
-  OlCard,
-  OlDeviceMockup,
-  OlDropdown,
-  OlDropdownItem,
-  OlEmpty,
-  OlHelper,
-  OlIcon,
-  OlIconShape,
-  OlInput,
-  OlNavbar,
-  OlNavbarItem,
-  OlAlert,
-  OlSelect,
-  OlSeparator,
-  OlSidebar,
-  OlSidebarGroup,
-  OlSidebarItem,
-  OlTabItem,
-  OlTabs,
-  OlToggleGroup,
-  OlToggleInput,
-  OlTextarea,
-} from '@edmicro/olkit';
+import { OlAccordion, OlAccordionItem, OlAspectRatio, OlAvatar, OlAvatarGroup, OlBadge, OlBreadcrumb, OlBreadcrumbItem, OlButton, OlButtonGroup, OlCard, OlDeviceMockup, OlDropdown, OlDropdownItem, OlEmpty, OlHelper, OlInput, OlNavbar, OlNavbarItem, OlAlert, OlSelect, OlSeparator, OlSidebar, OlSidebarGroup, OlSidebarItem, OlTabItem, OlTabs, OlToggleGroup, OlToggleInput, OlTextarea,  } from '@edmicro/olkit';
+import { OlIcon, OlIconShape } from '@edmicro/olkit-icons';;
 import type { SelectOption } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {

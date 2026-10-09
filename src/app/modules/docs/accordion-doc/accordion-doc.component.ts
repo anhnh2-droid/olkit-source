@@ -6,7 +6,8 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlAccordion, OlAccordionItem, OlButton, OlIcon } from '@edmicro/olkit';
+import { OlAccordion, OlAccordionItem, OlButton } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,

@@ -20,7 +20,7 @@ import { OlBadge } from '../badge/badge.component';
 import { OlDropdown } from '../dropdown/dropdown.component';
 import { OlDropdownItem } from '../dropdown/dropdown-item.component';
 import { OlButton } from '../button/button.component';
-import { OlIcon } from '../icon/icon.component';
+import { OlIcon } from '@edmicro/olkit-icons';
 import { OlLogo, type LogoTone } from '../logo/logo.component';
 import { OlOverlayContainer } from '../shared/services/overlay-container.service';
 import { OlTooltipDirective } from '../tooltip/tooltip.directive';
@@ -149,7 +149,7 @@ export class OlAppNav {
      */
     effect(() => {
       this.currentUrl();
-      const ids = this.activeAncestorIds(this.allGroups().flatMap((g) => g.items));
+      const ids = this.activeAncestorIds(this.allGroups().map((g) => g.items).reduce((a, b) => a.concat(b), []));
       this.expandedIds.update((set) =>
         set.size === ids.length && ids.every((id) => set.has(id)) ? set : new Set(ids),
       );
@@ -296,13 +296,13 @@ export class OlAppNav {
   );
 
   /** Mục gốc của phần trên, phẳng (cho thanh đáy mobile). */
-  readonly mainItems = computed<AppNavItem[]>(() => this.mainGroups().flatMap((g) => g.items));
+  readonly mainItems = computed<AppNavItem[]>(() => this.mainGroups().map((g) => g.items).reduce((a, b) => a.concat(b), []));
 
   /** Mục của phần dưới, nằm sát thẻ tài khoản. */
   readonly footerItems = computed<AppNavItem[]>(() =>
     this.config()
       .groups.filter((g) => g.section === 'footer')
-      .flatMap((g) => g.items),
+      .map((g) => g.items).reduce((a, b) => a.concat(b), []),
   );
 
   /**
@@ -325,17 +325,19 @@ export class OlAppNav {
         byId.set(i.id, i);
         if (i.children) collect(i.children);
       });
-    collect(this.allGroups().flatMap((g) => g.items));
-    return ids.flatMap((id) => {
-      const item = byId.get(id);
-      const ok = !!item?.route && !item.children?.length;
-      if (!ok && isDevMode()) {
-        console.warn(
-          `[ol-app-nav] mobileBar: "${id}" ${item ? 'không có route hoặc là mục cha' : 'không có trong groups'} — bỏ qua.`,
-        );
-      }
-      return ok ? [item!] : [];
-    });
+    collect(this.allGroups().map((g) => g.items).reduce((a, b) => a.concat(b), []));
+    return ids
+      .map((id) => {
+        const item = byId.get(id);
+        const ok = !!item?.route && !item.children?.length;
+        if (!ok && isDevMode()) {
+          console.warn(
+            `[ol-app-nav] mobileBar: "${id}" ${item ? 'không có route hoặc là mục cha' : 'không có trong groups'} — bỏ qua.`,
+          );
+        }
+        return ok ? [item!] : [];
+      })
+      .reduce((a, b) => a.concat(b), []);
   });
 
   /**
@@ -350,7 +352,7 @@ export class OlAppNav {
   });
 
   /** Phần còn lại, phẳng — giữ cho nơi dùng đã đọc trước đây. */
-  readonly overflowItems = computed(() => this.sheetGroups().flatMap((g) => g.items));
+  readonly overflowItems = computed(() => this.sheetGroups().map((g) => g.items).reduce((a, b) => a.concat(b), []));
 
   /**
    * Khoảng cách popup tài khoản → thẻ, để popup nằm HẲN ngoài sidebar, cách
@@ -450,7 +452,7 @@ export class OlAppNav {
         for (const id of AppNavTreeIds.subtree(item)) next.delete(id);
         return next;
       }
-      const roots = this.allGroups().flatMap((g) => g.items);
+      const roots = this.allGroups().map((g) => g.items).reduce((a, b) => a.concat(b), []);
       for (const sibling of AppNavTreeIds.siblings(roots, item.id)) {
         if (sibling.id === item.id) continue;
         for (const id of AppNavTreeIds.subtree(sibling)) next.delete(id);
@@ -747,7 +749,7 @@ export class OlAppNav {
 const AppNavTreeIds = {
   /** Id của mục và mọi con cháu. */
   subtree(item: AppNavItem): string[] {
-    return [item.id, ...(item.children ?? []).flatMap((c) => AppNavTreeIds.subtree(c))];
+    return [item.id, ...(item.children ?? []).map((c) => AppNavTreeIds.subtree(c)).reduce((a, b) => a.concat(b), [])];
   },
 
   /** Danh sách anh em (cùng cấp, cùng cha) chứa mục `id`; rỗng nếu không thấy. */

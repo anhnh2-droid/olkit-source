@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { CommonModule } from '@angular/common';
-import { OlFooter, OlIcon } from '@edmicro/olkit';
+import { OlFooter } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocPlaygroundComponent,

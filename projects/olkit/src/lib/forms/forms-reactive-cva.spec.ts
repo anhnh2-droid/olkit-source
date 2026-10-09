@@ -11,7 +11,7 @@ import { OlRichTextEditor } from './rich-text-editor/rich-text-editor.component'
 import { OlCheckboxRadioForm } from './checkbox-radio-form/checkbox-radio-form.component';
 import { OlInputCounter } from './input-counter/input-counter.component';
 import { OlToggleInput } from './toggle-input/toggle-input.component';
-import { OlIcon } from '../icon/icon.component';
+import { OlIcon } from '@edmicro/olkit-icons';
 
 /**
  * Rà 21 component `forms/` ngày 2026-09-17 lộ ba khoảng trống, sửa cả ba.

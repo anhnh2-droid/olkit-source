@@ -12,7 +12,7 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
 import { filter } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
-import { OlIcon } from '../../../../projects/olkit/src/lib/icon/icon.component';
+import { OlIcon } from '@edmicro/olkit-icons';
 import {
   OlCommand,
   type CommandGroup,

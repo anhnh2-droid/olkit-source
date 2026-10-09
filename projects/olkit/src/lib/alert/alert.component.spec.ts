@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OlAlert } from './alert.component';
 import { Component } from '@angular/core';
-import { OlIconService } from '../icon/icon.service';
+import { OlIconService } from '@edmicro/olkit-icons/icon.service';
 import { firstValueFrom } from 'rxjs';
 
 describe('OlAlert', () => {

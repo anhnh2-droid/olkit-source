@@ -1,6 +1,6 @@
 import { Component, ChangeDetectionStrategy, input, output, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlIcon } from '../icon/icon.component';
+import { OlIcon } from '@edmicro/olkit-icons';
 import { OlTooltipDirective } from '../tooltip/tooltip.directive';
 import { SpeedDialType } from './speed-dial.interface';
 

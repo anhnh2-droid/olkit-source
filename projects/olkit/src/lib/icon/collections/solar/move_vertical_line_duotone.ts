@@ -1,6 +1,0 @@
-/**
- * Auto-generated individual icon file
- * This allows optimal tree-shaking
- */
-
-export const SOLAR_MOVE_VERTICAL_LINE_DUOTONE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M11.9999 22.1422L12 1.85791" opacity=".5"/><path stroke-linejoin="round" d="M16.1416 5.99954L12 1.85791L7.85835 5.99954"/><path stroke-linejoin="round" d="M16.1416 18.0005L12 22.1421L7.85835 18.0005"/></g></svg>`;

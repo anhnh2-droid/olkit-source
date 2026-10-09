@@ -3,19 +3,8 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule, FormControl } from '@angular/forms';
-import {
-  OlDatepicker,
-  OlDateRangePicker,
-  DatepickerPreset,
-  DateRange,
-  formatDate,
-  OlIcon,
-  OlInput,
-  OlSelect,
-  OlTimepicker,
-  type FieldSize,
-  type SelectOption,
-} from '@edmicro/olkit';
+import { OlDatepicker, OlDateRangePicker, DatepickerPreset, DateRange, formatDate, OlInput, OlSelect, OlTimepicker, type FieldSize, type SelectOption,  } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocPlaygroundComponent,

@@ -11,27 +11,8 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { form, FormField } from '@angular/forms/signals';
-import {
-  OlInput,
-  OlInputCounter,
-  OlSelect,
-  OlTextarea,
-  OlCheckbox,
-  OlButton,
-  OlIcon,
-  OlLabel,
-  OlHelper,
-  OlAvatar,
-  OlToggleInput,
-  OlToggleGroup,
-  OlFileInput,
-  OlOtpInput,
-  OlTagInput,
-  OlRichTextEditor,
-  OlSegmented,
-  type HelperRule,
-  type SegmentedOption,
-} from '@edmicro/olkit';
+import { OlInput, OlInputCounter, OlSelect, OlTextarea, OlCheckbox, OlButton, OlLabel, OlHelper, OlAvatar, OlToggleInput, OlToggleGroup, OlFileInput, OlOtpInput, OlTagInput, OlRichTextEditor, OlSegmented, type HelperRule, type SegmentedOption,  } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -1222,7 +1203,8 @@ export class MyComponent {
   readonly demoPassword = signal<string>('abc');
 
   readonly inputAddonsTs = `import { Component, signal } from '@angular/core';
-import { OlInput, OlIcon } from '@edmicro/olkit';
+import { OlInput } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-vi-du',

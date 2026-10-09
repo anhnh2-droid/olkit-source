@@ -1,6 +1,0 @@
-/**
- * Auto-generated individual icon file
- * This allows optimal tree-shaking
- */
-
-export const LUCIDE_MARS_STROKE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m14 6l4 4m-1-7h4v4m0-4l-7.75 7.75"/><circle cx="9" cy="15" r="6"/></g></svg>`;

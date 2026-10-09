@@ -3,15 +3,8 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import {
-  OlIconShape,
-  IconShapeColor,
-  IconShapeSize,
-  IconShapeType,
-  OlIcon,
-  OlIconStack,
-  provideOlIconsByName,
-} from '@edmicro/olkit';
+import {  } from '@edmicro/olkit';
+import { OlIconShape, IconShapeColor, IconShapeSize, IconShapeType, OlIcon, OlIconStack, provideOlIconsByName } from '@edmicro/olkit-icons';;
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
@@ -136,7 +129,7 @@ export class IconShapeDocComponent {
 
   // TS Code Snippets
   readonly iconShapeTs = `import { Component } from '@angular/core';
-import { OlIconShape } from '@edmicro/olkit';
+import { OlIconShape } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-icon-shape-demo',
@@ -147,7 +140,7 @@ import { OlIconShape } from '@edmicro/olkit';
 export class IconShapeDemoComponent {}`;
 
   readonly statCardsTs = `import { Component } from '@angular/core';
-import { OlIconShape } from '@edmicro/olkit';
+import { OlIconShape } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-stat-cards-demo',

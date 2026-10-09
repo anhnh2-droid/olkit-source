@@ -9,7 +9,8 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { OlButton, OlIcon, OlInput, OlModal } from '@edmicro/olkit';
+import { OlButton, OlInput, OlModal } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import { NotifyService } from '../../../../../core/services/notify.service';
 import type { HomeroomStudent } from '../../../../../shared/models/homeroom.types';
 import { generatePassword, passwordMessage } from '../../../../../shared/utils/password';

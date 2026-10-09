@@ -3,7 +3,8 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlTimepicker, OlIcon } from '@edmicro/olkit';
+import { OlTimepicker } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import { OlModal } from '../../../../../projects/olkit/src/lib/modal/modal.component';
 import { OlButton } from '../../../../../projects/olkit/src/lib/button/button.component';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';

@@ -8,7 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlIcon } from '../icon/icon.component';
+import { OlIcon } from '@edmicro/olkit-icons';
 
 export type BannerVariant = 'brand' | 'gradient' | 'warning' | 'dark' | 'subtle';
 export type BannerPosition = 'top-fixed' | 'top-sticky' | 'inline' | 'bottom-floating';

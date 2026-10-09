@@ -7,7 +7,8 @@ import {
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlToastService, OlButton, OlIcon } from '@edmicro/olkit';
+import { OlToastService, OlButton } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -222,7 +223,8 @@ export class ToastTypesDemoComponent {
 </ol-button>`;
 
   readonly actionToastTs = `import { Component, inject } from '@angular/core';
-import { OlToastService, OlButton, OlIcon } from '@edmicro/olkit';
+import { OlToastService, OlButton } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-action-toast-demo',
@@ -251,7 +253,8 @@ export class ActionToastDemoComponent {
 </ol-button>`;
 
   readonly avatarToastTs = `import { Component, inject } from '@angular/core';
-import { OlToastService, OlButton, OlIcon } from '@edmicro/olkit';
+import { OlToastService, OlButton } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-avatar-toast-demo',

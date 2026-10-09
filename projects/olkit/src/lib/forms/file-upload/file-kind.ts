@@ -1,4 +1,4 @@
-import type { IconShapeColor } from '../../icon-shape/icon-shape.component';
+import type { IconShapeColor } from '@edmicro/olkit-icons';
 
 /**
  * Loại tệp — nhận biết để chọn icon, màu và chữ mô tả.

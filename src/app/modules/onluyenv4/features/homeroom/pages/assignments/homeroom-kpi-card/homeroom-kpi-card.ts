@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { OlCard, OlIcon } from '@edmicro/olkit';
+import { OlCard } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 /**
  * Thẻ số liệu màn Báo cáo bài tập — Figma `KPI · Bài đã giao` …

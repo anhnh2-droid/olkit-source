@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { OlIcon } from '../../icon/icon.component';
+import { OlIcon } from '@edmicro/olkit-icons';
 import { OlProgress } from '../../progress/progress.component';
 
 /**

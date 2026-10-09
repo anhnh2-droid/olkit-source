@@ -17,7 +17,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlIcon } from '../../icon/icon.component';
+import { OlIcon } from '@edmicro/olkit-icons';
 import { OlFieldFrame } from '../shared/field-frame.component';
 import { OlFieldLabel } from '../shared/field-label.component';
 import type { FloatingVariant } from '../shared/field-tokens';

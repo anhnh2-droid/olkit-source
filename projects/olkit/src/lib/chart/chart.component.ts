@@ -235,7 +235,7 @@ export class OlChart {
   readonly yAxisMin = computed(() => {
     const activeSeries = this.series().filter((s) => !this.hiddenItems().has(s.name));
     if (this.type() === 'diverging-bar') {
-      const allVals = activeSeries.flatMap((s) => s.data);
+      const allVals = activeSeries.map((s) => s.data).reduce((a, b) => a.concat(b), []);
       const min = Math.min(...allVals, 0);
       return Math.floor(min / 10) * 10;
     }
@@ -244,7 +244,7 @@ export class OlChart {
       return allMin.length ? Math.max(0, Math.floor(Math.min(...allMin) * 0.8)) : 0;
     }
     if (activeSeries.length > 0) {
-      const allVals = activeSeries.flatMap((s) => s.data);
+      const allVals = activeSeries.map((s) => s.data).reduce((a, b) => a.concat(b), []);
       const min = Math.min(...allVals);
       return min < 0 ? Math.floor(min * 1.1) : 0;
     }
@@ -267,7 +267,7 @@ export class OlChart {
       return allMax.length ? Math.ceil(Math.max(...allMax) * 1.1) : 10;
     }
     if (activeSeries.length > 0) {
-      const allVals = activeSeries.flatMap((s) => s.data);
+      const allVals = activeSeries.map((s) => s.data).reduce((a, b) => a.concat(b), []);
       const max = Math.max(...allVals, 10);
       return Math.ceil(max * 1.15);
     }
@@ -703,7 +703,7 @@ export class OlChart {
     if (visibleSeries.length === 0)
       return { seriesList: [], xMin: 0, xMax: 100, yMin: 0, yMax: 10, xTicks: [], yTicks: [] };
 
-    const allPoints = visibleSeries.flatMap((s) => s.data);
+    const allPoints = visibleSeries.map((s) => s.data).reduce((a, b) => a.concat(b), []);
     const xMin = 0;
     const rawXMax = Math.max(...allPoints.map((p) => p.x), 10);
     const xMax = Math.ceil((rawXMax * 1.1) / 10) * 10 || 100;
@@ -753,7 +753,7 @@ export class OlChart {
     const hm = this.heatmapData();
     if (!hm) return null;
 
-    const flat = hm.matrix.flat();
+    const flat = hm.matrix.reduce((a, b) => a.concat(b), []);
     const min = hm.min ?? Math.min(...flat, 0);
     const max = hm.max ?? Math.max(...flat, 100);
     const range = max - min || 1;
@@ -762,20 +762,22 @@ export class OlChart {
       xLabels: hm.xLabels,
       yLabels: hm.yLabels,
       unit: hm.unit || '',
-      cells: hm.matrix.flatMap((row, rIdx) =>
-        row.map((val, cIdx) => {
-          const ratio = Math.min(1, Math.max(0, (val - min) / range));
-          return {
-            row: rIdx,
-            col: cIdx,
-            yLabel: hm.yLabels[rIdx],
-            xLabel: hm.xLabels[cIdx],
-            value: val,
-            ratio,
-            opacity: 0.15 + ratio * 0.85,
-          };
-        }),
-      ),
+      cells: hm.matrix
+        .map((row, rIdx) =>
+          row.map((val, cIdx) => {
+            const ratio = Math.min(1, Math.max(0, (val - min) / range));
+            return {
+              row: rIdx,
+              col: cIdx,
+              yLabel: hm.yLabels[rIdx],
+              xLabel: hm.xLabels[cIdx],
+              value: val,
+              ratio,
+              opacity: 0.15 + ratio * 0.85,
+            };
+          }),
+        )
+        .reduce((a, b) => a.concat(b), []),
     };
   });
 

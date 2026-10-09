@@ -13,7 +13,7 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { OlIcon } from '../icon/icon.component';
+import { OlIcon } from '@edmicro/olkit-icons';
 import { OlFocusTrapService } from '../shared/services/focus-trap.service';
 import { OlOverlayContainer } from '../shared/services/overlay-container.service';
 import { IDENTITY, MAX_ZOOM, MIN_ZOOM, ZOOM_STEP, ZoomState, panBy, zoomAt } from './image-zoom';

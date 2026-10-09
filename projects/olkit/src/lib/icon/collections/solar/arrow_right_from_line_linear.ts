@@ -1,6 +1,0 @@
-/**
- * Auto-generated individual icon file
- * This allows optimal tree-shaking
- */
-
-export const SOLAR_ARROW_RIGHT_FROM_LINE_LINEAR = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M3 4L3 20"/><path d="M8 12L21 12M16.625 8L21 12L16.625 16"/></g></svg>`;

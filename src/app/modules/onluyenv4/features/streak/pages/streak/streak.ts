@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { OlCard, OlIcon } from '@edmicro/olkit';
+import { OlCard } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import { StreakService } from '../../../../core/services/streak.service';
 
 /** Một ô trong lưới lịch, đã sẵn sàng để vẽ. */

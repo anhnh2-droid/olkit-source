@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { OlButton, OlIcon, OlProgress, OlTooltipDirective } from '@edmicro/olkit';
+import { OlButton, OlProgress, OlTooltipDirective } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 /**
  * Thanh trên màn làm bài — Figma `431:3721`: ← Thoát · đồng hồ · tên đề ·

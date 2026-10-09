@@ -1,6 +1,0 @@
-/**
- * Auto-generated individual icon file
- * This allows optimal tree-shaking
- */
-
-export const SOLAR_BOMB_MINIMALISTIC_LINEAR = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9.5" cy="14.5" r="7.5"/><path stroke-linecap="round" d="M17 7L15 9"/><path stroke-linecap="round" d="M19.5 7.5L20.5 8"/><path stroke-linecap="round" d="M16 3.5L16.5 4.5"/><path stroke-linecap="round" d="M19 5L20 4"/></g></svg>`;

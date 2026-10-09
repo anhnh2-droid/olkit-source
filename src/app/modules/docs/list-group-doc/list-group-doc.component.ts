@@ -7,18 +7,8 @@ import {
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import {
-  OlCheckbox,
-  OlListGroup,
-  OlListGroupItem,
-  OlAvatar,
-  OlBadge,
-  OlButton,
-  OlIcon,
-  OlIconShape,
-  OlRating,
-  OlItem,
-} from '@edmicro/olkit';
+import { OlCheckbox, OlListGroup, OlListGroupItem, OlAvatar, OlBadge, OlButton, OlRating, OlItem,  } from '@edmicro/olkit';
+import { OlIcon, OlIconShape } from '@edmicro/olkit-icons';;
 import {
   DocApiProperty,
   DocApiTableComponent,
@@ -228,7 +218,8 @@ chon(id: string): void {
 
   readonly interactiveListTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlListGroup, OlListGroupItem, OlIcon, OlBadge } from '@edmicro/olkit';
+import { OlListGroup, OlListGroupItem, OlBadge } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-list-example',
@@ -347,7 +338,8 @@ export class TeacherListComponent {}`;
 
   readonly activityLogTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlListGroup, OlListGroupItem, OlIcon } from '@edmicro/olkit';
+import { OlListGroup, OlListGroupItem } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 interface ActivityLog {
   id: string;
@@ -443,7 +435,8 @@ export class ActivityLogComponent {
 
   readonly badgeCounterTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlListGroup, OlListGroupItem, OlIcon, OlBadge } from '@edmicro/olkit';
+import { OlListGroup, OlListGroupItem, OlBadge } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-notification-list',
@@ -525,7 +518,8 @@ export class SettingsListComponent {
 
   readonly navigationMenuTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlListGroup, OlListGroupItem, OlIcon } from '@edmicro/olkit';
+import { OlListGroup, OlListGroupItem } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 interface MenuItem {
   id: string;
@@ -567,7 +561,7 @@ export class NavigationMenuComponent {
 
   readonly emptyStateTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlIcon } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-empty-state',
@@ -725,7 +719,8 @@ export class EmptyStateComponent {}`;
 </ol-list-group>`;
 
   readonly cardListTs = `import { Component } from '@angular/core';
-import { OlListGroup, OlListGroupItem, OlIcon, OlIconShape } from '@edmicro/olkit';
+import { OlListGroup, OlListGroupItem } from '@edmicro/olkit';
+import { OlIcon, OlIconShape } from '@edmicro/olkit-icons';;
 
 @Component({
   standalone: true,

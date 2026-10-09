@@ -8,7 +8,8 @@ import {
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { OlButton, OlCard, OlIcon, OlInput, OlPagination } from '@edmicro/olkit';
+import { OlButton, OlCard, OlInput, OlPagination } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import { PageState } from '../../../../shared/components/page-state/page-state';
 import {
   HOMEROOM_CLASSES,

@@ -11,12 +11,11 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlIcon } from '../../../../../projects/olkit/src/lib/icon/icon.component';
-import { OlToastService } from '../../../../../projects/olkit/src/lib/toast/toast.service';
-import type { IconMetadata } from '../../../../../projects/olkit/src/lib/icon/registries/solar.metadata';
+import { OlIcon } from '@edmicro/olkit-icons';
+import { OlToastService } from '@edmicro/olkit';
+import type { IconMetadata } from '../../../../../projects/olkit-icons/solar/solar.metadata';
 import { searchIcons } from './icon-search';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { OlIconService } from '../../../../../projects/olkit/src/lib/icon/icon.service';
 
 type IconCollectionId = 'solar' | 'mynaui' | 'olkit' | 'lucide';
 
@@ -503,7 +502,7 @@ export class IconsDocComponent {
 <ol-icon name="solar:home-2-linear" />`;
   protected readonly treeShakeTs = `// app.config.ts
 import { ApplicationConfig } from '@angular/core';
-import { provideOlIconsByName } from '@edmicro/olkit';
+import { provideOlIconsByName } from '@edmicro/olkit-icons';;
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -852,22 +851,22 @@ export const appConfig: ApplicationConfig = {
     switch (collection) {
       case 'solar': {
         const { SOLAR_METADATA } =
-          await import('../../../../../projects/olkit/src/lib/icon/registries/solar.metadata');
+          await import('../../../../../projects/olkit-icons/solar/solar.metadata');
         return SOLAR_METADATA;
       }
       case 'mynaui': {
         const { MYNAUI_METADATA } =
-          await import('../../../../../projects/olkit/src/lib/icon/registries/mynaui.metadata');
+          await import('../../../../../projects/olkit-icons/mynaui/mynaui.metadata');
         return MYNAUI_METADATA;
       }
       case 'olkit': {
         const { OLKIT_METADATA } =
-          await import('../../../../../projects/olkit/src/lib/icon/registries/olkit.metadata');
+          await import('../../../../../projects/olkit-icons/olkit/olkit.metadata');
         return OLKIT_METADATA;
       }
       case 'lucide': {
         const { LUCIDE_METADATA } =
-          await import('../../../../../projects/olkit/src/lib/icon/registries/lucide.metadata');
+          await import('../../../../../projects/olkit-icons/lucide/lucide.metadata');
         return LUCIDE_METADATA;
       }
     }

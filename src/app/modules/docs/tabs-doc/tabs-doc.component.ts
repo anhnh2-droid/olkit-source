@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlTabs, OlTabItem, OlIcon, OlAvatar } from '@edmicro/olkit';
+import { OlTabs, OlTabItem, OlAvatar } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import {
   DocPlaygroundComponent,
   PlaygroundControl,

@@ -1,6 +1,0 @@
-/**
- * Auto-generated individual icon file
- * This allows optimal tree-shaking
- */
-
-export const SOLAR_CLOSE_BROKEN = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M19.0071 5L15.5071 8.5"/><path d="M12.0071 12L5.00708 19"/><path d="M19 19L5 5"/></g></svg>`;

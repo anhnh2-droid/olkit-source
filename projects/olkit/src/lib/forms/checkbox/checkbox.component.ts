@@ -10,7 +10,7 @@ import {
   model,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlIcon } from '../../icon/icon.component';
+import { OlIcon } from '@edmicro/olkit-icons';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 /**

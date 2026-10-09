@@ -1,19 +1,6 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
-import {
-  FILE_KIND_META,
-  OlFileDropzone,
-  formatFileSize,
-  FileKind,
-  FileRejection,
-  OlButton,
-  OlFileInput,
-  OlFileItem,
-  OlFileUpload,
-  OlIcon,
-  OlUploadFile,
-  OlImagePreview,
-  OlPreviewImage,
-} from '@edmicro/olkit';
+import { FILE_KIND_META, OlFileDropzone, formatFileSize, FileKind, FileRejection, OlButton, OlFileInput, OlFileItem, OlFileUpload, OlUploadFile, OlImagePreview, OlPreviewImage,  } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import {

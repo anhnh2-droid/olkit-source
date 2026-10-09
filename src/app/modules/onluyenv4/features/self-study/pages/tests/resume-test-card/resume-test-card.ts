@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { OlButton, OlCard, OlIcon, OlIconShape, OlProgress } from '@edmicro/olkit';
+import { OlButton, OlCard, OlProgress } from '@edmicro/olkit';
+import { OlIcon, OlIconShape } from '@edmicro/olkit-icons';;
 import type { ResumeTest } from '../../../../../shared/models/test.types';
 
 /**

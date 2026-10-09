@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal, DestroyRef, inject } from '@angular/core';
-import { OlIcon } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 

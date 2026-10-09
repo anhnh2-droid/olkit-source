@@ -105,6 +105,32 @@
           }
         }
       }
+    },
+    "olkit-icons": {
+      "projectType": "library",
+      "root": "projects/olkit-icons",
+      "sourceRoot": "projects/olkit-icons/src",
+      "prefix": "ol",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/olkit-icons/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/olkit-icons/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/olkit-icons/tsconfig.spec.json"
+          }
+        }
+      }
     }
   }
 }

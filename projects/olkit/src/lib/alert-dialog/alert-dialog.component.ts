@@ -9,7 +9,7 @@ import {
   output,
 } from '@angular/core';
 import { OlButton, type ButtonColor } from '../button/button.component';
-import { OlIconShape, type IconShapeColor } from '../icon-shape/icon-shape.component';
+import { OlIconShape, type IconShapeColor } from '@edmicro/olkit-icons';
 import { OlModal } from '../modal/modal.component';
 import { OlOverlayContainer } from '../shared/services/overlay-container.service';
 

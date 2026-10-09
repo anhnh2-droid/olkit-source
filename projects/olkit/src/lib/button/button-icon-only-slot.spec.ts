@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OlButton } from './button.component';
-import { OlIcon } from '../icon/icon.component';
+import { OlIcon } from '@edmicro/olkit-icons';
 
 /**
  * `iconOnly` ẩn slot mặc định bằng `sr-only` để nút chỉ-icon vẫn có tên đọc

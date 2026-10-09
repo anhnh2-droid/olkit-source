@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { OlIconShape, type IconShapeSize } from '../icon-shape/icon-shape.component';
+import { OlIconShape, type IconShapeSize } from '@edmicro/olkit-icons';
 
 export type EmptySize = 'sm' | 'base';
 

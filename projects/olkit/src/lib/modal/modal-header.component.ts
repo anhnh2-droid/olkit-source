@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { OlIcon } from '../icon/icon.component';
-import { OlIconShape } from '../icon-shape/icon-shape.component';
+import { OlIcon } from '@edmicro/olkit-icons';
+import { OlIconShape } from '@edmicro/olkit-icons';
 
 /**
  * Tiêu đề Modal — khớp Figma `ol-modal-header` (node 1149:71403).

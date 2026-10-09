@@ -1,6 +1,0 @@
-/**
- * Auto-generated individual icon file
- * This allows optimal tree-shaking
- */
-
-export const SOLAR_LIST_ARROW_DOWN_MINIMALISTIC_LINEAR = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M20 6L3 6"/><path d="M11 16L3 16"/><path d="M12 11L3 11"/><path stroke-linejoin="round" d="M20 14.5L17.5 17L15 14.5M17.5 17V9"/></g></svg>`;

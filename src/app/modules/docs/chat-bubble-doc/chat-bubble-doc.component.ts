@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlChatBubble, OlChatContainer, OlIcon, OlAvatar, OlBadge, OlButton } from '@edmicro/olkit';
+import { OlChatBubble, OlChatContainer, OlAvatar, OlBadge, OlButton } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -246,7 +247,7 @@ export class ChatOutgoingDemoComponent {
 }`;
 
   readonly example2Ts = `import { Component } from '@angular/core';
-import { OlIcon } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-chat-incoming-demo',
@@ -322,7 +323,7 @@ export class ChatHistoryDemoComponent {
   // (chat-group). Riêng example4Ts (chat-dialog) không ứng với demo nào.
 
   readonly example5Ts = `import { Component } from '@angular/core';
-import { OlIcon } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-chat-typing-demo',
@@ -409,7 +410,8 @@ export class ChatGroupDemoComponent {
 </div>`;
 
   readonly emptyStateTs = `import { Component } from '@angular/core';
-import { OlIcon, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-chat-empty-demo',
@@ -446,12 +448,8 @@ export class ChatEmptyDemoComponent {}`;
 </ol-chat-container>`;
 
   readonly containerTs = `import { Component } from '@angular/core';
-import {
-  OlChatContainer,
-  OlChatBubble,
-  OlButton,
-  OlIcon,
-} from '@edmicro/olkit';
+import { OlChatContainer, OlChatBubble, OlButton,  } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-chat-container-demo',

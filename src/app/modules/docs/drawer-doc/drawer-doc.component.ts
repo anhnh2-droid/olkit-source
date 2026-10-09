@@ -1,14 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { CommonModule } from '@angular/common';
-import {
-  OlDrawer,
-  OlDrawerHeader,
-  OlDrawerFooter,
-  OlButton,
-  OlIcon,
-  type DrawerPlacement,
-} from '@edmicro/olkit';
+import { OlDrawer, OlDrawerHeader, OlDrawerFooter, OlButton, type DrawerPlacement,  } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import {
   DocPlaygroundComponent,

@@ -10,7 +10,7 @@ import {
 import { CommonModule } from '@angular/common';
 import { OlStepItem } from './step-item.component';
 import { OlBadge } from '../badge/badge.component';
-import { OlIcon } from '../icon/icon.component';
+import { OlIcon } from '@edmicro/olkit-icons';
 
 export type StepperVariant =
   'default' | 'only-icons' | 'icons-text' | 'with-dots' | 'vertical' | 'cards';

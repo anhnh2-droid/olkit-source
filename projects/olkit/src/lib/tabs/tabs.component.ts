@@ -10,7 +10,7 @@ import {
 import { CommonModule, NgTemplateOutlet } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { OlTabItem } from './tab-item.component';
-import { OlIcon } from '../icon/icon.component';
+import { OlIcon } from '@edmicro/olkit-icons';
 import { OlBadge } from '../badge/badge.component';
 
 /**

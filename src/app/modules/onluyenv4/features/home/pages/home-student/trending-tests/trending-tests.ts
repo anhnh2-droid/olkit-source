@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
-import { OlIcon, OlSkeleton } from '@edmicro/olkit';
+import { OlSkeleton } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 /** Một bài kiểm tra trong dải "thịnh hành". */
 export interface TrendingTest {

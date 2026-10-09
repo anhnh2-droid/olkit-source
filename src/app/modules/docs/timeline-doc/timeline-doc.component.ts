@@ -6,7 +6,8 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlTimeline, OlTimelineItem, OlIcon, OlBadge, OlButton, OlSkeleton } from '@edmicro/olkit';
+import { OlTimeline, OlTimelineItem, OlBadge, OlButton, OlSkeleton } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import {
   DocApiProperty,
   DocApiTableComponent,
@@ -221,7 +222,8 @@ export class SubmissionTimelineDemoComponent {}`;
 </div>`;
 
   readonly emptyStateTs = `import { Component } from '@angular/core';
-import { OlIcon, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-timeline-empty-demo',

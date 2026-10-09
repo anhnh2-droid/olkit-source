@@ -3,19 +3,8 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import {
-  OlCard,
-  CardVariant,
-  CardPadding,
-  CardShadow,
-  CardRadius,
-  OlBadge,
-  OlButton,
-  OlIcon,
-  OlIconShape,
-  OlAvatar,
-  OlDownloadAppButton,
-} from '@edmicro/olkit';
+import { OlCard, CardVariant, CardPadding, CardShadow, CardRadius, OlBadge, OlButton, OlAvatar, OlDownloadAppButton,  } from '@edmicro/olkit';
+import { OlIcon, OlIconShape } from '@edmicro/olkit-icons';;
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
@@ -211,7 +200,8 @@ import { OlCard, OlBadge, OlButton, OlAvatar } from '@edmicro/olkit';
 export class UserProfileDemoComponent {}`;
 
   readonly navTabsCardTs = `import { Component, signal } from '@angular/core';
-import { OlCard, OlIcon } from '@edmicro/olkit';
+import { OlCard } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-nav-tabs-card-demo',
@@ -228,7 +218,8 @@ export class NavTabsCardDemoComponent {
 }`;
 
   readonly ctaCardTs = `import { Component } from '@angular/core';
-import { OlCard, OlIconShape, OlDownloadAppButton } from '@edmicro/olkit';
+import { OlCard, OlDownloadAppButton } from '@edmicro/olkit';
+import { OlIconShape } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-cta-card-demo',

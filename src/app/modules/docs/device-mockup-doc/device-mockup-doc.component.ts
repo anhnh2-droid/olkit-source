@@ -6,7 +6,8 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlDeviceMockup, OlIcon, OlButton, OlBadge, OlSkeleton } from '@edmicro/olkit';
+import { OlDeviceMockup, OlButton, OlBadge, OlSkeleton } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import {
   DocApiProperty,
   DocApiTableComponent,
@@ -69,7 +70,8 @@ export class DeviceMockupDocComponent {
 </div>`;
 
   readonly browserTsCode = `import { Component } from '@angular/core';
-import { OlDeviceMockup, OlIcon, OlButton } from '@edmicro/olkit';
+import { OlDeviceMockup, OlButton } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-browser-mockup-demo',

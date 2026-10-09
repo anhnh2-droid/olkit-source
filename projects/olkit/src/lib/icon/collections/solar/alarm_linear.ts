@@ -1,6 +1,0 @@
-/**
- * Auto-generated individual icon file
- * This allows optimal tree-shaking
- */
-
-export const SOLAR_ALARM_LINEAR = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="13" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 9V13L14.5 15.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M3.5 4.5L7.50002 2"/><path stroke-linecap="round" stroke-linejoin="round" d="M20.5 4.5L16.5 2"/></g></svg>`;

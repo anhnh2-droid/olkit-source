@@ -1,12 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import {
-  OL_APP_HEADER_TEMPLATES,
-  OlAppHeader,
-  OlBadge,
-  OlButton,
-  OlIcon,
-  OlProgress,
-} from '@edmicro/olkit';
+import { OL_APP_HEADER_TEMPLATES, OlAppHeader, OlBadge, OlButton, OlProgress,  } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiEvent,

@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlProgress, OlIcon, OlButton, OlBadge, OlSkeleton } from '@edmicro/olkit';
+import { OlProgress, OlButton, OlBadge, OlSkeleton } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import { OlProgressBarTop } from '../../../../../projects/olkit/src/lib/progress/progress-bar-top.component';
 import { OlLoadingOverlay } from '../../../../../projects/olkit/src/lib/progress/loading-overlay.component';
 import { OlProgressBarService } from '../../../../../projects/olkit/src/lib/progress/progress-bar.service';
@@ -372,7 +373,8 @@ export class ProgressMultiSubjectDemoComponent {
 </div>`;
 
   readonly emptyStateTs = `import { Component } from '@angular/core';
-import { OlIcon, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-progress-empty-demo',

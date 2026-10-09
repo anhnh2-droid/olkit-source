@@ -13,7 +13,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlIcon } from '../icon/icon.component';
+import { OlIcon } from '@edmicro/olkit-icons';
 import { OlPositioningService } from '../shared/services/positioning.service';
 import { OlOverlayContainer } from '../shared/services/overlay-container.service';
 

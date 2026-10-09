@@ -83,7 +83,7 @@ export class OlLogo {
    * người dùng) nên đánh dấu tin cậy được — cùng cách `OlIconService` làm.
    */
   private render(art: OlLogoArt, suffix: string): SafeHtml {
-    const body = art.body.replaceAll('__ID__', `${this.uid}-${suffix}`);
+    const body = art.body.replace(/__ID__/g, `${this.uid}-${suffix}`);
     return this.sanitizer.bypassSecurityTrustHtml(
       `<svg viewBox="${art.viewBox}" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="display:block;height:100%;width:auto">${body}</svg>`,
     );

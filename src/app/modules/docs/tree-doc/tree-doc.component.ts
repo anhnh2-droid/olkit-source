@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlTree, OlTreeNode, OlIcon, OlSkeleton, OlButton, OlBadge } from '@edmicro/olkit';
+import { OlTree, OlTreeNode, OlSkeleton, OlButton, OlBadge } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -577,7 +578,8 @@ export class TreeBorderedDemoComponent {
 </ol-tree>`;
 
   readonly nodeTemplateTs = `import { Component, signal } from '@angular/core';
-import { OlTree, OlTreeNode, OlBadge, OlIcon } from '@edmicro/olkit';
+import { OlTree, OlTreeNode, OlBadge } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-tree-owner-demo',
@@ -630,7 +632,8 @@ export class TreeOwnerDemoComponent {
 </ol-tree>`;
 
   readonly actionsTemplateTs = `import { Component, signal } from '@angular/core';
-import { OlTree, OlTreeNode, OlButton, OlIcon } from '@edmicro/olkit';
+import { OlTree, OlTreeNode, OlButton } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-tree-actions-demo',

@@ -6,20 +6,8 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import {
-  OlNavbar,
-  OlNavbarItem,
-  OlNavDropdown,
-  OlDropdownItem,
-  OlAvatar,
-  OlButton,
-  OlIcon,
-  OlSelect,
-  SelectOption,
-  OlSegmented,
-  SegmentedOption,
-  NavbarCollapseAt,
-} from '@edmicro/olkit';
+import { OlNavbar, OlNavbarItem, OlNavDropdown, OlDropdownItem, OlAvatar, OlButton, OlSelect, SelectOption, OlSegmented, SegmentedOption, NavbarCollapseAt,  } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -300,7 +288,8 @@ export class NavbarCollapseComponent {}`;
 </ol-navbar>`;
 
   readonly searchNavbarTs = `import { Component, signal } from '@angular/core';
-import { OlNavbar, OlNavbarItem, OlIcon } from '@edmicro/olkit';
+import { OlNavbar, OlNavbarItem } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-search-navbar',
@@ -401,9 +390,8 @@ export class SearchNavbarComponent {
 </ol-navbar>`;
 
   readonly standardNavbarTs = `import { Component, computed, signal } from '@angular/core';
-import {
-  OlAvatar, OlDropdownItem, OlIcon, OlNavbar, OlNavbarItem, OlNavDropdown, OlSelect, SelectOption,
-} from '@edmicro/olkit';
+import { OlAvatar, OlDropdownItem, OlNavbar, OlNavbarItem, OlNavDropdown, OlSelect, SelectOption,  } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 interface MenuItem {
   id: string;
@@ -549,7 +537,8 @@ export class LmsNavbarComponent {
 </div>`;
 
   readonly mobileMenuDefaultTs = `import { Component } from '@angular/core';
-import { OlAvatar, OlIcon } from '@edmicro/olkit';
+import { OlAvatar } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-mobile-menu-default',
@@ -665,7 +654,8 @@ export class MobileMenuDefaultComponent {}`;
 </div>`;
 
   readonly mobileMenuBorderedTs = `import { Component, signal } from '@angular/core';
-import { OlAvatar, OlIcon } from '@edmicro/olkit';
+import { OlAvatar } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-mobile-menu-bordered',
@@ -721,7 +711,8 @@ export class MobileMenuBorderedComponent {
 </div>`;
 
   readonly tabletNavbarTs = `import { Component } from '@angular/core';
-import { OlAvatar, OlIcon } from '@edmicro/olkit';
+import { OlAvatar } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-navbar-tablet',
@@ -772,7 +763,7 @@ export class NavbarTabletComponent {}`;
 </div>`;
 
   readonly centeredLogoNavbarTs = `import { Component } from '@angular/core';
-import { OlIcon } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-navbar-centered-logo',
@@ -838,13 +829,8 @@ export class NavbarCenteredLogoComponent {}`;
 </ol-navbar>`;
 
   readonly megaMenuNavbarTs = `import { Component } from '@angular/core';
-import { 
-  OlNavbar, 
-  OlNavbarItem, 
-  OlNavDropdown, 
-  OlButton, 
-  OlIcon 
-} from '@edmicro/olkit';
+import { OlNavbar, OlNavbarItem, OlNavDropdown, OlButton } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-navbar-mega-menu',

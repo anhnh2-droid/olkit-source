@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { DatePipe, Location, NgTemplateOutlet } from '@angular/common';
 import { Router } from '@angular/router';
-import { OL_APP_HEADER_TEMPLATES, OlAppHeader, OlDropdown, OlIcon } from '@edmicro/olkit';
+import { OL_APP_HEADER_TEMPLATES, OlAppHeader, OlDropdown } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import { AuthService } from '../../../core/services/auth.service';
 import { HeaderSlotStore } from '../../../core/services/header-slot.store';
 import { StreakService } from '../../../core/services/streak.service';

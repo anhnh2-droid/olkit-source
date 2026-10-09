@@ -5,17 +5,8 @@ import { DocPlaygroundComponent } from '../../../common/doc-playground/doc-playg
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import {
-  OlSpeedDial,
-  OlSpeedDialItem,
-  SpeedDialAction,
-  SpeedDialDirection,
-  SpeedDialType,
-  SpeedDialTrigger,
-  SpeedDialColor,
-  OlToastService,
-  OlIcon,
-} from '@edmicro/olkit';
+import { OlSpeedDial, OlSpeedDialItem, SpeedDialAction, SpeedDialDirection, SpeedDialType, SpeedDialTrigger, SpeedDialColor, OlToastService,  } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,

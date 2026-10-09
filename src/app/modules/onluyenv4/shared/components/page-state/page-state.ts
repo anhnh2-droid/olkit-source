@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { OlButton, OlEmpty, OlIcon } from '@edmicro/olkit';
+import { OlButton, OlEmpty } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 /** Trạng thái một vùng dữ liệu. */
 export type PageStateKind = 'loading' | 'error' | 'empty' | 'ready';

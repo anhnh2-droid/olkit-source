@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { OlButton, OlIcon } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 
 /**
@@ -26,7 +27,8 @@ npm install @edmicro/olkit
 # Peer dependencies: Angular >= 18 (đã có sẵn trong dự án Angular)`;
 
   readonly usageCode = `import { Component } from '@angular/core';
-import { OlButton, OlIcon } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-vi-du',

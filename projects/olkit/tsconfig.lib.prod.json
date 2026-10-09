@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.lib.json",
+  "compilerOptions": {
+    "paths": {
+      "@edmicro/olkit-icons": ["../../node_modules/@edmicro/olkit-icons"],
+      "@edmicro/olkit-icons/*": ["../../node_modules/@edmicro/olkit-icons/*"]
+    }
+  },
+  "angularCompilerOptions": {
+    "compilationMode": "partial",
+    "strictTemplates": false
+  }
+}

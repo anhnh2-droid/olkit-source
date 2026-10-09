@@ -13,7 +13,7 @@ import {
   effect,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlIcon } from '../icon/icon.component';
+import { OlIcon } from '@edmicro/olkit-icons';
 import {
   FIELD_HEIGHT,
   FIELD_CLEAR_RESERVE_END,

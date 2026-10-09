@@ -7,21 +7,8 @@ import {
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import {
-  OlSidebar,
-  OlSidebarGroup,
-  OlSidebarItem,
-  OlSidebarSubmenu,
-  OlAvatar,
-  OlAppNav,
-  OlButton,
-  OlDropdownItem,
-  OlIcon,
-  OL_APP_NAV_TEMPLATES,
-  type AppNavConfig,
-  type AppNavItem,
-  type AppNavUserAction,
-} from '@edmicro/olkit';
+import { OlSidebar, OlSidebarGroup, OlSidebarItem, OlSidebarSubmenu, OlAvatar, OlAppNav, OlButton, OlDropdownItem, OL_APP_NAV_TEMPLATES, type AppNavConfig, type AppNavItem, type AppNavUserAction,  } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -515,13 +502,8 @@ export class ViDuComponent {
 </ol-sidebar>`;
 
   readonly defaultSidebarTs = `import { Component, signal } from '@angular/core';
-import { 
-  OlSidebar, 
-  OlSidebarGroup, 
-  OlSidebarItem, 
-  OlSidebarSubmenu, 
-  OlIcon 
-} from '@edmicro/olkit';
+import { OlSidebar, OlSidebarGroup, OlSidebarItem, OlSidebarSubmenu } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-default-sidebar',
@@ -641,12 +623,8 @@ export class DefaultSidebarComponent {
 
   readonly doubleSidebarTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { 
-  OlSidebarItem, 
-  OlSidebarSubmenu, 
-  OlAvatar, 
-  OlIcon 
-} from '@edmicro/olkit';
+import { OlSidebarItem, OlSidebarSubmenu, OlAvatar } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-double-sidebar',
@@ -698,7 +676,8 @@ export class DoubleSidebarComponent {
 
   readonly sidebarHeadersTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlAvatar, OlIcon } from '@edmicro/olkit';
+import { OlAvatar } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-sidebar-headers',
@@ -726,11 +705,8 @@ export class SidebarHeadersComponent {}`;
 
   readonly sidebarItemStatesTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { 
-  OlSidebarGroup, 
-  OlSidebarItem, 
-  OlIcon 
-} from '@edmicro/olkit';
+import { OlSidebarGroup, OlSidebarItem } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-sidebar-item-states',

@@ -2,14 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import {
-  OlBreadcrumb,
-  OlBreadcrumbItem,
-  OlIcon,
-  OlButton,
-  OlButtonGroup,
-  OlBadge,
-} from '@edmicro/olkit';
+import { OlBreadcrumb, OlBreadcrumbItem, OlButton, OlButtonGroup, OlBadge,  } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -201,14 +195,8 @@ export class DefaultBreadcrumbExampleComponent {}`;
 
   readonly withDropdownTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {
-  OlBreadcrumb,
-  OlBreadcrumbItem,
-  OlIcon,
-  OlButton,
-  OlButtonGroup,
-  OlBadge,
-} from '@edmicro/olkit';
+import { OlBreadcrumb, OlBreadcrumbItem, OlButton, OlButtonGroup, OlBadge,  } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-breadcrumb-dropdown-example',
@@ -240,14 +228,8 @@ export class BreadcrumbDropdownExampleComponent {}`;
 
   readonly withGroupButtonsTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {
-  OlBreadcrumb,
-  OlBreadcrumbItem,
-  OlIcon,
-  OlButton,
-  OlButtonGroup,
-  OlBadge,
-} from '@edmicro/olkit';
+import { OlBreadcrumb, OlBreadcrumbItem, OlButton, OlButtonGroup, OlBadge,  } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-breadcrumb-group-buttons-example',
@@ -286,7 +268,8 @@ export class BreadcrumbGroupButtonsExampleComponent {}`;
 
   readonly onlyButtonsTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlBreadcrumb, OlIcon } from '@edmicro/olkit';
+import { OlBreadcrumb } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-breadcrumb-only-buttons-example',
@@ -368,14 +351,8 @@ confirmBeforeLeaving(): void {
 
   readonly withBadgeTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {
-  OlBreadcrumb,
-  OlBreadcrumbItem,
-  OlIcon,
-  OlButton,
-  OlButtonGroup,
-  OlBadge,
-} from '@edmicro/olkit';
+import { OlBreadcrumb, OlBreadcrumbItem, OlButton, OlButtonGroup, OlBadge,  } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-breadcrumb-with-badge-example',

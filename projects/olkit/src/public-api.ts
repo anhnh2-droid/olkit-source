@@ -186,10 +186,11 @@ export * from './lib/toast';
 export * from './lib/tooltip';
 
 // 35. Icon & Vector Asset System
-export * from './lib/icon';
-export { provideOlIconsByName } from './lib/icon/icon.service';
-export * from './lib/icon-shape/icon-shape.component';
-export * from './lib/icon-stack/icon-stack.component';
+// Icons đã được tách sang @edmicro/olkit-icons
+// export * from './lib/icon';
+// export { provideOlIconsByName } from './lib/icon/icon.service';
+// export * from './lib/icon-shape/icon-shape.component';
+// export * from './lib/icon-stack/icon-stack.component';
 export * from './lib/item/item.component';
 
 // 36. Bottom Navigation

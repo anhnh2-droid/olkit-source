@@ -13,7 +13,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { OlButton } from '../../button/button.component';
-import { OlIcon } from '../../icon/icon.component';
+import { OlIcon } from '@edmicro/olkit-icons';
 import { OlImagePreview, OlPreviewImage } from '../../image-preview/image-preview.component';
 import { OlFileDropzone } from './file-dropzone.component';
 import { OlFileItem } from './file-item.component';

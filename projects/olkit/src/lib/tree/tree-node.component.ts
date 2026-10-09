@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OlTreeNode } from './tree.types';
-import { OlIcon } from '../icon/icon.component';
+import { OlIcon } from '@edmicro/olkit-icons';
 import { OlBadge } from '../badge/badge.component';
 import { OlCheckbox } from '../forms/checkbox/checkbox.component';
 

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlIcon } from '../../../../../projects/olkit/src/lib/icon/icon.component';
+import { OlIcon } from '@edmicro/olkit-icons';
 
 @Component({
   selector: 'app-spacing-doc',

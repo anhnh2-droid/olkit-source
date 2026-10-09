@@ -1,13 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import {
-  OL_PATTERN_TYPES,
-  OlButton,
-  OlCard,
-  OlIcon,
-  OlRange,
-  OlSelect,
-  type SelectOption,
-} from '@edmicro/olkit';
+import { OL_PATTERN_TYPES, OlButton, OlCard, OlRange, OlSelect, type SelectOption,  } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import { HomePatternStore } from '../../../core/services/home-pattern.store';
 import type { HomePatternChoice } from '../../../shared/models/home-pattern.types';
 

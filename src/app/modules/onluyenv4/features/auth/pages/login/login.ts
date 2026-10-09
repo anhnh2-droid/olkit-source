@@ -1,14 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import {
-  OlAlert,
-  OlButton,
-  OlCheckbox,
-  OlIcon,
-  OlInput,
-  OlSelect,
-  type SelectOption,
-} from '@edmicro/olkit';
+import { OlAlert, OlButton, OlCheckbox, OlInput, OlSelect, type SelectOption,  } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 /** Trạng thái của form, để dev xem đủ ba ca mà không cần API. */
 export type LoginState = 'idle' | 'loading' | 'error';

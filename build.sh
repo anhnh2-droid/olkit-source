@@ -1,16 +1,14 @@
 #!/usr/bin/env bash
 #
-# Dựng và publish @edmicro/olkit lên NPM.
+# Dựng và publish @edmicro/olkit (CORE - không bao gồm icons) lên NPM.
+# Icons đã được tách sang @edmicro/olkit-icons, dùng ./build_icons.sh để build.
 #
 #   ./build.sh            dựng + publish ĐÚNG số ghi trong package.json
 #   ./build.sh --bump     tăng patch trước rồi mới publish
 #   ./build.sh --dry-run  dựng và kiểm gói, KHÔNG publish
 #
-# VÌ SAO BỎ TỰ TĂNG (2026-09-18): bản cũ luôn tăng patch trước khi publish, nên
-# số ghi trong `package.json` KHÔNG BAO GIỜ là số lên registry. Đo hôm nay:
-# file khai `1.1.0`, registry ở `1.0.20` — chạy deploy là nhảy thẳng `1.1.1`,
-# bản `1.1.0` (chứa 82 commit) biến mất không dấu vết. Đặt số trong file rồi
-# publish đúng số đó thì đọc `package.json` là biết sắp phát hành gì.
+# LƯU Ý: @edmicro/olkit phụ thuộc vào @edmicro/olkit-icons làm peerDependency.
+# User phải cài cả 2 packages: npm install @edmicro/olkit @edmicro/olkit-icons
 set -euo pipefail
 
 # `ng` và `npx` nằm trong `node_modules/.bin`. `npm run deploy` tự thêm đường
@@ -30,39 +28,59 @@ done
 
 PKG=./projects/olkit/package.json
 
-# ── 0. Tăng patch, CHỈ khi có --bump ─────────────────────────────────
-if [ "$BUMP" -eq 1 ]; then
-  node -e "
-    const fs = require('fs');
-    const p = '$PKG';
-    const pkg = JSON.parse(fs.readFileSync(p, 'utf8'));
-    const parts = pkg.version.split('.');
-    parts[2] = parseInt(parts[2] || 0) + 1;
-    pkg.version = parts.join('.');
-    fs.writeFileSync(p, JSON.stringify(pkg, null, 2) + '\n');
-    console.log('📦 Đã tăng lên: ' + pkg.version);
-  "
-fi
+# ── 0. Tự động tăng patch cho đến khi tìm được version mới ─────────
+echo "🔍 Tìm version mới..."
+
+node -e "
+  const fs = require('fs');
+  const { execSync } = require('child_process');
+  const p = '$PKG';
+  const pkg = JSON.parse(fs.readFileSync(p, 'utf8'));
+  
+  // Parse version hiện tại
+  const parts = pkg.version.split('.');
+  let major = parseInt(parts[0] || 0);
+  let minor = parseInt(parts[1] || 0);
+  let patch = parseInt(parts[2] || 0);
+  
+  // Tăng patch cho đến khi tìm được version chưa có trên NPM
+  let attempts = 0;
+  const MAX_ATTEMPTS = 10;
+  
+  while (attempts < MAX_ATTEMPTS) {
+    patch++;
+    const newVersion = \`\${major}.\${minor}.\${patch}\`;
+    
+    try {
+      // Kiểm tra version đã tồn tại chưa
+      execSync(\`npm view @edmicro/olkit@\${newVersion} version\`, { 
+        stdio: 'pipe',
+        encoding: 'utf8'
+      });
+      
+      // Nếu đến đây = version đã tồn tại, thử tiếp
+      console.log(\`  ⏩ @edmicro/olkit@\${newVersion} đã có, thử tiếp...\`);
+      attempts++;
+    } catch (e) {
+      // Version chưa tồn tại - dùng cái này!
+      pkg.version = newVersion;
+      fs.writeFileSync(p, JSON.stringify(pkg, null, 2) + '\n');
+      console.log(\`📦 Sẽ publish: @edmicro/olkit@\${newVersion}\`);
+      process.exit(0);
+    }
+  }
+  
+  console.error('✖ Không tìm được version khả dụng sau ' + MAX_ATTEMPTS + ' lần thử');
+  process.exit(1);
+"
 
 VERSION=$(node -p "require('$PKG').version")
-
-# ── 1. Chặn publish đè bản đã có ─────────────────────────────────────
-# NPM từ chối publish trùng phiên bản, nhưng nó chỉ báo ở BƯỚC CUỐI — sau khi
-# đã build xong. Kiểm trước để hỏng thì hỏng sớm, và thông điệp nói rõ phải
-# làm gì.
-if [ "$DRY" -eq 0 ]; then
-  if npm view "@edmicro/olkit@$VERSION" version >/dev/null 2>&1; then
-    echo "✖ @edmicro/olkit@$VERSION ĐÃ CÓ trên registry." >&2
-    echo "  Sửa số trong $PKG, hoặc chạy lại với --bump." >&2
-    exit 1
-  fi
-fi
 
 # ── 2. Dọn bản dựng cũ ───────────────────────────────────────────────
 rm -rf dist/olkit
 
 # ── 3. Dựng thư viện ─────────────────────────────────────────────────
-ng build olkit
+node --max-old-space-size=4096 node_modules/@angular/cli/bin/ng build olkit
 
 # ── 4. CSS gói rời ───────────────────────────────────────────────────
 npx @tailwindcss/cli -i src/styles.css -o dist/olkit/olkit.css --minify

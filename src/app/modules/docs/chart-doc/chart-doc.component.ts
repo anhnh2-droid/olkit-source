@@ -2,18 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import {
-  OlChart,
-  ChartSeries,
-  ChartDataPoint,
-  RadarIndicator,
-  ScatterSeries,
-  HeatmapData,
-  BoxplotDataPoint,
-  OlIcon,
-  OlButton,
-  OlSkeleton,
-} from '@edmicro/olkit';
+import { OlChart, ChartSeries, ChartDataPoint, RadarIndicator, ScatterSeries, HeatmapData, BoxplotDataPoint, OlButton, OlSkeleton,  } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import {
   DocApiProperty,
   DocApiTableComponent,
@@ -866,7 +856,8 @@ export class BoxplotChartDemoComponent {
 <ol-skeleton type="card" width="100%" height="14rem" rounded="md" />`;
 
   readonly emptyStateTs = `import { Component } from '@angular/core';
-import { OlIcon, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-chart-empty-demo',

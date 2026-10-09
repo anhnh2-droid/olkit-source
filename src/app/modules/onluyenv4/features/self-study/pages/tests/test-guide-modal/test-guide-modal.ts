@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, model, output } from '@angular/core';
-import { OlButton, OlIconShape, OlModal } from '@edmicro/olkit';
+import { OlButton, OlModal } from '@edmicro/olkit';
+import { OlIconShape } from '@edmicro/olkit-icons';;
 
 /**
  * "Hướng dẫn làm bài kiểm tra" — Figma `452:22029`. Hiện trước khi bắt đầu một

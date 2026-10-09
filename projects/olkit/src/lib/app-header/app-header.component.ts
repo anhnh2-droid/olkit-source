@@ -14,7 +14,7 @@ import { OlBreadcrumb } from '../breadcrumb/breadcrumb.component';
 import { OlBreadcrumbItem } from '../breadcrumb/breadcrumb-item.component';
 import { OlButton } from '../button/button.component';
 import { OlDropdown } from '../dropdown/dropdown.component';
-import { OlIcon } from '../icon/icon.component';
+import { OlIcon } from '@edmicro/olkit-icons';
 import { OlInput } from '../forms/input/input.component';
 import {
   OlAppHeaderActionsDef,

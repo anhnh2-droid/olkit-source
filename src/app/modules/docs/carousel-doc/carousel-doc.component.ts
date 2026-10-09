@@ -6,7 +6,8 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlCarousel, OlCarouselSlide, OlBadge, OlIcon, OlButton, OlSkeleton } from '@edmicro/olkit';
+import { OlCarousel, OlCarouselSlide, OlBadge, OlButton, OlSkeleton } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import {
   DocApiProperty,
   DocApiTableComponent,

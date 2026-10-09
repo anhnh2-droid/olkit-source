@@ -7,20 +7,8 @@ import {
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import {
-  OlAvatar,
-  OlBadge,
-  OlButton,
-  OlCheckbox,
-  OlEmpty,
-  OlIcon,
-  OlPagination,
-  OlRating,
-  OlProgress,
-  OlTable,
-  OlTableLoading,
-  OlTableRow,
-} from '@edmicro/olkit';
+import { OlAvatar, OlBadge, OlButton, OlCheckbox, OlEmpty, OlPagination, OlRating, OlProgress, OlTable, OlTableLoading, OlTableRow,  } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import {
   DocApiProperty,
   DocApiTableComponent,
@@ -598,7 +586,8 @@ export class TableDocComponent {
   readonly interactiveTableTs = `import { Component, ChangeDetectionStrategy, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlAvatar, OlBadge, OlButton, OlCheckbox, OlIcon, OlPagination } from '@edmicro/olkit';
+import { OlAvatar, OlBadge, OlButton, OlCheckbox, OlPagination } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 type SortColumn = 'title' | 'deadline' | 'score' | 'status';
 
@@ -953,7 +942,8 @@ export class LoadingSkeletonTableComponent {
 </div>`;
 
   readonly emptyStateTs = `import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { OlButton, OlEmpty, OlIcon } from '@edmicro/olkit';
+import { OlButton, OlEmpty } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-empty-state-table',

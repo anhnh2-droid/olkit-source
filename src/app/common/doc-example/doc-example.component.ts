@@ -10,7 +10,8 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
-import { OlButton, OlButtonGroup, OlIcon } from '@edmicro/olkit';
+import { OlButton, OlButtonGroup } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 export interface CodeLine {
   number: number;

@@ -9,7 +9,7 @@ import {
   model,
   signal,
 } from '@angular/core';
-import { OlIcon } from '../icon/icon.component';
+import { OlIcon } from '@edmicro/olkit-icons';
 
 @Component({
   selector: 'ol-carousel',

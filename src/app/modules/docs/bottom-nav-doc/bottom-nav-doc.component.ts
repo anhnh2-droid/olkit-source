@@ -6,7 +6,8 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlIcon, OlBottomNav, OlBottomNavItem } from '@edmicro/olkit';
+import { OlBottomNav, OlBottomNavItem } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
@@ -299,7 +300,8 @@ export class BottomNavDocComponent {
   // 1. Mobile Variants TypeScript Code
   readonly mobileVariantsTsCode = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlBottomNav, OlBottomNavItem, OlIcon } from '@edmicro/olkit';
+import { OlBottomNav, OlBottomNavItem } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-bottom-nav-variants',
@@ -393,11 +395,8 @@ export class BottomNavVariantsComponent {
   // 2. Online Call Bar TypeScript Code
   readonly callBarTsCode = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {
-  OlIcon,
-  OlBottomNav,
-  OlBottomNavItem,
-} from '@edmicro/olkit';
+import { OlBottomNav, OlBottomNavItem,  } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-bottom-call-bar',
@@ -491,11 +490,8 @@ export class BottomCallBarComponent {
   // 3. Media Player Bar TypeScript Code
   readonly mediaPlayerBarTsCode = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {
-  OlIcon,
-  OlBottomNav,
-  OlBottomNavItem,
-} from '@edmicro/olkit';
+import { OlBottomNav, OlBottomNavItem,  } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-bottom-media-player-bar',

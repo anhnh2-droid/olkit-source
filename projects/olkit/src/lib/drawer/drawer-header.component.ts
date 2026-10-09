@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { OlIcon } from '../icon/icon.component';
-import { OlIconShape } from '../icon-shape/icon-shape.component';
+import { OlIcon } from '@edmicro/olkit-icons';
+import { OlIconShape } from '@edmicro/olkit-icons';
 
 /**
  * Tiêu đề của Drawer — khớp Figma `ol-drawer-header` (node 1149:37184).

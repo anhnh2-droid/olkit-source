@@ -10,7 +10,7 @@ import {
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { OlBreadcrumb, BreadcrumbSeparator } from './breadcrumb.component';
-import { OlIcon } from '../icon/icon.component';
+import { OlIcon } from '@edmicro/olkit-icons';
 
 export type BreadcrumbItemStatus = 'initial' | 'hover' | 'active';
 

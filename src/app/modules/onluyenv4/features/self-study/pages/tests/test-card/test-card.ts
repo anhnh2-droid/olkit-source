@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { OlBadge, OlButton, OlCard, OlIcon } from '@edmicro/olkit';
+import { OlBadge, OlButton, OlCard } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import type { TestItem } from '../../../../../shared/models/test.types';
 import { testStatusView } from '../../../../../shared/utils/test-status';
 

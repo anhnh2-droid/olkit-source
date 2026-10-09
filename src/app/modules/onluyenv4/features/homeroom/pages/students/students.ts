@@ -9,7 +9,8 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NgTemplateOutlet } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
-import { OlAvatar, OlButton, OlIcon, OlInput, OlPagination } from '@edmicro/olkit';
+import { OlAvatar, OlButton, OlInput, OlPagination } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit-icons';;
 import { PageState } from '../../../../shared/components/page-state/page-state';
 import { HOMEROOM_CLASSES, homeroomStudents } from '../../../../core/data/homeroom-builder';
 import {

@@ -1,6 +1,0 @@
-/**
- * Auto-generated individual icon file
- * This allows optimal tree-shaking
- */
-
-export const SOLAR_MINIMALISTIC_MAGNIFER_ZOOM_OUT_LINE_DUOTONE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><defs><mask id="SVGMegtwBWf"><g fill="none" stroke-width="1.5"><circle cx="11.5" cy="11.5" r="9.5" stroke="gray"/><path stroke="#fff" stroke-linecap="round" d="M9 11.5h5m6 8.5l2 2"/></g></mask></defs><path fill="currentColor" d="M0 0h24v24H0z" mask="url(#SVGMegtwBWf)"/></svg>`;

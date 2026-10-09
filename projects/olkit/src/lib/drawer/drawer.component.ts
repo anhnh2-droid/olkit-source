@@ -16,7 +16,7 @@ import {
 import { OlFocusTrapService } from '../shared/services/focus-trap.service';
 import { OlOverlayContainer } from '../shared/services/overlay-container.service';
 import { OlDrawerHeader } from './drawer-header.component';
-import { OlIcon } from '../icon/icon.component';
+import { OlIcon } from '@edmicro/olkit-icons';
 
 /** Cạnh màn hình mà drawer trượt vào. Khớp Figma: Default/Navigation menu/
  *  With forms/Advanced/With alert/With list dùng cạnh trái–phải, Bottom dùng

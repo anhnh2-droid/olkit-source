@@ -1,6 +1,0 @@
-/**
- * Auto-generated individual icon file
- * This allows optimal tree-shaking
- */
-
-export const SOLAR_PLAYLIST_MINIMALISTIC_2_LINE_DUOTONE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" d="M15 6L3 6" opacity=".5"/><path stroke-linecap="round" d="M13 10L3 10" opacity=".5"/><path stroke-linecap="round" d="M9 14H3" opacity=".5"/><path stroke-linecap="round" d="M8 18H3" opacity=".5"/><path stroke-linecap="round" d="M17 16.5V12.5V8"/><circle cx="14.5" cy="16.5" r="2.5"/><path stroke-linecap="round" d="M21 12C18.7909 12 17 10.2091 17 8"/></g></svg>`;

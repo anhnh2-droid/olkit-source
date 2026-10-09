@@ -1,0 +1,32 @@
+{
+  "name": "@edmicro/olkit-icons",
+  "version": "1.0.13",
+  "description": "Icon collections and components for Ôn Luyện Design System",
+  "author": "EDMICRO",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://gitlab.edmicro.io/onluyenpub/olkit-deploy.git"
+  },
+  "keywords": [
+    "angular",
+    "icons",
+    "olkit",
+    "onluyen",
+    "design-system",
+    "lucide",
+    "solar",
+    "mynaui"
+  ],
+  "peerDependencies": {
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  }
+}
