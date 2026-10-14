@@ -29,4 +29,20 @@ describe('BoardScrollbar', () => {
     const t = thumb(render(2000, 3000, 1000).el)!;
     expect(parseFloat(t.style.left) + parseFloat(t.style.width)).toBeCloseTo(100);
   });
+
+  it('bấm rãnh phát jump (trượt mượt); kéo con trượt phát seek (đi theo tay)', () => {
+    const { fixture, bar, el } = render(0, 3000, 1000);
+    const jumps: number[] = [];
+    const seeks: number[] = [];
+    bar.jump.subscribe((v) => jumps.push(v));
+    bar.seek.subscribe((v) => seeks.push(v));
+    const track = el.querySelector('[aria-hidden]') as HTMLElement;
+    track.getBoundingClientRect = () => ({ left: 0, width: 300 }) as DOMRect;
+    track.dispatchEvent(new PointerEvent('pointerdown', { clientX: 300, bubbles: true }));
+    expect(jumps).toEqual([2000]);
+    bar.onThumbDown(new PointerEvent('pointerdown', { clientX: 10 }));
+    bar.onThumbMove(new PointerEvent('pointermove', { clientX: 110 }));
+    expect(seeks.at(-1)).toBe(1000);
+    fixture.destroy();
+  });
 });

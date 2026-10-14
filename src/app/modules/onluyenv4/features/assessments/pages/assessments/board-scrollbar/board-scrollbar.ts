@@ -16,7 +16,9 @@ import { scrollLeftForThumb, thumbMetrics } from '../../../../../shared/utils/as
  * Không dựa vào thanh cuộn của trình duyệt: `isolation.css` của olkit đặt
  * `scrollbar-width: thin` cho mọi phần tử, nên Chrome bỏ qua
  * `::-webkit-scrollbar` và macOS ẩn thanh tới khi người dùng cuộn. Dải cột ẩn
- * thanh gốc (`scrollbar="hidden"`), thanh này đọc vị trí cuộn và phát `seek`.
+ * HẲN thanh gốc (`[scrollbar-width:none]!` — phải có `!`: `isolation.css` nằm
+ * ngoài layer nên thắng class Tailwind thường, không `!` là hiện HAI thanh).
+ * Kéo → `seek` (dải đặt ngay, đi theo tay); bấm rãnh → `jump` (trượt mượt).
  *
  * Kéo con trượt để cuộn; bấm vào rãnh thì con trượt nhảy tới chỗ bấm. Bàn
  * phím vẫn cuộn bằng chính dải cột, nên thanh này `aria-hidden`.
@@ -32,8 +34,10 @@ export class BoardScrollbar {
   readonly scrollLeft = input.required<number>();
   readonly scrollWidth = input.required<number>();
   readonly clientWidth = input.required<number>();
-  /** `scrollLeft` mới cho dải cột. */
+  /** Đang KÉO con trượt: `scrollLeft` mới, dải đặt ngay (đi theo tay). */
   readonly seek = output<number>();
+  /** BẤM vào rãnh: `scrollLeft` đích, dải trượt mượt tới. */
+  readonly jump = output<number>();
 
   private readonly track = viewChild.required<ElementRef<HTMLElement>>('track');
 
@@ -51,12 +55,12 @@ export class BoardScrollbar {
     const rect = this.track().nativeElement.getBoundingClientRect();
     const { size } = this.metrics();
     const offset = ((event.clientX - rect.left) / rect.width) * 100 - size / 2;
-    this.emit(offset);
+    this.jump.emit(this.leftFor(offset));
   }
 
   onThumbDown(event: PointerEvent): void {
     event.preventDefault();
-    (event.target as HTMLElement).setPointerCapture?.(event.pointerId);
+    (event.target as HTMLElement | null)?.setPointerCapture?.(event.pointerId);
     this.drag = { startX: event.clientX, startOffset: this.metrics().offset };
   }
 
@@ -73,7 +77,11 @@ export class BoardScrollbar {
   }
 
   private emit(offset: number): void {
+    this.seek.emit(this.leftFor(offset));
+  }
+
+  private leftFor(offset: number): number {
     const { size } = this.metrics();
-    this.seek.emit(scrollLeftForThumb(offset, size, this.scrollWidth(), this.clientWidth()));
+    return scrollLeftForThumb(offset, size, this.scrollWidth(), this.clientWidth());
   }
 }

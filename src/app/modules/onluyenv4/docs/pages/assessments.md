@@ -225,7 +225,12 @@ appHeaderActions>`. Màn danh sách không có chip, không có nút AI.
   scroll ngang") — `pages/assessments/board-scrollbar/`. Không dùng thanh của
   trình duyệt: `isolation.css` của olkit đặt `scrollbar-width: thin` cho mọi
   phần tử → Chrome bỏ qua `::-webkit-scrollbar`, macOS ẩn thanh tới khi cuộn.
-  Dải cột `scrollbar="hidden"`; thanh tự vẽ kéo được, bấm rãnh để nhảy.
+  Dải cột ẩn HẲN thanh gốc bằng `[scrollbar-width:none]!` +
+  `[&::-webkit-scrollbar]:hidden!` — PHẢI có `!`: `isolation.css` nằm ngoài
+  layer nên thắng class Tailwind thường, thiếu `!` là hiện HAI thanh (người
+  dùng báo 2026-10-14). Kéo con trượt → dải đặt ngay theo tay; bấm rãnh →
+  trượt mượt. Dải KHÔNG bám cột (`snap`) nữa: snap kéo giật về mép cột mỗi
+  lần đặt vị trí; hai nút trang vẫn trượt đúng một trang cột.
   Thanh DÍNH đáy cửa sổ (`sticky bottom-0`, điện thoại `bottom-16` trên
   navbar): màn laptop cao 800–900px đáy dải cột nằm dưới mép màn — người dùng
   báo "chưa thấy" khi thanh chưa dính (đo y = 898px trên màn cao 900).

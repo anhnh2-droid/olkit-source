@@ -106,11 +106,11 @@
       <ol-scroll-area
         axis="horizontal"
         scrollbar="hidden"
-        innerClass="flex snap-x snap-mandatory items-start gap-5 pb-3"
+        innerClass="flex items-start gap-5 pb-3 [scrollbar-width:none]! [&::-webkit-scrollbar]:hidden!"
       >
         @for (klass of filtered(); track klass.id) {
           <app-class-column
-            class="w-76 shrink-0 snap-start"
+            class="w-76 shrink-0"
             [style.width.px]="columnWidth()"
             [klass]="klass"
             [now]="now"
@@ -157,6 +157,7 @@
           [scrollWidth]="scrollWidth()"
           [clientWidth]="clientWidth()"
           (seek)="seek($event)"
+          (jump)="jump($event)"
         />
       </div>
     </div>

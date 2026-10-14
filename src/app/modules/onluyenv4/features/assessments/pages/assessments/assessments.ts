@@ -213,9 +213,14 @@ export class Assessments {
     el.scrollBy({ left: -this.perPage() * (w + BOARD_GAP), behavior: 'smooth' });
   }
 
-  /** Thanh cuộn tự vẽ kéo / bấm → đặt vị trí dải. */
+  /** Kéo con trượt → dải đi theo tay ngay (không hiệu ứng, không giật). */
   seek(left: number): void {
-    this.scroller()?.viewportElement?.scrollTo({ left });
+    this.scroller()?.viewportElement?.scrollTo({ left, behavior: 'instant' });
+  }
+
+  /** Bấm vào rãnh → trượt mượt tới chỗ bấm. */
+  jump(left: number): void {
+    this.scroller()?.viewportElement?.scrollTo({ left, behavior: 'smooth' });
   }
 
   setView(view: AssessmentView): void {
