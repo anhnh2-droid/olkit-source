@@ -64,4 +64,12 @@ describe('ClassColumn', () => {
     (fixture.nativeElement as HTMLElement).querySelector('button')!.click();
     expect(opened).toBe(1);
   });
+
+  it('xen kẽ màu: cột thường #F0F9FF, cột alt #CFECFF', () => {
+    const plain = render({ id: 'a', name: '12-T', grade: 12, subject: 'Toán', tasks: [] });
+    expect(plain.nativeElement.querySelector('section').className).toContain('bg-[#f0f9ff]');
+    plain.componentRef.setInput('alt', true);
+    plain.detectChanges();
+    expect(plain.nativeElement.querySelector('section').className).toContain('bg-[#cfecff]');
+  });
 });

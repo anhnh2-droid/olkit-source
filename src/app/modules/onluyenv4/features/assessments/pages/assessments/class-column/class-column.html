@@ -1,5 +1,5 @@
 <section
-  class="flex h-full w-full flex-col gap-1 rounded-md bg-[#f0f9ff] p-3 dark:bg-brand-softer"
+  [class]="sectionClass()"
   [attr.aria-label]="'Lớp ' + klass().name + ' · ' + klass().subject"
   [title]="'Lớp ' + klass().name + ' · ' + klass().subject"
 >

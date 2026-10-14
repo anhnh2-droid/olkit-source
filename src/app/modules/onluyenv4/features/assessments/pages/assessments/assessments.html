@@ -140,8 +140,9 @@
         scrollbar="hidden"
         innerClass="flex items-start gap-5 pb-3 [scrollbar-width:none]! [&::-webkit-scrollbar]:hidden!"
       >
-        @for (klass of filtered(); track klass.id) {
+        @for (klass of filtered(); track klass.id; let odd = $odd) {
           <app-class-column
+            [alt]="odd"
             class="w-76 shrink-0"
             [style.width.px]="columnWidth()"
             [klass]="klass"

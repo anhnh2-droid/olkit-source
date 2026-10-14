@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { OlButton, OlEmpty, OlScrollArea } from '@edmicro/olkit';
 import { OlIcon } from '@edmicro/olkit-icons';
 import type {
@@ -34,9 +34,20 @@ export interface ColumnTaskAction {
 })
 export class ClassColumn {
   readonly klass = input.required<AssessmentClass>();
+  /**
+   * Cột chẵn (thứ 2, 4…) tô `#CFECFF`, cột lẻ giữ `#F0F9FF` — xen kẽ cho dễ
+   * tách cột (người dùng 2026-10-14). Chế độ tối: hai mức nền brand nhạt.
+   */
+  readonly alt = input(false);
   readonly now = input.required<Date>();
   readonly openList = output<void>();
   readonly taskAction = output<ColumnTaskAction>();
 
   readonly listIcon = ASSESSMENT_ICON_NAMES.list;
+
+  readonly sectionClass = computed(
+    () =>
+      'flex h-full w-full flex-col gap-1 rounded-md p-3 ' +
+      (this.alt() ? 'bg-[#cfecff] dark:bg-brand-soft' : 'bg-[#f0f9ff] dark:bg-brand-softer'),
+  );
 }

@@ -243,6 +243,10 @@ appHeaderActions>`. Màn danh sách không có chip, không có nút AI.
   Hàng cao cố định `h-9` để dải không nhảy khi nút hiện / ẩn. Đo 0 chồng lấn
   ở 375 · 768 · 1280 · 1440 · 1920px.
 
+- **Nền cột xen kẽ** (người dùng 2026-10-14): cột thứ 1, 3, 5… giữ
+  `#F0F9FF`, cột thứ 2, 4… `#CFECFF` (`[alt]="odd"` của `@for`). Chế độ tối:
+  `brand-softer` / `brand-soft`.
+
 ## 6. Còn nợ
 
 - Biểu đồ "Tỉ lệ làm đúng theo học sinh": Figma có đường trung bình đứt nét đè
@@ -275,6 +279,6 @@ appHeaderActions>`. Màn danh sách không có chip, không có nút AI.
 - Bài đã giao đọc/ghi qua `AssessmentStore`, không gọi `assessmentClasses()` trong component — gia hạn ở màn nào, màn khác phải thấy.
 - Dải kanban dựng MỌI lớp; không cắt danh sách để phân trang — "Còn N lớp" chỉ cuộn.
 - Ghi đè bo góc / cỡ icon của `ol-button` phải kèm `!` và đủ độ đặc hiệu (xem mục 5).
-- Nền cột giữ `bg-[#f0f9ff]` + `dark:bg-brand-softer` (người dùng chốt mã màu); màu khác dùng token (`text-fg-brand`, `text-fg-danger`), không thêm hex.
+- Nền cột xen kẽ `bg-[#f0f9ff]` / `bg-[#cfecff]` (người dùng chốt mã màu, `sectionClass` của `class-column`); màu khác dùng token, không thêm hex.
 - Ghi đè kích thước `ol-button` phải kèm `!` (`[&>button]:size-6.5!`), không thì class của olkit thắng.
 - Số cột vừa khung tính từ bề ngang khối (`columnsThatFit`, cột tối thiểu `MIN_COLUMN_WIDTH` 288px) — không ghi cứng số cột; đổi bộ lọc luôn về trang cột đầu.
