@@ -5,10 +5,10 @@ Trạng thái: ☑ nghiên cứu · ☑ đã chốt (người dùng duyệt 2026
 
 ## 1. Route
 
-| URL                              | component                        | vai (`canMatch`) | trong khung?        |
-| -------------------------------- | -------------------------------- | ---------------- | ------------------- |
-| `/onluyenv4/assessments`         | `Assessments`                    | teacher          | có                  |
-| `/onluyenv4/assessments/:taskId` | `AssessmentDetail` (Quản lý bài) | teacher          | có, header có nút ← |
+| URL                              | component                                                   | vai (`canMatch`) | trong khung?        |
+| -------------------------------- | ----------------------------------------------------------- | ---------------- | ------------------- |
+| `/onluyenv4/assessments`         | `Assessments`                                               | teacher          | có                  |
+| `/onluyenv4/assessments/:taskId` | `AssessmentDetail` (Quản lý bài; thẻ thông tin `801:13406`) | teacher          | có, header có nút ← |
 
 Nguồn thiết kế: Figma `70MruSaiOdNZMMJgZHKg43`, prototype section `670:8467`
 (người dùng 2026-10-14: "dựng lại flow các màn như prototype"):
@@ -193,6 +193,13 @@ console. Số cột mỗi bề ngang xem dòng "Số cột theo bề ngang khố
   theo sĩ số / số đã nộp của bài (`seeded`). Cập nhật điểm, Nhắc HS chưa làm
   chỉ báo; Xoá hỏi xác nhận rồi báo "chưa nối"; Trợ lý AI, Xem câu hỏi, Làm
   thử, Xuất Excel, Xem bài báo "đang xây dựng".
+
+- **Thẻ thông tin bài** ở màn Quản lý bài theo Figma `801:13406` (người dùng
+  2026-10-14): "Tên bài" + tên, đường kẻ, hàng ô Lớp · Loại đề · Thời gian làm
+  bài · Bắt đầu · Hạn nộp (`09:43 · 08/10/2026`) cách bằng vạch dọc; khối hẹp
+  ô xuống dòng, ẩn vạch. Thay khối cũ `349:5044` (nhãn + ngày giao/hạn): nhãn
+  "Làm lại được", "Song ngữ" bỏ theo Figma. Trợ lý AI giữ ở góc thẻ; hàng nút
+  Gia hạn · Cập nhật điểm · Nhắc HS · Xoá nằm ngay dưới thẻ.
 
 ## 6. Còn nợ
 

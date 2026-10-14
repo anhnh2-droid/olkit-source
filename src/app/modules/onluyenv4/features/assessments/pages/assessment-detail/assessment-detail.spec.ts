@@ -27,11 +27,14 @@ function render(taskId: string, confirm = true) {
 }
 
 describe('AssessmentDetail', () => {
-  it('hiện tên bài, nhãn thời gian làm + nguồn, bảng học sinh và biểu đồ', () => {
-    const { el } = render('cp-1');
+  it('thẻ thông tin: tên bài + 5 ô Lớp · Loại đề · Thời gian · Bắt đầu · Hạn nộp', () => {
+    const { el, page } = render('cp-1');
     expect(el.querySelector('h1')?.textContent).toContain('Tính đơn điệu');
-    expect(el.textContent).toContain('Kiểm tra 30 phút');
-    expect(el.textContent).toContain('Ngân hàng đề');
+    const terms = [...el.querySelectorAll('dt')].map((d) => d.textContent?.trim());
+    expect(terms).toEqual(['Lớp', 'Loại đề', 'Thời gian làm bài', 'Bắt đầu', 'Hạn nộp']);
+    const values = page.infoFields().map((f) => f.value);
+    expect(values.slice(0, 3)).toEqual(['12-CP', 'Ngân hàng đề', '30 phút']);
+    expect(values[4]).toMatch(/^\d{2}:\d{2} · \d{2}\/\d{2}\/\d{4}$/);
     expect(el.querySelector('app-student-results')).not.toBeNull();
     expect(el.querySelector('app-result-charts')).not.toBeNull();
   });

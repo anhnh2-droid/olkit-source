@@ -55,3 +55,16 @@ describe('formatScore', () => {
     expect(formatScore(8)).toBe('8');
   });
 });
+
+describe('formatDurationShort / formatTimeFirst', () => {
+  it('thời gian làm: "N phút" hoặc "Không giới hạn"', async () => {
+    const { formatDurationShort } = await import('./assessment-format');
+    expect(formatDurationShort(45)).toBe('45 phút');
+    expect(formatDurationShort(null)).toBe('Không giới hạn');
+  });
+
+  it('giờ trước ngày, cách bằng " · "', async () => {
+    const { formatTimeFirst } = await import('./assessment-format');
+    expect(formatTimeFirst(new Date(2026, 9, 8, 9, 43))).toBe('09:43 · 08/10/2026');
+  });
+});

@@ -83,3 +83,16 @@ export function withClockTime(day: Date, time: string): Date {
 export function formatScore(score: number): string {
   return Number.isInteger(score) ? String(score) : String(score).replace('.', ',');
 }
+
+/** Ô "Thời gian làm bài": `15 phút` · `Không giới hạn`. */
+export function formatDurationShort(minutes: number | null): string {
+  return minutes === null ? 'Không giới hạn' : `${minutes} phút`;
+}
+
+/** Giờ trước, ngày sau: `09:43 · 08/10/2026` (Figma `801:13426`). */
+export function formatTimeFirst(date: Date): string {
+  return (
+    `${pad(date.getHours())}:${pad(date.getMinutes())} · ` +
+    `${pad(date.getDate())}/${pad(date.getMonth() + 1)}/${date.getFullYear()}`
+  );
+}

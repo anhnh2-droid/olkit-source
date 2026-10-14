@@ -1,26 +1,16 @@
 @if (ref(); as r) {
   <div class="@container flex flex-col gap-6">
-    <!-- Khối thông tin bài (Figma `349:5044`) -->
+    <!--
+      Thông tin bài kiểm tra (Figma `801:13406`): "Tên bài" + tên, đường kẻ, rồi
+      hàng ô nhãn/giá trị cách nhau bằng vạch dọc. Khối hẹp: ô xuống dòng, ẩn vạch.
+    -->
     <section
-      class="flex flex-col gap-3 rounded-lg border border-default bg-neutral-primary px-6 py-4"
+      class="flex flex-col gap-3 rounded-md border border-default bg-neutral-primary px-6 py-4"
     >
       <div class="flex items-start gap-3">
-        <div class="flex min-w-0 flex-1 flex-col gap-3">
-          <h1 class="text-xl leading-7 font-semibold text-heading">{{ r.task.title }}</h1>
-          <div class="flex flex-wrap items-center gap-2">
-            <ol-badge color="brand" size="sm" [leftIcon]="icons.clock">{{ duration() }}</ol-badge>
-            <ol-badge color="brand" size="sm" [leftIcon]="sourceIcons[r.task.source]">{{
-              r.task.sourceLabel
-            }}</ol-badge>
-            @if (r.task.retake) {
-              <ol-badge color="brand" size="sm" [leftIcon]="icons['refresh-sm']"
-                >Làm lại được</ol-badge
-              >
-            }
-            @if (r.task.bilingual) {
-              <ol-badge color="brand" size="sm" [leftIcon]="icons.language">Song ngữ</ol-badge>
-            }
-          </div>
+        <div class="flex min-w-0 flex-1 flex-col gap-0.5">
+          <p class="text-xs font-medium text-body-subtle">Tên bài</p>
+          <h1 class="text-lg leading-7 font-semibold text-heading">{{ r.task.title }}</h1>
         </div>
         <ol-button size="sm" color="secondary" [outline]="true" (btnClick)="aiAssistant()">
           <ol-icon leftIcon [name]="icons.wand" [size]="16" />
@@ -28,36 +18,44 @@
         </ol-button>
       </div>
 
-      <div class="flex flex-col gap-3 text-base font-medium text-body-subtle">
-        <p>{{ assigned() }}</p>
-        <p>{{ due() }}</p>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-end gap-3">
-        <ol-button size="sm" color="secondary" [outline]="true" (btnClick)="extendOpen.set(true)">
-          <ol-icon leftIcon [name]="icons['clock-arrow']" [size]="14" />
-          Gia hạn
-        </ol-button>
-        <ol-button size="sm" color="secondary" [outline]="true" (btnClick)="refreshScores()">
-          <ol-icon leftIcon [name]="icons.refresh" [size]="16" />
-          Cập nhật điểm
-        </ol-button>
-        <ol-button size="sm" color="secondary" [outline]="true" (btnClick)="remind()">
-          <ol-icon leftIcon [name]="icons.bell" [size]="12" />
-          Nhắc HS chưa làm
-        </ol-button>
-        <ol-button
-          size="sm"
-          color="secondary"
-          [outline]="true"
-          [iconOnly]="true"
-          ariaLabel="Xoá bài tập"
-          (btnClick)="remove()"
-        >
-          <ol-icon [name]="icons.trash" [size]="16" class="text-fg-danger-strong" />
-        </ol-button>
-      </div>
+      <dl class="flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-default pt-3">
+        @for (field of infoFields(); track field.label; let last = $last) {
+          <div class="flex flex-col gap-0.5 font-medium whitespace-nowrap">
+            <dt class="text-xs text-body-subtle">{{ field.label }}</dt>
+            <dd class="text-sm text-heading">{{ field.value }}</dd>
+          </div>
+          @if (!last) {
+            <div aria-hidden="true" class="hidden h-8 w-px bg-default @[640px]:block"></div>
+          }
+        }
+      </dl>
     </section>
+
+    <!-- Thao tác trên bài: Gia hạn · Cập nhật điểm · Nhắc HS chưa làm · Xoá -->
+    <div class="-mt-2 flex flex-wrap items-center justify-end gap-3">
+      <ol-button size="sm" color="secondary" [outline]="true" (btnClick)="extendOpen.set(true)">
+        <ol-icon leftIcon [name]="icons['clock-arrow']" [size]="14" />
+        Gia hạn
+      </ol-button>
+      <ol-button size="sm" color="secondary" [outline]="true" (btnClick)="refreshScores()">
+        <ol-icon leftIcon [name]="icons.refresh" [size]="16" />
+        Cập nhật điểm
+      </ol-button>
+      <ol-button size="sm" color="secondary" [outline]="true" (btnClick)="remind()">
+        <ol-icon leftIcon [name]="icons.bell" [size]="12" />
+        Nhắc HS chưa làm
+      </ol-button>
+      <ol-button
+        size="sm"
+        color="secondary"
+        [outline]="true"
+        [iconOnly]="true"
+        ariaLabel="Xoá bài tập"
+        (btnClick)="remove()"
+      >
+        <ol-icon [name]="icons.trash" [size]="16" class="text-fg-danger-strong" />
+      </ol-button>
+    </div>
 
     <!-- Khối kết quả (Figma `889:16596`) -->
     <section

@@ -2,18 +2,15 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { map } from 'rxjs';
-import { OlBadge, OlButton, OlButtonGroup } from '@edmicro/olkit';
+import { OlButton, OlButtonGroup } from '@edmicro/olkit';
 import { OlIcon } from '@edmicro/olkit-icons';
 import { PageState } from '../../../../shared/components/page-state/page-state';
 import { answerBreakdown, assessmentStudents } from '../../../../core/data/assessments-data';
 import { AssessmentStore } from '../../../../core/services/assessment.store';
 import { DialogService } from '../../../../core/services/dialog.service';
 import { NotifyService } from '../../../../core/services/notify.service';
-import {
-  ASSESSMENT_ICON_NAMES,
-  ASSESSMENT_SOURCE_ICONS,
-} from '../../../../shared/models/assessment.icons';
-import { formatAssessmentTime, formatDuration } from '../../../../shared/utils/assessment-format';
+import { ASSESSMENT_ICON_NAMES } from '../../../../shared/models/assessment.icons';
+import { formatDurationShort, formatTimeFirst } from '../../../../shared/utils/assessment-format';
 import { ExtendModal } from '../../components/extend-modal/extend-modal';
 import { ResultCharts } from './result-charts/result-charts';
 import { StudentResults } from './student-results/student-results';
@@ -22,9 +19,9 @@ import { StudentResults } from './student-results/student-results';
  * Quản lý bài — `/onluyenv4/assessments/:taskId`, Figma `347:4911`. Mở từ
  * "Báo cáo" / "Chấm bài" trên thẻ kanban và menu Tác vụ của dạng bảng.
  *
- * Khối thông tin: tên bài, nhãn (thời gian làm · nguồn · làm lại được · song
- * ngữ), ngày giao, hạn nộp, Trợ lý AI và hàng nút Gia hạn · Cập nhật điểm ·
- * Nhắc HS chưa làm · Xoá. Khối dưới: nhóm nút Báo cáo (đang xem) · Xem câu
+ * Thẻ "Thông tin bài kiểm tra" (Figma `801:13406`, người dùng 2026-10-14): tên
+ * bài + hàng ô Lớp · Loại đề · Thời gian làm bài · Bắt đầu · Hạn nộp; Trợ lý AI
+ * ở góc thẻ. Dưới thẻ: hàng nút Gia hạn · Cập nhật điểm · Nhắc HS chưa làm · Xoá. Khối dưới: nhóm nút Báo cáo (đang xem) · Xem câu
  * hỏi · Làm thử, bảng học sinh và ba biểu đồ.
  *
  * Bài lấy từ `AssessmentStore` → gia hạn ở đây thì kanban / bảng cũng đổi.
@@ -33,16 +30,7 @@ import { StudentResults } from './student-results/student-results';
 @Component({
   selector: 'app-assessment-detail',
   standalone: true,
-  imports: [
-    ExtendModal,
-    OlBadge,
-    OlButton,
-    OlButtonGroup,
-    OlIcon,
-    PageState,
-    ResultCharts,
-    StudentResults,
-  ],
+  imports: [ExtendModal, OlButton, OlButtonGroup, OlIcon, PageState, ResultCharts, StudentResults],
   templateUrl: './assessment-detail.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -68,16 +56,18 @@ export class AssessmentDetail {
   readonly notSubmitted = computed(() => this.students().filter((s) => !s.submitted).length);
 
   readonly icons = ASSESSMENT_ICON_NAMES;
-  readonly sourceIcons = ASSESSMENT_SOURCE_ICONS;
 
-  readonly duration = computed(() => formatDuration(this.ref()?.task.durationMinutes ?? null));
-  readonly assigned = computed(() => {
+  /** Hàng ô thông tin của thẻ "Thông tin bài kiểm tra" (Figma `801:13411`). */
+  readonly infoFields = computed(() => {
     const r = this.ref();
-    return r ? 'Giao ' + formatAssessmentTime(r.task.assignedAt) : '';
-  });
-  readonly due = computed(() => {
-    const r = this.ref();
-    return r ? 'Hạn ' + formatAssessmentTime(r.task.dueAt) : '';
+    if (!r) return [];
+    return [
+      { label: 'Lớp', value: r.klass.name },
+      { label: 'Loại đề', value: r.task.sourceLabel },
+      { label: 'Thời gian làm bài', value: formatDurationShort(r.task.durationMinutes) },
+      { label: 'Bắt đầu', value: formatTimeFirst(r.task.assignedAt) },
+      { label: 'Hạn nộp', value: formatTimeFirst(r.task.dueAt) },
+    ];
   });
 
   readonly extendOpen = signal(false);
