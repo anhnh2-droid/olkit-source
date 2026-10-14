@@ -1,0 +1,105 @@
+@if (ref(); as r) {
+  <div class="@container flex flex-col gap-6">
+    <!-- Khối thông tin bài (Figma `349:5044`) -->
+    <section
+      class="flex flex-col gap-3 rounded-lg border border-default bg-neutral-primary px-6 py-4"
+    >
+      <div class="flex items-start gap-3">
+        <div class="flex min-w-0 flex-1 flex-col gap-3">
+          <h1 class="text-xl leading-7 font-semibold text-heading">{{ r.task.title }}</h1>
+          <div class="flex flex-wrap items-center gap-2">
+            <ol-badge color="brand" size="sm" [leftIcon]="icons.clock">{{ duration() }}</ol-badge>
+            <ol-badge color="brand" size="sm" [leftIcon]="sourceIcons[r.task.source]">{{
+              r.task.sourceLabel
+            }}</ol-badge>
+            @if (r.task.retake) {
+              <ol-badge color="brand" size="sm" [leftIcon]="icons['refresh-sm']"
+                >Làm lại được</ol-badge
+              >
+            }
+            @if (r.task.bilingual) {
+              <ol-badge color="brand" size="sm" [leftIcon]="icons.language">Song ngữ</ol-badge>
+            }
+          </div>
+        </div>
+        <ol-button size="sm" color="secondary" [outline]="true" (btnClick)="aiAssistant()">
+          <ol-icon leftIcon [name]="icons.wand" [size]="16" />
+          Trợ lý AI
+        </ol-button>
+      </div>
+
+      <div class="flex flex-col gap-3 text-base font-medium text-body-subtle">
+        <p>{{ assigned() }}</p>
+        <p>{{ due() }}</p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-end gap-3">
+        <ol-button size="sm" color="secondary" [outline]="true" (btnClick)="extendOpen.set(true)">
+          <ol-icon leftIcon [name]="icons['clock-arrow']" [size]="14" />
+          Gia hạn
+        </ol-button>
+        <ol-button size="sm" color="secondary" [outline]="true" (btnClick)="refreshScores()">
+          <ol-icon leftIcon [name]="icons.refresh" [size]="16" />
+          Cập nhật điểm
+        </ol-button>
+        <ol-button size="sm" color="secondary" [outline]="true" (btnClick)="remind()">
+          <ol-icon leftIcon [name]="icons.bell" [size]="12" />
+          Nhắc HS chưa làm
+        </ol-button>
+        <ol-button
+          size="sm"
+          color="secondary"
+          [outline]="true"
+          [iconOnly]="true"
+          ariaLabel="Xoá bài tập"
+          (btnClick)="remove()"
+        >
+          <ol-icon [name]="icons.trash" [size]="16" class="text-fg-danger-strong" />
+        </ol-button>
+      </div>
+    </section>
+
+    <!-- Khối kết quả (Figma `889:16596`) -->
+    <section
+      class="flex flex-col gap-5 rounded-lg border border-default bg-neutral-primary px-6 py-4"
+    >
+      <!-- Thao tác nhanh: Báo cáo (đang xem) · Xem câu hỏi · Làm thử -->
+      <div class="-mx-1 overflow-x-auto px-1 pb-1">
+        <ol-button-group size="sm" color="white" class="self-start">
+          <ol-button color="tertiary" [ariaPressed]="true">
+            <ol-icon leftIcon name="solar:chart-2-outline" [size]="16" />
+            Báo cáo
+          </ol-button>
+          <ol-button color="tertiary" (btnClick)="comingSoon('Xem câu hỏi')">
+            <ol-icon leftIcon name="solar:notebook-outline" [size]="16" />
+            Xem câu hỏi
+          </ol-button>
+          <ol-button color="tertiary" (btnClick)="comingSoon('Làm thử')">
+            <ol-icon leftIcon name="solar:pen-outline" [size]="16" />
+            Làm thử
+          </ol-button>
+        </ol-button-group>
+      </div>
+
+      <app-student-results [students]="students()" />
+
+      @if (breakdown(); as b) {
+        <app-result-charts
+          [students]="students()"
+          [submitted]="r.task.submitted"
+          [total]="r.task.total"
+          [breakdown]="b"
+        />
+      }
+    </section>
+  </div>
+
+  <app-extend-modal [(isOpen)]="extendOpen" [target]="r" />
+} @else {
+  <app-page-state
+    state="empty"
+    emptyIcon="solar:clipboard-list-bold-duotone"
+    emptyTitle="Không tìm thấy bài tập"
+    emptyDescription="Bài có thể đã bị xoá hoặc đường dẫn không đúng."
+  />
+}

@@ -53,23 +53,23 @@
         </ol-dropdown>
       </div>
 
-      <!-- Đổi kiểu xem: kanban (đang chọn) · danh sách (chờ thiết kế) -->
+      <!-- Đổi kiểu xem: kanban · dạng bảng. Nút đang chọn nền trắng, nút kia nền xám. -->
       <ol-button-group class="hidden @[640px]:inline-flex" size="l" color="white">
         <ol-button
-          class="[&>button]:w-9 [&>button]:px-0!"
+          [class]="kanbanClass()"
           color="tertiary"
           [iconOnly]="true"
-          ariaLabel="Xem dạng bảng cột"
+          ariaLabel="Xem dạng cột (kanban)"
           [ariaPressed]="view() === 'kanban'"
           (btnClick)="setView('kanban')"
         >
           <ol-icon name="solar:align-top-bold" [size]="24" />
         </ol-button>
         <ol-button
-          class="[&>button]:w-9 [&>button]:bg-neutral-secondary-medium [&>button]:px-0!"
+          [class]="listClass()"
           color="tertiary"
           [iconOnly]="true"
-          ariaLabel="Xem dạng danh sách"
+          ariaLabel="Xem dạng bảng"
           [ariaPressed]="view() === 'list'"
           (btnClick)="setView('list')"
         >
@@ -84,17 +84,33 @@
     </div>
   </div>
 
-  @if (columns().length) {
-    <!-- Dải cột lớp (Figma `741:9352`): cột 304px, cách 20px, cuộn ngang trong khối. -->
-    <ol-scroll-area axis="horizontal" innerClass="flex items-start gap-5 pb-2">
-      @for (klass of columns(); track klass.id) {
+  @if (!filtered().length) {
+    <app-page-state
+      state="empty"
+      emptyIcon="solar:clipboard-list-bold-duotone"
+      emptyTitle="Không tìm thấy bài tập"
+      emptyDescription="Thử từ khoá khác hoặc bỏ bớt bộ lọc."
+    />
+  } @else if (view() === 'list') {
+    <app-assessment-table [classes]="filtered()" [now]="now" (action)="onTableAction($event)" />
+  } @else {
+    <!--
+      Dải cột lớp (Figma `741:9352`): MỌI lớp nằm sẵn trên dải, thanh cuộn ngang
+      hiện ngay từ đầu (Figma "Thanh" xám 6px). Cột bám mép khi cuộn.
+    -->
+    <ol-scroll-area
+      axis="horizontal"
+      scrollbar="auto"
+      innerClass="flex snap-x snap-mandatory items-start gap-5 pb-3 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-fg-disabled [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-track]:bg-neutral-secondary-medium"
+    >
+      @for (klass of filtered(); track klass.id) {
         <app-class-column
-          class="w-76 shrink-0"
+          class="w-76 shrink-0 snap-start"
           [style.width.px]="columnWidth()"
           [klass]="klass"
           [now]="now"
           (openList)="openList(klass)"
-          (taskAction)="onTaskAction(klass, $event)"
+          (taskAction)="onColumnAction(klass, $event)"
         />
       }
     </ol-scroll-area>
@@ -102,22 +118,18 @@
     @if (remaining() > 0) {
       <div class="flex justify-end">
         <ol-button
-          class="[&>button]:rounded-lg"
+          class="[&>button]:rounded-lg!"
           color="secondary"
           [outline]="true"
-          (btnClick)="showMore()"
+          (btnClick)="nextPage()"
         >
           Còn {{ remaining() }} lớp
           <ol-icon rightIcon name="solar:arrow-right-linear" [size]="16" />
         </ol-button>
       </div>
     }
-  } @else {
-    <app-page-state
-      state="empty"
-      emptyIcon="solar:clipboard-list-bold-duotone"
-      emptyTitle="Không tìm thấy bài tập"
-      emptyDescription="Thử từ khoá khác hoặc bỏ bớt bộ lọc."
-    />
   }
 </div>
+
+<app-extend-modal [(isOpen)]="extendOpen" [target]="target()" />
+<app-share-modal [(isOpen)]="shareOpen" [target]="target()" />

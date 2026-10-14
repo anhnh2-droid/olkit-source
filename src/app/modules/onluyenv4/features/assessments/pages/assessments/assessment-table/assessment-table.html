@@ -1,0 +1,110 @@
+<div class="@container overflow-hidden rounded-md border border-default bg-neutral-primary">
+  <div class="overflow-x-auto" role="region" aria-label="Danh sách bài tập theo lớp" tabindex="0">
+    <ol-table class="block min-w-[960px] [&>div]:rounded-none [&>div]:shadow-none">
+      <thead class="bg-brand-softer">
+        <tr class="border-b border-default text-left text-sm font-semibold text-heading uppercase">
+          <th scope="col" class="h-11 pr-2 pl-10">Tên bài tập</th>
+          <th scope="col" class="w-47 px-2">Hình thức</th>
+          <th scope="col" class="w-58 px-2">Ngày giao – Hạn nộp</th>
+          <th scope="col" class="w-30 px-2">Tiến độ</th>
+          <th scope="col" class="w-34 px-2">Tác vụ</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (klass of pageClasses(); track klass.id) {
+          <!-- Dòng nhóm lớp: chevron + "Lớp …" + số bài (Figma `428:5395`) -->
+          <tr class="border-b border-default bg-neutral-primary">
+            <th scope="colgroup" colspan="5" class="h-13 px-4 text-left font-normal">
+              <ol-button
+                class="[&>button]:h-auto! [&>button]:gap-2 [&>button]:px-0! [&>button]:hover:bg-transparent"
+                color="ghost"
+                size="sm"
+                [ariaExpanded]="!collapsed().has(klass.id)"
+                (btnClick)="toggle(klass.id)"
+              >
+                <ol-icon
+                  name="mynaui:chevron-down"
+                  [size]="24"
+                  [class]="
+                    collapsed().has(klass.id)
+                      ? 'text-heading -rotate-90 transition-transform'
+                      : 'text-heading transition-transform'
+                  "
+                />
+                <span class="text-base font-semibold text-heading">Lớp {{ klass.name }}</span>
+                <ol-badge color="brand" size="sm">{{ klass.tasks.length }} bài tập</ol-badge>
+              </ol-button>
+            </th>
+          </tr>
+          @if (!collapsed().has(klass.id)) {
+            @for (task of klass.tasks; track task.id) {
+              <tr class="border-b border-default">
+                <td class="h-14 pr-2 pl-10">
+                  <p class="truncate text-sm font-medium text-heading">{{ task.title }}</p>
+                  <p class="flex items-center gap-1 text-xs font-medium text-body-subtle">
+                    <ol-icon [name]="sourceIcons[task.source]" [size]="14" />
+                    {{ task.sourceLabel }}
+                  </p>
+                </td>
+                <td class="px-2">
+                  <ol-badge color="brand" size="sm">{{ duration(task) }}</ol-badge>
+                </td>
+                <td class="px-2 text-sm whitespace-nowrap">
+                  <p class="text-body">
+                    <span class="text-body-subtle">Giao:</span> {{ assigned(task) }}
+                  </p>
+                  <p [class]="dueClass(task)">
+                    <span class="font-normal text-body-subtle">Hạn:</span> {{ due(task) }}
+                  </p>
+                </td>
+                <td class="px-2 whitespace-nowrap">
+                  <p>
+                    <span class="text-xs text-body-subtle">Đã nộp:</span>
+                    <span class="text-sm font-medium text-heading"> {{ submitted(task) }}</span>
+                  </p>
+                  @if (task.graded !== null) {
+                    <p>
+                      <span class="text-xs text-body-subtle">Đã chấm:</span>
+                      <span [class]="gradedClass(task)"> {{ graded(task) }}</span>
+                    </p>
+                  }
+                </td>
+                <td class="px-2">
+                  <ol-dropdown
+                    label="Tác vụ"
+                    placement="bottom-end"
+                    triggerClass="h-7 gap-1 rounded-md border border-default bg-neutral-primary px-3 text-xs text-body shadow-xs hover:bg-neutral-secondary focus:outline-hidden focus:ring-2 focus:ring-brand-subtle"
+                    menuClass="w-48 p-2"
+                  >
+                    @for (a of menu(task); track a) {
+                      <ol-dropdown-item
+                        [icon]="menuIcons[a]"
+                        [label]="labels[a]"
+                        (itemClick)="action.emit({ klass, task, action: a })"
+                      />
+                    }
+                  </ol-dropdown>
+                </td>
+              </tr>
+            }
+          }
+        }
+      </tbody>
+    </ol-table>
+  </div>
+
+  <!-- Chân bảng: tóm tắt trang + phân trang (Figma `426:5878`) -->
+  <div
+    class="grid grid-cols-1 items-center gap-3 border-t border-default bg-neutral-secondary-medium p-5 @[640px]:grid-cols-[1fr_auto]"
+  >
+    <p class="text-sm text-body">{{ summary() }}</p>
+    <ol-pagination
+      class="w-auto"
+      [total]="classes().length"
+      [pageSize]="pageSize"
+      [showText]="false"
+      [pageIndex]="page()"
+      (pageChange)="page.set($event)"
+    />
+  </div>
+</div>

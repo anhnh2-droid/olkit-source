@@ -5,14 +5,27 @@ Trạng thái: ☑ nghiên cứu · ☑ đã chốt (người dùng duyệt 2026
 
 ## 1. Route
 
-| URL                      | component     | vai (`canMatch`) | trong khung? |
-| ------------------------ | ------------- | ---------------- | ------------ |
-| `/onluyenv4/assessments` | `Assessments` | teacher          | có           |
+| URL                              | component                        | vai (`canMatch`) | trong khung?        |
+| -------------------------------- | -------------------------------- | ---------------- | ------------------- |
+| `/onluyenv4/assessments`         | `Assessments`                    | teacher          | có                  |
+| `/onluyenv4/assessments/:taskId` | `AssessmentDetail` (Quản lý bài) | teacher          | có, header có nút ← |
 
-Nguồn thiết kế: Figma `70MruSaiOdNZMMJgZHKg43` node `741:9317` — "Desktop - 3c ·
-Bài tập - Nhiệm vụ (kanban theo ref)", 1440 × 1067. Chỉ có **một khung, một
-trạng thái** (kanban, desktop). Không có khung di động, khung dạng danh sách,
-trạng thái rỗng.
+Nguồn thiết kế: Figma `70MruSaiOdNZMMJgZHKg43`, prototype section `670:8467`
+(người dùng 2026-10-14: "dựng lại flow các màn như prototype"):
+
+| khung                    | màn / trạng thái                                      | dựng ở                                      |
+| ------------------------ | ----------------------------------------------------- | ------------------------------------------- |
+| `741:9317`               | kanban (MẶC ĐỊNH, người dùng chọn)                    | `pages/assessments/`                        |
+| `293:4879`               | kanban biến thể: hàng chip "Tạo đề" + mỗi cột một màu | **không dựng** (người dùng chọn `741:9317`) |
+| `425:5200` · `785:12915` | dạng bảng · menu Tác vụ đang mở                       | `pages/assessments/assessment-table/`       |
+| `755:9326`               | popup "Giao bài thành công" (nút Zalo)                | `pages/assessments/share-modal/`            |
+| `543:6225`               | popup Gia hạn (nút đồng hồ)                           | `components/extend-modal/`                  |
+| `347:4911`               | Quản lý bài (nút Báo cáo)                             | `pages/assessment-detail/`                  |
+
+Luồng (MCP không đọc được mũi tên prototype — người dùng duyệt luồng đoán theo
+tên khung, 2026-10-14): đồng hồ / "Gia hạn" → popup Gia hạn · Zalo / "Chia sẻ
+qua Zalo" → popup Giao bài thành công · "Báo cáo" / "Chấm bài" → Quản lý bài ·
+nút đổi kiểu xem → kanban ↔ bảng.
 
 Menu trái + header màn (`741:9318`, `741:9320`) đã có ở `layouts/main-layout/`
 — không dựng lại. Tiêu đề header lấy từ `data.title` của route.
@@ -21,17 +34,26 @@ Menu trái + header màn (`741:9318`, `741:9320`) đã có ở `layouts/main-lay
 
 ```
 features/assessments/
-├── assessments.routes.ts                     ASSESSMENTS_ROUTES + đăng ký ASSESSMENT_ICONS + title
-└── pages/assessments/
-    ├── assessments.ts|html|spec.ts           thanh lọc + bảng kanban + "Còn N lớp"
-    ├── class-column/class-column.ts|html|spec.ts      một cột lớp
-    └── assignment-card/assignment-card.ts|html|spec.ts thẻ một bài đã giao
-shared/models/assessment.types.ts             ClassColumn · AssignedTask · TaskSource
-shared/models/assessment.icons.ts             icon Solar/Mynaui dùng + 8 icon tự đăng ký (mục 4a)
+├── assessments.routes.ts                     '' (danh sách) + ':taskId' (Quản lý bài), đăng ký ASSESSMENT_ICONS
+├── components/extend-modal/                  popup Gia hạn — dùng ở danh sách VÀ Quản lý bài
+└── pages/
+    ├── assessments/                          thanh lọc, đổi kiểu xem, dải kanban, "Còn N lớp"
+    │   ├── class-column/                     một cột lớp
+    │   ├── assignment-card/                  thẻ một bài đã giao
+    │   ├── assessment-table/                 dạng bảng + menu Tác vụ
+    │   └── share-modal/                      popup Giao bài thành công
+    └── assessment-detail/                    Quản lý bài
+        ├── student-results/                  bảng Danh sách học sinh
+        └── result-charts/                    ba biểu đồ
+core/services/assessment.store.ts|spec.ts     MỘT nguồn bài đã giao cho mọi màn; reschedule()
+shared/models/assessment.types.ts             kiểu + hằng (lựa chọn popup, menu Tác vụ…)
+shared/models/assessment.icons.ts             icon Solar/Mynaui dùng + 18 icon tự đăng ký
 shared/utils/assessment-filter.ts|spec.ts     lọc theo từ khoá / trạng thái / khối
-shared/utils/assessment-format.ts|spec.ts     "16/09/2026, 16:55" · "1/5"
-core/data/assessments.json                    dữ liệu mẫu
-core/data/assessments-data.ts|spec.ts         bộ đọc: đổi độ lệch → ngày thật
+shared/utils/assessment-format.ts|spec.ts     ngày giờ, "Kiểm tra 15 phút", tin nhắn Zalo, điểm "5,5"
+shared/utils/assessment-layout.ts|spec.ts     số cột vừa khung + bề ngang cột
+shared/utils/assessment-students.ts|spec.ts   lọc học sinh, trung bình, tỉ lệ nộp
+core/data/assessments.json                    dữ liệu mẫu + kho tên học sinh + môn của biểu đồ
+core/data/assessments-data.ts|spec.ts         bộ đọc + sinh học sinh / biểu đồ đúng sai theo hạt
 ```
 
 ## 3. Dữ liệu mẫu — `core/data/assessments.json`
@@ -141,10 +163,47 @@ tràn ngang 0px ở 320 · 375 · 768 · 1024 · 1280 · 1440 · 1920px, không 
 console. Số cột mỗi bề ngang xem dòng "Số cột theo bề ngang khối" ở trên. Kích thước đo: nút nhỏ 26×26, "Báo cáo" cao 24, thẻ
 208 / 180px (Figma 206 / 178 — chênh 2px viền `ol-card`).
 
+Đợt 2 — flow prototype (2026-10-14):
+
+- **Dải kanban có sẵn MỌI lớp**, thanh cuộn ngang hiện ngay từ đầu (người
+  dùng: "thêm thanh kéo ngang từ đầu chứ không phải bấm vào còn 5 lớp mới
+  hiện"). "Còn N lớp" = số lớp còn ở bên phải khung nhìn; bấm thì trượt ngang
+  đúng một trang (bằng số cột vừa khung), cột bám mép (`snap-start`). Đổi bộ
+  lọc → cuộn về đầu.
+- **Thanh cuộn** của dải và của từng cột tô theo Figma ("Thanh" xám 6px) bằng
+  `::-webkit-scrollbar` — Firefox giữ thanh mặc định. Playwright headless ẩn
+  thanh cuộn nên ảnh chụp tự động không thấy, trình duyệt thật thấy.
+- **Sửa icon sai** (người dùng: "kiểm tra lại các nút icon cho đúng"): 3 nút
+  nhỏ trên thẻ + "Báo cáo" bo 8px (`[&>button]:rounded!` — `ol-button` khoá
+  `rounded-md` bằng `!important`, ghi đè không kèm `!` là ra gần tròn); hai
+  icon đổi kiểu xem 24px như Figma (`ol-button` chỉ-icon ép 20px — ghi đè bằng
+  selector `[&>button.ol-btn-ico-20_ol-icon]:size-6!` để thắng độ đặc hiệu).
+- **Nhãn nút đồng hồ** đổi "Đặt lại thời gian" → "Gia hạn" (khớp menu Tác vụ
+  và tên popup).
+- **Dạng bảng** phân trang theo LỚP (3 lớp/trang như Figma) để một lớp không
+  bị cắt qua hai trang. "Đã chấm" ở bảng tính trên số ĐÃ NỘP (Figma "1/1"),
+  khác thẻ kanban tính trên sĩ số; chưa ai nộp → "—".
+- **Popup Gia hạn**: `ol-datepicker` không có giờ → mỗi mốc ghép datepicker +
+  timepicker. "Giao bài" khoá tới khi có thay đổi và kết thúc sau bắt đầu.
+  Lưu vào `AssessmentStore` → mọi màn thấy ngay. Mốc giờ trong dữ liệu mẫu làm
+  tròn xuống phút, không thì mở popup ra đã tính là "có thay đổi".
+- **Popup Giao bài thành công**: nút Copy đặt vào chân popup (thay nút "Đóng"
+  mặc định của `ol-modal`, Figma không có). Copy chép cả tin 5 dòng.
+- **Quản lý bài**: header "Quản lý bài" + nút ← về danh sách. Học sinh SINH ra
+  theo sĩ số / số đã nộp của bài (`seeded`). Cập nhật điểm, Nhắc HS chưa làm
+  chỉ báo; Xoá hỏi xác nhận rồi báo "chưa nối"; Trợ lý AI, Xem câu hỏi, Làm
+  thử, Xuất Excel, Xem bài báo "đang xây dựng".
+
 ## 6. Còn nợ
 
-- Kiểu xem danh sách — chờ thiết kế.
-- Màn đích của các nút trên thẻ, Tạo đề, Danh sách bài đã giao.
+- **Nút QR nổi của app docs đè nút "Còn N lớp"** khi nút nằm sát đáy màn
+  (cùng góc dưới phải). Nút QR thuộc khung docs, ngoài module.
+- Biểu đồ "Tỉ lệ làm đúng theo học sinh": Figma có đường trung bình đứt nét đè
+  lên cột — `ol-chart` không vẽ được, đang ghi trung bình ở phụ đề.
+- Biểu đồ "Tỉ lệ đúng sai" theo môn là dữ liệu sinh — chờ backend định nghĩa.
+- Kanban biến thể `293:4879` (chip Tạo đề, cột nhiều màu) chưa dựng.
+
+- Màn đích của Tạo đề, Danh sách bài đã giao, Xem câu hỏi, Làm thử, Xem bài.
 - `ol-button` không có cỡ 26px icon-only; đang ép bằng class (xem mục 5).
 - Figma có khung cột cũ ẩn (`741:9906`, "12-CP" — vạch nhấn, icon ⋯, "Thêm bài
   tập") nằm ngoài khung nhìn — coi là bản nháp, không dựng.
@@ -165,7 +224,10 @@ console. Số cột mỗi bề ngang xem dòng "Số cột theo bề ngang khố
 
 - Thời gian bài trong `assessments.json` ghi độ lệch giờ (`assignedHoursAgo`, `dueInHours`), không ghim ngày.
 - Icon mới của màn thêm vào `ASSESSMENT_ICONS`; icon tự đăng ký lấy tên qua `ASSESSMENT_ICON_NAMES`, không viết chuỗi `asm:…` trong template.
-- SVG tự đăng ký đơn sắc phải đổi màu thành `currentColor`; logo Zalo giữ màu và id clip `assessment-zalo-clip`.
+- SVG tự đăng ký đơn sắc phải đổi màu thành `currentColor`; logo Zalo giữ màu; id clip đổi thành `assessment-<khoá>-clip` (Figma xuất trùng id giữa các icon).
+- Bài đã giao đọc/ghi qua `AssessmentStore`, không gọi `assessmentClasses()` trong component — gia hạn ở màn nào, màn khác phải thấy.
+- Dải kanban dựng MỌI lớp; không cắt danh sách để phân trang — "Còn N lớp" chỉ cuộn.
+- Ghi đè bo góc / cỡ icon của `ol-button` phải kèm `!` và đủ độ đặc hiệu (xem mục 5).
 - Nền cột giữ `bg-[#f0f9ff]` + `dark:bg-brand-softer` (người dùng chốt mã màu); màu khác dùng token (`text-fg-brand`, `text-fg-danger`), không thêm hex.
 - Ghi đè kích thước `ol-button` phải kèm `!` (`[&>button]:size-6.5!`), không thì class của olkit thắng.
-- Số cột mỗi trang tính từ bề ngang khối (`columnsThatFit`, cột tối thiểu `MIN_COLUMN_WIDTH` 288px) — không ghi cứng số cột; đổi bộ lọc luôn về trang cột đầu.
+- Số cột vừa khung tính từ bề ngang khối (`columnsThatFit`, cột tối thiểu `MIN_COLUMN_WIDTH` 288px) — không ghi cứng số cột; đổi bộ lọc luôn về trang cột đầu.

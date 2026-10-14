@@ -33,7 +33,7 @@
       <!-- Nút nhỏ 26px: đặt lại giờ · Zalo · chấm -->
       <div class="flex shrink-0 flex-col gap-1.5">
         <ol-button
-          class="[&>button]:size-6.5! [&>button]:rounded-sm [&>button]:p-0!"
+          class="[&>button]:size-6.5! [&>button]:rounded! [&>button]:p-0!"
           size="xs"
           color="secondary"
           [outline]="true"
@@ -44,7 +44,7 @@
           <ol-icon [name]="icons.clock" [size]="14" class="text-body" />
         </ol-button>
         <ol-button
-          class="[&>button]:size-6.5! [&>button]:rounded-sm [&>button]:p-0!"
+          class="[&>button]:size-6.5! [&>button]:rounded! [&>button]:p-0!"
           size="xs"
           color="secondary"
           [outline]="true"
@@ -56,7 +56,7 @@
         </ol-button>
         @if (task().graded !== null) {
           <ol-button
-            class="[&>button]:size-6.5! [&>button]:rounded-sm [&>button]:border-danger-subtle [&>button]:bg-danger-soft [&>button]:p-0!"
+            class="[&>button]:size-6.5! [&>button]:rounded! [&>button]:border-danger-subtle [&>button]:bg-danger-soft [&>button]:p-0!"
             size="xs"
             color="danger"
             [outline]="true"
@@ -72,7 +72,7 @@
 
     <div>
       <ol-button
-        class="[&>button]:h-6! [&>button]:gap-1.25 [&>button]:rounded-sm [&>button]:pr-2.5! [&>button]:pl-2.25! [&>button]:text-body"
+        class="[&>button]:h-6! [&>button]:gap-1.25 [&>button]:rounded! [&>button]:pr-2.5! [&>button]:pl-2.25! [&>button]:text-body"
         size="xs"
         color="secondary"
         [outline]="true"

@@ -17,6 +17,12 @@ function render(extra: Partial<AssessmentTask> = {}) {
     submitted: 1,
     total: 5,
     graded: null,
+    durationMinutes: null,
+    questionCount: 20,
+    retake: false,
+    bilingual: false,
+    audience: 'all',
+    showResult: 'after-submit',
     ...extra,
   };
   const fixture = TestBed.createComponent(AssignmentCard);
@@ -46,7 +52,7 @@ describe('AssignmentCard', () => {
   it('bài chấm tự động: không có dòng "Đã chấm" và không có nút chấm', () => {
     const el: HTMLElement = render().nativeElement;
     expect(el.textContent).not.toContain('Đã chấm');
-    expect(labels(el)).toEqual(['Đặt lại thời gian', 'Chia sẻ qua Zalo', 'Báo cáo']);
+    expect(labels(el)).toEqual(['Gia hạn', 'Chia sẻ qua Zalo', 'Báo cáo']);
   });
 
   it('bài chấm tay chưa chấm hết: "Đã chấm" đỏ và có nút chấm', () => {

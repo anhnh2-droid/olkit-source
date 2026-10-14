@@ -23,6 +23,12 @@ const task = (id: string) => ({
   submitted: 1,
   total: 5,
   graded: null,
+  durationMinutes: null,
+  questionCount: 20,
+  retake: false,
+  bilingual: false,
+  audience: 'all' as const,
+  showResult: 'after-submit' as const,
 });
 
 describe('ClassColumn', () => {

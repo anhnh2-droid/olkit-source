@@ -36,7 +36,7 @@ GV giáo viên · PH phụ huynh. Chặn quyền đang **tắt** tới khi có �
 | `self-study/tests/:testId/attempt`                             | Tự học › Kiểm tra — làm bài                                   | HS           | `features/self-study/pages/test-player/`  | [self-study-tests.md](pages/self-study-tests.md) |
 | `reports`                                                      | Báo cáo giáo viên bộ môn                                      | GV           | `features/reports/pages/reports/`         | [reports.md](pages/reports.md)                   |
 | `homeroom/students` · `assignments` · `assignments/:studentId` | Lớp chủ nhiệm — danh sách HS, báo cáo bài tập, bài tập một HS | GV           | `features/homeroom/pages/homeroom/`       | [homeroom.md](pages/homeroom.md)                 |
-| `assessments`                                                  | Kiểm tra, đánh giá — Bài tập - Nhiệm vụ (kanban theo lớp)     | GV           | `features/assessments/pages/assessments/` | [assessments.md](pages/assessments.md)           |
+| `assessments` · `assessments/:taskId`                          | Bài tập - Nhiệm vụ (kanban / bảng) · Quản lý bài              | GV           | `features/assessments/pages/assessments/` | [assessments.md](pages/assessments.md)           |
 | `login`                                                        | Đăng nhập SSO (ngoài khung)                                   | —            | `features/auth/pages/login/`              | [login.md](pages/login.md)                       |
 | `forbidden`                                                    | Không có quyền                                                | —            | `shared/components/forbidden-page/`       | —                                                |
 

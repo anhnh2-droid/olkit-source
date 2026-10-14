@@ -22,6 +22,12 @@ function task(id: string, title: string, dueInHours: number, extra: Partial<Asse
     submitted: 2,
     total: 5,
     graded: null,
+    durationMinutes: null,
+    questionCount: 20,
+    retake: false,
+    bilingual: false,
+    audience: 'all',
+    showResult: 'after-submit',
     ...extra,
   } satisfies AssessmentTask;
 }
