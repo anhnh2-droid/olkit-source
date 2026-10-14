@@ -1,0 +1,123 @@
+<!-- #board: khối được đo bề ngang để chia cột (xem `assessment-layout.ts`) -->
+<div #board class="@container flex flex-col gap-4">
+  <!--
+    Thanh lọc (Figma `741:9322`): khối rộng một hàng — tìm, hai lọc, khoảng
+    trống, đổi kiểu xem, Tạo đề. Khối hẹp: ô tìm một hàng, lọc + Tạo đề hàng dưới.
+  -->
+  <div class="flex flex-col gap-3 @[900px]:flex-row @[900px]:items-center @[900px]:gap-5">
+    <ol-input
+      class="block w-full @[900px]:w-76 @[900px]:shrink-0"
+      size="lg"
+      type="search"
+      placeholder="Tìm bài tập"
+      ariaLabel="Tìm bài tập"
+      [leftIcon]="true"
+      [value]="query()"
+      (valueChange)="query.set($event)"
+    >
+      <ol-icon leftIcon name="solar:magnifier-linear" size="sm" class="text-body-subtle" />
+    </ol-input>
+
+    <div
+      class="flex flex-wrap items-center gap-3 @[900px]:flex-1 @[900px]:flex-nowrap @[900px]:gap-5"
+    >
+      <div class="flex flex-wrap gap-3 @[900px]:flex-1">
+        <ol-dropdown [label]="'Trạng thái: ' + statusLabel()" [triggerClass]="chipClass">
+          <ol-dropdown-item
+            label="Tất cả"
+            [selected]="status() === null"
+            (itemClick)="status.set(null)"
+          />
+          @for (option of statusOptions; track option.value) {
+            <ol-dropdown-item
+              [label]="option.label"
+              [selected]="status() === option.value"
+              (itemClick)="status.set(option.value)"
+            />
+          }
+        </ol-dropdown>
+
+        <ol-dropdown [label]="'Khối: ' + gradeLabel()" [triggerClass]="chipClass">
+          <ol-dropdown-item
+            label="Tất cả"
+            [selected]="grade() === null"
+            (itemClick)="grade.set(null)"
+          />
+          @for (g of grades; track g) {
+            <ol-dropdown-item
+              [label]="'Khối ' + g"
+              [selected]="grade() === g"
+              (itemClick)="grade.set(g)"
+            />
+          }
+        </ol-dropdown>
+      </div>
+
+      <!-- Đổi kiểu xem: kanban (đang chọn) · danh sách (chờ thiết kế) -->
+      <ol-button-group class="hidden @[640px]:inline-flex" size="l" color="white">
+        <ol-button
+          class="[&>button]:w-9 [&>button]:px-0!"
+          color="tertiary"
+          [iconOnly]="true"
+          ariaLabel="Xem dạng bảng cột"
+          [ariaPressed]="view() === 'kanban'"
+          (btnClick)="setView('kanban')"
+        >
+          <ol-icon name="solar:align-top-bold" [size]="24" />
+        </ol-button>
+        <ol-button
+          class="[&>button]:w-9 [&>button]:bg-neutral-secondary-medium [&>button]:px-0!"
+          color="tertiary"
+          [iconOnly]="true"
+          ariaLabel="Xem dạng danh sách"
+          [ariaPressed]="view() === 'list'"
+          (btnClick)="setView('list')"
+        >
+          <ol-icon name="solar:align-left-bold" [size]="24" />
+        </ol-button>
+      </ol-button-group>
+
+      <ol-button class="ml-auto @[900px]:ml-0" size="l" color="brand" (btnClick)="createTest()">
+        <ol-icon leftIcon name="mynaui:plus" [size]="20" />
+        Tạo đề
+      </ol-button>
+    </div>
+  </div>
+
+  @if (columns().length) {
+    <!-- Dải cột lớp (Figma `741:9352`): cột 304px, cách 20px, cuộn ngang trong khối. -->
+    <ol-scroll-area axis="horizontal" innerClass="flex items-start gap-5 pb-2">
+      @for (klass of columns(); track klass.id) {
+        <app-class-column
+          class="w-76 shrink-0"
+          [style.width.px]="columnWidth()"
+          [klass]="klass"
+          [now]="now"
+          (openList)="openList(klass)"
+          (taskAction)="onTaskAction(klass, $event)"
+        />
+      }
+    </ol-scroll-area>
+
+    @if (remaining() > 0) {
+      <div class="flex justify-end">
+        <ol-button
+          class="[&>button]:rounded-lg"
+          color="secondary"
+          [outline]="true"
+          (btnClick)="showMore()"
+        >
+          Còn {{ remaining() }} lớp
+          <ol-icon rightIcon name="solar:arrow-right-linear" [size]="16" />
+        </ol-button>
+      </div>
+    }
+  } @else {
+    <app-page-state
+      state="empty"
+      emptyIcon="solar:clipboard-list-bold-duotone"
+      emptyTitle="Không tìm thấy bài tập"
+      emptyDescription="Thử từ khoá khác hoặc bỏ bớt bộ lọc."
+    />
+  }
+</div>

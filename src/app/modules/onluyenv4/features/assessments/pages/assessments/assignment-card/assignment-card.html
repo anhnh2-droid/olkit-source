@@ -1,0 +1,86 @@
+<ol-card padding="none" shadow="xs" rounded="md">
+  <article class="flex flex-col gap-3 px-3.5 py-3">
+    <!-- Tên bài + nguồn -->
+    <div class="flex flex-col gap-1">
+      <h3 class="text-base leading-[22px] font-medium text-heading">{{ task().title }}</h3>
+      <p class="flex items-center gap-1 text-xs font-medium text-body-subtle">
+        <ol-icon [name]="sourceIcon()" [size]="14" />
+        {{ task().sourceLabel }}
+      </p>
+    </div>
+
+    <div class="flex items-start gap-1.5">
+      <!-- Thời gian + tiến độ -->
+      <div class="flex min-w-0 flex-1 flex-col gap-2 text-xs font-medium">
+        <div class="flex flex-col gap-1.5">
+          <p class="text-body-subtle">{{ assigned() }}</p>
+          <p [class]="overdue() ? 'text-body-subtle' : 'text-heading'">{{ due() }}</p>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <p class="flex gap-1">
+            <span class="text-body-subtle">Đã nộp:</span>
+            <span class="font-semibold text-heading">{{ submitted() }}</span>
+          </p>
+          @if (graded(); as graded) {
+            <p class="flex gap-1">
+              <span class="text-body-subtle">Đã chấm:</span>
+              <span [class]="gradedClass()">{{ graded }}</span>
+            </p>
+          }
+        </div>
+      </div>
+
+      <!-- Nút nhỏ 26px: đặt lại giờ · Zalo · chấm -->
+      <div class="flex shrink-0 flex-col gap-1.5">
+        <ol-button
+          class="[&>button]:size-6.5! [&>button]:rounded-sm [&>button]:p-0!"
+          size="xs"
+          color="secondary"
+          [outline]="true"
+          [iconOnly]="true"
+          [ariaLabel]="labels.reschedule"
+          (btnClick)="action.emit('reschedule')"
+        >
+          <ol-icon [name]="icons.clock" [size]="14" class="text-body" />
+        </ol-button>
+        <ol-button
+          class="[&>button]:size-6.5! [&>button]:rounded-sm [&>button]:p-0!"
+          size="xs"
+          color="secondary"
+          [outline]="true"
+          [iconOnly]="true"
+          [ariaLabel]="labels['share-zalo']"
+          (btnClick)="action.emit('share-zalo')"
+        >
+          <ol-icon [name]="icons.zalo" [size]="20" />
+        </ol-button>
+        @if (task().graded !== null) {
+          <ol-button
+            class="[&>button]:size-6.5! [&>button]:rounded-sm [&>button]:border-danger-subtle [&>button]:bg-danger-soft [&>button]:p-0!"
+            size="xs"
+            color="danger"
+            [outline]="true"
+            [iconOnly]="true"
+            [ariaLabel]="labels.grade"
+            (btnClick)="action.emit('grade')"
+          >
+            <ol-icon name="solar:pen-2-linear" [size]="16" />
+          </ol-button>
+        }
+      </div>
+    </div>
+
+    <div>
+      <ol-button
+        class="[&>button]:h-6! [&>button]:gap-1.25 [&>button]:rounded-sm [&>button]:pr-2.5! [&>button]:pl-2.25! [&>button]:text-body"
+        size="xs"
+        color="secondary"
+        [outline]="true"
+        (btnClick)="action.emit('report')"
+      >
+        <ol-icon leftIcon [name]="icons.report" [size]="14" />
+        {{ labels.report }}
+      </ol-button>
+    </div>
+  </article>
+</ol-card>

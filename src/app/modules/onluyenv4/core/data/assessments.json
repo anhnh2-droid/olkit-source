@@ -1,0 +1,253 @@
+{
+  "classes": [
+    {
+      "id": "12t-zh",
+      "name": "12-T",
+      "grade": 12,
+      "subject": "Tiếng Trung",
+      "tasks": [
+        {
+          "id": "zh-1",
+          "title": "Tạo từ ngân hàng câu hỏi",
+          "source": "pdf",
+          "assignedHoursAgo": 100,
+          "dueInHours": -4,
+          "submitted": 1,
+          "total": 5,
+          "graded": 1
+        },
+        {
+          "id": "zh-2",
+          "title": "Tạo đề có bài nghe",
+          "source": "library",
+          "assignedHoursAgo": 150,
+          "dueInHours": 120,
+          "submitted": 1,
+          "total": 5
+        },
+        {
+          "id": "zh-3",
+          "title": "vài dạng template",
+          "source": "camera",
+          "assignedHoursAgo": 140,
+          "dueInHours": 121,
+          "submitted": 1,
+          "total": 5
+        }
+      ]
+    },
+    {
+      "id": "12t-lit",
+      "name": "12-T",
+      "grade": 12,
+      "subject": "Ngữ văn",
+      "tasks": [
+        {
+          "id": "lit-1",
+          "title": "Tạo từ ngân hàng câu hỏi",
+          "source": "library",
+          "assignedHoursAgo": 100,
+          "dueInHours": -4,
+          "submitted": 1,
+          "total": 5,
+          "graded": 1
+        },
+        {
+          "id": "lit-2",
+          "title": "Tạo đề có bài nghe",
+          "source": "shared-file",
+          "assignedHoursAgo": 150,
+          "dueInHours": 120,
+          "submitted": 1,
+          "total": 5
+        },
+        {
+          "id": "lit-3",
+          "title": "Tạo đề có bài nghe",
+          "source": "docx",
+          "assignedHoursAgo": 150,
+          "dueInHours": 120,
+          "submitted": 1,
+          "total": 5
+        }
+      ]
+    },
+    {
+      "id": "5a-math",
+      "name": "5-A",
+      "grade": 5,
+      "subject": "Toán",
+      "tasks": [
+        {
+          "id": "5a-1",
+          "title": "tiểu học có rive",
+          "source": "bank",
+          "assignedHoursAgo": 22,
+          "dueInHours": 176,
+          "submitted": 1,
+          "total": 5
+        },
+        {
+          "id": "5a-2",
+          "title": "KNTT_Bài 4 tieuhoc",
+          "source": "library",
+          "assignedHoursAgo": 23,
+          "dueInHours": 176,
+          "submitted": 1,
+          "total": 5
+        },
+        {
+          "id": "5a-3",
+          "title": "KNTT5_EN",
+          "source": "library",
+          "assignedHoursAgo": 42,
+          "dueInHours": 175,
+          "submitted": 1,
+          "total": 5
+        }
+      ]
+    },
+    {
+      "id": "12t-math",
+      "name": "12-T",
+      "grade": 12,
+      "subject": "Toán",
+      "tasks": [
+        {
+          "id": "m-1",
+          "title": "PDF Tự luận",
+          "source": "pdf",
+          "sourceLabel": "PDF 2025",
+          "assignedHoursAgo": 65,
+          "dueInHours": 168,
+          "submitted": 1,
+          "total": 5
+        },
+        {
+          "id": "m-2",
+          "title": "Song ngữ - EN",
+          "source": "library",
+          "assignedHoursAgo": 450,
+          "dueInHours": -2,
+          "submitted": 1,
+          "total": 5
+        },
+        {
+          "id": "m-3",
+          "title": "Tạo từ ngân hàng câu hỏi",
+          "source": "library",
+          "assignedHoursAgo": 100,
+          "dueInHours": -4,
+          "submitted": 1,
+          "total": 5,
+          "graded": 1
+        }
+      ]
+    },
+    {
+      "id": "12cp-math",
+      "name": "12-CP",
+      "grade": 12,
+      "subject": "Toán",
+      "tasks": [
+        {
+          "id": "cp-1",
+          "title": "Bài 1. Tính đơn điệu và cực trị",
+          "source": "bank",
+          "assignedHoursAgo": 30,
+          "dueInHours": 48,
+          "submitted": 18,
+          "total": 32
+        },
+        {
+          "id": "cp-2",
+          "title": "Bài 2. Giá trị lớn nhất, nhỏ nhất",
+          "source": "pdf",
+          "assignedHoursAgo": 8,
+          "dueInHours": 70,
+          "submitted": 6,
+          "total": 32,
+          "graded": 0
+        }
+      ]
+    },
+    {
+      "id": "11b-phys",
+      "name": "11-B",
+      "grade": 11,
+      "subject": "Vật lí",
+      "tasks": [
+        {
+          "id": "phys-1",
+          "title": "Dao động điều hoà — tự luận",
+          "source": "camera",
+          "assignedHoursAgo": 200,
+          "dueInHours": -30,
+          "submitted": 28,
+          "total": 30,
+          "graded": 28
+        },
+        {
+          "id": "phys-2",
+          "title": "Sóng cơ — trắc nghiệm",
+          "source": "bank",
+          "assignedHoursAgo": 12,
+          "dueInHours": 60,
+          "submitted": 4,
+          "total": 30
+        }
+      ]
+    },
+    {
+      "id": "10c-eng",
+      "name": "10-C",
+      "grade": 10,
+      "subject": "Tiếng Anh",
+      "tasks": [
+        {
+          "id": "eng-1",
+          "title": "Unit 3 — Listening",
+          "source": "shared-file",
+          "assignedHoursAgo": 50,
+          "dueInHours": 22,
+          "submitted": 15,
+          "total": 35
+        },
+        {
+          "id": "eng-2",
+          "title": "Unit 3 — Writing",
+          "source": "docx",
+          "assignedHoursAgo": 50,
+          "dueInHours": 94,
+          "submitted": 9,
+          "total": 35,
+          "graded": 3
+        }
+      ]
+    },
+    {
+      "id": "9a-chem",
+      "name": "9-A",
+      "grade": 9,
+      "subject": "Hoá học",
+      "tasks": [
+        {
+          "id": "chem-1",
+          "title": "Ôn tập chương 1",
+          "source": "library",
+          "assignedHoursAgo": 300,
+          "dueInHours": -100,
+          "submitted": 33,
+          "total": 33
+        }
+      ]
+    },
+    {
+      "id": "6a-geo",
+      "name": "6-A",
+      "grade": 6,
+      "subject": "Địa lí",
+      "tasks": []
+    }
+  ]
+}

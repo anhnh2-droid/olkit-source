@@ -176,8 +176,8 @@ export const ONLUYENV4_ROUTES: Routes = [
           {
             path: 'assessments',
             canMatch: [roleGuard(['teacher'])],
-            component: PlaceholderPage,
-            data: { title: 'Kiểm tra, đánh giá' },
+            loadChildren: () =>
+              import('./features/assessments/assessments.routes').then((m) => m.ASSESSMENTS_ROUTES),
           },
           {
             path: 'department',

@@ -1,0 +1,45 @@
+<section
+  class="flex h-full w-full flex-col gap-1 rounded-md bg-brand-softer p-3"
+  [attr.aria-label]="'Lớp ' + klass().name + ' · ' + klass().subject"
+  [title]="'Lớp ' + klass().name + ' · ' + klass().subject"
+>
+  <!-- Đầu cột -->
+  <h2 class="flex h-12 items-center gap-1.5 py-3 pr-3 pl-3.5">
+    <ol-icon name="solar:notebook-bookmark-bold" [size]="24" class="shrink-0 text-fg-brand" />
+    <span class="truncate text-xl leading-[22px] font-semibold text-fg-brand">
+      Lớp {{ klass().name }}
+    </span>
+  </h2>
+
+  <div class="flex min-h-0 flex-1 flex-col gap-3">
+    <ol-button
+      class="w-full [&>button]:w-full [&>button]:rounded-md [&>button]:text-body"
+      size="sm"
+      color="secondary"
+      [outline]="true"
+      (btnClick)="openList.emit()"
+    >
+      Danh sách bài đã giao
+      <ol-icon rightIcon name="solar:arrow-right-linear" [size]="16" />
+    </ol-button>
+
+    @if (klass().tasks.length) {
+      <ol-scroll-area class="block max-h-146.5 min-h-0" innerClass="flex flex-col gap-3 pr-1">
+        @for (task of klass().tasks; track task.id) {
+          <app-assignment-card
+            [task]="task"
+            [now]="now()"
+            (action)="taskAction.emit({ task, action: $event })"
+          />
+        }
+      </ol-scroll-area>
+    } @else {
+      <ol-empty
+        icon="solar:clipboard-list-bold-duotone"
+        title="Chưa giao bài nào"
+        description="Bài giao cho lớp này sẽ hiện ở đây."
+        size="sm"
+      />
+    }
+  </div>
+</section>
