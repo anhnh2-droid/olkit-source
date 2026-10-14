@@ -200,8 +200,12 @@ console. Số cột mỗi bề ngang xem dòng "Số cột theo bề ngang khố
   ô xuống dòng, ẩn vạch. Thay khối cũ `349:5044` (nhãn + ngày giao/hạn): nhãn
   "Làm lại được", "Song ngữ" bỏ theo Figma.
 - **Nút thao tác TRONG thẻ thông tin** (người dùng 2026-10-14: "nhập các nút
-  gia hạn, cập nhật điểm, nhắc HS vào với ô trên"): khối ≥ 1360px (màn 1920)
-  cùng hàng với các ô, căn phải; khối hẹp hơn xuống một hàng ngay dưới các ô.
+  gia hạn, cập nhật điểm, nhắc HS vào với ô trên"), CÙNG HÀNG với các ô —
+  bố cục người dùng chốt 2026-10-14. Không ngưỡng cố định: `flex-wrap`, đủ chỗ
+  thì một hàng, chật mới xuống dòng. Đo một hàng với MỌI bài mẫu ở 1440 và
+  1920px nhờ thu khoảng: ô cách `gap-x-3`, nút `sm` đệm ngang `px-2!`, nút cách
+  `gap-1.5`, thẻ `px-5`. Thêm ô / nút hay nới khoảng là 1440px xuống dòng —
+  đo lại trước khi đổi.
 - **"Trợ lý AI" trên header, thay chip chuỗi ngày** (người dùng: "button chat
   AI thay vào button ngọn lửa màu vàng, bỏ ô vàng đấy đi"): route khu
   `assessments` khai `header.streak: false` (cờ mới trong `HeaderConfig`,

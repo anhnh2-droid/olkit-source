@@ -3,11 +3,12 @@
     <!--
       Thông tin bài kiểm tra (Figma `801:13406`): "Tên bài" + tên, đường kẻ, rồi
       hàng ô nhãn/giá trị cách nhau bằng vạch dọc; nút Gia hạn · Cập nhật điểm ·
-      Nhắc HS chưa làm · Xoá nằm cuối hàng đó, TRONG thẻ (người dùng 2026-10-14).
-      Khối hẹp: ô và nút xuống dòng, ẩn vạch.
+      Nhắc HS chưa làm · Xoá nằm cuối hàng đó, TRONG thẻ, CÙNG hàng với các ô
+      (người dùng chốt 2026-10-14). Không ngưỡng cố định: đủ chỗ thì một hàng
+      (đo vừa từ 1440px), chật mới xuống dòng; khối < 640px ẩn vạch.
     -->
     <section
-      class="flex flex-col gap-3 rounded-md border border-default bg-neutral-primary px-6 py-4"
+      class="flex flex-col gap-3 rounded-md border border-default bg-neutral-primary px-5 py-4"
     >
       <div class="flex flex-col gap-0.5">
         <p class="text-xs font-medium text-body-subtle">Tên bài</p>
@@ -15,9 +16,9 @@
       </div>
 
       <div
-        class="flex flex-col gap-3 border-t border-default pt-3 @[1360px]:flex-row @[1360px]:items-center @[1360px]:justify-between"
+        class="flex flex-wrap items-center justify-between gap-x-3 gap-y-3 border-t border-default pt-3"
       >
-        <dl class="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <dl class="flex flex-wrap items-center gap-x-3 gap-y-3">
           @for (field of infoFields(); track field.label; let last = $last) {
             <div class="flex flex-col gap-0.5 font-medium whitespace-nowrap">
               <dt class="text-xs text-body-subtle">{{ field.label }}</dt>
@@ -29,16 +30,34 @@
           }
         </dl>
 
-        <div class="flex flex-wrap items-center gap-3 @[1360px]:justify-end">
-          <ol-button size="sm" color="secondary" [outline]="true" (btnClick)="extendOpen.set(true)">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <ol-button
+            class="[&>button]:px-2!"
+            size="sm"
+            color="secondary"
+            [outline]="true"
+            (btnClick)="extendOpen.set(true)"
+          >
             <ol-icon leftIcon [name]="icons['clock-arrow']" [size]="14" />
             Gia hạn
           </ol-button>
-          <ol-button size="sm" color="secondary" [outline]="true" (btnClick)="refreshScores()">
+          <ol-button
+            class="[&>button]:px-2!"
+            size="sm"
+            color="secondary"
+            [outline]="true"
+            (btnClick)="refreshScores()"
+          >
             <ol-icon leftIcon [name]="icons.refresh" [size]="16" />
             Cập nhật điểm
           </ol-button>
-          <ol-button size="sm" color="secondary" [outline]="true" (btnClick)="remind()">
+          <ol-button
+            class="[&>button]:px-2!"
+            size="sm"
+            color="secondary"
+            [outline]="true"
+            (btnClick)="remind()"
+          >
             <ol-icon leftIcon [name]="icons.bell" [size]="12" />
             Nhắc HS chưa làm
           </ol-button>
