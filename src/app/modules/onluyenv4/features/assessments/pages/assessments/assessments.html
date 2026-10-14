@@ -145,13 +145,20 @@
         </ol-button>
       }
 
-      <!-- Thanh cuộn ngang tự vẽ — luôn hiện khi dải tràn -->
-      <app-board-scrollbar
-        [scrollLeft]="scrollLeft()"
-        [scrollWidth]="scrollWidth()"
-        [clientWidth]="clientWidth()"
-        (seek)="seek($event)"
-      />
+      <!--
+        Thanh cuộn ngang tự vẽ — luôn hiện khi dải tràn, DÍNH đáy cửa sổ
+        (sticky): màn laptop cao 800–900px thì đáy dải cột nằm dưới mép màn,
+        không dính là phải cuộn trang mới thấy thanh. Điện thoại: dính trên
+        navbar đáy (cao 4rem).
+      -->
+      <div class="sticky bottom-16 z-10 bg-neutral-secondary py-2 md:bottom-0">
+        <app-board-scrollbar
+          [scrollLeft]="scrollLeft()"
+          [scrollWidth]="scrollWidth()"
+          [clientWidth]="clientWidth()"
+          (seek)="seek($event)"
+        />
+      </div>
     </div>
   }
 </div>

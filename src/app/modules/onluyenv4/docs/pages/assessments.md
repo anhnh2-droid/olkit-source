@@ -226,6 +226,9 @@ appHeaderActions>`. Màn danh sách không có chip, không có nút AI.
   trình duyệt: `isolation.css` của olkit đặt `scrollbar-width: thin` cho mọi
   phần tử → Chrome bỏ qua `::-webkit-scrollbar`, macOS ẩn thanh tới khi cuộn.
   Dải cột `scrollbar="hidden"`; thanh tự vẽ kéo được, bấm rãnh để nhảy.
+  Thanh DÍNH đáy cửa sổ (`sticky bottom-0`, điện thoại `bottom-16` trên
+  navbar): màn laptop cao 800–900px đáy dải cột nằm dưới mép màn — người dùng
+  báo "chưa thấy" khi thanh chưa dính (đo y = 898px trên màn cao 900).
   (Thanh dọc trong từng cột vẫn là thanh trình duyệt.)
 - **Nút "← N lớp trước"** đối xứng "Còn N lớp →" ở mép trái, cùng độ cao
   453px; chỉ hiện khi đã trượt qua phải; bấm lùi đúng một trang cột.
