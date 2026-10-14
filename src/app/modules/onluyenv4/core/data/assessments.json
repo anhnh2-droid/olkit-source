@@ -40,6 +40,28 @@
           "total": 5,
           "durationMinutes": 45,
           "questionCount": 25
+        },
+        {
+          "id": "12t-zh-x1",
+          "title": "Luyện nghe HSK 3 — đề số 2",
+          "source": "library",
+          "assignedHoursAgo": 60,
+          "dueInHours": 72,
+          "submitted": 2,
+          "total": 5,
+          "durationMinutes": 30,
+          "questionCount": 20
+        },
+        {
+          "id": "12t-zh-x2",
+          "title": "Từ vựng chủ đề gia đình",
+          "source": "bank",
+          "assignedHoursAgo": 90,
+          "dueInHours": 96,
+          "submitted": 3,
+          "total": 5,
+          "durationMinutes": null,
+          "questionCount": 20
         }
       ]
     },
@@ -83,6 +105,29 @@
           "total": 5,
           "durationMinutes": 15,
           "questionCount": 12
+        },
+        {
+          "id": "12t-lit-x1",
+          "title": "Nghị luận xã hội — tự luận",
+          "source": "pdf",
+          "assignedHoursAgo": 70,
+          "dueInHours": 48,
+          "submitted": 1,
+          "total": 5,
+          "durationMinutes": 45,
+          "questionCount": 20,
+          "graded": 0
+        },
+        {
+          "id": "12t-lit-x2",
+          "title": "Đọc hiểu văn bản thơ",
+          "source": "library",
+          "assignedHoursAgo": 120,
+          "dueInHours": 100,
+          "submitted": 4,
+          "total": 5,
+          "durationMinutes": 30,
+          "questionCount": 20
         }
       ]
     },
@@ -125,6 +170,28 @@
           "total": 5,
           "durationMinutes": 30,
           "questionCount": 25
+        },
+        {
+          "id": "5a-math-x1",
+          "title": "Phân số — luyện tập tổng hợp",
+          "source": "bank",
+          "assignedHoursAgo": 30,
+          "dueInHours": 140,
+          "submitted": 2,
+          "total": 5,
+          "durationMinutes": 15,
+          "questionCount": 20
+        },
+        {
+          "id": "5a-math-x2",
+          "title": "Hình chữ nhật, hình vuông",
+          "source": "camera",
+          "assignedHoursAgo": 48,
+          "dueInHours": 110,
+          "submitted": 0,
+          "total": 5,
+          "durationMinutes": null,
+          "questionCount": 20
         }
       ]
     },
@@ -170,6 +237,29 @@
           "graded": 1,
           "durationMinutes": 45,
           "questionCount": 12
+        },
+        {
+          "id": "12t-math-x1",
+          "title": "Nguyên hàm — trắc nghiệm",
+          "source": "library",
+          "assignedHoursAgo": 36,
+          "dueInHours": 80,
+          "submitted": 3,
+          "total": 5,
+          "durationMinutes": 45,
+          "questionCount": 20
+        },
+        {
+          "id": "12t-math-x2",
+          "title": "Tích phân — tự luận",
+          "source": "docx",
+          "assignedHoursAgo": 20,
+          "dueInHours": 130,
+          "submitted": 1,
+          "total": 5,
+          "durationMinutes": 90,
+          "questionCount": 20,
+          "graded": 1
         }
       ]
     },

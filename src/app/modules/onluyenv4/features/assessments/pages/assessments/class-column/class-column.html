@@ -11,7 +11,17 @@
     </span>
   </h2>
 
-  <div class="flex min-h-0 flex-1 flex-col gap-3">
+  <!--
+    Thân cột cuộn dọc (Figma `862:15001` + "Thanh" `741:10002`): nút "DS bài đã
+    giao" và các thẻ cùng cuộn trong một vùng cao 634px; thanh cuộn xám 6px
+    nằm sát mép phải cột — vùng cuộn lấn sang lề phải 12px của cột (`-mr-3`),
+    ruột bù lại `pr-3` để thẻ vẫn rộng 280px.
+  -->
+  <ol-scroll-area
+    class="-mr-3 block min-h-0"
+    scrollbar="auto"
+    innerClass="flex max-h-158.5 flex-col gap-3 pr-3 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-fg-disabled"
+  >
     <ol-button
       class="w-full [&>button]:w-full [&>button]:rounded-md [&>button]:text-body"
       size="sm"
@@ -19,25 +29,17 @@
       [outline]="true"
       (btnClick)="openList.emit()"
     >
-      Danh sách bài đã giao
-      <ol-icon rightIcon name="solar:arrow-right-linear" [size]="16" />
+      <ol-icon leftIcon [name]="listIcon" [size]="16" />
+      DS bài đã giao
     </ol-button>
 
-    @if (klass().tasks.length) {
-      <ol-scroll-area
-        class="block max-h-146.5 min-h-0"
-        scrollbar="auto"
-        innerClass="flex flex-col gap-3 pr-1.5 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-fg-disabled"
-      >
-        @for (task of klass().tasks; track task.id) {
-          <app-assignment-card
-            [task]="task"
-            [now]="now()"
-            (action)="taskAction.emit({ task, action: $event })"
-          />
-        }
-      </ol-scroll-area>
-    } @else {
+    @for (task of klass().tasks; track task.id) {
+      <app-assignment-card
+        [task]="task"
+        [now]="now()"
+        (action)="taskAction.emit({ task, action: $event })"
+      />
+    } @empty {
       <ol-empty
         icon="solar:clipboard-list-bold-duotone"
         title="Chưa giao bài nào"
@@ -45,5 +47,5 @@
         size="sm"
       />
     }
-  </div>
+  </ol-scroll-area>
 </section>

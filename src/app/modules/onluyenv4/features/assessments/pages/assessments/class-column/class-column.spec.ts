@@ -57,7 +57,7 @@ describe('ClassColumn', () => {
     expect(el.querySelector('app-assignment-card')).toBeNull();
   });
 
-  it('nút "Danh sách bài đã giao" phát openList', () => {
+  it('nút "DS bài đã giao" phát openList', () => {
     const fixture = render({ id: 'a', name: '12-T', grade: 12, subject: 'Toán', tasks: [] });
     let opened = 0;
     fixture.componentInstance.openList.subscribe(() => opened++);

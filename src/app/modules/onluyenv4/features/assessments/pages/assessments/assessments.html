@@ -98,27 +98,31 @@
       Dải cột lớp (Figma `741:9352`): MỌI lớp nằm sẵn trên dải, thanh cuộn ngang
       hiện ngay từ đầu (Figma "Thanh" xám 6px). Cột bám mép khi cuộn.
     -->
-    <ol-scroll-area
-      axis="horizontal"
-      scrollbar="auto"
-      innerClass="flex snap-x snap-mandatory items-start gap-5 pb-3 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-fg-disabled [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-track]:bg-neutral-secondary-medium"
-    >
-      @for (klass of filtered(); track klass.id) {
-        <app-class-column
-          class="w-76 shrink-0 snap-start"
-          [style.width.px]="columnWidth()"
-          [klass]="klass"
-          [now]="now"
-          (openList)="openList(klass)"
-          (taskAction)="onColumnAction(klass, $event)"
-        />
-      }
-    </ol-scroll-area>
+    <!--
+      Dải cột + nút "Còn N lớp" NỔI đè mép phải dải, cách đỉnh 453px (Figma
+      `741:10001`: x 1159–1277, y 453 trong khung kanban 1288).
+    -->
+    <div class="relative">
+      <ol-scroll-area
+        axis="horizontal"
+        scrollbar="auto"
+        innerClass="flex snap-x snap-mandatory items-start gap-5 pb-3 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-fg-disabled [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-track]:bg-neutral-secondary-medium"
+      >
+        @for (klass of filtered(); track klass.id) {
+          <app-class-column
+            class="w-76 shrink-0 snap-start"
+            [style.width.px]="columnWidth()"
+            [klass]="klass"
+            [now]="now"
+            (openList)="openList(klass)"
+            (taskAction)="onColumnAction(klass, $event)"
+          />
+        }
+      </ol-scroll-area>
 
-    @if (remaining() > 0) {
-      <div class="flex justify-end">
+      @if (remaining() > 0) {
         <ol-button
-          class="[&>button]:rounded-lg!"
+          class="absolute top-113 right-0 z-10 [&>button]:rounded-lg! [&>button]:bg-neutral-secondary-medium"
           color="secondary"
           [outline]="true"
           (btnClick)="nextPage()"
@@ -126,8 +130,8 @@
           Còn {{ remaining() }} lớp
           <ol-icon rightIcon name="solar:arrow-right-linear" [size]="16" />
         </ol-button>
-      </div>
-    }
+      }
+    </div>
   }
 </div>
 

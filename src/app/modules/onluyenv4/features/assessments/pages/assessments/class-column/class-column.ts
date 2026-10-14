@@ -6,6 +6,7 @@ import type {
   AssessmentTask,
   AssessmentTaskAction,
 } from '../../../../../shared/models/assessment.types';
+import { ASSESSMENT_ICON_NAMES } from '../../../../../shared/models/assessment.icons';
 import { AssignmentCard } from '../assignment-card/assignment-card';
 
 /** Thao tác trên một thẻ, kèm thẻ nào. */
@@ -17,9 +18,9 @@ export interface ColumnTaskAction {
 /**
  * Một cột lớp của bảng kanban — Figma "Cột · 12-T · Ngữ văn" (`741:9522`).
  *
- * Đầu cột: icon sổ + "Lớp <tên>"; nút "Danh sách bài đã giao" rộng hết cột;
- * dưới là các thẻ bài, cuộn dọc TRONG cột (Figma vẽ thanh cuộn "Thanh" ở mép
- * phải mỗi cột) để mọi cột cùng cao.
+ * Đầu cột: icon sổ + "Lớp <tên>". Thân cột: nút "DS bài đã giao" (icon danh
+ * sách) rộng hết cột + các thẻ bài, CÙNG cuộn dọc trong vùng cao 634px; thanh
+ * cuộn xám sát mép phải cột (Figma "Thanh" `741:10002`).
  *
  * Figma chỉ ghi tên lớp, hai lớp "12-T" khác môn trông giống hệt nhau → môn
  * đặt trong `title` và `aria-label` của cột, không thêm chữ lên giao diện.
@@ -36,4 +37,6 @@ export class ClassColumn {
   readonly now = input.required<Date>();
   readonly openList = output<void>();
   readonly taskAction = output<ColumnTaskAction>();
+
+  readonly listIcon = ASSESSMENT_ICON_NAMES.list;
 }

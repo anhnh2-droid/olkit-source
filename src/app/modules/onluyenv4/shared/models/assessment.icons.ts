@@ -61,7 +61,8 @@ export type AssessmentIconKey =
   | 'refresh'
   | 'bell'
   | 'trash'
-  | 'file-copy';
+  | 'file-copy'
+  | 'list';
 
 const KEYS: AssessmentIconKey[] = [
   'clock-arrow',
@@ -82,6 +83,7 @@ const KEYS: AssessmentIconKey[] = [
   'bell',
   'trash',
   'file-copy',
+  'list',
 ];
 
 /** Tên đầy đủ của từng icon tự đăng ký — template đọc từ đây, không viết chuỗi `asm:…`. */
@@ -162,6 +164,8 @@ export const ASSESSMENT_ICONS: Record<string, string> = {
   // 755:10187
   [PREFIX + 'file-copy']:
     '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path fill-rule="evenodd" clip-rule="evenodd" d="M6 3.33333C6 2.59695 6.59695 2 7.33333 2H12C12.7364 2 13.3333 2.59695 13.3333 3.33333V10C13.3333 10.7364 12.7364 11.3333 12 11.3333H10.6667V10H12V3.33333H7.33333V4H6V3.33333ZM4.62761 5.13228C4.88092 4.83675 5.25072 4.66667 5.63996 4.66667H8.66667C9.40305 4.66667 10 5.26362 10 6V12.6667C10 13.403 9.40305 14 8.66667 14H4C3.26362 14 2.66667 13.403 2.66667 12.6667V7.91328C2.66667 7.595 2.78052 7.28722 2.98766 7.04556L3.33333 7.34185L2.98766 7.04556L4.62761 5.13228ZM4 8.66667V12.6667H8.66667V6H6.66667V7.33333C6.66667 8.06971 6.06971 8.66667 5.33333 8.66667H4ZM5.33333 6.35773V7.33333H4.4971L5.33333 6.35773Z" fill="currentColor"/></g></svg>',
+  [PREFIX + 'list']:
+    '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M6 4H13.3333M6 8H13.3333M6 12H13.3333M3.33333 4V4.00667M3.33333 8V8.00667M3.33333 12V12.0067" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></svg>',
 };
 
 /** Icon cạnh nhãn nguồn bài trên thẻ (Figma "Nguồn · …"). */

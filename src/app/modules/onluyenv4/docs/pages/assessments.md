@@ -212,10 +212,17 @@ console. Số cột mỗi bề ngang xem dòng "Số cột theo bề ngang khố
   headerbar tôn trọng); màn Quản lý bài đưa nút qua `<ng-template
 appHeaderActions>`. Màn danh sách không có chip, không có nút AI.
 
+- **Kiểm lại Figma `741:9317` (2026-10-14)**: nút đầu cột đổi thành "DS bài
+  đã giao" + icon danh sách (bỏ mũi tên). **"Còn N lớp" NỔI** đè mép phải dải
+  cột, cách đỉnh dải 453px (`absolute top-113 right-0`), không còn nằm hàng
+  riêng dưới dải — hết bị nút QR của app docs đè. **Cuộn dọc từng cột**: nút
+  DS + các thẻ cùng cuộn trong vùng cao 634px (`max-h-158.5` ĐẶT Ở `innerClass`
+  — đặt ở thẻ `ol-scroll-area` ngoài thì khung cuộn `h-full` không bị giới
+  hạn); thanh cuộn 6px sát mép phải cột (`-mr-3` + `pr-3`). Bốn lớp đầu thêm
+  2 bài mẫu mỗi lớp để cột cuộn thật như Figma.
+
 ## 6. Còn nợ
 
-- **Nút QR nổi của app docs đè nút "Còn N lớp"** khi nút nằm sát đáy màn
-  (cùng góc dưới phải). Nút QR thuộc khung docs, ngoài module.
 - Biểu đồ "Tỉ lệ làm đúng theo học sinh": Figma có đường trung bình đứt nét đè
   lên cột — `ol-chart` không vẽ được, đang ghi trung bình ở phụ đề.
 - Biểu đồ "Tỉ lệ đúng sai" theo môn là dữ liệu sinh — chờ backend định nghĩa.

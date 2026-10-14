@@ -18,7 +18,7 @@ describe('AssessmentTable', () => {
   it('trang 1: 3 lớp đầu, chân bảng đếm đúng bài và lớp', () => {
     const { table, el } = render();
     expect(table.pageClasses().map((c) => c.id)).toEqual(['12t-zh', '12t-lit', '5a-math']);
-    expect(el.textContent).toContain('Hiển thị 9 bài tập · 3 lớp');
+    expect(el.textContent).toContain('Hiển thị 15 bài tập · 3 lớp');
   });
 
   it('bấm dòng nhóm lớp → thu gọn các bài của lớp đó', () => {
@@ -26,7 +26,7 @@ describe('AssessmentTable', () => {
     const before = el.querySelectorAll('tbody tr').length;
     table.toggle('12t-zh');
     fixture.detectChanges();
-    expect(el.querySelectorAll('tbody tr').length).toBe(before - 3);
+    expect(el.querySelectorAll('tbody tr').length).toBe(before - 5);
   });
 
   it('menu Tác vụ: "Chấm bài" chỉ có ở bài chấm tay', () => {
