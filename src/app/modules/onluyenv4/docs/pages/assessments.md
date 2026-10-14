@@ -243,9 +243,11 @@ appHeaderActions>`. Màn danh sách không có chip, không có nút AI.
   Hàng cao cố định `h-9` để dải không nhảy khi nút hiện / ẩn. Đo 0 chồng lấn
   ở 375 · 768 · 1280 · 1440 · 1920px.
 
-- **Nền cột xen kẽ** (người dùng 2026-10-14): cột thứ 1, 3, 5… giữ
-  `#F0F9FF`, cột thứ 2, 4… `#CFECFF` (`[alt]="odd"` của `@for`). Chế độ tối:
-  `brand-softer` / `brand-soft`.
+- **Nền mọi cột `#DEF2FF`** (người dùng 2026-10-14, thay cho `#F0F9FF` và thử
+  xen kẽ `#CFECFF` trước đó). Chế độ tối `brand-softer`.
+- **Thanh cuộn màu `#99A1AF`**: con trượt ngang tự vẽ `bg-[#99a1af]`; thanh
+  dọc trong cột `[scrollbar-color:#99a1af_transparent]!` — cần `!` vì
+  `isolation.css` đặt `scrollbar-color` xám nhạt `#d1d5db` cho mọi phần tử.
 
 ## 6. Còn nợ
 
@@ -279,6 +281,6 @@ appHeaderActions>`. Màn danh sách không có chip, không có nút AI.
 - Bài đã giao đọc/ghi qua `AssessmentStore`, không gọi `assessmentClasses()` trong component — gia hạn ở màn nào, màn khác phải thấy.
 - Dải kanban dựng MỌI lớp; không cắt danh sách để phân trang — "Còn N lớp" chỉ cuộn.
 - Ghi đè bo góc / cỡ icon của `ol-button` phải kèm `!` và đủ độ đặc hiệu (xem mục 5).
-- Nền cột xen kẽ `bg-[#f0f9ff]` / `bg-[#cfecff]` (người dùng chốt mã màu, `sectionClass` của `class-column`); màu khác dùng token, không thêm hex.
+- Nền cột `bg-[#def2ff]`, thanh cuộn `#99a1af` (người dùng chốt mã màu); màu khác dùng token, không thêm hex.
 - Ghi đè kích thước `ol-button` phải kèm `!` (`[&>button]:size-6.5!`), không thì class của olkit thắng.
 - Số cột vừa khung tính từ bề ngang khối (`columnsThatFit`, cột tối thiểu `MIN_COLUMN_WIDTH` 288px) — không ghi cứng số cột; đổi bộ lọc luôn về trang cột đầu.

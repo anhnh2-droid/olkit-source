@@ -1,5 +1,5 @@
 <section
-  [class]="sectionClass()"
+  class="flex h-full w-full flex-col gap-1 rounded-md bg-[#def2ff] p-3 dark:bg-brand-softer"
   [attr.aria-label]="'Lớp ' + klass().name + ' · ' + klass().subject"
   [title]="'Lớp ' + klass().name + ' · ' + klass().subject"
 >
@@ -20,7 +20,7 @@
   <ol-scroll-area
     class="-mr-3 block min-h-0"
     scrollbar="auto"
-    innerClass="flex max-h-158.5 flex-col gap-3 pr-3 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-fg-disabled"
+    innerClass="flex max-h-158.5 flex-col gap-3 pr-3 [scrollbar-color:#99a1af_transparent]! [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#99a1af]"
   >
     <ol-button
       class="w-full [&>button]:w-full [&>button]:rounded-md [&>button]:text-body"
