@@ -99,9 +99,41 @@
       hiện ngay từ đầu (Figma "Thanh" xám 6px). Cột bám mép khi cuộn.
     -->
     <!--
-      Dải cột + nút "Còn N lớp" NỔI đè mép phải dải, cách đỉnh 453px (Figma
-      `741:10001`: x 1159–1277, y 453 trong khung kanban 1288).
+      Hai nút trang ở HÀNG RIÊNG ngay trên dải cột (người dùng 2026-10-14:
+      "dịch lên trên, không vướng vào button trong cột"): "← N lớp trước" trái,
+      "Còn N lớp →" phải. Nổi đè lên cột thì ở độ cao nào cũng có lúc trùng nút
+      trong thẻ (đồng hồ, Zalo, Báo cáo) hoặc tên lớp → tách hàng riêng. Hàng
+      giữ cao cố định (h-9) để dải không nhảy khi nút hiện / ẩn.
     -->
+    <div class="flex h-9 items-center justify-between gap-3">
+      @if (before() > 0) {
+        <ol-button
+          class="[&>button]:rounded-lg! [&>button]:bg-neutral-secondary-medium"
+          size="sm"
+          color="secondary"
+          [outline]="true"
+          (btnClick)="prevPage()"
+        >
+          <ol-icon leftIcon name="solar:arrow-left-linear" [size]="16" />
+          {{ before() }} lớp trước
+        </ol-button>
+      } @else {
+        <span></span>
+      }
+      @if (remaining() > 0) {
+        <ol-button
+          class="[&>button]:rounded-lg! [&>button]:bg-neutral-secondary-medium"
+          size="sm"
+          color="secondary"
+          [outline]="true"
+          (btnClick)="nextPage()"
+        >
+          Còn {{ remaining() }} lớp
+          <ol-icon rightIcon name="solar:arrow-right-linear" [size]="16" />
+        </ol-button>
+      }
+    </div>
+
     <div class="relative">
       <ol-scroll-area
         axis="horizontal"
@@ -119,31 +151,6 @@
           />
         }
       </ol-scroll-area>
-
-      <!-- "N lớp trước": đối xứng nút "Còn N lớp", ở mép trái -->
-      @if (before() > 0) {
-        <ol-button
-          class="absolute top-113 left-0 z-10 [&>button]:rounded-lg! [&>button]:bg-neutral-secondary-medium"
-          color="secondary"
-          [outline]="true"
-          (btnClick)="prevPage()"
-        >
-          <ol-icon leftIcon name="solar:arrow-left-linear" [size]="16" />
-          {{ before() }} lớp trước
-        </ol-button>
-      }
-
-      @if (remaining() > 0) {
-        <ol-button
-          class="absolute top-113 right-0 z-10 [&>button]:rounded-lg! [&>button]:bg-neutral-secondary-medium"
-          color="secondary"
-          [outline]="true"
-          (btnClick)="nextPage()"
-        >
-          Còn {{ remaining() }} lớp
-          <ol-icon rightIcon name="solar:arrow-right-linear" [size]="16" />
-        </ol-button>
-      }
 
       <!--
         Thanh cuộn ngang tự vẽ — luôn hiện khi dải tràn, DÍNH đáy cửa sổ

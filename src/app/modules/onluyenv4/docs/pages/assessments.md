@@ -235,8 +235,13 @@ appHeaderActions>`. Màn danh sách không có chip, không có nút AI.
   navbar): màn laptop cao 800–900px đáy dải cột nằm dưới mép màn — người dùng
   báo "chưa thấy" khi thanh chưa dính (đo y = 898px trên màn cao 900).
   (Thanh dọc trong từng cột vẫn là thanh trình duyệt.)
-- **Nút "← N lớp trước"** đối xứng "Còn N lớp →" ở mép trái, cùng độ cao
-  453px; chỉ hiện khi đã trượt qua phải; bấm lùi đúng một trang cột.
+- **Nút "← N lớp trước"** đối xứng "Còn N lớp →"; chỉ hiện khi đã trượt qua
+  phải; bấm lùi đúng một trang cột.
+- **Hai nút trang ở HÀNG RIÊNG trên dải cột** (người dùng 2026-10-14: "dịch lên
+  trên, không vướng vào button trong cột") — bỏ kiểu nổi đè ở độ cao 453px của
+  Figma: nổi đè thì ở độ cao nào cũng có lúc trùng nút trong thẻ hoặc tên lớp.
+  Hàng cao cố định `h-9` để dải không nhảy khi nút hiện / ẩn. Đo 0 chồng lấn
+  ở 375 · 768 · 1280 · 1440 · 1920px.
 
 ## 6. Còn nợ
 
