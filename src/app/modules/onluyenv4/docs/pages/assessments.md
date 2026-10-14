@@ -107,8 +107,11 @@ Người dùng duyệt 2026-10-14:
 
 Tự quyết khi dựng (trông như lỗi nhưng là chủ ý):
 
-- **Màu theo token, không hex**: nền cột `#f0f9ff` → `bg-brand-softer`
-  (`#f5f8ff`); chữ tên lớp `#394f92` → `text-fg-brand`; "Đã chấm" đỏ →
+- **Nền cột `#f0f9ff` đúng Figma** (người dùng 2026-10-14: "màu các cột đang
+  sai, mã màu F0F9FF") — olkit không có token nào ra màu này, nên dùng
+  `bg-[#f0f9ff]`, chế độ tối `dark:bg-brand-softer`. Đây là ngoại lệ DUY NHẤT
+  của luật "không hex" trong màn.
+- **Còn lại theo token, không hex**: chữ tên lớp `#394f92` → `text-fg-brand`; "Đã chấm" đỏ →
   `text-fg-danger`; bo 12px → `rounded-md`.
 - **"Còn N lớp"** ở hàng riêng dưới dải cột, căn phải — Figma đặt nổi đè lên
   đáy cột 4, đè mất nút "Báo cáo" của thẻ cuối.
@@ -163,6 +166,6 @@ console. Số cột mỗi bề ngang xem dòng "Số cột theo bề ngang khố
 - Thời gian bài trong `assessments.json` ghi độ lệch giờ (`assignedHoursAgo`, `dueInHours`), không ghim ngày.
 - Icon mới của màn thêm vào `ASSESSMENT_ICONS`; icon tự đăng ký lấy tên qua `ASSESSMENT_ICON_NAMES`, không viết chuỗi `asm:…` trong template.
 - SVG tự đăng ký đơn sắc phải đổi màu thành `currentColor`; logo Zalo giữ màu và id clip `assessment-zalo-clip`.
-- Không đổi màu cột / chữ sang hex Figma — dùng token (`bg-brand-softer`, `text-fg-brand`, `text-fg-danger`).
+- Nền cột giữ `bg-[#f0f9ff]` + `dark:bg-brand-softer` (người dùng chốt mã màu); màu khác dùng token (`text-fg-brand`, `text-fg-danger`), không thêm hex.
 - Ghi đè kích thước `ol-button` phải kèm `!` (`[&>button]:size-6.5!`), không thì class của olkit thắng.
 - Số cột mỗi trang tính từ bề ngang khối (`columnsThatFit`, cột tối thiểu `MIN_COLUMN_WIDTH` 288px) — không ghi cứng số cột; đổi bộ lọc luôn về trang cột đầu.
