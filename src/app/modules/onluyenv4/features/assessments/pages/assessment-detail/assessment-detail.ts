@@ -5,6 +5,7 @@ import { map } from 'rxjs';
 import { OlButton, OlButtonGroup } from '@edmicro/olkit';
 import { OlIcon } from '@edmicro/olkit-icons';
 import { PageState } from '../../../../shared/components/page-state/page-state';
+import { HeaderActionsDirective } from '../../../../shared/directives/header-actions.directive';
 import { answerBreakdown, assessmentStudents } from '../../../../core/data/assessments-data';
 import { AssessmentStore } from '../../../../core/services/assessment.store';
 import { DialogService } from '../../../../core/services/dialog.service';
@@ -20,8 +21,9 @@ import { StudentResults } from './student-results/student-results';
  * "Báo cáo" / "Chấm bài" trên thẻ kanban và menu Tác vụ của dạng bảng.
  *
  * Thẻ "Thông tin bài kiểm tra" (Figma `801:13406`, người dùng 2026-10-14): tên
- * bài + hàng ô Lớp · Loại đề · Thời gian làm bài · Bắt đầu · Hạn nộp; Trợ lý AI
- * ở góc thẻ. Dưới thẻ: hàng nút Gia hạn · Cập nhật điểm · Nhắc HS chưa làm · Xoá. Khối dưới: nhóm nút Báo cáo (đang xem) · Xem câu
+ * bài + hàng ô Lớp · Loại đề · Thời gian làm bài · Bắt đầu · Hạn nộp, cuối hàng
+ * là nút Gia hạn · Cập nhật điểm · Nhắc HS chưa làm · Xoá (cùng trong thẻ).
+ * "Trợ lý AI" nằm trên header thay chip chuỗi ngày (`appHeaderActions`). Khối dưới: nhóm nút Báo cáo (đang xem) · Xem câu
  * hỏi · Làm thử, bảng học sinh và ba biểu đồ.
  *
  * Bài lấy từ `AssessmentStore` → gia hạn ở đây thì kanban / bảng cũng đổi.
@@ -30,7 +32,16 @@ import { StudentResults } from './student-results/student-results';
 @Component({
   selector: 'app-assessment-detail',
   standalone: true,
-  imports: [ExtendModal, OlButton, OlButtonGroup, OlIcon, PageState, ResultCharts, StudentResults],
+  imports: [
+    ExtendModal,
+    HeaderActionsDirective,
+    OlButton,
+    OlButtonGroup,
+    OlIcon,
+    PageState,
+    ResultCharts,
+    StudentResults,
+  ],
   templateUrl: './assessment-detail.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

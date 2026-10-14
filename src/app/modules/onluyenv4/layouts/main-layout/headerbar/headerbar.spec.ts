@@ -208,6 +208,13 @@ describe('Headerbar', () => {
       );
     });
 
+    it('màn khai header.streak = false: học sinh cũng không có chip', () => {
+      fixture.componentRef.setInput('config', { streak: false });
+      fixture.detectChanges();
+      expect(chip()).toBeNull();
+      expect(fixture.nativeElement.querySelector('button[aria-label="Thông báo"]')).toBeTruthy();
+    });
+
     it('giáo viên / quản trị: không có chip, chuông vẫn còn', () => {
       for (const role of ['teacher', 'school-admin'] as const) {
         currentUser.setRole(role);

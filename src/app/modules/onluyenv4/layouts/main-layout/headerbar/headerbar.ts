@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, signal } f
 import { DatePipe, Location, NgTemplateOutlet } from '@angular/common';
 import { Router } from '@angular/router';
 import { OL_APP_HEADER_TEMPLATES, OlAppHeader, OlDropdown } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon } from '@edmicro/olkit-icons';
 import { AuthService } from '../../../core/services/auth.service';
 import { HeaderSlotStore } from '../../../core/services/header-slot.store';
 import { StreakService } from '../../../core/services/streak.service';
@@ -81,8 +81,13 @@ export class Headerbar {
   readonly roleLabel = this.currentUser.roleLabel;
   readonly subtitle = computed(() => `${this.roleLabel()} · Ôn Luyện`);
 
-  /** Chip chuỗi ngày — chỉ các vai trong `HEADER_STREAK_ROLES` (học sinh). */
-  readonly showStreak = computed(() => HEADER_STREAK_ROLES.includes(this.currentUser.role()));
+  /**
+   * Chip chuỗi ngày — chỉ các vai trong `HEADER_STREAK_ROLES` (học sinh), trừ
+   * màn khai `header.streak: false`.
+   */
+  readonly showStreak = computed(
+    () => this.config().streak !== false && HEADER_STREAK_ROLES.includes(this.currentUser.role()),
+  );
 
   readonly isCustom = computed(() => this.config().variant === 'custom');
   /** `custom` mặc định dính đỉnh cả desktop (luôn thấy đồng hồ khi cuộn). */

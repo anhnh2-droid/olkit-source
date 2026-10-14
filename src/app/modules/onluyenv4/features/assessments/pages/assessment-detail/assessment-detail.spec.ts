@@ -57,6 +57,17 @@ describe('AssessmentDetail', () => {
     expect(notify.info).not.toHaveBeenCalled();
   });
 
+  it('Trợ lý AI đưa lên header qua khe actions; hàng nút thao tác nằm trong thẻ thông tin', async () => {
+    const { el } = render('cp-1');
+    const { HeaderSlotStore } = await import('../../../../core/services/header-slot.store');
+    expect(TestBed.inject(HeaderSlotStore).actions()).not.toBeNull();
+    const card = el.querySelector('section')!;
+    expect(card.querySelector('dl')).not.toBeNull();
+    expect(card.textContent).toContain('Gia hạn');
+    expect(card.textContent).toContain('Nhắc HS chưa làm');
+    expect(card.textContent).not.toContain('Trợ lý AI');
+  });
+
   it('nút Gia hạn mở popup Gia hạn', () => {
     const { page } = render('cp-1');
     page.extendOpen.set(true);

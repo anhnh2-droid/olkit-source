@@ -198,8 +198,15 @@ console. Số cột mỗi bề ngang xem dòng "Số cột theo bề ngang khố
   2026-10-14): "Tên bài" + tên, đường kẻ, hàng ô Lớp · Loại đề · Thời gian làm
   bài · Bắt đầu · Hạn nộp (`09:43 · 08/10/2026`) cách bằng vạch dọc; khối hẹp
   ô xuống dòng, ẩn vạch. Thay khối cũ `349:5044` (nhãn + ngày giao/hạn): nhãn
-  "Làm lại được", "Song ngữ" bỏ theo Figma. Trợ lý AI giữ ở góc thẻ; hàng nút
-  Gia hạn · Cập nhật điểm · Nhắc HS · Xoá nằm ngay dưới thẻ.
+  "Làm lại được", "Song ngữ" bỏ theo Figma.
+- **Nút thao tác TRONG thẻ thông tin** (người dùng 2026-10-14: "nhập các nút
+  gia hạn, cập nhật điểm, nhắc HS vào với ô trên"): khối ≥ 1360px (màn 1920)
+  cùng hàng với các ô, căn phải; khối hẹp hơn xuống một hàng ngay dưới các ô.
+- **"Trợ lý AI" trên header, thay chip chuỗi ngày** (người dùng: "button chat
+  AI thay vào button ngọn lửa màu vàng, bỏ ô vàng đấy đi"): route khu
+  `assessments` khai `header.streak: false` (cờ mới trong `HeaderConfig`,
+  headerbar tôn trọng); màn Quản lý bài đưa nút qua `<ng-template
+appHeaderActions>`. Màn danh sách không có chip, không có nút AI.
 
 ## 6. Còn nợ
 

@@ -15,6 +15,12 @@ export interface HeaderConfig {
   variant?: HeaderVariant;
   /** Ô truy cập theo ID (`full`). Mặc định TẮT — chỉ trang chủ bật (2026-10-07). */
   search?: boolean;
+  /**
+   * Chip chuỗi ngày (ngọn lửa vàng). Mặc định theo vai (`HEADER_STREAK_ROLES`);
+   * `false` = ẩn ở màn này — ví dụ khu Kiểm tra, đánh giá, nơi chỗ đó dành cho
+   * nút "Trợ lý AI" của màn (người dùng 2026-10-14).
+   */
+  streak?: boolean;
   /** Dính đỉnh cả desktop. `custom` mặc định bật (luôn thấy đồng hồ). */
   sticky?: boolean;
   /** Nút ← : đường dẫn cố định, hoặc `'history'` = trang trước. */

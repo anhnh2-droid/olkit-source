@@ -215,3 +215,6 @@ trái): hoạ tiết cũ (icon môn học, `main-layout.css`) hoặc 1 trong 20 
 `localStorage` (`HomePatternStore`). **Chốt kiểu xong:** ghi vào
 `HOME_PATTERN_DEFAULT` (`shared/models/home-pattern.types.ts`), gỡ
 `pattern-picker` khỏi `main-layout.html`.
+
+- `data.header.streak: false` ẩn chip chuỗi ngày ở màn đó dù vai là học sinh
+  (khu Kiểm tra, đánh giá dùng chỗ đó cho nút "Trợ lý AI", 2026-10-14).

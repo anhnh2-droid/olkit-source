@@ -23,6 +23,9 @@ export const ASSESSMENTS_ROUTES: Routes = [
     providers: [
       provideEnvironmentInitializer(() => inject(OlIconService).register(ASSESSMENT_ICONS)),
     ],
+    // Header khu này không có chip chuỗi ngày (Figma chỉ có chuông); chỗ đó ở
+    // màn Quản lý bài dành cho nút "Trợ lý AI" (người dùng 2026-10-14).
+    data: { header: { streak: false } },
     children: [
       {
         path: ':taskId',
@@ -30,7 +33,11 @@ export const ASSESSMENTS_ROUTES: Routes = [
           import('./pages/assessment-detail/assessment-detail').then((m) => m.AssessmentDetail),
         data: {
           title: 'Quản lý bài',
-          header: { back: '/onluyenv4/assessments', backLabel: 'Bài tập - Nhiệm vụ' },
+          header: {
+            streak: false,
+            back: '/onluyenv4/assessments',
+            backLabel: 'Bài tập - Nhiệm vụ',
+          },
         },
       },
       {
