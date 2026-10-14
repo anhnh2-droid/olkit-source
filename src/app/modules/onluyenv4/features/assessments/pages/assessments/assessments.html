@@ -105,8 +105,8 @@
     <div class="relative">
       <ol-scroll-area
         axis="horizontal"
-        scrollbar="auto"
-        innerClass="flex snap-x snap-mandatory items-start gap-5 pb-3 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-fg-disabled [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-track]:bg-neutral-secondary-medium"
+        scrollbar="hidden"
+        innerClass="flex snap-x snap-mandatory items-start gap-5 pb-3"
       >
         @for (klass of filtered(); track klass.id) {
           <app-class-column
@@ -120,6 +120,19 @@
         }
       </ol-scroll-area>
 
+      <!-- "N lớp trước": đối xứng nút "Còn N lớp", ở mép trái -->
+      @if (before() > 0) {
+        <ol-button
+          class="absolute top-113 left-0 z-10 [&>button]:rounded-lg! [&>button]:bg-neutral-secondary-medium"
+          color="secondary"
+          [outline]="true"
+          (btnClick)="prevPage()"
+        >
+          <ol-icon leftIcon name="solar:arrow-left-linear" [size]="16" />
+          {{ before() }} lớp trước
+        </ol-button>
+      }
+
       @if (remaining() > 0) {
         <ol-button
           class="absolute top-113 right-0 z-10 [&>button]:rounded-lg! [&>button]:bg-neutral-secondary-medium"
@@ -131,6 +144,14 @@
           <ol-icon rightIcon name="solar:arrow-right-linear" [size]="16" />
         </ol-button>
       }
+
+      <!-- Thanh cuộn ngang tự vẽ — luôn hiện khi dải tràn -->
+      <app-board-scrollbar
+        [scrollLeft]="scrollLeft()"
+        [scrollWidth]="scrollWidth()"
+        [clientWidth]="clientWidth()"
+        (seek)="seek($event)"
+      />
     </div>
   }
 </div>

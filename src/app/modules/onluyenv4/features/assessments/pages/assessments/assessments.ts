@@ -36,6 +36,7 @@ import { filterAssessmentClasses, gradeOptions } from '../../../../shared/utils/
 import { BOARD_GAP, columnWidth, columnsThatFit } from '../../../../shared/utils/assessment-layout';
 import { ExtendModal } from '../../components/extend-modal/extend-modal';
 import { AssessmentTable, type TableTaskAction } from './assessment-table/assessment-table';
+import { BoardScrollbar } from './board-scrollbar/board-scrollbar';
 import { ClassColumn, type ColumnTaskAction } from './class-column/class-column';
 import { ShareModal } from './share-modal/share-modal';
 
@@ -52,7 +53,8 @@ const VIEW_BUTTON =
  * Số cột vừa khung = số cột ≥ 288px vừa bề ngang khối (đo bằng
  * `ResizeObserver`, xem `assessment-layout.ts`), cột giãn cho kín hàng. "Còn N
  * lớp" = số lớp còn ở bên phải khung nhìn; bấm thì trượt ngang đúng một trang
- * cột. Đổi bộ lọc → cuộn về đầu.
+ * cột; "N lớp trước" ở mép trái trượt lùi. Thanh cuộn ngang TỰ VẼ, luôn hiện
+ * (`board-scrollbar`). Đổi bộ lọc → cuộn về đầu.
  *
  * Luồng: đồng hồ / "Gia hạn" → popup Gia hạn · Zalo / "Chia sẻ qua Zalo" →
  * popup Giao bài thành công · "Báo cáo" / "Chấm bài" → màn Quản lý bài
@@ -64,6 +66,7 @@ const VIEW_BUTTON =
   standalone: true,
   imports: [
     AssessmentTable,
+    BoardScrollbar,
     ClassColumn,
     ExtendModal,
     OlButton,
@@ -120,7 +123,10 @@ export class Assessments {
   private readonly boardWidth = signal(0);
   private readonly board = viewChild<ElementRef<HTMLElement>>('board');
   private readonly scroller = viewChild(OlScrollArea);
-  private readonly scrollLeft = signal(0);
+  /** Vị trí / kích thước cuộn của dải — cho thanh cuộn tự vẽ và hai nút trang. */
+  readonly scrollLeft = signal(0);
+  readonly scrollWidth = signal(0);
+  readonly clientWidth = signal(0);
 
   /** Số cột vừa một khung nhìn = một trang cột. */
   readonly perPage = computed(() => columnsThatFit(this.boardWidth()));
@@ -132,6 +138,8 @@ export class Assessments {
     const w = this.columnWidth();
     return w ? Math.round(this.scrollLeft() / (w + BOARD_GAP)) : 0;
   });
+  /** Số lớp đã trượt qua bên trái — nhãn "N lớp trước". */
+  readonly before = computed(() => Math.min(this.firstVisible(), this.filtered().length));
   /** Số lớp còn ở bên phải khung nhìn — nhãn "Còn N lớp". */
   readonly remaining = computed(() =>
     Math.max(0, this.filtered().length - this.firstVisible() - this.perPage()),
@@ -158,13 +166,27 @@ export class Assessments {
       destroyRef.onDestroy(() => observer.disconnect());
     });
 
-    // Theo dõi vị trí cuộn của dải cột (dải dựng lại khi đổi kiểu xem / hết rỗng).
+    // Theo dõi vị trí + kích thước cuộn của dải cột (dải dựng lại khi đổi kiểu
+    // xem / hết rỗng): khi cuộn, khi khung đổi cỡ, khi danh sách lớp đổi.
     effect((onCleanup) => {
       const el = this.scroller()?.viewportElement;
+      this.filtered();
+      this.columnWidth();
       if (!el) return;
-      const sync = () => this.scrollLeft.set(el.scrollLeft);
+      const sync = () => {
+        this.scrollLeft.set(el.scrollLeft);
+        this.scrollWidth.set(el.scrollWidth);
+        this.clientWidth.set(el.clientWidth);
+      };
       el.addEventListener('scroll', sync, { passive: true });
-      onCleanup(() => el.removeEventListener('scroll', sync));
+      const frame = requestAnimationFrame(sync);
+      const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(sync);
+      observer?.observe(el);
+      onCleanup(() => {
+        el.removeEventListener('scroll', sync);
+        cancelAnimationFrame(frame);
+        observer?.disconnect();
+      });
     });
 
     // Đổi bộ lọc → về cột đầu.
@@ -181,6 +203,19 @@ export class Assessments {
     const w = this.columnWidth();
     if (!el || !w) return;
     el.scrollBy({ left: this.perPage() * (w + BOARD_GAP), behavior: 'smooth' });
+  }
+
+  /** "N lớp trước": trượt lùi đúng một trang cột. */
+  prevPage(): void {
+    const el = this.scroller()?.viewportElement;
+    const w = this.columnWidth();
+    if (!el || !w) return;
+    el.scrollBy({ left: -this.perPage() * (w + BOARD_GAP), behavior: 'smooth' });
+  }
+
+  /** Thanh cuộn tự vẽ kéo / bấm → đặt vị trí dải. */
+  seek(left: number): void {
+    this.scroller()?.viewportElement?.scrollTo({ left });
   }
 
   setView(view: AssessmentView): void {

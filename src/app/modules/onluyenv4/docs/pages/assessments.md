@@ -221,6 +221,15 @@ appHeaderActions>`. Màn danh sách không có chip, không có nút AI.
   hạn); thanh cuộn 6px sát mép phải cột (`-mr-3` + `pr-3`). Bốn lớp đầu thêm
   2 bài mẫu mỗi lớp để cột cuộn thật như Figma.
 
+- **Thanh cuộn ngang TỰ VẼ, luôn hiện** (người dùng 2026-10-14: "auto hiện
+  scroll ngang") — `pages/assessments/board-scrollbar/`. Không dùng thanh của
+  trình duyệt: `isolation.css` của olkit đặt `scrollbar-width: thin` cho mọi
+  phần tử → Chrome bỏ qua `::-webkit-scrollbar`, macOS ẩn thanh tới khi cuộn.
+  Dải cột `scrollbar="hidden"`; thanh tự vẽ kéo được, bấm rãnh để nhảy.
+  (Thanh dọc trong từng cột vẫn là thanh trình duyệt.)
+- **Nút "← N lớp trước"** đối xứng "Còn N lớp →" ở mép trái, cùng độ cao
+  453px; chỉ hiện khi đã trượt qua phải; bấm lùi đúng một trang cột.
+
 ## 6. Còn nợ
 
 - Biểu đồ "Tỉ lệ làm đúng theo học sinh": Figma có đường trung bình đứt nét đè

@@ -105,6 +105,12 @@ test.describe('Kiểm tra, đánh giá — bảng kanban', () => {
       .poll(async () => Number((await more.innerText()).match(/\d+/)?.[0] ?? 0))
       .toBeLessThan(before);
     expect(await scroller.evaluate((e) => e.scrollLeft)).toBeGreaterThan(0);
+
+    // Thanh cuộn ngang tự vẽ luôn hiện; nút "N lớp trước" lùi về đầu dải.
+    await expect(page.locator('app-board-scrollbar [aria-hidden] > div')).toBeVisible();
+    await page.getByRole('button', { name: /\d+ lớp trước/ }).dispatchEvent('click');
+    await expect.poll(() => scroller.evaluate((e) => e.scrollLeft)).toBe(0);
+    await expect(page.getByRole('button', { name: /lớp trước/ })).toHaveCount(0);
   });
 
   test('lọc Khối 12 chỉ còn lớp khối 12', async ({ page }) => {

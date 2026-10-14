@@ -26,3 +26,42 @@ export function columnWidth(width: number, count: number): number | null {
   if (width <= 0) return null;
   return Math.floor((width - BOARD_GAP * (count - 1)) / count);
 }
+
+/** Kích thước + vị trí con trượt của thanh cuộn ngang tự vẽ, theo phần trăm rãnh. */
+export interface ThumbMetrics {
+  /** Bề ngang con trượt, % rãnh. 100 = không cần cuộn. */
+  size: number;
+  /** Mép trái con trượt, % rãnh. */
+  offset: number;
+}
+
+/** Con trượt nhỏ nhất (% rãnh) — dải rất dài vẫn còn chỗ để bấm kéo. */
+const MIN_THUMB = 8;
+
+export function thumbMetrics(
+  scrollLeft: number,
+  scrollWidth: number,
+  clientWidth: number,
+): ThumbMetrics {
+  if (scrollWidth <= clientWidth || clientWidth <= 0) return { size: 100, offset: 0 };
+  const size = Math.max(MIN_THUMB, (clientWidth / scrollWidth) * 100);
+  const maxLeft = scrollWidth - clientWidth;
+  const ratio = Math.min(1, Math.max(0, scrollLeft / maxLeft));
+  return { size, offset: ratio * (100 - size) };
+}
+
+/**
+ * Đổi vị trí con trượt (mép trái, % rãnh) ra `scrollLeft` của dải — dùng khi
+ * kéo con trượt hoặc bấm vào rãnh.
+ */
+export function scrollLeftForThumb(
+  offset: number,
+  size: number,
+  scrollWidth: number,
+  clientWidth: number,
+): number {
+  const free = 100 - size;
+  if (free <= 0) return 0;
+  const ratio = Math.min(1, Math.max(0, offset / free));
+  return Math.round(ratio * (scrollWidth - clientWidth));
+}
