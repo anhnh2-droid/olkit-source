@@ -304,7 +304,7 @@
       [attr.aria-controls]="sheetId"
       (click)="toggleMobileMenu()"
     >
-      <ol-icon name="solar:hamburger-menu-linear" size="base" />
+      <ol-icon name="solar:hamburger_menu_linear" size="base" />
       <span class="w-full truncate px-0.5 text-center text-2xs leading-tight">
         {{ mobileMenuLabel() }}
       </span>
@@ -677,7 +677,7 @@
     }
     @if (item.children?.length) {
       <ol-icon
-        name="alt-arrow-right"
+        name="alt_arrow_right"
         size="xs"
         class="shrink-0 text-white transition-transform duration-200"
         [class.rotate-90]="expanded"
@@ -752,7 +752,7 @@
   }
   @if (item.children?.length) {
     <ol-icon
-      name="alt-arrow-right"
+      name="alt_arrow_right"
       size="xs"
       class="shrink-0 transition-transform duration-200"
       [class.rotate-90]="expanded"
@@ -782,7 +782,7 @@
       mở thì nhích 2px sang phải báo hướng mở.
     -->
     <ol-icon
-      name="alt-arrow-right"
+      name="alt_arrow_right"
       size="xs"
       class="shrink-0 text-white/80 transition-transform duration-200 group-hover/user:translate-x-0.5"
       [class.translate-x-0.5]="userMenuOpen()"

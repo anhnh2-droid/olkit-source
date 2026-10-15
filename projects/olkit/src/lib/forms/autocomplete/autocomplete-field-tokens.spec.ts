@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { OlAutocomplete } from './autocomplete.component';
 import { FIELD_PADDING_X, FIELD_TEXT } from '../shared/field-tokens';
-import { OlIconService } from '../../icon/icon.service';
+import { OlIconService } from '@edmicro/olkit-icons';
 
 /**
  * Đệm ngang và cỡ chữ lấy từ BẢNG CHUẨN họ form, không bind lẻ từng cỡ.

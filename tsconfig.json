@@ -9,6 +9,7 @@
     "noFallthroughCasesInSwitch": true,
     "skipLibCheck": true,
     "isolatedModules": true,
+    "resolveJsonModule": true,
     "experimentalDecorators": true,
     "importHelpers": true,
     "target": "ES2022",
@@ -18,6 +19,10 @@
       "@edmicro/olkit": ["./projects/olkit/src/public-api.ts"],
       "@edmicro/olkit/*": ["./projects/olkit/src/lib/*"],
       "@edmicro/olkit-icons": ["./projects/olkit-icons/src/public-api.ts"],
+      "@edmicro/olkit-icons/solar": ["./projects/olkit-icons/solar/public-api.ts"],
+      "@edmicro/olkit-icons/lucide": ["./projects/olkit-icons/lucide/public-api.ts"],
+      "@edmicro/olkit-icons/mynaui": ["./projects/olkit-icons/mynaui/public-api.ts"],
+      "@edmicro/olkit-icons/olkit": ["./projects/olkit-icons/olkit/public-api.ts"],
       "@edmicro/olkit-icons/*": ["./projects/olkit-icons/*"]
     }
   },

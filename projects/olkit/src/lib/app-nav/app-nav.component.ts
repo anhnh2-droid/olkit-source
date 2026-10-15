@@ -20,7 +20,7 @@ import { OlBadge } from '../badge/badge.component';
 import { OlDropdown } from '../dropdown/dropdown.component';
 import { OlDropdownItem } from '../dropdown/dropdown-item.component';
 import { OlButton } from '../button/button.component';
-import { OlIcon } from '@edmicro/olkit-icons';
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { OlLogo, type LogoTone } from '../logo/logo.component';
 import { OlOverlayContainer } from '../shared/services/overlay-container.service';
 import { OlTooltipDirective } from '../tooltip/tooltip.directive';
@@ -112,10 +112,16 @@ let nextId = 0;
     class: 'block',
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    provideOlIcons({
+      'solar:hamburger-menu-linear': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M3 6h18M3 12h18M3 18h18"/></svg>',
+      'alt-arrow-right': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m9 5l7 7l-7 7"/></svg>',
+    }),
+  ],
 })
 export class OlAppNav {
-  private readonly overlayContainer = inject(OlOverlayContainer);
-  private readonly router = inject(Router);
+  private readonly overlayContainer: OlOverlayContainer;
+  private readonly router: Router;
 
   /**
    * URL hiện tại (bỏ query/hash) — nguồn của mục đang chọn và nhánh tự mở.
@@ -124,13 +130,7 @@ export class OlAppNav {
    * biết mục CHA có con đang mở, và không chạy với mục cha (là nút, không có
    * `routerLink`). Tự so URL thì một luật áp cho cả cây.
    */
-  private readonly currentUrl = toSignal(
-    this.router.events.pipe(
-      filter((e): e is NavigationEnd => e instanceof NavigationEnd),
-      map((e) => e.urlAfterRedirects),
-    ),
-    { initialValue: this.router.url },
-  );
+  private readonly currentUrl: ReturnType<typeof toSignal<string>>;
 
   /** Id các mục cha đang mở. */
   private readonly expandedIds = signal<ReadonlySet<string>>(new Set());
@@ -139,6 +139,19 @@ export class OlAppNav {
   private releaseEscape: (() => void) | null = null;
 
   constructor() {
+    // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
+    this.overlayContainer = inject(OlOverlayContainer);
+    this.router = inject(Router);
+    
+    // Khởi tạo currentUrl sau khi router đã sẵn sàng
+    this.currentUrl = toSignal(
+      this.router.events.pipe(
+        filter((e): e is NavigationEnd => e instanceof NavigationEnd),
+        map((e) => e.urlAfterRedirects),
+      ),
+      { initialValue: this.router.url },
+    );
+
     /**
      * Vào trang nào thì mở sẵn nhánh chứa trang đó — người dùng mở link trực
      * tiếp vẫn thấy mình đang ở đâu trong cây.

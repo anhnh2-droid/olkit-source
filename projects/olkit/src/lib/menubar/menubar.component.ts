@@ -65,9 +65,9 @@ export interface OlMenubarMenu {
   host: { class: 'block' },
 })
 export class OlMenubar {
-  private readonly elementRef = inject(ElementRef);
-  private readonly destroyRef = inject(DestroyRef);
-  private readonly overlayContainer = inject(OlOverlayContainer);
+  private readonly elementRef: ElementRef;
+  private readonly destroyRef: DestroyRef;
+  private readonly overlayContainer: OlOverlayContainer;
 
   readonly menus = input<OlMenubarMenu[]>([]);
   readonly ariaLabel = input<string>('Thanh menu ứng dụng');
@@ -81,6 +81,18 @@ export class OlMenubar {
   private releaseEscape: (() => void) | null = null;
 
   constructor() {
+
+
+    // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
+
+
+    this.elementRef = inject(ElementRef);
+
+
+    this.destroyRef = inject(DestroyRef);
+
+
+    this.overlayContainer = inject(OlOverlayContainer);
     this.destroyRef.onDestroy(() => this.closeAll());
   }
 

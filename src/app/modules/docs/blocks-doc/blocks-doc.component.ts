@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { OlAccordion, OlAccordionItem, OlAspectRatio, OlAvatar, OlAvatarGroup, OlBadge, OlBreadcrumb, OlBreadcrumbItem, OlButton, OlButtonGroup, OlCard, OlDeviceMockup, OlDropdown, OlDropdownItem, OlEmpty, OlHelper, OlInput, OlNavbar, OlNavbarItem, OlAlert, OlSelect, OlSeparator, OlSidebar, OlSidebarGroup, OlSidebarItem, OlTabItem, OlTabs, OlToggleGroup, OlToggleInput, OlTextarea,  } from '@edmicro/olkit';
-import { OlIcon, OlIconShape } from '@edmicro/olkit-icons';;
+import { OlIcon, OlIconShape, provideOlIcons } from '@edmicro/olkit-icons';
+import { lucide_chart_bar, lucide_file_text } from '@edmicro/olkit-icons/lucide';
 import type { SelectOption } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
@@ -66,6 +67,7 @@ import {
   ],
   templateUrl: './blocks-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ lucide_chart_bar, lucide_file_text })],
 })
 export class BlocksDocComponent {
   readonly commonTs = `import { OlEmpty, OlButton } from '@edmicro/olkit';`;

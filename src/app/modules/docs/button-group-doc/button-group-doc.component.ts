@@ -3,7 +3,9 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { OlBadge, OlButtonGroup, OlButton } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { lucide_chevron_down, lucide_chevron_left, lucide_chevron_right, lucide_info, lucide_mail, lucide_minus, lucide_plus } from '@edmicro/olkit-icons/lucide';
+import { solar_qr_code_linear } from '@edmicro/olkit-icons/solar';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -33,6 +35,7 @@ import {
   ],
   templateUrl: './button-group-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ lucide_chevron_down, lucide_chevron_left, lucide_chevron_right, lucide_info, lucide_mail, lucide_minus, lucide_plus, solar_qr_code_linear })]
 })
 export class ButtonGroupDocComponent {
   /**
@@ -166,7 +169,7 @@ export class ButtonGroupDocComponent {
   // TS Code Snippets
   readonly buttonGroupTs = `import { Component } from '@angular/core';
 import { OlButtonGroup, OlBadge } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-button-group-demo',
@@ -178,7 +181,7 @@ export class ButtonGroupDemoComponent {}`;
 
   readonly counterTs = `import { Component, signal } from '@angular/core';
 import { OlButtonGroup } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-counter-demo',
@@ -358,7 +361,9 @@ export class FilterGroupDemoComponent {
 
   readonly onlyIconsTs = `import { Component, signal } from '@angular/core';
 import { OlButtonGroup, OlButton } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
+import { solar_qr_code_linear } from '@edmicro/olkit-icons/solar';
+import { lucide_chevron_down, lucide_chevron_left, lucide_chevron_right, lucide_info, lucide_mail, lucide_minus, lucide_plus } from '@edmicro/olkit-icons/lucide';
 
 @Component({
   selector: 'app-vi-du',

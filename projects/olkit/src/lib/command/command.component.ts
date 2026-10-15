@@ -14,7 +14,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { OlEmpty } from '../empty/empty.component';
-import { OlIcon } from '@edmicro/olkit-icons';
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { OlFocusTrapService } from '../shared/services/focus-trap.service';
 import { OlOverlayContainer } from '../shared/services/overlay-container.service';
 import { stripDiacritics } from '../shared/text/strip-diacritics';
@@ -65,11 +65,17 @@ export const boDau = stripDiacritics;
   imports: [OlIcon, OlEmpty],
   templateUrl: './command.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    provideOlIcons({
+      'lucide:search': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m21 21l-4.35-4.35"/></svg>',
+      'lucide:check': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"/></svg>',
+    }),
+  ],
 })
 export class OlCommand {
-  private readonly focusTrap = inject(OlFocusTrapService);
-  private readonly overlayContainer = inject(OlOverlayContainer);
-  private readonly destroyRef = inject(DestroyRef);
+  private readonly focusTrap: OlFocusTrapService;
+  private readonly overlayContainer: OlOverlayContainer;
+  private readonly destroyRef: DestroyRef;
 
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
   private readonly searchInput = viewChild<ElementRef<HTMLInputElement>>('searchInput');
@@ -117,6 +123,18 @@ export class OlCommand {
   readonly activeId = computed(() => this.flatItems()[this.activeIndex()]?.id ?? null);
 
   constructor() {
+
+
+    // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
+
+
+    this.focusTrap = inject(OlFocusTrapService);
+
+
+    this.overlayContainer = inject(OlOverlayContainer);
+
+
+    this.destroyRef = inject(DestroyRef);
     /**
      * Đăng ký vào ngăn xếp Escape dùng chung — như 10 overlay còn lại.
      *

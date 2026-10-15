@@ -1,0 +1,1237 @@
+[
+  {
+    "component": "accordion-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\accordion-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "info",
+        "layers"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "alert-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\alert-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "info",
+        "layers",
+        "star"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "app-header-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\app-header-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [
+        "bell-bold-duotone"
+      ],
+      "mynaui": [],
+      "core": []
+    },
+    "hasCustom": true,
+    "imports": [
+      "import { solar_bell-bold-duotone } from '@edmicro/olkit-icons/solar';"
+    ],
+    "providersObject": {
+      "solar_bell-bold-duotone": "solar_bell-bold-duotone"
+    }
+  },
+  {
+    "component": "autocomplete-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\autocomplete-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "info",
+        "layers"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "avatar-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\avatar-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "CÃ´ Bonnie Green",
+        "info",
+        "LÃª HoÃ ng Lan",
+        "layers",
+        "NgÃ´ HoÃ ng Giang",
+        "Tráº§n Minh Nháº­t"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "badge-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\badge-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "info",
+        "layers"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "banner-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\banner-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "info",
+        "layers",
+        "notification-unread"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "blocks-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\blocks-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "arrow-up",
+        "chart-bar",
+        "check-circle",
+        "document-text",
+        "folder",
+        "menu-dots",
+        "photo",
+        "users-group-rounded"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "bottom-nav-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\bottom-nav-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "add-circle",
+        "audio",
+        "book",
+        "bookmark",
+        "chart-bar",
+        "chat-line",
+        "chat-round",
+        "chevron-left",
+        "chevron-right",
+        "clock",
+        "cog",
+        "document",
+        "file",
+        "file-smile",
+        "forward",
+        "home",
+        "home-smile",
+        "info",
+        "info-circle",
+        "layers",
+        "list",
+        "maximize",
+        "microphone",
+        "notebook",
+        "phone",
+        "plus",
+        "refresh",
+        "shuffle",
+        "user",
+        "user-circle",
+        "users",
+        "video",
+        "wallet"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "breadcrumb-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\breadcrumb-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "chevron-down",
+        "chevron-left",
+        "chevron-right",
+        "code-file",
+        "database",
+        "home",
+        "info",
+        "layers",
+        "monitor"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "button-group-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\button-group-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "bookmark",
+        "chevron-down",
+        "chevron-left",
+        "chevron-right",
+        "download",
+        "file-text",
+        "info",
+        "layers",
+        "mail",
+        "menu-dots",
+        "minus",
+        "plus",
+        "qr-code"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "buttons-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\buttons-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "arrow-down",
+        "arrow-left",
+        "arrow-right",
+        "close-circle",
+        "document-text",
+        "heart",
+        "info",
+        "layers",
+        "maximize",
+        "plus",
+        "refresh",
+        "shield-check"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "card-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\card-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "download",
+        "info",
+        "layers",
+        "user",
+        "widget"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "carousel-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\carousel-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "info",
+        "layers",
+        "photo"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "chart-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\chart-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "chart-bar",
+        "info",
+        "layers"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "chat-bubble-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\chat-bubble-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "chat",
+        "info",
+        "layers",
+        "sparkles"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "checkbox-radio-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\checkbox-radio-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [
+        "box",
+        "store"
+      ],
+      "core": [
+        "examLevel",
+        "info",
+        "layers",
+        "mainSubject",
+        "mentorUser",
+        "mon-hoc",
+        "planPricing",
+        "radioSizeDemo",
+        "ruler",
+        "shipping",
+        "star",
+        "subject-card",
+        "teacher",
+        "userRole"
+      ]
+    },
+    "hasCustom": true,
+    "imports": [
+      "import { mynaui_box, mynaui_store } from '@edmicro/olkit-icons/mynaui';"
+    ],
+    "providersObject": {
+      "mynaui_box": "mynaui_box",
+      "mynaui_store": "mynaui_store"
+    }
+  },
+  {
+    "component": "clipboard-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\clipboard-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "info",
+        "layers"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "collapse-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\collapse-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "info",
+        "layers"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "colors-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\colors-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "check"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "dashboard-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\dashboard-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "arrow-right",
+        "palette",
+        "tuning-4"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "datepicker-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\datepicker-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "info",
+        "layers"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "device-mockup-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\device-mockup-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "info",
+        "layers",
+        "monitor",
+        "square-academic-cap"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "drawer-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\drawer-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "info",
+        "layers"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "dropdown-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\dropdown-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [
+        "copy-linear"
+      ],
+      "mynaui": [],
+      "core": [
+        "arrow-right",
+        "bell",
+        "book-open",
+        "calendar",
+        "chart-pie",
+        "chat-square",
+        "check-circle",
+        "chevron-down",
+        "cog",
+        "credit-card",
+        "document-text",
+        "dots-vertical",
+        "download",
+        "export",
+        "eye",
+        "file-text",
+        "folder",
+        "globe",
+        "headphones",
+        "info",
+        "layers",
+        "letter",
+        "letter-bold",
+        "link",
+        "list",
+        "lock",
+        "logout",
+        "mail",
+        "menu-dots",
+        "moon",
+        "palette",
+        "pen",
+        "pencil",
+        "plus",
+        "question-circle",
+        "rocket",
+        "settings",
+        "trash",
+        "user",
+        "users-group-rounded",
+        "x"
+      ]
+    },
+    "hasCustom": true,
+    "imports": [
+      "import { solar_copy-linear } from '@edmicro/olkit-icons/solar';"
+    ],
+    "providersObject": {
+      "solar_copy-linear": "solar_copy-linear"
+    }
+  },
+  {
+    "component": "file-upload-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\file-upload-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [
+        "magic-stick-3-bold-duotone",
+        "play-linear"
+      ],
+      "mynaui": [],
+      "core": []
+    },
+    "hasCustom": true,
+    "imports": [
+      "import { solar_magic-stick-3-bold-duotone, solar_play-linear } from '@edmicro/olkit-icons/solar';"
+    ],
+    "providersObject": {
+      "solar_magic-stick-3-bold-duotone": "solar_magic-stick-3-bold-duotone",
+      "solar_play-linear": "solar_play-linear"
+    }
+  },
+  {
+    "component": "floating-matrix",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\floating-label-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [
+        "user-linear"
+      ],
+      "mynaui": [],
+      "core": []
+    },
+    "hasCustom": true,
+    "imports": [
+      "import { solar_user-linear } from '@edmicro/olkit-icons/solar';"
+    ],
+    "providersObject": {
+      "solar_user-linear": "solar_user-linear"
+    }
+  },
+  {
+    "component": "footer-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\footer-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "info",
+        "layers"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "forms-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\forms-doc",
+    "classified": {
+      "lucide": [
+        "arrow-right"
+      ],
+      "solar": [],
+      "mynaui": [
+        "google"
+      ],
+      "core": [
+        "book",
+        "chevron-down",
+        "close-circle",
+        "document-text",
+        "info",
+        "layers",
+        "letter",
+        "magnifer",
+        "minus",
+        "plus"
+      ]
+    },
+    "hasCustom": true,
+    "imports": [
+      "import { lucide_arrow-right } from '@edmicro/olkit-icons/lucide';",
+      "import { mynaui_google } from '@edmicro/olkit-icons/mynaui';"
+    ],
+    "providersObject": {
+      "lucide_arrow-right": "lucide_arrow-right",
+      "mynaui_google": "mynaui_google"
+    }
+  },
+  {
+    "component": "gallery-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\gallery-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "info",
+        "layers",
+        "photo"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "getting-started-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\getting-started-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "check-circle"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "icon-shape-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\icon-shape-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "bell",
+        "bookmark",
+        "chart-bar",
+        "check",
+        "clock",
+        "document",
+        "download",
+        "folder",
+        "info",
+        "layers",
+        "play",
+        "shield-check",
+        "star",
+        "user",
+        "widget"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "jumbotron-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\jumbotron-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "info",
+        "layers",
+        "photo",
+        "star"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "kbd-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\kbd-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "info",
+        "layers"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "list-group-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\list-group-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "alt-arrow-right",
+        "arrow-right",
+        "bell",
+        "book",
+        "chat",
+        "document",
+        "document-text",
+        "inbox",
+        "info",
+        "layers",
+        "lock",
+        "pencil",
+        "play",
+        "star",
+        "users-group-rounded"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "modal-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\modal-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "info",
+        "layers",
+        "notebook"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "navbar-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\navbar-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [
+        "alt-arrow-down-linear",
+        "bell-linear",
+        "calendar-linear",
+        "clipboard-check-linear",
+        "home-2-linear",
+        "lock-password-linear",
+        "logout-2-linear",
+        "question-circle-linear",
+        "settings-linear",
+        "user-circle-linear",
+        "user-linear"
+      ],
+      "mynaui": [],
+      "core": [
+        "bell",
+        "book",
+        "book-open",
+        "chevron-down",
+        "document-text",
+        "globe",
+        "home",
+        "inbox",
+        "info",
+        "layers",
+        "menu",
+        "monitor",
+        "moon",
+        "pencil",
+        "phone",
+        "search",
+        "sparkles",
+        "square-academic-cap",
+        "users"
+      ]
+    },
+    "hasCustom": true,
+    "imports": [
+      "import { solar_alt-arrow-down-linear, solar_bell-linear, solar_calendar-linear, solar_clipboard-check-linear, solar_home-2-linear, solar_lock-password-linear, solar_logout-2-linear, solar_question-circle-linear, solar_settings-linear, solar_user-circle-linear, solar_user-linear } from '@edmicro/olkit-icons/solar';"
+    ],
+    "providersObject": {
+      "solar_alt-arrow-down-linear": "solar_alt-arrow-down-linear",
+      "solar_bell-linear": "solar_bell-linear",
+      "solar_calendar-linear": "solar_calendar-linear",
+      "solar_clipboard-check-linear": "solar_clipboard-check-linear",
+      "solar_home-2-linear": "solar_home-2-linear",
+      "solar_lock-password-linear": "solar_lock-password-linear",
+      "solar_logout-2-linear": "solar_logout-2-linear",
+      "solar_question-circle-linear": "solar_question-circle-linear",
+      "solar_settings-linear": "solar_settings-linear",
+      "solar_user-circle-linear": "solar_user-circle-linear",
+      "solar_user-linear": "solar_user-linear"
+    }
+  },
+  {
+    "component": "pagination-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\pagination-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "info",
+        "layers",
+        "monitor"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "popover-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\popover-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "info",
+        "layers"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "progress-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\progress-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "chart-bar",
+        "info",
+        "layers"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "range-slider-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\range-slider-doc",
+    "classified": {
+      "lucide": [
+        "type"
+      ],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "info",
+        "layers"
+      ]
+    },
+    "hasCustom": true,
+    "imports": [
+      "import { lucide_type } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providersObject": {
+      "lucide_type": "lucide_type"
+    }
+  },
+  {
+    "component": "rating-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\rating-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "chatLuongBaiGiang",
+        "info",
+        "layers"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "sidebar-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\sidebar-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "alt-arrow-right",
+        "book",
+        "bookmark",
+        "calculator",
+        "chart-bar",
+        "chart-pie",
+        "check-circle",
+        "chevron-down",
+        "cog",
+        "database",
+        "folder",
+        "globe",
+        "headphones",
+        "home",
+        "home-smile",
+        "inbox",
+        "info",
+        "info-circle",
+        "layers",
+        "notebook",
+        "question-circle",
+        "search",
+        "shopping-bag",
+        "sort",
+        "store",
+        "user-circle",
+        "users-group",
+        "wallet",
+        "widget"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "skeleton-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\skeleton-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "info",
+        "layers"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "speed-dial-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\speed-dial-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [
+        "share"
+      ],
+      "core": [
+        "bookmark",
+        "document-text",
+        "download",
+        "info",
+        "layers",
+        "plus",
+        "printer",
+        "screen-share"
+      ]
+    },
+    "hasCustom": true,
+    "imports": [
+      "import { mynaui_share } from '@edmicro/olkit-icons/mynaui';"
+    ],
+    "providersObject": {
+      "mynaui_share": "mynaui_share"
+    }
+  },
+  {
+    "component": "spinner-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\spinner-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "info",
+        "layers"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "stepper-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\stepper-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "check",
+        "check-circle",
+        "chevron-left",
+        "chevron-right",
+        "clock",
+        "credit-card",
+        "document-text",
+        "info",
+        "layers",
+        "lock",
+        "user",
+        "user-id"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "table-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\table-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "calendar",
+        "chevron-down",
+        "document-text",
+        "edit",
+        "filter",
+        "info",
+        "layers",
+        "plus",
+        "search",
+        "trash"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "tabs-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\tabs-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "book",
+        "check-circle",
+        "cog",
+        "document-text",
+        "download",
+        "headphones",
+        "home",
+        "info",
+        "layers",
+        "monitor",
+        "user-circle"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "timeline-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\timeline-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "clock",
+        "info",
+        "layers"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "timepicker-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\timepicker-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [
+        "chevron-up"
+      ],
+      "core": [
+        "arrow-right",
+        "chevron-down",
+        "info",
+        "layers"
+      ]
+    },
+    "hasCustom": true,
+    "imports": [
+      "import { mynaui_chevron-up } from '@edmicro/olkit-icons/mynaui';"
+    ],
+    "providersObject": {
+      "mynaui_chevron-up": "mynaui_chevron-up"
+    }
+  },
+  {
+    "component": "toast-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\toast-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "danger-triangle",
+        "info",
+        "layers",
+        "user"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "toggle-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\toggle-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "info",
+        "layers"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "tooltip-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\tooltip-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "info",
+        "layers",
+        "trash"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "tree-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\tree-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "check-circle",
+        "inbox",
+        "info",
+        "layers",
+        "pen",
+        "trash"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  },
+  {
+    "component": "utilities-doc",
+    "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\utilities-doc",
+    "classified": {
+      "lucide": [],
+      "solar": [],
+      "mynaui": [],
+      "core": [
+        "danger-triangle",
+        "inbox",
+        "info",
+        "layers"
+      ]
+    },
+    "hasCustom": false,
+    "imports": [],
+    "providersObject": {}
+  }
+]

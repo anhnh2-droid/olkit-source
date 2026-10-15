@@ -3,7 +3,8 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { OlKbd } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -24,10 +25,12 @@ import {
   ],
   templateUrl: './kbd-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ lucide_info })]
 })
 export class KbdDocComponent {
   readonly commonTs = `import { Component } from '@angular/core';
 import { OlKbd } from '@edmicro/olkit';
+import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({
   standalone: true,

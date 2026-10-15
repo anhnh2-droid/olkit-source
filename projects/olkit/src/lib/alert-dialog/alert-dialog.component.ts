@@ -88,12 +88,18 @@ export type AlertDialogTone = 'danger' | 'warning' | 'brand';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OlAlertDialog {
-  private readonly overlayContainer = inject(OlOverlayContainer);
+  private readonly overlayContainer: OlOverlayContainer;
 
   /** Hàm gỡ khỏi ngăn xếp Escape. `null` khi đang đóng. */
   private releaseEscape: (() => void) | null = null;
 
   constructor() {
+
+
+    // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
+
+
+    this.overlayContainer = inject(OlOverlayContainer);
     /**
      * Tự vào ngăn xếp Escape, KHÔNG dựa vào `ol-modal` bên trong.
      *

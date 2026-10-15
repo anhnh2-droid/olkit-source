@@ -3,7 +3,8 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { OlSkeleton } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -31,6 +32,7 @@ import {
   ],
   templateUrl: './skeleton-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ lucide_info })]
 })
 export class SkeletonDocComponent {
   /**
@@ -156,6 +158,7 @@ export class SkeletonAnimationsDemoComponent {}`;
 
   readonly cardSkeletonTs = `import { Component } from '@angular/core';
 import { OlSkeleton } from '@edmicro/olkit';
+import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({
   selector: 'app-skeleton-card-demo',

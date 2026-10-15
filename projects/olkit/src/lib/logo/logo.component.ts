@@ -54,7 +54,16 @@ let nextId = 0;
   },
 })
 export class OlLogo {
-  private readonly sanitizer = inject(DomSanitizer);
+
+  constructor() {
+
+    // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
+
+    this.sanitizer = inject(DomSanitizer);
+
+  }
+
+  private readonly sanitizer: DomSanitizer;
   private readonly uid = `ol-logo-${nextId++}`;
 
   readonly variant = input<LogoVariant>('full');

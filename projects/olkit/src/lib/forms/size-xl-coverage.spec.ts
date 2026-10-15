@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { OlSelect } from './select/select.component';
 import { OlAutocomplete } from './autocomplete/autocomplete.component';
-import { OlIconService } from '@edmicro/olkit-icons/icon.service';
+import { OlIconService } from '@edmicro/olkit-icons';
 import { FIELD_HEIGHT, FIELD_PADDING_X, FIELD_TEXT } from './shared/field-tokens';
 
 /**

@@ -9,7 +9,7 @@ import {
   model,
   signal,
 } from '@angular/core';
-import { OlIcon } from '@edmicro/olkit-icons';
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 
 @Component({
   selector: 'ol-carousel',
@@ -23,9 +23,24 @@ import { OlIcon } from '@edmicro/olkit-icons';
     // 610px. Cùng bệnh với `ol-autocomplete` (BUG-006 mục 2).
     class: 'block w-full',
   },
+  providers: [
+    provideOlIcons({
+      'chevron-left': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m15 6l-6 6l6 6"/></svg>',
+      'chevron-right': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m9 18l6-6l-6-6"/></svg>',
+    }),
+  ],
 })
 export class OlCarousel implements AfterContentInit {
-  private readonly el = inject(ElementRef<HTMLElement>);
+
+  constructor() {
+
+    // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
+
+    this.el = inject(ElementRef<HTMLElement>);
+
+  }
+
+  private readonly el: ElementRef<HTMLElement>;
 
   readonly activeIndex = model<number>(0);
 

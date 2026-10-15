@@ -8,7 +8,8 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { OlToastService, OlButton } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -33,6 +34,7 @@ import {
   ],
   templateUrl: './toast-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ lucide_info })]
 })
 export class ToastDocComponent {
   private readonly toastService = inject(OlToastService);
@@ -224,7 +226,7 @@ export class ToastTypesDemoComponent {
 
   readonly actionToastTs = `import { Component, inject } from '@angular/core';
 import { OlToastService, OlButton } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-action-toast-demo',
@@ -254,7 +256,7 @@ export class ActionToastDemoComponent {
 
   readonly avatarToastTs = `import { Component, inject } from '@angular/core';
 import { OlToastService, OlButton } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-avatar-toast-demo',
@@ -291,6 +293,7 @@ export class AvatarToastDemoComponent {
 
   readonly positionsTs = `import { Component, inject } from '@angular/core';
 import { OlToastService, OlButton } from '@edmicro/olkit';
+import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({
   selector: 'app-positions-demo',

@@ -1,9 +1,9 @@
 /**
  * Icon Registries Index
- * Lazy-loadable registries by collection
+ * Metadata for docs app icon catalog
  */
 
-export * from './olkit.registry';
-export * from './solar.registry';
-export * from './mynaui.registry';
-export * from './lucide.registry';
+export * from './olkit.metadata';
+export * from './solar.metadata';
+export * from './mynaui.metadata';
+export * from './lucide.metadata';

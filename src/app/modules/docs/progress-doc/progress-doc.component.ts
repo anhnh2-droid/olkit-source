@@ -3,7 +3,8 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { OlProgress, OlButton, OlBadge, OlSkeleton } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { lucide_chart_bar, lucide_info } from '@edmicro/olkit-icons/lucide';
 import { OlProgressBarTop } from '../../../../../projects/olkit/src/lib/progress/progress-bar-top.component';
 import { OlLoadingOverlay } from '../../../../../projects/olkit/src/lib/progress/loading-overlay.component';
 import { OlProgressBarService } from '../../../../../projects/olkit/src/lib/progress/progress-bar.service';
@@ -39,6 +40,7 @@ import {
   ],
   templateUrl: './progress-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ lucide_chart_bar, lucide_info })]
 })
 export class ProgressDocComponent {
   /** Thanh tiến trình mép trên + lớp phủ chặn thao tác (BUG-019 mục 4). */
@@ -374,7 +376,8 @@ export class ProgressMultiSubjectDemoComponent {
 
   readonly emptyStateTs = `import { Component } from '@angular/core';
 import { OlButton } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
+import { lucide_chart_bar, lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({
   selector: 'app-progress-empty-demo',

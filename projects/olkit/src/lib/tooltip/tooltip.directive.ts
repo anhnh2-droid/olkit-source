@@ -34,11 +34,11 @@ import { OlPositioningService } from '../shared/services/positioning.service';
   standalone: true,
 })
 export class OlTooltipDirective implements OnDestroy {
-  private readonly elementRef = inject(ElementRef<HTMLElement>);
-  private readonly renderer = inject(Renderer2);
-  private readonly appRef = inject(ApplicationRef);
-  private readonly injector = inject(EnvironmentInjector);
-  private readonly positioningService = inject(OlPositioningService);
+  private readonly elementRef: ElementRef<HTMLElement>;
+  private readonly renderer: Renderer2;
+  private readonly appRef: ApplicationRef;
+  private readonly injector: EnvironmentInjector;
+  private readonly positioningService: OlPositioningService;
 
   /** Tooltip content */
   readonly olTooltip = input.required<string>();
@@ -79,6 +79,24 @@ export class OlTooltipDirective implements OnDestroy {
   private touchCancelListeners: (() => void)[] = [];
 
   constructor() {
+
+
+    // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
+
+
+    this.elementRef = inject(ElementRef<HTMLElement>);
+
+
+    this.renderer = inject(Renderer2);
+
+
+    this.appRef = inject(ApplicationRef);
+
+
+    this.injector = inject(EnvironmentInjector);
+
+
+    this.positioningService = inject(OlPositioningService);
     // Setup event listeners
     this.setupListeners();
 

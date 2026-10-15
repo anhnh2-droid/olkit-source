@@ -1,2 +1,2 @@
-export { MYNAUI_METADATA } from './mynaui.metadata';
-export type { IconMetadata } from './mynaui.metadata';
+// Re-export tất cả mynaui icons từ barrel file
+export * from './mynaui';

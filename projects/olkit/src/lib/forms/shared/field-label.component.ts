@@ -40,7 +40,7 @@ import {
             class="inline-flex cursor-help items-center text-body-subtle hover:text-heading"
             [title]="helpTooltip() || 'Trợ giúp'"
           >
-            <ol-icon name="question-circle" size="xs" />
+            <ol-icon name="lucide:help-circle" size="xs" />
           </span>
         }
       </label>

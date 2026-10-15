@@ -1,2 +1,2 @@
-export { SOLAR_METADATA } from './solar.metadata';
-export type { IconMetadata } from './solar.metadata';
+// Re-export tất cả solar icons từ barrel file
+export * from './solar';

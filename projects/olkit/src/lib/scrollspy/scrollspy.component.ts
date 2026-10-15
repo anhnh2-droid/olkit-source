@@ -81,8 +81,8 @@ export type OlScrollspyOrientation = 'vertical' | 'horizontal';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OlScrollspy {
-  private readonly elementRef = inject(ElementRef);
-  private readonly destroyRef = inject(DestroyRef);
+  private readonly elementRef: ElementRef;
+  private readonly destroyRef: DestroyRef;
 
   readonly items = input<OlScrollspyItem[]>([]);
   readonly orientation = input<OlScrollspyOrientation>('vertical');
@@ -119,6 +119,15 @@ export class OlScrollspy {
   private observer: IntersectionObserver | null = null;
 
   constructor() {
+
+
+    // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
+
+
+    this.elementRef = inject(ElementRef);
+
+
+    this.destroyRef = inject(DestroyRef);
     effect(() => {
       const list = this.items();
       const margin = this.rootMargin();

@@ -4,12 +4,13 @@ import {
   computed,
   effect,
   inject,
+  Injector,
   input,
   signal,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SafeHtml } from '@angular/platform-browser';
-import { OlIconService } from './icon.service';
+import { OL_ICONS, OlIconService } from './icon.service';
 
 /**
  * Icon nhiều màu — không được áp class màu đè lên.
@@ -96,7 +97,7 @@ export type IconVariant =
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OlIcon {
-  private readonly iconService = inject(OlIconService);
+  private readonly iconService: OlIconService;
 
   readonly name = input.required<string>();
   readonly size = input<IconSize>('base');
@@ -115,6 +116,44 @@ export class OlIcon {
   });
 
   constructor() {
+    this.iconService = inject(OlIconService);
+
+    // Thu thập OL_ICONS từ injector hiện tại và tất cả các tầng injector cha (tránh bị shadowing khi component con tự provide)
+    let currentInjector: Injector | null = inject(Injector);
+    const seenGroups = new Set<unknown>();
+
+    while (currentInjector) {
+      try {
+        const groups = currentInjector.get(OL_ICONS, null, { optional: true, self: true });
+        if (groups && Array.isArray(groups)) {
+          for (const group of groups) {
+            if (group && typeof group === 'object' && !seenGroups.has(group)) {
+              seenGroups.add(group);
+              this.iconService.register(group as Record<string, string>);
+            }
+          }
+        }
+      } catch {}
+
+      const parentInj: any =
+        (currentInjector as any).parent ||
+        (currentInjector as any)._parent ||
+        null;
+      if (!parentInj || parentInj === currentInjector) break;
+      currentInjector = parentInj;
+    }
+
+    // Fallback inject trực tiếp thông thường
+    const directLocal = inject(OL_ICONS, { optional: true });
+    if (directLocal && Array.isArray(directLocal)) {
+      for (const group of directLocal) {
+        if (group && !seenGroups.has(group)) {
+          seenGroups.add(group);
+          this.iconService.register(group as Record<string, string>);
+        }
+      }
+    }
+
     effect(() => {
       const n = this.name();
       const v = this.variant();

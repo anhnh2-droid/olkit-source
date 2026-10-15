@@ -3,7 +3,8 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { OlBadge } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -32,6 +33,7 @@ import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/do
   ],
   templateUrl: './badge-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ lucide_info })]
 })
 export class BadgeDocComponent {
   /**
@@ -157,6 +159,7 @@ export class BadgeDemoComponent {}`;
 
   readonly removableTs = `import { Component, signal } from '@angular/core';
 import { OlBadge } from '@edmicro/olkit';
+import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({
   selector: 'app-removable-badge-demo',

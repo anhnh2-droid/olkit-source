@@ -1,0 +1,1420 @@
+[
+  {
+    "file": "modules\\docs\\dropdown-doc\\dropdown-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_settings",
+        "lucide_book_open",
+        "lucide_earth",
+        "lucide_x",
+        "lucide_cog",
+        "lucide_rocket",
+        "lucide_mail",
+        "lucide_chevron_down",
+        "lucide_list",
+        "lucide_delete",
+        "lucide_pen",
+        "lucide_credit_card",
+        "lucide_info",
+        "lucide_bold",
+        "lucide_plus",
+        "lucide_chart_pie",
+        "lucide_headphones"
+      ],
+      "mynaui": [
+        "mynaui_dots_vertical"
+      ],
+      "olkit": [],
+      "other": [
+        "more_vert",
+        "logout",
+        "export",
+        "moon",
+        "letter",
+        "folder",
+        "eye",
+        "file_text",
+        "chat_square",
+        "download",
+        "pen",
+        "layers",
+        "users_group_rounded",
+        "calendar",
+        "lock",
+        "settings",
+        "check_circle_filled",
+        "user",
+        "bell",
+        "palette"
+      ]
+    },
+    "imports": [
+      "import { lucide_bold, lucide_book_open, lucide_chart_pie, lucide_chevron_down, lucide_cog, lucide_credit_card, lucide_delete, lucide_earth, lucide_headphones, lucide_info, lucide_list, lucide_mail, lucide_pen, lucide_plus, lucide_rocket, lucide_settings, lucide_x } from '@edmicro/olkit-icons/lucide';",
+      "import { mynaui_dots_vertical } from '@edmicro/olkit-icons/mynaui';"
+    ],
+    "providers": "provideOlIcons({ lucide_bold, lucide_book_open, lucide_chart_pie, lucide_chevron_down, lucide_cog, lucide_credit_card, lucide_delete, lucide_earth, lucide_headphones, lucide_info, lucide_list, lucide_mail, lucide_pen, lucide_plus, lucide_rocket, lucide_settings, lucide_x, mynaui_dots_vertical })"
+  },
+  {
+    "file": "modules\\docs\\tabs-doc\\tabs-doc.component.ts",
+    "icons": {
+      "solar": [
+        "solar_monitor_linear"
+      ],
+      "lucide": [
+        "lucide_info",
+        "lucide_headphones",
+        "lucide_file_text",
+        "lucide_cog"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "check_circle",
+        "home",
+        "download",
+        "check_circle_filled",
+        "book",
+        "user_circle",
+        "layers"
+      ]
+    },
+    "imports": [
+      "import { solar_monitor_linear } from '@edmicro/olkit-icons/solar';",
+      "import { lucide_cog, lucide_file_text, lucide_headphones, lucide_info } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_cog, lucide_file_text, lucide_headphones, lucide_info, solar_monitor_linear })"
+  },
+  {
+    "file": "modules\\docs\\bottom-nav-doc\\bottom-nav-doc.component.ts",
+    "icons": {
+      "solar": [
+        "solar_microphone_linear",
+        "solar_shuffle_linear",
+        "solar_phone_linear"
+      ],
+      "lucide": [
+        "lucide_settings",
+        "lucide_chevron_left",
+        "lucide_list",
+        "lucide_chevron_right",
+        "lucide_users",
+        "lucide_clock",
+        "lucide_plus",
+        "lucide_wallet"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "notebook",
+        "document",
+        "user_circle",
+        "maximize_2",
+        "file_text",
+        "chat_line",
+        "message_circle",
+        "info",
+        "layers",
+        "skip_forward",
+        "home",
+        "video",
+        "bookmark",
+        "smile",
+        "refresh_cw",
+        "user",
+        "volume_2"
+      ]
+    },
+    "imports": [
+      "import { solar_microphone_linear, solar_phone_linear, solar_shuffle_linear } from '@edmicro/olkit-icons/solar';",
+      "import { lucide_chevron_left, lucide_chevron_right, lucide_clock, lucide_list, lucide_plus, lucide_settings, lucide_users, lucide_wallet } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_chevron_left, lucide_chevron_right, lucide_clock, lucide_list, lucide_plus, lucide_settings, lucide_users, lucide_wallet, solar_microphone_linear, solar_phone_linear, solar_shuffle_linear })"
+  },
+  {
+    "file": "modules\\docs\\navbar-doc\\navbar-doc.component.ts",
+    "icons": {
+      "solar": [
+        "solar_bell_linear",
+        "solar_logout_2_linear",
+        "solar_alt_arrow_down_linear",
+        "solar_user_circle_linear",
+        "solar_monitor_linear",
+        "solar_phone_linear",
+        "solar_hamburger_menu_linear"
+      ],
+      "lucide": [
+        "lucide_search",
+        "lucide_earth",
+        "lucide_chevron_down",
+        "lucide_pen",
+        "lucide_file_text",
+        "lucide_sparkles",
+        "lucide_users",
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "inbox",
+        "moon",
+        "square_academic_cap",
+        "book",
+        "layers",
+        "home",
+        "bell"
+      ]
+    },
+    "imports": [
+      "import { solar_alt_arrow_down_linear, solar_bell_linear, solar_hamburger_menu_linear, solar_logout_2_linear, solar_monitor_linear, solar_phone_linear, solar_user_circle_linear } from '@edmicro/olkit-icons/solar';",
+      "import { lucide_chevron_down, lucide_earth, lucide_file_text, lucide_info, lucide_pen, lucide_search, lucide_sparkles, lucide_users } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_chevron_down, lucide_earth, lucide_file_text, lucide_info, lucide_pen, lucide_search, lucide_sparkles, lucide_users, solar_alt_arrow_down_linear, solar_bell_linear, solar_hamburger_menu_linear, solar_logout_2_linear, solar_monitor_linear, solar_phone_linear, solar_user_circle_linear })"
+  },
+  {
+    "file": "modules\\docs\\sidebar-doc\\sidebar-doc.component.ts",
+    "icons": {
+      "solar": [
+        "solar_database_linear",
+        "solar_sort_linear"
+      ],
+      "lucide": [
+        "lucide_search",
+        "lucide_settings",
+        "lucide_earth",
+        "lucide_chevron_down",
+        "lucide_info",
+        "lucide_chart_bar",
+        "lucide_store",
+        "lucide_headphones"
+      ],
+      "mynaui": [
+        "mynaui_users_group"
+      ],
+      "olkit": [],
+      "other": [
+        "notebook",
+        "inbox",
+        "user_circle",
+        "folder",
+        "calculator",
+        "question_circle",
+        "book",
+        "info",
+        "layers",
+        "home",
+        "bookmark",
+        "widget",
+        "check_circle_filled",
+        "alt_arrow_right"
+      ]
+    },
+    "imports": [
+      "import { solar_database_linear, solar_sort_linear } from '@edmicro/olkit-icons/solar';",
+      "import { lucide_chart_bar, lucide_chevron_down, lucide_earth, lucide_headphones, lucide_info, lucide_search, lucide_settings, lucide_store } from '@edmicro/olkit-icons/lucide';",
+      "import { mynaui_users_group } from '@edmicro/olkit-icons/mynaui';"
+    ],
+    "providers": "provideOlIcons({ lucide_chart_bar, lucide_chevron_down, lucide_earth, lucide_headphones, lucide_info, lucide_search, lucide_settings, lucide_store, mynaui_users_group, solar_database_linear, solar_sort_linear })"
+  },
+  {
+    "file": "modules\\docs\\icon-shape-doc\\icon-shape-doc.component.ts",
+    "icons": {
+      "solar": [
+        "solar_chart_linear",
+        "solar_play_linear"
+      ],
+      "lucide": [
+        "lucide_play",
+        "lucide_clock",
+        "lucide_check"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "folder",
+        "star",
+        "download",
+        "bookmark",
+        "bell",
+        "user"
+      ]
+    },
+    "imports": [
+      "import { solar_chart_linear, solar_play_linear } from '@edmicro/olkit-icons/solar';",
+      "import { lucide_check, lucide_clock, lucide_play } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_check, lucide_clock, lucide_play, solar_chart_linear, solar_play_linear })"
+  },
+  {
+    "file": "modules\\docs\\buttons-doc\\buttons-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info",
+        "lucide_plus",
+        "lucide_file_text",
+        "lucide_shield_check"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "refresh_cw",
+        "arrow_down",
+        "arrow_left",
+        "arrow_right",
+        "maximize_2",
+        "close_circle_filled",
+        "layers",
+        "heart"
+      ]
+    },
+    "imports": [
+      "import { lucide_file_text, lucide_info, lucide_plus, lucide_shield_check } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_file_text, lucide_info, lucide_plus, lucide_shield_check })"
+  },
+  {
+    "file": "modules\\docs\\breadcrumb-doc\\breadcrumb-doc.component.ts",
+    "icons": {
+      "solar": [
+        "solar_database_linear",
+        "solar_monitor_linear"
+      ],
+      "lucide": [
+        "lucide_info",
+        "lucide_chevron_down",
+        "lucide_chevron_right",
+        "lucide_chevron_left"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "home",
+        "code",
+        "layers"
+      ]
+    },
+    "imports": [
+      "import { solar_database_linear, solar_monitor_linear } from '@edmicro/olkit-icons/solar';",
+      "import { lucide_chevron_down, lucide_chevron_left, lucide_chevron_right, lucide_info } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_chevron_down, lucide_chevron_left, lucide_chevron_right, lucide_info, solar_database_linear, solar_monitor_linear })"
+  },
+  {
+    "file": "modules\\docs\\stepper-doc\\stepper-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info",
+        "lucide_chevron_right",
+        "lucide_clock",
+        "lucide_check",
+        "lucide_chevron_left"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "check_circle_filled",
+        "user",
+        "layers",
+        "lock"
+      ]
+    },
+    "imports": [
+      "import { lucide_check, lucide_chevron_left, lucide_chevron_right, lucide_clock, lucide_info } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_check, lucide_chevron_left, lucide_chevron_right, lucide_clock, lucide_info })"
+  },
+  {
+    "file": "modules\\docs\\button-group-doc\\button-group-doc.component.ts",
+    "icons": {
+      "solar": [
+        "solar_qr_code_linear"
+      ],
+      "lucide": [
+        "lucide_mail",
+        "lucide_info",
+        "lucide_chevron_down",
+        "lucide_plus",
+        "lucide_chevron_right",
+        "lucide_chevron_left",
+        "lucide_minus"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "file_text",
+        "more_vert",
+        "layers",
+        "download",
+        "bookmark"
+      ]
+    },
+    "imports": [
+      "import { solar_qr_code_linear } from '@edmicro/olkit-icons/solar';",
+      "import { lucide_chevron_down, lucide_chevron_left, lucide_chevron_right, lucide_info, lucide_mail, lucide_minus, lucide_plus } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_chevron_down, lucide_chevron_left, lucide_chevron_right, lucide_info, lucide_mail, lucide_minus, lucide_plus, solar_qr_code_linear })"
+  },
+  {
+    "file": "modules\\docs\\list-group-doc\\list-group-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_play",
+        "lucide_info",
+        "lucide_pen",
+        "lucide_message_circle",
+        "lucide_file_text"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "star",
+        "inbox",
+        "document",
+        "alt_arrow_right",
+        "arrow_right",
+        "book",
+        "bell",
+        "layers",
+        "lock"
+      ]
+    },
+    "imports": [
+      "import { lucide_file_text, lucide_info, lucide_message_circle, lucide_pen, lucide_play } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_file_text, lucide_info, lucide_message_circle, lucide_pen, lucide_play })"
+  },
+  {
+    "file": "modules\\docs\\forms-doc\\forms-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_arrow_right",
+        "lucide_info",
+        "lucide_chevron_down",
+        "lucide_plus",
+        "lucide_minus"
+      ],
+      "mynaui": [
+        "mynaui_google"
+      ],
+      "olkit": [],
+      "other": [
+        "letter",
+        "magnifer",
+        "book",
+        "close_circle_filled",
+        "layers"
+      ]
+    },
+    "imports": [
+      "import { lucide_arrow_right, lucide_chevron_down, lucide_info, lucide_minus, lucide_plus } from '@edmicro/olkit-icons/lucide';",
+      "import { mynaui_google } from '@edmicro/olkit-icons/mynaui';"
+    ],
+    "providers": "provideOlIcons({ lucide_arrow_right, lucide_chevron_down, lucide_info, lucide_minus, lucide_plus, mynaui_google })"
+  },
+  {
+    "file": "modules\\docs\\checkbox-radio-doc\\checkbox-radio-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [
+        "mynaui_store",
+        "mynaui_box"
+      ],
+      "olkit": [],
+      "other": [
+        "star",
+        "subject_card",
+        "ruler",
+        "mon_hoc",
+        "shipping",
+        "layers",
+        "teacher"
+      ]
+    },
+    "imports": [
+      "import { lucide_info } from '@edmicro/olkit-icons/lucide';",
+      "import { mynaui_box, mynaui_store } from '@edmicro/olkit-icons/mynaui';"
+    ],
+    "providers": "provideOlIcons({ lucide_info, mynaui_box, mynaui_store })"
+  },
+  {
+    "file": "modules\\docs\\table-doc\\table-doc.component.ts",
+    "icons": {
+      "solar": [
+        "solar_filter_linear"
+      ],
+      "lucide": [
+        "lucide_search",
+        "lucide_info",
+        "lucide_chevron_down",
+        "lucide_delete",
+        "lucide_plus"
+      ],
+      "mynaui": [
+        "mynaui_edit"
+      ],
+      "olkit": [],
+      "other": [
+        "calendar",
+        "layers"
+      ]
+    },
+    "imports": [
+      "import { solar_filter_linear } from '@edmicro/olkit-icons/solar';",
+      "import { lucide_chevron_down, lucide_delete, lucide_info, lucide_plus, lucide_search } from '@edmicro/olkit-icons/lucide';",
+      "import { mynaui_edit } from '@edmicro/olkit-icons/mynaui';"
+    ],
+    "providers": "provideOlIcons({ lucide_chevron_down, lucide_delete, lucide_info, lucide_plus, lucide_search, mynaui_edit, solar_filter_linear })"
+  },
+  {
+    "file": "modules\\docs\\card-doc\\card-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "download",
+        "widget",
+        "user",
+        "layers"
+      ]
+    },
+    "imports": [
+      "import { lucide_info } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_info })"
+  },
+  {
+    "file": "modules\\docs\\timepicker-doc\\timepicker-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info",
+        "lucide_chevron_down"
+      ],
+      "mynaui": [
+        "mynaui_chevron_up"
+      ],
+      "olkit": [],
+      "other": [
+        "arrow_right",
+        "layers"
+      ]
+    },
+    "imports": [
+      "import { lucide_chevron_down, lucide_info } from '@edmicro/olkit-icons/lucide';",
+      "import { mynaui_chevron_up } from '@edmicro/olkit-icons/mynaui';"
+    ],
+    "providers": "provideOlIcons({ lucide_chevron_down, lucide_info, mynaui_chevron_up })"
+  },
+  {
+    "file": "modules\\docs\\chat-bubble-doc\\chat-bubble-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_message_circle",
+        "lucide_info",
+        "lucide_sparkles"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    },
+    "imports": [
+      "import { lucide_info, lucide_message_circle, lucide_sparkles } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_info, lucide_message_circle, lucide_sparkles })"
+  },
+  {
+    "file": "modules\\docs\\speed-dial-doc\\speed-dial-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info",
+        "lucide_printer"
+      ],
+      "mynaui": [
+        "mynaui_share"
+      ],
+      "olkit": [],
+      "other": [
+        "download",
+        "bookmark",
+        "layers"
+      ]
+    },
+    "imports": [
+      "import { lucide_info, lucide_printer } from '@edmicro/olkit-icons/lucide';",
+      "import { mynaui_share } from '@edmicro/olkit-icons/mynaui';"
+    ],
+    "providers": "provideOlIcons({ lucide_info, lucide_printer, mynaui_share })"
+  },
+  {
+    "file": "modules\\docs\\tree-doc\\tree-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info",
+        "lucide_delete"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "inbox",
+        "check_circle_filled",
+        "pen",
+        "layers"
+      ]
+    },
+    "imports": [
+      "import { lucide_delete, lucide_info } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_delete, lucide_info })"
+  },
+  {
+    "file": "modules\\docs\\blocks-doc\\blocks-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_chart_bar"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "folder",
+        "more_vert",
+        "arrow_up",
+        "check_circle_filled",
+        "image"
+      ]
+    },
+    "imports": [
+      "import { lucide_chart_bar } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_chart_bar })"
+  },
+  {
+    "file": "modules\\layout\\layout.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_menu"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "search",
+        "moon",
+        "close_circle_filled",
+        "sun",
+        "palette"
+      ]
+    },
+    "imports": [
+      "import { lucide_menu } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_menu })"
+  },
+  {
+    "file": "modules\\docs\\device-mockup-doc\\device-mockup-doc.component.ts",
+    "icons": {
+      "solar": [
+        "solar_monitor_linear"
+      ],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "square_academic_cap",
+        "layers"
+      ]
+    },
+    "imports": [
+      "import { solar_monitor_linear } from '@edmicro/olkit-icons/solar';",
+      "import { lucide_info } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_info, solar_monitor_linear })"
+  },
+  {
+    "file": "modules\\docs\\jumbotron-doc\\jumbotron-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "image",
+        "layers",
+        "star"
+      ]
+    },
+    "imports": [
+      "import { lucide_info } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_info })"
+  },
+  {
+    "file": "modules\\docs\\range-slider-doc\\range-slider-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info",
+        "lucide_type"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    },
+    "imports": [
+      "import { lucide_info, lucide_type } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_info, lucide_type })"
+  },
+  {
+    "file": "modules\\docs\\alert-doc\\alert-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "star",
+        "layers"
+      ]
+    },
+    "imports": [
+      "import { lucide_info } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_info })"
+  },
+  {
+    "file": "modules\\docs\\carousel-doc\\carousel-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "image",
+        "layers"
+      ]
+    },
+    "imports": [
+      "import { lucide_info } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_info })"
+  },
+  {
+    "file": "modules\\docs\\chart-doc\\chart-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_chart_bar",
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    },
+    "imports": [
+      "import { lucide_chart_bar, lucide_info } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_chart_bar, lucide_info })"
+  },
+  {
+    "file": "modules\\docs\\gallery-doc\\gallery-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "image",
+        "layers"
+      ]
+    },
+    "imports": [
+      "import { lucide_info } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_info })"
+  },
+  {
+    "file": "modules\\docs\\progress-doc\\progress-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_chart_bar",
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    },
+    "imports": [
+      "import { lucide_chart_bar, lucide_info } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_chart_bar, lucide_info })"
+  },
+  {
+    "file": "modules\\docs\\timeline-doc\\timeline-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info",
+        "lucide_clock"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    },
+    "imports": [
+      "import { lucide_clock, lucide_info } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_clock, lucide_info })"
+  },
+  {
+    "file": "modules\\docs\\toast-doc\\toast-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers",
+        "danger_triangle",
+        "user"
+      ]
+    },
+    "imports": [
+      "import { lucide_info } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_info })"
+  },
+  {
+    "file": "modules\\docs\\utilities-doc\\utilities-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers",
+        "danger_triangle",
+        "inbox"
+      ]
+    },
+    "imports": [
+      "import { lucide_info } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_info })"
+  },
+  {
+    "file": "modules\\onluyenv4\\features\\home\\pages\\home-student\\trending-tests\\trending-tests.ts",
+    "icons": {
+      "solar": [
+        "solar_clock_circle_bold"
+      ],
+      "lucide": [],
+      "mynaui": [
+        "mynaui_chevron_down",
+        "mynaui_fire"
+      ],
+      "olkit": [],
+      "other": [
+        "arrow_right"
+      ]
+    },
+    "imports": [
+      "import { solar_clock_circle_bold } from '@edmicro/olkit-icons/solar';",
+      "import { mynaui_chevron_down, mynaui_fire } from '@edmicro/olkit-icons/mynaui';"
+    ],
+    "providers": "provideOlIcons({ mynaui_chevron_down, mynaui_fire, solar_clock_circle_bold })"
+  },
+  {
+    "file": "modules\\onluyenv4\\layouts\\main-layout\\pattern-picker\\pattern-picker.ts",
+    "icons": {
+      "solar": [
+        "solar_alt_arrow_left_linear",
+        "solar_close_circle_linear",
+        "solar_palette_2_linear",
+        "solar_alt_arrow_right_linear"
+      ],
+      "lucide": [],
+      "mynaui": [],
+      "olkit": [],
+      "other": []
+    },
+    "imports": [
+      "import { solar_alt_arrow_left_linear, solar_alt_arrow_right_linear, solar_close_circle_linear, solar_palette_2_linear } from '@edmicro/olkit-icons/solar';"
+    ],
+    "providers": "provideOlIcons({ solar_alt_arrow_left_linear, solar_alt_arrow_right_linear, solar_close_circle_linear, solar_palette_2_linear })"
+  },
+  {
+    "file": "modules\\docs\\autocomplete-doc\\autocomplete-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    },
+    "imports": [
+      "import { lucide_info } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_info })"
+  },
+  {
+    "file": "modules\\docs\\badge-doc\\badge-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    },
+    "imports": [
+      "import { lucide_info } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_info })"
+  },
+  {
+    "file": "modules\\docs\\clipboard-doc\\clipboard-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    },
+    "imports": [
+      "import { lucide_info } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_info })"
+  },
+  {
+    "file": "modules\\docs\\collapse-doc\\collapse-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    },
+    "imports": [
+      "import { lucide_info } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_info })"
+  },
+  {
+    "file": "modules\\docs\\datepicker-doc\\datepicker-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    },
+    "imports": [
+      "import { lucide_info } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_info })"
+  },
+  {
+    "file": "modules\\docs\\drawer-doc\\drawer-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    },
+    "imports": [
+      "import { lucide_info } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_info })"
+  },
+  {
+    "file": "modules\\docs\\footer-doc\\footer-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    },
+    "imports": [
+      "import { lucide_info } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_info })"
+  },
+  {
+    "file": "modules\\docs\\kbd-doc\\kbd-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    },
+    "imports": [
+      "import { lucide_info } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_info })"
+  },
+  {
+    "file": "modules\\docs\\modal-doc\\modal-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers",
+        "notebook"
+      ]
+    },
+    "imports": [
+      "import { lucide_info } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_info })"
+  },
+  {
+    "file": "modules\\docs\\pagination-doc\\pagination-doc.component.ts",
+    "icons": {
+      "solar": [
+        "solar_monitor_linear"
+      ],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    },
+    "imports": [
+      "import { solar_monitor_linear } from '@edmicro/olkit-icons/solar';",
+      "import { lucide_info } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_info, solar_monitor_linear })"
+  },
+  {
+    "file": "modules\\docs\\popover-doc\\popover-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    },
+    "imports": [
+      "import { lucide_info } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_info })"
+  },
+  {
+    "file": "modules\\docs\\rating-doc\\rating-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    },
+    "imports": [
+      "import { lucide_info } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_info })"
+  },
+  {
+    "file": "modules\\docs\\skeleton-doc\\skeleton-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    },
+    "imports": [
+      "import { lucide_info } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_info })"
+  },
+  {
+    "file": "modules\\docs\\spinner-doc\\spinner-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    },
+    "imports": [
+      "import { lucide_info } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_info })"
+  },
+  {
+    "file": "modules\\docs\\toggle-doc\\toggle-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    },
+    "imports": [
+      "import { lucide_info } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_info })"
+  },
+  {
+    "file": "modules\\docs\\tooltip-doc\\tooltip-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_delete",
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    },
+    "imports": [
+      "import { lucide_delete, lucide_info } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_delete, lucide_info })"
+  },
+  {
+    "file": "modules\\onluyenv4\\features\\home\\pages\\home-student\\home-hero\\home-hero.ts",
+    "icons": {
+      "solar": [
+        "solar_lightbulb_bold"
+      ],
+      "lucide": [],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "arrow_right"
+      ]
+    },
+    "imports": [
+      "import { solar_lightbulb_bold } from '@edmicro/olkit-icons/solar';"
+    ],
+    "providers": "provideOlIcons({ solar_lightbulb_bold })"
+  },
+  {
+    "file": "modules\\onluyenv4\\features\\streak\\pages\\streak\\streak.ts",
+    "icons": {
+      "solar": [
+        "solar_medal_ribbon_star_bold"
+      ],
+      "lucide": [],
+      "mynaui": [
+        "mynaui_fire",
+        "mynaui_calendar"
+      ],
+      "olkit": [],
+      "other": []
+    },
+    "imports": [
+      "import { solar_medal_ribbon_star_bold } from '@edmicro/olkit-icons/solar';",
+      "import { mynaui_calendar, mynaui_fire } from '@edmicro/olkit-icons/mynaui';"
+    ],
+    "providers": "provideOlIcons({ mynaui_calendar, mynaui_fire, solar_medal_ribbon_star_bold })"
+  },
+  {
+    "file": "modules\\onluyenv4\\layouts\\main-layout\\headerbar\\headerbar.ts",
+    "icons": {
+      "solar": [
+        "solar_fire_bold_duotone",
+        "solar_bell_bold_duotone"
+      ],
+      "lucide": [],
+      "mynaui": [],
+      "olkit": [],
+      "other": []
+    },
+    "imports": [
+      "import { solar_bell_bold_duotone, solar_fire_bold_duotone } from '@edmicro/olkit-icons/solar';"
+    ],
+    "providers": "provideOlIcons({ solar_bell_bold_duotone, solar_fire_bold_duotone })"
+  },
+  {
+    "file": "modules\\docs\\accordion-doc\\accordion-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    },
+    "imports": [
+      "import { lucide_info } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_info })"
+  },
+  {
+    "file": "modules\\docs\\avatar-doc\\avatar-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    },
+    "imports": [
+      "import { lucide_info } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_info })"
+  },
+  {
+    "file": "modules\\docs\\banner-doc\\banner-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    },
+    "imports": [
+      "import { lucide_info } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_info })"
+  },
+  {
+    "file": "modules\\onluyenv4\\features\\reports\\pages\\reports\\student-result-table\\student-result-table.ts",
+    "icons": {
+      "solar": [
+        "solar_sort_vertical_bold_duotone",
+        "solar_filter_bold_duotone"
+      ],
+      "lucide": [],
+      "mynaui": [],
+      "olkit": [],
+      "other": []
+    },
+    "imports": [
+      "import { solar_filter_bold_duotone, solar_sort_vertical_bold_duotone } from '@edmicro/olkit-icons/solar';"
+    ],
+    "providers": "provideOlIcons({ solar_filter_bold_duotone, solar_sort_vertical_bold_duotone })"
+  },
+  {
+    "file": "modules\\onluyenv4\\layouts\\main-layout\\headerbar\\streak-menu\\streak-menu.ts",
+    "icons": {
+      "solar": [
+        "solar_fire_bold_duotone"
+      ],
+      "lucide": [],
+      "mynaui": [
+        "mynaui_chevron_right"
+      ],
+      "olkit": [],
+      "other": []
+    },
+    "imports": [
+      "import { solar_fire_bold_duotone } from '@edmicro/olkit-icons/solar';",
+      "import { mynaui_chevron_right } from '@edmicro/olkit-icons/mynaui';"
+    ],
+    "providers": "provideOlIcons({ mynaui_chevron_right, solar_fire_bold_duotone })"
+  },
+  {
+    "file": "modules\\onluyenv4\\shared\\components\\page-state\\page-state.ts",
+    "icons": {
+      "solar": [
+        "solar_refresh_bold_duotone",
+        "solar_danger_triangle_bold_duotone"
+      ],
+      "lucide": [],
+      "mynaui": [],
+      "olkit": [],
+      "other": []
+    },
+    "imports": [
+      "import { solar_danger_triangle_bold_duotone, solar_refresh_bold_duotone } from '@edmicro/olkit-icons/solar';"
+    ],
+    "providers": "provideOlIcons({ solar_danger_triangle_bold_duotone, solar_refresh_bold_duotone })"
+  },
+  {
+    "file": "modules\\docs\\app-header-doc\\app-header-doc.component.ts",
+    "icons": {
+      "solar": [
+        "solar_bell_bold_duotone"
+      ],
+      "lucide": [],
+      "mynaui": [],
+      "olkit": [],
+      "other": []
+    },
+    "imports": [
+      "import { solar_bell_bold_duotone } from '@edmicro/olkit-icons/solar';"
+    ],
+    "providers": "provideOlIcons({ solar_bell_bold_duotone })"
+  },
+  {
+    "file": "modules\\docs\\colors-doc\\colors-doc.component.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_check"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": []
+    },
+    "imports": [
+      "import { lucide_check } from '@edmicro/olkit-icons/lucide';"
+    ],
+    "providers": "provideOlIcons({ lucide_check })"
+  },
+  {
+    "file": "modules\\docs\\file-upload-doc\\file-upload-doc.component.ts",
+    "icons": {
+      "solar": [
+        "solar_play_linear"
+      ],
+      "lucide": [],
+      "mynaui": [],
+      "olkit": [],
+      "other": []
+    },
+    "imports": [
+      "import { solar_play_linear } from '@edmicro/olkit-icons/solar';"
+    ],
+    "providers": "provideOlIcons({ solar_play_linear })"
+  },
+  {
+    "file": "modules\\docs\\floating-label-doc\\floating-matrix.component.ts",
+    "icons": {
+      "solar": [
+        "solar_user_linear"
+      ],
+      "lucide": [],
+      "mynaui": [],
+      "olkit": [],
+      "other": []
+    },
+    "imports": [
+      "import { solar_user_linear } from '@edmicro/olkit-icons/solar';"
+    ],
+    "providers": "provideOlIcons({ solar_user_linear })"
+  },
+  {
+    "file": "modules\\onluyenv4\\features\\home\\pages\\home-student\\explore-card\\explore-card.ts",
+    "icons": {
+      "solar": [],
+      "lucide": [],
+      "mynaui": [
+        "mynaui_arrow_right"
+      ],
+      "olkit": [],
+      "other": []
+    },
+    "imports": [
+      "import { mynaui_arrow_right } from '@edmicro/olkit-icons/mynaui';"
+    ],
+    "providers": "provideOlIcons({ mynaui_arrow_right })"
+  }
+]

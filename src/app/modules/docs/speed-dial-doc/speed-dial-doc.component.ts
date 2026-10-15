@@ -6,7 +6,9 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { OlSpeedDial, OlSpeedDialItem, SpeedDialAction, SpeedDialDirection, SpeedDialType, SpeedDialTrigger, SpeedDialColor, OlToastService,  } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { lucide_printer } from '@edmicro/olkit-icons/lucide';
+import { mynaui_share } from '@edmicro/olkit-icons/mynaui';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -31,6 +33,7 @@ import {
   ],
   templateUrl: './speed-dial-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ lucide_printer, mynaui_share })]
 })
 export class SpeedDialDocComponent {
   private readonly toast = inject(OlToastService);

@@ -4,7 +4,8 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule, FormControl } from '@angular/forms';
 import { OlDatepicker, OlDateRangePicker, DatepickerPreset, DateRange, formatDate, OlInput, OlSelect, OlTimepicker, type FieldSize, type SelectOption,  } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocPlaygroundComponent,
@@ -37,6 +38,7 @@ import {
   ],
   templateUrl: './datepicker-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ lucide_info })]
 })
 export class DatepickerDocComponent {
   readonly floatingDatepickerHtml = `<ol-datepicker label="Ngày thi" [floatingLabel]="true" />
@@ -462,6 +464,7 @@ export class ExampleComponent {
   readonly reactiveTs = `import { Component } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { OlDatepicker } from '@edmicro/olkit';
+import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({
   selector: 'app-example',

@@ -19,7 +19,7 @@ import { OlIcon } from '@edmicro/olkit-icons';
           <span class="text-xs text-body-subtle">Figma Token: #3279:21066</span>
         </div>
         <div class="flex items-center gap-3">
-          <ol-icon name="paint" size="xl" class="text-fg-brand" />
+          <ol-icon name="palette" size="xl" class="text-fg-brand" />
           <h1 class="text-3xl font-extrabold tracking-tight text-heading">
             Minh hoạ (Illustrations)
           </h1>

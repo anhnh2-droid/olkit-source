@@ -14,7 +14,7 @@ import { OlBreadcrumb } from '../breadcrumb/breadcrumb.component';
 import { OlBreadcrumbItem } from '../breadcrumb/breadcrumb-item.component';
 import { OlButton } from '../button/button.component';
 import { OlDropdown } from '../dropdown/dropdown.component';
-import { OlIcon } from '@edmicro/olkit-icons';
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { OlInput } from '../forms/input/input.component';
 import {
   OlAppHeaderActionsDef,
@@ -69,9 +69,21 @@ import type {
   // `contents`: host không tạo hộp — `<header>` là con trực tiếp của cột
   // trang. Host là khối cao đúng bằng header thì `sticky` không có chỗ dính.
   host: { class: 'contents' },
+  providers: [
+    provideOlIcons({
+      'solar:arrow-left-linear': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 6l-6 6l6 6"/></svg>',
+      'solar:magnifier-linear': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="m20 20l-3-3"/></svg>',
+    }),
+  ],
 })
 export class OlAppHeader {
-  private readonly router = inject(Router, { optional: true });
+
+  constructor() {
+    // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
+    this.router = inject(Router, { optional: true });
+  }
+
+  private readonly router: Router | null;
 
   readonly variant = input<AppHeaderVariant>('plain');
   readonly size = input<AppHeaderSize>('base');

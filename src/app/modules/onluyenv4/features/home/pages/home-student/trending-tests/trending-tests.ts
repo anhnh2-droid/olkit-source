@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
 import { OlSkeleton } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { mynaui_chevron_down, mynaui_fire } from '@edmicro/olkit-icons/mynaui';
+import { solar_clock_circle_bold } from '@edmicro/olkit-icons/solar';
 
 /** Một bài kiểm tra trong dải "thịnh hành". */
 export interface TrendingTest {
@@ -40,6 +42,7 @@ export interface TrendingTest {
   templateUrl: './trending-tests.html',
   styleUrl: './trending-tests.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ mynaui_chevron_down, mynaui_fire, solar_clock_circle_bold })]
 })
 export class TrendingTests {
   /** Danh sách bài kiểm tra, đã sắp theo độ thịnh hành. */

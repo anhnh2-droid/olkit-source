@@ -3,7 +3,8 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { OlStepper, OlStepItem, OlButton } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { lucide_check, lucide_chevron_left, lucide_chevron_right, lucide_clock, lucide_info } from '@edmicro/olkit-icons/lucide';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -33,6 +34,7 @@ import {
   ],
   templateUrl: './stepper-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ lucide_check, lucide_chevron_left, lucide_chevron_right, lucide_clock, lucide_info })]
 })
 export class StepperDocComponent {
   // ── Sự kiện đổi bước ─────────────────────────────────────────────
@@ -162,7 +164,7 @@ onStepChange(index: number): void {
 
   readonly defaultTs = `import { Component, signal } from '@angular/core';
 import { OlStepper, OlStepItem, OlButton } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-default-stepper-demo',
@@ -540,7 +542,8 @@ export class StepperStatesDemoComponent {}`;
 
   readonly fullFlowTs = `import { Component, signal } from '@angular/core';
 import { OlStepper, OlStepItem, OlButton } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
+import { lucide_check, lucide_chevron_left, lucide_chevron_right, lucide_clock, lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({
   selector: 'app-exam-flow-stepper-demo',

@@ -1,0 +1,82 @@
+[
+  {
+    "component": "app-header-doc",
+    "path": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\app-header-doc\\app-header-doc.component.ts",
+    "iconsAdded": 1,
+    "lucide": 0,
+    "solar": 1,
+    "mynaui": 0
+  },
+  {
+    "component": "checkbox-radio-doc",
+    "path": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\checkbox-radio-doc\\checkbox-radio-doc.component.ts",
+    "iconsAdded": 2,
+    "lucide": 0,
+    "solar": 0,
+    "mynaui": 2
+  },
+  {
+    "component": "dropdown-doc",
+    "path": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\dropdown-doc\\dropdown-doc.component.ts",
+    "iconsAdded": 1,
+    "lucide": 0,
+    "solar": 1,
+    "mynaui": 0
+  },
+  {
+    "component": "file-upload-doc",
+    "path": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\file-upload-doc\\file-upload-doc.component.ts",
+    "iconsAdded": 2,
+    "lucide": 0,
+    "solar": 2,
+    "mynaui": 0
+  },
+  {
+    "component": "floating-matrix",
+    "path": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\floating-label-doc\\floating-matrix.component.ts",
+    "iconsAdded": 1,
+    "lucide": 0,
+    "solar": 1,
+    "mynaui": 0
+  },
+  {
+    "component": "forms-doc",
+    "path": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\forms-doc\\forms-doc.component.ts",
+    "iconsAdded": 2,
+    "lucide": 1,
+    "solar": 0,
+    "mynaui": 1
+  },
+  {
+    "component": "navbar-doc",
+    "path": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\navbar-doc\\navbar-doc.component.ts",
+    "iconsAdded": 11,
+    "lucide": 0,
+    "solar": 11,
+    "mynaui": 0
+  },
+  {
+    "component": "range-slider-doc",
+    "path": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\range-slider-doc\\range-slider-doc.component.ts",
+    "iconsAdded": 1,
+    "lucide": 1,
+    "solar": 0,
+    "mynaui": 0
+  },
+  {
+    "component": "speed-dial-doc",
+    "path": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\speed-dial-doc\\speed-dial-doc.component.ts",
+    "iconsAdded": 1,
+    "lucide": 0,
+    "solar": 0,
+    "mynaui": 1
+  },
+  {
+    "component": "timepicker-doc",
+    "path": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\timepicker-doc\\timepicker-doc.component.ts",
+    "iconsAdded": 1,
+    "lucide": 0,
+    "solar": 0,
+    "mynaui": 1
+  }
+]

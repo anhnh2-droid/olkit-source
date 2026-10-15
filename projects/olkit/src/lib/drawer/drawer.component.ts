@@ -16,7 +16,7 @@ import {
 import { OlFocusTrapService } from '../shared/services/focus-trap.service';
 import { OlOverlayContainer } from '../shared/services/overlay-container.service';
 import { OlDrawerHeader } from './drawer-header.component';
-import { OlIcon } from '@edmicro/olkit-icons';
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 
 /** Cạnh màn hình mà drawer trượt vào. Khớp Figma: Default/Navigation menu/
  *  With forms/Advanced/With alert/With list dùng cạnh trái–phải, Bottom dùng
@@ -32,11 +32,16 @@ export type DrawerSize = 'sm' | 'base' | 'lg' | 'xl' | 'full';
   imports: [OlIcon],
   templateUrl: './drawer.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    provideOlIcons({
+      'close': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg>',
+    }),
+  ],
 })
 export class OlDrawer {
-  private readonly focusTrap = inject(OlFocusTrapService);
-  private readonly overlayContainer = inject(OlOverlayContainer);
-  private readonly destroyRef = inject(DestroyRef);
+  private readonly focusTrap: OlFocusTrapService;
+  private readonly overlayContainer: OlOverlayContainer;
+  private readonly destroyRef: DestroyRef;
 
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
 
@@ -65,6 +70,18 @@ export class OlDrawer {
   readonly closed = output<void>();
 
   constructor() {
+
+
+    // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
+
+
+    this.focusTrap = inject(OlFocusTrapService);
+
+
+    this.overlayContainer = inject(OlOverlayContainer);
+
+
+    this.destroyRef = inject(DestroyRef);
     // Escape đóng drawer — chỉ gắn listener khi đang mở.
     /**
      * Vào ngăn xếp Escape khi mở, ra khi đóng.

@@ -4,7 +4,9 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {  } from '@edmicro/olkit';
-import { OlIconShape, IconShapeColor, IconShapeSize, IconShapeType, OlIcon, OlIconStack, provideOlIconsByName } from '@edmicro/olkit-icons';;
+import { OlIconShape, IconShapeColor, IconShapeSize, IconShapeType, OlIcon, OlIconStack, provideOlIcons } from '@edmicro/olkit-icons';
+import { solar_play_linear } from '@edmicro/olkit-icons/solar';
+import { lucide_chart_bar } from '@edmicro/olkit-icons/lucide';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
@@ -33,14 +35,10 @@ import {
     OlIconStack,
   ],
   providers: [
-    provideOlIconsByName([
-      'widget',
-      'layers',
-      'info',
-      'document',
-      'play',
-      'chart-bar',
-    ]),
+    provideOlIcons({
+      solar_play_linear,
+      lucide_chart_bar,
+    }),
   ],
   templateUrl: './icon-shape-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -141,6 +139,8 @@ export class IconShapeDemoComponent {}`;
 
   readonly statCardsTs = `import { Component } from '@angular/core';
 import { OlIconShape } from '@edmicro/olkit-icons';;
+import { solar_chart_linear, solar_play_linear } from '@edmicro/olkit-icons/solar';
+import { lucide_check, lucide_clock, lucide_play } from '@edmicro/olkit-icons/lucide';
 
 @Component({
   selector: 'app-stat-cards-demo',

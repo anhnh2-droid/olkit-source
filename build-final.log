@@ -1,0 +1,1416 @@
+
+> olkit-source@0.0.1 build
+> ng build
+
+❯ Building...
+✔ Building...
+Application bundle generation failed. [24.717 seconds] - 2026-10-15T04:29:43.154Z
+
+▲ [WARNING] Unexpected "-label" [css-syntax-error]
+
+    src/styles.css:8099:32:
+      8099 │   :is(.\[\&-label\]\:text-white)-label {
+           ╵                                 ~~~~~~
+
+
+▲ [WARNING] Unexpected "-span" [css-syntax-error]
+
+    src/styles.css:8102:31:
+      8102 │   :is(.\[\&-span\]\:text-white)-span {
+           ╵                                ~~~~~
+
+
+X [ERROR] Unexpected ";"
+
+    src/app/common/doc-example/doc-example.component.ts:282:8:
+      282 │         ;
+          ╵         ^
+
+
+X [ERROR] Unexpected ";"
+
+    src/app/common/doc-playground/doc-playground.component.ts:346:8:
+      346 │         ;
+          ╵         ^
+
+
+X [ERROR] Unexpected ";"
+
+    src/app/modules/docs/colors-doc/colors-doc.component.ts:82:12:
+      82 │             ;
+         ╵             ^
+
+
+X [ERROR] Expected "as" but found ","
+
+    src/app/modules/docs/dropdown-doc/dropdown-doc.component.ts:14:62:
+      14 │ ...circle_filled, download, export, eye, folder, layers, letter, l...
+         │                                   ^
+         ╵                                   as
+
+
+X [ERROR] Unexpected ";"
+
+    src/app/modules/docs/floating-label-doc/floating-matrix.component.ts:239:8:
+      239 │         ;
+          ╵         ^
+
+
+X [ERROR] Unexpected ";"
+
+    src/app/modules/docs/forms-doc/forms-doc.component.ts:173:12:
+      173 │             ;
+          ╵             ^
+
+
+X [ERROR] Unexpected ";"
+
+    src/app/modules/docs/navbar-doc/navbar-doc.component.ts:363:8:
+      363 │         ;
+          ╵         ^
+
+
+X [ERROR] Unexpected ";"
+
+    src/app/modules/docs/pagination-doc/pagination-doc.component.ts:103:8:
+      103 │         ;
+          ╵         ^
+
+
+X [ERROR] Unexpected ";"
+
+    src/app/modules/docs/table-doc/table-doc.component.ts:433:12:
+      433 │             ;
+          ╵             ^
+
+
+X [ERROR] Unexpected ";"
+
+    src/app/modules/docs/toast-doc/toast-doc.component.ts:125:12:
+      125 │             ;
+          ╵             ^
+
+
+X [ERROR] Unexpected ";"
+
+    src/app/modules/layout/layout.ts:459:12:
+      459 │             ;
+          ╵             ^
+
+
+X [ERROR] Unexpected ";"
+
+    src/app/modules/onluyenv4/features/home/pages/home-student/trending-tests/trending-tests.ts:187:8:
+      187 │         ;
+          ╵         ^
+
+
+X [ERROR] Unexpected ";"
+
+    src/app/modules/onluyenv4/features/homeroom/pages/assignments/assignments.ts:128:8:
+      128 │         ;
+          ╵         ^
+
+
+X [ERROR] Unexpected ";"
+
+    src/app/modules/onluyenv4/features/homeroom/pages/students/students.ts:275:8:
+      275 │         ;
+          ╵         ^
+
+
+X [ERROR] Unexpected ";"
+
+    src/app/modules/onluyenv4/features/reports/pages/reports/student-result-table/student-result-table.ts:149:12:
+      149 │             ;
+          ╵             ^
+
+
+X [ERROR] Unexpected ";"
+
+    src/app/modules/onluyenv4/features/self-study/pages/test-player/question-navigator/question-navigator.ts:175:8:
+      175 │         ;
+          ╵         ^
+
+
+X [ERROR] Unexpected ";"
+
+    src/app/modules/onluyenv4/features/self-study/pages/tests/tests.ts:132:8:
+      132 │         ;
+          ╵         ^
+
+
+X [ERROR] Unexpected ";"
+
+    src/app/modules/onluyenv4/features/streak/pages/streak/streak.ts:160:12:
+      160 │             ;
+          ╵             ^
+
+
+X [ERROR] Unexpected ";"
+
+    src/app/modules/onluyenv4/layouts/main-layout/headerbar/headerbar.ts:174:8:
+      174 │         ;
+          ╵         ^
+
+
+X [ERROR] TS1128: Declaration or statement expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/layout/layout.ts:365:9:
+      365 │         },
+          ╵          ^
+
+
+X [ERROR] TS1109: Expression expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/layout/layout.ts:367:0:
+      367 │ });
+          ╵ ^
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'close_circle_filled'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/layout/layout.ts:46:9:
+      46 │ import { close_circle_filled, moon, palette, search, sun } from '@...
+         ╵          ~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'moon'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/layout/layout.ts:46:30:
+      46 │ import { close_circle_filled, moon, palette, search, sun } from '@...
+         ╵                               ~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'palette'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/layout/layout.ts:46:36:
+      46 │ ... close_circle_filled, moon, palette, search, sun } from '@edmic...
+         ╵                                ~~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'search'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/layout/layout.ts:46:45:
+      46 │ ...ircle_filled, moon, palette, search, sun } from '@edmicro/olkit...
+         ╵                                 ~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'sun'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/layout/layout.ts:46:53:
+      46 │ ...illed, moon, palette, search, sun } from '@edmicro/olkit-icons/...
+         ╵                                  ~~~
+
+
+X [ERROR] TS2695: Left side of comma operator is unused and has no side effects. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/layout/layout.ts:366:13:
+      366 │   providers: [provideOlIcons({ close_circle_filled, lucide_menu, ...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS1128: Declaration or statement expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/common/doc-example/doc-example.component.ts:147:71:
+      147 │ ...urn `@container w-full transition-all duration-300${darkClass}`;,
+          ╵                                                                    ^
+
+
+X [ERROR] TS1109: Expression expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/common/doc-example/doc-example.component.ts:149:0:
+      149 │ });
+          ╵ ^
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'check_circle_filled'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/common/doc-example/doc-example.component.ts:20:9:
+      20 │ import { check_circle_filled, code } from '@edmicro/olkit-icons/ol...
+         ╵          ~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'code'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/common/doc-example/doc-example.component.ts:20:30:
+      20 │ import { check_circle_filled, code } from '@edmicro/olkit-icons/ol...
+         ╵                               ~~~~
+
+
+X [ERROR] TS2695: Left side of comma operator is unused and has no side effects. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/common/doc-example/doc-example.component.ts:148:13:
+      148 │   providers: [provideOlIcons({ check_circle_filled, code })],
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS1128: Declaration or statement expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/colors-doc/colors-doc.component.ts:31:55:
+      31 │       if (this.timeoutId) clearTimeout(this.timeoutId);,
+         ╵                                                        ^
+
+
+X [ERROR] TS1109: Expression expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/colors-doc/colors-doc.component.ts:33:0:
+      33 │ });
+         ╵ ^
+
+
+X [ERROR] TS2695: Left side of comma operator is unused and has no side effects. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/colors-doc/colors-doc.component.ts:32:13:
+      32 │   providers: [provideOlIcons({ lucide_check })],
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS1128: Declaration or statement expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/common/doc-playground/doc-playground.component.ts:71:44:
+      71 │     return { ...base, ...this.overrides() };,
+         ╵                                             ^
+
+
+X [ERROR] TS1109: Expression expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/common/doc-playground/doc-playground.component.ts:73:0:
+      73 │ });
+         ╵ ^
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'check_circle_filled'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/common/doc-playground/doc-playground.component.ts:42:9:
+      42 │ import { check_circle_filled, close_circle_filled, more_vert, refr...
+         ╵          ~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'close_circle_filled'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/common/doc-playground/doc-playground.component.ts:42:30:
+      42 │ ... check_circle_filled, close_circle_filled, more_vert, refresh_c...
+         ╵                          ~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'more_vert'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/common/doc-playground/doc-playground.component.ts:42:51:
+      42 │ ...lled, close_circle_filled, more_vert, refresh_cw } from '@edmic...
+         ╵                               ~~~~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'refresh_cw'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/common/doc-playground/doc-playground.component.ts:42:62:
+      42 │ ..._circle_filled, more_vert, refresh_cw } from '@edmicro/olkit-ic...
+         ╵                               ~~~~~~~~~~
+
+
+X [ERROR] TS2695: Left side of comma operator is unused and has no side effects. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/common/doc-playground/doc-playground.component.ts:72:13:
+      72 │   providers: [provideOlIcons({ check_circle_filled, close_circle_f...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'layers'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/accordion-doc/accordion-doc.component.ts:19:9:
+      19 │ import { layers } from '@edmicro/olkit-icons/olkit';
+         ╵          ~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'layers'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/avatar-doc/avatar-doc.component.ts:28:9:
+      28 │ import { layers } from '@edmicro/olkit-icons/olkit';
+         ╵          ~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'code'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/breadcrumb-doc/breadcrumb-doc.component.ts:19:9:
+      19 │ import { code, home, layers } from '@edmicro/olkit-icons/olkit';
+         ╵          ~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'home'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/breadcrumb-doc/breadcrumb-doc.component.ts:19:15:
+      19 │ import { code, home, layers } from '@edmicro/olkit-icons/olkit';
+         ╵                ~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'layers'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/breadcrumb-doc/breadcrumb-doc.component.ts:19:21:
+      19 │ import { code, home, layers } from '@edmicro/olkit-icons/olkit';
+         ╵                      ~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'bookmark'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/bottom-nav-doc/bottom-nav-doc.component.ts:19:9:
+      19 │ import { bookmark, document, home, info, layers, notebook, refresh...
+         ╵          ~~~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'document'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/bottom-nav-doc/bottom-nav-doc.component.ts:19:19:
+      19 │ import { bookmark, document, home, info, layers, notebook, refresh...
+         ╵                    ~~~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'home'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/bottom-nav-doc/bottom-nav-doc.component.ts:19:29:
+      19 │ import { bookmark, document, home, info, layers, notebook, refresh...
+         ╵                              ~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'info'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/bottom-nav-doc/bottom-nav-doc.component.ts:19:35:
+      19 │ ...t { bookmark, document, home, info, layers, notebook, refresh_c...
+         ╵                                  ~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'layers'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/bottom-nav-doc/bottom-nav-doc.component.ts:19:41:
+      19 │ ...kmark, document, home, info, layers, notebook, refresh_cw, smil...
+         ╵                                 ~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'notebook'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/bottom-nav-doc/bottom-nav-doc.component.ts:19:49:
+      19 │ ...cument, home, info, layers, notebook, refresh_cw, smile, user, ...
+         ╵                                ~~~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'refresh_cw'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/bottom-nav-doc/bottom-nav-doc.component.ts:19:59:
+      19 │ ...e, info, layers, notebook, refresh_cw, smile, user, video } fro...
+         ╵                               ~~~~~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'smile'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/bottom-nav-doc/bottom-nav-doc.component.ts:19:71:
+      19 │ ...ayers, notebook, refresh_cw, smile, user, video } from '@edmicr...
+         ╵                                 ~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'user'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/bottom-nav-doc/bottom-nav-doc.component.ts:19:78:
+      19 │ ... notebook, refresh_cw, smile, user, video } from '@edmicro/olki...
+         ╵                                  ~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'video'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/bottom-nav-doc/bottom-nav-doc.component.ts:19:84:
+      19 │ ...ok, refresh_cw, smile, user, video } from '@edmicro/olkit-icons...
+         ╵                                 ~~~~~
+
+
+X [ERROR] TS1003: Identifier expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/dropdown-doc/dropdown-doc.component.ts:60:56:
+      60 │ ...eck_circle_filled, download, export, eye, folder, layers, lette...
+         ╵                                 ~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'bell'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/dropdown-doc/dropdown-doc.component.ts:60:9:
+      60 │ import { bell, calendar, check_circle_filled, download, export, ey...
+         ╵          ~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'calendar'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/dropdown-doc/dropdown-doc.component.ts:60:15:
+      60 │ import { bell, calendar, check_circle_filled, download, export, ey...
+         ╵                ~~~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'check_circle_filled'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/dropdown-doc/dropdown-doc.component.ts:60:25:
+      60 │ import { bell, calendar, check_circle_filled, download, export, ey...
+         ╵                          ~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'download'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/dropdown-doc/dropdown-doc.component.ts:60:46:
+      60 │ ...endar, check_circle_filled, download, export, eye, folder, laye...
+         ╵                                ~~~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'export'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/dropdown-doc/dropdown-doc.component.ts:60:56:
+      60 │ ...eck_circle_filled, download, export, eye, folder, layers, lette...
+         ╵                                 ~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'eye'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/dropdown-doc/dropdown-doc.component.ts:60:64:
+      60 │ ...cle_filled, download, export, eye, folder, layers, letter, lock...
+         ╵                                  ~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'folder'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/dropdown-doc/dropdown-doc.component.ts:60:69:
+      60 │ ...lled, download, export, eye, folder, layers, letter, lock, logo...
+         ╵                                 ~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'layers'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/dropdown-doc/dropdown-doc.component.ts:60:77:
+      60 │ ...wnload, export, eye, folder, layers, letter, lock, logout, moon...
+         ╵                                 ~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'letter'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/dropdown-doc/dropdown-doc.component.ts:60:85:
+      60 │ ...export, eye, folder, layers, letter, lock, logout, moon, more_v...
+         ╵                                 ~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'lock'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/dropdown-doc/dropdown-doc.component.ts:60:93:
+      60 │ ... eye, folder, layers, letter, lock, logout, moon, more_vert, pa...
+         ╵                                  ~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'logout'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/dropdown-doc/dropdown-doc.component.ts:60:99:
+      60 │ ...older, layers, letter, lock, logout, moon, more_vert, palette, ...
+         ╵                                 ~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'moon'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/dropdown-doc/dropdown-doc.component.ts:60:107:
+      60 │ ...layers, letter, lock, logout, moon, more_vert, palette, pen, se...
+         ╵                                  ~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'more_vert'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/dropdown-doc/dropdown-doc.component.ts:60:113:
+      60 │ ...etter, lock, logout, moon, more_vert, palette, pen, settings, u...
+         ╵                               ~~~~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'palette'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/dropdown-doc/dropdown-doc.component.ts:60:124:
+      60 │ ...k, logout, moon, more_vert, palette, pen, settings, user } from...
+         ╵                                ~~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'pen'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/dropdown-doc/dropdown-doc.component.ts:60:133:
+      60 │ ...ut, moon, more_vert, palette, pen, settings, user } from '@edmi...
+         ╵                                  ~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'settings'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/dropdown-doc/dropdown-doc.component.ts:60:138:
+      60 │ ...n, more_vert, palette, pen, settings, user } from '@edmicro/olk...
+         ╵                                ~~~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'user'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/dropdown-doc/dropdown-doc.component.ts:60:148:
+      60 │ ...vert, palette, pen, settings, user } from '@edmicro/olkit-icons...
+         ╵                                  ~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'layers'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/datepicker-doc/datepicker-doc.component.ts:19:9:
+      19 │ import { layers } from '@edmicro/olkit-icons/olkit';
+         ╵          ~~~~~~
+
+
+X [ERROR] TS1128: Declaration or statement expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/forms-doc/forms-doc.component.ts:189:56:
+      189 │       this.timeoutIds.forEach((id) => clearTimeout(id));,
+          ╵                                                         ^
+
+
+X [ERROR] TS1109: Expression expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/forms-doc/forms-doc.component.ts:191:0:
+      191 │ });
+          ╵ ^
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'book'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/forms-doc/forms-doc.component.ts:28:9:
+      28 │ import { book, close_circle_filled, layers, letter } from '@edmicr...
+         ╵          ~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'close_circle_filled'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/forms-doc/forms-doc.component.ts:28:15:
+      28 │ import { book, close_circle_filled, layers, letter } from '@edmicr...
+         ╵                ~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'layers'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/forms-doc/forms-doc.component.ts:28:36:
+      28 │ ...{ book, close_circle_filled, layers, letter } from '@edmicro/ol...
+         ╵                                 ~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'letter'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/forms-doc/forms-doc.component.ts:28:44:
+      28 │ ...close_circle_filled, layers, letter } from '@edmicro/olkit-icon...
+         ╵                                 ~~~~~~
+
+
+X [ERROR] TS2695: Left side of comma operator is unused and has no side effects. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/forms-doc/forms-doc.component.ts:190:13:
+      190 │   providers: [provideOlIcons({ book, close_circle_filled, layers,...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS1128: Declaration or statement expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/floating-label-doc/floating-matrix.component.ts:95:77:
+      95 │ ... === 'all' ? ['outlined', 'filled', 'standard'] : [v as Variant];,
+         ╵                                                                     ^
+
+
+X [ERROR] TS1109: Expression expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/floating-label-doc/floating-matrix.component.ts:97:0:
+      97 │ });
+         ╵ ^
+
+
+X [ERROR] TS2695: Left side of comma operator is unused and has no side effects. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/floating-label-doc/floating-matrix.component.ts:96:13:
+      96 │   providers: [provideOlIcons({ solar_user_linear })],
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'layers'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/checkbox-radio-doc/checkbox-radio-doc.component.ts:20:9:
+      20 │ import { layers, ruler, star } from '@edmicro/olkit-icons/olkit';
+         ╵          ~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'ruler'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/checkbox-radio-doc/checkbox-radio-doc.component.ts:20:17:
+      20 │ import { layers, ruler, star } from '@edmicro/olkit-icons/olkit';
+         ╵                  ~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'star'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/checkbox-radio-doc/checkbox-radio-doc.component.ts:20:24:
+      20 │ import { layers, ruler, star } from '@edmicro/olkit-icons/olkit';
+         ╵                         ~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'layers'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/toggle-doc/toggle-doc.component.ts:19:9:
+      19 │ import { layers } from '@edmicro/olkit-icons/olkit';
+         ╵          ~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'layers'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/range-slider-doc/range-slider-doc.component.ts:18:9:
+      18 │ import { layers } from '@edmicro/olkit-icons/olkit';
+         ╵          ~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'layers'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/timepicker-doc/timepicker-doc.component.ts:23:9:
+      23 │ import { layers } from '@edmicro/olkit-icons/olkit';
+         ╵          ~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'layers'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/autocomplete-doc/autocomplete-doc.component.ts:20:9:
+      20 │ import { layers } from '@edmicro/olkit-icons/olkit';
+         ╵          ~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'layers'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/kbd-doc/kbd-doc.component.ts:14:9:
+      14 │ import { layers } from '@edmicro/olkit-icons/olkit';
+         ╵          ~~~~~~
+
+
+X [ERROR] TS1128: Declaration or statement expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/navbar-doc/navbar-doc.component.ts:156:14:
+      156 │     return '';,
+          ╵               ^
+
+
+X [ERROR] TS1109: Expression expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/navbar-doc/navbar-doc.component.ts:158:0:
+      158 │ });
+          ╵ ^
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'bell'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/navbar-doc/navbar-doc.component.ts:34:9:
+      34 │ import { bell, book, home, inbox, layers, moon } from '@edmicro/ol...
+         ╵          ~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'book'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/navbar-doc/navbar-doc.component.ts:34:15:
+      34 │ import { bell, book, home, inbox, layers, moon } from '@edmicro/ol...
+         ╵                ~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'home'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/navbar-doc/navbar-doc.component.ts:34:21:
+      34 │ import { bell, book, home, inbox, layers, moon } from '@edmicro/ol...
+         ╵                      ~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'inbox'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/navbar-doc/navbar-doc.component.ts:34:27:
+      34 │ import { bell, book, home, inbox, layers, moon } from '@edmicro/ol...
+         ╵                            ~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'layers'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/navbar-doc/navbar-doc.component.ts:34:34:
+      34 │ ...t { bell, book, home, inbox, layers, moon } from '@edmicro/olki...
+         ╵                                 ~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'moon'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/navbar-doc/navbar-doc.component.ts:34:42:
+      34 │ ...l, book, home, inbox, layers, moon } from '@edmicro/olkit-icons...
+         ╵                                  ~~~~
+
+
+X [ERROR] TS2695: Left side of comma operator is unused and has no side effects. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/navbar-doc/navbar-doc.component.ts:157:13:
+      157 │   providers: [provideOlIcons({ bell, book, home, inbox, layers, l...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS1128: Declaration or statement expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/pagination-doc/pagination-doc.component.ts:68:67:
+      68 │     return this.allStudents.slice(start, start + this.wiredSize());,
+         ╵                                                                    ^
+
+
+X [ERROR] TS1109: Expression expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/pagination-doc/pagination-doc.component.ts:70:0:
+      70 │ });
+         ╵ ^
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'layers'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/pagination-doc/pagination-doc.component.ts:20:9:
+      20 │ import { layers } from '@edmicro/olkit-icons/olkit';
+         ╵          ~~~~~~
+
+
+X [ERROR] TS2695: Left side of comma operator is unused and has no side effects. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/pagination-doc/pagination-doc.component.ts:69:13:
+      69 │   providers: [provideOlIcons({ layers, lucide_info, solar_monitor_...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'layers'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/popover-doc/popover-doc.component.ts:18:9:
+      18 │ import { layers } from '@edmicro/olkit-icons/olkit';
+         ╵          ~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'book'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/sidebar-doc/sidebar-doc.component.ts:20:9:
+      20 │ import { book, bookmark, calculator, check_circle_filled, folder, ...
+         ╵          ~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'bookmark'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/sidebar-doc/sidebar-doc.component.ts:20:15:
+      20 │ import { book, bookmark, calculator, check_circle_filled, folder, ...
+         ╵                ~~~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'calculator'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/sidebar-doc/sidebar-doc.component.ts:20:25:
+      20 │ import { book, bookmark, calculator, check_circle_filled, folder, ...
+         ╵                          ~~~~~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'check_circle_filled'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/sidebar-doc/sidebar-doc.component.ts:20:37:
+      20 │ ...bookmark, calculator, check_circle_filled, folder, home, inbox,...
+         ╵                          ~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'folder'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/sidebar-doc/sidebar-doc.component.ts:20:58:
+      20 │ ...ulator, check_circle_filled, folder, home, inbox, info, layers,...
+         ╵                                 ~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'home'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/sidebar-doc/sidebar-doc.component.ts:20:66:
+      20 │ ... check_circle_filled, folder, home, inbox, info, layers, notebo...
+         ╵                                  ~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'inbox'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/sidebar-doc/sidebar-doc.component.ts:20:72:
+      20 │ ...circle_filled, folder, home, inbox, info, layers, notebook, wid...
+         ╵                                 ~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'info'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/sidebar-doc/sidebar-doc.component.ts:20:79:
+      20 │ ..._filled, folder, home, inbox, info, layers, notebook, widget } ...
+         ╵                                  ~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'layers'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/sidebar-doc/sidebar-doc.component.ts:20:85:
+      20 │ ..., folder, home, inbox, info, layers, notebook, widget } from '@...
+         ╵                                 ~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'notebook'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/sidebar-doc/sidebar-doc.component.ts:20:93:
+      20 │ ... home, inbox, info, layers, notebook, widget } from '@edmicro/o...
+         ╵                                ~~~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'widget'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/sidebar-doc/sidebar-doc.component.ts:20:103:
+      20 │ ...box, info, layers, notebook, widget } from '@edmicro/olkit-icon...
+         ╵                                 ~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'check_circle_filled'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/stepper-doc/stepper-doc.component.ts:18:9:
+      18 │ import { check_circle_filled, layers, lock, user } from '@edmicro/...
+         ╵          ~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'layers'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/stepper-doc/stepper-doc.component.ts:18:30:
+      18 │ import { check_circle_filled, layers, lock, user } from '@edmicro/...
+         ╵                               ~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'lock'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/stepper-doc/stepper-doc.component.ts:18:38:
+      18 │ ... check_circle_filled, layers, lock, user } from '@edmicro/olkit...
+         ╵                                  ~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'user'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/stepper-doc/stepper-doc.component.ts:18:44:
+      18 │ ..._circle_filled, layers, lock, user } from '@edmicro/olkit-icons...
+         ╵                                  ~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'book'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/tabs-doc/tabs-doc.component.ts:21:9:
+      21 │ import { book, check_circle_filled, download, home, layers } from ...
+         ╵          ~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'check_circle_filled'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/tabs-doc/tabs-doc.component.ts:21:15:
+      21 │ import { book, check_circle_filled, download, home, layers } from ...
+         ╵                ~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'download'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/tabs-doc/tabs-doc.component.ts:21:36:
+      21 │ ... book, check_circle_filled, download, home, layers } from '@edm...
+         ╵                                ~~~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'home'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/tabs-doc/tabs-doc.component.ts:21:46:
+      21 │ ...heck_circle_filled, download, home, layers } from '@edmicro/olk...
+         ╵                                  ~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'layers'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/tabs-doc/tabs-doc.component.ts:21:52:
+      21 │ ...rcle_filled, download, home, layers } from '@edmicro/olkit-icon...
+         ╵                                 ~~~~~~
+
+
+X [ERROR] TS1128: Declaration or statement expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/toast-doc/toast-doc.component.ts:133:18:
+      133 │       }, i * 200);,
+          ╵                   ^
+
+
+X [ERROR] TS1109: Expression expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/toast-doc/toast-doc.component.ts:135:0:
+      135 │ });
+          ╵ ^
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'layers'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/toast-doc/toast-doc.component.ts:20:9:
+      20 │ import { layers, user } from '@edmicro/olkit-icons/olkit';
+         ╵          ~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'user'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/toast-doc/toast-doc.component.ts:20:17:
+      20 │ import { layers, user } from '@edmicro/olkit-icons/olkit';
+         ╵                  ~~~~
+
+
+X [ERROR] TS2695: Left side of comma operator is unused and has no side effects. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/toast-doc/toast-doc.component.ts:134:13:
+      134 │   providers: [provideOlIcons({ layers, lucide_info, user })],
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS1128: Declaration or statement expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/table-doc/table-doc.component.ts:284:39:
+      284 │       return matchQuery && matchFilter;,
+          ╵                                        ^
+
+
+X [ERROR] TS1109: Expression expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/table-doc/table-doc.component.ts:286:0:
+      286 │ });
+          ╵ ^
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'calendar'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/table-doc/table-doc.component.ts:49:9:
+      49 │ import { calendar, layers } from '@edmicro/olkit-icons/olkit';
+         ╵          ~~~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'layers'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/table-doc/table-doc.component.ts:49:19:
+      49 │ import { calendar, layers } from '@edmicro/olkit-icons/olkit';
+         ╵                    ~~~~~~
+
+
+X [ERROR] TS2695: Left side of comma operator is unused and has no side effects. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/table-doc/table-doc.component.ts:285:13:
+      285 │   providers: [provideOlIcons({ calendar, layers, lucide_chevron_d...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'bell'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/list-group-doc/list-group-doc.component.ts:45:9:
+      45 │ import { bell, book, document, inbox, layers, lock, star } from '@...
+         ╵          ~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'book'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/list-group-doc/list-group-doc.component.ts:45:15:
+      45 │ import { bell, book, document, inbox, layers, lock, star } from '@...
+         ╵                ~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'document'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/list-group-doc/list-group-doc.component.ts:45:21:
+      45 │ import { bell, book, document, inbox, layers, lock, star } from '@...
+         ╵                      ~~~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'inbox'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/list-group-doc/list-group-doc.component.ts:45:31:
+      45 │ import { bell, book, document, inbox, layers, lock, star } from '@...
+         ╵                                ~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'layers'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/list-group-doc/list-group-doc.component.ts:45:38:
+      45 │ ...bell, book, document, inbox, layers, lock, star } from '@edmicr...
+         ╵                                 ~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'lock'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/list-group-doc/list-group-doc.component.ts:45:46:
+      45 │ ...ook, document, inbox, layers, lock, star } from '@edmicro/olkit...
+         ╵                                  ~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'star'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/list-group-doc/list-group-doc.component.ts:45:52:
+      45 │ ...ocument, inbox, layers, lock, star } from '@edmicro/olkit-icons...
+         ╵                                  ~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'layers'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/timeline-doc/timeline-doc.component.ts:25:9:
+      25 │ import { layers } from '@edmicro/olkit-icons/olkit';
+         ╵          ~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'image'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/gallery-doc/gallery-doc.component.ts:17:9:
+      17 │ import { image, layers } from '@edmicro/olkit-icons/olkit';
+         ╵          ~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'layers'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/gallery-doc/gallery-doc.component.ts:17:16:
+      17 │ import { image, layers } from '@edmicro/olkit-icons/olkit';
+         ╵                 ~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'image'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/carousel-doc/carousel-doc.component.ts:26:9:
+      26 │ import { image, layers } from '@edmicro/olkit-icons/olkit';
+         ╵          ~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'layers'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/carousel-doc/carousel-doc.component.ts:26:16:
+      26 │ import { image, layers } from '@edmicro/olkit-icons/olkit';
+         ╵                 ~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'layers'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/device-mockup-doc/device-mockup-doc.component.ts:18:9:
+      18 │ import { layers } from '@edmicro/olkit-icons/olkit';
+         ╵          ~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/olkit"' has no exported member 'layers'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/chat-bubble-doc/chat-bubble-doc.component.ts:29:9:
+      29 │ import { layers } from '@edmicro/olkit-icons/olkit';
+         ╵          ~~~~~~
+
+
+X [ERROR] TS1128: Declaration or statement expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/layouts/main-layout/headerbar/headerbar.ts:75:85:
+      75 │ ...ngth >= 2 ? crumbs[crumbs.length - 1].label : this.activeLabel();,
+         ╵                                                                     ^
+
+
+X [ERROR] TS1109: Expression expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/layouts/main-layout/headerbar/headerbar.ts:77:0:
+      77 │ });
+         ╵ ^
+
+
+X [ERROR] TS2695: Left side of comma operator is unused and has no side effects. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/layouts/main-layout/headerbar/headerbar.ts:76:13:
+      76 │   providers: [provideOlIcons({ solar_bell_bold_duotone, solar_fire...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS1128: Declaration or statement expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/home/pages/home-student/trending-tests/trending-tests.ts:77:86:
+      77 │ ...this.tests().filter((t) => t.subject === subject) : this.tests();,
+         ╵                                                                     ^
+
+
+X [ERROR] TS1109: Expression expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/home/pages/home-student/trending-tests/trending-tests.ts:79:0:
+      79 │ });
+         ╵ ^
+
+
+X [ERROR] TS2695: Left side of comma operator is unused and has no side effects. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/home/pages/home-student/trending-tests/trending-tests.ts:78:13:
+      78 │   providers: [provideOlIcons({ mynaui_chevron_down, mynaui_fire, s...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS1128: Declaration or statement expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/self-study/pages/test-player/question-navigator/question-navigator.ts:68:58:
+      68 │         label: `Câu ${q.index + 1}, ${state.join(', ')}`};,
+         ╵                                                          ^
+
+
+X [ERROR] TS1109: Expression expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/self-study/pages/test-player/question-navigator/question-navigator.ts:70:0:
+      70 │ }),
+         ╵ ^
+
+
+X [ERROR] TS2300: Duplicate identifier 'provideOlIcons'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/self-study/pages/test-player/question-navigator/question-navigator.ts:1:9:
+      1 │ import { provideOlIcons } from '@edmicro/olkit-icons';
+        ╵          ~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2300: Duplicate identifier 'provideOlIcons'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/self-study/pages/test-player/question-navigator/question-navigator.ts:12:17:
+      12 │ import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+         ╵                  ~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2695: Left side of comma operator is unused and has no side effects. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/self-study/pages/test-player/question-navigator/question-navigator.ts:69:13:
+      69 │   providers: [provideOlIcons({ solar_arrow_right_up_linear })],
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS1128: Declaration or statement expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/self-study/pages/tests/resume-test-card/resume-test-card.ts:27:60:
+      27 │     return total ? Math.round((answered / total) * 100) : 0;,
+         ╵                                                             ^
+
+
+X [ERROR] TS1109: Expression expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/self-study/pages/tests/resume-test-card/resume-test-card.ts:29:0:
+      29 │ });
+         ╵ ^
+
+
+X [ERROR] TS2695: Left side of comma operator is unused and has no side effects. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/self-study/pages/tests/resume-test-card/resume-test-card.ts:28:13:
+      28 │   providers: [provideOlIcons({ solar_document_text_bold_duotone, s...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS1128: Declaration or statement expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/self-study/pages/tests/test-table/test-table.ts:63:39:
+      63 │         actionLabel: view.actionLabel};,
+         ╵                                        ^
+
+
+X [ERROR] TS1109: Expression expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/self-study/pages/tests/test-table/test-table.ts:65:0:
+      65 │ });
+         ╵ ^
+
+
+X [ERROR] TS2300: Duplicate identifier 'provideOlIcons'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/self-study/pages/tests/test-table/test-table.ts:1:9:
+      1 │ import { provideOlIcons } from '@edmicro/olkit-icons';
+        ╵          ~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2300: Duplicate identifier 'provideOlIcons'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/self-study/pages/tests/test-table/test-table.ts:4:17:
+      4 │ import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+        ╵                  ~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2695: Left side of comma operator is unused and has no side effects. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/self-study/pages/tests/test-table/test-table.ts:64:13:
+      64 │   providers: [provideOlIcons({ solar_arrow_right_linear, solar_clo...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS1128: Declaration or statement expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/self-study/pages/tests/tests.ts:84:35:
+      84 │     return this.store.resumeTest();,
+         ╵                                    ^
+
+
+X [ERROR] TS1109: Expression expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/self-study/pages/tests/tests.ts:86:0:
+      86 │ });
+         ╵ ^
+
+
+X [ERROR] TS2724: '"@edmicro/olkit-icons/solar"' has no exported member named 'solar_magnifer_linear'. Did you mean 'solar_magnifier_linear'? [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/self-study/pages/tests/tests.ts:44:44:
+      44 │ ...d_list_bold_duotone, solar_magnifer_linear } from '@edmicro/olk...
+         ╵                         ~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2695: Left side of comma operator is unused and has no side effects. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/self-study/pages/tests/tests.ts:85:13:
+      85 │   providers: [provideOlIcons({ solar_clipboard_list_bold_duotone, ...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS1128: Declaration or statement expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/streak/pages/streak/streak.ts:99:88:
+      99 │ ...háng ${Number(month)}/${year}`, cells: [...fillers, ...cells] };,
+         ╵                                                                   ^
+
+
+X [ERROR] TS1109: Expression expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/streak/pages/streak/streak.ts:101:0:
+      101 │ });
+          ╵ ^
+
+
+X [ERROR] TS2695: Left side of comma operator is unused and has no side effects. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/streak/pages/streak/streak.ts:100:13:
+      100 │   providers: [provideOlIcons({ mynaui_calendar, mynaui_fire, sola...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS1128: Declaration or statement expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/homeroom/pages/students/change-password-modal/change-password-modal.ts:56:56:
+      56 │     return s ? `Học sinh ${s.name} · ${s.account}` : '';,
+         ╵                                                      ^
+
+
+X [ERROR] TS1109: Expression expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/homeroom/pages/students/change-password-modal/change-password-modal.ts:58:0:
+      58 │ });
+         ╵ ^
+
+
+X [ERROR] TS2300: Duplicate identifier 'provideOlIcons'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/homeroom/pages/students/change-password-modal/change-password-modal.ts:1:9:
+      1 │ import { provideOlIcons } from '@edmicro/olkit-icons';
+        ╵          ~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2300: Duplicate identifier 'provideOlIcons'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/homeroom/pages/students/change-password-modal/change-password-modal.ts:13:17:
+      13 │ import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+         ╵                  ~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2695: Left side of comma operator is unused and has no side effects. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/homeroom/pages/students/change-password-modal/change-password-modal.ts:57:13:
+      57 │   providers: [provideOlIcons({ solar_chat_round_dots_linear, solar...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS1128: Declaration or statement expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/homeroom/pages/students/students.ts:89:6:
+      89 │     );,
+         ╵       ^
+
+
+X [ERROR] TS1109: Expression expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/homeroom/pages/students/students.ts:91:0:
+      91 │ });
+         ╵ ^
+
+
+X [ERROR] TS2300: Duplicate identifier 'provideOlIcons'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/homeroom/pages/students/students.ts:1:9:
+      1 │ import { provideOlIcons } from '@edmicro/olkit-icons';
+        ╵          ~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2300: Duplicate identifier 'provideOlIcons'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/homeroom/pages/students/students.ts:13:17:
+      13 │ import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+         ╵                  ~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2695: Left side of comma operator is unused and has no side effects. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/homeroom/pages/students/students.ts:90:13:
+      90 │   providers: [provideOlIcons({ solar_copy_linear, solar_download_m...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS1128: Declaration or statement expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/homeroom/pages/assignments/weekly-summary-modal/weekly-summary-modal.ts:103:106:
+      103 │ ...tất cả môn · ${this.assignments().length} bài đã giao`;,
+          ╵                                                   ^
+
+
+X [ERROR] TS1109: Expression expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/homeroom/pages/assignments/weekly-summary-modal/weekly-summary-modal.ts:105:0:
+      105 │ });
+          ╵ ^
+
+
+X [ERROR] TS2695: Left side of comma operator is unused and has no side effects. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/homeroom/pages/assignments/weekly-summary-modal/weekly-summary-modal.ts:104:13:
+      104 │   providers: [provideOlIcons({ solar_clipboard_list_bold_duotone ...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS1128: Declaration or statement expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/homeroom/pages/assignments/assignments.ts:143:6:
+      143 │     ];,
+          ╵       ^
+
+
+X [ERROR] TS1109: Expression expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/homeroom/pages/assignments/assignments.ts:145:0:
+      145 │ });
+          ╵ ^
+
+
+X [ERROR] TS2300: Duplicate identifier 'provideOlIcons'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/homeroom/pages/assignments/assignments.ts:1:9:
+      1 │ import { provideOlIcons } from '@edmicro/olkit-icons';
+        ╵          ~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2300: Duplicate identifier 'provideOlIcons'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/homeroom/pages/assignments/assignments.ts:12:17:
+      12 │ import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+         ╵                  ~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2695: Left side of comma operator is unused and has no side effects. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/homeroom/pages/assignments/assignments.ts:144:13:
+      144 │   providers: [provideOlIcons({ solar_download_minimalistic_linear...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS1128: Declaration or statement expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/reports/pages/reports/student-result-table/student-result-table.ts:82:66:
+      82 │         link: ['/onluyenv4', 'reports', 'students', s.studentId]};,
+         ╵                                                                   ^
+
+
+X [ERROR] TS1109: Expression expected. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/reports/pages/reports/student-result-table/student-result-table.ts:84:0:
+      84 │ });
+         ╵ ^
+
+
+X [ERROR] TS2695: Left side of comma operator is unused and has no side effects. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/onluyenv4/features/reports/pages/reports/student-result-table/student-result-table.ts:83:13:
+      83 │   providers: [provideOlIcons({ solar_filter_bold_duotone, solar_so...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+

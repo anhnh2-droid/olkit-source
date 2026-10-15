@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { FILE_KIND_META, OlFileDropzone, formatFileSize, FileKind, FileRejection, OlButton, OlFileInput, OlFileItem, OlFileUpload, OlUploadFile, OlImagePreview, OlPreviewImage,  } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { solar_magic_stick_3_bold_duotone, solar_play_linear } from '@edmicro/olkit-icons/solar';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import {
@@ -43,6 +44,7 @@ const KIND_SAMPLES: Record<FileKind, [string, number]> = {
   ],
   templateUrl: './file-upload-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ solar_magic_stick_3_bold_duotone, solar_play_linear })]
 })
 export class FileUploadDocComponent {
   private readonly destroyRef = inject(DestroyRef);
@@ -398,6 +400,8 @@ onPreview(file: OlUploadFile): void {
 
   readonly previewTs = `import { signal } from '@angular/core';
 import { OlImagePreview, OlPreviewImage } from '@edmicro/olkit';
+import { solar_play_linear } from '@edmicro/olkit-icons/solar';
+import { solar_magic-stick-3-bold-duotone, solar_play-linear } from '@edmicro/olkit-icons/solar';
 
 readonly images: OlPreviewImage[] = [
   { src: '/anh-1.jpg', alt: 'Lễ khai giảng' },

@@ -44,9 +44,9 @@ export type OlModalRole = 'dialog' | 'alertdialog';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OlModal {
-  private readonly focusTrap = inject(OlFocusTrapService);
-  private readonly destroyRef = inject(DestroyRef);
-  private readonly overlayContainer = inject(OlOverlayContainer);
+  private readonly focusTrap: OlFocusTrapService;
+  private readonly destroyRef: DestroyRef;
+  private readonly overlayContainer: OlOverlayContainer;
 
   /**
    * Hàm gỡ khỏi ngăn xếp Escape. `null` khi modal đang đóng.
@@ -160,6 +160,18 @@ export class OlModal {
   readonly closed = output<void>();
 
   constructor() {
+
+
+    // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
+
+
+    this.focusTrap = inject(OlFocusTrapService);
+
+
+    this.destroyRef = inject(DestroyRef);
+
+
+    this.overlayContainer = inject(OlOverlayContainer);
     // Giữ focus trong modal khi mở, trả focus về nơi cũ khi đóng.
     // Trước đây modal có role="dialog" aria-modal="true" nhưng Tab vẫn thoát
     // ra ngoài — lỗi a11y, trong khi OlFocusTrapService đã có sẵn mà không ai dùng.

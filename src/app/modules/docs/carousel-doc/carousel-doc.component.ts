@@ -7,7 +7,8 @@ import {
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { OlCarousel, OlCarouselSlide, OlBadge, OlButton, OlSkeleton } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import {
   DocApiProperty,
   DocApiTableComponent,
@@ -42,6 +43,7 @@ export interface PromoSlide {
   ],
   templateUrl: './carousel-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ lucide_info })]
 })
 export class CarouselDocComponent {
   readonly heroSlides = signal<PromoSlide[]>([
@@ -179,6 +181,7 @@ export class CarouselHeroDemoComponent {
 
   readonly customCarouselTs = `import { Component, signal } from '@angular/core';
 import { OlCarousel } from '@edmicro/olkit';
+import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({
   selector: 'app-carousel-custom-demo',

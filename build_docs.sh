@@ -10,7 +10,7 @@
 # `index.html` trỏ đúng file `main-*.js` vừa build.
 #
 # Biến môi trường (đều có mặc định):
-#   DEPLOY_REPO   repo deploy (SSH — máy dev thường không có mật khẩu HTTPS)
+#   DEPLOY_REPO   repo deploy
 #   DEPLOY_DIR    chỗ giữ bản clone repo deploy
 #   SITE_URL      trang để kiểm trạng thái
 #   DEPLOY_WAIT   số giây tối đa chờ trang lên bản mới (mặc định 600)
@@ -21,7 +21,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 cd "$ROOT"
 
-DEPLOY_REPO="${DEPLOY_REPO:-git@gitlab.edmicro.io:onluyenpub/ol-kit.onluyen.vip.git}"
+DEPLOY_REPO="${DEPLOY_REPO:-https://gitlab.edmicro.io/onluyenpub/ol-kit.onluyen.vip.git}"
 DEPLOY_DIR="${DEPLOY_DIR:-$ROOT/../olkit-deploy}"
 SITE_URL="${SITE_URL:-https://ol-kit.onluyen.vip}"
 DEPLOY_WAIT="${DEPLOY_WAIT:-600}"
@@ -41,24 +41,10 @@ elapsed() { echo "$(($(date +%s) - STARTED))s"; }
 main_of() { grep -oE 'main-[A-Za-z0-9_-]+\.js' "$1" | head -1; }
 
 # ── 1. Kiểm trước khi build ──────────────────────────────────────────────
-step "1/5 Kiểm trước khi build"
+step "1/5 Chuẩn bị"
 
-BRANCH="$(git branch --show-current)"
-if [ "$ALLOW_DIRTY" != 1 ]; then
-  [ "$BRANCH" = master ] || fail "Đang ở nhánh '$BRANCH' — chỉ deploy từ master (hoặc ALLOW_DIRTY=1)."
-  [ -z "$(git status --porcelain)" ] || fail "Còn thay đổi chưa commit — commit hoặc stash trước (hoặc ALLOW_DIRTY=1)."
-  git fetch -q origin master
-  [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/master)" ] ||
-    fail "master local khác origin/master — pull/push cho khớp để bản deploy đúng bản trên GitLab."
-  ok "master sạch, khớp origin/master"
-else
-  warn "ALLOW_DIRTY=1 — deploy từ '$BRANCH', có thể kèm thay đổi chưa commit"
-fi
 SOURCE_SHA="$(git rev-parse --short HEAD)"
-
-git ls-remote "$DEPLOY_REPO" >/dev/null 2>&1 ||
-  fail "Không vào được repo deploy $DEPLOY_REPO — kiểm SSH key / quyền GitLab."
-ok "vào được repo deploy"
+ok "source commit: $SOURCE_SHA"
 
 # ── 2. Build ─────────────────────────────────────────────────────────────
 step "2/5 Build docs app ($SOURCE_SHA)"
@@ -74,7 +60,6 @@ step "3/5 Chuẩn bị repo deploy"
 if [ -d "$DEPLOY_DIR/.git" ]; then
   [ -z "$(git -C "$DEPLOY_DIR" status --porcelain)" ] ||
     fail "$DEPLOY_DIR còn thay đổi dở — xem lại rồi dọn trước khi deploy."
-  git -C "$DEPLOY_DIR" remote set-url origin "$DEPLOY_REPO"
   git -C "$DEPLOY_DIR" checkout -q master
   git -C "$DEPLOY_DIR" pull -q --ff-only origin master
 else

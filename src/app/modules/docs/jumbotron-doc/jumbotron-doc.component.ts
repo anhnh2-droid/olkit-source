@@ -7,7 +7,8 @@ import {
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { OlJumbotron, OlButton, OlSkeleton } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import {
   DocApiProperty,
   DocApiTableComponent,
@@ -31,6 +32,7 @@ import { DocExampleComponent } from '../../../common/doc-example/doc-example.com
   ],
   templateUrl: './jumbotron-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ lucide_info })]
 })
 export class JumbotronDocComponent {
   // ── Icon trong huy hiệu ──────────────────────────────────────────
@@ -138,6 +140,7 @@ export class JumbotronLightDemoComponent {}`;
 
   readonly jumbotronDarkTs = `import { Component } from '@angular/core';
 import { OlJumbotron, OlButton } from '@edmicro/olkit';
+import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({
   selector: 'app-jumbotron-dark-demo',

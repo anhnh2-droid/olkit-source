@@ -172,6 +172,7 @@ describe('DocPlaygroundComponent', () => {
       for (const collection of ['solar', 'mynaui', 'lucide']) {
         c.iconCollection.set(collection);
         expect(c.fullIconName('star')).toBe(`${collection}:star`);
+        expect(c.fullIconName(`${collection}:star`)).toBe(`${collection}:star`);
       }
     });
 

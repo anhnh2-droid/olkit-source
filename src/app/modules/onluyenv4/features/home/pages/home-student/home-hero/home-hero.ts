@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { OlSkeleton } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { solar_lightbulb_bold } from '@edmicro/olkit-icons/solar';
 
 /** Một ô số liệu trong hero: "6 bài tập cần nộp" + liên kết "Làm ngay". */
 export interface HeroStat {
@@ -50,6 +51,7 @@ export interface HeroStat {
   templateUrl: './home-hero.html',
   styleUrl: './home-hero.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ solar_lightbulb_bold })]
 })
 export class HomeHero {
   /** Tên hiển thị của học sinh. */

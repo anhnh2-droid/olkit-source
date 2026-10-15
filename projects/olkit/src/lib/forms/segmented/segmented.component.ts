@@ -73,12 +73,12 @@ export type SegmentedVariant = 'default' | 'inverse';
   selector: 'ol-segmented',
   standalone: true,
   imports: [OlIcon],
-  templateUrl: './segmented.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '[class]': 'hostClasses()' },
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => OlSegmented), multi: true },
   ],
+  templateUrl: './segmented.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[class]': 'hostClasses()' },
 })
 export class OlSegmented implements ControlValueAccessor {
   readonly options = input<SegmentedOption[]>([]);

@@ -1,2 +1,2 @@
-export { OLKIT_METADATA } from './olkit.metadata';
-export type { IconMetadata } from './olkit.metadata';
+// Re-export tất cả olkit icons từ barrel file
+export * from './olkit';

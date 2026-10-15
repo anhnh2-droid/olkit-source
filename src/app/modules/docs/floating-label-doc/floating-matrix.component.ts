@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { OlAutocomplete, OlDatepicker, OlDateRangePicker, OlInput, OlSegmented, OlSelect, OlTagInput, OlTextarea, OlTimepicker, SegmentedOption, SelectOption,  } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { solar_user_linear } from '@edmicro/olkit-icons/solar';
 
 type Variant = 'outlined' | 'filled' | 'standard';
 type Size = 'sm' | 'base' | 'lg' | 'xl';
@@ -52,6 +53,7 @@ interface MatrixState {
   ],
   templateUrl: './floating-matrix.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ solar_user_linear })]
 })
 export class FloatingMatrixComponent {
   readonly families: SegmentedOption[] = [

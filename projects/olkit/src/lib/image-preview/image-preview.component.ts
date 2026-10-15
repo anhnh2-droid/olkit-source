@@ -13,7 +13,7 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { OlIcon } from '@edmicro/olkit-icons';
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { OlFocusTrapService } from '../shared/services/focus-trap.service';
 import { OlOverlayContainer } from '../shared/services/overlay-container.service';
 import { IDENTITY, MAX_ZOOM, MIN_ZOOM, ZOOM_STEP, ZoomState, panBy, zoomAt } from './image-zoom';
@@ -50,6 +50,13 @@ export interface OlPreviewImage {
   imports: [OlIcon],
   templateUrl: './image-preview.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    provideOlIcons({
+      'lucide:close': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg>',
+      'lucide:zoom-in': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21l-4.35-4.35M11 8v6m3 0h-6"/></svg>',
+      'lucide:zoom-out': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21l-4.35-4.35M8 11h6"/></svg>',
+    }),
+  ],
 })
 export class OlImagePreview {
   readonly images = input<OlPreviewImage[]>([]);
@@ -94,8 +101,8 @@ export class OlImagePreview {
   private moved = 0;
   /** Vừa kéo xong: cú `click` theo sau không được tính là bấm (phóng / đóng). */
   private suppressClick = false;
-  private readonly focusTrap = inject(OlFocusTrapService);
-  private readonly overlayContainer = inject(OlOverlayContainer);
+  private readonly focusTrap: OlFocusTrapService;
+  private readonly overlayContainer: OlOverlayContainer;
   private releaseEscape: (() => void) | null = null;
 
   protected readonly count = computed(() => this.images().length);
@@ -107,6 +114,15 @@ export class OlImagePreview {
   protected readonly image = computed(() => this.images()[this.current()]);
 
   constructor() {
+
+
+    // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
+
+
+    this.focusTrap = inject(OlFocusTrapService);
+
+
+    this.overlayContainer = inject(OlOverlayContainer);
     effect(() => {
       const el = this.panel()?.nativeElement;
       if (this.open() && el && this.count()) {

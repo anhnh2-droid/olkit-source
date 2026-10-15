@@ -78,7 +78,7 @@
                 @if (step.effectiveState() === 'completed') {
                   <ol-icon name="check" size="xs"></ol-icon>
                 } @else if (step.effectiveState() === 'error') {
-                  <ol-icon name="info-circle" size="xs"></ol-icon>
+                  <ol-icon name="info_circle" size="xs"></ol-icon>
                 } @else if (step.icon()) {
                   <ol-icon [name]="step.icon()!" size="xs"></ol-icon>
                 } @else {
@@ -117,7 +117,7 @@
             <div class="shrink-0 ml-3">
               @if (step.effectiveState() === 'completed') {
                 <span class="inline-flex items-center gap-1 text-xs font-semibold text-fg-brand">
-                  <ol-icon name="check-circle" size="xs" color="brand"></ol-icon>
+                  <ol-icon name="check_circle" size="xs" color="brand"></ol-icon>
                   <span class="hidden sm:inline">Hoàn tất</span>
                 </span>
               } @else if (step.effectiveState() === 'active') {
@@ -127,11 +127,11 @@
                 </span>
               } @else if (step.effectiveState() === 'error') {
                 <span class="inline-flex items-center gap-1 text-xs font-semibold text-fg-danger">
-                  <ol-icon name="info-circle" size="xs" color="danger"></ol-icon>
+                  <ol-icon name="info_circle" size="xs" color="danger"></ol-icon>
                   <span class="hidden sm:inline">Lỗi</span>
                 </span>
               } @else {
-                <ol-icon name="chevron-right" size="xs" class="text-fg-disabled"></ol-icon>
+                <ol-icon name="chevron_right" size="xs" class="text-fg-disabled"></ol-icon>
               }
             </div>
           </button>
@@ -176,7 +176,7 @@
               @if (step.effectiveState() === 'completed') {
                 <ol-icon name="check" size="xs"></ol-icon>
               } @else if (step.effectiveState() === 'error') {
-                <ol-icon name="info-circle" size="xs" color="danger"></ol-icon>
+                <ol-icon name="info_circle" size="xs" color="danger"></ol-icon>
               } @else if (step.icon()) {
                 <ol-icon [name]="step.icon()!" size="xs"></ol-icon>
               } @else {
@@ -288,7 +288,7 @@
                   @if (step.effectiveState() === 'completed') {
                     <ol-icon name="check" size="sm"></ol-icon>
                   } @else if (step.effectiveState() === 'error') {
-                    <ol-icon name="info-circle" size="sm" color="danger"></ol-icon>
+                    <ol-icon name="info_circle" size="sm" color="danger"></ol-icon>
                   } @else if (step.icon()) {
                     <ol-icon [name]="step.icon()!" size="sm"></ol-icon>
                   } @else {
@@ -321,7 +321,7 @@
                   @if (step.effectiveState() === 'completed') {
                     <ol-icon name="check" size="xs"></ol-icon>
                   } @else if (step.effectiveState() === 'error') {
-                    <ol-icon name="info-circle" size="xs" color="danger"></ol-icon>
+                    <ol-icon name="info_circle" size="xs" color="danger"></ol-icon>
                   } @else {
                     <span>{{ i + 1 }}</span>
                   }

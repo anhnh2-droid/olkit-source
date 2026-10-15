@@ -9,9 +9,26 @@ import {
   signal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { OlIcon } from '@edmicro/olkit-icons';
+import { OlIcon, OlIconService, provideOlIcons } from '@edmicro/olkit-icons';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
-import type { IconMetadata } from '../../../../projects/olkit-icons/solar/solar.metadata';
+import {
+  lucide_refresh_cw,
+  lucide_check_line,
+  lucide_ellipsis_vertical,
+  lucide_x,
+  lucide_copy,
+} from '@edmicro/olkit-icons/lucide';
+
+/** Type for icon metadata */
+interface IconMetadata {
+  name: string;
+}
+
+interface IconCatalogItem {
+  name: string;
+  category?: string;
+  style?: string;
+}
 
 /** Một prop có thể chỉnh trong playground. */
 export interface PlaygroundControl {
@@ -42,11 +59,13 @@ export interface PlaygroundControl {
   selector: 'app-doc-playground',
   standalone: true,
   imports: [FormsModule, OlIcon],
+  providers: [provideOlIcons({ lucide_refresh_cw, lucide_check_line, lucide_ellipsis_vertical, lucide_x, lucide_copy })],
   templateUrl: './doc-playground.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DocPlaygroundComponent {
   private readonly sanitizer = inject(DomSanitizer);
+  private readonly iconService = inject(OlIconService);
 
   readonly title = input<string>('Playground');
   readonly description = input<string>('Chỉnh thuộc tính bên phải để xem thay đổi ngay.');
@@ -370,12 +389,15 @@ export class ViDuComponent {}`;
     }
     this.iconLoading.set(true);
     try {
-      // Lazy load metadata từ registry tree-shakeable
-      const metadata = await this.loadMetadata(id);
-      const icons = metadata.icons.map((icon) => ({
+      // Lazy load metadata và preload SVG registry song song
+      const [metadata] = await Promise.all([
+        this.loadMetadata(id),
+        this.iconService.preloadRegistry(id),
+      ]);
+      const icons = (Array.isArray(metadata) ? metadata : [metadata]).map((icon: any) => ({
         name: icon.name,
-        category: icon.category,
-        style: icon.style,
+        category: icon.category ?? '',
+        style: icon.style ?? '',
       }));
       this.cacheCatalog.set(id, icons);
       this.iconList.set(icons);
@@ -389,26 +411,26 @@ export class ViDuComponent {}`;
   /**
    * Lazy load metadata từ registry (tree-shakeable)
    */
-  private async loadMetadata(collection: string): Promise<IconMetadata> {
+  private async loadMetadata(collection: string): Promise<IconMetadata[]> {
     switch (collection) {
       case 'solar': {
         const { SOLAR_METADATA } =
-          await import('../../../../projects/olkit-icons/solar/solar.metadata');
+          await import('../../../../projects/olkit-icons/src/lib/icon/registries/solar.metadata');
         return SOLAR_METADATA;
       }
       case 'mynaui': {
         const { MYNAUI_METADATA } =
-          await import('../../../../projects/olkit-icons/mynaui/mynaui.metadata');
+          await import('../../../../projects/olkit-icons/src/lib/icon/registries/mynaui.metadata');
         return MYNAUI_METADATA;
       }
       case 'olkit': {
         const { OLKIT_METADATA } =
-          await import('../../../../projects/olkit-icons/olkit/olkit.metadata');
+          await import('../../../../projects/olkit-icons/src/lib/icon/registries/olkit.metadata');
         return OLKIT_METADATA;
       }
       case 'lucide': {
         const { LUCIDE_METADATA } =
-          await import('../../../../projects/olkit-icons/lucide/lucide.metadata');
+          await import('../../../../projects/olkit-icons/src/lib/icon/registries/lucide.metadata');
         return LUCIDE_METADATA;
       }
       default:
@@ -421,6 +443,9 @@ export class ViDuComponent {}`;
    * thiếu tiền tố là icon rỗng — không báo lỗi, chỉ là ô trống.
    */
   fullIconName(icon: string): string {
+    if (icon.includes(':')) {
+      return icon;
+    }
     const collection = DocPlaygroundComponent.ICON_COLLECTIONS.find(
       (b) => b.id === this.iconCollection(),
     );

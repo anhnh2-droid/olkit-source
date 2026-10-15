@@ -52,13 +52,22 @@ const TRIGGER_COLOR_CLASSES: Record<SpeedDialColor, string> = {
   ],
 })
 export class OlSpeedDial {
-  private readonly elementRef = inject(ElementRef);
-  private readonly overlayContainer = inject(OlOverlayContainer);
+  private readonly elementRef: ElementRef;
+  private readonly overlayContainer: OlOverlayContainer;
 
   /** Hàm gỡ khỏi ngăn xếp Escape. `null` khi đang đóng. */
   private releaseEscape: (() => void) | null = null;
 
   constructor() {
+
+
+    // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
+
+
+    this.elementRef = inject(ElementRef);
+
+
+    this.overlayContainer = inject(OlOverlayContainer);
     /**
      * Vào ngăn xếp Escape khi mở, ra khi đóng.
      *

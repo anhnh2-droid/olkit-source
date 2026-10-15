@@ -18,24 +18,25 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { OlIcon } from '@edmicro/olkit-icons';
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { stripDiacritics } from '../../shared/text/strip-diacritics';
 import { OlDropdownState } from '../../dropdown/dropdown-state.component';
+import { OlSpinner } from '../../spinner/spinner.component';
 import { OlFieldFrame } from '../shared/field-frame.component';
 import { OlFieldLabel } from '../shared/field-label.component';
-import type { FloatingVariant } from '../shared/field-tokens';
 import {
-  FIELD_ICON_RESERVE_END,
   FIELD_ICON_RESERVE_START,
-  FIELD_PADDING_END,
+  FIELD_ICON_RESERVE_END,
   FIELD_PADDING_START,
+  FIELD_PADDING_END,
   multiValuePadY,
   type FieldSize,
+  type FloatingVariant,
+  type LabelPosition,
+  fieldLabelLayout,
 } from '../shared/field-tokens';
-import { OlSpinner } from '../../spinner/spinner.component';
 import { OlOverlayContainer } from '../../shared/services/overlay-container.service';
 import { trackOverlayPosition } from '../../shared/services/overlay-position';
-import { fieldLabelLayout, type LabelPosition } from '../shared/field-tokens';
 
 /**
  * Thang cỡ theo Figma: `sm | base | lg`.
@@ -155,6 +156,11 @@ let nextSelectId = 0;
       useExisting: forwardRef(() => OlSelect),
       multi: true,
     },
+    provideOlIcons({
+      'close': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg>',
+      'chevron-down': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m6 9l6 6l6-6"/></svg>',
+      'magnifier': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="m20 20l-3-3"/></svg>',
+    }),
   ],
 })
 export class OlSelect implements ControlValueAccessor {
@@ -458,9 +464,9 @@ export class OlSelect implements ControlValueAccessor {
 
   private onChange: (val: any) => void = () => {};
   private onTouched: () => void = () => {};
-  private readonly destroyRef = inject(DestroyRef);
-  private readonly elementRef = inject(ElementRef);
-  private readonly overlayContainer = inject(OlOverlayContainer);
+  private readonly destroyRef: DestroyRef;
+  private readonly elementRef: ElementRef;
+  private readonly overlayContainer: OlOverlayContainer;
   /** Hàm trả panel về chỗ cũ + hàm ngắt theo dõi vị trí. */
   private detachPanel: (() => void) | null = null;
   /** Hàm gỡ khỏi ngăn xếp Escape. `null` khi panel đang đóng. */
@@ -470,6 +476,18 @@ export class OlSelect implements ControlValueAccessor {
   private hengio: ReturnType<typeof setTimeout> | null = null;
 
   constructor() {
+
+
+    // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
+
+
+    this.destroyRef = inject(DestroyRef);
+
+
+    this.elementRef = inject(ElementRef);
+
+
+    this.overlayContainer = inject(OlOverlayContainer);
     /**
      * Phát `opened`/`closed` từ MỘT chỗ. `isOpen` được `set()` ở nhiều nơi
      * (bấm, gõ, chọn, Escape, bấm ra ngoài) — gọi `emit` tại từng nơi thì

@@ -99,10 +99,19 @@ export class OlNavDropdown {
     return `${base} grid grid-cols-1 gap-x-6 gap-y-1 px-3 ${grid} ${anchor} ${width} min-w-64`;
   });
 
-  private readonly elementRef = inject(ElementRef);
-  private readonly overlayContainer = inject(OlOverlayContainer);
+  private readonly elementRef: ElementRef;
+  private readonly overlayContainer: OlOverlayContainer;
 
   constructor() {
+
+
+    // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
+
+
+    this.elementRef = inject(ElementRef);
+
+
+    this.overlayContainer = inject(OlOverlayContainer);
     /**
      * Đăng ký vào ngăn xếp Escape dùng chung — như các overlay còn lại.
      *

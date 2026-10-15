@@ -13,7 +13,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlIcon } from '@edmicro/olkit-icons';
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { OlPositioningService } from '../shared/services/positioning.service';
 import { OlOverlayContainer } from '../shared/services/overlay-container.service';
 
@@ -50,11 +50,16 @@ const HOVER_HIDE_DELAY_MS = 150;
   host: {
     class: 'relative inline-block text-left',
   },
+  providers: [
+    provideOlIcons({
+      'chevron-down': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m6 9l6 6l6-6"/></svg>',
+    }),
+  ],
 })
 export class OlDropdown {
-  private readonly elementRef = inject(ElementRef);
-  private readonly destroyRef = inject(DestroyRef);
-  private readonly positioning = inject(OlPositioningService);
+  private readonly elementRef: ElementRef;
+  private readonly destroyRef: DestroyRef;
+  private readonly positioning: OlPositioningService;
 
   private readonly uid = nextDropdownId++;
   readonly buttonId = `ol-dropdown-button-${this.uid}`;
@@ -65,7 +70,7 @@ export class OlDropdown {
   private readonly cursorAnchorRef = viewChild<ElementRef<HTMLElement>>('cursorAnchor');
 
   private hideTimeoutId: ReturnType<typeof setTimeout> | null = null;
-  private readonly overlayContainer = inject(OlOverlayContainer);
+  private readonly overlayContainer: OlOverlayContainer;
   private cleanupAutoUpdate: (() => void) | null = null;
   /** Hàm trả menu về chỗ cũ khi đóng. */
   private detachMenu: (() => void) | null = null;
@@ -111,6 +116,21 @@ export class OlDropdown {
   readonly closed = output<void>();
 
   constructor() {
+
+
+    // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
+
+
+    this.elementRef = inject(ElementRef);
+
+
+    this.destroyRef = inject(DestroyRef);
+
+
+    this.positioning = inject(OlPositioningService);
+
+
+    this.overlayContainer = inject(OlOverlayContainer);
     // Định vị thật bằng floating-ui thay vì class tĩnh top-full/left-0.
     // Class tĩnh khiến menu gần mép màn hình bị cắt; flip + shift sẽ tự lật
     // hoặc dịch menu vào trong viewport.

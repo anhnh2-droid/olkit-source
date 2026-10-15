@@ -1,0 +1,254 @@
+
+> olkit-source@0.0.1 build
+> ng build
+
+❯ Building...
+✔ Building...
+Application bundle generation failed. [30.103 seconds] - 2026-10-15T05:35:46.911Z
+
+X [ERROR] Could not resolve "../../../../projects/olkit-icons/solar/solar.metadata"
+
+    src/app/common/doc-playground/doc-playground.component.ts:661:56:
+      661 │ ...it import('../../../../projects/olkit-icons/solar/solar.metada...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] Could not resolve "../../../../projects/olkit-icons/mynaui/mynaui.metadata"
+
+    src/app/common/doc-playground/doc-playground.component.ts:665:57:
+      665 │ ...it import('../../../../projects/olkit-icons/mynaui/mynaui.meta...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] Could not resolve "../../../../projects/olkit-icons/olkit/olkit.metadata"
+
+    src/app/common/doc-playground/doc-playground.component.ts:669:56:
+      669 │ ...it import('../../../../projects/olkit-icons/olkit/olkit.metada...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] Could not resolve "../../../../projects/olkit-icons/lucide/lucide.metadata"
+
+    src/app/common/doc-playground/doc-playground.component.ts:673:57:
+      673 │ ...it import('../../../../projects/olkit-icons/lucide/lucide.meta...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] Could not resolve "../../../../../projects/olkit-icons/solar/solar.metadata"
+
+    src/app/modules/docs/icons-doc/icons-doc.component.ts:678:56:
+      678 │ ...it import('../../../../../projects/olkit-icons/solar/solar.met...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] Could not resolve "../../../../../projects/olkit-icons/mynaui/mynaui.metadata"
+
+    src/app/modules/docs/icons-doc/icons-doc.component.ts:682:57:
+      682 │ ...it import('../../../../../projects/olkit-icons/mynaui/mynaui.m...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] Could not resolve "../../../../../projects/olkit-icons/olkit/olkit.metadata"
+
+    src/app/modules/docs/icons-doc/icons-doc.component.ts:686:56:
+      686 │ ...it import('../../../../../projects/olkit-icons/olkit/olkit.met...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] Could not resolve "../../../../../projects/olkit-icons/lucide/lucide.metadata"
+
+    src/app/modules/docs/icons-doc/icons-doc.component.ts:690:57:
+      690 │ ...it import('../../../../../projects/olkit-icons/lucide/lucide.m...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/solar"' has no exported member 'refresh_cw'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/common/doc-playground/doc-playground.component.ts:15:2:
+      15 │   refresh_cw,
+         ╵   ~~~~~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/solar"' has no exported member 'check_circle_filled'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/common/doc-playground/doc-playground.component.ts:16:2:
+      16 │   check_circle_filled,
+         ╵   ~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/solar"' has no exported member 'more_vert'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/common/doc-playground/doc-playground.component.ts:17:2:
+      17 │   more_vert,
+         ╵   ~~~~~~~~~
+
+
+X [ERROR] TS2305: Module '"@edmicro/olkit-icons/solar"' has no exported member 'close_circle_filled'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/common/doc-playground/doc-playground.component.ts:18:2:
+      18 │   close_circle_filled,
+         ╵   ~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS7006: Parameter 'icon' implicitly has an 'any' type. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/common/doc-playground/doc-playground.component.ts:382:40:
+      382 │       const icons = metadata.icons.map((icon) => ({
+          ╵                                         ~~~~
+
+
+X [ERROR] TS2304: Cannot find name 'IconMetadata'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/common/doc-playground/doc-playground.component.ts:399:58:
+      399 │ ...e async loadMetadata(collection: string): Promise<IconMetadata> {
+          ╵                                                      ~~~~~~~~~~~~
+
+
+X [ERROR] TS2307: Cannot find module '../../../../projects/olkit-icons/solar/solar.metadata' or its corresponding type declarations. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/common/doc-playground/doc-playground.component.ts:403:23:
+      403 │ ...it import('../../../../projects/olkit-icons/solar/solar.metada...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2307: Cannot find module '../../../../projects/olkit-icons/mynaui/mynaui.metadata' or its corresponding type declarations. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/common/doc-playground/doc-playground.component.ts:408:23:
+      408 │ ...it import('../../../../projects/olkit-icons/mynaui/mynaui.meta...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2307: Cannot find module '../../../../projects/olkit-icons/olkit/olkit.metadata' or its corresponding type declarations. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/common/doc-playground/doc-playground.component.ts:413:23:
+      413 │ ...it import('../../../../projects/olkit-icons/olkit/olkit.metada...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2307: Cannot find module '../../../../projects/olkit-icons/lucide/lucide.metadata' or its corresponding type declarations. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/common/doc-playground/doc-playground.component.ts:418:23:
+      418 │ ...it import('../../../../projects/olkit-icons/lucide/lucide.meta...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2304: Cannot find name 'IconMetadata'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/icons-doc/icons-doc.component.ts:830:65:
+      830 │ ...ction: IconCollectionId, metadata: IconMetadata): BrowserIcon[] {
+          ╵                                       ~~~~~~~~~~~~
+
+
+X [ERROR] TS2345: Argument of type 'Map<string, unknown>' is not assignable to parameter of type 'Map<string, string>'.
+  Type 'unknown' is not assignable to type 'string'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/icons-doc/icons-doc.component.ts:834:41:
+      834 │     this.styleLabelCache.set(collection, labels);
+          ╵                                          ~~~~~~
+
+
+X [ERROR] TS7006: Parameter 'icon' implicitly has an 'any' type. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/icons-doc/icons-doc.component.ts:835:44:
+      835 │     return metadata.icons.map<BrowserIcon>((icon) => ({
+          ╵                                             ~~~~
+
+
+X [ERROR] TS2304: Cannot find name 'IconMetadata'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/icons-doc/icons-doc.component.ts:850:68:
+      850 │ ...adMetadata(collection: IconCollectionId): Promise<IconMetadata> {
+          ╵                                                      ~~~~~~~~~~~~
+
+
+X [ERROR] TS2307: Cannot find module '../../../../../projects/olkit-icons/solar/solar.metadata' or its corresponding type declarations. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/icons-doc/icons-doc.component.ts:854:23:
+      854 │ ...it import('../../../../../projects/olkit-icons/solar/solar.met...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2307: Cannot find module '../../../../../projects/olkit-icons/mynaui/mynaui.metadata' or its corresponding type declarations. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/icons-doc/icons-doc.component.ts:859:23:
+      859 │ ...it import('../../../../../projects/olkit-icons/mynaui/mynaui.m...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2307: Cannot find module '../../../../../projects/olkit-icons/olkit/olkit.metadata' or its corresponding type declarations. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/icons-doc/icons-doc.component.ts:864:23:
+      864 │ ...it import('../../../../../projects/olkit-icons/olkit/olkit.met...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2307: Cannot find module '../../../../../projects/olkit-icons/lucide/lucide.metadata' or its corresponding type declarations. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/icons-doc/icons-doc.component.ts:869:23:
+      869 │ ...it import('../../../../../projects/olkit-icons/lucide/lucide.m...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS18004: No value exists in scope for the shorthand property 'solar_bell_bold_duotone'. Either declare one or provide an initializer. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/app-header-doc/app-header-doc.component.ts:33:31:
+      33 │   providers: [provideOlIcons({ solar_bell_bold_duotone })]
+         ╵                                ~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS18004: No value exists in scope for the shorthand property 'lucide_info'. Either declare one or provide an initializer. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/banner-doc/banner-doc.component.ts:38:31:
+      38 │   providers: [provideOlIcons({ lucide_info })]
+         ╵                                ~~~~~~~~~~~
+
+
+X [ERROR] TS2300: Duplicate identifier 'OlIcon'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/card-doc/card-doc.component.ts:7:9:
+      7 │ import { OlIcon, provideOlIcons, OlIcon, provideOlIconsShape } from...
+        ╵          ~~~~~~
+
+
+X [ERROR] TS2300: Duplicate identifier 'OlIcon'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/card-doc/card-doc.component.ts:7:33:
+      7 │ ...rt { OlIcon, provideOlIcons, OlIcon, provideOlIconsShape } from ...
+        ╵                                 ~~~~~~
+
+
+X [ERROR] TS2724: '"@edmicro/olkit-icons"' has no exported member named 'provideOlIconsShape'. Did you mean 'provideOlIcons'? [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/card-doc/card-doc.component.ts:7:41:
+      7 │ ...rovideOlIcons, OlIcon, provideOlIconsShape } from '@edmicro/olki...
+        ╵                           ~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2304: Cannot find name 'OlIconShape'. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/card-doc/card-doc.component.ts:30:4:
+      30 │     OlIconShape,
+         ╵     ~~~~~~~~~~~
+
+
+X [ERROR] TS18004: No value exists in scope for the shorthand property 'lucide_info'. Either declare one or provide an initializer. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/card-doc/card-doc.component.ts:41:31:
+      41 │   providers: [provideOlIcons({ lucide_info })]
+         ╵                                ~~~~~~~~~~~
+
+
+X [ERROR] NG1010: 'imports' must be an array of components, directives, pipes, or NgModules.
+  Value could not be determined statically. [plugin angular-compiler]
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/card-doc/card-doc.component.ts:30:4:
+      30 │     OlIconShape,
+         ╵     ~~~~~~~~~~~
+
+  Unknown reference.
+
+    D:/EDMICRO/ONLUYEN-V4/olkit-source/src/app/modules/docs/card-doc/card-doc.component.ts:30:4:
+      30 │     OlIconShape,
+         ╵     ~~~~~~~~~~~
+
+

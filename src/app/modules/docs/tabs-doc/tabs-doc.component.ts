@@ -3,7 +3,9 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { OlTabs, OlTabItem, OlAvatar } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { lucide_cog, lucide_file_text, lucide_headphones, lucide_info } from '@edmicro/olkit-icons/lucide';
+import { solar_monitor_linear } from '@edmicro/olkit-icons/solar';
 import {
   DocPlaygroundComponent,
   PlaygroundControl,
@@ -36,6 +38,7 @@ import {
   ],
   templateUrl: './tabs-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ lucide_cog, lucide_file_text, lucide_headphones, lucide_info, solar_monitor_linear })]
 })
 export class TabsDocComponent {
   // ── Sự kiện đổi tab + fullWidth + mobileDropdown ─────────────────
@@ -423,6 +426,8 @@ export class MobileTabsExampleComponent {
   readonly navItemStatesTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OlTabs, OlTabItem } from '@edmicro/olkit';
+import { solar_monitor_linear } from '@edmicro/olkit-icons/solar';
+import { lucide_cog, lucide_file_text, lucide_headphones, lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({
   selector: 'app-nav-item-states-example',

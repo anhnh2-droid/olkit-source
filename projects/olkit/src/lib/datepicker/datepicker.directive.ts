@@ -20,8 +20,19 @@ import { formatDate, parseDate } from './utils/date-utils';
   exportAs: 'olDatepicker',
 })
 export class OlDatepickerDirective implements OnDestroy {
-  private readonly el = inject(ElementRef<HTMLInputElement>);
-  private readonly vcr = inject(ViewContainerRef);
+
+  constructor() {
+
+    // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
+
+    this.el = inject(ElementRef<HTMLInputElement>);
+
+    this.vcr = inject(ViewContainerRef);
+
+  }
+
+  private readonly el: ElementRef<HTMLInputElement>;
+  private readonly vcr: ViewContainerRef;
   readonly state = inject(OlDatepickerStateService);
 
   readonly format = input<string>('DD/MM/YYYY');

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { OL_PATTERN_TYPES, OlButton, OlCard, OlRange, OlSelect, type SelectOption,  } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { solar_alt_arrow_left_linear, solar_alt_arrow_right_linear, solar_close_circle_linear, solar_palette_2_linear } from '@edmicro/olkit-icons/solar';
 import { HomePatternStore } from '../../../core/services/home-pattern.store';
 import type { HomePatternChoice } from '../../../shared/models/home-pattern.types';
 
@@ -15,6 +16,7 @@ import type { HomePatternChoice } from '../../../shared/models/home-pattern.type
   imports: [OlButton, OlCard, OlIcon, OlRange, OlSelect],
   templateUrl: './pattern-picker.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ solar_alt_arrow_left_linear, solar_alt_arrow_right_linear, solar_close_circle_linear, solar_palette_2_linear })]
 })
 export class PatternPicker {
   private readonly store = inject(HomePatternStore);

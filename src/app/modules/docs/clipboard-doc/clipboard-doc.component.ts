@@ -6,7 +6,8 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { CommonModule } from '@angular/common';
 import { OlClipboard } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import {
@@ -29,6 +30,7 @@ import {
   ],
   templateUrl: './clipboard-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ lucide_info })]
 })
 export class ClipboardDocComponent {
   readonly installCommand = 'npm i @edmicro/olkit';
@@ -38,6 +40,7 @@ export class ClipboardDocComponent {
 
   readonly basicTs = `import { Component } from '@angular/core';
 import { OlClipboard } from '@edmicro/olkit';
+import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({
   standalone: true,

@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { solar_fire_bold_duotone } from '@edmicro/olkit-icons/solar';
+import { mynaui_chevron_right } from '@edmicro/olkit-icons/mynaui';
 import type { StreakDay } from '../../../../shared/models/layout.types';
 
 /**
@@ -29,6 +31,7 @@ import type { StreakDay } from '../../../../shared/models/layout.types';
   imports: [OlIcon, RouterLink],
   templateUrl: './streak-menu.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ mynaui_chevron_right, solar_fire_bold_duotone })]
 })
 export class StreakMenu {
   readonly days = input<StreakDay[]>([]);

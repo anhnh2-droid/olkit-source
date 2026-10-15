@@ -3,7 +3,9 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { OlPagination, PaginationType } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { lucide_info } from '@edmicro/olkit-icons/lucide';
+import { solar_monitor_linear } from '@edmicro/olkit-icons/solar';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -32,6 +34,7 @@ import {
   ],
   templateUrl: './pagination-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ lucide_info, solar_monitor_linear })]
 })
 export class PaginationDocComponent {
   // ── Phân trang nối bảng dữ liệu ──────────────────────────────────
@@ -391,6 +394,8 @@ export class WithInputExampleComponent {
   readonly typeSimpleInputTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OlPagination } from '@edmicro/olkit';
+import { solar_monitor_linear } from '@edmicro/olkit-icons/solar';
+import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({
   selector: 'app-simple-input-example',

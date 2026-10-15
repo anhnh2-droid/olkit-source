@@ -3,7 +3,8 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { OlModal, ModalPlacement, ModalSize, OlButton, OlAlertDialog, OlDatepicker, OlDateRangePicker, OlTimepicker, OlToggle, DateRange, OlModalHeader, OlInput, OlSelect, OlTextarea, SelectOption,  } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import {
   DocPlaygroundComponent,
   PlaygroundControl,
@@ -41,6 +42,7 @@ import {
   ],
   templateUrl: './modal-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ lucide_info })]
 })
 export class ModalDocComponent {
   // ── Nút × hỏi trước khi đóng ─────────────────────────────────────
@@ -735,6 +737,7 @@ export class ModalSizesDemoComponent {
 
   readonly placementTs = `import { Component, signal } from '@angular/core';
 import { OlModal, ModalPlacement, OlButton } from '@edmicro/olkit';
+import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({
   selector: 'app-modal-placement-demo',

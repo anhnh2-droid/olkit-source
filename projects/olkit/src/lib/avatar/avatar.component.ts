@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { OlIcon } from '@edmicro/olkit-icons';
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { CommonModule } from '@angular/common';
 
 export type AvatarSize = '2xs' | 'xs' | 'sm' | 'base' | 'lg' | 'xl' | '2xl';
@@ -14,6 +14,12 @@ export type OlAvatarStatusPosition = 'bottom-right' | 'top-right';
   imports: [CommonModule, OlIcon],
   templateUrl: './avatar.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    provideOlIcons({
+      'user': '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5"/> <path d="M4 20C4 16.134 7.582 13 12 13C16.418 13 20 16.134 20 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/> </svg>',
+      'close': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg>',
+    }),
+  ],
 })
 export class OlAvatar {
   readonly src = input<string>('');

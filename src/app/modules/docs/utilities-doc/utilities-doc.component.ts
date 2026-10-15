@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OlSeparator, OlAspectRatio, OlEmpty, OlCommand, OlScrollArea, OlButton, type CommandGroup, type ScrollAreaScrollbar, type CommandItem, OlScrollspy, type OlScrollspyItem, OlFrame, OlCard,  } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
@@ -42,6 +43,7 @@ import {
   ],
   templateUrl: './utilities-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ lucide_info })]
 })
 export class UtilitiesDocComponent {
   // ── ol-frame ─────────────────────────────────────────────────────
@@ -197,6 +199,7 @@ scrollTo(id: string): void {
 
   readonly commandTs = `import { Component, signal } from '@angular/core';
 import { OlCommand, OlButton, type CommandGroup, type CommandItem } from '@edmicro/olkit';
+import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({
   selector: 'app-example',

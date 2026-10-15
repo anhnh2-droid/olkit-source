@@ -139,11 +139,11 @@
       <!-- Right Icon / Status Icon -->
       @if (state() === 'error') {
         <div class="text-fg-danger" [class]="trailIconClasses()">
-          <ol-icon name="info-circle" size="sm" />
+          <ol-icon name="info_circle" size="sm" />
         </div>
       } @else if (state() === 'success') {
         <div class="text-fg-success" [class]="trailIconClasses()">
-          <ol-icon name="check-circle" size="sm" />
+          <ol-icon name="check_circle" size="sm" />
         </div>
       } @else if (rightIcon()) {
         <div class="text-body-subtle" [class]="trailIconClasses()">

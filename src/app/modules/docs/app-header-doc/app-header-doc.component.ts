@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { OL_APP_HEADER_TEMPLATES, OlAppHeader, OlBadge, OlButton, OlProgress,  } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { solar_bell_bold_duotone } from '@edmicro/olkit-icons/solar';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiEvent,
@@ -30,6 +31,7 @@ import {
   ],
   templateUrl: './app-header-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ solar_bell_bold_duotone })]
 })
 export class AppHeaderDocComponent {
   readonly lastBack = signal(0);
@@ -37,10 +39,13 @@ export class AppHeaderDocComponent {
 
   readonly importTs = `import { Component } from '@angular/core';
 import { OL_APP_HEADER_TEMPLATES, OlAppHeader } from '@edmicro/olkit';
+import { provideOlIcons } from '@edmicro/olkit-icons';
+import { solar_bell_bold_duotone } from '@edmicro/olkit-icons/solar';
 
 @Component({
   standalone: true,
   imports: [OlAppHeader, OL_APP_HEADER_TEMPLATES],
+  providers: [provideOlIcons({ solar_bell_bold_duotone })],
   templateUrl: './page.html',
 })
 export class Page {}`;

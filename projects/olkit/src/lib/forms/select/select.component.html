@@ -115,7 +115,7 @@
                 [class.text-body]="isLocked(val)"
               >
                 @if (isLocked(val)) {
-                  <ol-icon name="lucide:lock" size="xs" class="shrink-0 opacity-70" />
+                  <ol-icon name="lucide_lock" size="xs" class="shrink-0 opacity-70" />
                 } @else if (optionOf(val)?.icon) {
                   <ol-icon [name]="$any(optionOf(val)).icon" size="xs" class="shrink-0" />
                 } @else if (optionOf(val)?.prefix) {
@@ -249,7 +249,7 @@
               </button>
             } @else {
               <ol-icon
-                name="chevron-down"
+                name="chevron_down"
                 size="sm"
                 class="pointer-events-none shrink-0 text-body-subtle transition-transform"
                 [class.rotate-180]="isOpen()"

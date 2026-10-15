@@ -7,7 +7,9 @@ import {
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { OlNavbar, OlNavbarItem, OlNavDropdown, OlDropdownItem, OlAvatar, OlButton, OlSelect, SelectOption, OlSegmented, SegmentedOption, NavbarCollapseAt,  } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { lucide_chevron_down, lucide_earth, lucide_file_text, lucide_info, lucide_pen, lucide_search, lucide_sparkles, lucide_users } from '@edmicro/olkit-icons/lucide';
+import { solar_alt_arrow_down_linear, solar_bell_linear, solar_hamburger_menu_linear, solar_logout_2_linear, solar_monitor_linear, solar_phone_linear, solar_user_circle_linear } from '@edmicro/olkit-icons/solar';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -52,6 +54,7 @@ interface LmsNotification {
   ],
   templateUrl: './navbar-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ lucide_chevron_down, lucide_earth, lucide_file_text, lucide_info, lucide_pen, lucide_search, lucide_sparkles, lucide_users, solar_alt_arrow_down_linear, solar_bell_linear, solar_hamburger_menu_linear, solar_logout_2_linear, solar_monitor_linear, solar_phone_linear, solar_user_circle_linear })]
 })
 export class NavbarDocComponent {
   // ── Mega-menu nhiều cột ──────────────────────────────────────────
@@ -289,7 +292,7 @@ export class NavbarCollapseComponent {}`;
 
   readonly searchNavbarTs = `import { Component, signal } from '@angular/core';
 import { OlNavbar, OlNavbarItem } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-search-navbar',
@@ -391,7 +394,7 @@ export class SearchNavbarComponent {
 
   readonly standardNavbarTs = `import { Component, computed, signal } from '@angular/core';
 import { OlAvatar, OlDropdownItem, OlNavbar, OlNavbarItem, OlNavDropdown, OlSelect, SelectOption,  } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 interface MenuItem {
   id: string;
@@ -538,7 +541,7 @@ export class LmsNavbarComponent {
 
   readonly mobileMenuDefaultTs = `import { Component } from '@angular/core';
 import { OlAvatar } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-mobile-menu-default',
@@ -655,7 +658,7 @@ export class MobileMenuDefaultComponent {}`;
 
   readonly mobileMenuBorderedTs = `import { Component, signal } from '@angular/core';
 import { OlAvatar } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-mobile-menu-bordered',
@@ -712,7 +715,7 @@ export class MobileMenuBorderedComponent {
 
   readonly tabletNavbarTs = `import { Component } from '@angular/core';
 import { OlAvatar } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-navbar-tablet',
@@ -763,7 +766,7 @@ export class NavbarTabletComponent {}`;
 </div>`;
 
   readonly centeredLogoNavbarTs = `import { Component } from '@angular/core';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-navbar-centered-logo',
@@ -830,7 +833,7 @@ export class NavbarCenteredLogoComponent {}`;
 
   readonly megaMenuNavbarTs = `import { Component } from '@angular/core';
 import { OlNavbar, OlNavbarItem, OlNavDropdown, OlButton } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-navbar-mega-menu',
@@ -875,6 +878,9 @@ export class NavbarMegaMenuComponent {}`;
 
   readonly floatingNavbarTs = `import { Component } from '@angular/core';
 import { OlNavbar, OlNavbarItem, OlButton } from '@edmicro/olkit';
+import { solar_alt_arrow_down_linear, solar_bell_linear, solar_hamburger_menu_linear, solar_logout_2_linear, solar_monitor_linear, solar_phone_linear, solar_user_circle_linear } from '@edmicro/olkit-icons/solar';
+import { lucide_chevron_down, lucide_earth, lucide_file_text, lucide_info, lucide_pen, lucide_search, lucide_sparkles, lucide_users } from '@edmicro/olkit-icons/lucide';
+import { solar_alt-arrow-down-linear, solar_bell-linear, solar_calendar-linear, solar_clipboard-check-linear, solar_home-2-linear, solar_lock-password-linear, solar_logout-2-linear, solar_question-circle-linear, solar_settings-linear, solar_user-circle-linear, solar_user-linear } from '@edmicro/olkit-icons/solar';
 
 @Component({
   selector: 'app-navbar-floating',

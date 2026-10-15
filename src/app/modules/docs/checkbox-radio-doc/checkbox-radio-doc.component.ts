@@ -4,7 +4,8 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { OlCheckbox, OlRadio, OlAvatar, OlBadge, OlCheckboxRadioForm, OlCheckboxRadioGroup,  } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { mynaui_box, mynaui_store } from '@edmicro/olkit-icons/mynaui';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -38,6 +39,7 @@ import {
   ],
   templateUrl: './checkbox-radio-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ mynaui_box, mynaui_store })]
 })
 export class CheckboxRadioDocComponent {
   // ── Khe [lead] và cờ standalone ──────────────────────────────────
@@ -165,6 +167,8 @@ export class CheckboxRadioDocComponent {
 
   readonly commonTs = `import { Component, signal } from '@angular/core';
 import { OlCheckbox, OlRadio } from '@edmicro/olkit';
+import { lucide_info } from '@edmicro/olkit-icons/lucide';
+import { mynaui_box, mynaui_store } from '@edmicro/olkit-icons/mynaui';
 
 @Component({
   standalone: true,

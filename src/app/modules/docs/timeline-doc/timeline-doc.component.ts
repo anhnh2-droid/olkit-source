@@ -7,7 +7,8 @@ import {
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { OlTimeline, OlTimelineItem, OlBadge, OlButton, OlSkeleton } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { lucide_clock, lucide_info } from '@edmicro/olkit-icons/lucide';
 import {
   DocApiProperty,
   DocApiTableComponent,
@@ -41,6 +42,7 @@ export interface TimelineEvent {
   ],
   templateUrl: './timeline-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ lucide_clock, lucide_info })]
 })
 export class TimelineDocComponent {
   // Data mẫu cho vertical timeline (học tập theo ngày)
@@ -223,7 +225,8 @@ export class SubmissionTimelineDemoComponent {}`;
 
   readonly emptyStateTs = `import { Component } from '@angular/core';
 import { OlButton } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
+import { lucide_clock, lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({
   selector: 'app-timeline-empty-demo',

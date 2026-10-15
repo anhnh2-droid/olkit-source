@@ -9,7 +9,7 @@ import {
   output,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlIcon } from '@edmicro/olkit-icons';
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { OlAccordion } from './accordion.component';
 let nextItemId = 0;
 @Component({
@@ -22,6 +22,12 @@ let nextItemId = 0;
     class: 'block',
     '[class.opacity-60]': 'disabled()',
   },
+  providers: [
+    provideOlIcons({
+      'chevron-down':
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m6 9l6 6l6-6"/></svg>',
+    }),
+  ],
   styles: [
     `
       .accordion-content {

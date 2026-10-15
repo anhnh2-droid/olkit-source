@@ -3,8 +3,9 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "types": []
+    "types": [],
+    "resolveJsonModule": true
   },
-  "include": ["src/**/*.ts"],
+  "include": ["src/**/*.ts", "projects/olkit-icons/src/lib/icon/collections/*.json"],
   "exclude": ["src/**/*.spec.ts"]
 }

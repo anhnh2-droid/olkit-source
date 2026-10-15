@@ -15,7 +15,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { OlScrollArea } from '../../scroll-area/scroll-area.component';
-import { OlIcon } from '@edmicro/olkit-icons';
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { OlFieldFrame } from '../shared/field-frame.component';
 import { OlFieldLabel } from '../shared/field-label.component';
 import type { FloatingVariant } from '../shared/field-tokens';
@@ -65,6 +65,9 @@ export type OlTimepickerAddonType = 'none' | 'left' | 'right';
       useExisting: forwardRef(() => OlTimepicker),
       multi: true,
     },
+    provideOlIcons({
+      'clock-circle': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 7v5l4 2"/></svg>',
+    }),
   ],
 })
 export class OlTimepicker implements ControlValueAccessor {
@@ -169,7 +172,7 @@ export class OlTimepicker implements ControlValueAccessor {
   readonly ariaInvalid = computed(() => (this.state() === 'error' ? 'true' : null));
 
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
-  private readonly overlayContainer = inject(OlOverlayContainer);
+  private readonly overlayContainer: OlOverlayContainer;
   /** Hàm trả panel về chỗ cũ + hàm ngắt theo dõi vị trí. */
   private detachPanel: (() => void) | null = null;
   private stopTracking: (() => void) | null = null;
@@ -259,6 +262,12 @@ export class OlTimepicker implements ControlValueAccessor {
   }
 
   constructor(private readonly elementRef: ElementRef) {
+
+
+    // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
+
+
+    this.overlayContainer = inject(OlOverlayContainer);
     /**
      * Chuyển panel ra `<body>` khi mở, trả về chỗ cũ khi đóng.
      *

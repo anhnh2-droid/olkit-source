@@ -3,7 +3,8 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { OlButton, ButtonColor, ButtonSize, OlDownloadAppButton } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { lucide_file_text, lucide_info, lucide_plus, lucide_shield_check } from '@edmicro/olkit-icons/lucide';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
@@ -33,6 +34,7 @@ import {
   ],
   templateUrl: './buttons-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ lucide_file_text, lucide_info, lucide_plus, lucide_shield_check })]
 })
 export class ButtonsDocComponent {
   // ── Sự kiện bấm ──────────────────────────────────────────────────
@@ -228,6 +230,7 @@ export class DownloadAppDemoComponent {}`;
 
   readonly buttonInteractiveTs = `import { Component, signal } from '@angular/core';
 import { OlButton } from '@edmicro/olkit';
+import { lucide_file_text, lucide_info, lucide_plus, lucide_shield_check } from '@edmicro/olkit-icons/lucide';
 
 @Component({
   selector: 'app-interactive-button-demo',

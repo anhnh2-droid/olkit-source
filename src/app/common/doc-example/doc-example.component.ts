@@ -11,7 +11,12 @@ import {
 import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { OlButton, OlButtonGroup } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import {
+  solar_laptop_minimalistic_linear,
+  solar_tablet_linear,
+  solar_smartphone_linear,
+} from '@edmicro/olkit-icons/solar';
 
 export interface CodeLine {
   number: number;
@@ -24,6 +29,13 @@ export interface CodeLine {
   imports: [CommonModule, OlButton, OlButtonGroup, OlIcon],
   templateUrl: './doc-example.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    provideOlIcons({
+      solar_laptop_minimalistic_linear,
+      solar_tablet_linear,
+      solar_smartphone_linear,
+    }),
+  ],
 })
 export class DocExampleComponent {
   private readonly sanitizer = inject(DomSanitizer);

@@ -1,7 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { OlCard } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 import { StreakService } from '../../../../core/services/streak.service';
+import { solar_medal_ribbon_star_bold } from '@edmicro/olkit-icons/solar';
+import { mynaui_calendar, mynaui_fire } from '@edmicro/olkit-icons/mynaui';
 
 /** Một ô trong lưới lịch, đã sẵn sàng để vẽ. */
 interface CalendarCell {
@@ -44,6 +46,7 @@ interface CalendarMonth {
   imports: [OlCard, OlIcon],
   templateUrl: './streak.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ mynaui_calendar, mynaui_fire, solar_medal_ribbon_star_bold })],
 })
 export class Streak {
   private readonly streakService = inject(StreakService);

@@ -1,2 +1,2 @@
-export { LUCIDE_METADATA } from './lucide.metadata';
-export type { IconMetadata } from './lucide.metadata';
+// Re-export tất cả lucide icons từ barrel file
+export * from './lucide';

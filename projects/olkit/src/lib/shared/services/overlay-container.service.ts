@@ -51,7 +51,13 @@ export interface OverlayLayer {
 
 @Injectable({ providedIn: 'root' })
 export class OlOverlayContainer {
-  private readonly doc = inject(DOCUMENT);
+
+  constructor() {
+    // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
+    this.doc = inject(DOCUMENT);
+  }
+
+  private readonly doc: Document;
   private host: HTMLElement | null = null;
 
   /**

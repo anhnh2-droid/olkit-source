@@ -3,7 +3,8 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { OlChart, ChartSeries, ChartDataPoint, RadarIndicator, ScatterSeries, HeatmapData, BoxplotDataPoint, OlButton, OlSkeleton,  } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { lucide_chart_bar, lucide_info } from '@edmicro/olkit-icons/lucide';
 import {
   DocApiProperty,
   DocApiTableComponent,
@@ -31,6 +32,7 @@ import {
   ],
   templateUrl: './chart-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ lucide_chart_bar, lucide_info })]
 })
 export class ChartDocComponent {
   // ── Tắt chú giải và lưới ─────────────────────────────────────────
@@ -857,7 +859,8 @@ export class BoxplotChartDemoComponent {
 
   readonly emptyStateTs = `import { Component } from '@angular/core';
 import { OlButton } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
+import { lucide_chart_bar, lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({
   selector: 'app-chart-empty-demo',

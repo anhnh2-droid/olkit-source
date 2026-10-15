@@ -1,0 +1,15 @@
+/* OLKit Design System - Complete Bundle for Consumers */
+@import 'tailwindcss';
+
+/* Dark mode variant */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* OLKit tokens and theme - imported in required order */
+@import './styles/primitives.css';
+@import './styles/layout.css';
+@import './styles/tokens.css';
+@import './styles/theme.css';
+@import './styles/isolation.css';
+
+/* Animations */
+@import './lib/shared/styles/animations.css';

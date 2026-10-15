@@ -1,0 +1,1208 @@
+[
+  {
+    "file": "modules\\docs\\dropdown-doc\\dropdown-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_settings",
+        "lucide_book_open",
+        "lucide_earth",
+        "lucide_x",
+        "lucide_cog",
+        "lucide_rocket",
+        "lucide_mail",
+        "lucide_chevron_down",
+        "lucide_list",
+        "lucide_delete",
+        "lucide_pen",
+        "lucide_credit_card",
+        "lucide_info",
+        "lucide_bold",
+        "lucide_plus",
+        "lucide_chart_pie",
+        "lucide_headphones"
+      ],
+      "mynaui": [
+        "mynaui_dots_vertical"
+      ],
+      "olkit": [],
+      "other": [
+        "more_vert",
+        "logout",
+        "export",
+        "moon",
+        "letter",
+        "folder",
+        "eye",
+        "file_text",
+        "chat_square",
+        "download",
+        "pen",
+        "layers",
+        "users_group_rounded",
+        "calendar",
+        "lock",
+        "settings",
+        "check_circle_filled",
+        "user",
+        "bell",
+        "palette"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\tabs-doc\\tabs-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [
+        "solar_monitor_linear"
+      ],
+      "lucide": [
+        "lucide_info",
+        "lucide_headphones",
+        "lucide_file_text",
+        "lucide_cog"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "check_circle",
+        "home",
+        "download",
+        "check_circle_filled",
+        "book",
+        "user_circle",
+        "layers"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\bottom-nav-doc\\bottom-nav-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [
+        "solar_microphone_linear",
+        "solar_shuffle_linear",
+        "solar_phone_linear"
+      ],
+      "lucide": [
+        "lucide_settings",
+        "lucide_chevron_left",
+        "lucide_list",
+        "lucide_chevron_right",
+        "lucide_users",
+        "lucide_clock",
+        "lucide_plus",
+        "lucide_wallet"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "notebook",
+        "document",
+        "user_circle",
+        "maximize_2",
+        "file_text",
+        "chat_line",
+        "message_circle",
+        "info",
+        "layers",
+        "skip_forward",
+        "home",
+        "video",
+        "bookmark",
+        "smile",
+        "refresh_cw",
+        "user",
+        "volume_2"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\navbar-doc\\navbar-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [
+        "solar_bell_linear",
+        "solar_logout_2_linear",
+        "solar_alt_arrow_down_linear",
+        "solar_user_circle_linear",
+        "solar_monitor_linear",
+        "solar_phone_linear",
+        "solar_hamburger_menu_linear"
+      ],
+      "lucide": [
+        "lucide_search",
+        "lucide_earth",
+        "lucide_chevron_down",
+        "lucide_pen",
+        "lucide_file_text",
+        "lucide_sparkles",
+        "lucide_users",
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "inbox",
+        "moon",
+        "square_academic_cap",
+        "book",
+        "layers",
+        "home",
+        "bell"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\sidebar-doc\\sidebar-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [
+        "solar_database_linear",
+        "solar_sort_linear"
+      ],
+      "lucide": [
+        "lucide_search",
+        "lucide_settings",
+        "lucide_earth",
+        "lucide_chevron_down",
+        "lucide_info",
+        "lucide_chart_bar",
+        "lucide_store",
+        "lucide_headphones"
+      ],
+      "mynaui": [
+        "mynaui_users_group"
+      ],
+      "olkit": [],
+      "other": [
+        "notebook",
+        "inbox",
+        "user_circle",
+        "folder",
+        "calculator",
+        "question_circle",
+        "book",
+        "info",
+        "layers",
+        "home",
+        "bookmark",
+        "widget",
+        "check_circle_filled",
+        "alt_arrow_right"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\icon-shape-doc\\icon-shape-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [
+        "solar_chart_linear",
+        "solar_play_linear"
+      ],
+      "lucide": [
+        "lucide_play",
+        "lucide_clock",
+        "lucide_check"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "folder",
+        "star",
+        "download",
+        "bookmark",
+        "bell",
+        "user"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\buttons-doc\\buttons-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info",
+        "lucide_plus",
+        "lucide_file_text",
+        "lucide_shield_check"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "refresh_cw",
+        "arrow_down",
+        "arrow_left",
+        "arrow_right",
+        "maximize_2",
+        "close_circle_filled",
+        "layers",
+        "heart"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\breadcrumb-doc\\breadcrumb-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [
+        "solar_database_linear",
+        "solar_monitor_linear"
+      ],
+      "lucide": [
+        "lucide_info",
+        "lucide_chevron_down",
+        "lucide_chevron_right",
+        "lucide_chevron_left"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "home",
+        "code",
+        "layers"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\stepper-doc\\stepper-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info",
+        "lucide_chevron_right",
+        "lucide_clock",
+        "lucide_check",
+        "lucide_chevron_left"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "check_circle_filled",
+        "user",
+        "layers",
+        "lock"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\button-group-doc\\button-group-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [
+        "solar_qr_code_linear"
+      ],
+      "lucide": [
+        "lucide_mail",
+        "lucide_info",
+        "lucide_chevron_down",
+        "lucide_plus",
+        "lucide_chevron_right",
+        "lucide_chevron_left",
+        "lucide_minus"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "file_text",
+        "more_vert",
+        "layers",
+        "download",
+        "bookmark"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\list-group-doc\\list-group-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_play",
+        "lucide_info",
+        "lucide_pen",
+        "lucide_message_circle",
+        "lucide_file_text"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "star",
+        "inbox",
+        "document",
+        "alt_arrow_right",
+        "arrow_right",
+        "book",
+        "bell",
+        "layers",
+        "lock"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\forms-doc\\forms-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_arrow_right",
+        "lucide_info",
+        "lucide_chevron_down",
+        "lucide_plus",
+        "lucide_minus"
+      ],
+      "mynaui": [
+        "mynaui_google"
+      ],
+      "olkit": [],
+      "other": [
+        "letter",
+        "magnifer",
+        "book",
+        "close_circle_filled",
+        "layers"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\checkbox-radio-doc\\checkbox-radio-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [
+        "mynaui_store",
+        "mynaui_box"
+      ],
+      "olkit": [],
+      "other": [
+        "star",
+        "subject_card",
+        "ruler",
+        "mon_hoc",
+        "shipping",
+        "layers",
+        "teacher"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\table-doc\\table-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [
+        "solar_filter_linear"
+      ],
+      "lucide": [
+        "lucide_search",
+        "lucide_info",
+        "lucide_chevron_down",
+        "lucide_delete",
+        "lucide_plus"
+      ],
+      "mynaui": [
+        "mynaui_edit"
+      ],
+      "olkit": [],
+      "other": [
+        "calendar",
+        "layers"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\card-doc\\card-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "download",
+        "widget",
+        "user",
+        "layers"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\timepicker-doc\\timepicker-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info",
+        "lucide_chevron_down"
+      ],
+      "mynaui": [
+        "mynaui_chevron_up"
+      ],
+      "olkit": [],
+      "other": [
+        "arrow_right",
+        "layers"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\chat-bubble-doc\\chat-bubble-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_message_circle",
+        "lucide_info",
+        "lucide_sparkles"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\speed-dial-doc\\speed-dial-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info",
+        "lucide_printer"
+      ],
+      "mynaui": [
+        "mynaui_share"
+      ],
+      "olkit": [],
+      "other": [
+        "download",
+        "bookmark",
+        "layers"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\tree-doc\\tree-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info",
+        "lucide_delete"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "inbox",
+        "check_circle_filled",
+        "pen",
+        "layers"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\blocks-doc\\blocks-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_chart_bar"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "folder",
+        "more_vert",
+        "arrow_up",
+        "check_circle_filled",
+        "image"
+      ]
+    }
+  },
+  {
+    "file": "modules\\layout\\layout.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_menu"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "search",
+        "moon",
+        "close_circle_filled",
+        "sun",
+        "palette"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\device-mockup-doc\\device-mockup-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [
+        "solar_monitor_linear"
+      ],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "square_academic_cap",
+        "layers"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\jumbotron-doc\\jumbotron-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "image",
+        "layers",
+        "star"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\range-slider-doc\\range-slider-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info",
+        "lucide_type"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\alert-doc\\alert-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "star",
+        "layers"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\carousel-doc\\carousel-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "image",
+        "layers"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\chart-doc\\chart-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_chart_bar",
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\gallery-doc\\gallery-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "image",
+        "layers"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\progress-doc\\progress-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_chart_bar",
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\timeline-doc\\timeline-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info",
+        "lucide_clock"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\toast-doc\\toast-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers",
+        "danger_triangle",
+        "user"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\utilities-doc\\utilities-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers",
+        "danger_triangle",
+        "inbox"
+      ]
+    }
+  },
+  {
+    "file": "modules\\onluyenv4\\features\\home\\pages\\home-student\\trending-tests\\trending-tests.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [
+        "solar_clock_circle_bold"
+      ],
+      "lucide": [],
+      "mynaui": [
+        "mynaui_chevron_down",
+        "mynaui_fire"
+      ],
+      "olkit": [],
+      "other": [
+        "arrow_right"
+      ]
+    }
+  },
+  {
+    "file": "modules\\onluyenv4\\layouts\\main-layout\\pattern-picker\\pattern-picker.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [
+        "solar_alt_arrow_left_linear",
+        "solar_close_circle_linear",
+        "solar_palette_2_linear",
+        "solar_alt_arrow_right_linear"
+      ],
+      "lucide": [],
+      "mynaui": [],
+      "olkit": [],
+      "other": []
+    }
+  },
+  {
+    "file": "modules\\docs\\autocomplete-doc\\autocomplete-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\badge-doc\\badge-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\clipboard-doc\\clipboard-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\collapse-doc\\collapse-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\datepicker-doc\\datepicker-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\drawer-doc\\drawer-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\footer-doc\\footer-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\kbd-doc\\kbd-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\modal-doc\\modal-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers",
+        "notebook"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\pagination-doc\\pagination-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [
+        "solar_monitor_linear"
+      ],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\popover-doc\\popover-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\rating-doc\\rating-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\skeleton-doc\\skeleton-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\spinner-doc\\spinner-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\toggle-doc\\toggle-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\tooltip-doc\\tooltip-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_delete",
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    }
+  },
+  {
+    "file": "modules\\onluyenv4\\features\\home\\pages\\home-student\\home-hero\\home-hero.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [
+        "solar_lightbulb_bold"
+      ],
+      "lucide": [],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "arrow_right"
+      ]
+    }
+  },
+  {
+    "file": "modules\\onluyenv4\\features\\streak\\pages\\streak\\streak.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [
+        "solar_medal_ribbon_star_bold"
+      ],
+      "lucide": [],
+      "mynaui": [
+        "mynaui_fire",
+        "mynaui_calendar"
+      ],
+      "olkit": [],
+      "other": []
+    }
+  },
+  {
+    "file": "modules\\onluyenv4\\layouts\\main-layout\\headerbar\\headerbar.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [
+        "solar_fire_bold_duotone",
+        "solar_bell_bold_duotone"
+      ],
+      "lucide": [],
+      "mynaui": [],
+      "olkit": [],
+      "other": []
+    }
+  },
+  {
+    "file": "modules\\docs\\accordion-doc\\accordion-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\avatar-doc\\avatar-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    }
+  },
+  {
+    "file": "modules\\docs\\banner-doc\\banner-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_info"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": [
+        "layers"
+      ]
+    }
+  },
+  {
+    "file": "modules\\onluyenv4\\features\\reports\\pages\\reports\\student-result-table\\student-result-table.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [
+        "solar_sort_vertical_bold_duotone",
+        "solar_filter_bold_duotone"
+      ],
+      "lucide": [],
+      "mynaui": [],
+      "olkit": [],
+      "other": []
+    }
+  },
+  {
+    "file": "modules\\onluyenv4\\layouts\\main-layout\\headerbar\\streak-menu\\streak-menu.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [
+        "solar_fire_bold_duotone"
+      ],
+      "lucide": [],
+      "mynaui": [
+        "mynaui_chevron_right"
+      ],
+      "olkit": [],
+      "other": []
+    }
+  },
+  {
+    "file": "modules\\onluyenv4\\shared\\components\\page-state\\page-state.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [
+        "solar_refresh_bold_duotone",
+        "solar_danger_triangle_bold_duotone"
+      ],
+      "lucide": [],
+      "mynaui": [],
+      "olkit": [],
+      "other": []
+    }
+  },
+  {
+    "file": "modules\\docs\\app-header-doc\\app-header-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [
+        "solar_bell_bold_duotone"
+      ],
+      "lucide": [],
+      "mynaui": [],
+      "olkit": [],
+      "other": []
+    }
+  },
+  {
+    "file": "modules\\docs\\colors-doc\\colors-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [
+        "lucide_check"
+      ],
+      "mynaui": [],
+      "olkit": [],
+      "other": []
+    }
+  },
+  {
+    "file": "modules\\docs\\file-upload-doc\\file-upload-doc.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [
+        "solar_play_linear"
+      ],
+      "lucide": [],
+      "mynaui": [],
+      "olkit": [],
+      "other": []
+    }
+  },
+  {
+    "file": "modules\\docs\\floating-label-doc\\floating-matrix.component.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [
+        "solar_user_linear"
+      ],
+      "lucide": [],
+      "mynaui": [],
+      "olkit": [],
+      "other": []
+    }
+  },
+  {
+    "file": "modules\\onluyenv4\\features\\home\\pages\\home-student\\explore-card\\explore-card.ts",
+    "status": "fixed",
+    "icons": {
+      "solar": [],
+      "lucide": [],
+      "mynaui": [
+        "mynaui_arrow_right"
+      ],
+      "olkit": [],
+      "other": []
+    }
+  }
+]

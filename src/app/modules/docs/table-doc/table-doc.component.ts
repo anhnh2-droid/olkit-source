@@ -8,7 +8,10 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { OlAvatar, OlBadge, OlButton, OlCheckbox, OlEmpty, OlPagination, OlRating, OlProgress, OlTable, OlTableLoading, OlTableRow,  } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { lucide_chevron_down, lucide_delete, lucide_info, lucide_plus, lucide_search } from '@edmicro/olkit-icons/lucide';
+import { mynaui_edit } from '@edmicro/olkit-icons/mynaui';
+import { solar_filter_linear } from '@edmicro/olkit-icons/solar';
 import {
   DocApiProperty,
   DocApiTableComponent,
@@ -70,6 +73,7 @@ export interface StudentScoreRecord {
   ],
   templateUrl: './table-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ lucide_chevron_down, lucide_delete, lucide_info, lucide_plus, lucide_search, mynaui_edit, solar_filter_linear })]
 })
 export class TableDocComponent {
   // ── Khung xương bảng ─────────────────────────────────────────────
@@ -587,7 +591,7 @@ export class TableDocComponent {
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { OlAvatar, OlBadge, OlButton, OlCheckbox, OlPagination } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 type SortColumn = 'title' | 'deadline' | 'score' | 'status';
 
@@ -943,7 +947,10 @@ export class LoadingSkeletonTableComponent {
 
   readonly emptyStateTs = `import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { OlButton, OlEmpty } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
+import { solar_filter_linear } from '@edmicro/olkit-icons/solar';
+import { lucide_chevron_down, lucide_delete, lucide_info, lucide_plus, lucide_search } from '@edmicro/olkit-icons/lucide';
+import { mynaui_edit } from '@edmicro/olkit-icons/mynaui';
 
 @Component({
   selector: 'app-empty-state-table',

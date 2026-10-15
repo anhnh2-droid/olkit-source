@@ -3,7 +3,8 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { OlChatBubble, OlChatContainer, OlAvatar, OlBadge, OlButton } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { lucide_info, lucide_message_circle, lucide_sparkles } from '@edmicro/olkit-icons/lucide';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -46,6 +47,7 @@ export interface Message {
   ],
   templateUrl: './chat-bubble-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ lucide_info, lucide_message_circle, lucide_sparkles })]
 })
 export class ChatBubbleDocComponent {
   readonly playgroundControls: PlaygroundControl[] = [
@@ -247,7 +249,7 @@ export class ChatOutgoingDemoComponent {
 }`;
 
   readonly example2Ts = `import { Component } from '@angular/core';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-chat-incoming-demo',
@@ -323,7 +325,7 @@ export class ChatHistoryDemoComponent {
   // (chat-group). Riêng example4Ts (chat-dialog) không ứng với demo nào.
 
   readonly example5Ts = `import { Component } from '@angular/core';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-chat-typing-demo',
@@ -411,7 +413,7 @@ export class ChatGroupDemoComponent {
 
   readonly emptyStateTs = `import { Component } from '@angular/core';
 import { OlButton } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-chat-empty-demo',
@@ -449,7 +451,8 @@ export class ChatEmptyDemoComponent {}`;
 
   readonly containerTs = `import { Component } from '@angular/core';
 import { OlChatContainer, OlChatBubble, OlButton,  } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
+import { lucide_info, lucide_message_circle, lucide_sparkles } from '@edmicro/olkit-icons/lucide';
 
 @Component({
   selector: 'app-chat-container-demo',

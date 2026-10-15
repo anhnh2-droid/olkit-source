@@ -56,8 +56,8 @@ export type OlResizableDirection = 'horizontal' | 'vertical';
   host: { class: 'block' },
 })
 export class OlResizable {
-  private readonly elementRef = inject(ElementRef);
-  private readonly destroyRef = inject(DestroyRef);
+  private readonly elementRef: ElementRef;
+  private readonly destroyRef: DestroyRef;
 
   readonly direction = input<OlResizableDirection>('horizontal');
 
@@ -90,6 +90,15 @@ export class OlResizable {
   private releaseDrag: (() => void) | null = null;
 
   constructor() {
+
+
+    // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
+
+
+    this.elementRef = inject(ElementRef);
+
+
+    this.destroyRef = inject(DestroyRef);
     this.destroyRef.onDestroy(() => this.stopDrag());
   }
 

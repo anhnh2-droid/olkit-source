@@ -7,7 +7,8 @@ import {
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { OlGallery, OlGalleryItem, OlButton, OlSkeleton } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import {
   DocApiProperty,
   DocApiTableComponent,
@@ -32,6 +33,7 @@ import { DocExampleComponent } from '../../../common/doc-example/doc-example.com
   ],
   templateUrl: './gallery-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ lucide_info })]
 })
 export class GalleryDocComponent {
   readonly selectedItemTitle = signal<string>('Chưa chọn ảnh nào');
@@ -173,6 +175,7 @@ export class GalleryPortraitDemoComponent {}`;
 
   readonly galleryInteractiveTs = `import { Component, signal } from '@angular/core';
 import { OlGallery, OlGalleryItem } from '@edmicro/olkit';
+import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({
   selector: 'app-gallery-interactive-demo',

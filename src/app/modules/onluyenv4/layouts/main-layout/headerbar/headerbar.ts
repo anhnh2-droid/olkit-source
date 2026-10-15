@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, signal } f
 import { DatePipe, Location, NgTemplateOutlet } from '@angular/common';
 import { Router } from '@angular/router';
 import { OL_APP_HEADER_TEMPLATES, OlAppHeader, OlDropdown } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { solar_bell_bold_duotone, solar_fire_bold_duotone } from '@edmicro/olkit-icons/solar';
 import { AuthService } from '../../../core/services/auth.service';
 import { HeaderSlotStore } from '../../../core/services/header-slot.store';
 import { StreakService } from '../../../core/services/streak.service';
@@ -43,6 +44,7 @@ import { StreakMenu } from './streak-menu/streak-menu';
   ],
   templateUrl: './headerbar.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ solar_bell_bold_duotone, solar_fire_bold_duotone })]
 })
 export class Headerbar {
   private readonly router = inject(Router);

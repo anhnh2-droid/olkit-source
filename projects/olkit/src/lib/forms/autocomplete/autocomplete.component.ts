@@ -17,7 +17,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlIcon } from '@edmicro/olkit-icons';
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { OlFieldFrame } from '../shared/field-frame.component';
 import { OlFieldLabel } from '../shared/field-label.component';
 import type { FloatingVariant } from '../shared/field-tokens';
@@ -32,7 +32,6 @@ import {
   FIELD_TEXT,
   type FieldSize,
 } from '../shared/field-tokens';
-
 import { OlOverlayContainer } from '../../shared/services/overlay-container.service';
 import { trackOverlayPosition } from '../../shared/services/overlay-position';
 import { fieldLabelLayout, type LabelPosition } from '../shared/field-tokens';
@@ -76,6 +75,10 @@ let uniqueAutocompleteId = 0;
       useExisting: forwardRef(() => OlAutocomplete),
       multi: true,
     },
+    provideOlIcons({
+      'close': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M18 6L6 18M6 6l12 12"/></svg>',
+      'magnifier': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="m20 20l-3-3"/></svg>',
+    }),
   ],
 })
 export class OlAutocomplete implements ControlValueAccessor {
@@ -299,14 +302,14 @@ export class OlAutocomplete implements ControlValueAccessor {
   private onTouched: () => void = () => {};
 
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
-  private readonly overlayContainer = inject(OlOverlayContainer);
+  private readonly overlayContainer: OlOverlayContainer;
   /** Hàm trả panel về chỗ cũ + hàm ngắt theo dõi vị trí. */
   private detachPanel: (() => void) | null = null;
   /** Hàm gỡ khỏi ngăn xếp Escape. `null` khi panel đang đóng. */
   private releaseEscape: (() => void) | null = null;
   private stopTracking: (() => void) | null = null;
 
-  private readonly destroyRef = inject(DestroyRef);
+  private readonly destroyRef: DestroyRef;
 
   /** Trạng thái mở ở lượt chạy trước — để `effect` chỉ phát khi ĐỔI. */
   private wasOpen = false;
@@ -315,6 +318,15 @@ export class OlAutocomplete implements ControlValueAccessor {
   private hengio: ReturnType<typeof setTimeout> | null = null;
 
   constructor(private readonly elementRef: ElementRef) {
+
+
+    // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
+
+
+    this.overlayContainer = inject(OlOverlayContainer);
+
+
+    this.destroyRef = inject(DestroyRef);
     /**
      * Phát `opened`/`closed` từ MỘT chỗ. `isOpen` được `set()` ở sáu nơi rải
      * rác (focus, gõ, chọn, Escape, tạo mới, bấm ra ngoài) — gọi `emit` tại

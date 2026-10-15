@@ -7,7 +7,7 @@ import { OlTextarea } from './textarea/textarea.component';
 import { OlInputCounter } from './input-counter/input-counter.component';
 import { OlSelect } from './select/select.component';
 import { OlAutocomplete } from './autocomplete/autocomplete.component';
-import { OlIconService } from '@edmicro/olkit-icons/icon.service';
+import { OlIconService } from '@edmicro/olkit-icons';
 import { OlDateRangePicker } from '../datepicker/date-range-picker.component';
 import { OlDatepicker } from '../datepicker/datepicker.component';
 

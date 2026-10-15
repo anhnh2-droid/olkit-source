@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { OlIcon } from '@edmicro/olkit-icons';
-import { OlIconShape } from '@edmicro/olkit-icons';
+import { OlIcon, OlIconShape, provideOlIcons } from '@edmicro/olkit-icons';
 
 /**
  * Tiêu đề của Drawer — khớp Figma `ol-drawer-header` (node 1149:37184).
@@ -61,7 +60,7 @@ import { OlIconShape } from '@edmicro/olkit-icons';
           aria-label="Đóng"
           class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-body-subtle transition-colors hover:bg-neutral-tertiary hover:text-heading focus:outline-hidden focus:ring-2 focus:ring-brand-subtle cursor-pointer"
         >
-          <ol-icon name="close" size="xs" />
+          <ol-icon name="lucide:x" size="xs" />
           <span class="sr-only">Đóng</span>
         </button>
       }
@@ -69,6 +68,11 @@ import { OlIconShape } from '@edmicro/olkit-icons';
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
+  providers: [
+    provideOlIcons({
+      'lucide:x': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg>',
+    }),
+  ],
 })
 export class OlDrawerHeader {
   /**

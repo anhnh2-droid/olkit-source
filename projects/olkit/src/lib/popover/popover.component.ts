@@ -24,9 +24,9 @@ export type PopoverTrigger = 'click' | 'hover';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OlPopover {
-  private readonly positioning = inject(OlPositioningService);
-  private readonly destroyRef = inject(DestroyRef);
-  private readonly host = inject(ElementRef<HTMLElement>);
+  private readonly positioning: OlPositioningService;
+  private readonly destroyRef: DestroyRef;
+  private readonly host: ElementRef<HTMLElement>;
 
   private hoverTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -77,7 +77,7 @@ export class OlPopover {
   readonly opened = output<void>();
   readonly closed = output<void>();
 
-  private readonly overlayContainer = inject(OlOverlayContainer);
+  private readonly overlayContainer: OlOverlayContainer;
   private cleanupAutoUpdate: (() => void) | null = null;
   /** Hàm trả panel về chỗ cũ khi đóng. */
   private detachPanel: (() => void) | null = null;
@@ -120,6 +120,21 @@ export class OlPopover {
   }
 
   constructor() {
+
+
+    // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
+
+
+    this.positioning = inject(OlPositioningService);
+
+
+    this.destroyRef = inject(DestroyRef);
+
+
+    this.host = inject(ElementRef<HTMLElement>);
+
+
+    this.overlayContainer = inject(OlOverlayContainer);
     // Định vị thật bằng floating-ui: có flip + shift nên không bị cắt ở mép
     // viewport. Trước đây placement được khai nhưng KHÔNG dùng — panel luôn
     // hardcode "mt-2", tức luôn mở xuống dưới bất kể input.

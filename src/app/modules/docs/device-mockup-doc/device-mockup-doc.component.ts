@@ -7,7 +7,9 @@ import {
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { OlDeviceMockup, OlButton, OlBadge, OlSkeleton } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { lucide_info } from '@edmicro/olkit-icons/lucide';
+import { solar_monitor_linear } from '@edmicro/olkit-icons/solar';
 import {
   DocApiProperty,
   DocApiTableComponent,
@@ -32,6 +34,7 @@ import { DocExampleComponent } from '../../../common/doc-example/doc-example.com
   ],
   templateUrl: './device-mockup-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ lucide_info, solar_monitor_linear })]
 })
 export class DeviceMockupDocComponent {
   // API Properties Table
@@ -71,7 +74,7 @@ export class DeviceMockupDocComponent {
 
   readonly browserTsCode = `import { Component } from '@angular/core';
 import { OlDeviceMockup, OlButton } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-browser-mockup-demo',
@@ -144,6 +147,8 @@ export class IPhoneMockupDemoComponent {}`;
 
   readonly tabletTsCode = `import { Component } from '@angular/core';
 import { OlDeviceMockup, OlBadge } from '@edmicro/olkit';
+import { solar_monitor_linear } from '@edmicro/olkit-icons/solar';
+import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({
   selector: 'app-tablet-mockup-demo',

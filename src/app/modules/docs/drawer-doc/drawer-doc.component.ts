@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { CommonModule } from '@angular/common';
 import { OlDrawer, OlDrawerHeader, OlDrawerFooter, OlButton, type DrawerPlacement,  } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import {
   DocPlaygroundComponent,
@@ -32,6 +33,7 @@ import {
   ],
   templateUrl: './drawer-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ lucide_info })]
 })
 export class DrawerDocComponent {
   // ── 5. Ngăn kéo bắt buộc hoàn tất ────────────────────────────────
@@ -219,6 +221,7 @@ export class ViDuComponent {
 
   readonly fullExampleTs = `import { Component, signal } from '@angular/core';
 import { OlDrawer, OlDrawerHeader, OlDrawerFooter, OlButton } from '@edmicro/olkit';
+import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({
   selector: 'app-vi-du',

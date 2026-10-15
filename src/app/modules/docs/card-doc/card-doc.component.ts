@@ -4,7 +4,8 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { OlCard, CardVariant, CardPadding, CardShadow, CardRadius, OlBadge, OlButton, OlAvatar, OlDownloadAppButton,  } from '@edmicro/olkit';
-import { OlIcon, OlIconShape } from '@edmicro/olkit-icons';;
+import { OlIcon, OlIconShape, provideOlIcons } from '@edmicro/olkit-icons';
+import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
@@ -38,6 +39,7 @@ import {
   ],
   templateUrl: './card-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ lucide_info })]
 })
 export class CardDocComponent {
   /**
@@ -220,6 +222,7 @@ export class NavTabsCardDemoComponent {
   readonly ctaCardTs = `import { Component } from '@angular/core';
 import { OlCard, OlDownloadAppButton } from '@edmicro/olkit';
 import { OlIconShape } from '@edmicro/olkit-icons';;
+import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({
   selector: 'app-cta-card-demo',

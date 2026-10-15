@@ -4,7 +4,8 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { OlTimepicker } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { mynaui_chevron_up } from '@edmicro/olkit-icons/mynaui';
 import { OlModal } from '../../../../../projects/olkit/src/lib/modal/modal.component';
 import { OlButton } from '../../../../../projects/olkit/src/lib/button/button.component';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
@@ -38,6 +39,7 @@ import {
   ],
   templateUrl: './timepicker-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ mynaui_chevron_up })]
 })
 export class TimepickerDocComponent {
   readonly floatingTimepickerHtml = `<ol-timepicker label="Giờ bắt đầu" [floatingLabel]="true" />
@@ -428,6 +430,9 @@ export class MyTimeComponent {
 
   readonly dataTypesTs = `import { Component, signal } from '@angular/core';
 import { OlTimepicker, TimeObject } from '@edmicro/olkit';
+import { lucide_chevron_down, lucide_info } from '@edmicro/olkit-icons/lucide';
+import { mynaui_chevron_up } from '@edmicro/olkit-icons/mynaui';
+import { mynaui_chevron-up } from '@edmicro/olkit-icons/mynaui';
 
 @Component({
   standalone: true,

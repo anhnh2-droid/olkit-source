@@ -17,7 +17,7 @@
         [ariaLabel]="backAriaLabel()"
         (btnClick)="onBack()"
       >
-        <ol-icon leftIcon name="solar:arrow-left-linear" size="base" />
+        <ol-icon leftIcon name="solar:arrow_left_linear" size="base" />
       </ol-button>
     }
 
@@ -61,7 +61,7 @@
           [rightIcon]="true"
           [(value)]="searchValue"
         >
-          <ol-icon rightIcon name="solar:magnifer-linear" size="base" class="text-body-subtle" />
+          <ol-icon rightIcon name="solar:magnifier_linear" size="base" class="text-body-subtle" />
         </ol-input>
       </form>
     }
@@ -71,7 +71,7 @@
         <!-- Dưới mốc: nút kính lúp mở ô tìm trong bảng thả xuống -->
         <ol-dropdown [class]="searchToggleClasses()" placement="bottom-end" menuClass="w-80">
           <ol-button trigger color="ghost" [iconOnly]="true" [ariaLabel]="searchAriaLabel()">
-            <ol-icon leftIcon name="solar:magnifer-linear" size="base" />
+            <ol-icon leftIcon name="solar:magnifier_linear" size="base" />
           </ol-button>
           <form class="p-1" role="search" (submit)="submitSearch($event)">
             <ol-input

@@ -12,7 +12,9 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { form, FormField } from '@angular/forms/signals';
 import { OlInput, OlInputCounter, OlSelect, OlTextarea, OlCheckbox, OlButton, OlLabel, OlHelper, OlAvatar, OlToggleInput, OlToggleGroup, OlFileInput, OlOtpInput, OlTagInput, OlRichTextEditor, OlSegmented, type HelperRule, type SegmentedOption,  } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { lucide_arrow_right, lucide_chevron_down, lucide_info, lucide_minus, lucide_plus } from '@edmicro/olkit-icons/lucide';
+import { mynaui_google } from '@edmicro/olkit-icons/mynaui';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -58,6 +60,7 @@ import {
   ],
   templateUrl: './forms-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ lucide_arrow_right, lucide_chevron_down, lucide_info, lucide_minus, lucide_plus, mynaui_google })]
 })
 export class FormsDocComponent {
   // ── 17. Nút xoá, hành động phụ, khe cắm ──────────────────────────
@@ -1204,7 +1207,7 @@ export class MyComponent {
 
   readonly inputAddonsTs = `import { Component, signal } from '@angular/core';
 import { OlInput } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-vi-du',
@@ -1220,6 +1223,10 @@ export class ViDuComponent {
 
   readonly helperTs = `import { Component, signal } from '@angular/core';
 import { OlInput, OlHelper, type HelperRule } from '@edmicro/olkit';
+import { lucide_arrow_right, lucide_chevron_down, lucide_info, lucide_minus, lucide_plus } from '@edmicro/olkit-icons/lucide';
+import { mynaui_google } from '@edmicro/olkit-icons/mynaui';
+import { lucide_arrow-right } from '@edmicro/olkit-icons/lucide';
+import { mynaui_google } from '@edmicro/olkit-icons/mynaui';
 
 @Component({
   selector: 'app-vi-du',

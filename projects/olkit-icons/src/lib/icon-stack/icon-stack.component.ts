@@ -66,8 +66,8 @@ export class OlIconStack {
   readonly rounded = input<'lg' | 'full'>('lg');
 
   protected readonly rootClasses = computed(() => {
-    const gap = { sm: '-space-x-1.5', base: '-space-x-2', lg: '-space-x-2.5' }[this.size()];
-    const box = { sm: '*:size-6', base: '*:size-8', lg: '*:size-10' }[this.size()];
+    const gap = { sm: '-space-x-1.5', base: '-space-x-2', lg: '-space-x-2.5' }[this.size() as OlIconStackSize];
+    const box = { sm: '*:size-6', base: '*:size-8', lg: '*:size-10' }[this.size() as OlIconStackSize];
     const radius = this.rounded() === 'full' ? '*:rounded-full' : '*:rounded-lg';
     const dir = this.reverse() ? 'flex-row-reverse space-x-reverse' : '';
 
@@ -94,7 +94,7 @@ export class OlIconStack {
    * TS báo lỗi ở dòng chẳng liên quan (đã mắc khi viết file này).
    */
   protected readonly counterClasses = computed(() => {
-    const font = { sm: 'text-2xs', base: 'text-xs', lg: 'text-sm' }[this.size()];
+    const font = { sm: 'text-2xs', base: 'text-xs', lg: 'text-sm' }[this.size() as OlIconStackSize];
     return `font-medium bg-neutral-quaternary text-heading select-none ${font}`;
   });
 }

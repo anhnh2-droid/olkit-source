@@ -11,13 +11,18 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlIcon } from '@edmicro/olkit-icons';
+import { OlIcon, OlIconService, provideOlIcons } from '@edmicro/olkit-icons';
+import { solar_star_bold, solar_home_2_linear } from '@edmicro/olkit-icons/solar';
+import { olkit_menu_dots_square } from '@edmicro/olkit-icons/olkit';
 import { OlToastService } from '@edmicro/olkit';
-import type { IconMetadata } from '../../../../../projects/olkit-icons/solar/solar.metadata';
 import { searchIcons } from './icon-search';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 
 type IconCollectionId = 'solar' | 'mynaui' | 'olkit' | 'lucide';
+
+interface IconMetadata {
+  name: string;
+}
 
 interface BrowserIcon {
   id: string;
@@ -43,6 +48,7 @@ interface BrowserIcon {
     DocVariantMatrixComponent,
     DocExampleComponent,
   ],
+  providers: [provideOlIcons({ solar_star_bold, solar_home_2_linear, olkit_menu_dots_square })],
   template: `
     <div class="space-y-6">
       <header class="space-y-2">
@@ -636,6 +642,7 @@ export const appConfig: ApplicationConfig = {
   };
 
   private readonly toastService = inject(OlToastService);
+  private readonly iconService = inject(OlIconService);
   private readonly catalogCache = new Map<IconCollectionId, BrowserIcon[]>();
   /**
    * Tăng mỗi khi `catalogCache` có thêm bộ. `Map` không phải signal — thiếu
@@ -717,7 +724,10 @@ export const appConfig: ApplicationConfig = {
   );
   readonly styles = computed(() => {
     const counts = new Map<string, number>();
-    for (const icon of this.allIcons()) counts.set(icon.style, (counts.get(icon.style) ?? 0) + 1);
+    for (const icon of this.allIcons()) {
+      const st = icon.style || 'regular';
+      counts.set(st, (counts.get(st) ?? 0) + 1);
+    }
     const labels = this.styleLabelCache.get(this.selectedCollection());
     return [...counts.entries()].map(([id, count]) => ({
       id,
@@ -732,12 +742,15 @@ export const appConfig: ApplicationConfig = {
   );
   readonly categories = computed(() => {
     const counts = new Map<string, number>();
-    for (const icon of this.iconsByStyle())
-      counts.set(icon.category, (counts.get(icon.category) ?? 0) + 1);
+    for (const icon of this.iconsByStyle()) {
+      const cat = icon.category || 'all';
+      counts.set(cat, (counts.get(cat) ?? 0) + 1);
+    }
     return [
       { id: 'all', label: 'Tất cả', count: this.iconsByStyle().length },
       ...[...counts.entries()]
-        .sort(([a], [b]) => a.localeCompare(b))
+        .filter(([id]) => id !== 'all')
+        .sort(([a], [b]) => (a || '').localeCompare(b || ''))
         .map(([id, count]) => ({ id, label: this.toLabel(id), count })),
     ];
   });
@@ -810,8 +823,11 @@ export const appConfig: ApplicationConfig = {
     }
     this.loading.set(true);
     try {
-      // Lazy load metadata từ registry thay vì fetch JSON
-      const metadata = await this.loadMetadata(collection);
+      // Lazy load metadata và preload SVG registry song song
+      const [metadata] = await Promise.all([
+        this.loadMetadata(collection),
+        this.iconService.preloadRegistry(collection),
+      ]);
       if (currentRequest !== this.requestId) return;
 
       const icons = this.toBrowserIcons(collection, metadata);
@@ -826,47 +842,68 @@ export const appConfig: ApplicationConfig = {
     }
   }
 
-  /** Metadata → icon cho lưới. Ghi luôn nhãn kiểu nét vào `styleLabelCache`. */
-  private toBrowserIcons(collection: IconCollectionId, metadata: IconMetadata): BrowserIcon[] {
-    const labels = new Map(
-      Object.entries(metadata.styles).map(([id, label]) => [id || 'regular', label]),
-    );
-    this.styleLabelCache.set(collection, labels);
-    return metadata.icons.map<BrowserIcon>((icon) => ({
-      id: `${metadata.prefix}:${icon.name}`,
-      name: icon.name,
-      label: this.toLabel(icon.name),
-      category: icon.category,
-      style: icon.style,
-      styleLabel: labels.get(icon.style) ?? this.toLabel(icon.style),
-      keywords: icon.keywords,
-      isMulticolor: icon.isMulticolor,
-    }));
+  /** Metadata → icon cho lưới. */
+  private guessStyle(name: string, collection: IconCollectionId): string {
+    const lower = (name || '').toLowerCase();
+    if (collection === 'solar') {
+      if (lower.endsWith('-bold-duotone') || lower.endsWith('_bold_duotone')) return 'bold-duotone';
+      if (lower.endsWith('-line-duotone') || lower.endsWith('_line_duotone')) return 'line-duotone';
+      if (lower.endsWith('-bold') || lower.endsWith('_bold')) return 'bold';
+      if (lower.endsWith('-broken') || lower.endsWith('_broken')) return 'broken';
+      if (lower.endsWith('-outline') || lower.endsWith('_outline')) return 'outline';
+      return 'linear';
+    }
+    if (collection === 'mynaui') {
+      if (lower.endsWith('-solid') || lower.endsWith('_solid')) return 'solid';
+      return 'regular';
+    }
+    if (collection === 'olkit') {
+      if (lower.endsWith('-bold') || lower.endsWith('_bold')) return 'bold';
+      return 'linear';
+    }
+    return 'regular';
+  }
+
+  private toBrowserIcons(collection: IconCollectionId, metadata: IconMetadata[]): BrowserIcon[] {
+    return (metadata || []).map<BrowserIcon>((icon: any) => {
+      const iconName = icon.name || '';
+      const style = icon.style || this.guessStyle(iconName, collection);
+      return {
+        id: iconName,
+        name: iconName,
+        label: this.toLabel(iconName),
+        category: icon.category || 'all',
+        style,
+        styleLabel: style ? this.toLabel(style) : undefined,
+        keywords: icon.keywords || [],
+        isMulticolor: icon.isMulticolor,
+      };
+    });
   }
 
   /**
    * Lazy load metadata từ registry (tree-shakeable)
    */
-  private async loadMetadata(collection: IconCollectionId): Promise<IconMetadata> {
+  private async loadMetadata(collection: IconCollectionId): Promise<IconMetadata[]> {
     switch (collection) {
       case 'solar': {
         const { SOLAR_METADATA } =
-          await import('../../../../../projects/olkit-icons/solar/solar.metadata');
+          await import('../../../../../projects/olkit-icons/src/lib/icon/registries/solar.metadata');
         return SOLAR_METADATA;
       }
       case 'mynaui': {
         const { MYNAUI_METADATA } =
-          await import('../../../../../projects/olkit-icons/mynaui/mynaui.metadata');
+          await import('../../../../../projects/olkit-icons/src/lib/icon/registries/mynaui.metadata');
         return MYNAUI_METADATA;
       }
       case 'olkit': {
         const { OLKIT_METADATA } =
-          await import('../../../../../projects/olkit-icons/olkit/olkit.metadata');
+          await import('../../../../../projects/olkit-icons/src/lib/icon/registries/olkit.metadata');
         return OLKIT_METADATA;
       }
       case 'lucide': {
         const { LUCIDE_METADATA } =
-          await import('../../../../../projects/olkit-icons/lucide/lucide.metadata');
+          await import('../../../../../projects/olkit-icons/src/lib/icon/registries/lucide.metadata');
         return LUCIDE_METADATA;
       }
     }
@@ -1000,7 +1037,8 @@ export const appConfig: ApplicationConfig = {
       description: 'Ghi đè độ dày nét của SVG. Để `null` thì giữ nguyên độ dày mà bộ icon vẽ sẵn.',
     },
   ];
-  private toLabel(value: string): string {
+  private toLabel(value: string | undefined | null): string {
+    if (!value || typeof value !== 'string') return '';
     return value.replace(/[-_]+/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
   }
 }

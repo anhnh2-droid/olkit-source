@@ -11,7 +11,7 @@ import {
   forwardRef,
 } from '@angular/core';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { OlIcon } from '@edmicro/olkit-icons';
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { OlFieldFrame } from '../shared/field-frame.component';
 import { OlFieldLabel } from '../shared/field-label.component';
 import type { FloatingVariant } from '../shared/field-tokens';
@@ -47,6 +47,9 @@ export type TagInputSize = 'sm' | 'base' | 'lg' | 'xl';
       useExisting: forwardRef(() => OlTagInput),
       multi: true,
     },
+    provideOlIcons({
+      'close': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M18 6L6 18M6 6l12 12"/></svg>',
+    }),
   ],
 })
 export class OlTagInput implements ControlValueAccessor {

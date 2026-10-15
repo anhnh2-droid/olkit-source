@@ -12,7 +12,8 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
 import { filter } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
-import { OlIcon } from '@edmicro/olkit-icons';
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { lucide_menu, lucide_rocket } from '@edmicro/olkit-icons/lucide';
 import {
   OlCommand,
   type CommandGroup,
@@ -50,6 +51,7 @@ export interface ThemeOption {
   imports: [CommonModule, RouterLink, RouterLinkActive, RouterOutlet, OlIcon, OlCommand],
   templateUrl: './layout.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ lucide_menu, lucide_rocket })],
 })
 export class LayoutComponent {
   private readonly router = inject(Router);

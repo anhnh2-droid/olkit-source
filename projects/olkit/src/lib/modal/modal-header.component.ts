@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { OlIcon } from '@edmicro/olkit-icons';
-import { OlIconShape } from '@edmicro/olkit-icons';
+import { OlIcon, OlIconShape, provideOlIcons } from '@edmicro/olkit-icons';
 
 /**
  * Tiêu đề Modal — khớp Figma `ol-modal-header` (node 1149:71403).
@@ -79,13 +78,18 @@ import { OlIconShape } from '@edmicro/olkit-icons';
           aria-label="Đóng hộp thoại"
           class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-body-subtle transition-colors hover:bg-neutral-tertiary hover:text-heading focus:outline-hidden focus:ring-2 focus:ring-brand-subtle cursor-pointer"
         >
-          <ol-icon name="close" size="sm" />
+          <ol-icon name="lucide:x" size="sm" />
         </button>
       }
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
+  providers: [
+    provideOlIcons({
+      'lucide:x': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg>',
+    }),
+  ],
 })
 export class OlModalHeader {
   /**

@@ -8,7 +8,10 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { OlSidebar, OlSidebarGroup, OlSidebarItem, OlSidebarSubmenu, OlAvatar, OlAppNav, OlButton, OlDropdownItem, OL_APP_NAV_TEMPLATES, type AppNavConfig, type AppNavItem, type AppNavUserAction,  } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { lucide_chart_bar, lucide_chevron_down, lucide_earth, lucide_headphones, lucide_info, lucide_search, lucide_settings, lucide_shopping_bag, lucide_store, lucide_wallet } from '@edmicro/olkit-icons/lucide';
+import { mynaui_users_group } from '@edmicro/olkit-icons/mynaui';
+import { solar_database_linear, solar_sort_linear } from '@edmicro/olkit-icons/solar';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -39,6 +42,7 @@ import {
   ],
   templateUrl: './sidebar-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ lucide_chart_bar, lucide_chevron_down, lucide_earth, lucide_headphones, lucide_info, lucide_search, lucide_settings, lucide_shopping_bag, lucide_store, lucide_wallet, mynaui_users_group, solar_database_linear, solar_sort_linear })]
 })
 export class SidebarDocComponent {
   // ── Ví dụ 6: sidebar Ôn Luyện ─────────────────────────────────────
@@ -503,7 +507,7 @@ export class ViDuComponent {
 
   readonly defaultSidebarTs = `import { Component, signal } from '@angular/core';
 import { OlSidebar, OlSidebarGroup, OlSidebarItem, OlSidebarSubmenu } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-default-sidebar',
@@ -624,7 +628,7 @@ export class DefaultSidebarComponent {
   readonly doubleSidebarTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OlSidebarItem, OlSidebarSubmenu, OlAvatar } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-double-sidebar',
@@ -677,7 +681,7 @@ export class DoubleSidebarComponent {
   readonly sidebarHeadersTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OlAvatar } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
   selector: 'app-sidebar-headers',
@@ -706,7 +710,10 @@ export class SidebarHeadersComponent {}`;
   readonly sidebarItemStatesTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OlSidebarGroup, OlSidebarItem } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
+import { solar_database_linear, solar_sort_linear } from '@edmicro/olkit-icons/solar';
+import { lucide_chart_bar, lucide_chevron_down, lucide_earth, lucide_headphones, lucide_info, lucide_search, lucide_settings, lucide_store } from '@edmicro/olkit-icons/lucide';
+import { mynaui_users_group } from '@edmicro/olkit-icons/mynaui';
 
 @Component({
   selector: 'app-sidebar-item-states',

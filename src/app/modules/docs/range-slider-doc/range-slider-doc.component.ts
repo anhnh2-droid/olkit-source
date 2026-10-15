@@ -4,7 +4,8 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { OlRange } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { lucide_type } from '@edmicro/olkit-icons/lucide';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocPlaygroundComponent,
@@ -31,6 +32,7 @@ import {
   ],
   templateUrl: './range-slider-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ lucide_type })]
 })
 export class RangeSliderDocComponent {
   // ── Hai khe hai đầu thanh ────────────────────────────────────────
@@ -113,6 +115,8 @@ export class RangeSliderDocComponent {
 
   readonly commonTs = `import { Component, signal } from '@angular/core';
 import { OlRange } from '@edmicro/olkit';
+import { lucide_info, lucide_type } from '@edmicro/olkit-icons/lucide';
+import { lucide_type } from '@edmicro/olkit-icons/lucide';
 
 @Component({
   standalone: true,

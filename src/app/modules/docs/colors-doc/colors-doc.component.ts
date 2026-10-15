@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal, DestroyRef, inject } from '@angular/core';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
+import { lucide_check } from '@edmicro/olkit-icons/lucide';
 
 interface ColorScale {
   step: string;
@@ -20,6 +21,7 @@ interface ColorPalette {
   imports: [CommonModule, FigmaLinkComponent, OlIcon],
   templateUrl: './colors-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ lucide_check })],
 })
 export class ColorsDocComponent {
   private destroyRef = inject(DestroyRef);

@@ -1,0 +1,29 @@
+/**
+ * OLKit Design System - Complete CSS Bundle
+ * 
+ * This file imports all OLKit styles for easy setup.
+ * Import this file in your global styles.css:
+ * 
+ * @import '@edmicro/olkit/olkit.css';
+ */
+
+/* Design tokens */
+@import './styles/tokens.css';
+
+/* Base primitives */
+@import './styles/primitives.css';
+
+/* Theme variables */
+@import './styles/theme.css';
+
+/* Layout utilities */
+@import './styles/layout.css';
+
+/* Component patterns */
+@import './styles/patterns.css';
+
+/* Animations */
+@import './lib/shared/styles/animations.css';
+
+/* Isolation utilities */
+@import './styles/isolation.css';

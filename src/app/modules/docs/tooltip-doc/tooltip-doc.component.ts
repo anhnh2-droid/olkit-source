@@ -8,7 +8,8 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { OlTooltipDirective, OlButton } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { lucide_delete, lucide_info } from '@edmicro/olkit-icons/lucide';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -32,6 +33,7 @@ import {
   ],
   templateUrl: './tooltip-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ lucide_delete, lucide_info })]
 })
 export class TooltipDocComponent {
   // Playground
@@ -202,7 +204,8 @@ export class TooltipDelayDemoComponent {}`;
   readonly realWorldTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OlTooltipDirective } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
+import { lucide_delete, lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({
   selector: 'app-tooltip-realworld-demo',

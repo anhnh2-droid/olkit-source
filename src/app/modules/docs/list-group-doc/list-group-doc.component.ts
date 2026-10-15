@@ -7,8 +7,9 @@ import {
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlCheckbox, OlListGroup, OlListGroupItem, OlAvatar, OlBadge, OlButton, OlRating, OlItem,  } from '@edmicro/olkit';
-import { OlIcon, OlIconShape } from '@edmicro/olkit-icons';;
+import { OlCheckbox, OlListGroup, OlListGroupItem, OlAvatar, OlBadge, OlButton, OlRating, OlItem } from '@edmicro/olkit';
+import { OlIcon, OlIconShape, provideOlIcons } from '@edmicro/olkit-icons';
+import { lucide_file_text, lucide_info, lucide_message_circle, lucide_pen, lucide_play } from '@edmicro/olkit-icons/lucide';
 import {
   DocApiProperty,
   DocApiTableComponent,
@@ -55,8 +56,8 @@ interface MenuItem {
     OlBadge,
     OlButton,
     OlIcon,
-    OlIconShape,
     OlRating,
+    OlIconShape,
     DocApiTableComponent,
     DocExampleComponent,
     FigmaLinkComponent,
@@ -66,6 +67,7 @@ interface MenuItem {
   ],
   templateUrl: './list-group-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ lucide_file_text, lucide_info, lucide_message_circle, lucide_pen, lucide_play })]
 })
 export class ListGroupDocComponent {
   // ── ol-item ──────────────────────────────────────────────────────
@@ -720,7 +722,7 @@ export class EmptyStateComponent {}`;
 
   readonly cardListTs = `import { Component } from '@angular/core';
 import { OlListGroup, OlListGroupItem } from '@edmicro/olkit';
-import { OlIcon, OlIconShape } from '@edmicro/olkit-icons';;
+import { OlIcon, OlIconShape } from '@edmicro/olkit-icons';
 
 @Component({
   standalone: true,
@@ -749,6 +751,7 @@ export class DemoComponent {
 
   readonly priceListTs = `import { Component } from '@angular/core';
 import { OlListGroup, OlListGroupItem } from '@edmicro/olkit';
+import { lucide_file_text, lucide_info, lucide_message_circle, lucide_pen, lucide_play } from '@edmicro/olkit-icons/lucide';
 
 @Component({
   standalone: true,

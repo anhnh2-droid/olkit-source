@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { OlAvatar, OlBadge, OlButton, OlProgress } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { solar_filter_bold_duotone, solar_sort_vertical_bold_duotone } from '@edmicro/olkit-icons/solar';
 import type {
   ReportThresholds,
   StudentRating,
@@ -49,6 +50,7 @@ interface StudentRow {
   imports: [RouterLink, OlAvatar, OlBadge, OlButton, OlIcon, OlProgress],
   templateUrl: './student-result-table.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ solar_filter_bold_duotone, solar_sort_vertical_bold_duotone })],
 })
 export class StudentResultTable {
   readonly className = input.required<string>();

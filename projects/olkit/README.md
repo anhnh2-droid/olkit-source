@@ -7,24 +7,26 @@ Thư viện thành phần giao diện người dùng (UI Components) chuẩn ho�
 ## 🌟 Tính năng nổi bật
 
 - 🎯 **100% Chuẩn Figma Ôn Luyện**: Chuẩn hoá toàn bộ token màu sắc Brand Prime (`#2B4182`), Crimson Red (`#C70036`), Emerald Green (`#007A55`), Orange (`#FF5A1F`), Grayscale, Shadows, Radii.
-- ⚡ **100% Standalone Components**: Import độc lập từng component trực tiếp vào Component/Page mà không cần NgModule cồng kềnh, tối ưu Tree-shaking tối đa.
-- 🎨 **Không bắt buộc cài Tailwind CSS**: Tích hợp sẵn file CSS độc lập `olkit.css` đã được pre-compile toàn bộ utility classes.
+- ⚡ **100% Standalone Components**: Import độc lập từng component trực tiếp vào Component/Page mà không cần NgModule cồng kềnh, tối ưu hóa Tree-shaking.
+- 🎨 **Không bắt buộc cài Tailwind CSS**: Tích hợp sẵn file CSS độc lập `olkit.css` đã được pre-compile toàn bộ utility classes và design tokens.
 - 🌓 **Hỗ trợ Dark Mode / Light Mode**: Tự động chuyển đổi hoặc quản lý theo class `.dark`.
 - 📱 **Hỗ trợ đa nền tảng & thiết bị**: Tương thích responsive cho Web, Tablet, Mobile Web và Webview Hybrid App.
+- 🧩 **Tích hợp liền mạch với `@edmicro/olkit-icons`**: Tự động bundle sẵn toàn bộ các icon lõi (Core icons) phục vụ đóng/mở, thông báo, điều hướng.
 
 ---
 
 ## 📦 1. Cài đặt
 
+Cài đặt `@edmicro/olkit` cùng với gói icons phụ thuộc `@edmicro/olkit-icons`:
+
 ```bash
-# Cài đặt qua Bun
-bun add @edmicro/olkit
+# Cài đặt qua NPM
+npm install @edmicro/olkit @edmicro/olkit-icons
 
-# Hoặc qua NPM
-npm install @edmicro/olkit
-
-# Hoặc qua Yarn
-yarn add @edmicro/olkit
+# Hoặc qua Yarn / Bun / PNPM
+yarn add @edmicro/olkit @edmicro/olkit-icons
+bun add @edmicro/olkit @edmicro/olkit-icons
+pnpm add @edmicro/olkit @edmicro/olkit-icons
 ```
 
 ---
@@ -47,27 +49,26 @@ Thêm file `olkit.css` vào mục `styles` trong file `angular.json` của dự 
 ```
 
 > 💡 **Tại sao chỉ cần thêm vào `angular.json`?**  
-> File `olkit.css` là bản CSS độc lập đã được biên dịch sẵn toàn bộ Design Tokens (màu sắc Ôn Luyện, bo góc, bóng đổ) và toàn bộ utility classes. Việc khai báo trực tiếp vào `angular.json` đảm bảo hoạt động tương thích 100% trên mọi dự án Angular (SCSS / CSS, có hoặc không có Tailwind CSS) mà không cần cấu hình thêm bất kỳ plugin hay directive nào.
+> File `olkit.css` là bản CSS độc lập đã được biên dịch sẵn toàn bộ Design Tokens (màu sắc Ôn Luyện, bo góc, bóng đổ) và toàn bộ utility classes. Việc khai báo trực tiếp vào `angular.json` đảm bảo hoạt động tương thích 100% trên mọi dự án Angular (SCSS / CSS, có hoặc không có Tailwind CSS).
 >
 > ⚠️ **Lưu ý:** Sau khi lưu file `angular.json`, hãy **khởi động lại dev server** (`Ctrl + C` và chạy lại `ng serve` / `npm start`) để Angular áp dụng stylesheet mới.
 
 ---
 
-## 🚀 3. Hướng dẫn sử dụng Components
+## 🚀 3. Hướng dẫn sử dụng cơ bản
 
-Do tất cả component đều là **Standalone**, bạn chỉ cần import component nào bạn thực sự sử dụng vào mảng `imports: [...]` của Angular Component.
+Do tất cả component đều là **Standalone**, bạn chỉ cần import component nào bạn thực sự sử dụng vào mảng `imports: [...]` của Angular Component:
 
 ```typescript
 import { Component } from '@angular/core';
 import {
   OlButton,
-  OlDownloadAppButton,
   OlAlert,
-  OlAccordion,
-  OlAccordionItem,
   OlModal,
   OlTabs,
   OlTabItem,
+  OlAccordion,
+  OlAccordionItem,
 } from '@edmicro/olkit';
 
 @Component({
@@ -75,13 +76,12 @@ import {
   standalone: true,
   imports: [
     OlButton,
-    OlDownloadAppButton,
     OlAlert,
-    OlAccordion,
-    OlAccordionItem,
     OlModal,
     OlTabs,
     OlTabItem,
+    OlAccordion,
+    OlAccordionItem,
   ],
   templateUrl: './dashboard.component.html',
 })
@@ -100,7 +100,7 @@ export class DashboardComponent {
 
 ### 🔘 Buttons (`<ol-button>`)
 
-Hỗ trợ đầy đủ biến thể theo Figma Ôn Luyện: `brand` (#2B4182), `green` (#007A55), `red` (#C70036), `orange` (#FF5A1F), `ghost`, `tertiary`, `dark`, `white`.
+Hỗ trợ đầy đủ biến thể theo Figma Ôn Luyện: `brand`, `green`, `red`, `orange`, `ghost`, `tertiary`, `dark`, `white`.
 
 ```html
 <!-- 1. Màu sắc cơ bản -->
@@ -121,43 +121,19 @@ Hỗ trợ đầy đủ biến thể theo Figma Ôn Luyện: `brand` (#2B4182), 
 <ol-button size="lg">Lớn (lg)</ol-button>
 <ol-button size="xl">Rất lớn (xl)</ol-button>
 
-<!-- 4. Kiểu bo góc (Pill / 12px / Mặc định) -->
-<ol-button color="brand" [pill]="true">Bo tròn hoàn toàn (Pill)</ol-button>
+<!-- 4. Kiểu bo góc (Pill / Mặc định) -->
+<ol-button color="brand" [pill]="true">Bo tròn (Pill)</ol-button>
 
 <!-- 5. Trạng thái Loading & Disabled -->
 <ol-button color="brand" [loading]="true" loadingText="Đang xử lý...">Đăng nhập</ol-button>
 <ol-button color="brand" [disabled]="true">Vô hiệu hóa</ol-button>
-
-<!-- 6. Button chứa Icon -->
-<ol-button color="brand">
-  <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-  </svg>
-  Thêm mới
-</ol-button>
-```
-
----
-
-### 📲 Nút Tải Ứng Dụng (`<ol-download-app-button>`)
-
-Nút tải chuẩn nhận diện App Store & Google Play từ Figma Ôn Luyện (tự động thích ứng Light/Dark mode).
-
-```html
-<!-- Tự động thích ứng theme theo hệ thống / dark class -->
-<ol-download-app-button store="appstore" (clicked)="onDownloadIos()" />
-<ol-download-app-button store="googleplay" (clicked)="onDownloadAndroid()" />
-
-<!-- Ép giao diện Sáng hoặc Tối -->
-<ol-download-app-button store="appstore" theme="light" />
-<ol-download-app-button store="googleplay" theme="dark" />
 ```
 
 ---
 
 ### 🔔 Alerts (`<ol-alert>`)
 
-Thông báo phản hồi ngữ cảnh: `info`, `danger` (red), `success` (green), `warning` (orange), `dark`.
+Thông báo phản hồi ngữ cảnh: `info`, `danger` (red), `success` (green), `warning` (orange), `neutral`.
 
 ```html
 <!-- Thông báo đơn giản -->
@@ -172,14 +148,16 @@ Thông báo phản hồi ngữ cảnh: `info`, `danger` (red), `success` (green)
 </ol-alert>
 
 <!-- Thông báo dạng Border Accent -->
-<ol-alert color="danger" [border]="true"> Lỗi bảo mật: Phiên làm việc đã hết hạn. </ol-alert>
+<ol-alert color="danger" [border]="true">
+  Lỗi bảo mật: Phiên làm việc đã hết hạn.
+</ol-alert>
 ```
 
 ---
 
 ### 🪟 Modals (`<ol-modal>`)
 
-Cửa sổ hộp thoại tương tác cao, có thể backdrop dismiss, ESC key, nhiều kích thước:
+Cửa sổ hộp thoại tương tác cao, hỗ trợ backdrop dismiss, phím ESC, nhiều kích thước:
 
 ```html
 <ol-button color="brand" (click)="isModalOpen = true">Mở Modal</ol-button>
@@ -194,26 +172,6 @@ Cửa sổ hộp thoại tương tác cao, có thể backdrop dismiss, ESC key, 
     <ol-button color="brand" (click)="submitExam()">Xác nhận nộp</ol-button>
   </div>
 </ol-modal>
-```
-
----
-
-### 📂 Accordion (`<ol-accordion>` & `<ol-accordion-item>`)
-
-```html
-<ol-accordion [alwaysOpen]="false">
-  <ol-accordion-item title="Chương 1: Khái niệm cơ bản" [isOpen]="true">
-    Nội dung lý thuyết và các định nghĩa cơ bản của chương 1...
-  </ol-accordion-item>
-
-  <ol-accordion-item title="Chương 2: Phương pháp giải bài tập">
-    Các dạng bài tập thường gặp và phương pháp giải chi tiết...
-  </ol-accordion-item>
-
-  <ol-accordion-item title="Chương 3: Đề thi thử">
-    Bộ 10 đề thi thử bám sát cấu trúc mới nhất...
-  </ol-accordion-item>
-</ol-accordion>
 ```
 
 ---
@@ -238,95 +196,76 @@ Cửa sổ hộp thoại tương tác cao, có thể backdrop dismiss, ESC key, 
 
 ---
 
-## 📜 5. Nhật ký thay đổi
+### 📂 Accordion (`<ol-accordion>` & `<ol-accordion-item>`)
 
-Mọi thay đổi đáng kể của thư viện — kèm hướng dẫn nâng cấp cho các bản có thay
-đổi phá vỡ — ghi trong nhật ký:
+```html
+<ol-accordion [alwaysOpen]="false">
+  <ol-accordion-item title="Chương 1: Khái niệm cơ bản" [isOpen]="true">
+    Nội dung lý thuyết và các định nghĩa cơ bản của chương 1...
+  </ol-accordion-item>
 
-<p align="center">
-  <a href="https://gitlab.edmicro.io/onluyenpub/olkit-source/-/blob/master/CHANGELOG.md">
-    <img alt="Xem nhật ký thay đổi"
-         src="https://img.shields.io/badge/%F0%9F%93%96%20Xem%20nh%E1%BA%ADt%20k%C3%BD%20thay%20%C4%91%E1%BB%95i-CHANGELOG.md-2B4182?style=for-the-badge" />
-  </a>
-</p>
+  <ol-accordion-item title="Chương 2: Phương pháp giải bài tập">
+    Các dạng bài tập thường gặp và phương pháp giải chi tiết...
+  </ol-accordion-item>
 
-👉 **[Mở CHANGELOG.md](https://gitlab.edmicro.io/onluyenpub/olkit-source/-/blob/master/CHANGELOG.md)** — dùng liên kết này nếu nút trên không hiện
-(npmjs.com chặn một số ảnh từ miền ngoài).
-
-> 💡 Đọc nhật ký **trước khi nâng phiên bản**. Số hiệu của thư viện này là
-> `patch` cả ở những bản có thay đổi phá vỡ, nên đừng dựa vào số để đoán —
-> các bản đó có khối cảnh báo ⚠ ở đầu mục, kèm mã trước/sau và việc cần làm.
+  <ol-accordion-item title="Chương 3: Đề thi thử">
+    Bộ 10 đề thi thử bám sát cấu trúc mới nhất...
+  </ol-accordion-item>
+</ol-accordion>
+```
 
 ---
 
-## 🛠️ 6. Cập nhật phiên bản mới
+### 🎯 Sử dụng Icon với `@edmicro/olkit-icons`
 
-```bash
-# Nâng lên bản mới nhất
-npm install @edmicro/olkit@latest
+Để hiển thị icon tùy biến ở bất kỳ đâu trong ứng dụng:
 
-# Hoặc ghim đúng một phiên bản
-npm install @edmicro/olkit@1.1.4
+```typescript
+import { Component } from '@angular/core';
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { solar_home_2_linear } from '@edmicro/olkit-icons/solar';
+import { lucide_search } from '@edmicro/olkit-icons/lucide';
 
-# Xem các bản đã phát hành
-npm view @edmicro/olkit versions
+@Component({
+  standalone: true,
+  imports: [OlIcon],
+  providers: [
+    provideOlIcons({ solar_home_2_linear, lucide_search })
+  ],
+  template: `
+    <ol-icon name="solar_home_2_linear" size="base" class="text-brand" />
+    <ol-icon name="lucide_search" [size]="20" />
+  `
+})
+export class MyComponent {}
 ```
 
-> Cách cài từ GitLab (`npm install git+https://…olkit-deploy.git#v1.0.1`) đã
-> **bỏ** — gói phát hành trên NPM registry công khai từ bản 1.0.x.
+---
+
+## 🛠️ 5. Cập nhật phiên bản mới
+
+```bash
+# Nâng lên bản mới nhất của cả 2 gói
+npm install @edmicro/olkit@latest @edmicro/olkit-icons@latest
+
+# Xem các phiên bản đã phát hành trên NPM
+npm view @edmicro/olkit versions
+npm view @edmicro/olkit-icons versions
+```
 
 ---
 
 ## 📄 License & Bản quyền
 
-### Giấy phép chính
+Dự án này được cấp phép theo **MIT License** — Copyright © 2026 EDMICRO.
 
-Dự án này được cấp phép theo **MIT License**  
-Copyright (c) 2026 EDMicro
-
-### Thành phần bên thứ ba
-
-Dự án này tích hợp các thành phần mã nguồn mở từ bên thứ ba, mỗi thành phần giữ nguyên điều khoản giấy phép gốc:
-
-| Thành phần        | License       | Commercial Use | Attribution Required |
-| ----------------- | ------------- | -------------- | -------------------- |
-| **Flowbite**      | MIT           | ✅             | Giữ copyright notice |
-| **Myna UI Icons** | MIT           | ✅             | Giữ copyright notice |
-| **Solar Icons**   | **CC BY 4.0** | ✅             | **✅ Bắt buộc**      |
-
-#### ⚠️ Lưu ý quan trọng về Solar Icons
-
-**Solar Icon Set** của 480 Design được cấp phép theo **Creative Commons Attribution 4.0 International (CC BY 4.0)**.
-
-Điều này có nghĩa:
-
-- ✅ Bạn có thể sử dụng cho mục đích thương mại
-- ✅ Bạn có thể chỉnh sửa, tùy biến màu sắc, kích thước
-- ⚠️ **BẮT BUỘC ghi công tác giả** (attribution) khi sử dụng
-
-**Attribution mẫu:**
-
-```
-Solar Icons by 480 Design
-Licensed under CC BY 4.0
-https://creativecommons.org/licenses/by/4.0/
-```
-
-#### Chi tiết đầy đủ
-
-Xem chi tiết các giấy phép trong:
-
-- [`LICENSE`](../../LICENSE) - Giấy phép MIT chính của dự án
-- [`THIRD-PARTY-NOTICES`](../../THIRD-PARTY-NOTICES) - Thông báo đầy đủ về license bên thứ ba
-- [`LICENSES/`](../../LICENSES/) - Bản gốc các giấy phép:
-  - `FLOWBITE-MIT.txt`
-  - `MYNAUI-MIT.txt`
-  - `SOLAR-CC-BY-4.0.txt`
+- [`LICENSE`](../../LICENSE) — Giấy phép MIT chính
+- [`THIRD-PARTY-NOTICES`](../../THIRD-PARTY-NOTICES) — Thông báo đầy đủ về các thư viện mã nguồn mở bên thứ ba
 
 ---
 
-## 📞 Liên hệ
+## 📞 Liên hệ & Hỗ trợ
 
-- **Đơn vị phát triển**: EDMICRO - Đội ngũ Frontend Ôn Luyện V4
+- **Đơn vị phát triển**: EDMICRO — Đội ngũ Frontend Ôn Luyện V4
 - **Figma Design System**: [Ôn Luyện Design System](https://www.figma.com/design/lip4g3PkcupVurtCxXCkEz/%C3%94n-Luy%E1%BB%87n-Design-System?node-id=2542-21012)
 - **GitLab Repository**: [https://gitlab.edmicro.io/onluyenpub/olkit-deploy](https://gitlab.edmicro.io/onluyenpub/olkit-deploy)

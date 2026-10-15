@@ -3,7 +3,8 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { OlSpinner, OlButton } from '@edmicro/olkit';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -32,6 +33,7 @@ import {
   ],
   templateUrl: './spinner-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ lucide_info })]
 })
 export class SpinnerDocComponent {
   /** `ol-spinner` đã có sẵn `ariaLabel` — hiếm component nào trong bộ này có. */
@@ -121,6 +123,7 @@ export class SpinnerColorsDemoComponent {}`;
 
   readonly buttonLoadingTs = `import { Component, signal } from '@angular/core';
 import { OlSpinner, OlButton } from '@edmicro/olkit';
+import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({
   selector: 'app-button-loading-demo',

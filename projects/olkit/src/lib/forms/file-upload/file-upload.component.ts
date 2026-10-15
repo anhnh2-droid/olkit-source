@@ -13,7 +13,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { OlButton } from '../../button/button.component';
-import { OlIcon } from '@edmicro/olkit-icons';
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { OlImagePreview, OlPreviewImage } from '../../image-preview/image-preview.component';
 import { OlFileDropzone } from './file-dropzone.component';
 import { OlFileItem } from './file-item.component';
@@ -58,6 +58,13 @@ let nextId = 0;
   templateUrl: './file-upload.component.html',
   host: { class: 'block w-full', '(paste)': 'onPaste($event)' },
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    provideOlIcons({
+      'solar:upload-minimalistic-linear': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 13V3m0 0L7 8m5-5l5 5M3 13v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/></svg>',
+      'solar:gallery-add-linear': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect fill="none" stroke="currentColor" stroke-width="1.5" x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 15l-5.197-5.197a2 2 0 0 0-2.828 0l-5.422 5.422a2 2 0 0 1-2.828 0L3 12"/></svg>',
+      'lucide:zoom-in': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21l-4.35-4.35M11 8v6m3 0h-6"/></svg>',
+    }),
+  ],
 })
 export class OlFileUpload {
   readonly title = input<string>('');

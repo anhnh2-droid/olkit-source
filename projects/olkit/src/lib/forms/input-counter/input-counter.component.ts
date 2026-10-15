@@ -1,5 +1,4 @@
-import {
-  ChangeDetectionStrategy,
+import { ChangeDetectionStrategy,
   Component,
   computed,
   input,
@@ -7,7 +6,8 @@ import {
   forwardRef,
   effect,
 } from '@angular/core';
-import { OlIcon } from '@edmicro/olkit-icons';
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 /**
  * Thang cỡ theo Figma: `sm | base | lg`. `'md'` là BÍ DANH của `'base'`,
@@ -16,8 +16,6 @@ import { OlIcon } from '@edmicro/olkit-icons';
 export type InputCounterSize = 'sm' | 'base' | 'lg' | 'xl' | 'md';
 
 let nextInputCounterId = 0;
-
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 @Component({
   selector: 'ol-input-counter',
@@ -38,6 +36,10 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
       useExisting: forwardRef(() => OlInputCounter),
       multi: true,
     },
+    provideOlIcons({
+      'minus': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 12h12"/></svg>',
+      'plus': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 5v14m-7-7h14"/></svg>',
+    }),
   ],
 })
 export class OlInputCounter implements ControlValueAccessor {

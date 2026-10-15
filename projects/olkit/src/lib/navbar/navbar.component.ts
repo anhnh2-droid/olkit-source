@@ -146,10 +146,10 @@ export class OlNavbar {
 
   searchQuery = '';
 
-  private readonly elementRef = inject(ElementRef);
+  private readonly elementRef: ElementRef;
   private readonly mobilePanel = viewChild<ElementRef<HTMLElement>>('mobilePanel');
   private readonly navWrap = viewChild<ElementRef<HTMLElement>>('navWrap');
-  private readonly destroyRef = inject(DestroyRef);
+  private readonly destroyRef: DestroyRef;
 
   /** Nơi gọi có khai `slot="mobile-links"` (hoặc `slot="mobile"`) riêng. */
   readonly hasMobileLinks = signal(false);
@@ -157,6 +157,15 @@ export class OlNavbar {
   readonly hasPanelContent = signal(false);
 
   constructor() {
+
+
+    // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
+
+
+    this.elementRef = inject(ElementRef);
+
+
+    this.destroyRef = inject(DestroyRef);
     afterNextRender(() => {
       this.detectMobileSlots();
       this.observeStackHeight();

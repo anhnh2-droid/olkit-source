@@ -1,0 +1,71 @@
+
+> olkit-source@0.0.1 build
+> ng build
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names                  |  Raw size | Estimated transfer size
+chunk-B94hMoOf.js   | -                      | 237.35 kB |                68.15 kB
+styles-5E3FSARR.css | styles                 | 230.71 kB |                27.35 kB
+main-SRWAPS4Y.js    | main                   | 170.57 kB |                44.69 kB
+chunk-CGQr8gfc.js   | -                      |  49.00 kB |                11.81 kB
+
+                    | Initial total          | 687.62 kB |               152.01 kB
+
+Lazy chunk files    | Names                  |  Raw size | Estimated transfer size
+chunk-B10T9-RH.js   | public-api             |  12.28 MB |                 1.52 MB
+chunk-u6UhH0P2.js   | public-api             |   1.65 MB |               168.63 kB
+chunk-CIsslGIE.js   | public-api             | 657.02 kB |                74.59 kB
+chunk-UEGQypfG.js   | public-api             | 529.25 kB |                68.12 kB
+chunk-BSvuc3US.js   | solar-metadata         | 333.70 kB |                23.48 kB
+chunk-LGT7YZp8.js   | changelog-json         | 188.64 kB |                45.11 kB
+chunk-CmRoOwSA.js   | dropdown-doc-component | 115.09 kB |                23.27 kB
+chunk-prZI4KDN.js   | forms-doc-component    | 100.11 kB |                24.79 kB
+chunk-CQBAy1-a.js   | chart-doc-component    |  96.61 kB |                20.47 kB
+chunk-hnCznL27.js   | navbar-doc-component   |  86.73 kB |                19.37 kB
+chunk-CH7LGHox.js   | mynaui-metadata        |  83.61 kB |                 6.71 kB
+chunk-8XYDmxQl.js   | select-doc-component   |  67.75 kB |                17.09 kB
+chunk-DxNzJBBF.js   | stepper-doc-component  |  67.33 kB |                14.04 kB
+chunk-C0gHxMH5.js   | sidebar-doc-component  |  66.80 kB |                16.29 kB
+chunk-DhUpTLzT.js   | self-study-routes      |  64.64 kB |                18.33 kB
+...and 164 more lazy chunks files. Use "--verbose" to show all the files.
+
+Application bundle generation complete. [49.850 seconds] - 2026-10-15T04:26:36.941Z
+
+▲ [WARNING] Unexpected "-label" [css-syntax-error]
+
+    src/styles.css:8099:32:
+      8099 │   :is(.\[\&-label\]\:text-white)-label {
+           ╵                                 ~~~~~~
+
+
+▲ [WARNING] Unexpected "-span" [css-syntax-error]
+
+    src/styles.css:8102:31:
+      8102 │   :is(.\[\&-span\]\:text-white)-span {
+           ╵                                ~~~~~
+
+
+▲ [WARNING] angular:styles/component:css;efe36443b6a9fd6e;D:\EDMICRO\ONLUYEN-V4\olkit-source\projects\olkit\src\lib\tooltip\tooltip.component.ts exceeded maximum budget. Budget 4.00 kB was not met by 238 bytes with a total of 4.24 kB.
+
+
+▲ [WARNING] angular:styles/component:css;76eca045a6d0a336;D:\EDMICRO\ONLUYEN-V4\olkit-source\projects\olkit\src\lib\shared\overlay\backdrop.component.ts exceeded maximum budget. Budget 4.00 kB was not met by 238 bytes with a total of 4.24 kB.
+
+
+▲ [WARNING] angular:styles/component:css;efe36443b6a9fd6e;D:\EDMICRO\ONLUYEN-V4\olkit-source\projects\olkit\src\lib\banner\banner.component.ts exceeded maximum budget. Budget 4.00 kB was not met by 238 bytes with a total of 4.24 kB.
+
+
+▲ [WARNING] angular:styles/component:css;efe36443b6a9fd6e;D:\EDMICRO\ONLUYEN-V4\olkit-source\projects\olkit\src\lib\speed-dial\speed-dial.component.ts exceeded maximum budget. Budget 4.00 kB was not met by 238 bytes with a total of 4.24 kB.
+
+
+▲ [WARNING] angular:styles/component:css;efe36443b6a9fd6e;D:\EDMICRO\ONLUYEN-V4\olkit-source\projects\olkit\src\lib\toast\toast.component.ts exceeded maximum budget. Budget 4.00 kB was not met by 238 bytes with a total of 4.24 kB.
+
+
+▲ [WARNING] Module 'qrcode' used by 'src/app/services/qr-code.service.ts' is not ESM
+
+  CommonJS or AMD dependencies can cause optimization bailouts.
+  For more information see: https://angular.dev/tools/cli/build#configuring-commonjs-dependencies
+
+
+Output location: D:\EDMICRO\ONLUYEN-V4\olkit-source\dist\olkit-source
+

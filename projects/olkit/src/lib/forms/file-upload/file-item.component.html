@@ -11,7 +11,7 @@
           [attr.aria-label]="'Xem ' + file().name"
           (click)="preview.emit(file())"
         >
-          <ol-icon name="solar:eye-bold" [size]="14" />
+          <ol-icon name="solar:eye_bold" [size]="14" />
         </button>
       } @else {
         <ol-icon [name]="meta().icon" [size]="14" class="ms-1 shrink-0 text-body-subtle" />
@@ -63,9 +63,9 @@
             {{ file().name }}
           </span>
           @if (status() === 'success') {
-            <ol-icon name="solar:check-circle-bold" [size]="16" class="shrink-0 text-fg-success" />
+            <ol-icon name="solar:check_circle_bold" [size]="16" class="shrink-0 text-fg-success" />
           } @else if (status() === 'error') {
-            <ol-icon name="solar:danger-circle-bold" [size]="16" class="shrink-0 text-fg-danger" />
+            <ol-icon name="solar:danger_circle_bold" [size]="16" class="shrink-0 text-fg-danger" />
           }
         </div>
         <!-- aria-live: trình đọc màn hình đọc "Đã tải lên" / lỗi khi trạng thái đổi. -->
@@ -89,7 +89,7 @@
             [attr.aria-label]="'Xem ' + file().name"
             (click)="preview.emit(file())"
           >
-            <ol-icon name="solar:eye-bold" size="sm" />
+            <ol-icon name="solar:eye_bold" size="sm" />
           </button>
         }
         @if (status() === 'error') {
@@ -100,7 +100,7 @@
             [attr.aria-label]="'Thử tải lại ' + file().name"
             (click)="retry.emit(file())"
           >
-            <ol-icon name="solar:refresh-bold" size="sm" />
+            <ol-icon name="solar:refresh_bold" size="sm" />
           </button>
         }
         @if (removable()) {

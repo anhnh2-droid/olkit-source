@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { mynaui_star, mynaui_star_solid } from '@edmicro/olkit-icons/mynaui';
 import {
   EXPLORE_TEXT,
   EXPLORE_TONES,
@@ -76,6 +77,7 @@ export interface ExploreItem {
   templateUrl: './explore-card.html',
   styleUrl: './explore-card.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ mynaui_star, mynaui_star_solid })],
 })
 export class ExploreCard {
   /** Dữ liệu thẻ. */

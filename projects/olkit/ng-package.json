@@ -7,6 +7,11 @@
   "allowedNonPeerDependencies": ["@floating-ui/dom"],
   "assets": [
     {
+      "input": "./src",
+      "glob": "olkit.css",
+      "output": "./"
+    },
+    {
       "input": "./src/styles",
       "glob": "**/*.css",
       "output": "./styles"
@@ -15,6 +20,11 @@
       "input": "./src/styles/patterns",
       "glob": "**/*.svg",
       "output": "./styles/patterns"
+    },
+    {
+      "input": "./src/lib/shared/styles",
+      "glob": "**/*.css",
+      "output": "./lib/shared/styles"
     }
   ]
 }
