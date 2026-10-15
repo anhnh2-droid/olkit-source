@@ -6,8 +6,8 @@
   -->
   <div class="flex flex-col gap-3 @[900px]:flex-row @[900px]:items-center @[900px]:gap-5">
     <ol-input
-      class="block w-full @[900px]:w-76 @[900px]:shrink-0"
-      size="lg"
+      class="block w-full @[900px]:w-76 @[900px]:shrink-0 [&_.ol-field-box]:bg-neutral-primary!"
+      size="base"
       type="search"
       placeholder="Tìm bài tập"
       ariaLabel="Tìm bài tập"
@@ -54,7 +54,7 @@
       </div>
 
       <!-- Đổi kiểu xem: kanban · dạng bảng. Nút đang chọn nền trắng, nút kia nền xám. -->
-      <ol-button-group class="hidden @[640px]:inline-flex" size="l" color="white">
+      <ol-button-group class="hidden @[640px]:inline-flex" size="base" color="white">
         <ol-button
           [class]="kanbanClass()"
           color="tertiary"
@@ -77,8 +77,14 @@
         </ol-button>
       </ol-button-group>
 
-      <ol-button class="ml-auto @[900px]:ml-0" size="l" color="brand" (btnClick)="createTest()">
-        <ol-icon leftIcon name="mynaui:plus" [size]="20" />
+      <!-- Figma `862:14969`: rộng cố định 114, cao 48, chữ 20/24 medium, icon 16, gap 6. -->
+      <ol-button
+        class="ml-auto @[900px]:ml-0 [&>button[type]]:w-[114px]! [&>button[type]]:px-0! [&>button]:text-xl! [&>button]:leading-6!"
+        size="l"
+        color="brand"
+        (btnClick)="createTest()"
+      >
+        <ol-icon leftIcon name="mynaui:plus" [size]="16" />
         Tạo đề
       </ol-button>
     </div>

@@ -42,7 +42,7 @@ import { ShareModal } from './share-modal/share-modal';
 
 /** Nút đổi kiểu xem: đang chọn nền trắng, nút kia nền xám (Figma `741:9336`). */
 const VIEW_BUTTON =
-  '[&>button]:w-9 [&>button]:px-0! [&>button.ol-btn-ico-20_ol-icon]:size-6! [&>button.ol-btn-ico-20_ol-icon>span]:size-6!';
+  '[&>button]:w-9! [&>button[type]]:px-0! [&>button.ol-btn-ico-20_ol-icon]:size-6! [&>button.ol-btn-ico-20_ol-icon>span]:size-6!';
 
 /**
  * Kiểm tra, đánh giá — "Bài tập - Nhiệm vụ". Figma section `670:8467`:
@@ -151,8 +151,9 @@ export class Assessments {
   readonly shareOpen = signal(false);
   readonly target = signal<AssessmentTaskRef | null>(null);
 
+  /** Chip lọc (Figma `741:9334`): cao 40, px 16, gap 4, chữ 14/20 medium, mũi tên 16. */
   readonly chipClass =
-    'h-12 gap-1 rounded-md border border-default bg-neutral-primary px-5 text-base text-body shadow-xs hover:bg-neutral-tertiary focus:outline-hidden focus:ring-2 focus:ring-brand-subtle';
+    'h-10 gap-1! rounded-md border border-default bg-neutral-primary px-4 py-0! text-sm leading-5 text-body shadow-xs hover:bg-neutral-tertiary focus:outline-hidden focus:ring-2 focus:ring-brand-subtle [&>ol-icon]:size-4! [&>ol-icon>span]:size-4!';
 
   constructor() {
     const destroyRef = inject(DestroyRef);
