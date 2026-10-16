@@ -13,6 +13,12 @@ import { SafeHtml } from '@angular/platform-browser';
 import { OL_ICONS, OlIconService } from './icon.service';
 
 /**
+ * Tên icon dùng snake_case (ưu tiên), colon:kebab (tương thích), hoặc tên ngắn (alias).
+ * Ví dụ:
+ *   - Cách 1 (Khuyên dùng): `name="solar_home_2_linear"`
+ *   - Cách 2 (Tương thích): `name="solar:home-2-linear"`
+ *   - Cách 3 (Tên ngắn): `name="home"` (nếu đã đăng ký alias)
+ *
  * Icon nhiều màu — không được áp class màu đè lên.
  * Nguồn: src/assets/iconify/olkit/catalog.json (metadata.isMulticolor).
  * Chỉ 11 icon nên nhúng thẳng, thay cho icon-metadata.ts 2,4 MB vốn sinh

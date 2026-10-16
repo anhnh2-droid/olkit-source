@@ -78,7 +78,7 @@ import { OlIcon, OlIconShape, provideOlIcons } from '@edmicro/olkit-icons';
           aria-label="Đóng hộp thoại"
           class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-body-subtle transition-colors hover:bg-neutral-tertiary hover:text-heading focus:outline-hidden focus:ring-2 focus:ring-brand-subtle cursor-pointer"
         >
-          <ol-icon name="lucide:x" size="sm" />
+          <ol-icon name="lucide_x" size="sm" />
         </button>
       }
     </div>
@@ -145,3 +145,4 @@ export class OlModalHeader {
 
   readonly closeClick = output<void>();
 }
+

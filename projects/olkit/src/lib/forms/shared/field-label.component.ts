@@ -40,7 +40,7 @@ import {
             class="inline-flex cursor-help items-center text-body-subtle hover:text-heading"
             [title]="helpTooltip() || 'Trợ giúp'"
           >
-            <ol-icon name="lucide:help-circle" size="xs" />
+            <ol-icon name="lucide_help_circle" size="xs" />
           </span>
         }
       </label>
@@ -76,3 +76,4 @@ export class OlFieldLabel {
     return `flex items-center justify-between${this.flush() ? '' : ` ${FIELD_LABEL_GAP}`}`;
   });
 }
+

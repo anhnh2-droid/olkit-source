@@ -359,7 +359,7 @@ export class SearchNavbarComponent {
 
     <ol-nav-dropdown [alignRight]="true" class="hidden @lg:block">
       <button slot="trigger" type="button" aria-haspopup="true" [attr.aria-label]="'Thông báo, ' + unread() + ' chưa đọc'" class="…">
-        <ol-icon name="solar:bell-linear" size="sm" />
+        <ol-icon name="solar_bell_linear" size="sm" />
       </button>
       <!-- danh sách thông báo, "Đánh dấu đã đọc hết", "Xem tất cả" -->
     </ol-nav-dropdown>
@@ -371,7 +371,7 @@ export class SearchNavbarComponent {
     <!-- Tài khoản: LUÔN trên thanh -->
     <ol-nav-dropdown [alignRight]="true">
       <button slot="trigger" type="button" aria-haspopup="true" aria-label="Tài khoản của tôi" class="…">
-        <ol-icon name="solar:user-circle-linear" [size]="24" />
+        <ol-icon name="solar_user_circle_linear" [size]="24" />
       </button>
       <ol-dropdown-item icon="solar:user-linear">Hồ sơ cá nhân</ol-dropdown-item>
       <ol-dropdown-item icon="solar:lock-password-linear">Đổi mật khẩu</ol-dropdown-item>
@@ -1094,3 +1094,4 @@ export class NavbarFloatingComponent {}`;
     Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
   );
 }
+

@@ -11,7 +11,7 @@
     ariaLabel="Thoát bài làm"
     (btnClick)="exit.emit()"
   >
-    <ol-icon leftIcon name="solar:arrow-left-linear" size="base" />
+    <ol-icon leftIcon name="solar_arrow_left_linear" size="base" />
   </ol-button>
 
   <div
@@ -21,7 +21,7 @@
   >
     <!-- Icon ẩn dưới 480px bề ngang header; bọc span vì `hidden` trên host ol-icon bị CSS của icon đè -->
     <span class="hidden @[480px]:inline-flex">
-      <ol-icon name="solar:clock-circle-bold" size="base" [class]="clockIconClass()" />
+      <ol-icon name="solar_clock_circle_bold" size="base" [class]="clockIconClass()" />
     </span>
     <span class="text-base font-bold tabular-nums text-heading @[400px]:text-lg">{{
       clock()
@@ -57,8 +57,9 @@
       Nộp bài
       <!-- Mũi tên ẩn dưới 480px — nhường chỗ cho thanh tiến trình -->
       <span rightIcon class="hidden @[480px]:inline-flex">
-        <ol-icon name="solar:arrow-right-up-linear" size="sm" />
+        <ol-icon name="solar_arrow_right_up_linear" size="sm" />
       </span>
     </ol-button>
   </span>
 </div>
+

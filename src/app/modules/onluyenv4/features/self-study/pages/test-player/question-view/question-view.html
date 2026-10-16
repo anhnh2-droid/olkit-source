@@ -3,7 +3,7 @@
     <h2 class="text-sm font-bold text-heading">Câu: {{ question().stepIndex + 1 }}</h2>
     <span class="text-sm text-body-subtle">#{{ question().numberQuestion }}</span>
     <ol-button color="ghost" size="xs" class="text-fg-danger" (btnClick)="report.emit()">
-      <ol-icon leftIcon name="solar:danger-triangle-bold" size="xs" class="text-fg-danger" />
+      <ol-icon leftIcon name="solar_danger_triangle_bold" size="xs" class="text-fg-danger" />
       <span class="text-fg-danger">Báo lỗi</span>
     </ol-button>
     <ol-button
@@ -54,12 +54,13 @@
 
   <div class="mt-6 flex items-center justify-between gap-3">
     <ol-button color="secondary" [disabled]="isFirst()" (btnClick)="prev.emit()">
-      <ol-icon leftIcon name="solar:alt-arrow-left-linear" size="sm" />
+      <ol-icon leftIcon name="solar_alt_arrow_left_linear" size="sm" />
       Câu trước
     </ol-button>
     <ol-button color="brand" [disabled]="isLast()" (btnClick)="next.emit()">
       Câu tiếp
-      <ol-icon rightIcon name="solar:alt-arrow-right-linear" size="sm" />
+      <ol-icon rightIcon name="solar_alt_arrow_right_linear" size="sm" />
     </ol-button>
   </div>
 </ol-card>
+

@@ -12,7 +12,7 @@
   <section class="grid grid-cols-1 gap-4 @[560px]:grid-cols-3">
     <ol-card padding="md">
       <div class="flex items-center gap-3">
-        <ol-icon name="mynaui:fire" [size]="32" class="shrink-0 text-fg-warning" />
+        <ol-icon name="mynaui_fire" [size]="32" class="shrink-0 text-fg-warning" />
         <div class="min-w-0">
           <p class="text-2xl font-bold text-heading">{{ streakCount() }}</p>
           <p class="text-xs font-medium text-body-subtle">Ngày liên tiếp</p>
@@ -27,7 +27,7 @@
           nào (2.658 icon, chỉ có `cupcake`). `mynaui:trophy` render ra ô trống
           và KHÔNG báo lỗi — build xanh, console sạch, chỉ mất hình.
         -->
-        <ol-icon name="solar:medal-ribbon-star-bold" [size]="32" class="shrink-0 text-fg-brand" />
+        <ol-icon name="solar_medal_ribbon_star_bold" [size]="32" class="shrink-0 text-fg-brand" />
         <div class="min-w-0">
           <p class="text-2xl font-bold text-heading">{{ longestStreak() }}</p>
           <p class="text-xs font-medium text-body-subtle">Kỷ lục</p>
@@ -37,7 +37,7 @@
 
     <ol-card padding="md">
       <div class="flex items-center gap-3">
-        <ol-icon name="mynaui:calendar" [size]="32" class="shrink-0 text-fg-success" />
+        <ol-icon name="mynaui_calendar" [size]="32" class="shrink-0 text-fg-success" />
         <div class="min-w-0">
           <p class="text-2xl font-bold text-heading">
             {{ doneLast30() }}<span class="text-base font-semibold text-body-subtle">/30</span>
@@ -133,3 +133,4 @@
     </div>
   </section>
 </div>
+

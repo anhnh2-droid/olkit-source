@@ -16,7 +16,7 @@
           ariaLabel="Đóng bộ chọn hoạ tiết"
           (btnClick)="open.set(false)"
         >
-          <ol-icon leftIcon name="solar:close-circle-linear" size="sm" />
+          <ol-icon leftIcon name="solar_close_circle_linear" size="sm" />
         </ol-button>
       </div>
 
@@ -29,7 +29,7 @@
           ariaLabel="Kiểu trước"
           (btnClick)="step(-1)"
         >
-          <ol-icon leftIcon name="solar:alt-arrow-left-linear" size="sm" />
+          <ol-icon leftIcon name="solar_alt_arrow_left_linear" size="sm" />
         </ol-button>
         <ol-select
           class="min-w-0 flex-1"
@@ -47,7 +47,7 @@
           ariaLabel="Kiểu sau"
           (btnClick)="step(1)"
         >
-          <ol-icon leftIcon name="solar:alt-arrow-right-linear" size="sm" />
+          <ol-icon leftIcon name="solar_alt_arrow_right_linear" size="sm" />
         </ol-button>
       </div>
 
@@ -69,8 +69,9 @@
     </ol-card>
   } @else {
     <ol-button color="secondary" size="sm" (btnClick)="open.set(true)">
-      <ol-icon leftIcon name="solar:palette-2-linear" size="sm" />
+      <ol-icon leftIcon name="solar_palette_2_linear" size="sm" />
       Hoạ tiết
     </ol-button>
   }
 </div>
+

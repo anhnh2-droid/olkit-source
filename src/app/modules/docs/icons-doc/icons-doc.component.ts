@@ -70,7 +70,7 @@ interface BrowserIcon {
       >
         <ol-icon
           [variant]="$any(pgState()['variant'])"
-          [name]="$any(pgState()['name'])"
+          [name]="normalizeIconName($any(pgState()['name']))"
           [size]="$any(pgState()['size'])"
           [color]="$any(pgState()['color'])"
         />
@@ -134,8 +134,8 @@ interface BrowserIcon {
         [tsCode]="treeShakeTs"
       >
         <div class="flex items-center gap-4 py-2 text-heading" data-testid="icon-treeshake-demo">
-          <ol-icon name="solar:star-bold" size="lg" />
-          <ol-icon name="solar:home-2-linear" size="lg" />
+          <ol-icon name="solar_star_bold" size="lg" />
+          <ol-icon name="solar_home_2_linear" size="lg" />
           <span class="text-xs text-body-subtle">Hai icon này được lazy-load khi component render.</span>
         </div>
       </app-doc-example>
@@ -504,27 +504,27 @@ interface BrowserIcon {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IconsDocComponent {
-  protected readonly treeShakeHtml = `<ol-icon name="solar:star-bold" />
-<ol-icon name="solar:home-2-linear" />`;
+  protected readonly treeShakeHtml = `<ol-icon name="solar_star_bold" />
+<ol-icon name="solar_home_2_linear" />`;
   protected readonly treeShakeTs = `// app.config.ts
 import { ApplicationConfig } from '@angular/core';
-import { provideOlIconsByName } from '@edmicro/olkit-icons';;
+import { provideOlIcons } from '@edmicro/olkit-icons';
+import { solar_star_bold, solar_home_2_linear } from '@edmicro/olkit-icons/solar';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    // Chỉ cần khai báo tên icon - không cần import constants!
+    // Import icon constants và dùng tên snake_case nhất quán
     // Copy tên từ docs page bằng nút "Name" trên icon card
-    provideOlIconsByName([
-      'solar:star-bold',
-      'solar:home-2-linear',
+    provideOlIcons({
+      solar_star_bold,
+      solar_home_2_linear,
       // Thêm bao nhiêu icon cũng được, mỗi icon ~2-3KB
-    ]),
+    }),
   ],
 };
 
-// ✅ Cách mới (recommended): Chỉ cần tên string
-// ❌ Cách cũ: import { SOLAR_STAR_BOLD } from '@edmicro/olkit/icons/solar'
-//            provideOlIcons({ 'solar:star-bold': SOLAR_STAR_BOLD })`;
+// ✅ Cách khuyên dùng: Import constant + dùng snake_case trong template
+// Lợi ích: tree-shake được, import tự động hoàn thành (IntelliSense)`;
   /**
    * Nút lọc: class nền và màu chữ phải nằm TRONG MỘT chuỗi.
    *
@@ -974,8 +974,16 @@ export const appConfig: ApplicationConfig = {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  /** Chuyển đổi tên icon sang snake_case (ưu tiên) */
+  normalizeIconName(name: string): string {
+    if (!name) return '';
+    // colon:kebab -> snake_case
+    return name.trim().toLowerCase().replace(/[:\-]/g, '_');
+  }
+
   copySnippet(icon: BrowserIcon) {
-    const parts = [`<ol-icon name="${icon.id}"`];
+    const iconName = this.normalizeIconName(icon.id);
+    const parts = [`<ol-icon name="${iconName}"`];
     if (this.iconPixelSize() !== 20) parts.push(`[size]="${this.iconPixelSize()}"`);
     if (!icon.isMulticolor && this.selectedColor() !== 'primary')
       parts.push(`color="${this.selectedColor()}"`);
@@ -992,8 +1000,9 @@ export const appConfig: ApplicationConfig = {
 
   copyIconName(icon: BrowserIcon, event: Event) {
     event.stopPropagation();
-    navigator.clipboard.writeText(icon.id);
-    this.toastService.success(`Đã copy: ${icon.id}`, { duration: 1500 });
+    const iconName = this.normalizeIconName(icon.id);
+    navigator.clipboard.writeText(iconName);
+    this.toastService.success(`Đã copy: ${iconName}`, { duration: 1500 });
   }
 
   /**

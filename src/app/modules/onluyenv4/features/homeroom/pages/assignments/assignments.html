@@ -4,12 +4,12 @@
     <h2 class="text-2xl font-bold text-heading">{{ className() }}</h2>
     <div class="flex flex-wrap items-center gap-3">
       <ol-button color="brand" (btnClick)="summaryOpen.set(true)">
-        <ol-icon leftIcon name="solar:magic-wand-2-bold-duotone" size="sm" />
+        <ol-icon leftIcon name="solar_magic_wand_2_bold_duotone" size="sm" />
         Tổng hợp nhanh
       </ol-button>
       <app-date-range-filter [range]="range()" [today]="today" (rangeChange)="setRange($event)" />
       <ol-button color="secondary" [outline]="true" (btnClick)="exportFile()">
-        <ol-icon leftIcon name="solar:download-minimalistic-linear" size="sm" />
+        <ol-icon leftIcon name="solar_download_minimalistic_linear" size="sm" />
         Xuất file
       </ol-button>
     </div>
@@ -46,7 +46,7 @@
         [value]="query()"
         (valueChange)="query.set($event)"
       >
-        <ol-icon leftIcon name="solar:magnifier-linear" size="sm" class="text-body-subtle" />
+        <ol-icon leftIcon name="solar_magnifier_linear" size="sm" class="text-body-subtle" />
       </ol-input>
     </div>
 
@@ -88,3 +88,4 @@
   [className]="className()"
   [today]="today"
 />
+

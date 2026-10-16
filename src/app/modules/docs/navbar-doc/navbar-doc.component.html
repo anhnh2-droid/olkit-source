@@ -229,7 +229,7 @@
                 [attr.aria-label]="'Thông báo, ' + lmsUnread() + ' chưa đọc'"
                 class="relative inline-flex size-9 items-center justify-center rounded-md text-body-subtle transition-colors hover:bg-neutral-secondary hover:text-heading focus-visible:ring-2 focus-visible:ring-brand-subtle focus-visible:outline-hidden"
               >
-                <ol-icon name="solar:bell-linear" size="sm" />
+                <ol-icon name="solar_bell_linear" size="sm" />
                 @if (lmsUnread()) {
                   <span
                     class="absolute top-1 right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger-surface px-1 text-2xs font-bold text-fg-white"
@@ -311,7 +311,7 @@
                 aria-label="Tài khoản của tôi"
                 class="inline-flex size-9 shrink-0 items-center justify-center rounded-full text-heading transition-colors hover:bg-neutral-secondary focus-visible:ring-2 focus-visible:ring-brand-subtle focus-visible:outline-hidden"
               >
-                <ol-icon name="solar:user-circle-linear" [size]="24" />
+                <ol-icon name="solar_user_circle_linear" [size]="24" />
               </button>
               <div class="flex items-center gap-2.5 border-b border-default px-2 pt-1 pb-2.5">
                 <ol-avatar text="HL" size="sm" />
@@ -359,7 +359,7 @@
                   <ol-icon [name]="item.icon" size="sm" />
                   <span class="flex-1">{{ item.label }}</span>
                   <ol-icon
-                    name="solar:alt-arrow-down-linear"
+                    name="solar_alt_arrow_down_linear"
                     size="xs"
                     class="transition-transform"
                     [class.rotate-180]="
@@ -401,7 +401,7 @@
               [class]="mobileTabClass(false) + ' @lg:hidden'"
               (click)="markAllLmsRead()"
             >
-              <ol-icon name="solar:bell-linear" size="sm" />
+              <ol-icon name="solar_bell_linear" size="sm" />
               <span class="flex-1">Thông báo</span>
               @if (lmsUnread()) {
                 <span
@@ -445,7 +445,7 @@
               type="button"
               class="flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-left text-sm font-medium text-fg-danger transition-colors hover:bg-danger-soft"
             >
-              <ol-icon name="solar:logout-2-linear" size="sm" />
+              <ol-icon name="solar_logout_2_linear" size="sm" />
               Đăng xuất
             </button>
           </div>
@@ -1213,3 +1213,4 @@
     ></app-doc-api-table>
   </div>
 </div>
+

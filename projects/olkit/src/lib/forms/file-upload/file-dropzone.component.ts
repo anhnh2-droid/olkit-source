@@ -53,7 +53,7 @@ import { filesFromClipboard, pasteShortcutLabel } from './file-kind';
           class="mt-1.5 inline-flex h-8 items-center gap-1.5 rounded-full bg-brand px-3.5 text-sm font-medium text-fg-white"
           aria-hidden="true"
         >
-          <ol-icon name="solar:upload-minimalistic-linear" [size]="16" />
+          <ol-icon name="solar_upload_minimalistic_linear" [size]="16" />
           {{ ctaLabel() }}
         </span>
       }
@@ -141,3 +141,4 @@ export class OlFileDropzone {
     if (files.length) this.filesDropped.emit(files);
   }
 }
+

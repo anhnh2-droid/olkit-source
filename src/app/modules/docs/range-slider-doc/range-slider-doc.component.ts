@@ -41,8 +41,8 @@ export class RangeSliderDocComponent {
 
   readonly slotsHtml = `<!-- Khe nằm NGOÀI vùng kéo nên không cản thao tác -->
 <ol-range [(value)]="coChu" [min]="12" [max]="24">
-  <ol-icon slot="prefix" name="lucide:type" [size]="14" />
-  <ol-icon slot="suffix" name="lucide:type" [size]="22" />
+  <ol-icon slot="prefix" name="lucide_type" [size]="14" />
+  <ol-icon slot="suffix" name="lucide_type" [size]="22" />
 </ol-range>
 
 <ol-range [(value)]="doKho" [min]="0" [max]="100">
@@ -255,3 +255,4 @@ export class MyRangeComponent {
     },
   ];
 }
+

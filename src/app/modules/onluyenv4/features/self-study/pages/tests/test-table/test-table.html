@@ -15,7 +15,7 @@
               }}</span>
               <ol-icon
                 rightIcon
-                name="solar:sort-vertical-linear"
+                name="solar_sort_vertical_linear"
                 size="xs"
                 class="text-body-subtle"
               />
@@ -32,7 +32,7 @@
           <td class="px-4 py-3 text-xs whitespace-nowrap text-body-subtle">{{ row.group }}</td>
           <td class="px-4 py-3 text-xs whitespace-nowrap text-body-subtle">
             <span class="inline-flex items-center gap-1.5">
-              <ol-icon name="solar:clock-circle-linear" size="xs" />{{ row.test.duration }}′
+              <ol-icon name="solar_clock_circle_linear" size="xs" />{{ row.test.duration }}′
             </span>
           </td>
           <td class="px-4 py-3">
@@ -46,7 +46,7 @@
               [ariaLabel]="row.actionLabel + ': ' + row.test.title"
               (btnClick)="open.emit(row.test)"
             >
-              <ol-icon leftIcon name="solar:arrow-right-linear" size="sm" class="text-fg-brand" />
+              <ol-icon leftIcon name="solar_arrow_right_linear" size="sm" class="text-fg-brand" />
             </ol-button>
           </td>
         </ol-table-row>
@@ -54,3 +54,4 @@
     </tbody>
   </ol-table>
 </div>
+

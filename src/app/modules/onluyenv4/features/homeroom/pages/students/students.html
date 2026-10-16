@@ -10,10 +10,10 @@
       [value]="query()"
       (valueChange)="query.set($event)"
     >
-      <ol-icon leftIcon name="solar:magnifier-linear" size="sm" class="text-body-subtle" />
+      <ol-icon leftIcon name="solar_magnifier_linear" size="sm" class="text-body-subtle" />
     </ol-input>
     <ol-button color="secondary" [outline]="true" (btnClick)="exportFile()">
-      <ol-icon leftIcon name="solar:download-minimalistic-linear" size="sm" />
+      <ol-icon leftIcon name="solar_download_minimalistic_linear" size="sm" />
       Xuất file
     </ol-button>
   </div>
@@ -59,7 +59,7 @@
               </td>
               <td class="px-3 py-3">
                 <ol-button size="sm" color="ghost" (btnClick)="openChangePassword(s)">
-                  <ol-icon leftIcon name="solar:lock-keyhole-minimalistic-linear" size="sm" />
+                  <ol-icon leftIcon name="solar_lock_keyhole_minimalistic_linear" size="sm" />
                   Đổi mật khẩu
                 </ol-button>
               </td>
@@ -102,7 +102,7 @@
             [outline]="true"
             (btnClick)="openChangePassword(s)"
           >
-            <ol-icon leftIcon name="solar:lock-keyhole-minimalistic-linear" size="sm" />
+            <ol-icon leftIcon name="solar_lock_keyhole_minimalistic_linear" size="sm" />
             Đổi mật khẩu
           </ol-button>
         </li>
@@ -146,7 +146,7 @@
       [ariaLabel]="'Sao chép tài khoản ' + s.account"
       (btnClick)="copy(s.account, 'tài khoản')"
     >
-      <ol-icon name="solar:copy-linear" size="xs" />
+      <ol-icon name="solar_copy_linear" size="xs" />
     </ol-button>
   </p>
 </ng-template>
@@ -167,7 +167,8 @@
       [ariaLabel]="'Sao chép mã phụ huynh ' + s.parentCode"
       (btnClick)="copy(s.parentCode, 'mã phụ huynh')"
     >
-      <ol-icon name="solar:copy-linear" size="xs" />
+      <ol-icon name="solar_copy_linear" size="xs" />
     </ol-button>
   </span>
 </ng-template>
+

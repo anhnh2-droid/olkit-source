@@ -18,8 +18,8 @@ import { solar_accessibility_outline, solar_home_2_linear } from '@edmicro/olkit
       <p>Nếu tree-shaking hoạt động, bundle chỉ chứa 2 icons này:</p>
       
       <div class="flex gap-4">
-        <ol-icon name="solar:accessibility-outline" [size]="48" />
-        <ol-icon name="solar:home-2-linear" [size]="48" />
+        <ol-icon name="solar_accessibility_outline" [size]="48" />
+        <ol-icon name="solar_home_2_linear" [size]="48" />
       </div>
       
       <p class="text-sm text-gray-600">
@@ -29,3 +29,4 @@ import { solar_accessibility_outline, solar_home_2_linear } from '@edmicro/olkit
   `
 })
 export class TestTreeShakingComponent {}
+

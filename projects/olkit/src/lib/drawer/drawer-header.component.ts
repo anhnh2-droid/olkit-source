@@ -60,7 +60,7 @@ import { OlIcon, OlIconShape, provideOlIcons } from '@edmicro/olkit-icons';
           aria-label="Đóng"
           class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-body-subtle transition-colors hover:bg-neutral-tertiary hover:text-heading focus:outline-hidden focus:ring-2 focus:ring-brand-subtle cursor-pointer"
         >
-          <ol-icon name="lucide:x" size="xs" />
+          <ol-icon name="lucide_x" size="xs" />
           <span class="sr-only">Đóng</span>
         </button>
       }
@@ -100,3 +100,4 @@ export class OlDrawerHeader {
 
   readonly closeClick = output<void>();
 }
+

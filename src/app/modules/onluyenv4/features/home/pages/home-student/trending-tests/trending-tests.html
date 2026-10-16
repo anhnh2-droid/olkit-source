@@ -11,7 +11,7 @@
     <!-- `min-w-0` + `truncate`: màn hẹp thì cắt bớt tiêu đề thay vì vỡ hai
          dòng và đội nút lọc lên. Đã chụp 390px và thấy. -->
     <h2 class="flex min-w-0 items-center gap-2 text-lg font-bold text-heading">
-      <ol-icon name="mynaui:fire" [size]="24" class="shrink-0 text-fg-warning" />
+      <ol-icon name="mynaui_fire" [size]="24" class="shrink-0 text-fg-warning" />
       <span class="truncate">Bài kiểm tra thịnh hành</span>
     </h2>
 
@@ -32,7 +32,7 @@
         >
           {{ filterLabel() }}
           <ol-icon
-            name="mynaui:chevron-down"
+            name="mynaui_chevron_down"
             [size]="16"
             class="transition-transform"
             [class.rotate-180]="menuOpen()"
@@ -144,7 +144,7 @@
 
             <span class="mt-auto flex w-full items-center justify-between gap-3.5">
               <span class="flex items-center gap-1.5 text-base text-body-subtle">
-                <ol-icon name="solar:clock-circle-bold" [size]="24" />
+                <ol-icon name="solar_clock_circle_bold" [size]="24" />
                 {{ test.durationMinutes }} phút
               </span>
 
@@ -169,3 +169,4 @@
     </p>
   }
 </section>
+

@@ -103,7 +103,7 @@ export class FormsDocComponent {
 
 <!-- Khe [logo] của ol-toggle-input -->
 <ol-toggle-input label="Đồng bộ Google Classroom" togglePosition="end" [(checked)]="sync">
-  <ol-icon logo name="mynaui:google" size="lg" />
+  <ol-icon logo name="mynaui_google" size="lg" />
 </ol-toggle-input>`;
 
   readonly extrasTs = `// (cleared) để dọn state NGOÀI ô. Component tự xoá chữ rồi — lý do bắt sự
@@ -1558,3 +1558,4 @@ export class ViDuComponent {
     },
   ];
 }
+
