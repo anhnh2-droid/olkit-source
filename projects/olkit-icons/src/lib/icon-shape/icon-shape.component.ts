@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, Input, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OlIcon } from '../icon/icon.component';
 
@@ -14,13 +14,44 @@ export type IconShapeType = 'circle' | 'square';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OlIconShape {
-  readonly icon = input<string>('');
-  readonly size = input<IconShapeSize>('base');
-  readonly color = input<IconShapeColor>('brand');
-  readonly type = input<IconShapeType>('circle');
+  @Input()
+  set icon(value: string) {
+    this._icon.set(value);
+  }
+  get icon(): string {
+    return this._icon();
+  }
+  readonly _icon = signal<string>('');
+
+  @Input()
+  set size(value: IconShapeSize) {
+    this._size.set(value);
+  }
+  get size(): IconShapeSize {
+    return this._size();
+  }
+  readonly _size = signal<IconShapeSize>('base');
+
+  @Input()
+  set color(value: IconShapeColor) {
+    this._color.set(value);
+  }
+  get color(): IconShapeColor {
+    return this._color();
+  }
+  readonly _color = signal<IconShapeColor>('brand');
+
+  @Input()
+  set type(value: IconShapeType) {
+    this._type.set(value);
+  }
+  get type(): IconShapeType {
+    return this._type();
+  }
+  readonly _type = signal<IconShapeType>('circle');
 
   readonly iconSize = computed<number>(() => {
-    switch (this.size()) {
+    switch (this._size()) {
       case 'xs':
         return 10;
       case 'sm':

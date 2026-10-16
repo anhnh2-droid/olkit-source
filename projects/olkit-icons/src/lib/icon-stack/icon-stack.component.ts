@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, Input, signal } from '@angular/core';
 
 export type OlIconStackSize = 'sm' | 'base' | 'lg';
 
@@ -35,10 +35,10 @@ export type OlIconStackSize = 'sm' | 'base' | 'lg';
     <div [class]="rootClasses()">
       <ng-content />
 
-      @if (counter()) {
+      @if (_counter()) {
         <!-- Xem chú thích counterClasses() về lựa chọn màu chữ. -->
-        <span [class]="counterClasses()" [attr.aria-label]="counterAriaLabel()">
-          {{ counter() }}
+        <span [class]="counterClasses()" [attr.aria-label]="_counterAriaLabel()">
+          {{ _counter() }}
         </span>
       }
     </div>
@@ -47,15 +47,43 @@ export type OlIconStackSize = 'sm' | 'base' | 'lg';
   host: { class: 'inline-block' },
 })
 export class OlIconStack {
-  readonly size = input<OlIconStackSize>('base');
+  @Input()
+  set size(value: OlIconStackSize) {
+    this._size.set(value);
+  }
+  get size(): OlIconStackSize {
+    return this._size();
+  }
+  readonly _size = signal<OlIconStackSize>('base');
 
   /** Số đếm "+N" ở cuối. `null` thì không vẽ. */
-  readonly counter = input<string | number | null>(null);
+  @Input()
+  set counter(value: string | number | null) {
+    this._counter.set(value);
+  }
+  get counter(): string | number | null {
+    return this._counter();
+  }
+  readonly _counter = signal<string | number | null>(null);
 
-  readonly counterAriaLabel = input<string>('mục khác');
+  @Input()
+  set counterAriaLabel(value: string) {
+    this._counterAriaLabel.set(value);
+  }
+  get counterAriaLabel(): string {
+    return this._counterAriaLabel();
+  }
+  readonly _counterAriaLabel = signal<string>('mục khác');
 
   /** Lật thứ tự chồng: ô CUỐI nằm trên thay vì ô đầu. */
-  readonly reverse = input<boolean>(false);
+  @Input()
+  set reverse(value: boolean) {
+    this._reverse.set(value);
+  }
+  get reverse(): boolean {
+    return this._reverse();
+  }
+  readonly _reverse = signal<boolean>(false);
 
   /**
    * Bo góc của từng ô. `full` cho logo tròn, `lg` cho biểu tượng vuông.
@@ -63,13 +91,20 @@ export class OlIconStack {
    * Áp lên CON qua biến thể `*:` của Tailwind, nên nơi gọi chỉ việc đặt
    * `<ol-icon>` hay `<img>` vào là xong.
    */
-  readonly rounded = input<'lg' | 'full'>('lg');
+  @Input()
+  set rounded(value: 'lg' | 'full') {
+    this._rounded.set(value);
+  }
+  get rounded(): 'lg' | 'full' {
+    return this._rounded();
+  }
+  readonly _rounded = signal<'lg' | 'full'>('lg');
 
   protected readonly rootClasses = computed(() => {
-    const gap = { sm: '-space-x-1.5', base: '-space-x-2', lg: '-space-x-2.5' }[this.size() as OlIconStackSize];
-    const box = { sm: '*:size-6', base: '*:size-8', lg: '*:size-10' }[this.size() as OlIconStackSize];
-    const radius = this.rounded() === 'full' ? '*:rounded-full' : '*:rounded-lg';
-    const dir = this.reverse() ? 'flex-row-reverse space-x-reverse' : '';
+    const gap = { sm: '-space-x-1.5', base: '-space-x-2', lg: '-space-x-2.5' }[this._size() as OlIconStackSize];
+    const box = { sm: '*:size-6', base: '*:size-8', lg: '*:size-10' }[this._size() as OlIconStackSize];
+    const radius = this._rounded() === 'full' ? '*:rounded-full' : '*:rounded-lg';
+    const dir = this._reverse() ? 'flex-row-reverse space-x-reverse' : '';
 
     return [
       'flex items-center',
@@ -94,7 +129,7 @@ export class OlIconStack {
    * TS báo lỗi ở dòng chẳng liên quan (đã mắc khi viết file này).
    */
   protected readonly counterClasses = computed(() => {
-    const font = { sm: 'text-2xs', base: 'text-xs', lg: 'text-sm' }[this.size() as OlIconStackSize];
+    const font = { sm: 'text-2xs', base: 'text-xs', lg: 'text-sm' }[this._size() as OlIconStackSize];
     return `font-medium bg-neutral-quaternary text-heading select-none ${font}`;
   });
 }

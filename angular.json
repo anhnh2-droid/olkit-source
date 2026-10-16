@@ -114,6 +114,9 @@
       "architect": {
         "build": {
           "builder": "@angular/build:ng-packagr",
+          "options": {
+            "project": "projects/olkit-icons/ng-package.json"
+          },
           "configurations": {
             "production": {
               "tsConfig": "projects/olkit-icons/tsconfig.lib.prod.json"

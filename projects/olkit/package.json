@@ -1,6 +1,6 @@
 {
   "name": "@edmicro/olkit",
-  "version": "2.1.6",
+  "version": "2.1.8",
   "description": "Ôn Luyện Design System UI Component Library for Angular",
   "author": "EDMICRO",
   "license": "MIT",
@@ -24,12 +24,12 @@
     "LICENSES/**"
   ],
   "peerDependencies": {
-    "@angular/common": "^22.0.0",
-    "@angular/core": "^22.0.0",
+    "@angular/common": "^22.1.0",
+    "@angular/core": "^22.1.0",
     "@edmicro/olkit-icons": "^1.0.0",
-    "@angular/forms": ">=18.0.0",
-    "@angular/platform-browser": ">=18.0.0",
-    "@angular/router": ">=18.0.0",
+    "@angular/forms": "^22.1.0",
+    "@angular/platform-browser": "^22.1.0",
+    "@angular/router": "^22.1.0",
     "rxjs": "^7.0.0"
   },
   "dependencies": {

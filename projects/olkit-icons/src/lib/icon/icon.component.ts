@@ -5,7 +5,7 @@ import {
   effect,
   inject,
   Injector,
-  input,
+  Input,
   signal,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -58,8 +58,8 @@ export type IconVariant =
         [class]="containerClasses()"
         [style.width]="customPixelSize()"
         [style.height]="customPixelSize()"
-        [style.stroke-width]="strokeWidth()"
-        [style.color]="isCustomColor() ? color() : null"
+        [style.stroke-width]="strokeWidth"
+        [style.color]="isCustomColor() ? color : null"
         [innerHTML]="svg"
       ></span>
     } @else {
@@ -68,7 +68,7 @@ export type IconVariant =
         [class]="containerClasses()"
         [style.width]="customPixelSize()"
         [style.height]="customPixelSize()"
-        [style.color]="isCustomColor() ? color() : null"
+        [style.color]="isCustomColor() ? color : null"
       ></span>
     }
   `,
@@ -99,17 +99,56 @@ export type IconVariant =
 export class OlIcon {
   private readonly iconService: OlIconService;
 
-  readonly name = input.required<string>();
-  readonly size = input<IconSize>('base');
-  readonly color = input<IconColor>('current');
-  readonly variant = input<IconVariant>('linear');
-  readonly strokeWidth = input<string | number | null>(null);
+  @Input({ required: true })
+  set name(value: string) {
+    this._name.set(value);
+  }
+  get name(): string {
+    return this._name();
+  }
+  private readonly _name = signal<string>('');
+
+  @Input()
+  set size(value: IconSize) {
+    this._size.set(value);
+  }
+  get size(): IconSize {
+    return this._size();
+  }
+  private readonly _size = signal<IconSize>('base');
+
+  @Input()
+  set color(value: IconColor) {
+    this._color.set(value);
+  }
+  get color(): IconColor {
+    return this._color();
+  }
+  private readonly _color = signal<IconColor>('current');
+
+  @Input()
+  set variant(value: IconVariant) {
+    this._variant.set(value);
+  }
+  get variant(): IconVariant {
+    return this._variant();
+  }
+  private readonly _variant = signal<IconVariant>('linear');
+
+  @Input()
+  set strokeWidth(value: string | number | null) {
+    this._strokeWidth.set(value);
+  }
+  get strokeWidth(): string | number | null {
+    return this._strokeWidth();
+  }
+  private readonly _strokeWidth = signal<string | number | null>(null);
 
   private readonly asyncSvg = signal<SafeHtml | null>(null);
 
   readonly svgContent = computed<SafeHtml | null>(() => {
-    const n = this.name();
-    const v = this.variant();
+    const n = this._name();
+    const v = this._variant();
     const sync = this.iconService.getIconSync(n, v);
     if (sync) return sync;
     return this.asyncSvg();
@@ -155,8 +194,8 @@ export class OlIcon {
     }
 
     effect(() => {
-      const n = this.name();
-      const v = this.variant();
+      const n = this._name();
+      const v = this._variant();
       const sync = this.iconService.getIconSync(n, v);
       if (!sync) {
         this.asyncSvg.set(null);
@@ -168,12 +207,12 @@ export class OlIcon {
   }
 
   readonly isNumericSize = computed(() => {
-    const sz = this.size();
+    const sz = this._size();
     return typeof sz === 'number';
   });
 
   readonly customPixelSize = computed(() => {
-    const sz = this.size();
+    const sz = this._size();
     if (typeof sz === 'number') {
       return `${sz}px`;
     }
@@ -183,7 +222,7 @@ export class OlIcon {
   readonly sizeClasses = computed(() => {
     if (this.isNumericSize()) return '';
 
-    switch (this.size()) {
+    switch (this._size()) {
       case 'xs':
         return 'w-3.5 h-3.5';
       case 'sm':
@@ -204,14 +243,14 @@ export class OlIcon {
   });
 
   readonly isCustomColor = computed(() => {
-    const c = this.color();
+    const c = this._color();
     return (
       typeof c === 'string' && (c.startsWith('#') || c.startsWith('rgb') || c.startsWith('hsl'))
     );
   });
 
   readonly isMulticolor = computed(() => {
-    const n = this.name();
+    const n = this._name();
     if (!n) return false;
     return MULTICOLOR_ICONS.has(
       n
@@ -224,7 +263,7 @@ export class OlIcon {
   readonly colorClasses = computed(() => {
     if (this.isMulticolor() || this.isCustomColor()) return '';
 
-    switch (this.color()) {
+    switch (this._color()) {
       case 'current':
         return 'text-current';
       case 'white':
@@ -253,10 +292,7 @@ export class OlIcon {
       case 'indigo':
         return 'text-fg-indigo';
       default: {
-        // `isCustomColor()` đã loại `typeof c !== 'string'`, nên `undefined`
-        // rơi thẳng xuống đây và `.startsWith` ném TypeError. `input()` có mặc
-        // định KHÔNG chặn được undefined lúc chạy khi nơi gọi bind biểu thức.
-        const c = this.color();
+        const c = this._color();
         return typeof c === 'string' && c.startsWith('text-') ? c : 'text-current';
       }
     }
