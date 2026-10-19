@@ -282,18 +282,36 @@
     aria-label="Điều hướng chính"
   >
     @for (item of primaryItems(); track item.id) {
-      <a
-        [routerLink]="item.route"
-        [class]="barItemClasses(item)"
-        [attr.aria-current]="isItemActive(item) ? 'page' : null"
-        [attr.aria-label]="item.label"
-        (click)="onItemClick(item)"
-      >
-        <ng-container
-          [ngTemplateOutlet]="itemDef()?.template ?? barBody"
-          [ngTemplateOutletContext]="itemContext(item, 'bar')"
-        />
-      </a>
+      @if (item.children?.length) {
+        <!-- Ô cha (`mobileParentTiles`): mở khay ở nhánh này, không điều hướng -->
+        <button
+          type="button"
+          [class]="barItemClasses(item)"
+          [attr.aria-expanded]="mobileMenuOpen() && isExpanded(item)"
+          [attr.aria-controls]="sheetId"
+          [attr.aria-label]="item.label"
+          [disabled]="item.disabled ?? false"
+          (click)="openBarBranch(item)"
+        >
+          <ng-container
+            [ngTemplateOutlet]="itemDef()?.template ?? barBody"
+            [ngTemplateOutletContext]="itemContext(item, 'bar')"
+          />
+        </button>
+      } @else {
+        <a
+          [routerLink]="item.route"
+          [class]="barItemClasses(item)"
+          [attr.aria-current]="isItemActive(item) ? 'page' : null"
+          [attr.aria-label]="item.label"
+          (click)="onItemClick(item)"
+        >
+          <ng-container
+            [ngTemplateOutlet]="itemDef()?.template ?? barBody"
+            [ngTemplateOutletContext]="itemContext(item, 'bar')"
+          />
+        </a>
+      }
     }
 
     <button

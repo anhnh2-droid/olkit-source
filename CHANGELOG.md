@@ -7,6 +7,19 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ---
 
+## 2.1.9 — 2026-10-19
+
+### Thêm mới
+
+**`ol-app-nav` — `mobileParentTiles`** (mặc định `false`, không đổi hành vi cũ).
+Bật thì mục CHA được lên thanh đáy mobile (cả `mobilePrimaryCount` lẫn
+`config.mobileBar`). Ô cha là nút `aria-expanded`: chạm thì mở khay với đúng
+nhánh đó mở sẵn, chạm lần nữa thì đóng; ô được tô `text-fg-brand` khi trang
+đang xem nằm trong nhánh. Mục cha vẫn ở khay. Trước đây app mà mọi mục chính
+đều có con thì thanh đáy chỉ còn nút Menu.
+
+---
+
 ## 1.3.0 — 2026-10-07
 
 Bản minor: thêm `ol-app-header`, `ol-pattern` (20 hoạ tiết Figma),

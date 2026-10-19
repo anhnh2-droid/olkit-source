@@ -73,7 +73,8 @@ let nextId = 0;
  *
  * `layout="auto"`: dưới `md` menu dọc ẩn, thay bằng thanh đáy (`mobilePrimaryCount`
  * mục đầu nhóm chính + nút Menu) và khay menu trượt lên chứa phần còn lại, thẻ
- * tài khoản và menu tài khoản. Hai phần này `position: fixed` theo màn hình;
+ * tài khoản và menu tài khoản. `mobileParentTiles` cho mục cha lên thanh đáy —
+ * chạm thì mở khay ở nhánh đó. Hai phần này `position: fixed` theo màn hình;
  * muốn xem trước trong khung (trang docs) thì bọc khung bằng `transform` —
  * phần tử `fixed` khi đó neo theo khung thay vì màn hình.
  *
@@ -262,6 +263,16 @@ export class OlAppNav {
    */
   readonly mobilePrimaryCount = input<number>(4);
 
+  /**
+   * Cho mục CHA lên thanh đáy (cả đường `mobilePrimaryCount` lẫn `config.mobileBar`).
+   * Chạm ô cha thì mở khay với đúng nhánh đó mở sẵn; chạm lần nữa thì đóng khay.
+   * Ô cha được tô khi trang đang xem nằm trong nhánh. Mục cha vẫn ở khay — con
+   * của nó chỉ vẽ ở đó.
+   *
+   * Tắt mặc định: giữ hành vi các bản trước (ô thanh đáy chỉ là mục lá).
+   */
+  readonly mobileParentTiles = input<boolean>(false);
+
   /** Khay menu mobile đang mở. Hai chiều: `[(mobileMenuOpen)]` — khung đóng khi chuyển trang. */
   readonly mobileMenuOpen = model<boolean>(false);
 
@@ -322,14 +333,15 @@ export class OlAppNav {
    * Mục lên thanh đáy mobile. Có `config.mobileBar` → đúng các id đó, đúng
    * thứ tự đó (mọi nhóm, mọi cấp). Không có → `mobilePrimaryCount` mục gốc ĐẦU
    * TIÊN của phần trên. Cả hai chỉ nhận mục có `route` và KHÔNG có con — ô
-   * thanh đáy là một cú chạm điều hướng, không chứa được menu con.
+   * thanh đáy là một cú chạm điều hướng, không chứa được menu con. Bật
+   * `mobileParentTiles` thì nhận thêm mục cha: ô cha mở khay ở nhánh đó.
    */
   readonly primaryItems = computed(() => {
     const ids = this.config().mobileBar;
+    const fitsBar = (i: AppNavItem) =>
+      i.children?.length ? this.mobileParentTiles() : !!i.route;
     if (!ids) {
-      return this.mainItems()
-        .filter((i) => !!i.route && !i.children?.length)
-        .slice(0, this.mobilePrimaryCount());
+      return this.mainItems().filter(fitsBar).slice(0, this.mobilePrimaryCount());
     }
     // `mobileBar`: theo đúng thứ tự khai, tìm ở mọi nhóm, mọi cấp.
     const byId = new Map<string, AppNavItem>();
@@ -342,7 +354,7 @@ export class OlAppNav {
     return ids
       .map((id) => {
         const item = byId.get(id);
-        const ok = !!item?.route && !item.children?.length;
+        const ok = !!item && fitsBar(item);
         if (!ok && isDevMode()) {
           console.warn(
             `[ol-app-nav] mobileBar: "${id}" ${item ? 'không có route hoặc là mục cha' : 'không có trong groups'} — bỏ qua.`,
@@ -355,10 +367,15 @@ export class OlAppNav {
 
   /**
    * Nhóm vào khay mobile: mọi nhóm (kể cả `footer` — dưới `md` không còn menu
-   * dọc nào chứa chúng), bỏ các mục đã lên thanh đáy, giữ tiêu đề nhóm.
+   * dọc nào chứa chúng), bỏ các mục LÁ đã lên thanh đáy, giữ tiêu đề nhóm.
+   * Mục cha trên thanh đáy vẫn ở lại — con của nó chỉ vẽ trong khay.
    */
   readonly sheetGroups = computed<AppNavGroup[]>(() => {
-    const onBar = new Set(this.primaryItems().map((i) => i.id));
+    const onBar = new Set(
+      this.primaryItems()
+        .filter((i) => !i.children?.length)
+        .map((i) => i.id),
+    );
     return [...this.mainGroups(), ...this.allGroups().filter((g) => g.section === 'footer')]
       .map((g) => ({ ...g, items: g.items.filter((i) => !onBar.has(i.id)) }))
       .filter((g) => g.items.length > 0);
@@ -459,12 +476,21 @@ export class OlAppNav {
    * trường 5 nhóm) mà mở nhiều nhánh một lúc thì cuộn mãi không hết.
    */
   toggleExpand(item: AppNavItem): void {
-    this.expandedIds.update((set) => {
-      const next = new Set(set);
-      if (next.has(item.id)) {
+    if (this.expandedIds().has(item.id)) {
+      this.expandedIds.update((set) => {
+        const next = new Set(set);
         for (const id of AppNavTreeIds.subtree(item)) next.delete(id);
         return next;
-      }
+      });
+      return;
+    }
+    this.expand(item);
+  }
+
+  /** Mở một nhánh, đóng các nhánh cùng cấp (luật accordion của `toggleExpand`). */
+  private expand(item: AppNavItem): void {
+    this.expandedIds.update((set) => {
+      const next = new Set(set);
       const roots = this.allGroups().map((g) => g.items).reduce((a, b) => a.concat(b), []);
       for (const sibling of AppNavTreeIds.siblings(roots, item.id)) {
         if (sibling.id === item.id) continue;
@@ -473,6 +499,20 @@ export class OlAppNav {
       next.add(item.id);
       return next;
     });
+  }
+
+  /**
+   * Chạm ô CHA trên thanh đáy (`mobileParentTiles`): mở khay với đúng nhánh đó
+   * mở sẵn. Khay đang mở ở chính nhánh này thì đóng — ô cha bấm lần hai như nút Menu.
+   */
+  openBarBranch(item: AppNavItem): void {
+    if (item.disabled) return;
+    if (this.mobileMenuOpen() && this.isExpanded(item)) {
+      this.mobileMenuOpen.set(false);
+      return;
+    }
+    this.expand(item);
+    this.mobileMenuOpen.set(true);
   }
 
   // ── Menu nổi khi thu gọn ─────────────────────────────────────────────
@@ -688,12 +728,15 @@ export class OlAppNav {
       : `${base} w-full gap-2.5 py-1.5 ps-1.5 pe-2.5 text-start`;
   }
 
-  /** Một ô thanh đáy mobile. Mục có route thì `routerLinkActive` tô thêm `text-fg-brand`. */
+  /**
+   * Một ô thanh đáy mobile — tô `text-fg-brand` khi đang xem trang đó, hoặc
+   * (ô cha) một trang trong nhánh.
+   */
   barItemClasses(item: AppNavItem): string {
     const base =
       'flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 py-2 transition-colors';
     if (item.disabled) return `${base} opacity-40 pointer-events-none text-body-subtle`;
-    return this.isItemActive(item)
+    return this.isItemActive(item) || this.hasActiveChild(item)
       ? `${base} text-fg-brand`
       : `${base} text-body-subtle hover:text-heading`;
   }

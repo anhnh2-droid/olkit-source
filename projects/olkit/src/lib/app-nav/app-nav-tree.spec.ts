@@ -94,6 +94,7 @@ const CONFIG: AppNavConfig = {
       [layout]="layout()"
       [(collapsed)]="collapsed"
       [(mobileMenuOpen)]="sheetOpen"
+      [mobileParentTiles]="parentTiles()"
     >
       @if (slots()) {
         <ng-template olAppNavHeader let-collapsed let-variant="variant">
@@ -114,6 +115,7 @@ class Host {
   readonly collapsed = signal(false);
   readonly sheetOpen = signal(false);
   readonly slots = signal(false);
+  readonly parentTiles = signal(false);
 }
 
 describe('OlAppNav — nhóm, menu con, khe đầu/chân', () => {
@@ -523,6 +525,71 @@ describe('OlAppNav — nhóm, menu con, khe đầu/chân', () => {
         render();
         const rail = el().querySelector('nav[aria-label="Menu điều hướng"]')!.textContent!;
         expect(rail.indexOf('Thời khoá biểu')).toBeLessThan(rail.indexOf('Hỗ trợ'));
+      });
+    });
+
+    describe('mobileParentTiles — mục cha lên thanh đáy, chạm thì mở khay ở nhánh đó', () => {
+      const bar = () => el().querySelector('nav[aria-label="Điều hướng chính"]') as HTMLElement;
+      const tile = (label: string) =>
+        bar().querySelector<HTMLElement>(`[aria-label="${label}"]`)!;
+      const sheet = () => el().querySelector('[role="dialog"]') as HTMLElement | null;
+
+      beforeEach(() => {
+        host.parentTiles.set(true);
+        render();
+      });
+
+      it('đối chứng dương: mục cha lên thanh đáy theo thứ tự groups, là nút', () => {
+        const labels = [...bar().querySelectorAll('[aria-label]')].map((e) =>
+          e.getAttribute('aria-label'),
+        );
+        expect(labels).toEqual(['Quản lý tài khoản', 'Thời khoá biểu', 'Báo cáo', 'Quản lý kỳ thi']);
+        expect(tile('Báo cáo').tagName).toBe('BUTTON');
+        expect(tile('Thời khoá biểu').tagName).toBe('A');
+      });
+
+      it('chạm ô cha: mở khay, đúng nhánh mở, nhánh cùng cấp đóng; chạm lần nữa thì đóng khay', () => {
+        tile('Báo cáo').click();
+        render();
+        expect(host.sheetOpen()).toBe(true);
+        expect(tile('Báo cáo').getAttribute('aria-expanded')).toBe('true');
+        expect(byText(sheet()!, 'Bài tập')).toBeTruthy();
+
+        tile('Quản lý tài khoản').click();
+        render();
+        expect(host.sheetOpen()).toBe(true);
+        expect(byText(sheet()!, 'Quản lý giáo viên')).toBeTruthy();
+        expect(byText(sheet()!, 'Bài tập')).toBeUndefined();
+        expect(tile('Báo cáo').getAttribute('aria-expanded')).toBe('false');
+
+        tile('Quản lý tài khoản').click();
+        render();
+        expect(host.sheetOpen()).toBe(false);
+      });
+
+      it('ô cha được tô khi trang đang xem nằm trong nhánh', async () => {
+        expect(tile('Quản lý tài khoản').className).not.toContain('text-fg-brand');
+        await go('/school/student');
+        expect(tile('Quản lý tài khoản').className).toContain('text-fg-brand');
+      });
+
+      it('mục cha vẫn ở khay (để vẽ con); mục lá trên thanh đáy thì không lặp', () => {
+        host.sheetOpen.set(true);
+        render();
+        expect(byText(sheet()!, 'Báo cáo')).toBeTruthy();
+        expect(byText(sheet()!, 'Thời khoá biểu')).toBeUndefined();
+      });
+
+      it('config.mobileBar nhận id mục cha, không cảnh báo', () => {
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+        host.config.set({ ...CONFIG, mobileBar: ['report', 'help'] });
+        render();
+        const labels = [...bar().querySelectorAll('[aria-label]')].map((e) =>
+          e.getAttribute('aria-label'),
+        );
+        expect(labels).toEqual(['Báo cáo', 'Hỗ trợ']);
+        expect(warn).not.toHaveBeenCalled();
+        warn.mockRestore();
       });
     });
 
