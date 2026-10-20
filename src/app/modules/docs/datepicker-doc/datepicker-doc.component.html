@@ -277,6 +277,75 @@
   </div>
 </app-doc-example>
 
+<!-- 5.5. Range Picker with Days Limit -->
+<app-doc-example
+  title="5.5. Date Range với Giới Hạn Số Ngày (Range Days Limit)"
+  description="Tự động tính ngày kết thúc dựa trên số ngày từ ngày bắt đầu. Popup lịch tự động vô hiệu hóa các ngày ngoài khoảng cho phép. Hữu ích cho booking, đăng ký gói thời hạn, và báo cáo giới hạn khoảng."
+  [htmlCode]="rangeLimitedSnippet"
+  [tsCode]="rangeLimitedTs"
+>
+  <div class="flex flex-col gap-6 max-w-2xl">
+    <!-- Range Input Control -->
+    <div class="p-4 bg-blue-50 border border-blue-200 rounded-md">
+      <div class="flex items-center gap-2 mb-3">
+        <ol-icon name="info" size="xs" class="text-blue-600" />
+        <span class="text-sm font-semibold text-blue-900">Điều chỉnh số ngày giới hạn</span>
+      </div>
+      <div class="max-w-xs">
+        <ol-input
+          type="number"
+          label="Số ngày khoảng cách"
+          [value]="rangeDaysLimit().toString()"
+          (valueChange)="rangeDaysLimit.set(+$event || 1)"
+          helperText="Số ngày tối đa từ ngày bắt đầu đến ngày kết thúc"
+        />
+      </div>
+    </div>
+
+    <!-- Date Range Picker with Limit -->
+    <div>
+      <span class="text-xs font-semibold text-body-subtle uppercase tracking-wider block mb-2">
+        Date Range Picker với rangeDays = {{ rangeDaysLimit() }}
+      </span>
+      <ol-date-range-picker
+        [(value)]="rangeLimitedDate"
+        variant="dual-inputs"
+        [rangeDays]="rangeDaysLimit()"
+        fromLabel="Ngày bắt đầu"
+        toLabel="Ngày kết thúc"
+        [dualMonth]="true"
+        helperText="Chọn ngày bắt đầu, kết thúc tự động tính theo số ngày. Popup lịch chỉ cho chọn trong khoảng."
+      />
+    </div>
+
+    <!-- Result Display -->
+    <div class="p-4 bg-neutral-secondary rounded-md border border-default">
+      <span class="text-xs font-medium text-body-subtle uppercase">Khoảng ngày đã chọn:</span>
+      <p class="text-sm font-semibold text-fg-brand mt-1">
+        {{ formatRange(rangeLimitedDate()) }}
+      </p>
+      @if (rangeLimitedDate()?.[0] && rangeLimitedDate()?.[1]) {
+        <p class="text-xs text-body-subtle mt-2">
+          Số ngày thực tế: 
+          <span class="font-mono text-fg-brand font-semibold">
+            {{ calculateActualDays(rangeLimitedDate()!) }} ngày
+          </span>
+        </p>
+      }
+    </div>
+
+    <!-- Usage Note -->
+    <div class="p-3 bg-amber-50 border border-amber-200 rounded-md text-xs text-amber-900">
+      <span class="font-semibold">💡 Cách hoạt động:</span>
+      <ul class="list-disc list-inside mt-1 space-y-0.5">
+        <li>Chọn ngày bắt đầu → Ngày kết thúc tự động = Ngày bắt đầu + {{ rangeDaysLimit() }} ngày</li>
+        <li>Popup lịch tự động disable các ngày ngoài khoảng cho phép</li>
+        <li>Thay đổi số ngày ở trên để test hành vi</li>
+      </ul>
+    </div>
+  </div>
+</app-doc-example>
+
 <!-- 6. Reactive Forms -->
 <app-doc-example
   title="6. Tích Hợp Reactive Forms"

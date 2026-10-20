@@ -139,6 +139,10 @@ export class DatepickerDocComponent {
   readonly constrainedDate = signal<Date | null>(null);
   readonly inlineDate = signal<Date | null>(new Date());
 
+  // Range limiting test
+  readonly rangeLimitedDate = signal<DateRange | null>(null);
+  readonly rangeDaysLimit = signal<number>(30);
+
   // Data output demo signals
   readonly outputDateObj = signal<Date | null>(new Date());
   readonly outputTimestamp = signal<number | null>(new Date().getTime());
@@ -256,6 +260,13 @@ export class MyDateComponent {
     return `${start} - ${end}`;
   }
 
+  calculateActualDays(range: DateRange): number {
+    if (!range[0] || !range[1]) return 0;
+    const diffTime = Math.abs(range[1].getTime() - range[0].getTime());
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    return diffDays;
+  }
+
   // Snippets
   // ── Khối 8: so kích thước với các ô nhập khác ──────────────────────
 
@@ -355,6 +366,38 @@ export class ViDuComponent {
   [(value)]="rangeDate"
   [presets]="customPresets"
 />`;
+
+  readonly rangeLimitedSnippet = `<!-- Date Range Picker với giới hạn số ngày -->
+<ol-date-range-picker
+  [(value)]="rangeLimitedDate"
+  variant="dual-inputs"
+  [rangeDays]="rangeDaysLimit()"
+  fromLabel="Ngày bắt đầu"
+  toLabel="Ngày kết thúc"
+  helperText="Chọn ngày bắt đầu, kết thúc tự động tính theo số ngày"
+/>
+
+<!-- Điều chỉnh số ngày -->
+<ol-input
+  type="number"
+  label="Số ngày"
+  [value]="rangeDaysLimit().toString()"
+  (valueChange)="rangeDaysLimit.set(+$event)"
+/>`;
+
+  readonly rangeLimitedTs = `import { Component, signal } from '@angular/core';
+import { OlDateRangePicker, OlInput, DateRange } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-example',
+  standalone: true,
+  imports: [OlDateRangePicker, OlInput],
+  templateUrl: './example.component.html',
+})
+export class ExampleComponent {
+  readonly rangeLimitedDate = signal<DateRange | null>(null);
+  readonly rangeDaysLimit = signal<number>(30);
+}`;
 
   readonly reactiveSnippet = `<!-- 6. Tích hợp Reactive Forms -->
 <ol-datepicker [formControl]="reactiveControl" label="Chọn ngày đăng ký" />`;
