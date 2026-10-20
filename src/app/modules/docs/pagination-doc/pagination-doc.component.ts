@@ -138,6 +138,7 @@ readonly pagedStudents = computed(() => {
       default: 'grouped',
     },
     { name: 'text', type: 'text', value: '', default: '' },
+    { name: 'paginationUnit', type: 'text', value: '', default: ''}
   ];
 
   /**
