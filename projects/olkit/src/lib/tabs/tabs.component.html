@@ -90,7 +90,7 @@
                   : variant() === 'button-group'
                     ? 'flex items-center ' + (fullWidth() ? 'w-full' : '')
                     : variant() === 'border-bottom' || variant() === 'underline'
-                      ? 'flex items-center gap-6 overflow-x-auto -mb-px ' +
+                      ? 'flex items-center gap-6 overflow-x-auto -mb-px overflow-y-hidden' +
                         (fullWidth() ? 'justify-between' : '')
                       : 'flex items-center gap-6 overflow-x-auto ' +
                         (fullWidth() ? 'justify-between' : '')
