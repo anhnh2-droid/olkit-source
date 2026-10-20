@@ -93,7 +93,8 @@ export class OlPagination {
   readonly currentPage = model<number>(1);
   readonly totalPagesInput = input<number | null>(null, { alias: 'totalPages' });
   readonly pageSizeOptions = input<number[]>([10, 20, 50, 100]);
-  readonly showText = input<boolean>(true);
+  readonly showText = input<boolean>(false);
+  readonly paginationUnit = input<string>('');
   readonly text = input<string>('');
   readonly showInfo = input<boolean>(false);
   /**
