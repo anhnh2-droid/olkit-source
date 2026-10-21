@@ -99,3 +99,5 @@ src/assets/iconify/
 *.tmp.js
 
 package-lock.json
+
+/temp-component/
