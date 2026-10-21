@@ -21,15 +21,8 @@
 -->
 <nav
   [class]="
-    'relative h-full flex-col justify-between rounded-2xl pt-5 transition-[width] duration-200 ' +
+    bgColor() + ' relative h-full flex-col justify-between rounded-2xl pt-5 transition-[width] duration-200 ' +
     railDisplay()
-  "
-  style="
-    background-image: linear-gradient(
-      164.52deg,
-      var(--bg-app-nav-from, #445a9a) 0%,
-      var(--bg-app-nav-to, #0f2977) 100%
-    );
   "
   [style.width]="navWidth()"
   [attr.aria-label]="'Menu điều hướng'"
@@ -861,4 +854,3 @@
     }
   }
 </ng-template>
-

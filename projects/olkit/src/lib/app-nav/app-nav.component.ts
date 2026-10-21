@@ -289,6 +289,9 @@ export class OlAppNav {
   /** Chữ trên nút Menu của thanh đáy. */
   readonly mobileMenuLabel = input<string>('Menu');
 
+  /** Đổi màu nền */
+  readonly bgColor = input<string>('bg-brand');
+
   // ── Template truyền vào ─────────────────────────────────────────────
   readonly itemDef = contentChild(OlAppNavItemDef);
   readonly headerDef = contentChild(OlAppNavHeaderDef);
