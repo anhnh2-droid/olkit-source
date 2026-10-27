@@ -136,6 +136,13 @@ export class OlAppNav {
   /** Id các mục cha đang mở. */
   private readonly expandedIds = signal<ReadonlySet<string>>(new Set());
 
+  /**
+   * `expandAll`: id các mục cha đã mở sẵn một lần. Mục cha chỉ mở sẵn khi
+   * MỚI xuất hiện — `config` dựng lại (đổi huy hiệu…) không mở lại nhánh
+   * người dùng đã đóng.
+   */
+  private readonly seededParentIds = new Set<string>();
+
   /** Hàm gỡ khay mobile khỏi ngăn xếp Escape. `null` khi khay đóng. */
   private releaseEscape: (() => void) | null = null;
 
@@ -160,10 +167,23 @@ export class OlAppNav {
      * Mỗi lần ĐỔI TRANG, các nhánh mở = đúng đường tới trang đó (THAY, không
      * cộng dồn) — giữ luật "chỉ một nhánh mở mỗi cấp" kể cả khi điều hướng
      * từ menu nổi, liên kết trong trang hay nút Back.
+     *
+     * `expandAll`: CỘNG thay vì thay — mở thêm đường tới trang và các mục cha
+     * mới xuất hiện, giữ nguyên nhánh người dùng đã mở/đóng.
      */
     effect(() => {
       this.currentUrl();
-      const ids = this.activeAncestorIds(this.allGroups().map((g) => g.items).reduce((a, b) => a.concat(b), []));
+      const roots = this.allGroups().map((g) => g.items).reduce((a, b) => a.concat(b), []);
+      const ids = this.activeAncestorIds(roots);
+      if (this.expandAll()) {
+        const fresh = AppNavTreeIds.parents(roots).filter((id) => !this.seededParentIds.has(id));
+        fresh.forEach((id) => this.seededParentIds.add(id));
+        const add = [...ids, ...fresh];
+        this.expandedIds.update((set) =>
+          add.every((id) => set.has(id)) ? set : new Set([...set, ...add]),
+        );
+        return;
+      }
       this.expandedIds.update((set) =>
         set.size === ids.length && ids.every((id) => set.has(id)) ? set : new Set(ids),
       );
@@ -272,6 +292,18 @@ export class OlAppNav {
    * Tắt mặc định: giữ hành vi các bản trước (ô thanh đáy chỉ là mục lá).
    */
   readonly mobileParentTiles = input<boolean>(false);
+
+  /**
+   * Mở sẵn MỌI mục cha (mọi cấp, cả menu dọc lẫn khay mobile) và bỏ luật
+   * accordion — mỗi nhánh mở/đóng độc lập. Hợp với menu ngắn, ít mục cha,
+   * muốn thấy hết mục con ngay.
+   *
+   * Nhánh người dùng đã đóng giữ đóng khi `config` dựng lại hay đổi trang;
+   * chỉ đường tới trang đang mở và mục cha MỚI xuất hiện là tự mở.
+   *
+   * Tắt mặc định: giữ hành vi các bản trước (chỉ nhánh chứa trang đang mở).
+   */
+  readonly expandAll = input<boolean>(false);
 
   /** Khay menu mobile đang mở. Hai chiều: `[(mobileMenuOpen)]` — khung đóng khi chuyển trang. */
   readonly mobileMenuOpen = model<boolean>(false);
@@ -477,6 +509,7 @@ export class OlAppNav {
    * CÙNG CẤP (kèm mọi nhánh con của chúng). Cấp 1 tính chung mọi nhóm, cả
    * nhóm `footer`; cấp 2 · 3 tính trong cùng mục cha. Menu dài (Quản trị
    * trường 5 nhóm) mà mở nhiều nhánh một lúc thì cuộn mãi không hết.
+   * `expandAll` bỏ luật này: các nhánh mở/đóng độc lập.
    */
   toggleExpand(item: AppNavItem): void {
     if (this.expandedIds().has(item.id)) {
@@ -490,10 +523,11 @@ export class OlAppNav {
     this.expand(item);
   }
 
-  /** Mở một nhánh, đóng các nhánh cùng cấp (luật accordion của `toggleExpand`). */
+  /** Mở một nhánh, đóng các nhánh cùng cấp (luật accordion của `toggleExpand`, trừ khi `expandAll`). */
   private expand(item: AppNavItem): void {
     this.expandedIds.update((set) => {
       const next = new Set(set);
+      if (this.expandAll()) return next.add(item.id);
       const roots = this.allGroups().map((g) => g.items).reduce((a, b) => a.concat(b), []);
       for (const sibling of AppNavTreeIds.siblings(roots, item.id)) {
         if (sibling.id === item.id) continue;
@@ -809,6 +843,14 @@ const AppNavTreeIds = {
   /** Id của mục và mọi con cháu. */
   subtree(item: AppNavItem): string[] {
     return [item.id, ...(item.children ?? []).map((c) => AppNavTreeIds.subtree(c)).reduce((a, b) => a.concat(b), [])];
+  },
+
+  /** Id mọi mục có con, mọi cấp. */
+  parents(items: readonly AppNavItem[]): string[] {
+    return items
+      .filter((i) => !!i.children?.length)
+      .map((i) => [i.id, ...AppNavTreeIds.parents(i.children!)])
+      .reduce((a, b) => a.concat(b), []);
   },
 
   /** Danh sách anh em (cùng cấp, cùng cha) chứa mục `id`; rỗng nếu không thấy. */

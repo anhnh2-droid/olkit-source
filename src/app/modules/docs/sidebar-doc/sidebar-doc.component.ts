@@ -381,6 +381,13 @@ export class ViDuComponent {
         'Số mục đầu nhóm `main` lên thanh đáy; ô cuối luôn là nút Menu. Bị bỏ qua khi `config.mobileBar` có khai. Bốn vì màn 375px chia 5 ô mỗi ô 75px — vừa icon và một dòng nhãn. Thanh đáy hiện `shortLabel` nếu có, `aria-label` giữ `label` đầy đủ.',
     },
     {
+      name: 'expandAll',
+      type: 'input<boolean>',
+      default: 'false',
+      description:
+        'Mở sẵn MỌI mục cha (mọi cấp, cả menu dọc lẫn khay mobile) và bỏ luật accordion — các nhánh mở/đóng độc lập. Nhánh người dùng đã đóng giữ đóng khi `config` dựng lại hay đổi trang; chỉ đường tới trang đang mở và mục cha mới xuất hiện là tự mở.',
+    },
+    {
       name: 'mobileParentTiles',
       type: 'input<boolean>',
       default: 'false',

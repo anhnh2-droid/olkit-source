@@ -7,6 +7,18 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ---
 
+## Chưa phát hành
+
+### Thêm mới
+
+**`ol-app-nav` — `expandAll`** (mặc định `false`, không đổi hành vi cũ). Bật
+thì mọi mục cha (mọi cấp, cả menu dọc lẫn khay mobile) mở sẵn và bỏ luật
+accordion — các nhánh mở/đóng độc lập. Nhánh người dùng đã đóng giữ đóng khi
+`config` dựng lại hay đổi trang; chỉ đường tới trang đang mở và mục cha mới
+xuất hiện là tự mở.
+
+---
+
 ## 2.1.9 — 2026-10-19
 
 ### Thêm mới

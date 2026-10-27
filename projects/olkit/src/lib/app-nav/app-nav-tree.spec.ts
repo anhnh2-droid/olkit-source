@@ -95,6 +95,7 @@ const CONFIG: AppNavConfig = {
       [(collapsed)]="collapsed"
       [(mobileMenuOpen)]="sheetOpen"
       [mobileParentTiles]="parentTiles()"
+      [expandAll]="expandAll()"
     >
       @if (slots()) {
         <ng-template olAppNavHeader let-collapsed let-variant="variant">
@@ -116,6 +117,7 @@ class Host {
   readonly sheetOpen = signal(false);
   readonly slots = signal(false);
   readonly parentTiles = signal(false);
+  readonly expandAll = signal(false);
 }
 
 describe('OlAppNav — nhóm, menu con, khe đầu/chân', () => {
@@ -322,6 +324,63 @@ describe('OlAppNav — nhóm, menu con, khe đầu/chân', () => {
 
       expect(byText(sheet, 'Quản lý giáo viên')).toBeUndefined();
       expect(byText(sheet, 'Bài tập')).toBeTruthy();
+    });
+  });
+
+  describe('expandAll — mở sẵn mọi mục cha, bỏ accordion', () => {
+    const open = (label: string) => {
+      byText(rail(), label)!.click();
+      render();
+    };
+    const expanded = (label: string) => byText(rail(), label)!.getAttribute('aria-expanded');
+
+    beforeEach(() => {
+      host.expandAll.set(true);
+      render();
+    });
+
+    it('đối chứng dương: mọi mục cha, mọi cấp đều mở sẵn', () => {
+      for (const label of ['Quản lý tài khoản', 'Báo cáo', 'Bài tập', 'Tự luyện']) {
+        expect(expanded(label)).toBe('true');
+      }
+      expect(byText(rail(), 'Quản lý giáo viên')).toBeTruthy();
+      expect(byText(rail(), 'Theo mức độ')).toBeTruthy();
+    });
+
+    it('đóng một nhánh không đụng nhánh khác; mở lại không đóng anh em', () => {
+      open('Quản lý tài khoản');
+      expect(expanded('Quản lý tài khoản')).toBe('false');
+      expect(expanded('Báo cáo')).toBe('true');
+
+      open('Quản lý tài khoản');
+      expect(expanded('Quản lý tài khoản')).toBe('true');
+      expect(expanded('Báo cáo')).toBe('true');
+    });
+
+    it('nhánh đã đóng giữ đóng khi config dựng lại và khi đổi trang', async () => {
+      open('Quản lý tài khoản');
+      host.config.set({ ...CONFIG });
+      render();
+      expect(expanded('Quản lý tài khoản')).toBe('false');
+
+      await go('/report/assignment/class');
+      expect(expanded('Quản lý tài khoản')).toBe('false');
+      expect(expanded('Tự luyện')).toBe('true');
+    });
+
+    it('đổi trang vào nhánh đã đóng thì nhánh đó mở lại', async () => {
+      open('Quản lý tài khoản');
+      await go('/school/teacher');
+      expect(expanded('Quản lý tài khoản')).toBe('true');
+    });
+
+    it('khay mobile cũng mở sẵn mọi nhánh', () => {
+      host.layout.set('mobile');
+      host.sheetOpen.set(true);
+      render();
+      const sheet = el().querySelector('[role="dialog"]') as HTMLElement;
+      expect(byText(sheet, 'Quản lý giáo viên')).toBeTruthy();
+      expect(byText(sheet, 'Theo lớp')).toBeTruthy();
     });
   });
 
