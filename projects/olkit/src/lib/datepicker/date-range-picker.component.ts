@@ -210,6 +210,8 @@ export class OlDateRangePicker implements ControlValueAccessor {
   readonly endInputValue = signal<string>('');
 
   readonly rangeDays = input<number | null>(null);
+  // Truyền năm vào (VD: 2025, 2026,...), chỉ cho phép chọn các ngày trong năm đó
+  readonly yearAllowed = input<number | null>(null);
 
   /**
    * Có gì để xoá hay không — dựa vào CHỮ TRONG Ô, không chỉ `value`.
@@ -279,9 +281,18 @@ export class OlDateRangePicker implements ControlValueAccessor {
       const start = this.pickerState.rangeStart();
       const end = this.pickerState.rangeEnd();
       const rangeDays = this.rangeDays();
+      const allowedYear = this.yearAllowed();
 
       let minDate = this.minDate();
       let maxDate = this.maxDate();
+
+      if (allowedYear !== null) {
+        const yearStart = new Date(allowedYear, 0, 1);
+        const yearEnd = new Date(allowedYear, 11, 31, 23, 59, 59, 999);
+
+        minDate = minDate && minDate > yearStart ? minDate : yearStart;
+        maxDate = maxDate && maxDate < yearEnd ? maxDate : yearEnd;
+      }
 
       if (start && !end  && rangeDays !== null) {
         const rangeStart = startOfDay(start);

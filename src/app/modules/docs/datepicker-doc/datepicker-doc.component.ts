@@ -143,6 +143,10 @@ export class DatepickerDocComponent {
   readonly rangeLimitedDate = signal<DateRange | null>(null);
   readonly rangeDaysLimit = signal<number>(30);
 
+  // Year allowed test
+  readonly yearAllowedDate = signal<DateRange | null>(null);
+  readonly allowedYear = signal<number>(2026);
+
   // Data output demo signals
   readonly outputDateObj = signal<Date | null>(new Date());
   readonly outputTimestamp = signal<number | null>(new Date().getTime());
@@ -397,6 +401,39 @@ import { OlDateRangePicker, OlInput, DateRange } from '@edmicro/olkit';
 export class ExampleComponent {
   readonly rangeLimitedDate = signal<DateRange | null>(null);
   readonly rangeDaysLimit = signal<number>(30);
+}`;
+
+  readonly yearAllowedSnippet = `<!-- Date Range Picker chỉ cho chọn trong một năm cụ thể -->
+<ol-date-range-picker
+  [(value)]="yearAllowedDate"
+  variant="dual-inputs"
+  [yearAllowed]="allowedYear()"
+  [dualMonth]="true"
+  fromLabel="Ngày bắt đầu"
+  toLabel="Ngày kết thúc"
+  helperText="Chỉ có thể chọn ngày trong năm được chỉ định"
+/>
+
+<!-- Điều chỉnh năm -->
+<ol-input
+  type="number"
+  label="Năm cho phép"
+  [value]="allowedYear().toString()"
+  (valueChange)="allowedYear.set(+$event)"
+/>`;
+
+  readonly yearAllowedTs = `import { Component, signal } from '@angular/core';
+import { OlDateRangePicker, OlInput, DateRange } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-example',
+  standalone: true,
+  imports: [OlDateRangePicker, OlInput],
+  templateUrl: './example.component.html',
+})
+export class ExampleComponent {
+  readonly yearAllowedDate = signal<DateRange | null>(null);
+  readonly allowedYear = signal<number>(2026);
 }`;
 
   readonly reactiveSnippet = `<!-- 6. Tích hợp Reactive Forms -->
