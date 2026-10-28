@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlKbd } from '@edmicro/olkit';
+import { OlKbd } from '@edmicro/olkit/kbd';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
@@ -29,7 +29,7 @@ import {
 })
 export class KbdDocComponent {
   readonly commonTs = `import { Component } from '@angular/core';
-import { OlKbd } from '@edmicro/olkit';
+import { OlKbd } from '@edmicro/olkit/kbd';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({

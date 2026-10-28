@@ -14,7 +14,7 @@ import { FormsModule } from '@angular/forms';
 import { OlIcon, OlIconService, provideOlIcons } from '@edmicro/olkit-icons';
 import { solar_star_bold, solar_home_2_linear } from '@edmicro/olkit-icons/solar';
 import { olkit_menu_dots_square } from '@edmicro/olkit-icons/olkit';
-import { OlToastService } from '@edmicro/olkit';
+import { OlToastService } from '@edmicro/olkit/toast';
 import { searchIcons } from './icon-search';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 

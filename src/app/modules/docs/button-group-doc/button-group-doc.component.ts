@@ -2,7 +2,9 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlBadge, OlButtonGroup, OlButton } from '@edmicro/olkit';
+import { OlBadge } from '@edmicro/olkit/badge'
+import { OlButton } from '@edmicro/olkit/button'
+import { OlButtonGroup } from '@edmicro/olkit/button-group';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_chevron_down, lucide_chevron_left, lucide_chevron_right, lucide_info, lucide_mail, lucide_minus, lucide_plus } from '@edmicro/olkit-icons/lucide';
 import { solar_qr_code_linear } from '@edmicro/olkit-icons/solar';
@@ -168,7 +170,8 @@ export class ButtonGroupDocComponent {
 
   // TS Code Snippets
   readonly buttonGroupTs = `import { Component } from '@angular/core';
-import { OlButtonGroup, OlBadge } from '@edmicro/olkit';
+import { OlBadge } from '@edmicro/olkit/badge'
+import { OlButtonGroup } from '@edmicro/olkit/button-group';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
@@ -180,7 +183,7 @@ import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 export class ButtonGroupDemoComponent {}`;
 
   readonly counterTs = `import { Component, signal } from '@angular/core';
-import { OlButtonGroup } from '@edmicro/olkit';
+import { OlButtonGroup } from '@edmicro/olkit/button-group';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
@@ -202,7 +205,7 @@ export class CounterDemoComponent {
 }`;
 
   readonly filterTs = `import { Component, signal } from '@angular/core';
-import { OlButtonGroup } from '@edmicro/olkit';
+import { OlButtonGroup } from '@edmicro/olkit/button-group';
 
 @Component({
   selector: 'app-filter-group-demo',
@@ -360,7 +363,8 @@ export class FilterGroupDemoComponent {
 </ol-button-group>`;
 
   readonly onlyIconsTs = `import { Component, signal } from '@angular/core';
-import { OlButtonGroup, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlButtonGroup } from '@edmicro/olkit/button-group';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 import { solar_qr_code_linear } from '@edmicro/olkit-icons/solar';
 import { lucide_chevron_down, lucide_chevron_left, lucide_chevron_right, lucide_info, lucide_mail, lucide_minus, lucide_plus } from '@edmicro/olkit-icons/lucide';

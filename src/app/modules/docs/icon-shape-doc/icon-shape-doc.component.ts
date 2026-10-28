@@ -3,7 +3,6 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import {  } from '@edmicro/olkit';
 import { OlIconShape, IconShapeColor, IconShapeSize, IconShapeType, OlIcon, OlIconStack, provideOlIcons } from '@edmicro/olkit-icons';
 import { solar_play_linear } from '@edmicro/olkit-icons/solar';
 import { lucide_chart_bar } from '@edmicro/olkit-icons/lucide';

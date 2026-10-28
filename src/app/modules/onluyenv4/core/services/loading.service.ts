@@ -8,7 +8,7 @@ import {
   NavigationStart,
   Router,
 } from '@angular/router';
-import { OlProgressBarService } from '@edmicro/olkit';
+import { OlProgressBarService } from '@edmicro/olkit/progress';
 
 /**
  * Hai kiểu "đang tải", dùng cho hai tình huống khác hẳn nhau.

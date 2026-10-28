@@ -3,7 +3,9 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlAutocomplete, OlButton, OlModal } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlAutocomplete } from '@edmicro/olkit/forms-autocomplete'
+import { OlModal } from '@edmicro/olkit/modal';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
@@ -409,7 +411,7 @@ readonly modalValue = signal('');`;
   ]);
 
   readonly commonTs = `import { Component, signal } from '@angular/core';
-import { OlAutocomplete } from '@edmicro/olkit';
+import { OlAutocomplete } from '@edmicro/olkit/forms-autocomplete';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({

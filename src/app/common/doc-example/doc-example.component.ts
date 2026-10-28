@@ -10,7 +10,8 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
-import { OlButton, OlButtonGroup } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlButtonGroup } from '@edmicro/olkit/button-group';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import {
   solar_laptop_minimalistic_linear,

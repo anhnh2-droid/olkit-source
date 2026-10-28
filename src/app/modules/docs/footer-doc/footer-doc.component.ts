@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { CommonModule } from '@angular/common';
-import { OlFooter } from '@edmicro/olkit';
+import { OlFooter } from '@edmicro/olkit/footer';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
@@ -62,7 +62,7 @@ export class FooterDocComponent {
 </ol-footer>`;
 
   readonly basicTs = `import { Component } from '@angular/core';
-import { OlFooter } from '@edmicro/olkit';
+import { OlFooter } from '@edmicro/olkit/footer';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({

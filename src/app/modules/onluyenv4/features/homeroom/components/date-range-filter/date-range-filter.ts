@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { OlDateRangePicker, type DateRange } from '@edmicro/olkit';
+import { OlDateRangePicker, type DateRange, type DatepickerPreset } from '@edmicro/olkit/datepicker';
 import { dateRangeOf, homeroomPresets, rangeKeysOf } from '../../../../shared/utils/homeroom-query';
 import type { DateRangeKeys } from '../../../../shared/models/homeroom.types';
 

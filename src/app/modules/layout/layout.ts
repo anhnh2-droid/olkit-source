@@ -18,7 +18,7 @@ import {
   OlCommand,
   type CommandGroup,
   type CommandItem,
-} from '../../../../projects/olkit/src/lib/command/command.component';
+} from '@edmicro/olkit/command';
 
 export interface ComponentMenuItem {
   id: string;

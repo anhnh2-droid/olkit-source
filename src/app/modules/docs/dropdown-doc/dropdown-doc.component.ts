@@ -2,7 +2,17 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlDropdown, OlDropdownItem, OlDropdownHeader, OlButton, OlAvatar, OlBadge, OlToggle, OlCheckbox, OlRadio, OlDatepicker, OlSelect, SelectOption, OlInputCounter, OlDropdownSearch, OlDropdownState, stripDiacritics,  } from '@edmicro/olkit';
+import { OlAvatar } from '@edmicro/olkit/avatar'
+import { OlBadge } from '@edmicro/olkit/badge'
+import { OlButton } from '@edmicro/olkit/button'
+import { stripDiacritics } from '@edmicro/olkit/core'
+import { OlDatepicker } from '@edmicro/olkit/datepicker'
+import { OlDropdown, OlDropdownItem, OlDropdownHeader, OlDropdownSearch, OlDropdownState } from '@edmicro/olkit/dropdown'
+import { OlCheckbox } from '@edmicro/olkit/checkbox'
+import { OlInputCounter } from '@edmicro/olkit/forms-input-counter'
+import { OlRadio } from '@edmicro/olkit/radio'
+import { OlSelect, type SelectOption } from '@edmicro/olkit/select'
+import { OlToggle } from '@edmicro/olkit/forms-toggle';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_bold, lucide_book_open, lucide_chart_pie, lucide_chevron_down, lucide_cog, lucide_credit_card, lucide_delete, lucide_earth, lucide_headphones, lucide_info, lucide_list, lucide_mail, lucide_pen, lucide_plus, lucide_rocket, lucide_settings, lucide_x } from '@edmicro/olkit-icons/lucide';
 import { solar_copy_linear } from '@edmicro/olkit-icons/solar';
@@ -344,7 +354,7 @@ loadClasses(): void {
 </ol-dropdown>`;
 
   readonly defaultTs = `import { Component } from '@angular/core';
-import { OlDropdown, OlDropdownItem } from '@edmicro/olkit';
+import { OlDropdown } from '@edmicro/olkit/dropdown';
 
 @Component({
   selector: 'app-default-dropdown-demo',
@@ -395,7 +405,10 @@ export class DefaultDropdownDemoComponent {
 </ol-dropdown>`;
 
   readonly userProfileTs = `import { Component, signal } from '@angular/core';
-import { OlDropdown, OlDropdownItem, OlAvatar, OlBadge, OlToggle } from '@edmicro/olkit';
+import { OlAvatar } from '@edmicro/olkit/avatar'
+import { OlBadge } from '@edmicro/olkit/badge'
+import { OlDropdown } from '@edmicro/olkit/dropdown'
+import { OlToggle } from '@edmicro/olkit/forms-toggle';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
@@ -440,7 +453,7 @@ export class UserProfileDropdownDemoComponent {
 </ol-dropdown>`;
 
   readonly shortcutsTs = `import { Component } from '@angular/core';
-import { OlDropdown, OlDropdownItem } from '@edmicro/olkit';
+import { OlDropdown } from '@edmicro/olkit/dropdown';
 
 @Component({
   selector: 'app-shortcuts-dropdown-demo',
@@ -504,7 +517,8 @@ export class ShortcutsDropdownDemoComponent {}`;
 </ol-dropdown>`;
 
   readonly radioTs = `import { Component, signal } from '@angular/core';
-import { OlDropdown, OlRadio } from '@edmicro/olkit';
+import { OlDropdown } from '@edmicro/olkit/dropdown'
+import { OlRadio } from '@edmicro/olkit/radio';
 
 @Component({
   selector: 'app-radio-dropdown-demo',
@@ -554,7 +568,8 @@ export class RadioDropdownDemoComponent {
 </ol-dropdown>`;
 
   readonly toggleTs = `import { Component, signal } from '@angular/core';
-import { OlDropdown, OlToggle } from '@edmicro/olkit';
+import { OlDropdown } from '@edmicro/olkit/dropdown'
+import { OlToggle } from '@edmicro/olkit/forms-toggle';
 
 @Component({
   selector: 'app-toggle-dropdown-demo',
@@ -599,7 +614,8 @@ export class ToggleDropdownDemoComponent {
 </ol-dropdown>`;
 
   readonly checkboxTs = `import { Component, signal } from '@angular/core';
-import { OlDropdown, OlCheckbox } from '@edmicro/olkit';
+import { OlDropdown } from '@edmicro/olkit/dropdown'
+import { OlCheckbox } from '@edmicro/olkit/checkbox';
 
 @Component({
   selector: 'app-checkbox-dropdown-demo',
@@ -647,9 +663,11 @@ export class CheckboxDropdownDemoComponent {
 </ol-dropdown>`;
 
   readonly usersMultiSelectTs = `import { Component, computed, signal } from '@angular/core';
-import {
-  OlAvatar, OlButton, OlCheckbox, OlDropdown, OlDropdownSearch, OlDropdownState, stripDiacritics,
-} from '@edmicro/olkit';
+import { OlAvatar } from '@edmicro/olkit/avatar'
+import { OlButton } from '@edmicro/olkit/button'
+import { stripDiacritics } from '@edmicro/olkit/core'
+import { OlDropdown } from '@edmicro/olkit/dropdown'
+import { OlCheckbox } from '@edmicro/olkit/checkbox';
 
 const MEMBERS = [
   { initials: 'TB', name: 'Trần Gia Bảo' },
@@ -695,7 +713,9 @@ export class UsersDropdownDemoComponent {
 </ol-dropdown>`;
 
   readonly withScrollTs = `import { Component, computed, signal } from '@angular/core';
-import { OlButton, OlDropdown, OlDropdownItem, OlDropdownSearch, OlDropdownState, stripDiacritics,  } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { stripDiacritics } from '@edmicro/olkit/core'
+import { OlDropdown } from '@edmicro/olkit/dropdown';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
@@ -735,7 +755,8 @@ export class ScrollDropdownDemoComponent {
 </ol-dropdown>`;
 
   readonly headingButtonTs = `import { Component } from '@angular/core';
-import { OlDropdown, OlDropdownItem, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlDropdown } from '@edmicro/olkit/dropdown';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
@@ -793,7 +814,9 @@ export class HeadingButtonDropdownDemoComponent {}`;
 </ol-dropdown>`;
 
   readonly userSelectionTs = `import { Component } from '@angular/core';
-import { OlDropdown, OlAvatar, OlBadge } from '@edmicro/olkit';
+import { OlAvatar } from '@edmicro/olkit/avatar'
+import { OlBadge } from '@edmicro/olkit/badge'
+import { OlDropdown } from '@edmicro/olkit/dropdown';
 
 @Component({
   selector: 'app-user-selection-dropdown-demo',
@@ -836,7 +859,8 @@ export class UserSelectionDropdownDemoComponent {}`;
 </ol-dropdown>`;
 
   readonly counterTs = `import { Component, signal } from '@angular/core';
-import { OlDropdown, OlInputCounter } from '@edmicro/olkit';
+import { OlDropdown } from '@edmicro/olkit/dropdown'
+import { OlInputCounter } from '@edmicro/olkit/forms-input-counter';
 
 @Component({
   selector: 'app-counter-dropdown-demo',
@@ -883,7 +907,9 @@ export class CounterDropdownDemoComponent {
 </ol-dropdown>`;
 
   readonly withFormsTs = `import { Component, signal } from '@angular/core';
-import { OlDropdown, OlButton, OlDatepicker } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlDatepicker } from '@edmicro/olkit/datepicker'
+import { OlDropdown } from '@edmicro/olkit/dropdown';
 
 @Component({
   selector: 'app-with-forms-dropdown-demo',
@@ -908,7 +934,7 @@ export class WithFormsDropdownDemoComponent {
 </ol-dropdown>`;
 
   readonly illustrationTs = `import { Component } from '@angular/core';
-import { OlDropdown } from '@edmicro/olkit';
+import { OlDropdown } from '@edmicro/olkit/dropdown';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
@@ -970,7 +996,7 @@ export class IllustrationDropdownDemoComponent {}`;
 </ol-dropdown>`;
 
   readonly gridTs = `import { Component } from '@angular/core';
-import { OlDropdown } from '@edmicro/olkit';
+import { OlDropdown } from '@edmicro/olkit/dropdown';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
@@ -992,7 +1018,7 @@ export class GridDropdownDemoComponent {}`;
 </ol-dropdown>`;
 
   readonly languageTs = `import { Component, signal } from '@angular/core';
-import { OlDropdown, OlDropdownItem } from '@edmicro/olkit';
+import { OlDropdown } from '@edmicro/olkit/dropdown';
 
 @Component({
   selector: 'app-language-dropdown-demo',
@@ -1074,7 +1100,7 @@ export class LanguageDropdownDemoComponent {
 </ol-dropdown>`;
 
   readonly menuPromoTs = `import { Component } from '@angular/core';
-import { OlDropdown } from '@edmicro/olkit';
+import { OlDropdown } from '@edmicro/olkit/dropdown';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
@@ -1110,7 +1136,9 @@ export class MenuPromoDropdownDemoComponent {}`;
 </ol-dropdown>`;
 
   readonly formSelectsTs = `import { Component, signal } from '@angular/core';
-import { OlDropdown, OlButton, OlSelect, SelectOption } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlDropdown } from '@edmicro/olkit/dropdown'
+import { OlSelect } from '@edmicro/olkit/select';
 
 @Component({
   selector: 'app-form-selects-dropdown-demo',
@@ -1217,7 +1245,8 @@ export class FormSelectsDropdownDemoComponent {
 </div>`;
 
   readonly triggersTs = `import { Component } from '@angular/core';
-import { OlDropdown, OlDropdownItem, OlAvatar } from '@edmicro/olkit';
+import { OlAvatar } from '@edmicro/olkit/avatar'
+import { OlDropdown } from '@edmicro/olkit/dropdown';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
@@ -1281,9 +1310,8 @@ export class TriggersDropdownDemoComponent {}`;
 </ol-dropdown>`;
 
   readonly searchFullTs = `import { Component, computed, inject, signal } from '@angular/core';
-import {
-  OlDropdown, OlDropdownItem, OlDropdownSearch, OlDropdownState, stripDiacritics,
-} from '@edmicro/olkit';
+import { stripDiacritics } from '@edmicro/olkit/core'
+import { OlDropdown } from '@edmicro/olkit/dropdown';
 import { TeacherApi } from './teacher-api';
 
 const matches = (text: string, q: string) =>
@@ -1483,7 +1511,8 @@ export class SystemStatesDemoComponent {}`;
 </ol-dropdown>`;
 
   readonly headerDemoTs = `import { Component } from '@angular/core';
-import { OlDropdown, OlDropdownItem, OlDropdownHeader, OlAvatar } from '@edmicro/olkit';
+import { OlAvatar } from '@edmicro/olkit/avatar'
+import { OlDropdown } from '@edmicro/olkit/dropdown';
 import { lucide_bold, lucide_book_open, lucide_chart_pie, lucide_chevron_down, lucide_cog, lucide_credit_card, lucide_delete, lucide_earth, lucide_headphones, lucide_info, lucide_list, lucide_mail, lucide_pen, lucide_plus, lucide_rocket, lucide_settings, lucide_x } from '@edmicro/olkit-icons/lucide';
 import { mynaui_dots_vertical } from '@edmicro/olkit-icons/mynaui';
 import { solar_copy-linear } from '@edmicro/olkit-icons/solar';

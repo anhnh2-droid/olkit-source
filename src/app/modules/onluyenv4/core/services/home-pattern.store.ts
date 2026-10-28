@@ -1,5 +1,5 @@
 import { Injectable, inject, signal } from '@angular/core';
-import { OL_PATTERN_TYPES } from '@edmicro/olkit';
+import { OL_PATTERN_TYPES } from '@edmicro/olkit/pattern';
 import {
   HOME_PATTERN_DEFAULT,
   type HomePatternChoice,

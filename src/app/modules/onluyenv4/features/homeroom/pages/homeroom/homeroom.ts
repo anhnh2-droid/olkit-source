@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, NavigationEnd, Router, RouterOutlet } from '@angular/router';
-import { OlTabItem, OlTabs } from '@edmicro/olkit';
+import { OlTabs, OlTabItem } from '@edmicro/olkit/tabs';
 import { filter, map, startWith } from 'rxjs';
 
 interface HomeroomTab {

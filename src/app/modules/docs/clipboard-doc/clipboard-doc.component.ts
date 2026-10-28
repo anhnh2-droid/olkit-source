@@ -5,7 +5,7 @@ import {
   PlaygroundControl,
 } from '../../../common/doc-playground/doc-playground.component';
 import { CommonModule } from '@angular/common';
-import { OlClipboard } from '@edmicro/olkit';
+import { OlClipboard } from '@edmicro/olkit/clipboard';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
@@ -39,7 +39,7 @@ export class ClipboardDocComponent {
   readonly basicHtml = `<ol-clipboard targetValue="npm i @edmicro/olkit" />`;
 
   readonly basicTs = `import { Component } from '@angular/core';
-import { OlClipboard } from '@edmicro/olkit';
+import { OlClipboard } from '@edmicro/olkit/clipboard';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({

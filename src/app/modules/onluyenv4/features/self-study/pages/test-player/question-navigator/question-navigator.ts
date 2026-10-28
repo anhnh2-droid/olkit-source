@@ -8,7 +8,9 @@ import {
   input,
   output,
 } from '@angular/core';
-import { OlBadge, OlButton, OlCard, type ButtonColor } from '@edmicro/olkit';
+import { OlBadge } from '@edmicro/olkit/badge'
+import { OlButton, type ButtonColor } from '@edmicro/olkit/button'
+import { OlCard } from '@edmicro/olkit/card';
 import { OlIcon } from '@edmicro/olkit-icons';;
 import { SidebarQuestion, StepStatus } from '../../../../../shared/models/test.types';
 

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, model, output } from '@angular/core';
-import { OlButton, OlModal } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlModal, OlModalHeader } from '@edmicro/olkit/modal';
 import { OlIconShape } from '@edmicro/olkit-icons';;
 
 /**

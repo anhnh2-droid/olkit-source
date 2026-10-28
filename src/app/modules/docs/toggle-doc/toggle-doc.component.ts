@@ -3,7 +3,8 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlToggle, OlSegmented, SegmentedOption } from '@edmicro/olkit';
+import { OlSegmented, type SegmentedOption } from '@edmicro/olkit/forms-segmented'
+import { OlToggle } from '@edmicro/olkit/forms-toggle';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
@@ -129,7 +130,7 @@ export class ToggleDocComponent {
   readonly settingSound = signal<boolean>(true);
 
   readonly commonTs = `import { Component, signal } from '@angular/core';
-import { OlToggle } from '@edmicro/olkit';
+import { OlToggle } from '@edmicro/olkit/forms-toggle';
 
 @Component({
   standalone: true,
@@ -192,7 +193,7 @@ export class MyComponent {
 
   readonly segmentedTs = `import { Component, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { OlSegmented, SegmentedOption } from '@edmicro/olkit';
+import { OlSegmented, type SegmentedOption } from '@edmicro/olkit/forms-segmented';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({

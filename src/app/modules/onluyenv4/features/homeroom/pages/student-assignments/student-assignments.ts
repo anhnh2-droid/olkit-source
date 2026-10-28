@@ -9,19 +9,14 @@ import {
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import {
-  OlAvatar,
-  OlBadge,
-  OlButton,
-  OlButtonGroup,
-  OlCard,
-  OlPagination,
-  OlSegmented,
-  OlSelect,
-  type BadgeColor,
-  type SegmentedOption,
-  type SelectOption,
-} from '@edmicro/olkit';
+import { OlAvatar } from '@edmicro/olkit/avatar'
+import { OlBadge, type BadgeColor } from '@edmicro/olkit/badge'
+import { OlButton } from '@edmicro/olkit/button'
+import { OlButtonGroup } from '@edmicro/olkit/button-group'
+import { OlCard } from '@edmicro/olkit/card'
+import { OlSegmented, type SegmentedOption } from '@edmicro/olkit/forms-segmented'
+import { OlSelect, type SelectOption } from '@edmicro/olkit/select'
+import { OlPagination } from '@edmicro/olkit/pagination';
 import { HeaderSlotStore } from '../../../../core/services/header-slot.store';
 import { PageState } from '../../../../shared/components/page-state/page-state';
 import {

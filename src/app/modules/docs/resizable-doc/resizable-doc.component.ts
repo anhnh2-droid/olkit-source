@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { OlResizable } from '@edmicro/olkit';
+import { OlResizable } from '@edmicro/olkit/resizable';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import {

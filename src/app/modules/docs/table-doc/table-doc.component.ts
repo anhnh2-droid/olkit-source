@@ -7,7 +7,15 @@ import {
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlAvatar, OlBadge, OlButton, OlCheckbox, OlEmpty, OlPagination, OlRating, OlProgress, OlTable, OlTableLoading, OlTableRow,  } from '@edmicro/olkit';
+import { OlAvatar } from '@edmicro/olkit/avatar'
+import { OlBadge } from '@edmicro/olkit/badge'
+import { OlButton } from '@edmicro/olkit/button'
+import { OlEmpty } from '@edmicro/olkit/empty'
+import { OlCheckbox } from '@edmicro/olkit/checkbox'
+import { OlPagination } from '@edmicro/olkit/pagination'
+import { OlProgress } from '@edmicro/olkit/progress'
+import { OlRating } from '@edmicro/olkit/rating'
+import { OlTable, OlTableRow, OlTableLoading } from '@edmicro/olkit/table';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_chevron_down, lucide_delete, lucide_info, lucide_plus, lucide_search } from '@edmicro/olkit-icons/lucide';
 import { mynaui_edit } from '@edmicro/olkit-icons/mynaui';
@@ -590,7 +598,11 @@ export class TableDocComponent {
   readonly interactiveTableTs = `import { Component, ChangeDetectionStrategy, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlAvatar, OlBadge, OlButton, OlCheckbox, OlPagination } from '@edmicro/olkit';
+import { OlAvatar } from '@edmicro/olkit/avatar'
+import { OlBadge } from '@edmicro/olkit/badge'
+import { OlButton } from '@edmicro/olkit/button'
+import { OlCheckbox } from '@edmicro/olkit/checkbox'
+import { OlPagination } from '@edmicro/olkit/pagination';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 type SortColumn = 'title' | 'deadline' | 'score' | 'status';
@@ -794,7 +806,7 @@ export class InteractiveTableComponent {
 
   readonly stripedTableTs = `import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlBadge } from '@edmicro/olkit';
+import { OlBadge } from '@edmicro/olkit/badge';
 
 interface ExamRecord {
   id: string;
@@ -878,7 +890,10 @@ export class StripedTableComponent {
 
   readonly richCellTableTs = `import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlAvatar, OlBadge, OlProgress, OlRating } from '@edmicro/olkit';
+import { OlAvatar } from '@edmicro/olkit/avatar'
+import { OlBadge } from '@edmicro/olkit/badge'
+import { OlProgress } from '@edmicro/olkit/progress'
+import { OlRating } from '@edmicro/olkit/rating';
 
 interface StudentScoreRecord {
   id: string;
@@ -946,7 +961,8 @@ export class LoadingSkeletonTableComponent {
 </div>`;
 
   readonly emptyStateTs = `import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { OlButton, OlEmpty } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlEmpty } from '@edmicro/olkit/empty';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 import { solar_filter_linear } from '@edmicro/olkit-icons/solar';
 import { lucide_chevron_down, lucide_delete, lucide_info, lucide_plus, lucide_search } from '@edmicro/olkit-icons/lucide';

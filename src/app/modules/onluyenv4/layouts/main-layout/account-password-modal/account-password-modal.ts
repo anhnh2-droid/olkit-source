@@ -7,7 +7,10 @@ import {
   model,
   signal,
 } from '@angular/core';
-import { OlButton, OlCheckbox, OlInput, OlModal } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlCheckbox } from '@edmicro/olkit/checkbox'
+import { OlInput } from '@edmicro/olkit/input'
+import { OlModal, OlModalHeader } from '@edmicro/olkit/modal';
 import { NotifyService } from '../../../core/services/notify.service';
 import type { PasswordChangeInput } from '../../../shared/models/account.types';
 import { MIN_PASSWORD_LENGTH, checkPasswordChange } from '../../../shared/utils/password';

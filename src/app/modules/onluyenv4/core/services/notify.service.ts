@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { OlToastService } from '@edmicro/olkit';
+import { OlToastService } from '@edmicro/olkit/toast';
 
 /**
  * Thông báo nổi — bọc `OlToastService` của thư viện.

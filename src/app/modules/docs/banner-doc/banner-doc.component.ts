@@ -3,7 +3,8 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlBanner, OlButton } from '@edmicro/olkit';
+import { OlBanner } from '@edmicro/olkit/banner'
+import { OlButton } from '@edmicro/olkit/button';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
@@ -191,7 +192,7 @@ localStorage.removeItem('ol-banner-dismissed-maintenance-2024-09');`;
 </ol-banner>`;
 
   readonly basicTs = `import { Component } from '@angular/core';
-import { OlBanner } from '@edmicro/olkit';
+import { OlBanner } from '@edmicro/olkit/banner';
 
 @Component({
   selector: 'app-banner-demo',
@@ -206,7 +207,7 @@ import { OlBanner } from '@edmicro/olkit';
 export class BannerDemoComponent {}`;
 
   readonly variantsTs = `import { Component } from '@angular/core';
-import { OlBanner } from '@edmicro/olkit';
+import { OlBanner } from '@edmicro/olkit/banner';
 
 @Component({
   selector: 'app-banner-variants-demo',
@@ -225,7 +226,7 @@ import { OlBanner } from '@edmicro/olkit';
 export class BannerVariantsDemoComponent {}`;
 
   readonly positionsTs = `import { Component } from '@angular/core';
-import { OlBanner } from '@edmicro/olkit';
+import { OlBanner } from '@edmicro/olkit/banner';
 
 @Component({
   selector: 'app-banner-positions-demo',
@@ -239,7 +240,7 @@ import { OlBanner } from '@edmicro/olkit';
 export class BannerPositionsDemoComponent {}`;
 
   readonly withBadgeTs = `import { Component } from '@angular/core';
-import { OlBanner } from '@edmicro/olkit';
+import { OlBanner } from '@edmicro/olkit/banner';
 
 @Component({
   selector: 'app-banner-badge-demo',
@@ -258,7 +259,7 @@ import { OlBanner } from '@edmicro/olkit';
 export class BannerBadgeDemoComponent {}`;
 
   readonly withCtaTs = `import { Component } from '@angular/core';
-import { OlBanner } from '@edmicro/olkit';
+import { OlBanner } from '@edmicro/olkit/banner';
 
 @Component({
   selector: 'app-banner-cta-demo',
@@ -276,7 +277,8 @@ import { OlBanner } from '@edmicro/olkit';
 export class BannerCtaDemoComponent {}`;
 
   readonly persistenceTs = `import { Component, signal } from '@angular/core';
-import { OlBanner, OlButton } from '@edmicro/olkit';
+import { OlBanner } from '@edmicro/olkit/banner'
+import { OlButton } from '@edmicro/olkit/button';
 
 @Component({
   selector: 'app-banner-persistence-demo',
@@ -299,7 +301,7 @@ export class BannerPersistenceDemoComponent {
 }`;
 
   readonly nonDismissibleTs = `import { Component } from '@angular/core';
-import { OlBanner } from '@edmicro/olkit';
+import { OlBanner } from '@edmicro/olkit/banner';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({

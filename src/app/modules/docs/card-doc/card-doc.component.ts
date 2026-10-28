@@ -3,7 +3,10 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlCard, CardVariant, CardPadding, CardShadow, CardRadius, OlBadge, OlButton, OlAvatar, OlDownloadAppButton,  } from '@edmicro/olkit';
+import { OlAvatar } from '@edmicro/olkit/avatar'
+import { OlBadge } from '@edmicro/olkit/badge'
+import { OlButton, OlDownloadAppButton } from '@edmicro/olkit/button'
+import { OlCard, type CardVariant, type CardPadding, type CardShadow, type CardRadius } from '@edmicro/olkit/card';
 import { OlIcon, OlIconShape, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
@@ -144,7 +147,9 @@ export class CardDocComponent {
 
   // TypeScript Code Snippets for Doc Tabs
   readonly btvnTs = `import { Component, signal } from '@angular/core';
-import { OlCard, OlBadge, OlButton } from '@edmicro/olkit';
+import { OlBadge } from '@edmicro/olkit/badge'
+import { OlButton } from '@edmicro/olkit/button'
+import { OlCard } from '@edmicro/olkit/card';
 
 @Component({
   selector: 'app-btvn-card-demo',
@@ -165,7 +170,9 @@ export class BtvnCardDemoComponent {
 }`;
 
   readonly defaultCardTs = `import { Component } from '@angular/core';
-import { OlCard, OlBadge, OlButton } from '@edmicro/olkit';
+import { OlBadge } from '@edmicro/olkit/badge'
+import { OlButton } from '@edmicro/olkit/button'
+import { OlCard } from '@edmicro/olkit/card';
 
 @Component({
   selector: 'app-course-card-demo',
@@ -180,7 +187,9 @@ export class CourseCardDemoComponent {
 }`;
 
   readonly splitCardTs = `import { Component } from '@angular/core';
-import { OlCard, OlBadge, OlButton } from '@edmicro/olkit';
+import { OlBadge } from '@edmicro/olkit/badge'
+import { OlButton } from '@edmicro/olkit/button'
+import { OlCard } from '@edmicro/olkit/card';
 
 @Component({
   selector: 'app-split-card-demo',
@@ -191,7 +200,10 @@ import { OlCard, OlBadge, OlButton } from '@edmicro/olkit';
 export class SplitCardDemoComponent {}`;
 
   readonly userProfileTs = `import { Component } from '@angular/core';
-import { OlCard, OlBadge, OlButton, OlAvatar } from '@edmicro/olkit';
+import { OlAvatar } from '@edmicro/olkit/avatar'
+import { OlBadge } from '@edmicro/olkit/badge'
+import { OlButton } from '@edmicro/olkit/button'
+import { OlCard } from '@edmicro/olkit/card';
 
 @Component({
   selector: 'app-user-profile-demo',
@@ -202,7 +214,7 @@ import { OlCard, OlBadge, OlButton, OlAvatar } from '@edmicro/olkit';
 export class UserProfileDemoComponent {}`;
 
   readonly navTabsCardTs = `import { Component, signal } from '@angular/core';
-import { OlCard } from '@edmicro/olkit';
+import { OlCard } from '@edmicro/olkit/card';
 import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
@@ -220,7 +232,8 @@ export class NavTabsCardDemoComponent {
 }`;
 
   readonly ctaCardTs = `import { Component } from '@angular/core';
-import { OlCard, OlDownloadAppButton } from '@edmicro/olkit';
+import { OlDownloadAppButton } from '@edmicro/olkit/button'
+import { OlCard } from '@edmicro/olkit/card';
 import { OlIconShape } from '@edmicro/olkit-icons';;
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 

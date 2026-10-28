@@ -1,5 +1,5 @@
 import type { ParamMap, Params } from '@angular/router';
-import type { DatepickerPreset, DateRange } from '@edmicro/olkit';
+import type { DatepickerPreset, DateRange } from '@edmicro/olkit/datepicker';
 import type { DateRangeKeys } from '../models/homeroom.types';
 import { formatDayMonthKey } from './homeroom-format';
 

@@ -1,5 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { OL_APP_HEADER_TEMPLATES, OlAppHeader, OlBadge, OlButton, OlProgress,  } from '@edmicro/olkit';
+import { OlAppHeader, OL_APP_HEADER_TEMPLATES } from '@edmicro/olkit/app-header'
+import { OlBadge } from '@edmicro/olkit/badge'
+import { OlButton } from '@edmicro/olkit/button'
+import { OlProgress } from '@edmicro/olkit/progress';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { solar_bell_bold_duotone } from '@edmicro/olkit-icons/solar';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
@@ -38,7 +41,7 @@ export class AppHeaderDocComponent {
   readonly lastSearch = signal('');
 
   readonly importTs = `import { Component } from '@angular/core';
-import { OL_APP_HEADER_TEMPLATES, OlAppHeader } from '@edmicro/olkit';
+import { OlAppHeader } from '@edmicro/olkit/app-header';
 import { provideOlIcons } from '@edmicro/olkit-icons';
 import { solar_bell_bold_duotone } from '@edmicro/olkit-icons/solar';
 

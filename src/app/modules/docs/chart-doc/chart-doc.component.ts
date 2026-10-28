@@ -2,7 +2,17 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlChart, ChartSeries, ChartDataPoint, RadarIndicator, ScatterSeries, HeatmapData, BoxplotDataPoint, OlButton, OlSkeleton,  } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { 
+  OlChart,
+  type ChartSeries,
+  type ChartDataPoint,
+  type RadarIndicator,
+  type ScatterSeries,
+  type HeatmapData,
+  type BoxplotDataPoint
+} from '@edmicro/olkit/chart'
+import { OlSkeleton } from '@edmicro/olkit/skeleton';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_chart_bar, lucide_info } from '@edmicro/olkit-icons/lucide';
 import {
@@ -345,7 +355,15 @@ export class ChartDocComponent {
 </div>`;
 
   readonly smoothAreaTs = `import { Component } from '@angular/core';
-import { OlChart, ChartSeries } from '@edmicro/olkit';
+import { 
+  OlChart,
+  type ChartSeries,
+  type ChartDataPoint,
+  type RadarIndicator,
+  type ScatterSeries,
+  type HeatmapData,
+  type BoxplotDataPoint
+} from '@edmicro/olkit/chart';
 
 @Component({
   selector: 'app-smooth-area-demo',
@@ -377,7 +395,7 @@ export class SmoothAreaDemoComponent {
 </div>`;
 
   readonly stepLineTs = `import { Component } from '@angular/core';
-import { OlChart, ChartSeries } from '@edmicro/olkit';
+import { OlChart } from '@edmicro/olkit/chart';
 
 @Component({
   selector: 'app-step-line-demo',
@@ -408,7 +426,7 @@ export class StepLineDemoComponent {
 </div>`;
 
   readonly groupedBarTs = `import { Component } from '@angular/core';
-import { OlChart, ChartSeries } from '@edmicro/olkit';
+import { OlChart } from '@edmicro/olkit/chart';
 
 @Component({
   selector: 'app-grouped-bar-demo',
@@ -447,7 +465,7 @@ export class GroupedBarDemoComponent {
 </div>`;
 
   readonly stackedBarTs = `import { Component } from '@angular/core';
-import { OlChart, ChartSeries } from '@edmicro/olkit';
+import { OlChart } from '@edmicro/olkit/chart';
 
 @Component({
   selector: 'app-stacked-bar-demo',
@@ -484,7 +502,7 @@ export class StackedBarDemoComponent {
 </div>`;
 
   readonly horizontalBarTs = `import { Component } from '@angular/core';
-import { OlChart, ChartSeries } from '@edmicro/olkit';
+import { OlChart } from '@edmicro/olkit/chart';
 
 @Component({
   selector: 'app-horizontal-bar-demo',
@@ -519,7 +537,7 @@ export class HorizontalBarDemoComponent {
 </div>`;
 
   readonly divergingBarTs = `import { Component } from '@angular/core';
-import { OlChart, ChartSeries } from '@edmicro/olkit';
+import { OlChart } from '@edmicro/olkit/chart';
 
 @Component({
   selector: 'app-diverging-bar-demo',
@@ -553,7 +571,7 @@ export class DivergingBarDemoComponent {
 </div>`;
 
   readonly pieTs = `import { Component } from '@angular/core';
-import { OlChart, ChartDataPoint } from '@edmicro/olkit';
+import { OlChart } from '@edmicro/olkit/chart';
 
 @Component({
   selector: 'app-pie-chart-demo',
@@ -582,7 +600,7 @@ export class PieChartDemoComponent {
 </div>`;
 
   readonly donutTs = `import { Component } from '@angular/core';
-import { OlChart, ChartDataPoint } from '@edmicro/olkit';
+import { OlChart } from '@edmicro/olkit/chart';
 
 @Component({
   selector: 'app-donut-chart-demo',
@@ -611,7 +629,7 @@ export class DonutChartDemoComponent {
 </div>`;
 
   readonly roseTs = `import { Component } from '@angular/core';
-import { OlChart, ChartDataPoint } from '@edmicro/olkit';
+import { OlChart } from '@edmicro/olkit/chart';
 
 @Component({
   selector: 'app-rose-chart-demo',
@@ -642,7 +660,7 @@ export class RoseChartDemoComponent {
 </div>`;
 
   readonly radarTs = `import { Component } from '@angular/core';
-import { OlChart, ChartSeries, RadarIndicator } from '@edmicro/olkit';
+import { OlChart } from '@edmicro/olkit/chart';
 
 @Component({
   selector: 'app-radar-chart-demo',
@@ -683,7 +701,7 @@ export class RadarChartDemoComponent {
 </div>`;
 
   readonly gaugeTs = `import { Component } from '@angular/core';
-import { OlChart } from '@edmicro/olkit';
+import { OlChart } from '@edmicro/olkit/chart';
 
 @Component({
   selector: 'app-gauge-chart-demo',
@@ -709,7 +727,7 @@ export class GaugeChartDemoComponent {
 </div>`;
 
   readonly radialTs = `import { Component } from '@angular/core';
-import { OlChart } from '@edmicro/olkit';
+import { OlChart } from '@edmicro/olkit/chart';
 
 @Component({
   selector: 'app-radial-chart-demo',
@@ -735,7 +753,7 @@ export class RadialChartDemoComponent {
 </div>`;
 
   readonly scatterTs = `import { Component } from '@angular/core';
-import { OlChart, ScatterSeries } from '@edmicro/olkit';
+import { OlChart } from '@edmicro/olkit/chart';
 
 @Component({
   selector: 'app-scatter-chart-demo',
@@ -785,7 +803,7 @@ export class ScatterChartDemoComponent {
 </div>`;
 
   readonly heatmapTs = `import { Component } from '@angular/core';
-import { OlChart, HeatmapData } from '@edmicro/olkit';
+import { OlChart } from '@edmicro/olkit/chart';
 
 @Component({
   selector: 'app-heatmap-chart-demo',
@@ -821,7 +839,7 @@ export class HeatmapChartDemoComponent {
 </div>`;
 
   readonly boxplotTs = `import { Component } from '@angular/core';
-import { OlChart, BoxplotDataPoint } from '@edmicro/olkit';
+import { OlChart } from '@edmicro/olkit/chart';
 
 @Component({
   selector: 'app-boxplot-chart-demo',
@@ -858,7 +876,7 @@ export class BoxplotChartDemoComponent {
 <ol-skeleton type="card" width="100%" height="14rem" rounded="md" />`;
 
   readonly emptyStateTs = `import { Component } from '@angular/core';
-import { OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 import { lucide_chart_bar, lucide_info } from '@edmicro/olkit-icons/lucide';
 

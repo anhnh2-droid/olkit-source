@@ -1,6 +1,14 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlSeparator, OlAspectRatio, OlEmpty, OlCommand, OlScrollArea, OlButton, type CommandGroup, type ScrollAreaScrollbar, type CommandItem, OlScrollspy, type OlScrollspyItem, OlFrame, OlCard,  } from '@edmicro/olkit';
+import { OlAspectRatio } from '@edmicro/olkit/aspect-ratio'
+import { OlButton } from '@edmicro/olkit/button'
+import { OlCard } from '@edmicro/olkit/card'
+import { OlCommand, type CommandGroup, type CommandItem } from '@edmicro/olkit/command'
+import { OlEmpty } from '@edmicro/olkit/empty'
+import { OlFrame } from '@edmicro/olkit/frame'
+import { OlScrollArea, type ScrollAreaScrollbar } from '@edmicro/olkit/scroll-area'
+import { OlScrollspy, type OlScrollspyItem } from '@edmicro/olkit/scrollspy'
+import { OlSeparator } from '@edmicro/olkit/separator';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
@@ -198,7 +206,8 @@ scrollTo(id: string): void {
   ];
 
   readonly commandTs = `import { Component, signal } from '@angular/core';
-import { OlCommand, OlButton, type CommandGroup, type CommandItem } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlCommand } from '@edmicro/olkit/command';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({

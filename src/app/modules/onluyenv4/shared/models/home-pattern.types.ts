@@ -1,4 +1,4 @@
-import type { PatternType } from '@edmicro/olkit';
+import type { PatternType } from '@edmicro/olkit/pattern';
 
 /**
  * Hoạ tiết nền trang chủ đang THỬ (2026-10-07): `subjects` là hoạ tiết cũ

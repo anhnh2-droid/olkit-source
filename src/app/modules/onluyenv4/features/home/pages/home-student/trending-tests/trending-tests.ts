@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
-import { OlSkeleton } from '@edmicro/olkit';
+import { OlSkeleton } from '@edmicro/olkit/skeleton';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { mynaui_chevron_down, mynaui_fire } from '@edmicro/olkit-icons/mynaui';
 import { solar_clock_circle_bold } from '@edmicro/olkit-icons/solar';

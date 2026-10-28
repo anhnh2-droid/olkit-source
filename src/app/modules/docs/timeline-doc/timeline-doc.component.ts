@@ -6,7 +6,10 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlTimeline, OlTimelineItem, OlBadge, OlButton, OlSkeleton } from '@edmicro/olkit';
+import { OlBadge } from '@edmicro/olkit/badge'
+import { OlButton } from '@edmicro/olkit/button'
+import { OlSkeleton } from '@edmicro/olkit/skeleton'
+import { OlTimeline, OlTimelineItem } from '@edmicro/olkit/timeline';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_clock, lucide_info } from '@edmicro/olkit-icons/lucide';
 import {
@@ -129,7 +132,7 @@ export class TimelineDocComponent {
 </div>`;
 
   readonly verticalTimelineTs = `import { Component } from '@angular/core';
-import { OlTimeline, OlTimelineItem } from '@edmicro/olkit';
+import { OlTimeline, OlTimelineItem } from '@edmicro/olkit/timeline';
 
 @Component({
   selector: 'app-timeline-demo',
@@ -150,7 +153,7 @@ export class TimelineDemoComponent {}`;
 </div>`;
 
   readonly roadmapTimelineTs = `import { Component, signal } from '@angular/core';
-import { OlTimeline, OlTimelineItem } from '@edmicro/olkit';
+import { OlTimeline, OlTimelineItem } from '@edmicro/olkit/timeline';
 
 @Component({
   selector: 'app-roadmap-timeline-demo',
@@ -191,7 +194,9 @@ export class RoadmapTimelineDemoComponent {
 </div>`;
 
   readonly submissionHistoryTs = `import { Component } from '@angular/core';
-import { OlTimeline, OlTimelineItem, OlBadge, OlButton } from '@edmicro/olkit';
+import { OlBadge } from '@edmicro/olkit/badge'
+import { OlButton } from '@edmicro/olkit/button'
+import { OlTimeline, OlTimelineItem } from '@edmicro/olkit/timeline';
 
 @Component({
   selector: 'app-submission-timeline-demo',
@@ -224,7 +229,7 @@ export class SubmissionTimelineDemoComponent {}`;
 </div>`;
 
   readonly emptyStateTs = `import { Component } from '@angular/core';
-import { OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 import { lucide_clock, lucide_info } from '@edmicro/olkit-icons/lucide';
 

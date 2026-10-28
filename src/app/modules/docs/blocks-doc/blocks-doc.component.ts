@@ -1,8 +1,28 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { OlAccordion, OlAccordionItem, OlAspectRatio, OlAvatar, OlAvatarGroup, OlBadge, OlBreadcrumb, OlBreadcrumbItem, OlButton, OlButtonGroup, OlCard, OlDeviceMockup, OlDropdown, OlDropdownItem, OlEmpty, OlHelper, OlInput, OlNavbar, OlNavbarItem, OlAlert, OlSelect, OlSeparator, OlSidebar, OlSidebarGroup, OlSidebarItem, OlTabItem, OlTabs, OlToggleGroup, OlToggleInput, OlTextarea,  } from '@edmicro/olkit';
+import { OlAccordion, OlAccordionItem } from '@edmicro/olkit/accordion'
+import { OlAlert } from '@edmicro/olkit/alert'
+import { OlAspectRatio } from '@edmicro/olkit/aspect-ratio'
+import { OlAvatar, OlAvatarGroup } from '@edmicro/olkit/avatar'
+import { OlBadge } from '@edmicro/olkit/badge'
+import { OlBreadcrumb, OlBreadcrumbItem } from '@edmicro/olkit/breadcrumb'
+import { OlButton } from '@edmicro/olkit/button'
+import { OlButtonGroup } from '@edmicro/olkit/button-group'
+import { OlCard } from '@edmicro/olkit/card'
+import { OlDeviceMockup } from '@edmicro/olkit/device-mockup'
+import { OlDropdown, OlDropdownItem } from '@edmicro/olkit/dropdown'
+import { OlEmpty } from '@edmicro/olkit/empty'
+import { OlHelper } from '@edmicro/olkit/forms-helper'
+import { OlInput } from '@edmicro/olkit/input'
+import { OlSelect, type SelectOption } from '@edmicro/olkit/select';
+import { OlTextarea } from '@edmicro/olkit/forms-textarea'
+import { OlToggleGroup } from '@edmicro/olkit/forms-toggle-group'
+import { OlToggleInput } from '@edmicro/olkit/forms-toggle-input'
+import { OlNavbar, OlNavbarItem } from '@edmicro/olkit/navbar'
+import { OlSeparator } from '@edmicro/olkit/separator'
+import { OlSidebar, OlSidebarGroup, OlSidebarItem } from '@edmicro/olkit/sidebar'
+import { OlTabs, OlTabItem } from '@edmicro/olkit/tabs';
 import { OlIcon, OlIconShape, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_chart_bar, lucide_file_text } from '@edmicro/olkit-icons/lucide';
-import type { SelectOption } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocBlockIndexComponent,
@@ -70,7 +90,8 @@ import {
   providers: [provideOlIcons({ lucide_chart_bar, lucide_file_text })],
 })
 export class BlocksDocComponent {
-  readonly commonTs = `import { OlEmpty, OlButton } from '@edmicro/olkit';`;
+  readonly commonTs = `import { OlButton } from '@edmicro/olkit/button'
+import { OlEmpty } from '@edmicro/olkit/empty';`;
 
   readonly emptyBasicHtml = `<ol-empty
   icon="folder"

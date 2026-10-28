@@ -1,4 +1,5 @@
-import type { BadgeColor, ButtonColor } from '@edmicro/olkit';
+import type { BadgeColor } from '@edmicro/olkit/badge';
+import type { ButtonColor } from '@edmicro/olkit/button';
 import { TestStatus } from '../models/test.types';
 
 /** Việc học sinh làm tiếp với một đề. */

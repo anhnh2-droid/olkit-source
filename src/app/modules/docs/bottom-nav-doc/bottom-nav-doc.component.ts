@@ -6,7 +6,7 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlBottomNav, OlBottomNavItem } from '@edmicro/olkit';
+import { OlBottomNav, OlBottomNavItem } from '@edmicro/olkit/bottom-nav';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_chevron_left, lucide_chevron_right, lucide_clock, lucide_list, lucide_plus, lucide_settings, lucide_users, lucide_wallet } from '@edmicro/olkit-icons/lucide';
 import { solar_microphone_linear, solar_phone_linear, solar_shuffle_linear } from '@edmicro/olkit-icons/solar';
@@ -303,7 +303,7 @@ export class BottomNavDocComponent {
   // 1. Mobile Variants TypeScript Code
   readonly mobileVariantsTsCode = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlBottomNav, OlBottomNavItem } from '@edmicro/olkit';
+import { OlBottomNav } from '@edmicro/olkit/bottom-nav';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
@@ -398,7 +398,7 @@ export class BottomNavVariantsComponent {
   // 2. Online Call Bar TypeScript Code
   readonly callBarTsCode = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlBottomNav, OlBottomNavItem,  } from '@edmicro/olkit';
+import { OlBottomNav } from '@edmicro/olkit/bottom-nav';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
@@ -493,7 +493,7 @@ export class BottomCallBarComponent {
   // 3. Media Player Bar TypeScript Code
   readonly mediaPlayerBarTsCode = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlBottomNav, OlBottomNavItem,  } from '@edmicro/olkit';
+import { OlBottomNav } from '@edmicro/olkit/bottom-nav';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 import { solar_microphone_linear, solar_phone_linear, solar_shuffle_linear } from '@edmicro/olkit-icons/solar';
 import { lucide_chevron_left, lucide_chevron_right, lucide_clock, lucide_list, lucide_plus, lucide_settings, lucide_users, lucide_wallet } from '@edmicro/olkit-icons/lucide';

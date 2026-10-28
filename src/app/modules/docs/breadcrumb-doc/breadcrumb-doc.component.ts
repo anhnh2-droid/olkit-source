@@ -2,7 +2,10 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlBreadcrumb, OlBreadcrumbItem, OlButton, OlButtonGroup, OlBadge,  } from '@edmicro/olkit';
+import { OlBadge } from '@edmicro/olkit/badge'
+import { OlBreadcrumb, OlBreadcrumbItem } from '@edmicro/olkit/breadcrumb'
+import { OlButton } from '@edmicro/olkit/button'
+import { OlButtonGroup } from '@edmicro/olkit/button-group';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_chevron_down, lucide_chevron_left, lucide_chevron_right, lucide_info } from '@edmicro/olkit-icons/lucide';
 import { solar_database_linear, solar_monitor_linear } from '@edmicro/olkit-icons/solar';
@@ -168,7 +171,7 @@ export class BreadcrumbDocComponent {
 
   readonly defaultAndBackgroundTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlBreadcrumb, OlBreadcrumbItem } from '@edmicro/olkit';
+import { OlBreadcrumb, OlBreadcrumbItem } from '@edmicro/olkit/breadcrumb';
 
 @Component({
   selector: 'app-default-breadcrumb-example',
@@ -198,7 +201,10 @@ export class DefaultBreadcrumbExampleComponent {}`;
 
   readonly withDropdownTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlBreadcrumb, OlBreadcrumbItem, OlButton, OlButtonGroup, OlBadge,  } from '@edmicro/olkit';
+import { OlBadge } from '@edmicro/olkit/badge'
+import { OlBreadcrumb, OlBreadcrumbItem } from '@edmicro/olkit/breadcrumb'
+import { OlButton } from '@edmicro/olkit/button'
+import { OlButtonGroup } from '@edmicro/olkit/button-group';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
@@ -231,7 +237,10 @@ export class BreadcrumbDropdownExampleComponent {}`;
 
   readonly withGroupButtonsTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlBreadcrumb, OlBreadcrumbItem, OlButton, OlButtonGroup, OlBadge,  } from '@edmicro/olkit';
+import { OlBadge } from '@edmicro/olkit/badge'
+import { OlBreadcrumb, OlBreadcrumbItem } from '@edmicro/olkit/breadcrumb'
+import { OlButton } from '@edmicro/olkit/button'
+import { OlButtonGroup } from '@edmicro/olkit/button-group';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
@@ -271,7 +280,7 @@ export class BreadcrumbGroupButtonsExampleComponent {}`;
 
   readonly onlyButtonsTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlBreadcrumb } from '@edmicro/olkit';
+import { OlBreadcrumb } from '@edmicro/olkit/breadcrumb';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
@@ -354,7 +363,10 @@ confirmBeforeLeaving(): void {
 
   readonly withBadgeTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlBreadcrumb, OlBreadcrumbItem, OlButton, OlButtonGroup, OlBadge,  } from '@edmicro/olkit';
+import { OlBadge } from '@edmicro/olkit/badge'
+import { OlBreadcrumb, OlBreadcrumbItem } from '@edmicro/olkit/breadcrumb'
+import { OlButton } from '@edmicro/olkit/button'
+import { OlButtonGroup } from '@edmicro/olkit/button-group';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 import { solar_database_linear, solar_monitor_linear } from '@edmicro/olkit-icons/solar';
 import { lucide_chevron_down, lucide_chevron_left, lucide_chevron_right, lucide_info } from '@edmicro/olkit-icons/lucide';

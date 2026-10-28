@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { OlSkeleton } from '@edmicro/olkit';
+import { OlSkeleton } from '@edmicro/olkit/skeleton';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { solar_lightbulb_bold } from '@edmicro/olkit-icons/solar';
 

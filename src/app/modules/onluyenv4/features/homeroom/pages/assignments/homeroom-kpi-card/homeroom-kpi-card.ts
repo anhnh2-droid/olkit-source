@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { OlCard } from '@edmicro/olkit';
+import { OlCard } from '@edmicro/olkit/card';
 import { OlIcon } from '@edmicro/olkit-icons';;
 
 /**

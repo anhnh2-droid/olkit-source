@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { OlMenubar, type OlMenubarMenu } from '@edmicro/olkit';
+import { OlMenubar, type OlMenubarMenu } from '@edmicro/olkit/menubar';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiTableComponent,

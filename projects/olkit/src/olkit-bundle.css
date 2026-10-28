@@ -11,5 +11,5 @@
 @import './styles/theme.css';
 @import './styles/isolation.css';
 
-/* Animations */
-@import './lib/shared/styles/animations.css';
+/* Animations from core module */
+@import '../core/src/styles/animations.css';

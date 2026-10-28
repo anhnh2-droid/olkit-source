@@ -3,11 +3,11 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlTimepicker } from '@edmicro/olkit';
+import { OlTimepicker } from '@edmicro/olkit/forms-timepicker';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { mynaui_chevron_up } from '@edmicro/olkit-icons/mynaui';
-import { OlModal } from '../../../../../projects/olkit/src/lib/modal/modal.component';
-import { OlButton } from '../../../../../projects/olkit/src/lib/button/button.component';
+import { OlModal } from '@edmicro/olkit/modal';
+import { OlButton } from '@edmicro/olkit/button';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -198,7 +198,7 @@ readonly modalTime = signal('');`;
   }
 
   readonly commonTs = `import { Component, signal } from '@angular/core';
-import { OlTimepicker } from '@edmicro/olkit';
+import { OlTimepicker } from '@edmicro/olkit/forms-timepicker';
 
 @Component({
   standalone: true,
@@ -429,7 +429,7 @@ export class MyTimeComponent {
 />`;
 
   readonly dataTypesTs = `import { Component, signal } from '@angular/core';
-import { OlTimepicker, TimeObject } from '@edmicro/olkit';
+import { OlTimepicker } from '@edmicro/olkit/forms-timepicker';
 import { lucide_chevron_down, lucide_info } from '@edmicro/olkit-icons/lucide';
 import { mynaui_chevron_up } from '@edmicro/olkit-icons/mynaui';
 import { mynaui_chevron-up } from '@edmicro/olkit-icons/mynaui';

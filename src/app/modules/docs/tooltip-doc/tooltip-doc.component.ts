@@ -7,7 +7,8 @@ import {
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlTooltipDirective, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlTooltipDirective } from '@edmicro/olkit/tooltip';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_delete, lucide_info } from '@edmicro/olkit-icons/lucide';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
@@ -53,7 +54,7 @@ export class TooltipDocComponent {
 
   readonly basicTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlTooltipDirective } from '@edmicro/olkit';
+import { OlTooltipDirective } from '@edmicro/olkit/tooltip';
 
 @Component({
   selector: 'app-basic-tooltip-demo',
@@ -86,7 +87,8 @@ export class BasicTooltipDemoComponent {}`;
 
   readonly positionsTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlTooltipDirective, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlTooltipDirective } from '@edmicro/olkit/tooltip';
 
 @Component({
   selector: 'app-tooltip-positions-demo',
@@ -117,7 +119,7 @@ export class TooltipPositionsDemoComponent {}`;
 
   readonly themesTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlTooltipDirective } from '@edmicro/olkit';
+import { OlTooltipDirective } from '@edmicro/olkit/tooltip';
 
 @Component({
   selector: 'app-tooltip-themes-demo',
@@ -145,7 +147,8 @@ export class TooltipThemesDemoComponent {}`;
 
   readonly delayTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlTooltipDirective, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlTooltipDirective } from '@edmicro/olkit/tooltip';
 
 @Component({
   selector: 'app-tooltip-delay-demo',
@@ -203,7 +206,7 @@ export class TooltipDelayDemoComponent {}`;
 
   readonly realWorldTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlTooltipDirective } from '@edmicro/olkit';
+import { OlTooltipDirective } from '@edmicro/olkit/tooltip';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 import { lucide_delete, lucide_info } from '@edmicro/olkit-icons/lucide';
 

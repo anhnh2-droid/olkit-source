@@ -7,7 +7,11 @@ import {
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { OlSidebar, OlSidebarGroup, OlSidebarItem, OlSidebarSubmenu, OlAvatar, OlAppNav, OlButton, OlDropdownItem, OL_APP_NAV_TEMPLATES, type AppNavConfig, type AppNavItem, type AppNavUserAction,  } from '@edmicro/olkit';
+import { OlAppNav, OL_APP_NAV_TEMPLATES, type AppNavConfig, type AppNavItem, type AppNavUserAction } from '@edmicro/olkit/app-nav'
+import { OlAvatar } from '@edmicro/olkit/avatar'
+import { OlButton } from '@edmicro/olkit/button'
+import { OlDropdownItem } from '@edmicro/olkit/dropdown'
+import { OlSidebar, OlSidebarGroup, OlSidebarItem, OlSidebarSubmenu } from '@edmicro/olkit/sidebar';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_chart_bar, lucide_chevron_down, lucide_earth, lucide_headphones, lucide_info, lucide_search, lucide_settings, lucide_shopping_bag, lucide_store, lucide_wallet } from '@edmicro/olkit-icons/lucide';
 import { mynaui_users_group } from '@edmicro/olkit-icons/mynaui';
@@ -65,7 +69,7 @@ export class SidebarDocComponent {
   ];
 
   readonly onluyenSidebarCode = `<!-- Cao 100% của cha, nên cha phải có chiều cao -->
-<div class="h-[420px]">
+<div class="h-105">
   <ol-sidebar class="h-full" [(collapsed)]="collapsed" [showRail]="true">
     <div header class="border-b border-default px-4 py-4">
       <span class="text-lg font-bold text-heading">Ôn<span class="text-fg-brand">luyện</span></span>
@@ -87,7 +91,7 @@ export class SidebarDocComponent {
 </div>`;
 
   readonly onluyenSidebarTs = `import { Component, signal } from '@angular/core';
-import { OlSidebar, OlSidebarItem } from '@edmicro/olkit';
+import { OlSidebar } from '@edmicro/olkit/sidebar';
 
 @Component({
   selector: 'app-vi-du',
@@ -229,13 +233,7 @@ export class ViDuComponent {
 </ol-app-nav>`;
 
   readonly appNavTs = `import { Component, signal } from '@angular/core';
-import {
-  OlAppNav,
-  OL_APP_NAV_TEMPLATES,
-  type AppNavConfig,
-  type AppNavItem,
-  type AppNavUserAction,
-} from '@edmicro/olkit';
+import { OlAppNav } from '@edmicro/olkit/app-nav';
 
 @Component({
   selector: 'app-vi-du',
@@ -520,7 +518,7 @@ export class ViDuComponent {
 </ol-sidebar>`;
 
   readonly defaultSidebarTs = `import { Component, signal } from '@angular/core';
-import { OlSidebar, OlSidebarGroup, OlSidebarItem, OlSidebarSubmenu } from '@edmicro/olkit';
+import { OlSidebar } from '@edmicro/olkit/sidebar';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
@@ -641,7 +639,7 @@ export class DefaultSidebarComponent {
 
   readonly doubleSidebarTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlSidebarItem, OlSidebarSubmenu, OlAvatar } from '@edmicro/olkit';
+import { OlAvatar } from '@edmicro/olkit/avatar';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
@@ -694,7 +692,7 @@ export class DoubleSidebarComponent {
 
   readonly sidebarHeadersTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlAvatar } from '@edmicro/olkit';
+import { OlAvatar } from '@edmicro/olkit/avatar';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({

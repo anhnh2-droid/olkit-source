@@ -1,5 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { OL_PATTERN_TYPES, OlButton, OlCard, OlRange, OlSelect, type SelectOption,  } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlCard } from '@edmicro/olkit/card'
+import { OlRange } from '@edmicro/olkit/forms-range'
+import { OlSelect, type SelectOption } from '@edmicro/olkit/select';
+import { OL_PATTERN_TYPES } from '@edmicro/olkit/pattern';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { solar_alt_arrow_left_linear, solar_alt_arrow_right_linear, solar_close_circle_linear, solar_palette_2_linear } from '@edmicro/olkit-icons/solar';
 import { HomePatternStore } from '../../../core/services/home-pattern.store';

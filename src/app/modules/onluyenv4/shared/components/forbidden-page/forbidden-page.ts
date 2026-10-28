@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { OlButton, OlEmpty } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlEmpty } from '@edmicro/olkit/empty';
 
 /**
  * "Không có quyền vào trang này" — đích của URL mà vai hiện tại không được vào

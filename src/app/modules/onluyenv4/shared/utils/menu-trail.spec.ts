@@ -1,4 +1,4 @@
-import type { AppNavGroup } from '@edmicro/olkit';
+import type { AppNavGroup } from '@edmicro/olkit/app-nav';
 import { describe, expect, it } from 'vitest';
 import { menuTrail } from './menu-trail';
 

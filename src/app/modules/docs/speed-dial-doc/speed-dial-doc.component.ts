@@ -5,7 +5,8 @@ import { DocPlaygroundComponent } from '../../../common/doc-playground/doc-playg
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlSpeedDial, OlSpeedDialItem, SpeedDialAction, SpeedDialDirection, SpeedDialType, SpeedDialTrigger, SpeedDialColor, OlToastService,  } from '@edmicro/olkit';
+import { OlSpeedDial, OlSpeedDialItem, type SpeedDialDirection, type SpeedDialType, type SpeedDialTrigger, type SpeedDialColor, type SpeedDialAction } from '@edmicro/olkit/speed-dial'
+import { OlToastService } from '@edmicro/olkit/toast';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_printer } from '@edmicro/olkit-icons/lucide';
 import { mynaui_share } from '@edmicro/olkit-icons/mynaui';
@@ -113,7 +114,8 @@ export class SpeedDialDocComponent {
    * người đọc phải so từng dòng để tìm khác biệt.
    */
   readonly actionHandlerTs = `import { Component, inject, signal } from '@angular/core';
-import { OlSpeedDial, OlToastService, type SpeedDialAction } from '@edmicro/olkit';
+import { OlSpeedDial } from '@edmicro/olkit/speed-dial'
+import { OlToastService } from '@edmicro/olkit/toast';
 
 @Component({
   selector: 'app-vi-du',
@@ -154,7 +156,8 @@ export class ViDuComponent {
 ></ol-speed-dial>`;
 
   readonly basicTs = `import { Component, inject } from '@angular/core';
-import { OlSpeedDial, SpeedDialAction, OlToastService } from '@edmicro/olkit';
+import { OlSpeedDial } from '@edmicro/olkit/speed-dial'
+import { OlToastService } from '@edmicro/olkit/toast';
 
 @Component({
   selector: 'app-speed-dial-basic-demo',

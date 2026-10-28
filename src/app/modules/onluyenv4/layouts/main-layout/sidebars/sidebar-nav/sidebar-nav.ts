@@ -10,7 +10,12 @@ import {
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { Router } from '@angular/router';
-import { OL_APP_NAV_TEMPLATES, OlAppNav, OlAvatar, OlButton, OlButtonGroup, OlDropdown, OlDropdownItem, OlSegmented, type AppNavConfig, type AppNavItem, type AppNavUserAction, type SegmentedOption,  } from '@edmicro/olkit';
+import { OlAppNav, OL_APP_NAV_TEMPLATES, type AppNavConfig, type AppNavItem, type AppNavUserAction } from '@edmicro/olkit/app-nav'
+import { OlAvatar } from '@edmicro/olkit/avatar'
+import { OlButton } from '@edmicro/olkit/button'
+import { OlButtonGroup } from '@edmicro/olkit/button-group'
+import { OlDropdown, OlDropdownItem } from '@edmicro/olkit/dropdown'
+import { OlSegmented, type SegmentedOption } from '@edmicro/olkit/forms-segmented';
 import { OlIcon } from '@edmicro/olkit-icons';;
 import { AuthService } from '../../../../core/services/auth.service';
 import { SchoolYearStore } from '../../../../core/services/school-year.store';

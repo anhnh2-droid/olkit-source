@@ -3,7 +3,8 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlAlert, OlButton } from '@edmicro/olkit';
+import { OlAlert } from '@edmicro/olkit/alert'
+import { OlButton } from '@edmicro/olkit/button';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
@@ -139,7 +140,7 @@ export class AlertDocComponent {
 
   readonly basicTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlAlert } from '@edmicro/olkit';
+import { OlAlert } from '@edmicro/olkit/alert';
 
 @Component({
   selector: 'app-basic-alert-demo',
@@ -177,7 +178,7 @@ export class BasicAlertDemoComponent {}`;
 
   readonly typesTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlAlert } from '@edmicro/olkit';
+import { OlAlert } from '@edmicro/olkit/alert';
 
 @Component({
   selector: 'app-alert-types-demo',
@@ -213,7 +214,8 @@ export class AlertTypesDemoComponent {}`;
 
   readonly layoutTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlAlert, OlButton } from '@edmicro/olkit';
+import { OlAlert } from '@edmicro/olkit/alert'
+import { OlButton } from '@edmicro/olkit/button';
 
 @Component({
   selector: 'app-alert-layout-demo',
@@ -246,7 +248,7 @@ export class AlertLayoutDemoComponent {}`;
 
   readonly variantsTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlAlert } from '@edmicro/olkit';
+import { OlAlert } from '@edmicro/olkit/alert';
 
 @Component({
   selector: 'app-alert-variants-demo',
@@ -267,7 +269,7 @@ export class AlertVariantsDemoComponent {}`;
 
   readonly dismissibleTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlAlert } from '@edmicro/olkit';
+import { OlAlert } from '@edmicro/olkit/alert';
 
 @Component({
   selector: 'app-dismissible-alert-demo',
@@ -294,7 +296,8 @@ export class DismissibleAlertDemoComponent {
 
   readonly actionsTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlAlert, OlButton } from '@edmicro/olkit';
+import { OlAlert } from '@edmicro/olkit/alert'
+import { OlButton } from '@edmicro/olkit/button';
 
 @Component({
   selector: 'app-actions-alert-demo',
@@ -322,7 +325,7 @@ export class ActionsAlertDemoComponent {}`;
 
   readonly customIconTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlAlert } from '@edmicro/olkit';
+import { OlAlert } from '@edmicro/olkit/alert';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({

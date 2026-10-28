@@ -1,5 +1,8 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
-import { FILE_KIND_META, OlFileDropzone, formatFileSize, FileKind, FileRejection, OlButton, OlFileInput, OlFileItem, OlFileUpload, OlUploadFile, OlImagePreview, OlPreviewImage,  } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlFileInput } from '@edmicro/olkit/forms-file-input'
+import { OlFileUpload, OlFileDropzone, OlFileItem, type FileKind, type FileRejection, type OlUploadFile, FILE_KIND_META, formatFileSize } from '@edmicro/olkit/forms-file-upload'
+import { OlImagePreview, type OlPreviewImage } from '@edmicro/olkit/image-preview';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { solar_magic_stick_3_bold_duotone, solar_play_linear } from '@edmicro/olkit-icons/solar';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
@@ -377,7 +380,7 @@ onFiles(files: File[]): void {
 />`;
 
   readonly imagesTs = `import { signal } from '@angular/core';
-import { OlFileUpload, OlUploadFile } from '@edmicro/olkit';
+import { OlFileUpload } from '@edmicro/olkit/forms-file-upload';
 
 // Ảnh đã có trên máy chủ: truyền url, không cần File.
 readonly avatarFiles = signal<OlUploadFile[]>([
@@ -399,7 +402,7 @@ onPreview(file: OlUploadFile): void {
 <ol-image-preview [images]="images" [(open)]="open" [(index)]="index" (closed)="onClosed()" />`;
 
   readonly previewTs = `import { signal } from '@angular/core';
-import { OlImagePreview, OlPreviewImage } from '@edmicro/olkit';
+import { OlImagePreview } from '@edmicro/olkit/image-preview';
 import { solar_play_linear } from '@edmicro/olkit-icons/solar';
 import { solar_magic-stick-3-bold-duotone, solar_play-linear } from '@edmicro/olkit-icons/solar';
 

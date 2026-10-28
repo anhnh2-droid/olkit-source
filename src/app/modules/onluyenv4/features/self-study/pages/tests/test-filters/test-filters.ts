@@ -1,5 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
-import { OlCheckboxRadioForm, OlCheckboxRadioGroup, OlDropdown, OlDropdownItem, OlInput, OlSegmented, type SegmentedOption,  } from '@edmicro/olkit';
+import { OlDropdown, OlDropdownItem } from '@edmicro/olkit/dropdown'
+import { OlCheckboxRadioForm } from '@edmicro/olkit/forms-checkbox-radio-form'
+import { OlCheckboxRadioGroup } from '@edmicro/olkit/forms-checkbox-radio-group'
+import { OlCheckbox } from '@edmicro/olkit/checkbox'
+import { OlRadio } from '@edmicro/olkit/radio'
+import { OlInput } from '@edmicro/olkit/input'
+import { OlSegmented, type SegmentedOption } from '@edmicro/olkit/forms-segmented';
 import { OlIcon } from '@edmicro/olkit-icons';;
 import type {
   Province,

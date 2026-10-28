@@ -1,5 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { OlButton, OlCard, OlCheckboxRadioForm, OlCheckboxRadioGroup, OlEmpty,  } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlCard } from '@edmicro/olkit/card'
+import { OlEmpty } from '@edmicro/olkit/empty'
+import { OlCheckboxRadioForm } from '@edmicro/olkit/forms-checkbox-radio-form'
+import { OlCheckboxRadioGroup } from '@edmicro/olkit/forms-checkbox-radio-group';
 import { OlIcon } from '@edmicro/olkit-icons';;
 import { AnswerType, QuestionDetail } from '../../../../../shared/models/test.types';
 

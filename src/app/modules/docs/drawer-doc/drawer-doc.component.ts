@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { CommonModule } from '@angular/common';
-import { OlDrawer, OlDrawerHeader, OlDrawerFooter, OlButton, type DrawerPlacement,  } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlDrawer, OlDrawerHeader, OlDrawerFooter, type DrawerPlacement } from '@edmicro/olkit/drawer';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
@@ -132,7 +133,8 @@ donNhap(): void {
 </ol-drawer>`;
 
   readonly basicTs = `import { Component, signal } from '@angular/core';
-import { OlDrawer, OlDrawerHeader, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlDrawer } from '@edmicro/olkit/drawer';
 
 @Component({
   standalone: true,
@@ -201,7 +203,8 @@ export class DemoComponent {
 </ol-drawer>`;
 
   readonly placementTs = `import { Component, signal } from '@angular/core';
-import { OlDrawer, OlDrawerHeader, OlButton, type DrawerPlacement } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlDrawer } from '@edmicro/olkit/drawer';
 
 @Component({
   selector: 'app-vi-du',
@@ -220,7 +223,8 @@ export class ViDuComponent {
 }`;
 
   readonly fullExampleTs = `import { Component, signal } from '@angular/core';
-import { OlDrawer, OlDrawerHeader, OlDrawerFooter, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlDrawer } from '@edmicro/olkit/drawer';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({

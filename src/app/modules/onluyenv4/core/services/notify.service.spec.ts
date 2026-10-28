@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { OlToastService } from '@edmicro/olkit';
+import { OlToastService } from '@edmicro/olkit/toast';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { NotifyService } from './notify.service';
 

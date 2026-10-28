@@ -6,7 +6,9 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlJumbotron, OlButton, OlSkeleton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlJumbotron } from '@edmicro/olkit/jumbotron'
+import { OlSkeleton } from '@edmicro/olkit/skeleton';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import {
@@ -62,7 +64,8 @@ export class JumbotronDocComponent {
 </div>`;
 
   readonly jumbotronGradientTs = `import { Component } from '@angular/core';
-import { OlJumbotron, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlJumbotron } from '@edmicro/olkit/jumbotron';
 
 @Component({
   selector: 'app-jumbotron-gradient-demo',
@@ -88,7 +91,8 @@ export class JumbotronGradientDemoComponent {}`;
 </div>`;
 
   readonly jumbotronBrandTs = `import { Component } from '@angular/core';
-import { OlJumbotron, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlJumbotron } from '@edmicro/olkit/jumbotron';
 
 @Component({
   selector: 'app-jumbotron-brand-demo',
@@ -114,7 +118,8 @@ export class JumbotronBrandDemoComponent {}`;
 </div>`;
 
   readonly jumbotronLightTs = `import { Component } from '@angular/core';
-import { OlJumbotron, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlJumbotron } from '@edmicro/olkit/jumbotron';
 
 @Component({
   selector: 'app-jumbotron-light-demo',
@@ -139,7 +144,8 @@ export class JumbotronLightDemoComponent {}`;
 </div>`;
 
   readonly jumbotronDarkTs = `import { Component } from '@angular/core';
-import { OlJumbotron, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlJumbotron } from '@edmicro/olkit/jumbotron';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({

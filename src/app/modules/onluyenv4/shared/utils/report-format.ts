@@ -1,4 +1,5 @@
-import type { BadgeColor, ProgressColor } from '@edmicro/olkit';
+import type { BadgeColor } from '@edmicro/olkit/badge';
+import type { ProgressColor } from '@edmicro/olkit/progress';
 import type { ReportThresholds, ReportTone, StudentRating } from '../models/report.types';
 
 /**

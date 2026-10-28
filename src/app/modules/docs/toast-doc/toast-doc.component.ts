@@ -7,7 +7,8 @@ import {
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlToastService, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlToastService } from '@edmicro/olkit/toast';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
@@ -190,7 +191,8 @@ export class App {}`;
 </div>`;
 
   readonly typesTs = `import { Component, inject } from '@angular/core';
-import { OlToastService, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlToastService } from '@edmicro/olkit/toast';
 
 @Component({
   selector: 'app-toast-types-demo',
@@ -225,7 +227,8 @@ export class ToastTypesDemoComponent {
 </ol-button>`;
 
   readonly actionToastTs = `import { Component, inject } from '@angular/core';
-import { OlToastService, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlToastService } from '@edmicro/olkit/toast';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
@@ -255,7 +258,8 @@ export class ActionToastDemoComponent {
 </ol-button>`;
 
   readonly avatarToastTs = `import { Component, inject } from '@angular/core';
-import { OlToastService, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlToastService } from '@edmicro/olkit/toast';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
@@ -292,7 +296,8 @@ export class AvatarToastDemoComponent {
 </div>`;
 
   readonly positionsTs = `import { Component, inject } from '@angular/core';
-import { OlToastService, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlToastService } from '@edmicro/olkit/toast';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({

@@ -6,7 +6,10 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlDeviceMockup, OlButton, OlBadge, OlSkeleton } from '@edmicro/olkit';
+import { OlBadge } from '@edmicro/olkit/badge'
+import { OlButton } from '@edmicro/olkit/button'
+import { OlDeviceMockup } from '@edmicro/olkit/device-mockup'
+import { OlSkeleton } from '@edmicro/olkit/skeleton';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import { solar_monitor_linear } from '@edmicro/olkit-icons/solar';
@@ -73,7 +76,8 @@ export class DeviceMockupDocComponent {
 </div>`;
 
   readonly browserTsCode = `import { Component } from '@angular/core';
-import { OlDeviceMockup, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlDeviceMockup } from '@edmicro/olkit/device-mockup';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
@@ -107,7 +111,7 @@ export class BrowserMockupDemoComponent {}`;
 </div>`;
 
   readonly iphoneTsCode = `import { Component } from '@angular/core';
-import { OlDeviceMockup } from '@edmicro/olkit';
+import { OlDeviceMockup } from '@edmicro/olkit/device-mockup';
 
 @Component({
   selector: 'app-iphone-mockup-demo',
@@ -146,7 +150,8 @@ export class IPhoneMockupDemoComponent {}`;
 </div>`;
 
   readonly tabletTsCode = `import { Component } from '@angular/core';
-import { OlDeviceMockup, OlBadge } from '@edmicro/olkit';
+import { OlBadge } from '@edmicro/olkit/badge'
+import { OlDeviceMockup } from '@edmicro/olkit/device-mockup';
 import { solar_monitor_linear } from '@edmicro/olkit-icons/solar';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 

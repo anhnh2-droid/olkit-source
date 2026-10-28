@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlTabs, OlTabItem, OlAvatar } from '@edmicro/olkit';
+import { OlAvatar } from '@edmicro/olkit/avatar'
+import { OlTabs, OlTabItem } from '@edmicro/olkit/tabs';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_cog, lucide_file_text, lucide_headphones, lucide_info } from '@edmicro/olkit-icons/lucide';
 import { solar_monitor_linear } from '@edmicro/olkit-icons/solar';
@@ -189,7 +190,7 @@ onTabChange(e: { index: number; id?: string; title: string }): void {
 
   readonly defaultAndBorderBottomTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlTabs, OlTabItem } from '@edmicro/olkit';
+import { OlTabs } from '@edmicro/olkit/tabs';
 
 @Component({
   selector: 'app-default-tabs-example',
@@ -223,7 +224,7 @@ export class DefaultTabsExampleComponent {
 
   readonly pillsTabsTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlTabs, OlTabItem } from '@edmicro/olkit';
+import { OlTabs } from '@edmicro/olkit/tabs';
 
 @Component({
   selector: 'app-pills-tabs-example',
@@ -266,7 +267,7 @@ export class PillsTabsExampleComponent {
 
   readonly buttonAndGroupTabsTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlTabs, OlTabItem } from '@edmicro/olkit';
+import { OlTabs } from '@edmicro/olkit/tabs';
 
 @Component({
   selector: 'app-button-tabs-example',
@@ -320,7 +321,7 @@ export class ButtonTabsExampleComponent {
 
   readonly verticalTabsTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlTabs, OlTabItem } from '@edmicro/olkit';
+import { OlTabs } from '@edmicro/olkit/tabs';
 
 @Component({
   selector: 'app-vertical-tabs-example',
@@ -371,7 +372,7 @@ export class VerticalTabsExampleComponent {
 
   readonly mobileTabsTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlTabs, OlTabItem } from '@edmicro/olkit';
+import { OlTabs } from '@edmicro/olkit/tabs';
 
 @Component({
   selector: 'app-mobile-tabs-example',
@@ -425,7 +426,7 @@ export class MobileTabsExampleComponent {
 
   readonly navItemStatesTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlTabs, OlTabItem } from '@edmicro/olkit';
+import { OlTabs } from '@edmicro/olkit/tabs';
 import { solar_monitor_linear } from '@edmicro/olkit-icons/solar';
 import { lucide_cog, lucide_file_text, lucide_headphones, lucide_info } from '@edmicro/olkit-icons/lucide';
 

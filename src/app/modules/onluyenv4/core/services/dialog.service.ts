@@ -1,5 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-import type { AlertDialogTone } from '@edmicro/olkit';
+import type { AlertDialogTone } from '@edmicro/olkit/alert-dialog';
 
 /**
  * Sắc thái hộp xác nhận — quyết định màu và icon.

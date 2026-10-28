@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlStepper, OlStepItem, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlStepper, OlStepItem } from '@edmicro/olkit/stepper';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_check, lucide_chevron_left, lucide_chevron_right, lucide_clock, lucide_info } from '@edmicro/olkit-icons/lucide';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
@@ -163,7 +164,8 @@ onStepChange(index: number): void {
 </div>`;
 
   readonly defaultTs = `import { Component, signal } from '@angular/core';
-import { OlStepper, OlStepItem, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlStepper } from '@edmicro/olkit/stepper';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
@@ -202,7 +204,8 @@ export class DefaultStepperDemoComponent {
 </div>`;
 
   readonly iconTextTs = `import { Component, signal } from '@angular/core';
-import { OlStepper, OlStepItem, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlStepper } from '@edmicro/olkit/stepper';
 
 @Component({
   selector: 'app-icon-text-stepper-demo',
@@ -236,7 +239,8 @@ export class IconTextStepperDemoComponent {
 </div>`;
 
   readonly onlyIconsTs = `import { Component, signal } from '@angular/core';
-import { OlStepper, OlStepItem, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlStepper } from '@edmicro/olkit/stepper';
 
 @Component({
   selector: 'app-only-icons-stepper-demo',
@@ -270,7 +274,8 @@ export class OnlyIconsStepperDemoComponent {
 </div>`;
 
   readonly withDotsTs = `import { Component, signal } from '@angular/core';
-import { OlStepper, OlStepItem, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlStepper } from '@edmicro/olkit/stepper';
 
 @Component({
   selector: 'app-with-dots-stepper-demo',
@@ -315,7 +320,8 @@ export class WithDotsStepperDemoComponent {
 </div>`;
 
   readonly verticalTs = `import { Component, signal } from '@angular/core';
-import { OlStepper, OlStepItem, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlStepper } from '@edmicro/olkit/stepper';
 
 @Component({
   selector: 'app-vertical-stepper-demo',
@@ -360,7 +366,8 @@ export class VerticalStepperDemoComponent {
 </div>`;
 
   readonly cardsTs = `import { Component, signal } from '@angular/core';
-import { OlStepper, OlStepItem, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlStepper } from '@edmicro/olkit/stepper';
 
 @Component({
   selector: 'app-cards-stepper-demo',
@@ -405,7 +412,8 @@ export class CardsStepperDemoComponent {
 </div>`;
 
   readonly mobileTs = `import { Component, signal } from '@angular/core';
-import { OlStepper, OlStepItem, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlStepper } from '@edmicro/olkit/stepper';
 
 @Component({
   selector: 'app-mobile-stepper-demo',
@@ -469,7 +477,7 @@ export class MobileStepperDemoComponent {
 </div>`;
 
   readonly statesTs = `import { Component } from '@angular/core';
-import { OlStepper, OlStepItem } from '@edmicro/olkit';
+import { OlStepper } from '@edmicro/olkit/stepper';
 
 @Component({
   selector: 'app-stepper-states-demo',
@@ -541,7 +549,8 @@ export class StepperStatesDemoComponent {}`;
 </div>`;
 
   readonly fullFlowTs = `import { Component, signal } from '@angular/core';
-import { OlStepper, OlStepItem, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlStepper } from '@edmicro/olkit/stepper';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 import { lucide_check, lucide_chevron_left, lucide_chevron_right, lucide_clock, lucide_info } from '@edmicro/olkit-icons/lucide';
 

@@ -9,15 +9,10 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRouteSnapshot, NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
-import {
-  OlAlertDialog,
-  OlLoadingOverlay,
-  OlProgressBarTop,
-  OlPattern,
-  type AppNavConfig,
-  type AppNavItem,
-  type AppNavUserAction,
-} from '@edmicro/olkit';
+import { OlAlertDialog } from '@edmicro/olkit/alert-dialog';
+import { type AppNavItem, type AppNavUserAction, type AppNavConfig } from '@edmicro/olkit/app-nav';
+import { OlPattern } from '@edmicro/olkit/pattern';
+import { OlProgressBarTop, OlLoadingOverlay } from '@edmicro/olkit/progress';
 import { AuthService } from '../../core/services/auth.service';
 import { ColorSchemeService } from '../../core/services/color-scheme.service';
 import { DialogService } from '../../core/services/dialog.service';

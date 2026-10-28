@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { OlCard } from '@edmicro/olkit';
+import { OlCard } from '@edmicro/olkit/card';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 import { StreakService } from '../../../../core/services/streak.service';
 import { solar_medal_ribbon_star_bold } from '@edmicro/olkit-icons/solar';

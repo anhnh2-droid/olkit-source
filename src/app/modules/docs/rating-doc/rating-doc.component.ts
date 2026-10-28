@@ -6,7 +6,7 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlRating } from '@edmicro/olkit';
+import { OlRating } from '@edmicro/olkit/rating';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
@@ -56,7 +56,7 @@ export class RatingDocComponent {
 </div>`;
 
   readonly readonlyTs = `import { Component } from '@angular/core';
-import { OlRating } from '@edmicro/olkit';
+import { OlRating } from '@edmicro/olkit/rating';
 
 @Component({
   selector: 'app-rating-readonly-demo',
@@ -86,7 +86,7 @@ export class RatingReadonlyDemoComponent {
 </div>`;
 
   readonly interactiveTs = `import { Component, signal } from '@angular/core';
-import { OlRating } from '@edmicro/olkit';
+import { OlRating } from '@edmicro/olkit/rating';
 
 @Component({
   selector: 'app-rating-interactive-demo',
@@ -106,7 +106,7 @@ export class RatingInteractiveDemoComponent {
 </div>`;
 
   readonly halfStarTs = `import { Component } from '@angular/core';
-import { OlRating } from '@edmicro/olkit';
+import { OlRating } from '@edmicro/olkit/rating';
 
 @Component({
   selector: 'app-rating-half-star-demo',
@@ -132,7 +132,7 @@ export class RatingHalfStarDemoComponent {
 />`;
 
   readonly typeVariantsTs = `import { Component, signal } from '@angular/core';
-import { OlRating } from '@edmicro/olkit';
+import { OlRating } from '@edmicro/olkit/rating';
 
 @Component({
   selector: 'app-rating-types-demo',
@@ -173,7 +173,7 @@ export class RatingTypesDemoComponent {
 </div>`;
 
   readonly withCountTs = `import { Component } from '@angular/core';
-import { OlRating } from '@edmicro/olkit';
+import { OlRating } from '@edmicro/olkit/rating';
 
 @Component({
   selector: 'app-rating-with-count-demo',
@@ -247,7 +247,7 @@ export class EmojiRatingDemoComponent {
 </div>`;
 
   readonly courseReviewCardTs = `import { Component } from '@angular/core';
-import { OlRating } from '@edmicro/olkit';
+import { OlRating } from '@edmicro/olkit/rating';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({

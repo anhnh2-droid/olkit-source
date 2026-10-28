@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlSpinner, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlSpinner } from '@edmicro/olkit/spinner';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
@@ -84,7 +85,7 @@ export class SpinnerDocComponent {
 
   // TS Code Snippets
   readonly sizesTs = `import { Component } from '@angular/core';
-import { OlSpinner } from '@edmicro/olkit';
+import { OlSpinner } from '@edmicro/olkit/spinner';
 
 @Component({
   selector: 'app-spinner-sizes-demo',
@@ -103,7 +104,7 @@ import { OlSpinner } from '@edmicro/olkit';
 export class SpinnerSizesDemoComponent {}`;
 
   readonly colorsTs = `import { Component } from '@angular/core';
-import { OlSpinner } from '@edmicro/olkit';
+import { OlSpinner } from '@edmicro/olkit/spinner';
 
 @Component({
   selector: 'app-spinner-colors-demo',
@@ -122,7 +123,8 @@ import { OlSpinner } from '@edmicro/olkit';
 export class SpinnerColorsDemoComponent {}`;
 
   readonly buttonLoadingTs = `import { Component, signal } from '@angular/core';
-import { OlSpinner, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlSpinner } from '@edmicro/olkit/spinner';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({

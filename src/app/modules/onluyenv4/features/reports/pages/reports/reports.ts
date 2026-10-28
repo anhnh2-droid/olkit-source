@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { OlButton, OlSelect, SelectOption } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlSelect, type SelectOption } from '@edmicro/olkit/select';
 import type {
   ClassStudentsReport,
   ClassTasksReport,

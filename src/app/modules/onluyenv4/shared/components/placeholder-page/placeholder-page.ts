@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { OlEmpty } from '@edmicro/olkit';
+import { OlEmpty } from '@edmicro/olkit/empty';
 
 /**
  * Màn chưa dựng — "Đang xây dựng".

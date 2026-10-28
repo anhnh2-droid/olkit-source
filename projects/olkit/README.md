@@ -7,7 +7,8 @@ Thư viện thành phần giao diện người dùng (UI Components) chuẩn ho�
 ## 🌟 Tính năng nổi bật
 
 - 🎯 **100% Chuẩn Figma Ôn Luyện**: Chuẩn hoá toàn bộ token màu sắc Brand Prime (`#2B4182`), Crimson Red (`#C70036`), Emerald Green (`#007A55`), Orange (`#FF5A1F`), Grayscale, Shadows, Radii.
-- ⚡ **100% Standalone Components**: Import độc lập từng component trực tiếp vào Component/Page mà không cần NgModule cồng kềnh, tối ưu hóa Tree-shaking.
+- ⚡ **100% Standalone Components**: Import độc lập từng component trực tiếp vào Component/Page mà không cần NgModule cồng kềnh.
+- 🌲 **Tree-shaking tối ưu với Secondary Entry Points**: Mỗi component có entry point riêng (`@edmicro/olkit/button`, `@edmicro/olkit/modal`, etc.) giúp giảm bundle size xuống ~25KB khi chỉ import 1 component thay vì 1.9MB khi import từ main entry point.
 - 🎨 **Không bắt buộc cài Tailwind CSS**: Tích hợp sẵn file CSS độc lập `olkit.css` đã được pre-compile toàn bộ utility classes và design tokens.
 - 🌓 **Hỗ trợ Dark Mode / Light Mode**: Tự động chuyển đổi hoặc quản lý theo class `.dark`.
 - 📱 **Hỗ trợ đa nền tảng & thiết bị**: Tương thích responsive cho Web, Tablet, Mobile Web và Webview Hybrid App.
@@ -57,19 +58,20 @@ Thêm file `olkit.css` vào mục `styles` trong file `angular.json` của dự 
 
 ## 🚀 3. Hướng dẫn sử dụng cơ bản
 
-Do tất cả component đều là **Standalone**, bạn chỉ cần import component nào bạn thực sự sử dụng vào mảng `imports: [...]` của Angular Component:
+### ✅ Phương pháp khuyến nghị: Import từ Secondary Entry Points (Tree-shakable)
+
+Để tối ưu bundle size, **nên import từng component từ entry point riêng**:
 
 ```typescript
 import { Component } from '@angular/core';
-import {
-  OlButton,
-  OlAlert,
-  OlModal,
-  OlTabs,
-  OlTabItem,
-  OlAccordion,
-  OlAccordionItem,
-} from '@edmicro/olkit';
+// Import từng component từ secondary entry point riêng
+import { OlButton } from '@edmicro/olkit/button';
+import { OlAlert } from '@edmicro/olkit/alert';
+import { OlModal } from '@edmicro/olkit/modal';
+import { OlTabs, OlTabItem } from '@edmicro/olkit/tabs';
+import { OlAccordion, OlAccordionItem } from '@edmicro/olkit/accordion';
+import { OlInput } from '@edmicro/olkit/input';
+import { OlSelect } from '@edmicro/olkit/select';
 
 @Component({
   selector: 'app-dashboard',
@@ -82,6 +84,8 @@ import {
     OlTabItem,
     OlAccordion,
     OlAccordionItem,
+    OlInput,
+    OlSelect,
   ],
   templateUrl: './dashboard.component.html',
 })
@@ -93,6 +97,120 @@ export class DashboardComponent {
   }
 }
 ```
+
+**Lợi ích**: Bundle chỉ chứa đúng những gì bạn sử dụng → giảm từ ~1.9MB xuống còn ~25KB cho mỗi component.
+
+### 📦 Danh sách Secondary Entry Points
+
+Tất cả components đều có secondary entry point riêng theo pattern `@edmicro/olkit/{component-name}`:
+
+**Layout & Navigation:**
+- `@edmicro/olkit/accordion` - Accordion, AccordionItem
+- `@edmicro/olkit/app-header` - AppHeader
+- `@edmicro/olkit/app-nav` - AppNav (sidebar navigation)
+- `@edmicro/olkit/banner` - Banner
+- `@edmicro/olkit/bottom-nav` - BottomNav, BottomNavItem
+- `@edmicro/olkit/breadcrumb` - Breadcrumb, BreadcrumbItem
+- `@edmicro/olkit/drawer` - Drawer, DrawerHeader, DrawerFooter
+- `@edmicro/olkit/footer` - Footer
+- `@edmicro/olkit/menubar` - Menubar
+- `@edmicro/olkit/navbar` - Navbar, NavbarItem, NavDropdown
+- `@edmicro/olkit/sidebar` - Sidebar, SidebarGroup, SidebarItem, SidebarSubmenu
+- `@edmicro/olkit/tabs` - Tabs, TabItem
+- `@edmicro/olkit/stepper` - Stepper, StepItem
+
+**Forms & Input:**
+- `@edmicro/olkit/input` - Input
+- `@edmicro/olkit/select` - Select
+- `@edmicro/olkit/checkbox` - Checkbox
+- `@edmicro/olkit/radio` - Radio
+- `@edmicro/olkit/forms-autocomplete` - Autocomplete
+- `@edmicro/olkit/forms-checkbox-radio-form` - CheckboxRadioForm
+- `@edmicro/olkit/forms-checkbox-radio-group` - CheckboxRadioGroup
+- `@edmicro/olkit/forms-file-input` - FileInput
+- `@edmicro/olkit/forms-file-upload` - FileUpload, FileDropzone, FileItem
+- `@edmicro/olkit/forms-helper` - Helper
+- `@edmicro/olkit/forms-input-counter` - InputCounter
+- `@edmicro/olkit/forms-label` - Label
+- `@edmicro/olkit/forms-otp-input` - OtpInput
+- `@edmicro/olkit/forms-range` - Range
+- `@edmicro/olkit/forms-rich-text-editor` - RichTextEditor
+- `@edmicro/olkit/forms-segmented` - Segmented
+- `@edmicro/olkit/forms-shared` - FieldFrame, FieldLabel
+- `@edmicro/olkit/forms-tag-input` - TagInput
+- `@edmicro/olkit/forms-textarea` - Textarea
+- `@edmicro/olkit/forms-timepicker` - Timepicker
+- `@edmicro/olkit/forms-toggle` - Toggle
+- `@edmicro/olkit/forms-toggle-group` - ToggleGroup
+- `@edmicro/olkit/forms-toggle-input` - ToggleInput
+- `@edmicro/olkit/datepicker` - Datepicker, DateRangePicker
+
+**Buttons & Actions:**
+- `@edmicro/olkit/button` - Button, DownloadAppButton
+- `@edmicro/olkit/button-group` - ButtonGroup
+
+**Feedback & Overlays:**
+- `@edmicro/olkit/alert` - Alert
+- `@edmicro/olkit/alert-dialog` - AlertDialog
+- `@edmicro/olkit/modal` - Modal, ModalHeader, ModalFooter
+- `@edmicro/olkit/toast` - Toast (Snackbar)
+- `@edmicro/olkit/popover` - Popover, PopoverContent
+- `@edmicro/olkit/tooltip` - Tooltip
+- `@edmicro/olkit/progress` - Progress, ProgressBarTop, LoadingOverlay, ProgressBarService
+- `@edmicro/olkit/skeleton` - Skeleton
+- `@edmicro/olkit/spinner` - Spinner
+
+**Data Display:**
+- `@edmicro/olkit/avatar` - Avatar, AvatarGroup
+- `@edmicro/olkit/badge` - Badge
+- `@edmicro/olkit/card` - Card
+- `@edmicro/olkit/chart` - Chart
+- `@edmicro/olkit/carousel` - Carousel, CarouselSlide
+- `@edmicro/olkit/chat-bubble` - ChatBubble, ChatContainer
+- `@edmicro/olkit/dropdown` - Dropdown, DropdownItem, DropdownHeader, DropdownSearch
+- `@edmicro/olkit/empty` - Empty
+- `@edmicro/olkit/gallery` - Gallery, GalleryItem
+- `@edmicro/olkit/image-preview` - ImagePreview
+- `@edmicro/olkit/list-group` - ListGroup, ListGroupItem
+- `@edmicro/olkit/pagination` - Pagination
+- `@edmicro/olkit/rating` - Rating
+- `@edmicro/olkit/table` - Table (DataTable)
+- `@edmicro/olkit/tree` - Tree
+
+**Utilities:**
+- `@edmicro/olkit/aspect-ratio` - AspectRatio
+- `@edmicro/olkit/clipboard` - Clipboard
+- `@edmicro/olkit/collapse` - Collapse
+- `@edmicro/olkit/command` - Command
+- `@edmicro/olkit/device-mockup` - DeviceMockup
+- `@edmicro/olkit/frame` - Frame
+- `@edmicro/olkit/item` - Item
+- `@edmicro/olkit/jumbotron` - Jumbotron
+- `@edmicro/olkit/kbd` - Kbd
+- `@edmicro/olkit/logo` - Logo
+- `@edmicro/olkit/pattern` - Pattern
+- `@edmicro/olkit/resizable` - Resizable
+- `@edmicro/olkit/scroll-area` - ScrollArea
+- `@edmicro/olkit/scrollspy` - Scrollspy
+- `@edmicro/olkit/separator` - Separator
+
+**Core:**
+- `@edmicro/olkit/core` - Core utilities, services, overlays
+
+### ⚠️ Phương pháp cũ: Import từ main entry point (không khuyến nghị)
+
+```typescript
+// ❌ KHÔNG khuyến nghị - bundle toàn bộ library (~1.9MB)
+import {
+  OlButton,
+  OlAlert,
+  OlModal,
+  OlTabs,
+  OlTabItem,
+} from '@edmicro/olkit';
+```
+
+Main entry point (`@edmicro/olkit`) vẫn hoạt động để tương thích ngược, nhưng sẽ bundle toàn bộ library vào production build.
 
 ---
 

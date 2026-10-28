@@ -1,5 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { OlAutocomplete, OlDatepicker, OlDateRangePicker, OlInput, OlSegmented, OlSelect, OlTagInput, OlTextarea, OlTimepicker, SegmentedOption, SelectOption,  } from '@edmicro/olkit';
+import { OlDatepicker, OlDateRangePicker } from '@edmicro/olkit/datepicker'
+import { OlAutocomplete } from '@edmicro/olkit/forms-autocomplete'
+import { OlInput } from '@edmicro/olkit/input'
+import { OlSegmented, SegmentedOption } from '@edmicro/olkit/forms-segmented'
+import { OlSelect, SelectOption } from '@edmicro/olkit/select'
+import { OlTagInput } from '@edmicro/olkit/forms-tag-input'
+import { OlTextarea } from '@edmicro/olkit/forms-textarea'
+import { OlTimepicker } from '@edmicro/olkit/forms-timepicker';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { solar_user_linear } from '@edmicro/olkit-icons/solar';
 

@@ -1,4 +1,4 @@
-import type { AppNavConfig } from '@edmicro/olkit';
+import type { AppNavConfig } from '@edmicro/olkit/app-nav';
 
 /**
  * Menu Học sinh. Phụ huynh tách riêng ở `menu-parent.ts` (2026-10-06).

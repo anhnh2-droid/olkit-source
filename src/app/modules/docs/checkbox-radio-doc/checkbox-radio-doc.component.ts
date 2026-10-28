@@ -3,7 +3,12 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlCheckbox, OlRadio, OlAvatar, OlBadge, OlCheckboxRadioForm, OlCheckboxRadioGroup,  } from '@edmicro/olkit';
+import { OlAvatar } from '@edmicro/olkit/avatar'
+import { OlBadge } from '@edmicro/olkit/badge'
+import { OlCheckbox } from '@edmicro/olkit/checkbox'
+import { OlCheckboxRadioForm } from '@edmicro/olkit/forms-checkbox-radio-form'
+import { OlCheckboxRadioGroup } from '@edmicro/olkit/forms-checkbox-radio-group'
+import { OlRadio } from '@edmicro/olkit/radio';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { mynaui_box, mynaui_store } from '@edmicro/olkit-icons/mynaui';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
@@ -166,7 +171,8 @@ export class CheckboxRadioDocComponent {
   readonly cardFeature2 = signal<boolean>(false);
 
   readonly commonTs = `import { Component, signal } from '@angular/core';
-import { OlCheckbox, OlRadio } from '@edmicro/olkit';
+import { OlCheckbox } from '@edmicro/olkit/checkbox'
+import { OlRadio } from '@edmicro/olkit/radio';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import { mynaui_box, mynaui_store } from '@edmicro/olkit-icons/mynaui';
 

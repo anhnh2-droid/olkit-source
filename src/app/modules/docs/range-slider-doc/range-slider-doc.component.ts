@@ -3,7 +3,7 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlRange } from '@edmicro/olkit';
+import { OlRange } from '@edmicro/olkit/forms-range';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_type } from '@edmicro/olkit-icons/lucide';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
@@ -114,7 +114,7 @@ export class RangeSliderDocComponent {
   readonly scoreMax = signal<number>(9);
 
   readonly commonTs = `import { Component, signal } from '@angular/core';
-import { OlRange } from '@edmicro/olkit';
+import { OlRange } from '@edmicro/olkit/forms-range';
 import { lucide_info, lucide_type } from '@edmicro/olkit-icons/lucide';
 import { lucide_type } from '@edmicro/olkit-icons/lucide';
 

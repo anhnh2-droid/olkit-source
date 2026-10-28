@@ -6,7 +6,9 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlGallery, OlGalleryItem, OlButton, OlSkeleton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlGallery, OlGalleryItem } from '@edmicro/olkit/gallery'
+import { OlSkeleton } from '@edmicro/olkit/skeleton';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import {
@@ -69,7 +71,7 @@ export class GalleryDocComponent {
 </div>`;
 
   readonly gallery3ColsTs = `import { Component } from '@angular/core';
-import { OlGallery, OlGalleryItem } from '@edmicro/olkit';
+import { OlGallery, OlGalleryItem } from '@edmicro/olkit/gallery';
 
 @Component({
   selector: 'app-gallery-square-demo',
@@ -98,7 +100,7 @@ export class GallerySquareDemoComponent {}`;
 </div>`;
 
   readonly galleryVideoTs = `import { Component } from '@angular/core';
-import { OlGallery, OlGalleryItem } from '@edmicro/olkit';
+import { OlGallery, OlGalleryItem } from '@edmicro/olkit/gallery';
 
 @Component({
   selector: 'app-gallery-video-demo',
@@ -134,7 +136,7 @@ export class GalleryVideoDemoComponent {}`;
 </div>`;
 
   readonly galleryPortraitTs = `import { Component } from '@angular/core';
-import { OlGallery, OlGalleryItem } from '@edmicro/olkit';
+import { OlGallery, OlGalleryItem } from '@edmicro/olkit/gallery';
 
 @Component({
   selector: 'app-gallery-portrait-demo',
@@ -174,7 +176,7 @@ export class GalleryPortraitDemoComponent {}`;
 </div>`;
 
   readonly galleryInteractiveTs = `import { Component, signal } from '@angular/core';
-import { OlGallery, OlGalleryItem } from '@edmicro/olkit';
+import { OlGallery, OlGalleryItem } from '@edmicro/olkit/gallery';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({

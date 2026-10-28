@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlPagination, PaginationType } from '@edmicro/olkit';
+import { OlPagination, type PaginationType } from '@edmicro/olkit/pagination';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import { solar_monitor_linear } from '@edmicro/olkit-icons/solar';
@@ -200,7 +200,7 @@ readonly pagedStudents = computed(() => {
 
   readonly typeDefaultTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlPagination } from '@edmicro/olkit';
+import { OlPagination } from '@edmicro/olkit/pagination';
 
 @Component({
   selector: 'app-default-pagination-example',
@@ -223,7 +223,7 @@ export class DefaultPaginationExampleComponent {
 
   readonly typeArrowsTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlPagination } from '@edmicro/olkit';
+import { OlPagination } from '@edmicro/olkit/pagination';
 
 @Component({
   selector: 'app-arrows-pagination-example',
@@ -246,7 +246,7 @@ export class ArrowsPaginationExampleComponent {
 
   readonly typeDropdownButtonsTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlPagination } from '@edmicro/olkit';
+import { OlPagination } from '@edmicro/olkit/pagination';
 
 @Component({
   selector: 'app-dropdown-buttons-example',
@@ -269,7 +269,7 @@ export class DropdownButtonsExampleComponent {
 
   readonly typeTextButtonsTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlPagination } from '@edmicro/olkit';
+import { OlPagination } from '@edmicro/olkit/pagination';
 
 @Component({
   selector: 'app-text-buttons-example',
@@ -292,7 +292,7 @@ export class TextButtonsExampleComponent {
 
   readonly typeTwoButtonsTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlPagination } from '@edmicro/olkit';
+import { OlPagination } from '@edmicro/olkit/pagination';
 
 @Component({
   selector: 'app-two-buttons-example',
@@ -316,7 +316,7 @@ export class TwoButtonsExampleComponent {
 
   readonly typeButtonsHelperTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlPagination } from '@edmicro/olkit';
+import { OlPagination } from '@edmicro/olkit/pagination';
 
 @Component({
   selector: 'app-buttons-helper-example',
@@ -347,7 +347,7 @@ export class ButtonsHelperExampleComponent {
 
   readonly typeWithDropdownTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlPagination } from '@edmicro/olkit';
+import { OlPagination } from '@edmicro/olkit/pagination';
 
 @Component({
   selector: 'app-with-dropdown-example',
@@ -371,7 +371,7 @@ export class WithDropdownExampleComponent {
 
   readonly typeWithInputTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlPagination } from '@edmicro/olkit';
+import { OlPagination } from '@edmicro/olkit/pagination';
 
 @Component({
   selector: 'app-with-input-example',
@@ -394,7 +394,7 @@ export class WithInputExampleComponent {
 
   readonly typeSimpleInputTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlPagination } from '@edmicro/olkit';
+import { OlPagination } from '@edmicro/olkit/pagination';
 import { solar_monitor_linear } from '@edmicro/olkit-icons/solar';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 

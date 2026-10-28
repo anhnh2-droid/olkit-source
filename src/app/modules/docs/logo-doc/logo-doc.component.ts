@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { OlLogo } from '../../../../../projects/olkit/src/lib/logo/logo.component';
+import { OlLogo } from '@edmicro/olkit/logo';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
@@ -26,7 +26,7 @@ export class LogoDocComponent {
     'linear-gradient(164.52deg, var(--bg-app-nav-from) 0%, var(--bg-app-nav-to) 100%)';
 
   readonly importTs = `import { Component } from '@angular/core';
-import { OlLogo } from '@edmicro/olkit';
+import { OlLogo } from '@edmicro/olkit/logo';
 
 @Component({
   standalone: true,

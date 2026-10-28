@@ -1,4 +1,4 @@
-import type { AppNavConfig, AppNavUserAction } from '@edmicro/olkit';
+import type { AppNavConfig, AppNavUserAction } from '@edmicro/olkit/app-nav';
 import type { UserRole } from '../../../../shared/models/user-role';
 import { MANAGER_ACTIONS, TEACHER_ACTIONS } from './menu-common';
 import { ADMIN_MENU } from './menu-admin';

@@ -1,4 +1,4 @@
-import type { AppNavGroup, AppNavItem } from '@edmicro/olkit';
+import type { AppNavGroup, AppNavItem } from '@edmicro/olkit/app-nav';
 
 /** Mục có `route` khớp `url`: trùng hẳn, hoặc là tiền tố theo đoạn (`/a` khớp `/a/b`, không khớp `/ab`). */
 function matches(route: string | undefined, url: string): boolean {

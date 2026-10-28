@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlBadge } from '@edmicro/olkit';
+import { OlBadge, type BadgeColor } from '@edmicro/olkit/badge';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
@@ -147,7 +147,7 @@ export class BadgeDocComponent {
 
   // TS Code Snippets
   readonly badgeTs = `import { Component } from '@angular/core';
-import { OlBadge } from '@edmicro/olkit';
+import { OlBadge } from '@edmicro/olkit/badge';
 
 @Component({
   selector: 'app-badge-demo',
@@ -158,7 +158,7 @@ import { OlBadge } from '@edmicro/olkit';
 export class BadgeDemoComponent {}`;
 
   readonly removableTs = `import { Component, signal } from '@angular/core';
-import { OlBadge } from '@edmicro/olkit';
+import { OlBadge } from '@edmicro/olkit/badge';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({
@@ -177,7 +177,7 @@ export class RemovableBadgeDemoComponent {
 
   // Additional TypeScript Snippets
   readonly themesTs = `import { Component } from '@angular/core';
-import { OlBadge } from '@edmicro/olkit';
+import { OlBadge } from '@edmicro/olkit/badge';
 
 @Component({
   selector: 'app-badge-themes-demo',
@@ -188,7 +188,7 @@ import { OlBadge } from '@edmicro/olkit';
 export class BadgeThemesDemoComponent {}`;
 
   readonly sizesTs = `import { Component } from '@angular/core';
-import { OlBadge } from '@edmicro/olkit';
+import { OlBadge } from '@edmicro/olkit/badge';
 
 @Component({
   selector: 'app-badge-sizes-demo',
@@ -199,7 +199,7 @@ import { OlBadge } from '@edmicro/olkit';
 export class BadgeSizesDemoComponent {}`;
 
   readonly shapesTs = `import { Component } from '@angular/core';
-import { OlBadge } from '@edmicro/olkit';
+import { OlBadge } from '@edmicro/olkit/badge';
 
 @Component({
   selector: 'app-badge-shapes-demo',
@@ -210,7 +210,7 @@ import { OlBadge } from '@edmicro/olkit';
 export class BadgeShapesDemoComponent {}`;
 
   readonly withDotTs = `import { Component } from '@angular/core';
-import { OlBadge } from '@edmicro/olkit';
+import { OlBadge } from '@edmicro/olkit/badge';
 
 @Component({
   selector: 'app-badge-dot-demo',
@@ -223,7 +223,7 @@ export class BadgeDotDemoComponent {
 }`;
 
   readonly withIconTs = `import { Component } from '@angular/core';
-import { OlBadge, OlIcon } from '@edmicro/olkit';
+import { OlBadge } from '@edmicro/olkit/badge';
 
 @Component({
   selector: 'app-badge-icon-demo',
@@ -236,7 +236,7 @@ export class BadgeIconDemoComponent {
 }`;
 
   readonly withAvatarTs = `import { Component } from '@angular/core';
-import { OlBadge } from '@edmicro/olkit';
+import { OlBadge } from '@edmicro/olkit/badge';
 
 @Component({
   selector: 'app-badge-avatar-demo',
@@ -250,7 +250,7 @@ export class BadgeAvatarDemoComponent {
 }`;
 
   readonly withLoaderTs = `import { Component } from '@angular/core';
-import { OlBadge } from '@edmicro/olkit';
+import { OlBadge } from '@edmicro/olkit/badge';
 
 @Component({
   selector: 'app-badge-loader-demo',
@@ -263,7 +263,7 @@ export class BadgeLoaderDemoComponent {
 }`;
 
   readonly withSecondaryTs = `import { Component } from '@angular/core';
-import { OlBadge } from '@edmicro/olkit';
+import { OlBadge } from '@edmicro/olkit/badge';
 
 @Component({
   selector: 'app-badge-secondary-demo',

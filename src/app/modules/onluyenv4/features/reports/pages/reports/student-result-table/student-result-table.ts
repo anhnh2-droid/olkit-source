@@ -1,6 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { OlAvatar, OlBadge, OlButton, OlProgress } from '@edmicro/olkit';
+import { OlAvatar } from '@edmicro/olkit/avatar'
+import { OlBadge } from '@edmicro/olkit/badge'
+import { OlButton } from '@edmicro/olkit/button'
+import { OlProgress } from '@edmicro/olkit/progress';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { solar_filter_bold_duotone, solar_sort_vertical_bold_duotone } from '@edmicro/olkit-icons/solar';
 import type {

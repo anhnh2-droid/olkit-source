@@ -1,15 +1,12 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import {
-  OlAutocomplete,
-  OlDatepicker,
-  OlDateRangePicker,
-  OlInput,
-  OlSelect,
-  OlTagInput,
-  OlTextarea,
-  OlTimepicker,
-  SelectOption,
-} from '@edmicro/olkit';
+import { OlDatepicker, OlDateRangePicker } from '@edmicro/olkit/datepicker';
+import { OlAutocomplete } from '@edmicro/olkit/forms-autocomplete';
+import { OlInput } from '@edmicro/olkit/input';
+import { OlSelect, SelectOption } from '@edmicro/olkit/select';
+import { SegmentedOption } from '@edmicro/olkit/forms-segmented';
+import { OlTagInput } from '@edmicro/olkit/forms-tag-input';
+import { OlTextarea } from '@edmicro/olkit/forms-textarea';
+import { OlTimepicker } from '@edmicro/olkit/forms-timepicker';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import {
@@ -128,7 +125,7 @@ export class FloatingLabelDocComponent {
 </div>`;
 
   readonly commonTs = `import { Component, signal } from '@angular/core';
-import { OlInput } from '@edmicro/olkit';
+import { OlInput } from '@edmicro/olkit/input';
 
 @Component({
   standalone: true,

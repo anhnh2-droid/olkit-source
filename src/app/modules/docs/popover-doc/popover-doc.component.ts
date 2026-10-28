@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { CommonModule } from '@angular/common';
-import { OlPopover, OlPopoverContent, OlButton, type PopoverPlacement,  } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlPopover, OlPopoverContent, type PopoverPlacement } from '@edmicro/olkit/popover';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
@@ -151,7 +152,8 @@ loadProfile(): void {
 </ol-popover>`;
 
   readonly basicTs = `import { Component } from '@angular/core';
-import { OlPopover, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlPopover } from '@edmicro/olkit/popover';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({

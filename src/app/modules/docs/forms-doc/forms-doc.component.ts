@@ -11,7 +11,23 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { form, FormField } from '@angular/forms/signals';
-import { OlInput, OlInputCounter, OlSelect, OlTextarea, OlCheckbox, OlButton, OlLabel, OlHelper, OlAvatar, OlToggleInput, OlToggleGroup, OlFileInput, OlOtpInput, OlTagInput, OlRichTextEditor, OlSegmented, type HelperRule, type SegmentedOption,  } from '@edmicro/olkit';
+import { OlAvatar } from '@edmicro/olkit/avatar'
+import { OlButton } from '@edmicro/olkit/button'
+import { OlCheckbox } from '@edmicro/olkit/checkbox'
+import { OlRadio } from '@edmicro/olkit/radio'
+import { OlSelect } from '@edmicro/olkit/select'
+import { OlFileInput } from '@edmicro/olkit/forms-file-input'
+import { OlHelper, type HelperRule } from '@edmicro/olkit/forms-helper'
+import { OlInput } from '@edmicro/olkit/input'
+import { OlInputCounter } from '@edmicro/olkit/forms-input-counter'
+import { OlLabel } from '@edmicro/olkit/forms-label'
+import { OlOtpInput } from '@edmicro/olkit/forms-otp-input'
+import { OlRichTextEditor } from '@edmicro/olkit/forms-rich-text-editor'
+import { OlSegmented, type SegmentedOption } from '@edmicro/olkit/forms-segmented'
+import { OlTagInput } from '@edmicro/olkit/forms-tag-input'
+import { OlTextarea } from '@edmicro/olkit/forms-textarea'
+import { OlToggleGroup } from '@edmicro/olkit/forms-toggle-group'
+import { OlToggleInput } from '@edmicro/olkit/forms-toggle-input';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_arrow_right, lucide_chevron_down, lucide_info, lucide_minus, lucide_plus } from '@edmicro/olkit-icons/lucide';
 import { mynaui_google } from '@edmicro/olkit-icons/mynaui';
@@ -253,7 +269,8 @@ onCodeCleared(): void {
   [options]="grades"
 />`;
   readonly labelBesideTs = `import { Component, signal } from '@angular/core';
-import { OlInput, OlSelect } from '@edmicro/olkit';
+import { OlInput } from '@edmicro/olkit/input'
+import { OlSelect } from '@edmicro/olkit/select';
 
 @Component({
   standalone: true,
@@ -486,7 +503,7 @@ export class MyComponent {
 <ol-input size="xl" label="Tiêu đề nổi bật (Extra Large)" placeholder="Nhập tiêu đề lớn..." />`;
 
   readonly inputSizesTs = `import { Component, signal } from '@angular/core';
-import { OlInput } from '@edmicro/olkit';
+import { OlInput } from '@edmicro/olkit/input';
 
 @Component({
   standalone: true,
@@ -520,7 +537,7 @@ export class MyComponent {
 <ol-input label="Email (Error)" state="error" [value]="'invalid-email'" helperText="Email không đúng định dạng." />`;
 
   readonly inputStatesTs = `import { Component, signal } from '@angular/core';
-import { OlInput } from '@edmicro/olkit';
+import { OlInput } from '@edmicro/olkit/input';
 
 @Component({
   standalone: true,
@@ -568,7 +585,7 @@ export class MyComponent {
 </ol-input>`;
 
   readonly inputIconsAddonsTs = `import { Component, signal } from '@angular/core';
-import { OlInput } from '@edmicro/olkit';
+import { OlInput } from '@edmicro/olkit/input';
 
 @Component({
   standalone: true,
@@ -623,7 +640,7 @@ export class MyComponent {
 />`;
 
   readonly figmaAttachedCombinationsTs = `import { Component, signal } from '@angular/core';
-import { OlDatepicker, OlDateRangePicker, DateRange } from '@edmicro/olkit';
+import { OlDatepicker } from '@edmicro/olkit/datepicker';
 
 @Component({
   standalone: true,
@@ -662,7 +679,9 @@ export class MyComponent {
 </div>`;
 
   readonly phoneInputTs = `import { Component, signal } from '@angular/core';
-import { OlInput, OlSelect, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlInput } from '@edmicro/olkit/input'
+import { OlSelect } from '@edmicro/olkit/select';
 
 @Component({
   standalone: true,
@@ -699,7 +718,7 @@ export class MyComponent {
 />`;
 
   readonly textareaTs = `import { Component, signal } from '@angular/core';
-import { OlTextarea } from '@edmicro/olkit';
+import { OlTextarea } from '@edmicro/olkit/forms-textarea';
 
 @Component({
   standalone: true,
@@ -730,7 +749,7 @@ export class MyComponent {
 />`;
 
   readonly fileInputTs = `import { Component, signal } from '@angular/core';
-import { OlFileInput } from '@edmicro/olkit';
+import { OlFileInput } from '@edmicro/olkit/forms-file-input';
 
 @Component({
   standalone: true,
@@ -755,7 +774,9 @@ export class MyComponent {
 <ol-helper text="Nhập gợi ý tại đây" />`;
 
   readonly labelChoiceTs = `import { Component } from '@angular/core';
-import { OlLabel, OlHelper, OlAvatar } from '@edmicro/olkit';
+import { OlAvatar } from '@edmicro/olkit/avatar'
+import { OlHelper } from '@edmicro/olkit/forms-helper'
+import { OlLabel } from '@edmicro/olkit/forms-label';
 
 @Component({
   standalone: true,
@@ -774,7 +795,7 @@ export class MyComponent {}`;
 <ol-input-counter label="Số lượt thi thử" [oneButton]="true" [(value)]="soLuot" [max]="5" />`;
 
   readonly counterTypeTs = `import { Component, signal } from '@angular/core';
-import { OlInputCounter } from '@edmicro/olkit';
+import { OlInputCounter } from '@edmicro/olkit/forms-input-counter';
 
 @Component({
   standalone: true,
@@ -877,7 +898,7 @@ export class MyComponent {
      Dùng khi cần hiển thị giá trị + nhãn phụ 2 tầng theo Figma specs. -->`;
 
   readonly stepperCounterTs = `import { Component, signal } from '@angular/core';
-import { OlInputCounter } from '@edmicro/olkit';
+import { OlInputCounter } from '@edmicro/olkit/forms-input-counter';
 
 @Component({
   standalone: true,
@@ -905,7 +926,8 @@ export class MyComponent {
 />`;
 
   readonly otpTagsTs = `import { Component, signal } from '@angular/core';
-import { OlOtpInput, OlTagInput } from '@edmicro/olkit';
+import { OlOtpInput } from '@edmicro/olkit/forms-otp-input'
+import { OlTagInput } from '@edmicro/olkit/forms-tag-input';
 
 @Component({
   standalone: true,
@@ -929,7 +951,7 @@ export class MyComponent {
 />`;
 
   readonly richTextTs = `import { Component, signal } from '@angular/core';
-import { OlRichTextEditor } from '@edmicro/olkit';
+import { OlRichTextEditor } from '@edmicro/olkit/forms-rich-text-editor';
 
 @Component({
   standalone: true,
@@ -971,7 +993,10 @@ export class MyComponent {
 
   readonly contactFormTs = `import { Component, signal } from '@angular/core';
 import { form, FormField } from '@angular/forms/signals';
-import { OlInput, OlSelect, OlTextarea, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlInput } from '@edmicro/olkit/input'
+import { OlSelect } from '@edmicro/olkit/select'
+import { OlTextarea } from '@edmicro/olkit/forms-textarea';
 
 @Component({
   standalone: true,
@@ -1218,7 +1243,7 @@ export class MyComponent {
   readonly demoPassword = signal<string>('abc');
 
   readonly inputAddonsTs = `import { Component, signal } from '@angular/core';
-import { OlInput } from '@edmicro/olkit';
+import { OlInput } from '@edmicro/olkit/input';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
@@ -1234,7 +1259,8 @@ export class ViDuComponent {
 }`;
 
   readonly helperTs = `import { Component, signal } from '@angular/core';
-import { OlInput, OlHelper, type HelperRule } from '@edmicro/olkit';
+import { OlHelper } from '@edmicro/olkit/forms-helper'
+import { OlInput } from '@edmicro/olkit/input';
 import { lucide_arrow_right, lucide_chevron_down, lucide_info, lucide_minus, lucide_plus } from '@edmicro/olkit-icons/lucide';
 import { mynaui_google } from '@edmicro/olkit-icons/mynaui';
 import { lucide_arrow-right } from '@edmicro/olkit-icons/lucide';

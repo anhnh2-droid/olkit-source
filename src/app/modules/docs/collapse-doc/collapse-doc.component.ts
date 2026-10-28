@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { OlCollapse, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlCollapse } from '@edmicro/olkit/collapse';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
@@ -65,7 +66,8 @@ export class CollapseDocComponent {
 </ol-collapse>`;
 
   readonly basicTs = `import { Component, signal } from '@angular/core';
-import { OlCollapse, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlCollapse } from '@edmicro/olkit/collapse';
 
 @Component({
   standalone: true,
@@ -90,7 +92,8 @@ export class DemoComponent {
 </ol-collapse>`;
 
   readonly openByDefaultTs = `import { Component, signal } from '@angular/core';
-import { OlCollapse, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlCollapse } from '@edmicro/olkit/collapse';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({

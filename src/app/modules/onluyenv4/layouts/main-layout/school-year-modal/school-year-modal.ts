@@ -1,5 +1,8 @@
 import { ChangeDetectionStrategy, Component, effect, inject, model, signal } from '@angular/core';
-import { OlButton, OlCheckboxRadioGroup, OlModal, OlRadio } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlCheckboxRadioGroup } from '@edmicro/olkit/forms-checkbox-radio-group'
+import { OlRadio } from '@edmicro/olkit/radio';
+import { OlModal, OlModalHeader } from '@edmicro/olkit/modal';
 import { NotifyService } from '../../../core/services/notify.service';
 import { SchoolYearStore } from '../../../core/services/school-year.store';
 

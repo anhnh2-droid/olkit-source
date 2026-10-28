@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlAvatar, OlAvatarGroup, AvatarSize, AvatarStatus } from '@edmicro/olkit';
+import { OlAvatar, OlAvatarGroup, AvatarSize, AvatarStatus } from '@edmicro/olkit/avatar';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
@@ -286,7 +286,7 @@ export class AvatarDocComponent {
 />`;
 
   readonly commonTs = `import { Component } from '@angular/core';
-import { OlAvatar, OlAvatarGroup } from '@edmicro/olkit';
+import { OlAvatar, OlAvatarGroup } from '@edmicro/olkit/avatar';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({
@@ -298,7 +298,7 @@ export class MyAvatarComponent {}`;
 
   // TypeScript Snippets for HTML Examples
   readonly sizesTs = `import { Component } from '@angular/core';
-import { OlAvatar } from '@edmicro/olkit';
+import { OlAvatar } from '@edmicro/olkit/avatar';
 
 @Component({
   selector: 'app-avatar-sizes-demo',
@@ -309,7 +309,7 @@ import { OlAvatar } from '@edmicro/olkit';
 export class AvatarSizesDemoComponent {}`;
 
   readonly shapesTs = `import { Component } from '@angular/core';
-import { OlAvatar } from '@edmicro/olkit';
+import { OlAvatar } from '@edmicro/olkit/avatar';
 
 @Component({
   selector: 'app-avatar-shapes-demo',
@@ -320,7 +320,7 @@ import { OlAvatar } from '@edmicro/olkit';
 export class AvatarShapesDemoComponent {}`;
 
   readonly statusTs = `import { Component } from '@angular/core';
-import { OlAvatar } from '@edmicro/olkit';
+import { OlAvatar } from '@edmicro/olkit/avatar';
 
 @Component({
   selector: 'app-avatar-status-demo',
@@ -331,7 +331,7 @@ import { OlAvatar } from '@edmicro/olkit';
 export class AvatarStatusDemoComponent {}`;
 
   readonly removableTs = `import { Component } from '@angular/core';
-import { OlAvatar } from '@edmicro/olkit';
+import { OlAvatar } from '@edmicro/olkit/avatar';
 
 @Component({
   selector: 'app-avatar-removable-demo',
@@ -346,7 +346,7 @@ export class AvatarRemovableDemoComponent {
 }`;
 
   readonly initialsTs = `import { Component } from '@angular/core';
-import { OlAvatar, OlIcon } from '@edmicro/olkit';
+import { OlAvatar } from '@edmicro/olkit/avatar';
 
 @Component({
   selector: 'app-avatar-initials-demo',
@@ -362,7 +362,7 @@ export class AvatarInitialsDemoComponent {
 }`;
 
   readonly groupTs = `import { Component } from '@angular/core';
-import { OlAvatar, OlAvatarGroup } from '@edmicro/olkit';
+import { OlAvatar, OlAvatarGroup } from '@edmicro/olkit/avatar';
 
 @Component({
   selector: 'app-avatar-group-demo',
@@ -381,7 +381,7 @@ export class AvatarGroupDemoComponent {
 }`;
 
   readonly labelTs = `import { Component } from '@angular/core';
-import { OlAvatar } from '@edmicro/olkit';
+import { OlAvatar } from '@edmicro/olkit/avatar';
 
 @Component({
   selector: 'app-avatar-label-demo',

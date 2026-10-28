@@ -7,7 +7,13 @@ import {
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlCheckbox, OlListGroup, OlListGroupItem, OlAvatar, OlBadge, OlButton, OlRating, OlItem } from '@edmicro/olkit';
+import { OlAvatar } from '@edmicro/olkit/avatar'
+import { OlBadge } from '@edmicro/olkit/badge'
+import { OlButton } from '@edmicro/olkit/button'
+import { OlCheckbox } from '@edmicro/olkit/checkbox'
+import { OlItem } from '@edmicro/olkit/item'
+import { OlListGroup, OlListGroupItem } from '@edmicro/olkit/list-group'
+import { OlRating } from '@edmicro/olkit/rating';
 import { OlIcon, OlIconShape, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_file_text, lucide_info, lucide_message_circle, lucide_pen, lucide_play } from '@edmicro/olkit-icons/lucide';
 import {
@@ -220,7 +226,8 @@ chon(id: string): void {
 
   readonly interactiveListTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlListGroup, OlListGroupItem, OlBadge } from '@edmicro/olkit';
+import { OlBadge } from '@edmicro/olkit/badge'
+import { OlListGroup, OlListGroupItem } from '@edmicro/olkit/list-group';
 import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
@@ -287,13 +294,10 @@ export class ListExampleComponent {
 
   readonly avatarListTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { 
-  OlListGroup, 
-  OlListGroupItem, 
-  OlAvatar, 
-  OlRating, 
-  OlButton 
-} from '@edmicro/olkit';
+import { OlAvatar } from '@edmicro/olkit/avatar'
+import { OlButton } from '@edmicro/olkit/button'
+import { OlListGroup, OlListGroupItem } from '@edmicro/olkit/list-group'
+import { OlRating } from '@edmicro/olkit/rating';
 
 @Component({
   selector: 'app-teacher-list',
@@ -340,7 +344,7 @@ export class TeacherListComponent {}`;
 
   readonly activityLogTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlListGroup, OlListGroupItem } from '@edmicro/olkit';
+import { OlListGroup, OlListGroupItem } from '@edmicro/olkit/list-group';
 import { OlIcon } from '@edmicro/olkit-icons';;
 
 interface ActivityLog {
@@ -437,7 +441,8 @@ export class ActivityLogComponent {
 
   readonly badgeCounterTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlListGroup, OlListGroupItem, OlBadge } from '@edmicro/olkit';
+import { OlBadge } from '@edmicro/olkit/badge'
+import { OlListGroup, OlListGroupItem } from '@edmicro/olkit/list-group';
 import { OlIcon } from '@edmicro/olkit-icons';;
 
 @Component({
@@ -470,7 +475,9 @@ export class NotificationListComponent {}`;
   readonly checkboxListTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlCheckbox, OlListGroup, OlListGroupItem, OlBadge } from '@edmicro/olkit';
+import { OlBadge } from '@edmicro/olkit/badge'
+import { OlCheckbox } from '@edmicro/olkit/checkbox'
+import { OlListGroup, OlListGroupItem } from '@edmicro/olkit/list-group';
 
 interface Setting {
   id: string;
@@ -520,7 +527,7 @@ export class SettingsListComponent {
 
   readonly navigationMenuTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlListGroup, OlListGroupItem } from '@edmicro/olkit';
+import { OlListGroup, OlListGroupItem } from '@edmicro/olkit/list-group';
 import { OlIcon } from '@edmicro/olkit-icons';;
 
 interface MenuItem {
@@ -721,7 +728,7 @@ export class EmptyStateComponent {}`;
 </ol-list-group>`;
 
   readonly cardListTs = `import { Component } from '@angular/core';
-import { OlListGroup, OlListGroupItem } from '@edmicro/olkit';
+import { OlListGroup, OlListGroupItem } from '@edmicro/olkit/list-group';
 import { OlIcon, OlIconShape } from '@edmicro/olkit-icons';
 
 @Component({
@@ -750,7 +757,7 @@ export class DemoComponent {
 </ol-list-group>`;
 
   readonly priceListTs = `import { Component } from '@angular/core';
-import { OlListGroup, OlListGroupItem } from '@edmicro/olkit';
+import { OlListGroup, OlListGroupItem } from '@edmicro/olkit/list-group';
 import { lucide_file_text, lucide_info, lucide_message_circle, lucide_pen, lucide_play } from '@edmicro/olkit-icons/lucide';
 
 @Component({

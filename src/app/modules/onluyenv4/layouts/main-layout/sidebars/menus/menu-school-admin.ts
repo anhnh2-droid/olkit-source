@@ -1,4 +1,4 @@
-import type { AppNavConfig } from '@edmicro/olkit';
+import type { AppNavConfig } from '@edmicro/olkit/app-nav';
 
 /**
  * Menu Quản trị trường.

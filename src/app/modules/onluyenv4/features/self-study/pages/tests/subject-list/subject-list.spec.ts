@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
-import { OlSelect } from '@edmicro/olkit';
+import { OlSelect } from '@edmicro/olkit/select';
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { TestSubject } from '../../../../../shared/models/subject.types';
 import { SubjectList } from './subject-list';

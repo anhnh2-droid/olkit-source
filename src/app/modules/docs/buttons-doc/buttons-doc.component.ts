@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlButton, ButtonColor, ButtonSize, OlDownloadAppButton } from '@edmicro/olkit';
+import { OlButton, ButtonColor, ButtonSize, OlDownloadAppButton } from '@edmicro/olkit/button';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_file_text, lucide_info, lucide_plus, lucide_shield_check } from '@edmicro/olkit-icons/lucide';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
@@ -188,7 +188,7 @@ dem(): void {
 
   // TS Code Snippets
   readonly buttonTs = `import { Component, signal } from '@angular/core';
-import { OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button';
 
 @Component({
   selector: 'app-button-demo',
@@ -205,7 +205,7 @@ export class ButtonDemoComponent {
 }`;
 
   readonly downloadAppTs = `import { Component } from '@angular/core';
-import { OlDownloadAppButton } from '@edmicro/olkit';
+import { OlDownloadAppButton } from '@edmicro/olkit/button';
 
 @Component({
   selector: 'app-download-app-demo',
@@ -229,7 +229,7 @@ export class DownloadAppDemoComponent {}`;
 </ol-button>`;
 
   readonly buttonInteractiveTs = `import { Component, signal } from '@angular/core';
-import { OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button';
 import { lucide_file_text, lucide_info, lucide_plus, lucide_shield_check } from '@edmicro/olkit-icons/lucide';
 
 @Component({
@@ -429,7 +429,7 @@ export class InteractiveButtonDemoComponent {
 </ol-button>`;
 
   readonly iconOnlyTs = `import { Component } from '@angular/core';
-import { OlButton, OlIcon } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button';
 
 @Component({
   selector: 'app-icon-only-demo',
@@ -462,7 +462,7 @@ export class IconOnlyDemoComponent {}`;
 
   // TypeScript Snippets for HTML Examples
   readonly whiteMatrixTs = `import { Component } from '@angular/core';
-import { OlButton, OlIcon } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button';
 
 @Component({
   selector: 'app-white-matrix-demo',
@@ -473,7 +473,7 @@ import { OlButton, OlIcon } from '@edmicro/olkit';
 export class WhiteMatrixDemoComponent {}`;
 
   readonly greenMatrixTs = `import { Component } from '@angular/core';
-import { OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button';
 
 @Component({
   selector: 'app-green-matrix-demo',
@@ -484,7 +484,7 @@ import { OlButton } from '@edmicro/olkit';
 export class GreenMatrixDemoComponent {}`;
 
   readonly redMatrixTs = `import { Component } from '@angular/core';
-import { OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button';
 
 @Component({
   selector: 'app-red-matrix-demo',
@@ -495,7 +495,7 @@ import { OlButton } from '@edmicro/olkit';
 export class RedMatrixDemoComponent {}`;
 
   readonly orangeMatrixTs = `import { Component } from '@angular/core';
-import { OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button';
 
 @Component({
   selector: 'app-orange-matrix-demo',
@@ -506,7 +506,7 @@ import { OlButton } from '@edmicro/olkit';
 export class OrangeMatrixDemoComponent {}`;
 
   readonly brandMatrixTs = `import { Component } from '@angular/core';
-import { OlButton, OlIcon } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button';
 
 @Component({
   selector: 'app-brand-matrix-demo',
@@ -517,7 +517,7 @@ import { OlButton, OlIcon } from '@edmicro/olkit';
 export class BrandMatrixDemoComponent {}`;
 
   readonly frame1And3Ts = `import { Component } from '@angular/core';
-import { OlButton, OlIcon } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button';
 
 @Component({
   selector: 'app-frame-demo',
@@ -528,7 +528,7 @@ import { OlButton, OlIcon } from '@edmicro/olkit';
 export class FrameDemoComponent {}`;
 
   readonly ghostMatrixTs = `import { Component } from '@angular/core';
-import { OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button';
 
 @Component({
   selector: 'app-ghost-matrix-demo',
@@ -539,7 +539,7 @@ import { OlButton } from '@edmicro/olkit';
 export class GhostMatrixDemoComponent {}`;
 
   readonly darkMatrixTs = `import { Component } from '@angular/core';
-import { OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button';
 
 @Component({
   selector: 'app-dark-matrix-demo',
@@ -550,7 +550,7 @@ import { OlButton } from '@edmicro/olkit';
 export class DarkMatrixDemoComponent {}`;
 
   readonly outlineMatricesTs = `import { Component } from '@angular/core';
-import { OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button';
 
 @Component({
   selector: 'app-outline-matrix-demo',
@@ -561,7 +561,7 @@ import { OlButton } from '@edmicro/olkit';
 export class OutlineMatrixDemoComponent {}`;
 
   readonly logoInsideTs = `import { Component } from '@angular/core';
-import { OlButton, OlIcon } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button';
 import { lucide_shield_check } from '@edmicro/olkit-icons/lucide';
 
 @Component({
@@ -574,7 +574,7 @@ import { lucide_shield_check } from '@edmicro/olkit-icons/lucide';
 export class LogoInsideDemoComponent {}`;
 
   readonly outlineToggleTs = `import { Component, signal } from '@angular/core';
-import { OlButton, OlIcon } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button';
 import { lucide_plus } from '@edmicro/olkit-icons/lucide';
 
 @Component({

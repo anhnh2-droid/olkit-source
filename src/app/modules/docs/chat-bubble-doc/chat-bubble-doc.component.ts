@@ -2,7 +2,10 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlChatBubble, OlChatContainer, OlAvatar, OlBadge, OlButton } from '@edmicro/olkit';
+import { OlAvatar } from '@edmicro/olkit/avatar'
+import { OlBadge } from '@edmicro/olkit/badge'
+import { OlButton } from '@edmicro/olkit/button'
+import { OlChatBubble, OlChatContainer } from '@edmicro/olkit/chat-bubble';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info, lucide_message_circle, lucide_sparkles } from '@edmicro/olkit-icons/lucide';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
@@ -230,7 +233,7 @@ export class ChatBubbleDocComponent {
 
   // Standalone TS code for each example
   readonly example1Ts = `import { Component } from '@angular/core';
-import { OlAvatar } from '@edmicro/olkit';
+import { OlAvatar } from '@edmicro/olkit/avatar';
 
 @Component({
   selector: 'app-chat-outgoing-demo',
@@ -267,7 +270,7 @@ export class ChatIncomingDemoComponent {
 
   readonly example3Ts = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlChatBubble } from '@edmicro/olkit';
+import { OlChatBubble } from '@edmicro/olkit/chat-bubble';
 
 export interface Message {
   id: string;
@@ -338,7 +341,7 @@ export class ChatTypingDemoComponent {
 }`;
 
   readonly example6Ts = `import { Component } from '@angular/core';
-import { OlChatBubble } from '@edmicro/olkit';
+import { OlChatBubble } from '@edmicro/olkit/chat-bubble';
 
 @Component({
   selector: 'app-chat-status-demo',
@@ -350,7 +353,7 @@ export class ChatStatusDemoComponent {}`;
 
   readonly example7Ts = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlChatBubble } from '@edmicro/olkit';
+import { OlChatBubble } from '@edmicro/olkit/chat-bubble';
 
 export interface GroupMessage {
   id: string;
@@ -412,7 +415,7 @@ export class ChatGroupDemoComponent {
 </div>`;
 
   readonly emptyStateTs = `import { Component } from '@angular/core';
-import { OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 
 @Component({
@@ -450,7 +453,8 @@ export class ChatEmptyDemoComponent {}`;
 </ol-chat-container>`;
 
   readonly containerTs = `import { Component } from '@angular/core';
-import { OlChatContainer, OlChatBubble, OlButton,  } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlChatBubble } from '@edmicro/olkit/chat-bubble';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 import { lucide_info, lucide_message_circle, lucide_sparkles } from '@edmicro/olkit-icons/lucide';
 

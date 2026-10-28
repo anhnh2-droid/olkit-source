@@ -17,7 +17,7 @@
     "module": "preserve",
     "paths": {
       "@edmicro/olkit": ["./projects/olkit/src/public-api.ts"],
-      "@edmicro/olkit/*": ["./projects/olkit/src/lib/*"],
+      "@edmicro/olkit/*": ["./projects/olkit/*/src/index.ts"],
       "@edmicro/olkit-icons": ["./projects/olkit-icons/src/public-api.ts"],
       "@edmicro/olkit-icons/solar": ["./projects/olkit-icons/solar/public-api.ts"],
       "@edmicro/olkit-icons/lucide": ["./projects/olkit-icons/lucide/public-api.ts"],

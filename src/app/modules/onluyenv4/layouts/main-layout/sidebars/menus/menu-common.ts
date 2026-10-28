@@ -1,4 +1,4 @@
-import { APP_NAV_DEFAULT_USER_ACTIONS, type AppNavUserAction } from '@edmicro/olkit';
+import { APP_NAV_DEFAULT_USER_ACTIONS, type AppNavUserAction } from '@edmicro/olkit/app-nav';
 
 /**
  * Menu tài khoản riêng theo vai — `settingUser*` của code-demo (loop-web).

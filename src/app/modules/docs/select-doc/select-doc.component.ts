@@ -2,7 +2,10 @@ import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { form, FormField } from '@angular/forms/signals';
-import { OlButton, OlModal, OlSelect, stripDiacritics } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { stripDiacritics } from '@edmicro/olkit/core'
+import { OlSelect } from '@edmicro/olkit/select'
+import { OlModal } from '@edmicro/olkit/modal';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiEvent,
@@ -563,7 +566,7 @@ searchTeachers(query: string): void {
   searchPlaceholder="Tìm môn học"
 />`;
   readonly floatingSearchTs = `import { Component, signal } from '@angular/core';
-import { OlSelect } from '@edmicro/olkit';
+import { OlSelect } from '@edmicro/olkit/select';
 
 @Component({
   standalone: true,
@@ -640,7 +643,7 @@ export class FloatingSearchSelectDemoComponent {
 <ol-select label="Môn học" [options]="subjects" [(value)]="subject" searchPosition="panel" />`;
 
   readonly searchFullTs = `import { Component, inject, signal } from '@angular/core';
-import { OlSelect } from '@edmicro/olkit';
+import { OlSelect } from '@edmicro/olkit/select';
 import { TeacherApi } from './teacher-api';
 
 @Component({
@@ -841,7 +844,7 @@ readonly dsKhoi = [
 <ol-button (btnClick)="taiDeThi()">Tải lại (giả lập 1,5s)</ol-button>`;
 
   readonly nhieuTs = `import { Component, signal } from '@angular/core';
-import { OlSelect } from '@edmicro/olkit';
+import { OlSelect } from '@edmicro/olkit/select';
 
 @Component({
   selector: 'app-vi-du',
@@ -863,7 +866,9 @@ export class ViDuComponent {
 }`;
 
   readonly modalTs = `import { Component, signal } from '@angular/core';
-import { OlSelect, OlModal, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlSelect } from '@edmicro/olkit/select'
+import { OlModal } from '@edmicro/olkit/modal';
 
 @Component({
   selector: 'app-vi-du',
@@ -882,7 +887,7 @@ export class ViDuComponent {
 }`;
 
   readonly sukienTs = `import { Component, signal } from '@angular/core';
-import { OlSelect } from '@edmicro/olkit';
+import { OlSelect } from '@edmicro/olkit/select';
 
 @Component({
   selector: 'app-vi-du',

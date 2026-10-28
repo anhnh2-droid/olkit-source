@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlSkeleton } from '@edmicro/olkit';
+import { OlSkeleton } from '@edmicro/olkit/skeleton';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
@@ -104,7 +104,7 @@ export class SkeletonDocComponent {
 
   // TS Code Snippets
   readonly basicTs = `import { Component } from '@angular/core';
-import { OlSkeleton } from '@edmicro/olkit';
+import { OlSkeleton } from '@edmicro/olkit/skeleton';
 
 @Component({
   selector: 'app-skeleton-basic-demo',
@@ -121,7 +121,7 @@ import { OlSkeleton } from '@edmicro/olkit';
 export class SkeletonBasicDemoComponent {}`;
 
   readonly typesTs = `import { Component } from '@angular/core';
-import { OlSkeleton } from '@edmicro/olkit';
+import { OlSkeleton } from '@edmicro/olkit/skeleton';
 
 @Component({
   selector: 'app-skeleton-types-demo',
@@ -140,7 +140,7 @@ import { OlSkeleton } from '@edmicro/olkit';
 export class SkeletonTypesDemoComponent {}`;
 
   readonly animationsTs = `import { Component } from '@angular/core';
-import { OlSkeleton } from '@edmicro/olkit';
+import { OlSkeleton } from '@edmicro/olkit/skeleton';
 
 @Component({
   selector: 'app-skeleton-animations-demo',
@@ -157,7 +157,7 @@ import { OlSkeleton } from '@edmicro/olkit';
 export class SkeletonAnimationsDemoComponent {}`;
 
   readonly cardSkeletonTs = `import { Component } from '@angular/core';
-import { OlSkeleton } from '@edmicro/olkit';
+import { OlSkeleton } from '@edmicro/olkit/skeleton';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({

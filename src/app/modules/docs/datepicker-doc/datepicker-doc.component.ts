@@ -3,7 +3,11 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule, FormControl } from '@angular/forms';
-import { OlDatepicker, OlDateRangePicker, DatepickerPreset, DateRange, formatDate, OlInput, OlSelect, OlTimepicker, type FieldSize, type SelectOption,  } from '@edmicro/olkit';
+import { OlDatepicker, OlDateRangePicker, type DateRange, type DatepickerPreset, formatDate } from '@edmicro/olkit/datepicker'
+import { OlInput } from '@edmicro/olkit/input'
+import { type FieldSize } from '@edmicro/olkit/forms-shared'
+import { OlSelect, type SelectOption } from '@edmicro/olkit/select'
+import { OlTimepicker } from '@edmicro/olkit/forms-timepicker';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
@@ -193,7 +197,7 @@ export class DatepickerDocComponent {
 />`;
 
   readonly dataTypesTs = `import { Component, signal } from '@angular/core';
-import { OlDatepicker } from '@edmicro/olkit';
+import { OlDatepicker } from '@edmicro/olkit/datepicker';
 
 @Component({
   standalone: true,
@@ -305,7 +309,10 @@ export class MyDateComponent {
 </div>`;
 
   readonly sizeMatrixTs = `import { Component } from '@angular/core';
-import { OlDatepicker, OlInput, OlSelect, OlTimepicker, type SelectOption } from '@edmicro/olkit';
+import { OlDatepicker } from '@edmicro/olkit/datepicker'
+import { OlInput } from '@edmicro/olkit/input'
+import { OlSelect } from '@edmicro/olkit/select'
+import { OlTimepicker } from '@edmicro/olkit/timepicker';
 
 @Component({
   selector: 'app-vi-du',
@@ -390,7 +397,7 @@ export class ViDuComponent {
 />`;
 
   readonly rangeLimitedTs = `import { Component, signal } from '@angular/core';
-import { OlDateRangePicker, OlInput, DateRange } from '@edmicro/olkit';
+import { OlInput } from '@edmicro/olkit/input';
 
 @Component({
   selector: 'app-example',
@@ -440,7 +447,7 @@ export class ExampleComponent {
 <ol-datepicker [formControl]="reactiveControl" label="Chọn ngày đăng ký" />`;
 
   readonly basicTs = `import { Component, signal } from '@angular/core';
-import { OlDatepicker } from '@edmicro/olkit';
+import { OlDatepicker } from '@edmicro/olkit/datepicker';
 
 @Component({
   selector: 'app-example',
@@ -499,7 +506,7 @@ export class ExampleComponent {
 }`;
 
   readonly constraintsTs = `import { Component, signal } from '@angular/core';
-import { OlDatepicker } from '@edmicro/olkit';
+import { OlDatepicker } from '@edmicro/olkit/datepicker';
 
 @Component({
   selector: 'app-example',
@@ -516,7 +523,7 @@ export class ExampleComponent {
 }`;
 
   readonly inlineSingleTs = `import { Component, signal } from '@angular/core';
-import { OlDatepicker } from '@edmicro/olkit';
+import { OlDatepicker } from '@edmicro/olkit/datepicker';
 
 @Component({
   selector: 'app-example',
@@ -543,7 +550,7 @@ export class ExampleComponent {
 
   readonly reactiveTs = `import { Component } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { OlDatepicker } from '@edmicro/olkit';
+import { OlDatepicker } from '@edmicro/olkit/datepicker';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({

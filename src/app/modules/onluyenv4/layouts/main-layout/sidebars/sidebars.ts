@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, input, model, output } from '@angular/core';
-import type { AppNavConfig, AppNavItem, AppNavUserAction } from '@edmicro/olkit';
+import { ChangeDetectionStrategy, Component, computed, input, model, output } from '@angular/core';
+import type { AppNavConfig, AppNavItem, AppNavUserAction } from '@edmicro/olkit/app-nav';
 import { SidebarNav } from './sidebar-nav/sidebar-nav';
 
 /**

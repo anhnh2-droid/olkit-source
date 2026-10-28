@@ -1,6 +1,0 @@
-/**
- * Shared Infrastructure Barrel Export
- * Main entry point cho tất cả shared utilities, services, và components
- */
-export * from './overlay';
-export * from './services';

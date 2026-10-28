@@ -2,23 +2,15 @@ import { ChangeDetectionStrategy, Component, computed, signal, viewChild } from 
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import {
-  OlModal,
-  ModalPlacement,
-  ModalSize,
-  OlButton,
-  OlAlertDialog,
-  OlDatepicker,
-  OlDateRangePicker,
-  OlTimepicker,
-  OlToggle,
-  DateRange,
-  OlModalHeader,
-  OlInput,
-  OlSelect,
-  OlTextarea,
-  SelectOption,
-} from '@edmicro/olkit';
+import { OlAlertDialog } from '@edmicro/olkit/alert-dialog'
+import { OlButton } from '@edmicro/olkit/button'
+import { OlDatepicker, OlDateRangePicker, type DateRange } from '@edmicro/olkit/datepicker'
+import { OlInput } from '@edmicro/olkit/input'
+import { OlSelect, type SelectOption } from '@edmicro/olkit/select'
+import { OlTextarea } from '@edmicro/olkit/forms-textarea'
+import { OlTimepicker } from '@edmicro/olkit/forms-timepicker'
+import { OlToggle } from '@edmicro/olkit/forms-toggle'
+import { OlModal, OlModalHeader, type ModalSize, type ModalPlacement } from '@edmicro/olkit/modal';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import {
@@ -243,16 +235,12 @@ thuDong(): void {
 </ol-modal>`;
 
   readonly formModalTs = `import { Component, signal } from '@angular/core';
-import {
-  OlModal,
-  OlModalHeader,
-  OlInput,
-  OlSelect,
-  OlTextarea,
-  OlDatepicker,
-  OlButton,
-  SelectOption,
-} from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlDatepicker } from '@edmicro/olkit/datepicker'
+import { OlInput } from '@edmicro/olkit/input'
+import { OlSelect } from '@edmicro/olkit/select'
+import { OlTextarea } from '@edmicro/olkit/forms-textarea'
+import { OlModal } from '@edmicro/olkit/modal';
 
 @Component({
   selector: 'app-giao-bai-tap',
@@ -332,7 +320,8 @@ export class GiaoBaiTapComponent {
 </ol-modal>`;
 
   readonly datepickerModalTs = `import { Component, signal } from '@angular/core';
-import { OlModal, OlDatepicker } from '@edmicro/olkit';
+import { OlDatepicker } from '@edmicro/olkit/datepicker'
+import { OlModal } from '@edmicro/olkit/modal';
 
 @Component({
   selector: 'app-vi-du',
@@ -383,14 +372,10 @@ export class ViDuComponent {
 </ol-modal>`;
 
   readonly pickerLabTs = `import { Component, signal } from '@angular/core';
-import {
-  OlModal,
-  OlDatepicker,
-  OlDateRangePicker,
-  OlTimepicker,
-  OlToggle,
-  DateRange,
-} from '@edmicro/olkit';
+import { OlDatepicker } from '@edmicro/olkit/datepicker'
+import { OlTimepicker } from '@edmicro/olkit/forms-timepicker'
+import { OlToggle } from '@edmicro/olkit/forms-toggle'
+import { OlModal } from '@edmicro/olkit/modal';
 
 @Component({
   selector: 'app-vi-du',
@@ -428,7 +413,8 @@ export class ViDuComponent {
   }
 
   readonly alertDialogTs = `import { Component, signal } from '@angular/core';
-import { OlAlertDialog, OlButton } from '@edmicro/olkit';
+import { OlAlertDialog } from '@edmicro/olkit/alert-dialog'
+import { OlButton } from '@edmicro/olkit/button';
 
 @Component({
   selector: 'app-vi-du',
@@ -603,7 +589,8 @@ export class ViDuComponent {
 </ol-modal>`;
 
   readonly defaultModalTs = `import { Component, signal } from '@angular/core';
-import { OlModal, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlModal } from '@edmicro/olkit/modal';
 
 @Component({
   selector: 'app-terms-demo',
@@ -656,7 +643,8 @@ export class TermsDemoComponent {
 </ol-modal>`;
 
   readonly actionsTs = `import { Component, viewChild } from '@angular/core';
-import { OlModal, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlModal } from '@edmicro/olkit/modal';
 
 @Component({
   selector: 'app-modal-actions-demo',
@@ -695,7 +683,8 @@ export class ModalActionsDemoComponent {
 </ol-modal>`;
 
   readonly sizesTs = `import { Component, signal } from '@angular/core';
-import { OlModal, ModalSize, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlModal } from '@edmicro/olkit/modal';
 
 @Component({
   selector: 'app-modal-sizes-demo',
@@ -744,7 +733,8 @@ export class ModalSizesDemoComponent {
 </ol-modal>`;
 
   readonly placementTs = `import { Component, signal } from '@angular/core';
-import { OlModal, ModalPlacement, OlButton } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlModal } from '@edmicro/olkit/modal';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({

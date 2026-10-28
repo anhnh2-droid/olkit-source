@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { OlButton, OlEmpty } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit/button'
+import { OlEmpty } from '@edmicro/olkit/empty';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { solar_danger_triangle_bold_duotone, solar_refresh_bold_duotone } from '@edmicro/olkit-icons/solar';
 

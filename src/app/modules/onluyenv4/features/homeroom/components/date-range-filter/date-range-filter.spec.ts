@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { OlDateRangePicker } from '@edmicro/olkit';
+import { OlDateRangePicker } from '@edmicro/olkit/datepicker';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { toDateKey } from '../../../../shared/utils/homeroom-query';
 import type { DateRangeKeys } from '../../../../shared/models/homeroom.types';

@@ -6,7 +6,8 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlAccordion, OlAccordionItem, OlButton } from '@edmicro/olkit';
+import { OlAccordion, OlAccordionItem } from '@edmicro/olkit/accordion'
+import { OlButton } from '@edmicro/olkit/button';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
@@ -121,7 +122,7 @@ loadSubject(id: string): void {
 </ol-accordion>`;
 
   readonly defaultAccordionTs = `import { Component, signal } from '@angular/core';
-import { OlAccordion, OlAccordionItem } from '@edmicro/olkit';
+import { OlAccordion, OlAccordionItem } from '@edmicro/olkit/accordion';
 
 @Component({
   selector: 'app-faq',
@@ -149,7 +150,7 @@ export class FaqComponent {
 </ol-accordion>`;
 
   readonly separatedTs = `import { Component } from '@angular/core';
-import { OlAccordion, OlAccordionItem } from '@edmicro/olkit';
+import { OlAccordion, OlAccordionItem } from '@edmicro/olkit/accordion';
 
 @Component({
   selector: 'app-separated-demo',
@@ -175,7 +176,7 @@ export class SeparatedDemoComponent {}`;
 </ol-accordion>`;
 
   readonly alwaysOpenTs = `import { Component, signal } from '@angular/core';
-import { OlAccordion, OlAccordionItem } from '@edmicro/olkit';
+import { OlAccordion, OlAccordionItem } from '@edmicro/olkit/accordion';
 
 @Component({
   selector: 'app-always-open-demo',
@@ -215,7 +216,8 @@ export class AlwaysOpenDemoComponent {
 </ol-accordion>`;
 
   readonly actionsTs = `import { Component, viewChild } from '@angular/core';
-import { OlAccordion, OlAccordionItem, OlButton } from '@edmicro/olkit';
+import { OlAccordion, OlAccordionItem } from '@edmicro/olkit/accordion'
+import { OlButton } from '@edmicro/olkit/button';
 
 @Component({
   selector: 'app-actions-demo',
@@ -250,7 +252,7 @@ export class ActionsDemoComponent {}`;
 </ol-accordion>`;
 
   readonly flushAccordionTs = `import { Component } from '@angular/core';
-import { OlAccordion, OlAccordionItem } from '@edmicro/olkit';
+import { OlAccordion, OlAccordionItem } from '@edmicro/olkit/accordion';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 
 @Component({

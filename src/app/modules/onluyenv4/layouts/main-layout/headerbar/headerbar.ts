@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { DatePipe, Location, NgTemplateOutlet } from '@angular/common';
 import { Router } from '@angular/router';
-import { OL_APP_HEADER_TEMPLATES, OlAppHeader, OlDropdown } from '@edmicro/olkit';
+import { OlAppHeader, OL_APP_HEADER_TEMPLATES } from '@edmicro/olkit/app-header'
+import { OlDropdown, OlDropdownItem } from '@edmicro/olkit/dropdown';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { solar_bell_bold_duotone, solar_fire_bold_duotone } from '@edmicro/olkit-icons/solar';
 import { AuthService } from '../../../core/services/auth.service';

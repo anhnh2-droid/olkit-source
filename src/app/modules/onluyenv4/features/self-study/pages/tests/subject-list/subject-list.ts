@@ -1,5 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { OlCard, OlSelect, OlSidebarItem, type SelectOption } from '@edmicro/olkit';
+import { OlCard } from '@edmicro/olkit/card'
+import { OlSelect, type SelectOption } from '@edmicro/olkit/select'
+import { OlSidebarItem } from '@edmicro/olkit/sidebar';
+import { OlInput } from '@edmicro/olkit/input';
 import type { TestSubject } from '../../../../../shared/models/subject.types';
 import { subjectIconName } from '../../../../../shared/utils/subject-key';
 
