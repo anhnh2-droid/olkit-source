@@ -296,6 +296,108 @@ import { lucide_info } from '@edmicro/olkit-icons/lucide';
 })
 export class MyAvatarComponent {}`;
 
+  // TypeScript Snippets for HTML Examples
+  readonly sizesTs = `import { Component } from '@angular/core';
+import { OlAvatar } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-avatar-sizes-demo',
+  standalone: true,
+  imports: [OlAvatar],
+  templateUrl: './avatar-sizes-demo.component.html',
+})
+export class AvatarSizesDemoComponent {}`;
+
+  readonly shapesTs = `import { Component } from '@angular/core';
+import { OlAvatar } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-avatar-shapes-demo',
+  standalone: true,
+  imports: [OlAvatar],
+  templateUrl: './avatar-shapes-demo.component.html',
+})
+export class AvatarShapesDemoComponent {}`;
+
+  readonly statusTs = `import { Component } from '@angular/core';
+import { OlAvatar } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-avatar-status-demo',
+  standalone: true,
+  imports: [OlAvatar],
+  templateUrl: './avatar-status-demo.component.html',
+})
+export class AvatarStatusDemoComponent {}`;
+
+  readonly removableTs = `import { Component } from '@angular/core';
+import { OlAvatar } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-avatar-removable-demo',
+  standalone: true,
+  imports: [OlAvatar],
+  templateUrl: './avatar-removable-demo.component.html',
+})
+export class AvatarRemovableDemoComponent {
+  onRemove(): void {
+    console.log('Avatar removed');
+  }
+}`;
+
+  readonly initialsTs = `import { Component } from '@angular/core';
+import { OlAvatar, OlIcon } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-avatar-initials-demo',
+  standalone: true,
+  imports: [OlAvatar, OlIcon],
+  templateUrl: './avatar-initials-demo.component.html',
+})
+export class AvatarInitialsDemoComponent {
+  users = [
+    { name: 'Nguyễn Văn An', text: 'AN' },
+    { name: 'Trần Thị Bình', text: 'TB' },
+  ];
+}`;
+
+  readonly groupTs = `import { Component } from '@angular/core';
+import { OlAvatar, OlAvatarGroup } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-avatar-group-demo',
+  standalone: true,
+  imports: [OlAvatar, OlAvatarGroup],
+  templateUrl: './avatar-group-demo.component.html',
+})
+export class AvatarGroupDemoComponent {
+  users = [
+    { name: 'User 1', src: 'avatar1.jpg' },
+    { name: 'User 2', src: 'avatar2.jpg' },
+    { name: 'User 3', src: 'avatar3.jpg' },
+    { name: 'User 4', src: 'avatar4.jpg' },
+    { name: 'User 5', src: 'avatar5.jpg' },
+  ];
+}`;
+
+  readonly labelTs = `import { Component } from '@angular/core';
+import { OlAvatar } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-avatar-label-demo',
+  standalone: true,
+  imports: [OlAvatar],
+  templateUrl: './avatar-label-demo.component.html',
+})
+export class AvatarLabelDemoComponent {
+  user = {
+    name: 'Ngô Hoàng Giang',
+    email: 'giaovien@onluyen.vn',
+    role: 'Giáo viên Toán',
+    avatar: 'avatar.jpg'
+  };
+}`;
+
   readonly avatarApiProperties: DocApiProperty[] = [
     {
       name: 'src',

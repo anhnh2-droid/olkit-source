@@ -109,7 +109,7 @@ export class FormsDocComponent {
   readonly extrasTs = `// (cleared) để dọn state NGOÀI ô. Component tự xoá chữ rồi — lý do bắt sự
 // kiện là những thứ bám theo ô: kết quả tra cứu, lỗi đang hiện, gợi ý vừa
 // tải. Không dọn thì xoá mã mà kết quả cũ vẫn nằm đó.
-onCleared(): void {
+onCodeCleared(): void {
   this.lookupResult.set('');
 }`;
 
@@ -539,7 +539,15 @@ export class MyComponent {
 <ol-input label="Đường dẫn hồ sơ" prefixText="https://" suffixText=".onluyen.vn" placeholder="username" />
 
 <!-- Suffix Addon -->
-<ol-input label="Học phí" prefixText="$" suffixText="USD" placeholder="500" />`;
+<ol-input label="Học phí" prefixText="$" suffixText="USD" placeholder="500" />
+
+<!-- Password Toggle -->
+<ol-input 
+  label="Mật khẩu tài khoản" 
+  [type]="showPassword() ? 'text' : 'password'"
+  [(value)]="passwordVal"
+  helperText="Tối thiểu 8 ký tự"
+  rightHelperText="Hiện mật khẩu" />`;
 
   readonly inputIconsAddonsCode = `<!-- Left Icon -->
 <ol-input label="Địa chỉ hòm thư" placeholder="email@domain.com" [leftIcon]="true">
@@ -862,7 +870,11 @@ export class MyComponent {
   [min]="15"
   [max]="180"
   helperText="Bước nhảy: 5 phút"
-/>`;
+/>
+
+<!-- LƯU Ý: Demo "Khối 2 tầng xếp chồng (Stacked input)" bên dưới là bố cục 
+     custom dùng button + div thuần, KHÔNG phải component có sẵn trong OLKit. 
+     Dùng khi cần hiển thị giá trị + nhãn phụ 2 tầng theo Figma specs. -->`;
 
   readonly stepperCounterTs = `import { Component, signal } from '@angular/core';
 import { OlInputCounter } from '@edmicro/olkit';

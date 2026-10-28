@@ -50,7 +50,7 @@
     @if (showRail()) {
       <button
         type="button"
-        class="group/rail absolute end-0 top-1/2 z-20 hidden h-12 w-7 -translate-y-1/2 cursor-pointer items-center justify-center outline-none focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-white/60 md:flex"
+        class="group/rail absolute inset-e-0 top-1/2 z-20 hidden h-12 w-7 -translate-y-1/2 cursor-pointer items-center justify-center outline-none focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-white/60 md:flex"
         [attr.aria-label]="railLabel() + ' menu'"
         [attr.aria-expanded]="!collapsed()"
         (click)="toggle()"
@@ -58,11 +58,11 @@
         <span class="flex flex-col items-center">
           <span
             aria-hidden="true"
-            class="block h-2 w-0.5 origin-bottom rounded-t-full bg-white/40 transition-all duration-100 ease-linear group-hover/rail:rotate-[40deg] group-hover/rail:bg-white/70"
+            class="block h-2 w-0.5 origin-bottom rounded-t-full bg-white/40 transition-all duration-100 ease-linear group-hover/rail:rotate-40 group-hover/rail:bg-white/70"
           ></span>
           <span
             aria-hidden="true"
-            class="block h-2 w-0.5 origin-top rounded-b-full bg-white/40 transition-all duration-100 ease-linear group-hover/rail:-rotate-[40deg] group-hover/rail:bg-white/70"
+            class="block h-2 w-0.5 origin-top rounded-b-full bg-white/40 transition-all duration-100 ease-linear group-hover/rail:rotate-[-40deg] group-hover/rail:bg-white/70"
           ></span>
         </span>
 
@@ -72,7 +72,7 @@
         `group-hover` của chính nút.
       -->
         <span
-          class="pointer-events-none absolute start-full -ms-1 -translate-x-0.5 whitespace-nowrap rounded-md border border-default bg-heading px-2 py-0.5 text-xs font-medium text-white opacity-0 shadow-xs transition-all duration-200 ease-out group-hover/rail:translate-x-0 group-hover/rail:opacity-100"
+          class="pointer-events-none absolute inset-s-full -ms-1 -translate-x-0.5 whitespace-nowrap rounded-md border border-default bg-heading px-2 py-0.5 text-xs font-medium text-white opacity-0 shadow-xs transition-all duration-200 ease-out group-hover/rail:translate-x-0 group-hover/rail:opacity-100"
         >
           {{ railLabel() }}
         </span>
@@ -476,7 +476,7 @@
         bằng nhau để cả khay một nhịp.
       -->
       <div
-        class="mt-1 border-t border-default pt-1 empty:hidden [&_[role=menuitem]]:min-h-10 [&_[role=menuitem]]:rounded-md"
+        class="mt-1 border-t border-default pt-1 empty:hidden **:[[role=menuitem]]:min-h-10 **:[[role=menuitem]]:rounded-md"
       >
         <ng-container [ngTemplateOutlet]="menu.template" [ngTemplateOutletContext]="ctx" />
       </div>

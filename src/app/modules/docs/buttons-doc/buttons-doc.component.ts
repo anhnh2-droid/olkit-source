@@ -408,14 +408,47 @@ export class InteractiveButtonDemoComponent {
 </ol-button>`;
 
   // 11. Icon Only & Shapes
-  readonly iconOnlyCode = `<!-- Circle Icons (Pill = True) vs Rounded Square Icons (Pill = False) -->
-<ol-button [pill]="true" [iconOnly]="true" size="base" color="brand">
-  <ol-icon name="heart" size="sm" />
+  readonly iconOnlyCode = `<!-- Icon Only Buttons: Circle vs Rounded Square -->
+<!-- Nút icon TRÒN hoàn toàn: pill="true" + iconOnly="true" -->
+<!-- Button size="base" → 40×40px vuông → pill="true" → tròn hoàn toàn -->
+<ol-button [pill]="true" [iconOnly]="true" size="base" color="brand" ariaLabel="Yêu thích">
+  <ol-icon name="heart" size="base" />
 </ol-button>
 
-<ol-button [pill]="false" [iconOnly]="true" size="base" color="secondary">
-  <ol-icon name="magnifer" size="sm" />
+<!-- Nút icon VUÔNG bo góc 12px: pill="false" + iconOnly="true" -->
+<ol-button [pill]="false" [iconOnly]="true" size="base" color="secondary" ariaLabel="Tìm kiếm">
+  <ol-icon name="magnifier" size="base" />
+</ol-button>
+
+<!-- Các size khác: xs(32×32) sm(36×36) l(44×44) xl(48×48) -->
+<ol-button [pill]="true" [iconOnly]="true" size="xs" color="success" ariaLabel="Nhỏ">
+  <ol-icon name="heart" size="sm" />
+</ol-button>
+<ol-button [pill]="true" [iconOnly]="true" size="xl" color="danger" ariaLabel="Lớn">
+  <ol-icon name="heart" size="lg" />
 </ol-button>`;
+
+  readonly iconOnlyTs = `import { Component } from '@angular/core';
+import { OlButton, OlIcon } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-icon-only-demo',
+  standalone: true,
+  imports: [OlButton, OlIcon],
+  template: \`
+    <!-- Icon tròn: pill="true" + iconOnly="true" -->
+    <!-- Button tự động vuông (width=height) khi iconOnly="true" -->
+    <ol-button [pill]="true" [iconOnly]="true" size="base" color="brand" ariaLabel="Yêu thích">
+      <ol-icon name="heart" size="base" />
+    </ol-button>
+
+    <!-- Icon vuông bo góc 12px: pill="false" + iconOnly="true" -->
+    <ol-button [pill]="false" [iconOnly]="true" size="base" color="secondary" ariaLabel="Tìm kiếm">
+      <ol-icon name="magnifier" size="base" />
+    </ol-button>
+  \`,
+})
+export class IconOnlyDemoComponent {}`;
 
   // 13. Outline Toggle Stability Test (Regression: border-box size shift fix)
   readonly outlineToggleCode = `<!-- Bật/tắt outline không được làm kích thước nút / icon bị nhảy -->
@@ -426,6 +459,138 @@ export class InteractiveButtonDemoComponent {
 <ol-button color="brand" size="base" [iconOnly]="true" [outline]="isOutline()">
   <ol-icon name="plus" size="sm" />
 </ol-button>`;
+
+  // TypeScript Snippets for HTML Examples
+  readonly whiteMatrixTs = `import { Component } from '@angular/core';
+import { OlButton, OlIcon } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-white-matrix-demo',
+  standalone: true,
+  imports: [OlButton, OlIcon],
+  templateUrl: './white-matrix-demo.component.html',
+})
+export class WhiteMatrixDemoComponent {}`;
+
+  readonly greenMatrixTs = `import { Component } from '@angular/core';
+import { OlButton } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-green-matrix-demo',
+  standalone: true,
+  imports: [OlButton],
+  templateUrl: './green-matrix-demo.component.html',
+})
+export class GreenMatrixDemoComponent {}`;
+
+  readonly redMatrixTs = `import { Component } from '@angular/core';
+import { OlButton } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-red-matrix-demo',
+  standalone: true,
+  imports: [OlButton],
+  templateUrl: './red-matrix-demo.component.html',
+})
+export class RedMatrixDemoComponent {}`;
+
+  readonly orangeMatrixTs = `import { Component } from '@angular/core';
+import { OlButton } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-orange-matrix-demo',
+  standalone: true,
+  imports: [OlButton],
+  templateUrl: './orange-matrix-demo.component.html',
+})
+export class OrangeMatrixDemoComponent {}`;
+
+  readonly brandMatrixTs = `import { Component } from '@angular/core';
+import { OlButton, OlIcon } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-brand-matrix-demo',
+  standalone: true,
+  imports: [OlButton, OlIcon],
+  templateUrl: './brand-matrix-demo.component.html',
+})
+export class BrandMatrixDemoComponent {}`;
+
+  readonly frame1And3Ts = `import { Component } from '@angular/core';
+import { OlButton, OlIcon } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-frame-demo',
+  standalone: true,
+  imports: [OlButton, OlIcon],
+  templateUrl: './frame-demo.component.html',
+})
+export class FrameDemoComponent {}`;
+
+  readonly ghostMatrixTs = `import { Component } from '@angular/core';
+import { OlButton } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-ghost-matrix-demo',
+  standalone: true,
+  imports: [OlButton],
+  templateUrl: './ghost-matrix-demo.component.html',
+})
+export class GhostMatrixDemoComponent {}`;
+
+  readonly darkMatrixTs = `import { Component } from '@angular/core';
+import { OlButton } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-dark-matrix-demo',
+  standalone: true,
+  imports: [OlButton],
+  templateUrl: './dark-matrix-demo.component.html',
+})
+export class DarkMatrixDemoComponent {}`;
+
+  readonly outlineMatricesTs = `import { Component } from '@angular/core';
+import { OlButton } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-outline-matrix-demo',
+  standalone: true,
+  imports: [OlButton],
+  templateUrl: './outline-matrix-demo.component.html',
+})
+export class OutlineMatrixDemoComponent {}`;
+
+  readonly logoInsideTs = `import { Component } from '@angular/core';
+import { OlButton, OlIcon } from '@edmicro/olkit';
+import { lucide_shield_check } from '@edmicro/olkit-icons/lucide';
+
+@Component({
+  selector: 'app-logo-inside-demo',
+  standalone: true,
+  imports: [OlButton, OlIcon],
+  templateUrl: './logo-inside-demo.component.html',
+  providers: [provideOlIcons({ lucide_shield_check })],
+})
+export class LogoInsideDemoComponent {}`;
+
+  readonly outlineToggleTs = `import { Component, signal } from '@angular/core';
+import { OlButton, OlIcon } from '@edmicro/olkit';
+import { lucide_plus } from '@edmicro/olkit-icons/lucide';
+
+@Component({
+  selector: 'app-outline-toggle-demo',
+  standalone: true,
+  imports: [OlButton, OlIcon],
+  templateUrl: './outline-toggle-demo.component.html',
+  providers: [provideOlIcons({ lucide_plus })],
+})
+export class OutlineToggleDemoComponent {
+  readonly isOutline = signal<boolean>(false);
+
+  toggleOutline(): void {
+    this.isOutline.update(v => !v);
+  }
+}`;
 
   // API Reference Metadata
   readonly buttonProperties: DocApiProperty[] = [

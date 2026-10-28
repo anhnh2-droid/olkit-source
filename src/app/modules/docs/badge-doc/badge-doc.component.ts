@@ -175,6 +175,107 @@ export class RemovableBadgeDemoComponent {
   }
 }`;
 
+  // Additional TypeScript Snippets
+  readonly themesTs = `import { Component } from '@angular/core';
+import { OlBadge } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-badge-themes-demo',
+  standalone: true,
+  imports: [OlBadge],
+  templateUrl: './badge-themes-demo.component.html',
+})
+export class BadgeThemesDemoComponent {}`;
+
+  readonly sizesTs = `import { Component } from '@angular/core';
+import { OlBadge } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-badge-sizes-demo',
+  standalone: true,
+  imports: [OlBadge],
+  templateUrl: './badge-sizes-demo.component.html',
+})
+export class BadgeSizesDemoComponent {}`;
+
+  readonly shapesTs = `import { Component } from '@angular/core';
+import { OlBadge } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-badge-shapes-demo',
+  standalone: true,
+  imports: [OlBadge],
+  templateUrl: './badge-shapes-demo.component.html',
+})
+export class BadgeShapesDemoComponent {}`;
+
+  readonly withDotTs = `import { Component } from '@angular/core';
+import { OlBadge } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-badge-dot-demo',
+  standalone: true,
+  imports: [OlBadge],
+  templateUrl: './badge-dot-demo.component.html',
+})
+export class BadgeDotDemoComponent {
+  status = 'Đã nộp bài';
+}`;
+
+  readonly withIconTs = `import { Component } from '@angular/core';
+import { OlBadge, OlIcon } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-badge-icon-demo',
+  standalone: true,
+  imports: [OlBadge, OlIcon],
+  templateUrl: './badge-icon-demo.component.html',
+})
+export class BadgeIconDemoComponent {
+  timeLeft = '15 phút';
+}`;
+
+  readonly withAvatarTs = `import { Component } from '@angular/core';
+import { OlBadge } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-badge-avatar-demo',
+  standalone: true,
+  imports: [OlBadge],
+  templateUrl: './badge-avatar-demo.component.html',
+})
+export class BadgeAvatarDemoComponent {
+  userName = 'Nguyễn Hoàng';
+  userInitials = 'NH';
+}`;
+
+  readonly withLoaderTs = `import { Component } from '@angular/core';
+import { OlBadge } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-badge-loader-demo',
+  standalone: true,
+  imports: [OlBadge],
+  templateUrl: './badge-loader-demo.component.html',
+})
+export class BadgeLoaderDemoComponent {
+  syncStatus = 'Đang đồng bộ';
+}`;
+
+  readonly withSecondaryTs = `import { Component } from '@angular/core';
+import { OlBadge } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-badge-secondary-demo',
+  standalone: true,
+  imports: [OlBadge],
+  templateUrl: './badge-secondary-demo.component.html',
+})
+export class BadgeSecondaryDemoComponent {
+  subject = 'Môn Toán';
+  grade = 'Khối 12';
+}`;
+
   dismissBadge(id: string): void {
     this.visibleBadges.update((state) => ({ ...state, [id]: false }));
   }
@@ -196,11 +297,17 @@ export class RemovableBadgeDemoComponent {
 <ol-badge color="danger">Danger</ol-badge>
 <ol-badge color="ghost">Ghost</ol-badge>`;
 
-  readonly sizesCode = `<ol-badge color="brand" size="sm">Cỡ sm (20px)</ol-badge>
-<ol-badge color="brand" size="lg">Cỡ lg (28px)</ol-badge>`;
+  readonly sizesCode = `<ol-badge color="brand" size="xs">Cỡ xs</ol-badge>
+<ol-badge color="brand" size="sm">Cỡ sm (20px)</ol-badge>
+<ol-badge color="brand" size="lg">Cỡ lg (28px)</ol-badge>
+<ol-badge color="success" size="xs">Hoàn thành</ol-badge>
+<ol-badge color="success" size="sm">Hoàn thành</ol-badge>
+<ol-badge color="success" size="lg">Hoàn thành</ol-badge>`;
 
   readonly shapesCode = `<ol-badge color="brand" shape="square">Square (6px)</ol-badge>
-<ol-badge color="brand" shape="pill">Pill (Bo tròn)</ol-badge>`;
+<ol-badge color="brand" shape="pill">Pill (Rounded-full)</ol-badge>
+<ol-badge color="danger" shape="square">Square</ol-badge>
+<ol-badge color="danger" shape="pill">Pill</ol-badge>`;
 
   readonly withDotCode = `<ol-badge color="success" [dot]="true">Đã nộp bài</ol-badge>
 <ol-badge color="warning" [dot]="true">Đang chấm</ol-badge>
@@ -213,9 +320,11 @@ export class RemovableBadgeDemoComponent {
 <ol-badge color="warning" leftIcon="danger-circle">Cần xem lại</ol-badge>
 <ol-badge color="gray" rightIcon="alt-arrow-right">Xem chi tiết</ol-badge>`;
 
-  readonly withAvatarCode = `<ol-badge color="brand" avatarText="NH">Nguyễn Hoàng</ol-badge>
-<ol-badge color="success" avatar="https://flowbite.com/docs/images/people/profile-picture-5.jpg">Bonnie Green</ol-badge>
-<ol-badge color="gray" avatarText="GV">Giáo viên chấm</ol-badge>`;
+  readonly withAvatarCode = `<ol-badge color="brand" size="sm" avatarText="NH">Nguyễn Hoàng</ol-badge>
+<ol-badge color="success" size="sm" avatar="https://flowbite.com/docs/images/people/profile-picture-5.jpg">Bonnie Green</ol-badge>
+<ol-badge color="gray" size="sm" avatarText="GV">Giáo viên chấm</ol-badge>
+<ol-badge color="brand" size="lg" avatarText="NH">Cỡ Lg: Nguyễn Hoàng</ol-badge>
+<ol-badge color="success" size="lg" avatar="https://flowbite.com/docs/images/people/profile-picture-5.jpg">Cỡ Lg: Bonnie Green</ol-badge>`;
 
   readonly withLoaderCode = `<ol-badge color="brand" [loading]="true">Đang đồng bộ</ol-badge>
 <ol-badge color="warning" [loading]="true">Đang nộp bài...</ol-badge>
@@ -227,7 +336,8 @@ export class RemovableBadgeDemoComponent {
 
   readonly removableCode = `<ol-badge color="brand" [removable]="true" (dismiss)="dismissBadge('badge1')">Toán học</ol-badge>
 <ol-badge color="success" [removable]="true" (dismiss)="dismissBadge('badge2')">Đã duyệt</ol-badge>
-<ol-badge color="danger" [removable]="true" (dismiss)="dismissBadge('badge3')">Bộ lọc: Lớp 10A1</ol-badge>`;
+<ol-badge color="danger" [removable]="true" (dismiss)="dismissBadge('badge3')">Bộ lọc: Lớp 10A1</ol-badge>
+<ol-badge color="warning" [removable]="true" (dismiss)="dismissBadge('badge4')">Sắp thi</ol-badge>`;
 
   readonly badgeApiProperties: DocApiProperty[] = [
     {

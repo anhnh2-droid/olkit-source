@@ -2,7 +2,23 @@ import { ChangeDetectionStrategy, Component, computed, signal, viewChild } from 
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlModal, ModalPlacement, ModalSize, OlButton, OlAlertDialog, OlDatepicker, OlDateRangePicker, OlTimepicker, OlToggle, DateRange, OlModalHeader, OlInput, OlSelect, OlTextarea, SelectOption,  } from '@edmicro/olkit';
+import {
+  OlModal,
+  ModalPlacement,
+  ModalSize,
+  OlButton,
+  OlAlertDialog,
+  OlDatepicker,
+  OlDateRangePicker,
+  OlTimepicker,
+  OlToggle,
+  DateRange,
+  OlModalHeader,
+  OlInput,
+  OlSelect,
+  OlTextarea,
+  SelectOption,
+} from '@edmicro/olkit';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import {
@@ -42,7 +58,7 @@ import {
   ],
   templateUrl: './modal-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ lucide_info })]
+  providers: [provideOlIcons({ lucide_info })],
 })
 export class ModalDocComponent {
   // ── Nút × hỏi trước khi đóng ─────────────────────────────────────
@@ -193,36 +209,36 @@ thuDong(): void {
   readonly formModalHtml = `<!-- title="" + [dismissible]="false" là BẮT BUỘC khi dùng ol-modal-header:
      để nguyên thì ol-modal tự dựng phần đầu riêng, thành hai tiêu đề
      và hai nút đóng chồng nhau. -->
-<ol-modal [(isOpen)]="moModal" title="" [dismissible]="false" size="base">
+<ol-modal [(isOpen)]="formModalOpen" title="" [dismissible]="false" size="base">
   <ol-modal-header
     icon="notebook"
     heading="Giao bài tập mới"
     description="Học sinh nhận thông báo ngay khi bạn bấm Giao bài."
-    (closeClick)="moModal.set(false)"
+    (closeClick)="formModalOpen.set(false)"
   />
 
   <div class="space-y-4">
     <ol-input
       label="Tên bài tập"
-      [(value)]="ten"
+      [(value)]="fmTitle"
       placeholder="Ví dụ: Ôn tập chương 1"
       [required]="true"
       [clearable]="true"
       helperText="Tên hiển thị trong danh sách bài của học sinh."
     />
 
-    <ol-select label="Môn học" [options]="monOptions" [(value)]="mon" [required]="true" />
+    <ol-select label="Môn học" [options]="fmSubjectOptions" [(value)]="fmSubject" [required]="true" />
 
     <!-- appendTo="body": popup lịch cao hơn khung modal thì bị cắt nếu
          treo bên trong. Xem ví dụ "ca appendTo" ở trên. -->
-    <ol-datepicker label="Hạn nộp" [(value)]="hanNop" appendTo="body" />
+    <ol-datepicker label="Hạn nộp" [(value)]="fmDueDate" appendTo="body" />
 
-    <ol-textarea label="Ghi chú cho học sinh" [(value)]="ghiChu" [rows]="3" />
+    <ol-textarea label="Ghi chú cho học sinh" [(value)]="fmNote" [rows]="3" />
   </div>
 
   <div footer>
-    <ol-button color="tertiary" size="sm" (btnClick)="moModal.set(false)">Huỷ</ol-button>
-    <ol-button color="brand" size="sm" (btnClick)="luu()">Giao bài</ol-button>
+    <ol-button color="tertiary" size="sm" (btnClick)="formModalOpen.set(false)">Huỷ</ol-button>
+    <ol-button color="brand" size="sm" (btnClick)="formModalOpen.set(false)">Giao bài</ol-button>
   </div>
 </ol-modal>`;
 
@@ -245,24 +261,19 @@ import {
   templateUrl: './giao-bai-tap.component.html',
 })
 export class GiaoBaiTapComponent {
-  readonly moModal = signal(false);
+  readonly formModalOpen = signal(false);
 
-  readonly ten = signal('');
-  readonly mon = signal<string | null>(null);
-  readonly hanNop = signal<Date | null>(null);
-  readonly ghiChu = signal('');
+  readonly fmTitle = signal('');
+  readonly fmSubject = signal<string | null>(null);
+  readonly fmDueDate = signal<Date | null>(null);
+  readonly fmNote = signal('');
 
-  readonly monOptions: SelectOption[] = [
+  readonly fmSubjectOptions: SelectOption[] = [
     { label: 'Toán', value: 'toan' },
     { label: 'Ngữ văn', value: 'van' },
     { label: 'Tiếng Anh', value: 'anh' },
     { label: 'Vật lí', value: 'ly' },
   ];
-
-  luu(): void {
-    // gọi API ở đây
-    this.moModal.set(false);
-  }
 }`;
 
   /** Mẫu biểu mẫu: modal có icon shape, mô tả phụ và các ô nhập. */
@@ -309,14 +320,14 @@ export class GiaoBaiTapComponent {
   readonly alertDialogTone = signal<'danger' | 'warning' | 'brand'>('danger');
   readonly alertDialogResult = signal<string>('');
 
-  readonly datepickerModalHtml = `<ol-modal [(isOpen)]="open" title="Đăng ký lịch thi" size="base">
+  readonly datepickerModalHtml = `<ol-modal [(isOpen)]="datepickerModalOpen" title="Đăng ký lịch thi" size="base">
   <div class="space-y-4">
     <!-- Mặc định: popup nằm TRONG modal, bị khung modal cắt khi thiếu chỗ -->
-    <ol-datepicker label="Ngày thi" [(value)]="ngay" />
+    <ol-datepicker label="Ngày thi" [(value)]="ngayTrongModal" />
 
     <!-- appendTo="body": popup treo thẳng vào <body>, thoát khỏi
          stacking context của modal nên không bị cắt -->
-    <ol-datepicker label="Ngày thi (appendTo)" [(value)]="ngay2" appendTo="body" />
+    <ol-datepicker label="Ngày thi (appendTo)" [(value)]="ngayTrongModalBody" appendTo="body" />
   </div>
 </ol-modal>`;
 
@@ -330,43 +341,44 @@ import { OlModal, OlDatepicker } from '@edmicro/olkit';
   templateUrl: './vi-du.component.html',
 })
 export class ViDuComponent {
-  readonly open = signal(false);
-  readonly ngay = signal<Date | null>(null);
-  readonly ngay2 = signal<Date | null>(null);
+  readonly datepickerModalOpen = signal(false);
+  readonly ngayTrongModal = signal<Date | null>(null);
+  readonly ngayTrongModalBody = signal<Date | null>(null);
 }`;
 
-  readonly pickerLabHtml = `<ol-modal [(isOpen)]="open" title="Bàn thử datepicker" size="lg">
+  readonly pickerLabHtml = `<ol-modal [(isOpen)]="pickerLabModalOpen" title="Bàn thử datepicker" size="lg">
   <!-- Một công tắc chung cho cả bốn ô, để so ngay tại chỗ -->
-  <ol-toggle [(checked)]="raBody" label="appendTo=&quot;body&quot;" />
+  <ol-toggle [(checked)]="pickerLabAppendToBody" label="appendTo=&quot;body&quot;" />
+  <ol-toggle [(checked)]="pickerLabCompact" label="Modal ngắn (ca gây lỗi)" />
 
   <ol-datepicker
     label="Ngày đơn"
-    [(value)]="single"
-    [size]="size"
-    [appendTo]="raBody ? 'body' : null"
+    [(value)]="pickerLabSingle"
+    [size]="pickerLabSize"
+    [appendTo]="pickerLabAppendToBody ? 'body' : null"
   />
 
   <ol-date-range-picker
     variant="dual-inputs"
     [dualMonth]="true"
-    [(value)]="rangeDual"
-    [size]="size"
-    [appendTo]="raBody ? 'body' : null"
+    [(value)]="pickerLabRangeDual"
+    [size]="pickerLabSize"
+    [appendTo]="pickerLabAppendToBody ? 'body' : null"
   />
 
   <ol-date-range-picker
     variant="joined"
     label="Khoảng ngày (joined)"
-    [(value)]="rangeJoined"
-    [size]="size"
-    [appendTo]="raBody ? 'body' : null"
+    [(value)]="pickerLabRangeJoined"
+    [size]="pickerLabSize"
+    [appendTo]="pickerLabAppendToBody ? 'body' : null"
   />
 
   <ol-timepicker
     label="Giờ thi"
-    [(value)]="time"
-    [size]="size"
-    [appendTo]="raBody ? 'body' : null"
+    [(value)]="pickerLabTime"
+    [size]="pickerLabSize"
+    [appendTo]="pickerLabAppendToBody ? 'body' : null"
   />
 </ol-modal>`;
 
@@ -378,11 +390,6 @@ import {
   OlTimepicker,
   OlToggle,
   DateRange,
-  OlModalHeader,
-  OlInput,
-  OlSelect,
-  OlTextarea,
-  SelectOption,
 } from '@edmicro/olkit';
 
 @Component({
@@ -392,15 +399,16 @@ import {
   templateUrl: './vi-du.component.html',
 })
 export class ViDuComponent {
-  readonly open = signal(false);
+  readonly pickerLabModalOpen = signal(false);
   // Bật lên khi popup bị khung modal cắt.
-  readonly raBody = signal(false);
-  readonly size = signal<'sm' | 'base' | 'lg' | 'xl'>('base');
+  readonly pickerLabAppendToBody = signal(false);
+  readonly pickerLabCompact = signal(false);
+  readonly pickerLabSize = signal<'sm' | 'base' | 'lg' | 'xl'>('base');
 
-  readonly single = signal<Date | null>(null);
-  readonly rangeDual = signal<DateRange | null>(null);
-  readonly rangeJoined = signal<DateRange | null>(null);
-  readonly time = signal('');
+  readonly pickerLabSingle = signal<Date | null>(null);
+  readonly pickerLabRangeDual = signal<DateRange | null>(null);
+  readonly pickerLabRangeJoined = signal<DateRange | null>(null);
+  readonly pickerLabTime = signal('');
 }`;
 
   readonly alertDialogCode = `<ol-alert-dialog
