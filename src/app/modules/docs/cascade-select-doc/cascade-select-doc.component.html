@@ -7,7 +7,8 @@
   <p class="text-base text-body leading-relaxed">
     MỘT khung ô chứa HAI danh sách nối nhau, ngăn bằng một vạch:
     <code class="text-sm">Khối 10 ⌄ | 10A2 ⌄</code>. Chọn bên trái (Khối) thì bên phải (Lớp) chỉ còn
-    các lớp của khối đó. Giá trị form là giá trị CON; giá trị cha đi qua
+    các lớp của khối đó. Giá trị form là giá trị CON (là MẢNG khi bật
+    <code class="text-sm">[multiple]="true"</code>); giá trị cha đi qua
     <code class="text-sm">[(parentValue)]</code> và tự được điền khi form chỉ lưu mã lớp.
   </p>
 </header>
@@ -33,6 +34,7 @@
       [disabled]="$any(pgState()['disabled'])"
       [required]="$any(pgState()['required'])"
       [autoOpenChild]="$any(pgState()['autoOpenChild'])"
+      [multiple]="$any(pgState()['multiple'])"
       [parentValue]="$any(pgState()['parentValue'])"
       [helperText]="$any(pgState()['helperText'])"
       [parentAriaLabel]="$any(pgState()['parentAriaLabel'])"
@@ -60,9 +62,11 @@
     'Tỉnh / Thành phố → Quận / Huyện trong hồ sơ dự thi THPT',
     'Môn học → Chuyên đề khi tạo đề luyện tập',
     'Form chỉ lưu mã của mục con, mục cha cần suy ra để hiển thị',
+    'Giao một đề thi thử cho nhiều lớp cùng khối — bật multiple, giá trị form là mảng mã lớp',
   ]"
   [avoidWhen]="[
     'Chỉ có một danh sách phẳng',
+    'Cần chọn nhiều mục CHA cùng lúc (nhiều Khối) — multiple chỉ áp cho bên con',
     'Cây nhiều hơn hai cấp (Khối → Lớp → Nhóm học tập)',
     'Hai danh sách độc lập, chọn bên này không lọc bên kia',
   ]"
@@ -345,6 +349,51 @@
   </div>
 </app-doc-example>
 
+<!-- 9. Chọn nhiều lớp -->
+<app-doc-example
+  title="9. Chọn nhiều lớp (multiple) — giao đề cho nhiều lớp"
+  description='[multiple]="true" chỉ áp cho bên Lớp; Khối vẫn chọn một. Giá trị form là MẢNG mã lớp: đề này đã giao cho [121, 123] nên ô tự điền Khối 12 từ lớp đầu tiên tra ra được. Mỗi lớp là một chip có nút × để gỡ; Backspace khi ô tìm trống gỡ chip cuối. Bấm hoặc Enter trên một lớp là bật/tắt nó, danh sách GIỮ MỞ để chọn tiếp và chữ đang tìm không bị xoá. Chọn một khối khác thì giá trị form về [], chọn lại đúng khối cũ thì giữ nguyên; nút ✕ cũng xoá về []. Bấm "Nạp đề khác" để ghi [101, 103] vào form: Khối tự nhảy sang 10.'
+  [htmlCode]="multipleHtml"
+  [tsCode]="multipleTs"
+>
+  <div class="w-full max-w-sm space-y-3 py-2">
+    <ol-cascade-select
+      label="Giao đề cho các lớp"
+      parentAriaLabel="Khối"
+      placeholder="Chọn lớp"
+      [multiple]="true"
+      [parentOptions]="gradeOptions"
+      [options]="classOptions"
+      [formControl]="assignControl"
+      [(parentValue)]="assignGrade"
+    />
+    <dl class="grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
+      <dt class="text-body">Giá trị form</dt>
+      <dd class="font-mono font-semibold text-heading">{{ assignValueText() }}</dd>
+      <dt class="text-body">Lớp đã chọn</dt>
+      <dd class="font-semibold text-heading">{{ assignLabels() }}</dd>
+      <dt class="text-body">Khối tự điền</dt>
+      <dd class="font-mono font-semibold text-heading">{{ assignGrade() ?? 'null' }}</dd>
+    </dl>
+    <div class="flex flex-wrap gap-2">
+      <button
+        type="button"
+        class="rounded-base border border-default bg-neutral-primary px-3 py-1.5 text-sm font-medium text-heading hover:bg-neutral-secondary"
+        (click)="loadOtherAssignment()"
+      >
+        Nạp đề khác (10A1, 10A3)
+      </button>
+      <button
+        type="button"
+        class="rounded-base border border-default bg-neutral-primary px-3 py-1.5 text-sm font-medium text-heading hover:bg-neutral-secondary"
+        (click)="resetAssignment()"
+      >
+        Đặt lại (12A1, 12D1)
+      </button>
+    </div>
+  </div>
+</app-doc-example>
+
 <!-- Bàn phím -->
 <section class="mb-8 mt-12">
   <h2 class="text-xl font-bold text-heading mb-4">Bàn phím</h2>
@@ -366,7 +415,16 @@
         <tr class="border-t border-default">
           <td class="px-4 py-2 font-mono">Enter</td>
           <td class="px-4 py-2">Mở danh sách</td>
-          <td class="px-4 py-2">Chọn mục đang đánh dấu</td>
+          <td class="px-4 py-2">
+            Chọn mục đang đánh dấu. Bên Lớp có multiple: bật/tắt mục đó, danh sách giữ mở
+          </td>
+        </tr>
+        <tr class="border-t border-default">
+          <td class="px-4 py-2 font-mono">Backspace</td>
+          <td class="px-4 py-2">Bên Lớp có multiple: gỡ chip cuối</td>
+          <td class="px-4 py-2">
+            Xoá chữ trong ô tìm; ô tìm đã trống thì (bên Lớp có multiple) gỡ chip cuối
+          </td>
         </tr>
         <tr class="border-t border-default">
           <td class="px-4 py-2 font-mono">Space</td>

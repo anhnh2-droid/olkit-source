@@ -177,6 +177,35 @@ export class CascadeSelectDocComponent {
   readonly manualGrade = signal<number | null>(null);
   readonly manualClass = signal<number | null>(null);
 
+  // ── 9. Chọn nhiều lớp (multiple) ─────────────────────────────────
+  /**
+   * Giao một đề thi thử cho NHIỀU lớp cùng khối: form chỉ lưu mảng mã lớp
+   * `[121, 123]` (12A1, 12D1) — Khối 12 tự điền từ mục ĐẦU TIÊN tra ra được.
+   * `nonNullable`: `reset()` về mảng ban đầu chứ không về `null`.
+   */
+  readonly assignControl = new FormControl<number[]>([121, 123], { nonNullable: true });
+  readonly assignControlValue = toSignal(this.assignControl.valueChanges, {
+    initialValue: this.assignControl.value,
+  });
+  readonly assignGrade = signal<number | null>(null);
+  /** Mảng hiện đúng dạng `[121, 123]` để thấy giá trị form là MẢNG. */
+  readonly assignValueText = computed(() => `[${(this.assignControlValue() ?? []).join(', ')}]`);
+  readonly assignLabels = computed(
+    () =>
+      (this.assignControlValue() ?? [])
+        .map((v) => CLASS_OPTIONS.find((o) => o.value === v)?.label ?? `${v}`)
+        .join(', ') || '—',
+  );
+
+  /** Giả lập API trả về một đề khác, đã giao cho 10A1 và 10A3 — Khối tự nhảy sang 10. */
+  loadOtherAssignment(): void {
+    this.assignControl.setValue([101, 103]);
+  }
+
+  resetAssignment(): void {
+    this.assignControl.reset([121, 123]);
+  }
+
   // ── Mã mẫu ───────────────────────────────────────────────────────
   readonly basicHtml = `<ol-cascade-select
   label="Lớp"
@@ -513,6 +542,71 @@ export class HomeroomClassComponent {
   readonly classId = signal<number | null>(null);
 }`;
 
+  readonly multipleHtml = `<ol-cascade-select
+  label="Giao đề cho các lớp"
+  parentAriaLabel="Khối"
+  placeholder="Chọn lớp"
+  [multiple]="true"
+  [parentOptions]="gradeOptions"
+  [options]="classOptions"
+  [formControl]="assignControl"
+  [(parentValue)]="grade"
+/>
+
+<p class="text-sm text-body">
+  Giá trị form: [{{ classIds().join(', ') }}] · Khối tự điền: {{ grade() }}
+</p>
+
+<button type="button" (click)="loadOtherAssignment()">Nạp đề khác (10A1, 10A3)</button>
+<button type="button" (click)="resetAssignment()">Đặt lại (12A1, 12D1)</button>`;
+
+  readonly multipleTs = `import { Component, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { OlCascadeSelect, type CascadeOption } from '@edmicro/olkit/cascade-select';
+
+@Component({
+  selector: 'app-mock-exam-assign',
+  standalone: true,
+  imports: [ReactiveFormsModule, OlCascadeSelect],
+  templateUrl: './mock-exam-assign.component.html',
+})
+export class MockExamAssignComponent {
+  readonly gradeOptions: CascadeOption[] = [
+    { label: 'Khối 10', value: 10 },
+    { label: 'Khối 11', value: 11 },
+    { label: 'Khối 12', value: 12 },
+  ];
+  readonly classOptions: CascadeOption[] = [
+    { label: '10A1', value: 101, parent: 10 },
+    { label: '10A3', value: 103, parent: 10 },
+    { label: '12A1', value: 121, parent: 12 },
+    { label: '12D1', value: 123, parent: 12 },
+    // ...
+  ];
+
+  // multiple bật thì giá trị form là MẢNG mã lớp ([] khi chưa chọn).
+  // Khối không nằm trong form — ô tự điền nó từ lớp đầu tiên tra ra được.
+  // nonNullable: reset() về mảng ban đầu, không về null.
+  readonly assignControl = new FormControl<number[]>([121, 123], { nonNullable: true });
+
+  readonly grade = signal<number | null>(null); // -> 12 sau khi dựng
+
+  // App zoneless: đọc giá trị form qua signal để template cập nhật.
+  readonly classIds = toSignal(this.assignControl.valueChanges, {
+    initialValue: this.assignControl.value,
+  });
+
+  loadOtherAssignment(): void {
+    // Chỉ cần ghi mảng mã lớp — khối tự nhảy sang 10.
+    this.assignControl.setValue([101, 103]);
+  }
+
+  resetAssignment(): void {
+    this.assignControl.reset([121, 123]);
+  }
+}`;
+
   // ── Playground ───────────────────────────────────────────────────
   readonly playgroundControls: PlaygroundControl[] = [
     { name: 'label', type: 'text', value: 'Lớp', default: '' },
@@ -545,6 +639,13 @@ export class HomeroomClassComponent {
     { name: 'disabled', type: 'boolean', value: false, default: false },
     { name: 'required', type: 'boolean', value: true, default: false },
     { name: 'autoOpenChild', type: 'boolean', value: true, default: true },
+    {
+      name: 'multiple',
+      type: 'boolean',
+      value: false,
+      default: false,
+      hint: 'Chọn nhiều Lớp (chỉ bên con); value thành mảng',
+    },
     /**
      * `number` chứ không `select`: ô `<select>` của playground trả CHUỖI
      * ("11"), mà giá trị Khối trong dữ liệu là SỐ — so `===` không khớp, ô
@@ -604,10 +705,15 @@ export class HomeroomClassComponent {
    * Lớp đi kèm Khối đang chọn ở playground (10 → 10A2, 11 → 11A2, 12 → 12A1).
    * Suy từ `parentValue` thay vì một control riêng: hai control độc lập cho
    * phép dựng cặp lệch "Khối 11 | 10A2".
+   *
+   * Bật `multiple` thì bọc thành mảng (`[102]`): đa chọn coi giá trị không
+   * phải mảng là `[]`, để số trần thì bật lên là bên Lớp trống trơn.
    */
-  readonly pgClassValue = computed(
-    () => ({ 10: 102, 11: 112, 12: 121 })[this.pgState()['parentValue'] as 10 | 11 | 12] ?? null,
-  );
+  readonly pgClassValue = computed(() => {
+    const v = { 10: 102, 11: 112, 12: 121 }[this.pgState()['parentValue'] as 10 | 11 | 12] ?? null;
+    if (!this.pgState()['multiple']) return v;
+    return v === null ? [] : [v];
+  });
 
   // ── API ──────────────────────────────────────────────────────────
   readonly apiProperties: DocApiProperty[] = [
@@ -648,14 +754,21 @@ export class HomeroomClassComponent {
       type: 'model<any>',
       default: 'null',
       description:
-        'Giá trị cha, hai chiều qua `[(parentValue)]`. KHÔNG đi qua form. Tự được điền khi chỉ có giá trị con (form sửa chỉ lưu mã lớp).',
+        'Giá trị cha, hai chiều qua `[(parentValue)]`. KHÔNG đi qua form. Tự được điền khi chỉ có giá trị con (form sửa chỉ lưu mã lớp). Bật `multiple` thì điền theo giá trị ĐẦU TIÊN trong mảng tra ra được mục con.',
     },
     {
       name: 'value',
       type: 'model<any>',
       default: 'null',
       description:
-        'Giá trị con, hai chiều qua `[(value)]`. Đây cũng là giá trị ControlValueAccessor báo lên `formControl` / `formControlName`. Bị xoá khi người dùng chọn một cha khác.',
+        'Giá trị con, hai chiều qua `[(value)]`. Đây cũng là giá trị ControlValueAccessor báo lên `formControl` / `formControlName`. Bị xoá khi người dùng chọn một cha khác. `multiple` bật thì đây là MẢNG giá trị con, `[]` khi chưa chọn (form ghi `null` cũng về `[]`); đổi cha thì về `[]`, chọn lại đúng cha cũ thì giữ nguyên.',
+    },
+    {
+      name: 'multiple',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Chọn NHIỀU mục con — chỉ bên con, bên cha vẫn chọn một. Bật thì `value` / giá trị form là mảng, mỗi lựa chọn là một chip có nút × để gỡ (Backspace khi ô tìm trống gỡ chip cuối). Bấm hoặc Enter trên một mục là bật/tắt nó, panel GIỮ MỞ và chữ đang tìm không bị xoá. Viết `[multiple]="true"`.',
     },
     {
       name: 'disabled',
@@ -750,7 +863,8 @@ export class HomeroomClassComponent {
       name: 'clearable',
       type: 'boolean',
       default: 'true',
-      description: 'Nút ✕ xoá giá trị CON. Bên cha không có nút xoá — chọn cha khác là đủ.',
+      description:
+        'Nút ✕ xoá giá trị CON (về `null`, hoặc `[]` khi `multiple`). Bên cha không có nút xoá — chọn cha khác là đủ.',
     },
     {
       name: 'autoOpenChild',
@@ -820,7 +934,8 @@ export class HomeroomClassComponent {
     {
       name: 'valueChange',
       type: 'any',
-      description: 'Sinh từ model `value` — phần "nửa sau" của `[(value)]`.',
+      description:
+        'Sinh từ model `value` — phần "nửa sau" của `[(value)]`. Phát MẢNG khi `multiple` bật.',
     },
     {
       name: 'disabledChange',
