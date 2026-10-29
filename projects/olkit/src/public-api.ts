@@ -27,6 +27,7 @@ export * from '@edmicro/olkit/button';
 export * from '@edmicro/olkit/button-group';
 export * from '@edmicro/olkit/card';
 export * from '@edmicro/olkit/carousel';
+export * from '@edmicro/olkit/cascade-select';
 export * from '@edmicro/olkit/chart';
 export * from '@edmicro/olkit/chat-bubble';
 export * from '@edmicro/olkit/clipboard';
@@ -68,6 +69,7 @@ export * from '@edmicro/olkit/tabs';
 export * from '@edmicro/olkit/timeline';
 export * from '@edmicro/olkit/toast';
 export * from '@edmicro/olkit/tooltip';
+export * from '@edmicro/olkit/tree';
 
 // Form components
 export * from '@edmicro/olkit/forms-shared';
