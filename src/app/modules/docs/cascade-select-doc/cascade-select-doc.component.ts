@@ -1,0 +1,876 @@
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import {
+  OlCascadeSelect,
+  type CascadeOption,
+  type CascadeSelectSize,
+  type CascadeSide,
+} from '@edmicro/olkit/cascade-select';
+import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
+import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
+import {
+  DocApiEvent,
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
+
+/** Khối 10–12 của một trường THPT. */
+const GRADE_OPTIONS: CascadeOption[] = [
+  { label: 'Khối 10', value: 10 },
+  { label: 'Khối 11', value: 11 },
+  { label: 'Khối 12', value: 12 },
+];
+
+/**
+ * MỌI lớp của MỌI khối trong một mảng — ô tự lọc theo khối đang chọn qua
+ * trường `parent` (giá trị mặc định của `parentKey`).
+ */
+const CLASS_OPTIONS: CascadeOption[] = [
+  { label: '10A1', value: 101, parent: 10 },
+  { label: '10A2', value: 102, parent: 10 },
+  { label: '10A3', value: 103, parent: 10 },
+  { label: '10D1', value: 104, parent: 10 },
+  { label: '11A1', value: 111, parent: 11 },
+  { label: '11A2', value: 112, parent: 11 },
+  { label: '11D1', value: 113, parent: 11 },
+  { label: '12A1', value: 121, parent: 12 },
+  { label: '12A2', value: 122, parent: 12 },
+  { label: '12D1', value: 123, parent: 12 },
+  { label: '12D2 (đã đủ sĩ số)', value: 124, parent: 12, disabled: true },
+];
+
+/**
+ * Trường lớn: 14 lớp mỗi khối (A1–A10, D1–D4) — đủ dài để ô tìm trong panel
+ * có ích. Mã lớp = khối × 100 + số thứ tự.
+ */
+const MANY_CLASS_OPTIONS: CascadeOption[] = [10, 11, 12].flatMap((grade) =>
+  [
+    ...Array.from({ length: 10 }, (_, i) => `A${i + 1}`),
+    ...Array.from({ length: 4 }, (_, i) => `D${i + 1}`),
+  ].map((suffix, i) => ({ label: `${grade}${suffix}`, value: grade * 100 + i + 1, parent: grade })),
+);
+
+/** Tỉnh / thành nơi học sinh dự thi — tên có dấu để thử tìm không dấu. */
+const PROVINCE_OPTIONS: CascadeOption[] = [
+  { label: 'Hà Nội', value: 'HN' },
+  { label: 'TP. Hồ Chí Minh', value: 'HCM' },
+  { label: 'Đà Nẵng', value: 'DN' },
+  { label: 'Hải Phòng', value: 'HP' },
+  { label: 'Cần Thơ', value: 'CT' },
+  { label: 'Thừa Thiên Huế', value: 'TTH' },
+  { label: 'Nghệ An', value: 'NA' },
+  { label: 'Thanh Hoá', value: 'TH' },
+];
+
+/** Quận / huyện mang mã tỉnh ở trường `province` — trang này đặt `parentKey="province"`. */
+const DISTRICT_OPTIONS: CascadeOption[] = [
+  { label: 'Ba Đình', value: 'HN-BD', province: 'HN' },
+  { label: 'Hoàn Kiếm', value: 'HN-HK', province: 'HN' },
+  { label: 'Cầu Giấy', value: 'HN-CG', province: 'HN' },
+  { label: 'Đống Đa', value: 'HN-DD', province: 'HN' },
+  { label: 'Hai Bà Trưng', value: 'HN-HBT', province: 'HN' },
+  { label: 'Quận 1', value: 'HCM-Q1', province: 'HCM' },
+  { label: 'Quận 3', value: 'HCM-Q3', province: 'HCM' },
+  { label: 'Bình Thạnh', value: 'HCM-BT', province: 'HCM' },
+  { label: 'Gò Vấp', value: 'HCM-GV', province: 'HCM' },
+  { label: 'Thủ Đức', value: 'HCM-TD', province: 'HCM' },
+  { label: 'Hải Châu', value: 'DN-HC', province: 'DN' },
+  { label: 'Thanh Khê', value: 'DN-TK', province: 'DN' },
+  { label: 'Sơn Trà', value: 'DN-ST', province: 'DN' },
+  { label: 'Ngũ Hành Sơn', value: 'DN-NHS', province: 'DN' },
+  { label: 'Hồng Bàng', value: 'HP-HB', province: 'HP' },
+  { label: 'Lê Chân', value: 'HP-LC', province: 'HP' },
+  { label: 'Ngô Quyền', value: 'HP-NQ', province: 'HP' },
+  { label: 'Ninh Kiều', value: 'CT-NK', province: 'CT' },
+  { label: 'Cái Răng', value: 'CT-CR', province: 'CT' },
+  { label: 'Phú Xuân', value: 'TTH-PX', province: 'TTH' },
+  { label: 'Thuận Hoá', value: 'TTH-TH', province: 'TTH' },
+  { label: 'Vinh', value: 'NA-V', province: 'NA' },
+  { label: 'Cửa Lò', value: 'NA-CL', province: 'NA' },
+  { label: 'Sầm Sơn', value: 'TH-SS', province: 'TH' },
+  { label: 'Bỉm Sơn', value: 'TH-BS', province: 'TH' },
+];
+
+@Component({
+  selector: 'app-cascade-select-doc',
+  standalone: true,
+  imports: [
+    ReactiveFormsModule,
+    OlCascadeSelect,
+    DocExampleComponent,
+    DocApiTableComponent,
+    DocPlaygroundComponent,
+    DocWhenToUseComponent,
+  ],
+  templateUrl: './cascade-select-doc.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class CascadeSelectDocComponent {
+  readonly gradeOptions = GRADE_OPTIONS;
+  readonly classOptions = CLASS_OPTIONS;
+  readonly provinceOptions = PROVINCE_OPTIONS;
+  readonly districtOptions = DISTRICT_OPTIONS;
+  readonly manyClassOptions = MANY_CLASS_OPTIONS;
+
+  readonly sizes: CascadeSelectSize[] = ['sm', 'base', 'lg', 'xl'];
+  /**
+   * `FloatingVariant` không được xuất lại từ `@edmicro/olkit/cascade-select`
+   * (nó nằm ở `forms-shared`), nên khai union tại chỗ.
+   */
+  readonly floatingVariants: ('outlined' | 'filled' | 'standard')[] = [
+    'outlined',
+    'filled',
+    'standard',
+  ];
+
+  // ── 1. Cơ bản ────────────────────────────────────────────────────
+  /** Chọn sẵn Khối 10 / 10A2 để ô hiện đúng như thiết kế ngay khi mở trang. */
+  readonly basicGrade = signal<number | null>(10);
+  readonly basicClass = signal<number | null>(102);
+  /** Bốn sự kiện gần nhất, mới nhất ở đầu. */
+  readonly eventLog = signal<string[]>([]);
+
+  logEvent(name: 'parentChange' | 'opened' | 'closed', payload: CascadeSide | number): void {
+    this.eventLog.update((log) => [`(${name}) → ${payload}`, ...log].slice(0, 4));
+  }
+
+  // ── 2. Reactive Forms ────────────────────────────────────────────
+  /**
+   * Form sửa hồ sơ chỉ lưu MÃ LỚP (112 = 11A2). Khối không có trong form —
+   * ô tự điền `formGrade` từ trường `parent` của mục con.
+   */
+  readonly classControl = new FormControl<number | null>(112);
+  /** App zoneless: đọc giá trị form qua signal để template cập nhật. */
+  readonly classControlValue = toSignal(this.classControl.valueChanges, {
+    initialValue: this.classControl.value,
+  });
+  readonly formGrade = signal<number | null>(null);
+  readonly formClassLabel = computed(
+    () => CLASS_OPTIONS.find((o) => o.value === this.classControlValue())?.label ?? '—',
+  );
+
+  /** Giả lập API trả về hồ sơ học sinh khác: chỉ có mã lớp 12A1. */
+  loadOtherStudent(): void {
+    this.classControl.setValue(121);
+  }
+
+  resetForm(): void {
+    this.classControl.reset(112);
+  }
+
+  // ── 5. Tìm ở danh sách cha ───────────────────────────────────────
+  readonly province = signal<string | null>(null);
+  readonly district = signal<string | null>(null);
+
+  // ── 4. Tìm trong panel ──────────────────────────────────────────────
+  readonly panelProvince = signal<string | null>('HN');
+  readonly panelDistrict = signal<string | null>(null);
+  readonly panelGrade = signal<number | null>(null);
+  readonly panelClass = signal<number | null>(null);
+
+  // ── 8. Không tự mở danh sách con ─────────────────────────────────
+  readonly manualGrade = signal<number | null>(null);
+  readonly manualClass = signal<number | null>(null);
+
+  // ── Mã mẫu ───────────────────────────────────────────────────────
+  readonly basicHtml = `<ol-cascade-select
+  label="Lớp"
+  [required]="true"
+  [floatingLabel]="true"
+  parentAriaLabel="Khối"
+  parentPlaceholder="Khối"
+  placeholder="Chọn lớp"
+  [parentOptions]="gradeOptions"
+  [options]="classOptions"
+  [(parentValue)]="grade"
+  [(value)]="classId"
+  (parentChange)="onGradeChange($event)"
+/>
+
+<p class="text-sm text-body">
+  Khối: {{ grade() ?? '—' }} · Mã lớp: {{ classId() ?? '—' }}
+</p>`;
+
+  readonly basicTs = `import { Component, signal } from '@angular/core';
+import { OlCascadeSelect, type CascadeOption } from '@edmicro/olkit/cascade-select';
+
+@Component({
+  selector: 'app-exam-room-class',
+  standalone: true,
+  imports: [OlCascadeSelect],
+  templateUrl: './exam-room-class.component.html',
+})
+export class ExamRoomClassComponent {
+  readonly gradeOptions: CascadeOption[] = [
+    { label: 'Khối 10', value: 10 },
+    { label: 'Khối 11', value: 11 },
+    { label: 'Khối 12', value: 12 },
+  ];
+
+  // Mọi lớp của mọi khối — mỗi lớp mang khối của nó ở trường "parent".
+  readonly classOptions: CascadeOption[] = [
+    { label: '10A1', value: 101, parent: 10 },
+    { label: '10A2', value: 102, parent: 10 },
+    { label: '11A1', value: 111, parent: 11 },
+    { label: '11A2', value: 112, parent: 11 },
+    { label: '12A1', value: 121, parent: 12 },
+    { label: '12D2 (đã đủ sĩ số)', value: 124, parent: 12, disabled: true },
+  ];
+
+  // Chọn sẵn Khối 10 / 10A2.
+  readonly grade = signal<number | null>(10);
+  readonly classId = signal<number | null>(102);
+
+  // Chỉ phát khi NGƯỜI DÙNG chọn khối; lớp đã chọn bị xoá theo.
+  onGradeChange(grade: number): void {
+    console.log('Đổi sang khối', grade);
+  }
+}`;
+
+  readonly reactiveHtml = `<ol-cascade-select
+  label="Lớp đang học"
+  parentAriaLabel="Khối"
+  [parentOptions]="gradeOptions"
+  [options]="classOptions"
+  [formControl]="classControl"
+  [(parentValue)]="grade"
+/>
+
+<p class="text-sm text-body">
+  Giá trị form: {{ classId() }} · Khối tự điền: {{ grade() }}
+</p>
+
+<button type="button" (click)="loadOtherStudent()">Nạp hồ sơ khác (lớp 12A1)</button>
+<button type="button" (click)="resetForm()">Đặt lại (lớp 11A2)</button>`;
+
+  readonly reactiveTs = `import { Component, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { OlCascadeSelect, type CascadeOption } from '@edmicro/olkit/cascade-select';
+
+@Component({
+  selector: 'app-student-profile-form',
+  standalone: true,
+  imports: [ReactiveFormsModule, OlCascadeSelect],
+  templateUrl: './student-profile-form.component.html',
+})
+export class StudentProfileFormComponent {
+  readonly gradeOptions: CascadeOption[] = [
+    { label: 'Khối 10', value: 10 },
+    { label: 'Khối 11', value: 11 },
+    { label: 'Khối 12', value: 12 },
+  ];
+  readonly classOptions: CascadeOption[] = [
+    { label: '11A2', value: 112, parent: 11 },
+    { label: '12A1', value: 121, parent: 12 },
+    // ...
+  ];
+
+  // Hồ sơ chỉ lưu MÃ LỚP. Khối không nằm trong form —
+  // ô tự điền nó từ trường "parent" của lớp 112.
+  readonly classControl = new FormControl<number | null>(112);
+
+  readonly grade = signal<number | null>(null); // -> 11 sau khi dựng
+
+  // App zoneless: đọc giá trị form qua signal để template cập nhật.
+  readonly classId = toSignal(this.classControl.valueChanges, {
+    initialValue: this.classControl.value,
+  });
+
+  loadOtherStudent(): void {
+    // Chỉ cần ghi mã lớp — khối tự nhảy sang 12.
+    this.classControl.setValue(121);
+  }
+
+  resetForm(): void {
+    this.classControl.reset(112);
+  }
+}`;
+
+  readonly searchHtml = `<ol-cascade-select
+  label="Quận / Huyện nơi dự thi"
+  parentAriaLabel="Tỉnh / Thành phố"
+  parentPlaceholder="Tỉnh / TP"
+  placeholder="Chọn quận / huyện"
+  [parentSearchable]="true"
+  parentKey="province"
+  [parentOptions]="provinceOptions"
+  [options]="districtOptions"
+  [(parentValue)]="province"
+  [(value)]="district"
+/>`;
+
+  readonly searchTs = `import { Component, signal } from '@angular/core';
+import { OlCascadeSelect, type CascadeOption } from '@edmicro/olkit/cascade-select';
+
+@Component({
+  selector: 'app-exam-location',
+  standalone: true,
+  imports: [OlCascadeSelect],
+  templateUrl: './exam-location.component.html',
+})
+export class ExamLocationComponent {
+  readonly provinceOptions: CascadeOption[] = [
+    { label: 'Hà Nội', value: 'HN' },
+    { label: 'TP. Hồ Chí Minh', value: 'HCM' },
+    { label: 'Đà Nẵng', value: 'DN' },
+    { label: 'Thanh Hoá', value: 'TH' },
+    // ...
+  ];
+
+  // Mục con mang mã tỉnh ở trường "province" -> parentKey="province".
+  readonly districtOptions: CascadeOption[] = [
+    { label: 'Cầu Giấy', value: 'HN-CG', province: 'HN' },
+    { label: 'Hải Châu', value: 'DN-HC', province: 'DN' },
+    { label: 'Sầm Sơn', value: 'TH-SS', province: 'TH' },
+    // ...
+  ];
+
+  readonly province = signal<string | null>(null);
+  readonly district = signal<string | null>(null);
+}`;
+
+  readonly floatingHtml = `<!-- Có giá trị: nhãn nổi lên viền / hàng trên -->
+<ol-cascade-select label="Lớp" [required]="true" [floatingLabel]="true" floatingVariant="outlined" [parentOptions]="gradeOptions" [options]="classOptions" [parentValue]="10" [value]="102" />
+<ol-cascade-select label="Lớp" [required]="true" [floatingLabel]="true" floatingVariant="filled" [parentOptions]="gradeOptions" [options]="classOptions" [parentValue]="10" [value]="102" />
+<ol-cascade-select label="Lớp" [required]="true" [floatingLabel]="true" floatingVariant="standard" [parentOptions]="gradeOptions" [options]="classOptions" [parentValue]="10" [value]="102" />
+
+<!-- Trống: nhãn nằm yên đè lên chữ bên cha, hai placeholder ẩn -->
+<ol-cascade-select label="Lớp" [required]="true" [floatingLabel]="true" floatingVariant="outlined" [parentOptions]="gradeOptions" [options]="classOptions" />`;
+
+  readonly floatingTs = `import { Component } from '@angular/core';
+import { OlCascadeSelect, type CascadeOption } from '@edmicro/olkit/cascade-select';
+
+@Component({
+  selector: 'app-cascade-floating',
+  standalone: true,
+  imports: [OlCascadeSelect],
+  templateUrl: './cascade-floating.component.html',
+})
+export class CascadeFloatingComponent {
+  readonly gradeOptions: CascadeOption[] = [
+    { label: 'Khối 10', value: 10 },
+    { label: 'Khối 11', value: 11 },
+    { label: 'Khối 12', value: 12 },
+  ];
+  readonly classOptions: CascadeOption[] = [
+    { label: '10A1', value: 101, parent: 10 },
+    { label: '10A2', value: 102, parent: 10 },
+    // ...
+  ];
+}`;
+
+  readonly panelSearchHtml = `<!-- Icon kính lúp mặc định ở đầu ô tìm -->
+<ol-cascade-select
+  label="Quận / Huyện nơi dự thi"
+  parentAriaLabel="Tỉnh / Thành phố"
+  searchPosition="panel"
+  [parentSearchable]="true"
+  [searchable]="true"
+  parentKey="province"
+  [parentOptions]="provinceOptions"
+  [options]="districtOptions"
+  [(parentValue)]="province"
+  [(value)]="district"
+/>
+
+<!-- Chữ "Lọc:" thay icon: phải đặt searchIcon="" thì searchPrefix mới hiện -->
+<ol-cascade-select
+  label="Lớp"
+  parentAriaLabel="Khối"
+  searchPosition="panel"
+  [parentSearchable]="true"
+  [searchable]="true"
+  searchIcon=""
+  searchPrefix="Lọc:"
+  searchPlaceholder="Tên lớp, ví dụ 11a7"
+  [parentOptions]="gradeOptions"
+  [options]="classOptions"
+  [(parentValue)]="grade"
+  [(value)]="classId"
+/>`;
+
+  readonly panelSearchTs = `import { Component, signal } from '@angular/core';
+import { OlCascadeSelect, type CascadeOption } from '@edmicro/olkit/cascade-select';
+
+@Component({
+  selector: 'app-cascade-panel-search',
+  standalone: true,
+  imports: [OlCascadeSelect],
+  templateUrl: './cascade-panel-search.component.html',
+})
+export class CascadePanelSearchComponent {
+  readonly provinceOptions: CascadeOption[] = [/* Hà Nội, TP. Hồ Chí Minh, Đà Nẵng, ... */];
+  readonly districtOptions: CascadeOption[] = [/* { label: 'Cầu Giấy', value: 'HN-CG', province: 'HN' }, ... */];
+
+  // 14 lớp mỗi khối (A1–A10, D1–D4).
+  readonly gradeOptions: CascadeOption[] = [/* Khối 10–12 */];
+  readonly classOptions: CascadeOption[] = [10, 11, 12].flatMap((grade) =>
+    ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'A9', 'A10', 'D1', 'D2', 'D3', 'D4'].map(
+      (suffix, i) => ({ label: grade + suffix, value: grade * 100 + i + 1, parent: grade }),
+    ),
+  );
+
+  readonly province = signal<string | null>('HN');
+  readonly district = signal<string | null>(null);
+  readonly grade = signal<number | null>(null);
+  readonly classId = signal<number | null>(null);
+}`;
+
+  readonly sizesHtml = `<ol-cascade-select size="sm" label="Lớp (sm)" [parentOptions]="gradeOptions" [options]="classOptions" [parentValue]="10" [value]="102" />
+<ol-cascade-select size="base" label="Lớp (base)" [parentOptions]="gradeOptions" [options]="classOptions" [parentValue]="10" [value]="102" />
+<ol-cascade-select size="lg" label="Lớp (lg)" [parentOptions]="gradeOptions" [options]="classOptions" [parentValue]="10" [value]="102" />
+<ol-cascade-select size="xl" label="Lớp (xl)" [parentOptions]="gradeOptions" [options]="classOptions" [parentValue]="10" [value]="102" />`;
+
+  readonly sizesTs = `import { Component } from '@angular/core';
+import { OlCascadeSelect, type CascadeOption } from '@edmicro/olkit/cascade-select';
+
+@Component({
+  selector: 'app-cascade-sizes',
+  standalone: true,
+  imports: [OlCascadeSelect],
+  templateUrl: './cascade-sizes.component.html',
+})
+export class CascadeSizesComponent {
+  readonly gradeOptions: CascadeOption[] = [{ label: 'Khối 10', value: 10 } /* ... */];
+  readonly classOptions: CascadeOption[] = [{ label: '10A2', value: 102, parent: 10 } /* ... */];
+}`;
+
+  readonly statesHtml = `<!-- Lỗi: chưa chọn lớp -->
+<ol-cascade-select
+  label="Lớp dự thi thử"
+  [required]="true"
+  state="error"
+  helperText="Chọn lớp để xếp phòng thi thử THPT."
+  [parentOptions]="gradeOptions"
+  [options]="classOptions"
+  [parentValue]="12"
+/>
+
+<!-- Thành công -->
+<ol-cascade-select
+  label="Lớp dự thi thử"
+  state="success"
+  helperText="Đã xếp 12A1 vào phòng thi số 3."
+  [parentOptions]="gradeOptions"
+  [options]="classOptions"
+  [value]="121"
+/>
+
+<!-- Vô hiệu -->
+<ol-cascade-select
+  label="Lớp (đã chốt hồ sơ)"
+  [disabled]="true"
+  helperText="Hồ sơ đã nộp — liên hệ giáo viên chủ nhiệm để đổi lớp."
+  [parentOptions]="gradeOptions"
+  [options]="classOptions"
+  [value]="112"
+/>`;
+
+  readonly statesTs = `import { Component } from '@angular/core';
+import { OlCascadeSelect, type CascadeOption } from '@edmicro/olkit/cascade-select';
+
+@Component({
+  selector: 'app-cascade-states',
+  standalone: true,
+  imports: [OlCascadeSelect],
+  templateUrl: './cascade-states.component.html',
+})
+export class CascadeStatesComponent {
+  readonly gradeOptions: CascadeOption[] = [/* Khối 10–12 */];
+  readonly classOptions: CascadeOption[] = [/* 10A1 ... 12D2 */];
+}`;
+
+  readonly manualHtml = `<ol-cascade-select
+  label="Lớp chủ nhiệm"
+  parentAriaLabel="Khối"
+  [autoOpenChild]="false"
+  [parentOptions]="gradeOptions"
+  [options]="classOptions"
+  [(parentValue)]="grade"
+  [(value)]="classId"
+/>`;
+
+  readonly manualTs = `import { Component, signal } from '@angular/core';
+import { OlCascadeSelect, type CascadeOption } from '@edmicro/olkit/cascade-select';
+
+@Component({
+  selector: 'app-homeroom-class',
+  standalone: true,
+  imports: [OlCascadeSelect],
+  templateUrl: './homeroom-class.component.html',
+})
+export class HomeroomClassComponent {
+  readonly gradeOptions: CascadeOption[] = [/* Khối 10–12 */];
+  readonly classOptions: CascadeOption[] = [/* 10A1 ... 12D2 */];
+
+  readonly grade = signal<number | null>(null);
+  readonly classId = signal<number | null>(null);
+}`;
+
+  // ── Playground ───────────────────────────────────────────────────
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'label', type: 'text', value: 'Lớp', default: '' },
+    // Mặc định dựng đúng ảnh thiết kế: nhãn nổi viền, "Lớp *", Khối 10 / 10A2.
+    { name: 'floatingLabel', type: 'boolean', value: true, default: false },
+    {
+      name: 'floatingVariant',
+      type: 'select',
+      options: ['outlined', 'filled', 'standard'],
+      value: 'outlined',
+      default: 'outlined',
+    },
+    {
+      name: 'size',
+      type: 'select',
+      options: ['sm', 'base', 'lg', 'xl'],
+      value: 'base',
+      default: 'base',
+    },
+    {
+      name: 'state',
+      type: 'select',
+      options: ['default', 'error', 'success'],
+      value: 'default',
+      default: 'default',
+    },
+    { name: 'searchable', type: 'boolean', value: true, default: true },
+    { name: 'parentSearchable', type: 'boolean', value: false, default: false },
+    { name: 'clearable', type: 'boolean', value: true, default: true },
+    { name: 'disabled', type: 'boolean', value: false, default: false },
+    { name: 'required', type: 'boolean', value: true, default: false },
+    { name: 'autoOpenChild', type: 'boolean', value: true, default: true },
+    /**
+     * `number` chứ không `select`: ô `<select>` của playground trả CHUỖI
+     * ("11"), mà giá trị Khối trong dữ liệu là SỐ — so `===` không khớp, ô
+     * hiện "11" trần và danh sách Lớp rỗng.
+     */
+    {
+      name: 'parentValue',
+      label: 'parentValue (Khối)',
+      type: 'number',
+      value: 10,
+      min: 10,
+      max: 12,
+    },
+    {
+      name: 'searchPosition',
+      type: 'select',
+      options: ['inline', 'panel'],
+      value: 'inline',
+      default: 'inline',
+    },
+    {
+      name: 'searchIcon',
+      type: 'text',
+      value: 'magnifer',
+      default: 'magnifer',
+      hint: 'Chỉ hiện khi searchPosition = panel. Để trống thì dùng searchPrefix.',
+    },
+    {
+      name: 'searchPrefix',
+      type: 'text',
+      value: '',
+      default: '',
+      hint: 'Chỉ hiện khi searchIcon trống, ví dụ "Lọc:".',
+    },
+    { name: 'helperText', type: 'text', value: '', default: '' },
+    { name: 'parentAriaLabel', type: 'text', value: 'Khối', default: '' },
+    { name: 'parentPlaceholder', type: 'text', value: 'Chọn...', default: 'Chọn...' },
+    { name: 'placeholder', type: 'text', value: 'Chọn lớp', default: 'Chọn...' },
+    { name: 'searchPlaceholder', type: 'text', value: 'Tìm kiếm...', default: 'Tìm kiếm...' },
+    { name: 'emptyText', type: 'text', value: 'Không có dữ liệu', default: 'Không có dữ liệu' },
+    // Ba khoá dưới phải khớp dữ liệu của bản xem trước (label · value · parent);
+    // đổi đi thì danh sách rỗng — đúng là điều chúng làm.
+    { name: 'parentKey', type: 'text', value: 'parent', default: 'parent' },
+    { name: 'labelKey', type: 'text', value: 'label', default: 'label' },
+    { name: 'valueKey', type: 'text', value: 'value', default: 'value' },
+  ];
+
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay — lệch nhau thì khoá thiếu ra
+   * `undefined` và đè mất giá trị mặc định của input (BUG-009).
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
+
+  /**
+   * Lớp đi kèm Khối đang chọn ở playground (10 → 10A2, 11 → 11A2, 12 → 12A1).
+   * Suy từ `parentValue` thay vì một control riêng: hai control độc lập cho
+   * phép dựng cặp lệch "Khối 11 | 10A2".
+   */
+  readonly pgClassValue = computed(
+    () => ({ 10: 102, 11: 112, 12: 121 })[this.pgState()['parentValue'] as 10 | 11 | 12] ?? null,
+  );
+
+  // ── API ──────────────────────────────────────────────────────────
+  readonly apiProperties: DocApiProperty[] = [
+    {
+      name: 'parentOptions',
+      type: 'CascadeOption[]',
+      default: '[]',
+      description: 'Danh sách cha, ví dụ các Khối hoặc Tỉnh / Thành phố.',
+    },
+    {
+      name: 'options',
+      type: 'CascadeOption[]',
+      default: '[]',
+      description:
+        'TOÀN BỘ mục con của mọi cha (mọi Lớp của mọi Khối). Ô tự lọc theo `parentValue` qua trường `parentKey`. Chưa chọn cha thì danh sách con rỗng.',
+    },
+    {
+      name: 'parentKey',
+      type: 'string',
+      default: "'parent'",
+      description:
+        'Tên trường trên mục con chứa giá trị cha, ví dụ `{ label: "10A2", value: 102, parent: 10 }`.',
+    },
+    {
+      name: 'labelKey',
+      type: 'string',
+      default: "'label'",
+      description: 'Trường dùng làm nhãn hiển thị — áp cho cả danh sách cha lẫn con.',
+    },
+    {
+      name: 'valueKey',
+      type: 'string',
+      default: "'value'",
+      description: 'Trường dùng làm giá trị — áp cho cả danh sách cha lẫn con.',
+    },
+    {
+      name: 'parentValue',
+      type: 'model<any>',
+      default: 'null',
+      description:
+        'Giá trị cha, hai chiều qua `[(parentValue)]`. KHÔNG đi qua form. Tự được điền khi chỉ có giá trị con (form sửa chỉ lưu mã lớp).',
+    },
+    {
+      name: 'value',
+      type: 'model<any>',
+      default: 'null',
+      description:
+        'Giá trị con, hai chiều qua `[(value)]`. Đây cũng là giá trị ControlValueAccessor báo lên `formControl` / `formControlName`. Bị xoá khi người dùng chọn một cha khác.',
+    },
+    {
+      name: 'disabled',
+      type: 'model<boolean>',
+      default: 'false',
+      description:
+        'Vô hiệu cả hai bên. Form đặt qua `setDisabledState` (`control.disable()`), hoặc bind thẳng `[disabled]="true"`.',
+    },
+    {
+      name: 'label',
+      type: 'string',
+      default: "''",
+      description: 'Nhãn phía trên khung ô, ví dụ "Lớp". Cũng là tên trợ năng của trigger con.',
+    },
+    {
+      name: 'required',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Hiện dấu * cạnh nhãn và đặt `aria-required`. Viết `[required]="true"` — thuộc tính trần không qua được kiểm tra template chặt.',
+    },
+    {
+      name: 'helperText',
+      type: 'string',
+      default: "''",
+      description: 'Dòng gợi ý dưới ô; đổi màu theo `state` và được nối vào `aria-describedby`.',
+    },
+    {
+      name: 'ariaLabel',
+      type: 'string',
+      default: "''",
+      description: 'Tên trợ năng của cả ô khi không có `label`; cũng là tên của trigger con.',
+    },
+    {
+      name: 'parentAriaLabel',
+      type: 'string',
+      default: "''",
+      description:
+        'Tên trợ năng của trigger CHA, ví dụ "Khối". Bỏ trống thì suy từ `label`/`ariaLabel` thành "Lớp (cấp trên)".',
+    },
+    {
+      name: 'size',
+      type: "'sm' | 'base' | 'lg' | 'xl'",
+      default: "'base'",
+      description: 'Chiều cao, cỡ chữ và lề trong — lấy từ thang cỡ chung của ô nhập.',
+    },
+    {
+      name: 'state',
+      type: "'default' | 'error' | 'success'",
+      default: "'default'",
+      description: 'Màu viền, nền, vòng focus và màu `helperText`.',
+    },
+    {
+      name: 'floatingLabel',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Nhãn nổi: `label` nằm TRONG khung, nổi lên khi focus, mở danh sách hoặc đã có lựa chọn (cha HOẶC con). Nằm yên thì đứng đúng chỗ chữ của trigger cha và hai placeholder bị ẩn. Giữ nhãn ngắn — trigger cha lúc nằm yên chỉ rộng bằng `parentPlaceholder`.',
+    },
+    {
+      name: 'floatingVariant',
+      type: "'outlined' | 'filled' | 'standard'",
+      default: "'outlined'",
+      description:
+        'Kiểu nhãn nổi (Figma Bordered / With background / Default). `outlined` khoét nhãn vào viền trên; `filled` và `standard` thêm một hàng nhãn 20px phía trên khung. Chỉ có tác dụng khi `floatingLabel` bật. Kiểu `FloatingVariant` không được xuất lại từ entry này.',
+    },
+    {
+      name: 'parentPlaceholder',
+      type: 'string',
+      default: "'Chọn...'",
+      description: 'Chữ hiện ở bên cha khi chưa chọn.',
+    },
+    {
+      name: 'placeholder',
+      type: 'string',
+      default: "'Chọn...'",
+      description: 'Chữ hiện ở bên con khi chưa chọn.',
+    },
+    {
+      name: 'parentSearchable',
+      type: 'boolean',
+      default: 'false',
+      description: 'Ô tìm ở danh sách cha. Mặc định tắt vì danh sách cha thường ngắn (vài Khối).',
+    },
+    {
+      name: 'searchable',
+      type: 'boolean',
+      default: 'true',
+      description: 'Ô tìm ở danh sách con. Tìm không phân biệt hoa thường và bỏ dấu tiếng Việt.',
+    },
+    {
+      name: 'clearable',
+      type: 'boolean',
+      default: 'true',
+      description: 'Nút ✕ xoá giá trị CON. Bên cha không có nút xoá — chọn cha khác là đủ.',
+    },
+    {
+      name: 'autoOpenChild',
+      type: 'boolean',
+      default: 'true',
+      description:
+        'Chọn cha xong thì mở luôn danh sách con. `false` thì đóng panel và trả focus về trigger cha.',
+    },
+    {
+      name: 'emptyText',
+      type: 'string',
+      default: "'Không có dữ liệu'",
+      description: 'Chữ hiện khi danh sách đang mở rỗng (chưa chọn cha, hoặc tìm không ra).',
+    },
+    {
+      name: 'searchPlaceholder',
+      type: 'string',
+      default: "'Tìm kiếm...'",
+      description: 'Chữ gợi ý trong ô tìm, cũng là tên trợ năng của ô tìm.',
+    },
+    {
+      name: 'searchPosition',
+      type: "'inline' | 'panel'",
+      default: "'inline'",
+      description:
+        'Chỗ đặt ô tìm khi danh sách mở, áp cho bên nào tìm được (`parentSearchable` / `searchable`). `inline`: gõ thẳng trên trigger, thay chỗ nhãn đang chọn. `panel`: ô tìm nằm ở đầu danh sách, trigger vẫn giữ nhãn đang chọn — cùng lối `ol-select`.',
+    },
+    {
+      name: 'searchIcon',
+      type: 'string',
+      default: "'magnifer'",
+      description:
+        'Icon đầu ô tìm khi `searchPosition="panel"`. Đặt `\'\'` để bỏ icon (và để `searchPrefix` được hiện).',
+    },
+    {
+      name: 'searchPrefix',
+      type: 'string',
+      default: "''",
+      description:
+        'Chữ đầu ô tìm trong panel thay cho icon, ví dụ "Lọc:". Bị bỏ qua khi `searchIcon` còn giá trị.',
+    },
+  ];
+
+  readonly apiEvents: DocApiEvent[] = [
+    {
+      name: 'parentChange',
+      type: 'output<any>',
+      description:
+        'Người dùng CHỌN một cha khác. Không phát khi cha được tự điền từ giá trị con, cũng không phát khi chọn lại đúng cha cũ.',
+    },
+    {
+      name: 'opened',
+      type: "output<CascadeSide>  ('parent' | 'child')",
+      description:
+        'Panel mở, kèm bên đang mở. Chuyển thẳng từ cha sang con (autoOpenChild) không phát lại.',
+    },
+    {
+      name: 'closed',
+      type: "output<CascadeSide>  ('parent' | 'child')",
+      description: 'Panel đóng, kèm bên vừa đóng.',
+    },
+    {
+      name: 'parentValueChange',
+      type: 'any',
+      description: 'Sinh từ model `parentValue` — phần "nửa sau" của `[(parentValue)]`.',
+    },
+    {
+      name: 'valueChange',
+      type: 'any',
+      description: 'Sinh từ model `value` — phần "nửa sau" của `[(value)]`.',
+    },
+    {
+      name: 'disabledChange',
+      type: 'boolean',
+      description: 'Sinh từ model `disabled`.',
+    },
+  ];
+
+  readonly optionShape: DocApiProperty[] = [
+    { name: 'label', type: 'string', description: 'Nhãn hiển thị (đọc theo `labelKey`).' },
+    { name: 'value', type: 'any', description: 'Giá trị (đọc theo `valueKey`).' },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Mục không chọn được; phím ↑/↓ bỏ qua nó.',
+    },
+    {
+      name: '[parentKey]',
+      type: 'any',
+      description:
+        'Chỉ ở mục CON: giá trị của cha. Tên trường là giá trị của input `parentKey` (mặc định `parent`).',
+    },
+    {
+      name: '[key: string]',
+      type: 'any',
+      description: 'Trường tuỳ ý khác, ví dụ sĩ số hay mã giáo viên chủ nhiệm.',
+    },
+  ];
+
+  readonly exportedTypes: DocApiProperty[] = [
+    {
+      name: 'CascadeOption',
+      type: 'interface',
+      description: 'Một mục của danh sách cha hoặc con — xem bảng trên.',
+    },
+    {
+      name: 'CascadeSide',
+      type: "'parent' | 'child'",
+      description: 'Bên đang mở; là giá trị phát ra của `opened` / `closed`.',
+    },
+    {
+      name: 'CascadeSelectSize',
+      type: "'sm' | 'base' | 'lg' | 'xl'",
+      description: 'Kiểu của input `size`.',
+    },
+    {
+      name: 'CascadeSelectState',
+      type: "'default' | 'error' | 'success'",
+      description: 'Kiểu của input `state`.',
+    },
+  ];
+}

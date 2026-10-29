@@ -1,0 +1,424 @@
+<header class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">
+      Chọn liên kết (Cascade Select)
+    </h1>
+  </div>
+  <p class="text-base text-body leading-relaxed">
+    MỘT khung ô chứa HAI danh sách nối nhau, ngăn bằng một vạch:
+    <code class="text-sm">Khối 10 ⌄ | 10A2 ⌄</code>. Chọn bên trái (Khối) thì bên phải (Lớp) chỉ còn
+    các lớp của khối đó. Giá trị form là giá trị CON; giá trị cha đi qua
+    <code class="text-sm">[(parentValue)]</code> và tự được điền khi form chỉ lưu mã lớp.
+  </p>
+</header>
+
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-cascade-select"
+  description='Đổi thuộc tính bên phải để xem thay đổi tức thì. Mặc định dựng đúng thiết kế: nhãn nổi viền "Lớp *", Khối 10 / 10A2. Đổi parentValue thì lớp đi kèm đổi theo.'
+  tag="ol-cascade-select"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <div class="w-full max-w-sm">
+    <ol-cascade-select
+      [parentOptions]="gradeOptions"
+      [options]="classOptions"
+      [label]="$any(pgState()['label'])"
+      [size]="$any(pgState()['size'])"
+      [state]="$any(pgState()['state'])"
+      [searchable]="$any(pgState()['searchable'])"
+      [parentSearchable]="$any(pgState()['parentSearchable'])"
+      [clearable]="$any(pgState()['clearable'])"
+      [disabled]="$any(pgState()['disabled'])"
+      [required]="$any(pgState()['required'])"
+      [autoOpenChild]="$any(pgState()['autoOpenChild'])"
+      [parentValue]="$any(pgState()['parentValue'])"
+      [helperText]="$any(pgState()['helperText'])"
+      [parentAriaLabel]="$any(pgState()['parentAriaLabel'])"
+      [parentPlaceholder]="$any(pgState()['parentPlaceholder'])"
+      [placeholder]="$any(pgState()['placeholder'])"
+      [searchPlaceholder]="$any(pgState()['searchPlaceholder'])"
+      [emptyText]="$any(pgState()['emptyText'])"
+      [parentKey]="$any(pgState()['parentKey'])"
+      [labelKey]="$any(pgState()['labelKey'])"
+      [valueKey]="$any(pgState()['valueKey'])"
+      [floatingLabel]="$any(pgState()['floatingLabel'])"
+      [floatingVariant]="$any(pgState()['floatingVariant'])"
+      [searchPosition]="$any(pgState()['searchPosition'])"
+      [searchIcon]="$any(pgState()['searchIcon'])"
+      [searchPrefix]="$any(pgState()['searchPrefix'])"
+      [value]="pgClassValue()"
+    />
+  </div>
+</app-doc-playground>
+
+<app-doc-when-to-use
+  summary="Hai danh sách liên kết: chọn danh sách thứ nhất để thu hẹp danh sách thứ hai."
+  [useWhen]="[
+    'Khối → Lớp khi xếp phòng thi thử, giao bài, lọc bảng điểm',
+    'Tỉnh / Thành phố → Quận / Huyện trong hồ sơ dự thi THPT',
+    'Môn học → Chuyên đề khi tạo đề luyện tập',
+    'Form chỉ lưu mã của mục con, mục cha cần suy ra để hiển thị',
+  ]"
+  [avoidWhen]="[
+    'Chỉ có một danh sách phẳng',
+    'Cây nhiều hơn hai cấp (Khối → Lớp → Nhóm học tập)',
+    'Hai danh sách độc lập, chọn bên này không lọc bên kia',
+  ]"
+  [alternatives]="[
+    { label: 'Select', route: '/select', reason: 'một danh sách đơn' },
+    { label: 'Tree', route: '/tree', reason: 'phân cấp sâu hơn hai tầng' },
+  ]"
+/>
+
+<!-- 1. Cơ bản -->
+<app-doc-example
+  title="1. Khối / Lớp cơ bản"
+  description='Đúng thiết kế: nhãn nổi kiểu outlined "Lớp *" khoét vào viền trên, chọn sẵn Khối 10 / 10A2. Chọn Khối khác thì ô Lớp bị xoá và danh sách lớp tự mở. Mở danh sách bằng ↓ hoặc Enter, di chuyển bằng ↑ / ↓, chọn bằng Enter, đóng bằng Escape. Khi danh sách đang đóng, ← / → chuyển qua lại giữa trigger Khối và trigger Lớp. Lớp 12D2 bị vô hiệu (disabled: true) nên phím mũi tên bỏ qua nó.'
+  [htmlCode]="basicHtml"
+  [tsCode]="basicTs"
+>
+  <div class="w-full max-w-sm space-y-3 py-2">
+    <ol-cascade-select
+      label="Lớp"
+      [required]="true"
+      [floatingLabel]="true"
+      parentAriaLabel="Khối"
+      parentPlaceholder="Khối"
+      placeholder="Chọn lớp"
+      [parentOptions]="gradeOptions"
+      [options]="classOptions"
+      [(parentValue)]="basicGrade"
+      [(value)]="basicClass"
+      (parentChange)="logEvent('parentChange', $event)"
+      (opened)="logEvent('opened', $event)"
+      (closed)="logEvent('closed', $event)"
+    />
+    <p class="text-sm text-body">
+      Khối: <span class="font-semibold text-heading">{{ basicGrade() ?? '—' }}</span> · Mã lớp:
+      <span class="font-semibold text-heading">{{ basicClass() ?? '—' }}</span>
+    </p>
+    <div class="rounded-base border border-default bg-neutral-secondary p-3">
+      <p class="mb-1 text-xs font-semibold text-heading">Sự kiện gần nhất</p>
+      @if (eventLog().length === 0) {
+        <p class="text-xs text-body-subtle">Chưa có — mở ô Khối để bắt đầu.</p>
+      } @else {
+        <ul class="space-y-0.5 font-mono text-xs text-body">
+          @for (entry of eventLog(); track $index) {
+            <li>{{ entry }}</li>
+          }
+        </ul>
+      }
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 2. Reactive Forms -->
+<app-doc-example
+  title="2. Reactive Forms — form chỉ lưu mã lớp"
+  description="Hồ sơ học sinh chỉ lưu classId = 112. Khối không có trong form, nhưng ô tự tra lớp 112 → trường parent = 11 và điền Khối 11. Bấm 'Nạp hồ sơ khác' để ghi 121 vào form: Khối tự nhảy sang 12. Chọn một khối khác bằng tay thì giá trị form về null."
+  [htmlCode]="reactiveHtml"
+  [tsCode]="reactiveTs"
+>
+  <div class="w-full max-w-sm space-y-3 py-2">
+    <ol-cascade-select
+      label="Lớp đang học"
+      parentAriaLabel="Khối"
+      [parentOptions]="gradeOptions"
+      [options]="classOptions"
+      [formControl]="classControl"
+      [(parentValue)]="formGrade"
+    />
+    <dl class="grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
+      <dt class="text-body">Giá trị form</dt>
+      <dd class="font-mono font-semibold text-heading">
+        {{ classControlValue() ?? 'null' }} ({{ formClassLabel() }})
+      </dd>
+      <dt class="text-body">Khối tự điền</dt>
+      <dd class="font-mono font-semibold text-heading">{{ formGrade() ?? 'null' }}</dd>
+    </dl>
+    <div class="flex flex-wrap gap-2">
+      <button
+        type="button"
+        class="rounded-base border border-default bg-neutral-primary px-3 py-1.5 text-sm font-medium text-heading hover:bg-neutral-secondary"
+        (click)="loadOtherStudent()"
+      >
+        Nạp hồ sơ khác (lớp 12A1)
+      </button>
+      <button
+        type="button"
+        class="rounded-base border border-default bg-neutral-primary px-3 py-1.5 text-sm font-medium text-heading hover:bg-neutral-secondary"
+        (click)="resetForm()"
+      >
+        Đặt lại (lớp 11A2)
+      </button>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 3. Nhãn nổi -->
+<app-doc-example
+  title="3. Nhãn nổi (Floating label)"
+  description='Ba kiểu floatingVariant: outlined khoét nhãn vào viền trên; filled và standard thêm một hàng nhãn 20px phía trên khung. Hàng dưới là ô trống: nhãn nằm yên đè lên chữ bên cha và cả hai placeholder bị ẩn; nhãn nổi lên khi focus, mở danh sách hoặc có lựa chọn. Giữ nhãn ngắn ("Lớp", "Khu vực"): lúc nằm yên trigger cha chỉ rộng bằng parentPlaceholder, nhãn dài sẽ tràn qua vạch ngăn.'
+  [htmlCode]="floatingHtml"
+  [tsCode]="floatingTs"
+>
+  <div class="grid w-full grid-cols-1 gap-x-4 gap-y-5 py-2 sm:grid-cols-3">
+    @for (v of floatingVariants; track v) {
+      <div class="space-y-1">
+        <p class="font-mono text-xs text-body-subtle">{{ v }}</p>
+        <ol-cascade-select
+          label="Lớp"
+          [required]="true"
+          [floatingLabel]="true"
+          [floatingVariant]="v"
+          parentAriaLabel="Khối"
+          [parentOptions]="gradeOptions"
+          [options]="classOptions"
+          [parentValue]="10"
+          [value]="102"
+        />
+      </div>
+    }
+    <div class="space-y-1">
+      <p class="font-mono text-xs text-body-subtle">outlined · trống</p>
+      <ol-cascade-select
+        label="Lớp"
+        [required]="true"
+        [floatingLabel]="true"
+        floatingVariant="outlined"
+        parentAriaLabel="Khối"
+        [parentOptions]="gradeOptions"
+        [options]="classOptions"
+      />
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 4. Tìm trong panel -->
+<app-doc-example
+  title="4. Tìm trong panel (searchPosition)"
+  description='searchPosition="inline" (mặc định): gõ thẳng trên trigger, chữ gõ THAY CHỖ nhãn đang chọn. searchPosition="panel": ô tìm nằm ở đầu danh sách, trigger vẫn giữ nhãn đang chọn — hợp khi danh sách dài và người dùng cần thấy mình đang ở Tỉnh / Khối nào. Một input áp cho cả hai bên tìm được. ↑ / ↓ / Enter / Escape chạy ngay trong ô tìm của panel. Ô thứ hai đặt searchIcon="" và searchPrefix="Lọc:" — chữ chỉ hiện khi icon trống.'
+  [htmlCode]="panelSearchHtml"
+  [tsCode]="panelSearchTs"
+>
+  <div class="grid w-full max-w-md gap-5 py-2">
+    <ol-cascade-select
+      label="Quận / Huyện nơi dự thi"
+      parentAriaLabel="Tỉnh / Thành phố"
+      searchPosition="panel"
+      [parentSearchable]="true"
+      [searchable]="true"
+      parentKey="province"
+      [parentOptions]="provinceOptions"
+      [options]="districtOptions"
+      [(parentValue)]="panelProvince"
+      [(value)]="panelDistrict"
+    />
+    <ol-cascade-select
+      label="Lớp"
+      parentAriaLabel="Khối"
+      searchPosition="panel"
+      [parentSearchable]="true"
+      [searchable]="true"
+      searchIcon=""
+      searchPrefix="Lọc:"
+      searchPlaceholder="Tên lớp, ví dụ 11a7"
+      [parentOptions]="gradeOptions"
+      [options]="manyClassOptions"
+      [(parentValue)]="panelGrade"
+      [(value)]="panelClass"
+    />
+  </div>
+</app-doc-example>
+
+<!-- 5. Tìm ở danh sách cha -->
+<app-doc-example
+  title="5. Tìm ở danh sách cha (Tỉnh → Quận / Huyện)"
+  description="Danh sách tỉnh dài nên bật [parentSearchable]=&quot;true&quot;. Tìm bỏ dấu và không phân biệt hoa thường: gõ 'da nang' ra Đà Nẵng, 'thanh hoa' ra Thanh Hoá, 'cau giay' ra Cầu Giấy. Mục con mang mã tỉnh ở trường province nên đặt parentKey=&quot;province&quot;."
+  [htmlCode]="searchHtml"
+  [tsCode]="searchTs"
+>
+  <div class="w-full max-w-md space-y-3 py-2">
+    <ol-cascade-select
+      label="Quận / Huyện nơi dự thi"
+      parentAriaLabel="Tỉnh / Thành phố"
+      parentPlaceholder="Tỉnh / TP"
+      placeholder="Chọn quận / huyện"
+      [parentSearchable]="true"
+      parentKey="province"
+      [parentOptions]="provinceOptions"
+      [options]="districtOptions"
+      [(parentValue)]="province"
+      [(value)]="district"
+    />
+    <p class="text-sm text-body">
+      Tỉnh: <span class="font-semibold text-heading">{{ province() ?? '—' }}</span> · Quận / huyện:
+      <span class="font-semibold text-heading">{{ district() ?? '—' }}</span>
+    </p>
+  </div>
+</app-doc-example>
+
+<!-- 6. Kích thước -->
+<app-doc-example
+  title="6. Kích thước"
+  description="Bốn cỡ sm · base · lg · xl, dùng chung thang cỡ với ol-select và ol-input để đứng cạnh nhau trong một form."
+  [htmlCode]="sizesHtml"
+  [tsCode]="sizesTs"
+>
+  <div class="grid w-full max-w-sm gap-4 py-2">
+    @for (s of sizes; track s) {
+      <ol-cascade-select
+        [size]="s"
+        [label]="'Lớp (' + s + ')'"
+        parentAriaLabel="Khối"
+        [parentOptions]="gradeOptions"
+        [options]="classOptions"
+        [parentValue]="10"
+        [value]="102"
+      />
+    }
+  </div>
+</app-doc-example>
+
+<!-- 7. Trạng thái -->
+<app-doc-example
+  title="7. Trạng thái: lỗi, thành công, vô hiệu"
+  description='state đổi màu khung và helperText. Ô thành công và ô vô hiệu chỉ truyền [value] — Khối tự điền từ lớp. Ô vô hiệu dùng [disabled]="true"; trong Reactive Forms thì gọi control.disable().'
+  [htmlCode]="statesHtml"
+  [tsCode]="statesTs"
+>
+  <div class="grid w-full max-w-sm gap-5 py-2">
+    <ol-cascade-select
+      label="Lớp dự thi thử"
+      [required]="true"
+      state="error"
+      helperText="Chọn lớp để xếp phòng thi thử THPT."
+      parentAriaLabel="Khối"
+      [parentOptions]="gradeOptions"
+      [options]="classOptions"
+      [parentValue]="12"
+    />
+    <ol-cascade-select
+      label="Lớp dự thi thử"
+      state="success"
+      helperText="Đã xếp 12A1 vào phòng thi số 3."
+      parentAriaLabel="Khối"
+      [parentOptions]="gradeOptions"
+      [options]="classOptions"
+      [value]="121"
+    />
+    <ol-cascade-select
+      label="Lớp (đã chốt hồ sơ)"
+      [disabled]="true"
+      helperText="Hồ sơ đã nộp — liên hệ giáo viên chủ nhiệm để đổi lớp."
+      parentAriaLabel="Khối"
+      [parentOptions]="gradeOptions"
+      [options]="classOptions"
+      [value]="112"
+    />
+  </div>
+</app-doc-example>
+
+<!-- 8. Không tự mở danh sách con -->
+<app-doc-example
+  title="8. Không tự mở danh sách con"
+  description='[autoOpenChild]="false": chọn Khối xong panel đóng và focus về lại trigger Khối, thay vì mở luôn danh sách Lớp. Hợp khi người dùng thường chỉ đổi khối để xem, chưa chọn lớp ngay. Nhấn → để sang ô Lớp.'
+  [htmlCode]="manualHtml"
+  [tsCode]="manualTs"
+>
+  <div class="w-full max-w-sm space-y-3 py-2">
+    <ol-cascade-select
+      label="Lớp chủ nhiệm"
+      parentAriaLabel="Khối"
+      [autoOpenChild]="false"
+      [parentOptions]="gradeOptions"
+      [options]="classOptions"
+      [(parentValue)]="manualGrade"
+      [(value)]="manualClass"
+    />
+    <p class="text-sm text-body">
+      Khối: <span class="font-semibold text-heading">{{ manualGrade() ?? '—' }}</span> · Mã lớp:
+      <span class="font-semibold text-heading">{{ manualClass() ?? '—' }}</span>
+    </p>
+  </div>
+</app-doc-example>
+
+<!-- Bàn phím -->
+<section class="mb-8 mt-12">
+  <h2 class="text-xl font-bold text-heading mb-4">Bàn phím</h2>
+  <div class="overflow-x-auto rounded-base border border-default">
+    <table class="w-full text-left text-sm">
+      <thead class="bg-neutral-secondary text-heading">
+        <tr>
+          <th scope="col" class="px-4 py-2 font-semibold">Phím</th>
+          <th scope="col" class="px-4 py-2 font-semibold">Khi danh sách đóng</th>
+          <th scope="col" class="px-4 py-2 font-semibold">Khi danh sách mở</th>
+        </tr>
+      </thead>
+      <tbody class="text-body">
+        <tr class="border-t border-default">
+          <td class="px-4 py-2 font-mono">↓ / ↑</td>
+          <td class="px-4 py-2">Mở danh sách của bên đang focus</td>
+          <td class="px-4 py-2">Di chuyển, bỏ qua mục vô hiệu, vòng từ cuối về đầu</td>
+        </tr>
+        <tr class="border-t border-default">
+          <td class="px-4 py-2 font-mono">Enter</td>
+          <td class="px-4 py-2">Mở danh sách</td>
+          <td class="px-4 py-2">Chọn mục đang đánh dấu</td>
+        </tr>
+        <tr class="border-t border-default">
+          <td class="px-4 py-2 font-mono">Space</td>
+          <td class="px-4 py-2">Mở danh sách nếu bên đó không có ô tìm</td>
+          <td class="px-4 py-2">Gõ khoảng trắng vào ô tìm (nếu có)</td>
+        </tr>
+        <tr class="border-t border-default">
+          <td class="px-4 py-2 font-mono">Escape</td>
+          <td class="px-4 py-2">—</td>
+          <td class="px-4 py-2">Đóng và trả focus về trigger</td>
+        </tr>
+        <tr class="border-t border-default">
+          <td class="px-4 py-2 font-mono">← / →</td>
+          <td class="px-4 py-2">Chuyển giữa trigger cha và trigger con</td>
+          <td class="px-4 py-2">Di con trỏ trong ô tìm</td>
+        </tr>
+        <tr class="border-t border-default">
+          <td class="px-4 py-2 font-mono">Gõ chữ</td>
+          <td class="px-4 py-2">—</td>
+          <td class="px-4 py-2">
+            Lọc danh sách. Với searchPosition="inline" chữ gõ thay chỗ nhãn trên trigger; với
+            searchPosition="panel" focus nằm ở ô tìm đầu panel, ↑ / ↓ / Enter / Escape vẫn chạy từ
+            đó.
+          </td>
+        </tr>
+        <tr class="border-t border-default">
+          <td class="px-4 py-2 font-mono">Tab</td>
+          <td class="px-4 py-2">Sang trigger kế tiếp</td>
+          <td class="px-4 py-2">
+            Đóng danh sách rồi rời ô (từ ô tìm trong panel: trả focus về trigger trước, Tab đi tiếp
+            đúng thứ tự form)
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- API Reference -->
+<div class="space-y-8 mt-12">
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Cascade Select API Reference</h2>
+    <app-doc-api-table
+      componentName="OlCascadeSelect (ol-cascade-select)"
+      [properties]="apiProperties"
+      [events]="apiEvents"
+    />
+  </div>
+  <div>
+    <app-doc-api-table title="CascadeOption" [properties]="optionShape" />
+  </div>
+  <div>
+    <app-doc-api-table title="Kiểu xuất ra" [properties]="exportedTypes" />
+  </div>
+</div>
