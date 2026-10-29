@@ -36,6 +36,7 @@ import {
       [floatingLabel]="floating()"
       [floatingVariant]="floatingVariant()"
       [searchPosition]="searchPosition()"
+      [multiple]="multiple()"
       (parentChange)="parentChanges.push($event)"
       (opened)="openedSides.push($event)"
       (closed)="closedSides.push($event)"
@@ -65,10 +66,35 @@ class Host {
   floating = signal(false);
   floatingVariant = signal<'outlined' | 'filled' | 'standard'>('outlined');
   searchPosition = signal<'inline' | 'panel'>('inline');
+  multiple = signal(false);
 
   parentChanges: unknown[] = [];
   openedSides: string[] = [];
   closedSides: string[] = [];
+}
+
+/**
+ * Bật `multiple` NGAY từ lần dựng đầu — kiểm thứ tự thật trên trình duyệt:
+ * form gọi `writeValue(null)` lúc khởi tạo thì input `multiple` đã có chưa.
+ */
+@Component({
+  standalone: true,
+  imports: [OlCascadeSelect, ReactiveFormsModule],
+  template: `
+    <ol-cascade-select
+      label="Lớp"
+      parentKey="grade"
+      [parentOptions]="grades"
+      [options]="classes"
+      [multiple]="true"
+      [formControl]="ctrl"
+    />
+  `,
+})
+class MultiHost {
+  grades: CascadeOption[] = [{ label: 'Khối 10', value: 10 }];
+  classes: CascadeOption[] = [{ label: '10A1', value: 101, grade: 10 }];
+  ctrl = new FormControl<any>(null);
 }
 
 describe('OlCascadeSelect — ô chọn liên kết Khối | Lớp', () => {
@@ -225,6 +251,16 @@ describe('OlCascadeSelect — ô chọn liên kết Khối | Lớp', () => {
       expect(h().ctrl.touched).toBe(true);
       expect(listbox()).toBeNull();
       expect(childTrigger().textContent).toContain('10A2');
+    });
+
+    it('đơn chọn: mục "Tất cả" mang value null được đánh dấu khi ô đang null', () => {
+      h().classes.set([{ label: 'Tất cả', value: null, grade: 10 }, ...h().allClasses]);
+      h().grade.set(10);
+      on();
+      childTrigger().click();
+      on();
+      expect(opts()[0].getAttribute('aria-selected')).toBe('true');
+      expect(cmp.activeIndex()).toBe(0);
     });
 
     it('nút xoá đưa giá trị về null và KHÔNG mở danh sách', () => {
@@ -731,5 +767,236 @@ describe('OlCascadeSelect — ô chọn liên kết Khối | Lớp', () => {
       expect(childTrigger().querySelector('input')).toBeTruthy();
       expect(listbox()!.parentElement!.querySelectorAll('input').length).toBe(0);
     });
+  });
+
+  describe('đa chọn (multiple)', () => {
+    beforeEach(() => {
+      h().multiple.set(true);
+      on();
+    });
+
+    const removeBtn = (label: string) =>
+      el.querySelector(`button[aria-label="Gỡ ${label}"]`) as HTMLButtonElement | null;
+    const clearBtn = () =>
+      el.querySelector('button[aria-label="Xoá lựa chọn"]') as HTMLButtonElement | null;
+
+    it('bấm mục là bật/tắt, panel GIỮ MỞ, focus và mục đánh dấu ở nguyên chỗ, form nhận MẢNG', () => {
+      h().grade.set(10);
+      on();
+      childTrigger().click();
+      on();
+      const focused = document.activeElement;
+      expect(focused).toBe(childTrigger().querySelector('input'));
+      const idx = cmp.activeIndex();
+
+      clickOption('10A1');
+      expect(h().ctrl.value).toEqual([101]);
+      clickOption('10A2');
+      expect(h().ctrl.value).toEqual([101, 102]);
+      expect(listbox()).toBeTruthy();
+      expect(document.activeElement).toBe(focused);
+      expect(cmp.activeIndex()).toBe(idx);
+
+      clickOption('10A1');
+      expect(h().ctrl.value).toEqual([102]);
+      expect(listbox()).toBeTruthy();
+      expect(h().closedSides).toEqual([]);
+      expect(h().ctrl.touched).toBe(true);
+
+      const sel = opts().map((o) => o.getAttribute('aria-selected'));
+      expect(sel).toEqual(['false', 'true', 'false', 'false']);
+      // Mục đã chọn có dấu check như `ol-select` đa chọn.
+      expect(opts()[1].querySelector('ol-icon[name="check"]')).toBeTruthy();
+      expect(opts()[0].querySelector('ol-icon[name="check"]')).toBeNull();
+    });
+
+    it('Enter trên mục đang đánh dấu cũng bật/tắt, panel giữ mở, mục đánh dấu không nhảy', () => {
+      h().grade.set(10);
+      on();
+      childTrigger().click();
+      on();
+      const input = childTrigger().querySelector('input') as HTMLInputElement;
+      key(input, 'ArrowDown');
+      expect(cmp.activeIndex()).toBe(0);
+      key(input, 'Enter');
+      expect(h().ctrl.value).toEqual([101]);
+      expect(listbox()).toBeTruthy();
+      expect(cmp.activeIndex()).toBe(0);
+      key(input, 'Enter');
+      expect(h().ctrl.value).toEqual([]);
+      expect(listbox()).toBeTruthy();
+    });
+
+    it('mục vô hiệu KHÔNG bật được', () => {
+      h().ctrl.setValue([101]);
+      on();
+      childTrigger().click();
+      on();
+      clickOption('10A3');
+      expect(h().ctrl.value).toEqual([101]);
+      expect(listbox()).toBeTruthy();
+    });
+
+    it('đổi khối thì xoá về [] (không về null); chọn LẠI khối cũ thì giữ mảng', () => {
+      h().ctrl.setValue([101, 102]);
+      on();
+      expect(h().grade()).toBe(10);
+
+      parentTrigger().click();
+      on();
+      clickOption('Khối 10');
+      expect(h().ctrl.value).toEqual([101, 102]);
+
+      parentTrigger().click();
+      on();
+      clickOption('Khối 11');
+      expect(h().ctrl.value).toEqual([]);
+      expect(h().parentChanges).toEqual([11]);
+      expect(optLabels()).toEqual(['11A1', '11A2']);
+    });
+
+    it('nút xoá đưa về [] và KHÔNG mở danh sách', () => {
+      h().ctrl.setValue([101, 102]);
+      on();
+      clearBtn()!.click();
+      on();
+      expect(h().ctrl.value).toEqual([]);
+      expect(listbox()).toBeNull();
+      expect(clearBtn()).toBeNull();
+    });
+
+    it('form ghi null / undefined thì value là []; mảng rỗng tính là CHƯA CHỌN', () => {
+      h().ctrl.setValue([101]);
+      on();
+      h().ctrl.setValue(null);
+      on();
+      expect(cmp.value()).toEqual([]);
+      h().ctrl.setValue(undefined);
+      on();
+      expect(cmp.value()).toEqual([]);
+
+      expect(cmp.hasChild()).toBe(false);
+      expect(clearBtn()).toBeNull();
+      const ph = childTrigger().querySelector('[data-ol-field-placeholder]');
+      expect(ph?.textContent?.trim()).toBe('Chọn...');
+    });
+
+    it('mảng rỗng: nhãn nổi NẰM YÊN như khi chưa chọn', () => {
+      h().floating.set(true);
+      h().ctrl.setValue([]);
+      on();
+      expect(cmp.hasChild()).toBe(false);
+      h().ctrl.setValue([101]);
+      on();
+      expect(cmp.hasChild()).toBe(true);
+    });
+
+    it('tự điền khối từ phần tử ĐẦU TIÊN tra ra được mục con', () => {
+      h().ctrl.setValue([999, 112, 101]);
+      on();
+      expect(h().grade()).toBe(11);
+      expect(parentTrigger().textContent).toContain('Khối 11');
+    });
+
+    it('trigger con hiện mỗi giá trị một chip; bấm × gỡ đúng chip và KHÔNG mở danh sách', () => {
+      h().ctrl.setValue([101, 104]);
+      on();
+      const text = childTrigger().textContent!;
+      expect(text).toContain('10A1');
+      expect(text).toContain('10 Chuyên Hoá');
+      expect(removeBtn('10A1')).toBeTruthy();
+      expect(removeBtn('10 Chuyên Hoá')).toBeTruthy();
+
+      removeBtn('10A1')!.click();
+      on();
+      expect(h().ctrl.value).toEqual([104]);
+      expect(removeBtn('10A1')).toBeNull();
+      expect(listbox()).toBeNull();
+    });
+
+    it('chip vẫn hiện khi ô tìm inline đang mở', () => {
+      h().ctrl.setValue([101]);
+      on();
+      childTrigger().click();
+      on();
+      expect(childTrigger().querySelector('input')).toBeTruthy();
+      expect(removeBtn('10A1')).toBeTruthy();
+    });
+
+    it('Backspace khi ô tìm TRỐNG gỡ chip cuối; ô tìm còn chữ thì không', () => {
+      h().ctrl.setValue([101, 102]);
+      on();
+      childTrigger().click();
+      on();
+      const input = childTrigger().querySelector('input') as HTMLInputElement;
+      input.value = '10';
+      input.dispatchEvent(new Event('input'));
+      on();
+      key(input, 'Backspace');
+      expect(h().ctrl.value).toEqual([101, 102]);
+
+      input.value = '';
+      input.dispatchEvent(new Event('input'));
+      on();
+      key(input, 'Backspace');
+      expect(h().ctrl.value).toEqual([101]);
+    });
+
+    it('form disable thì chip KHÔNG có nút gỡ', () => {
+      h().ctrl.setValue([101]);
+      h().ctrl.disable();
+      on();
+      expect(childTrigger().textContent).toContain('10A1');
+      expect(removeBtn('10A1')).toBeNull();
+    });
+
+    it('mở lại thì đánh dấu mục đã chọn ĐẦU TIÊN theo thứ tự danh sách', () => {
+      h().ctrl.setValue([104, 102]);
+      on();
+      childTrigger().click();
+      on();
+      expect(cmp.activeIndex()).toBe(1);
+    });
+
+    it('listbox con có aria-multiselectable="true"; listbox cha và chế độ đơn thì không', () => {
+      h().grade.set(10);
+      on();
+      childTrigger().click();
+      on();
+      expect(listbox()!.getAttribute('aria-multiselectable')).toBe('true');
+      cmp.close();
+      on();
+
+      parentTrigger().click();
+      on();
+      expect(listbox()!.getAttribute('aria-multiselectable')).toBeNull();
+      cmp.close();
+      on();
+
+      h().multiple.set(false);
+      on();
+      childTrigger().click();
+      on();
+      expect(listbox()!.getAttribute('aria-multiselectable')).toBeNull();
+    });
+  });
+});
+
+describe('OlCascadeSelect — multiple bật từ lần dựng đầu', () => {
+  afterEach(() => {
+    clearOverlayContainer();
+    TestBed.resetTestingModule();
+  });
+
+  it('writeValue(null) lúc form khởi tạo đã ra [] — input multiple có trước writeValue', async () => {
+    await TestBed.configureTestingModule({ imports: [MultiHost] }).compileComponents();
+    const mf = TestBed.createComponent(MultiHost);
+    mf.detectChanges();
+    const mc: OlCascadeSelect = mf.debugElement.query(
+      By.directive(OlCascadeSelect),
+    ).componentInstance;
+    expect(mc.value()).toEqual([]);
+    expect(mc.hasChild()).toBe(false);
+    mf.destroy();
   });
 });

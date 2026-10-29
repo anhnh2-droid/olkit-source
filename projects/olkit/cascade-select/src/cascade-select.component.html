@@ -136,7 +136,15 @@
         <!-- VẠCH NGĂN 20px giữa hai bên. -->
         <span aria-hidden="true" class="h-5 w-px shrink-0 self-center bg-default-medium"></span>
 
-        <!-- TRIGGER CON — chiếm phần còn lại, nhãn dài thì cắt `…`. -->
+        <!--
+          TRIGGER CON — chiếm phần còn lại, nhãn dài thì cắt `…`.
+
+          Đa chọn (`multiple`): mỗi giá trị là một CHIP có nút ×, chép lối
+          `ol-select` — chip nằm ngoài chuỗi ô tìm / placeholder nên vẫn hiện
+          khi ô tìm inline đang mở. Chip + ô tìm + placeholder bọc trong MỘT
+          hộp `flex-wrap`, còn ô điều khiển ✕/⌄ đứng ngoài: chip xuống dòng thì
+          ô điều khiển vẫn ở mép phải, giữa chiều cao, không bị cuốn theo dòng.
+        -->
         <div
           #childTrigger
           [id]="childTriggerId"
@@ -158,30 +166,77 @@
           [class.cursor-pointer]="!disabled()"
           [class.focus-visible:bg-neutral-tertiary-medium]="!disabled()"
         >
-          @if (inlineSearchActive('child')) {
-            <input
-              #childSearch
-              type="text"
-              [value]="searchQuery()"
-              (input)="onSearchInput($event)"
-              (click)="$event.stopPropagation()"
-              [placeholder]="searchPlaceholder()"
-              [attr.aria-label]="searchPlaceholder()"
-              [attr.aria-controls]="listboxId"
-              [attr.aria-activedescendant]="activeOptionId()"
-              autocomplete="off"
-              class="min-w-0 flex-1 border-none bg-transparent p-0 text-inherit outline-none placeholder:text-body-subtle"
-            />
-          } @else if (hasChild()) {
-            <span class="min-w-0 flex-1 truncate">{{ childDisplay() }}</span>
+          @if (multiple()) {
+            <div class="flex min-w-0 flex-1 flex-wrap items-center gap-1">
+              <!-- `h-6` cố định và bảng màu brand — chép chip của `ol-select`. -->
+              @for (val of selectedValues(); track val) {
+                <span
+                  class="inline-flex h-6 shrink-0 items-center gap-1 rounded-md border border-brand-subtle bg-brand-softer px-2 text-xs font-medium text-fg-brand-strong"
+                >
+                  <span>{{ getChildLabel(val) }}</span>
+                  @if (!disabled()) {
+                    <button
+                      type="button"
+                      (click)="removeValue(val, $event)"
+                      [attr.aria-label]="'Gỡ ' + getChildLabel(val)"
+                      class="inline-flex size-4 shrink-0 items-center justify-center rounded-full text-fg-brand hover:text-fg-brand-strong focus:outline-hidden"
+                    >
+                      <ol-icon name="close" size="xs" />
+                    </button>
+                  }
+                </span>
+              }
+              @if (inlineSearchActive('child')) {
+                <!-- `min-w-16`: cạnh hàng chip, `min-w-0` thì ô gõ co về 0 và biến mất. -->
+                <input
+                  #childSearch
+                  type="text"
+                  [value]="searchQuery()"
+                  (input)="onSearchInput($event)"
+                  (click)="$event.stopPropagation()"
+                  [placeholder]="searchPlaceholder()"
+                  [attr.aria-label]="searchPlaceholder()"
+                  [attr.aria-controls]="listboxId"
+                  [attr.aria-activedescendant]="activeOptionId()"
+                  autocomplete="off"
+                  class="min-w-16 flex-1 border-none bg-transparent p-0 text-inherit outline-none placeholder:text-body-subtle"
+                />
+              } @else if (!hasChild()) {
+                <span
+                  class="min-w-0 flex-1 truncate"
+                  data-ol-field-placeholder
+                  [class.text-body-subtle]="state() !== 'error'"
+                  [class.text-body]="state() === 'error'"
+                  >{{ placeholder() }}</span
+                >
+              }
+            </div>
           } @else {
-            <span
-              class="min-w-0 flex-1 truncate"
-              data-ol-field-placeholder
-              [class.text-body-subtle]="state() !== 'error'"
-              [class.text-body]="state() === 'error'"
-              >{{ placeholder() }}</span
-            >
+            @if (inlineSearchActive('child')) {
+              <input
+                #childSearch
+                type="text"
+                [value]="searchQuery()"
+                (input)="onSearchInput($event)"
+                (click)="$event.stopPropagation()"
+                [placeholder]="searchPlaceholder()"
+                [attr.aria-label]="searchPlaceholder()"
+                [attr.aria-controls]="listboxId"
+                [attr.aria-activedescendant]="activeOptionId()"
+                autocomplete="off"
+                class="min-w-0 flex-1 border-none bg-transparent p-0 text-inherit outline-none placeholder:text-body-subtle"
+              />
+            } @else if (hasChild()) {
+              <span class="min-w-0 flex-1 truncate">{{ childDisplay() }}</span>
+            } @else {
+              <span
+                class="min-w-0 flex-1 truncate"
+                data-ol-field-placeholder
+                [class.text-body-subtle]="state() !== 'error'"
+                [class.text-body]="state() === 'error'"
+                >{{ placeholder() }}</span
+              >
+            }
           }
           <!-- MỘT ô điều khiển đổi vai xoá / chevron, không xếp cạnh nhau — cùng lối `ol-select`. -->
           @if (clearable() && hasChild() && !disabled()) {
@@ -263,6 +318,7 @@
           role="listbox"
           [id]="listboxId"
           [attr.aria-label]="activeSide() === 'parent' ? parentAriaName() : childAriaName()"
+          [attr.aria-multiselectable]="activeSide() === 'child' && multiple() ? 'true' : null"
           class="max-h-60 min-h-0 flex-1 overflow-y-auto overflow-x-hidden p-2"
         >
           @if (items().length === 0) {
