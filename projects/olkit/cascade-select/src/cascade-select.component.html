@@ -1,0 +1,313 @@
+<div class="w-full">
+  @if (label() && !floatingLabel()) {
+    <ol-field-label [text]="label()" [labelId]="labelId" [required]="required()" [size]="size()" />
+  }
+
+  <div class="relative w-full">
+    <!--
+      NHÃN NỔI (`floatingLabel`) — cùng lối `ol-select`. Tắt thì khung trong
+      suốt, giao diện như cũ.
+
+      `forId` = trigger CHA: bấm nhãn là focus bên cha (không mở danh sách).
+      `labelId` giữ nguyên id của nhãn ngoài để `aria-labelledby` của nhóm
+      vẫn trỏ đúng. Khung đo vị trí nhãn nằm yên từ `[data-ol-field-text]` ĐẦU
+      TIÊN theo thứ tự DOM — đó là trigger cha (xem chú thích ở trigger).
+
+      Khung đè `ring-0!` lên `.ol-field-box`: vòng `focus-within:` tắt khi nổi,
+      chỉ còn đổi màu viền — y như `ol-select` nổi.
+    -->
+    <ol-field-frame
+      [enabled]="floatingLabel()"
+      [label]="label()"
+      [forId]="parentTriggerId"
+      [labelId]="labelId"
+      [variant]="floatingVariant()"
+      [size]="size()"
+      [state]="state()"
+      [disabled]="disabled()"
+      [required]="required()"
+      [hasValue]="hasAnyValue()"
+      [open]="isOpen()"
+    >
+      <!--
+        KHUNG Ô — chép bảng class trigger của `ol-select` để khớp Figma: cùng viền,
+        nền, bo góc, bóng và bảng màu theo `state`. Cỡ lấy từ `field-tokens`.
+
+        Khác `ol-select` ở chỗ vòng focus dùng `focus-within:` chứ không `focus:`:
+        phần tử nhận focus là MỘT trong hai trigger bên trong, còn vòng phải bao
+        CẢ khung.
+
+        `dark:focus-within:ring-brand-950` GIỮ bậc số, cùng lý do đã ghi ở
+        `select.component.html`: `ring-brand-softer` chưa nơi nào dùng nên
+        Tailwind không sinh CSS — class chết mà build vẫn xanh.
+      -->
+      <div
+        role="group"
+        [attr.aria-labelledby]="label() ? labelId : null"
+        [attr.aria-label]="label() ? null : ariaLabel() || null"
+        class="ol-field-box flex w-full items-stretch rounded-base border shadow-xs font-normal"
+        [class]="boxSizeClass()"
+        [class.border-default-medium]="state() === 'default' || disabled()"
+        [class.bg-neutral-secondary-medium]="state() === 'default' && !disabled()"
+        [class.text-heading]="state() === 'default' && !disabled()"
+        [class.focus-within:border-brand]="state() === 'default' && !disabled()"
+        [class.focus-within:ring-2]="!disabled()"
+        [class.focus-within:ring-brand-subtle]="state() === 'default' && !disabled()"
+        [class.dark:focus-within:ring-brand-950]="state() === 'default' && !disabled()"
+        [class.bg-danger-soft]="state() === 'error' && !disabled()"
+        [class.border-danger]="state() === 'error' && !disabled()"
+        [class.text-fg-danger-strong]="state() === 'error' && !disabled()"
+        [class.focus-within:border-danger]="state() === 'error' && !disabled()"
+        [class.focus-within:ring-danger-medium]="state() === 'error' && !disabled()"
+        [class.bg-success-soft]="state() === 'success' && !disabled()"
+        [class.border-success]="state() === 'success' && !disabled()"
+        [class.text-fg-success-strong]="state() === 'success' && !disabled()"
+        [class.focus-within:border-success]="state() === 'success' && !disabled()"
+        [class.focus-within:ring-success-medium]="state() === 'success' && !disabled()"
+        [class.bg-disabled]="disabled()"
+        [class.text-fg-disabled]="disabled()"
+        [class.cursor-not-allowed]="disabled()"
+      >
+        <!--
+          TRIGGER CHA — co theo nội dung, tối đa nửa khung để Lớp còn chỗ.
+
+          `data-ol-field-text` đặt ở CHÍNH trigger (không ở span bên trong): nó
+          luôn có mặt dù đang hiện nhãn, placeholder hay ô tìm inline, và là tổ
+          tiên nên đứng TRƯỚC mọi `<input>` trong thứ tự DOM — ô tìm inline của
+          bên con không bao giờ bị khung đo nhầm. Đệm trái của trigger được khung
+          cộng vào, ra đúng mép chữ.
+        -->
+        <div
+          #parentTrigger
+          data-ol-field-text
+          [id]="parentTriggerId"
+          role="combobox"
+          aria-haspopup="listbox"
+          [attr.tabindex]="disabled() ? -1 : 0"
+          [attr.aria-label]="parentAriaName()"
+          [attr.aria-expanded]="activeSide() === 'parent'"
+          [attr.aria-controls]="activeSide() === 'parent' ? listboxId : null"
+          [attr.aria-activedescendant]="activeSide() === 'parent' ? activeOptionId() : null"
+          [attr.aria-invalid]="ariaInvalid()"
+          [attr.aria-describedby]="describedBy()"
+          [attr.aria-required]="required() ? 'true' : null"
+          [attr.aria-disabled]="disabled() ? 'true' : null"
+          (click)="toggle('parent')"
+          (keydown)="onKeyDown($event, 'parent')"
+          class="flex min-w-0 max-w-1/2 shrink-0 items-center gap-1.5 rounded-s-base outline-none"
+          [class]="parentPadClass()"
+          [class.cursor-pointer]="!disabled()"
+          [class.focus-visible:bg-neutral-tertiary-medium]="!disabled()"
+        >
+          @if (inlineSearchActive('parent')) {
+            <input
+              #parentSearch
+              type="text"
+              [value]="searchQuery()"
+              (input)="onSearchInput($event)"
+              (click)="$event.stopPropagation()"
+              [placeholder]="searchPlaceholder()"
+              [attr.aria-label]="searchPlaceholder()"
+              [attr.aria-controls]="listboxId"
+              [attr.aria-activedescendant]="activeOptionId()"
+              autocomplete="off"
+              class="w-24 min-w-0 border-none bg-transparent p-0 text-inherit outline-none placeholder:text-body-subtle"
+            />
+          } @else if (hasParent()) {
+            <span class="truncate">{{ parentDisplay() }}</span>
+          } @else {
+            <!-- Nền lỗi làm `text-body-subtle` tụt dưới 4,5 — xem chú thích cùng chỗ ở `ol-select`. -->
+            <span
+              class="truncate"
+              data-ol-field-placeholder
+              [class.text-body-subtle]="state() !== 'error'"
+              [class.text-body]="state() === 'error'"
+              >{{ parentPlaceholder() }}</span
+            >
+          }
+          <ol-icon
+            name="chevron-down"
+            size="sm"
+            class="pointer-events-none shrink-0 text-body-subtle transition-transform"
+            [class.rotate-180]="activeSide() === 'parent'"
+          />
+        </div>
+
+        <!-- VẠCH NGĂN 20px giữa hai bên. -->
+        <span aria-hidden="true" class="h-5 w-px shrink-0 self-center bg-default-medium"></span>
+
+        <!-- TRIGGER CON — chiếm phần còn lại, nhãn dài thì cắt `…`. -->
+        <div
+          #childTrigger
+          [id]="childTriggerId"
+          role="combobox"
+          aria-haspopup="listbox"
+          [attr.tabindex]="disabled() ? -1 : 0"
+          [attr.aria-label]="childAriaName()"
+          [attr.aria-expanded]="activeSide() === 'child'"
+          [attr.aria-controls]="activeSide() === 'child' ? listboxId : null"
+          [attr.aria-activedescendant]="activeSide() === 'child' ? activeOptionId() : null"
+          [attr.aria-invalid]="ariaInvalid()"
+          [attr.aria-describedby]="describedBy()"
+          [attr.aria-required]="required() ? 'true' : null"
+          [attr.aria-disabled]="disabled() ? 'true' : null"
+          (click)="toggle('child')"
+          (keydown)="onKeyDown($event, 'child')"
+          class="flex min-w-0 flex-1 items-center gap-1.5 rounded-e-base outline-none"
+          [class]="childPadClass()"
+          [class.cursor-pointer]="!disabled()"
+          [class.focus-visible:bg-neutral-tertiary-medium]="!disabled()"
+        >
+          @if (inlineSearchActive('child')) {
+            <input
+              #childSearch
+              type="text"
+              [value]="searchQuery()"
+              (input)="onSearchInput($event)"
+              (click)="$event.stopPropagation()"
+              [placeholder]="searchPlaceholder()"
+              [attr.aria-label]="searchPlaceholder()"
+              [attr.aria-controls]="listboxId"
+              [attr.aria-activedescendant]="activeOptionId()"
+              autocomplete="off"
+              class="min-w-0 flex-1 border-none bg-transparent p-0 text-inherit outline-none placeholder:text-body-subtle"
+            />
+          } @else if (hasChild()) {
+            <span class="min-w-0 flex-1 truncate">{{ childDisplay() }}</span>
+          } @else {
+            <span
+              class="min-w-0 flex-1 truncate"
+              data-ol-field-placeholder
+              [class.text-body-subtle]="state() !== 'error'"
+              [class.text-body]="state() === 'error'"
+              >{{ placeholder() }}</span
+            >
+          }
+          <!-- MỘT ô điều khiển đổi vai xoá / chevron, không xếp cạnh nhau — cùng lối `ol-select`. -->
+          @if (clearable() && hasChild() && !disabled()) {
+            <button
+              type="button"
+              (click)="clear($event)"
+              aria-label="Xoá lựa chọn"
+              class="inline-flex size-4 shrink-0 items-center justify-center rounded-full text-body-subtle transition-colors hover:text-heading"
+            >
+              <ol-icon name="close" size="sm" />
+            </button>
+          } @else {
+            <ol-icon
+              name="chevron-down"
+              size="sm"
+              class="pointer-events-none shrink-0 text-body-subtle transition-transform"
+              [class.rotate-180]="activeSide() === 'child'"
+            />
+          }
+        </div>
+      </div>
+    </ol-field-frame>
+
+    <!--
+      MỘT PANEL cho cả hai bên, đổi nội dung theo `activeSide`. Token chép từ
+      panel của `ol-select` (Figma `ol-autocomplete-menu`), kể cả nền
+      `bg-neutral-primary-medium` — nền `primary` chìm vào trang ở chế độ tối.
+
+      Trần chiều cao đọc biến CSS mà `trackOverlayPosition` đặt: thiếu nó thì
+      panel gần đáy màn tràn ra ngoài thay vì lật lên.
+
+      `mousedown` chặn mặc định để focus Ở LẠI ô tìm / trigger khi bấm vào
+      panel — mất focus thì vòng `focus-within` của khung tắt giữa chừng.
+    -->
+    @if (activeSide()) {
+      <div
+        #panel
+        class="absolute z-dropdown flex max-h-[var(--ol-overlay-max-height,24rem)] flex-col overflow-hidden rounded-md border border-default-medium bg-neutral-primary-medium shadow-lg"
+        [class.min-w-48]="activeSide() === 'parent'"
+        (mousedown)="onPanelMouseDown($event)"
+      >
+        <!--
+          Ô TÌM Ở ĐẦU PANEL (`searchPosition="panel"`) — chép `ol-select`. Đặt
+          NGOÀI `role="listbox"`: con của listbox chỉ được là `option`/`group`.
+          Panel treo ở `<body>` nên phím gõ ở đây không nổi bọt tới trigger —
+          tự gắn `keydown`.
+        -->
+        @if (panelSearchActive()) {
+          <div class="shrink-0 border-b border-default-subtle p-2">
+            <div
+              class="flex items-center gap-2 rounded border border-default bg-neutral-primary px-2.5 py-1.5 focus-within:border-brand"
+            >
+              @if (searchIcon()) {
+                <ol-icon [name]="searchIcon()" size="sm" class="shrink-0 text-body-subtle" />
+              } @else if (searchPrefix()) {
+                <span class="shrink-0 text-xs font-medium text-body-subtle">{{
+                  searchPrefix()
+                }}</span>
+              }
+              <input
+                #panelSearch
+                type="text"
+                [value]="searchQuery()"
+                (input)="onSearchInput($event)"
+                (click)="$event.stopPropagation()"
+                (keydown)="onKeyDown($event, activeSide()!)"
+                [placeholder]="searchPlaceholder()"
+                [attr.aria-label]="searchPlaceholder()"
+                [attr.aria-controls]="listboxId"
+                [attr.aria-activedescendant]="activeOptionId()"
+                autocomplete="off"
+                class="w-full min-w-0 border-none bg-transparent p-0 text-sm outline-none placeholder:text-body-subtle"
+              />
+            </div>
+          </div>
+        }
+        <div
+          #listboxRef
+          role="listbox"
+          [id]="listboxId"
+          [attr.aria-label]="activeSide() === 'parent' ? parentAriaName() : childAriaName()"
+          class="max-h-60 min-h-0 flex-1 overflow-y-auto overflow-x-hidden p-2"
+        >
+          @if (items().length === 0) {
+            <div class="p-3 text-center text-sm text-body-subtle">{{ emptyText() }}</div>
+          } @else {
+            @for (item of items(); track $index; let i = $index) {
+              <div
+                role="option"
+                [id]="optionId(i)"
+                [attr.data-option-index]="i"
+                [attr.aria-selected]="isSelected(item)"
+                [attr.aria-disabled]="item.disabled ? 'true' : null"
+                (click)="selectItem(item); $event.stopPropagation()"
+                class="flex min-w-0 items-center gap-2 rounded-sm px-3 py-2 text-sm transition-colors"
+                [class.cursor-pointer]="!item.disabled"
+                [class.cursor-not-allowed]="item.disabled"
+                [class.bg-neutral-tertiary-medium]="activeIndex() === i && !item.disabled"
+                [class.hover:bg-neutral-tertiary-medium]="!item.disabled && activeIndex() !== i"
+                [class.text-heading]="isSelected(item) || activeIndex() === i"
+                [class.hover:text-heading]="!item.disabled"
+                [class.font-medium]="isSelected(item)"
+                [class.text-body]="!isSelected(item) && activeIndex() !== i"
+                [class.text-fg-disabled]="item.disabled"
+              >
+                <span class="min-w-0 flex-1 truncate">{{ getItemLabel(item) }}</span>
+                @if (isSelected(item)) {
+                  <ol-icon name="check" size="sm" class="shrink-0 text-fg-brand" />
+                }
+              </div>
+            }
+          }
+        </div>
+      </div>
+    }
+  </div>
+
+  @if (helperText()) {
+    <p
+      [id]="helperId"
+      class="mt-1.5 text-xs"
+      [class.text-body]="state() === 'default'"
+      [class.text-fg-danger-strong]="state() === 'error'"
+      [class.text-fg-success-strong]="state() === 'success'"
+    >
+      {{ helperText() }}
+    </p>
+  }
+</div>

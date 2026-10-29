@@ -308,6 +308,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'cascade-select',
+        loadComponent: () =>
+          import('./modules/docs/cascade-select-doc/cascade-select-doc.component').then(
+            (m) => m.CascadeSelectDocComponent,
+          ),
+      },
+      {
         path: 'rating',
         loadComponent: () =>
           import('./modules/docs/rating-doc/rating-doc.component').then(

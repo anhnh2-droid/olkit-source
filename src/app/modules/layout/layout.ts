@@ -226,6 +226,12 @@ export class LayoutComponent {
       icon: 'lucide:mouse-pointer-click',
     },
     { id: 'card', name: 'Cards (Thẻ)', path: '/card', icon: 'lucide:credit-card' },
+    {
+      id: 'cascade-select',
+      name: 'Cascade Select (Chọn liên kết)',
+      path: '/cascade-select',
+      icon: 'lucide:list-tree',
+    },
     { id: 'tree', name: 'Cây (Tree)', path: '/tree', icon: 'lucide:list-tree' },
     {
       id: 'checkbox-radio',

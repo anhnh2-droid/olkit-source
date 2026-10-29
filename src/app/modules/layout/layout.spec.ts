@@ -30,10 +30,11 @@ describe('LayoutComponent — sidebar', () => {
     const groups = fixture.componentInstance.sidebarGroups;
     expect(groups.length).toBe(2);
     expect(groups.map((n) => n.label)).toEqual(['NỀN TẢNG', 'COMPONENT']);
-    // 55 sau khi thêm `app-header` (2026-10-07). Con số này là MỐC ĐO, không
+    // 55 sau khi thêm `app-header` (2026-10-07), 56 sau `cascade-select`
+    // (2026-10-29). Con số này là MỐC ĐO, không
     // phải ràng buộc thiết kế: thêm trang docs thì cập nhật, và nó tồn tại để
     // bắt trường hợp mục biến mất khỏi sidebar mà không ai để ý.
-    expect(groups.map((n) => n.items.length)).toEqual([10, 55]);
+    expect(groups.map((n) => n.items.length)).toEqual([10, 56]);
   });
 
   /** Blocks tách khỏi CƠ BẢN thành mục cấp cao riêng, đặt trên mọi nhóm. */

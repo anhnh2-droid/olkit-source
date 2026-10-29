@@ -122,6 +122,7 @@ Tất cả components đều có secondary entry point riêng theo pattern `@edm
 **Forms & Input:**
 - `@edmicro/olkit/input` - Input
 - `@edmicro/olkit/select` - Select
+- `@edmicro/olkit/cascade-select` - CascadeSelect
 - `@edmicro/olkit/checkbox` - Checkbox
 - `@edmicro/olkit/radio` - Radio
 - `@edmicro/olkit/forms-autocomplete` - Autocomplete
