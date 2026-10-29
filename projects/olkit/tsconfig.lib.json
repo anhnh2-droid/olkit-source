@@ -12,11 +12,13 @@
     "resolveJsonModule": true,
     "esModuleInterop": true,
     "paths": {
+      "@edmicro/olkit": ["./src/public-api.ts"],
+      "@edmicro/olkit/*": ["./*/src/index.ts"],
       "@edmicro/olkit-icons": ["../../dist/olkit-icons"],
       "@edmicro/olkit-icons/*": ["../../dist/olkit-icons/*"]
     }
   },
-  "include": ["src/**/*.ts"],
+  "include": ["src/**/*.ts", "*/src/**/*.ts"],
   "exclude": [
     "**/*.spec.ts",
     "src/lib/icon/collections/**/*.ts",
