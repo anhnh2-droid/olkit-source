@@ -340,6 +340,10 @@ export class OnboardingModal {
   private readonly videos = viewChildren<ElementRef<HTMLVideoElement>>('stepVideo');
   private loops: number[] = [0, 0, 0, 0];
   private rafIds: (number | null)[] = [null, null, null, null];
+  /** Timeout chờ video bắt đầu (stall 5s như mock), theo từng màn. */
+  private stallTimers: (ReturnType<typeof setTimeout> | null)[] = [null, null, null, null];
+  /** Video màn này đã phát được khung nào chưa (sự kiện `playing`). */
+  private videoStarted: boolean[] = [false, false, false, false];
   private closeTimer: ReturnType<typeof setTimeout> | null = null;
   /** Chính component này đang tắt `olOpen` ở cuối animation đóng. */
   private internalClose = false;
@@ -389,6 +393,7 @@ export class OnboardingModal {
 
   ngOnDestroy(): void {
     this.pauseAllVideos();
+    this.clearAllStallTimers();
     if (this.closeTimer !== null) clearTimeout(this.closeTimer);
   }
 
@@ -504,8 +509,15 @@ export class OnboardingModal {
     this.playVideoElement(index);
   }
 
+  /** Video bắt đầu phát được: xóa timeout chờ stall. */
+  onVideoPlaying(index: number): void {
+    this.videoStarted[index] = true;
+    this.clearStallTimer(index);
+  }
+
   /** Video màn này kết thúc một lượt: chưa đủ 2 lượt thì phát lại, đủ thì dừng ở khung cuối. */
   onVideoEnded(index: number): void {
+    this.clearStallTimer(index);
     this.loops[index] += 1;
     if (this.loops[index] < 2) {
       this.playVideoElement(index);
@@ -516,6 +528,7 @@ export class OnboardingModal {
 
   /** Video lỗi tải: vẫn hiện poster + nút phát, và Bỏ qua/CTA luôn đi tiếp được. */
   onVideoError(index: number): void {
+    this.clearStallTimer(index);
     this.cancelRaf(index);
     this.videoStatus.update((s) => ({ ...s, [index]: 'error' }));
   }
@@ -631,6 +644,7 @@ export class OnboardingModal {
     const video = this.videos()[index]?.nativeElement;
     if (!video) return;
     this.cancelRaf(index);
+    this.videoStarted[index] = false;
     const step = this.steps[index];
     try {
       video.currentTime = 0;
@@ -650,6 +664,10 @@ export class OnboardingModal {
         this.videoStatus.update((s) => ({ ...s, [index]: 'blocked' }));
       });
     }
+    // Stall timeout như mock: sau 5s mà video chưa bắt đầu (chưa có sự
+    // kiện `playing`, `readyState` thấp hoặc vẫn `paused`) thì coi như
+    // lỗi tải — hiện poster + nút phát, người dùng vẫn đi tiếp được.
+    this.setStallTimer(index);
     // Màn 4: lần phát thứ 2 dừng ở 6,35s (rAF cho chính xác hơn `timeupdate`).
     if (step?.stopAtSeconds) {
       const tick = (): void => {
@@ -673,7 +691,34 @@ export class OnboardingModal {
         // Video chưa tải — không có gì để dừng.
       }
       this.cancelRaf(i);
+      this.clearStallTimer(i);
     });
+  }
+
+  /** Đặt timeout stall 5s cho một màn (xóa timeout cũ trước). */
+  private setStallTimer(index: number): void {
+    this.clearStallTimer(index);
+    this.stallTimers[index] = setTimeout(() => {
+      this.stallTimers[index] = null;
+      const video = this.videos()[index]?.nativeElement;
+      const begun =
+        this.videoStarted[index] || (video !== undefined && video.readyState >= 2 && !video.paused);
+      if (!begun && this.statusOf(index) === 'playing') {
+        this.videoStatus.update((s) => ({ ...s, [index]: 'blocked' }));
+      }
+    }, 5000);
+  }
+
+  private clearStallTimer(index: number): void {
+    const timer = this.stallTimers[index];
+    if (timer !== null) {
+      clearTimeout(timer);
+      this.stallTimers[index] = null;
+    }
+  }
+
+  private clearAllStallTimers(): void {
+    this.stallTimers.forEach((_, i) => this.clearStallTimer(i));
   }
 
   private cancelRaf(index: number): void {

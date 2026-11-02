@@ -138,6 +138,7 @@
                 [preload]="preloadOf(i)"
                 muted
                 playsinline
+                (playing)="onVideoPlaying(i)"
                 (ended)="onVideoEnded(i)"
                 (error)="onVideoError(i)"
               ></video>
