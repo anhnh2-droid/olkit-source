@@ -6,6 +6,7 @@ import {
   ONBOARDING_STEPS,
   OnboardingModal,
   isOnboardingComplete,
+  onboardingScaleK,
   onboardingStorageKey,
 } from './onboarding-modal';
 
@@ -353,6 +354,15 @@ describe('OnboardingModal', () => {
     } finally {
       spy.mockRestore();
     }
+  });
+
+  /** Điểm 1: hệ số scale theo viewport, kẹp 0.75-1.5, dưới 1024px không scale. */
+  it('điểm 1: scaleK đúng kỳ vọng ở 1710x985 và 1440x900, dưới 1024px bằng 1', () => {
+    expect(onboardingScaleK(1710, 985)).toBeCloseTo(1.393, 3);
+    expect(onboardingScaleK(1440, 900)).toBeCloseTo(1.173, 3);
+    expect(onboardingScaleK(1023, 800)).toBe(1);
+    expect(onboardingScaleK(3000, 2000)).toBe(1.5);
+    expect(onboardingScaleK(1024, 500)).toBe(0.75);
   });
 
   /** Badge màn 1 lấy số từ hằng số tạm, không rải số vào template. */

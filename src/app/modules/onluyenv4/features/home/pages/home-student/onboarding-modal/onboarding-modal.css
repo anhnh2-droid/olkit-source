@@ -15,11 +15,14 @@
  * màu đã đổi sang token heading thay vì xanh #2b4182 của mock.
  */
 
-/* ── Panel của ol-modal: đúng 1080x620 của mock, không phải size xl (1152px) ── */
+/* ── Panel của ol-modal: layout gốc 1080x620, scale theo --onboarding-k ──
+   Panel ngoài = 1080*k x 620*k; wrapper trong (.onboarding-shell) giữ
+   1080x620 rồi scale(var(--onboarding-k)). Dưới 1024px (xem media cuối
+   file) quay về kích thước cũ, không scale. */
 .onboarding-modal-host [role='dialog'] {
-  width: min(1080px, 100vw - 48px);
+  width: calc(1080px * var(--onboarding-k, 1));
   max-width: none;
-  height: min(620px, 100vh - 48px);
+  height: calc(620px * var(--onboarding-k, 1));
   max-height: none;
 }
 
@@ -96,7 +99,11 @@
 .onboarding-modal-host .onboarding-shell {
   position: relative;
   display: flex;
-  height: 100%;
+  width: 1080px;
+  height: 620px;
+  flex: none;
+  transform: scale(var(--onboarding-k, 1));
+  transform-origin: 0 0;
 }
 
 .onboarding-modal-host .onboarding-text {
@@ -472,8 +479,19 @@
   pointer-events: none;
 }
 
-/* Dưới 1024px: ẩn cột minh hoạ, còn 1 cột (spec responsive web desktop). */
+/* Dưới 1024px: giữ phương án cũ (1 cột, ẩn minh hoạ), không scale. */
 @media (max-width: 1023px) {
+  .onboarding-modal-host [role='dialog'] {
+    width: min(1080px, 100vw - 48px);
+    height: min(620px, 100vh - 48px);
+  }
+
+  .onboarding-modal-host .onboarding-shell {
+    width: auto;
+    height: 100%;
+    transform: none;
+  }
+
   .onboarding-modal-host .onboarding-media {
     display: none;
   }

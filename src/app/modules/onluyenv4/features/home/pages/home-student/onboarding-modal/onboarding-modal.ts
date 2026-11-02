@@ -76,6 +76,17 @@ export function trackOnboarding(event: string, payload: Record<string, unknown>)
   console.log('[onboarding]', event, payload);
 }
 
+/**
+ * Hệ số scale modal theo viewport (điểm 1, layout gốc 1080x620).
+ * Dưới 1024px giữ phương án cũ (1 cột, ẩn minh hoạ) nên không scale.
+ * Ví dụ: 1710x985 -> min(1.393, 1.398) = 1.393; 1440x900 -> 1.173.
+ */
+export function onboardingScaleK(innerWidth: number, innerHeight: number): number {
+  if (innerWidth < 1024) return 1;
+  const raw = Math.min((innerWidth * 0.88) / 1080, (innerHeight * 0.88) / 620);
+  return Math.min(1.5, Math.max(0.75, raw));
+}
+
 /** Key localStorage theo spec, với email làm proxy cho userId. */
 export function onboardingStorageKey(userEmail: string): string {
   return `onboarding_v1:${userEmail}`;
@@ -312,6 +323,7 @@ type OpenTrigger = 'auto' | 'manual';
     class: 'onboarding-modal-host',
     '[class.onboarding-opening]': 'olOpen() && !closing() && !reducedMotion()',
     '[class.onboarding-closing]': 'closing() && !reducedMotion()',
+    '[style.--onboarding-k]': 'scaleKText()',
   },
 })
 export class OnboardingModal {
@@ -329,6 +341,10 @@ export class OnboardingModal {
   readonly onboardingClosed = output<void>();
 
   readonly steps = ONBOARDING_STEPS;
+  /** Hệ số scale hiện tại (điểm 1); CSS dùng qua var --onboarding-k. */
+  readonly scaleK = signal(1);
+  readonly scaleKText = computed(() => `${this.scaleK()}`);
+  private resizeTimer: ReturnType<typeof setTimeout> | null = null;
   readonly step = signal(0);
   readonly trigger = signal<OpenTrigger>('auto');
   readonly closing = signal(false);
@@ -395,11 +411,32 @@ export class OnboardingModal {
     this.pauseAllVideos();
     this.clearAllStallTimers();
     if (this.closeTimer !== null) clearTimeout(this.closeTimer);
+    if (this.resizeTimer !== null) clearTimeout(this.resizeTimer);
+  }
+
+  /** Tính k từ viewport hiện tại; nếu modal đang mở thì tính lại gốc thu phóng. */
+  updateScale(): void {
+    try {
+      this.scaleK.set(onboardingScaleK(window.innerWidth, window.innerHeight));
+    } catch {
+      this.scaleK.set(1);
+    }
+    if (this.olOpen()) this.syncPanelOrigin();
   }
 
   /** Mở lại từ màn 1 bằng nút "Hướng dẫn sử dụng" — không ảnh hưởng trạng thái hoàn tất. */
   openManual(): void {
     this.open('manual');
+  }
+
+  /** Resize (debounce 100ms): tính lại k và gốc thu phóng theo panel đã scale. */
+  @HostListener('window:resize')
+  onWindowResize(): void {
+    if (this.resizeTimer !== null) clearTimeout(this.resizeTimer);
+    this.resizeTimer = setTimeout(() => {
+      this.resizeTimer = null;
+      this.updateScale();
+    }, 100);
   }
 
   /** Phím mũi tên — chỉ khi modal đang mở và không trong animation đóng. */
@@ -435,6 +472,7 @@ export class OnboardingModal {
   /** Mở modal từ màn 1. */
   private open(trigger: OpenTrigger): void {
     if (this.olOpen() || this.closing()) return;
+    this.updateScale();
     this.reducedMotion.set(this.prefersReducedMotion());
     this.trigger.set(trigger);
     this.step.set(0);
