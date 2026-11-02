@@ -365,6 +365,19 @@ describe('OnboardingModal', () => {
     expect(onboardingScaleK(1024, 500)).toBe(0.75);
   });
 
+  /** Điểm 2: khối nội dung bọc trong .onboarding-content (margin-top 44 theo CSS). */
+  it('điểm 2: tiêu đề nằm trong khối nội dung margin-top 44', () => {
+    create(true);
+    const content = el.querySelector('.onboarding-content');
+    expect(content).toBeTruthy();
+    expect(content?.querySelector('.onboarding-title')?.textContent?.trim()).toBe(
+      'Bài giảng trực quan',
+    );
+    expect(content?.querySelector('.onboarding-hook')?.textContent?.trim()).toBe(
+      'Học lý thuyết và dạng bài?',
+    );
+  });
+
   /** Badge màn 1 lấy số từ hằng số tạm, không rải số vào template. */
   it('badge màn 1 vẽ từ hằng số tạm', () => {
     create(true);

@@ -47,18 +47,20 @@
       </div>
 
       @if (!isLastStep()) {
-        @if (currentStep().hook) {
-          <p class="onboarding-hook">{{ currentStep().hook }}</p>
-        }
-        <h2 [id]="titleId()" class="onboarding-title">{{ currentStep().title }}</h2>
-        <ul class="onboarding-bullets">
-          @for (bullet of currentStep().bullets; track bullet) {
-            <li>
-              <span class="onboarding-check" aria-hidden="true">✓</span>
-              <span>{{ bullet }}</span>
-            </li>
+        <div class="onboarding-content">
+          @if (currentStep().hook) {
+            <p class="onboarding-hook">{{ currentStep().hook }}</p>
           }
-        </ul>
+          <h2 [id]="titleId()" class="onboarding-title">{{ currentStep().title }}</h2>
+          <ul class="onboarding-bullets">
+            @for (bullet of currentStep().bullets; track bullet) {
+              <li>
+                <span class="onboarding-check" aria-hidden="true">✓</span>
+                <span>{{ bullet }}</span>
+              </li>
+            }
+          </ul>
+        </div>
 
         @if (currentStep().menu; as menu) {
           <div class="onboarding-find">
@@ -92,25 +94,27 @@
           <ol-button color="ghost" (btnClick)="skip()">Bỏ qua</ol-button>
         </div>
       } @else {
-        <h2 [id]="titleId()" class="onboarding-title">{{ currentStep().title }}</h2>
-        <div class="onboarding-options">
-          @for (option of currentStep().options ?? []; track option.id) {
-            <!-- Mock: "Chưa biết chọn gì?" là <div class="sep"> RIÊNG giữa
+        <div class="onboarding-content">
+          <h2 [id]="titleId()" class="onboarding-title">{{ currentStep().title }}</h2>
+          <div class="onboarding-options">
+            @for (option of currentStep().options ?? []; track option.id) {
+              <!-- Mock: "Chưa biết chọn gì?" là <div class="sep"> RIÊNG giữa
                  nút Bài giảng và nút Tự khám phá, không bấm được — không
                  nằm trong nút Tự khám phá. -->
-            @if (option.id === 'explore') {
-              <div class="onboarding-option-sep">Chưa biết chọn gì?</div>
-            }
-            <button type="button" class="onboarding-option" (click)="chooseOption(option)">
-              <span class="onboarding-option-text">
-                <span class="onboarding-option-title">
-                  {{ option.title }}
+              @if (option.id === 'explore') {
+                <div class="onboarding-option-sep">Chưa biết chọn gì?</div>
+              }
+              <button type="button" class="onboarding-option" (click)="chooseOption(option)">
+                <span class="onboarding-option-text">
+                  <span class="onboarding-option-title">
+                    {{ option.title }}
+                  </span>
+                  <span class="onboarding-option-desc">{{ option.description }}</span>
                 </span>
-                <span class="onboarding-option-desc">{{ option.description }}</span>
-              </span>
-              <span class="onboarding-option-arrow" aria-hidden="true">→</span>
-            </button>
-          }
+                <span class="onboarding-option-arrow" aria-hidden="true">→</span>
+              </button>
+            }
+          </div>
         </div>
         <div class="onboarding-actions">
           <ol-button color="ghost" (btnClick)="back()">← Quay lại</ol-button>

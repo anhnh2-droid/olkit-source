@@ -8,11 +8,12 @@
  * tên duy nhất tiền tố `onboarding-` (CSS không có cách scope keyframes
  * theo host). KHÔNG sửa `projects/olkit/modal`.
  *
- * Màu chữ dùng token DS (`--text-heading`, `--text-body`,
- * `--text-body-subtle`, `--color-brand-*`); màu nền gradient cột minh hoạ,
- * badge vàng và nút phát lại là hardcode THEO MOCK vì chúng là minh hoạ
- * (spec cho phép hardcode cho minh hoạ). Tiêu đề giữ cỡ mock 32px nhưng
- * màu đã đổi sang token heading thay vì xanh #2b4182 của mock.
+ * Màu chữ: tiêu đề dùng token DS `--color-brand-700` (chính là #2b4182
+ * của mock, primitives.css); bullet dùng `--text-heading` (#101828) và
+ * `--text-body` (#4a5565). #5a6480 KHÔNG có token DS (gray-500 là
+ * #6b7280) nên hardcode theo mock cho eyebrow/nhãn find/mô tả màn 5.
+ * Màu nền gradient cột minh hoạ, badge vàng và nút phát lại là hardcode
+ * THEO MOCK vì chúng là minh hoạ.
  */
 
 /* ── Panel của ol-modal: layout gốc 1080x620, scale theo --onboarding-k ──
@@ -127,7 +128,11 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--text-body-subtle, #5a6480);
+  color: #5a6480;
+}
+
+.onboarding-modal-host .onboarding-content {
+  margin-top: 44px;
 }
 
 .onboarding-modal-host .onboarding-dots {
@@ -153,7 +158,7 @@
 }
 
 .onboarding-modal-host .onboarding-hook {
-  margin-top: 44px;
+  margin-top: 0;
   font-size: 17px;
   line-height: 26px;
   font-weight: 500;
@@ -165,7 +170,7 @@
   font-size: 32px;
   line-height: 38px;
   font-weight: 700;
-  color: var(--text-heading, #101828);
+  color: var(--color-brand-700, #2b4182);
   text-wrap: balance;
 }
 
@@ -185,6 +190,21 @@
   display: flex;
   gap: 12px;
   align-items: flex-start;
+}
+
+.onboarding-modal-host .onboarding-bullet-title {
+  display: block;
+  font-weight: 600;
+  color: var(--text-heading, #101828);
+}
+
+.onboarding-modal-host .onboarding-bullet-sub {
+  display: block;
+  margin-top: 1px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--text-body, #4a5565);
 }
 
 .onboarding-modal-host .onboarding-check {
