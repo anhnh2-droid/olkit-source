@@ -368,9 +368,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 62px;
-  padding: 8px 14px 8px 18px;
-  border: 1px solid var(--color-gray-200, #e3e9f7);
+  height: 62px;
+  padding: 0 14px 0 18px;
+  /* Mock #e3e9f7; token gray-200 không trùng nên hardcode. */
+  border: 1px solid #e3e9f7;
   border-radius: 14px;
   background: #fff;
   box-shadow: 0 1px 4px rgba(80, 100, 160, 0.1);
@@ -393,14 +394,16 @@
   font-size: 16px;
   line-height: 20px;
   font-weight: 700;
-  color: var(--text-heading, #0f1a44);
+  /* Mock #0f1a44; token text-heading là #101828 nên hardcode. */
+  color: #0f1a44;
 }
 
 .onboarding-modal-host .onboarding-option-desc {
   display: block;
   font-size: 13px;
   line-height: 18px;
-  color: var(--text-body-subtle, #5a6480);
+  /* Mock #5a6480; token text-body-subtle là #6b7280 nên hardcode. */
+  color: #5a6480;
 }
 
 .onboarding-modal-host .onboarding-option-arrow {
@@ -410,9 +413,16 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--color-brand-50, #eef2ff);
-  color: var(--color-brand-700, #1c398e);
-  font-size: 18px;
+  /* Nền gradient + shadow lấy từ config option (inline style, điểm 7);
+     rule này chỉ là fallback khi inline style chưa áp. */
+  background: var(--color-brand-700, #2b4182);
+  color: #fff;
+}
+
+.onboarding-modal-host .onboarding-option-arrow svg {
+  display: block;
+  width: 18px;
+  height: 18px;
 }
 
 /* Nút X tự vẽ — góc phải trên, đè lên cột minh hoạ như mock. */

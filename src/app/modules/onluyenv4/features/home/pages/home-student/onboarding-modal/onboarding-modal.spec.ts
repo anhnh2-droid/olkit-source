@@ -444,6 +444,29 @@ describe('OnboardingModal', () => {
     expect(find.textContent).toContain('Tìm trong menu:');
   });
 
+  /** Điểm 7: nút mũi tên màn 5 là SVG trắng, nền gradient theo từng option. */
+  it('điểm 7: màn 5 có 4 nút mũi tên gradient đúng từng option, dòng sep riêng', () => {
+    const options = ONBOARDING_STEPS[4].options ?? [];
+    expect(options.map((o) => o.arrowBackground)).toEqual([
+      'linear-gradient(180deg,#8f75fd,#8b71fd)',
+      'linear-gradient(180deg,#ffb74a,#feb446)',
+      'linear-gradient(180deg,#448bfe,#387dfd)',
+      'linear-gradient(180deg,#5fd18a,#4aca86)',
+    ]);
+    create(true);
+    component.goToStep(4);
+    fixture.detectChanges();
+    const arrows = [...el.querySelectorAll('.onboarding-option-arrow')];
+    expect(arrows).toHaveLength(4);
+    for (const arrow of arrows) {
+      expect(arrow.querySelector('svg')).toBeTruthy();
+      expect(arrow.textContent?.trim()).toBe('');
+    }
+    const sep = el.querySelector('.onboarding-option-sep');
+    expect(sep?.textContent?.trim()).toBe('Chưa biết chọn gì?');
+    expect(sep?.closest('button')).toBeNull();
+  });
+
   /** Badge màn 1 lấy số từ hằng số tạm, không rải số vào template. */
   it('badge màn 1 vẽ từ hằng số tạm', () => {
     create(true);

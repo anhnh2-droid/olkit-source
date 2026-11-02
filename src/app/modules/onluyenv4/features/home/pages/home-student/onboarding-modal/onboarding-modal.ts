@@ -136,6 +136,9 @@ export interface OnboardingStepOption {
   /** `null` = "Tự khám phá": đóng modal, ở lại Home. */
   route: string | null;
   target: string;
+  /** Gradient + shadow của nút mũi tên tròn màn 5, lấy từ mock (điểm 7). */
+  arrowBackground: string;
+  arrowShadow: string;
 }
 
 export type OnboardingBulletTone = 'rose' | 'amber' | 'green' | 'blue';
@@ -284,6 +287,8 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
         description: 'Luyện tập để củng cố kiến thức',
         route: '/onluyenv4/self-study/practice',
         target: 'practice',
+        arrowBackground: 'linear-gradient(180deg,#8f75fd,#8b71fd)',
+        arrowShadow: '0 4px 10px rgba(139,113,253,.4)',
       },
       {
         id: 'tests',
@@ -291,6 +296,8 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
         description: 'Thử sức và đánh giá kết quả học tập',
         route: '/onluyenv4/self-study/tests',
         target: 'tests',
+        arrowBackground: 'linear-gradient(180deg,#ffb74a,#feb446)',
+        arrowShadow: '0 4px 10px rgba(254,182,73,.45)',
       },
       {
         id: 'lessons',
@@ -298,6 +305,8 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
         description: 'Học và hiểu kiến thức mới',
         route: '/onluyenv4/self-study/lessons',
         target: 'lessons',
+        arrowBackground: 'linear-gradient(180deg,#448bfe,#387dfd)',
+        arrowShadow: '0 4px 10px rgba(59,132,255,.4)',
       },
       {
         id: 'explore',
@@ -305,6 +314,8 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
         description: 'Xem trang chủ và khám phá thêm nội dung',
         route: null,
         target: 'explore',
+        arrowBackground: 'linear-gradient(180deg,#5fd18a,#4aca86)',
+        arrowShadow: '0 4px 10px rgba(74,202,134,.45)',
       },
     ],
   },
