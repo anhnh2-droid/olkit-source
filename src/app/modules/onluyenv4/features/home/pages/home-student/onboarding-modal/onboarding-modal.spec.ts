@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   ONBOARDING_STEPS,
   OnboardingModal,
@@ -20,6 +20,11 @@ import {
  *   5. chưa hoàn tất thì lần mở sau vẫn tự mở lại từ màn 1
  *   6. video lỗi vẫn hiện poster + nút phát và vẫn Bỏ qua được
  *   7. preload chỉ màn hiện tại và màn kế
+ *   8. đổi màn → `aria-labelledby` thành `onboarding-step-title-N`
+ *   9. đóng xong → focus trả về nút "Hướng dẫn sử dụng"
+ *  10. manual + Esc qua `ol-modal` → đóng, không ghi hoàn tất
+ *  11. reduced-motion → không tự phát video, hiện poster + nút phát
+ *  12. đóng bằng CTA màn 5 và bằng Esc manual đều log `onboarding_closed`
  *
  * Video thật không phát được trong jsdom (`play()` không implement) nên
  * spec KHÔNG assert trạng thái phát — chỉ assert đường đi khi lỗi và
@@ -61,6 +66,10 @@ describe('OnboardingModal', () => {
       imports: [OnboardingModal],
       providers: [provideZonelessChangeDetection(), provideRouter([{ path: '**', children: [] }])],
     }).compileComponents();
+  });
+
+  afterEach(() => {
+    document.getElementById('onboarding-guide-button')?.remove();
   });
 
   /** Đối chứng dương: config đủ 5 màn, đúng thứ tự và tiêu đề trong spec. */
@@ -237,6 +246,113 @@ describe('OnboardingModal', () => {
     expect(list[2].preload).toBe('none');
     expect(list[3].preload).toBe('none');
     expect(list.every((v) => (v.getAttribute('poster') ?? '').length > 0)).toBe(true);
+  });
+
+  /** Đổi màn → `aria-labelledby` của panel thành `onboarding-step-title-N`. */
+  it('đổi màn → aria-labelledby thành onboarding-step-title-N', () => {
+    create(true);
+
+    component.goToStep(2);
+    fixture.detectChanges();
+
+    expect(dialog()?.getAttribute('aria-labelledby')).toBe('onboarding-step-title-2');
+    expect(el.querySelector('.onboarding-title')?.id).toBe('onboarding-step-title-2');
+  });
+
+  /**
+   * Đóng xong → focus trả về nút "Hướng dẫn sử dụng".
+   *
+   * LƯU Ý: không dùng `fakeAsync`/`tick` của Angular ở đây — app chạy
+   * zoneless và `zone.js` không có trong `node_modules` nên `fakeAsync`
+   * lỗi "zone-testing.js is needed" (đã thử và xác nhận). Thay bằng
+   * fake timer của Vitest, vẫn kiểm soát timer như ý định ban đầu mà
+   * không thêm dependency hay đổi production code.
+   */
+  it('đóng xong → focus trả về nút Hướng dẫn sử dụng', () => {
+    const button = document.createElement('button');
+    button.id = 'onboarding-guide-button';
+    document.body.appendChild(button);
+
+    create(true);
+    component.goToStep(4);
+    fixture.detectChanges();
+
+    vi.useFakeTimers();
+    try {
+      (closeButton() as HTMLButtonElement).click();
+      vi.advanceTimersByTime(600); // animation đóng
+      vi.advanceTimersByTime(1); // nhịp trả focus trong finishClose
+      expect(document.activeElement).toBe(button);
+      vi.advanceTimersByTime(1000); // xóa hết timer nháy pulse còn lại
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  /** Manual + Esc qua `ol-modal` → đóng ngay, không ghi hoàn tất. */
+  it('manual + Esc qua ol-modal → đóng và không ghi hoàn tất', () => {
+    create(false);
+    component.openManual();
+    fixture.detectChanges();
+    expect(component.olOpen()).toBe(true);
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    fixture.detectChanges();
+
+    expect(component.olOpen()).toBe(false);
+    expect(isOnboardingComplete('hocsinh.demo@onluyen.vn')).toBe(false);
+  });
+
+  /** Reduced-motion → không tự phát video, hiện poster + nút phát. */
+  it('reduced-motion → không tự phát video, hiện poster', () => {
+    const original = window.matchMedia;
+    Object.defineProperty(window, 'matchMedia', {
+      value: (query: string) => ({
+        matches: query.includes('prefers-reduced-motion'),
+        media: query,
+        addEventListener: () => {},
+        removeEventListener: () => {},
+      }),
+      configurable: true,
+    });
+    try {
+      create(true);
+
+      expect(component.reducedMotion()).toBe(true);
+      expect(component.statusOf(0)).toBe('blocked');
+      expect(el.querySelector('[aria-label="Phát video"]')).toBeTruthy();
+    } finally {
+      Object.defineProperty(window, 'matchMedia', { value: original, configurable: true });
+    }
+  });
+
+  /** Đóng bằng CTA màn 5 và bằng Esc manual đều log `onboarding_closed` (không double). */
+  it('đóng bằng CTA màn 5 và Esc manual đều log onboarding_closed', () => {
+    const spy = vi.spyOn(console, 'log');
+    try {
+      create(true);
+      component.goToStep(4);
+      fixture.detectChanges();
+
+      const option = el.querySelector('.onboarding-option') as HTMLButtonElement;
+      option.click();
+      expect(spy).toHaveBeenCalledWith('[onboarding]', 'onboarding_closed', { step: 5 });
+      expect(spy.mock.calls.filter((c) => c[1] === 'onboarding_closed')).toHaveLength(1);
+
+      spy.mockClear();
+      fixture.destroy();
+      create(false);
+      component.openManual();
+      fixture.detectChanges();
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      fixture.detectChanges();
+
+      expect(component.olOpen()).toBe(false);
+      expect(spy).toHaveBeenCalledWith('[onboarding]', 'onboarding_closed', { step: 1 });
+      expect(spy.mock.calls.filter((c) => c[1] === 'onboarding_closed')).toHaveLength(1);
+    } finally {
+      spy.mockRestore();
+    }
   });
 
   /** Badge màn 1 lấy số từ hằng số tạm, không rải số vào template. */
