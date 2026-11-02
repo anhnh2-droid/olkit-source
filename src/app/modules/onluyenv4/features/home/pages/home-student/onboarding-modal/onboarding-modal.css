@@ -361,7 +361,10 @@
   margin: 4px 0 -2px;
   font-size: 13px;
   line-height: 18px;
-  color: var(--text-body-subtle, #5a6480);
+  /* Mock #5a6480; KHÔNG dùng var(--text-body-subtle): token đó tồn tại
+     và bằng gray-500 #6b7280 nên fallback #5a6480 không bao giờ dùng
+     ở theme sáng, thực tế ra #6b7280. Hardcode như các chỗ #5a6480 khác. */
+  color: #5a6480;
 }
 
 .onboarding-option {
