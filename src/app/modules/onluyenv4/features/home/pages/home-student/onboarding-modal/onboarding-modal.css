@@ -251,14 +251,32 @@
   flex-wrap: wrap;
   padding: 11px 14px;
   border-radius: 14px;
-  background: var(--color-brand-50, #f1f5ff);
-  border: 1px solid var(--color-brand-100, #dbe4ff);
+  /* Mock: #f1f5ff / #dbe4ff; token brand-50/100 là #f5f8ff / #e3eaff nên hardcode. */
+  background: #f1f5ff;
+  border: 1px solid #dbe4ff;
+}
+
+.onboarding-modal-host .onboarding-find-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: #e0e7ff;
+}
+
+.onboarding-modal-host .onboarding-find-icon svg {
+  display: block;
+  width: 16px;
+  height: 16px;
 }
 
 .onboarding-modal-host .onboarding-find-label {
   font-size: 13px;
   line-height: 20px;
-  color: var(--text-body-subtle, #5a6480);
+  /* Mock #5a6480; token text-body-subtle là gray-500 #6b7280 nên hardcode. */
+  color: #5a6480;
 }
 
 .onboarding-modal-host .onboarding-find-path {
@@ -268,11 +286,12 @@
   font-size: 14.5px;
   line-height: 20px;
   font-weight: 700;
-  color: var(--color-brand-700, #1c398e);
+  color: var(--color-sky-700, #1c398e);
 }
 
 .onboarding-modal-host .onboarding-find-path span[aria-hidden='true'] {
-  color: var(--color-brand-300, #8a97c4);
+  /* Mock #8a97c4; token brand-300 là #a3baff nên hardcode. */
+  color: #8a97c4;
   font-weight: 600;
 }
 
@@ -282,7 +301,9 @@
   align-items: center;
   gap: 8px;
   margin-top: auto;
-  padding-top: 16px;
+  /* Khoảng cách find -> nút là margin-bottom 16 của .find (điểm 6),
+     không cộng thêm padding-top ở đây (trước đây tổng là 32px). */
+  padding-top: 0;
 }
 
 .onboarding-modal-host .onboarding-actions-cell {

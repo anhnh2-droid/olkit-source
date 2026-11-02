@@ -434,6 +434,16 @@ describe('OnboardingModal', () => {
     );
   });
 
+  /** Điểm 6: .find có ô icon và nằm ngay trước hàng nút (không trôi giữa cột). */
+  it('điểm 6: Tìm trong menu có ô icon và là phần tử ngay trước hàng nút', () => {
+    create(true);
+    const find = el.querySelector('.onboarding-find') as HTMLElement;
+    expect(find).toBeTruthy();
+    expect(find.querySelector('.onboarding-find-icon svg')).toBeTruthy();
+    expect(find.nextElementSibling?.className).toContain('onboarding-actions');
+    expect(find.textContent).toContain('Tìm trong menu:');
+  });
+
   /** Badge màn 1 lấy số từ hằng số tạm, không rải số vào template. */
   it('badge màn 1 vẽ từ hằng số tạm', () => {
     create(true);
