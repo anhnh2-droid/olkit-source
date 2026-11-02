@@ -419,6 +419,21 @@ describe('OnboardingModal', () => {
     expect(el.querySelector('.onboarding-bullet-sub')).toBeNull();
   });
 
+  /** Điểm 5: hàng nút lưới 3 cột, nút chính ở ô giữa kể cả màn 1 (ô trái trống). */
+  it('điểm 5: hàng nút 3 ô, màn 1 ô trái trống, ô giữa là CTA, ô phải là Bỏ qua', () => {
+    create(true);
+    expect(el.querySelector('.onboarding-actions-left')).toBeTruthy();
+    expect(el.querySelector('.onboarding-actions-left button')).toBeNull();
+    expect(el.querySelector('.onboarding-actions-center')?.textContent?.trim()).toContain(
+      'Xem Bài giảng',
+    );
+    expect(el.querySelector('.onboarding-actions-right')?.textContent?.trim()).toContain('Bỏ qua');
+    clickButtonWithText('Bỏ qua');
+    expect(el.querySelector('.onboarding-actions-left')?.textContent?.trim()).toContain(
+      '← Quay lại',
+    );
+  });
+
   /** Badge màn 1 lấy số từ hằng số tạm, không rải số vào template. */
   it('badge màn 1 vẽ từ hằng số tạm', () => {
     create(true);

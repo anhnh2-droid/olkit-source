@@ -268,21 +268,26 @@
         }
 
         <div class="onboarding-actions">
-          @if (step() > 0) {
-            <ol-button color="ghost" (btnClick)="back()">← Quay lại</ol-button>
-          }
-          <span class="onboarding-actions-spacer"></span>
-          @if (currentStep().cta; as cta) {
-            <!-- Chỉ CTA màn 4 có ↗ trong mock ("Đi đến Tiến trình ↗");
-                 đặt trong span aria-hidden để tên truy cập của nút vẫn sạch. -->
-            <ol-button color="brand" (btnClick)="stepCta()"
-              >{{ cta.label }}
-              @if (currentStep().id === 'progress') {
-                <span aria-hidden="true"> ↗</span>
-              }
-            </ol-button>
-          }
-          <ol-button color="ghost" (btnClick)="skip()">Bỏ qua</ol-button>
+          <div class="onboarding-actions-cell onboarding-actions-left">
+            @if (step() > 0) {
+              <ol-button color="ghost" (btnClick)="back()">← Quay lại</ol-button>
+            }
+          </div>
+          <div class="onboarding-actions-cell onboarding-actions-center">
+            @if (currentStep().cta; as cta) {
+              <!-- Chỉ CTA màn 4 có ↗ trong mock ("Đi đến Tiến trình ↗");
+                   đặt trong span aria-hidden để tên truy cập của nút vẫn sạch. -->
+              <ol-button color="brand" (btnClick)="stepCta()"
+                >{{ cta.label }}
+                @if (currentStep().id === 'progress') {
+                  <span aria-hidden="true"> ↗</span>
+                }
+              </ol-button>
+            }
+          </div>
+          <div class="onboarding-actions-cell onboarding-actions-right">
+            <ol-button color="ghost" (btnClick)="skip()">Bỏ qua</ol-button>
+          </div>
         </div>
       } @else {
         <div class="onboarding-content">
