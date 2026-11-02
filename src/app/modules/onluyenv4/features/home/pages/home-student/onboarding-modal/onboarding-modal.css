@@ -3,10 +3,14 @@
  *
  * Component dùng `ViewEncapsulation.None` để chạm tới panel của `ol-modal`
  * (panel nằm trong template của `ol-modal`, encapsulation thường không tới
- * được). MỌI selector dưới đây đều bắt đầu bằng `.onboarding-modal-host`
- * nên không rò sang component khác — trừ `@keyframes`, vốn là global theo
- * tên duy nhất tiền tố `onboarding-` (CSS không có cách scope keyframes
- * theo host). KHÔNG sửa `projects/olkit/modal`.
+ * được). Chỉ các selector chạm panel `ol-modal` (`[role='dialog']`,
+ * `[footer-frame]`) mới giữ tiền tố `.onboarding-modal-host`; các selector
+ * còn lại dùng class duy nhất tiền tố `onboarding-` nên không rò sang
+ * component khác — trừ `@keyframes`, vốn là global theo tên duy nhất
+ * tiền tố `onboarding-` (CSS không có cách scope keyframes theo host).
+ * KHÔNG sửa `projects/olkit/modal`. Việc bỏ tiền tố host ở class duy
+ * nhất là để giữ CSS dưới ngưỡng error 8kB của build (xem commit tối
+ * ưu budget), không đổi giao diện.
  *
  * Màu chữ: tiêu đề dùng token DS `--color-brand-700` (chính là #2b4182
  * của mock, primitives.css); bullet dùng `--text-heading` (#101828) và
@@ -97,7 +101,7 @@
 }
 
 /* ── Bố cục trong modal ── */
-.onboarding-modal-host .onboarding-shell {
+.onboarding-shell {
   position: relative;
   display: flex;
   width: 1080px;
@@ -107,7 +111,7 @@
   transform-origin: 0 0;
 }
 
-.onboarding-modal-host .onboarding-text {
+.onboarding-text {
   flex: 0 0 440px;
   display: flex;
   flex-direction: column;
@@ -115,14 +119,14 @@
   overflow-y: auto;
 }
 
-.onboarding-modal-host .onboarding-top {
+.onboarding-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
 
-.onboarding-modal-host .onboarding-eyebrow {
+.onboarding-eyebrow {
   font-size: 12px;
   line-height: 16px;
   font-weight: 700;
@@ -131,17 +135,17 @@
   color: #5a6480;
 }
 
-.onboarding-modal-host .onboarding-content {
+.onboarding-content {
   margin-top: 44px;
 }
 
-.onboarding-modal-host .onboarding-dots {
+.onboarding-dots {
   display: flex;
   gap: 6px;
   align-items: center;
 }
 
-.onboarding-modal-host .onboarding-dot {
+.onboarding-dot {
   display: block;
   width: 6px;
   height: 6px;
@@ -152,12 +156,12 @@
   cursor: pointer;
 }
 
-.onboarding-modal-host .onboarding-dot-active {
+.onboarding-dot-active {
   width: 20px;
   background: var(--color-brand-700, #1c398e);
 }
 
-.onboarding-modal-host .onboarding-hook {
+.onboarding-hook {
   margin-top: 0;
   font-size: 17px;
   line-height: 26px;
@@ -165,7 +169,7 @@
   color: var(--text-body, #4a5565);
 }
 
-.onboarding-modal-host .onboarding-title {
+.onboarding-title {
   margin-top: 2px;
   font-size: 32px;
   line-height: 38px;
@@ -174,7 +178,7 @@
   text-wrap: balance;
 }
 
-.onboarding-modal-host .onboarding-bullets {
+.onboarding-bullets {
   list-style: none;
   margin: 20px 0 0;
   padding: 0;
@@ -186,19 +190,19 @@
   color: var(--text-heading, #101828);
 }
 
-.onboarding-modal-host .onboarding-bullets li {
+.onboarding-bullets li {
   display: flex;
   gap: 12px;
   align-items: center;
 }
 
-.onboarding-modal-host .onboarding-bullet-title {
+.onboarding-bullet-title {
   display: block;
   font-weight: 600;
   color: var(--text-heading, #101828);
 }
 
-.onboarding-modal-host .onboarding-bullet-sub {
+.onboarding-bullet-sub {
   display: block;
   margin-top: 1px;
   font-size: 14px;
@@ -207,42 +211,29 @@
   color: var(--text-body, #4a5565);
 }
 
-.onboarding-modal-host .onboarding-bullet-icon {
-  flex: none;
+/* Màu nền/chữ của ô icon lấy từ config tone qua inline style (điểm 3),
+   không giữ 4 rule tone riêng để tiết kiệm budget CSS. */
+.onboarding-bullet-icon,
+.onboarding-find-icon,
+.onboarding-option-arrow {
   display: grid;
   place-items: center;
+}
+
+.onboarding-bullet-icon {
+  flex: none;
   width: 44px;
   height: 44px;
   border-radius: 14px;
 }
 
-.onboarding-modal-host .onboarding-bullet-icon svg {
+.onboarding-bullet-icon svg {
   display: block;
   width: 24px;
   height: 24px;
 }
 
-.onboarding-modal-host .onboarding-bullet-icon-rose {
-  background: #ffe4ea;
-  color: #ef4468;
-}
-
-.onboarding-modal-host .onboarding-bullet-icon-amber {
-  background: #fff0c7;
-  color: #f59e0b;
-}
-
-.onboarding-modal-host .onboarding-bullet-icon-green {
-  background: #d9f5e5;
-  color: #16a765;
-}
-
-.onboarding-modal-host .onboarding-bullet-icon-blue {
-  background: #e0eaff;
-  color: #2563eb;
-}
-
-.onboarding-modal-host .onboarding-find {
+.onboarding-find {
   margin-top: auto;
   margin-bottom: 16px;
   display: flex;
@@ -256,30 +247,28 @@
   border: 1px solid #dbe4ff;
 }
 
-.onboarding-modal-host .onboarding-find-icon {
+.onboarding-find-icon {
   flex: none;
-  display: grid;
-  place-items: center;
   width: 26px;
   height: 26px;
   border-radius: 8px;
   background: #e0e7ff;
 }
 
-.onboarding-modal-host .onboarding-find-icon svg {
+.onboarding-find-icon svg {
   display: block;
   width: 16px;
   height: 16px;
 }
 
-.onboarding-modal-host .onboarding-find-label {
+.onboarding-find-label {
   font-size: 13px;
   line-height: 20px;
   /* Mock #5a6480; token text-body-subtle là gray-500 #6b7280 nên hardcode. */
   color: #5a6480;
 }
 
-.onboarding-modal-host .onboarding-find-path {
+.onboarding-find-path {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -289,13 +278,13 @@
   color: var(--color-sky-700, #1c398e);
 }
 
-.onboarding-modal-host .onboarding-find-path span[aria-hidden='true'] {
+.onboarding-find-path span[aria-hidden='true'] {
   /* Mock #8a97c4; token brand-300 là #a3baff nên hardcode. */
   color: #8a97c4;
   font-weight: 600;
 }
 
-.onboarding-modal-host .onboarding-actions {
+.onboarding-actions {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
@@ -306,47 +295,47 @@
   padding-top: 0;
 }
 
-.onboarding-modal-host .onboarding-actions-cell {
+.onboarding-actions-cell {
   display: flex;
   min-width: 0;
 }
 
-.onboarding-modal-host .onboarding-actions-left {
+.onboarding-actions-left {
   justify-content: flex-start;
 }
 
-.onboarding-modal-host .onboarding-actions-center {
+.onboarding-actions-center {
   justify-content: center;
 }
 
-.onboarding-modal-host .onboarding-actions-right {
+.onboarding-actions-right {
   justify-content: flex-end;
 }
 
 /* Nút trong hàng nút: cao 44, radius 12, chữ 14.5/600. OlButton brand
    đã là nền #2b4182 (token brand), ghost đã là chữ #101828; ở đây chỉ
    ép chiều cao, cỡ chữ, bóng nút chính và viền trong của nút ghost. */
-.onboarding-modal-host .onboarding-actions ol-button button {
+.onboarding-actions ol-button button {
   height: 44px;
   font-size: 14.5px;
   font-weight: 600;
   border-radius: 12px;
 }
 
-.onboarding-modal-host .onboarding-actions-center ol-button button {
+.onboarding-actions-center ol-button button {
   box-shadow: 0 2px 0 #1f3066;
   padding-left: 24px;
   padding-right: 24px;
 }
 
-.onboarding-modal-host .onboarding-actions-left ol-button button,
-.onboarding-modal-host .onboarding-actions-right ol-button button,
-.onboarding-modal-host .onboarding-actions > ol-button button {
+.onboarding-actions-left ol-button button,
+.onboarding-actions-right ol-button button,
+.onboarding-actions > ol-button button {
   background: #fff;
   box-shadow: inset 0 0 0 1.5px #d1d5dc;
 }
 
-.onboarding-modal-host .onboarding-options {
+.onboarding-options {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -356,14 +345,14 @@
 /* Dải phân cách màn 5 (mock `.sep`): riêng giữa nút Bài giảng và nút
    Tự khám phá, không bấm được. Mock: margin 14px 0 8px, chữ 13px
    #5a6480; trừ đi gap 10px của `.onboarding-options` nên còn 4px/-2px. */
-.onboarding-modal-host .onboarding-option-sep {
+.onboarding-option-sep {
   margin: 4px 0 -2px;
   font-size: 13px;
   line-height: 18px;
   color: var(--text-body-subtle, #5a6480);
 }
 
-.onboarding-modal-host .onboarding-option {
+.onboarding-option {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -381,15 +370,15 @@
   font: inherit;
 }
 
-.onboarding-modal-host .onboarding-option:hover {
+.onboarding-option:hover {
   background: var(--color-brand-50, #f1f5ff);
 }
 
-.onboarding-modal-host .onboarding-option-text {
+.onboarding-option-text {
   min-width: 0;
 }
 
-.onboarding-modal-host .onboarding-option-title {
+.onboarding-option-title {
   display: block;
   font-size: 16px;
   line-height: 20px;
@@ -398,7 +387,7 @@
   color: #0f1a44;
 }
 
-.onboarding-modal-host .onboarding-option-desc {
+.onboarding-option-desc {
   display: block;
   font-size: 13px;
   line-height: 18px;
@@ -406,10 +395,8 @@
   color: #5a6480;
 }
 
-.onboarding-modal-host .onboarding-option-arrow {
+.onboarding-option-arrow {
   flex: none;
-  display: grid;
-  place-items: center;
   width: 40px;
   height: 40px;
   border-radius: 50%;
@@ -419,14 +406,14 @@
   color: #fff;
 }
 
-.onboarding-modal-host .onboarding-option-arrow svg {
+.onboarding-option-arrow svg {
   display: block;
   width: 18px;
   height: 18px;
 }
 
 /* Nút X tự vẽ — góc phải trên, đè lên cột minh hoạ như mock. */
-.onboarding-modal-host .onboarding-close {
+.onboarding-close {
   position: absolute;
   top: 16px;
   right: 16px;
@@ -447,7 +434,7 @@
 }
 
 /* ── Cột minh hoạ (hardcode theo mock: gradient, badge vàng, clip) ── */
-.onboarding-modal-host .onboarding-media {
+.onboarding-media {
   position: relative;
   flex: 1;
   min-width: 0;
@@ -457,7 +444,7 @@
 
 /* Điểm 8: SVG trang trí mock, absolute phủ cột phải, dưới video/owl
    (DOM đứng trước các media-step, pointer-events none nên không chặn click). */
-.onboarding-modal-host .onboarding-media .deco {
+.onboarding-media .deco {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -466,12 +453,12 @@
   z-index: 0;
 }
 
-.onboarding-modal-host .onboarding-media-step {
+.onboarding-media-step {
   position: absolute;
   inset: 0;
 }
 
-.onboarding-modal-host .onboarding-badge {
+.onboarding-badge {
   position: absolute;
   left: 26px;
   top: 34px;
@@ -486,28 +473,28 @@
   text-align: left;
 }
 
-.onboarding-modal-host .onboarding-badge small {
+.onboarding-badge small {
   display: block;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;
 }
 
-.onboarding-modal-host .onboarding-badge b {
+.onboarding-badge b {
   display: block;
   font-size: 30px;
   font-weight: 800;
   margin: 3px 0 2px;
 }
 
-.onboarding-modal-host .onboarding-badge span {
+.onboarding-badge span {
   display: block;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;
 }
 
-.onboarding-modal-host .onboarding-clip {
+.onboarding-clip {
   position: absolute;
   left: 20px;
   top: 124px;
@@ -521,8 +508,8 @@
     0 0 0 1px rgba(255, 255, 255, 0.7);
 }
 
-.onboarding-modal-host .onboarding-clip video,
-.onboarding-modal-host .onboarding-final {
+.onboarding-clip video,
+.onboarding-final {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -531,7 +518,7 @@
   display: block;
 }
 
-.onboarding-modal-host .onboarding-replay {
+.onboarding-replay {
   position: absolute;
   left: 50%;
   top: 50%;
@@ -549,7 +536,7 @@
   z-index: 3;
 }
 
-.onboarding-modal-host .onboarding-play {
+.onboarding-play {
   position: absolute;
   left: 50%;
   top: 50%;
@@ -566,7 +553,7 @@
   z-index: 3;
 }
 
-.onboarding-modal-host .onboarding-owl {
+.onboarding-owl {
   position: absolute;
   right: 24px;
   bottom: 10px;
@@ -574,23 +561,23 @@
   pointer-events: none;
 }
 
-.onboarding-modal-host .onboarding-owl[data-owl='lessons'] {
+.onboarding-owl[data-owl='lessons'] {
   width: 153px;
 }
 
-.onboarding-modal-host .onboarding-owl[data-owl='practice'] {
+.onboarding-owl[data-owl='practice'] {
   width: 161px;
 }
 
-.onboarding-modal-host .onboarding-owl[data-owl='tests'] {
+.onboarding-owl[data-owl='tests'] {
   width: 150px;
 }
 
-.onboarding-modal-host .onboarding-owl[data-owl='progress'] {
+.onboarding-owl[data-owl='progress'] {
   width: 200px;
 }
 
-.onboarding-modal-host .onboarding-owl-big {
+.onboarding-owl-big {
   position: absolute;
   left: 50%;
   top: 50%;
@@ -607,17 +594,17 @@
     height: min(620px, 100vh - 48px);
   }
 
-  .onboarding-modal-host .onboarding-shell {
+  .onboarding-shell {
     width: auto;
     height: 100%;
     transform: none;
   }
 
-  .onboarding-modal-host .onboarding-media {
+  .onboarding-media {
     display: none;
   }
 
-  .onboarding-modal-host .onboarding-text {
+  .onboarding-text {
     flex: 1 1 auto;
   }
 }

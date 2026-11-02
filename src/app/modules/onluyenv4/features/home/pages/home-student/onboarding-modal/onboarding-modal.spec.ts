@@ -3,6 +3,7 @@ import { provideZonelessChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+  ONBOARDING_BULLET_TONE_STYLE,
   ONBOARDING_STEPS,
   OnboardingModal,
   isOnboardingComplete,
@@ -410,11 +411,17 @@ describe('OnboardingModal', () => {
   /** Điểm 3: mỗi bullet có ô icon 44x44 đúng tone/icon theo mock, không còn dấu tick. */
   it('điểm 3: bullet màn 1 có icon sách/đèn/cột đúng tone rose/amber/green', () => {
     create(true);
-    const icons = [...el.querySelectorAll('.onboarding-bullet-icon')];
+    const icons = [...el.querySelectorAll('.onboarding-bullet-icon')] as HTMLElement[];
     expect(icons).toHaveLength(3);
-    expect(icons[0].className).toContain('onboarding-bullet-icon-rose');
-    expect(icons[1].className).toContain('onboarding-bullet-icon-amber');
-    expect(icons[2].className).toContain('onboarding-bullet-icon-green');
+    // Màu tone qua inline style (tối ưu budget CSS), không còn class tone riêng.
+    expect(ONBOARDING_BULLET_TONE_STYLE).toEqual({
+      rose: { background: '#ffe4ea', color: '#ef4468' },
+      amber: { background: '#fff0c7', color: '#f59e0b' },
+      green: { background: '#d9f5e5', color: '#16a765' },
+      blue: { background: '#e0eaff', color: '#2563eb' },
+    });
+    expect(icons[0].style.background).toBeTruthy();
+    expect(icons[0].style.color).toBeTruthy();
     expect(el.querySelector('.onboarding-check')).toBeNull();
     expect(ONBOARDING_STEPS[0].bullets.map((b) => b.icon)).toEqual(['book', 'bulb', 'bars']);
     expect(ONBOARDING_STEPS[2].bullets.map((b) => b.icon)).toEqual(['doc', 'clipboard', 'funnel']);

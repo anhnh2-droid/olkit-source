@@ -56,7 +56,9 @@
             @for (bullet of currentStep().bullets; track bullet.title) {
               <li>
                 <span
-                  class="onboarding-bullet-icon onboarding-bullet-icon-{{ bullet.tone }}"
+                  class="onboarding-bullet-icon"
+                  [style.background]="bulletToneStyle[bullet.tone].background"
+                  [style.color]="bulletToneStyle[bullet.tone].color"
                   aria-hidden="true"
                 >
                   @switch (bullet.icon) {

@@ -142,6 +142,17 @@ export interface OnboardingStepOption {
 }
 
 export type OnboardingBulletTone = 'rose' | 'amber' | 'green' | 'blue';
+
+/** Màu ô icon bullet theo mock (điểm 3); dùng inline style để tiết kiệm budget CSS. */
+export const ONBOARDING_BULLET_TONE_STYLE: Record<
+  OnboardingBulletTone,
+  { background: string; color: string }
+> = {
+  rose: { background: '#ffe4ea', color: '#ef4468' },
+  amber: { background: '#fff0c7', color: '#f59e0b' },
+  green: { background: '#d9f5e5', color: '#16a765' },
+  blue: { background: '#e0eaff', color: '#2563eb' },
+};
 export type OnboardingBulletIcon =
   'book' | 'bulb' | 'bars' | 'target' | 'doc' | 'clipboard' | 'funnel' | 'rising' | 'diagonal';
 
@@ -383,6 +394,8 @@ export class OnboardingModal {
   readonly onboardingClosed = output<void>();
 
   readonly steps = ONBOARDING_STEPS;
+  /** Màu ô icon bullet (điểm 3), template dùng qua inline style. */
+  readonly bulletToneStyle = ONBOARDING_BULLET_TONE_STYLE;
   /** Hệ số scale hiện tại (điểm 1); CSS dùng qua var --onboarding-k. */
   readonly scaleK = signal(1);
   readonly scaleKText = computed(() => `${this.scaleK()}`);
