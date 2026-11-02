@@ -83,10 +83,11 @@
             <!-- Chỉ CTA màn 4 có ↗ trong mock ("Đi đến Tiến trình ↗");
                  đặt trong span aria-hidden để tên truy cập của nút vẫn sạch. -->
             <ol-button color="brand" (btnClick)="stepCta()"
-              >{{ cta.label }}@if (currentStep().id === 'progress') {
+              >{{ cta.label }}
+              @if (currentStep().id === 'progress') {
                 <span aria-hidden="true"> ↗</span>
-              }</ol-button
-            >
+              }
+            </ol-button>
           }
           <ol-button color="ghost" (btnClick)="skip()">Bỏ qua</ol-button>
         </div>
