@@ -128,6 +128,33 @@ describe('OnboardingModal', () => {
     expect(closeButton()).toBeTruthy();
   });
 
+  /** Điểm 9 (regression, code đã đúng nên chỉ thêm test): quy tắc X ở mọi màn.
+      Tự mở: màn 1-4 không X, màn 5 có X. Mở bằng nút: mọi màn đều có X.
+      Kết luận cho video user báo "X hiện ngay ở màn 1": đó là trường hợp
+      mở bằng nút (manual) hoặc đã hoàn tất rồi mở lại — không phải lỗi
+      quy tắc tự mở, vì tự mở màn 1-4 không render X (closeVisible). */
+  it('điểm 9: X ở mọi màn cho cả tự mở và mở bằng nút', () => {
+    create(true);
+    for (let i = 0; i < 5; i++) {
+      component.goToStep(i);
+      fixture.detectChanges();
+      if (i < 4) {
+        expect(closeButton()).toBeNull();
+      } else {
+        expect(closeButton()).toBeTruthy();
+      }
+    }
+
+    create(false);
+    component.openManual();
+    fixture.detectChanges();
+    for (let i = 0; i < 5; i++) {
+      component.goToStep(i);
+      fixture.detectChanges();
+      expect(closeButton()).toBeTruthy();
+    }
+  });
+
   /** Bỏ qua sang màn kế, Quay lại về màn trước. */
   it('Bỏ qua sang màn kế, Quay lại về màn trước', () => {
     create(true);
