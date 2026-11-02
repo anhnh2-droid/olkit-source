@@ -1,0 +1,165 @@
+<!--
+  Modal onboarding — bọc `ol-modal`, KHÔNG dùng header/footer mặc định của nó.
+  `title=""` + `[showClose]="false"` tắt header mặc định; `<div footer>` rỗng
+  chặn nút "Đóng" mặc định (khung footer bị ẩn bằng CSS riêng, xem
+  `onboarding-modal.css`). Nút X là nút tự vẽ trong nội dung, chỉ hiện khi
+  `closeVisible()` (lần tự mở: chỉ màn 5; mở lại bằng nút: mọi màn).
+-->
+<ol-modal
+  [isOpen]="olOpen()"
+  (isOpenChange)="onOlModalChange($event)"
+  title=""
+  [showClose]="false"
+  [dismissible]="dismissible()"
+  size="xl"
+>
+  <div class="onboarding-shell">
+    <!-- Nút X tự vẽ — góc phải trên, đè lên cột minh hoạ như mock. -->
+    @if (closeVisible()) {
+      <button
+        type="button"
+        data-testid="onboarding-close"
+        aria-label="Đóng"
+        class="onboarding-close"
+        (click)="closeByX()"
+      >
+        <span aria-hidden="true">×</span>
+      </button>
+    }
+
+    <!-- ── Cột trái: nội dung màn hiện tại ─────────────────────────── -->
+    <div class="onboarding-text">
+      <div class="onboarding-top">
+        <span class="onboarding-eyebrow">{{ currentStep().eyebrow }}</span>
+        <div class="onboarding-dots" role="presentation">
+          @for (item of steps; track item.id; let i = $index) {
+            <button
+              type="button"
+              class="onboarding-dot"
+              [class.onboarding-dot-active]="i === step()"
+              [attr.aria-current]="i === step() ? 'step' : null"
+              [attr.aria-label]="'Đến màn ' + (i + 1)"
+              (click)="goToStep(i)"
+            ></button>
+          }
+        </div>
+      </div>
+
+      @if (!isLastStep()) {
+        @if (currentStep().hook) {
+          <p class="onboarding-hook">{{ currentStep().hook }}</p>
+        }
+        <h2 [id]="titleId()" class="onboarding-title">{{ currentStep().title }}</h2>
+        <ul class="onboarding-bullets">
+          @for (bullet of currentStep().bullets; track bullet) {
+            <li>
+              <span class="onboarding-check" aria-hidden="true">✓</span>
+              <span>{{ bullet }}</span>
+            </li>
+          }
+        </ul>
+
+        @if (currentStep().menu; as menu) {
+          <div class="onboarding-find">
+            <span class="onboarding-find-label">Tìm trong menu:</span>
+            <span class="onboarding-find-path">
+              @for (part of menu.parts; track part; let last = $last) {
+                <span>{{ part }}</span>
+                @if (!last) {
+                  <span aria-hidden="true">›</span>
+                }
+              }
+            </span>
+          </div>
+        }
+
+        <div class="onboarding-actions">
+          @if (step() > 0) {
+            <ol-button color="ghost" (btnClick)="back()">← Quay lại</ol-button>
+          }
+          <span class="onboarding-actions-spacer"></span>
+          @if (currentStep().cta; as cta) {
+            <ol-button color="brand" (btnClick)="stepCta()">{{ cta.label }}</ol-button>
+          }
+          <ol-button color="ghost" (btnClick)="skip()">Bỏ qua</ol-button>
+        </div>
+      } @else {
+        <h2 [id]="titleId()" class="onboarding-title">{{ currentStep().title }}</h2>
+        <div class="onboarding-options">
+          @for (option of currentStep().options ?? []; track option.id) {
+            <button type="button" class="onboarding-option" (click)="chooseOption(option)">
+              <span class="onboarding-option-text">
+                <span class="onboarding-option-title">
+                  @if (option.id === 'explore') {
+                    <span class="onboarding-option-prefix">Chưa biết chọn gì?</span>
+                  }
+                  {{ option.title }}
+                </span>
+                <span class="onboarding-option-desc">{{ option.description }}</span>
+              </span>
+              <span class="onboarding-option-arrow" aria-hidden="true">→</span>
+            </button>
+          }
+        </div>
+        <div class="onboarding-actions">
+          <ol-button color="ghost" (btnClick)="back()">← Quay lại</ol-button>
+        </div>
+      }
+    </div>
+
+    <!-- ── Cột phải: minh hoạ (ẩn dưới 1024px, còn 1 cột) ──────────── -->
+    <div class="onboarding-media">
+      @for (item of steps; track item.id; let i = $index) {
+        @if (item.video) {
+          <div class="onboarding-media-step" [class.hidden]="i !== step()">
+            @if (badgeOf(item); as badge) {
+              <div class="onboarding-badge">
+                <small>{{ badge.prefix }}</small>
+                <b>{{ badge.value }}</b>
+                <span>{{ badge.suffix }}</span>
+              </div>
+            }
+            <div class="onboarding-clip">
+              <video
+                #stepVideo
+                [src]="item.video"
+                [poster]="item.poster"
+                [preload]="preloadOf(i)"
+                muted
+                playsinline
+                (ended)="onVideoEnded(i)"
+                (error)="onVideoError(i)"
+              ></video>
+              @if (statusOf(i) === 'done') {
+                <img class="onboarding-final" [src]="item.poster" alt="" />
+                <button type="button" class="onboarding-replay" (click)="replayVideo(i)">
+                  ↻ Xem lại
+                </button>
+              }
+              @if (statusOf(i) === 'blocked' || statusOf(i) === 'error') {
+                <img class="onboarding-final" [src]="item.poster" alt="" />
+                <button
+                  type="button"
+                  class="onboarding-play"
+                  aria-label="Phát video"
+                  (click)="playVideo(i)"
+                >
+                  ▶
+                </button>
+              }
+            </div>
+            @if (item.owl) {
+              <img class="onboarding-owl" [attr.data-owl]="item.id" [src]="item.owl" alt="" />
+            }
+          </div>
+        }
+      }
+      @if (isLastStep() && currentStep().owl) {
+        <img class="onboarding-owl-big" [src]="currentStep().owl" alt="" />
+      }
+    </div>
+  </div>
+
+  <!-- Footer rỗng: chặn nút "Đóng" mặc định của `ol-modal` (khung bị ẩn bằng CSS). -->
+  <div footer></div>
+</ol-modal>

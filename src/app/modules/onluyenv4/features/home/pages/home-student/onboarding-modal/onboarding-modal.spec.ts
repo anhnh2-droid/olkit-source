@@ -1,0 +1,250 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideZonelessChangeDetection } from '@angular/core';
+import { provideRouter } from '@angular/router';
+import { beforeEach, describe, expect, it } from 'vitest';
+import {
+  ONBOARDING_STEPS,
+  OnboardingModal,
+  isOnboardingComplete,
+  onboardingStorageKey,
+} from './onboarding-modal';
+
+/**
+ * Spec modal onboarding 5 màn.
+ *
+ * Khoá các hành vi trong spec, theo từng màn:
+ *   1. lần tự mở ở màn 1, màn 1-4 KHÔNG có nút X, màn 5 CÓ
+ *   2. mở lại bằng nút thì X hiện ở mọi màn
+ *   3. Bỏ qua / Quay lại / phím mũi tên / chấm tiến trình đổi màn
+ *   4. hoàn tất qua X màn 5 và qua lựa chọn màn 5 (ghi localStorage)
+ *   5. chưa hoàn tất thì lần mở sau vẫn tự mở lại từ màn 1
+ *   6. video lỗi vẫn hiện poster + nút phát và vẫn Bỏ qua được
+ *   7. preload chỉ màn hiện tại và màn kế
+ *
+ * Video thật không phát được trong jsdom (`play()` không implement) nên
+ * spec KHÔNG assert trạng thái phát — chỉ assert đường đi khi lỗi và
+ * khi người dùng bấm tiếp, là hai hành vi spec bắt buộc cho trường hợp
+ * video hỏng.
+ */
+describe('OnboardingModal', () => {
+  let fixture: ComponentFixture<OnboardingModal>;
+  let component: OnboardingModal;
+  let el: HTMLElement;
+
+  const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  const create = (autoOpen: boolean): void => {
+    fixture = TestBed.createComponent(OnboardingModal);
+    component = fixture.componentInstance;
+    el = fixture.nativeElement as HTMLElement;
+    fixture.componentRef.setInput('autoOpen', autoOpen);
+    fixture.detectChanges();
+  };
+
+  const title = () => el.querySelector('.onboarding-title')?.textContent?.trim() ?? '';
+  const closeButton = () => el.querySelector('[data-testid="onboarding-close"]');
+  const dialog = () => el.querySelector('[role="dialog"]');
+  const videos = () => [...el.querySelectorAll('video')] as HTMLVideoElement[];
+
+  /** Bấm nút OlButton theo đúng chữ hiện trên nút. */
+  const clickButtonWithText = (text: string): void => {
+    const buttons = [...el.querySelectorAll('button')];
+    const found = buttons.find((b) => (b.textContent ?? '').trim() === text);
+    expect(found).toBeTruthy();
+    (found as HTMLButtonElement).click();
+    fixture.detectChanges();
+  };
+
+  beforeEach(async () => {
+    localStorage.clear();
+    await TestBed.configureTestingModule({
+      imports: [OnboardingModal],
+      providers: [provideZonelessChangeDetection(), provideRouter([{ path: '**', children: [] }])],
+    }).compileComponents();
+  });
+
+  /** Đối chứng dương: config đủ 5 màn, đúng thứ tự và tiêu đề trong spec. */
+  it('đối chứng dương: config đủ 5 màn đúng thứ tự, tiêu đề khớp spec', () => {
+    expect(ONBOARDING_STEPS.map((s) => s.title)).toEqual([
+      'Bài giảng trực quan',
+      'Tự luyện cá nhân hoá',
+      'Kiểm tra sát đề thi',
+      'Tiến trình rõ ràng',
+      'Bạn muốn bắt đầu từ đâu?',
+    ]);
+    expect(ONBOARDING_STEPS[0].bullets).toContain('Bám sát sách giáo khoa, đủ các dạng bài');
+    expect(ONBOARDING_STEPS[1].bullets).toHaveLength(5);
+    expect(ONBOARDING_STEPS[4].options).toHaveLength(4);
+  });
+
+  /** Chưa hoàn tất thì tự mở ở màn 1, không có nút X, panel có aria-labelledby. */
+  it('tự mở ở màn 1 khi chưa hoàn tất, màn 1 không có nút X', () => {
+    create(true);
+
+    expect(component.olOpen()).toBe(true);
+    expect(component.step()).toBe(0);
+    expect(title()).toBe('Bài giảng trực quan');
+    expect(closeButton()).toBeNull();
+    expect(dialog()?.getAttribute('aria-labelledby')).toBe('onboarding-step-title-0');
+    expect(component.dismissible()).toBe(false);
+  });
+
+  /** Lần tự mở: tới màn 5 mới có nút X. */
+  it('lần tự mở: màn 1-4 không có X, màn 5 có X', () => {
+    create(true);
+
+    clickButtonWithText('Bỏ qua');
+    expect(component.step()).toBe(1);
+    expect(closeButton()).toBeNull();
+
+    component.goToStep(4);
+    fixture.detectChanges();
+    expect(title()).toBe('Bạn muốn bắt đầu từ đâu?');
+    expect(closeButton()).toBeTruthy();
+  });
+
+  /** Mở lại bằng nút: X hiện ở mọi màn, Esc được phép (dismissible). */
+  it('mở lại bằng nút: X hiện ngay ở màn 1 và dismissible bật', () => {
+    create(false);
+    component.openManual();
+    fixture.detectChanges();
+
+    expect(component.olOpen()).toBe(true);
+    expect(closeButton()).toBeTruthy();
+    expect(component.dismissible()).toBe(true);
+    clickButtonWithText('Bỏ qua');
+    expect(closeButton()).toBeTruthy();
+  });
+
+  /** Bỏ qua sang màn kế, Quay lại về màn trước. */
+  it('Bỏ qua sang màn kế, Quay lại về màn trước', () => {
+    create(true);
+
+    clickButtonWithText('Bỏ qua');
+    expect(title()).toBe('Tự luyện cá nhân hoá');
+    clickButtonWithText('← Quay lại');
+    expect(title()).toBe('Bài giảng trực quan');
+  });
+
+  /** Phím mũi tên phải/trái đổi màn, kẹp ở hai đầu. */
+  it('phím mũi tên phải/trái đổi màn, kẹp ở hai đầu', () => {
+    create(true);
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
+    fixture.detectChanges();
+    expect(component.step()).toBe(1);
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft' }));
+    fixture.detectChanges();
+    expect(component.step()).toBe(0);
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft' }));
+    fixture.detectChanges();
+    expect(component.step()).toBe(0);
+  });
+
+  /** Chấm tiến trình nhảy thẳng tới màn đó. */
+  it('chấm tiến trình nhảy thẳng tới màn 5', () => {
+    create(true);
+
+    const dots = el.querySelectorAll('.onboarding-dot');
+    expect(dots.length).toBe(5);
+    (dots[4] as HTMLButtonElement).click();
+    fixture.detectChanges();
+
+    expect(component.step()).toBe(4);
+    expect(title()).toBe('Bạn muốn bắt đầu từ đâu?');
+  });
+
+  /** Đóng bằng X ở màn 5 ghi hoàn tất và đóng modal sau animation. */
+  it('đóng bằng X ở màn 5 ghi hoàn tất và đóng modal', async () => {
+    create(true);
+    component.goToStep(4);
+    fixture.detectChanges();
+
+    (closeButton() as HTMLButtonElement).click();
+    expect(isOnboardingComplete('hocsinh.demo@onluyen.vn')).toBe(true);
+    expect(localStorage.getItem(onboardingStorageKey('hocsinh.demo@onluyen.vn'))).toBe('done');
+
+    await sleep(700);
+    fixture.detectChanges();
+    expect(component.olOpen()).toBe(false);
+  });
+
+  /** Bấm lựa chọn ở màn 5 ghi hoàn tất và đóng modal. */
+  it('bấm lựa chọn ở màn 5 ghi hoàn tất và đóng modal', async () => {
+    create(true);
+    component.goToStep(4);
+    fixture.detectChanges();
+
+    const option = el.querySelector('.onboarding-option') as HTMLButtonElement;
+    expect(option.textContent).toContain('Tự luyện');
+    option.click();
+
+    expect(isOnboardingComplete('hocsinh.demo@onluyen.vn')).toBe(true);
+    await sleep(700);
+    fixture.detectChanges();
+    expect(component.olOpen()).toBe(false);
+  });
+
+  /** CTA màn 1-4 đóng modal nhưng KHÔNG ghi hoàn tất. */
+  it('CTA màn 1 đóng modal nhưng không ghi hoàn tất', async () => {
+    create(true);
+
+    clickButtonWithText('Xem Bài giảng');
+    expect(isOnboardingComplete('hocsinh.demo@onluyen.vn')).toBe(false);
+
+    await sleep(700);
+    fixture.detectChanges();
+    expect(component.olOpen()).toBe(false);
+  });
+
+  /** Chưa hoàn tất: đi dở tới màn 2 rồi mở lại thì vẫn tự mở từ màn 1. */
+  it('chưa hoàn tất thì mở lại vẫn tự mở từ màn 1', () => {
+    create(true);
+    clickButtonWithText('Bỏ qua');
+    expect(component.step()).toBe(1);
+    expect(isOnboardingComplete('hocsinh.demo@onluyen.vn')).toBe(false);
+
+    fixture.destroy();
+    create(true);
+    expect(component.olOpen()).toBe(true);
+    expect(component.step()).toBe(0);
+  });
+
+  /** Video lỗi: hiện poster + nút phát, và Bỏ qua vẫn sang màn kế. */
+  it('video lỗi vẫn hiện poster + nút phát và vẫn Bỏ qua được', () => {
+    create(true);
+
+    const video = videos()[0];
+    expect(video).toBeTruthy();
+    video.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+
+    expect(el.querySelector('[aria-label="Phát video"]')).toBeTruthy();
+    clickButtonWithText('Bỏ qua');
+    expect(component.step()).toBe(1);
+  });
+
+  /** Chỉ preload màn hiện tại và màn kế, còn lại `none`, poster luôn đặt. */
+  it('chỉ preload màn hiện tại và màn kế', () => {
+    create(true);
+
+    const list = videos();
+    expect(list.length).toBe(4);
+    expect(list[0].preload).toBe('auto');
+    expect(list[1].preload).toBe('auto');
+    expect(list[2].preload).toBe('none');
+    expect(list[3].preload).toBe('none');
+    expect(list.every((v) => (v.getAttribute('poster') ?? '').length > 0)).toBe(true);
+  });
+
+  /** Badge màn 1 lấy số từ hằng số tạm, không rải số vào template. */
+  it('badge màn 1 vẽ từ hằng số tạm', () => {
+    create(true);
+
+    const badge = el.querySelector('.onboarding-badge');
+    expect(badge?.textContent).toContain('1.000');
+    expect(badge?.textContent).toContain('BÀI GIẢNG');
+  });
+});

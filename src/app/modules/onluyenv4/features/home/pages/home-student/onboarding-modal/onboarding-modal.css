@@ -1,0 +1,475 @@
+/*
+ * Modal onboarding — CSS riêng của component này.
+ *
+ * Component dùng `ViewEncapsulation.None` để chạm tới panel của `ol-modal`
+ * (panel nằm trong template của `ol-modal`, encapsulation thường không tới
+ * được). MỌI selector dưới đây đều bắt đầu bằng `.onboarding-modal-host`
+ * nên không rò sang component khác. KHÔNG sửa `projects/olkit/modal`.
+ *
+ * Màu chữ dùng token DS (`--text-heading`, `--text-body`,
+ * `--text-body-subtle`, `--color-brand-*`); màu nền gradient cột minh hoạ,
+ * badge vàng và nút phát lại là hardcode THEO MOCK vì chúng là minh hoạ
+ * (spec cho phép hardcode cho minh hoạ). Tiêu đề giữ cỡ mock 32px nhưng
+ * màu đã đổi sang token heading thay vì xanh #2b4182 của mock.
+ */
+
+/* ── Panel của ol-modal: đúng 1080x620 của mock, không phải size xl (1152px) ── */
+.onboarding-modal-host [role='dialog'] {
+  width: min(1080px, 100vw - 48px);
+  max-width: none;
+  height: min(620px, 100vh - 48px);
+  max-height: none;
+}
+
+.onboarding-modal-host [role='dialog'] > div {
+  height: 100%;
+  border-radius: 24px;
+}
+
+/* Thân modal của ol-modal có đệm p-3: bỏ đệm để nội dung onboarding tự lo,
+   và cho cao bằng panel (không có header mặc định nên đây là con đầu tiên). */
+.onboarding-modal-host [role='dialog'] > div > div:first-child {
+  height: 100%;
+  padding: 0;
+}
+
+/* Footer-frame của ol-modal luôn render: footer chiếu vào là rỗng nên ẩn
+   hẳn khung, nếu không sẽ thừa một dải trắng 24px dưới cùng. */
+.onboarding-modal-host [role='dialog'] [footer-frame] {
+  display: none;
+}
+
+/* ── Animation đóng/mở, gốc thu phóng từ nút guide (mock: collapse .6s,
+   expand .55s, scale về .09) ── */
+.onboarding-modal-host.onboarding-opening [role='dialog'] {
+  animation: onboarding-expand 0.55s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+  transform-origin: var(--onboarding-origin, 50% 50%);
+}
+
+.onboarding-modal-host.onboarding-closing [role='dialog'] {
+  animation: onboarding-collapse 0.6s cubic-bezier(0.55, 0, 0.8, 0.35) forwards;
+  transform-origin: var(--onboarding-origin, 50% 50%);
+}
+
+@keyframes onboarding-expand {
+  0% {
+    transform: scale(0.09);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes onboarding-collapse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.09);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onboarding-modal-host [role='dialog'] {
+    animation: none;
+  }
+}
+
+/* ── Bố cục trong modal ── */
+.onboarding-shell {
+  position: relative;
+  display: flex;
+  height: 100%;
+}
+
+.onboarding-text {
+  flex: 0 0 440px;
+  display: flex;
+  flex-direction: column;
+  padding: 36px 40px;
+  overflow-y: auto;
+}
+
+.onboarding-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.onboarding-eyebrow {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-body-subtle, #5a6480);
+}
+
+.onboarding-dots {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.onboarding-dot {
+  display: block;
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: var(--color-gray-300, #d1d5dc);
+  cursor: pointer;
+}
+
+.onboarding-dot-active {
+  width: 20px;
+  background: var(--color-brand-700, #1c398e);
+}
+
+.onboarding-hook {
+  margin-top: 44px;
+  font-size: 17px;
+  line-height: 26px;
+  font-weight: 500;
+  color: var(--text-body, #4a5565);
+}
+
+.onboarding-title {
+  margin-top: 2px;
+  font-size: 32px;
+  line-height: 38px;
+  font-weight: 700;
+  color: var(--text-heading, #101828);
+  text-wrap: balance;
+}
+
+.onboarding-bullets {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 15.5px;
+  line-height: 24px;
+  color: var(--text-heading, #101828);
+}
+
+.onboarding-bullets li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.onboarding-check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-brand-50, #eef2ff);
+  color: var(--color-brand-700, #1c398e);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.onboarding-find {
+  margin-top: auto;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: var(--color-brand-50, #f1f5ff);
+  border: 1px solid var(--color-brand-100, #dbe4ff);
+}
+
+.onboarding-find-label {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text-body-subtle, #5a6480);
+}
+
+.onboarding-find-path {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14.5px;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--color-brand-700, #1c398e);
+}
+
+.onboarding-find-path span[aria-hidden='true'] {
+  color: var(--color-brand-300, #8a97c4);
+  font-weight: 600;
+}
+
+.onboarding-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.onboarding-actions-spacer {
+  flex: 1;
+}
+
+.onboarding-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.onboarding-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 62px;
+  padding: 8px 14px 8px 18px;
+  border: 1px solid var(--color-gray-200, #e3e9f7);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(80, 100, 160, 0.1);
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+}
+
+.onboarding-option:hover {
+  background: var(--color-brand-50, #f1f5ff);
+}
+
+.onboarding-option-text {
+  min-width: 0;
+}
+
+.onboarding-option-title {
+  display: block;
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--text-heading, #0f1a44);
+}
+
+.onboarding-option-prefix {
+  display: block;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  color: var(--text-body-subtle, #5a6480);
+}
+
+.onboarding-option-desc {
+  display: block;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-body-subtle, #5a6480);
+}
+
+.onboarding-option-arrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-brand-50, #eef2ff);
+  color: var(--color-brand-700, #1c398e);
+  font-size: 18px;
+}
+
+/* Nút X tự vẽ — góc phải trên, đè lên cột minh hoạ như mock. */
+.onboarding-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--text-heading, #14204a);
+  box-shadow: 0 2px 10px rgba(30, 55, 130, 0.18);
+  cursor: pointer;
+  font-size: 22px;
+  line-height: 1;
+}
+
+/* ── Cột minh hoạ (hardcode theo mock: gradient, badge vàng, clip) ── */
+.onboarding-media {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  background: linear-gradient(180deg, #ebf2ff 0%, #dde9ff 52%, #cfe0ff 100%);
+  overflow: hidden;
+}
+
+.onboarding-media-step {
+  position: absolute;
+  inset: 0;
+}
+
+.onboarding-badge {
+  position: absolute;
+  left: 26px;
+  top: 34px;
+  z-index: 2;
+  background: #fbbf24;
+  color: #1c398e;
+  border-radius: 18px;
+  padding: 8px 16px 9px;
+  transform: rotate(-3deg);
+  box-shadow: 0 8px 18px rgba(60, 80, 150, 0.28);
+  line-height: 1;
+  text-align: left;
+}
+
+.onboarding-badge small {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.onboarding-badge b {
+  display: block;
+  font-size: 30px;
+  font-weight: 800;
+  margin: 3px 0 2px;
+}
+
+.onboarding-badge span {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.onboarding-clip {
+  position: absolute;
+  left: 20px;
+  top: 124px;
+  width: min(600px, calc(100% - 40px));
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0d1f5c;
+  box-shadow:
+    0 14px 32px rgba(45, 75, 160, 0.28),
+    0 0 0 1px rgba(255, 255, 255, 0.7);
+}
+
+.onboarding-clip video,
+.onboarding-final {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.onboarding-replay {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #1c398e;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(28, 57, 142, 0.3);
+  z-index: 3;
+}
+
+.onboarding-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 68px;
+  height: 68px;
+  margin: -34px 0 0 -34px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-brand-700, #1c398e);
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(6, 14, 56, 0.45);
+  z-index: 3;
+}
+
+.onboarding-owl {
+  position: absolute;
+  right: 24px;
+  bottom: 10px;
+  height: auto;
+  pointer-events: none;
+}
+
+.onboarding-owl[data-owl='lessons'] {
+  width: 153px;
+}
+
+.onboarding-owl[data-owl='practice'] {
+  width: 161px;
+}
+
+.onboarding-owl[data-owl='tests'] {
+  width: 150px;
+}
+
+.onboarding-owl[data-owl='progress'] {
+  width: 200px;
+}
+
+.onboarding-owl-big {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(400px, 80%);
+  height: auto;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* Dưới 1024px: ẩn cột minh hoạ, còn 1 cột (spec responsive web desktop). */
+@media (max-width: 1023px) {
+  .onboarding-media {
+    display: none;
+  }
+
+  .onboarding-text {
+    flex: 1 1 auto;
+  }
+}
