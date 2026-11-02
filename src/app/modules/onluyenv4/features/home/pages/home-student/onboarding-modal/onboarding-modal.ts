@@ -33,7 +33,8 @@ import { AuthService } from '../../../../../core/services/auth.service';
  * của component này không chạm tới panel được. File
  * `onboarding-modal.css` dùng `None` nhưng MỌI selector đều bắt đầu bằng
  * `.onboarding-modal-host` (class đặt trên host của component này) nên
- * không rò ra component khác. KHÔNG sửa `projects/olkit/modal`.
+ * không rò ra component khác — trừ `@keyframes`, vốn là global theo tên
+ * duy nhất tiền tố `onboarding-`. KHÔNG sửa `projects/olkit/modal`.
  *
  * ## Vì sao không dùng nút X / header mặc định của `ol-modal`
  *
@@ -340,10 +341,10 @@ export class OnboardingModal {
   private loops: number[] = [0, 0, 0, 0];
   private rafIds: (number | null)[] = [null, null, null, null];
   private closeTimer: ReturnType<typeof setTimeout> | null = null;
-  /** `ol-modal` tự tắt model của nó (Esc/nền ở chế độ manual) — đang chờ xử lý. */
-  private externalClosePending = false;
   /** Chính component này đang tắt `olOpen` ở cuối animation đóng. */
   private internalClose = false;
+  /** Đã track `onboarding_closed` cho lần đóng hiện tại chưa (tránh double-track). */
+  private closeTracked = false;
   /** Đích điều hướng sau khi animation đóng chạy xong (CTA màn 1-5). */
   private pendingRoute: string | null = null;
 
@@ -411,12 +412,19 @@ export class OnboardingModal {
       this.internalClose = false;
       return;
     }
-    // Esc / click nền ở chế độ manual: đóng có animation, không ghi hoàn tất.
-    if (!this.externalClosePending) {
-      this.externalClosePending = true;
-      this.requestClose({ complete: false });
-      this.externalClosePending = false;
+    // Esc / click nền ở chế độ manual: `ol-modal` dùng `@if (isOpen)` nên
+    // DOM đã biến mất ngay khi nó tự `hide()` — không còn animation đóng
+    // 0,6s để chạy. Đóng tức thì là hành vi CHẤP NHẬN ĐƯỢC: `ol-modal`
+    // hiện tại không có hook before-close, sửa `ol-modal` vượt scope.
+    // Gọi thẳng `finishClose()` để pulse/focus chạy ngay, không chờ timer
+    // 600ms vô ích; hoàn tất không ghi ở đường này (xem `requestClose`
+    // chỉ track `onboarding_closed`, còn `markOnboardingComplete` chỉ có
+    // ở X màn 5 và lựa chọn màn 5).
+    if (!this.closeTracked) {
+      this.closeTracked = true;
+      trackOnboarding('onboarding_closed', { step: this.step() + 1 });
     }
+    this.finishClose();
   }
 
   /** Mở modal từ màn 1. */
@@ -428,6 +436,7 @@ export class OnboardingModal {
     this.videoStatus.set({});
     this.loops = [0, 0, 0, 0];
     this.pendingRoute = null;
+    this.closeTracked = false;
     this.olOpen.set(true);
     if (trigger === 'manual') trackOnboarding('onboarding_reopened', { trigger });
     trackOnboarding('onboarding_viewed', { step: 1, trigger });
@@ -455,14 +464,16 @@ export class OnboardingModal {
 
   /** Nút X tự vẽ — chỉ màn 5 ở lần tự mở mới ghi hoàn tất. */
   closeByX(): void {
+    if (this.closing()) return;
     const complete = this.isLastStep();
     if (complete) markOnboardingComplete(this.userEmail());
-    trackOnboarding('onboarding_closed', { step: this.step() + 1 });
+    // `onboarding_closed` track trong `requestClose()` (tránh double-track).
     this.requestClose({ complete });
   }
 
   /** CTA màn 1-4: điều hướng rồi đóng, KHÔNG ghi hoàn tất. */
   stepCta(): void {
+    if (this.closing()) return;
     const cta = this.currentStep().cta;
     if (!cta) return;
     trackOnboarding('onboarding_cta_clicked', { target: cta.target });
@@ -472,6 +483,7 @@ export class OnboardingModal {
 
   /** Lựa chọn màn 5: điều hướng (trừ Tự khám phá) rồi đóng, và GHI hoàn tất. */
   chooseOption(option: OnboardingStepOption): void {
+    if (this.closing()) return;
     trackOnboarding('onboarding_cta_clicked', { target: option.target });
     markOnboardingComplete(this.userEmail());
     this.pendingRoute = option.route;
@@ -525,6 +537,10 @@ export class OnboardingModal {
   }
 
   private goTo(index: number, source: 'next' | 'back' | 'skip'): void {
+    // Đang trong animation đóng 0,6s thì mọi nút đổi màn đều bị chặn:
+    // nếu không, bấm đúp / bấm nút khác sẽ double-track và đổi màn
+    // trong lúc modal đang đóng.
+    if (this.closing()) return;
     const clamped = Math.max(0, Math.min(this.steps.length - 1, index));
     if (clamped === this.step()) return;
     const from = this.step() + 1;
@@ -543,6 +559,15 @@ export class OnboardingModal {
 
   private requestClose(_opts: { complete: boolean }): void {
     if (!this.olOpen() || this.closing()) return;
+    // `onboarding_closed` track TẠI ĐÂY cho mọi đường đóng qua
+    // `requestClose()` (X, CTA, lựa chọn màn 5), chụp step tại lúc bấm,
+    // trước khi `closing` đổi — không track trong `closeByX()` nữa để
+    // tránh double-track. Đường Esc/nền của `ol-modal` không qua đây
+    // nên tự track trong `onOlModalChange()` với cùng cờ `closeTracked`.
+    if (!this.closeTracked) {
+      this.closeTracked = true;
+      trackOnboarding('onboarding_closed', { step: this.step() + 1 });
+    }
     this.pauseAllVideos();
     this.syncPanelOrigin();
     if (this.reducedMotion()) {
@@ -554,6 +579,9 @@ export class OnboardingModal {
   }
 
   private finishClose(): void {
+    // Chặn lần gọi thứ hai (ví dụ `isOpenChange` muộn từ `ol-modal` sau
+    // khi parent đã tắt): lần đầu đã tắt `olOpen` và phát event rồi.
+    if (!this.olOpen()) return;
     if (this.closeTimer !== null) {
       clearTimeout(this.closeTimer);
       this.closeTimer = null;
@@ -561,6 +589,12 @@ export class OnboardingModal {
     this.closing.set(false);
     this.internalClose = true;
     this.olOpen.set(false);
+    // Xóa cờ rò ngay sau khi tắt: nếu không, lần Esc manual sau sẽ bị
+    // `onOlModalChange()` return sớm vì tưởng là đóng nội bộ, mất pulse
+    // và mất event `closed`. An toàn cả hai đường vì guard `!olOpen()`
+    // trong `requestClose()` chặn mọi lần đóng sau đó, và thay đổi input
+    // từ parent không phát lại `isOpenChange`.
+    this.internalClose = false;
     this.onboardingClosed.emit();
     const route = this.pendingRoute;
     this.pendingRoute = null;
