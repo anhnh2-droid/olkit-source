@@ -467,6 +467,27 @@ describe('OnboardingModal', () => {
     expect(sep?.closest('button')).toBeNull();
   });
 
+  /** Điểm 8: cột phải có SVG deco nguyên văn từ mock, đứng trước video/owl. */
+  it('điểm 8: SVG deco 640x620 nằm trong cột phải, trước các media-step', () => {
+    create(true);
+    const media = el.querySelector('.onboarding-media') as HTMLElement;
+    const deco = media.querySelector('svg.deco');
+    expect(deco).toBeTruthy();
+    expect(deco?.getAttribute('viewBox')).toBe('0 0 640 620');
+    expect(deco?.getAttribute('aria-hidden')).toBe('true');
+    const firstStep = media.querySelector('.onboarding-media-step');
+    expect(firstStep).toBeTruthy();
+    expect(
+      (deco as HTMLElement).compareDocumentPosition(firstStep as Node) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    // 3 dải sóng đáy + sao vàng của mock phải có mặt.
+    expect(deco?.querySelector('path[fill="#bcd4fb"]')).toBeTruthy();
+    expect(deco?.querySelector('path[fill="#a9c9f8"]')).toBeTruthy();
+    expect(deco?.querySelector('path[fill="#95b9f2"]')).toBeTruthy();
+    expect(deco?.querySelector('path[fill="#fbbf24"]')).toBeTruthy();
+  });
+
   /** Badge màn 1 lấy số từ hằng số tạm, không rải số vào template. */
   it('badge màn 1 vẽ từ hằng số tạm', () => {
     create(true);
