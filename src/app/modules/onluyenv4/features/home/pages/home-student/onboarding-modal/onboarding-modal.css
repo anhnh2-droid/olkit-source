@@ -286,7 +286,7 @@
 
 .onboarding-actions {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 8px;
   /* KHÔNG margin-top: auto ở đây: nếu cả .find và .actions đều có
@@ -324,6 +324,22 @@
   justify-content: flex-end;
 }
 
+/* Fill màn 1-4 (fix CTA đè Quay lại): Quay lại/Bỏ qua auto, CTA
+   fill khoảng còn lại 155.83; padding CTA 10 cho nút 153 (isolation
+   ép px-4=16 bằng !important nên padding 24 cũ đã chết). */
+.onboarding-actions-center ol-button {
+  flex: 1;
+  min-width: 0;
+}
+
+.onboarding-actions-center ol-button > button {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  padding-left: 10px !important;
+  padding-right: 10px !important;
+}
+
 /* Nút trong hàng nút: cao 44, radius 12, chữ 14.5/600. OlButton brand
    đã là nền #2b4182 (token brand), ghost đã là chữ #101828; ở đây chỉ
    ép chiều cao, cỡ chữ, bóng nút chính và viền trong của nút ghost.
@@ -340,8 +356,6 @@
 
 .onboarding-actions-center ol-button button {
   box-shadow: 0 2px 0 #1f3066;
-  padding-left: 24px;
-  padding-right: 24px;
 }
 
 .onboarding-actions-left ol-button button,

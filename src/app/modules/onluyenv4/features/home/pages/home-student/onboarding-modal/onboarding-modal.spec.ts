@@ -491,6 +491,38 @@ describe('OnboardingModal', () => {
     expect(getComputedStyle(back5 as HTMLButtonElement).height).toBe('44px');
   });
 
+  /** Fix CTA đè Quay lại (2026-11-02): màn 1–4 CTA fill với padding
+      ngang 10px, màn 1 có spacer trống 106px thay cho Quay lại (không
+      phải nút, width inline để giữ CSS dưới ngưỡng error 8kB), màn 5
+      không có ô giữa/spacer. jsdom không đo layout được nên test chỉ
+      assert cấu trúc + padding tính được; việc không chồng lấn phải
+      do QE đo bằng trình duyệt sau. */
+  it('fix CTA: màn 1-4 CTA padding 10px, màn 1 có spacer 106px, màn 5 không có', () => {
+    create(true);
+    const cta1 = [...el.querySelectorAll('.onboarding-actions-center button')].find(
+      (b) => (b.textContent ?? '').trim() === 'Xem Bài giảng',
+    ) as HTMLButtonElement;
+    expect(cta1).toBeTruthy();
+    expect(getComputedStyle(cta1).paddingLeft).toBe('10px');
+    const spacer = el.querySelector('.onboarding-actions-left > span') as HTMLElement;
+    expect(spacer).toBeTruthy();
+    expect(spacer.tagName).not.toBe('BUTTON');
+    expect(spacer.style.width).toBe('106px');
+    expect(el.querySelector('.onboarding-actions-left button')).toBeNull();
+    component.goToStep(3);
+    fixture.detectChanges();
+    expect(el.querySelector('.onboarding-actions-left > span')).toBeNull();
+    const cta4 = [...el.querySelectorAll('.onboarding-actions-center button')].find((b) =>
+      (b.textContent ?? '').includes('Đi đến Tiến trình'),
+    ) as HTMLButtonElement;
+    expect(cta4).toBeTruthy();
+    expect(getComputedStyle(cta4).paddingLeft).toBe('10px');
+    component.goToStep(4);
+    fixture.detectChanges();
+    expect(el.querySelector('.onboarding-actions-center')).toBeNull();
+    expect(el.querySelector('.onboarding-actions-left > span')).toBeNull();
+  });
+
   /** Điểm 6: .find có ô icon và nằm ngay trước hàng nút (không trôi giữa cột). */
   it('điểm 6: Tìm trong menu có ô icon và là phần tử ngay trước hàng nút', () => {
     create(true);

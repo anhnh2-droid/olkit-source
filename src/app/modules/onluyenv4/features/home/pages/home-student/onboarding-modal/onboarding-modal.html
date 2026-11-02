@@ -286,6 +286,13 @@
           <div class="onboarding-actions-cell onboarding-actions-left">
             @if (step() > 0) {
               <ol-button color="ghost" (btnClick)="back()">← Quay lại</ol-button>
+            } @else {
+              <!-- Màn 1 không có Quay lại: spacer trống (không phải nút),
+                   rộng bằng nút Quay lại đo thật (106px trong hệ
+                   1080x620), để CTA fill không kéo dài tới mép trái
+                   cột. Width để inline (không vào file CSS) để giữ
+                   CSS dưới ngưỡng error 8kB. -->
+              <span aria-hidden="true" style="width: 106px"></span>
             }
           </div>
           <div class="onboarding-actions-cell onboarding-actions-center">
