@@ -197,20 +197,21 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
     hook: 'Muốn luyện đúng phần mình cần?',
     title: 'Tự luyện cá nhân hoá',
     bullets: [
-      { title: 'Câu hỏi phủ toàn bộ kiến thức theo chương trình', icon: 'book', tone: 'rose' },
-      { title: 'Gợi ý câu hỏi phù hợp', icon: 'target', tone: 'amber' },
       {
-        // Tạm ở điểm 3: dòng này là tầng 2 của bullet trên trong mock, nên
-        // kế thừa icon mục tiêu; điểm 4 sẽ gộp nó vào bullet trên và xóa.
-        title: 'Sai thì luyện thêm câu cùng mức, đúng thì thử sức câu khó hơn',
+        title: 'Câu hỏi đa dạng',
+        sub: 'phủ toàn bộ kiến thức theo chương trình',
+        icon: 'book',
+        tone: 'rose',
+      },
+      {
+        title: 'Gợi ý câu hỏi phù hợp',
+        sub: 'Sai thì luyện thêm câu cùng mức, đúng thì thử sức câu khó hơn',
         icon: 'target',
         tone: 'amber',
       },
-      { title: 'Phản hồi tức thì', icon: 'bars', tone: 'green' },
       {
-        // Tạm ở điểm 3: dòng này là tầng 2 của bullet trên trong mock, nên
-        // kế thừa icon cột biểu đồ; điểm 4 sẽ gộp nó vào bullet trên và xóa.
-        title: 'Xem lại lỗi sai, rút kinh nghiệm và biết độ khó thực tế của câu hỏi',
+        title: 'Phản hồi tức thì',
+        sub: 'Xem lại lỗi sai, rút kinh nghiệm và biết độ khó thực tế của câu hỏi',
         icon: 'bars',
         tone: 'green',
       },

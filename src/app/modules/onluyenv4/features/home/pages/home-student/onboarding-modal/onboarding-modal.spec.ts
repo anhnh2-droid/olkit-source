@@ -85,7 +85,7 @@ describe('OnboardingModal', () => {
     expect(ONBOARDING_STEPS[0].bullets.map((b) => b.title)).toContain(
       'Bám sát sách giáo khoa, đủ các dạng bài',
     );
-    expect(ONBOARDING_STEPS[1].bullets).toHaveLength(5);
+    expect(ONBOARDING_STEPS[1].bullets).toHaveLength(3);
     expect(ONBOARDING_STEPS[4].options).toHaveLength(4);
   });
 
@@ -392,6 +392,31 @@ describe('OnboardingModal', () => {
     expect(ONBOARDING_STEPS[0].bullets.map((b) => b.icon)).toEqual(['book', 'bulb', 'bars']);
     expect(ONBOARDING_STEPS[2].bullets.map((b) => b.icon)).toEqual(['doc', 'clipboard', 'funnel']);
     expect(ONBOARDING_STEPS[3].bullets.map((b) => b.icon)).toEqual(['bars', 'rising', 'diagonal']);
+  });
+
+  /** Điểm 4: màn 2 đúng 3 bullet, mỗi bullet 2 tầng, không tách thành 5. */
+  it('điểm 4: màn 2 có 3 bullet 2 tầng đúng nội dung', () => {
+    const bullets = ONBOARDING_STEPS[1].bullets;
+    expect(bullets).toHaveLength(3);
+    expect(bullets.map((b) => [b.title, b.sub])).toEqual([
+      ['Câu hỏi đa dạng', 'phủ toàn bộ kiến thức theo chương trình'],
+      ['Gợi ý câu hỏi phù hợp', 'Sai thì luyện thêm câu cùng mức, đúng thì thử sức câu khó hơn'],
+      ['Phản hồi tức thì', 'Xem lại lỗi sai, rút kinh nghiệm và biết độ khó thực tế của câu hỏi'],
+    ]);
+    create(true);
+    clickButtonWithText('Bỏ qua');
+    const items = [...el.querySelectorAll('.onboarding-bullets li')];
+    expect(items).toHaveLength(3);
+    expect(items[0].querySelector('.onboarding-bullet-title')?.textContent?.trim()).toBe(
+      'Câu hỏi đa dạng',
+    );
+    expect(items[0].querySelector('.onboarding-bullet-sub')?.textContent?.trim()).toBe(
+      'phủ toàn bộ kiến thức theo chương trình',
+    );
+    // Màn 1 giữ 1 tầng: không có tầng 2.
+    component.goToStep(0);
+    fixture.detectChanges();
+    expect(el.querySelector('.onboarding-bullet-sub')).toBeNull();
   });
 
   /** Badge màn 1 lấy số từ hằng số tạm, không rải số vào template. */

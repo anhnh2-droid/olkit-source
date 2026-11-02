@@ -240,7 +240,14 @@
                     }
                   }
                 </span>
-                <span>{{ bullet.title }}</span>
+                <span>
+                  @if (bullet.sub) {
+                    <span class="onboarding-bullet-title">{{ bullet.title }}</span>
+                    <span class="onboarding-bullet-sub">{{ bullet.sub }}</span>
+                  } @else {
+                    <span>{{ bullet.title }}</span>
+                  }
+                </span>
               </li>
             }
           </ul>
