@@ -345,7 +345,9 @@
             }
           </div>
         </div>
-        <div class="onboarding-actions">
+        <!-- Màn 5 không có .find nên hàng nút cần margin-top: auto riêng
+             (xem .onboarding-actions-bottom); màn 1-4 tuyệt đối không dùng. -->
+        <div class="onboarding-actions onboarding-actions-bottom">
           <ol-button color="ghost" (btnClick)="back()">← Quay lại</ol-button>
         </div>
       }

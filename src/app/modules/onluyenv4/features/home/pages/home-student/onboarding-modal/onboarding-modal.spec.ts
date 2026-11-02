@@ -478,6 +478,22 @@ describe('OnboardingModal', () => {
     expect(find.textContent).toContain('Tìm trong menu:');
   });
 
+  /** B6 (Reviewer vòng 2): chỉ hàng nút màn 5 được đẩy xuống đáy bằng
+      modifier riêng; màn 1-4 không có modifier này vì .find đã hấp thụ
+      khoảng trống. jsdom không đo layout được nên test chỉ assert class;
+      gap 16px thật phải do QE đo bằng trình duyệt sau. */
+  it('B6: màn 1-4 hàng nút không có onboarding-actions-bottom, màn 5 có', () => {
+    create(true);
+    expect(el.querySelector('.onboarding-actions')?.className).not.toContain(
+      'onboarding-actions-bottom',
+    );
+    component.goToStep(4);
+    fixture.detectChanges();
+    expect(el.querySelector('.onboarding-actions')?.className).toContain(
+      'onboarding-actions-bottom',
+    );
+  });
+
   /** Điểm 7: nút mũi tên màn 5 là SVG trắng, nền gradient theo từng option. */
   it('điểm 7: màn 5 có 4 nút mũi tên gradient đúng từng option, dòng sep riêng', () => {
     const options = ONBOARDING_STEPS[4].options ?? [];
