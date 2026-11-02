@@ -468,6 +468,29 @@ describe('OnboardingModal', () => {
     );
   });
 
+  /** Fix 3: cả 3 nút hàng nút (CTA, Quay lại, Bỏ qua, kể cả Quay lại
+      màn 5) đều cao 44px trong hệ 1080x620. Lưu ý giới hạn: jsdom không
+      nạp `isolation.css` toàn cục (nơi ép `h-10` về 40px bằng
+      `!important`), nên test này chỉ khóa được rule của component
+      (selector `> button.h-10` + `!important`); chiều cao thật sau
+      scale 44*k vẫn phải do QE đo bằng trình duyệt sau. */
+  it('fix 3: nút hàng nút cao 44px, cả CTA, Quay lại, Bỏ qua và Quay lại màn 5', () => {
+    create(true);
+    const actionButtons = [...el.querySelectorAll('.onboarding-actions button')];
+    expect(actionButtons.length).toBeGreaterThanOrEqual(2);
+    for (const button of actionButtons) {
+      expect(button.classList.contains('h-10')).toBe(true);
+      expect(getComputedStyle(button).height).toBe('44px');
+    }
+    component.goToStep(4);
+    fixture.detectChanges();
+    const back5 = [...el.querySelectorAll('.onboarding-actions button')].find(
+      (b) => (b.textContent ?? '').trim() === '← Quay lại',
+    );
+    expect(back5).toBeTruthy();
+    expect(getComputedStyle(back5 as HTMLButtonElement).height).toBe('44px');
+  });
+
   /** Điểm 6: .find có ô icon và nằm ngay trước hàng nút (không trôi giữa cột). */
   it('điểm 6: Tìm trong menu có ô icon và là phần tử ngay trước hàng nút', () => {
     create(true);

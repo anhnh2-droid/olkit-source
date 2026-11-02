@@ -326,9 +326,13 @@
 
 /* Nút trong hàng nút: cao 44, radius 12, chữ 14.5/600. OlButton brand
    đã là nền #2b4182 (token brand), ghost đã là chữ #101828; ở đây chỉ
-   ép chiều cao, cỡ chữ, bóng nút chính và viền trong của nút ghost. */
-.onboarding-actions ol-button button {
-  height: 44px;
+   ép chiều cao, cỡ chữ, bóng nút chính và viền trong của nút ghost.
+   BẮT BUỘC khớp `> button.h-10` + `!important`: OlButton base render
+   class `h-10` và `isolation.css` khẳng định lại nó bằng
+   `ol-button > button.h-10 { height: 2.5rem !important; }` (= 40px),
+   nên rule cũ không `!important` thua dù specificity bằng nhau. */
+.onboarding-actions ol-button > button.h-10 {
+  height: 44px !important;
   font-size: 14.5px;
   font-weight: 600;
   border-radius: 12px;
