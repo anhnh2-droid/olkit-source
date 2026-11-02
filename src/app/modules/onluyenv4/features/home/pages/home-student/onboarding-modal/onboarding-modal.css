@@ -4,7 +4,9 @@
  * Component dùng `ViewEncapsulation.None` để chạm tới panel của `ol-modal`
  * (panel nằm trong template của `ol-modal`, encapsulation thường không tới
  * được). MỌI selector dưới đây đều bắt đầu bằng `.onboarding-modal-host`
- * nên không rò sang component khác. KHÔNG sửa `projects/olkit/modal`.
+ * nên không rò sang component khác — trừ `@keyframes`, vốn là global theo
+ * tên duy nhất tiền tố `onboarding-` (CSS không có cách scope keyframes
+ * theo host). KHÔNG sửa `projects/olkit/modal`.
  *
  * Màu chữ dùng token DS (`--text-heading`, `--text-body`,
  * `--text-body-subtle`, `--color-brand-*`); màu nền gradient cột minh hoạ,
@@ -27,8 +29,13 @@
 }
 
 /* Thân modal của ol-modal có đệm p-3: bỏ đệm để nội dung onboarding tự lo,
-   và cho cao bằng panel (không có header mặc định nên đây là con đầu tiên). */
-.onboarding-modal-host [role='dialog'] > div > div:first-child {
+   và cho cao bằng panel.
+   CẢNH BÁO — đừng dùng `:first-child` ở đây: selector đó chỉ đúng vì
+   hiện tại title="" + showClose=false nên không có header mặc định; sau
+   này thêm header thì `:first-child` sẽ ăn nhầm header mà build vẫn xanh.
+   `:has(> .onboarding-shell)` bền hơn: thân là div trực tiếp chứa nội
+   dung onboarding, header/footer-frame đều không chứa nó. */
+.onboarding-modal-host [role='dialog'] > div > div:has(> .onboarding-shell) {
   height: 100%;
   padding: 0;
 }
@@ -86,13 +93,13 @@
 }
 
 /* ── Bố cục trong modal ── */
-.onboarding-shell {
+.onboarding-modal-host .onboarding-shell {
   position: relative;
   display: flex;
   height: 100%;
 }
 
-.onboarding-text {
+.onboarding-modal-host .onboarding-text {
   flex: 0 0 440px;
   display: flex;
   flex-direction: column;
@@ -100,14 +107,14 @@
   overflow-y: auto;
 }
 
-.onboarding-top {
+.onboarding-modal-host .onboarding-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
 
-.onboarding-eyebrow {
+.onboarding-modal-host .onboarding-eyebrow {
   font-size: 12px;
   line-height: 16px;
   font-weight: 700;
@@ -116,13 +123,13 @@
   color: var(--text-body-subtle, #5a6480);
 }
 
-.onboarding-dots {
+.onboarding-modal-host .onboarding-dots {
   display: flex;
   gap: 6px;
   align-items: center;
 }
 
-.onboarding-dot {
+.onboarding-modal-host .onboarding-dot {
   display: block;
   width: 6px;
   height: 6px;
@@ -133,12 +140,12 @@
   cursor: pointer;
 }
 
-.onboarding-dot-active {
+.onboarding-modal-host .onboarding-dot-active {
   width: 20px;
   background: var(--color-brand-700, #1c398e);
 }
 
-.onboarding-hook {
+.onboarding-modal-host .onboarding-hook {
   margin-top: 44px;
   font-size: 17px;
   line-height: 26px;
@@ -146,7 +153,7 @@
   color: var(--text-body, #4a5565);
 }
 
-.onboarding-title {
+.onboarding-modal-host .onboarding-title {
   margin-top: 2px;
   font-size: 32px;
   line-height: 38px;
@@ -155,7 +162,7 @@
   text-wrap: balance;
 }
 
-.onboarding-bullets {
+.onboarding-modal-host .onboarding-bullets {
   list-style: none;
   margin: 20px 0 0;
   padding: 0;
@@ -167,13 +174,13 @@
   color: var(--text-heading, #101828);
 }
 
-.onboarding-bullets li {
+.onboarding-modal-host .onboarding-bullets li {
   display: flex;
   gap: 12px;
   align-items: flex-start;
 }
 
-.onboarding-check {
+.onboarding-modal-host .onboarding-check {
   flex: none;
   display: grid;
   place-items: center;
@@ -186,7 +193,7 @@
   font-weight: 700;
 }
 
-.onboarding-find {
+.onboarding-modal-host .onboarding-find {
   margin-top: auto;
   margin-bottom: 16px;
   display: flex;
@@ -199,13 +206,13 @@
   border: 1px solid var(--color-brand-100, #dbe4ff);
 }
 
-.onboarding-find-label {
+.onboarding-modal-host .onboarding-find-label {
   font-size: 13px;
   line-height: 20px;
   color: var(--text-body-subtle, #5a6480);
 }
 
-.onboarding-find-path {
+.onboarding-modal-host .onboarding-find-path {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -215,12 +222,12 @@
   color: var(--color-brand-700, #1c398e);
 }
 
-.onboarding-find-path span[aria-hidden='true'] {
+.onboarding-modal-host .onboarding-find-path span[aria-hidden='true'] {
   color: var(--color-brand-300, #8a97c4);
   font-weight: 600;
 }
 
-.onboarding-actions {
+.onboarding-modal-host .onboarding-actions {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -228,18 +235,28 @@
   padding-top: 16px;
 }
 
-.onboarding-actions-spacer {
+.onboarding-modal-host .onboarding-actions-spacer {
   flex: 1;
 }
 
-.onboarding-options {
+.onboarding-modal-host .onboarding-options {
   display: flex;
   flex-direction: column;
   gap: 10px;
   margin-top: 20px;
 }
 
-.onboarding-option {
+/* Dải phân cách màn 5 (mock `.sep`): riêng giữa nút Bài giảng và nút
+   Tự khám phá, không bấm được. Mock: margin 14px 0 8px, chữ 13px
+   #5a6480; trừ đi gap 10px của `.onboarding-options` nên còn 4px/-2px. */
+.onboarding-modal-host .onboarding-option-sep {
+  margin: 4px 0 -2px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-body-subtle, #5a6480);
+}
+
+.onboarding-modal-host .onboarding-option {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -256,15 +273,15 @@
   font: inherit;
 }
 
-.onboarding-option:hover {
+.onboarding-modal-host .onboarding-option:hover {
   background: var(--color-brand-50, #f1f5ff);
 }
 
-.onboarding-option-text {
+.onboarding-modal-host .onboarding-option-text {
   min-width: 0;
 }
 
-.onboarding-option-title {
+.onboarding-modal-host .onboarding-option-title {
   display: block;
   font-size: 16px;
   line-height: 20px;
@@ -272,22 +289,14 @@
   color: var(--text-heading, #0f1a44);
 }
 
-.onboarding-option-prefix {
-  display: block;
-  font-size: 13px;
-  line-height: 18px;
-  font-weight: 400;
-  color: var(--text-body-subtle, #5a6480);
-}
-
-.onboarding-option-desc {
+.onboarding-modal-host .onboarding-option-desc {
   display: block;
   font-size: 13px;
   line-height: 18px;
   color: var(--text-body-subtle, #5a6480);
 }
 
-.onboarding-option-arrow {
+.onboarding-modal-host .onboarding-option-arrow {
   flex: none;
   display: grid;
   place-items: center;
@@ -300,7 +309,7 @@
 }
 
 /* Nút X tự vẽ — góc phải trên, đè lên cột minh hoạ như mock. */
-.onboarding-close {
+.onboarding-modal-host .onboarding-close {
   position: absolute;
   top: 16px;
   right: 16px;
@@ -321,7 +330,7 @@
 }
 
 /* ── Cột minh hoạ (hardcode theo mock: gradient, badge vàng, clip) ── */
-.onboarding-media {
+.onboarding-modal-host .onboarding-media {
   position: relative;
   flex: 1;
   min-width: 0;
@@ -329,12 +338,12 @@
   overflow: hidden;
 }
 
-.onboarding-media-step {
+.onboarding-modal-host .onboarding-media-step {
   position: absolute;
   inset: 0;
 }
 
-.onboarding-badge {
+.onboarding-modal-host .onboarding-badge {
   position: absolute;
   left: 26px;
   top: 34px;
@@ -349,28 +358,28 @@
   text-align: left;
 }
 
-.onboarding-badge small {
+.onboarding-modal-host .onboarding-badge small {
   display: block;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;
 }
 
-.onboarding-badge b {
+.onboarding-modal-host .onboarding-badge b {
   display: block;
   font-size: 30px;
   font-weight: 800;
   margin: 3px 0 2px;
 }
 
-.onboarding-badge span {
+.onboarding-modal-host .onboarding-badge span {
   display: block;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;
 }
 
-.onboarding-clip {
+.onboarding-modal-host .onboarding-clip {
   position: absolute;
   left: 20px;
   top: 124px;
@@ -384,8 +393,8 @@
     0 0 0 1px rgba(255, 255, 255, 0.7);
 }
 
-.onboarding-clip video,
-.onboarding-final {
+.onboarding-modal-host .onboarding-clip video,
+.onboarding-modal-host .onboarding-final {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -394,7 +403,7 @@
   display: block;
 }
 
-.onboarding-replay {
+.onboarding-modal-host .onboarding-replay {
   position: absolute;
   left: 50%;
   top: 50%;
@@ -412,7 +421,7 @@
   z-index: 3;
 }
 
-.onboarding-play {
+.onboarding-modal-host .onboarding-play {
   position: absolute;
   left: 50%;
   top: 50%;
@@ -429,7 +438,7 @@
   z-index: 3;
 }
 
-.onboarding-owl {
+.onboarding-modal-host .onboarding-owl {
   position: absolute;
   right: 24px;
   bottom: 10px;
@@ -437,23 +446,23 @@
   pointer-events: none;
 }
 
-.onboarding-owl[data-owl='lessons'] {
+.onboarding-modal-host .onboarding-owl[data-owl='lessons'] {
   width: 153px;
 }
 
-.onboarding-owl[data-owl='practice'] {
+.onboarding-modal-host .onboarding-owl[data-owl='practice'] {
   width: 161px;
 }
 
-.onboarding-owl[data-owl='tests'] {
+.onboarding-modal-host .onboarding-owl[data-owl='tests'] {
   width: 150px;
 }
 
-.onboarding-owl[data-owl='progress'] {
+.onboarding-modal-host .onboarding-owl[data-owl='progress'] {
   width: 200px;
 }
 
-.onboarding-owl-big {
+.onboarding-modal-host .onboarding-owl-big {
   position: absolute;
   left: 50%;
   top: 50%;
@@ -465,11 +474,11 @@
 
 /* Dưới 1024px: ẩn cột minh hoạ, còn 1 cột (spec responsive web desktop). */
 @media (max-width: 1023px) {
-  .onboarding-media {
+  .onboarding-modal-host .onboarding-media {
     display: none;
   }
 
-  .onboarding-text {
+  .onboarding-modal-host .onboarding-text {
     flex: 1 1 auto;
   }
 }
