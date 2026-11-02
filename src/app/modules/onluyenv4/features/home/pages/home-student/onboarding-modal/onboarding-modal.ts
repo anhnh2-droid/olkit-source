@@ -138,12 +138,26 @@ export interface OnboardingStepOption {
   target: string;
 }
 
+export type OnboardingBulletTone = 'rose' | 'amber' | 'green' | 'blue';
+export type OnboardingBulletIcon =
+  'book' | 'bulb' | 'bars' | 'target' | 'doc' | 'clipboard' | 'funnel' | 'rising' | 'diagonal';
+
+export interface OnboardingBullet {
+  /** Dòng chính: bullet 1 tầng = toàn bộ text; bullet 2 tầng = tầng 1 đậm. */
+  title: string;
+  /** Tầng 2 mảnh nhạt hơn (chỉ màn 2, điểm 4). */
+  sub?: string;
+  /** Icon copy từ thẻ .ic trong mock, không tự vẽ lại. */
+  icon: OnboardingBulletIcon;
+  tone: OnboardingBulletTone;
+}
+
 export interface OnboardingStep {
   id: string;
   eyebrow: string;
   hook?: string;
   title: string;
-  bullets: string[];
+  bullets: OnboardingBullet[];
   menu?: OnboardingMenuRef;
   cta?: OnboardingStepCta;
   video?: string;
@@ -163,9 +177,9 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
     hook: 'Học lý thuyết và dạng bài?',
     title: 'Bài giảng trực quan',
     bullets: [
-      'Bám sát sách giáo khoa, đủ các dạng bài',
-      'Bài tập củng cố gắn ngay sau mỗi bài giảng',
-      'Thầy cô dạy kĩ năng giải bài, không dạy học tủ',
+      { title: 'Bám sát sách giáo khoa, đủ các dạng bài', icon: 'book', tone: 'rose' },
+      { title: 'Bài tập củng cố gắn ngay sau mỗi bài giảng', icon: 'bulb', tone: 'amber' },
+      { title: 'Thầy cô dạy kĩ năng giải bài, không dạy học tủ', icon: 'bars', tone: 'green' },
     ],
     menu: { parts: ['Tự học', 'Bài giảng'] },
     cta: {
@@ -183,11 +197,23 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
     hook: 'Muốn luyện đúng phần mình cần?',
     title: 'Tự luyện cá nhân hoá',
     bullets: [
-      'Câu hỏi phủ toàn bộ kiến thức theo chương trình',
-      'Gợi ý câu hỏi phù hợp',
-      'Sai thì luyện thêm câu cùng mức, đúng thì thử sức câu khó hơn',
-      'Phản hồi tức thì',
-      'Xem lại lỗi sai, rút kinh nghiệm và biết độ khó thực tế của câu hỏi',
+      { title: 'Câu hỏi phủ toàn bộ kiến thức theo chương trình', icon: 'book', tone: 'rose' },
+      { title: 'Gợi ý câu hỏi phù hợp', icon: 'target', tone: 'amber' },
+      {
+        // Tạm ở điểm 3: dòng này là tầng 2 của bullet trên trong mock, nên
+        // kế thừa icon mục tiêu; điểm 4 sẽ gộp nó vào bullet trên và xóa.
+        title: 'Sai thì luyện thêm câu cùng mức, đúng thì thử sức câu khó hơn',
+        icon: 'target',
+        tone: 'amber',
+      },
+      { title: 'Phản hồi tức thì', icon: 'bars', tone: 'green' },
+      {
+        // Tạm ở điểm 3: dòng này là tầng 2 của bullet trên trong mock, nên
+        // kế thừa icon cột biểu đồ; điểm 4 sẽ gộp nó vào bullet trên và xóa.
+        title: 'Xem lại lỗi sai, rút kinh nghiệm và biết độ khó thực tế của câu hỏi',
+        icon: 'bars',
+        tone: 'green',
+      },
     ],
     menu: { parts: ['Tự học', 'Tự luyện'] },
     cta: {
@@ -205,9 +231,9 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
     hook: 'Sắp thi, muốn thử sức thật?',
     title: 'Kiểm tra sát đề thi',
     bullets: [
-      'Đề bám sát cấu trúc đề thi thật',
-      'Chấm điểm và chữa chi tiết',
-      'Chọn đề theo tỉnh, kì thi hoặc chủ đề kiến thức',
+      { title: 'Đề bám sát cấu trúc đề thi thật', icon: 'doc', tone: 'blue' },
+      { title: 'Chấm điểm và chữa chi tiết', icon: 'clipboard', tone: 'green' },
+      { title: 'Chọn đề theo tỉnh, kì thi hoặc chủ đề kiến thức', icon: 'funnel', tone: 'amber' },
     ],
     menu: { parts: ['Tự học', 'Kiểm tra'] },
     cta: {
@@ -225,9 +251,13 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
     hook: 'Biết mình tiến bộ đến đâu?',
     title: 'Tiến trình rõ ràng',
     bullets: [
-      'Chi tiết độ thành thạo của từng chủ đề',
-      'Kết quả được cập nhật liên tục',
-      'Gợi ý bài luyện dựa trên mức độ thành thạo, bấm vào là đến đúng câu hỏi',
+      { title: 'Chi tiết độ thành thạo của từng chủ đề', icon: 'bars', tone: 'green' },
+      { title: 'Kết quả được cập nhật liên tục', icon: 'rising', tone: 'blue' },
+      {
+        title: 'Gợi ý bài luyện dựa trên mức độ thành thạo, bấm vào là đến đúng câu hỏi',
+        icon: 'diagonal',
+        tone: 'amber',
+      },
     ],
     menu: { parts: ['Tiến trình học tập'] },
     cta: {

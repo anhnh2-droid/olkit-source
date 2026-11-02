@@ -189,7 +189,7 @@
 .onboarding-modal-host .onboarding-bullets li {
   display: flex;
   gap: 12px;
-  align-items: flex-start;
+  align-items: center;
 }
 
 .onboarding-modal-host .onboarding-bullet-title {
@@ -207,17 +207,39 @@
   color: var(--text-body, #4a5565);
 }
 
-.onboarding-modal-host .onboarding-check {
+.onboarding-modal-host .onboarding-bullet-icon {
   flex: none;
   display: grid;
   place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+}
+
+.onboarding-modal-host .onboarding-bullet-icon svg {
+  display: block;
   width: 24px;
   height: 24px;
-  border-radius: 50%;
-  background: var(--color-brand-50, #eef2ff);
-  color: var(--color-brand-700, #1c398e);
-  font-size: 14px;
-  font-weight: 700;
+}
+
+.onboarding-modal-host .onboarding-bullet-icon-rose {
+  background: #ffe4ea;
+  color: #ef4468;
+}
+
+.onboarding-modal-host .onboarding-bullet-icon-amber {
+  background: #fff0c7;
+  color: #f59e0b;
+}
+
+.onboarding-modal-host .onboarding-bullet-icon-green {
+  background: #d9f5e5;
+  color: #16a765;
+}
+
+.onboarding-modal-host .onboarding-bullet-icon-blue {
+  background: #e0eaff;
+  color: #2563eb;
 }
 
 .onboarding-modal-host .onboarding-find {

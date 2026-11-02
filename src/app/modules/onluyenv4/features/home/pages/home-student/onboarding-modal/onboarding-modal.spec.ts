@@ -82,7 +82,9 @@ describe('OnboardingModal', () => {
       'Tiến trình rõ ràng',
       'Bạn muốn bắt đầu từ đâu?',
     ]);
-    expect(ONBOARDING_STEPS[0].bullets).toContain('Bám sát sách giáo khoa, đủ các dạng bài');
+    expect(ONBOARDING_STEPS[0].bullets.map((b) => b.title)).toContain(
+      'Bám sát sách giáo khoa, đủ các dạng bài',
+    );
     expect(ONBOARDING_STEPS[1].bullets).toHaveLength(5);
     expect(ONBOARDING_STEPS[4].options).toHaveLength(4);
   });
@@ -376,6 +378,20 @@ describe('OnboardingModal', () => {
     expect(content?.querySelector('.onboarding-hook')?.textContent?.trim()).toBe(
       'Học lý thuyết và dạng bài?',
     );
+  });
+
+  /** Điểm 3: mỗi bullet có ô icon 44x44 đúng tone/icon theo mock, không còn dấu tick. */
+  it('điểm 3: bullet màn 1 có icon sách/đèn/cột đúng tone rose/amber/green', () => {
+    create(true);
+    const icons = [...el.querySelectorAll('.onboarding-bullet-icon')];
+    expect(icons).toHaveLength(3);
+    expect(icons[0].className).toContain('onboarding-bullet-icon-rose');
+    expect(icons[1].className).toContain('onboarding-bullet-icon-amber');
+    expect(icons[2].className).toContain('onboarding-bullet-icon-green');
+    expect(el.querySelector('.onboarding-check')).toBeNull();
+    expect(ONBOARDING_STEPS[0].bullets.map((b) => b.icon)).toEqual(['book', 'bulb', 'bars']);
+    expect(ONBOARDING_STEPS[2].bullets.map((b) => b.icon)).toEqual(['doc', 'clipboard', 'funnel']);
+    expect(ONBOARDING_STEPS[3].bullets.map((b) => b.icon)).toEqual(['bars', 'rising', 'diagonal']);
   });
 
   /** Badge màn 1 lấy số từ hằng số tạm, không rải số vào template. */
