@@ -52,6 +52,12 @@ describe('AssignmentColumn', () => {
     expect(cards(fixture)[0].textContent).toContain('12A - Toán');
   });
 
+  it('hàng tạo mới: nguồn cách nhãn một khoảng, không dính liền', async () => {
+    const fixture = await setup();
+    const row = fixture.nativeElement.querySelector('[data-testid="creation-row"]');
+    expect(row?.querySelector('span.ml-2')?.textContent).toContain(CREATIONS[0].source);
+  });
+
   it('bài quá hạn hiện “Quá hạn”, giữ thanh tiến trình, ẩn nút nhắc nhở', async () => {
     const fixture = await setup();
     const overdue = cards(fixture).find((card) => card.textContent?.includes('Mệnh đề và tập hợp'));

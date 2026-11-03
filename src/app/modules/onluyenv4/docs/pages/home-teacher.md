@@ -119,13 +119,13 @@ olkit có đủ.
 
 ### 4b. Responsive
 
-| khối            | 375px (điện thoại)                    | 768px (tablet, có menu trái)                   | 1024px                     | 1440px                            |
-| --------------- | ------------------------------------- | ---------------------------------------------- | -------------------------- | --------------------------------- |
-| Tổng thể        | 1 cột, cột bài tập xếp dưới cột chính | 1 cột (cột nội dung hẹp), cột bài tập xếp dưới | 2 cột: chính + phải        | 2 cột: chính + phải               |
-| Lưới học liệu   | 1 cột                                 | 1–2 cột theo bề ngang khối                     | 2–3 cột theo bề ngang khối | 3 cột                             |
-| Nhóm công cụ AI | 1 cột mỗi nhóm, nhóm xếp dọc          | 2 cột                                          | 2–3 cột                    | 3 cột mỗi nhóm theo bề ngang khối |
-| Hoạt động lớp   | 1 cột                                 | 2 cột                                          | 2–4 cột                    | 4 cột một hàng                    |
-| Banner          | chữ trên, minh hoạ thu gọn/dưới       | chữ trên, minh hoạ thu gọn                     | 2 cột chữ + minh hoạ       | 2 cột chữ + minh hoạ              |
+| khối            | 375px (điện thoại)                    | 768px (tablet, có menu trái)                   | 1024px                                                             | 1440px                            |
+| --------------- | ------------------------------------- | ---------------------------------------------- | ------------------------------------------------------------------ | --------------------------------- |
+| Tổng thể        | 1 cột, cột bài tập xếp dưới cột chính | 1 cột (cột nội dung hẹp), cột bài tập xếp dưới | 1 cột, cột bài tập xếp dưới (khối còn 706px, dưới ngưỡng @[900px]) | 2 cột: chính + phải               |
+| Lưới học liệu   | 1 cột                                 | 1–2 cột theo bề ngang khối                     | 2–3 cột theo bề ngang khối                                         | 3 cột                             |
+| Nhóm công cụ AI | 1 cột mỗi nhóm, nhóm xếp dọc          | 2 cột                                          | 2–3 cột                                                            | 3 cột mỗi nhóm theo bề ngang khối |
+| Hoạt động lớp   | 1 cột                                 | 2 cột                                          | 2–4 cột                                                            | 4 cột một hàng                    |
+| Banner          | chữ trên, minh hoạ thu gọn/dưới       | chữ trên, minh hoạ thu gọn                     | 2 cột chữ + minh hoạ                                               | 2 cột chữ + minh hoạ              |
 
 Ngưỡng dùng: `@container` / `lg:` — ghi rõ từng khối khi code,
 không dùng `sm:`/`md:` của cửa sổ (ở 768px cột nội dung hẹp đi
