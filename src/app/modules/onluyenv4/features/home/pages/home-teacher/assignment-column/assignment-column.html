@@ -1,0 +1,89 @@
+<!-- Cột bài tập-nhiệm vụ: tạo mới, thẻ bài tập, nút xem thêm. -->
+<section data-testid="assignment-column" class="flex flex-col gap-4">
+  <!-- Tiêu đề cột + liên kết tới danh sách bài tập. -->
+  <div class="flex items-center justify-between gap-2">
+    <h2 class="text-base font-semibold text-heading">Bài tập - Nhiệm vụ</h2>
+    <ol-button color="ghost" size="xs" (btnClick)="viewAll.emit()">Tất cả</ol-button>
+  </div>
+
+  <!-- 4 hàng tạo mới — luôn hiện kể cả khi chưa có bài tập. -->
+  <div class="flex flex-col gap-2">
+    @for (item of creations(); track item.id) {
+      <ol-button
+        data-testid="creation-row"
+        color="ghost"
+        size="sm"
+        class="w-full [&>button]:w-full [&>button]:justify-start"
+        (btnClick)="create.emit(item)"
+      >
+        <ol-icon name="solar_add_circle_bold" [size]="16" />
+        <span>{{ item.label }}</span>
+        <span class="text-xs text-body-subtle">{{ item.source }}</span>
+      </ol-button>
+    }
+  </div>
+
+  <!-- Thẻ bài tập — rỗng thì vẽ trạng thái rỗng. -->
+  @if (assignments().length > 0) {
+    <div class="flex flex-col gap-3">
+      @for (item of assignments(); track item.id) {
+        <ol-card
+          data-testid="assignment-card"
+          padding="md"
+          rounded="lg"
+          shadow="none"
+          class="block"
+        >
+          <div class="flex flex-col gap-2">
+            <p class="text-xs text-body-subtle">{{ item.classSubject }}</p>
+            <h3 data-testid="assignment-title" class="text-sm font-semibold text-heading">
+              {{ item.lessonTitle }}
+            </h3>
+            <!-- Hạn nộp + trạng thái quá hạn (nếu có). -->
+            <div class="flex items-center justify-between gap-2">
+              <p data-testid="assignment-due" class="text-xs text-body-subtle">
+                Hạn {{ dueLabel(item) }}
+              </p>
+              @if (item.status === 'overdue') {
+                <ol-badge data-testid="assignment-overdue" shape="pill" color="danger">
+                  Quá hạn
+                </ol-badge>
+              }
+            </div>
+            <!-- Thanh tiến trình — quá hạn vẫn giữ, màu danger. -->
+            <ol-progress
+              [progress]="item.submittedPercent"
+              [color]="item.status === 'overdue' ? 'danger' : 'warning'"
+              size="sm"
+              [showProgress]="false"
+            />
+            <!-- Tỉ lệ đã nộp + nút nhắc nhở (ẩn khi quá hạn) / xem bài. -->
+            <div class="flex items-center justify-between gap-2">
+              <p data-testid="assignment-percent" class="text-xs text-body-subtle">
+                {{ item.submittedPercent }}% đã nộp
+              </p>
+              <div class="flex gap-2">
+                @if (item.status === 'open') {
+                  <ol-button color="ghost" size="xs" (btnClick)="remind.emit(item)">
+                    <ol-icon name="solar_bell_bold" [size]="16" />
+                    Nhắc nhở
+                  </ol-button>
+                }
+                <ol-button color="ghost" size="xs" (btnClick)="selectAssignment.emit(item)">
+                  Xem
+                </ol-button>
+              </div>
+            </div>
+          </div>
+        </ol-card>
+      }
+    </div>
+  } @else {
+    <ol-empty title="Chưa có bài tập" description="Chưa có bài tập nào được giao." />
+  }
+
+  <!-- Nút xem thêm — cùng đích với “Tất cả”. -->
+  <ol-button color="ghost" size="sm" class="w-full [&>button]:w-full" (btnClick)="viewAll.emit()">
+    Xem thêm
+  </ol-button>
+</section>

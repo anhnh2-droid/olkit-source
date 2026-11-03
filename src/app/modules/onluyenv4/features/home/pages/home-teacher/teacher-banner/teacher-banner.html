@@ -1,0 +1,26 @@
+<!-- Banner carousel 2 slide — chữ trên nền soft của token brand. -->
+@if (slides().length > 0) {
+  <section data-testid="teacher-banner">
+    <ol-carousel [indicators]="true" [controls]="true">
+      @for (slide of slides(); track slide.id) {
+        <ol-carousel-slide>
+          <!-- Nội dung slide: tag, tiêu đề, mô tả, CTA. -->
+          <div class="flex h-full flex-col justify-center gap-2 rounded-lg bg-brand-softer p-6">
+            <div>
+              <ol-badge shape="pill" color="brand">{{ slide.tag }}</ol-badge>
+            </div>
+            <h3 data-testid="banner-title" class="text-lg font-semibold text-heading">
+              {{ slide.title }}
+            </h3>
+            <p class="text-sm text-body-subtle">{{ slide.description }}</p>
+            <div>
+              <ol-button color="brand" size="sm" [pill]="true" (btnClick)="selectSlide.emit(slide)">
+                {{ slide.action }}
+              </ol-button>
+            </div>
+          </div>
+        </ol-carousel-slide>
+      }
+    </ol-carousel>
+  </section>
+}

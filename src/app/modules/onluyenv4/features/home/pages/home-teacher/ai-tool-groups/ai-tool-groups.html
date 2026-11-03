@@ -1,0 +1,43 @@
+<!-- Nhóm công cụ AI — 1 cột ở hẹp, 2 cột từ 560px, 3 cột từ 720px bề ngang khối. -->
+<div class="@container">
+  <div class="grid grid-cols-1 gap-3 @[560px]:grid-cols-2 @[720px]:grid-cols-3">
+    @for (group of groups(); track group.id) {
+      <!-- Nhóm không có công cụ thì ẩn hẳn. -->
+      @if (group.tools.length > 0) {
+        <ol-card
+          data-testid="ai-group"
+          padding="md"
+          rounded="lg"
+          shadow="none"
+          class="block h-full"
+        >
+          <div class="flex flex-col gap-3">
+            <h3 data-testid="ai-group-title" class="text-base font-semibold text-heading">
+              {{ group.title }}
+            </h3>
+            <div class="flex flex-col gap-2">
+              @for (tool of group.tools; track tool.id) {
+                <!-- Hàng công cụ: tiêu đề + mô tả, nút “Xem ngay” ở cuối hàng. -->
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <p data-testid="ai-tool-title" class="text-sm font-medium text-heading">
+                      {{ tool.title }}
+                    </p>
+                    <p class="text-xs text-body-subtle">{{ tool.description }}</p>
+                  </div>
+                  <ol-button
+                    color="ghost"
+                    size="xs"
+                    (btnClick)="selectTool.emit(toolView(group, tool))"
+                  >
+                    Xem ngay
+                  </ol-button>
+                </div>
+              }
+            </div>
+          </div>
+        </ol-card>
+      }
+    }
+  </div>
+</div>

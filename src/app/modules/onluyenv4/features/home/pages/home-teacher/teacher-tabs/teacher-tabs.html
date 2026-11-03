@@ -1,0 +1,38 @@
+<!-- Hàng tab trang chủ giáo viên — nội dung đổi theo tab đang chọn. -->
+<section data-testid="teacher-tabs">
+  <ol-tabs
+    variant="underline"
+    [selectedIndex]="activeIndex()"
+    (tabChange)="activeIndex.set($event.index)"
+  >
+    @for (tab of tabs; track tab.id) {
+      <ol-tab-item [tabId]="tab.id" [label]="tab.label">
+        <!-- Tab 1: lưới học liệu số. -->
+        @if (tab.id === 'resources') {
+          <app-resource-grid
+            [categories]="categories()"
+            (selectCategory)="selectCategory.emit($event)"
+          />
+        }
+        <!-- Tab 2 — mặc định đã duyệt cho v1: giữ cùng lưới với tab đầu. -->
+        @if (tab.id === 'lectures') {
+          <app-resource-grid
+            [categories]="categories()"
+            (selectCategory)="selectCategory.emit($event)"
+          />
+        }
+        <!-- Tab 3: nhóm công cụ AI. -->
+        @if (tab.id === 'ai') {
+          <app-ai-tool-groups [groups]="aiGroups()" (selectTool)="selectTool.emit($event)" />
+        }
+        <!-- Tab 4: hoạt động lớp. -->
+        @if (tab.id === 'activities') {
+          <app-class-activities
+            [activities]="activities()"
+            (selectActivity)="selectActivity.emit($event)"
+          />
+        }
+      </ol-tab-item>
+    }
+  </ol-tabs>
+</section>
