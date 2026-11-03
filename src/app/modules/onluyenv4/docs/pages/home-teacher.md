@@ -127,6 +127,9 @@ olkit có đủ.
 | Hoạt động lớp   | 1 cột                                 | 2 cột                                          | 2–4 cột                                                            | 4 cột một hàng                    |
 | Banner          | chữ trên, minh hoạ thu gọn/dưới       | chữ trên, minh hoạ thu gọn                     | 2 cột chữ + minh hoạ                                               | 2 cột chữ + minh hoạ              |
 
+Chú thích: 2 cột đã đo được ở mốc 1280 và 1440 (QE đo tràn ngang 0 ở cả hai mốc);
+ở 1024 vẫn 1 cột vì bề ngang khối còn 706px, dưới ngưỡng @[900px].
+
 Ngưỡng dùng: `@container` / `lg:` — ghi rõ từng khối khi code,
 không dùng `sm:`/`md:` của cửa sổ (ở 768px cột nội dung hẹp đi
 vì menu trái hiện). Artboard chỉ có bản desktop nên bảng mobile
@@ -196,19 +199,26 @@ Số đo responsive thật (320 · 375 · 768 · 1024 · 1280 · 1440 · 1920px)
 
 ## 6. Còn nợ
 
+Đã xong (gói hoàn thiện, sau QE PASS bản gốc):
+
+- Hàng tạo mới cột bài tập: nhãn và nguồn cách nhau 8px (`ml-2`), không còn dính liền.
+- Toast nhắc nhở: bỏ chữ "bài" thừa trong mẫu — nay là "Đã gửi nhắc nhở cho Bài 1. Tính đơn điệu của hàm số".
+- Nút chọn hoạ tiết thử nghiệm (`app-pattern-picker`) đã ẩn khỏi khung layout; nền hoạ tiết trang chủ (`ol-pattern`/CSS) giữ nguyên.
+- Ghi chú §4b: 2 cột đã đo được ở mốc 1280 và 1440.
+
 - Các đích vẫn là Placeholder (chưa có màn thật): `/onluyenv4/material-builder`, `/onluyenv4/assessments`, `/onluyenv4/laboratory`. Khi các màn này dựng xong thì đổi đích trong `HomeTeacherRouteMap`, không đổi giao diện trang.
 - Tab thứ hai (“Bài giảng số”) hiện giữ cùng lưới với tab đầu cho v1 — cần nội dung riêng khi có dữ liệu bài giảng số phân biệt với học liệu số.
 - Tuần học/học kì/PPCT theo niên khoá chưa có nguồn — pill hiện tuần ISO + năm; khi có nguồn niên khoá thì thay dòng tuần bằng tuần học/học kì thật.
-- Nút “Nhắc nhở” chưa có API thật — hiện chỉ báo toast đã gửi; khi có API thì nối lệnh nhắc thật.
+- Nút “Nhắc nhở” chưa có API thật — hiện chỉ báo toast đã gửi (câu toast đã sửa, không còn thừa chữ “bài”); khi có API thì nối lệnh nhắc thật.
 - Khối tin tức/biểu đồ/bảng học sinh của loop-web v3 không đưa vào v1 (quyết định đã chốt) — đưa vào đợt sau nếu user yêu cầu.
-- Chưa đo responsive thật và chưa verify trình duyệt thật — thuộc QE (desktop + mobile).
+- Verify trình duyệt thật cho bản sửa gói hoàn thiện (gap/toast/picker) — thuộc QE-light (bản gốc đã QE PASS).
 - Guard `check:*` của repo: 39/48 script hiện FAIL trên nhánh này vì lý do tồn đọng, không liên quan trang này (script guard cũ trỏ layout lib `projects/olkit/src/lib` không còn tồn tại; `check:format` vấp file `doc-playground.component.spec.ts` có sẵn). Trang này không bị script nào nhắc tên trong log lỗi. Reviewer/QE lưu ý khi chạy cổng `check:*`.
 
 ## 7. Test
 
 | file                           | gác gì                                                                                                                                                                                                                  |
 | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `home-teacher.spec.ts`         | lắp ráp đủ khối (banner 2 slide, tab mặc định 9 loại, cột 4 thẻ + 4 hàng tạo), tên giáo viên từ AuthService, mọi mục đều có đích `/onluyenv4/`                                                                          |
+| `home-teacher.spec.ts`         | lắp ráp đủ khối (banner 2 slide, tab mặc định 9 loại, cột 4 thẻ + 4 hàng tạo), tên giáo viên từ AuthService, mọi mục đều có đích `/onluyenv4/`; bấm “Nhắc nhở” gọi toast đúng câu, không thừa chữ “bài”                 |
 | `home-teacher-data.spec.ts`    | đủ 2 slide, 9 loại, 4 bài tập; đơn vị theo từng loại; bài quá hạn là `overdue` + hạn trong quá khứ, bài còn hạn là `open`; tỉ lệ 0–100                                                                                  |
 | `teacher-greeting/*.spec.ts`   | lời chào dùng tên truyền vào; pill ngày tính từ ngày truyền vào; số tuần ISO (01/01/2026 = tuần 1, 29/12/2025 = tuần 1 của 2026, 03/11/2026 = tuần 45)                                                                  |
 | `teacher-banner/*.spec.ts`     | đủ 2 slide với tiêu đề khác nhau; không có slide thì ẩn banner; bấm CTA phát đúng slide                                                                                                                                 |

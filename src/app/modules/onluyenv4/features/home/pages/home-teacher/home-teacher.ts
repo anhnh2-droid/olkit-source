@@ -141,6 +141,6 @@ export class HomeTeacher {
    * lệnh nhắc thật, không đổi giao diện nút.
    */
   protected remind(item: TeacherAssignmentView): void {
-    this.notify.success(`Đã gửi nhắc nhở cho bài ${item.lessonTitle}`);
+    this.notify.success(`Đã gửi nhắc nhở cho ${item.lessonTitle}`);
   }
 }

@@ -1,9 +1,10 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { AuthService } from '../../../../core/services/auth.service';
 import { DEMO_USERS } from '../../../../shared/models/demo-users';
+import { NotifyService } from '../../../../core/services/notify.service';
 import { HomeTeacher } from './home-teacher';
 
 describe('HomeTeacher', () => {
@@ -33,6 +34,19 @@ describe('HomeTeacher', () => {
       4,
     );
     expect(fixture.nativeElement.querySelectorAll('[data-testid="creation-row"]').length).toBe(4);
+  });
+
+  it('nhắc nhở: toast không thừa chữ "bài" khi tên bài đã bắt đầu bằng "Bài"', async () => {
+    const fixture = await setup();
+    const spy = vi.spyOn(TestBed.inject(NotifyService), 'success');
+    const buttons = [...fixture.nativeElement.querySelectorAll('button')].filter((b: Element) =>
+      (b.textContent || '').includes('Nhắc nhở'),
+    );
+    expect(buttons.length).toBeGreaterThan(0);
+    (buttons[0] as HTMLElement).click();
+    fixture.detectChanges();
+    expect(spy).toHaveBeenCalledWith('Đã gửi nhắc nhở cho Bài 1. Tính đơn điệu của hàm số');
+    expect(spy.mock.calls[0][0]).not.toContain('bài Bài');
   });
 
   it('mọi mục đều có đích điều hướng trong /onluyenv4/', async () => {
