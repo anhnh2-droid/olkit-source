@@ -287,7 +287,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
   },
   {
     id: 'start',
-    eyebrow: 'Bắt đầu',
+    eyebrow: 'Giới thiệu tính năng',
     title: 'Bạn muốn bắt đầu từ đâu?',
     bullets: [],
     owl: `${ASSET}/o-wave.svg`,

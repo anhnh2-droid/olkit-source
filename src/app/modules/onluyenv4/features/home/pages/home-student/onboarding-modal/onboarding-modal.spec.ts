@@ -88,6 +88,7 @@ describe('OnboardingModal', () => {
     );
     expect(ONBOARDING_STEPS[1].bullets).toHaveLength(3);
     expect(ONBOARDING_STEPS[4].options).toHaveLength(4);
+    expect(ONBOARDING_STEPS.every((s) => s.eyebrow === 'Giới thiệu tính năng')).toBe(true);
   });
 
   /** Chưa hoàn tất thì tự mở ở màn 1, không có nút X, panel có aria-labelledby. */
