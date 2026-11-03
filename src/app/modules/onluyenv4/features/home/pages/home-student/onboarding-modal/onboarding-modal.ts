@@ -49,7 +49,7 @@ import { AuthService } from '../../../../../core/services/auth.service';
  *
  * `ol-modal` dùng `@if (isOpen)` nên tắt `isOpen` là DOM biến mất ngay
  * — không chạy được animation đóng. Vì vậy component này giữ
- * `olOpen=true` trong suốt 0,6s animation đóng (signal `closing`), rồi
+ * `olOpen=true` trong suốt 0,4s animation đóng (signal `closing`), rồi
  * mới tắt thật. Khi mở, mount trước rồi chạy animation mở 0,55s qua
  * class `onboarding-opening` trên host. Gốc thu phóng
  * (`--onboarding-origin`) tính từ `getBoundingClientRect()` của nút
@@ -511,10 +511,10 @@ export class OnboardingModal {
     }
     // Esc / click nền ở chế độ manual: `ol-modal` dùng `@if (isOpen)` nên
     // DOM đã biến mất ngay khi nó tự `hide()` — không còn animation đóng
-    // 0,6s để chạy. Đóng tức thì là hành vi CHẤP NHẬN ĐƯỢC: `ol-modal`
+    // 0,4s để chạy. Đóng tức thì là hành vi CHẤP NHẬN ĐƯỢC: `ol-modal`
     // hiện tại không có hook before-close, sửa `ol-modal` vượt scope.
     // Gọi thẳng `finishClose()` để pulse/focus chạy ngay, không chờ timer
-    // 600ms vô ích; hoàn tất không ghi ở đường này (xem `requestClose`
+    // 400ms vô ích; hoàn tất không ghi ở đường này (xem `requestClose`
     // chỉ track `onboarding_closed`, còn `markOnboardingComplete` chỉ có
     // ở X màn 5 và lựa chọn màn 5).
     if (!this.closeTracked) {
@@ -643,7 +643,7 @@ export class OnboardingModal {
   }
 
   private goTo(index: number, source: 'next' | 'back' | 'skip'): void {
-    // Đang trong animation đóng 0,6s thì mọi nút đổi màn đều bị chặn:
+    // Đang trong animation đóng 0,4s thì mọi nút đổi màn đều bị chặn:
     // nếu không, bấm đúp / bấm nút khác sẽ double-track và đổi màn
     // trong lúc modal đang đóng.
     if (this.closing()) return;
@@ -681,7 +681,7 @@ export class OnboardingModal {
       return;
     }
     this.closing.set(true);
-    this.closeTimer = setTimeout(() => this.finishClose(), 600);
+    this.closeTimer = setTimeout(() => this.finishClose(), 400);
   }
 
   private finishClose(): void {

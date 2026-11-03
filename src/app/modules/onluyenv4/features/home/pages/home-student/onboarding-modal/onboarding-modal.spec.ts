@@ -312,7 +312,7 @@ describe('OnboardingModal', () => {
     vi.useFakeTimers();
     try {
       (closeButton() as HTMLButtonElement).click();
-      vi.advanceTimersByTime(600); // animation đóng
+      vi.advanceTimersByTime(400); // animation đóng
       vi.advanceTimersByTime(1); // nhịp trả focus trong finishClose
       expect(document.activeElement).toBe(button);
       vi.advanceTimersByTime(1000); // xóa hết timer nháy pulse còn lại

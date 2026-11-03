@@ -54,7 +54,7 @@
   display: none;
 }
 
-/* ── Animation đóng/mở, gốc thu phóng từ nút guide (mock: collapse .6s,
+/* ── Animation đóng/mở, gốc thu phóng từ nút guide (mock: collapse .4s,
    expand .55s, scale về .09) ── */
 .onboarding-modal-host.onboarding-opening [role='dialog'] {
   animation: onboarding-expand 0.55s cubic-bezier(0.2, 0.8, 0.25, 1) both;
@@ -62,7 +62,7 @@
 }
 
 .onboarding-modal-host.onboarding-closing [role='dialog'] {
-  animation: onboarding-collapse 0.6s cubic-bezier(0.55, 0, 0.8, 0.35) forwards;
+  animation: onboarding-collapse 0.4s cubic-bezier(0.55, 0, 0.8, 0.35) forwards;
   transform-origin: var(--onboarding-origin, 50% 50%);
 }
 
