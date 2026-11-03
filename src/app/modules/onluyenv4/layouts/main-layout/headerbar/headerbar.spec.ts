@@ -199,12 +199,12 @@ describe('Headerbar', () => {
     const chip = () =>
       fixture.nativeElement.querySelector('button[aria-label^="Chuỗi"]') as HTMLElement | null;
 
-    it('học sinh: chip bo tròn nền cam nhạt, lửa DUOTONE solar:fire-bold-duotone', () => {
+    it('học sinh: chip bo tròn nền cam nhạt, lửa DUOTONE solar_fire_bold_duotone', () => {
       expect(chip()).toBeTruthy();
       expect(chip()!.className).toContain('rounded-full');
       expect(chip()!.className).toContain('bg-warning-soft');
       expect(chip()!.querySelector('ol-icon')!.getAttribute('name')).toBe(
-        'solar:fire-bold-duotone',
+        'solar_fire_bold_duotone',
       );
     });
 
