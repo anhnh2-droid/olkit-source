@@ -24,7 +24,7 @@ import { AuthService } from '../../../../../core/services/auth.service';
  *
  * Nội dung 5 màn lấy NGUYÊN VĂN từ mock, đặt trong `ONBOARDING_STEPS` —
  * không inline vào template, không diễn đạt lại. Số liệu trong badge là
- * số TẠM (xem `ONBOARDING_BADGE_STATS`).
+ * số thật do user chốt ngày 2026-11-04 (xem `ONBOARDING_BADGE_STATS`).
  *
  * ## Vì sao bọc `ol-modal` mà vẫn cần CSS với `ViewEncapsulation.None`
  *
@@ -110,11 +110,11 @@ export function markOnboardingComplete(userEmail: string): void {
   }
 }
 
-// TODO: số liệu tạm, cập nhật khi chốt
+// Số liệu thật do user chốt ngày 2026-11-04 (trước đây là số tạm)
 export const ONBOARDING_BADGE_STATS = {
-  lessons: '1.000',
-  practiceQuestions: '26.000',
-  tests: '10.000',
+  lessons: '19.000',
+  practiceQuestions: '380.000',
+  tests: '13.000',
   levels: '5',
 } as const;
 

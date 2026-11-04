@@ -594,12 +594,12 @@ describe('OnboardingModal', () => {
     expect(deco?.querySelector('path[fill="#fbbf24"]')).toBeTruthy();
   });
 
-  /** Badge màn 1 lấy số từ hằng số tạm, không rải số vào template. */
-  it('badge màn 1 vẽ từ hằng số tạm', () => {
+  /** Badge màn 1 lấy số từ hằng số thật, không rải số vào template. */
+  it('badge màn 1 vẽ từ hằng số thật', () => {
     create(true);
 
     const badge = el.querySelector('.onboarding-badge');
-    expect(badge?.textContent).toContain('1.000');
+    expect(badge?.textContent).toContain('19.000');
     expect(badge?.textContent).toContain('BÀI GIẢNG');
   });
 });
