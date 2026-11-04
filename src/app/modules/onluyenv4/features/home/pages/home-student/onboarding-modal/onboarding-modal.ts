@@ -333,7 +333,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
 ];
 
 /**
- * Badge góc trái cột minh hoạ, vẽ từ số tạm.
+ * Badge góc trái cột minh hoạ, vẽ từ số thật.
  *
  * Mock vẽ badge thành 3 dòng (HƠN / số / đơn vị, riêng màn 4 là
  * ĐO BẰNG / 5 / MỨC). Màn 5 không có badge.
