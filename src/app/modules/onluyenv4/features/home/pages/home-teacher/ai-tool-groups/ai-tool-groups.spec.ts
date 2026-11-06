@@ -10,8 +10,9 @@ const GROUPS: AiToolGroupView[] = AI_TOOL_GROUPS.map((group) => ({
 }));
 
 /**
- * Bảng icon ĐỀ XUẤT cho 15 công cụ (spec §3, chờ user chốt) — icon nào cũng
- * là tên Solar đã dùng sẵn trong module, đã đăng ký qua `provideOlIcons`.
+ * Bảng icon ĐỀ XUẤT cho 15 công cụ (spec §3, chờ user chốt) — chỉ 5 tên dạng
+ * snake_case đã dùng sẵn trong module, 10 tên còn lại trước đây dùng ở dạng
+ * `solar:...`; tất cả đã đăng ký qua `provideOlIcons`.
  */
 const EXPECTED_ICONS: Record<string, string> = {
   'lesson-plan': 'solar_clipboard_list_bold_duotone',
@@ -83,6 +84,28 @@ describe('AiToolGroups', () => {
       ...fixture.nativeElement.querySelectorAll('[data-testid="ai-group-title"]'),
     ].map((el: Element) => el.textContent?.trim());
     expect(titles).toEqual(['Soạn bài dạy 6', 'Kiểm tra, đánh giá 6', 'Báo cáo, quản lí lớp 3']);
+  });
+
+  it('lưới nhóm AI: 1 cột dưới 720px, 2 cột từ 720px, 3 cột từ 1100px bề ngang khối', async () => {
+    const fixture = await setup();
+    const grid = fixture.nativeElement.querySelector('[class*="@container"] > .grid');
+    expect(grid.className).toContain('@[720px]:grid-cols-2');
+    expect(grid.className).toContain('@[1100px]:grid-cols-3');
+    expect(grid.className).not.toContain('@[560px]:grid-cols-2');
+  });
+
+  it('7 tên công cụ rút gọn đúng bảng mới ở spec §3 (chờ user chốt)', async () => {
+    const tools = AI_TOOL_GROUPS.flatMap((group) => group.tools);
+    const byId = new Map(tools.map((tool) => [tool.id, tool.title]));
+    expect(byId.get('lesson-plan')).toBe('Kế hoạch bài dạy');
+    expect(byId.get('text-to-audio')).toBe('Đọc văn bản');
+    expect(byId.get('game-script')).toBe('Kịch bản trò chơi');
+    expect(byId.get('discussion')).toBe('Câu hỏi thảo luận');
+    expect(byId.get('explain')).toBe('Giải nghĩa');
+    expect(byId.get('find-literature')).toBe('Tác phẩm văn học');
+    expect(byId.get('student-comment')).toBe('Nhận xét học sinh');
+    // Cắt hay không chỉ đo bằng trình duyệt thật (jsdom không có layout nên
+    // scrollWidth/clientWidth đều 0) — QE đo: 1440/390/768/1920 đều đủ 15 tên.
   });
 
   it('mỗi hàng render đúng ol-item với một ô icon-square brand', async () => {

@@ -1,6 +1,6 @@
-<!-- Nhóm công cụ AI — 1 cột ở hẹp, 2 cột từ 560px, 3 cột từ 720px bề ngang khối. -->
+<!-- Nhóm công cụ AI — 1 cột dưới 720px, 2 cột từ 720px, 3 cột từ 1100px bề ngang khối. Ngưỡng đo thật để tiêu đề dài nhất 128px không bị cắt (xem spec §4b). -->
 <div class="@container">
-  <div class="grid grid-cols-1 gap-3 @[560px]:grid-cols-2 @[720px]:grid-cols-3">
+  <div class="grid grid-cols-1 gap-3 @[720px]:grid-cols-2 @[1100px]:grid-cols-3">
     @for (group of groups(); track group.id) {
       <!-- Nhóm không có công cụ thì ẩn hẳn. -->
       @if (group.tools.length > 0) {
