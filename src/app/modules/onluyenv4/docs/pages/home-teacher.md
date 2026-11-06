@@ -322,7 +322,7 @@ chú thích §4b; QE kiểm lại trình duyệt thật trước khi push.
 - Lưới nhóm AI: 1 cột dưới 720px, 2 cột từ 720px, 3 cột từ 1100px bề ngang khối (ngưỡng đo thật; trước đây 2 cột từ 560px, 3 cột từ 720px). Sau sửa: 1440/390/768/1920 đều đủ 15 tiêu đề, tràn ngang 0.
 - Nút “Xem ngay” đã là `size="xs"` nhỏ nhất của `ol-button` — không thu nhỏ thêm được.
 - 7 tên công cụ rút gọn tối thiểu (bảng §3, chờ user chốt); tên dài nhất còn lại 128px (“Theo dõi tiến trình”).
-- 3 sửa câu chữ: §3 (tên Solar), §7 (CTA light `bg-neutral-primary`), §5 (dọn đoạn tồn đọng).
+- 3 sửa câu chữ: §3 (tên Solar), §7 (CTA light `bg-neutral-primary` — đã sửa lại thành `bg-neutral-tertiary` ở commit dec1641d vì CTA là nút solid, không outline), §5 (dọn đoạn tồn đọng).
 
 Còn nợ sau đợt làm lại theo lib:
 
