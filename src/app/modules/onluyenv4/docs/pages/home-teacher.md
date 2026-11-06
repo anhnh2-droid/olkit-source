@@ -4,7 +4,9 @@ Trạng thái: ☐ nghiên cứu · ☑ đã chốt (người dùng duyệt ngà
 ☐ đã đo responsive · ☐ đã merge — nhánh `future/onluyenv4/home-teachers`
 
 > Mục 1–4 đã duyệt 2026-11-03; mục 5–8 điền sau khi dựng (2026-11-03).
-> Đo responsive thật và verify trình duyệt thật thuộc về QE, chưa làm.
+> Làm lại theo lib 2026-11-06 (tabs `[mobile]`, banner nền tối + chấm lib,
+> AI `ol-item` + `ol-icon-shape`); Dev đo responsive thật cùng ngày, xem §4b.
+> Verify trình duyệt thật thuộc về QE, chưa làm.
 
 ## 1. Route
 
@@ -74,6 +76,33 @@ Số lượng mẫu cho lưới học liệu (theo artboard, chỉ là số mẫ
 412, 286, 348, 174, 92, 68, 46, 58, 132 cho 9 loại theo thứ tự
 hiển thị trong artboard.
 
+Bảng icon công cụ AI — ĐỀ XUẤT, chờ user chốt (làm lại theo lib
+2026-11-06): mỗi công cụ có trường `icon` trong JSON, map sang
+`ol-icon-shape` trong hàng `ol-item`. Tất cả đều là tên Solar đã
+dùng sẵn trong module, không bịa tên mới. User sửa bảng này sau
+chỉ cần đổi dữ liệu + tên icon đã provide, không cần code lại.
+Số lượng nhóm: soạn bài 6, kiểm tra-đánh giá 6, báo cáo-quản lí
+lớp 3 — tiêu đề nhóm render kèm số lượng (`{{ group.title }}
+{{ group.tools.length }}`).
+
+| nhóm                 | công cụ                | icon đề xuất                         |
+| -------------------- | ---------------------- | ------------------------------------ |
+| Soạn bài dạy         | Tạo kế hoạch bài dạy   | `solar_clipboard_list_bold_duotone`  |
+| Soạn bài dạy         | Tạo sơ đồ tư duy       | `solar_graph_new_bold_duotone`       |
+| Soạn bài dạy         | Mở đầu bài học         | `solar_lightbulb_bold_duotone`       |
+| Soạn bài dạy         | Tạo hình ảnh           | `solar_magic_stick_3_bold_duotone`   |
+| Soạn bài dạy         | Văn bản thành âm thanh | `solar_chat_round_bold_duotone`      |
+| Soạn bài dạy         | Tạo kịch bản trò chơi  | `solar_magic_wand_2_bold_duotone`    |
+| Kiểm tra, đánh giá   | Tạo đề kiểm tra        | `solar_clipboard_check_bold_duotone` |
+| Kiểm tra, đánh giá   | Tạo câu hỏi thảo luận  | `solar_chat_round_dots_linear`       |
+| Kiểm tra, đánh giá   | Chấm bài tự luận       | `solar_clipboard_text_bold_duotone`  |
+| Kiểm tra, đánh giá   | Số hóa OCR             | `solar_eye_bold`                     |
+| Kiểm tra, đánh giá   | Giải thích định nghĩa  | `solar_question_circle_bold_duotone` |
+| Kiểm tra, đánh giá   | Tìm tác phẩm văn học   | `solar_book_2_bold_duotone`          |
+| Báo cáo, quản lí lớp | Báo cáo theo tuần      | `solar_calendar_mark_bold_duotone`   |
+| Báo cáo, quản lí lớp | Viết nhận xét học sinh | `solar_notes_linear`                 |
+| Báo cáo, quản lí lớp | Theo dõi tiến trình    | `solar_chart_2_bold_duotone`         |
+
 Tên hiển thị lấy từ `AuthService.displayName()`. Ngày/tuần học
 trong pill tính từ ngày hiện tại (thứ, ngày/tháng, tuần học và
 học kì lấy theo niên khoá hiện tại nếu có, nếu không chỉ hiện
@@ -103,32 +132,53 @@ artboard. Thứ tự khối trong cột nội dung, từ trên xuống:
 Mọi phần tử giao diện phải có một dòng. Cột cuối để trống nếu
 olkit có đủ.
 
-| khối            | phần tử                                                                     | component olkit                         | olkit thiếu gì (→ báo người dùng)  |
-| --------------- | --------------------------------------------------------------------------- | --------------------------------------- | ---------------------------------- |
-| Lời chào        | tiêu đề chào, pill ngày/tuần                                                | text token + `ol-badge` cho pill        |                                    |
-| Banner          | carousel 2 slide, nút CTA, chấm phân trang                                  | `ol-carousel` + `ol-button`             |                                    |
-| Tab             | 4 tab, gạch dưới tab đang chọn                                              | `ol-tabs` + `ol-tab-item`               |                                    |
-| Lưới học liệu   | thẻ loại học liệu: panel màu, tiêu đề, số lượng, “Xem ngay”                 | `ol-card` + `ol-button`                 | panel pastel: ánh xạ token, xem 4c |
-| Nhóm công cụ AI | thẻ công cụ: tiêu đề + mô tả                                                | `ol-card`                               |                                    |
-| Hoạt động lớp   | thẻ hoạt động: tiêu đề + mô tả                                              | `ol-card`                               |                                    |
-| Cột bài tập     | hàng tạo mới + nút `+`                                                      | `ol-button` (icon, có `aria-label`)     |                                    |
-| Cột bài tập     | thẻ bài tập: lớp-môn, tên bài, hạn, tỉ lệ %, thanh tiến trình, nút nhắc nhở | `ol-card` + `ol-progress` + `ol-button` |                                    |
-| Cột bài tập     | liên kết “Tất cả”, nút “Xem thêm”                                           | `ol-button` dạng link                   |                                    |
-| Trạng thái rỗng | lưới/thẻ/cột không có dữ liệu                                               | `ol-empty` hoặc `app-page-state`        |                                    |
-| Khung xương     | (không dùng — dữ liệu đồng bộ, không trạng thái tải)                        | —                                       |                                    |
+| khối            | phần tử                                                                     | component olkit                                                                             | olkit thiếu gì (→ báo người dùng)                        |
+| --------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| Lời chào        | tiêu đề chào, pill ngày/tuần                                                | text token + `ol-badge` cho pill                                                            |                                                          |
+| Banner          | carousel 2 slide, nút CTA, chấm phân trang                                  | `ol-carousel` + `ol-button`, chấm của lib trên nền tối `bg-brand-strong`                    | chấm lib không có input cỡ/màu (12px, trắng) — xem mục 6 |
+| Tab             | 4 tab, gạch dưới tab đang chọn; hẹp thì ô chọn đủ 4 nhãn                    | 2 instance `ol-tabs` + `ol-tab-item`, hẹp `[mobile]="true"`                                 | ngưỡng đo theo bề ngang hàng tab, xem 4b                 |
+| Lưới học liệu   | thẻ loại học liệu: panel màu, tiêu đề, số lượng, “Xem ngay”                 | `ol-card` + `ol-button`                                                                     | panel pastel: ánh xạ token, xem 4c                       |
+| Nhóm công cụ AI | hàng công cụ: ô icon + tiêu đề + mô tả + “Xem ngay”                         | `ol-item` + `ol-icon-shape` (`type="square"`, `color="brand"`, `size="base"`) + `ol-button` | icon từng công cụ là bảng đề xuất §3, chờ chốt           |
+| Hoạt động lớp   | thẻ hoạt động: tiêu đề + mô tả                                              | `ol-card`                                                                                   |                                                          |
+| Cột bài tập     | hàng tạo mới + nút `+`                                                      | `ol-button` (icon, có `aria-label`)                                                         |                                                          |
+| Cột bài tập     | thẻ bài tập: lớp-môn, tên bài, hạn, tỉ lệ %, thanh tiến trình, nút nhắc nhở | `ol-card` + `ol-progress` + `ol-button`                                                     |                                                          |
+| Cột bài tập     | liên kết “Tất cả”, nút “Xem thêm”                                           | `ol-button` dạng link                                                                       |                                                          |
+| Trạng thái rỗng | lưới/thẻ/cột không có dữ liệu                                               | `ol-empty` hoặc `app-page-state`                                                            |                                                          |
+| Khung xương     | (không dùng — dữ liệu đồng bộ, không trạng thái tải)                        | —                                                                                           |                                                          |
 
 ### 4b. Responsive
 
-| khối            | 375px (điện thoại)                    | 768px (tablet, có menu trái)                   | 1024px                                                             | 1440px                            |
-| --------------- | ------------------------------------- | ---------------------------------------------- | ------------------------------------------------------------------ | --------------------------------- |
-| Tổng thể        | 1 cột, cột bài tập xếp dưới cột chính | 1 cột (cột nội dung hẹp), cột bài tập xếp dưới | 1 cột, cột bài tập xếp dưới (khối còn 706px, dưới ngưỡng @[900px]) | 2 cột: chính + phải               |
-| Lưới học liệu   | 1 cột                                 | 1–2 cột theo bề ngang khối                     | 2–3 cột theo bề ngang khối                                         | 3 cột                             |
-| Nhóm công cụ AI | 1 cột mỗi nhóm, nhóm xếp dọc          | 2 cột                                          | 2–3 cột                                                            | 3 cột mỗi nhóm theo bề ngang khối |
-| Hoạt động lớp   | 1 cột                                 | 2 cột                                          | 2–4 cột                                                            | 4 cột một hàng                    |
-| Banner          | chữ trên, minh hoạ thu gọn/dưới       | chữ trên, minh hoạ thu gọn                     | 2 cột chữ + minh hoạ                                               | 2 cột chữ + minh hoạ              |
+| khối            | 375px (điện thoại)                             | 768px (tablet, có menu trái)                   | 1024px                                                             | 1440px                                         |
+| --------------- | ---------------------------------------------- | ---------------------------------------------- | ------------------------------------------------------------------ | ---------------------------------------------- |
+| Tổng thể        | 1 cột, cột bài tập xếp dưới cột chính          | 1 cột (cột nội dung hẹp), cột bài tập xếp dưới | 1 cột, cột bài tập xếp dưới (khối còn 706px, dưới ngưỡng @[900px]) | 2 cột: chính + phải                            |
+| Hàng tab        | ô chọn đủ 4 nhãn (hàng tab 358px)              | ô chọn đủ 4 nhãn (hàng tab 434px)              | tab gạch dưới đủ 4 tab (hàng tab 690px)                            | tab gạch dưới đủ 4 tab                         |
+| Lưới học liệu   | 1 cột                                          | 1–2 cột theo bề ngang khối                     | 2–3 cột theo bề ngang khối                                         | 3 cột                                          |
+| Nhóm công cụ AI | 1 cột mỗi nhóm, nhóm xếp dọc                   | 2 cột                                          | 2–3 cột                                                            | 3 cột mỗi nhóm theo bề ngang khối              |
+| Hoạt động lớp   | 1 cột                                          | 2 cột                                          | 2–4 cột                                                            | 4 cột một hàng                                 |
+| Banner          | chữ trắng trên nền tối, chấm trắng lib hiện rõ | chữ trắng trên nền tối, chấm trắng lib hiện rõ | chữ trắng trên nền tối, chấm trắng lib hiện rõ                     | chữ trắng trên nền tối, chấm trắng lib hiện rõ |
 
 Chú thích: 2 cột đã đo được ở mốc 1280 và 1440 (QE đo tràn ngang 0 ở cả hai mốc);
 ở 1024 vẫn 1 cột vì bề ngang khối còn 706px, dưới ngưỡng @[900px].
+Hàng tab đo thật bằng Playwright + Chrome trên debian (Dev đo 2026-11-06,
+server worktree 4202): bề ngang hàng tab 358px (390), 434px (768),
+690px (1024), 490px (1240), 530px (1280), 690px (1440), 1170px (1920).
+Ngưỡng đổi instance là `@[510px]` đo theo bề ngang HÀNG TAB (div `@container`
+bọc đúng 2 instance `ol-tabs`) — 505px là bề ngang 4 tab đo thật, + 5px biên.
+KHÔNG đo theo khối trang như homeroom (hàng tab hẹp hơn khối trang do lưới
+2 cột): khối trang 906px ở viewport 1240 mà hàng tab chỉ 490px, ngưỡng theo
+khối trang đã làm tab 4 bị cắt 15px — đã sửa bằng `@container` trên hàng tab.
+Kết quả: ô chọn ở 390/768/1240, tab gạch dưới đủ 4 tab ở 1024/1280/1440/1920;
+tràn ngang 0 ở cả 7 mốc; ô chọn hiện đúng tab đang chọn (giá trị `0` lúc đầu,
+chọn “Trợ lý AI” hiện `2`, chọn “Hoạt động lớp” hiện `3`).
+Banner đo thật cùng đợt: nền slide `bg-brand-strong` (#203165), tiêu đề 24px
+trắng, chấm lib 12px trắng — chấm đang chọn tương phản 12.44:1, chấm mờ
+(trắng 50%) ≈ 4.35:1; bấm chấm 2 đổi slide thật (track `translateX(-100%)`,
+`aria-current` đổi, slide 2 “100 đề thi học kì 2…” hiện).
+Nhóm AI đo thật cùng đợt: 15 `ol-item`, 15 `ol-icon-shape` (mỗi ô 1 svg),
+tiêu đề nhóm kèm số lượng đúng 6/6/3. Nút “Xem” thoát nút QR ở 1440:
+mép phải nút 1323, mép trái nút QR 1360 (cách 37px, nhờ `pr-20` làm tạm);
+`elementFromPoint` tại tâm nút trúng chính nút ở cuộn 0/200/cuối.
+Chấm 12px của lib dưới luật đích bấm ≥ 24px của module — ghi nợ ở mục 6.
 
 Ngưỡng dùng: `@container` / `lg:` — ghi rõ từng khối khi code,
 không dùng `sm:`/`md:` của cửa sổ (ở 768px cột nội dung hẹp đi
@@ -195,7 +245,43 @@ Quyết định kỹ thuật lúc dựng (2026-11-03):
 - Icon nhập từ `@edmicro/olkit-icons` (`OlIcon`, `provideOlIcons`) — không phải `@edmicro/olkit/icon` (đường dẫn đó không tồn tại); mọi icon trong dữ liệu đều được provide đúng tên trong registry Solar.
 - Sửa kèm để suite onluyenv4 xanh (không phải code trang này, Reviewer xem có tách commit riêng không): `homeroom-kpi-card.spec.ts` — `OlIcon.name`/`size` hiện là getter thường sau lần tách icon/core nên spec cũ gọi `name()`/`size()` lỗi type; `headerbar.spec.ts` — tên icon hiện là dạng gạch dưới `solar_fire_bold_duotone` (template đã dùng dạng này) nên kỳ vọng cũ dạng `solar:fire-bold-duotone` lỗi; `home.spec.ts` — vai teacher giờ mở `HomeTeacher` thật nên kỳ vọng cũ “Trang chủ giáo viên” (Placeholder) đổi thành `app-home-teacher` + lời chào.
 
-Số đo responsive thật (320 · 375 · 768 · 1024 · 1280 · 1440 · 1920px): chưa đo — thuộc QE.
+Quyết định kỹ thuật lúc làm lại theo lib (2026-11-06, sau phê bình của user
+về việc tự code tay thay vì tra lib trước):
+
+- Tab tràn: bỏ nút gợi ý cuộn tự viết + `ResizeObserver` + đọc DOM lib;
+  dùng đúng mẫu homeroom — 2 instance `ol-tabs` đổi nhau theo `@container`,
+  rộng hiện tab gạch dưới, hẹp `[mobile]="true"` thành ô chọn native của lib.
+  Nội dung theo tab vẽ MỘT lần dưới hàng tab bằng `@switch (activeIndex())`,
+  không nhét vào từng `ol-tab-item` (nhét vào thì 2 instance nhân đôi nội dung).
+  Cả hai instance ràng buộc hai chiều CÙNG signal `activeIndex` qua CẢ HAI
+  model `[(selectedIndex)]` và `[(activeTab)]` — vì `currentIndex()` của lib
+  ưu tiên `activeTab` khi `selectedIndex` về 0, chỉ ràng buộc một model thì
+  đổi tab ở instance này rồi đổi lại tab 0 ở instance kia sẽ lệch trạng thái
+  sau khi đổi bề ngang. Không cần handler `(tabChange)` riêng (model đã lan truyền).
+- Ngưỡng đổi instance: `@[510px]` đo theo bề ngang HÀNG TAB (div `@container`
+  bọc đúng 2 instance), KHÔNG theo khối trang như homeroom — xem chú thích §4b
+  (lý do: lưới 2 cột làm hàng tab hẹp hơn khối trang; viewport 1240 đã cắt tab 4).
+- Banner: bỏ chấm tự vẽ, bật lại chỉ báo lib (`[indicators]="true"`,
+  `[controls]="true"`, không binding `activeIndex` như quyết định cũ); nền slide
+  `bg-brand-softer` → `bg-brand-strong` (#203165) để chấm trắng của lib hiện rõ;
+  tiêu đề giữ 24px, `text-white`; mô tả `text-white/70`; CTA `color="brand"` →
+  `color="light"` (nút brand trên nền #203165 chỉ tương phản ≈ 1.29:1, gần như
+  chìm; nút light nền ~#f3f4f6 tương phản ≈ 11:1). Badge brand giữ nguyên
+  (pill sáng, đọc được trên nền tối). Không vẽ chấm, không thêm input cho lib.
+- Hàng công cụ AI: mỗi hàng là `<ol-item [title] [description]>` với khe
+  `[lead]` chứa `<ol-icon-shape type="square" color="brand" size="base">` và
+  khe `[actions]` chứa `ol-button` “Xem ngay”, `align="start"`; KHÔNG truyền
+  input `icon` của `ol-item` (lib vẽ cả khe `[lead]` lẫn `icon` cạnh nhau nếu
+  truyền cả hai). Icon từng công cụ theo bảng đề xuất §3 (chờ user chốt).
+  Lưu ý đã biết: tiêu đề `ol-item` dùng class `truncate` (cắt 1 dòng) — ở 3 cột
+  (1440) tiêu đề dài có thể bị cắt nhẹ; giữ đúng API lib, QE đo thật.
+- Nút QR: giữ `@[900px]:pr-20` cho lưới 2 cột như commit cũ (làm tạm đã báo
+  user — xem mục 6); tuyệt đối không sửa `qr-floating-button` hay file ngoài module.
+- Số lượng nhóm AI: giữ lại — tiêu đề nhóm render kèm `group.tools.length` (6/6/3).
+
+Số đo responsive thật (320 · 375 · 768 · 1024 · 1280 · 1440 · 1920px): Dev đo
+bằng Playwright + Chrome trên debian 2026-11-06 (server worktree 4202) — xem
+chú thích §4b; QE kiểm lại trình duyệt thật trước khi push.
 
 ## 6. Còn nợ
 
@@ -205,6 +291,38 @@ Số đo responsive thật (320 · 375 · 768 · 1024 · 1280 · 1440 · 1920px)
 - Toast nhắc nhở: bỏ chữ "bài" thừa trong mẫu — nay là "Đã gửi nhắc nhở cho Bài 1. Tính đơn điệu của hàm số".
 - Nút chọn hoạ tiết thử nghiệm (`app-pattern-picker`) đã ẩn khỏi khung layout; nền hoạ tiết trang chủ (`ol-pattern`/CSS) giữ nguyên.
 - Ghi chú §4b: 2 cột đã đo được ở mốc 1280 và 1440.
+
+Đã bỏ khi làm lại theo lib (2026-11-06, 2 commit chưa push `79a245b4` +
+`168993fc` đã reset bỏ — chỉ còn trong reflog):
+
+- Nút gợi ý cuộn tab tự viết (`data-testid="tabs-scroll-hint"`, `ResizeObserver`,
+  đọc DOM `[role="tablist"]` của lib) — thay bằng 2 instance `ol-tabs` theo mẫu
+  homeroom (`[mobile]="true"` ở hẹp). Vòng sửa 2 của nút này (flex anh em)
+  cũng bỏ theo.
+- Chấm banner tự vẽ (`[indicators]="false"` + `<button data-testid="banner-dot">`
+  28px) — thay bằng chỉ báo lib trên nền slide tối `bg-brand-strong`.
+- Nợ “Trợ lý AI bị cắt 33px ở 390” đã GIẢI QUYẾT bằng ô chọn `[mobile]`
+  (hiện đủ 4 nhãn), không còn là nợ.
+
+Còn nợ sau đợt làm lại theo lib:
+
+- Mở rộng lib carousel (ngoài module — cần duyệt riêng): `ol-carousel` không có
+  input cỡ/màu cho chấm; chấm lib hardcode 12px trắng — 12px dưới luật đích bấm
+  ≥ 24px của module (§10). Tạm thời trong module dùng nền tối để chấm trắng
+  hiện rõ (tương phản đo thật 12.44:1 / ≈ 4.35:1); tới lúc lib có input (hoặc
+  variant `indicators="dark"`) thì quay lại dùng chỉ báo lib trên nền sáng.
+- Sửa bền nút QR (ngoài module — cần duyệt riêng): `pr-20` chỉ là làm tạm đã
+  báo user (lỗi gốc ở nút QR/layout ngoài module; `pr-20` không trị được nút
+  kéo-thả, các trang khác vẫn bị đè). Đáp án bền: giới hạn vùng kéo/vị trí mặc
+  định/ẩn theo route ở bản thân nút QR, hoặc đưa về `ol-speed-dial`, hoặc đệm
+  phải ở tầng layout theo tiền lệ `pb-24` — tới lúc đó bỏ `pr-20` ở trang này.
+- Bảng icon AI §3 chỉ là ĐỀ XUẤT, chờ user chốt/sửa (đổi dữ liệu là xong,
+  không cần code lại).
+- Lưu ý test: `select.value` của ô chọn `[mobile]` không phản ánh `ngModel`
+  của lib trong jsdom (dù `currentIndex()` của cả 2 instance đều đúng) nên
+  unit test khẳng định trạng thái dùng chung qua `By.directive(OlTabs)`
+  thay vì `select.value`; trình duyệt thật đã đo: ô chọn hiện đúng tab đang
+  chọn (giá trị `0` lúc đầu, chọn xong hiện `2`/`3` kèm nhãn) — không phải lỗi lib.
 
 - Các đích vẫn là Placeholder (chưa có màn thật): `/onluyenv4/material-builder`, `/onluyenv4/assessments`, `/onluyenv4/laboratory`. Khi các màn này dựng xong thì đổi đích trong `HomeTeacherRouteMap`, không đổi giao diện trang.
 - Tab thứ hai (“Bài giảng số”) hiện giữ cùng lưới với tab đầu cho v1 — cần nội dung riêng khi có dữ liệu bài giảng số phân biệt với học liệu số.
@@ -216,18 +334,18 @@ Số đo responsive thật (320 · 375 · 768 · 1024 · 1280 · 1440 · 1920px)
 
 ## 7. Test
 
-| file                           | gác gì                                                                                                                                                                                                                  |
-| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `home-teacher.spec.ts`         | lắp ráp đủ khối (banner 2 slide, tab mặc định 9 loại, cột 4 thẻ + 4 hàng tạo), tên giáo viên từ AuthService, mọi mục đều có đích `/onluyenv4/`; bấm “Nhắc nhở” gọi toast đúng câu, không thừa chữ “bài”                 |
-| `home-teacher-data.spec.ts`    | đủ 2 slide, 9 loại, 4 bài tập; đơn vị theo từng loại; bài quá hạn là `overdue` + hạn trong quá khứ, bài còn hạn là `open`; tỉ lệ 0–100                                                                                  |
-| `teacher-greeting/*.spec.ts`   | lời chào dùng tên truyền vào; pill ngày tính từ ngày truyền vào; số tuần ISO (01/01/2026 = tuần 1, 29/12/2025 = tuần 1 của 2026, 03/11/2026 = tuần 45)                                                                  |
-| `teacher-banner/*.spec.ts`     | đủ 2 slide với tiêu đề khác nhau; không có slide thì ẩn banner; bấm CTA phát đúng slide                                                                                                                                 |
-| `teacher-tabs/*.spec.ts`       | mặc định tab 1 có 9 loại; bấm tab AI đổi sang 3 nhóm; tab thứ hai giữ cùng lưới tab đầu; bấm tab hoạt động đổi sang 4 hoạt động                                                                                         |
-| `resource-grid/*.spec.ts`      | đủ 9 loại, tiêu đề khác nhau, số lượng theo đơn vị riêng (412 bài giảng, 132 đề thi); rỗng thì `ol-empty`; bấm “Xem ngay” phát đúng loại                                                                                |
-| `ai-tool-groups/*.spec.ts`     | đủ 3 nhóm, 15 công cụ; nhóm không có công cụ thì ẩn; bấm công cụ phát công cụ kèm đích của nhóm                                                                                                                         |
-| `class-activities/*.spec.ts`   | đủ 4 hoạt động, tiêu đề khác nhau; rỗng thì `ol-empty`; bấm “Xem ngay” phát đúng hoạt động                                                                                                                              |
-| `assignment-column/*.spec.ts`  | 4 hàng tạo mới + 4 thẻ, tỉ lệ %; bài quá hạn hiện “Quá hạn”, giữ tiến trình, ẩn “Nhắc nhở”; bấm “Nhắc nhở” phát đúng bài; bấm “Xem thêm” phát `viewAll`; rỗng thì `ol-empty` nhưng vẫn giữ 4 hàng tạo; nhãn hạn `dd/MM` |
-| `e2e/all-pages-health.spec.ts` | trang mở được, không lỗi (route cấp một, tự quét) — thuộc QE, Dev chưa chạy                                                                                                                                             |
+| file                           | gác gì                                                                                                                                                                                                                                                                                                                                       |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `home-teacher.spec.ts`         | lắp ráp đủ khối (banner 2 slide, tab mặc định 9 loại, cột 4 thẻ + 4 hàng tạo), tên giáo viên từ AuthService, mọi mục đều có đích `/onluyenv4/`; bấm “Nhắc nhở” gọi toast đúng câu, không thừa chữ “bài”; lưới 2 cột có `@[900px]:pr-20` (làm tạm tránh nút QR)                                                                               |
+| `home-teacher-data.spec.ts`    | đủ 2 slide, 9 loại, 4 bài tập; đơn vị theo từng loại; bài quá hạn là `overdue` + hạn trong quá khứ, bài còn hạn là `open`; tỉ lệ 0–100                                                                                                                                                                                                       |
+| `teacher-greeting/*.spec.ts`   | lời chào dùng tên truyền vào; pill ngày tính từ ngày truyền vào; số tuần ISO (01/01/2026 = tuần 1, 29/12/2025 = tuần 1 của 2026, 03/11/2026 = tuần 45)                                                                                                                                                                                       |
+| `teacher-banner/*.spec.ts`     | đủ 2 slide với tiêu đề khác nhau; không có slide thì ẩn banner; bấm CTA phát đúng slide; slide nền tối `bg-brand-strong` (không còn `bg-brand-softer` ở slide), tiêu đề 24px trắng, CTA light (`bg-neutral-tertiary`)                                                                                                                        |
+| `teacher-tabs/*.spec.ts`       | mặc định tab 1 có 9 loại; bấm tab AI đổi sang 3 nhóm; tab thứ hai giữ cùng lưới tab đầu; bấm tab hoạt động đổi sang 4 hoạt động; ô chọn ở hẹp hiện đủ 4 nhãn theo đúng thứ tự; đổi ô chọn thì đổi nội dung; 2 instance dùng chung trạng thái (`currentIndex()` cả hai bằng nhau sau khi đổi tab); div bọc là `@container`, ngưỡng `@[510px]` |
+| `resource-grid/*.spec.ts`      | đủ 9 loại, tiêu đề khác nhau, số lượng theo đơn vị riêng (412 bài giảng, 132 đề thi); rỗng thì `ol-empty`; bấm “Xem ngay” phát đúng loại                                                                                                                                                                                                     |
+| `ai-tool-groups/*.spec.ts`     | đủ 3 nhóm, 15 công cụ; tiêu đề nhóm kèm số lượng đúng (6/6/3); mỗi hàng render `ol-item` với một `ol-icon-shape` (`type="square"`, `color="brand"`, `size="base"`); mọi công cụ có icon đúng bảng đề xuất §3; nhóm không có công cụ thì ẩn; bấm công cụ phát công cụ kèm đích của nhóm                                                       |
+| `class-activities/*.spec.ts`   | đủ 4 hoạt động, tiêu đề khác nhau; rỗng thì `ol-empty`; bấm “Xem ngay” phát đúng hoạt động                                                                                                                                                                                                                                                   |
+| `assignment-column/*.spec.ts`  | 4 hàng tạo mới + 4 thẻ, tỉ lệ %; bài quá hạn hiện “Quá hạn”, giữ tiến trình, ẩn “Nhắc nhở”; bấm “Nhắc nhở” phát đúng bài; bấm “Xem thêm” phát `viewAll`; rỗng thì `ol-empty` nhưng vẫn giữ 4 hàng tạo; nhãn hạn `dd/MM`                                                                                                                      |
+| `e2e/all-pages-health.spec.ts` | trang mở được, không lỗi (route cấp một, tự quét) — thuộc QE, Dev chưa chạy                                                                                                                                                                                                                                                                  |
 
 ## 8. Luật khi sửa trang này
 

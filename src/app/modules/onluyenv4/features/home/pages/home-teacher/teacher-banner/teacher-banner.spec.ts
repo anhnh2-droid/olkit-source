@@ -58,4 +58,22 @@ describe('TeacherBanner', () => {
     fixture.detectChanges();
     expect(emitted[0]?.id).toBe('ai-plan');
   });
+
+  it('slide dùng nền tối của token brand để chấm trắng của lib hiện rõ', async () => {
+    const fixture = await setup();
+    const title = fixture.nativeElement.querySelector('[data-testid="banner-title"]');
+    // Nền tối nằm ở div slide chứa tiêu đề (badge brand vẫn dùng bg-brand-softer).
+    const slide = title.closest('div');
+    expect(slide.classList.contains('bg-brand-strong')).toBe(true);
+    expect(slide.classList.contains('bg-brand-softer')).toBe(false);
+  });
+
+  it('tiêu đề 24px chữ trắng, CTA dùng nút sáng trên nền tối', async () => {
+    const fixture = await setup();
+    const title = fixture.nativeElement.querySelector('[data-testid="banner-title"]');
+    expect(title.classList.contains('text-2xl')).toBe(true);
+    expect(title.classList.contains('text-white')).toBe(true);
+    const cta = fixture.nativeElement.querySelector('ol-button button');
+    expect(cta?.className).toContain('bg-neutral-tertiary');
+  });
 });

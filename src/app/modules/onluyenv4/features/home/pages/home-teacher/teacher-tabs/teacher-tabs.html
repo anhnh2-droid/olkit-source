@@ -1,38 +1,87 @@
-<!-- Hàng tab trang chủ giáo viên — nội dung đổi theo tab đang chọn. -->
+<!--
+  Hàng tab trang chủ giáo viên — mẫu homeroom: tab chỉ điều hướng, ruột ở dưới.
+  2 instance `ol-tabs` đổi nhau theo bề ngang HÀNG TAB (xem dưới): rộng hiện
+  hàng tab gạch dưới, hẹp hiện ô chọn native của chính lib (`[mobile]="true"`).
+  Nội dung theo tab vẽ MỘT lần dưới hàng tab, không nhét vào từng `ol-tab-item`
+  — nhét vào thì 2 instance nhân đôi nội dung.
+
+  KHÁC homeroom ở chỗ đặt `@container`: homeroom đo khối trang vì hàng tab
+  của nó rộng bằng khối trang; trang này lưới `@[900px]` tách thành 2 cột nên
+  hàng tab (cột chính) hẹp hơn khối trang nhiều. Đo ở 2026-11-06: khối trang
+  906px (viewport 1240) thì hàng tab chỉ còn 490px — ngưỡng theo khối trang
+  vẫn hiện tab gạch dưới trong khi 4 tab cần 505px, tab 4 bị cắt 15px. Vì vậy
+  `@container` đặt trên div bọc đúng 2 instance (tức bề ngang hàng tab),
+  ngưỡng `@[510px]` = 505px đo thật + 5px biên: hàng tab < 510px thì ô chọn,
+  từ 510px trở lên thì tab gạch dưới (1280: hàng tab 530px, vừa đủ 4 tab).
+
+  Cả hai instance ràng buộc hai chiều CÙNG signal `activeIndex` qua cả hai
+  model của lib (`selectedIndex` và `activeTab`): lib gộp hai model này
+  trong `currentIndex()` và ưu tiên `activeTab` khi `selectedIndex` về 0,
+  nên chỉ ràng buộc một model thì đổi tab ở instance này rồi đổi lại tab 0
+  ở instance kia sẽ lệch trạng thái sau khi đổi bề ngang (resize).
+-->
 <section data-testid="teacher-tabs">
-  <ol-tabs
-    variant="underline"
-    [selectedIndex]="activeIndex()"
-    (tabChange)="activeIndex.set($event.index)"
-  >
-    @for (tab of tabs; track tab.id) {
-      <ol-tab-item [tabId]="tab.id" [label]="tab.label">
-        <!-- Tab 1: lưới học liệu số. -->
-        @if (tab.id === 'resources') {
-          <app-resource-grid
-            [categories]="categories()"
-            (selectCategory)="selectCategory.emit($event)"
-          />
-        }
-        <!-- Tab 2 — mặc định đã duyệt cho v1: giữ cùng lưới với tab đầu. -->
-        @if (tab.id === 'lectures') {
-          <app-resource-grid
-            [categories]="categories()"
-            (selectCategory)="selectCategory.emit($event)"
-          />
-        }
-        <!-- Tab 3: nhóm công cụ AI. -->
-        @if (tab.id === 'ai') {
-          <app-ai-tool-groups [groups]="aiGroups()" (selectTool)="selectTool.emit($event)" />
-        }
-        <!-- Tab 4: hoạt động lớp. -->
-        @if (tab.id === 'activities') {
-          <app-class-activities
-            [activities]="activities()"
-            (selectActivity)="selectActivity.emit($event)"
-          />
-        }
-      </ol-tab-item>
+  <!-- Div bọc này là @container cho 2 instance: đo bề ngang hàng tab. -->
+  <div class="@container">
+    <!-- Khối rộng: hàng tab gạch dưới như thiết kế -->
+    <ol-tabs
+      class="hidden @[510px]:block"
+      variant="underline"
+      [(selectedIndex)]="activeIndex"
+      [(activeTab)]="activeIndex"
+    >
+      @for (tab of tabs; track tab.id) {
+        <ol-tab-item [tabId]="tab.id" [label]="tab.label" />
+      }
+    </ol-tabs>
+    <!--
+      Khối hẹp: 4 tab không vừa một hàng (cần 505px đo thật) → `[mobile]`
+      biến hàng tab gạch dưới thành ô chọn của chính `ol-tabs`, khỏi phải
+      vuốt ngang và nhãn nào cũng đọc đủ (nợ cũ: "Trợ lý AI" bị cắt 33px ở 390).
+    -->
+    <ol-tabs
+      class="block @[510px]:hidden"
+      variant="underline"
+      [mobile]="true"
+      [(selectedIndex)]="activeIndex"
+      [(activeTab)]="activeIndex"
+    >
+      @for (tab of tabs; track tab.id) {
+        <ol-tab-item [tabId]="tab.id" [label]="tab.label" />
+      }
+    </ol-tabs>
+  </div>
+
+  <!--
+    Nội dung theo tab đang chọn — vẽ một lần dưới hàng tab. Khoảng cách 16px
+    trên là `pt-4` của vùng nội dung (trống) bên trong `ol-tabs`, như khi nội
+    dung còn nằm trong tab.
+  -->
+  @switch (activeIndex()) {
+    <!-- Tab 1: lưới học liệu số. -->
+    @case (0) {
+      <app-resource-grid
+        [categories]="categories()"
+        (selectCategory)="selectCategory.emit($event)"
+      />
     }
-  </ol-tabs>
+    <!-- Tab 2 — mặc định đã duyệt cho v1: giữ cùng lưới với tab đầu. -->
+    @case (1) {
+      <app-resource-grid
+        [categories]="categories()"
+        (selectCategory)="selectCategory.emit($event)"
+      />
+    }
+    <!-- Tab 3: nhóm công cụ AI. -->
+    @case (2) {
+      <app-ai-tool-groups [groups]="aiGroups()" (selectTool)="selectTool.emit($event)" />
+    }
+    <!-- Tab 4: hoạt động lớp. -->
+    @case (3) {
+      <app-class-activities
+        [activities]="activities()"
+        (selectActivity)="selectActivity.emit($event)"
+      />
+    }
+  }
 </section>

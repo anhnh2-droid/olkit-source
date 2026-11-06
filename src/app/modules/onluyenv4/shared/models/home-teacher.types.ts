@@ -41,6 +41,11 @@ export interface AiTool {
   title: string;
   /** Mô tả ngắn dưới tiêu đề. */
   description: string;
+  /**
+   * Tên icon Solar đã đăng ký qua `provideOlIcons` (dạng snake_case như
+   * `solar_clipboard_list_bold_duotone`) — bảng đề xuất ở spec §3, chờ user chốt.
+   */
+  icon: string;
 }
 
 /** Một nhóm công cụ trợ lý AI. */

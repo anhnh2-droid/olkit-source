@@ -1,20 +1,29 @@
-<!-- Banner carousel 2 slide — chữ trên nền soft của token brand. -->
+<!--
+  Banner carousel 2 slide — nền TỐI của token brand để chấm trắng của lib hiện rõ.
+  Chấm của `ol-carousel` hardcode trắng 12px, không có input cỡ/màu: đặt trên
+  nền sáng `bg-brand-softer` thì tàng hình. Nền tối là làm tạm trong module
+  (xem spec §6); mở rộng lib vẫn là nợ riêng chờ duyệt.
+-->
 @if (slides().length > 0) {
   <section data-testid="teacher-banner">
     <ol-carousel [indicators]="true" [controls]="true">
       @for (slide of slides(); track slide.id) {
         <ol-carousel-slide>
-          <!-- Nội dung slide: tag, tiêu đề, mô tả, CTA. -->
-          <div class="flex h-full flex-col justify-center gap-2 rounded-lg bg-brand-softer p-6">
+          <!--
+            Nội dung slide: tag, tiêu đề, mô tả, CTA — chữ trắng trên nền tối.
+            Nút CTA dùng `color="light"` (nền sáng, chữ tối): nút brand xanh
+            đậm trên nền tối gần như chìm (tương phản ~1.3:1 với nền slide).
+          -->
+          <div class="flex h-full flex-col justify-center gap-2 rounded-lg bg-brand-strong p-6">
             <div>
               <ol-badge shape="pill" color="brand">{{ slide.tag }}</ol-badge>
             </div>
-            <h3 data-testid="banner-title" class="text-lg font-semibold text-heading">
+            <h3 data-testid="banner-title" class="text-2xl font-semibold text-white">
               {{ slide.title }}
             </h3>
-            <p class="text-sm text-body-subtle">{{ slide.description }}</p>
+            <p class="text-sm text-white/70">{{ slide.description }}</p>
             <div>
-              <ol-button color="brand" size="sm" [pill]="true" (btnClick)="selectSlide.emit(slide)">
+              <ol-button color="light" size="sm" [pill]="true" (btnClick)="selectSlide.emit(slide)">
                 {{ slide.action }}
               </ol-button>
             </div>

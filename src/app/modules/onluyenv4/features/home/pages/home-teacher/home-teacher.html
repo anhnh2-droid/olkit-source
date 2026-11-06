@@ -3,8 +3,15 @@
   <!-- Lời chào + pill ngày/tuần -->
   <app-teacher-greeting [displayName]="displayName()" [today]="today" />
 
-  <!-- Lưới trang theo bề ngang KHỐI: 1 cột dưới 900px, 2 cột từ 900px. -->
-  <div class="grid grid-cols-1 gap-4 @[900px]:grid-cols-[minmax(0,1fr)_320px] @[900px]:items-start">
+  <!--
+    Lưới trang theo bề ngang KHỐI: 1 cột dưới 900px, 2 cột từ 900px.
+    `pr-20` ở 2 cột là LÀM TẠM đã báo user (xem spec §6): chừa chỗ cho nút
+    "Tạo mã QR" cố định ngoài module đè lên nút "Xem" ở 1440. Sửa bền phải
+    nằm ở nút QR/layout — ngoài module, chờ duyệt riêng.
+  -->
+  <div
+    class="grid grid-cols-1 gap-4 @[900px]:grid-cols-[minmax(0,1fr)_320px] @[900px]:items-start @[900px]:pr-20"
+  >
     <!-- Cột chính: banner rồi hàng tab -->
     <div class="flex min-w-0 flex-col gap-4">
       <app-teacher-banner [slides]="bannerForView" (selectSlide)="goTo($event.route)" />

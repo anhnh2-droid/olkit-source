@@ -7,31 +7,37 @@
         {
           "description": "Theo chương trình mới",
           "id": "lesson-plan",
+          "icon": "solar_clipboard_list_bold_duotone",
           "title": "Tạo kế hoạch bài dạy"
         },
         {
           "description": "Từ nội dung bài học",
           "id": "mind-map",
+          "icon": "solar_graph_new_bold_duotone",
           "title": "Tạo sơ đồ tư duy"
         },
         {
           "description": "Gợi ý dẫn nhập",
           "id": "lesson-opener",
+          "icon": "solar_lightbulb_bold_duotone",
           "title": "Mở đầu bài học"
         },
         {
           "description": "Minh họa cho slide",
           "id": "make-image",
+          "icon": "solar_magic_stick_3_bold_duotone",
           "title": "Tạo hình ảnh"
         },
         {
           "description": "Audio bài giảng",
           "id": "text-to-audio",
+          "icon": "solar_chat_round_bold_duotone",
           "title": "Văn bản thành âm thanh"
         },
         {
           "description": "Hoạt động trong lớp",
           "id": "game-script",
+          "icon": "solar_magic_wand_2_bold_duotone",
           "title": "Tạo kịch bản trò chơi"
         }
       ]
@@ -43,31 +49,37 @@
         {
           "description": "Từ thư viện câu hỏi",
           "id": "make-test",
+          "icon": "solar_clipboard_check_bold_duotone",
           "title": "Tạo đề kiểm tra"
         },
         {
           "description": "Theo nội dung bài",
           "id": "discussion",
+          "icon": "solar_chat_round_dots_linear",
           "title": "Tạo câu hỏi thảo luận"
         },
         {
           "description": "Gợi ý điểm và lỗi",
           "id": "grade-essay",
+          "icon": "solar_clipboard_text_bold_duotone",
           "title": "Chấm bài tự luận"
         },
         {
           "description": "Ảnh thành văn bản",
           "id": "ocr",
+          "icon": "solar_eye_bold",
           "title": "Số hóa OCR"
         },
         {
           "description": "Diễn đạt đơn giản",
           "id": "explain",
+          "icon": "solar_question_circle_bold_duotone",
           "title": "Giải thích định nghĩa"
         },
         {
           "description": "Theo chủ đề tương tự",
           "id": "find-literature",
+          "icon": "solar_book_2_bold_duotone",
           "title": "Tìm tác phẩm văn học"
         }
       ]
@@ -79,16 +91,19 @@
         {
           "description": "Từ sổ đầu bài",
           "id": "weekly-report",
+          "icon": "solar_calendar_mark_bold_duotone",
           "title": "Báo cáo theo tuần"
         },
         {
           "description": "Cá nhân hóa",
           "id": "student-comment",
+          "icon": "solar_notes_linear",
           "title": "Viết nhận xét học sinh"
         },
         {
           "description": "Biểu đồ theo lớp",
           "id": "track-progress",
+          "icon": "solar_chart_2_bold_duotone",
           "title": "Theo dõi tiến trình"
         }
       ]

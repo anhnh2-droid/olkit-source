@@ -13,26 +13,32 @@
         >
           <div class="flex flex-col gap-3">
             <h3 data-testid="ai-group-title" class="text-base font-semibold text-heading">
-              {{ group.title }}
+              {{ group.title }} {{ group.tools.length }}
             </h3>
             <div class="flex flex-col gap-2">
               @for (tool of group.tools; track tool.id) {
-                <!-- Hàng công cụ: tiêu đề + mô tả, nút “Xem ngay” ở cuối hàng. -->
-                <div class="flex items-start justify-between gap-2">
-                  <div class="min-w-0">
-                    <p data-testid="ai-tool-title" class="text-sm font-medium text-heading">
-                      {{ tool.title }}
-                    </p>
-                    <p class="text-xs text-body-subtle">{{ tool.description }}</p>
-                  </div>
+                <!--
+                  Hàng công cụ: `ol-item` với ô icon ở khe [lead] và nút ở khe
+                  [actions]. Chỉ dùng khe [lead], không truyền thêm input `icon`
+                  của `ol-item` — truyền cả hai thì lib vẽ cả hai icon cạnh nhau.
+                  Icon từng công cụ theo bảng đề xuất ở spec §3 (chờ user chốt).
+                -->
+                <ol-item
+                  data-testid="ai-tool-title"
+                  [title]="tool.title"
+                  [description]="tool.description"
+                  align="start"
+                >
+                  <ol-icon-shape lead [icon]="tool.icon" type="square" color="brand" size="base" />
                   <ol-button
+                    actions
                     color="ghost"
                     size="xs"
                     (btnClick)="selectTool.emit(toolView(group, tool))"
                   >
                     Xem ngay
                   </ol-button>
-                </div>
+                </ol-item>
               }
             </div>
           </div>

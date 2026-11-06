@@ -1,6 +1,8 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { describe, expect, it } from 'vitest';
+import { OlTabs } from '@edmicro/olkit/tabs';
 import {
   AI_TOOL_GROUPS,
   CLASS_ACTIVITIES,
@@ -45,6 +47,11 @@ describe('TeacherTabs', () => {
     return (found ?? null) as HTMLElement | null;
   }
 
+  /** Ô chọn của instance hẹp — lib vẽ `<select aria-label="Chọn tab">`. */
+  function mobileSelect(fixture: { nativeElement: HTMLElement }): HTMLSelectElement | null {
+    return fixture.nativeElement.querySelector('select[aria-label="Chọn tab"]');
+  }
+
   it('mặc định mở tab 1 với đủ 9 loại học liệu', async () => {
     const fixture = await setup();
     expect(fixture.nativeElement.querySelectorAll('[data-testid="resource-title"]').length).toBe(9);
@@ -70,5 +77,56 @@ describe('TeacherTabs', () => {
     tabButton(fixture, 'Hoạt động lớp')?.click();
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelectorAll('[data-testid="activity-title"]').length).toBe(4);
+  });
+
+  it('ô chọn ở hẹp hiện đủ 4 nhãn, không còn khái niệm tab bị cắt', async () => {
+    const fixture = await setup();
+    const select = mobileSelect(fixture);
+    expect(select).not.toBeNull();
+    const labels = [...(select?.querySelectorAll('option') ?? [])].map((el) =>
+      el.textContent?.trim(),
+    );
+    expect(labels).toEqual(['Học liệu số', 'Bài giảng số', 'Trợ lý AI', 'Hoạt động lớp']);
+  });
+
+  it('đổi ô chọn thì đổi nội dung sang 3 nhóm công cụ', async () => {
+    const fixture = await setup();
+    const select = mobileSelect(fixture);
+    expect(select).not.toBeNull();
+    select!.value = '2';
+    select!.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelectorAll('[data-testid="ai-group-title"]').length).toBe(3);
+    expect(fixture.nativeElement.querySelector('[data-testid="resource-title"]')).toBeNull();
+  });
+
+  it('2 instance dùng chung trạng thái: bấm tab ở hàng rộng thì instance hẹp đổi theo', async () => {
+    const fixture = await setup();
+    tabButton(fixture, 'Trợ lý AI')?.click();
+    fixture.detectChanges();
+    // Cả hai instance ol-tabs (rộng + hẹp) đều trỏ cùng signal activeIndex
+    // nên currentIndex() của chúng phải bằng nhau sau khi đổi tab.
+    // (Không assert select.value: jsdom không phản ánh ngModel của lib vào
+    // DOM select — xem ghi chú trong spec §6; QE kiểm hiển thị thật ở 390.)
+    const tabs = fixture.debugElement
+      .queryAll(By.directive(OlTabs))
+      .map((d) => d.componentInstance as OlTabs);
+    expect(tabs.length).toBe(2);
+    expect(tabs.map((t) => t.currentIndex())).toEqual([2, 2]);
+    expect(fixture.nativeElement.querySelectorAll('[data-testid="ai-group-title"]').length).toBe(3);
+  });
+
+  it('ngưỡng đổi instance đo theo bề ngang hàng tab: div bọc là @container, ngưỡng @[510px]', async () => {
+    const fixture = await setup();
+    // Div bọc 2 instance phải là @container (đo hàng tab, không đo khối trang —
+    // khối trang 906px mà hàng tab chỉ 490px ở viewport 1240, tab 4 bị cắt 15px).
+    const wrapper = fixture.nativeElement.querySelector(
+      '[data-testid="teacher-tabs"] > div',
+    ) as HTMLElement;
+    expect(wrapper.classList.contains('@container')).toBe(true);
+    const tabs = fixture.debugElement.queryAll(By.directive(OlTabs));
+    expect(tabs.length).toBe(2);
+    expect(tabs[0].nativeElement.classList.contains('@[510px]:block')).toBe(true);
+    expect(tabs[1].nativeElement.classList.contains('@[510px]:hidden')).toBe(true);
   });
 });

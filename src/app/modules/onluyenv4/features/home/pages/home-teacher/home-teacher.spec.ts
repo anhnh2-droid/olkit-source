@@ -36,6 +36,12 @@ describe('HomeTeacher', () => {
     expect(fixture.nativeElement.querySelectorAll('[data-testid="creation-row"]').length).toBe(4);
   });
 
+  it('lưới 2 cột chừa mép phải 80px cho nút QR cố định (làm tạm đã báo, xem spec §6)', async () => {
+    const fixture = await setup();
+    const grid = fixture.nativeElement.querySelector('.grid');
+    expect(grid?.className).toContain('@[900px]:pr-20');
+  });
+
   it('nhắc nhở: toast không thừa chữ "bài" khi tên bài đã bắt đầu bằng "Bài"', async () => {
     const fixture = await setup();
     const spy = vi.spyOn(TestBed.inject(NotifyService), 'success');

@@ -9,6 +9,28 @@ const GROUPS: AiToolGroupView[] = AI_TOOL_GROUPS.map((group) => ({
   route: '/onluyenv4/material-builder',
 }));
 
+/**
+ * Bảng icon ĐỀ XUẤT cho 15 công cụ (spec §3, chờ user chốt) — icon nào cũng
+ * là tên Solar đã dùng sẵn trong module, đã đăng ký qua `provideOlIcons`.
+ */
+const EXPECTED_ICONS: Record<string, string> = {
+  'lesson-plan': 'solar_clipboard_list_bold_duotone',
+  'mind-map': 'solar_graph_new_bold_duotone',
+  'lesson-opener': 'solar_lightbulb_bold_duotone',
+  'make-image': 'solar_magic_stick_3_bold_duotone',
+  'text-to-audio': 'solar_chat_round_bold_duotone',
+  'game-script': 'solar_magic_wand_2_bold_duotone',
+  'make-test': 'solar_clipboard_check_bold_duotone',
+  discussion: 'solar_chat_round_dots_linear',
+  'grade-essay': 'solar_clipboard_text_bold_duotone',
+  ocr: 'solar_eye_bold',
+  explain: 'solar_question_circle_bold_duotone',
+  'find-literature': 'solar_book_2_bold_duotone',
+  'weekly-report': 'solar_calendar_mark_bold_duotone',
+  'student-comment': 'solar_notes_linear',
+  'track-progress': 'solar_chart_2_bold_duotone',
+};
+
 describe('AiToolGroups', () => {
   async function setup(groups: AiToolGroupView[] = GROUPS) {
     await TestBed.configureTestingModule({
@@ -53,5 +75,34 @@ describe('AiToolGroups', () => {
     fixture.detectChanges();
     expect(emitted[0]?.id).toBe('lesson-plan');
     expect(emitted[0]?.route).toBe('/onluyenv4/material-builder');
+  });
+
+  it('tiêu đề nhóm kèm số lượng đếm từ danh sách thật (6/6/3)', async () => {
+    const fixture = await setup();
+    const titles = [
+      ...fixture.nativeElement.querySelectorAll('[data-testid="ai-group-title"]'),
+    ].map((el: Element) => el.textContent?.trim());
+    expect(titles).toEqual(['Soạn bài dạy 6', 'Kiểm tra, đánh giá 6', 'Báo cáo, quản lí lớp 3']);
+  });
+
+  it('mỗi hàng render đúng ol-item với một ô icon-square brand', async () => {
+    const fixture = await setup();
+    const items = fixture.nativeElement.querySelectorAll('ol-item');
+    expect(items.length).toBe(15);
+    const shapes = fixture.nativeElement.querySelectorAll('ol-icon-shape');
+    expect(shapes.length).toBe(15);
+    for (const shape of shapes) {
+      expect(shape.getAttribute('type')).toBe('square');
+      expect(shape.getAttribute('color')).toBe('brand');
+      expect(shape.getAttribute('size')).toBe('base');
+    }
+  });
+
+  it('mọi công cụ đều có icon đúng bảng đề xuất ở spec §3', async () => {
+    const tools = AI_TOOL_GROUPS.flatMap((group) => group.tools);
+    expect(tools.length).toBe(15);
+    for (const tool of tools) {
+      expect(tool.icon).toBe(EXPECTED_ICONS[tool.id]);
+    }
   });
 });
