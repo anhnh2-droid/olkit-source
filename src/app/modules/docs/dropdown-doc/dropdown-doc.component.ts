@@ -6,7 +6,7 @@ import { OlAvatar } from '@edmicro/olkit/avatar'
 import { OlBadge } from '@edmicro/olkit/badge'
 import { OlButton } from '@edmicro/olkit/button'
 import { stripDiacritics } from '@edmicro/olkit/core'
-import { OlDatepicker } from '@edmicro/olkit/datepicker'
+import { OlDatepicker, OlDateRangePicker, type DateRange } from '@edmicro/olkit/datepicker'
 import { OlDropdown, OlDropdownItem, OlDropdownHeader, OlDropdownSearch, OlDropdownState } from '@edmicro/olkit/dropdown'
 import { OlCheckbox } from '@edmicro/olkit/checkbox'
 import { OlInputCounter } from '@edmicro/olkit/forms-input-counter'
@@ -85,6 +85,7 @@ const TEACHERS = [
     OlCheckbox,
     OlRadio,
     OlDatepicker,
+    OlDateRangePicker,
     OlSelect,
     OlInputCounter,
     OlDropdownSearch,
@@ -341,6 +342,35 @@ loadClasses(): void {
     { label: '2026 - 2027', value: '2026-2027' },
     { label: '2027 - 2028', value: '2027-2028' },
   ];
+
+  // 17b. Bộ lọc nâng cao — sửa trong panel là bản nháp, bấm Áp dụng mới lọc thật.
+  readonly examFilterRange = signal<DateRange | null>(null);
+  readonly examFilterLevel = signal<string | null>(null);
+  readonly appliedExamFilter = signal<{ range: DateRange | null; level: string | null } | null>(
+    null,
+  );
+
+  readonly appliedExamFilterText = computed(() => {
+    const filter = this.appliedExamFilter();
+    if (!filter) return 'Chưa áp dụng bộ lọc — đang hiện toàn bộ đề thi thử.';
+
+    const [from, to] = filter.range ?? [null, null];
+    const day = (d: Date | null) => (d ? d.toLocaleDateString('vi-VN') : '…');
+    const time = from || to ? `${day(from)} – ${day(to)}` : 'Mọi ngày thi';
+    const level =
+      this.levelOptions.find((o) => o.value === filter.level)?.label ?? 'Mọi cấp học';
+    return `Đang lọc: ${time} · ${level}`;
+  });
+
+  applyExamFilter(): void {
+    this.appliedExamFilter.set({ range: this.examFilterRange(), level: this.examFilterLevel() });
+  }
+
+  clearExamFilter(): void {
+    this.examFilterRange.set(null);
+    this.examFilterLevel.set(null);
+    this.appliedExamFilter.set(null);
+  }
 
   // 1. Default Dropdown
   readonly defaultHtml = `<ol-dropdown label="Menu thao tác">
@@ -1163,6 +1193,87 @@ export class FormSelectsDropdownDemoComponent {
   ];
 }`;
 
+  // 17b. Bộ lọc nâng cao — ol-date-range-picker + ol-select trong dropdown
+  readonly advancedFilterHtml = `<!-- Lịch và danh sách chọn mặc định treo ra body (appendTo="body") nhưng
+     vẫn tính là BÊN TRONG dropdown: chọn ngày, chuyển tháng, chọn cấp học
+     không làm menu đóng. Menu đóng thì lớp nổi đang mở đóng theo. -->
+<ol-dropdown #examFilterMenu label="Bộ lọc nâng cao" menuClass="w-96 p-4">
+  <ol-icon triggerIcon name="filter" size="sm" />
+
+  <div class="space-y-3">
+    <div class="text-xs font-bold text-heading uppercase tracking-wider">
+      Lọc đề thi thử
+    </div>
+
+    <ol-date-range-picker label="Ngày thi" [(value)]="examFilterRange" size="sm" />
+
+    <ol-select
+      label="Cấp học"
+      placeholder="Tất cả cấp học"
+      [options]="levelOptions"
+      [(value)]="examFilterLevel"
+      size="sm"
+    />
+
+    <div class="pt-2 border-t border-default flex justify-end gap-2">
+      <ol-button size="sm" [outline]="true" (btnClick)="clearExamFilter()">Xoá lọc</ol-button>
+      <!-- hide() đóng menu bằng code — lịch hay danh sách còn mở cũng đóng theo -->
+      <ol-button size="sm" color="brand" (btnClick)="applyExamFilter(); examFilterMenu.hide()">
+        Áp dụng
+      </ol-button>
+    </div>
+  </div>
+</ol-dropdown>
+
+<p class="text-xs text-body">{{ appliedExamFilterText() }}</p>`;
+
+  readonly advancedFilterTs = `import { Component, computed, signal } from '@angular/core';
+import { OlButton } from '@edmicro/olkit/button';
+import { OlDateRangePicker, type DateRange } from '@edmicro/olkit/datepicker';
+import { OlDropdown } from '@edmicro/olkit/dropdown';
+import { OlSelect, type SelectOption } from '@edmicro/olkit/select';
+import { OlIcon } from '@edmicro/olkit-icons';
+
+@Component({
+  selector: 'app-advanced-filter-dropdown-demo',
+  standalone: true,
+  imports: [OlDropdown, OlButton, OlDateRangePicker, OlSelect, OlIcon],
+  templateUrl: './advanced-filter-dropdown-demo.component.html'
+})
+export class AdvancedFilterDropdownDemoComponent {
+  // Sửa trong panel là bản nháp — bấm Áp dụng mới lọc thật.
+  readonly examFilterRange = signal<DateRange | null>(null);
+  readonly examFilterLevel = signal<string | null>(null);
+  readonly appliedExamFilter = signal<{ range: DateRange | null; level: string | null } | null>(null);
+
+  readonly levelOptions: SelectOption[] = [
+    { label: 'Trung học cơ sở', value: 'thcs' },
+    { label: 'Trung học phổ thông', value: 'thpt' },
+    { label: 'Đại học & Cao đẳng', value: 'daihoc' },
+  ];
+
+  readonly appliedExamFilterText = computed(() => {
+    const filter = this.appliedExamFilter();
+    if (!filter) return 'Chưa áp dụng bộ lọc — đang hiện toàn bộ đề thi thử.';
+
+    const [from, to] = filter.range ?? [null, null];
+    const day = (d: Date | null) => (d ? d.toLocaleDateString('vi-VN') : '…');
+    const time = from || to ? \`\${day(from)} – \${day(to)}\` : 'Mọi ngày thi';
+    const level = this.levelOptions.find((o) => o.value === filter.level)?.label ?? 'Mọi cấp học';
+    return \`Đang lọc: \${time} · \${level}\`;
+  });
+
+  applyExamFilter(): void {
+    this.appliedExamFilter.set({ range: this.examFilterRange(), level: this.examFilterLevel() });
+  }
+
+  clearExamFilter(): void {
+    this.examFilterRange.set(null);
+    this.examFilterLevel.set(null);
+    this.appliedExamFilter.set(null);
+  }
+}`;
+
   // 18. Ready-to-use Trigger Variants
   readonly triggersHtml = `<div class="flex flex-wrap items-center gap-4 py-2">
   <!-- 1. Solid Button Trigger -->
@@ -1467,16 +1578,17 @@ export class SystemStatesDemoComponent {}`;
 
   readonly dropdownMethods: DocApiMethod[] = [
     {
-      name: 'open()',
+      name: 'show()',
       parameters: 'void',
       returnType: 'void',
       description: 'Mở menu thả xuống theo chương trình.',
     },
     {
-      name: 'close()',
+      name: 'hide()',
       parameters: 'void',
       returnType: 'void',
-      description: 'Đóng menu thả xuống theo chương trình.',
+      description:
+        'Đóng menu thả xuống theo chương trình. Lớp nổi mở từ trong menu (lịch, danh sách của ol-select) đóng theo.',
     },
     {
       name: 'toggle()',

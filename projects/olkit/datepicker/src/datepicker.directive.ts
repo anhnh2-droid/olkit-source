@@ -3,6 +3,7 @@ import {
   ElementRef,
   HostListener,
   inject,
+  Injector,
   input,
   output,
   ViewContainerRef,
@@ -29,10 +30,22 @@ export class OlDatepickerDirective implements OnDestroy {
 
     this.vcr = inject(ViewContainerRef);
 
+    this.injector = inject(Injector);
+
   }
 
   private readonly el: ElementRef<HTMLInputElement>;
   private readonly vcr: ViewContainerRef;
+  /**
+   * Injector CỦA CHÍNH directive — nơi khai `OlDatepickerStateService`.
+   *
+   * `vcr.createComponent()` không truyền `injector` thì dùng injector CHA của
+   * phần tử neo, tức là bỏ qua `providers` của directive: popup ném NG0201
+   * "No provider found for OlDatepickerStateService" ngay khi mở, nên
+   * `input[olDatepicker]` không mở nổi lịch. Đo bằng
+   * `datepicker-focus-after-pick.spec.ts` trên mã gốc.
+   */
+  private readonly injector: Injector;
   readonly state = inject(OlDatepickerStateService);
 
   readonly format = input<string>('DD/MM/YYYY');
@@ -73,7 +86,7 @@ export class OlDatepickerDirective implements OnDestroy {
     const currentVal = parseDate(this.el.nativeElement.value, this.format());
     this.state.initSingle(currentVal);
 
-    this.popupRef = this.vcr.createComponent(OlDatepickerPopup);
+    this.popupRef = this.vcr.createComponent(OlDatepickerPopup, { injector: this.injector });
     const popupEl = this.popupRef.location.nativeElement as HTMLElement;
     popupEl.classList.add('absolute', 'z-dropdown', 'mt-1.5');
 
@@ -81,15 +94,39 @@ export class OlDatepickerDirective implements OnDestroy {
       if (val instanceof Date) {
         this.el.nativeElement.value = formatDate(val, this.format());
         this.dateChange.emit(val);
-        this.close();
+        this.closeAfterPick();
       }
     });
 
     this.popupRef.instance.clearClick.subscribe(() => {
       this.el.nativeElement.value = '';
       this.dateChange.emit(null);
-      this.close();
+      this.closeAfterPick();
     });
+  }
+
+  /**
+   * Đóng popup SAU MỘT THAO TÁC TRONG POPUP (chọn ngày, "Hôm nay", "Xóa") và
+   * trả focus về ô nhập nếu focus đang lạc.
+   *
+   * Ô ngày là `<button>` thật: nhấn chuột là focus dời vào nút trong popup,
+   * `destroy()` gỡ popup thì focus rơi về `<body>` và Tab kế tiếp chạy từ đầu
+   * trang. Cùng luật với `closeAfterPick` của `ol-datepicker`: đọc
+   * `activeElement` TRƯỚC khi gỡ, chỉ kéo focus khi nó là `null`, `<body>`
+   * hoặc nằm trong popup. Không đặt vào `close()` — đó là đường đóng chung
+   * (`toggle()`, huỷ directive), nơi focus đã ở đúng chỗ người dùng muốn.
+   */
+  private closeAfterPick(): void {
+    const input = this.el.nativeElement;
+    const doc = input.ownerDocument;
+    const active = doc?.activeElement ?? null;
+    const popupEl = this.popupRef?.location.nativeElement as HTMLElement | undefined;
+    const focusLost =
+      !active || active === doc.body || (!!popupEl && popupEl.contains(active));
+
+    this.close();
+
+    if (focusLost) input.focus();
   }
 
   close(): void {

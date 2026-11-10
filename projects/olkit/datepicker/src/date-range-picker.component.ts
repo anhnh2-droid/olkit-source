@@ -197,6 +197,18 @@ export class OlDateRangePicker implements ControlValueAccessor {
 
   // Internal state
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
+  /**
+   * Hai ô nhập "Từ" / "Đến" — có ở CẢ hai dạng `dual-inputs` và `joined`
+   * (hai nhánh `@if` loại trừ nhau nên mỗi lúc chỉ một cặp tồn tại).
+   */
+  private readonly startInputEl = viewChild<ElementRef<HTMLInputElement>>('startInputEl');
+  private readonly endInputEl = viewChild<ElementRef<HTMLInputElement>>('endInputEl');
+  /**
+   * Ô nhập nhận focus gần nhất — nơi trả focus về khi bấm "Hủy". Mặc định
+   * `'start'`: mở popup bằng cú bấm vào khoảng trống giữa hai ô thì chưa ô
+   * nào có focus, ô đầu là điểm vào tự nhiên.
+   */
+  private lastFocusedInput: 'start' | 'end' = 'start';
   private readonly overlayContainer: OlOverlayContainer;
   /** Hàm trả panel về chỗ cũ + hàm ngắt theo dõi vị trí. */
   private detachPanel: (() => void) | null = null;
@@ -512,7 +524,9 @@ export class OlDateRangePicker implements ControlValueAccessor {
       this.startInputValue.set(formatDate(start, this.format()));
       this.endInputValue.set(formatDate(end, this.format()));
       if (!this.inline()) {
-        this.closePopup();
+        // Khoảng đã đủ hai đầu → focus về ô "Đến": Tab kế tiếp đi tiếp ra
+        // trường sau component, đúng như vừa gõ xong ngày kết thúc.
+        this.closeAfterPick('end');
       }
     }
   }
@@ -524,8 +538,54 @@ export class OlDateRangePicker implements ControlValueAccessor {
       const val = this.value();
       this.startInputValue.set(val && val[0] ? formatDate(val[0], this.format()) : '');
       this.endInputValue.set(val && val[1] ? formatDate(val[1], this.format()) : '');
-      this.closePopup();
+      // Huỷ là không đổi gì → trả người dùng về đúng ô họ mở lịch từ đó.
+      this.closeAfterPick(this.lastFocusedInput);
     }
+  }
+
+  /** Ghi nhận ô nhập vừa nhận focus — xem `lastFocusedInput`. */
+  onInputFocus(which: 'start' | 'end'): void {
+    this.lastFocusedInput = which;
+  }
+
+  /**
+   * Đóng popup SAU MỘT THAO TÁC TRONG PANEL ("Xác nhận", "Hủy") và trả focus
+   * về ô nhập nếu focus đang lạc.
+   *
+   * Vì sao cần: ô ngày và nút footer là `<button>` thật, nên nhấn chuột là
+   * trình duyệt dời focus vào nút trong panel. Đóng popup thì `@if` gỡ panel
+   * khỏi DOM và focus rơi về `<body>` — Tab kế tiếp chạy từ đầu trang, trong
+   * `ol-modal` là focus THOÁT khỏi bẫy focus. Đo trên Chrome: trong lúc chọn
+   * focus ở các nút ngày (đúng), bấm "Xác nhận" xong thì về `<body>`.
+   *
+   * Cùng luật với `closeAfterPick` của `ol-datepicker` / `ol-select`: đọc
+   * `activeElement` TRƯỚC khi đóng; chỉ kéo focus khi nó là `null`, `<body>`,
+   * nằm trong panel, hoặc nằm trong host mà không phải một trong hai ô nhập
+   * (focus đang ở sẵn một ô thì để yên). KHÔNG đặt vào `closePopup()`: bấm ra
+   * ngoài / Escape cũng đi qua đó, và bấm ra ngoài thì focus đã ở đúng chỗ
+   * người dùng chọn.
+   *
+   * @param target Ô nhận focus khi cần trả: `'end'` sau khi chốt khoảng,
+   *   ô gần nhất sau khi huỷ.
+   */
+  private closeAfterPick(target: 'start' | 'end'): void {
+    const host = this.hostEl.nativeElement as HTMLElement;
+    const doc = host.ownerDocument;
+    const active = doc?.activeElement ?? null;
+    const startEl = this.startInputEl()?.nativeElement;
+    const endEl = this.endInputEl()?.nativeElement;
+    const panelEl = this.panel()?.nativeElement;
+    const onInput = !!active && (active === startEl || active === endEl);
+    const focusLost =
+      !active ||
+      active === doc.body ||
+      (!!panelEl && panelEl.contains(active)) ||
+      // Trong host nhưng không phải ô nhập — gồm cả panel khi `appendTo=null`.
+      (!onInput && host.contains(active));
+
+    this.closePopup();
+
+    if (focusLost) (target === 'end' ? endEl : startEl)?.focus();
   }
 
   onPopupClear(): void {

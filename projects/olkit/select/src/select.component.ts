@@ -388,6 +388,8 @@ export class OlSelect implements ControlValueAccessor {
   /** Ô tìm ở đầu panel, để chuyển focus vào khi mở. */
   private readonly oTimPanel = viewChild<ElementRef<HTMLInputElement>>('oTimPanel');
   private readonly inlineSearch = viewChild<ElementRef<HTMLInputElement>>('inlineSearch');
+  /** Thẻ `role="combobox"` — nơi trả focus về sau khi chọn xong và panel đóng. */
+  private readonly combobox = viewChild<ElementRef<HTMLElement>>('combobox');
 
   // ── Trạng thái ───────────────────────────────────────────────────
   readonly isOpen = signal(false);
@@ -756,7 +758,7 @@ export class OlSelect implements ControlValueAccessor {
     }
     this.added.emit(val);
     this.searchQuery.set('');
-    if (this.shouldClose()) this.close();
+    if (this.shouldClose()) this.closeAfterPick();
   }
 
   // ── Lọc ──────────────────────────────────────────────────────────
@@ -1045,8 +1047,42 @@ export class OlSelect implements ControlValueAccessor {
       this.added.emit(val);
     }
 
-    if (this.shouldClose()) this.close();
+    if (this.shouldClose()) this.closeAfterPick();
     else this.searchQuery.set('');
+  }
+
+  /**
+   * Đóng panel SAU KHI CHỌN và trả focus về combobox nếu focus đang lạc.
+   *
+   * Vì sao cần: panel treo ở `<body>` (`appendTo="body"`), ngoài combobox.
+   * Focus mà nằm trong panel (ô tìm `searchPosition="panel"`, nút "tạo mới")
+   * hay trong ô tìm `inline` thì `close()` gỡ phần tử đó khỏi DOM và focus
+   * rơi về `<body>`; trình duyệt cũng đẩy về `<body>` khi nhấn chuột vào
+   * dòng không có `tabindex`. Khi đó Tab kế tiếp chạy từ cuối trang — trong
+   * `ol-dropdown` là focus THOÁT khỏi dropdown. Đo trên Chrome: chọn bằng
+   * chuột → `activeElement` là `<body>`; chọn bằng phím → combobox.
+   *
+   * Phải đọc `activeElement` TRƯỚC `close()`: đóng xong panel bị gỡ, không
+   * còn biết focus từng ở trong panel hay không.
+   *
+   * Chỉ chạy ở nhánh chọn/tạo — KHÔNG đặt vào `close()`: đóng vì bấm ra
+   * ngoài hay Tab đi chỗ khác thì focus đã đi đúng chỗ người dùng muốn,
+   * kéo về combobox là cướp focus.
+   */
+  private closeAfterPick(): void {
+    const doc = (this.elementRef.nativeElement as HTMLElement).ownerDocument;
+    const active = doc?.activeElement ?? null;
+    const comboEl = this.combobox()?.nativeElement;
+    const panelEl = this.panel()?.nativeElement;
+    const focusLost =
+      !active ||
+      active === doc.body ||
+      (!!panelEl && panelEl.contains(active)) ||
+      (!!comboEl && comboEl !== active && comboEl.contains(active));
+
+    this.close();
+
+    if (focusLost) comboEl?.focus();
   }
 
   /**

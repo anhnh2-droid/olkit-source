@@ -10,6 +10,7 @@ import {
   model,
   output,
   signal,
+  untracked,
   viewChild,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -141,6 +142,10 @@ export class OlDropdown {
 
       this.stopAutoUpdate();
       if (!open || !reference || !floating) {
+        // Đóng lớp nổi lồng bên trong TRƯỚC khi rời ngăn xếp — xem
+        // `closeNestedOverlays()`. Phủ cả đường đóng không qua `hide()`:
+        // `isOpen.set(false)`, `[(isOpen)]` từ cha.
+        this.closeNestedOverlays();
         // Rời ngăn xếp Escape khi đóng.
         this.releaseEscape?.();
         this.releaseEscape = null;
@@ -196,8 +201,51 @@ export class OlDropdown {
 
     this.destroyRef.onDestroy(() => {
       this.clearHideTimeout();
+      // Dropdown bị huỷ khi đang mở: effect đã dừng nên nhánh đóng ở trên
+      // không chạy. Nội dung chiếu vào có thể SỐNG LÂU HƠN dropdown (một
+      // wrapper chiếu lại `ng-content` vào `ol-dropdown` nằm trong `@if` của
+      // nó) — khi đó lịch của bộ chọn ngày bên trong vẫn treo ở
+      // `.ol-overlay-container`. Trước đây lớp của chính dropdown cũng bị bỏ
+      // lại trong ngăn xếp: Escape sau đó gọi `hide()` của component đã huỷ
+      // và nuốt phím của lớp bên dưới. Đã đóng bình thường thì
+      // `releaseEscape` là `null`, mấy dòng này là no-op.
+      this.closeNestedOverlays();
+      this.releaseEscape?.();
+      this.releaseEscape = null;
+      this.releaseMenuKeydown?.();
+      this.releaseMenuKeydown = null;
       this.stopAutoUpdate();
     });
+  }
+
+  /**
+   * Đóng mọi lớp nổi mở SAU dropdown — xem `OlOverlayContainer.closeAbove`.
+   *
+   * Nội dung chiếu vào (`ng-content`) thuộc view của COMPONENT CHA, không
+   * thuộc dropdown, nên dropdown đóng không huỷ nó. `ol-date-range-picker` /
+   * `ol-select` bên trong (mặc định `appendTo="body"`) đã treo panel ra
+   * `body > .ol-overlay-container`; dropdown đóng mà không gọi hàm này thì
+   * panel lịch ở lại, kèm lớp của nó trong ngăn xếp Escape.
+   *
+   * Gọi ở ba chỗ:
+   * - `hide()` — đóng NGAY, đồng bộ, trước `closed.emit()` và trước khi
+   *   `onMenuKeydown` dời tiêu điểm sang phần tử kế tiếp (lớp con đóng sau
+   *   đó có thể giành lại tiêu điểm)
+   * - nhánh đóng của effect — phủ đường đóng KHÔNG qua `hide()`: cha đặt
+   *   `[(isOpen)]` về `false`, gọi `isOpen.set(false)` trên instance. Đi qua
+   *   `hide()` rồi thì lớp con đã đóng hết, lần này là no-op
+   * - `onDestroy` — huỷ khi đang mở
+   *
+   * Phải gọi TRƯỚC khi gỡ `releaseEscape` — gỡ rồi thì `closeAbove` không còn
+   * mốc để tìm. `releaseEscape` null (chưa từng mở / đã đóng) là no-op.
+   *
+   * `untracked`: hàm này chạy TRONG effect, mà `close()` của lớp con đọc
+   * signal của chính nó (`isOpen()` của bộ chọn ngày…). Không bọc thì effect
+   * định vị của dropdown bám theo các signal đó và chạy lại mỗi lần lớp con
+   * mở/đóng.
+   */
+  private closeNestedOverlays(): void {
+    untracked(() => this.overlayContainer.closeAbove(this.releaseEscape));
   }
 
   /**
@@ -228,17 +276,21 @@ export class OlDropdown {
     if (!this.isOpen()) return;
 
     /**
-     * Phải kiểm CẢ PANEL, không chỉ host — cùng lỗi với năm component kia,
-     * xem chú thích đầy đủ ở `append-to-body-click-outside.spec.ts`.
+     * "Bên trong" xét theo cây LOGIC, không theo đường DOM — xem
+     * `OlOverlayContainer.ownsEvent`.
      *
      * `appendTo="body"` chuyển panel ra `.ol-overlay-container` nên panel
-     * không còn là con của host; `.contains()` ra false và click vào chính
-     * panel bị coi là click ra ngoài.
+     * không còn là con của host. Trước đây bù bằng cách kiểm thêm chính menu
+     * trong `composedPath()`, nhưng như thế vẫn hụt lớp nổi LỒNG BÊN TRONG
+     * menu: `ol-date-range-picker` (mặc định cũng `appendTo='body'`) đặt trong
+     * dropdown có panel lịch treo riêng ở `.ol-overlay-container`, không nằm
+     * trong host lẫn menu — bấm một ô ngày hay mũi tên tháng là dropdown đóng.
+     *
+     * `ownsEvent` lần theo nơi `attach()` đã ghi lại cho từng phần tử bị
+     * chuyển, nên panel lồng nhiều tầng vẫn quy về đúng host. Menu với
+     * `[appendTo]="null"` không bao giờ rời host nên vẫn đúng.
      */
-    const path = event.composedPath();
-    const menuEl = this.menuRef()?.nativeElement;
-    const clickedInside =
-      path.includes(this.elementRef.nativeElement) || (!!menuEl && path.includes(menuEl));
+    const clickedInside = this.overlayContainer.ownsEvent(this.elementRef.nativeElement, event);
     const ac = this.autoClose();
 
     if (!clickedInside) {
@@ -465,6 +517,30 @@ export class OlDropdown {
 
   hide(): void {
     if (this.isOpen()) {
+      /**
+       * Đóng trước mọi lớp nổi mở SAU dropdown — xem
+       * `OlOverlayContainer.closeAbove`.
+       *
+       * Escape và bấm ra ngoài đi qua ngăn xếp nên luôn bóc lớp trên cùng
+       * trước. Nhưng các đường gọi thẳng `hide()` — Tab ra khỏi mục cuối
+       * (`onMenuKeydown`), gọi bằng mã (nút "Áp dụng bộ lọc" trong panel),
+       * rời chuột với `trigger="hover"` — bỏ qua thứ tự đó. Gặp thật trên
+       * Chrome: `ol-date-range-picker` (mặc định `appendTo='body'`) trong
+       * dropdown, lịch đang mở, Tab ra là dropdown đóng nhưng panel lịch đã
+       * treo riêng ở `.ol-overlay-container` nên bị bỏ rơi ở lại, nhảy lên góc
+       * trên-trái vì phần tử neo giờ là `display: none`.
+       *
+       * Dropdown không biết `ng-content` chứa gì, nhưng ngăn xếp biết thứ tự
+       * mở. Phải gọi TRƯỚC `isOpen.set(false)`: `releaseEscape` chỉ được gỡ
+       * trong effect sau đó, gỡ rồi thì `closeAbove` không còn mốc để tìm.
+       * Đi từ Escape thì dropdown là lớp trên cùng nên đây là no-op; chưa từng
+       * mở (`releaseEscape` null) cũng là no-op.
+       *
+       * Effect cũng gọi lại khi đóng (phủ `[(isOpen)]` từ cha) nhưng chậm một
+       * lượt change detection — giữ lời gọi đồng bộ ở đây, xem
+       * `closeNestedOverlays()`.
+       */
+      this.closeNestedOverlays();
       this.isOpen.set(false);
       this.closed.emit();
     }

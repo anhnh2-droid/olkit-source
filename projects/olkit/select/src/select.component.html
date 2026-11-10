@@ -49,6 +49,7 @@
       gốc: thẻ gốc không cho tìm kiếm, đa chọn hay tự vẽ từng dòng.
     -->
         <div
+          #combobox
           [id]="inputId()"
           role="combobox"
           tabindex="0"
@@ -369,8 +370,12 @@
                 [heading]="emptyText()"
               />
               @if (canCreate()) {
+                <!-- Chặn `mousedown` cùng lý do với dòng `option` bên dưới: nút
+                     nhận focus rồi bị gỡ khỏi DOM khi panel đóng → focus về
+                     `<body>`. -->
                 <button
                   type="button"
+                  (mousedown)="$event.preventDefault()"
                   (click)="createOption()"
                   class="-mt-2 mb-4 inline-flex items-center gap-1.5 rounded-lg bg-brand-softer px-3 py-1.5 text-xs font-medium text-fg-brand transition-colors hover:bg-brand-subtle"
                 >
@@ -395,6 +400,7 @@
                 }
                 <div
                   role="presentation"
+                  (mousedown)="$event.preventDefault()"
                   class="px-2.5 pt-2 pb-0 text-2xs font-semibold uppercase tracking-wide text-body-subtle"
                 >
                   {{ row.label }}
@@ -419,12 +425,22 @@
                   `optionTemplate` nên lib không với tới. `overflow-x-hidden` ở
                   panel là lớp chặn cuối.
                 -->
+                <!--
+                  `(mousedown)` chặn mặc định để GIỮ FOCUS ở chỗ cũ (combobox
+                  hoặc ô tìm). Dòng này không có `tabindex` và panel treo ở
+                  `<body>`, ngoài combobox: để mặc định thì nhấn chuột là
+                  combobox mất focus và focus rơi về `<body>` — Tab kế tiếp
+                  chạy từ cuối trang, trong `ol-dropdown` là thoát khỏi
+                  dropdown. Lối listbox chuẩn; đa chọn (panel còn mở) cũng
+                  cần y như vậy.
+                -->
                 <div
                   role="option"
                   [id]="optionId(row.index)"
                   [attr.data-option-index]="row.index"
                   [attr.aria-selected]="isSelected(row.item)"
                   [attr.aria-disabled]="row.item?.disabled ? 'true' : null"
+                  (mousedown)="$event.preventDefault()"
                   (click)="selectItem(row.item); $event.stopPropagation()"
                   [style.height.px]="virtualScroll() ? itemHeight() : null"
                   class="flex min-w-0 items-center gap-2 rounded-sm px-3 py-2 text-sm transition-colors"
@@ -485,6 +501,7 @@
               <div class="mt-1 border-t border-default-subtle p-2">
                 <button
                   type="button"
+                  (mousedown)="$event.preventDefault()"
                   (click)="createOption()"
                   class="inline-flex w-full items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-fg-brand transition-colors hover:bg-brand-softer"
                 >

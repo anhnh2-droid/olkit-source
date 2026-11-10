@@ -1,11 +1,10 @@
 import {
   effect,
-  DestroyRef,
   inject,
   ChangeDetectionStrategy,
   Component,
   ElementRef,
-  HostListener,
+  type OnDestroy,
   computed,
   forwardRef,
   input,
@@ -73,7 +72,7 @@ export type OlTimepickerAddonType = 'none' | 'left' | 'right';
     }),
   ],
 })
-export class OlTimepicker implements ControlValueAccessor {
+export class OlTimepicker implements ControlValueAccessor, OnDestroy {
   readonly value = model<string>('');
   readonly label = input<string>('');
   /**
@@ -175,10 +174,34 @@ export class OlTimepicker implements ControlValueAccessor {
   readonly ariaInvalid = computed(() => (this.state() === 'error' ? 'true' : null));
 
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
+  /** Ô combobox (trigger) — nơi trả focus về sau thao tác trong panel (`closeAfterPick`). */
+  private readonly combobox = viewChild<ElementRef<HTMLElement>>('combobox');
   private readonly overlayContainer: OlOverlayContainer;
   /** Hàm trả panel về chỗ cũ + hàm ngắt theo dõi vị trí. */
   private detachPanel: (() => void) | null = null;
   private stopTracking: (() => void) | null = null;
+
+  /**
+   * Hàm gỡ khỏi ngăn xếp lớp nổi. `null` khi panel đang đóng.
+   *
+   * Xem `OlOverlayContainer.register`. Trước đây timepicker KHÔNG vào ngăn
+   * xếp, đo trên Chrome ở /modal (ví dụ "Lưu xong tự đóng"):
+   *   · Escape không làm gì — panel cứ mở;
+   *   · modal / dropdown đóng bằng mã gọi `closeAbove()` để đóng lớp mở sau
+   *     nó, nhưng timepicker không phải "lớp" nên panel (đã treo ra
+   *     `.ol-overlay-container`) ở lại trên màn sau khi modal biến mất;
+   *   · bấm ra ngoài khi timepicker mở trong dropdown/modal: trình nghe click
+   *     của ngăn xếp không biết nó, nên đóng nhầm lớp hoặc đóng cả hai.
+   * Cùng cách với `ol-datepicker`.
+   */
+  private releaseLayer: (() => void) | null = null;
+
+  /**
+   * `true` trong khoảnh khắc giữa lúc ngăn xếp hỏi `ownsTarget()` ra "ngoài"
+   * và lúc nó gọi `closeFromLayer()` — tức lần đóng này là do BẤM RA NGOÀI.
+   * Xem `closeFromLayer`.
+   */
+  private closingFromOutsideClick = false;
 
   readonly isOpen = signal<boolean>(false);
   readonly selectedHour = signal<number>(0);
@@ -288,6 +311,19 @@ export class OlTimepicker implements ControlValueAccessor {
         return;
       }
 
+      /**
+       * Vào ngăn xếp lớp nổi khi mở. Đăng ký ở đây chứ không trong
+       * `toggleDropdown` để mọi đường mở đều đi qua — kể cả Enter/Space.
+       *
+       * Truyền `contains` để ngăn xếp lo luôn phần bấm ra ngoài: chỉ lớp TRÊN
+       * CÙNG đóng mỗi cú bấm, và lan truyền bị chặn khi còn lớp bên dưới — nên
+       * timepicker trong dropdown/modal không kéo lớp cha đóng theo.
+       */
+      this.releaseLayer ??= this.overlayContainer.register(
+        () => this.closeFromLayer(),
+        (target) => this.ownsTarget(target),
+      );
+
       // `appendTo="body"` chỉ đổi CHỖ TREO, không đổi cách định vị.
       if (raBody && !this.detachPanel) {
         this.detachPanel = this.overlayContainer.attach(el);
@@ -308,7 +344,7 @@ export class OlTimepicker implements ControlValueAccessor {
     });
   }
 
-  /** Ngắt theo dõi vị trí và trả panel về chỗ cũ. Gọi được nhiều lần. */
+  /** Ngắt theo dõi vị trí, trả panel về chỗ cũ và rời ngăn xếp. Gọi được nhiều lần. */
   private detachPanelNow(): void {
     if (this.stopTracking) {
       this.stopTracking();
@@ -318,27 +354,89 @@ export class OlTimepicker implements ControlValueAccessor {
       this.detachPanel();
       this.detachPanel = null;
     }
+    // Rời ngăn xếp lớp nổi. Gọi được nhiều lần — hàm gỡ tự chặn lần thứ hai.
+    this.releaseLayer?.();
+    this.releaseLayer = null;
+    this.closingFromOutsideClick = false;
   }
 
-  @HostListener('document:click', ['$event'])
-  onDocumentClick(event: MouseEvent): void {
-    /**
-     * Phải kiểm CẢ PANEL, không chỉ host.
-     *
-     * Với `appendTo="body"` panel đã bị `overlayContainer.attach()` chuyển ra
-     * `.ol-overlay-container` — không còn là con của host. Đo trên trình duyệt
-     * với đối chứng dương: bấm vào panel treo ngoài thì
-     * `path.includes(host)` ra **false** và `host.contains(target)` cũng
-     * **false**, nên click vào chính panel bị coi là click ra ngoài và panel
-     * tự đóng. Bấm vào phần tử trong host vẫn ra true (đối chứng).
-     */
-    const path = event.composedPath();
+  /**
+   * Phần tử được bấm có thuộc timepicker này không — ngăn xếp
+   * `OlOverlayContainer` gọi để biết một cú click là "trong" hay "ngoài".
+   *
+   * Thay cho `@HostListener('document:click')` cũ (`onDocumentClick`): giữ cả
+   * hai thì timepicker trong dropdown/modal vẫn tự đóng theo đường riêng, đúng
+   * lỗi ngăn xếp sinh ra để chữa. `ol-datepicker` cũng đã bỏ trình nghe riêng.
+   *
+   * Phải kiểm CẢ PANEL, không chỉ host: với `appendTo="body"` panel đã bị
+   * `overlayContainer.attach()` chuyển ra `.ol-overlay-container` — không còn
+   * là con của host. Đo trên trình duyệt: bấm vào panel treo ngoài thì
+   * `host.contains(target)` ra **false**, nên click vào chính panel bị coi là
+   * click ra ngoài và panel tự đóng.
+   *
+   * Đọc `event.target` là đủ: trình nghe của ngăn xếp chạy ở pha CAPTURE trên
+   * `document`, TRƯỚC mọi trình nghe ở pha target — nút vừa bấm chưa kịp bị
+   * `@if` gỡ khỏi panel.
+   *
+   * Trả "ngoài" thì ngăn xếp gọi `close()` của lớp NGAY SAU ĐÓ, đồng bộ (xem
+   * `ensureClickListener`) — nên ghi lại cờ ở đây để `closeFromLayer` biết lần
+   * đóng này là bấm ra ngoài chứ không phải Escape hay `closeAbove()`.
+   */
+  private ownsTarget(target: EventTarget | null): boolean {
+    const host = this.elementRef.nativeElement as HTMLElement;
     const panelEl = this.panel()?.nativeElement;
-    const clickedInside =
-      path.includes(this.elementRef.nativeElement) || (!!panelEl && path.includes(panelEl));
-    if (!clickedInside) {
-      this.isOpen.set(false);
-    }
+    const inside =
+      target instanceof Node &&
+      (host.contains(target) || (!!panelEl && panelEl.contains(target)));
+    this.closingFromOutsideClick = !inside;
+    return inside;
+  }
+
+  /**
+   * Ngăn xếp yêu cầu đóng — Escape, bấm ra ngoài, hoặc lớp cha đóng bằng mã
+   * (`closeAbove()` của modal/dropdown/popover).
+   *
+   * Không đi qua `closeAfterPick`: bấm ra ngoài thì focus đã ở đúng chỗ người
+   * dùng muốn, kéo về combobox là cướp focus. Cũng như `ol-datepicker` /
+   * `ol-select`, Escape KHÔNG trả focus về combobox — trừ MỘT ca: focus đang
+   * nằm TRONG panel (Tab vào ô giờ rồi nhấn Escape). Panel sắp bị `@if` gỡ, để
+   * yên thì focus rơi về `<body>` và trong `ol-modal` là thoát khỏi bẫy focus —
+   * nên kéo về combobox, đúng mẫu combobox của WAI-ARIA.
+   *
+   * Bấm ra ngoài thì KHÔNG BAO GIỜ kéo focus, kể cả khi focus còn trong panel
+   * (vùng bấm chặn `mousedown` nên trình duyệt không dời focus) — nhận ra nhờ
+   * cờ `closingFromOutsideClick` do `ownsTarget()` đặt ngay trước đó.
+   *
+   * Chỉ xét panel, không dùng `isFocusLost()`: focus ở `<body>` hay ở nút "×"
+   * thì Escape không gỡ gì cả, không có gì để chữa.
+   */
+  private closeFromLayer(): void {
+    const fromOutsideClick = this.closingFromOutsideClick;
+    this.closingFromOutsideClick = false;
+    if (!this.isOpen()) return;
+    const host = this.elementRef.nativeElement as HTMLElement;
+    const active = host.ownerDocument?.activeElement ?? null;
+    const panelEl = this.panel()?.nativeElement;
+    const focusInPanel = !!active && !!panelEl && panelEl.contains(active);
+    this.isOpen.set(false);
+    if (focusInPanel && !fromOutsideClick) this.combobox()?.nativeElement.focus();
+  }
+
+  /**
+   * Đóng panel khi component bị huỷ.
+   *
+   * Bắt buộc với `appendTo="body"`: panel treo ở `.ol-overlay-container`, nên
+   * Angular xoá cây DOM của component mà panel VẪN Ở LẠI, và lớp của nó vẫn
+   * nằm trong ngăn xếp — Escape sau đó gọi `close()` của một component đã
+   * chết.
+   *
+   * Gọi THẲNG `detachPanelNow()`, không trông vào `effect`: Angular DỪNG mọi
+   * effect của component ngay khi huỷ, đặt `isOpen = false` thì effect không
+   * bao giờ chạy để dọn. Cùng lý do với `ol-datepicker`.
+   */
+  ngOnDestroy(): void {
+    this.isOpen.set(false);
+    this.detachPanelNow();
   }
 
   toggleDropdown(): void {
@@ -428,24 +526,80 @@ export class OlTimepicker implements ControlValueAccessor {
     this.onChange(time);
     this.emitAllChanges(time);
     this.onTouched();
-    this.isOpen.set(false);
+    this.closeAfterPick();
   }
 
+  /**
+   * Nút "×" nằm TRONG combobox và chỉ hiện khi có giờ. Bấm chuột thì nút nhận
+   * focus, xoá xong `@if` gỡ nút khỏi DOM và focus rơi về `<body>` — cùng lỗi
+   * với panel (xem `closeAfterPick`). Nên cũng trả focus về combobox, cùng luật.
+   */
   clear(event: MouseEvent): void {
     event.stopPropagation();
+    const focusLost = this.isFocusLost();
     this.value.set('');
     this.onChange('');
     this.emitAllChanges('');
     this.onTouched();
+    if (focusLost) this.combobox()?.nativeElement.focus();
   }
 
   apply(): void {
     this.updateFormattedValue();
-    this.isOpen.set(false);
+    this.closeAfterPick();
   }
 
   cancel(): void {
+    this.closeAfterPick();
+  }
+
+  /**
+   * Đóng panel SAU MỘT THAO TÁC TRONG PANEL (mốc giờ nhanh, "Áp dụng", "Hủy")
+   * và trả focus về combobox nếu focus đang lạc.
+   *
+   * Vì sao cần: mọi ô trong panel là `<button>` thật, nên nhấn chuột là trình
+   * duyệt dời focus vào nút đó — nằm trong panel. Đóng panel thì `@if` gỡ
+   * panel khỏi DOM và focus rơi về `<body>`. Tab kế tiếp chạy từ đầu trang:
+   * trong `ol-modal` là focus THOÁT khỏi bẫy focus, ngoài modal là mất luôn
+   * chỗ người dùng đang đứng. Panel treo ở `<body>` (`appendTo="body"`) hay
+   * nằm trong host (`appendTo=null`) đều bị như nhau.
+   *
+   * Phải đọc `activeElement` TRƯỚC khi đóng — đóng xong panel bị gỡ, không
+   * còn biết focus từng ở trong panel hay không. Cùng luật với
+   * `closeAfterPick` của `ol-select` và `ol-datepicker`.
+   *
+   * Chỉ chạy ở nhánh thao tác trong panel — KHÔNG dùng cho đường đóng của
+   * ngăn xếp (`closeFromLayer`): đóng vì bấm ra ngoài thì focus đã đi đúng chỗ
+   * người dùng muốn, kéo về combobox là cướp focus.
+   *
+   * Không dùng `mousedown.preventDefault` trên nút trong panel: chặn thế thì
+   * nút không bao giờ nhận focus khi bấm chuột, còn cách này không đụng tới
+   * việc dùng bàn phím trong panel.
+   */
+  private closeAfterPick(): void {
+    const focusLost = this.isFocusLost();
     this.isOpen.set(false);
+    if (focusLost) this.combobox()?.nativeElement.focus();
+  }
+
+  /**
+   * Focus có đang "lạc" không — tức sắp rơi về `<body>` khi panel / nút xoá
+   * bị gỡ: không có, đang ở `<body>`, trong panel, hoặc trong host nhưng
+   * không phải chính combobox. Focus đang ở sẵn combobox thì để yên.
+   */
+  private isFocusLost(): boolean {
+    const host = this.elementRef.nativeElement as HTMLElement;
+    const doc = host.ownerDocument;
+    const active = doc?.activeElement ?? null;
+    const comboEl = this.combobox()?.nativeElement;
+    const panelEl = this.panel()?.nativeElement;
+    return (
+      !active ||
+      active === doc.body ||
+      (!!panelEl && panelEl.contains(active)) ||
+      // Trong host nhưng không phải combobox — gồm nút "×" và cả panel khi `appendTo=null`.
+      (active !== comboEl && host.contains(active))
+    );
   }
 
   private updateFormattedValue(): void {

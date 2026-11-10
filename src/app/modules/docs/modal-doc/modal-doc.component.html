@@ -341,17 +341,23 @@
 
   <ol-modal [(isOpen)]="datepickerModalOpen" title="Đăng ký lịch thi" size="base">
     <div class="space-y-4">
-      <ol-datepicker label="Ngày thi" [(value)]="ngayTrongModal" placeholder="Chọn ngày" />
+      <ol-datepicker
+        label="Ngày thi ([appendTo]=&quot;null&quot;)"
+        [(value)]="ngayTrongModal"
+        placeholder="Chọn ngày"
+        [appendTo]="null"
+      />
 
       <ol-datepicker
-        label='Ngày thi (appendTo="body")'
+        label='Ngày thi (appendTo="body", mặc định)'
         [(value)]="ngayTrongModalBody"
         placeholder="Chọn ngày"
         appendTo="body"
       />
 
       <p class="text-xs text-body-subtle">
-        Ô trên: popup nằm trong modal. Ô dưới: popup treo vào body, không bị khung modal cắt.
+        Ô trên: popup nằm trong modal, bị khung modal cắt khi thiếu chỗ. Ô dưới (mặc định): popup
+        treo vào body, không bị cắt.
       </p>
     </div>
   </ol-modal>
@@ -496,6 +502,64 @@
     <div footer>
       <ol-button color="tertiary" size="sm" (btnClick)="formModalOpen.set(false)">Huỷ</ol-button>
       <ol-button color="brand" size="sm" (btnClick)="formModalOpen.set(false)">Giao bài</ol-button>
+    </div>
+  </ol-modal>
+</app-doc-example>
+
+<!-- Lưu xong tự đóng bằng code: lớp nổi đang mở bên trong đóng theo modal -->
+<app-doc-example
+  title="Lưu xong tự đóng: lịch và danh sách đang mở đóng theo modal"
+  description="Bấm Lưu lịch: nút quay vòng khoảng 2 giây (giả lập gọi API) rồi modal tự đóng bằng cách đặt [(isOpen)] về false — gọi hide() qua template ref cũng cho kết quả y hệt. Thử mở lịch, ô giờ hoặc danh sách môn trong lúc đang lưu: lớp nổi đó đóng cùng modal chứ không bị bỏ lại trên trang, và focus quay về nút đã mở modal. Chọn ngày, giờ hay môn bằng chuột xong thì focus trở lại đúng ô vừa chọn nên Tab vẫn đi tiếp trong modal; Escape đóng lớp nổi trước, nhấn lần nữa mới đóng modal. Hạn chế: modal [dismissible]='false' (như mẫu Giao bài tập ở trên) đóng bằng code thì lớp nổi bên trong KHÔNG đóng theo."
+  [htmlCode]="scheduleModalHtml"
+  [tsCode]="scheduleModalTs"
+>
+  <div class="flex flex-wrap items-center gap-3">
+    <ol-button color="brand" size="sm" (btnClick)="scheduleModalOpen.set(true)">
+      Xếp lịch kiểm tra
+    </ol-button>
+    <span class="text-xs text-body">{{ scheduleSavedText() }}</span>
+  </div>
+
+  <ol-modal
+    [(isOpen)]="scheduleModalOpen"
+    (closed)="cancelScheduleSave()"
+    title="Xếp lịch kiểm tra giữa kỳ"
+    icon="calendar"
+    description="Học sinh lớp 12A1 nhận lịch ngay khi bạn bấm Lưu lịch."
+    size="base"
+  >
+    <div class="space-y-4">
+      <ol-select
+        label="Môn kiểm tra"
+        [options]="scheduleSubjectOptions"
+        [(value)]="scheduleSubject"
+        placeholder="Chọn môn"
+      />
+
+      <ol-date-range-picker
+        label="Thời gian ôn tập"
+        [(value)]="scheduleReviewRange"
+        helperText="Đề ôn tập mở cho học sinh trong khoảng này."
+      />
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <ol-datepicker label="Ngày kiểm tra" [(value)]="scheduleExamDate" placeholder="Chọn ngày" />
+        <ol-timepicker label="Giờ bắt đầu" [(value)]="scheduleStartTime" />
+      </div>
+    </div>
+
+    <div footer>
+      <ol-button
+        color="tertiary"
+        size="sm"
+        [disabled]="scheduleSaving()"
+        (btnClick)="scheduleModalOpen.set(false)"
+      >
+        Huỷ
+      </ol-button>
+      <ol-button color="brand" size="sm" [loading]="scheduleSaving()" (btnClick)="saveSchedule()">
+        {{ scheduleSaving() ? 'Đang lưu…' : 'Lưu lịch' }}
+      </ol-button>
     </div>
   </ol-modal>
 </app-doc-example>

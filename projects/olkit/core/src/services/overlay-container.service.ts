@@ -1,6 +1,22 @@
 import { DOCUMENT, Injectable, inject } from '@angular/core';
 
 /**
+ * Nơi mỗi phần tử ĐƯỢC LẤY RA trước khi `attach()` chuyển nó vào container —
+ * tức "cha logic" của lớp nổi, khác với cha DOM là `.ol-overlay-container`.
+ *
+ * Để ở cấp module, không phải field của service: mỗi `TestBed` dựng một
+ * instance mới (xem chú thích `getContainer()`), nhưng lớp nổi gắn bởi
+ * instance này vẫn phải tra được từ instance kia — cùng lý do container được
+ * tìm lại trong DOM thay vì giữ riêng mỗi instance.
+ *
+ * `WeakMap` để không bao giờ giữ một panel đã bị gỡ khỏi trang: khoá là chính
+ * phần tử, phần tử bị thu gom thì mục cũng đi theo. Không cần xoá mục khi hoàn
+ * tác — lúc đó phần tử đã về đúng dưới cha cũ, mục còn lại vẫn nói đúng sự
+ * thật.
+ */
+const attachedFrom = new WeakMap<Element, Element>();
+
+/**
  * Container CHUNG cho mọi lớp nổi, gắn thẳng vào `<body>`.
  *
  * VÌ SAO CẦN — đo trên `/modal` ngày 2026-09-17, dropdown đặt trong modal hỏng
@@ -123,6 +139,9 @@ export class OlOverlayContainer {
    */
   attach(el: HTMLElement): () => void {
     const prevParent = el.parentElement;
+    // Ghi lại cha logic TRƯỚC khi chuyển — sau `appendChild` cha DOM đã là
+    // container, mất dấu phần tử thuộc về ai. Xem `isWithin()`.
+    if (prevParent) attachedFrom.set(el, prevParent);
     const nextSibling = el.nextSibling;
 
     const container = this.getContainer();
@@ -145,6 +164,78 @@ export class OlOverlayContainer {
     };
   }
 
+  // ── Quan hệ sở hữu giữa các lớp nổi ─────────────────────────────────
+
+  /**
+   * `node` có thuộc `host` về mặt LOGIC không — đi ngược lên theo cha DOM,
+   * nhưng gặp phần tử đã `attach()` thì nhảy về nơi nó được lấy ra.
+   *
+   * ## Vì sao không dùng `host.contains(node)`
+   *
+   * `attach()` cắt phần tử khỏi cây của host và treo vào
+   * `body > .ol-overlay-container`. Với MỘT lớp, component vẫn tự chữa được
+   * bằng cách kiểm thêm panel của chính nó. Nhưng khi lớp nổi LỒNG NHAU thì
+   * hết cách: `ol-date-range-picker` (mặc định `appendTo="body"`) đặt trong
+   * `ol-dropdown` — panel lịch bị treo ra body, không còn là con của host
+   * dropdown, cũng không phải con của menu dropdown. Bấm một ô ngày là
+   * dropdown coi như bấm ra ngoài và đóng luôn, kéo theo cả bộ chọn ngày.
+   * Gặp thật ở bộ lọc danh sách nhật ký của ds-onluyen-fe.
+   *
+   * Dropdown không thể biết trước bên trong nó có những lớp nổi nào (nội dung
+   * là `ng-content` tuỳ ý), nên câu hỏi "có thuộc tôi không" phải do nơi DUY
+   * NHẤT biết mọi lần chuyển trả lời — chính là service này.
+   *
+   * ## Nhiều tầng
+   *
+   * Mỗi bước nhảy dùng `attachedFrom` nếu có, không thì `parentElement`, nên
+   * lồng bao nhiêu tầng cũng lần về được: ô ngày → panel lịch → (nhảy) chỗ cũ
+   * trong menu → menu → (nhảy) chỗ cũ trong host dropdown → host.
+   *
+   * Nơi cũ đã bị gỡ khỏi trang thì chuỗi đứt ở đó và trả `false` — đúng, vì
+   * host không còn chứa nơi ấy nữa.
+   *
+   * `node` không phải `Element` (`null`, `document`, `window`, text node) thì
+   * trả `false`, không ném lỗi — `event.target` có thể là bất kỳ thứ nào.
+   */
+  isWithin(host: Element, node: EventTarget | null): boolean {
+    for (
+      let n = node instanceof Element ? node : null;
+      n;
+      n = attachedFrom.get(n) ?? n.parentElement
+    ) {
+      if (n === host) return true;
+    }
+    return false;
+  }
+
+  /**
+   * Sự kiện có thuộc `host` không — bản dành cho trình nghe click-ngoài.
+   *
+   * ## Vì sao đọc `composedPath()` chứ không đọc `event.target`
+   *
+   * `composedPath()` được chốt NGAY LÚC PHÁT sự kiện. Nếu một trình nghe chạy
+   * trước (thường là ở pha target) làm component vẽ lại và gỡ phần tử vừa bấm
+   * — ví dụ bấm mũi tên đổi tháng thì cả lưới ngày dựng lại — thì tới lúc
+   * trình nghe ở `document` chạy, `event.target` đã rời trang, đi ngược cha
+   * DOM chỉ tới chính nó rồi dừng. Đường đi đã chốt thì vẫn còn nguyên panel
+   * chứa nó.
+   *
+   * ## Cách duyệt
+   *
+   * Duyệt đường đi từ trong ra ngoài: gặp `host` là thuộc. Gặp phần tử đầu
+   * tiên từng được `attach()` thì từ đó đường DOM đi vào container, không còn
+   * nói gì về chủ sở hữu — chuyển sang `isWithin()` từ nơi phần tử ấy được
+   * lấy ra, và lấy luôn kết quả đó.
+   */
+  ownsEvent(host: Element, event: Event): boolean {
+    for (const node of event.composedPath()) {
+      if (node === host) return true;
+      const origin = node instanceof Element ? attachedFrom.get(node) : undefined;
+      if (origin) return this.isWithin(host, origin);
+    }
+    return false;
+  }
+
   // ── Ngăn xếp lớp nổi cho phím Escape ───────────────────────────────
 
   /**
@@ -154,6 +245,20 @@ export class OlOverlayContainer {
    * thể mở hai lần nên không sợ trùng.
    */
   private readonly openLayers: OverlayLayer[] = [];
+
+  /**
+   * Tra ngược từ hàm gỡ (thứ `register()` trả về) ra lớp của nó — để
+   * `closeAbove()` nhận đúng thứ component ĐANG GIỮ sẵn, không bắt chúng giữ
+   * thêm một tham chiếu tới `OverlayLayer`.
+   *
+   * `WeakMap` để component bỏ hàm gỡ đi là mục cũng được thu gom; ngoài ra
+   * hàm gỡ tự xoá mục của nó khi chạy, nên handle đã gỡ tra ra `undefined`.
+   *
+   * Field của instance, KHÔNG để cấp module như `attachedFrom`: `openLayers`
+   * cũng là của riêng instance, tra ra một lớp thuộc ngăn xếp khác thì cũng
+   * không làm gì được với nó.
+   */
+  private readonly layerByRelease = new WeakMap<() => void, OverlayLayer>();
 
   /** Trình nghe Escape duy nhất, gắn khi có lớp đầu tiên mở. */
   private escapeListener: ((event: KeyboardEvent) => void) | null = null;
@@ -203,14 +308,91 @@ export class OlOverlayContainer {
     if (contains) this.ensureClickListener();
 
     let released = false;
-    return () => {
+    const release = () => {
       if (released) return;
       released = true;
+      this.layerByRelease.delete(release);
 
       const i = this.openLayers.indexOf(layer);
       if (i !== -1) this.openLayers.splice(i, 1);
       this.teardownListenersIfIdle();
     };
+    this.layerByRelease.set(release, layer);
+    return release;
+  }
+
+  /**
+   * Đóng mọi lớp mở SAU lớp của `release`, từ trên xuống — KHÔNG đóng chính
+   * lớp đó, cũng không đụng gì tới các lớp bên dưới nó.
+   *
+   * ## Vì sao cần
+   *
+   * Escape và click-ngoài đi qua ngăn xếp nên luôn bóc lớp TRÊN CÙNG trước.
+   * Nhưng component còn những đường đóng TRỰC TIẾP không qua ngăn xếp: Tab ra
+   * khỏi menu, gọi `hide()` bằng mã, rời chuột với kiểu mở theo hover. Các
+   * đường ấy chỉ đóng chính component, lớp nổi lồng bên trong bị bỏ rơi.
+   *
+   * Gặp thật trên Chrome: `ol-date-range-picker` đặt trong `ol-dropdown`, lịch
+   * đang mở. Tab qua ô cuối của dropdown thì `onMenuKeydown` gọi thẳng
+   * `hide()` — dropdown đóng, nhưng panel lịch đã treo ra
+   * `.ol-overlay-container` nên vẫn ở lại, và nhảy lên góc trên-trái vì phần
+   * tử neo của nó giờ là `display: none`. Escape hay bấm ra ngoài thì không
+   * sao, vì ngăn xếp đóng lịch trước rồi mới tới dropdown.
+   *
+   * Dropdown không thể tự đóng lớp con: nội dung là `ng-content` tuỳ ý, nó
+   * không biết bên trong có gì. Nhưng ngăn xếp biết thứ tự mở — nên component
+   * chỉ cần gọi hàm này với hàm gỡ của chính nó TRƯỚC khi ẩn:
+   *
+   * ```ts
+   * hide(): void {
+   *   this.overlayContainer.closeAbove(this.releaseEscape);
+   *   this.releaseEscape?.();
+   *   this.releaseEscape = null;
+   *   // ... ẩn panel
+   * }
+   * ```
+   *
+   * ## Ngữ nghĩa: "mở sau" xấp xỉ "lồng bên trong"
+   *
+   * Ngăn xếp không biết quan hệ cha–con, chỉ biết thứ tự. Một lớp mở sau mà
+   * KHÔNG nằm trong component — ví dụ một tooltip ở chỗ khác trên trang —
+   * cũng bị đóng theo. Chấp nhận được: lớp nổi gần như luôn được mở từ bên
+   * trong lớp đang mở (click ra ngoài thì lớp kia đã đóng trước rồi), và kể cả
+   * khi không phải thế, đóng một lớp nổi khi lớp dưới nó đóng cũng chính là
+   * điều Escape/click-ngoài vốn làm theo thứ tự. Đoán quan hệ bằng DOM
+   * (`isWithin`) thì phải biết phần tử của từng lớp — `register()` không nhận
+   * phần tử, đổi chữ ký là breaking change cho mọi component đang gọi.
+   *
+   * ## Cách duyệt
+   *
+   * Duyệt trên BẢN SAO (`slice()`) vì `close()` của mỗi lớp thường gọi hàm gỡ
+   * của chính nó, mà hàm gỡ `splice` thẳng vào `openLayers`. Trước khi gọi
+   * `close()` của một lớp thì kiểm lại nó còn mở không — đóng lớp trên có thể
+   * kéo theo đóng lớp khác.
+   *
+   * Mỗi lớp trong bản sao bị gọi `close()` nhiều nhất MỘT lần mỗi lượt, nên
+   * lớp có `close()` không tự gỡ cũng không làm vòng lặp quay mãi. Lớp như thế
+   * vẫn nằm lại trong ngăn xếp — gọi lại `closeAbove()` sẽ gọi nó lần nữa,
+   * cũng như Escape sẽ gọi nó lần nữa; đó là lỗi của component ấy.
+   *
+   * `release` là `null`/`undefined`, không phải hàm do `register()` trả về,
+   * hoặc đã gỡ rồi thì không làm gì — component gọi được vô điều kiện trong
+   * `hide()`, kể cả khi chưa từng mở.
+   */
+  closeAbove(release: (() => void) | null | undefined): void {
+    if (!release) return;
+    const layer = this.layerByRelease.get(release);
+    if (!layer) return;
+
+    const index = this.openLayers.indexOf(layer);
+    if (index === -1) return;
+
+    const above = this.openLayers.slice(index + 1);
+    for (let i = above.length - 1; i >= 0; i--) {
+      const upper = above[i];
+      if (!this.openLayers.includes(upper)) continue;
+      upper.close();
+    }
   }
 
   /**

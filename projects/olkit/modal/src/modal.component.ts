@@ -11,6 +11,7 @@ import {
   input,
   model,
   output,
+  untracked,
   viewChild,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -186,6 +187,10 @@ export class OlModal {
           this.releaseEscape ??= this.overlayContainer.register(() => this.hide());
         }
       } else {
+        // Đóng lớp nổi lồng bên trong TRƯỚC — xem `closeNestedOverlays()`.
+        // Đứng trước `focusTrap.release()` để lệnh trả tiêu điểm về nút mở
+        // modal chạy SAU CÙNG, không bị lớp con vừa đóng giành tiêu điểm.
+        this.closeNestedOverlays();
         this.focusTrap.release();
         this.releaseEscape?.();
         this.releaseEscape = null;
@@ -193,9 +198,53 @@ export class OlModal {
     });
 
     this.destroyRef.onDestroy(() => {
+      // Modal bị huỷ khi đang mở: effect đã dừng nên nhánh `else` ở trên không
+      // chạy. Nội dung chiếu vào có thể SỐNG LÂU HƠN modal (ví dụ một wrapper
+      // chiếu lại `ng-content` vào `ol-modal` nằm trong `@if` của nó) — khi đó
+      // lịch của bộ chọn ngày bên trong vẫn treo ở `.ol-overlay-container`.
+      // Đã đóng bình thường thì `releaseEscape` là `null`, đây là no-op.
+      this.closeNestedOverlays();
       this.focusTrap.release();
       this.releaseEscape?.();
+      this.releaseEscape = null;
     });
+  }
+
+  /**
+   * Đóng mọi lớp nổi mở SAU modal — xem `OlOverlayContainer.closeAbove`.
+   *
+   * ## Vì sao cần
+   *
+   * Nội dung chiếu vào (`ng-content`) thuộc view của COMPONENT CHA, không
+   * thuộc modal. `@if (isOpen())` của modal chỉ gỡ nó khỏi DOM chứ không huỷ
+   * nó. `ol-date-range-picker` / `ol-datepicker` / `ol-select` /
+   * `ol-timepicker` bên trong (mặc định `appendTo="body"`) đã treo panel ra
+   * `body > .ol-overlay-container`, nên khi modal đóng bằng MÃ — `hide()`,
+   * hoặc cha đặt `[(isOpen)]` về `false` sau khi lưu — modal biến mất nhưng
+   * panel lịch vẫn ở lại, kèm lớp của nó trong ngăn xếp Escape. Gặp thật trên
+   * Chrome. Escape, bấm nền, nút X thì không sao: ngăn xếp đóng lớp trên cùng
+   * (bộ chọn ngày) trước rồi mới tới modal.
+   *
+   * Gọi ở nhánh `else` của effect nên phủ MỌI đường đóng: `hide()`,
+   * `isOpen.set(false)`, `[(isOpen)]` từ cha. Đi từ Escape/nền/nút X thì modal
+   * đã là lớp trên cùng nên đây là no-op; chưa từng mở (`releaseEscape` null)
+   * cũng no-op. Phải gọi TRƯỚC khi gỡ `releaseEscape` — gỡ rồi thì
+   * `closeAbove` không còn mốc để tìm.
+   *
+   * `untracked`: hàm này chạy TRONG effect, mà `close()` của lớp con đọc
+   * signal của chính nó (`isOpen()` của bộ chọn ngày…). Không bọc thì effect
+   * của modal bám theo các signal đó và chạy lại mỗi lần lớp con mở/đóng —
+   * gọi thừa `focusTrap.release()`, làm lệch bộ đếm khoá cuộn.
+   *
+   * ## Hạn chế đã biết
+   *
+   * Modal `[dismissible]="false"` KHÔNG vào ngăn xếp (xem effect ở
+   * constructor), nên không có mốc cho `closeAbove` — đóng bằng mã khi lịch
+   * bên trong đang mở thì panel lịch vẫn bị bỏ rơi. Sửa ca này cần đổi ở
+   * `OlOverlayContainer` (`@edmicro/olkit/core`), ngoài phạm vi module này.
+   */
+  private closeNestedOverlays(): void {
+    untracked(() => this.overlayContainer.closeAbove(this.releaseEscape));
   }
 
   readonly placementClasses = computed(() => {
