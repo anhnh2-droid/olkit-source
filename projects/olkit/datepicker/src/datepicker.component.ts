@@ -189,6 +189,8 @@ export class OlDatepicker implements ControlValueAccessor {
 
   // Internal state
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
+  /** Ô nhập sở hữu popup — nơi trả focus về sau khi chọn (`closeAfterPick`). */
+  private readonly inputEl = viewChild<ElementRef<HTMLInputElement>>('inputEl');
   private readonly overlayContainer: OlOverlayContainer;
   /** Hàm trả panel về chỗ cũ + hàm ngắt theo dõi vị trí. */
   private detachPanel: (() => void) | null = null;
@@ -435,7 +437,7 @@ export class OlDatepicker implements ControlValueAccessor {
       this.onChange(selected);
       this.emitAllChanges(selected);
       if (!this.inline()) {
-        this.closePopup();
+        this.closeAfterPick();
       }
     }
   }
@@ -445,8 +447,50 @@ export class OlDatepicker implements ControlValueAccessor {
     this.onChange(null);
     this.emitAllChanges(null);
     if (!this.inline()) {
-      this.closePopup();
+      this.closeAfterPick();
     }
+  }
+
+  /**
+   * Đóng popup SAU MỘT THAO TÁC TRONG PANEL (chọn ngày, "Hôm nay", "Xóa") và
+   * trả focus về ô nhập nếu focus đang lạc.
+   *
+   * Vì sao cần: ô ngày là `<button>` thật, nên nhấn chuột vào ngày là trình
+   * duyệt dời focus vào nút đó — nằm trong panel. Đóng popup thì `@if` gỡ
+   * panel khỏi DOM và focus rơi về `<body>`. Tab kế tiếp chạy từ đầu trang:
+   * trong `ol-modal` là focus THOÁT khỏi bẫy focus. Đo trên Chrome (trong
+   * modal, `appendTo="body"`): sau khi chọn `activeElement` là `<body>`, Tab
+   * kế tiếp nhảy ra link đầu trang.
+   *
+   * Phải đọc `activeElement` TRƯỚC `closePopup()` — đóng xong panel bị gỡ,
+   * không còn biết focus từng ở trong panel hay không. Cùng luật với
+   * `closeAfterPick` của `ol-select`.
+   *
+   * Chỉ chạy ở nhánh chọn — KHÔNG đặt vào `closePopup()`: đóng vì bấm ra ngoài
+   * hay Tab đi chỗ khác thì focus đã đi đúng chỗ người dùng muốn, kéo về ô
+   * nhập là cướp focus. Escape cũng đi qua `closePopup()` (ngăn xếp
+   * `OlOverlayContainer`) nên hành vi của nó giữ nguyên.
+   *
+   * Không dùng `mousedown.preventDefault` trên ô ngày: chặn thế thì nút ngày
+   * không bao giờ nhận focus khi bấm chuột, còn cách này không đụng tới việc
+   * điều hướng trong lưới lịch.
+   */
+  private closeAfterPick(): void {
+    const host = this.hostEl.nativeElement as HTMLElement;
+    const doc = host.ownerDocument;
+    const active = doc?.activeElement ?? null;
+    const inputEl = this.inputEl()?.nativeElement;
+    const panelEl = this.panel()?.nativeElement;
+    const focusLost =
+      !active ||
+      active === doc.body ||
+      (!!panelEl && panelEl.contains(active)) ||
+      // Trong host nhưng không phải ô nhập — gồm cả panel khi `appendTo=null`.
+      (active !== inputEl && host.contains(active));
+
+    this.closePopup();
+
+    if (focusLost) inputEl?.focus();
   }
 
   onInputChange(val: string): void {

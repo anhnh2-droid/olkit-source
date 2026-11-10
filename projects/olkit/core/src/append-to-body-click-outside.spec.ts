@@ -1,17 +1,18 @@
 import { ElementRef } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { OlDatepicker } from '../datepicker/datepicker.component';
-import { OlDateRangePicker } from '../datepicker/date-range-picker.component';
-import { OlTimepicker } from '../forms/timepicker/timepicker.component';
-import { OlSelect } from '../forms/select/select.component';
-import { OlAutocomplete } from '../forms/autocomplete/autocomplete.component';
-import { OlDropdown } from '../dropdown/dropdown.component';
+import { afterEach, describe, expect, it } from 'vitest';
+import { OlDatepicker, OlDateRangePicker } from '@edmicro/olkit/datepicker';
+import { OlTimepicker } from '@edmicro/olkit/forms-timepicker';
+import { OlSelect } from '@edmicro/olkit/select';
+import { OlAutocomplete } from '@edmicro/olkit/forms-autocomplete';
+import { OlDropdown } from '@edmicro/olkit/dropdown';
 
 /**
  * `appendTo="body"` làm panel TỰ ĐÓNG khi bấm vào chính nó.
  *
- * Năm component có `appendTo` đều kiểm click-ra-ngoài bằng MỘT phép duy nhất:
+ * Ban đầu năm component có `appendTo` (dropdown thêm vào sau, thành sáu) đều
+ * kiểm click-ra-ngoài bằng MỘT phép duy nhất:
  *
  *   path.includes(host)          — datepicker, date-range-picker, timepicker
  *   host.contains(event.target)  — select, autocomplete
@@ -33,11 +34,27 @@ import { OlDropdown } from '../dropdown/dropdown.component';
  * chọn nổi ngày kết thúc. Tắt `appendTo` thì popup ở lại đúng — lỗi chỉ xuất
  * hiện ở đúng ca sinh ra để dùng trong modal.
  *
+ * ## Hiện trạng
+ *
+ * Cả sáu component đã sửa, theo hai đường:
+ *
+ *   ngăn xếp `OlOverlayContainer` + `ownsTarget()` — datepicker,
+ *       date-range-picker, timepicker: kiểm `host.contains(t) || panel.contains(t)`
+ *   tự nghe `document:click` + `onDocumentClick()` — select, autocomplete:
+ *       kiểm `path.includes(host) || path.includes(panel)`
+ *   tự nghe `document:click` + `overlayContainer.ownsEvent()` — dropdown:
+ *       kiểm theo cây logic, nên lớp nổi lồng bên trong cũng tính là BÊN TRONG
+ *
+ * Riêng lớp nổi LỒNG NHAU (lịch treo ra body nằm trong dropdown cũng treo ra
+ * body) cần hỏi theo cây logic chứ không theo đường DOM — xem
+ * `OlOverlayContainer.isWithin()` / `ownsEvent()` và
+ * `services/overlay-ownership.spec.ts`.
+ *
  * ## Vì sao spec kiểm CƠ CHẾ chứ không kiểm từng component
  *
- * jsdom dựng được DOM nhưng `overlayContainer.attach()` và Floating UI cần đo
- * hình học thật. Spec này khoá thứ kiểm được mà vẫn bắt đúng lỗi: hàm
- * `onDocumentClick` phải coi click vào panel treo ngoài là click BÊN TRONG.
+ * jsdom dựng được DOM nhưng Floating UI cần đo hình học thật. Spec này khoá
+ * thứ kiểm được mà vẫn bắt đúng lỗi: hàm `onDocumentClick` (hoặc `ownsTarget`)
+ * phải coi click vào panel treo ngoài là click BÊN TRONG.
  */
 describe('appendTo="body" — click vào panel không được đóng panel', () => {
   afterEach(() => TestBed.resetTestingModule());
@@ -116,8 +133,9 @@ describe('appendTo="body" — click vào panel không được đóng panel', ()
   });
 
   /**
-   * Năm component, cùng một phép kiểm: gọi `onDocumentClick` với một sự kiện
-   * mà `composedPath` chứa panel nhưng KHÔNG chứa host. Panel phải ở lại.
+   * Mỗi component, cùng một phép kiểm: gọi `ownsTarget` (nếu đã chuyển sang
+   * ngăn xếp) hoặc `onDocumentClick` với một sự kiện mà `composedPath` chứa
+   * panel nhưng KHÔNG chứa host. Panel phải ở lại.
    */
   const CASES: ReadonlyArray<{ name: string; type: unknown; isOpen: (c: never) => boolean }> = [
     {

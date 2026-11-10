@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { FIELD_PADDING_X, FIELD_TEXT } from '../shared/field-tokens';
+import { FIELD_PADDING_X, FIELD_TEXT } from '@edmicro/olkit/forms-shared';
 import { OlTimepicker, type TimepickerSize, type TimepickerState } from './timepicker.component';
 
 /**

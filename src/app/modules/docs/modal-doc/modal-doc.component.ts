@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, signal, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  computed,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
@@ -293,6 +301,185 @@ export class GiaoBaiTapComponent {
 
   readonly pickerLabSizes: ReadonlyArray<'sm' | 'base' | 'lg' | 'xl'> = ['sm', 'base', 'lg', 'xl'];
 
+  // ── Lưu xong tự đóng: lớp nổi bên trong đóng theo modal ─────────
+  readonly scheduleModalOpen = signal<boolean>(false);
+  readonly scheduleSaving = signal<boolean>(false);
+  readonly scheduleSubject = signal<string | null>(null);
+  readonly scheduleReviewRange = signal<DateRange | null>(null);
+  readonly scheduleExamDate = signal<Date | null>(null);
+  readonly scheduleStartTime = signal<string>('');
+  readonly scheduleSavedText = signal<string>('Chưa có lịch kiểm tra nào.');
+
+  readonly scheduleSubjectOptions: SelectOption[] = [
+    { label: 'Toán', value: 'toan' },
+    { label: 'Ngữ văn', value: 'van' },
+    { label: 'Tiếng Anh', value: 'anh' },
+    { label: 'Vật lí', value: 'ly' },
+    { label: 'Hoá học', value: 'hoa' },
+    { label: 'Lịch sử', value: 'su' },
+  ];
+
+  private scheduleSaveTimer: ReturnType<typeof setTimeout> | null = null;
+
+  constructor() {
+    // Rời trang khi đang lưu dở thì huỷ hẹn giờ — không ghi vào component đã huỷ.
+    inject(DestroyRef).onDestroy(() => this.cancelScheduleSave());
+  }
+
+  /**
+   * Người dùng tự đóng modal (Esc, nền mờ, nút X) khi đang lưu dở → huỷ hẹn
+   * giờ. Không huỷ thì mở lại modal ngay sẽ thấy nút còn quay, rồi hẹn giờ cũ
+   * đóng luôn modal vừa mở. Gắn vào `(closed)` — chỉ phát khi đóng qua `hide()`,
+   * nên đường đóng bằng code của chính `saveSchedule()` không tự huỷ mình.
+   */
+  cancelScheduleSave(): void {
+    if (this.scheduleSaveTimer) clearTimeout(this.scheduleSaveTimer);
+    this.scheduleSaveTimer = null;
+    this.scheduleSaving.set(false);
+  }
+
+  /**
+   * Giả lập gọi API ~1,8 giây rồi đóng modal bằng code (`isOpen` về false).
+   *
+   * Lịch, ô giờ hay danh sách môn đang mở lúc modal đóng sẽ đóng theo — modal
+   * dọn các lớp nổi mở sau nó. Chỉ đúng khi modal để `dismissible` mặc định.
+   */
+  saveSchedule(): void {
+    if (this.scheduleSaving()) return;
+    this.scheduleSaving.set(true);
+    this.scheduleSaveTimer = setTimeout(() => {
+      this.scheduleSaveTimer = null;
+      this.scheduleSaving.set(false);
+      this.scheduleModalOpen.set(false);
+
+      const subject =
+        this.scheduleSubjectOptions.find((o) => o.value === this.scheduleSubject())?.label ??
+        'chưa chọn môn';
+      const date = this.scheduleExamDate()?.toLocaleDateString('vi-VN') ?? 'chưa chọn ngày';
+      const time = this.scheduleStartTime() || '--:--';
+      this.scheduleSavedText.set(`Đã lưu lịch kiểm tra ${subject} · ${date} lúc ${time}.`);
+    }, 1800);
+  }
+
+  readonly scheduleModalHtml = `<ol-button color="brand" size="sm" (btnClick)="scheduleModalOpen.set(true)">
+  Xếp lịch kiểm tra
+</ol-button>
+<span class="text-xs text-body">{{ scheduleSavedText() }}</span>
+
+<!-- Giữ dismissible mặc định (true): modal [dismissible]="false" đóng bằng code
+     thì lịch / danh sách đang mở bên trong KHÔNG đóng theo. -->
+<!-- (closed): đóng tay (Esc, nền mờ, X) khi đang lưu dở thì huỷ lần lưu đó. -->
+<ol-modal
+  [(isOpen)]="scheduleModalOpen"
+  (closed)="cancelScheduleSave()"
+  title="Xếp lịch kiểm tra giữa kỳ"
+  icon="calendar"
+  description="Học sinh lớp 12A1 nhận lịch ngay khi bạn bấm Lưu lịch."
+  size="base"
+>
+  <div class="space-y-4">
+    <ol-select
+      label="Môn kiểm tra"
+      [options]="scheduleSubjectOptions"
+      [(value)]="scheduleSubject"
+      placeholder="Chọn môn"
+    />
+
+    <ol-date-range-picker
+      label="Thời gian ôn tập"
+      [(value)]="scheduleReviewRange"
+      helperText="Đề ôn tập mở cho học sinh trong khoảng này."
+    />
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <ol-datepicker label="Ngày kiểm tra" [(value)]="scheduleExamDate" placeholder="Chọn ngày" />
+      <ol-timepicker label="Giờ bắt đầu" [(value)]="scheduleStartTime" />
+    </div>
+  </div>
+
+  <div footer>
+    <ol-button
+      color="tertiary"
+      size="sm"
+      [disabled]="scheduleSaving()"
+      (btnClick)="scheduleModalOpen.set(false)"
+    >
+      Huỷ
+    </ol-button>
+    <ol-button color="brand" size="sm" [loading]="scheduleSaving()" (btnClick)="saveSchedule()">
+      {{ scheduleSaving() ? 'Đang lưu…' : 'Lưu lịch' }}
+    </ol-button>
+  </div>
+</ol-modal>`;
+
+  readonly scheduleModalTs = `import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { OlButton } from '@edmicro/olkit/button';
+import { OlDatepicker, OlDateRangePicker, type DateRange } from '@edmicro/olkit/datepicker';
+import { OlTimepicker } from '@edmicro/olkit/forms-timepicker';
+import { OlModal } from '@edmicro/olkit/modal';
+import { OlSelect, type SelectOption } from '@edmicro/olkit/select';
+
+@Component({
+  selector: 'app-xep-lich-kiem-tra',
+  standalone: true,
+  imports: [OlModal, OlButton, OlSelect, OlDateRangePicker, OlDatepicker, OlTimepicker],
+  templateUrl: './xep-lich-kiem-tra.component.html',
+})
+export class XepLichKiemTraComponent {
+  readonly scheduleModalOpen = signal(false);
+  readonly scheduleSaving = signal(false);
+  readonly scheduleSubject = signal<string | null>(null);
+  readonly scheduleReviewRange = signal<DateRange | null>(null);
+  readonly scheduleExamDate = signal<Date | null>(null);
+  readonly scheduleStartTime = signal('');
+  readonly scheduleSavedText = signal('Chưa có lịch kiểm tra nào.');
+
+  readonly scheduleSubjectOptions: SelectOption[] = [
+    { label: 'Toán', value: 'toan' },
+    { label: 'Ngữ văn', value: 'van' },
+    { label: 'Tiếng Anh', value: 'anh' },
+    { label: 'Vật lí', value: 'ly' },
+    { label: 'Hoá học', value: 'hoa' },
+    { label: 'Lịch sử', value: 'su' },
+  ];
+
+  private scheduleSaveTimer: ReturnType<typeof setTimeout> | null = null;
+
+  constructor() {
+    // Rời trang khi đang lưu dở thì huỷ hẹn giờ.
+    inject(DestroyRef).onDestroy(() => this.cancelScheduleSave());
+  }
+
+  // Gắn vào (closed) của ol-modal: đóng tay khi đang lưu dở thì huỷ lần lưu.
+  // (closed) chỉ phát khi đóng qua hide(), không phát khi saveSchedule() tự
+  // đặt isOpen về false.
+  cancelScheduleSave(): void {
+    if (this.scheduleSaveTimer) clearTimeout(this.scheduleSaveTimer);
+    this.scheduleSaveTimer = null;
+    this.scheduleSaving.set(false);
+  }
+
+  // Thật thì thay setTimeout bằng lời gọi API. Đặt isOpen về false (hoặc gọi
+  // hide() qua template ref) là đủ: lớp nổi còn mở bên trong đóng theo modal,
+  // focus quay về nút "Xếp lịch kiểm tra".
+  saveSchedule(): void {
+    if (this.scheduleSaving()) return;
+    this.scheduleSaving.set(true);
+    this.scheduleSaveTimer = setTimeout(() => {
+      this.scheduleSaveTimer = null;
+      this.scheduleSaving.set(false);
+      this.scheduleModalOpen.set(false);
+
+      const subject =
+        this.scheduleSubjectOptions.find((o) => o.value === this.scheduleSubject())?.label ??
+        'chưa chọn môn';
+      const date = this.scheduleExamDate()?.toLocaleDateString('vi-VN') ?? 'chưa chọn ngày';
+      const time = this.scheduleStartTime() || '--:--';
+      this.scheduleSavedText.set(\`Đã lưu lịch kiểm tra \${subject} · \${date} lúc \${time}.\`);
+    }, 1800);
+  }
+}`;
+
   /**
    * Modal HẸP để dựng đúng ca gây lỗi.
    *
@@ -310,11 +497,11 @@ export class GiaoBaiTapComponent {
 
   readonly datepickerModalHtml = `<ol-modal [(isOpen)]="datepickerModalOpen" title="Đăng ký lịch thi" size="base">
   <div class="space-y-4">
-    <!-- Mặc định: popup nằm TRONG modal, bị khung modal cắt khi thiếu chỗ -->
-    <ol-datepicker label="Ngày thi" [(value)]="ngayTrongModal" />
+    <!-- [appendTo]="null": popup nằm TRONG modal, bị khung modal cắt khi thiếu chỗ -->
+    <ol-datepicker label="Ngày thi" [(value)]="ngayTrongModal" [appendTo]="null" />
 
-    <!-- appendTo="body": popup treo thẳng vào <body>, thoát khỏi
-         stacking context của modal nên không bị cắt -->
+    <!-- appendTo="body" (mặc định, ghi rõ để so sánh): popup treo thẳng vào
+         <body>, thoát khỏi stacking context của modal nên không bị cắt -->
     <ol-datepicker label="Ngày thi (appendTo)" [(value)]="ngayTrongModalBody" appendTo="body" />
   </div>
 </ol-modal>`;

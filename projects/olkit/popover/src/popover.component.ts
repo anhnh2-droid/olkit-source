@@ -8,6 +8,7 @@ import {
   input,
   model,
   output,
+  untracked,
   viewChild,
 } from '@angular/core';
 
@@ -81,6 +82,13 @@ export class OlPopover {
   private cleanupAutoUpdate: (() => void) | null = null;
   /** Hàm trả panel về chỗ cũ khi đóng. */
   private detachPanel: (() => void) | null = null;
+  /**
+   * Hàm gỡ lớp của popover khỏi ngăn xếp `OlOverlayContainer` — thứ
+   * `register()` trả về. Giữ ở field (không chỉ trong effect) để `close()`
+   * đưa được cho `closeAbove()`. `null` khi chưa mở, đã đóng, hoặc
+   * `closeOnEscape` tắt (khi đó popover không vào ngăn xếp).
+   */
+  private releaseLayer: (() => void) | null = null;
 
   /**
    * Selector cho phần tử nhận được tiêu điểm.
@@ -246,25 +254,44 @@ export class OlPopover {
         this.close();
         this.triggerRef()?.nativeElement.focus();
       });
-      onCleanup(release);
+      this.releaseLayer = release;
+      onCleanup(() => {
+        // `isOpen` là `model()`: nơi dùng có thể đóng bằng `[(isOpen)]` mà
+        // không qua `close()`. Khi đó cũng phải đóng lớp lồng bên trong — xem
+        // chú thích ở `close()`. Chỉ khi popover THẬT SỰ đóng: dọn vì
+        // `closeOnEscape` đổi trong lúc mở thì không đụng lớp con. Đi qua
+        // `close()` thì `release` đã gỡ rồi, `closeAbove` không làm gì.
+        if (!untracked(this.isOpen)) this.overlayContainer.closeAbove(release);
+        release();
+        // Chỉ xoá field nếu nó vẫn là handle CỦA LẦN CHẠY NÀY — `close()` có
+        // thể đã gỡ và xoá trước.
+        if (this.releaseLayer === release) this.releaseLayer = null;
+      });
     });
 
     // Click ra ngoài đóng popover
     effect((onCleanup) => {
       if (!this.isOpen() || !this.closeOnOutsideClick()) return;
       /**
-       * Phải kiểm CẢ PANEL, không chỉ host — cùng lỗi với năm component kia,
-       * xem chú thích đầy đủ ở `append-to-body-click-outside.spec.ts`.
+       * "Trong" hay "ngoài" phải tính theo cây LOGIC, không theo đường DOM —
+       * giao cho `OlOverlayContainer.ownsEvent()`.
        *
        * `appendTo="body"` chuyển panel ra `.ol-overlay-container` nên panel
        * không còn là con của host; `.contains()` ra false và click vào chính
-       * panel bị coi là click ra ngoài.
+       * panel bị coi là click ra ngoài. Kiểm thêm panel của chính mình chỉ
+       * chữa được MỘT tầng: `ol-select`, `ol-datepicker` đặt trong popover
+       * (cả hai mặc định `appendTo="body"`) cũng treo panel của chúng ra body,
+       * không nằm trong host lẫn panel popover. Bấm một lựa chọn hay một ô
+       * ngày là popover đóng ngay ở cú `pointerdown` đầu tiên.
+       *
+       * Trình nghe chạy ở pha CAPTURE, nên `stopPropagation()` bên trong
+       * select/datepicker không cứu được — nó chạy trước mọi trình nghe của
+       * chúng. `ownsEvent()` lần ngược từ panel bị treo về nơi nó được lấy ra,
+       * lồng bao nhiêu tầng cũng tới đúng host. Spec:
+       * `popover-nested-overlay.spec.ts`.
        */
       const onPointerDown = (event: Event) => {
-        const path = event.composedPath();
-        const panelEl = this.panelRef()?.nativeElement;
-        const clickedInside =
-          path.includes(this.host.nativeElement) || (!!panelEl && path.includes(panelEl));
+        const clickedInside = this.overlayContainer.ownsEvent(this.host.nativeElement, event);
         if (!clickedInside) this.close();
       };
       document.addEventListener('pointerdown', onPointerDown, true);
@@ -289,6 +316,33 @@ export class OlPopover {
 
   close(): void {
     if (!this.isOpen()) return;
+
+    /**
+     * Đóng các lớp nổi LỒNG bên trong TRƯỚC khi ẩn popover — xem
+     * `OlOverlayContainer.closeAbove()`.
+     *
+     * Escape đi qua ngăn xếp nên luôn bóc lớp trên cùng trước (datepicker rồi
+     * mới tới popover). Nhưng popover còn nhiều đường đóng TRỰC TIẾP: gọi
+     * `close()` bằng mã, rời chuột với `trigger="hover"`, bấm lại nút trigger,
+     * Tab ra khỏi mục cuối, bấm ra ngoài. Trước đây các đường ấy chỉ ẩn popover;
+     * `ol-select` / `ol-datepicker` bên trong (mặc định `appendTo="body"`) đã
+     * treo panel ra `.ol-overlay-container` nên vẫn ở lại, và nhảy lên góc
+     * trên-trái vì phần tử neo của nó vừa bị gỡ khỏi DOM. Cùng lỗi đã đo trên
+     * Chrome ở `ol-dropdown`.
+     *
+     * Mọi đường đóng kể trên đều đi qua hàm này nên chỉ cần sửa ở đây. Spec:
+     * `popover-nested-overlay.spec.ts` (T22–T24).
+     *
+     * Không bị đóng hai lần: Escape chỉ gọi `close()` của popover khi popover
+     * là lớp trên cùng — khi đó `closeAbove` không có gì để đóng.
+     */
+    this.overlayContainer.closeAbove(this.releaseLayer);
+    // Gỡ lớp NGAY, không chờ effect dọn ở lượt change detection sau: trong
+    // khoảng chờ đó lớp của popover đã đóng vẫn đứng trong ngăn xếp. Hàm gỡ
+    // an toàn khi gọi nhiều lần nên effect gọi lại cũng không sao.
+    this.releaseLayer?.();
+    this.releaseLayer = null;
+
     this.isOpen.set(false);
     this.closed.emit();
   }

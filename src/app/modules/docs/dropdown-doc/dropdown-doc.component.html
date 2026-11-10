@@ -36,7 +36,9 @@
     <p class="text-xs leading-relaxed text-body">
       Danh sách quá 10 mục thì dùng
       <a routerLink="/autocomplete" class="text-fg-brand hover:underline">Autocomplete</a> để tìm
-      được. Đừng đặt biểu mẫu vào trong menu — bấm ra ngoài là mất hết dữ liệu đang nhập.
+      được. Bộ lọc ngắn (vài ô chọn ngày, chọn mục) đặt trong menu được — xem ví dụ 17b. Biểu mẫu
+      dài hay phải gõ nhiều thì dùng modal: bấm ra ngoài là menu đóng, nên giữ giá trị trong signal
+      chứ đừng để người dùng mất phần đang nhập.
     </p>
   </div>
 </div>
@@ -1198,6 +1200,47 @@
           </div>
         </div>
       </ol-dropdown>
+    </div>
+  </app-doc-example>
+
+  <!-- 17b. Bộ lọc nâng cao: khoảng ngày + select, Áp dụng thì đóng bằng hide() -->
+  <app-doc-example
+    title="17b. Bộ lọc nâng cao (khoảng ngày thi + cấp học, Áp dụng rồi đóng)"
+    description="Lịch của ol-date-range-picker và danh sách của ol-select mặc định treo ra body (appendTo='body') nhưng vẫn được tính là bên trong dropdown: chọn ngày, chuyển tháng hay chọn cấp học thì menu vẫn mở. Bấm ra ngoài thì lịch đóng trước, bấm lần nữa mới đóng menu. Khi menu đóng (Tab ra ngoài, Escape, hay hide() từ nút Áp dụng) thì lịch hoặc danh sách đang mở đóng theo. Chọn cấp học bằng chuột xong, focus vẫn ở ô chọn nên Tab đi tiếp trong bảng lọc."
+    [htmlCode]="advancedFilterHtml"
+    [tsCode]="advancedFilterTs"
+  >
+    <div class="py-2 space-y-3">
+      <ol-dropdown #examFilterMenu label="Bộ lọc nâng cao" menuClass="w-96 p-4">
+        <ol-icon triggerIcon name="filter" size="sm" />
+
+        <div class="space-y-3">
+          <div class="text-xs font-bold text-heading uppercase tracking-wider">Lọc đề thi thử</div>
+
+          <ol-date-range-picker label="Ngày thi" [(value)]="examFilterRange" size="sm" />
+
+          <ol-select
+            label="Cấp học"
+            placeholder="Tất cả cấp học"
+            [options]="levelOptions"
+            [(value)]="examFilterLevel"
+            size="sm"
+          />
+
+          <div class="pt-2 border-t border-default flex justify-end gap-2">
+            <ol-button size="sm" [outline]="true" (btnClick)="clearExamFilter()">Xoá lọc</ol-button>
+            <ol-button
+              size="sm"
+              color="brand"
+              (btnClick)="applyExamFilter(); examFilterMenu.hide()"
+            >
+              Áp dụng
+            </ol-button>
+          </div>
+        </div>
+      </ol-dropdown>
+
+      <p class="text-xs text-body">{{ appliedExamFilterText() }}</p>
     </div>
   </app-doc-example>
 

@@ -1,3 +1,4 @@
+import { TestBed } from '@angular/core/testing';
 import { afterEach, describe, expect, it } from 'vitest';
 import { OlFocusTrapService } from './focus-trap.service';
 
@@ -16,7 +17,7 @@ describe('OlFocusTrapService — tiêu điểm ban đầu', () => {
     root = document.createElement('div');
     root.innerHTML = html;
     document.body.appendChild(root);
-    service = new OlFocusTrapService();
+    service = TestBed.runInInjectionContext(() => new OlFocusTrapService());
     service.trap(root);
     return document.activeElement as HTMLElement;
   };
@@ -71,7 +72,7 @@ describe('OlFocusTrapService — tiêu điểm ban đầu', () => {
     root.innerHTML = `${HEADER}<input id="name" />`;
     document.body.appendChild(root);
     const before = document.activeElement;
-    service = new OlFocusTrapService();
+    service = TestBed.runInInjectionContext(() => new OlFocusTrapService());
     service.trap(root, false);
     expect(document.activeElement).toBe(before);
   });

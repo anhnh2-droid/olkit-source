@@ -1,4 +1,5 @@
-import { Service } from '@angular/core';
+import { Service, inject } from '@angular/core';
+import { OlOverlayContainer } from './overlay-container.service';
 
 /**
  * Focus Trap Service
@@ -7,6 +8,20 @@ import { Service } from '@angular/core';
  */
 @Service()
 export class OlFocusTrapService {
+  constructor() {
+    // Cùng kiểu các component trong thư viện: gọi `inject()` trong constructor,
+    // không ở khởi tạo field — tránh NG0203 trong production build.
+    //
+    // Import trực tiếp từ `./overlay-container.service`, không qua barrel
+    // `./index`: barrel export cả file này, đi vòng qua đó là import vòng.
+    // Chiều ngược lại không có — `overlay-container.service` không biết gì về
+    // bẫy focus.
+    this.overlay = inject(OlOverlayContainer);
+  }
+
+  /** Chỉ dùng `isWithin()` — hỏi quan hệ sở hữu với lớp nổi đã treo ra `<body>`. */
+  private readonly overlay: OlOverlayContainer;
+
   private previousActiveElement: HTMLElement | null = null;
   private trapElement: HTMLElement | null = null;
   private focusableElements: HTMLElement[] = [];
@@ -209,6 +224,42 @@ export class OlFocusTrapService {
 
   /**
    * Handle keyboard navigation trong trap
+   *
+   * ## Tiêu điểm đã RỜI bẫy thì kéo về
+   *
+   * Bản trước chỉ can thiệp khi tiêu điểm đang ở phần tử đầu (Shift+Tab) hoặc
+   * cuối (Tab), còn lại để trình duyệt tự đi. Đủ nếu tiêu điểm luôn ở trong
+   * bẫy — nhưng nó không luôn ở trong. Tái hiện trên Chrome với `ol-modal`:
+   * chọn một ngày trong `ol-datepicker` (panel treo ra
+   * `body > .ol-overlay-container`) — nút ngày đang giữ tiêu điểm bị gỡ khỏi
+   * DOM khi lịch đóng/vẽ lại, tiêu điểm rơi về `<body>`. Nhấn Tab: trình duyệt
+   * đi tiếp TỪ `<body>`, tức tới liên kết đầu trang
+   * (`a "OL OlKitAngular 22"` ở header portal) — ra ngoài modal trong khi
+   * modal vẫn mở và vẫn khai `aria-modal="true"`. Nút xoá của `ol-select`
+   * cũng gây đúng lỗi này.
+   *
+   * Nên trước khi xét đầu/cuối: tiêu điểm KHÔNG thuộc bẫy thì chặn phím và đưa
+   * về phần tử đầu (Tab) hoặc cuối (Shift+Tab) — giống cách trình duyệt đi vào
+   * một vùng từ bên ngoài.
+   *
+   * ## "Thuộc bẫy" là thuộc về mặt LOGIC, không chỉ `contains()`
+   *
+   * Panel lịch của datepicker mở từ trong modal nằm ở
+   * `body > .ol-overlay-container`, ngoài cây DOM của modal. Chỉ hỏi
+   * `trapElement.contains()` thì Tab giữa các ô ngày cũng bị coi là "rời bẫy"
+   * và giật về đầu modal — hỏng điều hướng bàn phím trong lịch. Vì vậy hỏi
+   * thêm `OlOverlayContainer.isWithin()`, đi ngược theo cha logic qua các lần
+   * `attach()`, lồng bao nhiêu tầng cũng lần về được.
+   *
+   * Hệ quả có chủ ý: phần tử nằm trong overlay container mà KHÔNG mở từ trong
+   * bẫy (ví dụ một toast) thì bị coi là ngoài — Tab từ đó bị kéo về modal. Với
+   * bẫy `aria-modal` đó là đúng: phần còn lại của trang đã hứa là không tương
+   * tác được bằng bàn phím.
+   *
+   * `null`, `<body>` và `<html>` đều tính là ngoài. `<body>` là trường hợp
+   * chính (phần tử đang focus bị gỡ); `<body>` lại là TỔ TIÊN của bẫy nên phải
+   * loại riêng — `isWithin()` hỏi chiều ngược lại nên không bắt nhầm, nhưng
+   * ghi rõ để không ai "tối ưu" bằng phép so sánh khác.
    */
   private handleKeyDown = (event: KeyboardEvent): void => {
     if (event.key !== 'Tab' || !this.trapElement) return;
@@ -223,6 +274,12 @@ export class OlFocusTrapService {
     const firstElement = this.focusableElements[0];
     const lastElement = this.focusableElements[this.focusableElements.length - 1];
     const activeElement = document.activeElement as HTMLElement;
+
+    if (!this.isLogicallyInside(activeElement)) {
+      event.preventDefault();
+      (event.shiftKey ? lastElement : firstElement).focus();
+      return;
+    }
 
     // Shift + Tab (backwards)
     if (event.shiftKey) {
@@ -239,6 +296,17 @@ export class OlFocusTrapService {
       }
     }
   };
+
+  /**
+   * Tiêu điểm có thuộc bẫy không — kể cả khi nằm trong lớp nổi đã `attach()`
+   * ra `<body>` từ bên trong bẫy. Xem chú thích `handleKeyDown`.
+   */
+  private isLogicallyInside(active: Element | null): boolean {
+    const root = this.trapElement;
+    if (!root || !active) return false;
+    if (active === document.body || active === document.documentElement) return false;
+    return root.contains(active) || this.overlay.isWithin(root, active);
+  }
 
   /**
    * Check xem một element có đang trong trap không
