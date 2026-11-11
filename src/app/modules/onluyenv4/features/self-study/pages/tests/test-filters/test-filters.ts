@@ -6,7 +6,8 @@ import { OlCheckbox } from '@edmicro/olkit/checkbox'
 import { OlRadio } from '@edmicro/olkit/radio'
 import { OlInput } from '@edmicro/olkit/input'
 import { OlSegmented, type SegmentedOption } from '@edmicro/olkit/forms-segmented';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { solar_refresh_linear } from '@edmicro/olkit-icons/solar';
 import type {
   Province,
   TestFilterValues,
@@ -47,16 +48,21 @@ interface Chip {
   ],
   templateUrl: './test-filters.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideOlIcons({ solar_refresh_linear })],
 })
 export class TestFilters {
   readonly filters = input.required<TestFilterValues>();
   readonly provinces = input<Province[]>([]);
   readonly groups = input<TestGroup[]>([]);
-  /** Tổng số đề sau lọc, hiện cạnh nút đổi kiểu xem. */
-  readonly total = input<number>(0);
   readonly filtersChange = output<Partial<TestFilterValues>>();
 
   protected readonly statusOptions = STATUS_FILTERS;
+
+  /** Có đang dùng ít nhất một bộ lọc không (tỉnh, nhóm đề, trạng thái, chữ tìm). Kiểu xem không tính. */
+  protected readonly hasActiveFilter = computed(() => {
+    const f = this.filters();
+    return !!(f.province || f.group || f.status !== null || f.q);
+  });
 
   protected readonly viewOptions: SegmentedOption<TestViewMode>[] = [
     { value: 'grid', label: 'Lưới', icon: 'solar:widget-4-bold' },
@@ -73,15 +79,6 @@ export class TestFilters {
     ...this.groups().map((g) => ({ value: g.code, label: g.name })),
   ]);
 
-  protected readonly provinceLabel = computed(() =>
-    this.labelOf(this.provinceChips(), this.filters().province),
-  );
-  protected readonly groupLabel = computed(() =>
-    this.labelOf(this.groupChips(), this.filters().group),
-  );
-  protected readonly statusLabel = computed(
-    () => STATUS_FILTERS.find((s) => s.value === this.filters().status)?.label ?? 'Tất cả',
-  );
 
   /** Chữ đang gõ — chỉ phát khi Enter. `null` = chưa gõ gì, hiện giá trị của bộ lọc. */
   private readonly typed = signal<string | null>(null);
@@ -89,6 +86,12 @@ export class TestFilters {
 
   protected set(change: Partial<TestFilterValues>): void {
     this.filtersChange.emit(change);
+  }
+
+  /** Xóa hết bộ lọc (kể cả chữ tìm đang gõ dở) — trang sẽ về trang 1. */
+  protected clear(): void {
+    this.typed.set('');
+    this.set({ province: '', group: '', status: null, q: '' });
   }
 
   protected onDraft(value: string): void {
@@ -100,9 +103,5 @@ export class TestFilters {
   protected submitSearch(event: Event): void {
     event.preventDefault();
     this.set({ q: this.draft().trim() });
-  }
-
-  private labelOf(chips: Chip[], value: string): string {
-    return chips.find((c) => c.value === value)?.label ?? chips[0].label;
   }
 }

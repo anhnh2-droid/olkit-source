@@ -11,13 +11,13 @@ import { subjectIconName } from '../../../../../shared/utils/subject-key';
  *
  * Hai hình dạng, trang chọn qua `layout`:
  * - `list`: cột dọc `ol-sidebar-item`, mỗi môn là một liên kết (Tab tới được,
- *   mở tab mới được). Số đề là `badge` xám.
+ *   mở tab mới được). Không hiện số đề của môn.
  * - `select`: `ol-select` một dòng cho màn hẹp — cột 238px ăn mất nửa bề ngang.
  *
  * LỆCH FIGMA: `ol-sidebar-item` cắt tên môn một dòng (`truncate`), Figma cho
  * xuống hai dòng. Hai môn tên dài ("Giáo dục kinh tế và Pháp luật", "Giáo dục
  * quốc phòng và an ninh") bị cắt — tên đầy đủ nằm trong `title` để rê chuột
- * đọc được. Số đề là badge xám thay vì chữ xám trơn.
+ * đọc được. Không hiện số đề của môn.
  */
 @Component({
   selector: 'app-subject-list',
@@ -34,7 +34,7 @@ export class SubjectList {
   readonly subjectChange = output<string>();
 
   protected readonly options = computed<SelectOption[]>(() =>
-    this.subjects().map((s) => ({ label: `${s.name} (${s.count})`, value: s.id })),
+    this.subjects().map((s) => ({ label: s.name, value: s.id })),
   );
 
   protected linkOf(subjectId: string): string {

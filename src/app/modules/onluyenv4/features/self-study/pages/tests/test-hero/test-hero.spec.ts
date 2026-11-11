@@ -33,11 +33,20 @@ describe('TestHero', () => {
     expect(card!.textContent).toContain(resume.title);
   });
 
-  it('không có đề đang làm thì bỏ thẻ, phần chữ hero vẫn còn', () => {
+  it('không có đề đang làm thì bỏ thẻ, hiện mascot thay chỗ card, phần chữ hero vẫn còn', () => {
     const el: HTMLElement = render(null).nativeElement;
     expect(el.querySelector('app-resume-test-card')).toBeNull();
     expect(el.querySelector('button')).toBeNull();
+    const mascot = el.querySelector('img.test-mascot') as HTMLImageElement;
+    expect(mascot).not.toBeNull();
+    expect(mascot.getAttribute('src')).toContain('test-hero-mascot.svg');
     expect(el.querySelector('h1')?.textContent).toContain('Đề thi sát cấu trúc');
+  });
+
+  it('có đề đang làm thì hiện thẻ, không hiện mascot', () => {
+    const el: HTMLElement = render(resume).nativeElement;
+    expect(el.querySelector('app-resume-test-card')).not.toBeNull();
+    expect(el.querySelector('img.test-mascot')).toBeNull();
   });
 
   it('bấm "Làm tiếp" phát testId của đề đang làm', () => {

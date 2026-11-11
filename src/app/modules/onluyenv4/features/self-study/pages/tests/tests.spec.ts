@@ -30,6 +30,32 @@ describe('Tests', { timeout: 20_000 }, () => {
     expect(el.textContent).toContain('Đề thi sát cấu trúc');
   });
 
+  it('cuộn xuống: cột môn, ô chọn môn và thanh lọc đều dính phía trên', () => {
+    settle();
+    const lists = [...el.querySelectorAll('app-subject-list')];
+    const list = lists.find((n) => n.classList.contains('w-60'))!;
+    expect(list.classList.contains('sticky')).toBe(true);
+    const select = lists.find((n) => !n.classList.contains('w-60'))!;
+    expect(select.classList.contains('sticky')).toBe(true);
+    const filters = el.querySelector('app-test-filters')!;
+    expect(filters.classList.contains('sticky')).toBe(true);
+    // Vùng dính phải có nền đặc, không thì thẻ đề cuộn qua sẽ lộ phía sau.
+    expect(filters.classList.contains('bg-neutral-secondary')).toBe(true);
+    // Desktop (xl): thanh lọc dính từ mép trên (top-0) với pt-4, nên nội
+    // dung vẫn bắt đầu ở 16px ngang hàng sidebar nhưng nền đặc phủ kín
+    // khoảng 0–16px — thẻ đề không còn chui qua phía trên thanh lọc.
+    expect(filters.classList.contains('xl:top-0')).toBe(true);
+    expect(filters.classList.contains('xl:pt-4')).toBe(true);
+    // Ô chọn môn (màn vừa) cũng phủ kín mép trên, không để hở 0–16px.
+    expect(select.classList.contains('md:top-0')).toBe(true);
+    expect(select.classList.contains('md:pt-4')).toBe(true);
+    // Sidebar (desktop) dính đối xứng với thanh lọc: top-0 + pt-4, nên lúc
+    // chưa cuộn thẻ môn bắt đầu ở đỉnh hàng + 16px, ngang ô search (cũng
+    // +16px do xl:pt-4) — không còn lệch 17px như bản sidebar top-4 cũ.
+    expect(list.classList.contains('top-0')).toBe(true);
+    expect(list.classList.contains('pt-4')).toBe(true);
+  });
+
   it('thẻ "Đề đang làm" hiện 13/22 câu', () => {
     settle();
     expect(el.querySelector('app-resume-test-card')?.textContent).toContain('13/22 câu');

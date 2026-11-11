@@ -1,4 +1,4 @@
-<section class="@container relative overflow-hidden rounded-lg bg-brand-soft">
+<section class="@container relative overflow-hidden rounded-lg bg-[#DBEAFE] dark:bg-brand-soft">
   <img
     src="assets/images/onluyenv4/test-hero-pattern.svg"
     alt=""
@@ -19,6 +19,14 @@
         class="block @[720px]:w-80 @[720px]:shrink-0"
         [test]="test"
         (resume)="resume.emit(test.testId)"
+      />
+    } @else {
+      <!-- Không có bài đang làm: mascot thay chỗ card, cùng slot w-80 ở màn rộng. -->
+      <img
+        src="assets/images/onluyenv4/test-hero-mascot.svg"
+        alt=""
+        aria-hidden="true"
+        class="test-mascot pointer-events-none mx-auto w-56 @[720px]:mx-0 @[720px]:w-80 @[720px]:shrink-0"
       />
     }
   </div>

@@ -124,7 +124,7 @@ export class Tests {
    */
   readonly gridClasses = computed(
     () =>
-      'grid grid-cols-1 gap-3 @[440px]:grid-cols-2 @[700px]:grid-cols-3' +
+      'grid content-start grid-cols-1 gap-3 @[440px]:grid-cols-2 @[700px]:grid-cols-3' +
       (this.filters().view === 'table' ? ' @[640px]:hidden' : ''),
   );
 
