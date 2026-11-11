@@ -1,13 +1,12 @@
 <ol-card padding="md" rounded="lg" shadow="none" class="block h-full">
-  <ol-badge
-    shape="pill"
-    size="sm"
-    leftIcon="solar:clock-circle-bold"
-    [color]="view().badge"
+  <span
+    class="inline-flex h-[21px] items-center gap-1.5 self-start rounded-full px-1.5 text-sm font-medium text-white"
+    [class]="durationClass()"
     [attr.aria-label]="'Thời gian làm bài ' + test().duration + ' phút'"
   >
+    <ol-icon name="solar_clock_circle_bold" size="xs" />
     {{ test().duration }}′
-  </ol-badge>
+  </span>
 
   <h3 class="mt-3 line-clamp-3 min-h-[4.5rem] text-base font-semibold leading-6 text-heading">
     {{ test().title }}

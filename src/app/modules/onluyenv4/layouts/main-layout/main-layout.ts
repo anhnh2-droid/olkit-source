@@ -20,7 +20,6 @@ import { LoadingService } from '../../core/services/loading.service';
 import { NotifyService } from '../../core/services/notify.service';
 import { AccountPasswordModal } from './account-password-modal/account-password-modal';
 import { ChangelogModal } from './changelog-modal/changelog-modal';
-import { PatternPicker } from './pattern-picker/pattern-picker';
 import { Headerbar } from './headerbar/headerbar';
 import { SchoolYearModal } from './school-year-modal/school-year-modal';
 import { NAV_MENUS, USER_ACTIONS } from './sidebars/menus/nav-menus';
@@ -74,7 +73,6 @@ import { HomePatternStore } from '../../core/services/home-pattern.store';
     AccountPasswordModal,
     SchoolYearModal,
     ChangelogModal,
-    PatternPicker,
     OlPattern,
   ],
   templateUrl: './main-layout.html',
@@ -218,7 +216,7 @@ export class MainLayout {
    * cầu 2026-10-02. So theo đường dẫn chứ không import route của `features/`
    * (khung không phụ thuộc màn).
    */
-  /** Hoạ tiết trang chủ đang thử (bộ chọn tạm `app-pattern-picker`). */
+  /** Hoạ tiết nền trang chủ. */
   readonly homePattern = inject(HomePatternStore).setting;
   /** Kiểu kit đang chọn (`null` = hoạ tiết cũ — môn học, vẽ bằng CSS). */
   readonly kitPattern = computed(() => {

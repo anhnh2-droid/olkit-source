@@ -1,11 +1,11 @@
-# Báo cáo giáo viên bộ môn — `/onluyenv4/reports`
+# Báo cáo giáo viên bộ môn — `/onluyenv4/reports/teaching`
 
 ## 1. Route
 
-| URL                                      | component                         | vai (`canMatch`)                           | trong khung? |
-| ---------------------------------------- | --------------------------------- | ------------------------------------------ | ------------ |
-| `/onluyenv4/reports`                     | `Reports` (`app-reports`)         | teacher (nhóm footer, "Báo cáo, Thống kê") | có           |
-| `/onluyenv4/reports/students/:studentId` | `PlaceholderPage` — **chưa dựng** | — (liên kết từ bảng học sinh)              | có           |
+| URL                                                  | component                         | vai (`canMatch`)                                  | trong khung? |
+| ---------------------------------------------------- | --------------------------------- | ------------------------------------------------- | ------------ |
+| `/onluyenv4/reports/teaching` (`/reports` chuyển về) | `Reports` (`app-reports`)         | teacher ("Báo cáo, thống kê" › Báo cáo giảng dạy) | có           |
+| `/onluyenv4/reports/students/:studentId`             | `PlaceholderPage` — **chưa dựng** | — (liên kết từ bảng học sinh)                     | có           |
 
 Route cấp một dùng `loadChildren` → `features/reports/reports.routes.ts`
 (`REPORTS_ROUTES`).

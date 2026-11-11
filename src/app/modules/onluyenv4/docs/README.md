@@ -27,47 +27,50 @@ GV giáo viên · PH phụ huynh. Chặn quyền đang **tắt** tới khi có �
 
 ### Đã dựng
 
-| URL (`/onluyenv4/…`)                                           | màn                                                           | vai          | thư mục                                  | tài liệu                                         |
-| -------------------------------------------------------------- | ------------------------------------------------------------- | ------------ | ---------------------------------------- | ------------------------------------------------ |
-| _(mọi route trong khung)_                                      | menu · header · navbar đáy                                    | —            | `layouts/main-layout/`                   | [layouts.md](pages/layouts.md)                   |
-| _(gốc)_ → `home-students`                                      | Trang chủ học sinh                                            | HS · GV · PH | `features/home/pages/home-student/`      | [home-student.md](pages/home-student.md)         |
-| `streak`                                                       | Chuỗi ngày học                                                | HS           | `features/streak/pages/streak/`          | [streak.md](pages/streak.md)                     |
-| `self-study/tests[/:subjectId]`                                | Tự học › Kiểm tra — danh sách đề                              | HS           | `features/self-study/pages/tests/`       | [self-study-tests.md](pages/self-study-tests.md) |
-| `self-study/tests/:testId/attempt`                             | Tự học › Kiểm tra — làm bài                                   | HS           | `features/self-study/pages/test-player/` | [self-study-tests.md](pages/self-study-tests.md) |
-| `reports`                                                      | Báo cáo giáo viên bộ môn                                      | GV           | `features/reports/pages/reports/`        | [reports.md](pages/reports.md)                   |
-| `homeroom/students` · `assignments` · `assignments/:studentId` | Lớp chủ nhiệm — danh sách HS, báo cáo bài tập, bài tập một HS | GV           | `features/homeroom/pages/homeroom/`      | [homeroom.md](pages/homeroom.md)                 |
-| `login`                                                        | Đăng nhập SSO (ngoài khung)                                   | —            | `features/auth/pages/login/`             | [login.md](pages/login.md)                       |
-| `forbidden`                                                    | Không có quyền                                                | —            | `shared/components/forbidden-page/`      | —                                                |
+| URL (`/onluyenv4/…`)                                           | màn                                                           | vai          | thư mục                                     | tài liệu                                           |
+| -------------------------------------------------------------- | ------------------------------------------------------------- | ------------ | ------------------------------------------- | -------------------------------------------------- |
+| _(mọi route trong khung)_                                      | menu · header · navbar đáy                                    | —            | `layouts/main-layout/`                      | [layouts.md](pages/layouts.md)                     |
+| _(gốc)_ → `home-students`                                      | Trang chủ học sinh                                            | HS · GV · PH | `features/home/pages/home-student/`         | [home-student.md](pages/home-student.md)           |
+| `streak`                                                       | Chuỗi ngày học                                                | HS           | `features/streak/pages/streak/`             | [streak.md](pages/streak.md)                       |
+| `self-study/tests[/:subjectId]`                                | Tự học › Kiểm tra — danh sách đề                              | HS           | `features/self-study/pages/tests/`          | [self-study-tests.md](pages/self-study-tests.md)   |
+| `self-study/tests/:testId/attempt`                             | Tự học › Kiểm tra — làm bài                                   | HS           | `features/self-study/pages/test-player/`    | [self-study-tests.md](pages/self-study-tests.md)   |
+| `reports/teaching` (`reports` chuyển về)                       | Báo cáo giáo viên bộ môn                                      | GV           | `features/reports/pages/reports/`           | [reports.md](pages/reports.md)                     |
+| `reports/assignments`                                          | Báo cáo thống kê bài tập GVBM (G01, dữ liệu mock)             | GV           | `features/reports/pages/assignment-report/` | [assignment-report.md](pages/assignment-report.md) |
+| `homeroom/students` · `assignments` · `assignments/:studentId` | Lớp chủ nhiệm — danh sách HS, báo cáo bài tập, bài tập một HS | GV           | `features/homeroom/pages/homeroom/`         | [homeroom.md](pages/homeroom.md)                   |
+| `assessments` · `assessments/:taskId`                          | Bài tập - Nhiệm vụ (kanban / bảng) · Quản lý bài              | GV           | `features/assessments/pages/assessments/`   | [assessments.md](pages/assessments.md)             |
+| `login`                                                        | Đăng nhập SSO (ngoài khung)                                   | —            | `features/auth/pages/login/`                | [login.md](pages/login.md)                         |
+| `forbidden`                                                    | Không có quyền                                                | —            | `shared/components/forbidden-page/`         | —                                                  |
 
 ### Chưa dựng — "Đang xây dựng"
 
 Dùng chung `PlaceholderPage`. Thư mục dự kiến và dữ liệu gợi ý:
 [not-built.md](pages/not-built.md).
 
-| URL (`/onluyenv4/…`)              | màn                            | vai          |
-| --------------------------------- | ------------------------------ | ------------ |
-| `classes`                         | Lớp học số                     | HS · GV      |
-| `materials`                       | Học liệu số                    | HS           |
-| `schedule`                        | Lịch học trực tuyến            | HS           |
-| `live-classes`                    | Lớp học trực tuyến             | HS · GV      |
-| `self-study`                      | Tự học (hub)                   | HS           |
-| `self-study/tests/:testId/result` | Kết quả bài kiểm tra           | HS           |
-| `plus`                            | Ôn luyện Plus                  | HS · PH      |
-| `contests`                        | Cuộc thi                       | HS           |
-| `ai-convo`                        | AI Convo                       | HS · GV      |
-| `progress`                        | Tiến trình học tập             | HS · PH      |
-| `activation-codes`                | Mã kích hoạt                   | HS · PH      |
-| `support`                         | Hướng dẫn & Hỗ trợ             | HS · GV · PH |
-| `material-builder`                | Xây dựng học liệu số           | GV           |
-| `assessments`                     | Kiểm tra, đánh giá             | GV           |
-| `department`                      | Quản lý chuyên môn             | GV           |
-| `payments`                        | Theo dõi thanh toán            | GV           |
-| `reports/students/:studentId`     | Quá trình học tập của học sinh | GV           |
-| `results`                         | Kết quả học tập                | PH           |
-| `activities`                      | Hoạt động                      | PH           |
-| `activity-progress`               | Tiến độ hoạt động              | PH           |
-| `class-results`                   | Kết quả trên lớp               | PH           |
-| `self-study-results`              | Kết quả tự học                 | PH           |
+| URL (`/onluyenv4/…`)                        | màn                            | vai          |
+| ------------------------------------------- | ------------------------------ | ------------ |
+| `classes`                                   | Lớp học số                     | HS · GV      |
+| `materials`                                 | Học liệu số                    | HS           |
+| `schedule`                                  | Lịch học trực tuyến            | HS           |
+| `live-classes`                              | Lớp học trực tuyến             | HS · GV      |
+| `self-study`                                | Tự học (hub)                   | HS           |
+| `self-study/tests/:testId/result`           | Kết quả bài kiểm tra           | HS           |
+| `plus`                                      | Ôn luyện Plus                  | HS · PH      |
+| `contests`                                  | Cuộc thi                       | HS           |
+| `ai-convo`                                  | AI Convo                       | HS · GV      |
+| `progress`                                  | Tiến trình học tập             | HS · PH      |
+| `activation-codes`                          | Mã kích hoạt                   | HS · PH      |
+| `support`                                   | Hướng dẫn & Hỗ trợ             | HS · GV · PH |
+| `material-builder`                          | Xây dựng học liệu số           | GV           |
+| `department`                                | Quản lý chuyên môn             | GV           |
+| `payments`                                  | Theo dõi thanh toán            | GV           |
+| `reports/assignments/:assignmentId`         | Chi tiết bài tập (GVBM)        | GV           |
+| `reports/assignments/:assignmentId/grading` | Chấm bài (màn hiện có)         | GV           |
+| `reports/students/:studentId`               | Quá trình học tập của học sinh | GV           |
+| `results`                                   | Kết quả học tập                | PH           |
+| `activities`                                | Hoạt động                      | PH           |
+| `activity-progress`                         | Tiến độ hoạt động              | PH           |
+| `class-results`                             | Kết quả trên lớp               | PH           |
+| `self-study-results`                        | Kết quả tự học                 | PH           |
 
 ## Nguồn sự thật
 

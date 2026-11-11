@@ -44,13 +44,13 @@ describe('SubjectList', () => {
     fixture.componentRef.setInput('activeId', 'LYTHPT');
   });
 
-  it('đối chứng dương: dạng list vẽ mỗi môn một mục kèm số đề', () => {
+  it('đối chứng dương: dạng list vẽ mỗi môn một mục, không kèm số đề', () => {
     fixture.detectChanges();
 
     const items = el().querySelectorAll('nav ol-sidebar-item');
     expect(items.length).toBe(3);
     expect(items[0].textContent).toContain('Toán');
-    expect(items[0].textContent).toContain('12');
+    expect(items[0].textContent).not.toContain('12');
     expect(el().querySelector('ol-select')).toBeNull();
   });
 
@@ -81,16 +81,16 @@ describe('SubjectList', () => {
     expect(items[2].getAttribute('title')).toBe('Giáo dục kinh tế và Pháp luật');
   });
 
-  it('dạng select: nhãn tuỳ chọn gồm tên và số đề, không vẽ cột list', () => {
+  it('dạng select: nhãn tuỳ chọn chỉ gồm tên môn, không vẽ cột list', () => {
     fixture.componentRef.setInput('layout', 'select');
     fixture.detectChanges();
 
     expect(el().querySelector('nav')).toBeNull();
     const select = fixture.debugElement.query(By.directive(OlSelect)).componentInstance as OlSelect;
     expect(select.options().map((o) => o.label)).toEqual([
-      'Toán (12)',
-      'Vật lí (5)',
-      'Giáo dục kinh tế và Pháp luật (3)',
+      'Toán',
+      'Vật lí',
+      'Giáo dục kinh tế và Pháp luật',
     ]);
     expect(select.value()).toBe('LYTHPT');
   });

@@ -58,7 +58,8 @@ describe('ChangelogModal', () => {
     expect(el().querySelectorAll('ol-accordion-item')).toHaveLength(releases.length);
     expect(dialog.textContent).toContain(`v${releases[0].version}`);
     expect(dialog.textContent).toContain(releases[0].summary);
-  });
+    // Mục mới nhất mở sẵn — nhật ký càng dài, dựng càng lâu; đo 6,1s khi máy tải cao (load 19).
+  }, 20_000);
 
   it('mỗi thay đổi hiện loại + nội dung + chi tiết + file đã sửa', async () => {
     await openAndLoad();
@@ -68,7 +69,7 @@ describe('ChangelogModal', () => {
     expect(text).toContain(first.files[0]);
     const detailed = (await loadReleases())[0].changes.find((c) => c.details?.length)!;
     expect(text).toContain(detailed.details![0]);
-  });
+  }, 20_000);
 
   it('ngày dạng dd/mm/yyyy', () => {
     expect(modal().formatDate('2026-10-06')).toBe('06/10/2026');

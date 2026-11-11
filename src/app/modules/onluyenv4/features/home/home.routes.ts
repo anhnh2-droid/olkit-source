@@ -26,8 +26,7 @@ export const HOME_SLUGS: Record<UserRole, string> = {
  * Mỗi route con có `canMatch` đúng vai: vai khác gõ thẳng URL thì rơi về
  * `forbidden` (khi `ROLE_GUARD_ENABLED` bật — xem `core/guards/role.guard.ts`).
  *
- * Giáo viên và phụ huynh chưa có trang chủ riêng → `PlaceholderPage`,
- * như mọi màn chưa dựng.
+ * Các vai chưa có trang chủ riêng → `PlaceholderPage`, như mọi màn chưa dựng.
  */
 export const HOME_ROUTES: Routes = [
   {
@@ -47,8 +46,7 @@ export const HOME_ROUTES: Routes = [
       {
         path: HOME_SLUGS.teacher,
         canMatch: [roleGuard(['teacher'])],
-        component: PlaceholderPage,
-        data: { title: 'Trang chủ giáo viên' },
+        loadComponent: () => import('./pages/home-teacher/home-teacher').then((m) => m.HomeTeacher),
       },
       {
         path: HOME_SLUGS.parent,

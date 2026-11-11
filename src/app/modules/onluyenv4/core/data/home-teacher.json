@@ -1,0 +1,276 @@
+{
+  "aiToolGroups": [
+    {
+      "id": "lesson-prep",
+      "title": "Soạn bài dạy",
+      "tools": [
+        {
+          "description": "Theo chương trình mới",
+          "id": "lesson-plan",
+          "icon": "solar_clipboard_list_bold_duotone",
+          "title": "Kế hoạch bài dạy"
+        },
+        {
+          "description": "Từ nội dung bài học",
+          "id": "mind-map",
+          "icon": "solar_graph_new_bold_duotone",
+          "title": "Tạo sơ đồ tư duy"
+        },
+        {
+          "description": "Gợi ý dẫn nhập",
+          "id": "lesson-opener",
+          "icon": "solar_lightbulb_bold_duotone",
+          "title": "Mở đầu bài học"
+        },
+        {
+          "description": "Minh họa cho slide",
+          "id": "make-image",
+          "icon": "solar_magic_stick_3_bold_duotone",
+          "title": "Tạo hình ảnh"
+        },
+        {
+          "description": "Audio bài giảng",
+          "id": "text-to-audio",
+          "icon": "solar_chat_round_bold_duotone",
+          "title": "Đọc văn bản"
+        },
+        {
+          "description": "Hoạt động trong lớp",
+          "id": "game-script",
+          "icon": "solar_magic_wand_2_bold_duotone",
+          "title": "Kịch bản trò chơi"
+        }
+      ]
+    },
+    {
+      "id": "assessment",
+      "title": "Kiểm tra, đánh giá",
+      "tools": [
+        {
+          "description": "Từ thư viện câu hỏi",
+          "id": "make-test",
+          "icon": "solar_clipboard_check_bold_duotone",
+          "title": "Tạo đề kiểm tra"
+        },
+        {
+          "description": "Theo nội dung bài",
+          "id": "discussion",
+          "icon": "solar_chat_round_dots_linear",
+          "title": "Câu hỏi thảo luận"
+        },
+        {
+          "description": "Gợi ý điểm và lỗi",
+          "id": "grade-essay",
+          "icon": "solar_clipboard_text_bold_duotone",
+          "title": "Chấm bài tự luận"
+        },
+        {
+          "description": "Ảnh thành văn bản",
+          "id": "ocr",
+          "icon": "solar_eye_bold",
+          "title": "Số hóa OCR"
+        },
+        {
+          "description": "Diễn đạt đơn giản",
+          "id": "explain",
+          "icon": "solar_question_circle_bold_duotone",
+          "title": "Giải nghĩa"
+        },
+        {
+          "description": "Theo chủ đề tương tự",
+          "id": "find-literature",
+          "icon": "solar_book_2_bold_duotone",
+          "title": "Tác phẩm văn học"
+        }
+      ]
+    },
+    {
+      "id": "class-report",
+      "title": "Báo cáo, quản lí lớp",
+      "tools": [
+        {
+          "description": "Từ sổ đầu bài",
+          "id": "weekly-report",
+          "icon": "solar_calendar_mark_bold_duotone",
+          "title": "Báo cáo theo tuần"
+        },
+        {
+          "description": "Cá nhân hóa",
+          "id": "student-comment",
+          "icon": "solar_notes_linear",
+          "title": "Nhận xét học sinh"
+        },
+        {
+          "description": "Biểu đồ theo lớp",
+          "id": "track-progress",
+          "icon": "solar_chart_2_bold_duotone",
+          "title": "Theo dõi tiến trình"
+        }
+      ]
+    }
+  ],
+  "assignmentCreations": [
+    {
+      "id": "exam-bank",
+      "label": "Ngân hàng đề",
+      "source": "Từ ngân hàng đề"
+    },
+    {
+      "id": "question-bank",
+      "label": "Câu hỏi",
+      "source": "Từ ngân hàng câu hỏi"
+    },
+    {
+      "id": "pdf",
+      "label": "PDF",
+      "source": "Từ PDF"
+    },
+    {
+      "id": "docx",
+      "label": "DOCX",
+      "source": "Từ DOCX"
+    }
+  ],
+  "assignments": [
+    {
+      "classSubject": "12A - Toán",
+      "dueInDays": 2,
+      "id": "a1",
+      "lessonTitle": "Bài 1. Tính đơn điệu của hàm số",
+      "submittedPercent": 40
+    },
+    {
+      "classSubject": "12A - Ngữ văn",
+      "dueInDays": 1,
+      "id": "a2",
+      "lessonTitle": "Xuân Tóc Đỏ cứu quốc",
+      "submittedPercent": 10
+    },
+    {
+      "classSubject": "11B - Toán",
+      "dueInDays": 4,
+      "id": "a3",
+      "lessonTitle": "Dãy số và cấp số cộng",
+      "submittedPercent": 25
+    },
+    {
+      "classSubject": "10C - Toán",
+      "dueInDays": -3,
+      "id": "a4",
+      "lessonTitle": "Mệnh đề và tập hợp",
+      "submittedPercent": 82
+    }
+  ],
+  "bannerSlides": [
+    {
+      "action": "Khám phá kho",
+      "description": "Bài giảng, đề và câu hỏi theo chương trình, dùng lại ngay cho lớp của bạn.",
+      "id": "ai-plan",
+      "tag": "Mới",
+      "title": "Xây dựng kế hoạch bài dạy đáp ứng Khung năng lực AI"
+    },
+    {
+      "action": "Xem bộ đề",
+      "description": "Đề chuẩn cấu trúc, có đáp án và ma trận.",
+      "id": "exam-bank",
+      "tag": "Bộ đề mới",
+      "title": "100 đề thi học kì 2 năm học 2025-2026"
+    }
+  ],
+  "classActivities": [
+    {
+      "description": "Học sinh bình chọn",
+      "id": "race-score",
+      "title": "Chấm điểm thi đua"
+    },
+    {
+      "description": "Học sinh quét mã tham gia",
+      "id": "quick-answer",
+      "title": "Trả lời nhanh"
+    },
+    {
+      "description": "Ai nhanh hơn",
+      "id": "game",
+      "title": "Trò chơi"
+    },
+    {
+      "description": "Thu thập ý kiến học sinh",
+      "id": "survey",
+      "title": "Khảo sát lớp học"
+    }
+  ],
+  "resourceCategories": [
+    {
+      "count": 412,
+      "icon": "solar_book_bold",
+      "id": "lecture",
+      "title": "Bài giảng",
+      "tone": "brand",
+      "unit": "bài giảng"
+    },
+    {
+      "count": 286,
+      "icon": "solar_videocamera_bold_duotone",
+      "id": "video",
+      "title": "Video",
+      "tone": "danger",
+      "unit": "video"
+    },
+    {
+      "count": 348,
+      "icon": "solar_document_bold",
+      "id": "document",
+      "title": "Tài liệu",
+      "tone": "brand",
+      "unit": "tài liệu"
+    },
+    {
+      "count": 174,
+      "icon": "solar_gallery_bold",
+      "id": "image",
+      "title": "Hình ảnh",
+      "tone": "success",
+      "unit": "hình ảnh"
+    },
+    {
+      "count": 92,
+      "icon": "solar_link_bold",
+      "id": "link",
+      "title": "Link",
+      "tone": "brand",
+      "unit": "link"
+    },
+    {
+      "count": 68,
+      "icon": "solar_music_note_bold",
+      "id": "audio",
+      "title": "Âm thanh",
+      "tone": "warning",
+      "unit": "bản ghi âm"
+    },
+    {
+      "count": 46,
+      "icon": "solar_box_bold",
+      "id": "arvr",
+      "title": "Nhúng (AR/VR)",
+      "tone": "info",
+      "unit": "bản nhúng"
+    },
+    {
+      "count": 58,
+      "icon": "solar_book_bookmark_bold",
+      "id": "flipbook",
+      "title": "Flipbook",
+      "tone": "brand",
+      "unit": "flipbook"
+    },
+    {
+      "count": 132,
+      "icon": "solar_clipboard_text_bold",
+      "id": "exam",
+      "title": "Đề thi",
+      "tone": "danger",
+      "unit": "đề thi"
+    }
+  ]
+}

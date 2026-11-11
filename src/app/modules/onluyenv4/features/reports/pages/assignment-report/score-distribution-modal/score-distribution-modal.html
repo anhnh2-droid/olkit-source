@@ -1,0 +1,52 @@
+<!-- Figma 375:2600 không có chân "Đóng" — đóng bằng nút × hoặc Esc -->
+<ol-modal class="[&_[footer-frame]]:hidden" [(isOpen)]="isOpen" title="Phổ điểm" size="lg">
+  @if (row(); as r) {
+    <div class="flex flex-col gap-5">
+      <div class="flex items-end justify-between gap-4">
+        <div class="flex min-w-0 flex-col gap-0.5">
+          <p class="text-base font-semibold text-heading">{{ r.assignment.title }}</p>
+          <p class="text-xs text-body-subtle">{{ summary() }}</p>
+        </div>
+        <div class="flex shrink-0 flex-col items-end">
+          <span class="text-xs font-medium text-body-subtle">Điểm TB</span>
+          <span class="text-[28px] font-bold leading-[34px] text-fg-brand">{{ average() }}</span>
+        </div>
+      </div>
+
+      @if (dist()?.scoredCount) {
+        <!-- 10 cột cao tối đa 200px như Figma 375:2627; khối hẹp co bề ngang cột -->
+        <div class="grid grid-cols-10 gap-2" role="list" aria-label="Phổ điểm theo khoảng">
+          @for (b of bars(); track b.label) {
+            <div
+              class="flex flex-col items-center gap-2.5"
+              role="listitem"
+              [attr.aria-label]="b.aria"
+            >
+              <div
+                class="relative flex h-50 w-full max-w-10 items-end overflow-hidden rounded-md bg-neutral-secondary-medium"
+              >
+                @if (b.count) {
+                  <div
+                    class="flex w-full items-start justify-center rounded-md bg-brand-soft pt-2 text-[13px] font-semibold text-fg-brand"
+                    [style.height.px]="b.height"
+                  >
+                    {{ b.count }}
+                  </div>
+                }
+              </div>
+              <span class="text-xs font-medium text-body-subtle" aria-hidden="true">{{
+                b.label
+              }}</span>
+            </div>
+          }
+        </div>
+      } @else {
+        <p
+          class="rounded-md bg-neutral-secondary-medium px-4 py-8 text-center text-sm text-body-subtle"
+        >
+          Bài này chưa có bài làm nào được chấm điểm.
+        </p>
+      }
+    </div>
+  }
+</ol-modal>

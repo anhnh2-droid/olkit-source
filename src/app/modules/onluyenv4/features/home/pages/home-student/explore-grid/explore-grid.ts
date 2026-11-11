@@ -113,6 +113,7 @@ export const EXPLORE_DEFAULT_ITEMS: ExploreItem[] = [
   standalone: true,
   imports: [ExploreCard],
   templateUrl: './explore-grid.html',
+  styleUrl: './explore-grid.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ExploreGrid {
@@ -124,6 +125,14 @@ export class ExploreGrid {
 
   /** Bấm nút ghim trên một thẻ. */
   readonly pinToggle = output<string>();
+
+  /**
+   * Bấm nút "Hướng dẫn sử dụng" ở đầu khối.
+   *
+   * Trang chủ nối sang modal onboarding: mở lại từ màn 1, không ảnh
+   * hưởng trạng thái hoàn tất (modal tự lo phần đó).
+   */
+  readonly guideClick = output<void>();
 
   /**
    * Thẻ đã ghim lên đầu, giữ nguyên thứ tự tương đối trong từng nhóm.

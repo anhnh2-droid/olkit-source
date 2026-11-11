@@ -68,7 +68,7 @@
         Thông báo nằm TRONG dropdown, không phải nút chết ở ngoài.
         `appendTo="body"` mặc định nên panel thoát khỏi `overflow` của header.
       -->
-    <ol-dropdown placement="bottom-end" menuClass="w-80 !rounded-lg mt-2">
+    <ol-dropdown placement="bottom-end" menuClass="w-[26rem] max-w-[calc(100vw-2rem)] !rounded-lg mt-2" [(isOpen)]="notifOpen">
       <button
         trigger
         type="button"
@@ -99,57 +99,83 @@
         }
       </button>
 
-      <div class="p-1">
-        <div class="flex items-center justify-between px-2.5 py-2">
-          <span class="text-sm font-semibold text-heading">Thông báo</span>
-          @if (unreadCount() > 0) {
-            <button
-              type="button"
-              class="cursor-pointer text-xs font-medium text-fg-brand hover:underline"
-              (click)="markAllRead()"
-            >
-              Đánh dấu đã đọc
-            </button>
+      <div class="px-4 pb-3 pt-4">
+        <h2 class="text-xl font-bold text-heading">Thông báo</h2>
+
+        <div class="max-h-[60vh] overflow-y-auto">
+          @if (todayNotifications().length > 0) {
+            <p class="pb-1 pt-3 text-xs font-bold text-[#3444E3]">HÔM NAY</p>
+            <ul>
+              @for (n of todayNotifications(); track n.id) {
+                <li class="border-b border-default-subtle last:border-b-0">
+                  <ng-container
+                    [ngTemplateOutlet]="notifItem"
+                    [ngTemplateOutletContext]="{ $implicit: n }"
+                  />
+                </li>
+              }
+            </ul>
+          }
+          @if (earlierNotifications().length > 0) {
+            <p class="pb-1 pt-3 text-xs font-bold text-[#3444E3]">TRƯỚC ĐÓ</p>
+            <ul>
+              @for (n of earlierNotifications(); track n.id) {
+                <li class="border-b border-default-subtle last:border-b-0">
+                  <ng-container
+                    [ngTemplateOutlet]="notifItem"
+                    [ngTemplateOutletContext]="{ $implicit: n }"
+                  />
+                </li>
+              }
+            </ul>
+          }
+          @if (notifications().length === 0) {
+            <p class="py-6 text-center text-xs text-body-subtle">Chưa có thông báo nào</p>
           }
         </div>
 
-        <ul class="max-h-80 overflow-y-auto">
-          @for (n of notifications(); track n.id) {
-            <li>
-              <button
-                type="button"
-                class="flex w-full cursor-pointer items-start gap-2.5 rounded-md p-2.5 text-start transition-colors hover:bg-neutral-secondary"
-                (click)="markRead(n.id)"
-              >
-                <span
-                  class="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md bg-brand-softer text-fg-brand"
-                >
-                  <ol-icon name="solar_bell_bold_duotone" size="sm" />
-                </span>
-                <span class="min-w-0 flex-1">
-                  <span
-                    class="block truncate text-xs"
-                    [class]="n.isRead ? 'font-normal text-body' : 'font-semibold text-heading'"
-                  >
-                    {{ n.title }}
-                  </span>
-                  <span class="mt-0.5 block text-2xs text-body-subtle">{{
-                    n.time * 1000 | date: 'HH:mm · dd/MM'
-                  }}</span>
-                </span>
-                @if (!n.isRead) {
-                  <span
-                    class="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand"
-                    aria-hidden="true"
-                  ></span>
-                }
-              </button>
-            </li>
-          } @empty {
-            <li class="px-2.5 py-6 text-center text-xs text-body-subtle">Chưa có thông báo nào</li>
-          }
-        </ul>
+        @if (notifications().length > 0) {
+          <div class="flex justify-center pt-3">
+            <ol-button color="secondary" (btnClick)="notifOpen.set(false)">Xem tất cả thông báo</ol-button>
+          </div>
+        }
       </div>
+
+      <!--
+        Một tin: tiêu đề + thời gian + chấm chưa đọc cùng một hàng, dưới là
+        dòng chi tiết và (nếu có) hạn nộp. Không còn ô icon chuông như bản cũ
+        — ảnh thiết kế không có icon. Chấm xanh giữ hàng thẳng kể cả tin đã
+        đọc (chấm trong suốt) để thời gian các tin thẳng cột nhau.
+      -->
+      <ng-template #notifItem let-n>
+        <button
+          type="button"
+          class="flex w-full cursor-pointer items-start gap-2 px-1 py-3 text-start transition-colors hover:bg-neutral-secondary"
+          (click)="markRead(n.id)"
+        >
+          <span class="min-w-0 flex-1">
+            <span class="flex items-start gap-2">
+              <span class="flex-1 text-sm font-semibold text-heading">{{ n.title }}</span>
+              <span class="shrink-0 text-xs text-body-subtle">{{ timeLabel(n) }}</span>
+              <!--
+                Chấm chưa đọc màu #3444E3 đo từ ảnh thiết kế — KHÔNG dùng
+                token brand (#2b4182, đậm hơn hẳn). Tin đã đọc giữ một
+                khoảng trống cùng cỡ (không bo, không màu) để thời gian các
+                tin thẳng cột nhau.
+              -->
+              @if (!n.isRead) {
+                <span class="mt-1 size-2 shrink-0 rounded-full bg-[#3444E3]" aria-hidden="true"></span>
+              } @else {
+                <span class="mt-1 size-2 shrink-0" aria-hidden="true"></span>
+              }
+            </span>
+            <span class="mt-1 block text-xs text-body-subtle">{{ n.content }}</span>
+            @if (n.deadline) {
+              <span class="mt-0.5 block text-xs text-body-subtle">{{ n.deadline }}</span>
+            }
+          </span>
+        </button>
+      </ng-template>
     </ol-dropdown>
   </ng-template>
 </ol-app-header>

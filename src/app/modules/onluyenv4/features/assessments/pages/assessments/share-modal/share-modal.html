@@ -1,0 +1,25 @@
+<ol-modal [(isOpen)]="isOpen" title="Giao bài thành công" size="base">
+  @if (message(); as m) {
+    <div class="flex flex-col gap-6">
+      <p class="text-base text-body">{{ m.intro }}</p>
+
+      <!-- Nội dung tin nhắn: nền brand nhạt, vạch trái brand (Figma `755:10182`) -->
+      <div
+        class="flex flex-col gap-2.5 rounded border-l-4 border-brand bg-brand-softer px-5 py-4 text-sm text-heading"
+      >
+        <p><span class="font-semibold">Tên:</span> {{ m.name }}</p>
+        <p><span class="font-semibold">Thời hạn:</span> {{ m.deadline }}</p>
+        <p class="break-all"><span class="font-semibold">Link:</span> {{ m.link }}</p>
+        <p class="text-body italic">{{ m.outro }}</p>
+      </div>
+    </div>
+  }
+
+  <!-- Chân popup: chỉ nút Copy rộng hết (Figma `755:10187`), không có nút "Đóng" -->
+  <div footer class="w-full">
+    <ol-button class="block w-full [&>button]:w-full" color="brand" (btnClick)="copy()">
+      <ol-icon leftIcon [name]="copyIcon" [size]="16" />
+      Copy
+    </ol-button>
+  </div>
+</ol-modal>

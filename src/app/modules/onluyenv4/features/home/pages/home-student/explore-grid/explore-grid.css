@@ -1,0 +1,72 @@
+/*
+ * Nút "Hướng dẫn sử dụng" — kiểu ghost nhẹ theo spec: không nền, chữ
+ * 14px, hover nền xanh nhạt. KHÔNG dùng `ol-button` color ghost ở đây
+ * vì ghost của nó hover nền xám neutral, lệch spec (hover xanh nhạt).
+ *
+ * Class `onboarding-guide-pulse` do modal onboarding gắn vào nút khi
+ * đóng (xem `onboarding-modal.ts`): một vòng ring như mock, tắt dưới
+ * `prefers-reduced-motion`.
+ */
+.onboarding-guide-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  margin: 0;
+  padding: 0 10px 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-body-subtle, #5a6480);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.onboarding-guide-button:hover {
+  background: var(--color-brand-50, #eef4ff);
+  color: var(--color-brand-700, #1c398e);
+}
+
+.onboarding-guide-mark {
+  flex: none;
+  font-weight: 700;
+}
+
+.onboarding-guide-button::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 12px;
+  border: 2px solid #155dfc;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.onboarding-guide-pulse::after {
+  animation: onboarding-guide-ring 0.9s ease-out 1;
+}
+
+@keyframes onboarding-guide-ring {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onboarding-guide-pulse::after {
+    animation: none;
+  }
+}

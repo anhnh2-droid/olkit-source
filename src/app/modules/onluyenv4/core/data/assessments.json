@@ -1,0 +1,428 @@
+{
+  "classes": [
+    {
+      "id": "12t-zh",
+      "name": "12-T",
+      "grade": 12,
+      "subject": "Tiếng Trung",
+      "tasks": [
+        {
+          "id": "zh-1",
+          "title": "Tạo từ ngân hàng câu hỏi",
+          "source": "pdf",
+          "assignedHoursAgo": 100,
+          "dueInHours": -4,
+          "submitted": 1,
+          "total": 5,
+          "graded": 1,
+          "durationMinutes": 15,
+          "questionCount": 20,
+          "retake": true
+        },
+        {
+          "id": "zh-2",
+          "title": "Tạo đề có bài nghe",
+          "source": "library",
+          "assignedHoursAgo": 150,
+          "dueInHours": 120,
+          "submitted": 1,
+          "total": 5,
+          "durationMinutes": null,
+          "questionCount": 10
+        },
+        {
+          "id": "zh-3",
+          "title": "vài dạng template",
+          "source": "camera",
+          "assignedHoursAgo": 140,
+          "dueInHours": 121,
+          "submitted": 1,
+          "total": 5,
+          "durationMinutes": 45,
+          "questionCount": 25
+        },
+        {
+          "id": "12t-zh-x1",
+          "title": "Luyện nghe HSK 3 — đề số 2",
+          "source": "library",
+          "assignedHoursAgo": 60,
+          "dueInHours": 72,
+          "submitted": 2,
+          "total": 5,
+          "durationMinutes": 30,
+          "questionCount": 20
+        },
+        {
+          "id": "12t-zh-x2",
+          "title": "Từ vựng chủ đề gia đình",
+          "source": "bank",
+          "assignedHoursAgo": 90,
+          "dueInHours": 96,
+          "submitted": 3,
+          "total": 5,
+          "durationMinutes": null,
+          "questionCount": 20
+        }
+      ]
+    },
+    {
+      "id": "12t-lit",
+      "name": "12-T",
+      "grade": 12,
+      "subject": "Ngữ văn",
+      "tasks": [
+        {
+          "id": "lit-1",
+          "title": "Tạo từ ngân hàng câu hỏi",
+          "source": "library",
+          "assignedHoursAgo": 100,
+          "dueInHours": -4,
+          "submitted": 1,
+          "total": 5,
+          "graded": 1,
+          "durationMinutes": 30,
+          "questionCount": 15,
+          "retake": true
+        },
+        {
+          "id": "lit-2",
+          "title": "Tạo đề có bài nghe",
+          "source": "shared-file",
+          "assignedHoursAgo": 150,
+          "dueInHours": 120,
+          "submitted": 1,
+          "total": 5,
+          "durationMinutes": null,
+          "questionCount": 30
+        },
+        {
+          "id": "lit-3",
+          "title": "Tạo đề có bài nghe",
+          "source": "docx",
+          "assignedHoursAgo": 150,
+          "dueInHours": 120,
+          "submitted": 1,
+          "total": 5,
+          "durationMinutes": 15,
+          "questionCount": 12
+        },
+        {
+          "id": "12t-lit-x1",
+          "title": "Nghị luận xã hội — tự luận",
+          "source": "pdf",
+          "assignedHoursAgo": 70,
+          "dueInHours": 48,
+          "submitted": 1,
+          "total": 5,
+          "durationMinutes": 45,
+          "questionCount": 20,
+          "graded": 0
+        },
+        {
+          "id": "12t-lit-x2",
+          "title": "Đọc hiểu văn bản thơ",
+          "source": "library",
+          "assignedHoursAgo": 120,
+          "dueInHours": 100,
+          "submitted": 4,
+          "total": 5,
+          "durationMinutes": 30,
+          "questionCount": 20
+        }
+      ]
+    },
+    {
+      "id": "5a-math",
+      "name": "5-A",
+      "grade": 5,
+      "subject": "Toán",
+      "tasks": [
+        {
+          "id": "5a-1",
+          "title": "tiểu học có rive",
+          "source": "bank",
+          "assignedHoursAgo": 22,
+          "dueInHours": 176,
+          "submitted": 1,
+          "total": 5,
+          "durationMinutes": 45,
+          "questionCount": 20,
+          "retake": true
+        },
+        {
+          "id": "5a-2",
+          "title": "KNTT_Bài 4 tieuhoc",
+          "source": "library",
+          "assignedHoursAgo": 23,
+          "dueInHours": 176,
+          "submitted": 1,
+          "total": 5,
+          "durationMinutes": null,
+          "questionCount": 10
+        },
+        {
+          "id": "5a-3",
+          "title": "KNTT5_EN",
+          "source": "library",
+          "assignedHoursAgo": 42,
+          "dueInHours": 175,
+          "submitted": 1,
+          "total": 5,
+          "durationMinutes": 30,
+          "questionCount": 25
+        },
+        {
+          "id": "5a-math-x1",
+          "title": "Phân số — luyện tập tổng hợp",
+          "source": "bank",
+          "assignedHoursAgo": 30,
+          "dueInHours": 140,
+          "submitted": 2,
+          "total": 5,
+          "durationMinutes": 15,
+          "questionCount": 20
+        },
+        {
+          "id": "5a-math-x2",
+          "title": "Hình chữ nhật, hình vuông",
+          "source": "camera",
+          "assignedHoursAgo": 48,
+          "dueInHours": 110,
+          "submitted": 0,
+          "total": 5,
+          "durationMinutes": null,
+          "questionCount": 20
+        }
+      ]
+    },
+    {
+      "id": "12t-math",
+      "name": "12-T",
+      "grade": 12,
+      "subject": "Toán",
+      "tasks": [
+        {
+          "id": "m-1",
+          "title": "PDF Tự luận",
+          "source": "pdf",
+          "sourceLabel": "PDF 2025",
+          "assignedHoursAgo": 65,
+          "dueInHours": 168,
+          "submitted": 1,
+          "total": 5,
+          "durationMinutes": 15,
+          "questionCount": 15,
+          "retake": true
+        },
+        {
+          "id": "m-2",
+          "title": "Song ngữ - EN",
+          "source": "library",
+          "assignedHoursAgo": 450,
+          "dueInHours": -2,
+          "submitted": 1,
+          "total": 5,
+          "durationMinutes": null,
+          "questionCount": 30,
+          "bilingual": true
+        },
+        {
+          "id": "m-3",
+          "title": "Tạo từ ngân hàng câu hỏi",
+          "source": "library",
+          "assignedHoursAgo": 100,
+          "dueInHours": -4,
+          "submitted": 1,
+          "total": 5,
+          "graded": 1,
+          "durationMinutes": 45,
+          "questionCount": 12
+        },
+        {
+          "id": "12t-math-x1",
+          "title": "Nguyên hàm — trắc nghiệm",
+          "source": "library",
+          "assignedHoursAgo": 36,
+          "dueInHours": 80,
+          "submitted": 3,
+          "total": 5,
+          "durationMinutes": 45,
+          "questionCount": 20
+        },
+        {
+          "id": "12t-math-x2",
+          "title": "Tích phân — tự luận",
+          "source": "docx",
+          "assignedHoursAgo": 20,
+          "dueInHours": 130,
+          "submitted": 1,
+          "total": 5,
+          "durationMinutes": 90,
+          "questionCount": 20,
+          "graded": 1
+        }
+      ]
+    },
+    {
+      "id": "12cp-math",
+      "name": "12-CP",
+      "grade": 12,
+      "subject": "Toán",
+      "tasks": [
+        {
+          "id": "cp-1",
+          "title": "Bài 1. Tính đơn điệu và cực trị",
+          "source": "bank",
+          "assignedHoursAgo": 30,
+          "dueInHours": 48,
+          "submitted": 18,
+          "total": 32,
+          "durationMinutes": 30,
+          "questionCount": 20,
+          "retake": true
+        },
+        {
+          "id": "cp-2",
+          "title": "Bài 2. Giá trị lớn nhất, nhỏ nhất",
+          "source": "pdf",
+          "assignedHoursAgo": 8,
+          "dueInHours": 70,
+          "submitted": 6,
+          "total": 32,
+          "graded": 0,
+          "durationMinutes": null,
+          "questionCount": 10
+        }
+      ]
+    },
+    {
+      "id": "11b-phys",
+      "name": "11-B",
+      "grade": 11,
+      "subject": "Vật lí",
+      "tasks": [
+        {
+          "id": "phys-1",
+          "title": "Dao động điều hoà — tự luận",
+          "source": "camera",
+          "assignedHoursAgo": 200,
+          "dueInHours": -30,
+          "submitted": 28,
+          "total": 30,
+          "graded": 28,
+          "durationMinutes": 15,
+          "questionCount": 25
+        },
+        {
+          "id": "phys-2",
+          "title": "Sóng cơ — trắc nghiệm",
+          "source": "bank",
+          "assignedHoursAgo": 12,
+          "dueInHours": 60,
+          "submitted": 4,
+          "total": 30,
+          "durationMinutes": 45,
+          "questionCount": 15,
+          "retake": true
+        }
+      ]
+    },
+    {
+      "id": "10c-eng",
+      "name": "10-C",
+      "grade": 10,
+      "subject": "Tiếng Anh",
+      "tasks": [
+        {
+          "id": "eng-1",
+          "title": "Unit 3 — Listening",
+          "source": "shared-file",
+          "assignedHoursAgo": 50,
+          "dueInHours": 22,
+          "submitted": 15,
+          "total": 35,
+          "durationMinutes": null,
+          "questionCount": 30,
+          "bilingual": true
+        },
+        {
+          "id": "eng-2",
+          "title": "Unit 3 — Writing",
+          "source": "docx",
+          "assignedHoursAgo": 50,
+          "dueInHours": 94,
+          "submitted": 9,
+          "total": 35,
+          "graded": 3,
+          "durationMinutes": 30,
+          "questionCount": 12
+        }
+      ]
+    },
+    {
+      "id": "9a-chem",
+      "name": "9-A",
+      "grade": 9,
+      "subject": "Hoá học",
+      "tasks": [
+        {
+          "id": "chem-1",
+          "title": "Ôn tập chương 1",
+          "source": "library",
+          "assignedHoursAgo": 300,
+          "dueInHours": -100,
+          "submitted": 33,
+          "total": 33,
+          "durationMinutes": 15,
+          "questionCount": 20,
+          "retake": true
+        }
+      ]
+    },
+    {
+      "id": "6a-geo",
+      "name": "6-A",
+      "grade": 6,
+      "subject": "Địa lí",
+      "tasks": []
+    }
+  ],
+  "studentNames": [
+    "Demo - Hiền",
+    "Mark Lee",
+    "Bùi Minh Nghĩa",
+    "Vũ Văn Thuận",
+    "Trần Quang Trung",
+    "Nguyễn Thu Hà",
+    "Lê Minh Anh",
+    "Phạm Gia Bảo",
+    "Đỗ Khánh Linh",
+    "Hoàng Đức Huy",
+    "Vũ Thanh Mai",
+    "Đặng Quốc Việt",
+    "Bùi Ngọc Ánh",
+    "Ngô Tuấn Kiệt",
+    "Dương Hải Yến",
+    "Lý Hoàng Nam",
+    "Trịnh Bảo Ngọc",
+    "Phan Đức Thắng",
+    "Mai Phương Thảo",
+    "Tạ Minh Khôi",
+    "Hồ Gia Hân",
+    "Chu Đức Anh",
+    "Lương Thị Hoa",
+    "Kiều Văn Long",
+    "Đinh Thu Trang",
+    "Cao Nhật Minh",
+    "Tô Hồng Nhung",
+    "Quách Văn Tài",
+    "Võ Thị Lan",
+    "Nghiêm Xuân Bách",
+    "Hà Minh Châu",
+    "Lâm Quỳnh Như",
+    "Phùng Văn Đạt",
+    "Vương Thảo Vy",
+    "Doãn Gia Khang"
+  ],
+  "breakdownSubjects": ["Toán", "Ngữ văn", "Tiếng Anh", "Hoá học", "Vật lí", "Sinh học", "Lịch sử"]
+}

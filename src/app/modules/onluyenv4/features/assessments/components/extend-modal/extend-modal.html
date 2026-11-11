@@ -1,0 +1,72 @@
+<ol-modal [(isOpen)]="isOpen" [title]="title()" size="sm">
+  <div class="flex flex-col gap-4">
+    <!-- Ngày bắt đầu: ngày + giờ -->
+    <fieldset class="flex flex-col gap-2">
+      <legend class="mb-2 text-sm font-medium text-heading">Ngày bắt đầu</legend>
+      <div class="grid grid-cols-[1fr_8.5rem] gap-2">
+        <ol-datepicker
+          format="DD-MM-YYYY"
+          [clearable]="false"
+          [value]="startDay()"
+          (valueChange)="startDay.set($event)"
+        />
+        <ol-timepicker
+          ariaLabel="Giờ bắt đầu"
+          [value]="startTime()"
+          (valueChange)="startTime.set($event)"
+        />
+      </div>
+    </fieldset>
+
+    <!-- Ngày kết thúc: ngày + giờ, lỗi khi không sau ngày bắt đầu -->
+    <fieldset class="flex flex-col gap-2">
+      <legend class="mb-2 text-sm font-medium text-heading">Ngày kết thúc</legend>
+      <div class="grid grid-cols-[1fr_8.5rem] gap-2">
+        <ol-datepicker
+          format="DD-MM-YYYY"
+          [clearable]="false"
+          [state]="endError() ? 'error' : 'default'"
+          [value]="endDay()"
+          (valueChange)="endDay.set($event)"
+        />
+        <ol-timepicker
+          ariaLabel="Giờ kết thúc"
+          [value]="endTime()"
+          (valueChange)="endTime.set($event)"
+        />
+      </div>
+      @if (endError()) {
+        <p class="text-sm text-fg-danger" role="alert">{{ endError() }}</p>
+      }
+    </fieldset>
+
+    <ol-select
+      label="Học sinh được giao bài tập"
+      [options]="audienceOptions"
+      [searchable]="false"
+      [clearable]="false"
+      [value]="audience()"
+      (valueChange)="audience.set($event)"
+    />
+
+    <ol-select
+      label="Xem kết quả"
+      [options]="resultOptions"
+      [searchable]="false"
+      [clearable]="false"
+      [value]="showResult()"
+      (valueChange)="showResult.set($event)"
+    />
+
+    <ol-toggle
+      label="Cho phép làm lại nhiều lần"
+      [justifyBetween]="true"
+      [checked]="retake()"
+      (checkedChange)="retake.set($event)"
+    />
+  </div>
+
+  <div footer>
+    <ol-button color="brand" [disabled]="!canSave()" (btnClick)="save()">Giao bài</ol-button>
+  </div>
+</ol-modal>

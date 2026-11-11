@@ -26,7 +26,6 @@ describe('TestFilters', () => {
     fixture.componentRef.setInput('filters', { ...DEFAULT_FILTERS, ...filters });
     fixture.componentRef.setInput('provinces', TESTS.provinces);
     fixture.componentRef.setInput('groups', TESTS.testGroups);
-    fixture.componentRef.setInput('total', 412);
     fixture.detectChanges();
     // `ngModel` của ô tìm ghi giá trị đầu bằng microtask — chờ xong rồi mới gõ.
     await fixture.whenStable();
@@ -35,7 +34,7 @@ describe('TestFilters', () => {
     fixture.componentInstance.filtersChange.subscribe((c) => emitted.push(c));
   }
 
-  /** Chữ trên ba nút mở bộ lọc, theo thứ tự Tỉnh · Nhóm đề · Trạng thái. */
+  /** Chữ trên ba nút mở bộ lọc: chỉ tên trường, theo thứ tự Tỉnh thành · Nhóm đề · Trạng thái. */
   const triggers = () =>
     [...el.querySelectorAll('ol-dropdown button[aria-haspopup]')].map((b) => b.textContent!.trim());
   const chip = (name: string, label: string) =>
@@ -50,28 +49,20 @@ describe('TestFilters', () => {
     fixture.detectChanges();
   }
 
-  it('đối chứng dương: bộ lọc mặc định hiện "Mặc định"/"Tất cả" và tổng số đề', async () => {
+  it('đối chứng dương: ba nút lọc chỉ hiện tên trường, không hiện tổng số đề', async () => {
     await render();
-    expect(triggers()).toEqual(['Tỉnh: Mặc định', 'Nhóm đề: Tất cả', 'Trạng thái: Tất cả']);
-    expect(el.textContent).toMatch(/412\s*đề/);
+    expect(triggers()).toEqual(['Tỉnh thành', 'Nhóm đề', 'Trạng thái']);
+    expect(el.textContent).not.toMatch(/412\s*đề/);
     // Mỗi tỉnh một chip, cộng chip "Mặc định" ở đầu.
     expect(el.querySelectorAll('input[name="province"]')).toHaveLength(TESTS.provinces.length + 1);
   });
 
-  it('nhãn nút theo bộ lọc đang chọn; mã tỉnh lạ thì về "Mặc định"', async () => {
+  it('nhãn nút không đổi theo bộ lọc đang chọn; chip tỉnh đang chọn vẫn được đánh dấu', async () => {
     await render({ province: '1', group: 'CUOI_HK1', status: TestStatus.Doing });
-    expect(triggers()).toEqual([
-      'Tỉnh: Hà Nội',
-      'Nhóm đề: Đề cuối học kì 1',
-      'Trạng thái: Đang làm',
-    ]);
+    expect(triggers()).toEqual(['Tỉnh thành', 'Nhóm đề', 'Trạng thái']);
     expect((chip('province', 'Hà Nội').querySelector('input') as HTMLInputElement).checked).toBe(
       true,
     );
-
-    fixture.componentRef.setInput('filters', { ...DEFAULT_FILTERS, province: '999' });
-    fixture.detectChanges();
-    expect(triggers()[0]).toBe('Tỉnh: Mặc định');
   });
 
   it('bấm chip tỉnh / nhóm đề phát đúng mã; mục trạng thái phát mã, "Tất cả" phát null', async () => {
@@ -110,6 +101,23 @@ describe('TestFilters', () => {
     expect((el.querySelector('input[type="search"]') as HTMLInputElement).value).toBe('chuyên đề');
     type('');
     expect(emitted).toEqual([{ q: '' }]);
+  });
+
+  it('nút "Xóa bộ lọc" chỉ hiện khi có lọc; bấm thì phát xóa hết', async () => {
+    await render();
+    expect(el.textContent).not.toContain('Xóa bộ lọc');
+
+    await render({ province: '1', group: 'CUOI_HK1', status: TestStatus.Doing, q: 'cuoi ki' });
+    const clearBtn = [...el.querySelectorAll('button')].find(
+      (b) => b.textContent?.trim() === 'Xóa bộ lọc',
+    ) as HTMLButtonElement;
+    expect(clearBtn).toBeDefined();
+    clearBtn.click();
+    expect(emitted).toEqual([{ province: '', group: '', status: null, q: '' }]);
+    // ngModel của ô tìm ghi giá trị bằng microtask, như lúc render ban đầu.
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect((el.querySelector('input[type="search"]') as HTMLInputElement).value).toBe('');
   });
 
   it('bấm "Bảng" ở nút đổi kiểu xem phát view = table', async () => {

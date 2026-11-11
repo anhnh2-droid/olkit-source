@@ -1,7 +1,7 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { OlIcon, OlIconShape } from '@edmicro/olkit-icons';;
+import { OlIcon, OlIconShape } from '@edmicro/olkit-icons';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { HomeroomKpiCard } from './homeroom-kpi-card';
 
@@ -69,8 +69,8 @@ describe('HomeroomKpiCard', () => {
     render();
     const icon = fixture.debugElement.query(By.directive(OlIcon));
     const inst = icon.componentInstance as OlIcon;
-    expect(inst.name()).toBe('solar:danger-triangle-bold');
-    expect(inst.size()).toBe(36);
+    expect(inst.name).toBe('solar:danger-triangle-bold');
+    expect(inst.size).toBe(36);
     expect((icon.nativeElement as HTMLElement).classList).toContain('text-fg-danger');
     expect(fixture.debugElement.query(By.directive(OlIconShape))).toBeNull();
   });

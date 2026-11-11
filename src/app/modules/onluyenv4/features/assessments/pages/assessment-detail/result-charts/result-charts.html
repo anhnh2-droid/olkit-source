@@ -1,0 +1,41 @@
+<div class="@container flex flex-col gap-4">
+  <div class="grid grid-cols-1 gap-4 @[900px]:grid-cols-[minmax(0,2.2fr)_minmax(0,1fr)]">
+    <div class="min-w-0">
+      <ol-chart
+        type="bar"
+        title="Tỉ lệ làm đúng theo học sinh"
+        [headingLevel]="3"
+        [subtitle]="rateSubtitle()"
+        [categories]="names()"
+        [series]="rateSeries()"
+        [max]="100"
+        unit="%"
+        [showLegend]="false"
+        [height]="240"
+      />
+    </div>
+    <div class="min-w-0">
+      <ol-chart
+        type="gauge"
+        title="Tỉ lệ nộp bài"
+        [headingLevel]="3"
+        [subtitle]="submitSubtitle()"
+        [value]="submitRate()"
+        [max]="100"
+        unit="%"
+        [height]="240"
+      />
+    </div>
+  </div>
+
+  <div class="min-w-0">
+    <ol-chart
+      type="stacked-bar"
+      title="Tỉ lệ đúng sai"
+      [headingLevel]="3"
+      [categories]="breakdown().subjects"
+      [series]="breakdownSeries()"
+      [height]="280"
+    />
+  </div>
+</div>

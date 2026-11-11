@@ -1,0 +1,37 @@
+/**
+ * Hoạt hoạ mascot hero màn Kiểm tra — theo mẫu `home-hero.css`.
+ *
+ * Chỉ dùng `transform`: trình duyệt chạy trên GPU mà không tính lại bố cục.
+ * `will-change` nâng mascot lên lớp riêng để mỗi khung hình không vẽ lại cả hero.
+ */
+
+/* Mascot nhấp nhô. Biên độ 7px trên chiều cao ~244px ở slot w-80 ≈ 3% — đủ
+   thấy là đang "thở", chưa tới mức làm người đọc mất tập trung khỏi phần chữ. */
+@keyframes test-hero-mascot-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.test-mascot {
+  animation: test-hero-mascot-float 3s ease-in-out infinite;
+  will-change: transform;
+}
+
+/**
+ * Tắt hoạt hoạ cho người dùng đã chọn giảm chuyển động.
+ *
+ * Dùng `0.01ms` chứ không `none`: hoạt hoạ vẫn chạy xong đúng một lần nên
+ * trạng thái cuối được giữ. (Khối tương tự trong `animations.css` của olkit
+ * chỉ được nạp bởi component olkit tự import nó, không phải lớp toàn cục.)
+ */
+@media (prefers-reduced-motion: reduce) {
+  .test-mascot {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

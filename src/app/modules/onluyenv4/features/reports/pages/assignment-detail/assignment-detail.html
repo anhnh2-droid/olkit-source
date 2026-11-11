@@ -1,0 +1,116 @@
+@if (assignment(); as a) {
+  <!-- Thông tin bài — Figma `211:2672` -->
+  <section class="@container rounded-lg bg-neutral-primary px-5 py-4 @[640px]:px-6">
+    <div class="flex flex-col gap-3">
+      <h2 class="text-xl font-semibold leading-7 text-heading">{{ a.title }}</h2>
+      <div class="flex flex-wrap items-center gap-2">
+        <ol-badge color="brand" leftIcon="solar:clock-circle-linear">{{ mode() }}</ol-badge>
+        <ol-badge color="brand" [leftIcon]="sourceIcons[a.source]">{{
+          sourceLabels[a.source]
+        }}</ol-badge>
+        @if (a.retakeAllowed) {
+          <ol-badge color="brand" leftIcon="solar:refresh-linear">Làm lại được</ol-badge>
+        }
+        @if (a.bilingual) {
+          <ol-badge color="brand" leftIcon="solar:translation-linear">Song ngữ</ol-badge>
+        }
+      </div>
+    </div>
+
+    <!-- Ngày giao · hạn nộp bên trái, nhóm thao tác bên phải — Figma `211:2685` -->
+    <div
+      class="mt-3 flex flex-col gap-3 @[760px]:flex-row @[760px]:items-end @[760px]:justify-between"
+    >
+      <div class="flex flex-col gap-1.5 text-base font-medium text-body-subtle">
+        <span>Giao {{ assignedText() }}</span>
+        <span>Hạn {{ dueText() }}</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        @if (a.grading === 'manual') {
+          <ol-button color="secondary" size="sm" (btnClick)="openGrading()">
+            <ol-icon leftIcon name="solar:pen-linear" size="sm" />
+            Chấm bài
+          </ol-button>
+        }
+        <ol-button color="secondary" size="sm" (btnClick)="notBuilt('Nhắc học sinh chưa làm')">
+          <ol-icon leftIcon name="solar:bell-linear" size="sm" />
+          Nhắc HS chưa làm
+        </ol-button>
+        <ol-button color="secondary" size="sm" (btnClick)="notBuilt('Gia hạn toàn lớp')">
+          <ol-icon leftIcon name="solar:calendar-add-linear" size="sm" />
+          Gia hạn toàn lớp
+        </ol-button>
+        <ol-dropdown placement="bottom-end" menuClass="w-52">
+          <ol-button
+            trigger
+            color="secondary"
+            size="sm"
+            [iconOnly]="true"
+            ariaLabel="Thao tác khác"
+          >
+            <ol-icon name="solar:menu-dots-bold" size="sm" />
+          </ol-button>
+          <ol-dropdown-item
+            icon="solar:refresh-linear"
+            label="Cập nhật điểm"
+            (itemClick)="notBuilt('Cập nhật điểm')"
+          />
+          <ol-dropdown-item
+            icon="solar:document-text-linear"
+            label="Xem câu hỏi"
+            (itemClick)="notBuilt('Xem câu hỏi')"
+          />
+          <ol-dropdown-item
+            icon="solar:pen-linear"
+            label="Làm thử"
+            (itemClick)="notBuilt('Làm thử')"
+          />
+          <ol-dropdown-item
+            icon="solar:trash-bin-minimalistic-linear"
+            label="Xoá bài tập"
+            [danger]="true"
+            (itemClick)="notBuilt('Xoá bài tập')"
+          />
+        </ol-dropdown>
+      </div>
+    </div>
+  </section>
+
+  <app-detail-student-table
+    class="mt-5 block"
+    [rows]="rows()"
+    [questionCount]="a.questionCount"
+    (filterChange)="filter.set($event)"
+    (extend)="notBuilt('Gia hạn cho học sinh chưa làm')"
+    (viewWork)="notBuilt('Xem bài làm')"
+    (export)="exportExcel($event)"
+  />
+
+  <app-detail-charts
+    class="mt-5 block"
+    [rows]="rows()"
+    [questions]="questions()"
+    [submitted]="submitted()"
+    [assigned]="rows().length"
+    [submitPct]="submitPct()"
+    [avgCorrect]="avgCorrect()"
+    [hasQuestionData]="a.questionCount !== null"
+  />
+} @else {
+  <div class="rounded-lg bg-neutral-primary p-6">
+    <app-page-state
+      state="empty"
+      emptyIcon="solar:clipboard-list-bold-duotone"
+      emptyTitle="Không tìm thấy bài tập"
+      emptyDescription="Bài tập này không còn trong phạm vi báo cáo hoặc đường dẫn không đúng."
+    />
+    <div class="mt-4 flex justify-center">
+      <a
+        class="text-sm font-semibold text-fg-brand hover:underline"
+        routerLink="/onluyenv4/reports/assignments"
+      >
+        Về Báo cáo bài tập
+      </a>
+    </div>
+  </div>
+}

@@ -1,0 +1,31 @@
+<!-- Hoạt động lớp — 1 cột ở hẹp, 2 cột từ 600px, 4 cột từ 720px bề ngang khối. -->
+<div class="@container">
+  @if (activities().length > 0) {
+    <div class="grid grid-cols-1 gap-3 @[600px]:grid-cols-2 @[720px]:grid-cols-4">
+      @for (item of activities(); track item.id) {
+        <!-- Thẻ hoạt động: tiêu đề, mô tả, nút “Xem ngay”. -->
+        <ol-card
+          data-testid="activity-card"
+          padding="md"
+          rounded="lg"
+          shadow="none"
+          class="block h-full"
+        >
+          <div class="flex h-full flex-col gap-2">
+            <h3 data-testid="activity-title" class="text-base font-semibold text-heading">
+              {{ item.title }}
+            </h3>
+            <p class="flex-1 text-sm text-body-subtle">{{ item.description }}</p>
+            <div>
+              <ol-button color="ghost" size="xs" (btnClick)="selectActivity.emit(item)">
+                Xem ngay
+              </ol-button>
+            </div>
+          </div>
+        </ol-card>
+      }
+    </div>
+  } @else {
+    <ol-empty title="Chưa có hoạt động" description="Chưa có hoạt động lớp nào để hiển thị." />
+  }
+</div>

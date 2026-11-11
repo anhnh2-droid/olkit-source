@@ -150,9 +150,4 @@
   <app-account-password-modal [(isOpen)]="passwordOpen" />
   <app-school-year-modal [(isOpen)]="schoolYearOpen" />
   <app-changelog-modal [(isOpen)]="changelogOpen" />
-
-  <!-- Bộ chọn TẠM để thử hoạ tiết — chỉ ở trang chủ (2026-10-07) -->
-  @if (showPattern()) {
-    <app-pattern-picker />
-  }
 </div>
