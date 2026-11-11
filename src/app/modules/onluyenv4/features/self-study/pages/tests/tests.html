@@ -3,6 +3,16 @@
   cửa sổ: ở 768px menu trái của khung vừa hiện nên cột nội dung hẹp đi.
 
   Khung rộng tối đa 1024px như Figma, căn giữa.
+
+  Cuộn xuống: cột môn học, ô chọn môn (màn hẹp) và thanh lọc dính phía trên
+  (sticky) để đổi môn / tìm / lọc không cần cuộn ngược lên — vị trí dính
+  tính theo vùng đã dính phía trên.
+
+  CẢNH BÁO: top của thanh lọc KHÔNG được dùng container query (@[900px]):
+  container gần nhất của nó là <section> (rộng tối đa ~768px) nên mốc 900px
+  không bao giờ khớp — lỗi này từng làm thanh lọc dính lệch 68px ở desktop.
+  Dùng mốc cửa sổ: màn hẹp 116px mobile / 68px md+ (dưới ô chọn môn), màn
+  rộng xl (1280px, đúng ngưỡng cột môn hiện) top-4 ngang hàng sidebar.
 -->
 <div class="@container mx-auto flex w-full max-w-5xl flex-col gap-6">
   <app-test-hero [resumeTest]="resumeTest()" (resume)="resume($event)" />
@@ -10,14 +20,14 @@
   <div class="flex flex-col gap-4 @[900px]:flex-row @[900px]:items-start">
     <!-- Môn học: ô chọn ở màn hẹp, cột trái 238px từ 900px bề ngang khối. -->
     <app-subject-list
-      class="block @[900px]:hidden"
+      class="sticky top-4 z-20 block bg-neutral-secondary max-md:top-16 md:top-0 md:pt-4 @[900px]:hidden"
       layout="select"
       [subjects]="subjects"
       [activeId]="subjectId()"
       (subjectChange)="changeSubject($event)"
     />
     <app-subject-list
-      class="hidden w-60 shrink-0 @[900px]:block"
+      class="sticky top-0 z-20 hidden max-h-[calc(100vh-1rem)] w-60 shrink-0 overflow-y-auto pt-4 @[900px]:block"
       layout="list"
       [subjects]="subjects"
       [activeId]="subjectId()"
@@ -25,10 +35,10 @@
 
     <section class="@container flex min-w-0 flex-1 flex-col gap-4" aria-label="Danh sách đề">
       <app-test-filters
+        class="sticky z-20 bg-neutral-secondary max-md:top-[116px] md:top-[68px] xl:top-0 xl:pt-4"
         [filters]="filters()"
         [provinces]="provinces"
         [groups]="groups"
-        [total]="page().total"
         (filtersChange)="updateFilters($event)"
       />
 
@@ -126,6 +136,5 @@
 
 <app-test-guide-modal
   [(isOpen)]="guideOpen"
-  [testTitle]="pendingTest()?.title ?? ''"
   (start)="startPending()"
 />

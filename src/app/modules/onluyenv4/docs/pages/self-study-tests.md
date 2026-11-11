@@ -53,7 +53,7 @@ features/self-study/
     │   ├── subject-list/                cột môn (`list`) / ô chọn môn (`select`)
     │   ├── test-hero/                   tiêu đề + hoạ tiết + thẻ đề đang làm
     │   ├── resume-test-card/            thẻ "Đề đang làm"
-    │   ├── test-filters/                3 bộ lọc + ô tìm + hàng "N đề · Lưới/Bảng"
+    │   ├── test-filters/                ô tìm + Lưới/Bảng ở hàng trên, 3 bộ lọc + nút xóa ở hàng dưới
     │   ├── test-card/                   thẻ đề
     │   ├── test-table/                  bảng đề, sắp xếp trong trang
     │   └── test-guide-modal/            modal "Hướng dẫn làm bài kiểm tra"
@@ -104,23 +104,23 @@ quay lại vẫn còn; nộp xong đề chuyển "Đã làm" ở danh sách (sig
 
 **Danh sách đề**
 
-| khối                 | component olkit                                                                               | lệch Figma / olkit thiếu                                                                                            |
-| -------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Khung hero           | `section` + token `bg-brand-soft` + SVG hoạ tiết                                              | `ol-card` không đổi được nền (nền ở thẻ trong), `ol-jumbotron` không có bố cục 2 cột. Nền #DBEAFE của Figma → token |
-| Thẻ "Đề đang làm"    | `ol-card` · `ol-icon-shape square brand` · `ol-progress` · `ol-button brand`                  | —                                                                                                                   |
-| Cột môn học          | `ol-card` + `ol-sidebar-item [routerLink] [icon] [badge] [active]`                            | tên dài bị cắt 1 dòng (Figma 2 dòng), tên đủ trong `title`; số đề là badge xám                                      |
-| Icon môn             | `ol-icon` + icon đăng ký riêng `mon:<môn>`                                                    | bộ icon olkit không có icon môn màu                                                                                 |
-| Ô chọn môn (màn hẹp) | `ol-select`                                                                                   | —                                                                                                                   |
-| 3 nút lọc            | `ol-dropdown [label]` (nút trigger có sẵn)                                                    | —                                                                                                                   |
-| Popover chip         | `ol-checkbox-radio-group layout="row"` + `ol-checkbox-radio-form shape="chip" control="none"` | chip chọn nền `brand-softer`, Figma viền navy                                                                       |
-| Trạng thái           | `ol-dropdown-item [selected]`                                                                 | —                                                                                                                   |
-| Ô tìm                | `ol-input [leftIcon]`                                                                         | —                                                                                                                   |
-| "412 đề" + Lưới/Bảng | `ol-segmented`                                                                                | Figma không vẽ nút đổi; hàng riêng dưới bộ lọc vì chung hàng thì ở 768px nút "Trạng thái" bị ô tìm đè               |
-| Thẻ đề               | `ol-card` · `ol-badge pill leftIcon` · `ol-button`                                            | màu nhãn thời lượng theo trạng thái — `ol-badge` không có indigo/hồng/cam                                           |
-| Bảng                 | `ol-table` + `ol-table-row` · `ol-badge` · `ol-button ghost iconOnly`                         | tiêu đề cột là `ol-button ghost` để bấm sắp xếp                                                                     |
-| Phân trang           | `ol-select` (số lượng) · `ol-pagination` · chữ "1–20 trong 412"                               | dòng "x–y trong n" olkit không có; hàng dùng grid `1fr auto 1fr` vì host `ol-pagination` là `block w-full`          |
-| Rỗng                 | `ol-empty`                                                                                    | —                                                                                                                   |
-| Modal hướng dẫn      | `ol-modal` · `ol-icon-shape 2xl yellow` · `ol-button`                                         | ô minh hoạ nền phẳng, Figma gradient                                                                                |
+| khối                 | component olkit                                                                               | lệch Figma / olkit thiếu                                                                                                             |
+| -------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Khung hero           | `section` + `bg-[#DBEAFE]` + SVG hoạ tiết + mascot khi không có bài đang làm                  | `ol-card` không đổi được nền (nền ở thẻ trong), `ol-jumbotron` không có bố cục 2 cột. Dark mode giữ `dark:bg-brand-soft`             |
+| Thẻ "Đề đang làm"    | `ol-card` · `ol-icon-shape square brand` · `ol-progress` · `ol-button brand`                  | —                                                                                                                                    |
+| Cột môn học          | `ol-card` + `ol-sidebar-item [routerLink] [icon] [active]`                                    | tên dài bị cắt 1 dòng (Figma 2 dòng), tên đủ trong `title`; không hiện số đề của môn                                                 |
+| Icon môn             | `ol-icon` + icon đăng ký riêng `mon:<môn>`                                                    | bộ icon olkit không có icon môn màu                                                                                                  |
+| Ô chọn môn (màn hẹp) | `ol-select`                                                                                   | —                                                                                                                                    |
+| 3 nút lọc            | `ol-dropdown [label]` (nút trigger có sẵn)                                                    | —                                                                                                                                    |
+| Popover chip         | `ol-checkbox-radio-group layout="row"` + `ol-checkbox-radio-form shape="chip" control="none"` | chip chọn nền `brand-softer`, Figma viền navy                                                                                        |
+| Trạng thái           | `ol-dropdown-item [selected]`                                                                 | —                                                                                                                                    |
+| Ô tìm                | `ol-input [leftIcon]`                                                                         | —                                                                                                                                    |
+| Lưới/Bảng            | `ol-segmented`                                                                                | Cùng hàng với ô tìm (bản cũ: hàng riêng dưới bộ lọc)                                                                                 |
+| Thẻ đề               | `ol-card` · pill thời lượng riêng · `ol-button`                                               | nhãn thời lượng màu theo thời lượng, cùng bậc 500: 45 emerald · 60 orange · 90 purple · 120 pink (`ol-badge` chỉ có 6 màu ngữ nghĩa) |
+| Bảng                 | `ol-table` + `ol-table-row` · `ol-badge` · `ol-button ghost iconOnly`                         | tiêu đề cột là `ol-button ghost` để bấm sắp xếp                                                                                      |
+| Phân trang           | `ol-select` (số lượng) · `ol-pagination` · chữ "1–20 trong 412"                               | dòng "x–y trong n" olkit không có; hàng dùng grid `1fr auto 1fr` vì host `ol-pagination` là `block w-full`                           |
+| Rỗng                 | `ol-empty`                                                                                    | —                                                                                                                                    |
+| Modal hướng dẫn      | `ol-modal` · `ol-icon-shape 2xl yellow` · `ol-button`                                         | ô minh hoạ nền phẳng, Figma gradient                                                                                                 |
 
 **Làm bài**
 
@@ -153,11 +153,27 @@ menu trái hiện từ 768px ăn ~334px.
 Theo cửa sổ (đo 2026-09-30): cột môn và cột trái màn làm bài hiện từ **1280px**
 (ở 1024px cột nội dung chỉ ~690px). Khung tối đa 1024px như Figma.
 
+**Dính khi cuộn:** cột môn học (desktop) `sticky top-0 pt-4` (thẻ bắt đầu ở
+16px, ngang ô search), tối đa `100vh - 1rem`
+kèm cuộn trong để màn thấp vẫn tới được môn cuối; ô chọn môn (màn hẹp) dính
+dưới thanh trên của khung (`max-md:top-16`, desktop `top-4`); thanh lọc dính
+dưới vùng phía trên nó (màn hẹp `116px` mobile / `68px` md+, màn rộng `xl:top-0
+xl:pt-4` — nền phủ kín mép trên viewport, nội dung vẫn bắt đầu ở 16px ngang
+hàng sidebar), nền `bg-neutral-secondary`, `z-20` (dưới header mobile
+`z-30`). Top của thanh lọc dùng mốc cửa sổ, KHÔNG dùng container query:
+container gần nhất của nó là `<section>` (≤768px) nên `@[900px]` không bao giờ
+khớp và từng làm thanh lọc dính lệch 68px ở desktop. Trước đây thanh lọc dính
+từ `top-4` nên thẻ đề chui qua khoảng trống 0–16px phía trên và hiện lửng phía
+trên thanh lọc khi cuộn — bản này phủ kín khoảng đó (ô chọn môn màn vừa cũng
+`md:top-0 md:pt-4` tương tự). Lưới dùng `content-start` (`align-content:
+start`) để các hàng luôn dồn lên đầu, không bị dàn đều khi container cao hơn
+nội dung.
+
 ### 4c. Trạng thái rỗng
 
 | vùng         | khi nào            | hiện gì                                  |
 | ------------ | ------------------ | ---------------------------------------- |
-| Đề đang làm  | không có đề dở     | ẩn thẻ, hero còn một cột                 |
+| Đề đang làm  | không có đề dở     | ẩn thẻ, hiện mascot thay chỗ card        |
 | Danh sách đề | bộ lọc không ra đề | "Không tìm thấy đề phù hợp" + Xoá bộ lọc |
 | Danh sách đề | môn chưa có đề     | "Chưa có đề kiểm tra"                    |
 | Làm bài      | đề không tồn tại   | "Không tìm thấy bài kiểm tra"            |
@@ -215,7 +231,7 @@ Mặc định đã dựng:
 | `shared/utils/test-status.spec.ts`                                                                                         | 8 trạng thái → 3 nhãn                                                                                                                                         |
 | `tests/*/…spec.ts`                                                                                                         | thẻ đề: nút theo trạng thái · lưới số câu: màu, nhãn trợ năng, `aria-current` · câu hỏi: HTML, chọn đáp án, khoá Trước/Tiếp, dạng chưa hỗ trợ                 |
 | `tests/{test-filters,test-table,test-hero,resume-test-card,player-header,test-guide-modal,report-question-modal}/…spec.ts` | nhãn + phát bộ lọc, tìm khi nộp; sắp theo cột + `aria-sort`; thẻ đề đang làm 13/22; đồng hồ + khoá nút Nộp; modal mở/đóng hai chiều, Báo lỗi cắt khoảng trắng |
-| `subject-list/…spec.ts`                                                                                                    | `list`: liên kết theo môn, mục đang chọn; `select`: nhãn "Tên (số đề)", chỉ phát khi đổi môn                                                                  |
+| `subject-list/…spec.ts`                                                                                                    | `list`: liên kết theo môn, mục đang chọn; `select`: nhãn chỉ là tên môn, chỉ phát khi đổi môn                                                                 |
 | `pages/tests/tests.spec.ts`                                                                                                | 20 thẻ, "1–20 trong 412", modal trước khi làm, ghi bộ lọc lên đường dẫn                                                                                       |
 | `tests/test-player/…spec.ts`                                                                                               | khoá nộp 2/3, lưu đáp án vào store, đánh dấu, nộp có hỏi, huỷ không nộp, **hết giờ tự nộp**, đề không tồn tại                                                 |
 | `e2e/onluyenv4-self-study-tests.spec.ts`                                                                                   | luồng bấm thật (lọc, tìm, bảng, đổi môn, modal, làm bài, rời trang) + tràn ngang 7 mốc × 2 màn                                                                |

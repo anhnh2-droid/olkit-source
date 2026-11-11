@@ -1,0 +1,49 @@
+<!-- Nhóm công cụ AI — 1 cột dưới 720px, 2 cột từ 720px, 3 cột từ 1100px bề ngang khối. Ngưỡng đo thật để tiêu đề dài nhất 128px không bị cắt (xem spec §4b). -->
+<div class="@container">
+  <div class="grid grid-cols-1 gap-3 @[720px]:grid-cols-2 @[1100px]:grid-cols-3">
+    @for (group of groups(); track group.id) {
+      <!-- Nhóm không có công cụ thì ẩn hẳn. -->
+      @if (group.tools.length > 0) {
+        <ol-card
+          data-testid="ai-group"
+          padding="md"
+          rounded="lg"
+          shadow="none"
+          class="block h-full"
+        >
+          <div class="flex flex-col gap-3">
+            <h3 data-testid="ai-group-title" class="text-base font-semibold text-heading">
+              {{ group.title }} {{ group.tools.length }}
+            </h3>
+            <div class="flex flex-col gap-2">
+              @for (tool of group.tools; track tool.id) {
+                <!--
+                  Hàng công cụ: `ol-item` với ô icon ở khe [lead] và nút ở khe
+                  [actions]. Chỉ dùng khe [lead], không truyền thêm input `icon`
+                  của `ol-item` — truyền cả hai thì lib vẽ cả hai icon cạnh nhau.
+                  Icon từng công cụ theo bảng đề xuất ở spec §3 (chờ user chốt).
+                -->
+                <ol-item
+                  data-testid="ai-tool-title"
+                  [title]="tool.title"
+                  [description]="tool.description"
+                  align="start"
+                >
+                  <ol-icon-shape lead [icon]="tool.icon" type="square" color="brand" size="base" />
+                  <ol-button
+                    actions
+                    color="ghost"
+                    size="xs"
+                    (btnClick)="selectTool.emit(toolView(group, tool))"
+                  >
+                    Xem ngay
+                  </ol-button>
+                </ol-item>
+              }
+            </div>
+          </div>
+        </ol-card>
+      }
+    }
+  </div>
+</div>

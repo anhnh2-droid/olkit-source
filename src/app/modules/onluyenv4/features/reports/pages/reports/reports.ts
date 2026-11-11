@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { OlButton } from '@edmicro/olkit/button'
+import { OlButton } from '@edmicro/olkit/button';
 import { OlSelect, type SelectOption } from '@edmicro/olkit/select';
 import type {
   ClassStudentsReport,
@@ -41,7 +41,7 @@ export interface KpiView {
 }
 
 /**
- * Báo cáo giáo viên bộ môn — `/onluyenv4/reports`.
+ * Báo cáo giáo viên bộ môn — `/onluyenv4/reports/teaching` (`/reports` chuyển về đây).
  *
  * Dựng theo thiết kế Claude Design "Báo cáo giáo viên bộ môn - standalone"
  * (dự án `49d38907…`, 2026-09-26) và hợp đồng API trong `api-samples/` của

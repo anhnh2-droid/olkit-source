@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
-import { DatePipe, Location, NgTemplateOutlet } from '@angular/common';
+import { Location, NgTemplateOutlet } from '@angular/common';
 import { Router } from '@angular/router';
 import { OlAppHeader, OL_APP_HEADER_TEMPLATES } from '@edmicro/olkit/app-header'
+import { OlButton } from '@edmicro/olkit/button';
 import { OlDropdown, OlDropdownItem } from '@edmicro/olkit/dropdown';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { solar_bell_bold_duotone, solar_fire_bold_duotone } from '@edmicro/olkit-icons/solar';
@@ -35,9 +36,9 @@ import { StreakMenu } from './streak-menu/streak-menu';
   selector: 'app-headerbar',
   standalone: true,
   imports: [
-    DatePipe,
     NgTemplateOutlet,
     OlAppHeader,
+    OlButton,
     OL_APP_HEADER_TEMPLATES,
     OlIcon,
     OlDropdown,
@@ -84,8 +85,13 @@ export class Headerbar {
   readonly roleLabel = this.currentUser.roleLabel;
   readonly subtitle = computed(() => `${this.roleLabel()} · Ôn Luyện`);
 
-  /** Chip chuỗi ngày — chỉ các vai trong `HEADER_STREAK_ROLES` (học sinh). */
-  readonly showStreak = computed(() => HEADER_STREAK_ROLES.includes(this.currentUser.role()));
+  /**
+   * Chip chuỗi ngày — chỉ các vai trong `HEADER_STREAK_ROLES` (học sinh), trừ
+   * màn khai `header.streak: false`.
+   */
+  readonly showStreak = computed(
+    () => this.config().streak !== false && HEADER_STREAK_ROLES.includes(this.currentUser.role()),
+  );
 
   readonly isCustom = computed(() => this.config().variant === 'custom');
   /** `custom` mặc định dính đỉnh cả desktop (luôn thấy đồng hồ khi cuộn). */
@@ -126,14 +132,43 @@ export class Headerbar {
   // ── Thông báo ──────────────────────────────────────────────────────
 
   /**
-   * Thông báo trong thanh trên.
+   * Thông báo trong thanh trên — panel theo ảnh thiết kế 2026-11-04:
+   * tiêu đề lớn, nhóm HÔM NAY / TRƯỚC ĐÓ, mỗi tin có dòng chi tiết (+ hạn
+   * nộp), thời gian bên phải tiêu đề, chấm xanh là tin chưa đọc, cuối panel
+   * có nút "Xem tất cả thông báo".
    *
    * Dữ liệu mẫu từ `core/data/layout.json` (qua `core/data/layout-data.ts`).
    * Đánh dấu đã đọc chỉ đổi trong bộ nhớ — tải lại trang là về như cũ.
+   * Chưa có trang xem tất cả nên nút cuối panel hiện chỉ đóng panel lại.
    */
   readonly notifications = signal<ReadonlyArray<NotificationItem>>(NOTIFICATIONS);
 
   readonly unreadCount = computed(() => this.notifications().filter((n) => !n.isRead).length);
+
+  /** Panel thông báo mở hay đóng — nút "Xem tất cả" đóng panel lại. */
+  protected readonly notifOpen = signal(false);
+
+  /** Nhóm HÔM NAY / TRƯỚC ĐÓ — nhóm ghi sẵn trong dữ liệu, không suy từ giờ. */
+  protected readonly todayNotifications = computed(() =>
+    this.notifications().filter((n) => n.group !== 'earlier'),
+  );
+  protected readonly earlierNotifications = computed(() =>
+    this.notifications().filter((n) => n.group === 'earlier'),
+  );
+
+  /**
+   * Nhãn thời gian bên phải tiêu đề ("3 giờ", "2 giờ", "12/03").
+   * Dữ liệu mẫu ghi sẵn theo ảnh thiết kế; dữ liệu chưa có nhãn thì tính
+   * tương đối từ `time` (phút / giờ / ngày-tháng).
+   */
+  protected timeLabel(n: NotificationItem): string {
+    if (n.timeLabel) return n.timeLabel;
+    const diffMin = Math.max(0, Math.floor(Date.now() / 1000 - n.time) / 60);
+    if (diffMin < 60) return `${Math.max(1, Math.floor(diffMin))} phút`;
+    if (diffMin < 1440) return `${Math.floor(diffMin / 60)} giờ`;
+    const d = new Date(n.time * 1000);
+    return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
+  }
 
   /** ID nội dung người dùng gõ ở ô truy cập (hai chiều với `ol-app-header`). */
   readonly contentId = signal<string>('');

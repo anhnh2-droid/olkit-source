@@ -1,0 +1,86 @@
+<section class="@container flex h-full flex-col rounded-lg bg-neutral-primary px-3 shadow-sm">
+  <h2 class="border-b border-default px-4 py-3 text-base font-bold text-heading">
+    Kết quả học tập học sinh · lớp {{ className() }}
+  </h2>
+
+  @if (rows().length) {
+    <div
+      data-scroll
+      class="max-h-[286px] overflow-x-hidden overflow-y-auto"
+      role="table"
+      [attr.aria-label]="'Kết quả học tập học sinh lớp ' + className()"
+    >
+      <!--
+        Đầu cột — Figma `561:7691`: chữ 16px đậm; cột thường màu nhạt (#9aa2b1 → fg-disabled),
+        cột sắp xếp được đậm hơn (#6f7786 → body-subtle) kèm mũi tên nét `561:7698`.
+        Mũi tên chỉ lên = tăng dần, xoay xuống = giảm dần; cột chưa sắp thì mũi tên mờ.
+      -->
+      <div
+        class="sticky top-0 z-10 grid h-10 grid-cols-[minmax(0,1fr)_4.5rem_3rem_4.25rem] items-center gap-x-1 border-b border-default bg-neutral-primary text-base font-bold @[560px]:grid-cols-[minmax(0,1fr)_6.25rem_minmax(7rem,13rem)_6.5rem] @[560px]:gap-x-3"
+        role="row"
+      >
+        <span class="px-2 text-fg-disabled @[560px]:px-4" role="columnheader">Học sinh</span>
+        <span
+          role="columnheader"
+          class="flex justify-center"
+          [attr.aria-sort]="ariaSort('completion')"
+        >
+          <ol-button
+            class="[&>button]:h-10 [&>button]:gap-[7px] [&>button]:bg-transparent [&>button]:px-0 [&>button]:text-base [&>button]:font-bold [&>button]:text-body-subtle"
+            color="ghost"
+            size="sm"
+            (btnClick)="sortBy('completion')"
+          >
+            <span class="@[560px]:hidden">Bài</span
+            ><span class="hidden @[560px]:inline">Nhiệm vụ</span>
+            <ol-icon
+              rightIcon
+              name="report:sort-up"
+              [size]="12"
+              [class]="arrowClass('completion')"
+            />
+          </ol-button>
+        </span>
+        <span class="text-center text-fg-disabled" role="columnheader"
+          ><span class="@[560px]:hidden">%</span
+          ><span class="hidden @[560px]:inline">Hoàn thành</span></span
+        >
+        <span role="columnheader" class="flex justify-center" [attr.aria-sort]="ariaSort('score')">
+          <ol-button
+            class="[&>button]:h-10 [&>button]:gap-[7px] [&>button]:bg-transparent [&>button]:px-0 [&>button]:text-base [&>button]:font-bold [&>button]:text-body-subtle"
+            color="ghost"
+            size="sm"
+            (btnClick)="sortBy('score')"
+          >
+            <span class="@[560px]:hidden">Điểm</span
+            ><span class="hidden @[560px]:inline">Điểm TB</span>
+            <ol-icon rightIcon name="report:sort-up" [size]="12" [class]="arrowClass('score')" />
+          </ol-button>
+        </span>
+      </div>
+      @for (v of view(); track v.row.student.id) {
+        <div
+          class="grid min-h-10 grid-cols-[minmax(0,1fr)_4.5rem_3rem_4.25rem] @[560px]:grid-cols-[minmax(0,1fr)_6.25rem_minmax(7rem,13rem)_6.5rem] items-center gap-x-1 @[560px]:gap-x-3 border-b border-default text-sm font-bold text-heading"
+          role="row"
+        >
+          <span class="truncate px-2 @[560px]:px-4" role="cell" [title]="v.row.student.name">{{
+            v.row.student.name
+          }}</span>
+          <span class="text-center" role="cell">{{ v.task }}</span>
+          <span class="flex items-center justify-center gap-2" role="cell">
+            <span
+              class="hidden h-2 w-full max-w-30 overflow-hidden rounded-full bg-neutral-secondary-medium @[560px]:block"
+              aria-hidden="true"
+            >
+              <span class="block h-full" [class]="v.barClass" [style.width.%]="v.width"></span>
+            </span>
+            <span class="shrink-0 @[560px]:w-10" [class]="v.textClass">{{ v.pct }}</span>
+          </span>
+          <span class="text-center" role="cell">{{ v.score }}</span>
+        </div>
+      }
+    </div>
+  } @else {
+    <p class="px-4 py-8 text-center text-sm text-body-subtle">Lớp chưa có học sinh.</p>
+  }
+</section>

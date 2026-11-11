@@ -1,0 +1,181 @@
+<!-- #board: khối được đo bề ngang để chia cột (xem `assessment-layout.ts`) -->
+<div #board class="@container flex flex-col gap-4">
+  <!--
+    Thanh lọc (Figma `741:9322`): khối rộng một hàng — tìm, hai lọc, khoảng
+    trống, đổi kiểu xem, Tạo đề. Khối hẹp: ô tìm một hàng, lọc + Tạo đề hàng dưới.
+  -->
+  <div class="flex flex-col gap-3 @[900px]:flex-row @[900px]:items-center @[900px]:gap-5">
+    <ol-input
+      class="block w-full @[900px]:w-76 @[900px]:shrink-0 [&_.ol-field-box]:bg-neutral-primary!"
+      size="base"
+      type="search"
+      placeholder="Tìm bài tập"
+      ariaLabel="Tìm bài tập"
+      [leftIcon]="true"
+      [value]="query()"
+      (valueChange)="query.set($event)"
+    >
+      <ol-icon leftIcon name="solar:magnifier-linear" size="sm" class="text-body-subtle" />
+    </ol-input>
+
+    <div
+      class="flex flex-wrap items-center gap-3 @[900px]:flex-1 @[900px]:flex-nowrap @[900px]:gap-5"
+    >
+      <div class="flex flex-wrap gap-3 @[900px]:flex-1">
+        <ol-dropdown [label]="'Trạng thái: ' + statusLabel()" [triggerClass]="chipClass">
+          <ol-dropdown-item
+            label="Tất cả"
+            [selected]="status() === null"
+            (itemClick)="status.set(null)"
+          />
+          @for (option of statusOptions; track option.value) {
+            <ol-dropdown-item
+              [label]="option.label"
+              [selected]="status() === option.value"
+              (itemClick)="status.set(option.value)"
+            />
+          }
+        </ol-dropdown>
+
+        <ol-dropdown [label]="'Khối: ' + gradeLabel()" [triggerClass]="chipClass">
+          <ol-dropdown-item
+            label="Tất cả"
+            [selected]="grade() === null"
+            (itemClick)="grade.set(null)"
+          />
+          @for (g of grades; track g) {
+            <ol-dropdown-item
+              [label]="'Khối ' + g"
+              [selected]="grade() === g"
+              (itemClick)="grade.set(g)"
+            />
+          }
+        </ol-dropdown>
+      </div>
+
+      <!-- Đổi kiểu xem: kanban · dạng bảng. Nút đang chọn nền trắng, nút kia nền xám. -->
+      <ol-button-group class="hidden @[640px]:inline-flex" size="base" color="white">
+        <ol-button
+          [class]="kanbanClass()"
+          color="tertiary"
+          [iconOnly]="true"
+          ariaLabel="Xem dạng cột (kanban)"
+          [ariaPressed]="view() === 'kanban'"
+          (btnClick)="setView('kanban')"
+        >
+          <ol-icon name="solar:align-top-bold" [size]="24" />
+        </ol-button>
+        <ol-button
+          [class]="listClass()"
+          color="tertiary"
+          [iconOnly]="true"
+          ariaLabel="Xem dạng bảng"
+          [ariaPressed]="view() === 'list'"
+          (btnClick)="setView('list')"
+        >
+          <ol-icon name="solar:align-left-bold" [size]="24" />
+        </ol-button>
+      </ol-button-group>
+
+      <!-- Figma `862:14969`: rộng cố định 114, cao 48, chữ 20/24 medium, icon 16, gap 6. -->
+      <ol-button
+        class="ml-auto @[900px]:ml-0 [&>button[type]]:w-[114px]! [&>button[type]]:px-0! [&>button]:text-xl! [&>button]:leading-6!"
+        size="l"
+        color="brand"
+        (btnClick)="createTest()"
+      >
+        <ol-icon leftIcon name="mynaui:plus" [size]="16" />
+        Tạo đề
+      </ol-button>
+    </div>
+  </div>
+
+  @if (!filtered().length) {
+    <app-page-state
+      state="empty"
+      emptyIcon="solar:clipboard-list-bold-duotone"
+      emptyTitle="Không tìm thấy bài tập"
+      emptyDescription="Thử từ khoá khác hoặc bỏ bớt bộ lọc."
+    />
+  } @else if (view() === 'list') {
+    <app-assessment-table [classes]="filtered()" [now]="now" (action)="onTableAction($event)" />
+  } @else {
+    <!--
+      Dải cột lớp (Figma `741:9352`): MỌI lớp nằm sẵn trên dải, thanh cuộn ngang
+      hiện ngay từ đầu (Figma "Thanh" xám 6px). Cột bám mép khi cuộn.
+    -->
+    <!--
+      Hai nút trang ở HÀNG RIÊNG ngay trên dải cột (người dùng 2026-10-14:
+      "dịch lên trên, không vướng vào button trong cột"): "← N lớp trước" trái,
+      "Còn N lớp →" phải. Nổi đè lên cột thì ở độ cao nào cũng có lúc trùng nút
+      trong thẻ (đồng hồ, Zalo, Báo cáo) hoặc tên lớp → tách hàng riêng. Hàng
+      giữ cao cố định (h-9) để dải không nhảy khi nút hiện / ẩn.
+    -->
+    <div class="flex h-9 items-center justify-between gap-3">
+      @if (before() > 0) {
+        <ol-button
+          class="[&>button]:rounded-lg! [&>button]:bg-neutral-secondary-medium"
+          size="sm"
+          color="secondary"
+          [outline]="true"
+          (btnClick)="prevPage()"
+        >
+          <ol-icon leftIcon name="solar:arrow-left-linear" [size]="16" />
+          {{ before() }} lớp trước
+        </ol-button>
+      } @else {
+        <span></span>
+      }
+      @if (remaining() > 0) {
+        <ol-button
+          class="[&>button]:rounded-lg! [&>button]:bg-neutral-secondary-medium"
+          size="sm"
+          color="secondary"
+          [outline]="true"
+          (btnClick)="nextPage()"
+        >
+          Còn {{ remaining() }} lớp
+          <ol-icon rightIcon name="solar:arrow-right-linear" [size]="16" />
+        </ol-button>
+      }
+    </div>
+
+    <div class="relative">
+      <ol-scroll-area
+        axis="horizontal"
+        scrollbar="hidden"
+        innerClass="flex items-start gap-5 pb-3 [scrollbar-width:none]! [&::-webkit-scrollbar]:hidden!"
+      >
+        @for (klass of filtered(); track klass.id) {
+          <app-class-column
+            class="w-76 shrink-0"
+            [style.width.px]="columnWidth()"
+            [klass]="klass"
+            [now]="now"
+            (openList)="openList(klass)"
+            (taskAction)="onColumnAction(klass, $event)"
+          />
+        }
+      </ol-scroll-area>
+
+      <!--
+        Thanh cuộn ngang tự vẽ — luôn hiện khi dải tràn, DÍNH đáy cửa sổ
+        (sticky): màn laptop cao 800–900px thì đáy dải cột nằm dưới mép màn,
+        không dính là phải cuộn trang mới thấy thanh. Điện thoại: dính trên
+        navbar đáy (cao 4rem).
+      -->
+      <div class="sticky bottom-16 z-10 bg-neutral-secondary py-2 md:bottom-0">
+        <app-board-scrollbar
+          [scrollLeft]="scrollLeft()"
+          [scrollWidth]="scrollWidth()"
+          [clientWidth]="clientWidth()"
+          (seek)="seek($event)"
+          (jump)="jump($event)"
+        />
+      </div>
+    </div>
+  }
+</div>
+
+<app-extend-modal [(isOpen)]="extendOpen" [target]="target()" />
+<app-share-modal [(isOpen)]="shareOpen" [target]="target()" />

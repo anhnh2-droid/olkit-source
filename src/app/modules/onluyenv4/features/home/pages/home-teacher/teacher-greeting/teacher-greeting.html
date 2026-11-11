@@ -1,0 +1,15 @@
+<!-- Lời chào giáo viên + pill ngày/tuần ở góc phải. -->
+<section class="flex flex-wrap items-start justify-between gap-4">
+  <!-- Tiêu đề chào — tên lấy từ AuthService, không ghim tên artboard. -->
+  <h1 data-testid="greeting-title" class="text-xl font-semibold text-heading">
+    Xin chào thầy/cô {{ displayName() }}
+  </h1>
+
+  <!-- Pill ngày: ol-badge một dòng ngày, số tuần ISO nằm ngay dưới. -->
+  <div class="flex flex-col items-end gap-1">
+    <ol-badge data-testid="greeting-date" shape="pill" color="brand">
+      {{ dateLine() }}
+    </ol-badge>
+    <p data-testid="greeting-week" class="text-sm text-body-subtle">{{ weekLine() }}</p>
+  </div>
+</section>

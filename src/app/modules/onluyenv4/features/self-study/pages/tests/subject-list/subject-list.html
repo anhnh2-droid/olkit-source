@@ -18,8 +18,6 @@
         <ol-sidebar-item
           [routerLink]="linkOf(subject.id)"
           [icon]="iconOf(subject.id)"
-          [badge]="subject.count"
-          badgeColor="gray"
           [active]="subject.id === activeId()"
           [attr.title]="subject.name"
         >

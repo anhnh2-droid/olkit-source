@@ -1,11 +1,7 @@
 import { Component, provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { RESUME_TEST_ID, findTest } from '../../../../../core/data/test-builder';
 import { TestGuideModal } from './test-guide-modal';
-
-/** Tên đề thật từ bộ sinh đề — đúng thứ trang truyền vào `testTitle`. */
-const TITLE = findTest(RESUME_TEST_ID)!.title;
 
 /**
  * `isOpen` là `model()` — bọc trong host giữ signal hai chiều, đúng cách
@@ -15,12 +11,11 @@ const TITLE = findTest(RESUME_TEST_ID)!.title;
   standalone: true,
   imports: [TestGuideModal],
   template: `
-    <app-test-guide-modal [(isOpen)]="open" [testTitle]="title()" (start)="starts = starts + 1" />
+    <app-test-guide-modal [(isOpen)]="open" (start)="starts = starts + 1" />
   `,
 })
 class Host {
   readonly open = signal(false);
-  readonly title = signal('');
   starts = 0;
 }
 
@@ -40,8 +35,7 @@ describe('TestGuideModal', () => {
     fixture.detectChanges();
   });
 
-  function open(title = '') {
-    host.title.set(title);
+  function open() {
     host.open.set(true);
     fixture.detectChanges();
   }
@@ -67,17 +61,16 @@ describe('TestGuideModal', () => {
     );
   });
 
-  it('có tên đề thì hiện dòng "Đề: …"; không có thì bỏ hẳn dòng đó', () => {
-    open(TITLE);
-    expect(el.textContent).toContain(`Đề: ${TITLE}`);
-
-    host.title.set('');
-    fixture.detectChanges();
+  it('hiện mascot cú (file user gửi 2026-11-04), không còn icon huy chương cũ', () => {
+    open();
+    const img = el.querySelector('img');
+    expect(img?.getAttribute('src')).toContain('guide-mascot.svg');
+    expect(img?.getAttribute('aria-hidden')).toBe('true');
     expect(el.textContent).not.toContain('Đề:');
   });
 
   it('bấm "Bắt đầu" phát start đúng một lần, việc đóng để trang lo', () => {
-    open(TITLE);
+    open();
     button('Bắt đầu').click();
     fixture.detectChanges();
     expect(host.starts).toBe(1);
@@ -85,7 +78,7 @@ describe('TestGuideModal', () => {
   });
 
   it('bấm "Thoát" đóng hộp thoại qua hai chiều, không phát start', () => {
-    open(TITLE);
+    open();
     button('Thoát').click();
     fixture.detectChanges();
     expect(host.open()).toBe(false);

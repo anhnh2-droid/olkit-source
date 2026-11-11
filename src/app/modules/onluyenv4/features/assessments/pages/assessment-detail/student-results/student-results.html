@@ -1,0 +1,110 @@
+<section
+  class="@container overflow-hidden rounded-md border border-default bg-neutral-primary"
+  aria-labelledby="student-results-title"
+>
+  <!-- Đầu bảng (Figma `359:6641`) -->
+  <div
+    class="flex flex-col gap-3 border-b border-default bg-neutral-secondary-medium p-5 @[900px]:flex-row @[900px]:items-center @[900px]:justify-between"
+  >
+    <h2 id="student-results-title" class="text-base font-semibold text-heading">
+      Danh sách học sinh
+    </h2>
+    <div class="flex flex-wrap items-center gap-3">
+      <ol-input
+        class="block w-full @[640px]:w-64"
+        size="sm"
+        type="search"
+        placeholder="Tìm kiếm học sinh"
+        ariaLabel="Tìm kiếm học sinh"
+        [leftIcon]="true"
+        [value]="query()"
+        (valueChange)="query.set($event)"
+      >
+        <ol-icon leftIcon name="solar:magnifier-linear" size="sm" class="text-body-subtle" />
+      </ol-input>
+      <ol-dropdown [label]="filterLabel()" [triggerClass]="chipClass">
+        @for (option of filterOptions; track option.value) {
+          <ol-dropdown-item
+            [label]="option.label"
+            [selected]="filter() === option.value"
+            (itemClick)="filter.set(option.value)"
+          />
+        }
+      </ol-dropdown>
+      <ol-button size="sm" color="secondary" [outline]="true" (btnClick)="exportExcel()">
+        <ol-icon leftIcon name="mynaui:download" [size]="16" />
+        Xuất Excel
+      </ol-button>
+    </div>
+  </div>
+
+  <div class="overflow-x-auto" role="region" aria-label="Kết quả từng học sinh" tabindex="0">
+    <ol-table class="block min-w-[900px] [&>div]:rounded-none [&>div]:shadow-none">
+      <thead class="bg-brand-softer">
+        <tr class="border-b border-default text-sm font-semibold text-heading uppercase">
+          <th scope="col" class="h-10 px-4 text-left">Họ và tên</th>
+          <th scope="col" class="px-2 text-center">Trạng thái</th>
+          <th scope="col" class="px-2 text-center">Số lần làm lại</th>
+          <th scope="col" class="px-2 text-center">Điểm số</th>
+          <th scope="col" class="px-2 text-center">Số câu đã làm</th>
+          <th scope="col" class="px-2 text-center">Tổng số câu</th>
+          <th scope="col" class="px-2 text-center">Tác vụ</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (s of rows(); track s.id) {
+          <tr class="border-b border-default text-sm text-body even:bg-neutral-secondary-medium">
+            <td class="h-12 px-4">
+              <div class="flex items-center gap-3">
+                <ol-avatar size="sm" [initials]="s.initials" [alt]="s.name" />
+                <div class="min-w-0">
+                  <p class="truncate font-medium text-heading">{{ s.name }}</p>
+                  <p class="truncate text-xs text-body-subtle">{{ s.account }}</p>
+                </div>
+              </div>
+            </td>
+            <td class="px-2 text-center">
+              <ol-badge size="sm" [color]="s.submitted ? 'success' : 'gray'">
+                {{ s.submitted ? 'Đã nộp' : 'Chưa làm' }}
+              </ol-badge>
+            </td>
+            <td class="px-2 text-center">{{ num(s.retakes) }}</td>
+            <td class="px-2 text-center">{{ score(s.score) }}</td>
+            <td class="px-2 text-center">{{ num(s.answered) }}</td>
+            <td class="px-2 text-center">{{ num(s.totalQuestions) }}</td>
+            <td class="px-2 text-center">
+              @if (s.submitted) {
+                <ol-button
+                  class="[&>button]:text-fg-brand"
+                  size="xs"
+                  color="ghost"
+                  (btnClick)="viewWork(s)"
+                >
+                  Xem bài
+                  <ol-icon rightIcon name="solar:arrow-right-linear" [size]="14" />
+                </ol-button>
+              } @else {
+                <span class="text-body-subtle">—</span>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </ol-table>
+  </div>
+
+  <!-- Chân bảng (Figma `359:6806`) -->
+  <div
+    class="grid grid-cols-1 items-center gap-3 border-t border-default p-5 @[640px]:grid-cols-[1fr_auto]"
+  >
+    <p class="text-sm text-body">{{ summary() }}</p>
+    <ol-pagination
+      class="w-auto"
+      [total]="filtered().length"
+      [pageSize]="pageSize"
+      [showText]="false"
+      [pageIndex]="page()"
+      (pageChange)="page.set($event)"
+    />
+  </div>
+</section>

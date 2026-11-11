@@ -12,18 +12,24 @@ import { ResumeTestCard } from '../resume-test-card/resume-test-card';
  * kiểu trang giới thiệu, không có bố cục hai cột. Khung chỉ là nền; mọi phần
  * tử bên trong vẫn là component olkit.
  *
- * Nền dùng token `bg-brand-soft` (#E3EAFF, tự lật ở chế độ tối) thay #DBEAFE
- * của Figma. Hoạ tiết là SVG xuất nguyên từ Figma (symbol `452:29141`), đã bỏ
- * lớp nền để token lo màu.
+ * Nền đúng màu Figma trong ảnh user gửi (`#DBEAFE`); token `bg-brand-soft`
+ * (#E3EAFF) trước đây chỉ là xấp xỉ. Chế độ tối giữ `dark:bg-brand-soft`
+ * (brand-900) để chữ sáng vẫn đọc được. Hoạ tiết là SVG xuất nguyên từ Figma
+ * (symbol `452:29141`), đã bỏ lớp nền.
  *
  * Bố cục theo `@container`: dưới 720px bề ngang khối thì thẻ "Đề đang làm"
  * xuống dưới, rộng hết.
+ *
+ * Không có bài đang làm thì mascot (`assets/images/onluyenv4/test-hero-mascot.svg`,
+ * file user gửi 2026-11-03, khác `mascot-owl.svg` của home hero) hiện thay chỗ
+ * card, cùng slot w-80 ở màn rộng; hoạt hoạ nhấp nhô trong `test-hero.css`.
  */
 @Component({
   selector: 'app-test-hero',
   standalone: true,
   imports: [ResumeTestCard],
   templateUrl: './test-hero.html',
+  styleUrl: './test-hero.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TestHero {

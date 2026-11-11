@@ -1,0 +1,198 @@
+<div class="grid grid-cols-1 gap-5 @[900px]:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]">
+  <!-- Tỉ lệ làm đúng theo học sinh -->
+  <section class="min-w-0 rounded-lg border border-default-medium bg-neutral-primary p-5">
+    <h3 class="text-base font-semibold text-heading">Tỉ lệ làm đúng theo học sinh</h3>
+    <p class="mt-0.5 text-xs text-body-subtle">
+      @if (avgCorrect() !== null) {
+        Đường đứt: trung bình các bài đã nộp {{ avgCorrect() }}%
+      } @else {
+        Chưa có bài làm có dữ liệu câu
+      }
+    </p>
+    <p class="sr-only">{{ studentSummary() }}</p>
+
+    @if (hasQuestionData()) {
+      <div class="mt-4 flex gap-2" aria-hidden="true">
+        <!-- Trục 0–100 % -->
+        <div
+          class="flex h-44 w-9 shrink-0 flex-col justify-between text-right text-xs text-body-subtle"
+        >
+          <span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span>
+        </div>
+        <div class="relative min-w-0 flex-1">
+          <div class="pointer-events-none absolute inset-x-0 top-0 h-44">
+            @for (g of [0, 25, 50, 75]; track g) {
+              <div class="absolute inset-x-0 border-t border-default" [style.top.%]="g"></div>
+            }
+            <div class="absolute inset-x-0 border-t border-default" style="bottom: 0"></div>
+            @if (avgCorrect() !== null) {
+              <div
+                class="absolute inset-x-0 border-t-2 border-dashed border-danger"
+                [style.bottom.%]="avgCorrect()"
+              ></div>
+              <span
+                class="absolute left-0 -translate-y-full text-xs font-semibold text-fg-danger-strong"
+                [style.bottom.%]="avgCorrect()"
+                >TB {{ avgCorrect() }}%</span
+              >
+            }
+          </div>
+          <div class="relative flex h-44 items-end gap-1 @[640px]:gap-3">
+            @for (b of studentBars(); track b.id) {
+              <div
+                class="flex h-full min-w-0 flex-1 flex-col items-center justify-end"
+                [title]="b.aria"
+              >
+                <span class="mb-1 text-xs font-semibold text-heading">{{ b.label }}</span>
+                @if (b.pct !== null) {
+                  <div class="w-full max-w-11 rounded-t-sm bg-brand" [style.height.%]="b.pct"></div>
+                }
+              </div>
+            }
+          </div>
+          @if (showNames()) {
+            <div class="mt-2 flex gap-1 @[640px]:gap-3">
+              @for (b of studentBars(); track b.id) {
+                <span class="min-w-0 flex-1 text-center text-xs leading-4 text-body-subtle">{{
+                  b.name
+                }}</span>
+              }
+            </div>
+          } @else {
+            <p class="mt-2 text-xs text-body-subtle">Rê chuột vào cột để xem tên học sinh.</p>
+          }
+        </div>
+      </div>
+    } @else {
+      <p
+        class="mt-4 rounded-md bg-neutral-secondary-medium px-4 py-8 text-center text-sm text-body-subtle"
+      >
+        Bài nộp dạng tệp — không có dữ liệu từng câu để tính tỉ lệ làm đúng.
+      </p>
+    }
+  </section>
+
+  <!-- Tỉ lệ nộp bài -->
+  <section class="rounded-lg border border-default-medium bg-neutral-primary p-5">
+    <h3 class="text-base font-semibold text-heading">Tỉ lệ nộp bài</h3>
+    <p class="mt-0.5 text-xs text-body-subtle">
+      Đã nộp {{ submitted() }}/{{ assigned() }} học sinh được giao
+    </p>
+    <div
+      class="relative mx-auto mt-4 w-full max-w-52"
+      role="img"
+      [attr.aria-label]="
+        'Tỉ lệ nộp bài ' +
+        (submitPct() ?? 0) +
+        '%, ' +
+        submitted() +
+        ' trên ' +
+        assigned() +
+        ' học sinh'
+      "
+    >
+      <svg viewBox="0 0 200 110" class="w-full" aria-hidden="true">
+        <path
+          d="M 20 100 A 80 80 0 0 1 180 100"
+          fill="none"
+          class="stroke-neutral-secondary-medium"
+          stroke-width="18"
+          stroke-linecap="round"
+        />
+        <path
+          d="M 20 100 A 80 80 0 0 1 180 100"
+          fill="none"
+          class="stroke-brand"
+          stroke-width="18"
+          stroke-linecap="round"
+          [attr.stroke-dasharray]="gaugeDash()"
+        />
+      </svg>
+      <div class="absolute inset-x-0 bottom-0 flex flex-col items-center">
+        <span class="text-3xl font-bold leading-9 text-heading"
+          >{{ submitPct() ?? '—' }}{{ submitPct() !== null ? '%' : '' }}</span
+        >
+        <span class="text-xs text-body-subtle">{{ submitted() }} / {{ assigned() }} học sinh</span>
+      </div>
+    </div>
+    <ul class="mt-4 flex justify-center gap-4 text-xs text-body">
+      <li class="flex items-center gap-1.5">
+        <span class="size-2 rounded-full bg-brand" aria-hidden="true"></span>Đã nộp
+        <span class="font-semibold text-heading">{{ submitted() }}</span>
+      </li>
+      <li class="flex items-center gap-1.5">
+        <span
+          class="size-2 rounded-full bg-neutral-secondary-medium ring-1 ring-default"
+          aria-hidden="true"
+        ></span
+        >Chưa làm
+        <span class="font-semibold text-heading">{{ assigned() - submitted() }}</span>
+      </li>
+    </ul>
+  </section>
+</div>
+
+<!-- Tỉ lệ đúng sai theo câu hỏi -->
+<section class="mt-5 rounded-lg border border-default-medium bg-neutral-primary p-5">
+  <div class="flex flex-col gap-3 @[720px]:flex-row @[720px]:items-start @[720px]:justify-between">
+    <div>
+      <h3 class="text-base font-semibold text-heading">Tỉ lệ đúng sai theo câu hỏi</h3>
+      <p class="mt-0.5 text-xs text-body-subtle">
+        Mỗi cột là một câu hỏi · % trên {{ questionTotal() }} bài làm (lần làm gần nhất)
+      </p>
+    </div>
+    <ul class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-body" aria-label="Chú giải">
+      @for (l of legend; track l.key) {
+        <li class="flex items-center gap-1.5">
+          <span class="size-2.5 rounded-xs" [class]="l.bar" aria-hidden="true"></span>{{ l.label }}
+        </li>
+      }
+    </ul>
+  </div>
+
+  @if (hasQuestionData() && questionTotal()) {
+    <div class="mt-4 flex gap-2">
+      <div
+        class="flex h-44 w-9 shrink-0 flex-col justify-between text-right text-xs text-body-subtle"
+        aria-hidden="true"
+      >
+        <span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span>
+      </div>
+      <div class="min-w-0 flex-1">
+        <ul
+          class="flex h-44 items-stretch gap-1 @[640px]:gap-2"
+          aria-label="Tỉ lệ đúng sai từng câu"
+        >
+          @for (q of questionBars(); track q.index) {
+            <li
+              class="flex min-w-0 flex-1 flex-col-reverse overflow-hidden rounded-sm"
+              [attr.aria-label]="q.aria"
+              [title]="q.aria"
+            >
+              @for (s of q.segments; track s.key) {
+                <div class="w-full" [class]="s.bar" [style.height.%]="s.pct"></div>
+              }
+            </li>
+          }
+        </ul>
+        <div class="mt-2 flex gap-1 @[640px]:gap-2" aria-hidden="true">
+          @for (q of questionBars(); track q.index) {
+            <span class="min-w-0 flex-1 text-center text-xs text-body-subtle">C{{ q.index }}</span>
+          }
+        </div>
+      </div>
+    </div>
+  } @else if (!hasQuestionData()) {
+    <p
+      class="mt-4 rounded-md bg-neutral-secondary-medium px-4 py-8 text-center text-sm text-body-subtle"
+    >
+      Bài nộp dạng tệp — không có dữ liệu từng câu.
+    </p>
+  } @else {
+    <p
+      class="mt-4 rounded-md bg-neutral-secondary-medium px-4 py-8 text-center text-sm text-body-subtle"
+    >
+      Chưa có bài làm nào để thống kê theo câu.
+    </p>
+  }
+</section>

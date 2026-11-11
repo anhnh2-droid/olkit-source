@@ -52,7 +52,7 @@ describe('Home', () => {
     expect(TestBed.inject(Router).url).toBe(url);
   });
 
-  it('học sinh thấy trang chủ học sinh, vai chưa dựng thấy trang chờ', async () => {
+  it('học sinh thấy trang chủ học sinh, giáo viên thấy trang chủ giáo viên', async () => {
     const harness = await RouterTestingHarness.create();
 
     await harness.navigateByUrl('/');
@@ -60,7 +60,8 @@ describe('Home', () => {
 
     currentUser.setRole('teacher');
     await harness.navigateByUrl('/');
-    expect(harness.routeNativeElement?.textContent).toContain('Trang chủ giáo viên');
+    expect(harness.routeNativeElement?.querySelector('app-home-teacher')).toBeTruthy();
+    expect(harness.routeNativeElement?.textContent).toContain('Xin chào thầy/cô');
   });
 
   it('mỗi trang chủ con mở cho ĐÚNG một vai, khớp HOME_SLUGS', () => {

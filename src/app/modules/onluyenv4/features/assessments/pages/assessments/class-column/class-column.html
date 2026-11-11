@@ -1,0 +1,51 @@
+<section
+  class="flex h-full w-full flex-col gap-1 rounded-md bg-[#def2ff] p-3 dark:bg-brand-softer"
+  [attr.aria-label]="'Lớp ' + klass().name + ' · ' + klass().subject"
+  [title]="'Lớp ' + klass().name + ' · ' + klass().subject"
+>
+  <!-- Đầu cột -->
+  <h2 class="flex h-12 items-center gap-1.5 py-3 pr-3 pl-3.5">
+    <ol-icon name="solar:notebook-bookmark-bold" [size]="24" class="shrink-0 text-fg-brand" />
+    <span class="truncate text-xl leading-[22px] font-semibold text-fg-brand">
+      Lớp {{ klass().name }}
+    </span>
+  </h2>
+
+  <!--
+    Thân cột cuộn dọc (Figma `862:15001` + "Thanh" `741:10002`): nút "DS bài đã
+    giao" và các thẻ cùng cuộn trong một vùng cao 634px; thanh cuộn xám 6px
+    nằm sát mép phải cột — vùng cuộn lấn sang lề phải 12px của cột (`-mr-3`),
+    ruột bù lại `pr-3` để thẻ vẫn rộng 280px.
+  -->
+  <ol-scroll-area
+    class="-mr-3 block min-h-0"
+    scrollbar="auto"
+    innerClass="flex max-h-158.5 flex-col gap-3 pr-3 [scrollbar-color:#cad5e2_transparent]! [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#cad5e2]"
+  >
+    <ol-button
+      class="w-full [&>button]:w-full [&>button]:rounded-md [&>button]:text-body"
+      size="sm"
+      color="secondary"
+      [outline]="true"
+      (btnClick)="openList.emit()"
+    >
+      <ol-icon leftIcon [name]="listIcon" [size]="16" />
+      DS bài đã giao
+    </ol-button>
+
+    @for (task of klass().tasks; track task.id) {
+      <app-assignment-card
+        [task]="task"
+        [now]="now()"
+        (action)="taskAction.emit({ task, action: $event })"
+      />
+    } @empty {
+      <ol-empty
+        icon="solar:clipboard-list-bold-duotone"
+        title="Chưa giao bài nào"
+        description="Bài giao cho lớp này sẽ hiện ở đây."
+        size="sm"
+      />
+    }
+  </ol-scroll-area>
+</section>

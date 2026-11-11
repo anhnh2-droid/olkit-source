@@ -1,0 +1,21 @@
+@if (visible()) {
+  <!-- Rãnh xám nhạt 6px, con trượt xám (Figma "Thanh" màu gray-400, bo 3px) -->
+  <div
+    #track
+    aria-hidden="true"
+    class="relative h-1.5 w-full cursor-pointer rounded-full bg-neutral-secondary-strong"
+    (pointerdown)="onTrackDown($event)"
+  >
+    <div
+      class="absolute inset-y-0 cursor-grab touch-none rounded-full bg-[#cad5e2] transition-colors hover:bg-body-subtle active:cursor-grabbing"
+      [style.left.%]="metrics().offset"
+      [style.width.%]="metrics().size"
+      (pointerdown)="onThumbDown($event)"
+      (pointermove)="onThumbMove($event)"
+      (pointerup)="onThumbUp()"
+      (pointercancel)="onThumbUp()"
+    ></div>
+  </div>
+} @else {
+  <div #track class="hidden"></div>
+}

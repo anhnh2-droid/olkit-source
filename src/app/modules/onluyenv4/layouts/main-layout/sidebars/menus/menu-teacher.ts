@@ -102,6 +102,24 @@ export const TEACHER_MENU: AppNavConfig = {
           label: 'Báo cáo, thống kê',
           icon: 'solar:chart-2-bold-duotone',
           route: '/onluyenv4/reports',
+          /**
+           * Báo cáo bài tập GVBM (Figma ke8FYL5EYYbjClVbQCwO2X `552:5181`) thuộc
+           * nhóm Báo cáo, thống kê của giáo viên — người dùng chốt 2026-11-10.
+           */
+          children: [
+            {
+              id: 'reports-teaching',
+              label: 'Báo cáo giảng dạy',
+              icon: '',
+              route: '/onluyenv4/reports/teaching',
+            },
+            {
+              id: 'reports-assignments',
+              label: 'Báo cáo bài tập',
+              icon: '',
+              route: '/onluyenv4/reports/assignments',
+            },
+          ],
         },
         {
           id: 'plus',

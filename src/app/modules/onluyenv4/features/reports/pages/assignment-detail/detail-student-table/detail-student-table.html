@@ -1,0 +1,158 @@
+<section class="overflow-hidden rounded-lg border border-default-medium bg-neutral-primary">
+  <!-- Đầu bảng — Figma `211:2735`: nền xám nhạt, tìm · lọc · gia hạn · xuất -->
+  <div
+    class="flex flex-col gap-3 border-b border-default bg-neutral-secondary-medium p-4 @[640px]:p-5 @[1000px]:flex-row @[1000px]:items-center @[1000px]:justify-between"
+  >
+    <h2 class="text-base font-semibold leading-6 text-heading">Danh sách học sinh</h2>
+    <div class="flex flex-col gap-3 @[640px]:flex-row @[640px]:flex-wrap @[640px]:items-center">
+      <ol-input
+        class="block w-full @[640px]:w-60"
+        type="search"
+        placeholder="Tìm kiếm học sinh"
+        ariaLabel="Tìm kiếm học sinh"
+        size="sm"
+        [leftIcon]="true"
+        [value]="query()"
+        (valueChange)="onQuery($event)"
+      >
+        <ol-icon leftIcon name="solar:magnifier-linear" size="sm" class="text-body-subtle" />
+      </ol-input>
+      <div class="w-full @[640px]:w-40">
+        <ol-select
+          ariaLabel="Lọc theo trạng thái"
+          size="sm"
+          [options]="filterOptions()"
+          [value]="filter()"
+          [searchable]="false"
+          [clearable]="false"
+          (valueChange)="onFilter($event)"
+        />
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <ol-button color="secondary" size="sm" (btnClick)="extend.emit()">
+          <ol-icon leftIcon name="solar:calendar-add-linear" size="sm" />
+          Gia hạn cho HS chưa làm
+        </ol-button>
+        <ol-button color="secondary" size="sm" (btnClick)="export.emit(filtered())">
+          <ol-icon leftIcon name="solar:download-minimalistic-linear" size="sm" />
+          Xuất Excel
+        </ol-button>
+      </div>
+    </div>
+  </div>
+
+  @if (view().length) {
+    <!-- Khối rộng: bảng 7 cột -->
+    <div class="hidden @[900px]:block" role="table" aria-label="Danh sách học sinh">
+      <div
+        class="grid grid-cols-[minmax(0,2.2fr)_repeat(5,minmax(0,1fr))_7rem] items-center border-b border-default bg-brand-softer text-sm font-bold uppercase text-body"
+        role="row"
+      >
+        <span class="py-3 pl-4 pr-2" role="columnheader">Họ và tên</span>
+        <span class="px-2 py-3 text-center" role="columnheader">Trạng thái</span>
+        <span class="px-2 py-3 text-center" role="columnheader">Số lần làm lại</span>
+        <span class="px-2 py-3 text-center" role="columnheader">Điểm số</span>
+        <span class="px-2 py-3 text-center" role="columnheader">Số câu đã làm</span>
+        <span class="px-2 py-3 text-center" role="columnheader">Tổng số câu</span>
+        <span class="px-2 py-3 text-center" role="columnheader">Tác vụ</span>
+      </div>
+      @for (v of view(); track v.row.student.id) {
+        <div
+          class="grid min-h-14 grid-cols-[minmax(0,2.2fr)_repeat(5,minmax(0,1fr))_7rem] items-center border-b border-default text-sm"
+          role="row"
+        >
+          <div class="flex min-w-0 items-center gap-3 py-2 pl-4 pr-2" role="cell">
+            <ol-avatar size="sm" [initials]="v.initials" [alt]="v.row.student.name" />
+            <div class="flex min-w-0 flex-col">
+              <span class="truncate font-medium text-heading">{{ v.row.student.name }}</span>
+              <span class="truncate text-xs text-body-subtle">{{ v.row.student.account }}</span>
+            </div>
+          </div>
+          <span class="flex justify-center px-2" role="cell">
+            <ol-badge size="sm" [color]="v.statusColor">{{ v.statusLabel }}</ol-badge>
+          </span>
+          <span class="px-2 text-center tabular-nums text-heading" role="cell">{{
+            v.retakes
+          }}</span>
+          <span class="px-2 text-center font-semibold tabular-nums text-heading" role="cell">{{
+            v.score
+          }}</span>
+          <span class="px-2 text-center tabular-nums text-heading" role="cell">{{
+            v.answered
+          }}</span>
+          <span class="px-2 text-center tabular-nums text-heading" role="cell">{{ v.total }}</span>
+          <span class="flex justify-center px-2" role="cell">
+            @if (v.row.status !== 'not-submitted') {
+              <ol-button color="secondary" size="xs" (btnClick)="viewWork.emit(v.row)"
+                >Xem bài làm</ol-button
+              >
+            } @else {
+              <span class="text-body-subtle" aria-label="Chưa có bài làm">—</span>
+            }
+          </span>
+        </div>
+      }
+    </div>
+
+    <!-- Khối hẹp: mỗi em một thẻ -->
+    <ul class="flex flex-col gap-3 p-4 @[900px]:hidden" aria-label="Danh sách học sinh">
+      @for (v of view(); track v.row.student.id) {
+        <li class="rounded-lg border border-default p-4">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex min-w-0 items-center gap-3">
+              <ol-avatar size="sm" [initials]="v.initials" [alt]="v.row.student.name" />
+              <div class="flex min-w-0 flex-col">
+                <span class="truncate text-sm font-semibold text-heading">{{
+                  v.row.student.name
+                }}</span>
+                <span class="truncate text-xs text-body-subtle">{{ v.row.student.account }}</span>
+              </div>
+            </div>
+            <ol-badge class="shrink-0" size="sm" [color]="v.statusColor">{{
+              v.statusLabel
+            }}</ol-badge>
+          </div>
+          @if (v.row.status !== 'not-submitted') {
+            <dl class="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
+              <dt class="text-body-subtle">Điểm số</dt>
+              <dd class="text-right font-semibold text-heading">{{ v.score }}</dd>
+              <dt class="text-body-subtle">Số câu đã làm</dt>
+              <dd class="text-right text-heading">{{ v.answered }} / {{ v.total }}</dd>
+              <dt class="text-body-subtle">Số lần làm lại</dt>
+              <dd class="text-right text-heading">{{ v.retakes }}</dd>
+            </dl>
+            <ol-button
+              class="mt-3 block w-full [&>button]:w-full"
+              color="secondary"
+              size="sm"
+              (btnClick)="viewWork.emit(v.row)"
+            >
+              Xem bài làm
+            </ol-button>
+          }
+        </li>
+      }
+    </ul>
+
+    <div
+      class="flex flex-col gap-3 bg-neutral-secondary-medium p-4 @[640px]:p-5 @[720px]:grid @[720px]:grid-cols-[1fr_auto] @[720px]:items-center"
+    >
+      <p class="text-sm text-body">{{ info() }}</p>
+      <ol-pagination
+        [total]="filtered().length"
+        [pageSize]="pageSize"
+        [showText]="false"
+        [pageIndex]="page()"
+        [currentPage]="page()"
+        (pageChange)="page.set($event)"
+      />
+    </div>
+  } @else {
+    <div class="px-5 py-10 text-center">
+      <p class="text-sm font-medium text-heading">Không có học sinh</p>
+      <p class="mt-1 text-sm text-body-subtle">
+        Không có học sinh nào khớp bộ lọc hoặc từ khoá tìm kiếm.
+      </p>
+    </div>
+  }
+</section>
