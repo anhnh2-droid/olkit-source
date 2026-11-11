@@ -10,6 +10,19 @@ export interface NotificationItem {
   link?: string;
   /** Mã loại, ví dụ `Assign_Class_Student`. Dùng để chọn icon. */
   typeNotification?: string;
+  /**
+   * Nhóm trong panel: `'today'` → mục HÔM NAY, `'earlier'` → mục TRƯỚC ĐÓ.
+   * Ghi sẵn trong dữ liệu — không suy từ `time` (ảnh thiết kế có tin "2 giờ"
+   * vẫn nằm ở TRƯỚC ĐÓ). Vắng thì coi như HÔM NAY.
+   */
+  group?: 'today' | 'earlier';
+  /** Dòng thứ hai trong panel, ví dụ `Hạn nộp: 04/09/2026 16:15`. */
+  deadline?: string;
+  /**
+   * Nhãn thời gian hiện bên phải tiêu đề, ví dụ `3 giờ`, `12/03`.
+   * Dữ liệu mẫu ghi sẵn theo ảnh thiết kế; vắng thì tính tương đối từ `time`.
+   */
+  timeLabel?: string;
 }
 
 /** Một ngày trong chuỗi ngày học. */

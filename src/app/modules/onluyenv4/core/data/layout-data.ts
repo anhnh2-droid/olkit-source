@@ -11,9 +11,18 @@ import type {
  * thật. Component không import JSON trực tiếp; đi qua file này.
  */
 
-/** Thông báo ở chuông. `minutesAgo` → `time` (epoch giây). */
+/**
+ * Thông báo ở chuông. `minutesAgo` → `time` (epoch giây).
+ *
+ * JSON import suy `group` thành `string` nên phải thu hẹp ở đây — không có
+ * `group` thì coi như HÔM NAY (khớp chú thích ở `NotificationItem`).
+ */
 export const NOTIFICATIONS: NotificationItem[] = LAYOUT.notifications.map(
-  ({ minutesAgo, ...item }) => ({ ...item, time: epochMinutesAgo(minutesAgo) }),
+  ({ minutesAgo, group, ...item }) => ({
+    ...item,
+    group: group === 'earlier' ? 'earlier' : 'today',
+    time: epochMinutesAgo(minutesAgo),
+  }),
 );
 
 /**

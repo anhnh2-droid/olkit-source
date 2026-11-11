@@ -199,12 +199,14 @@ describe('Headerbar', () => {
     const chip = () =>
       fixture.nativeElement.querySelector('button[aria-label^="Chuỗi"]') as HTMLElement | null;
 
-    it('học sinh: chip bo tròn nền cam nhạt, lửa DUOTONE solar:fire-bold-duotone', () => {
+    // Tên icon trong template dùng gạch dưới (khớp `provideOlIcons`) — bản cũ
+    // ghi dạng hai chấm nên test này đỏ sẵn từ trước khi sửa panel thông báo.
+    it('học sinh: chip bo tròn nền cam nhạt, lửa DUOTONE solar_fire_bold_duotone', () => {
       expect(chip()).toBeTruthy();
       expect(chip()!.className).toContain('rounded-full');
       expect(chip()!.className).toContain('bg-warning-soft');
       expect(chip()!.querySelector('ol-icon')!.getAttribute('name')).toBe(
-        'solar:fire-bold-duotone',
+        'solar_fire_bold_duotone',
       );
     });
 
@@ -338,6 +340,56 @@ describe('Headerbar', () => {
       fixture.detectChanges();
 
       expect(countBadges()).toBe(0);
+    });
+  });
+
+  describe('panel thông báo theo ảnh thiết kế', () => {
+    /**
+     * Menu dropdown gắn vào body (`appendTo="body"` mặc định) nên tìm panel
+     * từ `document.body`, không phải `fixture.nativeElement`. Menu luôn vẽ
+     * sẵn, chỉ thêm class `hidden` khi đóng.
+     */
+    const panel = () => {
+      const title = [...document.body.querySelectorAll('h2')].find(
+        (h) => h.textContent?.trim() === 'Thông báo',
+      );
+      return title?.parentElement ?? null;
+    };
+    const menuOf = () => panel()?.closest('div.z-dropdown') ?? null;
+
+    it('có tiêu đề lớn, hai nhóm HÔM NAY / TRƯỚC ĐÓ và đủ 5 tin', () => {
+      const el = panel();
+      expect(el).toBeTruthy();
+      const headers = [...el!.querySelectorAll('p')].map((e) => e.textContent?.trim());
+      expect(headers).toEqual(['HÔM NAY', 'TRƯỚC ĐÓ']);
+      expect(el!.querySelectorAll('li').length).toBe(5);
+    });
+
+    it('tin có dòng chi tiết, hạn nộp, thời gian và 3 chấm chưa đọc', () => {
+      const el = panel()!;
+      expect(el.textContent).toContain('Lớp: 11-CP - TIẾNG ANH Bài tập: Test rive 2 Kết quả: 0 điểm');
+      expect(el.textContent).toContain('Hạn nộp: 04/09/2026 16:15');
+      expect(el.textContent).toContain('Vecto và hệ trục tọa độ trong không gian');
+      // Chấm xanh (#3444E3) chỉ ở tin chưa đọc — tin đã đọc chỉ có khoảng
+      // trống giữ chỗ, không bo tròn nên không tính.
+      expect(el.querySelectorAll('span.rounded-full').length).toBe(3);
+    });
+
+    it('nút "Xem tất cả thông báo" đóng panel lại', () => {
+      const bell = fixture.nativeElement.querySelector(
+        'button[aria-label="Thông báo"]',
+      ) as HTMLButtonElement;
+      bell.click();
+      fixture.detectChanges();
+      expect(menuOf()?.classList.contains('hidden')).toBe(false);
+
+      const viewAll = [...panel()!.querySelectorAll('button')].find(
+        (b) => b.textContent?.trim() === 'Xem tất cả thông báo',
+      ) as HTMLButtonElement;
+      expect(viewAll).toBeTruthy();
+      viewAll.click();
+      fixture.detectChanges();
+      expect(menuOf()?.classList.contains('hidden')).toBe(true);
     });
   });
 });

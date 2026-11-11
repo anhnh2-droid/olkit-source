@@ -1,40 +1,63 @@
 {
   "notifications": [
     {
-      "id": "68bbb0923420353da05ad001",
-      "title": "Bài tập Toán sắp hết hạn",
-      "content": "Bài tập tuần 12: Nguyên hàm và tích phân còn 2 ngày nữa là hết hạn nộp.",
-      "minutesAgo": 10,
-      "isRead": false,
-      "link": "/onluyenv4/classes",
-      "typeNotification": "Assign_Class_Student_AlmostOutOfTime"
-    },
-    {
-      "id": "68bbb0923420353da05ad002",
-      "title": "Cô Hiền đã trả lời câu hỏi của bạn",
-      "content": "Câu hỏi về bài Nguyên hàm từng phần đã được giáo viên phản hồi.",
-      "minutesAgo": 60,
-      "isRead": false,
-      "link": "",
-      "typeNotification": "Teacher_Assign_Class_CheckPoint"
-    },
-    {
-      "id": "68bbb0923420353da05ad003",
-      "title": "Bạn đạt 9,0 bài kiểm tra Vật lí",
-      "content": "Kiểm tra giữa kì I môn Vật lí đã được chấm xong.",
-      "minutesAgo": 1440,
-      "isRead": true,
-      "link": "/onluyenv4/classes",
-      "typeNotification": "Assign_Class_Student"
-    },
-    {
-      "id": "68bbb0923420353da05ad004",
-      "title": "Nhiệm vụ mới từ lớp 12D5 - Tiếng Anh",
-      "content": "Giáo viên vừa giao nhiệm vụ: Làm 15 câu Từ vựng Unit 6.",
-      "minutesAgo": 2880,
+      "id": "68bbb0923420353da05ad101",
+      "title": "Bài tập về nhà đến hạn",
+      "content": "Lớp: 11-CP - TIẾNG ANH Bài tập: Test rive 2 Kết quả: 0 điểm",
+      "minutesAgo": 180,
       "isRead": true,
       "link": "",
-      "typeNotification": "Mission_Student"
+      "typeNotification": "Assign_Class_Student_AlmostOutOfTime",
+      "group": "today",
+      "timeLabel": "3 giờ"
+    },
+    {
+      "id": "68bbb0923420353da05ad102",
+      "title": "Bài tập về nhà mới",
+      "content": "Lớp: 11-CP - TIẾNG ANH Bài tập: Test rive 2 Kết quả: 0 điểm",
+      "minutesAgo": 120,
+      "isRead": false,
+      "link": "",
+      "typeNotification": "Assign_Class_Student",
+      "group": "today",
+      "timeLabel": "2 giờ",
+      "deadline": "Hạn nộp: 04/09/2026 16:15"
+    },
+    {
+      "id": "68bbb0923420353da05ad103",
+      "title": "Bài tập về nhà mới",
+      "content": "Lớp: 11-CP - TIẾNG ANH Bài tập: Test rive 2 Kết quả: 0 điểm",
+      "minutesAgo": 120,
+      "isRead": false,
+      "link": "",
+      "typeNotification": "Assign_Class_Student",
+      "group": "today",
+      "timeLabel": "2 giờ",
+      "deadline": "Hạn nộp: 04/09/2026 16:15"
+    },
+    {
+      "id": "68bbb0923420353da05ad104",
+      "title": "Bài tập về nhà mới",
+      "content": "Lớp: 11-CP - TIẾNG ANH Bài tập: Test rive 2 Kết quả: 0 điểm",
+      "minutesAgo": 120,
+      "isRead": false,
+      "link": "",
+      "typeNotification": "Assign_Class_Student",
+      "group": "earlier",
+      "timeLabel": "2 giờ",
+      "deadline": "Hạn nộp: 04/09/2026 16:15"
+    },
+    {
+      "id": "68bbb0923420353da05ad105",
+      "title": "Bài tập về nhà đến hạn",
+      "content": "Vecto và hệ trục tọa độ trong không gian",
+      "minutesAgo": 10080,
+      "isRead": true,
+      "link": "",
+      "typeNotification": "Assign_Class_Student_AlmostOutOfTime",
+      "group": "earlier",
+      "timeLabel": "12/03",
+      "deadline": "Hạn nộp: 04/09/2026 16:15"
     }
   ],
   "streak": {
