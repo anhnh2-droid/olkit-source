@@ -33,7 +33,7 @@ shared/models/home.types.ts                 Assignment · AssignmentStatus · Tr
 shared/models/explore-tones.ts              6 gradient + bóng (hex ghim, có lý do)
 core/data/home.json · home-data.ts          đọc home.json, đổi giờ lệch → epoch
 src/assets/images/onluyenv4/
-├── hero-bg.png · hero-bg@2x.png · hero-book.png · mascot-owl.svg
+├── home-hero-bg.svg (nền hiện tại, từ 2026-11-04) · hero-bg.png · hero-bg@2x.png (cũ, giữ lại) · hero-book.png · mascot-owl.svg
 └── explore-{assignment,learn,practice,test,olplus,lab}.png
 ```
 

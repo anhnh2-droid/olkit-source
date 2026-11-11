@@ -41,15 +41,19 @@
   background-image: linear-gradient(104.85deg, #dbedfe 0%, #e1f0fe 31%, #bae1fe 59%, #a2d6fd 93%);
 }
 
-/* Cú mèo nhấp nhô. Biên độ 7px trên tổng chiều cao 285px ≈ 2,5% — đủ thấy là
-   đang "thở", chưa tới mức làm người đọc mất tập trung khỏi phần chữ. */
+/* Cú mèo nhấp nhô + nghiêng nhẹ. Bản đầu chỉ nhấp nhô 7px trên tổng chiều
+   cao 285px (≈ 2,5%) — đo thấy chạy đúng nhưng nhìn quá mờ nên user yêu cầu
+   2026-11-04 cho cử động rõ hơn. Bản này: nhấp nhô 12px (≈ 4%) kèm nghiêng
+   ±1,5° cho cảm giác đang "lơ lửng", vẫn giữ nhịp 3s chậm để không giật mắt
+   hay lấn phần chữ. Người dùng chọn giảm chuyển động vẫn được giữ yên nhờ
+   khối `prefers-reduced-motion` cuối file. */
 @keyframes mascot-float {
   0%,
   100% {
-    transform: translateY(0);
+    transform: translateY(0) rotate(-1.5deg);
   }
   50% {
-    transform: translateY(-7px);
+    transform: translateY(-12px) rotate(1.5deg);
   }
 }
 

@@ -100,6 +100,9 @@
   KHÔNG dùng `aspect-ratio`: `aspect` cộng `max-h` thì trình duyệt ưu tiên
   chiều cao và tự BÓP BỀ NGANG cho khớp tỷ lệ — đo ở 1940px khung tụt còn
   1248px trong khi hero rộng 1606px, hụt 358px bên phải thành dải trắng.
+
+  CẬP NHẬT 2026-11-04: ảnh nền đổi sang SVG user gửi (`home-hero-bg.svg`),
+  xem ghi chú ở thẻ img nền — lý do chọn PNG ở trên chỉ còn là lịch sử.
 -->
 <!-- `@container` phải nằm ở thẻ BỌC NGOÀI: phần tử khai `container-type` là
      khung đo cho CON CHÁU nó, không cho chính nó. Đặt ngay trên `.hero-stage`
@@ -130,21 +133,15 @@
   -->
     <div class="pointer-events-none absolute inset-x-0 bottom-0 h-full" aria-hidden="true">
       <!--
-        `srcset` 1x/2x — màn thường tải bản 79 KB, màn Retina tải bản 210 KB.
+        Nền hero — từ 2026-11-04 là SVG user gửi (`home-hero-bg.svg`,
+        1024×279, trời + mây + mặt trời), thay ảnh PNG xuất từ Figma node
+        `286:26664` (`hero-bg.png`, giữ lại trong assets để rollback).
+        Vector nên không cần `srcset` 1x/2x nữa — nét ở mọi mật độ điểm ảnh.
 
-        Bản gốc chỉ 1023×279 trong khi ảnh hiển thị tới 3506px ở 4K; trên màn
-        `devicePixelRatio: 2` nó phóng **2,16×** nên mờ. Đo 2026-09-25: cần
-        2212 pixel thật, chỉ có 1023.
-
-        Xuất từ Figma node `286:26664` ở tỷ lệ 2 → 2045×558, 210 KB. Giữ PNG
-        chứ không WebP: dưới ngưỡng 300 KB, và `srcset` đã lo phần màn thường
-        không phải tải bản lớn. Trang hiện tải 9 ảnh / 442 KB.
-
-        `mascot-owl.svg` không cần bản @2x — vector nét ở mọi cỡ.
+        `mascot-owl.svg` nằm trên nền này, giữ nguyên vị trí phần trăm cũ.
       -->
       <img
-        [src]="assetBase + 'hero-bg.png'"
-        [srcset]="assetBase + 'hero-bg.png 1x, ' + assetBase + 'hero-bg@2x.png 2x'"
+        [src]="assetBase + 'home-hero-bg.svg'"
         alt=""
         aria-hidden="true"
         class="hero-decor absolute inset-x-0 bottom-0 w-full @[1000px]:top-0 @[1000px]:h-full @[1000px]:object-cover @[1000px]:object-right-bottom"
