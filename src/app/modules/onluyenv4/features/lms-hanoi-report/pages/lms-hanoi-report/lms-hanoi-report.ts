@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { OlBadge } from '@edmicro/olkit/badge';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { solar_refresh_linear } from '@edmicro/olkit-icons/solar';
 import { buildLmsReport } from '../../../../core/data/lms-hanoi-report-builder';
@@ -43,7 +42,7 @@ import { MetricTable } from './metric-table/metric-table';
 @Component({
   selector: 'app-lms-hanoi-report',
   standalone: true,
-  imports: [OlBadge, OlIcon, PageHeader, PageState, MetricTable],
+  imports: [OlIcon, PageHeader, PageState, MetricTable],
   templateUrl: './lms-hanoi-report.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [provideOlIcons({ solar_refresh_linear })],

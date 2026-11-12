@@ -30,17 +30,14 @@ describe('LmsHanoiReport', () => {
   });
 
   /**
-   * Màn còn thử nghiệm nên đầu trang đeo nhãn BETA — đứng TRƯỚC tiêu đề để
-   * người xem thấy trước khi đọc 23 con số.
+   * Nhãn BETA đã bỏ (2026-11-12). Ca này gác để nó không lặng lẽ quay lại —
+   * đầu trang màn này KHÔNG đeo nhãn nào.
    */
-  it('đầu trang có nhãn BETA bên trái tiêu đề', () => {
+  it('đầu trang không còn nhãn nào bên trái tiêu đề', () => {
     const el = render().nativeElement as HTMLElement;
-    const beta = el.querySelector('app-page-header ol-badge')!;
-    const heading = el.querySelector('h1')!;
 
-    expect(beta?.textContent?.trim()).toBe('BETA');
-    expect(beta.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(beta.parentElement).toBe(heading.parentElement);
+    expect(el.querySelector('app-page-header ol-badge')).toBeNull();
+    expect(el.textContent).not.toContain('BETA');
   });
 
   /**

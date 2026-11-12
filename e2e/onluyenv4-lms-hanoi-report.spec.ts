@@ -72,18 +72,13 @@ test.describe('Trục LMS Hà Nội', () => {
     await expect(groupRows(page)).toHaveCount(7);
   });
 
-  /** Màn còn thử nghiệm: nhãn BETA đứng ngay bên trái tiêu đề. */
-  test('đầu trang đeo nhãn BETA bên trái tiêu đề', async ({ page }) => {
+  /** Nhãn BETA đã bỏ (2026-11-12); ca gác để nó không lặng lẽ quay lại. */
+  test('đầu trang không còn nhãn BETA', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(URL);
+    await expect(rows(page)).toHaveCount(23, FIRST_LOAD);
 
-    const beta = page.locator('app-page-header ol-badge');
-    await expect(beta).toHaveText('BETA', FIRST_LOAD);
-
-    // Bên TRÁI, không phải trên hay dưới: cùng mép trên và x nhỏ hơn tiêu đề
-    const betaBox = (await beta.boundingBox())!;
-    const titleBox = (await page.locator('app-page-header h1').boundingBox())!;
-    expect(betaBox.x + betaBox.width).toBeLessThanOrEqual(titleBox.x);
+    await expect(page.locator('app-page-header ol-badge')).toHaveCount(0);
   });
 
   test('bốn cột đúng tài liệu màn', async ({ page }) => {

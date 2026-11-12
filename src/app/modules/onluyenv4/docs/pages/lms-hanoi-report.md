@@ -169,7 +169,7 @@ Bốn cột: **Tên chỉ số · Diễn giải · Dữ liệu · Ghi chú**.
 
 | khối                | phần tử                                                                                                                        | component olkit                     | olkit thiếu gì |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------- | -------------- |
-| Tiêu đề trang       | nhãn **BETA** bên trái tên màn, rồi mô tả                                                                                      | `app-page-header` + `ol-badge`      |                |
+| Tiêu đề trang       | tên màn + mô tả, KHÔNG nhãn trạng thái                                                                                         | `app-page-header`                   |                |
 | Dải cập nhật        | MỘT hàng: tên trường · quận/huyện · "Cập nhật HH:MM · DD/MM/YYYY"                                                              | chữ + `ol-icon`                     |                |
 | Bảng — khung        | 4 cột                                                                                                                          | `ol-table` + `ol-table-row`         |                |
 | Bảng — đầu bảng     | **bậc nổi 1**: nền `bg-brand-strong`, chữ trắng đậm in hoa                                                                     | `<thead>` trong `ol-table`          |                |
@@ -257,12 +257,14 @@ trái nên cột nội dung còn dưới 680px và bảng **vẫn ở dạng 2 c
     liệu (chúng là thuộc tính thật của ảnh chụp, Trục sẽ trả về) nhưng không
     hiện trên màn. Hệ quả: khoản nợ "kỳ 30 ngày không hiện ở đâu" **mở lại** —
     xem mục 6.
-- 2026-11-12 — **Nhãn BETA ở đầu trang** (người dùng yêu cầu): `ol-badge`
-  `warning` size `sm`, đứng NGAY TRƯỚC `<h1>` qua slot `[badge]` mới thêm cho
-  `app-page-header`. Để slot chứ không ghim thẳng vào component dùng chung:
-  mọi màn khác đều đi qua `app-page-header`, ghim vào đó là cả hệ thống đeo
-  BETA. Slot rỗng thì `ng-content` không vẽ phần tử nào nên `gap-2` cũng
-  không chừa khoảng trống bên trái tiêu đề ở các màn còn lại.
+- ~~2026-11-12 — Nhãn BETA ở đầu trang~~ — **hết hiệu lực cùng ngày**: người
+  dùng bỏ nhãn. Đầu trang màn này nay KHÔNG đeo nhãn nào; ca kiểm ở cả bảng
+  spec lẫn e2e đổi sang gác chiều ngược lại để nhãn không lặng lẽ quay lại.
+  - Slot `[badge]` của `app-page-header` **giữ nguyên**: nó là chỗ cắm dùng
+    chung, không riêng màn này. Slot rỗng thì `ng-content` không vẽ phần tử
+    nào nên `gap-2` cũng không chừa khoảng trống bên trái tiêu đề — ca
+    "màn không có nhãn thì hàng tiêu đề chỉ có đúng h1" ở `page-header.spec.ts`
+    gác điều đó, và nay chính màn này là ca dùng thật của nhánh rỗng.
 - 2026-11-12 — **Cột _Dữ liệu_ hết thảy là badge** (người dùng yêu cầu). Trước
   đó chỉ hai dòng cờ là `ol-badge`, 21 dòng còn lại là chữ trần — cột vẫn hai
   hình dạng nên dò dọc còn vấp. Nay `metricBadge()` trả badge cho MỌI kiểu,
@@ -397,7 +399,7 @@ kịp tính lại — đo ra 101px tràn ảo ở 320px, trong khi nạp mới c
 | `shared/utils/lms-hanoi-report-format.spec.ts`    | định dạng 6 kiểu; `metricFigure` bỏ đơn vị, tỷ lệ ra tử số, **thời lượng để nguyên phút**; `formatMinutesValue` không quy ra giờ và 0 phút vẫn ra "0 phút"; `formatSnapshotTime` có GIỜ và đệm số 0; `metricBadge` trả badge cho MỌI kiểu, nhãn lấy từ `metricFigure`, phần trăm tô theo ngưỡng còn số đếm để `gray`, không kiểu nào trả `null`; mẫu số 0 không chia cho 0; `0 phút` không thành "—"; `hourly` ra đúng đỉnh + giờ đỉnh, chuỗi toàn 0 thì báo "Chưa có HS trực tuyến"; 4 tông và điểm ngay tại ngưỡng; `isLmsConnected` cả hai nhánh + khi thiếu chỉ số                                                                              |
 | `pages/lms-hanoi-report/metric-table.spec.ts`     | 23 dòng + 7 hàng tiêu đề nhóm đúng thứ tự; mỗi dòng đủ **4 ô**; nhóm rỗng không để lại hàng tiêu đề; KHÔNG còn `ol-progress`; `ol-badge` ĐÚNG 23 cái — mỗi ô dữ liệu đúng một badge, không ô nào chữ trần; ruột badge là một con số, không mẫu số không đơn vị; đầu bảng nền brand đậm chữ trắng; ô dữ liệu canh phải + `tabular-nums`; `aria-label` vẫn giữ đơn vị; giờ đỉnh nằm ở Ghi chú; hàng tiêu đề nhóm có nền brand, chữ to và đậm hơn; Diễn giải vừa ở cột 2 vừa lặp trong ô đầu; cột _Ghi chú_ trắng cả 23 dòng; thời lượng ra phút; giờ đỉnh chỉ còn ở `aria-label`; lớp `@[680px]` và `@container` còn nguyên; không có `ol-pagination` |
 | `pages/lms-hanoi-report/lms-hanoi-report.spec.ts` | tiêu đề + 23 dòng; dải cập nhật có tên trường, quận, **mốc cập nhật kèm giờ**; KHÔNG còn hàng phụ (độ cũ · tích luỹ · nhịp chụp); **không còn `ol-segmented` và chữ "Số liệu tính theo"**; số trên bảng đúng bằng số trong ảnh chụp; mục menu Quản trị trường còn trỏ đúng màn                                                                                                                                                                                                                                                                                                                                                                      |
-| `e2e/onluyenv4-lms-hanoi-report.spec.ts`          | 23 dòng chia 7 nhóm; nhãn BETA nằm bên TRÁI tiêu đề (so hộp bao); 4 tiêu đề cột; dải cập nhật chỉ có trường và mốc cập nhật kèm giờ, không còn hàng phụ; không còn bộ chọn kỳ và số đúng của kỳ 30 ngày (303 tiết); cột Dữ liệu toàn badge (23 cái) và ruột badge là một con số (120 chứ không 120 / 128); ba bậc nổi đầu bảng › tiêu đề nhóm › hàng dữ liệu sáng dần; 4 cột ở 1440 ↔ 2 cột ở 768 mà Diễn giải không mất; **tràn ngang bằng 0 ở cả 7 bề ngang**                                                                                                                                                                                     |
+| `e2e/onluyenv4-lms-hanoi-report.spec.ts`          | 23 dòng chia 7 nhóm; đầu trang KHÔNG còn nhãn BETA; 4 tiêu đề cột; dải cập nhật chỉ có trường và mốc cập nhật kèm giờ, không còn hàng phụ; không còn bộ chọn kỳ và số đúng của kỳ 30 ngày (303 tiết); cột Dữ liệu toàn badge (23 cái) và ruột badge là một con số (120 chứ không 120 / 128); ba bậc nổi đầu bảng › tiêu đề nhóm › hàng dữ liệu sáng dần; 4 cột ở 1440 ↔ 2 cột ở 768 mà Diễn giải không mất; **tràn ngang bằng 0 ở cả 7 bề ngang**                                                                                                                                                                                                   |
 
 Hai chỗ **không** kiểm được như dự tính ban đầu, đã đổi cách:
 
