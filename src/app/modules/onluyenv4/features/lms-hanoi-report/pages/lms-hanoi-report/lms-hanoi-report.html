@@ -1,0 +1,37 @@
+<!--
+  Nhãn BETA đứng TRƯỚC tiêu đề (slot `[badge]` của `app-page-header`): màn còn
+  đang thử nghiệm, người xem phải thấy điều đó trước khi đọc 23 con số.
+-->
+<app-page-header
+  title="Báo cáo Trục LMS Hà Nội"
+  description="Số liệu trường đẩy lên Trục LMS của Sở Giáo dục và Đào tạo Hà Nội."
+>
+  <ol-badge badge color="warning" size="sm">BETA</ol-badge>
+</app-page-header>
+
+<!--
+  Dải cập nhật. Đặt NGAY TRÊN bảng, không giấu trong tooltip: 23 con số không
+  kèm mốc thời gian thì người xem mặc định là "bây giờ".
+-->
+<div
+  class="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border border-default bg-neutral-secondary px-4 py-3"
+  aria-label="Thông tin cập nhật"
+>
+  <span class="text-sm font-bold text-heading">{{ school.name }}</span>
+  <!-- <span class="text-sm text-body-subtle">Quận {{ school.district }}</span> -->
+  <span class="flex items-center gap-1.5 text-sm font-semibold text-fg-brand sm:ml-auto">
+    <ol-icon name="solar_refresh_linear" size="sm" />
+    Cập nhật {{ snapshotAt }}
+  </span>
+</div>
+
+@if (connected) {
+  <app-metric-table [metrics]="metrics" />
+} @else {
+  <app-page-state
+    state="empty"
+    emptyIcon="solar:danger-triangle-bold-duotone"
+    emptyTitle="Trường chưa kết nối Trục LMS Hà Nội"
+    emptyDescription="Liên hệ Sở Giáo dục và Đào tạo Hà Nội để mở kết nối trước khi xem báo cáo."
+  />
+}
