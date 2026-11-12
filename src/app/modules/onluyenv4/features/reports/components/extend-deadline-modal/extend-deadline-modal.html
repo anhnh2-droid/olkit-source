@@ -1,0 +1,68 @@
+<!--
+  Figma `160:5974`: hộp 480px — đặt 560px bằng mọi popup trong luồng gia hạn để chuyển
+  sang popup thành công không nhảy độ rộng (người dùng 2026-11-11), lề 24px; đầu hộp chữ 18px medium + đường kẻ dưới (olkit vẽ 20px
+  đậm, lề 12px, không kẻ — ghi đè từ ngoài vì không sửa olkit).
+-->
+<ol-modal
+  class="[&_[role=dialog]]:max-w-140 [&_ol-modal-header_.p-3]:mx-6 [&_ol-modal-header_.p-3]:mt-6 [&_ol-modal-header_.p-3]:items-center [&_ol-modal-header_.p-3]:border-b [&_ol-modal-header_.p-3]:border-default [&_ol-modal-header_.p-3]:px-0 [&_ol-modal-header_.p-3]:pt-0 [&_ol-modal-header_.p-3]:pb-5 [&_ol-modal-header_h3]:text-lg [&_ol-modal-header_h3]:font-medium [&_ol-modal-header_h3]:leading-7 [&_.p-3.space-y-4]:px-6 [&_.p-3.space-y-4]:pt-4 [&_.p-3.space-y-4]:pb-4 [&_[footer-frame]]:px-6 [&_[footer-frame]]:pb-6 [&_[footer-frame]]:pt-2"
+  [(isOpen)]="isOpen"
+  size="sm"
+  title="Gia hạn bài tập toàn lớp"
+>
+  @if (assignment(); as a) {
+    <div class="flex flex-col gap-4">
+      <ol-input label="Ngày bắt đầu" [value]="startText()" [disabled]="true" [rightIcon]="true">
+        <ol-icon rightIcon name="solar:calendar-linear" size="sm" />
+      </ol-input>
+
+      <!-- "Ngày kết thúc": ô ngày + ô giờ 140px tách riêng (người dùng 2026-11-11 "tách ra giờ và ngày") -->
+      <div class="flex flex-col gap-2">
+        <span class="text-sm font-medium text-heading">Ngày kết thúc</span>
+        <div class="grid grid-cols-[minmax(0,1fr)_8.75rem] gap-3">
+          <ol-datepicker
+            class="block w-full"
+            [clearable]="false"
+            [showFooter]="false"
+            [minDate]="now()"
+            [value]="dueDate()"
+            [state]="error() ? 'error' : 'default'"
+            (valueChange)="dueDate.set($event)"
+          />
+          <ol-timepicker
+            class="block w-full"
+            ariaLabel="Giờ kết thúc"
+            [value]="dueTime()"
+            [state]="error() ? 'error' : 'default'"
+            (valueChange)="dueTime.set($event)"
+          />
+        </div>
+        @if (error(); as e) {
+          <p class="text-sm text-fg-danger-strong" role="alert">{{ e }}</p>
+        }
+      </div>
+
+      <ol-select
+        label="Xem kết quả"
+        [options]="visibilityOptions"
+        [value]="visibility()"
+        [searchable]="false"
+        [clearable]="false"
+        (valueChange)="onVisibility($event)"
+      />
+
+      <ol-toggle
+        class="block w-full"
+        label="Cho phép làm lại nhiều lần"
+        [justifyBetween]="true"
+        [checked]="retake()"
+        (checkedChange)="retake.set($event)"
+      />
+    </div>
+  }
+
+  <div footer>
+    <ol-button color="brand" [disabled]="!canSave()" (btnClick)="save()">Gia hạn</ol-button>
+  </div>
+</ol-modal>
+
+<app-extend-success-modal [(isOpen)]="successOpen" [notice]="notice()" />

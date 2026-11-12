@@ -1,0 +1,101 @@
+<!--
+  Figma `181:2460`: hộp 560px, lề 24px; đầu hộp 18px medium + tên bài 16px màu brand + đường kẻ;
+  chân hộp có đường kẻ trên, Hủy · Xác nhận gia hạn (ghi đè `ol-modal` từ ngoài, không sửa olkit).
+-->
+<ol-modal
+  class="[&_[role=dialog]]:max-w-140 [&_ol-modal-header_.p-3]:mx-6 [&_ol-modal-header_.p-3]:mt-6 [&_ol-modal-header_.p-3]:items-center [&_ol-modal-header_.p-3]:border-b [&_ol-modal-header_.p-3]:border-default [&_ol-modal-header_.p-3]:px-0 [&_ol-modal-header_.p-3]:pt-0 [&_ol-modal-header_.p-3]:pb-5 [&_ol-modal-header_h3]:text-lg [&_ol-modal-header_h3]:font-medium [&_ol-modal-header_h3]:leading-7 [&_ol-modal-header_p]:mt-1.5 [&_ol-modal-header_p]:text-base [&_ol-modal-header_p]:leading-6 [&_ol-modal-header_p]:text-fg-brand [&_.p-3.space-y-4]:px-6 [&_.p-3.space-y-4]:py-5 [&_[footer-frame]]:mx-6 [&_[footer-frame]]:gap-4 [&_[footer-frame]]:border-t [&_[footer-frame]]:border-default [&_[footer-frame]]:px-0 [&_[footer-frame]]:pb-6 [&_[footer-frame]]:pt-6"
+  [(isOpen)]="isOpen"
+  title="Gia hạn cho học sinh quá hạn"
+  [description]="assignment()?.title ?? ''"
+>
+  <div class="flex flex-col gap-5">
+    <!-- Danh sách học sinh chưa làm — Figma `181:2462` -->
+    <div class="overflow-hidden rounded-lg border border-default">
+      <div class="flex items-center gap-2.5 border-b border-default bg-brand-softer px-4 py-2.5">
+        <ol-checkbox
+          label="Chọn tất cả"
+          class="text-sm font-medium text-heading"
+          [checked]="allChecked()"
+          (checkedChange)="toggleAll($event)"
+        />
+      </div>
+      <ul class="max-h-60 overflow-y-auto" aria-label="Học sinh chưa làm bài">
+        @for (s of view(); track s.id) {
+          <li class="flex items-center gap-2.5 px-4 py-2">
+            <ol-checkbox
+              [ariaLabel]="'Chọn ' + s.name"
+              [checked]="s.checked"
+              (checkedChange)="toggle(s.id, $event)"
+            />
+            <ol-avatar size="sm" [initials]="s.initials" [alt]="s.name" />
+            <span class="min-w-0 flex-1 truncate text-sm text-heading">{{ s.name }}</span>
+          </li>
+        } @empty {
+          <li class="px-4 py-6 text-center text-sm text-body-subtle">
+            Không còn học sinh nào chưa làm bài.
+          </li>
+        }
+      </ul>
+    </div>
+
+    <!-- Ngày giao bài — chỉ xem, Figma `286:1976` -->
+    <div class="flex flex-col gap-2">
+      <span class="text-sm font-medium text-heading">Ngày giao bài</span>
+      <div class="grid grid-cols-[minmax(0,1fr)_8.75rem] gap-3">
+        <ol-input
+          class="block w-full"
+          ariaLabel="Ngày giao bài"
+          [value]="assignedDate()"
+          [disabled]="true"
+          [leftIcon]="true"
+        >
+          <ol-icon leftIcon name="solar:calendar-linear" size="sm" />
+        </ol-input>
+        <ol-input
+          class="block w-full"
+          ariaLabel="Giờ giao bài"
+          [value]="assignedTime()"
+          [disabled]="true"
+          [leftIcon]="true"
+        >
+          <ol-icon leftIcon name="solar:clock-circle-linear" size="sm" />
+        </ol-input>
+      </div>
+      <p class="text-xs text-body-subtle">Không đổi khi gia hạn</p>
+    </div>
+
+    <!-- Hạn mới — Figma `181:2501` -->
+    <div class="flex flex-col gap-2">
+      <span class="text-sm font-medium text-heading">Hạn mới cho các học sinh đã chọn</span>
+      <div class="grid grid-cols-[minmax(0,1fr)_8.75rem] gap-3">
+        <ol-datepicker
+          class="block w-full"
+          [clearable]="false"
+          [showFooter]="false"
+          [minDate]="now()"
+          [value]="dueDate()"
+          [state]="error() && selected().size ? 'error' : 'default'"
+          (valueChange)="dueDate.set($event)"
+        />
+        <ol-timepicker
+          class="block w-full"
+          ariaLabel="Giờ của hạn mới"
+          [value]="dueTime()"
+          (valueChange)="dueTime.set($event)"
+        />
+      </div>
+      @if (error(); as e) {
+        <p class="text-sm text-fg-danger-strong" role="alert">{{ e }}</p>
+      }
+    </div>
+  </div>
+
+  <div footer>
+    <ol-button color="secondary" (btnClick)="isOpen.set(false)">Hủy</ol-button>
+    <ol-button color="brand" [disabled]="!!error()" (btnClick)="confirm()"
+      >Xác nhận gia hạn</ol-button
+    >
+  </div>
+</ol-modal>
+
+<app-extend-success-modal [(isOpen)]="successOpen" [notice]="notice()" />

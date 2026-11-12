@@ -10,11 +10,11 @@ phân nhóm học sinh; không gộp báo cáo GVCN xuyên môn hay Nhiệm vụ
 
 ## 1. Route
 
-| URL                                                    | component                                            | vai (`canMatch`)              | trong khung? |
-| ------------------------------------------------------ | ---------------------------------------------------- | ----------------------------- | ------------ |
-| `/onluyenv4/reports/assignments`                       | `AssignmentReport`                                   | teacher (route cha `reports`) | có           |
-| `/onluyenv4/reports/assignments/:assignmentId`         | `PlaceholderPage` — **chưa dựng** (Chi tiết bài tập) | —                             | có           |
-| `/onluyenv4/reports/assignments/:assignmentId/grading` | `PlaceholderPage` — màn chấm hiện có, chưa nối       | —                             | có           |
+| URL                                                    | component                                      | vai (`canMatch`)              | trong khung? |
+| ------------------------------------------------------ | ---------------------------------------------- | ----------------------------- | ------------ |
+| `/onluyenv4/reports/assignments`                       | `AssignmentReport`                             | teacher (route cha `reports`) | có           |
+| `/onluyenv4/reports/assignments/:assignmentId`         | `AssignmentDetail` (Chi tiết bài tập)          | teacher (route cha `reports`) | có           |
+| `/onluyenv4/reports/assignments/:assignmentId/grading` | `PlaceholderPage` — màn chấm hiện có, chưa nối | —                             | có           |
 
 Menu GV: **"Báo cáo, thống kê" › "Báo cáo bài tập"** (người dùng chốt 2026-11-10: tính năng thuộc
 phần Báo cáo thống kê của giáo viên). Mục anh em "Báo cáo giảng dạy" chuyển sang `/reports/teaching`
@@ -23,15 +23,16 @@ Xem thử: menu tài khoản › "Xem thử với vai" › Giáo viên (vai khô
 
 Nguồn thiết kế: Figma `ke8FYL5EYYbjClVbQCwO2X` (Báo cáo thống kê GVBM), section `46:4928`:
 
-| khung                                           | node                                                                               | trạng thái                   |
-| ----------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------- |
-| G01 · Báo cáo môn–lớp — Bài tập đã giao         | `552:5181`                                                                         | **đã dựng**                  |
-| Popup · Phổ điểm                                | `375:2600`                                                                         | **đã dựng**                  |
-| Ghi chú quy tắc — bảng Kết quả học tập học sinh | `618:1923`                                                                         | áp vào công thức             |
-| Ghi chú quy tắc — phổ điểm                      | `442:27207`                                                                        | áp vào công thức             |
-| Báo cáo chi tiết (chi tiết bài tập)             | `211:2670`, `253:11972`, `297:1629`                                                | chưa dựng                    |
-| Gia hạn / Nhắc nhở / Xoá / Cập nhật điểm        | `160:5974`, `181:2460`, `196:1819`, `217:3308`, `259:1013`, `296:1733`, `510:4976` | chưa dựng                    |
-| Mobile web MW01–MW11, popup B-MW02…MW10         | section `434:22365`, `429:5280`                                                    | chưa dựng (G01 tự co về thẻ) |
+| khung                                           | node                                                                   | trạng thái                   |
+| ----------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------- |
+| G01 · Báo cáo môn–lớp — Bài tập đã giao         | `552:5181`, bố cục mới `552:5183`                                      | **đã dựng**                  |
+| Popup · Phổ điểm                                | `375:2600`                                                             | **đã dựng**                  |
+| Ghi chú quy tắc — bảng Kết quả học tập học sinh | `618:1923`                                                             | áp vào công thức             |
+| Ghi chú quy tắc — phổ điểm                      | `442:27207`                                                            | áp vào công thức             |
+| Báo cáo chi tiết (chi tiết bài tập)             | `211:2670` (đã dựng), `253:11972`, `297:1629`                          | **đã dựng** `211:2670`       |
+| Popup · Gia hạn bài tập toàn lớp                | `160:5974`                                                             | **đã dựng** (cả hai màn)     |
+| Nhắc nhở / Xoá / Cập nhật điểm / Gia hạn HS     | `181:2460`, `196:1819`, `217:3308`, `259:1013`, `296:1733`, `510:4976` | chưa dựng                    |
+| Mobile web MW01–MW11, popup B-MW02…MW10         | section `434:22365`, `429:5280`                                        | chưa dựng (G01 tự co về thẻ) |
 
 Node trong bản bàn giao (`46-4929`, `411-8573`, `441-4920`) **không còn** trong file (đo 10/11/2026).
 
@@ -45,6 +46,13 @@ features/reports/
     ├── student-progress/                              bảng Kết quả học tập học sinh (sắp xếp được)
     ├── assignment-list/                               danh sách bài + tab + menu ⋯
     └── score-distribution-modal/                      popup Phổ điểm 10 cột
+├── pages/assignment-detail/                           Chi tiết bài tập (Figma 211:2670)
+│   ├── assignment-detail.ts|html|spec.ts              thông tin bài, nút quay lại giữ query, xuất .xlsx
+│   ├── detail-student-table/                          danh sách HS: tìm, lọc trạng thái, 10 em/trang
+│   └── detail-charts/                                 tỉ lệ đúng theo HS · tỉ lệ nộp · đúng sai theo câu
+└── components/extend-deadline-modal/                  popup Gia hạn toàn lớp (160:5974), dùng ở 2 màn
+core/services/deadline-extension.store.ts|spec.ts      các lần gia hạn trong phiên (chung 2 màn, chưa API)
+shared/utils/deadline-extension.ts|spec.ts             ghép ngày-giờ, kiểm hạn mới, áp gia hạn
 shared/models/assignment-report.types.ts               kiểu + SOURCE_LABELS/ICONS
 shared/models/xlsx.types.ts                            kiểu của bộ ghi .xlsx
 shared/utils/assignment-report-stats.ts|spec.ts        MỌI công thức (hàm thuần)
@@ -121,13 +129,60 @@ Công thức — tất cả ở `assignment-report-stats.ts`, theo ghi chú Figm
   12 MB — đo lại: 0 request `solar-json`). Bỏ thanh cuộn ngang bảng HS; bỏ dòng "Dữ liệu minh hoạ" và
   "(theo hạn nộp)" trên màn (nhãn trợ năng của ô Thời gian vẫn ghi "theo hạn nộp"; file Excel vẫn ghi chú mock).
 - `.xlsx` tự ghi (zip STORE) thay vì thêm thư viện — luật module không thêm runtime package.
+- **Bố cục mới `552:5183`** (người dùng 2026-11-11 "vẽ lại màn này theo file"): xếp dọc — thẻ tiêu đề & bộ
+  lọc → 3 thẻ KPI `758:6364` (Bài đã giao · Cần chấm · vòng Tỉ lệ nộp bài, tỉ lệ 340 : 340 : 598; người dùng
+  chốt: ba thẻ LUÔN một hàng từ khối ≥ 640px, mỗi thẻ là `@container` tự thu chữ/hình, < 640px mới xếp dọc;
+  dòng xám "Theo dõi tiến độ nộp bài của học sinh" đặt dưới nhãn bên trái thay vì góc phải dưới; vòng tròn dùng
+  đúng màu Figma #F6EEFF · #B6C0F5 → #8298E7 theo yêu cầu người dùng; cụm nội dung căn giữa thẻ như Figma) → Danh sách bài tập → Kết quả học tập học sinh (`758:6410`). Danh sách
+  bài **8 bài mỗi trang** + chân bảng `552:5548` ("Hiển thị a–b trên n bài tập" + `ol-pagination`). Hình mũ tốt
+  nghiệp ghép từ 3 mảnh SVG của `758:6387` (bản xuất cả node dính nền trang); hình Bài đã giao lấy bản 60×60
+  `758:6373`; bỏ `kpi-submit-rate.svg` (vòng tròn vẽ bằng SVG theo số liệu). Chữ thẻ theo đúng Figma (người dùng 2026-11-11 "kiểm tra lại nội dung text"): cả hai
+  thẻ ghi "x bài chấm tự động", dòng xám "x hết hạn - y còn hạn" màu `fg-disabled`; bỏ chữ "Số" lạc.
+- **Chi tiết bài tập** (Figma `211:2670`, người dùng 2026-11-11): mở từ ⋯ › "Chi tiết bài tập". Bỏ "Trợ lý AI"
+  (Phase 1). Đường TB tỉ lệ đúng chỉ tính bài ĐÃ NỘP (Figma 13 % tính chưa nộp là 0 — trái luật). Thêm trạng
+  thái "Chờ chấm". Bài nộp tệp (PDF/DOCX) không có dữ liệu câu → biểu đồ theo câu hiện trạng thái trống.
+  Lớp > 12 em thì ẩn tên dưới cột (đo: 40 em chồng chữ). Nhắc HS, Gia hạn cho HS chưa làm, Cập nhật điểm,
+  Xem câu hỏi, Làm thử, Xoá, Xem bài làm: chỉ báo "chưa có trong bản mẫu".
+- **Popup theo Figma (2026-11-11):** `ol-modal` của olkit vẽ đầu hộp 20px đậm, lề 12px, không kẻ — mọi popup của
+  màn ghi đè từ ngoài (`[&_ol-modal-header_…]`) cho đúng Figma: tiêu đề 18px medium, đường kẻ dưới, lề 24px.
+  Rộng: các popup luồng gia hạn và Nhắc nhở 560px · Phổ điểm 640px. "Ngày kết thúc" của Gia hạn toàn lớp tách ô ngày + ô giờ 140px
+  (Figma vẽ một ô; người dùng chốt tách 2026-11-11). Sau khi lưu: popup "Gia hạn thành công" (`217:3308`) trượt từ dưới lên
+  (`starting:` 400ms, tắt khi giảm chuyển động) với tin nhắn soạn sẵn + "Sao chép tin nhắn" (link bài GIẢ ĐỊNH).
+- **Gia hạn cho học sinh quá hạn** (`181:2460`): mở từ "Gia hạn cho HS chưa làm"; danh sách các em chưa làm, chọn
+  sẵn tất cả; ngày giao chỉ xem; hạn mới phải sau hiện tại, phải chọn ≥ 1 em; lưu `saveStudents` (chưa API). Xác nhận xong mở popup
+  "Gia hạn thành công" kiểu gia hạn riêng (`259:1013`: Tên bài · Lớp – Môn · Hạn nộp mới · Link · danh sách em
+  đánh số). Lịch chọn ngày tắt hàng "Xóa / Hôm nay" để không sinh thanh cuộn (màn ≥ ~680px cao; thấp hơn thì
+  `ol-datepicker` vẫn cuộn vì olkit giới hạn chiều cao theo khoảng trống — nợ olkit).
+- **Nhắc nhở làm bài** (`196:1819`): nút "Nhắc HS chưa làm" mở popup tin nhắn soạn sẵn (Tên bài · Lớp – Môn · Ngày
+  giao · Hạn nộp · Thời gian làm bài · Link · danh sách em CHƯA làm) + "Sao chép tin nhắn"; cả lớp đã làm thì chỉ báo.
+- **Thanh công cụ bảng học sinh** (`257:2503`): tìm 256px · "Sắp xếp DS theo CSDL" (mặc định xếp theo tên gọi kiểu
+  Việt, bấm thì giữ thứ tự gốc — GIẢ ĐỊNH ý nút) · "Xem tất cả ▾" lọc trạng thái · "Gia hạn HS chưa làm" · Xuất Excel
+  chỉ icon. Chân phân trang đệm dọc 12px.
+- **Phổ điểm** (`375:2600` bản mới): biểu đồ cột có trục — Y "Số lượng học sinh" tối thiểu 0–10 (đông hơn thì làm
+  tròn lên bội 5, chia 5 nấc), X "Điểm"; cột #7C93E5 bo trên 2px, số trên đầu cột, khoảng 0 em ghi "0" xám.
+- **Mọi popup luồng gia hạn rộng 560px** (2 form + 2 popup thành công) để chuyển khung không nhảy độ rộng.
+- **Nút "Xem bài làm"** (`769:7619`): nút trơn chữ 12px #6155F5 + mũi tên.
+- **Thẻ KPI `769:6548`** (thay `758:6364`): chữ "10 Bài tập / Tổng hợp bài GV đã giao / khoảng thời gian", "10 Bài cần
+  chấm", vòng % chạy số trong 1 giây (ease-out, theo `performance.now()`). Chữ trong thẻ thẳng hàng mép trái với
+  tiêu đề "Danh sách bài tập" (lề 20px + viền trong suốt 1px).
+- **Gia hạn toàn lớp** (Figma `160:5974`, người dùng 2026-11-11: "cả màn ngoài lẫn màn trong"): một component
+  dùng chung. Khác Figma: Ngày kết thúc tách ô ngày + ô giờ (olkit chưa có ô ngày-giờ gộp); nút ghi "Gia hạn"
+  thay "Giao bài" (nhãn chép từ màn giao bài); ngày dạng `25/10/2026, 07:00` như cả module. "Xem kết quả":
+  Figma chỉ vẽ "Có (sau khi làm xong)", hai lựa chọn "Có (sau khi hết hạn)" / "Không" là GIẢ ĐỊNH. Luật hạn
+  mới: sau thời điểm hiện tại và không sớm hơn hạn đang có (giữ nguyên hạn vẫn lưu được nếu chỉ đổi Xem kết
+  quả / Làm lại). Nút khoá tới khi có thay đổi hợp lệ. Lưu vào `DeadlineExtensionStore` (bộ nhớ, tải lại là
+  mất) → danh sách G01 và màn chi tiết đọc hạn mới ngay; bài dời hạn ra ngoài khoảng Thời gian thì rời danh sách.
 
 ## 6. Còn nợ
 
 - Mâu thuẫn chưa chốt: Figma gọi tỉ lệ nộp là "Hoàn thành" và cắt phần lẻ; bản bàn giao muốn "Hoàn thành"
   có định nghĩa riêng và chỉ làm tròn kết quả cuối. Đang làm theo Figma.
 - Màu đỏ/vàng/xanh theo ngưỡng có thể bị coi là "cảnh báo" của Phase 2 — cần người dùng xác nhận giữ.
-- Chi tiết bài tập, Gia hạn (hiện chỉ báo "chưa có trong bản mẫu"), Nhắc nhở, Xoá, Cập nhật điểm: chưa dựng.
+- Nhắc nhở, Gia hạn cho HS chưa làm, Xoá, Cập nhật điểm, Xem bài làm: chưa dựng. Gia hạn chưa gọi API.
+- Màu Figma chưa có token olkit, đang ghi hex: vòng Tỉ lệ nộp bài (#F6EEFF, #B6C0F5, #8298E7), cột Phổ điểm
+  (#C7D2F0), chữ nút "Xem bài làm" (#6155F5).
+- `ol-modal` chưa khớp Figma (đầu hộp, lề) — đang ghi đè từ ngoài; nên sửa ở olkit.
+- `ol-datepicker` chưa có chọn giờ — popup Gia hạn ghép `ol-datepicker` + `ol-timepicker`.
 - Bộ màn Mobile web MW01–MW11 riêng của Figma chưa dựng; G01 hiện tự co (thẻ + ô chọn).
 - "Đổi niên khoá" chỉ dẫn sang `/onluyenv4/change-school-year` (trang chờ), chưa lọc theo niên khoá.
 - Chưa có e2e riêng cho route này.
@@ -144,6 +199,11 @@ Công thức — tất cả ở `assignment-report-stats.ts`, theo ghi chú Figm
   `assignment-report-builder.spec.ts`, spec 4 component.
 - Đo Playwright 10/11/2026: 1440px và 375px tràn ngang 0, console 0 lỗi; mở ⋯ → Phổ điểm; xuất file
   `Bao_cao_bai_tap_Toan_10A1_…xlsx` mở được (zip hợp lệ), dòng tổng 398 / 330 / 68 khớp KPI 82 %.
+
+- Chi tiết bài tập + Gia hạn (11/11/2026): spec `assignment-detail` (4), `detail-student-table` (4),
+  `detail-charts` (4), `extend-deadline-modal` (4), `deadline-extension` (5), store (1). Phần báo cáo chạy
+  riêng 104/104. Playwright: mở popup từ ⋯ của G01 và từ nút ở màn chi tiết; gạt Làm lại → nút mở; lưu
+  → nhãn "Làm lại được" đổi theo, có toast; 375px tràn 0; console 0 lỗi; 0 request bộ Solar đầy đủ.
 
 ## 8. Luật khi sửa trang này
 

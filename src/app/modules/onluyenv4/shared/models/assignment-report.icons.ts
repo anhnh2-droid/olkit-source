@@ -18,6 +18,9 @@ import {
   solar_document_text_linear,
   solar_trash_bin_minimalistic_linear,
   solar_magnifier_linear,
+  solar_copy_linear,
+  solar_arrow_right_linear,
+  solar_sort_linear,
 } from '@edmicro/olkit-icons/solar';
 
 /**
@@ -41,6 +44,9 @@ export const ASSIGNMENT_REPORT_ICONS: Record<string, string> = {
   'solar:document-text-linear': solar_document_text_linear,
   'solar:trash-bin-minimalistic-linear': solar_trash_bin_minimalistic_linear,
   'solar:magnifier-linear': solar_magnifier_linear,
+  'solar:copy-linear': solar_copy_linear,
+  'solar:arrow-right-linear': solar_arrow_right_linear,
+  'solar:sort-linear': solar_sort_linear,
   'solar:alt-arrow-down-linear': solar_alt_arrow_down_linear,
   'solar:alt-arrow-up-linear': solar_alt_arrow_up_linear,
   'solar:calendar-add-linear': solar_calendar_add_linear,

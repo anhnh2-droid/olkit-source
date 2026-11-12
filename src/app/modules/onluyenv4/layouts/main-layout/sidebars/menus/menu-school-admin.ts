@@ -247,6 +247,12 @@ export const SCHOOL_ADMIN_MENU: AppNavConfig = {
             },
           ],
         },
+        {
+          id: 'lms-hanoi-report',
+          label: 'Trục LMS Hà Nội',
+          icon: 'solar:global-bold-duotone',
+          route: '/onluyenv4/lms-hanoi-report',
+        },
       ],
     },
     {

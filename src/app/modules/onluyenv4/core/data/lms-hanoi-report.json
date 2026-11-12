@@ -1,0 +1,218 @@
+{
+  "school": {
+    "id": "thpt-chu-van-an",
+    "name": "THPT Chu Văn An",
+    "district": "Tây Hồ"
+  },
+  "snapshot": {
+    "takenMinutesAgo": 14,
+    "everyMinutes": 60,
+    "windowDays": 30
+  },
+  "metrics": [
+    {
+      "id": "lms-operating",
+      "group": "connection",
+      "label": "Trường đang vận hành LMS",
+      "description": "Trường có hệ thống LMS đang chạy và kết nối Trục hay không",
+      "kind": "flag",
+      "flag": true
+    },
+    {
+      "id": "share-commitment",
+      "group": "connection",
+      "label": "Cam kết chia sẻ học liệu",
+      "description": "Trường đã ký cam kết chia sẻ học liệu lên Trục hay chưa",
+      "kind": "flag",
+      "flag": true
+    },
+    {
+      "id": "teacher-accounts",
+      "group": "accounts",
+      "label": "Tổng tài khoản GV",
+      "description": "Số tài khoản GV của trường đã tạo trên hệ thống",
+      "kind": "count",
+      "value": 128,
+      "unit": "tài khoản"
+    },
+    {
+      "id": "student-accounts",
+      "group": "accounts",
+      "label": "Tổng tài khoản HS",
+      "description": "Số tài khoản HS của trường đã tạo trên hệ thống",
+      "kind": "count",
+      "value": 2450,
+      "unit": "tài khoản"
+    },
+    {
+      "id": "teacher-activated",
+      "group": "accounts",
+      "label": "GV đã kích hoạt",
+      "description": "Số tài khoản GV của trường đã đăng nhập lần đầu",
+      "kind": "ratio",
+      "value": 120,
+      "total": 128
+    },
+    {
+      "id": "student-activated",
+      "group": "accounts",
+      "label": "HS đã kích hoạt",
+      "description": "Số tài khoản HS của trường đã đăng nhập lần đầu",
+      "kind": "ratio",
+      "value": 2187,
+      "total": 2450
+    },
+    {
+      "id": "teacher-active-today",
+      "group": "daily",
+      "label": "GV hoạt động trong ngày",
+      "description": "Số GV thao tác trên hệ thống trong ngày",
+      "kind": "count",
+      "value": 86,
+      "unit": "GV"
+    },
+    {
+      "id": "student-active-today",
+      "group": "daily",
+      "label": "HS hoạt động trong ngày",
+      "description": "Số HS thao tác trên hệ thống trong ngày",
+      "kind": "count",
+      "value": 1642,
+      "unit": "HS"
+    },
+    {
+      "id": "student-online-by-hour",
+      "group": "daily",
+      "label": "HS trực tuyến theo giờ",
+      "description": "Số HS trực tuyến ở khung giờ hiện tại",
+      "kind": "hourly",
+      "byHour": [
+        0, 0, 0, 0, 0, 8, 25, 74, 140, 173, 157, 124, 107, 124, 190, 239, 272, 297, 363, 396, 412,
+        321, 173, 58
+      ],
+      "unit": "HS"
+    },
+    {
+      "id": "online-lessons",
+      "group": "online-teaching",
+      "label": "Số tiết học trực tuyến",
+      "description": "Số tiết dạy trực tuyến đã diễn ra",
+      "kind": "count",
+      "value": 303,
+      "unit": "tiết"
+    },
+    {
+      "id": "task-completion-rate",
+      "group": "online-teaching",
+      "label": "Tỷ lệ hoàn thành bài",
+      "description": "Số bài tập HS đã nộp trên tổng số bài được giao",
+      "kind": "percent",
+      "value": 76
+    },
+    {
+      "id": "online-join-rate",
+      "group": "online-teaching",
+      "label": "Tỷ lệ tham gia học online",
+      "description": "Số HS vào lớp trực tuyến trên tổng số HS được xếp lớp",
+      "kind": "percent",
+      "value": 69
+    },
+    {
+      "id": "exam-sessions",
+      "group": "online-teaching",
+      "label": "Số lần tổ chức kiểm tra",
+      "description": "Số lượt tổ chức kiểm tra / thi trên hệ thống",
+      "kind": "count",
+      "value": 16,
+      "unit": "lần"
+    },
+    {
+      "id": "material-pushed-hub",
+      "group": "shared-material",
+      "label": "Số học liệu chia sẻ lên Trục",
+      "description": "Số học liệu trường đã đẩy lên Trục LMS Hà Nội",
+      "kind": "count",
+      "value": 96,
+      "unit": "học liệu"
+    },
+    {
+      "id": "teachers-sharing",
+      "group": "shared-material",
+      "label": "Số GV chia sẻ học liệu",
+      "description": "Số GV có học liệu chia sẻ lên Trục",
+      "kind": "count",
+      "value": 12,
+      "unit": "GV"
+    },
+    {
+      "id": "questions-contributed",
+      "group": "shared-material",
+      "label": "Câu hỏi đóng góp ngân hàng",
+      "description": "Số câu hỏi GV đóng góp vào ngân hàng câu hỏi dùng chung",
+      "kind": "count",
+      "value": 247,
+      "unit": "câu hỏi"
+    },
+    {
+      "id": "material-pushed-doe",
+      "group": "shared-material",
+      "label": "Học liệu GV chia sẻ lên Sở",
+      "description": "Số học liệu được duyệt và chuyển tiếp lên kho của Sở",
+      "kind": "count",
+      "value": 26,
+      "unit": "học liệu"
+    },
+    {
+      "id": "material-authored",
+      "group": "teacher-authoring",
+      "label": "Số học liệu GV biên soạn",
+      "description": "Số học liệu GV tự biên soạn trên hệ thống",
+      "kind": "count",
+      "value": 156,
+      "unit": "học liệu"
+    },
+    {
+      "id": "tests-created",
+      "group": "teacher-authoring",
+      "label": "Số bài kiểm tra GV đã tạo",
+      "description": "Số đề kiểm tra GV tạo trong kỳ (gồm cả đề chưa giao)",
+      "kind": "count",
+      "value": 68,
+      "unit": "bài"
+    },
+    {
+      "id": "assignments-given",
+      "group": "teacher-authoring",
+      "label": "Số bài tập GV đã giao",
+      "description": "Số bài tập GV đã giao cho lớp",
+      "kind": "count",
+      "value": 194,
+      "unit": "bài"
+    },
+    {
+      "id": "teacher-active-duration",
+      "group": "teacher-authoring",
+      "label": "Thời lượng GV hoạt động",
+      "description": "Tổng thời gian các GV thao tác trên hệ thống",
+      "kind": "duration",
+      "minutes": 44232
+    },
+    {
+      "id": "submissions",
+      "group": "student-activity",
+      "label": "Số bài tập / bài thi đã nộp",
+      "description": "Số lượt HS nộp bài tập hoặc bài thi",
+      "kind": "count",
+      "value": 9282,
+      "unit": "lượt nộp"
+    },
+    {
+      "id": "student-learning-duration",
+      "group": "student-activity",
+      "label": "Thời lượng HS học trực tuyến",
+      "description": "Tổng thời gian các HS học trực tuyến",
+      "kind": "duration",
+      "minutes": 189696
+    }
+  ]
+}

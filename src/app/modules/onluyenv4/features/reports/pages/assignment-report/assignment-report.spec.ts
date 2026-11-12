@@ -54,4 +54,16 @@ describe('AssignmentReport', () => {
     expect(el.textContent).not.toContain('Dữ liệu minh hoạ'); // người dùng bỏ dòng ghi chú 2026-11-11
     expect(el.querySelector('[aria-label^="Khoảng thời gian theo hạn nộp"]')).not.toBeNull();
   }, 20_000);
+
+  it('vòng Tỉ lệ nộp bài: số % chạy từ 0 tới đúng tỉ lệ KPI', async () => {
+    const { page, harness } = await open('/reports/assignments');
+    const target = page.kpis().submitRatePct ?? 0;
+    expect(target).toBeGreaterThan(0);
+    for (let i = 0; i < 40 && page.ringPct() !== target; i++) {
+      await new Promise((r) => setTimeout(r, 50));
+      harness.detectChanges();
+    }
+    expect(page.ringPct()).toBe(target);
+    expect(page.ringText()).toBe(`${target}%`);
+  }, 20_000);
 });

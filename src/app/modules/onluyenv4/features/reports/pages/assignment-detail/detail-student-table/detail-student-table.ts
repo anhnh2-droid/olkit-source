@@ -10,9 +10,10 @@ import {
 import { OlAvatar } from '@edmicro/olkit/avatar';
 import { OlBadge, type BadgeColor } from '@edmicro/olkit/badge';
 import { OlButton } from '@edmicro/olkit/button';
+import { OlDropdown, OlDropdownItem } from '@edmicro/olkit/dropdown';
 import { OlInput } from '@edmicro/olkit/input';
 import { OlPagination } from '@edmicro/olkit/pagination';
-import { OlSelect, type SelectOption } from '@edmicro/olkit/select';
+import type { SelectOption } from '@edmicro/olkit/select';
 import { OlIcon } from '@edmicro/olkit-icons';
 import {
   DETAIL_STATUS_LABELS,
@@ -23,6 +24,7 @@ import {
 import {
   detailCounts,
   filterDetailRows,
+  sortDetailRowsByName,
 } from '../../../../../shared/utils/assignment-report-stats';
 import { scoreText } from '../../../../../shared/utils/assignment-report-format';
 
@@ -56,7 +58,7 @@ const STATUS_BADGE: Record<DetailStatus, BadgeColor> = {
 @Component({
   selector: 'app-detail-student-table',
   standalone: true,
-  imports: [OlAvatar, OlBadge, OlButton, OlInput, OlPagination, OlSelect, OlIcon],
+  imports: [OlAvatar, OlBadge, OlButton, OlDropdown, OlDropdownItem, OlInput, OlPagination, OlIcon],
   templateUrl: './detail-student-table.html',
   host: { class: '@container block' },
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -74,9 +76,11 @@ export class DetailStudentTable {
   readonly pageSize = PAGE_SIZE;
   readonly query = signal('');
   readonly filter = signal<DetailFilter>('all');
+  /** `true` = giữ thứ tự trong CSDL; mặc định xếp theo tên gọi (nút "Sắp xếp DS theo CSDL"). */
+  readonly byDb = signal(false);
   /** Đổi lọc / tìm thì về trang 1. */
   readonly page = linkedSignal({
-    source: () => [this.filter(), this.query()] as const,
+    source: () => [this.filter(), this.query(), this.byDb()] as const,
     computation: () => 1,
   });
 
@@ -84,7 +88,7 @@ export class DetailStudentTable {
   readonly filterOptions = computed<SelectOption[]>(() => {
     const c = this.counts();
     const opts: SelectOption[] = [
-      { label: `Tất cả (${c.all})`, value: 'all' },
+      { label: `Xem tất cả (${c.all})`, value: 'all' },
       { label: `Đã làm (${c.done})`, value: 'done' },
     ];
     if (c.pending) opts.push({ label: `Chờ chấm (${c.pending})`, value: 'pending' });
@@ -92,7 +96,17 @@ export class DetailStudentTable {
     return opts;
   });
 
-  readonly filtered = computed(() => filterDetailRows(this.rows(), this.filter(), this.query()));
+  readonly filtered = computed(() => {
+    const rows = filterDetailRows(this.rows(), this.filter(), this.query());
+    return this.byDb() ? rows : sortDetailRowsByName(rows);
+  });
+
+  /** Nhãn nút lọc: "Xem tất cả" (Figma `257:2511`) hoặc trạng thái đang lọc kèm số em. */
+  readonly filterLabel = computed(() =>
+    this.filter() === 'all'
+      ? 'Xem tất cả'
+      : (this.filterOptions().find((o) => o.value === this.filter())?.label ?? 'Xem tất cả'),
+  );
   readonly view = computed(() =>
     this.filtered()
       .slice((this.page() - 1) * PAGE_SIZE, this.page() * PAGE_SIZE)

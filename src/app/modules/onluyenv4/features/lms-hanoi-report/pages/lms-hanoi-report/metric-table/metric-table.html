@@ -1,0 +1,77 @@
+<!--
+  Ngưỡng theo BỀ NGANG KHỐI (`@container`), không theo cửa sổ — xem chú thích
+  lớp `MetricTable`. Dưới 680px: ẩn cột Diễn giải và Ghi chú ở phần đầu bảng,
+  hai nội dung đó xếp xuống dưới tên chỉ số trong ô đầu.
+-->
+<div class="@container">
+  <ol-table class="block w-full">
+    <!--
+      Ba bậc nổi, từ đậm xuống nhạt: đầu bảng (nền brand đậm, chữ trắng) › tiêu
+      đề nhóm (dải brand nhạt) › hàng dữ liệu (nền trung tính). Đổi bậc nào thì
+      giữ nguyên thứ tự này, nếu không hai bậc trên tranh chỗ nhau.
+    -->
+    <thead>
+      <tr class="bg-brand-strong text-xs font-bold tracking-wide text-white uppercase">
+        <th scope="col" class="px-4 py-3 text-left">Tên chỉ số</th>
+        <th scope="col" class="hidden px-3 py-3 text-left @[680px]:table-cell">Diễn giải</th>
+        <th scope="col" class="px-3 py-3 text-right">Dữ liệu</th>
+        <th scope="col" class="hidden px-4 py-3 text-left @[680px]:table-cell">Ghi chú</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (section of sections(); track section.id) {
+        <!-- Hàng tiêu đề nhóm: dải nền brand chạy hết bề ngang, tách hẳn khỏi dòng dữ liệu -->
+        <tr class="border-y border-brand-subtle bg-brand-soft">
+          <th
+            scope="colgroup"
+            colspan="4"
+            class="px-4 py-2.5 text-left text-sm font-bold uppercase tracking-wide text-fg-brand-strong"
+          >
+            {{ section.label }}
+          </th>
+        </tr>
+
+        @for (row of section.rows; track row.id) {
+          <ol-table-row>
+            <!-- Cột 1 — tên chỉ số; dưới 680px mang thêm Diễn giải và Ghi chú -->
+            <td class="px-4 py-3 align-top">
+              <span class="block text-sm font-semibold text-heading">{{ row.label }}</span>
+              <span class="mt-0.5 block text-xs text-body-subtle @[680px]:hidden">
+                {{ row.description }}
+              </span>
+              @if (row.note) {
+                <span class="mt-1 block text-xs text-body-subtle italic @[680px]:hidden">
+                  {{ row.note }}
+                </span>
+              }
+            </td>
+
+            <!-- Cột 2 — diễn giải -->
+            <td class="hidden px-3 py-3 align-top text-sm text-body @[680px]:table-cell">
+              {{ row.description }}
+            </td>
+
+            <!--
+              Cột 3 — MỘT badge cho MỌI dòng, không còn nhánh chữ trần. Ô canh
+              phải, `tabular-nums` đặt ở `<td>` (kế thừa xuống trong badge) để
+              chữ số thẳng cột khi dò dọc. `aria-label` giữ chuỗi đầy đủ kèm
+              đơn vị và mẫu số.
+            -->
+            <td
+              class="px-3 py-3 align-top text-right tabular-nums"
+              [attr.aria-label]="row.valueText"
+            >
+              <ol-badge size="sm" [color]="row.badge.color">{{ row.badge.label }}</ol-badge>
+            </td>
+
+            <!-- Cột 4 — ghi chú; không có thì để TRẮNG, không điền "—" -->
+            <td class="hidden px-4 py-3 align-top text-xs text-body-subtle @[680px]:table-cell">
+              {{ row.note }}
+            </td>
+          </ol-table-row>
+        }
+      }
+    </tbody>
+  </ol-table>
+</div>
