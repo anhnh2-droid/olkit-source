@@ -1,4 +1,5 @@
 import type {
+  AssignmentDetailRow,
   ReportAssignment,
   ReportAttempt,
   ReportStudent,
@@ -10,6 +11,7 @@ import {
   computeReportKpis,
   detailCounts,
   detailRows,
+  sortDetailRowsByName,
   filterDetailRows,
   questionStats,
   latestAttempts,
@@ -262,5 +264,17 @@ describe('assignment-report-stats', () => {
       expect(filterDetailRows(rows, 'all', 'thuan').map((r) => r.student.id)).toEqual(['s1']);
       expect(filterDetailRows(rows, 'all', 'DO NGOC').map((r) => r.student.id)).toEqual(['s2']);
     });
+  });
+
+  it('sortDetailRowsByName: xếp theo tên gọi kiểu Việt, không đổi mảng gốc', () => {
+    const mk = (name: string) => ({ student: { id: name, name } }) as AssignmentDetailRow;
+    const rows = [mk('Trần Quang Trung'), mk('Bùi Minh Nghĩa'), mk('Mark Lee'), mk('Lê Minh Anh')];
+    expect(sortDetailRowsByName(rows).map((r) => r.student.name)).toEqual([
+      'Lê Minh Anh',
+      'Mark Lee',
+      'Bùi Minh Nghĩa',
+      'Trần Quang Trung',
+    ]);
+    expect(rows[0].student.name).toBe('Trần Quang Trung');
   });
 });

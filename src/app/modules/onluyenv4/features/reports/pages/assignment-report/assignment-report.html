@@ -103,100 +103,167 @@
 } @else {
   @let k = kpis();
   <!--
-    KPI + Kết quả học tập học sinh — Figma `561:6966`.
-    - Khối ≥ 1280px (menu trái thu gọn, như Figma): 2 cột — 3 thẻ KPI xếp dọc bên
-      trái, cao xấp xỉ bảng 6 học sinh bên phải.
-    - Hẹp hơn (menu trái mở, khối ~1100px): 3 thẻ một hàng ngang, bảng HS trải hết
-      bề ngang bên dưới — tránh thẻ bị ép chữ xuống dòng (đo 2026-11-10).
-    - < 560px: mọi thứ xếp dọc.
-    Ba thẻ cùng một khuôn gọn (chữ trái, hình minh hoạ phải) — thẻ Chấm bài không
-    còn chiếm cả hàng cao 220px (người dùng 2026-11-10: "thẻ chấm bài đang quá to").
+    Hàng 3 thẻ KPI — Figma `769:6548`: thẻ 320 · 320 · 615, cách 20px, cao 172px.
+    Chữ trong thẻ cách mép trái 20px (+ viền trong suốt 1px bằng viền khung danh sách) — thẳng
+    hàng tuyệt đối với tiêu đề "Danh sách bài tập" bên dưới
+    (người dùng 2026-11-11: "cạnh này chưa bằng nhau").
+    - Thẻ 1–2: lề trên/dưới 32px (khối 107px như Figma); tiêu đề bám trên, khối chữ dưới bám đáy
+      để hai thẻ luôn thẳng hàng kể cả khi một thẻ có dòng xuống hàng; tiêu đề 24px trên, cách khối dưới
+      34px; hình 60px ở đáy bên phải. Cột chữ chiếm phần còn lại thay vì cố định 183/189px như
+      Figma — chữ Inter trên trình duyệt rộng hơn Figma vài px, cố định thì "10 Bài cần chấm" xuống
+      dòng và tràn mép trên thẻ (người dùng 2026-11-11).
+    - Thẻ 3: vòng 96px · cách 26px · số lượt + nhãn; dòng xám 16px semibold một dòng, góc phải dưới
+      (cách phải 20px, dưới 19px — `769:6589`). Thẻ hẹp hơn
+      560px thì dòng xám (12px) xuống dưới nhãn, bên trái.
+    Ba thẻ luôn một hàng từ khối ≥ 640px; mỗi thẻ là `@container`, thẻ hẹp thì bỏ kích thước cố
+    định, thu chữ, nhỏ rồi ẩn hình — không để chữ tràn.
   -->
-  <div
-    class="mt-5 grid grid-cols-1 gap-4 @[1280px]:grid-cols-[minmax(0,505fr)_minmax(0,793fr)] @[1280px]:gap-5"
-  >
-    <div class="grid grid-cols-1 gap-4 @[560px]:grid-cols-3 @[1280px]:grid-cols-1">
-      <!-- Bài đã giao -->
-      <div
-        class="flex items-center justify-between gap-3 rounded-lg bg-neutral-primary px-5 py-4 shadow-sm"
-      >
-        <div class="flex min-w-0 flex-col">
-          <p class="text-sm font-semibold text-heading">Bài đã giao</p>
-          <p class="mt-1.5 flex items-baseline gap-1 text-heading">
-            <span class="text-2xl font-extrabold leading-7 tabular-nums">{{
-              k.assignmentCount
-            }}</span>
-            <span class="text-base font-bold">Bài</span>
-          </p>
-          <p class="mt-1 text-xs font-medium text-body-subtle">
-            {{ k.expiredCount }} đã hết hạn · {{ k.openCount }} còn hạn
-          </p>
+  <div class="mt-5 grid grid-cols-1 gap-4 @[640px]:grid-cols-[320fr_320fr_615fr] @[1280px]:gap-5">
+    <!-- Bài tập đã giao trong khoảng thời gian đang lọc -->
+    <div
+      class="@container min-w-0 rounded-lg border border-transparent bg-neutral-primary shadow-sm"
+    >
+      <div class="flex h-full px-5 py-4 @[300px]:min-h-43 @[300px]:py-8">
+        <div
+          class="flex w-full min-w-0 items-end justify-between gap-3 @[300px]:min-h-26.75 @[300px]:gap-4"
+        >
+          <div
+            class="flex min-w-0 flex-1 flex-col justify-between gap-4 self-stretch @[300px]:gap-8.5"
+          >
+            <p
+              class="text-lg font-semibold leading-7 text-heading tabular-nums @[300px]:whitespace-nowrap @[300px]:text-2xl @[300px]:leading-7.25"
+            >
+              {{ k.assignmentCount }} Bài tập
+            </p>
+            <div class="flex flex-1 flex-col gap-1.5">
+              <p class="text-sm font-medium text-heading @[300px]:text-base">
+                Tổng hợp bài GV đã giao
+              </p>
+              <p class="text-xs font-medium text-fg-disabled">{{ rangeCompact() }}</p>
+            </div>
+          </div>
+          <img
+            class="hidden size-10 shrink-0 object-contain @[240px]:block @[300px]:size-15"
+            src="assets/images/onluyenv4/reports/kpi-assigned.svg"
+            alt=""
+            width="60"
+            height="60"
+          />
         </div>
-        <img
-          class="h-11 w-auto shrink-0"
-          src="assets/images/onluyenv4/reports/kpi-assigned.svg"
-          alt=""
-          width="64"
-          height="56"
-        />
-      </div>
-      <!-- Tỉ lệ nộp bài = tổng lượt nộp ÷ tổng lượt giao -->
-      <div
-        class="flex items-center justify-between gap-3 rounded-lg bg-neutral-primary px-5 py-4 shadow-sm"
-      >
-        <div class="flex min-w-0 flex-col">
-          <p class="text-sm font-semibold text-heading">Tỉ lệ nộp bài</p>
-          <p class="mt-1.5 flex items-baseline gap-1 text-heading">
-            <span class="text-2xl font-extrabold leading-7 tabular-nums">{{
-              submitRateText()
-            }}</span>
-            @if (k.submitRatePct !== null) {
-              <span class="text-base font-bold">%</span>
-            }
-          </p>
-          <p class="mt-1 text-xs font-medium text-body-subtle">
-            @if (k.assignedTurns) {
-              {{ k.submittedTurns }}/{{ k.assignedTurns }} lượt đã nộp
-            } @else {
-              Chưa có lượt giao trong kỳ
-            }
-          </p>
-        </div>
-        <img
-          class="h-11 w-auto shrink-0"
-          src="assets/images/onluyenv4/reports/kpi-submit-rate.svg"
-          alt=""
-          width="45"
-          height="44"
-        />
-      </div>
-      <!-- Chấm bài — cùng khuôn với hai thẻ trên -->
-      <div
-        class="flex items-center justify-between gap-3 rounded-lg bg-neutral-primary px-5 py-4 shadow-sm"
-      >
-        <div class="flex min-w-0 flex-col">
-          <p class="text-sm font-semibold text-heading">Chấm bài</p>
-          <p class="mt-1.5 flex items-baseline gap-1 text-heading">
-            <span class="text-2xl font-extrabold leading-7 tabular-nums">{{
-              k.pendingGradeTurns
-            }}</span>
-            <span class="text-base font-bold">cần chấm</span>
-          </p>
-          <p class="mt-1 text-xs font-medium text-body-subtle">
-            {{ k.autoGradedTurns }} bài làm đã chấm tự động
-          </p>
-        </div>
-        <img
-          class="h-11 w-auto shrink-0"
-          src="assets/images/onluyenv4/reports/kpi-grading.svg"
-          alt=""
-          width="61"
-          height="68"
-        />
       </div>
     </div>
-
-    <app-student-progress [rows]="students()" [className]="className()" />
+    <!-- Cần chấm — lượt nộp bài chấm tay chưa chấm xong -->
+    <div
+      class="@container min-w-0 rounded-lg border border-transparent bg-neutral-primary shadow-sm"
+    >
+      <div class="flex h-full px-5 py-4 @[300px]:min-h-43 @[300px]:py-8">
+        <div
+          class="flex w-full min-w-0 items-end justify-between gap-3 @[300px]:min-h-26.75 @[300px]:gap-4"
+        >
+          <div
+            class="flex min-w-0 flex-1 flex-col justify-between gap-4 self-stretch @[300px]:gap-8.5"
+          >
+            <p
+              class="text-lg font-semibold leading-7 text-heading tabular-nums @[300px]:whitespace-nowrap @[300px]:text-2xl @[300px]:leading-7.25"
+            >
+              {{ k.pendingGradeTurns }} Bài cần chấm
+            </p>
+            <div class="flex flex-1 flex-col gap-1.5">
+              <p class="text-sm font-medium text-heading @[300px]:text-base">
+                {{ k.autoGradedTurns }} bài chấm tự động
+              </p>
+              <p class="text-xs text-fg-disabled">Bài làm đang chờ giáo viên chấm</p>
+            </div>
+          </div>
+          <img
+            class="hidden size-10 shrink-0 object-contain @[240px]:block @[300px]:size-15"
+            src="assets/images/onluyenv4/reports/kpi-grading.svg"
+            alt=""
+            width="60"
+            height="60"
+          />
+        </div>
+      </div>
+    </div>
+    <!-- Tỉ lệ nộp bài = tổng lượt nộp ÷ tổng lượt giao -->
+    <div
+      class="@container relative min-w-0 rounded-lg border border-transparent bg-neutral-primary shadow-sm"
+    >
+      <div
+        class="flex h-full items-center gap-4 px-5 py-4 @[300px]:py-5 @[420px]:min-h-43 @[420px]:gap-6.5"
+      >
+        <div
+          class="relative size-18 shrink-0 @[420px]:size-24"
+          role="img"
+          [attr.aria-label]="
+            'Tỉ lệ nộp bài ' + submitRateText() + (k.submitRatePct !== null ? '%' : '')
+          "
+        >
+          <!--
+            Vòng Figma `769:6583`, đúng màu bản vẽ (người dùng 2026-11-11 "màu thẻ 3 đang sai"):
+            nền #F6EEFF bán kính 31,5–45,5 · cung #B6C0F5 → #8298E7 bán kính 31,5–48, chạy từ đỉnh
+            theo chiều kim đồng hồ · đĩa trắng có bóng (dy 10, mờ 5, 14 %). Ba màu này chưa có
+            token trong olkit — ghi "Còn nợ" ở docs/pages/assignment-report.md.
+          -->
+          <svg viewBox="0 0 96 96" class="size-full overflow-visible" aria-hidden="true">
+            <defs>
+              <linearGradient
+                id="kpi-ring-arc"
+                x1="30"
+                y1="88"
+                x2="73"
+                y2="54"
+                gradientUnits="userSpaceOnUse"
+                gradientTransform="rotate(90 48 48)"
+              >
+                <stop offset="0" stop-color="#B6C0F5" />
+                <stop offset="1" stop-color="#8298E7" />
+              </linearGradient>
+              <filter id="kpi-ring-shadow" x="-40%" y="-40%" width="180%" height="200%">
+                <feDropShadow dx="0" dy="10" stdDeviation="5" flood-opacity="0.14" />
+              </filter>
+            </defs>
+            <circle cx="48" cy="48" r="38.5" fill="none" stroke="#F6EEFF" stroke-width="14" />
+            <circle
+              cx="48"
+              cy="48"
+              r="39.75"
+              fill="none"
+              stroke="url(#kpi-ring-arc)"
+              stroke-width="16.5"
+              transform="rotate(-90 48 48)"
+              [attr.stroke-dasharray]="ringDash()"
+            />
+            <circle cx="48" cy="48" r="31.5" fill="#FFFFFF" filter="url(#kpi-ring-shadow)" />
+          </svg>
+          <span
+            class="absolute inset-0 flex items-center justify-center text-base font-bold text-body tabular-nums @[420px]:text-2xl"
+            >{{ ringText() }}</span
+          >
+        </div>
+        <div class="flex min-w-0 flex-col gap-1.5 @[420px]:gap-4.5">
+          <p
+            class="text-xl font-bold leading-7 text-heading tabular-nums @[420px]:text-[28px] @[420px]:leading-8.5"
+          >
+            @if (k.assignedTurns) {
+              {{ k.submittedTurns }}/{{ k.assignedTurns }} lượt
+            } @else {
+              —
+            }
+          </p>
+          <p class="text-base font-medium text-heading @[420px]:text-lg">Tỉ lệ nộp bài</p>
+          <p class="text-xs font-semibold text-fg-disabled @[560px]:hidden">
+            Theo dõi tiến độ nộp bài của học sinh
+          </p>
+        </div>
+      </div>
+      <p
+        class="absolute bottom-4.75 right-5 hidden whitespace-nowrap text-base font-semibold text-fg-disabled @[560px]:block"
+        aria-hidden="true"
+      >
+        Theo dõi tiến độ nộp bài của học sinh
+      </p>
+    </div>
   </div>
 
   <app-assignment-list
@@ -211,10 +278,21 @@
     (distribution)="openDistribution($event)"
     (extend)="extendDeadline($event)"
   />
+
+  <!-- Kết quả học tập học sinh — Figma `758:6410`, dưới bảng bài tập -->
+  <app-student-progress class="mt-5 block" [rows]="students()" [className]="className()" />
 }
 
 <app-score-distribution-modal
   [(isOpen)]="distributionOpen"
   [row]="distributionRow()"
   [attempts]="attempts"
+/>
+
+<app-extend-deadline-modal
+  [(isOpen)]="extendOpen"
+  [assignment]="extendRow()?.assignment ?? null"
+  [now]="today"
+  [className]="className()"
+  [subjectName]="subjectName()"
 />

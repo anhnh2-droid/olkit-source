@@ -1,12 +1,15 @@
 <section class="overflow-hidden rounded-lg border border-default-medium bg-neutral-primary">
-  <!-- Đầu bảng — Figma `211:2735`: nền xám nhạt, tìm · lọc · gia hạn · xuất -->
+  <!--
+    Đầu bảng — Figma `257:2503`: nền xám nhạt, lề 20px; tìm (256px) · Sắp xếp DS theo CSDL ·
+    Xem tất cả ▾ · Gia hạn HS chưa làm · Xuất Excel (chỉ icon). Nút nền trắng = `tertiary`.
+  -->
   <div
-    class="flex flex-col gap-3 border-b border-default bg-neutral-secondary-medium p-4 @[640px]:p-5 @[1000px]:flex-row @[1000px]:items-center @[1000px]:justify-between"
+    class="flex flex-col gap-3 border-b border-default bg-neutral-secondary-medium p-4 @[640px]:p-5 @[1100px]:flex-row @[1100px]:items-center @[1100px]:justify-between"
   >
     <h2 class="text-base font-semibold leading-6 text-heading">Danh sách học sinh</h2>
     <div class="flex flex-col gap-3 @[640px]:flex-row @[640px]:flex-wrap @[640px]:items-center">
       <ol-input
-        class="block w-full @[640px]:w-60"
+        class="block w-full @[640px]:w-64 [&_input]:bg-neutral-primary"
         type="search"
         placeholder="Tìm kiếm học sinh"
         ariaLabel="Tìm kiếm học sinh"
@@ -17,25 +20,38 @@
       >
         <ol-icon leftIcon name="solar:magnifier-linear" size="sm" class="text-body-subtle" />
       </ol-input>
-      <div class="w-full @[640px]:w-40">
-        <ol-select
-          ariaLabel="Lọc theo trạng thái"
+      <div class="flex flex-wrap items-center gap-3">
+        <!-- Bấm để đổi thứ tự: theo tên (mặc định) ⇄ theo thứ tự trong CSDL -->
+        <ol-button
+          color="tertiary"
           size="sm"
-          [options]="filterOptions()"
-          [value]="filter()"
-          [searchable]="false"
-          [clearable]="false"
-          (valueChange)="onFilter($event)"
-        />
-      </div>
-      <div class="flex flex-wrap gap-3">
-        <ol-button color="secondary" size="sm" (btnClick)="extend.emit()">
-          <ol-icon leftIcon name="solar:calendar-add-linear" size="sm" />
-          Gia hạn cho HS chưa làm
+          [attr.aria-pressed]="byDb()"
+          (btnClick)="byDb.set(!byDb())"
+        >
+          <ol-icon leftIcon name="solar:sort-linear" size="sm" />
+          {{ byDb() ? 'Sắp xếp DS theo tên' : 'Sắp xếp DS theo CSDL' }}
         </ol-button>
-        <ol-button color="secondary" size="sm" (btnClick)="export.emit(filtered())">
-          <ol-icon leftIcon name="solar:download-minimalistic-linear" size="sm" />
-          Xuất Excel
+        <ol-dropdown placement="bottom-end" menuClass="w-48">
+          <ol-button trigger color="tertiary" size="sm" ariaLabel="Lọc theo trạng thái">
+            {{ filterLabel() }}
+            <ol-icon rightIcon name="solar:alt-arrow-down-linear" size="sm" />
+          </ol-button>
+          @for (o of filterOptions(); track o.value) {
+            <ol-dropdown-item [label]="o.label" (itemClick)="onFilter(o.value)" />
+          }
+        </ol-dropdown>
+        <ol-button color="tertiary" size="sm" (btnClick)="extend.emit()">
+          <ol-icon leftIcon name="solar:calendar-add-linear" size="sm" />
+          Gia hạn HS chưa làm
+        </ol-button>
+        <ol-button
+          color="tertiary"
+          size="sm"
+          [iconOnly]="true"
+          ariaLabel="Xuất Excel"
+          (btnClick)="export.emit(filtered())"
+        >
+          <ol-icon name="solar:download-minimalistic-linear" size="sm" />
         </ol-button>
       </div>
     </div>
@@ -83,9 +99,16 @@
           <span class="px-2 text-center tabular-nums text-heading" role="cell">{{ v.total }}</span>
           <span class="flex justify-center px-2" role="cell">
             @if (v.row.status !== 'not-submitted') {
-              <ol-button color="secondary" size="xs" (btnClick)="viewWork.emit(v.row)"
-                >Xem bài làm</ol-button
+              <!-- Nút trơn chữ chàm + mũi tên — Figma `769:7619` (#6155F5 chưa có token olkit) -->
+              <ol-button
+                color="ghost"
+                size="xs"
+                class="[&>button]:px-3 [&>button]:py-1.5 [&>button]:text-xs [&>button]:font-medium [&>button]:text-[#6155F5]"
+                (btnClick)="viewWork.emit(v.row)"
               >
+                Xem bài làm
+                <ol-icon rightIcon name="solar:arrow-right-linear" size="xs" />
+              </ol-button>
             } @else {
               <span class="text-body-subtle" aria-label="Chưa có bài làm">—</span>
             }
@@ -122,12 +145,13 @@
               <dd class="text-right text-heading">{{ v.retakes }}</dd>
             </dl>
             <ol-button
-              class="mt-3 block w-full [&>button]:w-full"
-              color="secondary"
-              size="sm"
+              class="mt-2 block self-end [&>button]:px-3 [&>button]:py-1.5 [&>button]:text-xs [&>button]:font-medium [&>button]:text-[#6155F5]"
+              color="ghost"
+              size="xs"
               (btnClick)="viewWork.emit(v.row)"
             >
               Xem bài làm
+              <ol-icon rightIcon name="solar:arrow-right-linear" size="xs" />
             </ol-button>
           }
         </li>
@@ -135,7 +159,7 @@
     </ul>
 
     <div
-      class="flex flex-col gap-3 bg-neutral-secondary-medium p-4 @[640px]:p-5 @[720px]:grid @[720px]:grid-cols-[1fr_auto] @[720px]:items-center"
+      class="flex flex-col gap-3 bg-neutral-secondary-medium px-4 py-3 @[640px]:px-5 @[720px]:grid @[720px]:grid-cols-[1fr_auto] @[720px]:items-center"
     >
       <p class="text-sm text-body">{{ info() }}</p>
       <ol-pagination

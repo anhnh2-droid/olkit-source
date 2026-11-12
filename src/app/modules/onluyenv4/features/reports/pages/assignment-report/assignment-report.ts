@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  computed,
+  effect,
+  inject,
+  signal,
+  untracked,
+} from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { OlButton } from '@edmicro/olkit/button';
@@ -7,6 +16,7 @@ import { OlSelect, type SelectOption } from '@edmicro/olkit/select';
 import { OlDateRangePicker, type DateRange } from '@edmicro/olkit/datepicker';
 import { OlIcon } from '@edmicro/olkit-icons';
 import { buildAssignmentReport } from '../../../../core/data/assignment-report-builder';
+import { DeadlineExtensionStore } from '../../../../core/services/deadline-extension.store';
 import { NotifyService } from '../../../../core/services/notify.service';
 import { PageState } from '../../../../shared/components/page-state/page-state';
 import type {
@@ -35,8 +45,13 @@ import {
 import { XLSX_MIME, buildXlsx } from '../../../../shared/utils/xlsx';
 import { dateKeyLabel } from '../../../../shared/utils/assignment-report-format';
 import { AssignmentList } from './assignment-list/assignment-list';
+import { ExtendDeadlineModal } from '../../components/extend-deadline-modal/extend-deadline-modal';
 import { ScoreDistributionModal } from './score-distribution-modal/score-distribution-modal';
 import { StudentProgress } from './student-progress/student-progress';
+
+/** Chu vi tâm dải vòng Tỉ lệ nộp bài (r = 39,75) và thời gian chạy số %. */
+const RING_LEN = 2 * Math.PI * 39.75;
+const RING_MS = 1000;
 
 const DATE_KEY = /^\d{4}-\d{2}-\d{2}$/;
 const TABS: readonly { id: AssignmentTab; label: string }[] = [
@@ -81,6 +96,7 @@ function defaultRange(today: Date): DateRangeFilterKeys {
     StudentProgress,
     AssignmentList,
     ScoreDistributionModal,
+    ExtendDeadlineModal,
   ],
   templateUrl: './assignment-report.html',
   host: { class: '@container block' },
@@ -90,6 +106,7 @@ export class AssignmentReport {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly notify = inject(NotifyService);
+  private readonly extensions = inject(DeadlineExtensionStore);
 
   readonly today = new Date();
   private readonly data = buildAssignmentReport(this.today);
@@ -153,7 +170,12 @@ export class AssignmentReport {
   readonly presets = homeroomPresets(this.today);
 
   private readonly scoped = computed(() =>
-    assignmentsInScope(this.data.assignments, this.classId(), this.subjectId(), this.range()),
+    assignmentsInScope(
+      this.extensions.apply(this.data.assignments),
+      this.classId(),
+      this.subjectId(),
+      this.range(),
+    ),
   );
   readonly rows = computed(() => assignmentRows(this.scoped(), this.data.attempts, this.today));
   readonly kpis = computed(() => computeReportKpis(this.rows()));
@@ -168,14 +190,65 @@ export class AssignmentReport {
     ),
   );
 
+  /** Khoảng thời gian dạng Figma `769:6556`: "01/05/2025-31/05/2025". */
+  readonly rangeCompact = computed(
+    () => `${dateKeyLabel(this.range().from)}-${dateKeyLabel(this.range().to)}`,
+  );
+
+  /**
+   * Số % đang hiển thị trên vòng Tỉ lệ nộp bài — chạy từ giá trị cũ tới giá trị mới trong
+   * `RING_MS`, chậm dần cuối (người dùng 2026-11-11: "làm motion chạy % trên thẻ 3"). Cung và số
+   * cùng đọc tín hiệu này nên luôn khớp nhau. Máy bật "giảm chuyển động" thì nhảy thẳng tới đích.
+   */
+  readonly ringPct = signal(0);
+
+  /** Cung đã tô của vòng (r = 39,75 — tâm dải 31,5–48 của Figma `769:6585`). */
+  readonly ringDash = computed(() => `${(this.ringPct() / 100) * RING_LEN} ${RING_LEN}`);
+
+  /** Chữ % trong vòng: số đang chạy, làm tròn xuống như công thức tỉ lệ. */
+  readonly ringText = computed(() =>
+    this.kpis().submitRatePct === null ? '—' : `${Math.floor(this.ringPct())}%`,
+  );
+
   readonly submitRateText = computed(() => {
     const v = this.kpis().submitRatePct;
     return v === null ? '—' : String(v);
   });
 
+  constructor() {
+    let frame = 0;
+    inject(DestroyRef).onDestroy(() => cancelAnimationFrame(frame));
+    effect(() => {
+      const target = this.kpis().submitRatePct ?? 0;
+      untracked(() => {
+        cancelAnimationFrame(frame);
+        const from = this.ringPct();
+        const reduce =
+          typeof matchMedia === 'function' &&
+          matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce || typeof requestAnimationFrame !== 'function' || from === target) {
+          this.ringPct.set(target);
+          return;
+        }
+        const t0 = performance.now();
+        // Đọc `performance.now()` thay cho dấu thời gian của rAF: hai đồng hồ có thể lệch nhau
+        // (đo trong test: tiến độ ra số âm, % thành -2650).
+        const step = () => {
+          const t = Math.min(1, Math.max(0, (performance.now() - t0) / RING_MS));
+          const eased = 1 - Math.pow(1 - t, 3); // ease-out cubic
+          this.ringPct.set(from + (target - from) * eased);
+          if (t < 1) frame = requestAnimationFrame(step);
+        };
+        frame = requestAnimationFrame(step);
+      });
+    });
+  }
+
   /** Bài đang mở popup Phổ điểm. */
   readonly distributionRow = signal<AssignmentReportRow | null>(null);
   readonly distributionOpen = signal(false);
+  readonly extendRow = signal<AssignmentReportRow | null>(null);
+  readonly extendOpen = signal(false);
 
   private navigate(params: Record<string, string | null>): void {
     void this.router.navigate([], {
@@ -221,8 +294,8 @@ export class AssignmentReport {
   }
 
   extendDeadline(row: AssignmentReportRow): void {
-    // Popup Gia hạn toàn lớp (Figma `160:5974`) chưa dựng — không báo "đã gia hạn".
-    this.notify.info(`Gia hạn "${row.assignment.title}" chưa có trong bản mẫu.`);
+    this.extendRow.set(row);
+    this.extendOpen.set(true);
   }
 
   /**

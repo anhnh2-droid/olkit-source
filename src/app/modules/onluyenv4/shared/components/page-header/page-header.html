@@ -3,7 +3,15 @@
 
   <div class="mt-1 flex flex-wrap items-start justify-between gap-3">
     <div class="min-w-0">
-      <h1 class="text-xl font-bold text-heading">{{ title() }}</h1>
+      <!--
+        Slot `[badge]` nằm TRƯỚC tiêu đề — chỗ cho nhãn trạng thái của màn
+        ("BETA", "Thử nghiệm"). Không chiếu gì vào thì `ng-content` không vẽ
+        phần tử nào nên `gap-2` cũng không chừa khoảng trống.
+      -->
+      <div class="flex flex-wrap items-center gap-2">
+        <ng-content select="[badge]" />
+        <h1 class="text-xl font-bold text-heading">{{ title() }}</h1>
+      </div>
       @if (description()) {
         <p class="mt-1 text-sm text-body-subtle">{{ description() }}</p>
       }

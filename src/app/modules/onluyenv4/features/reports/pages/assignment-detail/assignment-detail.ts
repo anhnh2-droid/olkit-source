@@ -13,11 +13,14 @@ import { OlButton } from '@edmicro/olkit/button';
 import { OlDropdown, OlDropdownItem } from '@edmicro/olkit/dropdown';
 import { OlIcon } from '@edmicro/olkit-icons';
 import { buildAssignmentReport } from '../../../../core/data/assignment-report-builder';
+import { DeadlineExtensionStore } from '../../../../core/services/deadline-extension.store';
 import { HeaderSlotStore } from '../../../../core/services/header-slot.store';
 import { NotifyService } from '../../../../core/services/notify.service';
 import { PageState } from '../../../../shared/components/page-state/page-state';
 import {
   DETAIL_STATUS_LABELS,
+  STUDENT_TEST_URL,
+  type ReminderNotice,
   SOURCE_ICONS,
   SOURCE_LABELS,
   type AssignmentDetailRow,
@@ -32,7 +35,10 @@ import {
 import { dateTimeComma, modeLabel } from '../../../../shared/utils/assignment-report-format';
 import { detailSheet } from '../../../../shared/utils/assignment-report-export';
 import { XLSX_MIME, buildXlsx } from '../../../../shared/utils/xlsx';
+import { ExtendDeadlineModal } from '../../components/extend-deadline-modal/extend-deadline-modal';
 import { DetailCharts } from './detail-charts/detail-charts';
+import { ExtendStudentsModal } from './extend-students-modal/extend-students-modal';
+import { RemindModal } from './remind-modal/remind-modal';
 import { DetailStudentTable } from './detail-student-table/detail-student-table';
 
 /**
@@ -46,7 +52,10 @@ import { DetailStudentTable } from './detail-student-table/detail-student-table'
  * - Thêm trạng thái "Chờ chấm" (bài chấm tay đã nộp, chưa chấm) cạnh Đã làm / Chưa làm.
  *
  * Nút quay lại giữ nguyên query của màn báo cáo (Môn, Lớp, Thời gian, tab).
- * Nhắc HS chưa làm, Gia hạn, Cập nhật điểm, Xem câu hỏi, Làm thử, Xoá: popup Figma
+ * Gia hạn toàn lớp mở popup Figma `160:5974` (dùng chung với màn báo cáo).
+ * Gia hạn cho HS chưa làm mở popup Figma `181:2460`.
+ * Nhắc HS chưa làm mở popup Figma `196:1819`.
+ * Cập nhật điểm, Xem câu hỏi, Làm thử, Xoá: popup Figma
  * chưa dựng — chỉ báo "chưa có trong bản mẫu", KHÔNG báo đã làm.
  */
 @Component({
@@ -62,6 +71,9 @@ import { DetailStudentTable } from './detail-student-table/detail-student-table'
     PageState,
     DetailStudentTable,
     DetailCharts,
+    ExtendDeadlineModal,
+    ExtendStudentsModal,
+    RemindModal,
   ],
   templateUrl: './assignment-detail.html',
   host: { class: '@container block' },
@@ -71,6 +83,7 @@ export class AssignmentDetail {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly notify = inject(NotifyService);
+  private readonly extensions = inject(DeadlineExtensionStore);
 
   readonly today = new Date();
   private readonly data = buildAssignmentReport(this.today);
@@ -80,10 +93,17 @@ export class AssignmentDetail {
   });
 
   readonly assignment = computed(
-    () => this.data.assignments.find((a) => a.id === this.params().get('assignmentId')) ?? null,
+    () =>
+      this.extensions
+        .apply(this.data.assignments)
+        .find((a) => a.id === this.params().get('assignmentId')) ?? null,
   );
   readonly className = computed(
     () => this.data.classes.find((c) => c.id === this.assignment()?.classId)?.name ?? '',
+  );
+
+  readonly subjectName = computed(
+    () => this.data.subjects.find((s) => s.id === this.assignment()?.subjectId)?.name ?? '',
   );
 
   readonly rows = computed<AssignmentDetailRow[]>(() => {
@@ -117,6 +137,37 @@ export class AssignmentDetail {
 
   /** Lọc hiện tại của bảng — để file Excel ghi đúng phạm vi. */
   readonly filter = signal<DetailFilter>('all');
+  readonly extendOpen = signal(false);
+  /** Popup "Gia hạn cho học sinh quá hạn" — Figma `181:2460`. */
+  readonly studentsExtendOpen = signal(false);
+  /** Popup "Nhắc nhở làm bài" — Figma `196:1819`. */
+  readonly remindOpen = signal(false);
+  readonly reminder = computed<ReminderNotice | null>(() => {
+    const a = this.assignment();
+    if (!a) return null;
+    return {
+      className: this.className(),
+      subjectName: this.subjectName(),
+      title: a.title,
+      assignedAt: a.assignedAt,
+      dueAt: a.dueAt,
+      duration: a.questionCount ? `${this.mode()} · ${a.questionCount} câu` : this.mode(),
+      link: STUDENT_TEST_URL + a.id,
+      students: this.notSubmittedRows().map((r) => r.student.name),
+    };
+  });
+
+  openRemind(): void {
+    if (!this.notSubmittedRows().length) {
+      this.notify.info('Tất cả học sinh đã làm bài — không cần nhắc.');
+      return;
+    }
+    this.remindOpen.set(true);
+  }
+
+  readonly notSubmittedRows = computed(() =>
+    this.rows().filter((r) => r.status === 'not-submitted'),
+  );
 
   constructor() {
     const header = inject(HeaderSlotStore);

@@ -80,4 +80,19 @@ describe('AssignmentList', () => {
     const f = create([]);
     expect((f.nativeElement as HTMLElement).textContent).toContain('Không có bài tập');
   });
+
+  it('8 bài mỗi trang; chân bảng ghi phạm vi; danh sách mới thì về trang 1', () => {
+    const rows = Array.from({ length: 10 }, (_, i) => row(String(i + 1), 'auto', null));
+    const f = create(rows);
+    const c = f.componentInstance;
+    expect(c.view()).toHaveLength(8);
+    expect(c.info()).toBe('Hiển thị 1–8 trên 10 bài tập');
+    c.page.set(2);
+    expect(c.view().map((v) => v.row.assignment.id)).toEqual(['9', '10']);
+    expect(c.info()).toBe('Hiển thị 9–10 trên 10 bài tập');
+    f.componentRef.setInput('rows', rows.slice(0, 9));
+    f.detectChanges();
+    expect(c.page()).toBe(1);
+    expect((f.nativeElement as HTMLElement).querySelector('ol-pagination')).not.toBeNull();
+  }, 20_000);
 });

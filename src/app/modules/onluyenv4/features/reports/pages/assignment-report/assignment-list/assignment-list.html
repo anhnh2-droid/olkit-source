@@ -137,6 +137,21 @@
         </li>
       }
     </ul>
+
+    <!-- Chân bảng — Figma `552:5548` -->
+    <div
+      class="flex flex-col gap-3 border-t border-default bg-neutral-secondary-medium p-4 @[640px]:p-5 @[720px]:grid @[720px]:grid-cols-[1fr_auto] @[720px]:items-center"
+    >
+      <p class="text-sm text-body">{{ info() }}</p>
+      <ol-pagination
+        [total]="rows().length"
+        [pageSize]="pageSize"
+        [showText]="false"
+        [pageIndex]="page()"
+        [currentPage]="page()"
+        (pageChange)="page.set($event)"
+      />
+    </div>
   } @else {
     <div class="border-t border-default px-5 py-10 text-center">
       <p class="text-sm font-medium text-heading">Không có bài tập</p>

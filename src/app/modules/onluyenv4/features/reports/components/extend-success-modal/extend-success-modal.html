@@ -1,0 +1,68 @@
+<ol-modal
+  size="base"
+  class="[&_[footer-frame]]:hidden [&_[role=dialog]]:max-w-140 [&_ol-modal-header_.p-3]:mx-6 [&_ol-modal-header_.p-3]:mt-6 [&_ol-modal-header_.p-3]:items-center [&_ol-modal-header_.p-3]:border-b [&_ol-modal-header_.p-3]:border-default [&_ol-modal-header_.p-3]:px-0 [&_ol-modal-header_.p-3]:pt-0 [&_ol-modal-header_.p-3]:pb-5 [&_ol-modal-header_h3]:text-lg [&_ol-modal-header_h3]:font-medium [&_ol-modal-header_h3]:leading-7 [&_.p-3.space-y-4]:px-6 [&_.p-3.space-y-4]:pt-5 [&_.p-3.space-y-4]:pb-6 [&_[role=dialog]]:transition-[translate,opacity] [&_[role=dialog]]:duration-400 [&_[role=dialog]]:ease-out [&_[role=dialog]]:starting:translate-y-[40vh] [&_[role=dialog]]:starting:opacity-0 motion-reduce:[&_[role=dialog]]:transition-none"
+  [(isOpen)]="isOpen"
+  title="Gia hạn thành công"
+>
+  @if (notice(); as n) {
+    <div class="flex flex-col gap-5">
+      <p class="text-base leading-6 text-heading">{{ intro() }}</p>
+
+      @if (n.students; as list) {
+        <!-- Tin nhắn gia hạn riêng — Figma `259:1016`; danh sách dài thì cuộn trong khung -->
+        <div
+          class="flex max-h-[50vh] flex-col gap-3 overflow-y-auto rounded-lg bg-brand-softer px-5 py-4 text-[15px] leading-6 text-heading"
+        >
+          <div>
+            <p><span class="font-semibold">Tên bài:</span> {{ n.title }}</p>
+            <p>
+              <span class="font-semibold">Lớp – Môn:</span> {{ n.className }} – {{ n.subjectName }}
+            </p>
+            <p class="font-semibold">Hạn nộp mới: {{ dueShort() }}</p>
+            <p class="break-all">
+              <span class="font-semibold">Link làm bài:</span>{{ ' '
+              }}<a
+                class="text-fg-brand underline"
+                [href]="n.link"
+                target="_blank"
+                rel="noopener noreferrer"
+                >{{ n.link }}</a
+              >
+            </p>
+          </div>
+          <p class="font-semibold">Học sinh được gia hạn ({{ list.length }}):</p>
+          <ol class="list-inside list-decimal">
+            @for (name of list; track $index) {
+              <li>{{ name }}</li>
+            }
+          </ol>
+          <p class="italic">{{ reminderStudents }}</p>
+        </div>
+      } @else {
+        <!-- Tin nhắn — Figma `217:3310` -->
+        <div
+          class="flex flex-col gap-3 rounded-lg bg-brand-softer px-5 py-4 text-[15px] leading-6 text-heading"
+        >
+          <p><span class="font-semibold">Tên:</span> {{ n.title }}</p>
+          <p><span class="font-semibold">Thời hạn:</span> {{ dueText() }}</p>
+          <p class="break-all">
+            <span class="font-semibold">Link:</span>{{ ' '
+            }}<a
+              class="text-fg-brand underline"
+              [href]="n.link"
+              target="_blank"
+              rel="noopener noreferrer"
+              >{{ n.link }}</a
+            >
+          </p>
+          <p class="italic">{{ reminder }}</p>
+        </div>
+      }
+
+      <ol-button color="secondary" class="block w-full [&>button]:w-full" (btnClick)="copy()">
+        <ol-icon leftIcon name="solar:copy-linear" size="sm" />
+        Sao chép tin nhắn
+      </ol-button>
+    </div>
+  }
+</ol-modal>
