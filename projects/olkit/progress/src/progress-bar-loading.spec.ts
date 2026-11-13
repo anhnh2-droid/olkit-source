@@ -103,10 +103,124 @@ describe('OlProgressBarService', () => {
     vi.advanceTimersByTime(600);
     s.done();
 
-    // đủ thời gian cho hiệu ứng chạy hết
+    // còn trong thời gian chờ: vẫn giữ giá trị đang bò, chưa nhảy tới 100
+    expect(s.percent()).toBeLessThan(100);
+
+    vi.advanceTimersByTime(100);
     expect(s.percent()).toBe(100);
 
-    vi.advanceTimersByTime(400);
+    // đủ thời gian cho hiệu ứng chạy hết
+    vi.advanceTimersByTime(300);
+    expect(s.percent()).toBe(0);
+  });
+
+  /**
+   * Lỗi gốc: `visible` tắt ngay khi bộ đếm về 0, component ẩn thanh cùng nhịp
+   * nên người dùng không bao giờ thấy thanh chạy tới 100. `barVisible` phải
+   * giữ thanh suốt bước kết thúc.
+   */
+  it('việc cuối xong: visible tắt ngay, barVisible giữ tới khi chạy xong 100', () => {
+    s.start();
+    vi.advanceTimersByTime(600);
+    s.done();
+
+    expect(s.visible()).toBe(false); // chặn thao tác / aria-busy hết ngay
+    expect(s.barVisible()).toBe(true);
+
+    vi.advanceTimersByTime(99); // vẫn trong thời gian chờ
+    expect(s.barVisible()).toBe(true);
+    expect(s.percent()).toBeLessThan(100);
+
+    vi.advanceTimersByTime(1); // hết chờ → đẩy tới 100
+    expect(s.barVisible()).toBe(true);
+    expect(s.percent()).toBe(100);
+
+    vi.advanceTimersByTime(299); // đang chạy hiệu ứng tới 100
+    expect(s.barVisible()).toBe(true);
+    expect(s.percent()).toBe(100);
+
+    vi.advanceTimersByTime(1); // xong → ẩn và về 0
+    expect(s.barVisible()).toBe(false);
+    expect(s.percent()).toBe(0);
+  });
+
+  /**
+   * Việc nối tiếp (A xong → B bắt đầu ngay): bộ đếm đi 1→0→1. Không được
+   * về 0 rồi bò lại từ đầu, cũng không được nháy ẩn.
+   */
+  it('việc nối tiếp trong thời gian chờ: chạy tiếp cùng lượt, không về 0', () => {
+    s.start();
+    vi.advanceTimersByTime(1000);
+    const noted = s.percent();
+    expect(noted).toBeGreaterThan(0);
+
+    s.done();
+    expect(s.barVisible()).toBe(true);
+
+    vi.advanceTimersByTime(50); // chưa hết thời gian chờ
+    expect(s.barVisible()).toBe(true);
+
+    s.start();
+    expect(s.visible()).toBe(true);
+    expect(s.barVisible()).toBe(true);
+    expect(s.percent()).toBeGreaterThanOrEqual(noted);
+
+    // bước kết thúc đã bị huỷ: bò tiếp, không tới 100, không ẩn
+    vi.advanceTimersByTime(1000);
+    expect(s.barVisible()).toBe(true);
+    expect(s.percent()).toBeGreaterThanOrEqual(noted);
+    expect(s.percent()).toBeLessThan(100);
+
+    vi.advanceTimersByTime(30_000);
+    expect(s.barVisible()).toBe(true);
+    expect(s.percent()).toBeLessThanOrEqual(90);
+  });
+
+  it('reset trong thời gian chờ: ẩn ngay, không còn timer', () => {
+    s.start();
+    vi.advanceTimersByTime(600);
+    s.done();
+    vi.advanceTimersByTime(50);
+
+    s.reset();
+    expect(s.barVisible()).toBe(false);
+    expect(s.percent()).toBe(0);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it('reset khi đang chạy tới 100: ẩn ngay, không còn timer', () => {
+    s.start();
+    vi.advanceTimersByTime(600);
+    s.done();
+    vi.advanceTimersByTime(150); // đã qua thời gian chờ, đang ở 100
+    expect(s.percent()).toBe(100);
+
+    s.reset();
+    expect(s.barVisible()).toBe(false);
+    expect(s.percent()).toBe(0);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it('hai việc song song: done cái đầu KHÔNG bắt đầu bước kết thúc', () => {
+    s.start();
+    s.start();
+    vi.advanceTimersByTime(600);
+
+    s.done(); // việc 1 xong, việc 2 còn chạy
+    vi.advanceTimersByTime(500);
+    expect(s.barVisible()).toBe(true);
+    expect(s.percent()).toBeLessThan(100);
+
+    s.done(); // việc 2 xong → bước kết thúc bình thường
+    expect(s.visible()).toBe(false);
+    expect(s.barVisible()).toBe(true);
+
+    vi.advanceTimersByTime(100);
+    expect(s.percent()).toBe(100);
+    expect(s.barVisible()).toBe(true);
+
+    vi.advanceTimersByTime(300);
+    expect(s.barVisible()).toBe(false);
     expect(s.percent()).toBe(0);
   });
 
@@ -164,6 +278,32 @@ describe('ol-progress-bar-top', () => {
     const el = f.nativeElement as HTMLElement;
     expect(el.querySelector('[aria-hidden="true"]')).toBeTruthy();
     expect(el.querySelector('[role="progressbar"]')).toBeNull();
+  });
+
+  /**
+   * Lỗi gốc: template dựa vào `visible` nên thanh bị gỡ khỏi DOM cùng nhịp
+   * với `done()`, biến mất ở ~30% thay vì chạy tới 100.
+   */
+  it('done xong thanh vẫn còn trong DOM tới khi chạy hết 100', () => {
+    const f = TestBed.createComponent(OlProgressBarTop);
+    const service = f.componentInstance.service;
+    const el = f.nativeElement as HTMLElement;
+
+    service.start();
+    f.detectChanges();
+    service.done();
+    f.detectChanges();
+    expect(el.querySelector('div')).toBeTruthy();
+
+    vi.advanceTimersByTime(100);
+    f.detectChanges();
+    const fill = el.querySelector('div')?.firstElementChild as HTMLElement | null;
+    expect(fill).toBeTruthy();
+    expect(fill!.style.width).toBe('100%');
+
+    vi.advanceTimersByTime(300);
+    f.detectChanges();
+    expect(el.querySelector('div')).toBeNull();
   });
 
   it('đổi color thì đổi class nền', () => {

@@ -19,6 +19,27 @@ xuất hiện là tự mở.
 
 ---
 
+## 2.1.24 — 2026-11-13
+
+### Sửa lỗi
+
+**`ol-progress-bar-top` không bao giờ chạy tới 100% và về 0 khi các request
+nối tiếp nhau.** Thanh bị gỡ khỏi DOM ngay khi việc cuối xong, nên người dùng
+chỉ thấy thanh bò tới khoảng 30% rồi biến mất. Màn gọi request nối tiếp
+(A xong → B bắt đầu) thì thanh liên tục hiện, biến mất rồi chạy lại từ 0.
+
+Giờ khi việc cuối xong, thanh chờ 100ms. Nếu có việc mới bắt đầu trong lúc
+đó, thanh chạy tiếp từ chỗ đang dừng trong cùng một lượt. Nếu không, thanh
+đầy tới 100%, giữ thêm 300ms cho hiệu ứng chạy hết rồi mới ẩn. Các request
+song song vẫn chỉ chạy một lượt, tới 100% khi việc cuối cùng xong.
+
+**`OlProgressBarService.barVisible`** (mới): thanh còn trên màn hình hay không,
+tính cả lúc đang kết thúc. Hành vi của `visible` không đổi: vẫn tắt ngay khi
+việc cuối xong, nên dùng tiếp cho chặn thao tác hay `aria-busy`. Muốn vẽ thanh
+riêng thì dùng `barVisible`. `reset()` vẫn ẩn thanh ngay lập tức.
+
+---
+
 ## 2.1.9 — 2026-10-19
 
 ### Thêm mới
