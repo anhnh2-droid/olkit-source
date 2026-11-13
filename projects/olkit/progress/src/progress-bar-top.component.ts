@@ -21,7 +21,7 @@ import { OlProgressBarService } from './progress-bar.service';
   selector: 'ol-progress-bar-top',
   standalone: true,
   template: `
-    @if (service.visible()) {
+    @if (service.barVisible()) {
       <!--
         'aria-hidden' + không 'role="progressbar"': đây là chỉ báo TRANG TRÍ cho
         việc không rõ thời lượng. Khai 'progressbar' với giá trị bò dần giả sẽ
