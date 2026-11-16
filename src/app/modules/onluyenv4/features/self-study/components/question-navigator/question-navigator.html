@@ -1,0 +1,24 @@
+<!--
+  Dải vòng tròn số câu cố định dưới cùng — cuộn ngang khi nhiều câu.
+  Bấm một ô thì trang cuộn tới câu đó (`select`); màn kết quả cũng cuộn.
+-->
+<div
+  class="flex items-center gap-2 overflow-x-auto px-4 py-2.5"
+  role="list"
+  aria-label="Danh sách câu hỏi"
+>
+  @for (cell of cells(); track cell.stepId) {
+    <ol-button
+      role="listitem"
+      [pill]="true"
+      size="sm"
+      class="shrink-0 [&>button]:w-9 [&>button]:px-0"
+      [color]="cell.color"
+      [outline]="cell.outline"
+      [ariaLabel]="cell.label"
+      (btnClick)="select.emit(cell.stepId)"
+    >
+      {{ cell.number }}
+    </ol-button>
+  }
+</div>

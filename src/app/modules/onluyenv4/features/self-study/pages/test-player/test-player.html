@@ -1,67 +1,49 @@
 <!--
-  Làm bài. Từ 900px bề ngang khối: cột trái 270px (thống kê + lưới số câu),
-  câu hỏi bên phải. Hẹp hơn: lưới số câu thành dải cuộn ngang trên câu hỏi,
-  nút Nộp chỉ còn ở thanh trên.
+  Làm bài — tất cả câu xếp dọc trên một trang, theo ảnh trang thi.
+  Header navy nằm NGOÀI khối `max-w-5xl` để tràn hết bề ngang trang;
+  câu hỏi giữ trong khối hẹp như cũ. Footer vòng tròn số câu cố định dưới
+  cùng; `pb-20` chừa chỗ cho footer, khỏi đè lên câu cuối.
 -->
-<div class="@container mx-auto flex w-full max-w-5xl flex-col gap-4">
+<div class="flex flex-col gap-4">
   @if (!info()) {
-    <app-page-state
-      state="empty"
-      emptyIcon="solar:document-text-bold-duotone"
-      emptyTitle="Không tìm thấy bài kiểm tra"
-      emptyDescription="Đề có thể đã bị gỡ hoặc đường dẫn bị sai."
-    />
+    <div class="@container mx-auto w-full max-w-5xl">
+      <app-page-state
+        state="empty"
+        emptyIcon="solar:document-text-bold-duotone"
+        emptyTitle="Không tìm thấy bài kiểm tra"
+        emptyDescription="Đề có thể đã bị gỡ hoặc đường dẫn bị sai."
+      />
+    </div>
   } @else {
-    <!--
-      Thanh làm bài lên HEADER của khung (route `header: { variant: 'custom' }`):
-      một header duy nhất, dính đỉnh khi cuộn — luôn thấy giờ + số câu đã làm.
-    -->
-    <ng-template appHeaderContent>
-      <app-player-header
-        [clock]="clock()"
-        [title]="info()?.title ?? ''"
-        [urgent]="urgent()"
-        [submitHint]="submitHint()"
-        [answered]="answeredCount()"
-        [total]="totalCount()"
-        (submit)="submit()"
-        (exit)="exit()"
-      />
-    </ng-template>
+    <app-player-header
+      [subjectName]="info()?.subjectName ?? ''"
+      [examDate]="info()?.examDate ?? ''"
+      [clock]="clock()"
+      [urgent]="urgent()"
+      [submitHint]="submitHint()"
+      (submit)="submit()"
+      (exit)="exit()"
+      (toggleFullscreen)="toggleFullscreen()"
+    />
 
-    <div class="flex flex-col gap-4 @[900px]:flex-row @[900px]:items-start">
-      <app-question-navigator
-        class="hidden w-[270px] shrink-0 @[900px]:block"
-        layout="panel"
-        [submitLocked]="!!submitHint()"
-        [questions]="questions()"
-        [currentStepId]="question()?.stepId ?? ''"
-        (select)="goTo($event)"
-        (submit)="submit()"
-      />
-      <app-question-navigator
-        class="block @[900px]:hidden"
-        layout="strip"
-        [questions]="questions()"
-        [currentStepId]="question()?.stepId ?? ''"
-        (select)="goTo($event)"
-      />
+    <div class="@container mx-auto flex w-full max-w-5xl flex-col gap-4">
+      <div class="relative flex flex-col gap-4 pb-20">
+        <app-exam-watermark />
 
-      <div class="min-w-0 flex-1">
-        @if (question(); as q) {
+        @for (q of details(); track q.stepId) {
           <app-question-view
             [question]="q"
-            [selectedId]="selectedId()"
-            [flagged]="flagged()"
-            (choose)="choose($event)"
-            (toggleFlag)="toggleFlag()"
-            (report)="reportOpen.set(true)"
-            (prev)="goBy(-1)"
-            (next)="goBy(1)"
+            [selectedId]="selectedByStep().get(q.stepId) ?? ''"
+            [flagged]="flaggedByStep().has(q.stepId)"
+            (choose)="choose(q.stepId, $event)"
+            (toggleFlag)="toggleFlag(q.stepId)"
+            (report)="openReport(q)"
           />
         }
       </div>
     </div>
+
+    <app-question-navigator [questions]="questions()" (select)="scrollTo($event)" />
   }
 </div>
 

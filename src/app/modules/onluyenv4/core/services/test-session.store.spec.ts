@@ -96,4 +96,31 @@ describe('TestSessionStore', () => {
   it('đề không tồn tại thì start ném lỗi', () => {
     expect(() => store.start('KHONGCO-1')).toThrow();
   });
+
+  it('nộp bài thì snapshot kết quả: chấm đúng/sai + điểm từ đáp án lúc nộp', () => {
+    store.start('TOANTHPT-1');
+    store.answer('TOANTHPT-1~0', '3'); // Q0 đúng (240)
+    store.answer('TOANTHPT-1~1', '0'); // Q1 sai (đúng là B)
+    expect(store.result('TOANTHPT-1')).toBeNull();
+    store.submit('TOANTHPT-1');
+    const r = store.result('TOANTHPT-1')!;
+    expect(r.correct).toBe(1);
+    expect(r.total).toBe(22);
+    expect(r.earnedPoints).toBe(2);
+    expect(r.totalPoints).toBe(44);
+    expect(r.subjectName).toBe('Toán');
+    expect(r.questions[0].correctOptionId).toBe('3');
+    expect(r.questions[0].explanation).toContain('240');
+    expect(r.questions[0].userOptionId).toEqual(['3']);
+    expect(r.questions[1].userOptionId).toEqual(['0']);
+    expect(r.questions[2].userOptionId).toEqual([]);
+  });
+
+  it('câu hỏi khi làm bài không lộ đáp án đúng, vẫn có điểm', () => {
+    store.start('TOANTHPT-1');
+    const q = store.question('TOANTHPT-1', 'TOANTHPT-1~0');
+    expect(q.correctOptionId).toBeUndefined();
+    expect(q.explanation).toBeUndefined();
+    expect(q.points).toBe(2);
+  });
 });

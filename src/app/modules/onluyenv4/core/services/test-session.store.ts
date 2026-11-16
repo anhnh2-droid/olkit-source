@@ -10,6 +10,7 @@ import {
   type SidebarQuestion,
   StepStatus,
   type TestInfo,
+  type TestResult,
   type TestListQuery,
   type TestPage,
   TestStatus,
@@ -36,6 +37,15 @@ const indexOfStep = (stepId: string): number => Number(stepId.slice(stepId.lastI
 
 const QUESTIONS = TESTS.questions;
 
+/** Mỗi câu 2 điểm — theo ảnh mẫu trang thi (mọi câu đều "(2 điểm)"). */
+const POINTS_PER_QUESTION = 2;
+
+/** Ngày thi dd/MM/yyyy — từ mốc bắt đầu phiên (epoch GIÂY). */
+const formatExamDate = (startTime: number): string =>
+  new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }).format(
+    new Date(startTime * 1000),
+  );
+
 /**
  * Phiên làm bài kiểm tra — giữ trong bộ nhớ suốt phiên trình duyệt.
  *
@@ -51,6 +61,8 @@ const QUESTIONS = TESTS.questions;
 export class TestSessionStore {
   private readonly sessions = new Map<string, Session>();
   private readonly overrides = new Map<string, TestStatus>();
+  /** Kết quả lần nộp gần nhất của mỗi đề — màn kết quả đọc, tải lại trang là mất. */
+  private readonly lastResults = new Map<string, TestResult>();
   private readonly versionSignal = signal(0);
 
   /** Đọc trong `computed()` để tính lại khi phiên đổi. */
@@ -95,9 +107,12 @@ export class TestSessionStore {
         : this.createSession(testId, test.duration, now());
     this.overrides.set(testId, TestStatus.Doing);
     this.bump();
+    const subjectName = TEST_SUBJECTS.find((s) => s.id === test.subjectId)?.name ?? '';
     return {
       testId,
       title: test.title,
+      subjectName,
+      examDate: formatExamDate(session.startTime),
       duration: test.duration,
       countQuestion: QUESTIONS.length,
       startTime: session.startTime,
@@ -118,24 +133,21 @@ export class TestSessionStore {
   question(testId: string, stepId: string): QuestionDetail {
     const session = this.sessionOf(testId);
     const index = indexOfStep(stepId);
-    const source = QUESTIONS[index];
-    if (!source) throw new Error(`Không có câu ${stepId}`);
+    if (!QUESTIONS[index]) throw new Error(`Không có câu ${stepId}`);
     session.current = stepId;
-    const answer = session.answers.get(stepId);
-    return {
-      stepId,
-      stepNextId: stepIdOf(testId, Math.min(index + 1, QUESTIONS.length - 1)),
-      stepIndex: index,
-      totalStep: QUESTIONS.length,
-      numberQuestion: 13531556 + index,
-      question: source.question,
-      typeAnswer: AnswerType.SingleChoice,
-      options: source.options.map((content, i) => ({ id: `${i}`, content })),
-      userOptionId: answer ? [answer] : [],
-      startTimeByTest: session.startTime,
-      endTimeByTest: this.endTime(session),
-      serverTime: now(),
-    };
+    return this.detailOf(
+      testId,
+      index,
+      session.answers.get(stepId),
+      session.startTime,
+      this.endTime(session),
+      false,
+    );
+  }
+
+  /** Kết quả lần nộp gần nhất — `null` khi chưa nộp đề này trong phiên. */
+  result(testId: string): TestResult | null {
+    return this.lastResults.get(testId) ?? null;
   }
 
   /** Chọn đáp án; `null` = bỏ chọn. */
@@ -166,13 +178,82 @@ export class TestSessionStore {
     };
   }
 
-  /** Nộp bài: đề thành "Đã làm", phiên đóng. */
+  /** Nộp bài: đề thành "Đã làm", phiên đóng — snapshot đáp án cho màn kết quả trước. */
   submit(testId: string): TestSummary {
+    const session = this.sessionOf(testId);
     const result = this.summary(testId);
+    this.lastResults.set(testId, this.buildResult(testId, session));
     this.sessions.delete(testId);
     this.overrides.set(testId, TestStatus.Finish);
     this.bump();
     return result;
+  }
+
+  /** Một câu hỏi đầy đủ — `withKey` thì kèm đáp án đúng + lời giải (màn kết quả). */
+  private detailOf(
+    testId: string,
+    index: number,
+    answer: string | undefined,
+    startTime: number,
+    endTime: number,
+    withKey: boolean,
+  ): QuestionDetail {
+    const source = QUESTIONS[index];
+    const detail: QuestionDetail = {
+      stepId: stepIdOf(testId, index),
+      stepNextId: stepIdOf(testId, Math.min(index + 1, QUESTIONS.length - 1)),
+      stepIndex: index,
+      totalStep: QUESTIONS.length,
+      numberQuestion: 13531556 + index,
+      question: source.question,
+      typeAnswer: AnswerType.SingleChoice,
+      options: source.options.map((content, i) => ({ id: `${i}`, content })),
+      userOptionId: answer ? [answer] : [],
+      points: POINTS_PER_QUESTION,
+      startTimeByTest: startTime,
+      endTimeByTest: endTime,
+      serverTime: now(),
+    };
+    if (withKey) {
+      detail.correctOptionId = `${source.correct}`;
+      detail.explanation = source.explanation;
+    }
+    return detail;
+  }
+
+  /** Kết quả lần nộp — chấm từ snapshot đáp án lúc nộp. */
+  private buildResult(testId: string, session: Session): TestResult {
+    const test = findTest(testId, this.overrides);
+    const endTime = this.endTime(session);
+    const questions = QUESTIONS.map((_, index) =>
+      this.detailOf(
+        testId,
+        index,
+        session.answers.get(stepIdOf(testId, index)),
+        session.startTime,
+        endTime,
+        true,
+      ),
+    );
+    let correct = 0;
+    let earnedPoints = 0;
+    for (const q of questions) {
+      if (q.userOptionId[0] !== undefined && q.userOptionId[0] === q.correctOptionId) {
+        correct++;
+        earnedPoints += q.points;
+      }
+    }
+    return {
+      testId,
+      title: test?.title ?? '',
+      subjectName: TEST_SUBJECTS.find((s) => s.id === test?.subjectId)?.name ?? '',
+      examDate: formatExamDate(session.startTime),
+      questions,
+      correct,
+      total: questions.length,
+      earnedPoints,
+      totalPoints: questions.reduce((sum, q) => sum + q.points, 0),
+    };
   }
 
   /** Báo lỗi một câu — chưa có nơi nhận, chỉ ghi nhận. */

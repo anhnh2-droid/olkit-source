@@ -16,12 +16,12 @@ import {
   type TestInfo,
 } from '../../../../shared/models/test.types';
 import { DialogService } from '../../../../core/services/dialog.service';
-import { HeaderContentDirective } from '../../../../shared/directives/header-content.directive';
 import { NotifyService } from '../../../../core/services/notify.service';
 import { PageState } from '../../../../shared/components/page-state/page-state';
-import { PlayerHeader } from './player-header/player-header';
-import { QuestionNavigator } from './question-navigator/question-navigator';
-import { QuestionView } from './question-view/question-view';
+import { PlayerHeader } from '../../components/player-header/player-header';
+import { QuestionNavigator } from '../../components/question-navigator/question-navigator';
+import { QuestionView } from '../../components/question-view/question-view';
+import { ExamWatermark } from '../../components/exam-watermark/exam-watermark';
 import { ReportDraft, ReportQuestionModal } from './report-question-modal/report-question-modal';
 import {
   clockOffset,
@@ -43,13 +43,18 @@ const URGENT_SECONDS = 5 * 60;
  * Làm bài — `/onluyenv4/self-study/tests/:testId/attempt`. Figma `431:3607`.
  * Tài liệu: `docs/pages/self-study-tests.md`.
  *
+ * Từ 2026-11-16: TẤT CẢ câu xếp dọc trên một trang (theo ảnh trang thi),
+ * không còn kiểu một-câu-một-trang. Header navy 2 hàng + footer vòng tròn
+ * số câu do chính trang vẽ (route `header: { variant: 'none', chrome:
+ * 'exam' }` — khung thi ẩn menu + header chung).
+ *
  * Phiên làm bài ở `TestSessionStore` (đồng bộ, trong bộ nhớ). Chọn đáp án là
  * ghi ngay vào store — không có nút Lưu, không có trạng thái "đang lưu".
  *
  * ## Đồng hồ
  *
- * Mỗi lần nhận câu: lưu độ lệch giờ "máy chủ" (`serverTime`) với giờ máy và
- * đặt lại `tick` cùng lúc — giữ `tick` cũ thì đồng hồ trễ tới 1 giây. Xem
+ * Mỗi lần mở đề: lưu độ lệch giờ "máy chủ" (`serverTime`) với giờ máy và đặt
+ * lại `tick` cùng lúc — giữ `tick` cũ thì đồng hồ trễ tới 1 giây. Xem
  * `shared/utils/countdown.ts`.
  *
  * ## Luật nộp
@@ -65,8 +70,8 @@ const URGENT_SECONDS = 5 * 60;
     PlayerHeader,
     QuestionNavigator,
     QuestionView,
+    ExamWatermark,
     ReportQuestionModal,
-    HeaderContentDirective,
   ],
   templateUrl: './test-player.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -82,8 +87,11 @@ export class TestPlayer {
   /** `null` = không có đề này (link sai, đề bị gỡ). */
   readonly info = signal<TestInfo | null>(null);
   readonly questions = signal<SidebarQuestion[]>([]);
-  readonly question = signal<QuestionDetail | null>(null);
+  /** Tất cả câu của đề, xếp dọc — tải một lần lúc mở đề. */
+  readonly details = signal<QuestionDetail[]>([]);
 
+  /** Câu đang mở hộp Báo lỗi (`null` = không mở). */
+  readonly reportTarget = signal<QuestionDetail | null>(null);
   readonly reportOpen = signal<boolean>(false);
 
   /** Đã nộp — chặn nộp hai lần và cho rời trang không hỏi. */
@@ -100,8 +108,8 @@ export class TestPlayer {
 
   readonly remaining = computed(() => {
     const now = this.now();
-    const q = this.question();
-    return now === null || !q ? null : remainingSeconds(q.endTimeByTest, now);
+    const first = this.details()[0];
+    return now === null || !first ? null : remainingSeconds(first.endTimeByTest, now);
   });
 
   readonly clock = computed(() => {
@@ -109,7 +117,22 @@ export class TestPlayer {
     return r === null ? '--:--:--' : formatClock(r);
   });
 
-  /** Số câu đã trả lời / tổng — thanh tiến trình trên header. */
+  /** Đáp án đã chọn từng câu — cho `question-view`. */
+  readonly selectedByStep = computed(
+    () => new Map(this.details().map((d) => [d.stepId, d.userOptionId[0] ?? ''] as const)),
+  );
+
+  /** Đánh dấu từng câu — cho `question-view`. */
+  readonly flaggedByStep = computed(() => {
+    const flagged = new Set(
+      this.questions()
+        .filter((q) => FLAGGED.has(q.status))
+        .map((q) => q.stepId),
+    );
+    return flagged;
+  });
+
+  /** Số câu đã trả lời / tổng — hộp xác nhận nộp. */
   readonly answeredCount = computed(
     () => this.questions().filter((s) => ANSWERED.has(s.status)).length,
   );
@@ -131,14 +154,6 @@ export class TestPlayer {
     return wait ? `Chỉ nộp được sau 2/3 thời gian — còn ${formatWait(wait)}` : '';
   });
 
-  readonly flagged = computed(() => {
-    const q = this.question();
-    const item = q && this.questions().find((s) => s.stepId === q.stepId);
-    return !!item && FLAGGED.has(item.status);
-  });
-
-  readonly selectedId = computed(() => this.question()?.userOptionId[0] ?? '');
-
   constructor() {
     this.start();
 
@@ -151,62 +166,71 @@ export class TestPlayer {
     });
   }
 
-  // ── Mở đề, mở câu ────────────────────────────────────────────────────
+  // ── Mở đề ────────────────────────────────────────────────────────────
 
   private start(): void {
     try {
       const info = this.store.start(this.testId);
       this.info.set(info);
-      this.refreshNavigator();
-      this.open(info.currentIdQuestion);
+      this.refresh();
+      const first = this.details()[0];
+      if (first) {
+        const nowMs = Date.now();
+        this.offset.set(clockOffset(first.serverTime, nowMs));
+        this.tick.set(nowMs);
+      }
     } catch {
       this.info.set(null);
     }
   }
 
-  private open(stepId: string): void {
-    const q = this.store.question(this.testId, stepId);
-    const nowMs = Date.now();
-    this.question.set(q);
-    this.offset.set(clockOffset(q.serverTime, nowMs));
-    this.tick.set(nowMs);
-  }
-
-  private refreshNavigator(): void {
+  /** Đọc lại lưới số câu + đáp án từng câu sau mỗi thay đổi. */
+  private refresh(): void {
     this.questions.set(this.store.navigator(this.testId));
+    const prev = this.details();
+    this.details.set(
+      prev.length > 0
+        ? prev.map((d) => this.store.question(this.testId, d.stepId))
+        : this.questions().map((s) => this.store.question(this.testId, s.stepId)),
+    );
   }
 
   // ── Thao tác ─────────────────────────────────────────────────────────
 
-  goTo(stepId: string): void {
-    if (stepId && stepId !== this.question()?.stepId) this.open(stepId);
+  /** Cuộn tới câu — bấm vòng tròn số câu dưới footer. */
+  scrollTo(stepId: string): void {
+    // `?.` thứ hai: jsdom (unit test) không có `scrollIntoView` — trình duyệt có.
+    document
+      .getElementById(`question-${stepId}`)
+      ?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
   }
 
-  goBy(delta: number): void {
-    const q = this.question();
-    const target = q && this.questions()[q.stepIndex + delta];
-    if (target) this.goTo(target.stepId);
+  choose(stepId: string, optionId: string): void {
+    if (this.submitted) return;
+    this.store.answer(stepId, optionId);
+    this.refresh();
   }
 
-  choose(optionId: string): void {
-    const q = this.question();
-    if (!q || this.submitted) return;
-    this.store.answer(q.stepId, optionId);
-    this.question.set({ ...q, userOptionId: [optionId] });
-    this.refreshNavigator();
+  toggleFlag(stepId: string): void {
+    this.store.toggleFlag(stepId);
+    this.refresh();
   }
 
-  toggleFlag(): void {
-    const q = this.question();
-    if (!q) return;
-    this.store.toggleFlag(q.stepId);
-    this.refreshNavigator();
+  toggleFullscreen(): void {
+    if (document.fullscreenElement) void document.exitFullscreen();
+    else void document.documentElement.requestFullscreen();
+  }
+
+  openReport(question: QuestionDetail): void {
+    this.reportTarget.set(question);
+    this.reportOpen.set(true);
   }
 
   sendReport(draft: ReportDraft): void {
-    const q = this.question();
+    const q = this.reportTarget();
     if (!q) return;
     this.store.report({ ...draft, stepId: q.stepId, numberQuestion: q.numberQuestion });
+    this.reportTarget.set(null);
     this.reportOpen.set(false);
     this.notify.success('Đã gửi báo lỗi. Cảm ơn bạn!');
   }

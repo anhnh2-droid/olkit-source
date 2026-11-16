@@ -69,6 +69,12 @@ describe('TestGuideModal', () => {
     expect(el.textContent).not.toContain('Đề:');
   });
 
+  it('cỡ lớn: hộp thoại rộng tối đa 896px (size lg, user chốt 2026-11-16)', () => {
+    open();
+    const dialog = el.querySelector('[role="dialog"]') as HTMLElement;
+    expect(dialog.className).toContain('max-w-4xl');
+  });
+
   it('bấm "Bắt đầu" phát start đúng một lần, việc đóng để trang lo', () => {
     open();
     button('Bắt đầu').click();

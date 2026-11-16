@@ -12,7 +12,7 @@ Trạng thái: ☑ nghiên cứu (2026-09-30) · ☑ đã chốt (2026-09-30) ·
 | `self-study/tests`                 | `Tests` — môn đầu tiên                          | student          | có           |
 | `self-study/tests/:subjectId`      | `Tests` — môn trên đường dẫn                    | student          | có           |
 | `self-study/tests/:testId/attempt` | `TestPlayer`, `canDeactivate: leavePlayerGuard` | student          | có           |
-| `self-study/tests/:testId/result`  | `PlaceholderPage` — **chưa có Figma**           | student          | có           |
+| `self-study/tests/:testId/result`  | `TestResult` — màn kết quả mới (theo ảnh trang thi kythi.onluyen.io) | student | có |
 
 `self-study` trong `onluyenv4.routes.ts` có `canMatch: [roleGuard(['student'])]`
 và `loadChildren` → `features/self-study/self-study.routes.ts`
@@ -57,14 +57,18 @@ features/self-study/
     │   ├── test-card/                   thẻ đề
     │   ├── test-table/                  bảng đề, sắp xếp trong trang
     │   └── test-guide-modal/            modal "Hướng dẫn làm bài kiểm tra"
-    └── test-player/                     làm bài (rời trang khi chưa nộp → core/guards/leave-player.guard.ts)
-        ├── player-header/               đồng hồ · tên đề · Nộp
-        ├── question-navigator/          thống kê + lưới số câu (`panel`) / dải (`strip`)
-        ├── question-view/               đề + đáp án A–D + Trước/Tiếp
-        └── report-question-modal/       Báo lỗi
+    ├── components/                      dùng chung các màn thi
+    │   ├── player-header/               header navy 2 hàng (hs + email · đồng hồ + trực tuyến + Nộp)
+    │   ├── question-view/               đề + đáp án A–D, chế độ review có Đúng/Sai + lời giải
+    │   ├── question-navigator/          footer vòng tròn số câu (attempt + review)
+    │   └── exam-watermark/              watermark mã hs chéo mờ (SVG data URI)
+    ├── test-player/                     làm bài xếp dọc (rời trang khi chưa nộp → core/guards/leave-player.guard.ts)
+    │   └── report-question-modal/       Báo lỗi
+    └── test-result/                     xem kết quả: tóm tắt điểm + 22 câu review + footer trạng thái
 shared/models/subject.icons.ts           12 icon môn SVG — SINH từ Figma, đừng sửa tay
 shared/models/subject.types.ts
 shared/models/test.types.ts              TestItem · TestStatus · TestFilterValues · TestViewMode…
+shared/models/exam-student.ts           hs1 / hs177@onluyen.edu.vn — mẫu cho header thi + watermark
 core/data/tests.json · test-builder.ts|spec.ts   sinh + lọc đề, hàm thuần
 core/data/subjects.json · subjects-data.ts       12 môn + số đề
 shared/utils/countdown.ts|spec.ts        đếm ngược theo giờ "máy chủ", luật 2/3
@@ -86,7 +90,7 @@ e2e/onluyenv4-self-study-tests.spec.ts
 | `testGroups[]`              | 5 nhóm đề (giữa/cuối kì 1–2, chuyên đề)                                                 | popover lọc nhóm                     |
 | `schools[]` · `durations[]` | 11 trường · 45/60/90/120 phút                                                           | nguyên liệu sinh tên + thời lượng đề |
 | `resumeTest`                | đề mẫu đang làm: Nguyễn Khuyến – An Giang, cuối kì 1, `answered: 13`, `minutesLeft: 42` | khớp Figma                           |
-| `questions[]`               | 22 câu trắc nghiệm A–D, HTML                                                            | dùng chung mọi đề                    |
+| `questions[]`               | 22 câu trắc nghiệm A–D, HTML + `correct` (đáp án đúng) + `explanation` (lời giải, tự tạo 2026-11-16) | dùng chung mọi đề; đáp án đúng KHÔNG trả về lúc làm bài (xem §5) |
 
 **`core/data/subjects.json`** — 12 môn THPT + số đề (Toán 412…).
 
@@ -97,6 +101,10 @@ môn; cứ 7 đề có 1 đề "Đã làm", đề mẫu "Đang làm". Tỉnh và
 `TestSessionStore` giữ phiên làm bài **trong bộ nhớ**: trả lời, đi câu khác,
 quay lại vẫn còn; nộp xong đề chuyển "Đã làm" ở danh sách (signal `version`).
 **Tải lại trình duyệt là mất** — không có máy chủ.
+
+Nộp bài thì `submit()` snapshot kết quả vào `lastResults` (`result(testId)`:
+đúng/sai từng câu + điểm) rồi mới xóa phiên — màn kết quả đọc snapshot này,
+vào thẳng `/result` khi chưa nộp thì chỉ thấy "Chưa có kết quả".
 
 ## 4. Bố cục
 
@@ -122,19 +130,28 @@ quay lại vẫn còn; nộp xong đề chuyển "Đã làm" ở danh sách (sig
 | Rỗng                 | `ol-empty`                                                                                    | —                                                                                                                                    |
 | Modal hướng dẫn      | `ol-modal` · `ol-icon-shape 2xl yellow` · `ol-button`                                         | ô minh hoạ nền phẳng, Figma gradient                                                                                                 |
 
-**Làm bài**
+**Làm bài (xếp dọc, từ 2026-11-16 — theo ảnh trang thi kythi.onluyen.io)**
 
 | khối                     | component olkit                                                                                            | lệch Figma / olkit thiếu                                             |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| Thanh trên               | `ol-card` · `ol-icon` · `ol-button warning` · `[olTooltip]`                                                | **không có `ol-countdown`** — đồng hồ là chữ, logic ở `countdown.ts` |
-| Thống kê                 | `ol-card` + `dl`                                                                                           | —                                                                    |
-| Lưới số câu              | `ol-button size="sm"`: chưa làm `light` · đã làm `brand` viền · đang xem `brand` · đánh dấu `warning`      | **không có component lưới số câu**                                   |
-| Chú giải                 | `ol-badge type="dot"`                                                                                      | —                                                                    |
+| Header thi (navy 2 hàng) | `header` nền `bg-brand` (#2B4182 = brand-700) · chữ trắng · `ol-button warning` Nộp · nút icon tự vẽ (xem lệch) | **không có `ol-countdown`** — đồng hồ là chữ, logic ở `countdown.ts`; `ol-button` không có ghost trắng nên nút icon (thoát/fullscreen) là `<button>` + Tailwind `text-white hover:bg-white/15` |
+| Câu hỏi xếp dọc          | mỗi câu một `ol-card` (`question-view`), tất cả câu trên một trang cuộn; tiêu đề `Câu N \| (X điểm)` (điểm đỏ) | bỏ kiểu một-câu-một-trang + lưới số câu bên trái (user chốt 2026-11-16) |
+| Footer vòng tròn số câu  | `question-navigator` sticky đáy: vòng tròn/câu — chưa làm `light` · đã làm `brand` · đang xem `brand` viền · đánh dấu `warning` | **không có component vòng tròn số câu** — tự vẽ bằng `ol-button [pill]="true"` |
+| Watermark                | `exam-watermark`: mã hs chéo mờ, SVG data URI làm `background-image`                                      | cần kiểm chứng sanitizer giữ `url(data:image/svg+xml,…)` (spec của watermark gác) |
 | Báo lỗi · Đánh dấu       | `ol-button ghost` (+ `ariaPressed`)                                                                        | —                                                                    |
-| Đáp án                   | `ol-checkbox-radio-group role="radiogroup"` + `ol-checkbox-radio-form shape="card"`, chữ cái ở slot `lead` | chọn là nền `brand-softer`, Figma viền navy 1,5px                    |
+| Đáp án                   | `ol-checkbox-radio-group role="radiogroup"` + `ol-checkbox-radio-form shape="card"`, chữ cái ở slot `lead` | chọn là nền `brand-softer`, Figma viền navy 1,5px; chế độ review: đáp án đúng xanh, đáp án chọn sai đỏ, kèm lời giải |
 | Dạng câu chưa hỗ trợ     | `ol-empty`                                                                                                 | —                                                                    |
 | Xác nhận nộp / rời trang | `DialogService.confirm()`                                                                                  | —                                                                    |
 | Báo lỗi                  | `ol-modal` · `ol-select` · `ol-textarea`                                                                   | Figma Kiểm tra không vẽ — theo MODAL-09 đặc tả                       |
+
+**Xem kết quả**
+
+| khối                     | component olkit                                                                                            | lệch Figma / olkit thiếu                                             |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Tóm tắt điểm             | số câu đúng/tổng + điểm + `ol-progress`                                                                    | —                                                                    |
+| Câu review               | `question-view` chế độ review: trạng thái Đúng/Sai/Chưa làm + lời giải                                    | —                                                                    |
+| Footer trạng thái        | `question-navigator` chế độ review: vòng tròn xanh đúng · đỏ sai · xám chưa làm                           | —                                                                    |
+| Chưa nộp mà vào thẳng    | `ol-empty` "Chưa có kết quả"                                                                              | —                                                                    |
 
 ### 4b. Responsive
 
@@ -143,14 +160,14 @@ menu trái hiện từ 768px ăn ~334px.
 
 | ngưỡng khối    | danh sách                                                                       | làm bài                                     |
 | -------------- | ------------------------------------------------------------------------------- | ------------------------------------------- |
-| < 440px        | 1 cột thẻ                                                                       | dải số câu cuộn ngang, tên đề xuống hàng 2  |
+| < 440px        | 1 cột thẻ                                                                       | header thi 2 hàng gọn, footer vòng tròn cuộn ngang |
 | ≥ 440px        | 2 cột thẻ                                                                       | —                                           |
-| ≥ 640px        | hiện hàng "N đề · Lưới/Bảng", bảng dùng được; phân trang đủ số + "Số lượng xem" | thanh trên một hàng                         |
+| ≥ 640px        | hiện hàng "N đề · Lưới/Bảng", bảng dùng được; phân trang đủ số + "Số lượng xem" | header thi đủ 2 hàng                            |
 | ≥ 700px        | 3 cột thẻ                                                                       | —                                           |
 | ≥ 720px (hero) | hero 2 cột, thẻ đề đang làm 320px bên phải                                      | —                                           |
-| ≥ 900px        | cột môn học 240px bên trái (dưới ngưỡng: `ol-select`)                           | cột trái 270px: thống kê + lưới 5 cột + Nộp |
+| ≥ 900px        | cột môn học 240px bên trái (dưới ngưỡng: `ol-select`)                           | câu xếp dọc, footer vòng tròn sticky đáy        |
 
-Theo cửa sổ (đo 2026-09-30): cột môn và cột trái màn làm bài hiện từ **1280px**
+Theo cửa sổ (đo 2026-09-30): cột môn hiện từ **1280px**
 (ở 1024px cột nội dung chỉ ~690px). Khung tối đa 1024px như Figma.
 
 **Dính khi cuộn:** cột môn học (desktop) `sticky top-0 pt-4` (thẻ bắt đầu ở
@@ -190,6 +207,14 @@ Người dùng chốt 2026-09-30:
   `duration` tính từ `startTime`; tooltip ghi còn bao lâu. Hết giờ vẫn tự nộp.
 - **Chỉ trắc nghiệm A–D.** Dạng khác hiện "Dạng câu này chưa hỗ trợ trên web".
 
+Người dùng chốt 2026-11-16 (màn kiểm tra theo ảnh trang thi kythi.onluyen.io):
+
+- **Làm bài xếp dọc tất cả câu trên một trang** (bỏ một-câu-một-trang + lưới số câu bên trái); footer thành vòng tròn số câu; header navy 2 hàng.
+- **Modal Làm bài cỡ lớn 896px** (`ol-modal size="lg"`).
+- **Đáp án + lời giải mẫu tự tạo** cho màn kết quả (mock trước đây không có đáp án đúng/lời giải).
+- Khung thi (`chrome: 'exam'`): route attempt/result dùng `header: { variant: 'none', chrome: 'exam' }` — khung ẩn sidebars + navbar đáy, khe cột về 0, bỏ `pb-24`; màn tự vẽ header/footer.
+- Đáp án đúng KHÔNG lộ lúc làm bài: `store.question()` trả câu không có `correctOptionId`/`explanation`; chỉ snapshot kết quả sau khi nộp mới có.
+
 Mặc định đã dựng:
 
 - Hết giờ **tự nộp không hỏi**, toast "Đã hết giờ, bài đã được nộp".
@@ -213,11 +238,11 @@ Mặc định đã dựng:
 
 ## 6. Còn nợ
 
-- Màn **Kết quả** chưa có Figma cho Kiểm tra (Tự luyện có `407:2584`).
+- Màn **Kết quả** đã dựng mới 2026-11-16 theo ảnh trang thi kythi.onluyen.io (chưa có Figma cho Kiểm tra; Tự luyện có `407:2584`).
 - Hub `/onluyenv4/self-study` chưa dựng.
 - Chưa hỗ trợ Đúng/Sai 4 ý (`typeAnswer=1`) và code Tin học.
 - olkit thiếu: đồng hồ đếm ngược, lưới số câu, dòng "x–y trong n" của phân
-  trang, màu badge indigo/hồng/cam.
+  trang, màu badge indigo/hồng/cam, biến thể ghost trắng cho nút icon trên nền tối (nút icon header thi phải tự vẽ bằng `<button>` + Tailwind — xem spec màn thi).
 - Sắp xếp ở bảng chỉ trong trang hiện tại.
 
 ## 7. Test
@@ -225,15 +250,16 @@ Mặc định đã dựng:
 | file                                                                                                                       | gác gì                                                                                                                                                        |
 | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `shared/utils/countdown.spec.ts`                                                                                           | định dạng giờ, lệch giờ máy, luật 2/3 đúng mốc 60′/90′                                                                                                        |
-| `core/services/test-session.store.spec.ts`                                                                                 | đề đang làm 13/22, vào lại không đếm lại giờ, bắt đầu → Đang làm, trả lời/đánh dấu/nộp, câu cuối, đề không tồn tại                                            |
+| `core/services/test-session.store.spec.ts`                                                                                 | đề đang làm 13/22, vào lại không đếm lại giờ, bắt đầu → Đang làm, trả lời/đánh dấu/nộp, câu cuối, đề không tồn tại, nộp snapshot kết quả (chấm + điểm), câu khi làm bài không lộ đáp án đúng |
 | `core/data/test-builder.spec.ts`                                                                                           | 412 đề, phân trang, lọc tỉnh, đề An Giang không lọt lọc Hà Nội, tìm không dấu, overrides, ổn định khi tải lại                                                 |
 | `shared/utils/test-query.spec.ts`                                                                                          | query ↔ bộ lọc hai chiều, giá trị lạ về mặc định, khoá tiếng Anh                                                                                              |
 | `shared/utils/test-status.spec.ts`                                                                                         | 8 trạng thái → 3 nhãn                                                                                                                                         |
 | `tests/*/…spec.ts`                                                                                                         | thẻ đề: nút theo trạng thái · lưới số câu: màu, nhãn trợ năng, `aria-current` · câu hỏi: HTML, chọn đáp án, khoá Trước/Tiếp, dạng chưa hỗ trợ                 |
-| `tests/{test-filters,test-table,test-hero,resume-test-card,player-header,test-guide-modal,report-question-modal}/…spec.ts` | nhãn + phát bộ lọc, tìm khi nộp; sắp theo cột + `aria-sort`; thẻ đề đang làm 13/22; đồng hồ + khoá nút Nộp; modal mở/đóng hai chiều, Báo lỗi cắt khoảng trắng |
+| `tests/{test-filters,test-table,test-hero,resume-test-card,test-guide-modal,report-question-modal}/…spec.ts` | nhãn + phát bộ lọc, tìm khi nộp; sắp theo cột + `aria-sort`; thẻ đề đang làm 13/22; modal mở/đóng hai chiều + cỡ lg 896px, Báo lỗi cắt khoảng trắng |
 | `subject-list/…spec.ts`                                                                                                    | `list`: liên kết theo môn, mục đang chọn; `select`: nhãn chỉ là tên môn, chỉ phát khi đổi môn                                                                 |
 | `pages/tests/tests.spec.ts`                                                                                                | 20 thẻ, "1–20 trong 412", modal trước khi làm, ghi bộ lọc lên đường dẫn                                                                                       |
-| `tests/test-player/…spec.ts`                                                                                               | khoá nộp 2/3, lưu đáp án vào store, đánh dấu, nộp có hỏi, huỷ không nộp, **hết giờ tự nộp**, đề không tồn tại                                                 |
+| `components/{player-header,question-view,question-navigator,exam-watermark}/…spec.ts` + `pages/{test-player,test-result}/…spec.ts` | header navy 2 hàng (hs + email, đồng hồ, trực tuyến, Nộp) · câu xếp dọc + chọn/đánh dấu/cuộn tới câu · footer vòng tròn · watermark · kết quả: chấm đúng/sai + lời giải, vào thẳng khi chưa nộp → rỗng · khoá nộp 2/3, **hết giờ tự nộp**, đề không tồn tại |
+| `layouts/main-layout/main-layout.spec.ts`                                                                                      | khung thi: sidebars ẩn, khe cột 0, bỏ `pb-24`, rời route thì khung thường trở lại |
 | `e2e/onluyenv4-self-study-tests.spec.ts`                                                                                   | luồng bấm thật (lọc, tìm, bảng, đổi môn, modal, làm bài, rời trang) + tràn ngang 7 mốc × 2 màn                                                                |
 
 Đã tiêm lỗi (2026-09-30 và lại 2026-10-01 sau khi bỏ tầng API): bỏ luật 2/3 và

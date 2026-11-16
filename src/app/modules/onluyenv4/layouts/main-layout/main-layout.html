@@ -54,15 +54,17 @@
       [opacity]="homePattern().opacity"
     />
   }
-  <app-sidebars
-    class="contents [&>*]:z-[1]"
-    [config]="config()"
-    [(collapsed)]="collapsed"
-    [activeId]="activeId()"
-    [(menuOpen)]="menuOpen"
-    (itemClick)="onItemClick($event)"
-    (userAction)="onUserAction($event)"
-  />
+  @if (!isExamChrome()) {
+    <app-sidebars
+      class="contents [&>*]:z-[1]"
+      [config]="config()"
+      [(collapsed)]="collapsed"
+      [activeId]="activeId()"
+      [(menuOpen)]="menuOpen"
+      (itemClick)="onItemClick($event)"
+      (userAction)="onUserAction($event)"
+    />
+  }
 
   <!--
     Cột phải: thanh trên + nội dung.
@@ -84,6 +86,7 @@
   -->
   <div
     class="flex min-h-screen flex-col gap-4 p-4 pb-24 transition-[margin] duration-200 md:pb-4 md:ps-0"
+    [class.pb-24]="!isExamChrome()"
     [style.margin-inline-start]="columnOffset()"
   >
     <!-- Header theo màn: `none` không vẽ; `full` / `custom` truyền cấu hình xuống -->

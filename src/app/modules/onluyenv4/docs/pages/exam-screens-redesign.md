@@ -1,0 +1,109 @@
+# Spec — Sửa 3 màn kiểm tra (olkit / onluyenv4)
+
+Nhánh: `QLSP` (không bao giờ merge vào `master` — việc của vinhnm).
+Phạm vi: chỉ trong `src/app/modules/onluyenv4/`. Không commit `.serena/`.
+Ảnh mẫu: `~/workspace/user/media_library/image/image-7.png` (trang thi thật kythi.onluyen.io).
+Tài liệu hiện có: `docs/pages/self-study-tests.md` (cập nhật sau khi làm xong).
+
+> Đã xác minh trên code thật nhánh QLSP HEAD `2d4dac70` ngày 2026-11-16 15:25
+> (md5 của 8 file khớp bản khảo sát; guide-modal live đúng bản redesign 04/11:
+> gap-8, text-base, guide-mascot.svg, không có dòng "Đề:").
+
+## Quyết định đã chốt (user)
+
+- 2026-11-16 14:54 — Màn làm bài: **xếp dọc tất cả câu trên một trang** như ảnh
+  (bỏ kiểu một-câu-một-trang + lưới số câu bên trái).
+- 2026-11-16 15:02 — Modal Làm bài: đổi sang **cỡ lớn 896px** (`size="lg"`).
+- 2026-11-16 15:02 — Đáp án + lời giải mẫu cho màn kết quả: **tự tạo**.
+
+## 1. Pop-up khi bấm Làm bài (test-guide-modal)
+
+File: `features/self-study/pages/tests/test-guide-modal/test-guide-modal.html`
+Lib: `ol-modal` — size map đã xác minh: sm `max-w-md` 448 / base `max-w-2xl` 672 /
+lg `max-w-4xl` 896 / xl `max-w-6xl` 1152 / 2xl `max-w-7xl` 1280.
+Đo trước đây: dialog hiện tại 670×436 (1440×900); ảnh mẫu của user ~801×673.
+
+- Đổi `size="base"` → `size="lg"` (896px).
+- Kiểm tra lại lề theo DS card: backdrop `p-4` (16px 4 phía), body/header/footer
+  của modal (`p-3`?) — lề trên/dưới/trái/phải phải đều, không lệch như hiện tại.
+- Giữ nguyên nội dung + footer Thoát/Bắt đầu (đã redesign 04/11, không sửa lại).
+- Acceptance: dialog rộng tối đa 896px, lề đều 4 phía ở 1440 và 390; spec cũ vẫn xanh.
+
+## 2. Màn làm bài (test-player) — xếp dọc tất cả câu
+
+Route: `tests/:testId/attempt` (Figma `431:3607`).
+File: `features/self-study/pages/test-player/` (`test-player.html/.ts`,
+`player-header/`, `question-view/`, `question-navigator/`).
+
+Hiện tại: một câu một trang; ≥900px cột trái 270px (thống kê + lưới số câu),
+câu hỏi bên phải; <900px lưới số câu thành dải cuộn ngang trên câu hỏi.
+`player-header` nằm trong header khung (`header: { variant: 'custom' }`).
+
+Đổi thành (theo ảnh mẫu):
+
+- **Header navy 2 hàng**, màu `#2B4182` (= brand-700, đúng token DS):
+  hàng 1: `hs1` + chip email `hs177@onluyen.edu.vn`, `Toán | Ngày thi: 16/11/2026`;
+  hàng 2 (hoặc phải): đồng hồ đếm ngược + chấm xanh `Đang trực tuyến` +
+  nút `Nộp bài` (trắng) + icon fullscreen. Giữ đồng hồ + luật nộp hiện tại
+  (xem dưới). Header dính đỉnh khi cuộn.
+- **Tất cả câu xếp dọc trên một trang cuộn**: mỗi câu là một `question-view`
+  (dạng `ol-card padding="lg"` như hiện tại) xếp chồng lên nhau. Bỏ nút
+  Câu trước/Câu tiếp trong từng thẻ; giữ Báo lỗi + Đánh dấu từng câu.
+  Tiêu đề mỗi câu: `Câu N | (X điểm)` — số điểm màu đỏ như ảnh.
+  Đáp án radio dạng plain như ảnh (không ép card nếu DS cho phép plain;
+  nếu DS chỉ có card thì giữ card — kiểm tra `ol-checkbox-radio-form` trước).
+- **Watermark** `hs1` chéo mờ trên nền trang câu hỏi (CSS, `pointer-events: none`,
+  không che nội dung).
+- **Footer vòng tròn số câu** (thay lưới số câu bên trái): dải sticky dưới cùng,
+  mỗi câu một vòng tròn — trạng thái: đã làm / chưa làm / đang đánh dấu.
+  Bấm vòng tròn cuộn tới câu đó. Nút Nộp bài vẫn ở header (và có thể thêm ở footer).
+- Giữ nguyên luật nghiệp vụ: chọn đáp án ghi ngay vào `TestSessionStore`
+  (không nút Lưu); khóa nộp tới 2/3 thời gian (`submitHint`); hết giờ tự nộp;
+  dialog xác nhận nộp; `leavePlayerGuard` hỏi khi thoát chưa nộp.
+- Số câu hiển thị = số câu thật của đề mẫu (mock hiện 22 câu), không hard-code 5
+  như ảnh mẫu (ảnh chỉ có 5 câu).
+
+## 3. Màn xem kết quả — dựng mới
+
+Route: `tests/:testId/result` — hiện là `PlaceholderPage` trong
+`self-study.routes.ts`. Thay bằng component mới (vd `pages/test-result/`).
+
+- **Giống màn làm bài** (header navy 2 hàng + câu xếp dọc + watermark), nhưng:
+  - Mỗi câu thêm **trạng thái đúng/sai** (đúng: xanh + đáp án đúng; sai: đỏ +
+    đáp án đã chọn sai + đáp án đúng) và **lời giải** bên dưới đáp án.
+  - **Footer cập nhật trạng thái từng câu**: vòng tròn số câu tô theo
+    đúng (xanh) / sai (đỏ) / chưa làm (xám).
+  - Đầu trang: tóm tắt điểm (số câu đúng / tổng, điểm nếu tính được).
+  - Không cho sửa đáp án; nút quay về danh sách đề.
+- **Dữ liệu — bắt buộc**: mock hiện KHÔNG có đáp án đúng/lời giải.
+  `QuestionDetail` (`shared/models/test.types.ts`) chỉ có
+  `{stepId, stepNextId, stepIndex, totalStep, numberQuestion, question,
+  typeAnswer, options[{id, content}], userOptionId, startTimeByTest,
+  endTimeByTest, serverTime}`.
+  - Thêm `correctOptionId?: string` + `explanation?: string` (hoặc field tương đương).
+  - Tự tạo đáp án đúng + lời giải mẫu cho mọi câu của đề mẫu (lời giải toán
+    thật, khớp nội dung từng câu — không viết chung chung).
+  - `TestSessionStore.submit()` hiện **xóa session** (`sessions.delete(testId)`)
+    rồi mới chuyển sang trang kết quả → màn kết quả sẽ không còn đáp án để hiển thị.
+    Dev phải snapshot đáp án + đáp án đúng thành `lastResult` (hoặc giữ session
+    tới khi xem xong kết quả) trước khi xóa.
+
+## Quy tắc DS + QA (bắt buộc)
+
+- Dùng component `ol-*` của lib trước — đọc API thật, không tự chế component
+  mới khi lib đã có (skill `olkit_library_first`).
+- Token DS, không hard-code màu ngoài `#2B4182` (= brand-700) và các precedent đã có.
+- Nút edchat-ai (sparkle ở mép phải ảnh mẫu) KHÔNG phải olkit — không đụng tới.
+- Typecheck + lint + unit test + build phải xanh 100% mới commit. Viết/sửa spec
+  (`*.spec.ts`) cho component mới/sửa rồi chạy test ngay.
+- Không chạy `prettier --write` trên file TS của module (style repo khác).
+- Verify trình duyệt thật: 1440 + 390, luồng đầy đủ danh sách đề → modal Làm bài
+  → làm bài (chọn vài đáp án, đánh dấu) → nộp → xem kết quả; chụp screenshot,
+  kiểm tra bằng mắt. Commit theo quy ước repo (Conventional Commit, tiếng Việt OK).
+
+## Gap thư viện (ghi nhận 2026-11-16)
+
+- `ol-button` không có biến thể ghost trắng cho nút icon trên nền tối/navy
+  (`ghost` là chữ tối). Nút thoát + fullscreen trên header thi phải tự vẽ bằng
+  `<button>` + Tailwind (`text-white hover:bg-white/15`, focus outline trắng).
+  Workaround trong module, chưa sửa lib (cần user duyệt nếu muốn bổ sung lib).
