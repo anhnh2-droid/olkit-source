@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { OlButton, type ButtonColor } from '@edmicro/olkit/button'
 import { OlIcon } from '@edmicro/olkit-icons';;
-import { OlProgress, type ProgressColor } from '@edmicro/olkit/progress';
+import { OlProgress } from '@edmicro/olkit/progress';
 import type { ReviewCellStatus } from '../../../../shared/models/test.types';
 
 /** Thống kê một phần thi. */
@@ -49,7 +49,9 @@ interface GridCellView extends ResultGridCell {
  * Sidebar màn kết quả — theo ảnh mẫu (image-8): điểm lớn, điểm theo phần,
  * thống kê, lưới câu hỏi theo từng phần, legend, link in.
  *
- * Màu thanh tiến trình theo phần: ≥80% xanh, ≥50% vàng, còn lại đỏ.
+ * Thanh tiến trình theo phần: một màu cam (`warning`) duy nhất cho mọi phần —
+ * khớp ảnh mẫu (image-8). Điểm thấp không phải lỗi nên không tô màu trạng thái
+ * theo ngưỡng điểm.
  * Lưới dùng `ol-button` vuông 28px như dải vòng tròn ở màn làm bài
  * (question-navigator) — đúng `success` · sai `danger` · chưa làm `light`.
  */
@@ -83,11 +85,6 @@ export class ResultSidebar {
 
   protected sectionPercent(s: ResultSectionStat): number {
     return s.totalPoints ? Math.round((s.earnedPoints / s.totalPoints) * 100) : 0;
-  }
-
-  protected sectionColor(s: ResultSectionStat): ProgressColor {
-    const percent = this.sectionPercent(s);
-    return percent >= 80 ? 'success' : percent >= 50 ? 'warning' : 'danger';
   }
 
   /** Điểm phần: số nguyên giữ nguyên, số lẻ giữ 1 chữ số thập phân. */

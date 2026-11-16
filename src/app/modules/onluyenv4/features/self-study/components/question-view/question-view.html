@@ -16,13 +16,13 @@
           Câu này chưa làm
         }
       </span>
-      <h2 class="text-sm font-bold text-heading">
+      <h2 class="flex flex-wrap items-center gap-x-2 text-sm font-bold text-heading">
         Câu {{ question().stepIndex + 1 }} |
         <span class="font-normal text-body-subtle">#{{ question().numberQuestion }}</span>
-        <span class="text-fg-danger">(Điểm số: {{ earnedLabel() }})</span>
+        <span [class]="scoreClass()">(Điểm số: {{ earnedLabel() }})</span>
       </h2>
     } @else {
-      <h2 class="text-sm font-bold text-heading">
+      <h2 class="flex flex-wrap items-center gap-x-2 text-sm font-bold text-heading">
         Câu {{ question().stepIndex + 1 }} |
         <span class="text-fg-danger">({{ question().points }} điểm)</span>
       </h2>

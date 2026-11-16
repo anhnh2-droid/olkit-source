@@ -45,7 +45,8 @@ const TYPE_LABELS: Partial<Record<AnswerType, string>> = {
  * Màn kết quả (`mode="review"`): đáp án khoá (`disabled`), đáp án đúng tô
  * xanh + nhãn "Đáp án đúng", đáp án đã chọn sai tô đỏ + nhãn "Bạn đã chọn",
  * cuối thẻ thêm khối "✦ Giải đáp". Tiêu đề có icon trạng thái ✓/✗/○ +
- * `(Điểm số: x/y)` — điểm đạt được / điểm tối đa của câu. Câu Đúng/Sai: mỗi ý
+ * `(Điểm số: x/y)` — điểm đạt được / điểm tối đa của câu; màu theo trạng thái
+ * điểm: đủ điểm xanh, 0 điểm đỏ, đúng một phần chữ thường. Câu Đúng/Sai: mỗi ý
  * một dòng với 2 pill Đúng/Sai + ✓/✗; pill đáp án đúng tô xanh nhạt, pill đã
  * chọn sai tô đỏ nhạt để học lại được.
  */
@@ -136,6 +137,15 @@ export class QuestionView {
     const q = this.question();
     const fmt = (v: number): string => (Number.isInteger(v) ? `${v}` : v.toFixed(1));
     return `${fmt(q.earnedPoints ?? 0)}/${fmt(q.points)}`;
+  });
+
+  /** Màu (Điểm số: x/y) theo trạng thái điểm — đủ điểm xanh, 0 điểm đỏ, đúng một phần chữ thường. */
+  protected readonly scoreClass = computed(() => {
+    const q = this.question();
+    const earned = q.earnedPoints ?? 0;
+    if (earned <= 0) return 'text-fg-danger';
+    if (earned >= q.points) return 'text-fg-success';
+    return 'text-heading';
   });
 
   /** Trạng thái từng đáp án ở màn kết quả. */

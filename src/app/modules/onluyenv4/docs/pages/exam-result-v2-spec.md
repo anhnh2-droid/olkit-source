@@ -21,7 +21,9 @@ nguyên theo ảnh image-7 (header navy, watermark).
 - **Sidebar trái** (desktop ~200–240px, sticky; mobile 390: xếp trên nội dung,
   gọn lại — Dev quyết theo DS, verify bằng mắt):
   - Điểm lớn: `X.X / 10` (điểm đạt / tổng điểm × 10, 1 chữ số thập phân).
-  - "ĐIỂM THEO PHẦN": mỗi phần 1 dòng — tên phần + `x/y` + thanh progress nhỏ (màu DS).
+  - "ĐIỂM THEO PHẦN": mỗi phần 1 dòng — tên phần + `x/y` + thanh progress nhỏ màu cam
+    (`warning`) duy nhất cho mọi phần, cỡ `base` (10px) — khớp ảnh mẫu; điểm thấp không
+    phải lỗi nên không tô màu trạng thái theo ngưỡng điểm.
   - "THỐNG KÊ": Số câu đúng / Số câu sai / Tổng số câu / Điểm số / Thời gian
     (phút làm bài, tính từ lúc bắt đầu tới lúc nộp) / Tốc độ (câu/phút) /
     Độ chính xác (% đúng / tổng).
@@ -34,7 +36,9 @@ nguyên theo ảnh image-7 (header navy, watermark).
     KHÔNG làm trong đợt này — ghi rõ trong báo cáo.
 - **Cột chi tiết**: từng câu là 1 card:
   - Dòng đầu: icon trạng thái (✓ xanh / ✗ đỏ / ○ xám) + `Câu N | #<numberQuestion>`
-    + `(Điểm số: x/y)` — điểm đạt được / điểm tối đa của câu (MỚI: v1 chỉ có điểm tối đa).
+    + `(Điểm số: x/y)` — điểm đạt được / điểm tối đa của câu (MỚI: v1 chỉ có điểm tối đa);
+    màu theo trạng thái điểm: đủ điểm xanh (`text-fg-success`), 0 điểm đỏ
+    (`text-fg-danger`), đúng một phần chữ thường (`text-heading`).
   - Nhãn dạng câu (vd "Hãy chọn đáp án đúng" / "Trong mỗi ý ở câu dưới đây, hãy
     chọn đúng hoặc sai.") — suy từ `typeAnswer`, thêm label vào model hoặc map trong component.
   - Nội dung câu hỏi (HTML như hiện tại).

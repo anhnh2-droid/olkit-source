@@ -128,6 +128,7 @@ review SC01–SC06: `docs/pages/exam-review-sc01-sc06.md`.
   trước" — in thật + print stylesheet theo từng loại là hạng mục riêng.
 - Số liệu sidebar tính từ data thật (số trong ảnh mẫu tự mâu thuẫn: sidebar
   "8.0/10" vs thống kê "Điểm số 6.0", "1 đúng / 29 sai / 30 câu").
-- Nit ghi nhận khi verify bằng mắt: `(Điểm số: x/y)` tô đỏ kể cả câu làm đúng
-  hết điểm (theo kiểu chữ đỏ của ảnh mẫu); toast "Đã nộp bài." che top bar
-  ~1s sau khi nộp (có từ v1).
+- Nit ghi nhận khi verify bằng mắt: `(Điểm số: x/y)` từng tô đỏ kể cả câu làm đúng
+  hết điểm (theo kiểu chữ đỏ của ảnh mẫu) — đã sửa ở đợt fix DS 2026-11-16: màu
+  điểm theo trạng thái (đủ điểm xanh, 0 điểm đỏ, đúng một phần chữ thường);
+  toast "Đã nộp bài." che top bar ~1s sau khi nộp (có từ v1).

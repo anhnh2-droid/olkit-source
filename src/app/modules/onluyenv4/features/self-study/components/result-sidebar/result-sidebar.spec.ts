@@ -110,4 +110,19 @@ describe('ResultSidebar', () => {
     btn.click();
     expect(kind).toBe('with-solutions');
   });
+
+  it('thanh tiến trình theo phần: một màu cam duy nhất, cỡ base — không tô đỏ theo ngưỡng điểm', () => {
+    const el: HTMLElement = render().nativeElement;
+    const progresses = [...el.querySelectorAll('ol-progress')];
+    expect(progresses).toHaveLength(2);
+    for (const p of progresses) {
+      // Màu cam (warning) cho mọi phần — kể cả phần 40/44 và 3/4.
+      expect(p.querySelector('[class*="bg-warning-surface"]')).not.toBeNull();
+      expect(p.querySelector('[class*="bg-danger-surface"]')).toBeNull();
+      expect(p.querySelector('[class*="bg-success-surface"]')).toBeNull();
+      // size="base" → thanh cao 10px (h-2.5), không còn h-1.5 của size sm.
+      expect(p.querySelector('[class*="h-2.5"]')).not.toBeNull();
+      expect(p.querySelector('[class*="h-1.5"]')).toBeNull();
+    }
+  });
 });

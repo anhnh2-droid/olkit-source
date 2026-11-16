@@ -148,6 +148,43 @@ describe('QuestionView', () => {
     expect(el.textContent).not.toContain('Giải đáp');
   });
 
+  it('màn kết quả: tiêu đề có khoảng trắng giữa mã câu và (Điểm số: …) — h2 flex + gap', () => {
+    const q = detail({ correctOptionId: '3', explanation: 'S₁₅ = 240.', earnedPoints: 2 });
+    const el: HTMLElement = render(q, '3', 'review').nativeElement;
+    const h2 = el.querySelector('h2') as HTMLElement;
+    expect(h2.className).toContain('flex');
+    expect(h2.className).toContain('gap-x-2');
+    expect(h2.textContent).toContain('#13531556');
+    expect(h2.textContent).toContain('(Điểm số: 2/2)');
+  });
+
+  it('làm bài: tiêu đề có khoảng trắng giữa "Câu 1 |" và (2 điểm) — h2 flex + gap', () => {
+    const el: HTMLElement = render(detail()).nativeElement;
+    const h2 = el.querySelector('h2') as HTMLElement;
+    expect(h2.className).toContain('flex');
+    expect(h2.className).toContain('gap-x-2');
+  });
+
+  it('màn kết quả: màu (Điểm số: x/y) theo trạng thái — đủ điểm xanh, 0 điểm đỏ, đúng một phần chữ thường', () => {
+    const full = render(detail({ correctOptionId: '3', earnedPoints: 2 }), '3', 'review')
+      .nativeElement as HTMLElement;
+    const fullSpan = [...full.querySelectorAll('h2 span')].pop() as HTMLElement;
+    expect(fullSpan.className).toContain('text-fg-success');
+    expect(fullSpan.className).not.toContain('text-fg-danger');
+
+    const zero = render(detail({ correctOptionId: '3', earnedPoints: 0 }), '1', 'review')
+      .nativeElement as HTMLElement;
+    const zeroSpan = [...zero.querySelectorAll('h2 span')].pop() as HTMLElement;
+    expect(zeroSpan.className).toContain('text-fg-danger');
+
+    const partial = render(tfDetail([true, true, true, false], { earnedPoints: 1 }), '', 'review')
+      .nativeElement as HTMLElement;
+    const partialSpan = [...partial.querySelectorAll('h2 span')].pop() as HTMLElement;
+    expect(partialSpan.className).toContain('text-heading');
+    expect(partialSpan.className).not.toContain('text-fg-success');
+    expect(partialSpan.className).not.toContain('text-fg-danger');
+  });
+
   it('màn kết quả: đáp án khoá, bấm không phát choose', () => {
     const fixture = render(detail({ correctOptionId: '3' }), '3', 'review');
     let chosen = '';
