@@ -24,8 +24,21 @@ interface Session {
   /** PHÚT. */
   duration: number;
   answers: Map<string, string>;
+  /** Đáp án Đúng/Sai theo ý: stepId → statementId → true/false. */
+  tfAnswers: Map<string, Map<string, boolean>>;
   flags: Set<string>;
   current: string;
+}
+
+/** Một câu trong tests.json — MCQ có options/correct, Đúng/Sai có statements. */
+interface SourceQuestion {
+  question: string;
+  section?: string;
+  type?: string;
+  options?: string[];
+  correct?: number;
+  explanation?: string;
+  statements?: { id: string; content: string; correct: boolean }[];
 }
 
 const now = (): number => Math.floor(Date.now() / 1000);
@@ -35,7 +48,8 @@ const stepIdOf = (testId: string, index: number): string => `${testId}~${index}`
 const testIdOfStep = (stepId: string): string => stepId.slice(0, stepId.lastIndexOf('~'));
 const indexOfStep = (stepId: string): number => Number(stepId.slice(stepId.lastIndexOf('~') + 1));
 
-const QUESTIONS = TESTS.questions;
+const QUESTIONS = TESTS.questions as unknown as SourceQuestion[];
+const SECTIONS = TESTS.sections as { id: string; name: string }[];
 
 /** Mỗi câu 2 điểm — theo ảnh mẫu trang thi (mọi câu đều "(2 điểm)"). */
 const POINTS_PER_QUESTION = 2;
@@ -88,7 +102,7 @@ export class TestSessionStore {
       testId: test.testId,
       title: test.title,
       subjectName: TEST_SUBJECTS.find((s) => s.id === test.subjectId)?.name ?? '',
-      answered: session.answers.size,
+      answered: this.attemptedCount(session),
       total: QUESTIONS.length,
       remainingMinutes: Math.max(0, Math.ceil((this.endTime(session) - now()) / 60)),
     };
@@ -142,6 +156,7 @@ export class TestSessionStore {
       session.startTime,
       this.endTime(session),
       false,
+      session.tfAnswers.get(stepId),
     );
   }
 
@@ -158,6 +173,18 @@ export class TestSessionStore {
     this.bump();
   }
 
+  /** Chọn Đúng/Sai cho một ý của câu TrueFalse — ghi ngay, như chọn đáp án MCQ. */
+  answerTrueFalse(stepId: string, statementId: string, value: boolean): void {
+    const session = this.sessionOf(testIdOfStep(stepId));
+    let answers = session.tfAnswers.get(stepId);
+    if (!answers) {
+      answers = new Map();
+      session.tfAnswers.set(stepId, answers);
+    }
+    answers.set(statementId, value);
+    this.bump();
+  }
+
   /** Bật/tắt đánh dấu. Trả trạng thái MỚI: `true` = đang đánh dấu. */
   toggleFlag(stepId: string): boolean {
     const session = this.sessionOf(testIdOfStep(stepId));
@@ -171,9 +198,10 @@ export class TestSessionStore {
   /** Số câu đã/chưa làm — cho hộp xác nhận nộp. */
   summary(testId: string): TestSummary {
     const session = this.sessionOf(testId);
+    const attempted = this.attemptedCount(session);
     return {
-      attempted: session.answers.size,
-      unAttempted: QUESTIONS.length - session.answers.size,
+      attempted,
+      unAttempted: QUESTIONS.length - attempted,
       totalQuestion: QUESTIONS.length,
     };
   }
@@ -197,25 +225,42 @@ export class TestSessionStore {
     startTime: number,
     endTime: number,
     withKey: boolean,
+    tfAnswers?: Map<string, boolean>,
   ): QuestionDetail {
     const source = QUESTIONS[index];
+    const isTF = source.type === 'trueFalse';
+    const section = SECTIONS.find((s) => s.id === (source.section ?? 's1')) ?? {
+      id: 's1',
+      name: 'Phần 1',
+    };
     const detail: QuestionDetail = {
       stepId: stepIdOf(testId, index),
       stepNextId: stepIdOf(testId, Math.min(index + 1, QUESTIONS.length - 1)),
       stepIndex: index,
       totalStep: QUESTIONS.length,
       numberQuestion: 13531556 + index,
+      sectionId: section.id,
+      sectionName: section.name,
       question: source.question,
-      typeAnswer: AnswerType.SingleChoice,
-      options: source.options.map((content, i) => ({ id: `${i}`, content })),
+      typeAnswer: isTF ? AnswerType.TrueFalse : AnswerType.SingleChoice,
+      options: isTF ? [] : (source.options ?? []).map((content, i) => ({ id: `${i}`, content })),
       userOptionId: answer ? [answer] : [],
       points: POINTS_PER_QUESTION,
       startTimeByTest: startTime,
       endTimeByTest: endTime,
       serverTime: now(),
     };
+    if (isTF) {
+      detail.statements = (source.statements ?? []).map((s) => ({
+        id: s.id,
+        content: s.content,
+        // Đáp án đúng chỉ lộ ở màn kết quả — khi làm bài `correct` vắng.
+        ...(withKey ? { correct: s.correct } : {}),
+        userAnswer: tfAnswers?.get(s.id) ?? null,
+      }));
+    }
     if (withKey) {
-      detail.correctOptionId = `${source.correct}`;
+      if (!isTF) detail.correctOptionId = `${source.correct}`;
       detail.explanation = source.explanation;
     }
     return detail;
@@ -233,15 +278,15 @@ export class TestSessionStore {
         session.startTime,
         endTime,
         true,
+        session.tfAnswers.get(stepIdOf(testId, index)),
       ),
     );
     let correct = 0;
     let earnedPoints = 0;
     for (const q of questions) {
-      if (q.userOptionId[0] !== undefined && q.userOptionId[0] === q.correctOptionId) {
-        correct++;
-        earnedPoints += q.points;
-      }
+      q.earnedPoints = this.earnedOf(q);
+      if (this.isFullyCorrect(q)) correct++;
+      earnedPoints += q.earnedPoints;
     }
     return {
       testId,
@@ -249,11 +294,41 @@ export class TestSessionStore {
       subjectName: TEST_SUBJECTS.find((s) => s.id === test?.subjectId)?.name ?? '',
       examDate: formatExamDate(session.startTime),
       questions,
+      sections: SECTIONS.map((s) => ({ id: s.id, name: s.name })),
+      startedAt: session.startTime,
+      submittedAt: now(),
       correct,
       total: questions.length,
       earnedPoints,
       totalPoints: questions.reduce((sum, q) => sum + q.points, 0),
     };
+  }
+
+  /** Điểm đạt được của một câu — MCQ: đúng = đủ điểm; Đúng/Sai: mỗi ý đúng = points / số ý. */
+  private earnedOf(q: QuestionDetail): number {
+    if (q.typeAnswer === AnswerType.TrueFalse) {
+      const statements = q.statements ?? [];
+      if (!statements.length) return 0;
+      const right = statements.filter(
+        (s) => s.userAnswer !== null && s.userAnswer === s.correct,
+      ).length;
+      return (right / statements.length) * q.points;
+    }
+    return q.userOptionId[0] !== undefined && q.userOptionId[0] === q.correctOptionId
+      ? q.points
+      : 0;
+  }
+
+  /** Câu được tính là "đúng" — MCQ: chọn đúng đáp án; Đúng/Sai: đúng hết các ý. */
+  private isFullyCorrect(q: QuestionDetail): boolean {
+    if (q.typeAnswer === AnswerType.TrueFalse) {
+      const statements = q.statements ?? [];
+      return (
+        statements.length > 0 &&
+        statements.every((s) => s.userAnswer !== null && s.userAnswer === s.correct)
+      );
+    }
+    return q.userOptionId[0] !== undefined && q.userOptionId[0] === q.correctOptionId;
   }
 
   /** Báo lỗi một câu — chưa có nơi nhận, chỉ ghi nhận. */
@@ -283,6 +358,7 @@ export class TestSessionStore {
       startTime,
       duration,
       answers: new Map(),
+      tfAnswers: new Map(),
       flags: new Set(),
       current: stepIdOf(testId, 0),
     };
@@ -300,8 +376,18 @@ export class TestSessionStore {
     return session.startTime + session.duration * 60;
   }
 
+  /** Đã trả lời câu này chưa — MCQ: đã chọn đáp án; Đúng/Sai: đã trả lời ít nhất 1 ý. */
+  private isAnswered(session: Session, stepId: string): boolean {
+    return session.answers.has(stepId) || (session.tfAnswers.get(stepId)?.size ?? 0) > 0;
+  }
+
+  private attemptedCount(session: Session): number {
+    return QUESTIONS.filter((_, i) => this.isAnswered(session, stepIdOf(session.testId, i)))
+      .length;
+  }
+
   private stepStatus(session: Session, stepId: string): StepStatus {
-    const answered = session.answers.has(stepId);
+    const answered = this.isAnswered(session, stepId);
     const flagged = session.flags.has(stepId);
     if (answered && flagged) return StepStatus.DoingAndReviewLater;
     if (flagged) return StepStatus.ReviewLater;

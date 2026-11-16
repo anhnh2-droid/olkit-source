@@ -12,7 +12,7 @@ Trạng thái: ☑ nghiên cứu (2026-09-30) · ☑ đã chốt (2026-09-30) ·
 | `self-study/tests`                 | `Tests` — môn đầu tiên                          | student          | có           |
 | `self-study/tests/:subjectId`      | `Tests` — môn trên đường dẫn                    | student          | có           |
 | `self-study/tests/:testId/attempt` | `TestPlayer`, `canDeactivate: leavePlayerGuard` | student          | có           |
-| `self-study/tests/:testId/result`  | `TestResult` — màn kết quả mới (theo ảnh trang thi kythi.onluyen.io) | student | có |
+| `self-study/tests/:testId/result`  | `TestResult` — màn kết quả v2 (top bar sáng + sidebar trái + cột chi tiết, theo ảnh mẫu image-8) | student | có |
 
 `self-study` trong `onluyenv4.routes.ts` có `canMatch: [roleGuard(['student'])]`
 và `loadChildren` → `features/self-study/self-study.routes.ts`
@@ -59,12 +59,13 @@ features/self-study/
     │   └── test-guide-modal/            modal "Hướng dẫn làm bài kiểm tra"
     ├── components/                      dùng chung các màn thi
     │   ├── player-header/               header navy 2 hàng (hs + email · đồng hồ + trực tuyến + Nộp)
-    │   ├── question-view/               đề + đáp án A–D, chế độ review có Đúng/Sai + lời giải
-    │   ├── question-navigator/          footer vòng tròn số câu (attempt + review)
+    │   ├── question-view/               đề + đáp án A–D / Đúng-Sai, chế độ review có Đúng/Sai + điểm x/y + lời giải
+    │   ├── question-navigator/          footer vòng tròn số câu (chỉ màn làm bài)
+    │   ├── result-sidebar/              sidebar kết quả v2: điểm /10, điểm theo phần, thống kê, lưới câu theo phần, legend, in đề
     │   └── exam-watermark/              watermark mã hs chéo mờ (SVG data URI)
     ├── test-player/                     làm bài xếp dọc (rời trang khi chưa nộp → core/guards/leave-player.guard.ts)
     │   └── report-question-modal/       Báo lỗi
-    └── test-result/                     xem kết quả: tóm tắt điểm + 22 câu review + footer trạng thái
+    └── test-result/                     xem kết quả v2: top bar sáng + sidebar trái + 24 câu review, không footer vòng tròn, không watermark
 shared/models/subject.icons.ts           12 icon môn SVG — SINH từ Figma, đừng sửa tay
 shared/models/subject.types.ts
 shared/models/test.types.ts              TestItem · TestStatus · TestFilterValues · TestViewMode…
@@ -90,7 +91,7 @@ e2e/onluyenv4-self-study-tests.spec.ts
 | `testGroups[]`              | 5 nhóm đề (giữa/cuối kì 1–2, chuyên đề)                                                 | popover lọc nhóm                     |
 | `schools[]` · `durations[]` | 11 trường · 45/60/90/120 phút                                                           | nguyên liệu sinh tên + thời lượng đề |
 | `resumeTest`                | đề mẫu đang làm: Nguyễn Khuyến – An Giang, cuối kì 1, `answered: 13`, `minutesLeft: 42` | khớp Figma                           |
-| `questions[]`               | 22 câu trắc nghiệm A–D, HTML + `correct` (đáp án đúng) + `explanation` (lời giải, tự tạo 2026-11-16) | dùng chung mọi đề; đáp án đúng KHÔNG trả về lúc làm bài (xem §5) |
+| `questions[]`               | 24 câu: 22 trắc nghiệm A–D (Phần 1) + 2 Đúng/Sai 4 ý (Phần 2, thêm 2026-11-16), HTML + `correct` (đáp án đúng) + `explanation` (lời giải, tự tạo 2026-11-16; câu 6 không có lời giải để hiện trạng thái "không lời giải") | dùng chung mọi đề; đáp án đúng KHÔNG trả về lúc làm bài (xem §5); mỗi câu có `sectionId`/`sectionName` |
 
 **`core/data/subjects.json`** — 12 môn THPT + số đề (Toán 412…).
 
@@ -103,8 +104,11 @@ quay lại vẫn còn; nộp xong đề chuyển "Đã làm" ở danh sách (sig
 **Tải lại trình duyệt là mất** — không có máy chủ.
 
 Nộp bài thì `submit()` snapshot kết quả vào `lastResults` (`result(testId)`:
-đúng/sai từng câu + điểm) rồi mới xóa phiên — màn kết quả đọc snapshot này,
-vào thẳng `/result` khi chưa nộp thì chỉ thấy "Chưa có kết quả".
+đúng/sai từng câu + điểm từng câu (`earnedPoints`) + danh sách phần
+(`sections`) + giờ bắt đầu/nộp (`startedAt`/`submittedAt`)) rồi mới xóa phiên
+— màn kết quả đọc snapshot này, vào thẳng `/result` khi chưa nộp thì chỉ thấy
+"Chưa có kết quả". Câu Đúng/Sai đúng khi đúng hết 4 ý; điểm = số ý đúng / 4 ×
+điểm câu.
 
 ## 4. Bố cục
 
@@ -144,14 +148,18 @@ vào thẳng `/result` khi chưa nộp thì chỉ thấy "Chưa có kết quả"
 | Xác nhận nộp / rời trang | `DialogService.confirm()`                                                                                  | —                                                                    |
 | Báo lỗi                  | `ol-modal` · `ol-select` · `ol-textarea`                                                                   | Figma Kiểm tra không vẽ — theo MODAL-09 đặc tả                       |
 
-**Xem kết quả**
+**Xem kết quả v2** (2026-11-16, theo ảnh mẫu image-8 — thay layout v1
+header navy + card tóm tắt + footer vòng tròn + watermark; player giữ nguyên)
 
 | khối                     | component olkit                                                                                            | lệch Figma / olkit thiếu                                             |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| Tóm tắt điểm             | số câu đúng/tổng + điểm + `ol-progress`                                                                    | —                                                                    |
-| Câu review               | `question-view` chế độ review: trạng thái Đúng/Sai/Chưa làm + lời giải                                    | —                                                                    |
-| Footer trạng thái        | `question-navigator` chế độ review: vòng tròn xanh đúng · đỏ sai · xám chưa làm                           | —                                                                    |
+| Top bar sáng             | nút "‹ Quay lại" + tên đề ở giữa (lấy từ `TestInfo.title`, không hard-code)                               | —                                                                    |
+| Sidebar trái             | `result-sidebar`: điểm lớn `/10` · điểm theo phần (`ol-progress`, ≥80% xanh · ≥50% vàng · dưới đỏ) · thống kê (đúng/sai/tổng/điểm/thời gian/tốc độ/độ chính xác) · lưới câu theo từng phần (ô vuông xanh đúng · đỏ sai · xám chưa làm, ô đang xem viền đậm, bấm để cuộn tới câu) · legend · 3 link in | in đề đợt này chỉ toast "Chưa hỗ trợ in trong bản xem trước" (in thật + print stylesheet theo từng loại là hạng mục riêng) |
+| Câu review               | `question-view` chế độ review: ✓/✗/○ + `Câu N \| #số` + `(Điểm số: x/y)` + nhãn dạng câu + lời giải "✦ Giải đáp" (câu không có lời giải thì không hiện khối này); MCQ: đáp án chọn tô theo đúng/sai, đáp án đúng xanh + "Đáp án đúng"; Đúng/Sai: mỗi ý một hàng, pill Đúng/Sai + ✓/✗, ý sai hiện thêm pill đáp án đúng xanh | —                                                                    |
 | Chưa nộp mà vào thẳng    | `ol-empty` "Chưa có kết quả"                                                                              | —                                                                    |
+
+Sidebar xếp trên nội dung ở màn hẹp. Số liệu sidebar tính từ data thật
+(không copy số ảnh mẫu — số trong ảnh mẫu tự mâu thuẫn nhau).
 
 ### 4b. Responsive
 
@@ -207,6 +215,20 @@ Người dùng chốt 2026-09-30:
   `duration` tính từ `startTime`; tooltip ghi còn bao lâu. Hết giờ vẫn tự nộp.
 - **Chỉ trắc nghiệm A–D.** Dạng khác hiện "Dạng câu này chưa hỗ trợ trên web".
 
+Người dùng chốt 2026-11-16 (màn kết quả v2 theo ảnh mẫu image-8 + doc SC01–SC06):
+
+- **Kết quả v2**: top bar sáng + sidebar trái (điểm /10, điểm theo phần,
+  thống kê, lưới câu theo phần, legend, 3 link in) + cột chi tiết; bỏ footer
+  vòng tròn + watermark ở màn kết quả. Đợt này chỉ làm layout (mục 5 của
+  review SC01–SC06); thông tin định danh, trạng thái phụ, số liệu tổng quan
+  tách riêng là hạng mục riêng, cần lệnh sau. In đề đợt này chỉ toast
+  "chưa hỗ trợ" — in thật là hạng mục riêng.
+- **Dạng câu Đúng/Sai**: `typeAnswer` thêm `'trueFalse'`; mỗi ý là một option
+  có đáp án đúng + lựa chọn của học sinh; điểm theo ý (điểm câu / 4). Player
+  cũng vẽ dạng này (segmented Đúng/Sai từng ý, chọn/đổi được, lưu vào store).
+- **Khái niệm phần thi**: câu có `sectionId`/`sectionName`; đề mẫu có 2 phần
+  (Phần 1: 22 trắc nghiệm, Phần 2: 2 Đúng/Sai) — tổng 24 câu.
+
 Người dùng chốt 2026-11-16 (màn kiểm tra theo ảnh trang thi kythi.onluyen.io):
 
 - **Làm bài xếp dọc tất cả câu trên một trang** (bỏ một-câu-một-trang + lưới số câu bên trái); footer thành vòng tròn số câu; header navy 2 hàng.
@@ -238,9 +260,9 @@ Mặc định đã dựng:
 
 ## 6. Còn nợ
 
-- Màn **Kết quả** đã dựng mới 2026-11-16 theo ảnh trang thi kythi.onluyen.io (chưa có Figma cho Kiểm tra; Tự luyện có `407:2584`).
+- Màn **Kết quả** đã làm lại v2 2026-11-16 theo ảnh mẫu image-8 (chưa có Figma cho Kiểm tra; Tự luyện có `407:2584`). Còn nợ theo review SC01–SC06: thông tin định danh (tên đề/phần thi), trạng thái phụ (loading/lỗi/gửi/thất bại), số liệu tổng quan tách riêng, in đề thật.
 - Hub `/onluyenv4/self-study` chưa dựng.
-- Chưa hỗ trợ Đúng/Sai 4 ý (`typeAnswer=1`) và code Tin học.
+- Chưa hỗ trợ code Tin học (`typeAnswer=1`).
 - olkit thiếu: đồng hồ đếm ngược, lưới số câu, dòng "x–y trong n" của phân
   trang, màu badge indigo/hồng/cam, biến thể ghost trắng cho nút icon trên nền tối (nút icon header thi phải tự vẽ bằng `<button>` + Tailwind — xem spec màn thi).
 - Sắp xếp ở bảng chỉ trong trang hiện tại.
@@ -250,7 +272,7 @@ Mặc định đã dựng:
 | file                                                                                                                       | gác gì                                                                                                                                                        |
 | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `shared/utils/countdown.spec.ts`                                                                                           | định dạng giờ, lệch giờ máy, luật 2/3 đúng mốc 60′/90′                                                                                                        |
-| `core/services/test-session.store.spec.ts`                                                                                 | đề đang làm 13/22, vào lại không đếm lại giờ, bắt đầu → Đang làm, trả lời/đánh dấu/nộp, câu cuối, đề không tồn tại, nộp snapshot kết quả (chấm + điểm), câu khi làm bài không lộ đáp án đúng |
+| `core/services/test-session.store.spec.ts`                                                                                 | đề đang làm 13/24, vào lại không đếm lại giờ, bắt đầu → Đang làm, trả lời/đánh dấu/nộp, câu cuối, đề không tồn tại, nộp snapshot kết quả (chấm + điểm từng câu, phần thi, giờ bắt đầu/nộp), trả lời Đúng/Sai từng ý + chấm theo ý, câu khi làm bài không lộ đáp án đúng |
 | `core/data/test-builder.spec.ts`                                                                                           | 412 đề, phân trang, lọc tỉnh, đề An Giang không lọt lọc Hà Nội, tìm không dấu, overrides, ổn định khi tải lại                                                 |
 | `shared/utils/test-query.spec.ts`                                                                                          | query ↔ bộ lọc hai chiều, giá trị lạ về mặc định, khoá tiếng Anh                                                                                              |
 | `shared/utils/test-status.spec.ts`                                                                                         | 8 trạng thái → 3 nhãn                                                                                                                                         |
@@ -258,7 +280,7 @@ Mặc định đã dựng:
 | `tests/{test-filters,test-table,test-hero,resume-test-card,test-guide-modal,report-question-modal}/…spec.ts` | nhãn + phát bộ lọc, tìm khi nộp; sắp theo cột + `aria-sort`; thẻ đề đang làm 13/22; modal mở/đóng hai chiều + cỡ lg 896px, Báo lỗi cắt khoảng trắng |
 | `subject-list/…spec.ts`                                                                                                    | `list`: liên kết theo môn, mục đang chọn; `select`: nhãn chỉ là tên môn, chỉ phát khi đổi môn                                                                 |
 | `pages/tests/tests.spec.ts`                                                                                                | 20 thẻ, "1–20 trong 412", modal trước khi làm, ghi bộ lọc lên đường dẫn                                                                                       |
-| `components/{player-header,question-view,question-navigator,exam-watermark}/…spec.ts` + `pages/{test-player,test-result}/…spec.ts` | header navy 2 hàng (hs + email, đồng hồ, trực tuyến, Nộp) · câu xếp dọc + chọn/đánh dấu/cuộn tới câu · footer vòng tròn · watermark · kết quả: chấm đúng/sai + lời giải, vào thẳng khi chưa nộp → rỗng · khoá nộp 2/3, **hết giờ tự nộp**, đề không tồn tại |
+| `components/{player-header,question-view,question-navigator,exam-watermark,result-sidebar}/…spec.ts` + `pages/{test-player,test-result}/…spec.ts` | header navy 2 hàng (hs + email, đồng hồ, trực tuyến, Nộp) · câu xếp dọc + chọn/đánh dấu/cuộn tới câu · footer vòng tròn · watermark · player Đúng/Sai (segmented từng ý) · kết quả v2: sidebar (điểm /10, thống kê, lưới 2 phần, in → toast), thẻ câu điểm x/y + pill Đúng/Sai + lời giải (câu 6 không lời giải), vào thẳng khi chưa nộp → rỗng · khoá nộp 2/3, **hết giờ tự nộp**, đề không tồn tại |
 | `layouts/main-layout/main-layout.spec.ts`                                                                                      | khung thi: sidebars ẩn, khe cột 0, bỏ `pb-24`, rời route thì khung thường trở lại |
 | `e2e/onluyenv4-self-study-tests.spec.ts`                                                                                   | luồng bấm thật (lọc, tìm, bảng, đổi môn, modal, làm bài, rời trang) + tràn ngang 7 mốc × 2 màn                                                                |
 

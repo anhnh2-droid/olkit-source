@@ -1,27 +1,32 @@
-<ol-card
-  padding="lg"
-  rounded="lg"
-  shadow="none"
-  class="scroll-mt-40"
-  [attr.id]="'question-' + question().stepId"
->
+<ol-card padding="lg" rounded="lg" shadow="none" [class]="scrollMt()" [attr.id]="'question-' + question().stepId">
   <div class="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-default pb-3">
-    <h2 class="text-sm font-bold text-heading">
-      Câu {{ question().stepIndex + 1 }} |
-      <span class="text-fg-danger">({{ question().points }} điểm)</span>
-    </h2>
-    <span class="text-sm text-body-subtle">#{{ question().numberQuestion }}</span>
     @if (isReview()) {
-      <span class="ml-auto">
+      <span
+        class="text-lg font-bold leading-none"
+        [class]="statusGlyphClass()"
+        aria-hidden="true"
+        >{{ statusGlyph() }}</span
+      >
+      <span class="sr-only">
         @if (reviewState() === 'correct') {
-          <ol-badge color="success">Đúng</ol-badge>
+          Câu này đúng
         } @else if (reviewState() === 'wrong') {
-          <ol-badge color="danger">Sai</ol-badge>
+          Câu này sai
         } @else {
-          <ol-badge color="gray">Chưa làm</ol-badge>
+          Câu này chưa làm
         }
       </span>
+      <h2 class="text-sm font-bold text-heading">
+        Câu {{ question().stepIndex + 1 }} |
+        <span class="font-normal text-body-subtle">#{{ question().numberQuestion }}</span>
+        <span class="text-fg-danger">(Điểm số: {{ earnedLabel() }})</span>
+      </h2>
     } @else {
+      <h2 class="text-sm font-bold text-heading">
+        Câu {{ question().stepIndex + 1 }} |
+        <span class="text-fg-danger">({{ question().points }} điểm)</span>
+      </h2>
+      <span class="text-sm text-body-subtle">#{{ question().numberQuestion }}</span>
       <ol-button color="ghost" size="xs" class="text-fg-danger" (btnClick)="report.emit()">
         <ol-icon leftIcon name="solar_danger_triangle_bold" size="xs" class="text-fg-danger" />
         <span class="text-fg-danger">Báo lỗi</span>
@@ -39,9 +44,13 @@
     }
   </div>
 
+  @if (isReview() && typeLabel()) {
+    <p class="mt-4 text-center text-sm font-bold text-heading">{{ typeLabel() }}</p>
+  }
+
   <div class="mt-4 text-base leading-7 text-heading" [innerHTML]="question().question"></div>
 
-  @if (supported()) {
+  @if (question().typeAnswer === AnswerType.SingleChoice) {
     <ol-checkbox-radio-group
       role="radiogroup"
       layout="stack"
@@ -74,6 +83,40 @@
         </div>
       }
     </ol-checkbox-radio-group>
+  } @else if (question().typeAnswer === AnswerType.TrueFalse) {
+    <div
+      class="mt-4 flex flex-col gap-3"
+      role="group"
+      [attr.aria-label]="'Các ý câu ' + (question().stepIndex + 1)"
+    >
+      @for (stmt of question().statements ?? []; track stmt.id; let i = $index) {
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <span class="shrink-0 text-sm font-semibold text-heading">{{ tfLetter(i) }})</span>
+          <span class="min-w-0 flex-1 text-base text-heading" [innerHTML]="stmt.content"></span>
+          @if (isReview()) {
+            <span class="flex shrink-0 items-center gap-1.5">
+              <ol-badge [color]="pillColor(stmt, true)">Đúng</ol-badge>
+              <ol-badge [color]="pillColor(stmt, false)">Sai</ol-badge>
+            </span>
+            <span
+              class="w-5 shrink-0 text-center text-lg font-bold leading-none"
+              [class]="tfMarkClass(stmt)"
+              aria-hidden="true"
+              >{{ tfMark(stmt) }}</span
+            >
+            <span class="sr-only">{{ tfMarkLabel(stmt) }}</span>
+          } @else {
+            <ol-segmented
+              size="sm"
+              [ariaLabel]="'Ý ' + tfLetter(i) + ' câu ' + (question().stepIndex + 1)"
+              [options]="tfOptions"
+              [value]="tfValue(stmt)"
+              (valueChange)="onTfChange(stmt.id, $event)"
+            />
+          }
+        </div>
+      }
+    </div>
   } @else {
     <ol-empty
       class="mt-4 block"
@@ -86,7 +129,7 @@
 
   @if (isReview() && question().explanation) {
     <div class="mt-4 rounded-md bg-neutral-secondary p-3">
-      <p class="text-sm font-bold text-heading">Lời giải</p>
+      <p class="text-sm font-bold text-heading">✦ Giải đáp</p>
       <p class="mt-1 text-sm leading-6 text-body" [innerHTML]="question().explanation"></p>
     </div>
   }

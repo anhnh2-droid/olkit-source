@@ -36,6 +36,7 @@
             [selectedId]="selectedByStep().get(q.stepId) ?? ''"
             [flagged]="flaggedByStep().has(q.stepId)"
             (choose)="choose(q.stepId, $event)"
+            (chooseTrueFalse)="chooseTrueFalse(q.stepId, $event.statementId, $event.value)"
             (toggleFlag)="toggleFlag(q.stepId)"
             (report)="openReport(q)"
           />

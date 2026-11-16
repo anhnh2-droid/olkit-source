@@ -211,6 +211,13 @@ export class TestPlayer {
     this.refresh();
   }
 
+  /** Chọn Đúng/Sai cho một ý của câu TrueFalse. */
+  chooseTrueFalse(stepId: string, statementId: string, value: boolean): void {
+    if (this.submitted) return;
+    this.store.answerTrueFalse(stepId, statementId, value);
+    this.refresh();
+  }
+
   toggleFlag(stepId: string): void {
     this.store.toggleFlag(stepId);
     this.refresh();

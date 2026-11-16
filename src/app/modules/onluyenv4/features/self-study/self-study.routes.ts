@@ -35,7 +35,8 @@ export const SELF_STUDY_ROUTES: Routes = [
       {
         path: 'tests/:testId/result',
         loadComponent: () => import('./pages/test-result/test-result').then((m) => m.TestResult),
-        // Khung thi giống màn làm bài: header navy + câu xếp dọc + footer trạng thái
+        // Khung thi giống màn làm bài (không header chung, không menu) — màn
+        // kết quả tự vẽ top bar sáng + sidebar trái theo ảnh mẫu (v2, 2026-11-16)
         data: {
           title: 'Kết quả bài kiểm tra',
           header: { variant: 'none', chrome: 'exam' },

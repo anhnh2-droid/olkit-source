@@ -1,47 +1,46 @@
 <!--
-  Xem kết quả — giống màn làm bài (header navy + câu xếp dọc + watermark),
-  thêm tóm tắt điểm, trạng thái đúng/sai + lời giải từng câu, footer tô theo
-  trạng thái từng câu. Header nằm NGOÀI khối `max-w-5xl` để tràn hết bề ngang.
+  Xem kết quả v2 — top bar sáng + sidebar trái + cột chi tiết, theo ảnh mẫu
+  (image-8). Top bar tràn hết bề ngang như header thi (trick -mx-4 -mt-4
+  của player-header); sidebar dính khi cuộn trên desktop, xếp trên nội dung
+  ở màn hẹp.
 -->
-<div class="flex flex-col gap-4">
+<div class="flex flex-col">
   @if (result(); as r) {
-    <app-player-header
-      mode="result"
-      [subjectName]="r.subjectName"
-      [examDate]="r.examDate"
-      [scoreLabel]="scoreLabel()"
-      (exit)="exit()"
-    />
+    <div
+      class="sticky top-0 z-30 -mx-4 -mt-4 flex items-center gap-3 border-b border-default bg-neutral-primary px-4 py-3 md:ml-0"
+    >
+      <ol-button color="ghost" size="sm" (btnClick)="exit()">
+        <ol-icon leftIcon name="solar_alt_arrow_left_linear" size="sm" />
+        Quay lại
+      </ol-button>
+      <h1 class="min-w-0 flex-1 truncate text-center text-base font-bold text-heading">
+        {{ r.title }}
+      </h1>
+      <span class="w-24 shrink-0" aria-hidden="true"></span>
+    </div>
 
-    <div class="@container mx-auto flex w-full max-w-5xl flex-col gap-4">
-      <ol-card padding="lg" rounded="lg" shadow="none">
-        <h2 class="text-lg font-bold text-heading">Kết quả bài kiểm tra</h2>
-        <p class="mt-1 text-sm text-body">{{ r.title }}</p>
-        <div class="mt-3 flex items-center gap-3">
-          <ol-progress
-            [progress]="scorePercent()"
-            size="sm"
-            class="min-w-0 flex-1"
-            [attr.aria-label]="scoreText()"
-          />
-          <span class="shrink-0 text-sm font-bold text-heading">{{ scoreText() }}</span>
-        </div>
-      </ol-card>
+    <div class="mx-auto flex w-full max-w-7xl gap-4 py-4 max-lg:flex-col">
+      @if (sidebarModel(); as model) {
+        <app-result-sidebar
+          class="w-60 shrink-0 max-lg:w-full lg:sticky lg:top-20 lg:self-start"
+          [model]="model"
+          [currentStepId]="currentStepId()"
+          (select)="scrollTo($event)"
+          (print)="onPrint($event)"
+        />
+      }
 
-      <div class="relative flex flex-col gap-4 pb-20">
-        <app-exam-watermark />
-
+      <div class="flex min-w-0 flex-1 flex-col gap-4">
         @for (q of r.questions; track q.stepId) {
           <app-question-view
             mode="review"
+            scrollMt="scroll-mt-24"
             [question]="q"
             [selectedId]="q.userOptionId[0] ?? ''"
           />
         }
       </div>
     </div>
-
-    <app-question-navigator mode="review" [review]="reviewCells()" (select)="scrollTo($event)" />
   } @else {
     <div class="@container mx-auto w-full max-w-5xl">
       <app-page-state

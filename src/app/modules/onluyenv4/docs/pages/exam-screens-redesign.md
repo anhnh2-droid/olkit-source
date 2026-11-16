@@ -107,3 +107,27 @@ Route: `tests/:testId/result` — hiện là `PlaceholderPage` trong
   (`ghost` là chữ tối). Nút thoát + fullscreen trên header thi phải tự vẽ bằng
   `<button>` + Tailwind (`text-white hover:bg-white/15`, focus outline trắng).
   Workaround trong module, chưa sửa lib (cần user duyệt nếu muốn bổ sung lib).
+
+## Màn kết quả v2 (2026-11-16 — theo ảnh mẫu image-8 + review SC01–SC06)
+
+Layout v1 (header navy + card tóm tắt + câu xếp dọc + footer vòng tròn +
+watermark) được THAY bằng: top bar sáng (Quay lại + tên đề) + sidebar trái
+(`result-sidebar`: điểm `/10`, điểm theo phần, thống kê, lưới câu theo phần,
+legend, 3 link in) + cột chi tiết (`question-view` chế độ review, có điểm
+`x/y` từng câu, pill Đúng/Sai, lời giải "✦ Giải đáp"). Player giữ nguyên
+(header navy, watermark). Spec: `docs/pages/exam-result-v2-spec.md`;
+review SC01–SC06: `docs/pages/exam-review-sc01-sc06.md`.
+
+- **Phần thi**: câu có `sectionId`/`sectionName`; đề mẫu 24 câu = Phần 1
+  (22 trắc nghiệm) + Phần 2 (2 Đúng/Sai, tự tạo).
+- **Dạng Đúng/Sai** (`typeAnswer: 'trueFalse'`): mỗi ý một option có đáp án
+  đúng + lựa chọn học sinh; điểm theo ý; player vẽ segmented Đúng/Sai từng ý.
+- **Câu không lời giải**: câu 6 (nguyên hàm f(x) = 2x) không có `explanation`
+  — thẻ câu không hiện khối giải đáp (trạng thái SC06).
+- **In đề**: 3 link hiện đủ, đợt này chỉ toast "Chưa hỗ trợ in trong bản xem
+  trước" — in thật + print stylesheet theo từng loại là hạng mục riêng.
+- Số liệu sidebar tính từ data thật (số trong ảnh mẫu tự mâu thuẫn: sidebar
+  "8.0/10" vs thống kê "Điểm số 6.0", "1 đúng / 29 sai / 30 câu").
+- Nit ghi nhận khi verify bằng mắt: `(Điểm số: x/y)` tô đỏ kể cả câu làm đúng
+  hết điểm (theo kiểu chữ đỏ của ảnh mẫu); toast "Đã nộp bài." che top bar
+  ~1s sau khi nộp (có từ v1).

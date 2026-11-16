@@ -2,6 +2,7 @@ import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router, convertToParamMap, provideRouter } from '@angular/router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { NotifyService } from '../../../../core/services/notify.service';
 import { TestSessionStore } from '../../../../core/services/test-session.store';
 import { TestResult } from './test-result';
 
@@ -41,44 +42,93 @@ describe('TestResult', () => {
 
   afterEach(() => fixture?.destroy());
 
+  const sidebar = () => el.querySelector('app-result-sidebar') as HTMLElement;
+
+  const statValue = (label: string): string | null => {
+    const dts = [...sidebar().querySelectorAll('dt')];
+    const dt = dts.find((d) => d.textContent?.trim() === label);
+    return dt?.nextElementSibling?.textContent?.trim() ?? null;
+  };
+
   it('chưa nộp trong phiên thì báo rõ, không vẽ số liệu rỗng', () => {
     setup(false);
     expect(el.textContent).toContain('Chưa có kết quả');
     expect(el.querySelectorAll('app-question-view')).toHaveLength(0);
+    expect(el.querySelectorAll('app-result-sidebar')).toHaveLength(0);
   });
 
-  it('đối chứng dương: tóm tắt điểm, header điểm, 22 câu ở chế độ xem lại', () => {
+  it('layout v2: top bar sáng + sidebar trái, 24 câu ở chế độ xem lại, không còn header navy/footer/watermark v1', () => {
     setup(true);
-    expect(el.textContent).toContain('Kết quả bài kiểm tra');
-    expect(el.textContent).toContain('1/22 câu đúng · 2/44 điểm');
-    expect(el.querySelector('app-player-header')?.textContent).toContain('2/44 điểm');
-    expect(el.querySelectorAll('app-question-view')).toHaveLength(22);
-    expect(el.textContent).toContain('Lời giải');
+    expect(el.textContent).toContain('Quay lại');
+    expect(el.textContent).toContain('Đề kiểm tra cuối học kì 1 - THPT Nguyễn Khuyến');
+    expect(el.querySelectorAll('app-result-sidebar')).toHaveLength(1);
+    expect(el.querySelectorAll('app-question-view')).toHaveLength(24);
+    expect(el.querySelectorAll('app-player-header')).toHaveLength(0);
+    expect(el.querySelectorAll('app-question-navigator')).toHaveLength(0);
+    expect(el.querySelectorAll('app-exam-watermark')).toHaveLength(0);
   });
 
-  it('nhãn từng câu: 1 đúng, 1 sai, 20 chưa làm', () => {
+  it('sidebar: điểm /10, thống kê đúng/sai/tổng, lưới 2 phần theo trạng thái', () => {
     setup(true);
-    const badges = [...el.querySelectorAll('ol-badge')].map((b) => b.textContent?.trim());
-    expect(badges.filter((t) => t === 'Đúng')).toHaveLength(1);
-    expect(badges.filter((t) => t === 'Sai')).toHaveLength(1);
-    expect(badges.filter((t) => t === 'Chưa làm')).toHaveLength(20);
-  });
-
-  it('footer tô theo trạng thái từng câu', () => {
-    setup(true);
-    const aria = [...el.querySelectorAll('app-question-navigator [role="listitem"] button')].map(
-      (b) => b.getAttribute('aria-label'),
+    expect(sidebar().textContent).toContain('0.4');
+    expect(sidebar().textContent).toContain('/ 10');
+    expect(statValue('Số câu đúng')).toBe('1');
+    expect(statValue('Số câu sai')).toBe('1');
+    expect(statValue('Tổng số câu')).toBe('24');
+    expect(statValue('Điểm số')).toBe('2/48 điểm');
+    expect(statValue('Thời gian')).toBe('0 phút');
+    expect(statValue('Tốc độ')).toBe('—');
+    expect(statValue('Độ chính xác')).toBe('4%');
+    expect(sidebar().textContent).toContain('Phần 1');
+    expect(sidebar().textContent).toContain('Phần 2');
+    expect(sidebar().textContent).toContain('2/44');
+    expect(sidebar().textContent).toContain('0/4');
+    expect(sidebar().textContent).toContain('In đề');
+    const aria = [...sidebar().querySelectorAll('[role="listitem"] button')].map((b) =>
+      b.getAttribute('aria-label'),
     );
-    expect(aria).toHaveLength(22);
+    expect(aria).toHaveLength(24);
     expect(aria[0]).toBe('Câu 1, đúng');
     expect(aria[1]).toBe('Câu 2, sai');
     expect(aria[2]).toBe('Câu 3, chưa làm');
+    expect(aria[22]).toBe('Câu 23, chưa làm');
+    expect(aria[23]).toBe('Câu 24, chưa làm');
   });
 
-  it('nút về danh sách đề trong header', () => {
+  it('thẻ câu: điểm x/y từng câu, 23 khối giải đáp (câu 6 không có lời giải), 2 câu Đúng/Sai', () => {
     setup(true);
-    const btn = [...el.querySelectorAll('app-player-header button')].find((b) =>
-      b.textContent?.includes('Danh sách đề'),
+    expect(el.textContent).toContain('(Điểm số: 2/2)');
+    expect(el.textContent).toContain('(Điểm số: 0/2)');
+    expect((el.textContent?.match(/✦ Giải đáp/g) ?? []).length).toBe(23);
+    expect(
+      (el.textContent?.match(/Trong mỗi ý ở câu dưới đây, hãy chọn đúng hoặc sai\./g) ?? []).length,
+    ).toBe(2);
+  });
+
+  it('bấm ô trong lưới sidebar thì cuộn tới câu đó', () => {
+    setup(true);
+    const scrollIntoView = vi.fn();
+    window.HTMLElement.prototype.scrollIntoView = scrollIntoView;
+    const buttons = sidebar().querySelectorAll('[role="listitem"] button');
+    (buttons[5] as HTMLElement).click();
+    expect(scrollIntoView).toHaveBeenCalled();
+  });
+
+  it('bấm "In đề" thì toast chưa hỗ trợ in', () => {
+    setup(true);
+    const notify = TestBed.inject(NotifyService);
+    const info = vi.spyOn(notify, 'info');
+    const btn = [...sidebar().querySelectorAll('button')].find((b) =>
+      b.textContent?.trim().startsWith('In đề'),
+    ) as HTMLElement;
+    btn.click();
+    expect(info).toHaveBeenCalledWith('Chưa hỗ trợ in trong bản xem trước');
+  });
+
+  it('nút Quay lại về danh sách đề', () => {
+    setup(true);
+    const btn = [...el.querySelectorAll('button')].find((b) =>
+      b.textContent?.includes('Quay lại'),
     ) as HTMLButtonElement;
     btn.click();
     expect(router.navigate).toHaveBeenCalledWith(['/onluyenv4/self-study/tests']);

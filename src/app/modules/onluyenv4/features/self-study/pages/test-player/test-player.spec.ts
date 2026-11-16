@@ -61,16 +61,16 @@ describe('TestPlayer', { timeout: 20_000 }, () => {
 
   const headerEl = () => el.querySelector('app-player-header') as HTMLElement;
 
-  it('đối chứng dương: header thi trong trang, 22 câu xếp dọc, câu 1 + câu 22', () => {
+  it('đối chứng dương: header thi trong trang, 24 câu xếp dọc, câu 1 + câu 24', () => {
     setup();
     expect(headerEl().textContent).toContain('Toán');
     expect(headerEl().textContent).toContain('Ngày thi:');
     expect(cmp.clock()).toMatch(/^\d{2}:\d{2}:\d{2}$/);
-    expect(cmp.questions()).toHaveLength(22);
-    expect(cmp.details()).toHaveLength(22);
-    expect(el.querySelectorAll('app-question-view')).toHaveLength(22);
+    expect(cmp.questions()).toHaveLength(24);
+    expect(cmp.details()).toHaveLength(24);
+    expect(el.querySelectorAll('app-question-view')).toHaveLength(24);
     expect(el.textContent).toContain('Câu 1');
-    expect(el.textContent).toContain('Câu 22');
+    expect(el.textContent).toContain('Câu 24');
     expect(el.querySelectorAll('app-question-navigator')).toHaveLength(1);
   });
 
@@ -99,6 +99,15 @@ describe('TestPlayer', { timeout: 20_000 }, () => {
     expect(cmp.questions()[0].status).toBe(StepStatus.Doing);
     const store = TestBed.inject(TestSessionStore);
     expect(store.question(TEST_ID, 'TOANTHPT-1~0').userOptionId).toEqual(['1']);
+  });
+
+  it('chọn Đúng/Sai ở câu 23 thì lưu vào store và ô số câu thành đã làm', () => {
+    setup();
+    cmp.chooseTrueFalse('TOANTHPT-1~22', 'a', true);
+    expect(cmp.details()[22].statements?.[0].userAnswer).toBe(true);
+    expect(cmp.questions()[22].status).toBe(StepStatus.Doing);
+    const store = TestBed.inject(TestSessionStore);
+    expect(store.question(TEST_ID, 'TOANTHPT-1~22').statements?.[0].userAnswer).toBe(true);
   });
 
   it('đánh dấu rồi bỏ đánh dấu', () => {

@@ -94,11 +94,28 @@ export interface SidebarQuestion {
   status: StepStatus;
 }
 
-/** Dạng câu — lượt này chỉ hỗ trợ `SingleChoice`. */
+/** Dạng câu — `SingleChoice` trắc nghiệm 1 đáp án, `TrueFalse` Đúng/Sai từng ý. */
 export enum AnswerType {
   SingleChoice = 0,
   TrueFalse = 1,
   Essay = 3,
+}
+
+/** Một phần thi — đề mẫu có 2 phần (Phần 1 trắc nghiệm, Phần 2 Đúng/Sai). */
+export interface TestSection {
+  id: string;
+  name: string;
+}
+
+/** Một ý trong câu Đúng/Sai. */
+export interface TrueFalseStatement {
+  id: string;
+  /** HTML nội dung ý. */
+  content: string;
+  /** Đáp án đúng — chỉ có ở màn kết quả (withKey), không lộ khi làm bài. */
+  correct?: boolean;
+  /** Lựa chọn của học sinh — null = chưa trả lời ý này. */
+  userAnswer: boolean | null;
 }
 
 export interface QuestionOption {
@@ -117,6 +134,9 @@ export interface QuestionDetail {
   totalStep: number;
   /** Mã câu hiển thị. */
   numberQuestion: number;
+  /** Phần thi chứa câu này. */
+  sectionId: string;
+  sectionName: string;
   /** HTML đề bài. */
   question: string;
   typeAnswer: AnswerType;
@@ -124,10 +144,15 @@ export interface QuestionDetail {
   userOptionId: string[];
   /** Số điểm của câu — ảnh mẫu: mỗi câu 2 điểm. */
   points: number;
+  /** Điểm đạt được của câu — chỉ có ở snapshot kết quả. MCQ: đúng = đủ điểm,
+      sai = 0; Đúng/Sai: mỗi ý đúng = points / số ý. */
+  earnedPoints?: number;
   /** Đáp án đúng — chỉ có ở màn kết quả, không lộ khi làm bài. */
   correctOptionId?: string;
   /** Lời giải — chỉ có ở màn kết quả. */
   explanation?: string;
+  /** Các ý — chỉ khi typeAnswer là TrueFalse. */
+  statements?: TrueFalseStatement[];
   /** Epoch GIÂY. Đồng hồ = `endTimeByTest − serverTime`. */
   startTimeByTest: number;
   endTimeByTest: number;
@@ -149,6 +174,11 @@ export interface TestResult {
   /** Ngày thi, dạng dd/MM/yyyy. */
   examDate: string;
   questions: QuestionDetail[];
+  /** Các phần thi của đề. */
+  sections: TestSection[];
+  /** Mốc bắt đầu / nộp bài, epoch GIÂY — tính thời gian làm bài. */
+  startedAt: number;
+  submittedAt: number;
   /** Số câu đúng / tổng số câu. */
   correct: number;
   total: number;

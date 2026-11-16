@@ -56,9 +56,9 @@ describe('Tests', { timeout: 20_000 }, () => {
     expect(list.classList.contains('pt-4')).toBe(true);
   });
 
-  it('thẻ "Đề đang làm" hiện 13/22 câu', () => {
+  it('thẻ "Đề đang làm" hiện 13/24 câu', () => {
     settle();
-    expect(el.querySelector('app-resume-test-card')?.textContent).toContain('13/22 câu');
+    expect(el.querySelector('app-resume-test-card')?.textContent).toContain('13/24 câu');
   });
 
   it('bấm "Làm ngay" mở modal hướng dẫn, chưa rời trang', () => {
