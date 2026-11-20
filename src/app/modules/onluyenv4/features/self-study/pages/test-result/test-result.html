@@ -2,7 +2,8 @@
   Xem kết quả v2 — top bar sáng + sidebar trái + cột chi tiết, theo ảnh mẫu
   (image-8). Top bar tràn hết bề ngang như header thi (trick -mx-4 -mt-4
   của player-header); sidebar dính khi cuộn trên desktop, xếp trên nội dung
-  ở màn hẹp.
+  ở màn hẹp. Footer navigator (2026-11-20) giống màn làm bài của trường hợp
+  tương ứng: 1 phần -> vòng tròn phẳng, nhiều phần -> liệt kê 1 hàng theo phần.
 -->
 <div class="flex flex-col">
   @if (result(); as r) {
@@ -19,7 +20,7 @@
       <span class="w-24 shrink-0" aria-hidden="true"></span>
     </div>
 
-    <div class="mx-auto flex w-full max-w-7xl gap-4 py-4 max-lg:flex-col">
+    <div class="mx-auto flex w-full max-w-7xl gap-4 pt-4 pb-20 max-lg:flex-col">
       @if (sidebarModel(); as model) {
         <app-result-sidebar
           class="w-60 shrink-0 max-lg:w-full lg:sticky lg:top-20 lg:self-start"
@@ -41,6 +42,17 @@
         }
       </div>
     </div>
+
+    <!--
+      Footer điều hướng — giống màn làm bài của trường hợp tương ứng:
+      1 phần -> vòng tròn phẳng; nhiều phần -> liệt kê 1 hàng theo phần.
+    -->
+    <app-question-navigator
+      mode="review"
+      [review]="reviewCells()"
+      [currentStepId]="currentStepId()"
+      (select)="scrollTo($event)"
+    />
   } @else {
     <div class="@container mx-auto w-full max-w-5xl">
       <app-page-state

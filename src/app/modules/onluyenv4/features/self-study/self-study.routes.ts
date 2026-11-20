@@ -34,11 +34,23 @@ export const SELF_STUDY_ROUTES: Routes = [
       },
       {
         path: 'tests/:testId/result',
-        loadComponent: () => import('./pages/test-result/test-result').then((m) => m.TestResult),
-        // Khung thi giống màn làm bài (không header chung, không menu) — màn
-        // kết quả tự vẽ top bar sáng + sidebar trái theo ảnh mẫu (v2, 2026-11-16)
+        loadComponent: () =>
+          import('./pages/test-result-overview/test-result-overview').then(
+            (m) => m.TestResultOverview,
+          ),
+        // Tổng quan (SC05, 2026-11-20): mascot cú, điểm tổng /10, 4 chip, bảng
+        // theo phần (chỉ khi nhiều phần), nút Xem chi tiết / Làm lại / Thoát
         data: {
           title: 'Kết quả bài kiểm tra',
+          header: { variant: 'none', chrome: 'exam' },
+        },
+      },
+      {
+        path: 'tests/:testId/result/detail',
+        loadComponent: () => import('./pages/test-result/test-result').then((m) => m.TestResult),
+        // Chi tiết từng câu (v2) — Quay lại về màn tổng quan
+        data: {
+          title: 'Chi tiết bài kiểm tra',
           header: { variant: 'none', chrome: 'exam' },
         },
       },

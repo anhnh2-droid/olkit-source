@@ -16,6 +16,7 @@
     </div>
   } @else {
     <app-player-header
+      [title]="info()?.title ?? ''"
       [subjectName]="info()?.subjectName ?? ''"
       [examDate]="info()?.examDate ?? ''"
       [clock]="clock()"
@@ -49,3 +50,4 @@
 </div>
 
 <app-report-question-modal [(isOpen)]="reportOpen" (send)="sendReport($event)" />
+<app-submit-confirm-modal [(isOpen)]="submitOpen" [summary]="summary()" (confirm)="confirmSubmit()" />

@@ -1,24 +1,43 @@
 <!--
   Dải vòng tròn số câu cố định dưới cùng — cuộn ngang khi nhiều câu.
-  Bấm một ô thì trang cuộn tới câu đó (`select`); màn kết quả cũng cuộn.
+  Nhiều phần: nhãn phần + vòng tròn của phần đó nối tiếp nhau trên 1 hàng.
+  Bấm nhãn phần thì tới câu đầu phần đó; bấm một ô thì trang cuộn tới câu đó
+  (`select`); màn kết quả cũng cuộn.
 -->
 <div
   class="flex items-center gap-2 overflow-x-auto px-4 py-2.5"
   role="list"
   aria-label="Danh sách câu hỏi"
 >
-  @for (cell of cells(); track cell.stepId) {
-    <ol-button
-      role="listitem"
-      [pill]="true"
-      size="sm"
-      class="shrink-0 [&>button]:w-9 [&>button]:px-0"
-      [color]="cell.color"
-      [outline]="cell.outline"
-      [ariaLabel]="cell.label"
-      (btnClick)="select.emit(cell.stepId)"
-    >
-      {{ cell.number }}
-    </ol-button>
+  @for (group of groups(); track group.id) {
+    @if (showLabels()) {
+      <button
+        type="button"
+        class="shrink-0 cursor-pointer text-sm font-bold text-heading"
+        [attr.aria-label]="'Tới ' + group.name"
+        (click)="select.emit(group.cells[0].stepId)"
+      >
+        {{ group.name }}
+      </button>
+    }
+    @for (cell of group.cells; track cell.stepId) {
+      <span class="relative shrink-0">
+        <ol-button
+          role="listitem"
+          [pill]="true"
+          size="sm"
+          [class]="cell.buttonClass"
+          [color]="cell.color"
+          [outline]="cell.outline"
+          [ariaLabel]="cell.label"
+          (btnClick)="select.emit(cell.stepId)"
+        >
+          {{ cell.number }}
+        </ol-button>
+        @if (cell.saved) {
+          <span [class]="cell.dotClass" aria-hidden="true"></span>
+        }
+      </span>
+    }
   }
 </div>

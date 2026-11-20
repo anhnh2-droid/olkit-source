@@ -64,10 +64,14 @@
     </div>
   </div>
 
-  <p class="px-4 pb-2.5 pt-1 text-sm text-white/90">
-    {{ subjectName() }} | Ngày thi: {{ examDate() }}
+  <p class="flex items-center gap-1 px-4 pb-2.5 pt-1 text-sm text-white/90">
+    @if (title()) {
+      <span class="min-w-0 flex-1 truncate">{{ title() }}</span>
+      <span class="shrink-0">·</span>
+    }
+    <span class="shrink-0">{{ subjectName() }} | Ngày thi: {{ examDate() }}</span>
     @if (mode() === 'result') {
-      · Đã nộp
+      <span class="shrink-0">· Đã nộp</span>
     }
   </p>
 </header>

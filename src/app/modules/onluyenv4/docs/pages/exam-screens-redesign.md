@@ -132,3 +132,37 @@ review SC01–SC06: `docs/pages/exam-review-sc01-sc06.md`.
   hết điểm (theo kiểu chữ đỏ của ảnh mẫu) — đã sửa ở đợt fix DS 2026-11-16: màu
   điểm theo trạng thái (đủ điểm xanh, 0 điểm đỏ, đúng một phần chữ thường);
   toast "Đã nộp bài." che top bar ~1s sau khi nộp (có từ v1).
+
+## Màn kiểm tra tổng quan (2026-11-20 — spec `docs/pages/exam-overview-spec.md`)
+
+- **Header làm bài thêm tên đề**: `player-header` thêm input `title`
+  (`TestInfo.title`); hàng 2 thành `{title} · {subjectName} | Ngày thi:
+  {examDate}`, 1 dòng, truncate.
+- **Footer liệt kê 1 hàng theo phần** (không dùng tab): `question-navigator`
+  nhóm ô theo phần, mỗi phần gồm nhãn ("Phần 1", …) + vòng tròn câu nối tiếp,
+  1 hàng flex `overflow-x-auto`; bấm nhãn phần → cuộn tới câu đầu phần đó;
+  1 phần → giữ nguyên 1 hàng vòng tròn.
+- **Pop-up nộp bài** (`submit-confirm-modal`, `ol-modal` size base 672): chỉ
+  khi chưa hết giờ; mascot `submit-mascot.svg` (Frame_2610007, chim xanh +
+  nốt nhạc); tiêu đề "Bạn muốn nộp bài ngay?", 3 hàng số liệu từ `TestSummary`,
+  nút "Tiếp tục làm bài" (đóng) + "Nộp bài" (sang tổng quan). Hết giờ vẫn tự
+  nộp, không pop-up. Giữ luật khóa 2/3 thời gian.
+- **Màn kết quả tổng quan** (`test-result-overview`, route
+  `tests/:testId/result`): Thoát góc trên trái, "Hoàn thành bài kiểm tra" +
+  tên đề, mascot `result-mascot.svg` (Frame_2610008, cú xanh + confetti),
+  thẻ Điểm tổng /10, 4 chip (đúng/sai/bỏ qua/thời gian), bảng "Kết quả theo
+  từng phần" CHỈ khi nhiều phần (`ol-table`, thanh progress brand), nút chính
+  "Xem chi tiết" → `result/detail`, nút phụ "Làm lại" → mở lại modal hướng
+  dẫn. Chi tiết chuyển sang `result/detail`, nút "Quay lại" về tổng quan.
+- **Chi tiết thêm footer 6 trạng thái**: đúng/sai (nền đặc), đúng/sai đang
+  chọn (ring-2), đúng/sai đã lưu (chấm bookmark góc trên-phải); "đã lưu" =
+  câu đã đánh dấu (flag) lúc làm bài (`TestResult.flaggedStepIds` từ
+  `session.flags`, `ReviewCell.saved`).
+- **Đề mẫu 1 phần**: `TOANTHPT-2` ("Đề kiểm tra 15 phút…", 15 phút, 10 MCQ,
+  chỉ Phần 1) để cả 2 trường hợp đi được luồng thật.
+- Số liệu trong ảnh mẫu là placeholder — tính từ data thật, không copy số.
+- Bẫy gặp khi làm: icon symbol import từ `@edmicro/olkit-icons/solar` (root
+  chỉ export `OlIcon`/`provideOlIcons`); `ol-table-row` là host
+  `display: table-row` nên test query `tbody ol-table-row`, không phải
+  `tbody tr`; `PageState` dùng `state`/`emptyTitle`/`emptyDescription`,
+  không có nút primary; `now()` của store tính bằng giây.

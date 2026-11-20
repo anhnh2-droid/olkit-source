@@ -92,6 +92,9 @@ export interface SidebarQuestion {
   index: number;
   stepId: string;
   status: StepStatus;
+  /** Phần thi chứa câu — footer liệt kê 1 hàng nhóm ô theo phần. */
+  sectionId: string;
+  sectionName: string;
 }
 
 /** Dạng câu — `SingleChoice` trắc nghiệm 1 đáp án, `TrueFalse` Đúng/Sai từng ý. */
@@ -182,6 +185,8 @@ export interface TestResult {
   /** Số câu đúng / tổng số câu. */
   correct: number;
   total: number;
+  /** stepId các câu đã đánh dấu lúc làm bài — footer chi tiết tô "đã lưu". */
+  flaggedStepIds: string[];
   /** Điểm đạt được / tổng điểm. */
   earnedPoints: number;
   totalPoints: number;
@@ -194,6 +199,11 @@ export type ReviewCellStatus = 'correct' | 'wrong' | 'unanswered';
 export interface ReviewCell {
   stepId: string;
   status: ReviewCellStatus;
+  /** Phần thi chứa câu — footer liệt kê 1 hàng nhóm ô theo phần. */
+  sectionId: string;
+  sectionName: string;
+  /** Câu đã đánh dấu lúc làm bài ("đã lưu", user chốt Q1 2026-11-20). */
+  saved: boolean;
 }
 
 /** Báo lỗi một câu — `error`: 0 nội dung · 1 đáp án · 2 hình ảnh · 3 học liệu. */

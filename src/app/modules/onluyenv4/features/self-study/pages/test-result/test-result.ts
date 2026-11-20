@@ -14,6 +14,7 @@ import { NotifyService } from '../../../../core/services/notify.service';
 import {
   AnswerType,
   type QuestionDetail,
+  type ReviewCell,
   type ReviewCellStatus,
   type TestResult as TestResultData,
 } from '../../../../shared/models/test.types';
@@ -24,10 +25,11 @@ import {
   type PrintKind,
   type ResultSidebarModel,
 } from '../../components/result-sidebar/result-sidebar';
+import { QuestionNavigator } from '../../components/question-navigator/question-navigator';
 import { TestSessionStore } from '../../../../core/services/test-session.store';
 
 /**
- * Xem kết quả v2 — `/onluyenv4/self-study/tests/:testId/result`.
+ * Xem kết quả v2 — `/onluyenv4/self-study/tests/:testId/result/detail`.
  * Tài liệu: `docs/pages/self-study-tests.md`, spec `docs/pages/exam-result-v2-spec.md`.
  *
  * Layout theo ảnh mẫu (image-8): top bar sáng (Quay lại + tên đề) + sidebar
@@ -47,7 +49,7 @@ import { TestSessionStore } from '../../../../core/services/test-session.store';
 @Component({
   selector: 'app-test-result',
   standalone: true,
-  imports: [PageState, OlButton, OlIcon, QuestionView, ResultSidebar],
+  imports: [PageState, OlButton, OlIcon, QuestionNavigator, QuestionView, ResultSidebar],
   templateUrl: './test-result.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -61,6 +63,24 @@ export class TestResult implements AfterViewInit, OnDestroy {
   readonly result = signal<TestResultData | null>(null);
   /** Câu đang xem — ô tương ứng trong lưới sidebar viền đậm. */
   readonly currentStepId = signal<string>('');
+
+  /**
+   * Ô footer chi tiết — cùng 6 trạng thái như màn làm bài, nhưng theo kết
+   * quả đúng/sai: đúng/sai (nền đặc), đang chọn (ring), đã lưu (chấm bookmark).
+   * "Đã lưu" = câu đã đánh dấu (flag) lúc làm bài.
+   */
+  protected readonly reviewCells = computed<ReviewCell[]>(() => {
+    const r = this.result();
+    if (!r) return [];
+    const flagged = new Set(r.flaggedStepIds);
+    return r.questions.map((q) => ({
+      stepId: q.stepId,
+      status: this.reviewStatus(q),
+      sectionId: q.sectionId,
+      sectionName: q.sectionName,
+      saved: flagged.has(q.stepId),
+    }));
+  });
 
   private observer: IntersectionObserver | null = null;
 
@@ -133,9 +153,9 @@ export class TestResult implements AfterViewInit, OnDestroy {
     this.observer?.disconnect();
   }
 
-  /** Về danh sách đề. */
+  /** Quay lại: về màn kết quả tổng quan. */
   exit(): void {
-    void this.router.navigate(['/onluyenv4/self-study/tests']);
+    void this.router.navigate(['/onluyenv4/self-study/tests', this.testId, 'result']);
   }
 
   /** In đề — đợt này chưa hỗ trợ, báo rõ thay vì im lặng. */

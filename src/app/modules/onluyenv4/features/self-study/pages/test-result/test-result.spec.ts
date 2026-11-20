@@ -33,6 +33,9 @@ describe('TestResult', () => {
       store.start(TEST_ID);
       store.answer(`${TEST_ID}~0`, '3'); // Q0 đúng (240)
       store.answer(`${TEST_ID}~1`, '0'); // Q1 sai (đúng là B)
+      // Câu 1 (đúng) và câu 3 (chưa làm) được đánh dấu lúc làm bài.
+      store.toggleFlag(`${TEST_ID}~0`);
+      store.toggleFlag(`${TEST_ID}~2`);
       store.submit(TEST_ID);
     }
     fixture = TestBed.createComponent(TestResult);
@@ -57,14 +60,14 @@ describe('TestResult', () => {
     expect(el.querySelectorAll('app-result-sidebar')).toHaveLength(0);
   });
 
-  it('layout v2: top bar sáng + sidebar trái, 24 câu ở chế độ xem lại, không còn header navy/footer/watermark v1', () => {
+  it('layout v2: top bar sáng + sidebar trái + footer navigator, 24 câu ở chế độ xem lại, không còn header navy/watermark v1', () => {
     setup(true);
     expect(el.textContent).toContain('Quay lại');
     expect(el.textContent).toContain('Đề kiểm tra cuối học kì 1 - THPT Nguyễn Khuyến');
     expect(el.querySelectorAll('app-result-sidebar')).toHaveLength(1);
     expect(el.querySelectorAll('app-question-view')).toHaveLength(24);
     expect(el.querySelectorAll('app-player-header')).toHaveLength(0);
-    expect(el.querySelectorAll('app-question-navigator')).toHaveLength(0);
+    expect(el.querySelectorAll('app-question-navigator')).toHaveLength(1);
     expect(el.querySelectorAll('app-exam-watermark')).toHaveLength(0);
   });
 
@@ -125,12 +128,32 @@ describe('TestResult', () => {
     expect(info).toHaveBeenCalledWith('Chưa hỗ trợ in trong bản xem trước');
   });
 
-  it('nút Quay lại về danh sách đề', () => {
+  it('nút Quay lại về màn kết quả tổng quan', () => {
     setup(true);
     const btn = [...el.querySelectorAll('button')].find((b) =>
       b.textContent?.includes('Quay lại'),
     ) as HTMLButtonElement;
     btn.click();
-    expect(router.navigate).toHaveBeenCalledWith(['/onluyenv4/self-study/tests']);
+    expect(router.navigate).toHaveBeenCalledWith([
+      '/onluyenv4/self-study/tests',
+      TEST_ID,
+      'result',
+    ]);
+  });
+
+  it('footer navigator: 6 trạng thái — đúng/sai, đang chọn (ring), đã lưu (chấm)', () => {
+    setup(true);
+    const nav = el.querySelector('app-question-navigator') as HTMLElement;
+    const cells = [...nav.querySelectorAll('[role="listitem"] button')] as HTMLElement[];
+    expect(cells).toHaveLength(24);
+    expect(cells[0].getAttribute('aria-label')).toBe('Câu 1, đúng, đang chọn, đã lưu');
+    expect(cells[1].getAttribute('aria-label')).toBe('Câu 2, sai');
+    expect(cells[2].getAttribute('aria-label')).toBe('Câu 3, chưa làm, đã lưu');
+    expect(cells[0].className).toContain('ring-2');
+    expect(cells[0].className).toContain('ring-success');
+    // Chấm "đã lưu" là span absolute góc trên-phải (nút cũng rounded-full + bg-*
+    // nên phải lọc span.absolute mới đếm đúng chấm).
+    expect(nav.querySelectorAll('span.absolute.rounded-full.bg-success').length).toBe(1);
+    expect(nav.querySelectorAll('span.absolute.rounded-full').length).toBe(2);
   });
 });

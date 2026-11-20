@@ -17,6 +17,7 @@ describe('PlayerHeader', () => {
 
   function render(opts: {
     mode?: 'attempt' | 'result';
+    title?: string;
     clock?: string;
     urgent?: boolean;
     submitHint?: string;
@@ -24,6 +25,10 @@ describe('PlayerHeader', () => {
   } = {}) {
     const fixture = TestBed.createComponent(PlayerHeader);
     if (opts.mode !== undefined) fixture.componentRef.setInput('mode', opts.mode);
+    fixture.componentRef.setInput(
+      'title',
+      opts.title ?? 'Đề kiểm tra cuối học kì 1 - THPT Nguyễn Khuyến - An Giang năm 25-26',
+    );
     fixture.componentRef.setInput('subjectName', 'Toán');
     fixture.componentRef.setInput('examDate', '16/11/2026');
     fixture.componentRef.setInput('clock', opts.clock ?? formatClock(5397));
@@ -39,10 +44,11 @@ describe('PlayerHeader', () => {
       b.textContent?.includes('Nộp bài'),
     ) as HTMLButtonElement;
 
-  it('đối chứng dương: mã hs + email thi, môn + ngày thi, đồng hồ, Nộp bài', () => {
+  it('đối chứng dương: mã hs + email thi, tên đề + môn + ngày thi, đồng hồ, Nộp bài', () => {
     const el = render().nativeElement as HTMLElement;
     expect(el.textContent).toContain('hs1');
     expect(el.textContent).toContain('hs177@onluyen.edu.vn');
+    expect(el.textContent).toContain('Đề kiểm tra cuối học kì 1');
     expect(el.textContent).toContain('Toán | Ngày thi: 16/11/2026');
     const timer = el.querySelector('[role="timer"]');
     expect(timer?.textContent?.trim()).toBe('01:29:57');
@@ -50,6 +56,18 @@ describe('PlayerHeader', () => {
     expect(el.textContent).toContain('Đang trực tuyến');
     expect(submitButton(el)).toBeTruthy();
     expect(el.querySelector('header')?.className).toContain('bg-brand');
+  });
+
+  it('tên đề ở hàng 2, trước môn, cắt ngắn khi dài', () => {
+    const el = render().nativeElement as HTMLElement;
+    const row2 = el.querySelector('header p:last-of-type') as HTMLElement;
+    expect(row2.textContent).toContain('Đề kiểm tra cuối học kì 1');
+    const titleSpan = row2.querySelector('span');
+    expect(titleSpan?.className).toContain('truncate');
+    // Tên đề đứng trước môn trong cùng hàng 2.
+    expect((row2.textContent ?? '').indexOf('Đề kiểm tra')).toBeLessThan(
+      (row2.textContent ?? '').indexOf('Toán |'),
+    );
   });
 
   it('không có lý do khoá: nút bật, bấm thì phát submit', () => {

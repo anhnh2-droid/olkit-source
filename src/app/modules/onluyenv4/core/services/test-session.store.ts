@@ -1,7 +1,12 @@
 import { Injectable, signal } from '@angular/core';
 import TESTS from '../data/tests.json';
 import { TEST_SUBJECTS } from '../data/subjects-data';
-import { RESUME_TEST_ID, buildTestPage, findTest } from '../data/test-builder';
+import {
+  ONE_SECTION_TEST_ID,
+  RESUME_TEST_ID,
+  buildTestPage,
+  findTest,
+} from '../data/test-builder';
 import {
   AnswerType,
   type QuestionDetail,
@@ -50,6 +55,17 @@ const indexOfStep = (stepId: string): number => Number(stepId.slice(stepId.lastI
 
 const QUESTIONS = TESTS.questions as unknown as SourceQuestion[];
 const SECTIONS = TESTS.sections as { id: string; name: string }[];
+
+/** Đề 1 phần chỉ dùng 10 MCQ đầu (đều thuộc Phần 1). */
+const ONE_SECTION_COUNT = 10;
+
+/** Câu hỏi của từng đề — mặc định 24 câu, đề 1 phần chỉ 10 câu đầu. */
+const questionsOf = (testId: string): SourceQuestion[] =>
+  testId === ONE_SECTION_TEST_ID ? QUESTIONS.slice(0, ONE_SECTION_COUNT) : QUESTIONS;
+
+/** Các phần thi của từng đề — đề 1 phần chỉ có Phần 1. */
+const sectionsOf = (testId: string): { id: string; name: string }[] =>
+  testId === ONE_SECTION_TEST_ID ? [SECTIONS[0]] : SECTIONS;
 
 /** Mỗi câu 2 điểm — theo ảnh mẫu trang thi (mọi câu đều "(2 điểm)"). */
 const POINTS_PER_QUESTION = 2;
@@ -103,7 +119,7 @@ export class TestSessionStore {
       title: test.title,
       subjectName: TEST_SUBJECTS.find((s) => s.id === test.subjectId)?.name ?? '',
       answered: this.attemptedCount(session),
-      total: QUESTIONS.length,
+      total: questionsOf(session.testId).length,
       remainingMinutes: Math.max(0, Math.ceil((this.endTime(session) - now()) / 60)),
     };
   }
@@ -128,7 +144,7 @@ export class TestSessionStore {
       subjectName,
       examDate: formatExamDate(session.startTime),
       duration: test.duration,
-      countQuestion: QUESTIONS.length,
+      countQuestion: questionsOf(testId).length,
       startTime: session.startTime,
       currentIdQuestion: session.current,
     };
@@ -137,9 +153,16 @@ export class TestSessionStore {
   /** Lưới số câu. */
   navigator(testId: string): SidebarQuestion[] {
     const session = this.sessionOf(testId);
-    return QUESTIONS.map((_, index) => {
+    return questionsOf(testId).map((source, index) => {
       const stepId = stepIdOf(testId, index);
-      return { index, stepId, status: this.stepStatus(session, stepId) };
+      const section = this.sectionOf(testId, source);
+      return {
+        index,
+        stepId,
+        status: this.stepStatus(session, stepId),
+        sectionId: section.id,
+        sectionName: section.name,
+      };
     });
   }
 
@@ -147,7 +170,7 @@ export class TestSessionStore {
   question(testId: string, stepId: string): QuestionDetail {
     const session = this.sessionOf(testId);
     const index = indexOfStep(stepId);
-    if (!QUESTIONS[index]) throw new Error(`Không có câu ${stepId}`);
+    if (!questionsOf(testId)[index]) throw new Error(`Không có câu ${stepId}`);
     session.current = stepId;
     return this.detailOf(
       testId,
@@ -199,10 +222,11 @@ export class TestSessionStore {
   summary(testId: string): TestSummary {
     const session = this.sessionOf(testId);
     const attempted = this.attemptedCount(session);
+    const total = questionsOf(testId).length;
     return {
       attempted,
-      unAttempted: QUESTIONS.length - attempted,
-      totalQuestion: QUESTIONS.length,
+      unAttempted: total - attempted,
+      totalQuestion: total,
     };
   }
 
@@ -227,17 +251,14 @@ export class TestSessionStore {
     withKey: boolean,
     tfAnswers?: Map<string, boolean>,
   ): QuestionDetail {
-    const source = QUESTIONS[index];
+    const source = questionsOf(testId)[index];
     const isTF = source.type === 'trueFalse';
-    const section = SECTIONS.find((s) => s.id === (source.section ?? 's1')) ?? {
-      id: 's1',
-      name: 'Phần 1',
-    };
+    const section = this.sectionOf(testId, source);
     const detail: QuestionDetail = {
       stepId: stepIdOf(testId, index),
-      stepNextId: stepIdOf(testId, Math.min(index + 1, QUESTIONS.length - 1)),
+      stepNextId: stepIdOf(testId, Math.min(index + 1, questionsOf(testId).length - 1)),
       stepIndex: index,
-      totalStep: QUESTIONS.length,
+      totalStep: questionsOf(testId).length,
       numberQuestion: 13531556 + index,
       sectionId: section.id,
       sectionName: section.name,
@@ -270,7 +291,7 @@ export class TestSessionStore {
   private buildResult(testId: string, session: Session): TestResult {
     const test = findTest(testId, this.overrides);
     const endTime = this.endTime(session);
-    const questions = QUESTIONS.map((_, index) =>
+    const questions = questionsOf(testId).map((_, index) =>
       this.detailOf(
         testId,
         index,
@@ -294,11 +315,14 @@ export class TestSessionStore {
       subjectName: TEST_SUBJECTS.find((s) => s.id === test?.subjectId)?.name ?? '',
       examDate: formatExamDate(session.startTime),
       questions,
-      sections: SECTIONS.map((s) => ({ id: s.id, name: s.name })),
+      sections: sectionsOf(testId).map((s) => ({ id: s.id, name: s.name })),
       startedAt: session.startTime,
       submittedAt: now(),
       correct,
       total: questions.length,
+      flaggedStepIds: [...session.flags].sort(
+        (a, b) => indexOfStep(a) - indexOfStep(b),
+      ),
       earnedPoints,
       totalPoints: questions.reduce((sum, q) => sum + q.points, 0),
     };
@@ -382,8 +406,19 @@ export class TestSessionStore {
   }
 
   private attemptedCount(session: Session): number {
-    return QUESTIONS.filter((_, i) => this.isAnswered(session, stepIdOf(session.testId, i)))
-      .length;
+    return questionsOf(session.testId).filter((_, i) =>
+      this.isAnswered(session, stepIdOf(session.testId, i)),
+    ).length;
+  }
+
+  /** Phần thi chứa một câu trong đề — đề 1 phần thì mọi câu đều Phần 1. */
+  private sectionOf(
+    testId: string,
+    source: SourceQuestion,
+  ): { id: string; name: string } {
+    return (
+      sectionsOf(testId).find((s) => s.id === (source.section ?? 's1')) ?? sectionsOf(testId)[0]
+    );
   }
 
   private stepStatus(session: Session, stepId: string): StepStatus {

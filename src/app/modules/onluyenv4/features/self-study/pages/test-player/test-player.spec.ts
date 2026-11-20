@@ -137,20 +137,38 @@ describe('TestPlayer', { timeout: 20_000 }, () => {
     expect(cmp.reportTarget()).toBeNull();
   });
 
-  it('đã qua 2/3 thời gian: nộp → hỏi xác nhận → sang màn kết quả', async () => {
+  it('đã qua 2/3 thời gian: nộp → mở pop-up xác nhận (chưa nộp ngay)', () => {
     setup(OldStartStore);
     expect(cmp.submitHint()).toBe('');
-    const done = cmp.submit();
-    TestBed.inject(DialogService).accept();
-    await done;
+    cmp.submit();
+    expect(cmp.submitOpen()).toBe(true);
+    expect(router.navigate).not.toHaveBeenCalled();
+  });
+
+  it('pop-up nộp bài hiện đủ 3 hàng số liệu + mascot, bấm "Nộp bài" thì sang màn kết quả', () => {
+    setup(OldStartStore);
+    cmp.submit();
+    fixture.detectChanges();
+    expect(el.textContent).toContain('Bạn muốn nộp bài ngay?');
+    expect(el.textContent).toContain('Số câu đã trả lời');
+    expect(el.textContent).toContain('Số câu chưa trả lời');
+    expect(el.textContent).toContain('Tổng số câu');
+    const img = el.querySelector('app-submit-confirm-modal img');
+    expect(img?.getAttribute('src')).toContain('submit-mascot.svg');
+    cmp.confirmSubmit();
     expect(router.navigate).toHaveBeenCalledWith(RESULT);
   });
 
-  it('huỷ ở hộp xác nhận thì không nộp', async () => {
+  it('bấm "Tiếp tục làm bài" trong pop-up thì đóng, không nộp', () => {
     setup(OldStartStore);
-    const done = cmp.submit();
-    TestBed.inject(DialogService).dismiss();
-    await done;
+    cmp.submit();
+    fixture.detectChanges();
+    expect(cmp.submitOpen()).toBe(true);
+    const btn = [...el.querySelectorAll('button')].find((b) =>
+      b.textContent?.includes('Tiếp tục làm bài'),
+    ) as HTMLButtonElement;
+    btn.click();
+    expect(cmp.submitOpen()).toBe(false);
     expect(router.navigate).not.toHaveBeenCalled();
   });
 

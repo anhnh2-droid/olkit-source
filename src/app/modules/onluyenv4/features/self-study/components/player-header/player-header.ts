@@ -35,6 +35,8 @@ export type ExamHeaderMode = 'attempt' | 'result';
 })
 export class PlayerHeader {
   readonly mode = input<ExamHeaderMode>('attempt');
+  /** Tên đề — hàng 2, trước môn (user chốt Q4 2026-11-20). */
+  readonly title = input<string>('');
   /** Môn của đề — hàng 2. */
   readonly subjectName = input<string>('');
   /** Ngày thi dd/MM/yyyy — hàng 2. */

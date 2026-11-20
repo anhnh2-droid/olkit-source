@@ -14,6 +14,7 @@ import {
   type SidebarQuestion,
   StepStatus,
   type TestInfo,
+  type TestSummary,
 } from '../../../../shared/models/test.types';
 import { DialogService } from '../../../../core/services/dialog.service';
 import { NotifyService } from '../../../../core/services/notify.service';
@@ -23,6 +24,7 @@ import { QuestionNavigator } from '../../components/question-navigator/question-
 import { QuestionView } from '../../components/question-view/question-view';
 import { ExamWatermark } from '../../components/exam-watermark/exam-watermark';
 import { ReportDraft, ReportQuestionModal } from './report-question-modal/report-question-modal';
+import { SubmitConfirmModal } from '../../components/submit-confirm-modal/submit-confirm-modal';
 import {
   clockOffset,
   formatClock,
@@ -72,6 +74,7 @@ const URGENT_SECONDS = 5 * 60;
     QuestionView,
     ExamWatermark,
     ReportQuestionModal,
+    SubmitConfirmModal,
   ],
   templateUrl: './test-player.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -93,6 +96,9 @@ export class TestPlayer {
   /** Câu đang mở hộp Báo lỗi (`null` = không mở). */
   readonly reportTarget = signal<QuestionDetail | null>(null);
   readonly reportOpen = signal<boolean>(false);
+
+  /** Pop-up xác nhận nộp bài khi chưa hết giờ. */
+  readonly submitOpen = signal<boolean>(false);
 
   /** Đã nộp — chặn nộp hai lần và cho rời trang không hỏi. */
   private submitted = false;
@@ -137,6 +143,13 @@ export class TestPlayer {
     () => this.questions().filter((s) => ANSWERED.has(s.status)).length,
   );
   readonly totalCount = computed(() => this.questions().length);
+
+  /** Số liệu cho hộp xác nhận nộp. */
+  readonly summary = computed<TestSummary>(() => ({
+    attempted: this.answeredCount(),
+    unAttempted: this.totalCount() - this.answeredCount(),
+    totalQuestion: this.totalCount(),
+  }));
 
   /** ← Thoát: về danh sách đề — `leavePlayerGuard` hỏi khi chưa nộp. */
   exit(): void {
@@ -242,8 +255,12 @@ export class TestPlayer {
     this.notify.success('Đã gửi báo lỗi. Cảm ơn bạn!');
   }
 
-  /** Nộp bài. `timeUp` = hết giờ: không hỏi, không xét luật 2/3. */
-  async submit(timeUp = false): Promise<void> {
+  /**
+   * Nộp bài. `timeUp` = hết giờ: nộp luôn, không hỏi, không xét luật 2/3.
+   * Chưa hết giờ: mở pop-up xác nhận (`submit-confirm-modal`); bấm "Nộp bài"
+   * trong pop-up mới gọi `confirmSubmit()`.
+   */
+  submit(timeUp = false): void {
     if (this.submitted) return;
     if (!timeUp) {
       const hint = this.submitHint();
@@ -251,21 +268,17 @@ export class TestPlayer {
         this.notify.warning(hint);
         return;
       }
-      const answered = this.answeredCount();
-      const total = this.totalCount();
-      const ok = await this.dialog.confirm({
-        heading: 'Nộp bài?',
-        description:
-          answered < total
-            ? `Bạn mới làm ${answered}/${total} câu. Nộp rồi thì không sửa được nữa.`
-            : 'Nộp rồi thì không sửa được nữa.',
-        confirmText: 'Nộp bài',
-        tone: 'warning',
-      });
-      if (!ok) return;
+      this.submitOpen.set(true);
+      return;
     }
+    this.confirmSubmit(true);
+  }
 
+  /** Đã xác nhận nộp (qua pop-up, hoặc hết giờ tự nộp). */
+  confirmSubmit(timeUp = false): void {
+    if (this.submitted) return;
     this.submitted = true;
+    this.submitOpen.set(false);
     this.store.submit(this.testId);
     if (timeUp) this.notify.info('Đã hết giờ, bài đã được nộp.');
     else this.notify.success('Đã nộp bài.');

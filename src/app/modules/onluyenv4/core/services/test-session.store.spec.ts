@@ -182,4 +182,43 @@ describe('TestSessionStore', () => {
     expect(r.questions[5].explanation).toBeUndefined();
     expect(r.questions[0].explanation).toContain('240');
   });
+
+  it('đề mẫu 1 phần (TOANTHPT-2): 10 MCQ, chỉ Phần 1, 15 phút', () => {
+    const test = findTest('TOANTHPT-2');
+    expect(test?.title).toContain('15 phút');
+    expect(test?.duration).toBe(15);
+    const info = store.start('TOANTHPT-2');
+    expect(info.countQuestion).toBe(10);
+    expect(info.duration).toBe(15);
+    const nav = store.navigator('TOANTHPT-2');
+    expect(nav).toHaveLength(10);
+    expect(nav.every((q) => q.sectionId === 's1' && q.sectionName === 'Phần 1')).toBe(true);
+    expect(store.summary('TOANTHPT-2').totalQuestion).toBe(10);
+    expect(store.question('TOANTHPT-2', 'TOANTHPT-2~9').totalStep).toBe(10);
+    expect(store.question('TOANTHPT-2', 'TOANTHPT-2~9').stepNextId).toBe('TOANTHPT-2~9');
+    store.answer('TOANTHPT-2~0', '3'); // Q0 đúng
+    store.submit('TOANTHPT-2');
+    const r = store.result('TOANTHPT-2')!;
+    expect(r.total).toBe(10);
+    expect(r.totalPoints).toBe(20);
+    expect(r.sections).toEqual([{ id: 's1', name: 'Phần 1' }]);
+    expect(r.correct).toBe(1);
+  });
+
+  it('nộp bài thì snapshot ghi lại câu đã đánh dấu (flaggedStepIds)', () => {
+    store.start('TOANTHPT-1');
+    store.toggleFlag('TOANTHPT-1~2');
+    store.toggleFlag('TOANTHPT-1~0');
+    store.answer('TOANTHPT-1~0', '3');
+    store.submit('TOANTHPT-1');
+    const r = store.result('TOANTHPT-1')!;
+    expect(r.flaggedStepIds).toEqual(['TOANTHPT-1~0', 'TOANTHPT-1~2']);
+  });
+
+  it('đề 2 phần không bị ảnh hưởng: TOANTHPT-1 vẫn 24 câu, 2 phần', () => {
+    const info = store.start('TOANTHPT-1');
+    expect(info.countQuestion).toBe(24);
+    expect(store.navigator('TOANTHPT-1')).toHaveLength(24);
+    expect(store.navigator('TOANTHPT-1')[22].sectionId).toBe('s2');
+  });
 });

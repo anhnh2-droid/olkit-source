@@ -283,6 +283,7 @@ Mặc định đã dựng:
 | `components/{player-header,question-view,question-navigator,exam-watermark,result-sidebar}/…spec.ts` + `pages/{test-player,test-result}/…spec.ts` | header navy 2 hàng (hs + email, đồng hồ, trực tuyến, Nộp) · câu xếp dọc + chọn/đánh dấu/cuộn tới câu · footer vòng tròn · watermark · player Đúng/Sai (segmented từng ý) · kết quả v2: sidebar (điểm /10, thống kê, lưới 2 phần, in → toast), thẻ câu điểm x/y + pill Đúng/Sai + lời giải (câu 6 không lời giải), vào thẳng khi chưa nộp → rỗng · khoá nộp 2/3, **hết giờ tự nộp**, đề không tồn tại |
 | `layouts/main-layout/main-layout.spec.ts`                                                                                      | khung thi: sidebars ẩn, khe cột 0, bỏ `pb-24`, rời route thì khung thường trở lại |
 | `e2e/onluyenv4-self-study-tests.spec.ts`                                                                                   | luồng bấm thật (lọc, tìm, bảng, đổi môn, modal, làm bài, rời trang) + tràn ngang 7 mốc × 2 màn                                                                |
+| `components/submit-confirm-modal/…spec.ts` + `pages/test-result-overview/…spec.ts` + `pages/test-result/test-result.spec.ts` (footer) | pop-up nộp: 3 hàng số liệu + mascot, Nộp → tổng quan, Tiếp tục làm bài → đóng, hết giờ tự nộp · tổng quan: 4 chip + bảng theo phần (chỉ khi nhiều phần) từ data thật, 1 phần không có bảng, chưa nộp → rỗng, Thoát / Xem chi tiết / Làm lại (modal hướng dẫn → làm lại) · chi tiết: footer 6 trạng thái (đúng/sai, đang chọn ring, đã lưu chấm), Quay lại → tổng quan |
 
 Đã tiêm lỗi (2026-09-30 và lại 2026-10-01 sau khi bỏ tầng API): bỏ luật 2/3 và
 tắt tự nộp → 3 test đỏ; hoàn nguyên.
@@ -302,3 +303,16 @@ tắt tự nộp → 3 test đỏ; hoàn nguyên.
 - Ngưỡng bố cục của hai màn theo `@container`; đổi ngưỡng thì đo lại 7 mốc bằng e2e responsive.
 - Route con mới dưới `self-study` phải có ca trong `e2e/onluyenv4-self-study-tests.spec.ts` (hoặc file e2e của màn con) — `all-pages-health` không quét route con.
 - Hoạ tiết hero lấy lại từ Figma thì phải cắt nhóm chữ/thẻ trong symbol `Watermarks`.
+
+## 9. Màn kiểm tra tổng quan (2026-11-20)
+
+Spec: `docs/pages/exam-overview-spec.md`. Header làm bài thêm tên đề
+(`player-header` input `title`, hàng 2 `{title} · {subject} | Ngày thi`).
+Footer liệt kê 1 hàng theo phần (`question-navigator` nhóm theo phần, bấm
+nhãn phần cuộn tới câu đầu phần; 1 phần giữ nguyên vòng tròn phẳng).
+Pop-up nộp bài (`submit-confirm-modal`, `ol-modal` base 672, mascot
+`submit-mascot.svg`) chỉ khi chưa hết giờ; hết giờ tự nộp. Màn tổng quan
+mới ở `tests/:testId/result` (`test-result-overview`: điểm /10, 4 chip, bảng
+theo phần chỉ khi nhiều phần, Xem chi tiết / Làm lại / Thoát); chi tiết ở
+`result/detail` thêm footer 6 trạng thái, "đã lưu" = câu đã đánh dấu lúc làm
+bài. Đề mẫu 1 phần `TOANTHPT-2` (15 phút, 10 MCQ) để đi được cả 2 trường hợp.

@@ -1,0 +1,194 @@
+<!--
+  Màn kết quả tổng quan (SC05) — theo ảnh mẫu user gửi 2026-11-20.
+  Số liệu tính từ data thật. Bảng theo phần CHỈ hiện khi đề nhiều phần.
+-->
+<div class="flex flex-col">
+  <div
+    class="sticky top-0 z-30 -mx-4 -mt-4 flex items-center gap-3 border-b border-default bg-neutral-primary px-4 py-3 md:ml-0"
+  >
+    <ol-button color="ghost" size="sm" (btnClick)="exit()">
+      <ol-icon leftIcon name="solar_alt_arrow_left_linear" size="sm" />
+      Thoát
+    </ol-button>
+    <h1 class="min-w-0 flex-1 truncate text-center text-base font-bold text-heading">
+      Hoàn thành bài kiểm tra
+    </h1>
+    <span class="w-24 shrink-0" aria-hidden="true"></span>
+  </div>
+
+  @if (result(); as r) {
+    <div class="mx-auto flex w-full max-w-3xl flex-col items-center gap-5 py-6 text-center">
+      <img
+        src="assets/images/onluyenv4/result-mascot.svg"
+        alt=""
+        aria-hidden="true"
+        class="w-40"
+      />
+      <p class="min-w-0 w-full truncate text-base text-body">{{ r.title }}</p>
+
+      <section
+        class="w-full rounded-lg bg-brand-soft px-6 py-5"
+        aria-label="Điểm tổng"
+      >
+        <p class="text-sm font-semibold text-body-subtle">Điểm tổng</p>
+        <p class="text-5xl font-bold text-fg-brand">
+          {{ score10().toFixed(1) }}
+          <span class="text-2xl font-semibold text-body-subtle">/ 10</span>
+        </p>
+      </section>
+
+      <div class="grid w-full grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Thống kê bài làm">
+        <div
+          class="flex flex-col items-center gap-1 rounded-lg border border-default bg-neutral-primary p-4"
+        >
+          <ol-icon
+            name="solar_check_circle_bold"
+            size="base"
+            class="text-fg-success"
+          />
+          <span class="text-sm text-body-subtle">Câu đúng</span>
+          <span class="text-2xl font-bold text-heading">{{ counts().correct }}</span>
+        </div>
+        <div
+          class="flex flex-col items-center gap-1 rounded-lg border border-default bg-neutral-primary p-4"
+        >
+          <ol-icon
+            name="solar_close_circle_bold"
+            size="base"
+            class="text-fg-danger"
+          />
+          <span class="text-sm text-body-subtle">Câu sai</span>
+          <span class="text-2xl font-bold text-heading">{{ counts().wrong }}</span>
+        </div>
+        <div
+          class="flex flex-col items-center gap-1 rounded-lg border border-default bg-neutral-primary p-4"
+        >
+          <ol-icon
+            name="solar_minus_circle_bold"
+            size="base"
+            class="text-body-subtle"
+          />
+          <span class="text-sm text-body-subtle">Bỏ qua</span>
+          <span class="text-2xl font-bold text-heading">{{ counts().unanswered }}</span>
+        </div>
+        <div
+          class="flex flex-col items-center gap-1 rounded-lg border border-default bg-neutral-primary p-4"
+        >
+          <ol-icon
+            name="solar_clock_circle_bold"
+            size="base"
+            class="text-fg-brand"
+          />
+          <span class="text-sm text-body-subtle">Thời gian</span>
+          <span class="text-2xl font-bold text-heading">{{ minutes() }} phút</span>
+        </div>
+      </div>
+
+      @if (multiSection()) {
+        <section class="w-full text-left" aria-label="Kết quả theo từng phần">
+          <h2 class="flex items-center gap-2 text-base font-bold text-heading">
+            <ol-icon
+              name="solar_chart_square_bold_duotone"
+              size="base"
+              class="text-fg-brand"
+            />
+            Kết quả theo từng phần
+          </h2>
+          <div
+            class="mt-3 overflow-x-auto rounded-lg border border-default bg-neutral-primary"
+            role="region"
+            aria-label="Bảng kết quả theo từng phần"
+            tabindex="0"
+          >
+            <ol-table [hoverable]="true" class="block min-w-[560px]">
+              <thead>
+                <tr class="border-b border-default">
+                  <th
+                    scope="col"
+                    class="px-4 py-2 text-left text-xs font-semibold uppercase tracking-wide text-body-subtle"
+                  >
+                    Phần thi
+                  </th>
+                  <th scope="col" class="px-4 py-2 text-left">
+                    <span class="sr-only">Tiến độ</span>
+                  </th>
+                  <th
+                    scope="col"
+                    class="px-4 py-2 text-right text-xs font-semibold uppercase tracking-wide text-body-subtle"
+                  >
+                    Điểm
+                  </th>
+                  <th
+                    scope="col"
+                    class="px-4 py-2 text-right text-xs font-semibold uppercase tracking-wide text-body-subtle"
+                  >
+                    Đúng
+                  </th>
+                  <th
+                    scope="col"
+                    class="px-4 py-2 text-right text-xs font-semibold uppercase tracking-wide text-body-subtle"
+                  >
+                    Sai
+                  </th>
+                  <th
+                    scope="col"
+                    class="px-4 py-2 text-right text-xs font-semibold uppercase tracking-wide text-body-subtle"
+                  >
+                    Bỏ qua
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (s of sectionStats(); track s.id) {
+                  <ol-table-row>
+                    <td class="px-4 py-3 text-sm font-semibold text-heading">{{ s.name }}</td>
+                    <td class="px-4 py-3">
+                      <ol-progress
+                        [progress]="s.percent"
+                        color="brand"
+                        size="base"
+                        class="block w-32 sm:w-48"
+                      />
+                    </td>
+                    <td class="px-4 py-3 text-right text-sm font-bold text-fg-brand">
+                      {{ fmt1(s.earned) }}
+                    </td>
+                    <td class="px-4 py-3 text-right text-sm text-body">{{ s.correct }}</td>
+                    <td class="px-4 py-3 text-right text-sm text-body">{{ s.wrong }}</td>
+                    <td class="px-4 py-3 text-right text-sm text-body">
+                      {{ s.unanswered }}
+                    </td>
+                  </ol-table-row>
+                }
+              </tbody>
+            </ol-table>
+          </div>
+        </section>
+      }
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <ol-button color="brand" (btnClick)="viewDetail()">
+          <ol-icon leftIcon name="solar_magnifier_linear" size="sm" />
+          Xem chi tiết
+        </ol-button>
+        <ol-button color="secondary" (btnClick)="redo()">
+          <ol-icon leftIcon name="solar_refresh_bold_duotone" size="sm" />
+          Làm lại
+        </ol-button>
+      </div>
+    </div>
+  } @else {
+    <div class="@container mx-auto w-full max-w-5xl">
+      <app-page-state
+        class="block py-10"
+        state="empty"
+        emptyIcon="solar:document-text-bold-duotone"
+        emptyTitle="Chưa có kết quả"
+        emptyDescription="Bài kiểm tra này chưa được nộp. Hãy vào màn làm bài và nộp bài để xem kết quả tổng quan."
+      />
+    </div>
+  }
+</div>
+
+<!-- Modal hướng dẫn (SC01) — mở lại khi bấm "Làm lại". -->
+<app-test-guide-modal [(isOpen)]="guideOpen" (start)="startRedo()" />

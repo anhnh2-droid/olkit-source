@@ -96,6 +96,15 @@
     "answered": 13,
     "minutesLeft": 42
   },
+  "oneSectionTest": {
+    "testId": "TOANTHPT-2",
+    "title": "Đề kiểm tra 15 phút - THPT Nguyễn Khuyến - An Giang năm 25-26",
+    "duration": 15,
+    "hashtags": [
+      "tinh:89",
+      "nhom:CUOI_HK1"
+    ]
+  },
   "sections": [
     {
       "id": "s1",
