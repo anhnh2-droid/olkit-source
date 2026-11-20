@@ -86,8 +86,8 @@ Ngày: 2026-11-20. Nhánh: `QLSP` (HEAD `fb8add61`, đã push). Không merge `ma
     bỏ qua = unanswered; thời gian = submittedAt − startedAt (phút).
   - Bảng "Kết quả theo từng phần" (CHỈ khi nhiều phần): cột Phần thi | thanh progress |
     Điểm | Đúng | Sai | Bỏ qua. Mỗi hàng = 1 phần: tên phần; thanh bar = earned/total
-    điểm của phần, màu brand (xanh như ảnh); Điểm = điểm đạt được của phần, 1 chữ số
-    thập phân; Đúng/Sai/Bỏ qua = số câu trong phần. Số liệu tính từ questions theo
+    điểm của phần, màu brand (xanh như ảnh); Điểm = điểm đạt được của phần, theo luật fmtPoints (số nguyên giữ nguyên, số lẻ 1 thập
+    phân — như sidebar v2); Đúng/Sai/Bỏ qua = số câu trong phần. Số liệu tính từ questions theo
     sectionId (không thêm field mới vào `TestResult`).
   - 1 phần: giống hệt, BỎ bảng "Kết quả theo từng phần".
   - Nút: chính "Xem chi tiết" (brand) → `result/detail`; phụ "Làm lại" (outline) →
@@ -100,7 +100,7 @@ Ngày: 2026-11-20. Nhánh: `QLSP` (HEAD `fb8add61`, đã push). Không merge `ma
 
 - Chi tiết (v2 hiện tại: top bar sáng + sidebar + thẻ câu) THÊM footer
   `question-navigator` ở dưới cùng (như màn làm bài): 1 phần → vòng tròn phẳng;
-  nhiều phần → tab phần + vòng tròn phần đang chọn. Bấm ô → cuộn tới câu (như hiện
+  nhiều phần → liệt kê 1 hàng (nhãn phần + vòng tròn). Bấm ô → cuộn tới câu (như hiện
   tại ở sidebar).
 - Trạng thái ô ở footer chi tiết (6 trạng thái): đúng / sai / đúng đang chọn /
   sai đang chọn / đúng đã lưu / sai đã lưu.
@@ -132,8 +132,8 @@ Ngày: 2026-11-20. Nhánh: `QLSP` (HEAD `fb8add61`, đã push). Không merge `ma
 
 - Spec cho component mới/sửa; typecheck+lint+unit+build 100% xanh;
   `check:onluyenv4-structure`; browser thật 1440 + 390, luồng đầy đủ cả 2 trường hợp
-  (đề 2 phần + đề 1 phần): danh sách → modal → làm bài (header có tên đề; footer tab
-  phần / phẳng) → pop-up nộp (đủ 3 hàng số liệu, 2 nút) → tổng quan (đủ 4 chip, bảng
+  (đề 2 phần + đề 1 phần): danh sách → modal → làm bài (header có tên đề; footer liệt
+  kê 1 hàng / phẳng) → pop-up nộp (đủ 3 hàng số liệu, 2 nút) → tổng quan (đủ 4 chip, bảng
   phần chỉ khi nhiều phần; nút Thoát / Làm lại / Xem chi tiết) → chi tiết (footer
   6 trạng thái, bấm ô cuộn đúng câu); 0 console.error; screenshot soi bằng mắt;
   commit local trên QLSP (không push, không merge master).
