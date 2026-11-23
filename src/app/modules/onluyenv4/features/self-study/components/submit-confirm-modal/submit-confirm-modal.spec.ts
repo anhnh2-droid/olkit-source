@@ -91,4 +91,14 @@ describe('SubmitConfirmModal', () => {
     expect(host.open()).toBe(false);
     expect(host.confirms).toBe(0);
   });
+
+  it('số "chưa làm" màu đỏ (text-fg-danger), 2 số còn lại giữ nguyên (user 2026-11-23 16:43)', () => {
+    open();
+    const dds = [...el.querySelectorAll('dd')];
+    expect(dds.map((d) => d.textContent?.trim())).toEqual(['3', '21', '24']);
+    expect(dds[1].className).toContain('text-fg-danger');
+    expect(dds[1].className).not.toContain('text-heading');
+    expect(dds[0].className).toContain('text-heading');
+    expect(dds[2].className).toContain('text-heading');
+  });
 });

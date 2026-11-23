@@ -157,4 +157,12 @@ describe('PlayerHeader', () => {
     ).click();
     expect(exits).toBe(1);
   });
+
+  it('mobile (< sm): hàng 2 ẩn — header chỉ còn back + đồng hồ + Nộp bài (user 2026-11-23 16:42)', () => {
+    const el = render().nativeElement as HTMLElement;
+    const row2 = el.querySelector('header p:last-of-type') as HTMLElement;
+    // jsdom không đánh giá media query — khóa bằng class responsive.
+    expect(row2.className).toContain('hidden');
+    expect(row2.className).toContain('sm:flex');
+  });
 });
