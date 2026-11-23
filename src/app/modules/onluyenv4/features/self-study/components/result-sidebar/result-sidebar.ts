@@ -1,7 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { OlButton, type ButtonColor } from '@edmicro/olkit/button'
-import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
-import { solar_printer_linear } from '@edmicro/olkit-icons/solar';
 import type { ReviewCellStatus } from '../../../../shared/models/test.types';
 
 /** Thống kê một phần thi. */
@@ -39,9 +37,6 @@ export interface ResultSidebarModel {
   grids: ResultGridSection[];
 }
 
-/** Loại in — đợt này chỉ toast "chưa hỗ trợ", tính năng in đầy đủ là hạng mục riêng. */
-export type PrintKind = 'test' | 'with-solutions' | 'with-key';
-
 interface GridCellView extends ResultGridCell {
   color: ButtonColor;
   label: string;
@@ -54,8 +49,8 @@ interface GridCellView extends ResultGridCell {
 /**
  * Sidebar màn kết quả — Stitch SC06 (Q1: chỉ lưới sidebar, KHÔNG footer):
  * thẻ trắng, điểm lớn căn giữa, điểm theo phần (chỉ dòng tên + điểm, BỎ
- * thanh tỉ lệ theo Q15), thống kê, lưới câu hỏi theo từng phần, legend,
- * link in.
+ * thanh tỉ lệ theo Q15), thống kê, lưới câu hỏi theo từng phần. Legend +
+ * link in đã bỏ theo Stitch (fidelity 2026-11-23) — in là hạng mục riêng.
  *
  * Lưới dùng `ol-button` vuông 32px — đúng `success` · sai `danger` · chưa
  * làm `light`; ô đang xem có ring brand, ô đã đánh dấu có chấm vàng góc
@@ -64,8 +59,7 @@ interface GridCellView extends ResultGridCell {
 @Component({
   selector: 'app-result-sidebar',
   standalone: true,
-  imports: [OlButton, OlIcon],
-  providers: [provideOlIcons({ solar_printer_linear })],
+  imports: [OlButton],
   templateUrl: './result-sidebar.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -75,7 +69,6 @@ export class ResultSidebar {
   /** Các câu bị lọc ra ở màn chi tiết — mờ 40% (Stitch SC06, Q14). */
   readonly dimStepIds = input<ReadonlySet<string>>(new Set());
   readonly select = output<string>();
-  readonly print = output<PrintKind>();
 
   protected readonly grids = computed<{ id: string; name: string; cells: GridCellView[] }[]>(() => {
     const current = this.currentStepId();

@@ -25,7 +25,6 @@ describe('PlayerHeader', () => {
       opts.title ?? 'Đề kiểm tra cuối học kì 1 - THPT Nguyễn Khuyến - An Giang năm 25-26',
     );
     fixture.componentRef.setInput('subjectName', 'Toán');
-    fixture.componentRef.setInput('examDate', '16/11/2026');
     fixture.componentRef.setInput('clock', opts.clock ?? formatClock(5397));
     if (opts.scoreLabel !== undefined) fixture.componentRef.setInput('scoreLabel', opts.scoreLabel);
     fixture.detectChanges();
@@ -37,31 +36,62 @@ describe('PlayerHeader', () => {
       b.textContent?.includes('Nộp bài'),
     ) as HTMLButtonElement;
 
-  it('đối chứng dương: mã hs + email thi, tên đề + môn + ngày thi, đồng hồ, Nộp bài', () => {
+  it('đối chứng dương: mã hs + email thi, môn + tên đề, đồng hồ, Nộp bài — không trạng thái, không ngày thi', () => {
     const el = render().nativeElement as HTMLElement;
     expect(el.textContent).toContain('hs1');
     expect(el.textContent).toContain('hs177@onluyen.edu.vn');
     expect(el.textContent).toContain('Đề kiểm tra cuối học kì 1');
-    expect(el.textContent).toContain('Toán · Ngày thi: 16/11/2026');
+    expect(el.textContent).toContain('Toán');
     const timer = el.querySelector('[role="timer"]');
     expect(timer?.textContent?.trim()).toBe('01:29:57');
     expect(timer?.getAttribute('aria-label')).toBe('Thời gian còn lại 01:29:57');
-    expect(el.textContent).toContain('Đang trực tuyến');
+    expect(el.textContent).not.toContain('Đang trực tuyến');
+    expect(el.textContent).not.toContain('Ngày thi');
     expect(submitButton(el)).toBeTruthy();
     expect(el.querySelector('header')?.className).toContain('bg-brand');
   });
 
-  it('tên đề ở hàng 2, trước môn, cắt ngắn khi dài — dấu ngăn cách là "·"', () => {
+  it('tên đề ở hàng 2, sau môn, cắt ngắn khi dài — môn semibold, ngăn cách "|" (user 2026-11-23 13:38)', () => {
     const el = render().nativeElement as HTMLElement;
     const row2 = el.querySelector('header p:last-of-type') as HTMLElement;
     expect(row2.textContent).toContain('Đề kiểm tra cuối học kì 1');
-    const titleSpan = row2.querySelector('span');
-    expect(titleSpan?.className).toContain('truncate');
-    // Tên đề đứng trước môn trong cùng hàng 2.
-    expect((row2.textContent ?? '').indexOf('Đề kiểm tra')).toBeLessThan(
-      (row2.textContent ?? '').indexOf('Toán ·'),
+    const titleSpan = [...row2.querySelectorAll('span')].find((s) =>
+      s.textContent?.includes('Đề kiểm tra'),
     );
-    expect(row2.textContent).not.toContain('|');
+    expect(titleSpan?.className).toContain('truncate');
+    // Môn đứng trước tên đề trong cùng hàng 2, ngăn cách bằng "|".
+    // (textContent nối các span không khoảng trắng: "Toán|Đề kiểm tra…".)
+    const text = row2.textContent ?? '';
+    expect(text.indexOf('Toán')).toBeLessThan(text.indexOf('|'));
+    expect(text.indexOf('|')).toBeLessThan(text.indexOf('Đề kiểm tra'));
+    expect(row2.textContent).not.toContain('Ngày thi');
+    // Tên môn semi bold; hàng 2 thụt pl-12 để thẳng dưới mã hs (căn trái tạm).
+    const subjectSpan = [...row2.querySelectorAll('span')].find((s) =>
+      s.textContent?.includes('Toán'),
+    );
+    expect(subjectSpan?.className).toContain('font-semibold');
+    expect(row2.className).toContain('pl-12');
+  });
+
+  it('bên phải (attempt): thứ tự đồng hồ → toàn màn hình → Nộp bài; đồng hồ text thường, không box', () => {
+    const el = render().nativeElement as HTMLElement;
+    const timer = el.querySelector('[role="timer"]') as HTMLElement;
+    // Đồng hồ chỉ là text thường: không nền box, không bo pill.
+    expect(timer.className).not.toContain('bg-brand-800');
+    expect(timer.className).not.toContain('rounded-md');
+    const fullscreenBtn = el.querySelector(
+      'button[aria-label="Toàn màn hình"]',
+    ) as HTMLButtonElement;
+    const submitBtn = submitButton(el);
+    expect(
+      timer.compareDocumentPosition(fullscreenBtn) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      fullscreenBtn.compareDocumentPosition(submitBtn) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    // Nộp bài là nút cuối cùng bên phải.
+    const rightGroup = submitBtn.closest('div') as HTMLElement;
+    expect(rightGroup.lastElementChild?.textContent).toContain('Nộp bài');
   });
 
   it('nút Nộp luôn bật — bấm phát submit ngay cả khi chưa qua 2/3 thời gian (Q8: toast vàng do trang lo)', () => {

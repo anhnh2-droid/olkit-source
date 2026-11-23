@@ -24,7 +24,6 @@ import { PageState } from '../../../../shared/components/page-state/page-state';
 import { QuestionView } from '../../components/question-view/question-view';
 import {
   ResultSidebar,
-  type PrintKind,
   type ResultSidebarModel,
 } from '../../components/result-sidebar/result-sidebar';
 import {
@@ -44,8 +43,9 @@ export type ReviewFilter = 'all' | 'correct' | 'wrong' | 'unanswered' | 'flagged
  *
  * Stitch SC06 (Q1: CHỈ lưới sidebar, KHÔNG footer): top bar sáng (Quay lại
  * + tên đề) + sidebar trái (điểm /10, điểm theo phần, thống kê, lưới câu hỏi
- * theo phần, legend, link in) + cột chi tiết (chip lọc dính dưới top bar,
- * tiêu đề phần, từng câu có điểm x/y, trạng thái đúng/sai, lời giải).
+ * theo phần — legend + link in đã bỏ theo Stitch, fidelity 2026-11-23) +
+ * cột chi tiết (chip lọc dính dưới top bar, tiêu đề phần, từng câu có điểm
+ * x/y, trạng thái đúng/sai, lời giải).
  * Mobile: thẻ tóm tắt + nút "Xem thống kê" mở sidebar (Q14).
  *
  * Kết quả đọc từ snapshot `TestSessionStore.result()` — chỉ có khi vừa nộp
@@ -55,8 +55,7 @@ export type ReviewFilter = 'all' | 'correct' | 'wrong' | 'unanswered' | 'flagged
  * Số liệu sidebar tính từ data thật (không copy số ảnh mẫu): điểm /10, đúng/
  * sai/chưa làm, thời gian làm bài (nộp − bắt đầu), tốc độ (câu đã trả lời /
  * phút), độ chính xác. "Tổng điểm đạt x/y" (Q13, không hậu tố "điểm"). In đề
- * đợt này chỉ toast "chưa hỗ trợ" — tính năng in đầy đủ (print stylesheet
- * theo từng loại) là hạng mục riêng.
+ * là hạng mục riêng sau này — sidebar hiện không có link in.
  */
 @Component({
   selector: 'app-test-result',
@@ -240,11 +239,6 @@ export class TestResult implements AfterViewInit, OnDestroy {
   /** Quay lại: về màn kết quả tổng quan. */
   exit(): void {
     void this.router.navigate(['/onluyenv4/self-study/tests', this.testId, 'result']);
-  }
-
-  /** In đề — đợt này chưa hỗ trợ, báo rõ thay vì im lặng. */
-  onPrint(_kind: PrintKind): void {
-    this.notify.info('Chưa hỗ trợ in trong bản xem trước');
   }
 
   /** Cuộn tới câu — bấm ô trong lưới sidebar. */

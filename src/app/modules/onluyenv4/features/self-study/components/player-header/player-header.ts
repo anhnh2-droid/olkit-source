@@ -7,9 +7,13 @@ import { EXAM_STUDENT } from '../../../../shared/models/exam-student';
 export type ExamHeaderMode = 'attempt' | 'result';
 
 /**
- * Header thi — navy 2 hàng, theo thiết kế Stitch SC02:
- * hàng 1: mã hs + chip email · đồng hồ · Đang trực tuyến · Nộp bài ·
- * toàn màn hình; hàng 2: tên đề · môn · ngày thi (dấu "·" ngăn cách).
+ * Header thi — navy 2 hàng, theo thiết kế Stitch SC02 (bố cục user chốt
+ * 2026-11-23, cập nhật 13:38 cùng ngày): trái hàng 1: ← · mã hs + chip email;
+ * trái hàng 2: môn (semibold) | tên đề (dấu "|" ngăn cách, truncate 1 dòng —
+ * KHÔNG còn ngày thi), thụt `pl-12` để tên môn thẳng dưới mã hs; phải
+ * (thứ tự): đồng hồ text thường (không box) · toàn màn hình · Nộp bài
+ * (trắng, cuối cùng). Pill trạng thái "Đang trực tuyến" đã bỏ hẳn (2026-11-23).
+ * Dấu "|" CHỈ dùng ở dòng 2 header này — tiêu đề câu SC02/SC06 vẫn không "|".
  *
  * Nút Nộp LUÔN bật: bấm trước mốc 2/3 thời gian thì trang hiện toast vàng
  * "Bạn có thể nộp bài sau … nữa." (Stitch Q8) thay cho tooltip + nút khoá
@@ -37,12 +41,10 @@ export type ExamHeaderMode = 'attempt' | 'result';
 })
 export class PlayerHeader {
   readonly mode = input<ExamHeaderMode>('attempt');
-  /** Tên đề — hàng 2, trước môn (user chốt Q4 2026-11-20). */
+  /** Tên đề — hàng 2, sau môn (user chốt 2026-11-23: môn · tên đề). */
   readonly title = input<string>('');
-  /** Môn của đề — hàng 2. */
+  /** Môn của đề — hàng 2, trước tên đề. */
   readonly subjectName = input<string>('');
-  /** Ngày thi dd/MM/yyyy — hàng 2. */
-  readonly examDate = input<string>('');
   /** Đồng hồ đếm ngược, dạng HH:MM:SS (chỉ `attempt`). */
   readonly clock = input<string>('--:--:--');
   /** Điểm đạt được, vd "14/44 điểm" (chỉ `result`). */

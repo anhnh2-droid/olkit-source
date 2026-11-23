@@ -148,6 +148,30 @@ describe('QuestionNavigator', () => {
     expect(labels).toEqual(['1', '2', '3']);
   });
 
+  it('nhãn phần xanh nhạt giống nhãn phần trong nội dung (fidelity 2026-11-23)', () => {
+    const multi = [q(0, StepStatus.Todo), q(1, StepStatus.Doing), q(2, StepStatus.Todo, 's2', 'Phần 2')];
+    const fixture = render(multi);
+    const el = fixture.nativeElement as HTMLElement;
+    // Dải thu gọn: nhãn phần là button "Tới Phần N".
+    const stripLabel = el.querySelector('button[aria-label="Tới Phần 1"]') as HTMLElement;
+    expect(hasClass(stripLabel, 'bg-brand-soft')).toBe(true);
+    expect(hasClass(stripLabel, 'text-fg-brand-strong')).toBe(true);
+    expect(hasClass(stripLabel, 'bg-neutral-tertiary')).toBe(false);
+    // Sheet "Mở rộng": nhãn phần là span trong hàng của phần.
+    const expand = [...el.querySelectorAll('button')].find((b) =>
+      b.textContent?.includes('Mở rộng'),
+    ) as HTMLButtonElement;
+    expand.click();
+    fixture.detectChanges();
+    const sheet = el.querySelector('[aria-label="Danh sách câu hỏi theo phần"]') as HTMLElement;
+    const sheetLabel = [...sheet.querySelectorAll('span')].find(
+      (s) => s.textContent?.trim() === 'Phần 1',
+    ) as HTMLElement;
+    expect(hasClass(sheetLabel, 'bg-brand-soft')).toBe(true);
+    expect(hasClass(sheetLabel, 'text-fg-brand-strong')).toBe(true);
+    expect(hasClass(sheetLabel, 'bg-neutral-tertiary')).toBe(false);
+  });
+
   it('một phần thì không hiện nhãn phần', () => {
     const el: HTMLElement = render(questions).nativeElement;
     expect(sectionLabels(el)).toEqual([]);

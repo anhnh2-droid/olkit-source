@@ -100,7 +100,8 @@ describe('TestResult', () => {
     expect(sidebar().textContent).toContain('Phần 2');
     expect(sidebar().textContent).toContain('2/44');
     expect(sidebar().textContent).toContain('0/4');
-    expect(sidebar().textContent).toContain('In đề');
+    // Stitch SC06 không có link in (fidelity 2026-11-23).
+    expect(sidebar().textContent).not.toContain('In đề');
     const aria = [...sidebar().querySelectorAll('[role="listitem"] button')].map((b) =>
       b.getAttribute('aria-label'),
     );
@@ -201,17 +202,6 @@ describe('TestResult', () => {
     fixture.detectChanges();
     expect(cmp.reportOpen()).toBe(true);
     expect(cmp.reportTarget()?.stepIndex).toBe(0);
-  });
-
-  it('bấm "In đề" thì toast chưa hỗ trợ in', () => {
-    setup(true);
-    const notify = TestBed.inject(NotifyService);
-    const info = vi.spyOn(notify, 'info');
-    const btn = [...sidebar().querySelectorAll('button')].find((b) =>
-      b.textContent?.trim().startsWith('In đề'),
-    ) as HTMLElement;
-    btn.click();
-    expect(info).toHaveBeenCalledWith('Chưa hỗ trợ in trong bản xem trước');
   });
 
   it('nút Quay lại về màn kết quả tổng quan', () => {

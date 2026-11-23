@@ -48,7 +48,7 @@
           @if (showLabels()) {
             <button
               type="button"
-              class="h-8 shrink-0 cursor-pointer whitespace-nowrap rounded-md bg-neutral-tertiary px-2 text-xs font-medium text-heading hover:bg-brand-softer"
+              class="h-8 shrink-0 cursor-pointer whitespace-nowrap rounded-md bg-brand-soft px-2 text-xs font-medium text-fg-brand-strong hover:bg-brand-softer"
               [attr.aria-label]="'Tới ' + group.name"
               (click)="select.emit(group.cells[0].stepId)"
             >
@@ -80,7 +80,7 @@
       @for (group of groups(); track group.id) {
         <div class="flex flex-wrap items-center gap-1.5">
           <span
-            class="mr-1 inline-flex h-8 shrink-0 items-center rounded-md bg-neutral-tertiary px-2 text-xs font-medium text-heading"
+            class="mr-1 inline-flex h-8 shrink-0 items-center rounded-md bg-brand-soft px-2 text-xs font-medium text-fg-brand-strong"
           >
             {{ group.name }}
           </span>

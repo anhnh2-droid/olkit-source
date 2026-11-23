@@ -35,7 +35,11 @@ import { TestSessionStore } from '../../../../core/services/test-session.store';
  * nền pháo hoa 4 góc + căn giữa dọc (md), màu Duolingo hardcode (Q3 — CHỈ
  * màn này, ngoài token DS), nút 3D (Q18 — `<button>` thường vì `ol-button`
  * không có biến thể 3D), "Chưa làm" thay "Bỏ qua" (Q12), cột Điểm "x/y"
- * (Q13), câu động viên theo điểm (Q17).
+ * (Q13), câu động viên theo điểm (Q17). Mascot `result-mascot.svg` = đúng
+ * file `happy.svg`/`Frame_2610008` user gửi, KHÔNG còn vòng tròn trắng sau
+ * mascot (2026-11-23); mascot + pháo hoa + confetti chuyển động bằng CSS
+ * keyframes trong `test-result-overview.css` (tôn trọng
+ * `prefers-reduced-motion`).
  *
  * Kết quả đọc từ snapshot `TestSessionStore.result()` — chỉ có khi vừa nộp
  * trong phiên này. Vào thẳng link hoặc tải lại trang thì snapshot mất, màn
@@ -67,6 +71,7 @@ import { TestSessionStore } from '../../../../core/services/test-session.store';
     }),
   ],
   templateUrl: './test-result-overview.html',
+  styleUrl: './test-result-overview.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TestResultOverview {

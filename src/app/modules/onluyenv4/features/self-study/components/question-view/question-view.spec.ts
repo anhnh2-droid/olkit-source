@@ -86,11 +86,11 @@ describe('QuestionView', () => {
   /** Icon trạng thái ở tiêu đề (màn kết quả) — bold 20px, Stitch SC06. */
   const statusIconName = (fixture: ComponentFixture<QuestionView>) => iconNames(fixture)[0] ?? '';
 
-  it('đối chứng dương: số câu + điểm, mã câu, bốn đáp án radio trần A–D', () => {
+  it('đối chứng dương: số câu + điểm, bốn đáp án radio trần A–D — màn làm bài KHÔNG hiện mã câu (Stitch SC02)', () => {
     const el: HTMLElement = render(detail()).nativeElement;
     expect(el.textContent).toContain('Câu 1');
     expect(el.textContent).toContain('(2 điểm)');
-    expect(el.textContent).toContain('#13531556');
+    expect(el.textContent).not.toContain('#13531556');
     expect(el.querySelectorAll('input[type="radio"]')).toHaveLength(4);
     expect(el.querySelectorAll('ol-checkbox-radio-form').length).toBe(4);
   });
@@ -215,7 +215,7 @@ describe('QuestionView', () => {
     expect(el.textContent).not.toContain('Giải đáp');
   });
 
-  it('màn kết quả: tiêu đề có khoảng trắng giữa mã câu và (Điểm số: …) — h2 flex + gap', () => {
+  it('màn kết quả: tiêu đề "Câu 1 #… (Điểm số: …)", không dấu "|" — h2 flex + gap', () => {
     const q = detail({ correctOptionId: '3', explanation: 'S₁₅ = 240.', earnedPoints: 2 });
     const el: HTMLElement = render(q, '3', 'review').nativeElement;
     const h2 = el.querySelector('h2') as HTMLElement;
@@ -223,13 +223,18 @@ describe('QuestionView', () => {
     expect(h2.className).toContain('gap-x-2');
     expect(h2.textContent).toContain('#13531556');
     expect(h2.textContent).toContain('(Điểm số: 2/2)');
+    expect(h2.textContent).not.toContain('|');
   });
 
-  it('làm bài: tiêu đề có khoảng trắng giữa "Câu 1 |" và (2 điểm) — h2 flex + gap', () => {
+  it('làm bài: tiêu đề "Câu 1 (2 điểm)", không mã câu, không dấu "|" — h2 flex + gap', () => {
     const el: HTMLElement = render(detail()).nativeElement;
     const h2 = el.querySelector('h2') as HTMLElement;
     expect(h2.className).toContain('flex');
     expect(h2.className).toContain('gap-x-2');
+    expect(h2.textContent).toContain('Câu 1');
+    expect(h2.textContent).toContain('(2 điểm)');
+    expect(h2.textContent).not.toContain('|');
+    expect(el.textContent).not.toContain('#13531556');
   });
 
   it('màn kết quả: màu (Điểm số: x/y) theo trạng thái — đủ điểm xanh, 0 điểm đỏ, đúng một phần chữ thường', () => {

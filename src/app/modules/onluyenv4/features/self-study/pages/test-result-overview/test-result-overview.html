@@ -5,6 +5,11 @@
   <button> thường vì ol-button không có biến thể 3D), "Chưa làm" thay
   "Bỏ qua" (Q12), cột Điểm "x/y" (Q13). Số liệu tính từ data thật.
   Bảng theo phần CHỈ hiện khi đề nhiều phần.
+  Mascot `result-mascot.svg` = đúng file `happy.svg`/`Frame_2610008` user
+  gửi (2026-11-23), KHÔNG còn vòng tròn trắng sau mascot — cú nằm trực
+  tiếp trên nền trang. Mascot + pháo hoa + confetti chuyển động vui vẻ
+  bằng CSS keyframes (`test-result-overview.css`, tôn trọng
+  `prefers-reduced-motion`).
 -->
 <div class="relative flex min-h-[calc(100dvh-2rem)] flex-col">
   <header
@@ -32,7 +37,7 @@
         height="160"
         viewBox="0 0 160 160"
         fill="none"
-        class="absolute left-[5%] top-24 hidden opacity-55 lg:block"
+        class="firework firework-1 absolute left-[5%] top-24 hidden opacity-55 lg:block"
       >
         <circle cx="80" cy="80" r="4" fill="#F59E0B"></circle>
         <g stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round">
@@ -54,7 +59,7 @@
         height="140"
         viewBox="0 0 160 160"
         fill="none"
-        class="absolute right-[6%] top-28 hidden opacity-50 lg:block"
+        class="firework firework-2 absolute right-[6%] top-28 hidden opacity-50 lg:block"
       >
         <circle cx="80" cy="80" r="4" fill="#0EA5E9"></circle>
         <g stroke="#0EA5E9" stroke-width="2.5" stroke-linecap="round">
@@ -75,7 +80,7 @@
         height="110"
         viewBox="0 0 120 120"
         fill="none"
-        class="absolute bottom-20 left-[8%] hidden opacity-45 md:block"
+        class="firework firework-3 absolute bottom-20 left-[8%] hidden opacity-45 md:block"
       >
         <g stroke="#10B981" stroke-width="2.2" stroke-linecap="round">
           <line x1="60" y1="18" x2="60" y2="34"></line>
@@ -94,7 +99,7 @@
         height="120"
         viewBox="0 0 120 120"
         fill="none"
-        class="absolute bottom-24 right-[7%] hidden opacity-45 md:block"
+        class="firework firework-4 absolute bottom-24 right-[7%] hidden opacity-45 md:block"
       >
         <g stroke="#8B5CF6" stroke-width="2.2" stroke-linecap="round">
           <line x1="60" y1="18" x2="60" y2="34"></line>
@@ -113,7 +118,7 @@
         height="24"
         viewBox="0 0 24 24"
         fill="none"
-        class="absolute left-[14%] top-64 hidden rotate-12 text-[#0EA5E9]/45 md:block"
+        class="confetti confetti-1 absolute left-[14%] top-64 hidden rotate-12 text-[#0EA5E9]/45 md:block"
       >
         <path
           d="M4 18C7 10 14 14 20 6"
@@ -127,7 +132,7 @@
         height="24"
         viewBox="0 0 24 24"
         fill="none"
-        class="absolute right-[14%] top-60 hidden -rotate-12 text-[#F59E0B]/50 md:block"
+        class="confetti confetti-2 absolute right-[14%] top-60 hidden -rotate-12 text-[#F59E0B]/50 md:block"
       >
         <path
           d="M4 18C7 10 14 14 20 6"
@@ -144,10 +149,6 @@
       <!-- Mascot + tia sáng + lời động viên + tên đề -->
       <section class="flex flex-col items-center gap-2 text-center md:self-end">
         <div class="relative inline-flex items-center justify-center px-10">
-          <div
-            class="pointer-events-none absolute inset-0 m-auto h-44 w-44 rounded-full border border-[#FDE68A] bg-white/80 shadow-sm"
-            aria-hidden="true"
-          ></div>
           <svg
             width="36"
             height="36"
@@ -182,7 +183,7 @@
             src="assets/images/onluyenv4/result-mascot.svg"
             alt=""
             aria-hidden="true"
-            class="relative h-36 w-44 object-contain"
+            class="result-mascot relative h-36 w-44 object-contain"
           />
         </div>
         <p class="text-2xl font-bold text-[#e59300]">{{ motivation() }}</p>

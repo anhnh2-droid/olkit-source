@@ -60,7 +60,7 @@ describe('ResultSidebar', () => {
     return fixture;
   }
 
-  it('đối chứng dương: thẻ trắng, điểm lớn căn giữa, điểm theo phần, thống kê, lưới 2 phần, legend, 3 link in', () => {
+  it('đối chứng dương: thẻ trắng, điểm lớn căn giữa, điểm theo phần, thống kê, lưới 2 phần — KHÔNG legend, KHÔNG link in (Stitch SC06)', () => {
     const el: HTMLElement = render().nativeElement;
     const aside = el.querySelector('aside') as HTMLElement;
     expect(aside.className).toContain('bg-neutral-primary');
@@ -79,13 +79,16 @@ describe('ResultSidebar', () => {
     expect(el.textContent).toContain('0.6 câu/phút');
     expect(el.textContent).toContain('88%');
     expect(el.textContent).toContain('Danh sách câu hỏi');
-    expect(el.textContent).toContain('Làm đúng');
-    expect(el.textContent).toContain('Làm sai');
-    expect(el.textContent).toContain('Chưa làm');
+    // Stitch SC06 không có legend (fidelity 2026-11-23): trạng thái câu chỉ
+    // thể hiện bằng màu ô trong lưới, không có dòng chú thích riêng.
+    expect(el.textContent).not.toContain('Làm đúng');
+    expect(el.textContent).not.toContain('Làm sai');
+    expect(el.textContent).not.toContain('Chưa làm');
     expect(el.textContent).not.toContain('Bỏ qua');
-    expect(el.textContent).toContain('In đề');
-    expect(el.textContent).toContain('In đề và lời giải');
-    expect(el.textContent).toContain('In đề và bảng đáp án');
+    // Stitch SC06 không có link in — in là hạng mục riêng sau này.
+    expect(el.textContent).not.toContain('In đề');
+    expect(el.textContent).not.toContain('In đề và lời giải');
+    expect(el.textContent).not.toContain('In đề và bảng đáp án');
   });
 
   it('lưới câu hỏi: 5 ô 32px, nhãn trạng thái đúng/sai/chưa làm theo từng ô', () => {
@@ -149,14 +152,4 @@ describe('ResultSidebar', () => {
     expect(selected).toBe('t~1');
   });
 
-  it('bấm "In đề" phát print đúng loại', () => {
-    const fixture = render();
-    let kind = '';
-    fixture.componentInstance.print.subscribe((k) => (kind = k));
-    const btn = [...fixture.nativeElement.querySelectorAll('button')].find((b: HTMLElement) =>
-      b.textContent?.includes('In đề và lời giải'),
-    ) as HTMLElement;
-    btn.click();
-    expect(kind).toBe('with-solutions');
-  });
 });

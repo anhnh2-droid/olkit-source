@@ -1,7 +1,8 @@
 <!--
   Sidebar màn kết quả — Stitch SC06: thẻ trắng, điểm lớn căn giữa,
   điểm theo phần (chỉ dòng tên + điểm, BỎ thanh tỉ lệ theo Q15),
-  thống kê, lưới câu hỏi theo từng phần, legend, link in.
+  thống kê, lưới câu hỏi theo từng phần. Legend + link in đã bỏ theo
+  Stitch (fidelity 2026-11-23) — in là hạng mục riêng sau này.
 -->
 <aside class="flex flex-col gap-4 rounded-md border border-default bg-neutral-primary p-5 shadow-xs">
   <div class="border-b border-default pb-4 text-center">
@@ -68,48 +69,4 @@
     }
   </div>
 
-  <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-body">
-    <span class="inline-flex items-center gap-1.5">
-      <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-success" aria-hidden="true"></span>
-      Làm đúng
-    </span>
-    <span class="inline-flex items-center gap-1.5">
-      <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-danger" aria-hidden="true"></span>
-      Làm sai
-    </span>
-    <span class="inline-flex items-center gap-1.5">
-      <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-neutral-400" aria-hidden="true"></span>
-      Chưa làm
-    </span>
-  </div>
-
-  <div class="flex flex-col gap-1 border-t border-default pt-3">
-    <ol-button
-      color="ghost"
-      size="sm"
-      class="[&>button]:justify-start"
-      (btnClick)="print.emit('test')"
-    >
-      <ol-icon leftIcon name="solar:printer-linear" size="sm" />
-      In đề
-    </ol-button>
-    <ol-button
-      color="ghost"
-      size="sm"
-      class="[&>button]:justify-start"
-      (btnClick)="print.emit('with-solutions')"
-    >
-      <ol-icon leftIcon name="solar:printer-linear" size="sm" />
-      In đề và lời giải
-    </ol-button>
-    <ol-button
-      color="ghost"
-      size="sm"
-      class="[&>button]:justify-start"
-      (btnClick)="print.emit('with-key')"
-    >
-      <ol-icon leftIcon name="solar:printer-linear" size="sm" />
-      In đề và bảng đáp án
-    </ol-button>
-  </div>
 </aside>

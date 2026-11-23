@@ -98,6 +98,22 @@ describe('TestResultOverview', () => {
     expect(el.textContent).toContain('Cố gắng thêm ở lần sau nhé!');
   });
 
+  it('mascot + pháo hoa chuyển động vui vẻ; KHÔNG còn vòng tròn trắng sau mascot (2026-11-23)', () => {
+    setup(true);
+    // Mascot: đúng file happy.svg/Frame_2610008 (đã dùng), class animation
+    // nhún nhảy áp trên chính <img>.
+    const mascot = el.querySelector('img[src*="result-mascot.svg"]') as HTMLElement;
+    expect(mascot).not.toBeNull();
+    expect(mascot.className).toContain('result-mascot');
+    // Vòng tròn trắng (đĩa bg-white/80 + viền #FDE68A) đã bỏ hẳn.
+    expect(el.querySelector('.bg-white\\/80')).toBeNull();
+    expect(el.querySelector('.border-\\[\\#FDE68A\\]')).toBeNull();
+    // Pháo hoa 4 góc + 2 dải confetti có class animation (keyframes trong
+    // test-result-overview.css; computed style kiểm ở browser thật).
+    expect(el.querySelectorAll('.firework')).toHaveLength(4);
+    expect(el.querySelectorAll('.confetti')).toHaveLength(2);
+  });
+
   it('câu động viên đổi theo điểm: <5 cố gắng, 5–<8 tốt lắm, ≥8 xuất sắc (Q17)', () => {
     setup(true);
     expect(motivation()).toBe('Cố gắng thêm ở lần sau nhé!');

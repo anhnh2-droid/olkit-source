@@ -12,7 +12,7 @@
         }
       </span>
       <h2 class="flex flex-wrap items-center gap-x-2 text-sm font-bold text-heading">
-        Câu {{ question().stepIndex + 1 }} |
+        Câu {{ question().stepIndex + 1 }}
         <span class="font-normal text-body-subtle">#{{ question().numberQuestion }}</span>
         <span [class]="scoreClass()">(Điểm số: {{ earnedLabel() }})</span>
       </h2>
@@ -36,10 +36,9 @@
       </div>
     } @else {
       <h2 class="flex flex-wrap items-center gap-x-2 text-sm font-bold text-heading">
-        Câu {{ question().stepIndex + 1 }} |
+        Câu {{ question().stepIndex + 1 }}
         <span class="text-fg-danger">({{ question().points }} điểm)</span>
       </h2>
-      <span class="text-sm text-body-subtle">#{{ question().numberQuestion }}</span>
       <div class="ms-auto flex flex-wrap items-center gap-3">
         @if (saveState() === 'saved') {
           <span class="inline-flex items-center gap-1 text-xs text-body-subtle">

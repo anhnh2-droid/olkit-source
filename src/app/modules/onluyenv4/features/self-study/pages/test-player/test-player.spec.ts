@@ -72,7 +72,11 @@ describe('TestPlayer', { timeout: 20_000 }, () => {
   it('đối chứng dương: header thi trong trang, 24 câu xếp dọc, câu 1 + câu 24', () => {
     setup();
     expect(headerEl().textContent).toContain('Toán');
-    expect(headerEl().textContent).toContain('Ngày thi:');
+    // Header mới (user 2026-11-23): hàng 2 = môn · tên đề, KHÔNG ngày thi,
+    // KHÔNG pill "Đang trực tuyến".
+    expect(headerEl().textContent).toContain('Đề kiểm tra cuối học kì 1');
+    expect(headerEl().textContent).not.toContain('Ngày thi:');
+    expect(headerEl().textContent).not.toContain('Đang trực tuyến');
     expect(cmp.clock()).toMatch(/^\d{2}:\d{2}:\d{2}$/);
     expect(cmp.questions()).toHaveLength(24);
     expect(cmp.details()).toHaveLength(24);
