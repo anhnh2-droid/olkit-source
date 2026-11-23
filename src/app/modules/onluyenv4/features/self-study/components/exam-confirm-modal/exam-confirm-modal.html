@@ -1,0 +1,8 @@
+<ol-modal [(isOpen)]="isOpen" [title]="title()" size="sm">
+  <p class="text-sm text-body">{{ description() }}</p>
+
+  <div footer>
+    <ol-button color="secondary" (btnClick)="isOpen.set(false)">{{ cancelText() }}</ol-button>
+    <ol-button color="brand" (btnClick)="confirm.emit()">{{ confirmText() }}</ol-button>
+  </div>
+</ol-modal>

@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { OlButton } from '@edmicro/olkit/button'
-import { OlTooltipDirective } from '@edmicro/olkit/tooltip';
 import { OlIcon } from '@edmicro/olkit-icons';;
 import { EXAM_STUDENT } from '../../../../shared/models/exam-student';
 
@@ -8,13 +7,16 @@ import { EXAM_STUDENT } from '../../../../shared/models/exam-student';
 export type ExamHeaderMode = 'attempt' | 'result';
 
 /**
- * Header thi — navy 2 hàng, theo ảnh trang thi kythi (user gửi 2026-11-16):
+ * Header thi — navy 2 hàng, theo thiết kế Stitch SC02:
  * hàng 1: mã hs + chip email · đồng hồ · Đang trực tuyến · Nộp bài ·
- * toàn màn hình; hàng 2: môn | ngày thi.
+ * toàn màn hình; hàng 2: tên đề · môn · ngày thi (dấu "·" ngăn cách).
  *
- * Nút Nộp KHOÁ tới khi qua 2/3 thời gian (người dùng chốt 2026-09-30).
- * Tooltip nằm trên lớp bọc chứ không trên nút: nút `disabled` không nhận sự
- * kiện chuột nên tooltip gắn vào nó không bao giờ hiện.
+ * Nút Nộp LUÔN bật: bấm trước mốc 2/3 thời gian thì trang hiện toast vàng
+ * "Bạn có thể nộp bài sau … nữa." (Stitch Q8) thay cho tooltip + nút khoá
+ * trước đây. Luật khóa 2/3 vẫn giữ ở `TestPlayer.submit()`.
+ *
+ * Đồng hồ KHÔNG đổi màu khi sắp hết giờ (Stitch không có cảnh báo — bỏ
+ * input `urgent` và cảnh báo icon đỏ ≤ 5 phút).
  *
  * Màn kết quả (`mode="result"`): thay đồng hồ + Nộp bằng điểm đạt được và nút
  * về danh sách đề; hàng 2 thêm "· Đã nộp".
@@ -26,7 +28,7 @@ export type ExamHeaderMode = 'attempt' | 'result';
 @Component({
   selector: 'app-player-header',
   standalone: true,
-  imports: [OlIcon, OlButton, OlTooltipDirective],
+  imports: [OlIcon, OlButton],
   templateUrl: './player-header.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   // Dính đỉnh + tràn ra mép cột (`-mx-4 -mt-4`): cột cha có `p-4`, desktop
@@ -43,10 +45,6 @@ export class PlayerHeader {
   readonly examDate = input<string>('');
   /** Đồng hồ đếm ngược, dạng HH:MM:SS (chỉ `attempt`). */
   readonly clock = input<string>('--:--:--');
-  /** Còn dưới 5 phút — đồng hồ đổi màu cảnh báo. */
-  readonly urgent = input<boolean>(false);
-  /** Rỗng = nộp được; có chữ = lý do đang khoá, hiện trong tooltip. */
-  readonly submitHint = input<string>('');
   /** Điểm đạt được, vd "14/44 điểm" (chỉ `result`). */
   readonly scoreLabel = input<string>('');
   readonly submit = output<void>();
@@ -58,9 +56,6 @@ export class PlayerHeader {
   /** Tài khoản thi mẫu — mã hs + email thi, khác tài khoản đăng nhập app. */
   protected readonly student = EXAM_STUDENT;
 
-  protected readonly clockIconClass = computed(() =>
-    this.urgent() ? 'shrink-0 text-fg-danger' : 'shrink-0 text-white',
-  );
   protected readonly exitLabel = computed(() =>
     this.mode() === 'result' ? 'Về danh sách đề' : 'Thoát bài làm',
   );

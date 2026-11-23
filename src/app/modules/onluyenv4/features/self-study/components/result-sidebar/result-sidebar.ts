@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { OlButton, type ButtonColor } from '@edmicro/olkit/button'
-import { OlIcon } from '@edmicro/olkit-icons';;
-import { OlProgress } from '@edmicro/olkit/progress';
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { solar_printer_linear } from '@edmicro/olkit-icons/solar';
 import type { ReviewCellStatus } from '../../../../shared/models/test.types';
 
 /** Thống kê một phần thi. */
@@ -19,6 +19,8 @@ export interface ResultGridCell {
   stepId: string;
   number: number;
   status: ReviewCellStatus;
+  /** Đã đánh dấu lúc làm bài — chấm vàng ở góc ô (Stitch SC06). */
+  saved?: boolean;
 }
 
 export interface ResultGridSection {
@@ -43,33 +45,42 @@ export type PrintKind = 'test' | 'with-solutions' | 'with-key';
 interface GridCellView extends ResultGridCell {
   color: ButtonColor;
   label: string;
+  /** Ô đang xem — vòng ring brand (Stitch SC06). */
+  current: boolean;
+  /** Ô bị lọc ra — mờ 40% (Stitch SC06, Q14). */
+  dimmed: boolean;
 }
 
 /**
- * Sidebar màn kết quả — theo ảnh mẫu (image-8): điểm lớn, điểm theo phần,
- * thống kê, lưới câu hỏi theo từng phần, legend, link in.
+ * Sidebar màn kết quả — Stitch SC06 (Q1: chỉ lưới sidebar, KHÔNG footer):
+ * thẻ trắng, điểm lớn căn giữa, điểm theo phần (chỉ dòng tên + điểm, BỎ
+ * thanh tỉ lệ theo Q15), thống kê, lưới câu hỏi theo từng phần, legend,
+ * link in.
  *
- * Thanh tiến trình theo phần: một màu cam (`warning`) duy nhất cho mọi phần —
- * khớp ảnh mẫu (image-8). Điểm thấp không phải lỗi nên không tô màu trạng thái
- * theo ngưỡng điểm.
- * Lưới dùng `ol-button` vuông 28px như dải vòng tròn ở màn làm bài
- * (question-navigator) — đúng `success` · sai `danger` · chưa làm `light`.
+ * Lưới dùng `ol-button` vuông 32px — đúng `success` · sai `danger` · chưa
+ * làm `light`; ô đang xem có ring brand, ô đã đánh dấu có chấm vàng góc
+ * trên-phải, ô bị lọc ra mờ 40%.
  */
 @Component({
   selector: 'app-result-sidebar',
   standalone: true,
-  imports: [OlButton, OlIcon, OlProgress],
+  imports: [OlButton, OlIcon],
+  providers: [provideOlIcons({ solar_printer_linear })],
   templateUrl: './result-sidebar.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ResultSidebar {
   readonly model = input.required<ResultSidebarModel>();
   readonly currentStepId = input<string>('');
+  /** Các câu bị lọc ra ở màn chi tiết — mờ 40% (Stitch SC06, Q14). */
+  readonly dimStepIds = input<ReadonlySet<string>>(new Set());
   readonly select = output<string>();
   readonly print = output<PrintKind>();
 
-  protected readonly grids = computed<{ id: string; name: string; cells: GridCellView[] }[]>(() =>
-    this.model().grids.map((g) => ({
+  protected readonly grids = computed<{ id: string; name: string; cells: GridCellView[] }[]>(() => {
+    const current = this.currentStepId();
+    const dimmed = this.dimStepIds();
+    return this.model().grids.map((g) => ({
       id: g.id,
       name: g.name,
       cells: g.cells.map((cell) => ({
@@ -79,13 +90,11 @@ export class ResultSidebar {
         label: `Câu ${cell.number}, ${
           cell.status === 'correct' ? 'đúng' : cell.status === 'wrong' ? 'sai' : 'chưa làm'
         }`,
+        current: cell.stepId === current,
+        dimmed: dimmed.has(cell.stepId),
       })),
-    })),
-  );
-
-  protected sectionPercent(s: ResultSectionStat): number {
-    return s.totalPoints ? Math.round((s.earnedPoints / s.totalPoints) * 100) : 0;
-  }
+    }));
+  });
 
   /** Điểm phần: số nguyên giữ nguyên, số lẻ giữ 1 chữ số thập phân. */
   protected fmtPoints(v: number): string {

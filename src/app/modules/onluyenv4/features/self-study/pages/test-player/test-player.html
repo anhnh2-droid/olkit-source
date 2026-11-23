@@ -20,8 +20,6 @@
       [subjectName]="info()?.subjectName ?? ''"
       [examDate]="info()?.examDate ?? ''"
       [clock]="clock()"
-      [urgent]="urgent()"
-      [submitHint]="submitHint()"
       (submit)="submit()"
       (exit)="exit()"
       (toggleFullscreen)="toggleFullscreen()"
@@ -32,10 +30,20 @@
         <app-exam-watermark />
 
         @for (q of details(); track q.stepId) {
+          @if (isSectionStart(q)) {
+            <div class="flex flex-col gap-1">
+              <span
+                class="inline-flex w-fit rounded-md bg-brand-soft px-2.5 py-1 text-sm font-bold text-fg-brand-strong"
+                >{{ sectionLabel(q).label }}</span
+              >
+              <p class="text-xs text-body-subtle">{{ sectionLabel(q).hint }}</p>
+            </div>
+          }
           <app-question-view
             [question]="q"
             [selectedId]="selectedByStep().get(q.stepId) ?? ''"
             [flagged]="flaggedByStep().has(q.stepId)"
+            [saveState]="saveStateByStep().get(q.stepId) ?? 'none'"
             (choose)="choose(q.stepId, $event)"
             (chooseTrueFalse)="chooseTrueFalse(q.stepId, $event.statementId, $event.value)"
             (toggleFlag)="toggleFlag(q.stepId)"
@@ -45,9 +53,32 @@
       </div>
     </div>
 
-    <app-question-navigator [questions]="questions()" (select)="scrollTo($event)" />
+    <app-question-navigator
+      [questions]="questions()"
+      [currentStepId]="currentStepId()"
+      (select)="scrollTo($event)"
+    />
   }
 </div>
 
+<!-- Toast nhắc nộp sớm (Stitch SC02, Q8): vàng, tự ẩn sau 4 giây. -->
+@if (earlyToast(); as msg) {
+  <div
+    role="status"
+    class="fixed right-4 top-24 z-50 flex max-w-sm items-start gap-2 rounded-lg border border-warning-subtle bg-warning-soft px-4 py-3 text-sm font-medium text-fg-warning shadow-md"
+  >
+    <ol-icon name="solar:info-circle-linear" size="base" class="shrink-0" />
+    <span>{{ msg }}</span>
+  </div>
+}
+
 <app-report-question-modal [(isOpen)]="reportOpen" (send)="sendReport($event)" />
 <app-submit-confirm-modal [(isOpen)]="submitOpen" [summary]="summary()" (confirm)="confirmSubmit()" />
+<app-exam-confirm-modal
+  [(isOpen)]="leaveOpen"
+  title="Rời khỏi bài làm?"
+  description="Đồng hồ vẫn tiếp tục chạy khi bạn rời đi. Các đáp án đã chọn đã được lưu."
+  confirmText="Rời đi"
+  cancelText="Ở lại làm bài"
+  (confirm)="confirmLeave()"
+/>

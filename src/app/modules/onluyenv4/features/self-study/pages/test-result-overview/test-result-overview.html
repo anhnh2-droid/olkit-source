@@ -1,182 +1,353 @@
 <!--
-  Màn kết quả tổng quan (SC05) — theo ảnh mẫu user gửi 2026-11-20.
-  Số liệu tính từ data thật. Bảng theo phần CHỈ hiện khi đề nhiều phần.
+  Màn kết quả tổng quan (SC05) — thiết kế Stitch, biến thể pháo hoa (Q2)
+  cho cả đề nhiều phần lẫn 1 phần: nền pháo hoa 4 góc + căn giữa dọc (md),
+  màu Duolingo hardcode (Q3 — CHỈ màn này, ngoài token DS), nút 3D (Q18 —
+  <button> thường vì ol-button không có biến thể 3D), "Chưa làm" thay
+  "Bỏ qua" (Q12), cột Điểm "x/y" (Q13). Số liệu tính từ data thật.
+  Bảng theo phần CHỈ hiện khi đề nhiều phần.
 -->
-<div class="flex flex-col">
-  <div
-    class="sticky top-0 z-30 -mx-4 -mt-4 flex items-center gap-3 border-b border-default bg-neutral-primary px-4 py-3 md:ml-0"
+<div class="relative flex min-h-[calc(100dvh-2rem)] flex-col">
+  <header
+    class="sticky top-0 z-30 -mx-4 -mt-4 flex items-center gap-3 border-b border-default bg-white/85 px-4 py-3 backdrop-blur-md md:ml-0"
   >
-    <ol-button color="ghost" size="sm" (btnClick)="exit()">
-      <ol-icon leftIcon name="solar_alt_arrow_left_linear" size="sm" />
+    <button
+      type="button"
+      class="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-md px-3 text-body transition-colors hover:bg-neutral-tertiary hover:text-heading"
+      (click)="exit()"
+    >
+      <ol-icon name="solar_alt_arrow_left_linear" size="base" />
       Thoát
-    </ol-button>
+    </button>
     <h1 class="min-w-0 flex-1 truncate text-center text-base font-bold text-heading">
       Hoàn thành bài kiểm tra
     </h1>
     <span class="w-24 shrink-0" aria-hidden="true"></span>
-  </div>
+  </header>
 
   @if (result(); as r) {
-    <div class="mx-auto flex w-full max-w-3xl flex-col items-center gap-5 py-6 text-center">
-      <img
-        src="assets/images/onluyenv4/result-mascot.svg"
-        alt=""
-        aria-hidden="true"
-        class="w-40"
-      />
-      <p class="min-w-0 w-full truncate text-base text-body">{{ r.title }}</p>
-
-      <section
-        class="w-full rounded-lg bg-brand-soft px-6 py-5"
-        aria-label="Điểm tổng"
+    <!-- Pháo hoa 4 góc + 2 dải confetti (Stitch SC05, Q2) — trang trí, ẩn trên mobile. -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+      <svg
+        width="160"
+        height="160"
+        viewBox="0 0 160 160"
+        fill="none"
+        class="absolute left-[5%] top-24 hidden opacity-55 lg:block"
       >
-        <p class="text-sm font-semibold text-body-subtle">Điểm tổng</p>
-        <p class="text-5xl font-bold text-fg-brand">
-          {{ score10().toFixed(1) }}
-          <span class="text-2xl font-semibold text-body-subtle">/ 10</span>
-        </p>
+        <circle cx="80" cy="80" r="4" fill="#F59E0B"></circle>
+        <g stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round">
+          <line x1="80" y1="22" x2="80" y2="42"></line>
+          <line x1="80" y1="118" x2="80" y2="138"></line>
+          <line x1="22" y1="80" x2="42" y2="80"></line>
+          <line x1="118" y1="80" x2="138" y2="80"></line>
+          <line x1="39" y1="39" x2="53" y2="53"></line>
+          <line x1="107" y1="107" x2="121" y2="121"></line>
+          <line x1="121" y1="39" x2="107" y2="53"></line>
+          <line x1="53" y1="107" x2="39" y2="121"></line>
+        </g>
+        <circle cx="80" cy="14" r="3" fill="#0EA5E9"></circle>
+        <circle cx="146" cy="80" r="3" fill="#10B981"></circle>
+        <circle cx="32" cy="128" r="2.5" fill="#8B5CF6"></circle>
+      </svg>
+      <svg
+        width="140"
+        height="140"
+        viewBox="0 0 160 160"
+        fill="none"
+        class="absolute right-[6%] top-28 hidden opacity-50 lg:block"
+      >
+        <circle cx="80" cy="80" r="4" fill="#0EA5E9"></circle>
+        <g stroke="#0EA5E9" stroke-width="2.5" stroke-linecap="round">
+          <line x1="80" y1="26" x2="80" y2="44"></line>
+          <line x1="80" y1="116" x2="80" y2="134"></line>
+          <line x1="26" y1="80" x2="44" y2="80"></line>
+          <line x1="116" y1="80" x2="134" y2="80"></line>
+          <line x1="42" y1="42" x2="54" y2="54"></line>
+          <line x1="106" y1="106" x2="118" y2="118"></line>
+          <line x1="118" y1="42" x2="106" y2="54"></line>
+          <line x1="54" y1="106" x2="42" y2="118"></line>
+        </g>
+        <circle cx="126" cy="34" r="3" fill="#F59E0B"></circle>
+        <circle cx="34" cy="126" r="3" fill="#EC4899"></circle>
+      </svg>
+      <svg
+        width="110"
+        height="110"
+        viewBox="0 0 120 120"
+        fill="none"
+        class="absolute bottom-20 left-[8%] hidden opacity-45 md:block"
+      >
+        <g stroke="#10B981" stroke-width="2.2" stroke-linecap="round">
+          <line x1="60" y1="18" x2="60" y2="34"></line>
+          <line x1="60" y1="86" x2="60" y2="102"></line>
+          <line x1="18" y1="60" x2="34" y2="60"></line>
+          <line x1="86" y1="60" x2="102" y2="60"></line>
+          <line x1="30" y1="30" x2="41" y2="41"></line>
+          <line x1="79" y1="79" x2="90" y2="90"></line>
+          <line x1="90" y1="30" x2="79" y2="41"></line>
+          <line x1="41" y1="79" x2="30" y2="90"></line>
+        </g>
+        <circle cx="60" cy="60" r="3.5" fill="#10B981"></circle>
+      </svg>
+      <svg
+        width="120"
+        height="120"
+        viewBox="0 0 120 120"
+        fill="none"
+        class="absolute bottom-24 right-[7%] hidden opacity-45 md:block"
+      >
+        <g stroke="#8B5CF6" stroke-width="2.2" stroke-linecap="round">
+          <line x1="60" y1="18" x2="60" y2="34"></line>
+          <line x1="60" y1="86" x2="60" y2="102"></line>
+          <line x1="18" y1="60" x2="34" y2="60"></line>
+          <line x1="86" y1="60" x2="102" y2="60"></line>
+          <line x1="30" y1="30" x2="41" y2="41"></line>
+          <line x1="79" y1="79" x2="90" y2="90"></line>
+          <line x1="90" y1="30" x2="79" y2="41"></line>
+          <line x1="41" y1="79" x2="30" y2="90"></line>
+        </g>
+        <circle cx="60" cy="60" r="3.5" fill="#8B5CF6"></circle>
+      </svg>
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        class="absolute left-[14%] top-64 hidden rotate-12 text-[#0EA5E9]/45 md:block"
+      >
+        <path
+          d="M4 18C7 10 14 14 20 6"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+        ></path>
+      </svg>
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        class="absolute right-[14%] top-60 hidden -rotate-12 text-[#F59E0B]/50 md:block"
+      >
+        <path
+          d="M4 18C7 10 14 14 20 6"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+        ></path>
+      </svg>
+    </div>
+
+    <main
+      class="relative z-10 mx-auto flex w-full max-w-[896px] flex-1 flex-col gap-5 px-4 py-6 md:grid md:grid-rows-[1fr_auto_1fr]"
+    >
+      <!-- Mascot + tia sáng + lời động viên + tên đề -->
+      <section class="flex flex-col items-center gap-2 text-center md:self-end">
+        <div class="relative inline-flex items-center justify-center px-10">
+          <div
+            class="pointer-events-none absolute inset-0 m-auto h-44 w-44 rounded-full border border-[#FDE68A] bg-white/80 shadow-sm"
+            aria-hidden="true"
+          ></div>
+          <svg
+            width="36"
+            height="36"
+            viewBox="0 0 36 36"
+            fill="none"
+            class="absolute -top-1 left-0 z-10 text-[#58cc02]"
+            aria-hidden="true"
+          >
+            <path
+              d="M18 3V9M18 27V33M3 18H9M27 18H33M7.4 7.4L11.6 11.6M24.4 24.4L28.6 28.6M28.6 7.4L24.4 11.6M11.6 24.4L7.4 28.6"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+            ></path>
+          </svg>
+          <svg
+            width="32"
+            height="32"
+            viewBox="0 0 36 36"
+            fill="none"
+            class="absolute right-0 top-2 z-10 text-[#ce82ff]"
+            aria-hidden="true"
+          >
+            <path
+              d="M18 3V9M18 27V33M3 18H9M27 18H33M7.4 7.4L11.6 11.6M24.4 24.4L28.6 28.6M28.6 7.4L24.4 11.6M11.6 24.4L7.4 28.6"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+            ></path>
+          </svg>
+          <img
+            src="assets/images/onluyenv4/result-mascot.svg"
+            alt=""
+            aria-hidden="true"
+            class="relative h-36 w-44 object-contain"
+          />
+        </div>
+        <p class="text-2xl font-bold text-[#e59300]">{{ motivation() }}</p>
+        <p class="w-full max-w-full truncate text-sm text-body-subtle">{{ r.title }}</p>
       </section>
 
-      <div class="grid w-full grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Thống kê bài làm">
-        <div
-          class="flex flex-col items-center gap-1 rounded-lg border border-default bg-neutral-primary p-4"
+      <!-- Điểm tổng + thống kê + bảng theo phần -->
+      <div class="flex flex-col gap-5">
+        <section
+          class="flex items-center justify-between gap-4 overflow-hidden rounded-2xl border-2 border-[#ffc800] bg-white/95 px-5 py-4 shadow-xs"
+          aria-label="Điểm tổng"
         >
-          <ol-icon
-            name="solar_check_circle_bold"
-            size="base"
-            class="text-fg-success"
-          />
-          <span class="text-sm text-body-subtle">Câu đúng</span>
-          <span class="text-2xl font-bold text-heading">{{ counts().correct }}</span>
-        </div>
-        <div
-          class="flex flex-col items-center gap-1 rounded-lg border border-default bg-neutral-primary p-4"
-        >
-          <ol-icon
-            name="solar_close_circle_bold"
-            size="base"
-            class="text-fg-danger"
-          />
-          <span class="text-sm text-body-subtle">Câu sai</span>
-          <span class="text-2xl font-bold text-heading">{{ counts().wrong }}</span>
-        </div>
-        <div
-          class="flex flex-col items-center gap-1 rounded-lg border border-default bg-neutral-primary p-4"
-        >
-          <ol-icon
-            name="solar_minus_circle_bold"
-            size="base"
-            class="text-body-subtle"
-          />
-          <span class="text-sm text-body-subtle">Bỏ qua</span>
-          <span class="text-2xl font-bold text-heading">{{ counts().unanswered }}</span>
-        </div>
-        <div
-          class="flex flex-col items-center gap-1 rounded-lg border border-default bg-neutral-primary p-4"
-        >
-          <ol-icon
-            name="solar_clock_circle_bold"
-            size="base"
-            class="text-fg-brand"
-          />
-          <span class="text-sm text-body-subtle">Thời gian</span>
-          <span class="text-2xl font-bold text-heading">{{ minutes() }} phút</span>
-        </div>
-      </div>
-
-      @if (multiSection()) {
-        <section class="w-full text-left" aria-label="Kết quả theo từng phần">
-          <h2 class="flex items-center gap-2 text-base font-bold text-heading">
-            <ol-icon
-              name="solar_chart_square_bold_duotone"
-              size="base"
-              class="text-fg-brand"
-            />
-            Kết quả theo từng phần
-          </h2>
-          <div
-            class="mt-3 overflow-x-auto rounded-lg border border-default bg-neutral-primary"
-            role="region"
-            aria-label="Bảng kết quả theo từng phần"
-            tabindex="0"
+          <div class="flex items-center gap-3">
+            <div
+              class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#fff8dc] text-[#e59300]"
+            >
+              <ol-icon name="solar_cup_star_bold" size="lg" />
+            </div>
+            <span class="text-base font-bold text-heading">Điểm tổng</span>
+          </div>
+          <span class="text-3xl font-bold tabular-nums text-[#e59300] md:text-4xl"
+            >{{ score10().toFixed(1) }} / 10</span
           >
-            <ol-table [hoverable]="true" class="block min-w-[560px]">
-              <thead>
-                <tr class="border-b border-default">
-                  <th
-                    scope="col"
-                    class="px-4 py-2 text-left text-xs font-semibold uppercase tracking-wide text-body-subtle"
-                  >
-                    Phần thi
-                  </th>
-                  <th scope="col" class="px-4 py-2 text-left">
-                    <span class="sr-only">Tiến độ</span>
-                  </th>
-                  <th
-                    scope="col"
-                    class="px-4 py-2 text-right text-xs font-semibold uppercase tracking-wide text-body-subtle"
-                  >
-                    Điểm
-                  </th>
-                  <th
-                    scope="col"
-                    class="px-4 py-2 text-right text-xs font-semibold uppercase tracking-wide text-body-subtle"
-                  >
-                    Đúng
-                  </th>
-                  <th
-                    scope="col"
-                    class="px-4 py-2 text-right text-xs font-semibold uppercase tracking-wide text-body-subtle"
-                  >
-                    Sai
-                  </th>
-                  <th
-                    scope="col"
-                    class="px-4 py-2 text-right text-xs font-semibold uppercase tracking-wide text-body-subtle"
-                  >
-                    Bỏ qua
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                @for (s of sectionStats(); track s.id) {
-                  <ol-table-row>
-                    <td class="px-4 py-3 text-sm font-semibold text-heading">{{ s.name }}</td>
-                    <td class="px-4 py-3">
-                      <ol-progress
-                        [progress]="s.percent"
-                        color="brand"
-                        size="base"
-                        class="block w-32 sm:w-48"
-                      />
-                    </td>
-                    <td class="px-4 py-3 text-right text-sm font-bold text-fg-brand">
-                      {{ fmt1(s.earned) }}
-                    </td>
-                    <td class="px-4 py-3 text-right text-sm text-body">{{ s.correct }}</td>
-                    <td class="px-4 py-3 text-right text-sm text-body">{{ s.wrong }}</td>
-                    <td class="px-4 py-3 text-right text-sm text-body">
-                      {{ s.unanswered }}
-                    </td>
-                  </ol-table-row>
-                }
-              </tbody>
-            </ol-table>
+        </section>
+
+        <section
+          class="grid grid-cols-2 gap-3 md:grid-cols-4"
+          aria-label="Thống kê bài làm"
+        >
+          <div
+            class="flex flex-col overflow-hidden rounded-2xl border-2 border-[#58cc02] bg-white/95 text-center shadow-sm"
+          >
+            <div class="bg-[#58cc02] px-2 py-1.5">
+              <span class="text-xs font-bold uppercase tracking-wide text-white">Câu đúng</span>
+            </div>
+            <div class="flex items-center justify-center gap-2 px-3 py-4">
+              <ol-icon name="solar_check_circle_bold" [size]="22" class="text-[#58cc02]" />
+              <span class="text-2xl font-bold tabular-nums text-[#46a302]">{{
+                counts().correct
+              }}</span>
+            </div>
+          </div>
+          <div
+            class="flex flex-col overflow-hidden rounded-2xl border-2 border-[#ff4b4b] bg-white/95 text-center shadow-sm"
+          >
+            <div class="bg-[#ff4b4b] px-2 py-1.5">
+              <span class="text-xs font-bold uppercase tracking-wide text-white">Câu sai</span>
+            </div>
+            <div class="flex items-center justify-center gap-2 px-3 py-4">
+              <ol-icon name="solar_close_circle_bold" [size]="22" class="text-[#ff4b4b]" />
+              <span class="text-2xl font-bold tabular-nums text-[#ea2b2b]">{{
+                counts().wrong
+              }}</span>
+            </div>
+          </div>
+          <div
+            class="flex flex-col overflow-hidden rounded-2xl border-2 border-[#ffb800] bg-white/95 text-center shadow-sm"
+          >
+            <div class="bg-[#ffb800] px-2 py-1.5">
+              <span class="text-xs font-bold uppercase tracking-wide text-[#5c3d00]"
+                >Chưa làm</span
+              >
+            </div>
+            <div class="flex items-center justify-center gap-2 px-3 py-4">
+              <ol-icon name="solar_minus_circle_bold" [size]="22" class="text-[#e59300]" />
+              <span class="text-2xl font-bold tabular-nums text-[#b87500]">{{
+                counts().unanswered
+              }}</span>
+            </div>
+          </div>
+          <div
+            class="flex flex-col overflow-hidden rounded-2xl border-2 border-[#1cb0f6] bg-white/95 text-center shadow-sm"
+          >
+            <div class="bg-[#1cb0f6] px-2 py-1.5">
+              <span class="text-xs font-bold uppercase tracking-wide text-white">Thời gian</span>
+            </div>
+            <div class="flex items-center justify-center gap-2 px-3 py-4">
+              <ol-icon name="solar_clock_circle_bold" [size]="22" class="text-[#1cb0f6]" />
+              <span class="text-2xl font-bold tabular-nums text-[#1899d6]"
+                >{{ minutes() }} phút</span
+              >
+            </div>
           </div>
         </section>
-      }
 
-      <div class="flex flex-wrap items-center justify-center gap-3">
-        <ol-button color="brand" (btnClick)="viewDetail()">
-          <ol-icon leftIcon name="solar_magnifier_linear" size="sm" />
-          Xem chi tiết
-        </ol-button>
-        <ol-button color="secondary" (btnClick)="redo()">
-          <ol-icon leftIcon name="solar_refresh_bold_duotone" size="sm" />
-          Làm lại
-        </ol-button>
+        @if (multiSection()) {
+          <section
+            class="overflow-hidden rounded-2xl border-2 border-default bg-white/95 shadow-xs"
+            aria-label="Kết quả theo từng phần"
+          >
+            <header
+              class="flex items-center gap-2 border-b border-default bg-[#f7fbff] px-5 py-4"
+            >
+              <ol-icon name="solar_chart_square_bold" size="base" class="text-[#1cb0f6]" />
+              <h2 class="text-base font-bold text-heading">Kết quả theo từng phần</h2>
+            </header>
+            <div
+              class="overflow-x-auto"
+              role="region"
+              aria-label="Bảng kết quả theo từng phần"
+              tabindex="0"
+            >
+              <table class="w-full border-collapse text-left text-sm">
+                <thead>
+                  <tr class="border-b border-default bg-neutral-secondary text-heading">
+                    <th scope="col" class="px-4 py-3 font-semibold">Phần thi</th>
+                    <th scope="col" class="px-4 py-3 font-semibold">Điểm</th>
+                    <th scope="col" class="px-4 py-3 font-semibold">Đúng</th>
+                    <th scope="col" class="px-4 py-3 font-semibold">Sai</th>
+                    <th scope="col" class="px-4 py-3 font-semibold">Chưa làm</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-default text-body">
+                  @for (s of sectionStats(); track s.id) {
+                    <tr>
+                      <td class="px-4 py-3">
+                        <div class="mb-1.5 font-semibold text-heading">{{ s.name }}</div>
+                        <div
+                          class="h-2.5 w-24 overflow-hidden rounded-full bg-neutral-tertiary md:w-44"
+                        >
+                          <div
+                            class="h-full rounded-full bg-[#1cb0f6]"
+                            [style.width.%]="s.barPercent"
+                          ></div>
+                        </div>
+                      </td>
+                      <td class="px-4 py-3 font-semibold tabular-nums text-heading">
+                        {{ fmt1(s.earned) }}/{{ fmt1(s.total) }}
+                      </td>
+                      <td class="px-4 py-3 font-semibold tabular-nums text-[#46a302]">
+                        {{ s.correct }}
+                      </td>
+                      <td class="px-4 py-3 font-semibold tabular-nums text-[#ea2b2b]">
+                        {{ s.wrong }}
+                      </td>
+                      <td class="px-4 py-3 tabular-nums">{{ s.unanswered }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </section>
+        }
       </div>
-    </div>
+
+      <!-- Nút 3D (Stitch SC05, Q18) — <button> thường vì ol-button không có biến thể 3D. -->
+      <div
+        class="flex flex-col items-stretch justify-center gap-3 md:flex-row-reverse md:items-center md:self-start"
+      >
+        <button
+          type="button"
+          class="inline-flex h-12 cursor-pointer items-center justify-center whitespace-nowrap rounded-xl border-b-4 border-brand-900 bg-brand px-6 text-sm font-bold text-white transition-all hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-200 active:translate-y-0.5 active:border-b-0"
+          (click)="viewDetail()"
+        >
+          Xem chi tiết
+        </button>
+        <button
+          type="button"
+          class="inline-flex h-12 cursor-pointer items-center justify-center whitespace-nowrap rounded-xl border-2 border-b-4 border-default bg-neutral-primary px-6 text-sm font-bold text-body transition-all hover:bg-neutral-tertiary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-200 active:translate-y-0.5 active:border-b-2"
+          (click)="redo()"
+        >
+          Làm lại
+        </button>
+      </div>
+    </main>
   } @else {
     <div class="@container mx-auto w-full max-w-5xl">
       <app-page-state
@@ -189,6 +360,16 @@
     </div>
   }
 </div>
+
+<!-- Pop-up xác nhận làm lại (Stitch SC05, Q11) — xong mới mở modal hướng dẫn. -->
+<app-exam-confirm-modal
+  [(isOpen)]="redoOpen"
+  title="Làm lại bài kiểm tra?"
+  [description]="redoDescription()"
+  confirmText="Làm lại"
+  cancelText="Hủy"
+  (confirm)="confirmRedo()"
+/>
 
 <!-- Modal hướng dẫn (SC01) — mở lại khi bấm "Làm lại". -->
 <app-test-guide-modal [(isOpen)]="guideOpen" (start)="startRedo()" />

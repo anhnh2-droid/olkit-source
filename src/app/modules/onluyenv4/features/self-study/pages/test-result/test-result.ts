@@ -3,18 +3,20 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  effect,
   inject,
+  Injector,
+  afterNextRender,
   OnDestroy,
   signal,
 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { OlButton } from '@edmicro/olkit/button';
-import { OlIcon } from '@edmicro/olkit-icons';
+import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { solar_alt_arrow_left_linear } from '@edmicro/olkit-icons/solar';
 import { NotifyService } from '../../../../core/services/notify.service';
 import {
   AnswerType,
   type QuestionDetail,
-  type ReviewCell,
   type ReviewCellStatus,
   type TestResult as TestResultData,
 } from '../../../../shared/models/test.types';
@@ -25,17 +27,26 @@ import {
   type PrintKind,
   type ResultSidebarModel,
 } from '../../components/result-sidebar/result-sidebar';
-import { QuestionNavigator } from '../../components/question-navigator/question-navigator';
+import {
+  ReportDraft,
+  ReportQuestionModal,
+} from '../test-player/report-question-modal/report-question-modal';
+import { sectionDisplay } from '../../../../shared/utils/section-label';
+import { pickVisibleQuestion } from '../../../../shared/utils/visible-question';
 import { TestSessionStore } from '../../../../core/services/test-session.store';
 
+/** Bộ lọc câu ở màn chi tiết (Stitch SC06, Q14). */
+export type ReviewFilter = 'all' | 'correct' | 'wrong' | 'unanswered' | 'flagged';
+
 /**
- * Xem kết quả v2 — `/onluyenv4/self-study/tests/:testId/result/detail`.
- * Tài liệu: `docs/pages/self-study-tests.md`, spec `docs/pages/exam-result-v2-spec.md`.
+ * Xem kết quả chi tiết — `/onluyenv4/self-study/tests/:testId/result/detail`.
+ * Tài liệu: `docs/pages/self-study-tests.md`, spec `docs/pages/exam-stitch-spec.md`.
  *
- * Layout theo ảnh mẫu (image-8): top bar sáng (Quay lại + tên đề) + sidebar
- * trái (điểm /10, điểm theo phần, thống kê, lưới câu hỏi theo phần, legend,
- * link in) + cột chi tiết (từng câu có điểm x/y, trạng thái đúng/sai, lời giải).
- * Bỏ layout v1 (header navy + footer vòng tròn + watermark) — player giữ nguyên.
+ * Stitch SC06 (Q1: CHỈ lưới sidebar, KHÔNG footer): top bar sáng (Quay lại
+ * + tên đề) + sidebar trái (điểm /10, điểm theo phần, thống kê, lưới câu hỏi
+ * theo phần, legend, link in) + cột chi tiết (chip lọc dính dưới top bar,
+ * tiêu đề phần, từng câu có điểm x/y, trạng thái đúng/sai, lời giải).
+ * Mobile: thẻ tóm tắt + nút "Xem thống kê" mở sidebar (Q14).
  *
  * Kết quả đọc từ snapshot `TestSessionStore.result()` — chỉ có khi vừa nộp
  * trong phiên này. Vào thẳng link hoặc tải lại trang thì snapshot mất, màn
@@ -43,13 +54,15 @@ import { TestSessionStore } from '../../../../core/services/test-session.store';
  *
  * Số liệu sidebar tính từ data thật (không copy số ảnh mẫu): điểm /10, đúng/
  * sai/chưa làm, thời gian làm bài (nộp − bắt đầu), tốc độ (câu đã trả lời /
- * phút), độ chính xác. In đề đợt này chỉ toast "chưa hỗ trợ" — tính năng in
- * đầy đủ (print stylesheet theo từng loại) là hạng mục riêng.
+ * phút), độ chính xác. "Tổng điểm đạt x/y" (Q13, không hậu tố "điểm"). In đề
+ * đợt này chỉ toast "chưa hỗ trợ" — tính năng in đầy đủ (print stylesheet
+ * theo từng loại) là hạng mục riêng.
  */
 @Component({
   selector: 'app-test-result',
   standalone: true,
-  imports: [PageState, OlButton, OlIcon, QuestionNavigator, QuestionView, ResultSidebar],
+  imports: [PageState, OlIcon, QuestionView, ResultSidebar, ReportQuestionModal],
+  providers: [provideOlIcons({ solar_alt_arrow_left_linear })],
   templateUrl: './test-result.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -58,31 +71,39 @@ export class TestResult implements AfterViewInit, OnDestroy {
   private readonly router = inject(Router);
   private readonly notify = inject(NotifyService);
   private readonly testId = inject(ActivatedRoute).snapshot.paramMap.get('testId') ?? '';
+  private readonly injector = inject(Injector);
 
   /** `null` = chưa nộp trong phiên này. */
   readonly result = signal<TestResultData | null>(null);
-  /** Câu đang xem — ô tương ứng trong lưới sidebar viền đậm. */
+  /** Câu đang xem — ô tương ứng trong lưới sidebar có ring. */
   readonly currentStepId = signal<string>('');
 
-  /**
-   * Ô footer chi tiết — cùng 6 trạng thái như màn làm bài, nhưng theo kết
-   * quả đúng/sai: đúng/sai (nền đặc), đang chọn (ring), đã lưu (chấm bookmark).
-   * "Đã lưu" = câu đã đánh dấu (flag) lúc làm bài.
-   */
-  protected readonly reviewCells = computed<ReviewCell[]>(() => {
-    const r = this.result();
-    if (!r) return [];
-    const flagged = new Set(r.flaggedStepIds);
-    return r.questions.map((q) => ({
-      stepId: q.stepId,
-      status: this.reviewStatus(q),
-      sectionId: q.sectionId,
-      sectionName: q.sectionName,
-      saved: flagged.has(q.stepId),
-    }));
-  });
+  /** Bộ lọc câu đang chọn (Stitch SC06, Q14). */
+  readonly filter = signal<ReviewFilter>('all');
+  /** Sidebar mở trên mobile (nút "Xem thống kê" trong thẻ tóm tắt). */
+  readonly mobileStatsOpen = signal<boolean>(false);
+
+  /** Câu đang mở hộp Báo lỗi (`null` = không mở). */
+  readonly reportTarget = signal<QuestionDetail | null>(null);
+  readonly reportOpen = signal<boolean>(false);
 
   private observer: IntersectionObserver | null = null;
+
+  /** rAF đang chờ cho listener cuộn (rAF-throttle) — 0 = không chờ. */
+  private scrollRaf = 0;
+  /** Handler cuộn window — giữ tham chiếu để gỡ ở `ngOnDestroy`. */
+  private readonly onScroll = (): void => {
+    if (this.scrollRaf) return;
+    // jsdom (unit test) không có rAF thì tính ngay đồng bộ.
+    if (typeof requestAnimationFrame === 'undefined') {
+      this.updateCurrentFromRects();
+      return;
+    }
+    this.scrollRaf = requestAnimationFrame(() => {
+      this.scrollRaf = 0;
+      this.updateCurrentFromRects();
+    });
+  };
 
   /** Điểm thang 10 — vd 8.0. */
   protected readonly score10 = computed(() => {
@@ -90,9 +111,60 @@ export class TestResult implements AfterViewInit, OnDestroy {
     return r && r.totalPoints ? (r.earnedPoints / r.totalPoints) * 10 : 0;
   });
 
+  /** "Đã lưu" = câu đã đánh dấu (flag) lúc làm bài — cho `question-view` + chip lọc. */
+  protected readonly flaggedByStep = computed(() => {
+    const r = this.result();
+    return new Set(r?.flaggedStepIds ?? []);
+  });
+
+  /** Số lượng từng loại cho chip lọc (Stitch SC06, Q14). */
+  protected readonly filterCounts = computed(() => {
+    const r = this.result();
+    if (!r) return { all: 0, correct: 0, wrong: 0, unanswered: 0, flagged: 0 };
+    const flagged = this.flaggedByStep();
+    let correct = 0;
+    let wrong = 0;
+    let unanswered = 0;
+    for (const q of r.questions) {
+      const s = this.reviewStatus(q);
+      if (s === 'correct') correct++;
+      else if (s === 'wrong') wrong++;
+      else unanswered++;
+    }
+    return { all: r.total, correct, wrong, unanswered, flagged: flagged.size };
+  });
+
+  /** Câu đang hiện sau khi lọc — tiêu đề phần + IntersectionObserver theo danh sách này. */
+  protected readonly visibleQuestions = computed(() => {
+    const r = this.result();
+    if (!r) return [];
+    const f = this.filter();
+    if (f === 'all') return r.questions;
+    const flagged = this.flaggedByStep();
+    return r.questions.filter((q) => {
+      if (f === 'flagged') return flagged.has(q.stepId);
+      return this.reviewStatus(q) === f;
+    });
+  });
+
+  /** Các câu bị lọc ra — ô tương ứng trong lưới sidebar mờ 40% (Stitch SC06, Q14). */
+  protected readonly dimStepIds = computed(() => {
+    const r = this.result();
+    if (!r) return new Set<string>();
+    const visible = new Set(this.visibleQuestions().map((q) => q.stepId));
+    return new Set(r.questions.filter((q) => !visible.has(q.stepId)).map((q) => q.stepId));
+  });
+
+  /** Tóm tắt cho thẻ mobile: điểm + đúng/sai/chưa làm. */
+  protected readonly summaryCounts = computed(() => {
+    const c = this.filterCounts();
+    return { score10: this.score10().toFixed(1), correct: c.correct, wrong: c.wrong, unanswered: c.unanswered };
+  });
+
   protected readonly sidebarModel = computed<ResultSidebarModel | null>(() => {
     const r = this.result();
     if (!r) return null;
+    const flagged = this.flaggedByStep();
     const withStatus = r.questions.map((q) => ({ q, status: this.reviewStatus(q) }));
     const correct = withStatus.filter(({ status }) => status === 'correct').length;
     const wrong = withStatus.filter(({ status }) => status === 'wrong').length;
@@ -118,8 +190,8 @@ export class TestResult implements AfterViewInit, OnDestroy {
         { label: 'Số câu sai', value: `${wrong}` },
         { label: 'Tổng số câu', value: `${r.total}` },
         {
-          label: 'Điểm số',
-          value: `${this.fmt1(r.earnedPoints)}/${this.fmt1(r.totalPoints)} điểm`,
+          label: 'Tổng điểm đạt',
+          value: `${this.fmt1(r.earnedPoints)}/${this.fmt1(r.totalPoints)}`,
         },
         { label: 'Thời gian', value: `${minutes} phút` },
         { label: 'Tốc độ', value: speed },
@@ -134,6 +206,7 @@ export class TestResult implements AfterViewInit, OnDestroy {
             stepId: q.stepId,
             number: q.stepIndex + 1,
             status: this.reviewStatus(q),
+            saved: flagged.has(q.stepId),
           })),
       })),
     };
@@ -143,14 +216,25 @@ export class TestResult implements AfterViewInit, OnDestroy {
     const result = this.store.result(this.testId);
     this.result.set(result);
     this.currentStepId.set(result?.questions[0]?.stepId ?? '');
+
+    // Lọc đổi danh sách câu trong DOM → quan sát lại các thẻ câu sau render.
+    effect(() => {
+      void this.visibleQuestions();
+      afterNextRender(() => this.observeQuestions(), { injector: this.injector });
+    });
   }
 
   ngAfterViewInit(): void {
     this.observeQuestions();
+    // Listener cuộn (rAF-throttle) — xem `updateCurrentFromRects`: observer
+    // không fire callback khi cuộn mượt tới đáy trang nên phải tính lại ở đây.
+    window.addEventListener('scroll', this.onScroll, { passive: true });
   }
 
   ngOnDestroy(): void {
     this.observer?.disconnect();
+    window.removeEventListener('scroll', this.onScroll);
+    if (this.scrollRaf) cancelAnimationFrame(this.scrollRaf);
   }
 
   /** Quay lại: về màn kết quả tổng quan. */
@@ -172,6 +256,46 @@ export class TestResult implements AfterViewInit, OnDestroy {
       ?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
   }
 
+  /** Đổi bộ lọc câu (Stitch SC06, Q14). */
+  setFilter(f: ReviewFilter): void {
+    this.filter.set(f);
+  }
+
+  /** Mở/đóng sidebar trên mobile (nút "Xem thống kê" trong thẻ tóm tắt). */
+  toggleMobileStats(): void {
+    this.mobileStatsOpen.update((v) => !v);
+  }
+
+  openReport(question: QuestionDetail): void {
+    this.reportTarget.set(question);
+    this.reportOpen.set(true);
+  }
+
+  sendReport(draft: ReportDraft): void {
+    const q = this.reportTarget();
+    if (!q) return;
+    this.store.report({ ...draft, stepId: q.stepId, numberQuestion: q.numberQuestion });
+    this.reportTarget.set(null);
+    this.reportOpen.set(false);
+    this.notify.success('Đã gửi báo lỗi. Cảm ơn bạn!');
+  }
+
+  /** Câu đầu tiên của một phần trong danh sách ĐANG HIỆN — vẽ tiêu đề phần trước nó (Stitch SC06). */
+  isSectionStart(q: QuestionDetail): boolean {
+    const list = this.visibleQuestions();
+    const i = list.findIndex((d) => d.stepId === q.stepId);
+    return i === 0 || list[i - 1].sectionId !== q.sectionId;
+  }
+
+  /** Nhãn + gợi ý của phần chứa câu (Stitch SC06). */
+  sectionLabel(q: QuestionDetail): { label: string; hint: string } {
+    const r = this.result();
+    const hasTrueFalse = (r?.questions ?? []).some(
+      (d) => d.sectionId === q.sectionId && d.typeAnswer === AnswerType.TrueFalse,
+    );
+    return sectionDisplay(q.sectionName, hasTrueFalse);
+  }
+
   /** Trạng thái một câu ở màn kết quả — MCQ: chọn đúng đáp án; Đúng/Sai: đúng hết các ý. */
   private reviewStatus(q: QuestionDetail): ReviewCellStatus {
     if (q.typeAnswer === AnswerType.TrueFalse) {
@@ -190,23 +314,40 @@ export class TestResult implements AfterViewInit, OnDestroy {
     return Number.isInteger(v) ? `${v}` : v.toFixed(1);
   }
 
-  /** Ô đang xem theo vị trí cuộn — `IntersectionObserver` vắng ở jsdom thì chỉ bấm mới đổi. */
+  /**
+   * Tính lại câu đang xem từ vị trí các thẻ câu — dùng chung cho
+   * `IntersectionObserver` và listener cuộn window.
+   *
+   * Chỉ dựa vào observer thì ring kẹt ở câu cuối: khi cuộn mượt tới đáy
+   * trang, observer không fire callback nào nữa (câu cuối không vào band,
+   * câu trước không rời band) nên fallback đáy trang trong
+   * `pickVisibleQuestion` không bao giờ chạy. Listener cuộn (rAF-throttle)
+   * gọi lại hàm này mỗi khung hình khi đang cuộn nên tới đáy là tính đúng
+   * câu cuối (bug verify v5: bấm ô cuối sidebar → cuộn đúng nhưng ring kẹt).
+   */
+  private updateCurrentFromRects(): void {
+    const rects = [...document.querySelectorAll('[id^="question-"]')].map((el) => {
+      const r = el.getBoundingClientRect();
+      return { id: el.id.replace('question-', ''), top: r.top, bottom: r.bottom };
+    });
+    const atBottom =
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 4;
+    // 130 phải khớp rootMargin '-130px ...' bên dưới; band dưới = 40% viewport.
+    const id = pickVisibleQuestion(rects, 130, window.innerHeight * 0.4, atBottom);
+    if (id) this.currentStepId.set(id);
+  }
+
+  /** Ô đang xem theo vị trí cuộn — `IntersectionObserver` vắng ở jsdom thì listener cuộn vẫn chạy. */
   private observeQuestions(): void {
     if (typeof IntersectionObserver === 'undefined') return;
     this.observer?.disconnect();
     const elements = [...document.querySelectorAll('[id^="question-"]')];
     if (!elements.length) return;
-    this.observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        const top = visible[0];
-        if (top) this.currentStepId.set(top.target.id.replace('question-', ''));
-      },
-      // Trừ top bar dính đỉnh (~60px) để câu đang đọc thật sự là câu trên cùng.
-      { rootMargin: '-80px 0px -60% 0px' },
-    );
+    this.observer = new IntersectionObserver(() => this.updateCurrentFromRects(), {
+      // Trừ top bar (64px) + dải chip lọc dính (~52px) để câu đang đọc thật sự là câu trên cùng.
+      rootMargin: '-130px 0px -60% 0px',
+    });
     elements.forEach((el) => this.observer?.observe(el));
   }
 }

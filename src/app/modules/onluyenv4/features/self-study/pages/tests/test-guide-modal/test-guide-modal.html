@@ -1,23 +1,24 @@
 <ol-modal [(isOpen)]="isOpen" title="Hướng dẫn làm bài kiểm tra" size="lg">
-  <div class="@container">
-    <div class="flex items-center gap-8">
-      <ol class="flex min-w-0 flex-1 flex-col gap-3">
-        @for (rule of rules; track $index) {
-          <li class="flex gap-2 text-base text-body">
-            <span class="shrink-0 font-bold text-fg-brand">#{{ $index + 1 }}:</span>
-            <span>{{ rule }}</span>
-          </li>
-        }
-      </ol>
-      <div class="hidden w-52 shrink-0 @[480px]:block">
-        <img
-          src="assets/images/onluyenv4/guide-mascot.svg"
-          alt=""
-          aria-hidden="true"
-          class="w-full"
-        />
-      </div>
+  <div class="flex flex-col items-center gap-6 md:flex-row md:gap-8">
+    <div class="order-first w-28 shrink-0 md:order-none md:w-52">
+      <img
+        src="assets/images/onluyenv4/guide-mascot.svg"
+        alt=""
+        aria-hidden="true"
+        class="w-full"
+      />
     </div>
+    <ol class="flex min-w-0 flex-1 flex-col gap-3">
+      @for (rule of rules; track $index) {
+        <li class="flex gap-2 text-sm text-body">
+          <span
+            class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-soft text-xs font-bold text-fg-brand"
+            >{{ $index + 1 }}</span
+          >
+          <span>{{ rule }}</span>
+        </li>
+      }
+    </ol>
   </div>
 
   <div footer>

@@ -29,6 +29,9 @@ const r = (
   saved = false,
 ): ReviewCell => ({ stepId, status, sectionId, sectionName, saved });
 
+/** Class chính xác (không nhầm `hover:bg-brand` của bản outline). */
+const hasClass = (el: Element, name: string) => el.className.split(/\s+/).includes(name);
+
 describe('QuestionNavigator', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -77,6 +80,43 @@ describe('QuestionNavigator', () => {
     );
     expect(aria[0]).toBe('Câu 1, chưa làm');
     expect(aria[3]).toBe('Câu 4, đã làm, đánh dấu');
+  });
+
+  it('pill đã làm: nền đặc brand-700 (Stitch Q5a), không còn viền outline', () => {
+    const el: HTMLElement = render(questions).nativeElement;
+    const buttons = [...el.querySelectorAll('[role="listitem"] button')] as HTMLElement[];
+    // Câu 2 đã làm → nút trong có class bg-brand (đặc), chữ trắng.
+    expect(hasClass(buttons[1], 'bg-brand')).toBe(true);
+    expect(hasClass(buttons[1], 'text-white')).toBe(true);
+    expect(hasClass(buttons[1], 'border-brand')).toBe(false);
+    // Câu 1 chưa làm → nền trắng (light).
+    expect(hasClass(buttons[0], 'bg-neutral-tertiary')).toBe(true);
+  });
+
+  it('pill đã đánh dấu: chấm vàng 10px ở góc, không tô cả pill (Stitch Q5b)', () => {
+    const el: HTMLElement = render(questions).nativeElement;
+    const dots = [...el.querySelectorAll('span[aria-hidden="true"].rounded-full')];
+    // Câu 3 (chưa làm + đánh dấu) và câu 4 (đã làm + đánh dấu).
+    expect(dots).toHaveLength(2);
+    for (const dot of dots) {
+      expect(hasClass(dot, 'bg-warning')).toBe(true);
+      expect(hasClass(dot, 'size-2.5')).toBe(true);
+    }
+    // Câu 4 vẫn nền đặc brand (không phải nền warning).
+    const buttons = [...el.querySelectorAll('[role="listitem"] button')] as HTMLElement[];
+    expect(hasClass(buttons[3], 'bg-brand')).toBe(true);
+  });
+
+  it('câu đang xem ở chế độ làm bài: vòng ring-2 brand (Stitch Q5c)', () => {
+    const el: HTMLElement = render(questions, { currentStepId: 't~1' }).nativeElement;
+    const hosts = [...el.querySelectorAll('[role="listitem"]')];
+    expect(hosts[1].className).toContain('ring-2');
+    expect(hosts[1].className).toContain('ring-brand');
+    expect(hosts[0].className).not.toContain('ring-2');
+    const aria = [...el.querySelectorAll('[role="listitem"] button')].map((b) =>
+      b.getAttribute('aria-label'),
+    );
+    expect(aria[1]).toBe('Câu 2, đã làm, đang xem');
   });
 
   it('bấm ô phát stepId', () => {
@@ -152,5 +192,49 @@ describe('QuestionNavigator', () => {
     expect(hosts[0].className).not.toContain('ring-2');
     const dots = el.querySelectorAll('span[aria-hidden="true"].rounded-full');
     expect(dots).toHaveLength(2);
+  });
+
+  it('nút cuộn hai đầu + nút "Mở rộng" mở sheet lưới theo phần (Stitch Q5d)', () => {
+    const fixture = render(questions);
+    const el = fixture.nativeElement as HTMLElement;
+    expect(
+      el.querySelector('button[aria-label="Cuộn danh sách câu sang trái"]'),
+    ).toBeTruthy();
+    expect(
+      el.querySelector('button[aria-label="Cuộn danh sách câu sang phải"]'),
+    ).toBeTruthy();
+    const expand = [...el.querySelectorAll('button')].find((b) =>
+      b.textContent?.includes('Mở rộng'),
+    ) as HTMLButtonElement;
+    expect(expand).toBeTruthy();
+    expect(el.querySelector('[aria-label="Danh sách câu hỏi theo phần"]')).toBeNull();
+
+    expand.click();
+    fixture.detectChanges();
+    expect(el.textContent).toContain('Thu gọn');
+    const sheet = el.querySelector(
+      '[aria-label="Danh sách câu hỏi theo phần"]',
+    ) as HTMLElement;
+    expect(sheet).toBeTruthy();
+    expect(sheet.className).toContain('max-h-[368px]');
+    // Sheet chỉ có 1 hàng (1 phần), đủ 4 ô; dải thu gọn đã ẩn.
+    expect(el.querySelector('[aria-label="Danh sách câu hỏi"]')).toBeNull();
+    const labels = [...sheet.querySelectorAll('[role="listitem"] button')].map((b) =>
+      b.textContent?.trim(),
+    );
+    expect(labels).toEqual(['1', '2', '3', '4']);
+
+    // Bấm ô trong sheet cũng phát stepId, bấm "Thu gọn" thì về dải thu gọn.
+    let picked = '';
+    fixture.componentInstance.select.subscribe((id) => (picked = id));
+    (sheet.querySelectorAll('[role="listitem"] button')[2] as HTMLButtonElement).click();
+    expect(picked).toBe('t~2');
+    const collapse = [...el.querySelectorAll('button')].find((b) =>
+      b.textContent?.includes('Thu gọn'),
+    ) as HTMLButtonElement;
+    collapse.click();
+    fixture.detectChanges();
+    expect(el.querySelector('[aria-label="Danh sách câu hỏi theo phần"]')).toBeNull();
+    expect(el.querySelector('[aria-label="Danh sách câu hỏi"]')).toBeTruthy();
   });
 });

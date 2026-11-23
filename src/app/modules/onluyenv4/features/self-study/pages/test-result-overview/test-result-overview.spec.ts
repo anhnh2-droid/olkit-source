@@ -48,31 +48,63 @@ describe('TestResultOverview', () => {
 
   afterEach(() => fixture?.destroy());
 
+  /** `motivation` là computed protected — đọc qua cast để kiểm luật Q17 mà không render lại. */
+  const motivation = () =>
+    (cmp as unknown as { motivation: () => string }).motivation();
+
   it('đề 2 phần: đủ 4 chip + bảng theo phần, số liệu tính từ data thật', () => {
     setup(true);
     expect(el.textContent).toContain('Hoàn thành bài kiểm tra');
     expect(el.textContent).toContain('Đề kiểm tra cuối học kì 1');
     expect(el.textContent).toContain('/ 10');
     expect(el.textContent).toContain('0.4');
+    // Câu động viên theo điểm (Q17): 0.4 < 5 → "Cố gắng thêm ở lần sau nhé!".
+    expect(el.textContent).toContain('Cố gắng thêm ở lần sau nhé!');
+    // Nhãn "Chưa làm" (Q12), không còn "Bỏ qua".
+    expect(el.textContent).toContain('Chưa làm');
+    expect(el.textContent).not.toContain('Bỏ qua');
     const values = [...el.querySelectorAll('.grid .text-2xl.font-bold')].map((n) =>
       n.textContent?.trim(),
     );
     expect(values).toEqual(['1', '1', '22', '0 phút']);
-    // Hàng là <ol-table-row> (host display: table-row), không phải <tr>.
-    const rows = [...el.querySelectorAll('tbody ol-table-row')];
+    // Bảng là <table> thường (Stitch SC05), không còn ol-table.
+    const rows = [...el.querySelectorAll('tbody tr')];
     expect(rows).toHaveLength(2);
     const cells = (r: Element): string[] =>
       [...r.querySelectorAll('td')].map((c) => c.textContent?.trim() ?? '');
-    expect(cells(rows[0])).toEqual(['Phần 1', '', '2', '1', '1', '20']);
-    expect(cells(rows[1])).toEqual(['Phần 2', '', '0', '0', '0', '2']);
+    // Cột Điểm "đạt/tổng" (Q13): Phần 1 = 2/44, Phần 2 = 0/4.
+    expect(cells(rows[0])).toEqual(['Phần 1', '2/44', '1', '1', '20']);
+    expect(cells(rows[1])).toEqual(['Phần 2', '0/4', '0', '0', '2']);
+    // Thẻ Điểm tổng viền vàng #ffc800 (Stitch SC05).
+    const scoreCard = el.querySelector('[aria-label="Điểm tổng"]') as HTMLElement;
+    expect(scoreCard.className).toContain('border-[#ffc800]');
+    // Nút 3D: viền dưới dày + translate khi bấm (Q18).
+    const detail = [...el.querySelectorAll('button')].find((b) =>
+      b.textContent?.includes('Xem chi tiết'),
+    ) as HTMLElement;
+    expect(detail.className).toContain('border-b-4');
+    expect(detail.className).toContain('border-brand-900');
+    // Pháo hoa 4 góc hiện (Q2) — starburst 160px ở góc trái trên.
+    expect(el.querySelector('svg[width="160"]')).not.toBeNull();
   });
 
-  it('đề 1 phần: không có bảng kết quả theo phần', () => {
+  it('đề 1 phần: không có bảng kết quả theo phần, vẫn có pháo hoa + căn giữa', () => {
     setup(true, ONE_SECTION_TEST_ID);
     expect(el.textContent).toContain('Hoàn thành bài kiểm tra');
     expect(el.textContent).toContain('1.0');
-    expect(el.querySelector('ol-table')).toBeNull();
+    expect(el.querySelector('table')).toBeNull();
     expect(el.textContent).not.toContain('Kết quả theo từng phần');
+    expect(el.querySelector('svg[width="160"]')).not.toBeNull();
+    expect(el.textContent).toContain('Cố gắng thêm ở lần sau nhé!');
+  });
+
+  it('câu động viên đổi theo điểm: <5 cố gắng, 5–<8 tốt lắm, ≥8 xuất sắc (Q17)', () => {
+    setup(true);
+    expect(motivation()).toBe('Cố gắng thêm ở lần sau nhé!');
+    cmp.result.set({ earnedPoints: 30, totalPoints: 48 } as never);
+    expect(motivation()).toBe('Tốt lắm! Cố thêm một chút nữa nhé!');
+    cmp.result.set({ earnedPoints: 40, totalPoints: 48 } as never);
+    expect(motivation()).toBe('Xuất sắc! Bạn làm rất tốt!');
   });
 
   it('chưa nộp trong phiên: báo rõ "Chưa có kết quả"', () => {
@@ -94,13 +126,23 @@ describe('TestResultOverview', () => {
     ]);
   });
 
-  it('bấm "Làm lại" mở modal hướng dẫn, bấm "Bắt đầu" vào lại màn làm bài', () => {
+  it('bấm "Làm lại" mở pop-up xác nhận, bấm "Làm lại" trong pop-up thì mở modal hướng dẫn, bấm "Bắt đầu" vào lại màn làm bài', () => {
     setup(true);
     const redo = [...el.querySelectorAll('button')].find((b) =>
       b.textContent?.includes('Làm lại'),
     ) as HTMLButtonElement;
     redo.click();
     fixture.detectChanges();
+    expect(cmp.redoOpen()).toBe(true);
+    expect(cmp.guideOpen()).toBe(false);
+    expect(el.textContent).toContain('Làm lại bài kiểm tra?');
+    expect(el.textContent).toContain('Kết quả hiện tại (0.4 / 10) sẽ bị xóa');
+    const confirm = [...el.querySelectorAll('[role="dialog"] button')].find((b) =>
+      b.textContent?.includes('Làm lại'),
+    ) as HTMLButtonElement;
+    confirm.click();
+    fixture.detectChanges();
+    expect(cmp.redoOpen()).toBe(false);
     expect(cmp.guideOpen()).toBe(true);
     expect(el.textContent).toContain('Bắt đầu');
     const start = [...el.querySelectorAll('button')].find((b) =>
@@ -112,6 +154,22 @@ describe('TestResultOverview', () => {
       TEST_ID,
       'attempt',
     ]);
+  });
+
+  it('bấm "Hủy" trong pop-up làm lại thì đóng, không mở modal hướng dẫn', () => {
+    setup(true);
+    const redo = [...el.querySelectorAll('button')].find((b) =>
+      b.textContent?.includes('Làm lại'),
+    ) as HTMLButtonElement;
+    redo.click();
+    fixture.detectChanges();
+    expect(cmp.redoOpen()).toBe(true);
+    const cancel = [...el.querySelectorAll('[role="dialog"] button')].find((b) =>
+      b.textContent?.includes('Hủy'),
+    ) as HTMLButtonElement;
+    cancel.click();
+    expect(cmp.redoOpen()).toBe(false);
+    expect(cmp.guideOpen()).toBe(false);
   });
 
   it('bấm "Thoát" về danh sách đề', () => {

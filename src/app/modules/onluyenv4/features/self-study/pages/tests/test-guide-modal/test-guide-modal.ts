@@ -3,15 +3,15 @@ import { OlButton } from '@edmicro/olkit/button'
 import { OlModal } from '@edmicro/olkit/modal';
 
 /**
- * "Hướng dẫn làm bài kiểm tra" — thiết kế lại theo ảnh user gửi 2026-11-04:
- * 5 luật bên trái, mascot cú bên phải, nút Thoát / Bắt đầu. Hiện trước khi
- * bắt đầu một đề CHƯA làm; đề đang làm thì vào thẳng.
+ * "Hướng dẫn làm bài kiểm tra" — Stitch SC01 (Q4: KHÔNG thêm thẻ thông tin
+ * đề; mascot giữ `src/assets/images/onluyenv4/guide-mascot.svg`, file user
+ * gửi 2026-11-04 — KHÔNG dùng file SVG trong Stitch):
+ * 5 luật bên trái, mascot cú bên phải (mobile: mascot lên trước), nút
+ * Thoát / Bắt đầu. Hiện trước khi bắt đầu một đề CHƯA làm; đề đang làm thì
+ * vào thẳng.
  *
- * Mascot: `src/assets/images/onluyenv4/guide-mascot.svg` (file user gửi
- * 2026-11-04, khác `mascot-owl.svg` của home hero và `test-hero-mascot.svg`).
- * Ảnh mẫu không có dòng tên đề nên modal không còn nhận `testTitle`.
- *
- * Luật #5 (2/3 thời gian) được áp thật ở màn làm bài — nút Nộp khoá tới lúc đó.
+ * Luật #5 (2/3 thời gian) được áp thật ở màn làm bài — nút Nộp luôn bấm
+ * được, bấm trước mốc 2/3 thì hiện toast nhắc thời gian còn lại (Stitch Q8).
  */
 @Component({
   selector: 'app-test-guide-modal',

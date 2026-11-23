@@ -316,3 +316,30 @@ mới ở `tests/:testId/result` (`test-result-overview`: điểm /10, 4 chip, b
 theo phần chỉ khi nhiều phần, Xem chi tiết / Làm lại / Thoát); chi tiết ở
 `result/detail` thêm footer 6 trạng thái, "đã lưu" = câu đã đánh dấu lúc làm
 bài. Đề mẫu 1 phần `TOANTHPT-2` (15 phút, 10 MCQ) để đi được cả 2 trường hợp.
+
+## 10. Code lại màn kiểm tra theo thiết kế Stitch (2026-11-23)
+
+Spec: `docs/pages/exam-stitch-spec.md` (Q1–Q20, user duyệt 2026-11-23).
+Nguồn: export Stitch `stitch_onluyen_testing_flow_ux.zip` (SC01/SC02/SC03/
+SC05×2/SC06) + `~/workspace/stitch-exam/RESEARCH.md`. Code lại bằng
+component ol-* (không copy HTML Stitch), giữ logic thật phía dưới.
+
+- SC01: quy tắc 14px, badge số tròn 24px, mascot lên trước trên mobile;
+  KHÔNG thêm thẻ thông tin đề, mascot giữ `guide-mascot.svg` (Q4).
+- SC02: header chip email/clock `bg-brand-800`, hàng 2 nối "·", đồng hồ
+  không đổi màu khi sắp hết giờ; watermark 0.05; thẻ câu có trạng thái lưu,
+  nút bookmark pill, "Báo lỗi" text, nhắc "Còn N ý chưa chọn"; tiêu đề phần
+  (`shared/utils/section-label.ts`); nút Nộp luôn bấm được, bấm sớm hiện
+  toast vàng "Bạn có thể nộp bài sau MM:SS nữa." (tự ẩn 4s); rời bài mở
+  pop-up "Rời khỏi bài làm?"; footer pill đặc + chấm vàng + ring + nút cuộn/
+  "Mở rộng" sheet theo phần.
+- SC03: nhãn "đã làm/chưa làm", icon linear 20px, hộp số liệu có viền.
+- SC05: pháo hoa + căn giữa dọc cho cả 2 loại đề (Q2); màu Duolingo hardcode
+  (Q3, chỉ màn này); câu động viên theo điểm (Q17); thẻ điểm viền vàng;
+  bảng `<table>` thường, cột Điểm "x/y"; nút 3D `<button>` thường; "Làm lại"
+  → pop-up xác nhận → modal hướng dẫn.
+- SC06: BỎ footer (Q1); chỉ lưới sidebar (ô 32px, ring, chấm vàng, mờ 40%
+  khi bị lọc); sidebar thẻ trắng, bỏ thanh theo phần (Q15); chip lọc + thẻ
+  tóm tắt mobile; layout `max-w-[1440px]` 12 cột; nhãn "Tổng điểm đạt x/y".
+- SC06 (vòng fix 3): bấm ô cuối sidebar phải tô ring đúng ô cuối — xem
+  `shared/utils/visible-question.ts` (`pickVisibleQuestion` + đáy trang).

@@ -13,7 +13,7 @@ const MODEL: ResultSidebarModel = {
     { label: 'Số câu đúng', value: '21' },
     { label: 'Số câu sai', value: '2' },
     { label: 'Tổng số câu', value: '24' },
-    { label: 'Điểm số', value: '43/48 điểm' },
+    { label: 'Tổng điểm đạt', value: '43/48' },
     { label: 'Thời gian', value: '41 phút' },
     { label: 'Tốc độ', value: '0.6 câu/phút' },
     { label: 'Độ chính xác', value: '88%' },
@@ -24,7 +24,7 @@ const MODEL: ResultSidebarModel = {
       name: 'Phần 1',
       cells: [
         { stepId: 't~0', number: 1, status: 'correct' },
-        { stepId: 't~1', number: 2, status: 'wrong' },
+        { stepId: 't~1', number: 2, status: 'wrong', saved: true },
         { stepId: 't~2', number: 3, status: 'unanswered' },
       ],
     },
@@ -47,38 +47,48 @@ describe('ResultSidebar', () => {
     });
   });
 
-  function render(model: ResultSidebarModel = MODEL, currentStepId = '') {
+  function render(
+    model: ResultSidebarModel = MODEL,
+    currentStepId = '',
+    dimStepIds: ReadonlySet<string> = new Set(),
+  ) {
     const fixture = TestBed.createComponent(ResultSidebar);
     fixture.componentRef.setInput('model', model);
     fixture.componentRef.setInput('currentStepId', currentStepId);
+    fixture.componentRef.setInput('dimStepIds', dimStepIds);
     fixture.detectChanges();
     return fixture;
   }
 
-  it('đối chứng dương: điểm lớn, điểm theo phần, thống kê, lưới 2 phần, legend, 3 link in', () => {
+  it('đối chứng dương: thẻ trắng, điểm lớn căn giữa, điểm theo phần, thống kê, lưới 2 phần, legend, 3 link in', () => {
     const el: HTMLElement = render().nativeElement;
+    const aside = el.querySelector('aside') as HTMLElement;
+    expect(aside.className).toContain('bg-neutral-primary');
     expect(el.textContent).toContain('8.0');
     expect(el.textContent).toContain('/ 10');
-    expect(el.textContent).toContain('Điểm theo phần'); // class uppercase chỉ đổi hiển thị
+    expect(el.textContent).toContain('Điểm theo phần');
     expect(el.textContent).toContain('Phần 1');
     expect(el.textContent).toContain('40/44');
     expect(el.textContent).toContain('3/4');
-    expect(el.querySelectorAll('ol-progress')).toHaveLength(2);
-    expect(el.textContent).toContain('Thống kê'); // class uppercase chỉ đổi hiển thị
+    // Bỏ thanh tỉ lệ theo phần (Q15): không còn ol-progress nào.
+    expect(el.querySelectorAll('ol-progress')).toHaveLength(0);
     expect(el.textContent).toContain('Số câu đúng');
-    expect(el.textContent).toContain('43/48 điểm');
+    expect(el.textContent).toContain('Tổng điểm đạt');
+    expect(el.textContent).toContain('43/48');
     expect(el.textContent).toContain('41 phút');
     expect(el.textContent).toContain('0.6 câu/phút');
     expect(el.textContent).toContain('88%');
+    expect(el.textContent).toContain('Danh sách câu hỏi');
     expect(el.textContent).toContain('Làm đúng');
     expect(el.textContent).toContain('Làm sai');
-    expect(el.textContent).toContain('Bỏ qua');
+    expect(el.textContent).toContain('Chưa làm');
+    expect(el.textContent).not.toContain('Bỏ qua');
     expect(el.textContent).toContain('In đề');
     expect(el.textContent).toContain('In đề và lời giải');
     expect(el.textContent).toContain('In đề và bảng đáp án');
   });
 
-  it('lưới câu hỏi: 5 ô, nhãn trạng thái đúng/sai/chưa làm theo từng ô', () => {
+  it('lưới câu hỏi: 5 ô 32px, nhãn trạng thái đúng/sai/chưa làm theo từng ô', () => {
     const el: HTMLElement = render().nativeElement;
     const aria = [...el.querySelectorAll('[role="listitem"] button')].map((b) =>
       b.getAttribute('aria-label'),
@@ -89,6 +99,45 @@ describe('ResultSidebar', () => {
     expect(aria[2]).toBe('Câu 3, chưa làm');
     expect(aria[3]).toBe('Câu 23, đúng');
     expect(aria[4]).toBe('Câu 24, sai');
+    const hosts = [...el.querySelectorAll('[role="listitem"]')].map(
+      (h) => (h as HTMLElement).className,
+    );
+    for (const c of hosts) {
+      expect(c).toContain('[&>button]:h-8');
+      expect(c).toContain('[&>button]:w-8');
+    }
+  });
+
+  it('ô đang xem có ring brand, ô khác không (Stitch SC06)', () => {
+    const el: HTMLElement = render(MODEL, 't~1').nativeElement;
+    const hosts = [...el.querySelectorAll('[role="listitem"]')].map(
+      (h) => (h as HTMLElement).className,
+    );
+    expect(hosts[1]).toContain('ring-2');
+    expect(hosts[1]).toContain('ring-brand-700');
+    expect(hosts[0]).not.toContain('ring-2');
+    expect(hosts[2]).not.toContain('ring-2');
+  });
+
+  it('ô đã đánh dấu có chấm vàng góc trên-phải, ô khác không (Stitch SC06)', () => {
+    const el: HTMLElement = render().nativeElement;
+    // MODEL: chỉ câu 2 (t~1) có saved: true.
+    const dots = el.querySelectorAll('span.bg-warning.rounded-full');
+    expect(dots).toHaveLength(1);
+    const cell2 = el.querySelectorAll('[role="listitem"]')[1].parentElement as HTMLElement;
+    expect(cell2.querySelector('span.bg-warning.rounded-full')).not.toBeNull();
+    const cell1 = el.querySelectorAll('[role="listitem"]')[0].parentElement as HTMLElement;
+    expect(cell1.querySelector('span.bg-warning.rounded-full')).toBeNull();
+  });
+
+  it('ô bị lọc ra mờ 40%, ô khác không mờ (Stitch SC06, Q14)', () => {
+    const el: HTMLElement = render(MODEL, '', new Set(['t~1', 't~2'])).nativeElement;
+    const wraps = [...el.querySelectorAll('[role="listitem"]')].map(
+      (h) => (h as HTMLElement).parentElement as HTMLElement,
+    );
+    expect(wraps[0].className).not.toContain('opacity-40');
+    expect(wraps[1].className).toContain('opacity-40');
+    expect(wraps[2].className).toContain('opacity-40');
   });
 
   it('bấm ô trong lưới phát select đúng stepId', () => {
@@ -109,20 +158,5 @@ describe('ResultSidebar', () => {
     ) as HTMLElement;
     btn.click();
     expect(kind).toBe('with-solutions');
-  });
-
-  it('thanh tiến trình theo phần: một màu cam duy nhất, cỡ base — không tô đỏ theo ngưỡng điểm', () => {
-    const el: HTMLElement = render().nativeElement;
-    const progresses = [...el.querySelectorAll('ol-progress')];
-    expect(progresses).toHaveLength(2);
-    for (const p of progresses) {
-      // Màu cam (warning) cho mọi phần — kể cả phần 40/44 và 3/4.
-      expect(p.querySelector('[class*="bg-warning-surface"]')).not.toBeNull();
-      expect(p.querySelector('[class*="bg-danger-surface"]')).toBeNull();
-      expect(p.querySelector('[class*="bg-success-surface"]')).toBeNull();
-      // size="base" → thanh cao 10px (h-2.5), không còn h-1.5 của size sm.
-      expect(p.querySelector('[class*="h-2.5"]')).not.toBeNull();
-      expect(p.querySelector('[class*="h-1.5"]')).toBeNull();
-    }
   });
 });

@@ -166,3 +166,73 @@ review SC01–SC06: `docs/pages/exam-review-sc01-sc06.md`.
   `display: table-row` nên test query `tbody ol-table-row`, không phải
   `tbody tr`; `PageState` dùng `state`/`emptyTitle`/`emptyDescription`,
   không có nút primary; `now()` của store tính bằng giây.
+
+## 10. Code lại theo thiết kế Stitch (2026-11-23)
+
+Spec: `docs/pages/exam-stitch-spec.md` (quyết định Q1–Q20, user duyệt
+2026-11-23). Nguồn: export `stitch_onluyen_testing_flow_ux.zip` (6 màn
+SC01/SC02/SC03/SC05×2/SC06) + `~/workspace/stitch-exam/RESEARCH.md`.
+KHÔNG copy HTML Stitch nguyên khối — code lại bằng component ol-* của thư
+viện, giữ nguyên logic thật phía dưới (timer, scoring, flags, khóa nộp 2/3).
+
+- **SC01** (`test-guide-modal`): quy tắc 14px, badge số tròn 24px
+  `bg-brand-soft`, mascot lên trước trên mobile (`order-first`, `w-28
+  md:w-52`). KHÔNG thêm thẻ thông tin đề (Q4); mascot giữ
+  `guide-mascot.svg` (file user gửi 04/11, KHÔNG dùng file SVG trong Stitch).
+- **SC02** (`test-player`, `player-header`, `question-view`,
+  `question-navigator`, `exam-watermark`): header chip email/clock
+  `bg-brand-800`, hàng 2 nối bằng "·", đồng hồ KHÔNG đổi màu khi sắp hết giờ
+  (bỏ cảnh báo đỏ ≤ 5 phút); watermark nhạt 0.05, tile 220×140, xoay −25°;
+  thẻ câu có trạng thái lưu ("Đang lưu…" ~400ms rồi "Đã lưu"), nút "Báo lỗi"
+  dạng text + nút bookmark pill, TF nhắc "Còn N ý chưa chọn"; tiêu đề phần
+  trước câu đầu mỗi phần (`shared/utils/section-label.ts`); nút Nộp luôn bấm
+  được — bấm trước mốc 2/3 hiện toast vàng "Bạn có thể nộp bài sau MM:SS
+  nữa." (tự ẩn 4s, div riêng không qua `NotifyService`); rời bài mở
+  `exam-confirm-modal` "Rời khỏi bài làm?" (mới, dùng chung với xác nhận làm
+  lại); footer: pill đáp án nền đặc brand, chấm vàng đã lưu, ring câu hiện
+  tại (IntersectionObserver), nút cuộn ±240px + "Mở rộng" sheet theo phần
+  (max-h 368px).
+- **SC03** (`submit-confirm-modal`): nhãn "Số câu đã làm/chưa làm", icon
+  linear 20px, mascot `h-28 w-32 md:h-36 md:w-44`, câu phụ 14px, hộp số liệu
+  có viền/divide-y, hàng 3 nền `bg-neutral-secondary`.
+- **SC05** (`test-result-overview`): biến thể pháo hoa cho CẢ 2 loại đề
+  (Q2) — 4 starburst góc + 2 dải confetti (SVG verbatim từ Stitch, ẩn dưới
+  lg/md), top bar `bg-white/85 backdrop-blur`, căn giữa dọc
+  (`md:grid md:grid-rows-[1fr_auto_1fr]`, mascot `md:self-end`, nút
+  `md:self-start`); vòng tròn trắng sau mascot + 2 tia sáng; câu động viên
+  theo điểm (Q17: < 5 "Cố gắng thêm ở lần sau nhé!", 5–<8 "Tốt lắm! Cố thêm
+  một chút nữa nhé!", ≥ 8 "Xuất sắc! Bạn làm rất tốt!"); thẻ điểm viền vàng
+  2px `#ffc800`, điểm cam `#e59300` 30/36px; 4 thẻ Duolingo hardcode (Q3 —
+  CHỈ màn này, ngoài token DS); bảng `<table>` thường (không `ol-table`),
+  cột Điểm "x/y", thanh `#1cb0f6`, header `#f7fbff`; nút 3D `<button>` thường
+  (ol-button không có biến thể 3D); "Làm lại" → pop-up xác nhận
+  `exam-confirm-modal` (Q11) → modal hướng dẫn → màn làm bài.
+- **SC06** (`test-result`, `result-sidebar`): BỎ footer navigator (Q1 —
+  đảo ngược quyết định 17:19 "chỉ footer"); điều hướng CHỈ qua lưới sidebar
+  (ô 32px, ring câu hiện tại, chấm vàng đã lưu, mờ 40% khi bị lọc ra);
+  sidebar thẻ trắng + viền, điểm căn giữa, BỎ thanh tỉ lệ theo phần (Q15),
+  thống kê dd `font-medium`, nhãn "Tổng điểm đạt x/y" (Q13, không hậu tố
+  "điểm"); chip lọc dính dưới top bar (Tất cả/Câu đúng/Câu sai/Chưa làm/Đã
+  đánh dấu + số lượng); thẻ tóm tắt mobile + nút "Xem thống kê" mở sidebar;
+  layout `max-w-[1440px]`, `lg:grid-cols-12` (sidebar 3, nội dung 9); thẻ câu
+  icon trạng thái bold 20px, badge "Đã đánh dấu", pill TF review dạng span
+  (thư viện không có pill h-8/viền 2px), "Giải đáp" bỏ dấu ✦; "Báo lỗi" ở màn
+  chi tiết mở hộp báo lỗi thật.
+- Bẫy gặp khi làm: `[name]="..."` động trên `ol-icon` KHÔNG phản ánh thành
+  attribute HTML (chỉ `name="..."` tĩnh mới có) — test đọc tên icon phải qua
+  component instance (`debugElement.queryAll(By.css('ol-icon'))`); `class`
+  đặt lên `<ol-button>` rơi vào host bọc ngoài, không đổi padding nút trong
+  (ol-button không có input class phụ — nút SC03 giữ px-4 mặc định, lệch 4px
+  so với Stitch); `ol-icon` chấp nhận `[size]="22"` (số, `IconSize` gồm
+  `number`); `question-view` và `result-sidebar` tự `provideOlIcons` cho
+  icon mình dùng (không dựa vào lazy-load của `OlIconService`, chỉ là
+  fallback cho localhost dev); `afterNextRender` trong effect của
+  `test-result` phải truyền `{ injector }` tường minh để quan sát lại thẻ câu
+  sau khi lọc đổi DOM.
+- Bẫy verify v5 (vòng fix 3): ring ô đang xem không theo khi bấm ô/pill cuối —
+  câu cuối không cuộn lên tới band của `IntersectionObserver` được vì đáy
+  trang chặn (dừng ở top=409 trong khi band chỉ tới 40% viewport) nên
+  observer nhận nhầm câu phía trên. Fix: `shared/utils/visible-question.ts`
+  (`pickVisibleQuestion`) — tính lại từ toàn bộ thẻ câu, đã tới đáy trang
+  thì câu cuối là câu đang xem; dùng chung cho `test-player` (SC02) và
+  `test-result` (SC06).

@@ -6,20 +6,16 @@ import {
   signal,
 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { OlButton } from '@edmicro/olkit/button';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import {
   solar_alt_arrow_left_linear,
-  solar_chart_square_bold_duotone,
+  solar_chart_square_bold,
   solar_check_circle_bold,
   solar_clock_circle_bold,
   solar_close_circle_bold,
-  solar_magnifier_linear,
+  solar_cup_star_bold,
   solar_minus_circle_bold,
-  solar_refresh_bold_duotone,
 } from '@edmicro/olkit-icons/solar';
-import { OlProgress } from '@edmicro/olkit/progress';
-import { OlTable, OlTableRow } from '@edmicro/olkit/table';
 import {
   AnswerType,
   type QuestionDetail,
@@ -28,47 +24,46 @@ import {
 } from '../../../../shared/models/test.types';
 import { PageState } from '../../../../shared/components/page-state/page-state';
 import { TestGuideModal } from '../tests/test-guide-modal/test-guide-modal';
+import { ExamConfirmModal } from '../../components/exam-confirm-modal/exam-confirm-modal';
 import { TestSessionStore } from '../../../../core/services/test-session.store';
 
 /**
  * Màn kết quả tổng quan (SC05) — `/onluyenv4/self-study/tests/:testId/result`.
- * Tài liệu: `docs/pages/self-study-tests.md`, spec `docs/pages/exam-overview-spec.md`.
+ * Tài liệu: `docs/pages/self-study-tests.md`, spec `docs/pages/exam-stitch-spec.md`.
  *
- * Layout theo ảnh mẫu user gửi 2026-11-20: nút Thoát góc trên trái, tiêu đề
- * "Hoàn thành bài kiểm tra" + tên đề, mascot cú, thẻ Điểm tổng /10, 4 chip
- * thống kê, bảng "Kết quả theo từng phần" (CHỈ khi đề nhiều phần), nút chính
- * "Xem chi tiết" + nút phụ "Làm lại". Số liệu tính từ data thật (không copy
- * số ảnh mẫu). Không vẽ blob trang trí nền như ảnh — giữ nền neutral theo DS.
+ * Thiết kế Stitch, biến thể pháo hoa (Q2) cho CẢ đề nhiều phần lẫn 1 phần:
+ * nền pháo hoa 4 góc + căn giữa dọc (md), màu Duolingo hardcode (Q3 — CHỈ
+ * màn này, ngoài token DS), nút 3D (Q18 — `<button>` thường vì `ol-button`
+ * không có biến thể 3D), "Chưa làm" thay "Bỏ qua" (Q12), cột Điểm "x/y"
+ * (Q13), câu động viên theo điểm (Q17).
  *
  * Kết quả đọc từ snapshot `TestSessionStore.result()` — chỉ có khi vừa nộp
  * trong phiên này. Vào thẳng link hoặc tải lại trang thì snapshot mất, màn
  * báo rõ "Chưa có kết quả" thay vì vẽ số liệu rỗng.
  *
- * "Làm lại": mở lại modal hướng dẫn (SC01); bấm "Bắt đầu" thì vào màn làm bài
- * với phiên mới (phiên cũ đã đóng lúc nộp nên `store.start()` tạo phiên mới).
+ * "Làm lại": mở pop-up xác nhận (Stitch SC05, Q11); bấm "Làm lại" trong
+ * pop-up thì mở lại modal hướng dẫn (SC01); bấm "Bắt đầu" thì vào màn làm
+ * bài với phiên mới (phiên cũ đã đóng lúc nộp nên `store.start()` tạo phiên
+ * mới).
  */
 @Component({
   selector: 'app-test-result-overview',
   standalone: true,
   imports: [
     PageState,
-    OlButton,
     OlIcon,
-    OlProgress,
-    OlTable,
-    OlTableRow,
     TestGuideModal,
+    ExamConfirmModal,
   ],
   providers: [
     provideOlIcons({
       solar_alt_arrow_left_linear,
-      solar_chart_square_bold_duotone,
+      solar_chart_square_bold,
       solar_check_circle_bold,
       solar_clock_circle_bold,
       solar_close_circle_bold,
-      solar_magnifier_linear,
+      solar_cup_star_bold,
       solar_minus_circle_bold,
-      solar_refresh_bold_duotone,
     }),
   ],
   templateUrl: './test-result-overview.html',
@@ -83,12 +78,32 @@ export class TestResultOverview {
   readonly result = signal<TestResultData | null>(null);
   /** Modal hướng dẫn khi bấm "Làm lại". */
   readonly guideOpen = signal<boolean>(false);
+  /** Pop-up xác nhận làm lại (Stitch SC05, Q11). */
+  readonly redoOpen = signal<boolean>(false);
 
   /** Điểm thang 10 — vd 8.0. */
   protected readonly score10 = computed(() => {
     const r = this.result();
     return r && r.totalPoints ? (r.earnedPoints / r.totalPoints) * 10 : 0;
   });
+
+  /**
+   * Câu động viên theo điểm (Q17 — luật tạm thời do agent đề xuất,
+   * user duyệt 2026-11-23, user có thể sửa lại sau):
+   * < 5 cố gắng · 5–<8 tốt lắm · ≥ 8 xuất sắc.
+   */
+  protected readonly motivation = computed(() => {
+    const s = this.score10();
+    if (s >= 8) return 'Xuất sắc! Bạn làm rất tốt!';
+    if (s >= 5) return 'Tốt lắm! Cố thêm một chút nữa nhé!';
+    return 'Cố gắng thêm ở lần sau nhé!';
+  });
+
+  /** Mô tả pop-up xác nhận làm lại — điểm hiện tại điền từ data thật. */
+  protected readonly redoDescription = computed(
+    () =>
+      `Kết quả hiện tại (${this.score10().toFixed(1)} / 10) sẽ bị xóa. Hệ thống chỉ lưu kết quả của lần làm gần nhất.`,
+  );
 
   protected readonly counts = computed(() => {
     const r = this.result();
@@ -124,7 +139,8 @@ export class TestResultOverview {
         correct,
         wrong: items.length - correct - unanswered,
         unanswered,
-        percent: total ? Math.round((earned / total) * 100) : 0,
+        /** % làm đúng cho thanh tỉ lệ — giữ số thực, template bind trực tiếp. */
+        barPercent: total ? (earned / total) * 100 : 0,
       };
     });
   });
@@ -148,8 +164,14 @@ export class TestResultOverview {
     ]);
   }
 
-  /** Làm lại: mở lại modal hướng dẫn. */
+  /** Làm lại: mở pop-up xác nhận trước (Stitch SC05, Q11). */
   redo(): void {
+    this.redoOpen.set(true);
+  }
+
+  /** Bấm "Làm lại" trong pop-up xác nhận: đóng pop-up, mở modal hướng dẫn. */
+  confirmRedo(): void {
+    this.redoOpen.set(false);
     this.guideOpen.set(true);
   }
 

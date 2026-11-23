@@ -64,8 +64,8 @@ describe('SubmitConfirmModal', () => {
     const img = el.querySelector('img');
     expect(img?.getAttribute('src')).toContain('submit-mascot.svg');
     expect(el.textContent).toContain('Bạn vẫn còn thời gian làm bài');
-    expect(el.textContent).toContain('Số câu đã trả lời');
-    expect(el.textContent).toContain('Số câu chưa trả lời');
+    expect(el.textContent).toContain('Số câu đã làm');
+    expect(el.textContent).toContain('Số câu chưa làm');
     expect(el.textContent).toContain('Tổng số câu');
     const dds = [...el.querySelectorAll('dd')].map((d) => d.textContent?.trim());
     expect(dds).toEqual(['3', '21', '24']);

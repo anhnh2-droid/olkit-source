@@ -53,3 +53,10 @@ export function formatWait(totalSeconds: number): string {
   if (m === 0) return `${s} giây`;
   return s === 0 ? `${m} phút` : `${m} phút ${s} giây`;
 }
+
+/** `125` → `02:05` — cho toast nộp sớm ("Bạn có thể nộp bài sau 21:01 nữa."). */
+export function formatMinutesSeconds(totalSeconds: number): string {
+  const s = Math.max(0, Math.floor(totalSeconds));
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${pad(Math.floor(s / 60))}:${pad(s % 60)}`;
+}

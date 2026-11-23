@@ -3,9 +3,9 @@ import { OlButton } from '@edmicro/olkit/button';
 import { OlModal } from '@edmicro/olkit/modal';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import {
-  solar_check_circle_bold,
-  solar_document_text_bold_duotone,
-  solar_minus_circle_bold,
+  solar_check_circle_linear,
+  solar_document_text_linear,
+  solar_minus_circle_linear,
 } from '@edmicro/olkit-icons/solar';
 import type { TestSummary } from '../../../../shared/models/test.types';
 
@@ -13,11 +13,10 @@ import type { TestSummary } from '../../../../shared/models/test.types';
  * Xác nhận nộp bài khi chưa hết giờ — chỉ hiện khi bấm "Nộp bài" ở header
  * (hết giờ thì tự nộp, không hỏi — SC04).
  *
- * Chỉ lấy TEXT + BUTTON từ ảnh mẫu user gửi 2026-11-20, KHÔNG lấy thiết kế
- * ảnh (không thanh header navy "Xác nhận nộp bài"): tiêu đề + câu phụ +
- * 3 hàng số liệu + 2 nút, dùng `ol-modal` size base. Mascot:
+ * Stitch SC03: tiêu đề "Bạn muốn nộp bài ngay?" + mascot
  * `src/assets/images/onluyenv4/submit-mascot.svg` (file user gửi,
- * chim xanh + nốt nhạc).
+ * chim xanh + nốt nhạc) + câu phụ + 3 hàng số liệu (nhãn "đã làm/chưa làm"
+ * theo Stitch, icon linear 20px) + 2 nút, dùng `ol-modal` size base (672px).
  */
 @Component({
   selector: 'app-submit-confirm-modal',
@@ -25,9 +24,9 @@ import type { TestSummary } from '../../../../shared/models/test.types';
   imports: [OlButton, OlModal, OlIcon],
   providers: [
     provideOlIcons({
-      solar_check_circle_bold,
-      solar_document_text_bold_duotone,
-      solar_minus_circle_bold,
+      solar_check_circle_linear,
+      solar_document_text_linear,
+      solar_minus_circle_linear,
     }),
   ],
   templateUrl: './submit-confirm-modal.html',

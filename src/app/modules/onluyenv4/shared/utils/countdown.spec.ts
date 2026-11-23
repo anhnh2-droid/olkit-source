@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   clockOffset,
   formatClock,
+  formatMinutesSeconds,
   formatWait,
   remainingSeconds,
   secondsUntilSubmit,
@@ -44,5 +45,12 @@ describe('countdown', () => {
     expect(formatWait(45)).toBe('45 giây');
     expect(formatWait(120)).toBe('2 phút');
     expect(formatWait(125)).toBe('2 phút 5 giây');
+  });
+
+  it('phút:giây cho toast nộp sớm — mm:ss, có số 0 đứng đầu', () => {
+    expect(formatMinutesSeconds(1261)).toBe('21:01');
+    expect(formatMinutesSeconds(125)).toBe('02:05');
+    expect(formatMinutesSeconds(0)).toBe('00:00');
+    expect(formatMinutesSeconds(-5)).toBe('00:00');
   });
 });

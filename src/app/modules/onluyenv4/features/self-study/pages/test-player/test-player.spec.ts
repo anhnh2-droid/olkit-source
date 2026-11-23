@@ -3,7 +3,6 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router, convertToParamMap, provideRouter } from '@angular/router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { StepStatus } from '../../../../shared/models/test.types';
-import { DialogService } from '../../../../core/services/dialog.service';
 import { TestSessionStore } from '../../../../core/services/test-session.store';
 import { TestPlayer } from './test-player';
 
@@ -26,6 +25,15 @@ class TimeUpStore extends TestSessionStore {
   override question(testId: string, stepId: string) {
     const q = super.question(testId, stepId);
     return { ...q, endTimeByTest: q.serverTime };
+  }
+}
+
+/** Câu trả về còn 4 phút — dưới mốc cảnh báo đỏ 5 phút của bản cũ. */
+@Injectable()
+class AlmostUpStore extends TestSessionStore {
+  override question(testId: string, stepId: string) {
+    const q = super.question(testId, stepId);
+    return { ...q, endTimeByTest: q.serverTime + 240 };
   }
 }
 
@@ -74,13 +82,36 @@ describe('TestPlayer', { timeout: 20_000 }, () => {
     expect(el.querySelectorAll('app-question-navigator')).toHaveLength(1);
   });
 
-  it('vừa bắt đầu thì nút Nộp khoá, có lý do 2/3 thời gian', () => {
+  it('tiêu đề phần hiện trước câu đầu mỗi phần (Stitch SC02)', () => {
     setup();
-    expect(cmp.submitHint()).toContain('2/3 thời gian');
+    expect(el.textContent).toContain('Phần 1: Câu hỏi Trắc nghiệm');
+    expect(el.textContent).toContain('Phần 2: Câu hỏi Đúng / Sai');
+    expect(el.textContent).toContain('Hãy chọn một đáp án đúng nhất cho mỗi câu hỏi.');
+    expect(el.textContent).toContain('Trong mỗi ý a, b, c, d ở mỗi câu, hãy chọn Đúng hoặc Sai.');
+  });
+
+  it('vừa bắt đầu: nút Nộp KHÔNG khoá, bấm thì toast vàng nhắc thời gian còn lại, tự ẩn sau 4s (Stitch Q8)', async () => {
+    setup();
     const submit = [...headerEl().querySelectorAll('button')].find((b) =>
       b.textContent?.includes('Nộp bài'),
     ) as HTMLButtonElement;
-    expect(submit.disabled).toBe(true);
+    expect(submit.disabled).toBe(false);
+    cmp.submit();
+    expect(cmp.submitOpen()).toBe(false);
+    expect(cmp.earlyToast()).toContain('Bạn có thể nộp bài sau');
+    expect(cmp.earlyToast()).toMatch(/\d{2}:\d{2} nữa\./);
+    fixture.detectChanges();
+    const toast = el.querySelector('[role="status"]') as HTMLElement;
+    expect(toast.textContent).toContain('Bạn có thể nộp bài sau');
+    expect(toast.className).toContain('bg-warning-soft');
+    await wait(4200);
+    expect(cmp.earlyToast()).toBeNull();
+  });
+
+  it('còn 4 phút: đồng hồ KHÔNG đổi màu đỏ (Stitch SC02 bỏ cảnh báo ≤ 5 phút)', () => {
+    setup(AlmostUpStore);
+    expect(headerEl().querySelector('.text-fg-danger')).toBeNull();
+    expect(cmp.clock()).toMatch(/^00:0[0-4]:\d{2}$/);
   });
 
   it('← Thoát về danh sách đề', () => {
@@ -101,6 +132,19 @@ describe('TestPlayer', { timeout: 20_000 }, () => {
     expect(store.question(TEST_ID, 'TOANTHPT-1~0').userOptionId).toEqual(['1']);
   });
 
+  it('chọn đáp án thì trạng thái lưu "Đang lưu…" rồi "Đã lưu", chưa chọn thì không hiện (Stitch Q7)', async () => {
+    setup();
+    expect(cmp.saveStateByStep().get('TOANTHPT-1~0')).toBe('none');
+    cmp.choose('TOANTHPT-1~0', '1');
+    expect(cmp.saveStateByStep().get('TOANTHPT-1~0')).toBe('saving');
+    fixture.detectChanges();
+    expect(el.textContent).toContain('Đang lưu…');
+    await wait(500);
+    expect(cmp.saveStateByStep().get('TOANTHPT-1~0')).toBe('saved');
+    fixture.detectChanges();
+    expect(el.textContent).toContain('Đã lưu');
+  });
+
   it('chọn Đúng/Sai ở câu 23 thì lưu vào store và ô số câu thành đã làm', () => {
     setup();
     cmp.chooseTrueFalse('TOANTHPT-1~22', 'a', true);
@@ -118,12 +162,22 @@ describe('TestPlayer', { timeout: 20_000 }, () => {
     expect(cmp.flaggedByStep().has('TOANTHPT-1~0')).toBe(false);
   });
 
-  it('bấm vòng tròn số câu thì cuộn tới câu đó', () => {
+  it('bấm vòng tròn số câu thì cuộn tới câu đó và đổi ô hiện tại', () => {
     setup();
     const scrollIntoView = vi.fn();
     window.HTMLElement.prototype.scrollIntoView = scrollIntoView;
     cmp.scrollTo('TOANTHPT-1~5');
     expect(scrollIntoView).toHaveBeenCalled();
+    expect(cmp.currentStepId()).toBe('TOANTHPT-1~5');
+  });
+
+  it('cuộn trang: listener cuộn cập nhật ô đang xem, tới đáy thì câu cuối — fix ring kẹt ở pill cuối (v5)', async () => {
+    setup();
+    expect(cmp.currentStepId()).toBe('TOANTHPT-1~0');
+    window.dispatchEvent(new Event('scroll'));
+    await wait(50);
+    // jsdom không có layout (scrollHeight = 0) nên luôn coi như đã tới đáy.
+    expect(cmp.currentStepId()).toBe('TOANTHPT-1~23');
   });
 
   it('mở Báo lỗi ghi đúng câu, gửi thì đóng và báo thành công', () => {
@@ -139,7 +193,6 @@ describe('TestPlayer', { timeout: 20_000 }, () => {
 
   it('đã qua 2/3 thời gian: nộp → mở pop-up xác nhận (chưa nộp ngay)', () => {
     setup(OldStartStore);
-    expect(cmp.submitHint()).toBe('');
     cmp.submit();
     expect(cmp.submitOpen()).toBe(true);
     expect(router.navigate).not.toHaveBeenCalled();
@@ -150,8 +203,8 @@ describe('TestPlayer', { timeout: 20_000 }, () => {
     cmp.submit();
     fixture.detectChanges();
     expect(el.textContent).toContain('Bạn muốn nộp bài ngay?');
-    expect(el.textContent).toContain('Số câu đã trả lời');
-    expect(el.textContent).toContain('Số câu chưa trả lời');
+    expect(el.textContent).toContain('Số câu đã làm');
+    expect(el.textContent).toContain('Số câu chưa làm');
     expect(el.textContent).toContain('Tổng số câu');
     const img = el.querySelector('app-submit-confirm-modal img');
     expect(img?.getAttribute('src')).toContain('submit-mascot.svg');
@@ -172,13 +225,34 @@ describe('TestPlayer', { timeout: 20_000 }, () => {
     expect(router.navigate).not.toHaveBeenCalled();
   });
 
+  it('chưa nộp: rời trang thì hỏi bằng pop-up "Rời khỏi bài làm?" (Stitch SC02, Q9)', async () => {
+    setup();
+    const leaving = cmp.canLeave();
+    expect(cmp.leaveOpen()).toBe(true);
+    fixture.detectChanges();
+    expect(el.textContent).toContain('Rời khỏi bài làm?');
+    expect(el.textContent).toContain('Đồng hồ vẫn tiếp tục chạy khi bạn rời đi');
+    cmp.cancelLeave();
+    await expect(leaving).resolves.toBe(false);
+    const leaving2 = cmp.canLeave();
+    cmp.confirmLeave();
+    await expect(leaving2).resolves.toBe(true);
+  });
+
+  it('đóng pop-up rời bài bằng X/nền thì coi như "Ở lại làm bài"', async () => {
+    setup();
+    const leaving = cmp.canLeave();
+    expect(cmp.leaveOpen()).toBe(true);
+    cmp.leaveOpen.set(false);
+    await wait(10);
+    await expect(leaving).resolves.toBe(false);
+  });
+
   it('hết giờ thì tự nộp, không hỏi', async () => {
     setup(TimeUpStore);
-    const confirm = vi.spyOn(TestBed.inject(DialogService), 'confirm');
     fixture.detectChanges();
     await wait(50);
     fixture.detectChanges();
-    expect(confirm).not.toHaveBeenCalled();
     expect(router.navigate).toHaveBeenCalledWith(RESULT);
   });
 

@@ -1,5 +1,16 @@
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  ElementRef,
+  input,
+  output,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { OlButton, type ButtonColor } from '@edmicro/olkit/button'
+import { OlIcon } from '@edmicro/olkit-icons';
 import {
   type ReviewCell,
   type ReviewCellStatus,
@@ -42,14 +53,22 @@ const DOT: Record<ReviewCellStatus, string> = {
   unanswered: 'bg-neutral-400',
 };
 
-const BASE_BUTTON_CLASS = 'shrink-0 [&>button]:w-9 [&>button]:px-0';
+/** Chấm vàng 10px ở góc pill — Stitch SC02: đã đánh dấu, mọi trạng thái đều vàng. */
+const FLAG_DOT =
+  'pointer-events-none absolute -right-0.5 -top-0.5 size-2.5 rounded-full bg-warning ring-2 ring-white';
+
+const BASE_BUTTON_CLASS = 'shrink-0 [&>button]:h-8 [&>button]:w-8 [&>button]:px-0';
+
+/** Vòng ring cho câu đang xem ở chế độ làm bài — Stitch SC02. */
+const ATTEMPT_RING = '[&>button]:ring-2 [&>button]:ring-brand [&>button]:ring-offset-2';
 
 /**
- * Vòng tròn số câu — dải cố định dưới cùng màn thi, theo ảnh trang thi.
+ * Vòng tròn số câu — dải cố định dưới cùng màn thi, theo thiết kế Stitch SC02.
  *
  * olkit KHÔNG có component lưới số câu; mỗi ô là một `ol-button` dạng tròn
- * (`pill` + cỡ cố định 36px): chưa làm `light` · đã làm `brand` viền ·
- * đánh dấu `warning`. Màn kết quả (`mode="review"`): đúng `success` đặc ·
+ * (`pill` + cỡ cố định 32px): chưa làm `light` · đã làm `brand` nền đặc ·
+ * đánh dấu thêm chấm vàng góc trên-phải (không tô cả pill) · câu đang xem
+ * thêm vòng `ring-2`. Màn kết quả (`mode="review"`): đúng `success` đặc ·
  * sai `danger` đặc · chưa làm `light`; ô đang chọn thêm vòng `ring-2`,
  * ô đã đánh dấu ("đã lưu") thêm chấm nhỏ góc trên-phải.
  *
@@ -57,15 +76,19 @@ const BASE_BUTTON_CLASS = 'shrink-0 [&>button]:w-9 [&>button]:px-0';
  * đó nối tiếp nhau, cuộn ngang (user chốt Q5 2026-11-20, theo ảnh trang thi
  * image-7). Bấm nhãn phần thì tới câu đầu phần đó. Một phần thì không hiện
  * nhãn, giữ nguyên 1 hàng vòng tròn.
+ *
+ * Nút mũi tên hai đầu cuộn dải (±240px); nút "Mở rộng" thay dải thu gọn bằng
+ * sheet lưới theo phần (tối đa 368px, cuộn dọc) — Stitch SC02 Q5d.
  */
 @Component({
   selector: 'app-question-navigator',
   standalone: true,
-  imports: [OlButton],
+  imports: [NgTemplateOutlet, OlButton, OlIcon],
   templateUrl: './question-navigator.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    class: 'fixed inset-x-0 bottom-0 z-40 block border-t border-default bg-neutral-primary',
+    class:
+      'fixed inset-x-0 bottom-0 z-40 block border-t border-default bg-neutral-primary shadow-md',
   },
 })
 export class QuestionNavigator {
@@ -73,9 +96,14 @@ export class QuestionNavigator {
   readonly mode = input<'attempt' | 'review'>('attempt');
   /** Trạng thái từng câu ở màn kết quả (chỉ `review`). */
   readonly review = input<ReviewCell[]>([]);
-  /** Câu đang xem ở màn kết quả — ô tương ứng thêm vòng ring-2. */
+  /** Câu đang xem — ô tương ứng thêm vòng ring-2 (cả `attempt` lẫn `review`). */
   readonly currentStepId = input<string>('');
   readonly select = output<string>();
+
+  /** Sheet lưới theo phần đang mở — thay dải thu gọn (Stitch SC02). */
+  protected readonly expanded = signal(false);
+
+  private readonly strip = viewChild<ElementRef<HTMLDivElement>>('strip');
 
   protected readonly cells = computed<Cell[]>(() => {
     if (this.mode() === 'review') {
@@ -105,22 +133,28 @@ export class QuestionNavigator {
         };
       });
     }
+    const current = this.currentStepId();
     return this.questions().map((q) => {
       const answered = ANSWERED.has(q.status);
       const flagged = FLAGGED.has(q.status);
-      const state = [answered ? 'đã làm' : 'chưa làm', flagged ? 'đánh dấu' : ''].filter(Boolean);
+      const isCurrent = q.stepId === current;
+      const state = [
+        answered ? 'đã làm' : 'chưa làm',
+        flagged ? 'đánh dấu' : '',
+        isCurrent ? 'đang xem' : '',
+      ].filter(Boolean);
       return {
         stepId: q.stepId,
         number: q.index + 1,
-        color: flagged ? 'warning' : answered ? 'brand' : 'light',
-        outline: answered && !flagged,
+        color: answered ? 'brand' : 'light',
+        outline: false,
         label: `Câu ${q.index + 1}, ${state.join(', ')}`,
         sectionId: q.sectionId,
         sectionName: q.sectionName,
-        saved: false,
-        current: false,
-        buttonClass: BASE_BUTTON_CLASS,
-        dotClass: '',
+        saved: flagged,
+        current: isCurrent,
+        buttonClass: isCurrent ? `${BASE_BUTTON_CLASS} ${ATTEMPT_RING}` : BASE_BUTTON_CLASS,
+        dotClass: flagged ? FLAG_DOT : '',
       };
     });
   });
@@ -140,4 +174,14 @@ export class QuestionNavigator {
   });
 
   protected readonly showLabels = computed(() => this.groups().length > 1);
+
+  /** Cuộn dải thu gọn sang trái/phải 240px. */
+  protected scrollStrip(dx: number): void {
+    this.strip()?.nativeElement.scrollBy?.({ left: dx, behavior: 'smooth' });
+  }
+
+  /** Đổi giữa dải thu gọn và sheet lưới theo phần. */
+  protected toggleExpand(): void {
+    this.expanded.update((v) => !v);
+  }
 }

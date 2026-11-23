@@ -1,11 +1,8 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { formatClock, formatWait } from '../../../../shared/utils/countdown';
+import { formatClock } from '../../../../shared/utils/countdown';
 import { PlayerHeader } from './player-header';
-
-/** Hint đúng như `TestPlayer.submitHint` khi còn 5 phút mới được nộp. */
-const LOCKED_HINT = `Chỉ nộp được sau 2/3 thời gian — còn ${formatWait(300)}`;
 
 describe('PlayerHeader', () => {
   beforeEach(() => {
@@ -19,8 +16,6 @@ describe('PlayerHeader', () => {
     mode?: 'attempt' | 'result';
     title?: string;
     clock?: string;
-    urgent?: boolean;
-    submitHint?: string;
     scoreLabel?: string;
   } = {}) {
     const fixture = TestBed.createComponent(PlayerHeader);
@@ -32,8 +27,6 @@ describe('PlayerHeader', () => {
     fixture.componentRef.setInput('subjectName', 'Toán');
     fixture.componentRef.setInput('examDate', '16/11/2026');
     fixture.componentRef.setInput('clock', opts.clock ?? formatClock(5397));
-    if (opts.urgent !== undefined) fixture.componentRef.setInput('urgent', opts.urgent);
-    if (opts.submitHint !== undefined) fixture.componentRef.setInput('submitHint', opts.submitHint);
     if (opts.scoreLabel !== undefined) fixture.componentRef.setInput('scoreLabel', opts.scoreLabel);
     fixture.detectChanges();
     return fixture;
@@ -49,7 +42,7 @@ describe('PlayerHeader', () => {
     expect(el.textContent).toContain('hs1');
     expect(el.textContent).toContain('hs177@onluyen.edu.vn');
     expect(el.textContent).toContain('Đề kiểm tra cuối học kì 1');
-    expect(el.textContent).toContain('Toán | Ngày thi: 16/11/2026');
+    expect(el.textContent).toContain('Toán · Ngày thi: 16/11/2026');
     const timer = el.querySelector('[role="timer"]');
     expect(timer?.textContent?.trim()).toBe('01:29:57');
     expect(timer?.getAttribute('aria-label')).toBe('Thời gian còn lại 01:29:57');
@@ -58,7 +51,7 @@ describe('PlayerHeader', () => {
     expect(el.querySelector('header')?.className).toContain('bg-brand');
   });
 
-  it('tên đề ở hàng 2, trước môn, cắt ngắn khi dài', () => {
+  it('tên đề ở hàng 2, trước môn, cắt ngắn khi dài — dấu ngăn cách là "·"', () => {
     const el = render().nativeElement as HTMLElement;
     const row2 = el.querySelector('header p:last-of-type') as HTMLElement;
     expect(row2.textContent).toContain('Đề kiểm tra cuối học kì 1');
@@ -66,11 +59,12 @@ describe('PlayerHeader', () => {
     expect(titleSpan?.className).toContain('truncate');
     // Tên đề đứng trước môn trong cùng hàng 2.
     expect((row2.textContent ?? '').indexOf('Đề kiểm tra')).toBeLessThan(
-      (row2.textContent ?? '').indexOf('Toán |'),
+      (row2.textContent ?? '').indexOf('Toán ·'),
     );
+    expect(row2.textContent).not.toContain('|');
   });
 
-  it('không có lý do khoá: nút bật, bấm thì phát submit', () => {
+  it('nút Nộp luôn bật — bấm phát submit ngay cả khi chưa qua 2/3 thời gian (Q8: toast vàng do trang lo)', () => {
     const fixture = render();
     let count = 0;
     fixture.componentInstance.submit.subscribe(() => count++);
@@ -80,32 +74,24 @@ describe('PlayerHeader', () => {
     expect(count).toBe(1);
   });
 
-  it('có lý do khoá (chưa qua 2/3 thời gian): nút khoá, bấm không phát', () => {
-    const fixture = render({ submitHint: LOCKED_HINT });
-    let count = 0;
-    fixture.componentInstance.submit.subscribe(() => count++);
-    const btn = submitButton(fixture.nativeElement);
-    expect(btn.disabled).toBe(true);
-    btn.click();
-    expect(count).toBe(0);
-  });
-
-  it('bỏ lý do khoá thì nút mở lại', () => {
-    const fixture = render({ submitHint: LOCKED_HINT });
-    fixture.componentRef.setInput('submitHint', '');
-    fixture.detectChanges();
-    expect(submitButton(fixture.nativeElement).disabled).toBe(false);
-  });
-
-  it('đồng hồ: thường icon trắng, dưới 5 phút đổi màu nguy hiểm', () => {
+  it('đồng hồ: icon luôn trắng, không đổi màu cảnh báo khi sắp hết giờ (Stitch)', () => {
     const iconOf = (el: HTMLElement) => el.querySelector('[role="timer"] ol-icon')!;
     const calm = iconOf(render().nativeElement);
     expect(calm.classList).toContain('text-white');
     expect(calm.classList).not.toContain('text-fg-danger');
 
-    const urgent = iconOf(render({ clock: formatClock(299), urgent: true }).nativeElement);
-    expect(urgent.classList).toContain('text-fg-danger');
-    expect(urgent.classList).not.toContain('text-white');
+    const low = iconOf(render({ clock: formatClock(299) }).nativeElement);
+    expect(low.classList).toContain('text-white');
+    expect(low.classList).not.toContain('text-fg-danger');
+  });
+
+  it('chip email kiểu Stitch: nền brand-800, chữ brand-100', () => {
+    const el = render().nativeElement as HTMLElement;
+    const chip = [...el.querySelectorAll('span')].find((s) =>
+      s.textContent?.includes('hs177@onluyen.edu.vn'),
+    ) as HTMLElement;
+    expect(chip.className).toContain('bg-brand-800');
+    expect(chip.className).toContain('text-brand-100');
   });
 
   it('← Thoát phát exit; nút toàn màn hình phát toggleFullscreen', () => {

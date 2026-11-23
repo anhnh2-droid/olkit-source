@@ -1,12 +1,13 @@
 import { provideZonelessChangeDetection } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
+import { TestBed, type ComponentFixture } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
   AnswerType,
   type QuestionDetail,
   type TrueFalseStatement,
 } from '../../../../shared/models/test.types';
-import { QuestionView } from './question-view';
+import { QuestionView, type SaveState } from './question-view';
 
 const detail = (over: Partial<QuestionDetail> = {}): QuestionDetail => ({
   stepId: 't~0',
@@ -59,14 +60,31 @@ describe('QuestionView', () => {
     });
   });
 
-  function render(q: QuestionDetail, selected = '', mode: 'answer' | 'review' = 'answer') {
+  function render(
+    q: QuestionDetail,
+    selected = '',
+    mode: 'answer' | 'review' = 'answer',
+    opts: { flagged?: boolean; saveState?: SaveState } = {},
+  ) {
     const fixture = TestBed.createComponent(QuestionView);
     fixture.componentRef.setInput('question', q);
     fixture.componentRef.setInput('selectedId', selected);
     fixture.componentRef.setInput('mode', mode);
+    if (opts.flagged !== undefined) fixture.componentRef.setInput('flagged', opts.flagged);
+    if (opts.saveState !== undefined) fixture.componentRef.setInput('saveState', opts.saveState);
     fixture.detectChanges();
     return fixture;
   }
+
+  /** Tên icon theo thứ tự DOM — đọc từ component instance vì [name] động
+      không phản ánh thành attribute HTML trên host ol-icon. */
+  const iconNames = (fixture: ComponentFixture<QuestionView>): string[] =>
+    fixture.debugElement
+      .queryAll(By.css('ol-icon'))
+      .map((d) => (d.componentInstance as { name?: string }).name ?? '');
+
+  /** Icon trạng thái ở tiêu đề (màn kết quả) — bold 20px, Stitch SC06. */
+  const statusIconName = (fixture: ComponentFixture<QuestionView>) => iconNames(fixture)[0] ?? '';
 
   it('đối chứng dương: số câu + điểm, mã câu, bốn đáp án radio trần A–D', () => {
     const el: HTMLElement = render(detail()).nativeElement;
@@ -99,27 +117,75 @@ describe('QuestionView', () => {
     expect(el.querySelectorAll('ol-segmented')).toHaveLength(0);
   });
 
-  it('màn kết quả: chọn đúng thì icon ✓ + (Điểm số: 2/2) + đáp án đúng tô xanh + giải đáp', () => {
+  it('làm bài: đáp án đã chọn tô viền brand + nền brand-50 (Stitch SC02)', () => {
+    const el: HTMLElement = render(detail(), '2').nativeElement;
+    const rows = [...el.querySelectorAll('ol-checkbox-radio-form')].map((f) =>
+      f.closest('div'),
+    ) as HTMLElement[];
+    expect(rows[2].className).toContain('border-brand');
+    expect(rows[2].className).toContain('bg-brand-softer');
+    expect(rows[0].className).toContain('border-default');
+    expect(rows[0].className).not.toContain('bg-brand-softer');
+  });
+
+  it('làm bài: trạng thái lưu "Đã lưu" / "Đang lưu…" / không hiện (Stitch Q7)', () => {
+    const saved: HTMLElement = render(detail(), '2', 'answer', { saveState: 'saved' })
+      .nativeElement;
+    expect(saved.textContent).toContain('Đã lưu');
+    expect(saved.textContent).not.toContain('Đang lưu');
+    const saving: HTMLElement = render(detail(), '2', 'answer', { saveState: 'saving' })
+      .nativeElement;
+    expect(saving.textContent).toContain('Đang lưu…');
+    const none: HTMLElement = render(detail(), '', 'answer', { saveState: 'none' }).nativeElement;
+    expect(none.textContent).not.toContain('Đã lưu');
+    expect(none.textContent).not.toContain('Đang lưu');
+  });
+
+  it('làm bài: nút "Báo lỗi" dạng text + nút bookmark dạng pill (Stitch SC02)', () => {
+    const fixture = render(detail(), '', 'answer', { flagged: true });
+    const el: HTMLElement = fixture.nativeElement;
+    const report = [...el.querySelectorAll('button')].find((b) =>
+      b.textContent?.includes('Báo lỗi'),
+    ) as HTMLElement;
+    expect(report).toBeTruthy();
+    expect(report.querySelector('ol-icon')?.getAttribute('name')).toBe('solar:flag-linear');
+    const flag = [...el.querySelectorAll('button')].find((b) =>
+      b.textContent?.includes('Đã đánh dấu'),
+    ) as HTMLElement;
+    expect(flag.className).toContain('bg-warning-soft');
+    // Icon bookmark là [name] động → đọc từ component instance (thứ 2 sau flag-linear).
+    expect(iconNames(fixture)[1]).toBe('solar:bookmark-bold');
+    const unflagged: HTMLElement = render(detail(), '', 'answer', { flagged: false }).nativeElement;
+    const flag2 = [...unflagged.querySelectorAll('button')].find((b) =>
+      b.textContent?.includes('Đánh dấu'),
+    ) as HTMLElement;
+    expect(flag2.textContent).toContain('Đánh dấu');
+    expect(flag2.className).not.toContain('bg-warning-soft');
+  });
+
+  it('màn kết quả: chọn đúng thì icon check bold + (Điểm số: 2/2) + 2 badge + giải đáp', () => {
     const q = detail({ correctOptionId: '3', explanation: 'S₁₅ = 240.', earnedPoints: 2 });
-    const el: HTMLElement = render(q, '3', 'review').nativeElement;
+    const fixture = render(q, '3', 'review');
+    const el: HTMLElement = fixture.nativeElement;
     expect(el.textContent).toContain('Câu này đúng');
-    expect(el.textContent).toContain('✓');
+    expect(statusIconName(fixture)).toBe('solar:check-circle-bold');
     expect(el.textContent).toContain('(Điểm số: 2/2)');
     expect(el.textContent).toContain('Hãy chọn đáp án đúng');
     expect(el.textContent).toContain('Đáp án đúng');
-    expect(el.textContent).toContain('✦ Giải đáp');
+    expect(el.textContent).toContain('Bạn đã chọn');
+    expect(el.textContent).toContain('Giải đáp');
     expect(el.textContent).toContain('S₁₅ = 240.');
-    expect(el.textContent).not.toContain('Bạn đã chọn');
     expect(el.querySelectorAll('ol-checkbox-radio-form')[3].closest('div')?.className).toContain(
       'bg-success-soft',
     );
   });
 
-  it('màn kết quả: chọn sai thì icon ✗ + (Điểm số: 0/2) + đáp án đã chọn tô đỏ, đáp án đúng vẫn xanh', () => {
+  it('màn kết quả: chọn sai thì icon close bold + (Điểm số: 0/2) + đáp án đã chọn tô đỏ, đáp án đúng vẫn xanh', () => {
     const q = detail({ correctOptionId: '3', explanation: 'S₁₅ = 240.', earnedPoints: 0 });
-    const el: HTMLElement = render(q, '1', 'review').nativeElement;
+    const fixture = render(q, '1', 'review');
+    const el: HTMLElement = fixture.nativeElement;
     expect(el.textContent).toContain('Câu này sai');
-    expect(el.textContent).toContain('✗');
+    expect(statusIconName(fixture)).toBe('solar:close-circle-bold');
     expect(el.textContent).toContain('(Điểm số: 0/2)');
     expect(el.textContent).toContain('Bạn đã chọn');
     const rows = el.querySelectorAll('ol-checkbox-radio-form');
@@ -127,16 +193,17 @@ describe('QuestionView', () => {
     expect(rows[3].closest('div')?.className).toContain('bg-success-soft');
   });
 
-  it('màn kết quả: chưa làm thì icon ○ + (Điểm số: 0/2), đáp án đúng vẫn tô xanh để học lại', () => {
+  it('màn kết quả: chưa làm thì icon minus bold + (Điểm số: 0/2), đáp án đúng vẫn tô xanh để học lại', () => {
     const q = detail({ correctOptionId: '3', explanation: 'S₁₅ = 240.', earnedPoints: 0 });
-    const el: HTMLElement = render(q, '', 'review').nativeElement;
+    const fixture = render(q, '', 'review');
+    const el: HTMLElement = fixture.nativeElement;
     expect(el.textContent).toContain('Câu này chưa làm');
-    expect(el.textContent).toContain('○');
+    expect(statusIconName(fixture)).toBe('solar:minus-circle-bold');
     expect(el.textContent).toContain('(Điểm số: 0/2)');
     // Đáp án đúng vẫn tô xanh để học lại (optionStatus() luôn trả 'correct'
     // cho đáp án đúng ở chế độ review); chỉ không có ô nào tô đỏ vì chưa chọn.
     expect(el.textContent).toContain('Đáp án đúng');
-    expect(el.textContent).toContain('✦ Giải đáp');
+    expect(el.textContent).toContain('Giải đáp');
     const rows = el.querySelectorAll('ol-checkbox-radio-form');
     expect(rows[3].closest('div')?.className).toContain('bg-success-soft');
     expect(el.querySelector('.bg-danger-soft')).toBeNull();
@@ -185,6 +252,15 @@ describe('QuestionView', () => {
     expect(partialSpan.className).not.toContain('text-fg-danger');
   });
 
+  it('màn kết quả: badge "Đã đánh dấu" chỉ hiện khi câu được đánh dấu lúc làm bài', () => {
+    const q = detail({ correctOptionId: '3', earnedPoints: 2 });
+    const flagged: HTMLElement = render(q, '3', 'review', { flagged: true }).nativeElement;
+    expect(flagged.textContent).toContain('Đã đánh dấu');
+    const plain: HTMLElement = render(q, '3', 'review', { flagged: false }).nativeElement;
+    expect(plain.textContent).not.toContain('Đã đánh dấu');
+    expect(plain.textContent).toContain('Báo lỗi');
+  });
+
   it('màn kết quả: đáp án khoá, bấm không phát choose', () => {
     const fixture = render(detail({ correctOptionId: '3' }), '3', 'review');
     let chosen = '';
@@ -205,6 +281,14 @@ describe('QuestionView', () => {
     expect(el.textContent).toContain('d)');
   });
 
+  it('làm bài: chưa chọn đủ ý thì nhắc "Còn N ý chưa chọn", chọn đủ thì hết nhắc (Stitch Q6)', () => {
+    const partial: HTMLElement = render(tfDetail([true, null, null, null])).nativeElement;
+    expect(partial.textContent).toContain('Còn 3 ý chưa chọn');
+    const all: HTMLElement = render(tfDetail([true, false, true, true])).nativeElement;
+    expect(all.textContent).not.toContain('Còn');
+    expect(all.textContent).not.toContain('ý chưa chọn');
+  });
+
   it('làm bài: bấm Đúng ở một ý phát chooseTrueFalse với id ý + giá trị', () => {
     const fixture = render(tfDetail());
     let emitted: { statementId: string; value: boolean } | null = null;
@@ -215,41 +299,59 @@ describe('QuestionView', () => {
     expect(emitted).toEqual({ statementId: 'a', value: true });
   });
 
-  it('màn kết quả Đúng/Sai: đúng hết thì icon ✓ + (Điểm số: 2/2)', () => {
+  it('màn kết quả Đúng/Sai: đúng hết thì icon check bold + (Điểm số: 2/2)', () => {
     const q = tfDetail([true, false, true, true], {
       earnedPoints: 2,
       explanation: "y' = 3x² − 3.",
     });
-    const el: HTMLElement = render(q, '', 'review').nativeElement;
+    const fixture = render(q, '', 'review');
+    const el: HTMLElement = fixture.nativeElement;
     expect(el.textContent).toContain('Câu này đúng');
+    expect(statusIconName(fixture)).toBe('solar:check-circle-bold');
     expect(el.textContent).toContain('(Điểm số: 2/2)');
     expect(el.textContent).toContain('Trong mỗi ý ở câu dưới đây, hãy chọn đúng hoặc sai.');
-    expect(el.textContent).toContain('✦ Giải đáp');
-    const marks = [...el.querySelectorAll('ol-badge')].map((b) => b.textContent?.trim());
-    expect(marks.filter((t) => t === 'Đúng')).toHaveLength(4);
-    expect(marks.filter((t) => t === 'Sai')).toHaveLength(4);
+    expect(el.textContent).toContain('Giải đáp');
+    const pills = [...el.querySelectorAll('span.rounded-full')].map((s) =>
+      s.textContent?.trim(),
+    );
+    expect(pills.filter((t) => t === 'Đúng')).toHaveLength(4);
+    expect(pills.filter((t) => t === 'Sai')).toHaveLength(4);
   });
 
-  it('màn kết quả Đúng/Sai: đúng 2/4 ý thì icon ✗ + (Điểm số: 1/2), pill đáp án đúng xanh, pill chọn sai đỏ', () => {
+  it('màn kết quả Đúng/Sai: đúng 2/4 ý thì icon close bold + (Điểm số: 1/2), pill đáp án đúng xanh, pill chọn sai đỏ', () => {
     const q = tfDetail([true, true, true, false], { earnedPoints: 1 });
-    const el: HTMLElement = render(q, '', 'review').nativeElement;
+    const fixture = render(q, '', 'review');
+    const el: HTMLElement = fixture.nativeElement;
     expect(el.textContent).toContain('Câu này sai');
+    expect(statusIconName(fixture)).toBe('solar:close-circle-bold');
     expect(el.textContent).toContain('(Điểm số: 1/2)');
-    // Mỗi ý có 2 pill; pill đáp án đúng luôn xanh (4 ý → 4 pill xanh).
-    const pills = [...el.querySelectorAll('ol-badge span')].map((s) => s.className);
-    expect(pills.filter((c) => c.includes('bg-success-soft'))).toHaveLength(4);
-    // 2 ý chọn sai (b, d) → 2 pill đỏ.
+    // Mỗi ý có 2 pill; pill chọn đúng luôn xanh mềm (a, c), pill chọn sai đỏ
+    // (b-Đúng, d-Sai), đáp án đúng khi chưa chọn viền 2px success (d-Đúng, b-Sai).
+    const pills = [...el.querySelectorAll('span.rounded-full')].map((s) => s.className);
+    expect(pills.filter((c) => c.includes('bg-success-soft'))).toHaveLength(2);
     expect(pills.filter((c) => c.includes('bg-danger-soft'))).toHaveLength(2);
-    // Dấu ✓/✗ cuối dòng: a ✓, b ✗, c ✓, d ✗.
-    expect(el.textContent).toMatch(/✓.*✗.*✓.*✗/s);
+    expect(pills.filter((c) => c.includes('border-2'))).toHaveLength(2);
+    // Icon trạng thái cuối dòng: a ✓, b ✗, c ✓, d ✗ (đọc từ sr-only trong khối ý).
+    const marks = [...el.querySelectorAll('[role="group"] .sr-only')].map((s) =>
+      s.textContent?.trim(),
+    );
+    expect(marks).toEqual(['Ý này đúng', 'Ý này sai', 'Ý này đúng', 'Ý này sai']);
   });
 
-  it('màn kết quả Đúng/Sai: chưa trả lời ý nào thì icon ○, không có dấu ✓/✗', () => {
+  it('màn kết quả Đúng/Sai: chưa trả lời ý nào thì icon minus bold, không có dấu đúng/sai', () => {
     const q = tfDetail([null, null, null, null], { earnedPoints: 0 });
-    const el: HTMLElement = render(q, '', 'review').nativeElement;
+    const fixture = render(q, '', 'review');
+    const el: HTMLElement = fixture.nativeElement;
     expect(el.textContent).toContain('Câu này chưa làm');
-    expect(el.textContent).toContain('○');
-    expect(el.textContent).not.toContain('✓');
-    expect(el.textContent).not.toContain('✗');
+    expect(statusIconName(fixture)).toBe('solar:minus-circle-bold');
+    const marks = [...el.querySelectorAll('[role="group"] .sr-only')].map((s) =>
+      s.textContent?.trim(),
+    );
+    expect(marks).toEqual([
+      'Chưa trả lời ý này',
+      'Chưa trả lời ý này',
+      'Chưa trả lời ý này',
+      'Chưa trả lời ý này',
+    ]);
   });
 });

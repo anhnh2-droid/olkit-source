@@ -50,12 +50,23 @@ describe('TestGuideModal', () => {
     expect(el.textContent).not.toContain('Hướng dẫn làm bài kiểm tra');
   });
 
-  it('đối chứng dương: mở ra đủ 5 luật đánh số #1–#5, luật cuối là mốc 2/3 thời gian', () => {
+  it('đối chứng dương: mở ra đủ 5 luật đánh số 1–5 bằng badge tròn 24px, luật cuối là mốc 2/3 thời gian', () => {
     open();
     const items = [...el.querySelectorAll('ol > li')].map((li) => li.textContent!.trim());
     expect(items).toHaveLength(5);
-    expect(items.map((t) => t.slice(0, 3))).toEqual(['#1:', '#2:', '#3:', '#4:', '#5:']);
+    expect(items.map((t) => t.slice(0, 1))).toEqual(['1', '2', '3', '4', '5']);
     expect(items[4]).toContain('2/3 thời gian');
+    expect(el.textContent).not.toContain('#1:');
+    const badges = [...el.querySelectorAll('ol > li > span:first-child')].map(
+      (s) => (s as HTMLElement).className,
+    );
+    expect(badges).toHaveLength(5);
+    for (const c of badges) {
+      expect(c).toContain('h-6');
+      expect(c).toContain('w-6');
+      expect(c).toContain('rounded-full');
+      expect(c).toContain('bg-brand-soft');
+    }
     expect(el.querySelector('[role="dialog"]')?.getAttribute('aria-label')).toBe(
       'Hướng dẫn làm bài kiểm tra',
     );
@@ -67,6 +78,10 @@ describe('TestGuideModal', () => {
     expect(img?.getAttribute('src')).toContain('guide-mascot.svg');
     expect(img?.getAttribute('aria-hidden')).toBe('true');
     expect(el.textContent).not.toContain('Đề:');
+    // Mascot hiện cả trên mobile (order-first), không còn hidden @[480px]:block.
+    const wrap = img?.parentElement as HTMLElement;
+    expect(wrap.className).toContain('order-first');
+    expect(wrap.className).not.toContain('hidden');
   });
 
   it('cỡ lớn: hộp thoại rộng tối đa 896px (size lg, user chốt 2026-11-16)', () => {
