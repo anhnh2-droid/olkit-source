@@ -84,6 +84,15 @@ describe('TestGuideModal', () => {
     expect(wrap.className).not.toContain('hidden');
   });
 
+  it('desktop: mascot sang bên phải — quy tắc trái, mascot phải (user chốt 2026-11-23)', () => {
+    open();
+    const img = el.querySelector('img');
+    const wrap = img?.parentElement as HTMLElement;
+    expect(wrap.className).toContain('md:order-2');
+    // Mobile vẫn mascot lên trước quy tắc (order-first).
+    expect(wrap.className).toContain('order-first');
+  });
+
   it('cỡ lớn: hộp thoại rộng tối đa 896px (size lg, user chốt 2026-11-16)', () => {
     open();
     const dialog = el.querySelector('[role="dialog"]') as HTMLElement;

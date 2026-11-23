@@ -43,7 +43,7 @@ Font **Inter** 400/500/600/700 (Google Fonts). Brand: 50 `#F5F8FF`, 100 `#E3EAFF
 
 - Modal `ol-modal size="lg"` (max-w 896px), `rounded-lg` (16), viền outline-variant, shadow-xl; overlay `bg-light-on-surface/50`, padding 16.
 - Header (p-24, border-b): "Hướng dẫn làm bài kiểm tra" headline-md 18/28 semibold; nút đóng 40×40 icon `solar:close-circle-linear` 22. Đóng → về danh sách đề, chưa tính giờ.
-- Body (p-24, gap-24): grid 12 cột — quy tắc `md:col-span-8`, mascot `md:col-span-4 order-2` (mobile: mascot lên trước quy tắc).
+- Body (p-24, gap-24): flex-col trên mobile (mascot lên trước quy tắc nhờ `order-first`), flex-row từ md trở lên — quy tắc bên TRÁI (flex-1), mascot bên PHẢI (`md:order-2`, `md:w-52`). (User chốt 2026-11-23: mascot sang bên phải ở desktop.)
 - **KHÔNG thêm thẻ thông tin đề** (Q4).
 - 5 quy tắc nguyên văn (giữ hệt bản hiện tại): (1) "Thời gian làm bài kiểm tra sẽ được đếm lùi dần cho đến khi kết thúc." (2) "Hãy bỏ qua câu hỏi khó, bạn vẫn có thể quay lại làm tiếp khi còn thời gian." (3) "Hãy đánh dấu xem lại sau vào câu hỏi nếu bạn chưa chắc chắn về đáp án." (4) "Bài làm sẽ kết thúc khi hết thời gian hoặc bạn chọn nộp bài." (5) "Đối với bài kiểm tra, bạn chỉ có thể nộp bài khi đã trôi qua 2/3 thời gian." Badge số: tròn 24×24 `bg-brand-100 text-brand-700` label-sm 12/500; nội dung quy tắc **body-md 14px `#4A5565`** (hiện tại `text-base` 16px → đổi sang 14px).
 - Mascot: **giữ `guide-mascot.svg` hiện tại** (file user đã gửi — cú xanh đang viết bài trên laptop; KHÔNG dùng file SVG trong Stitch, file đó khác nét vẽ). Hiển thị: mobile `w-28 h-24`, desktop `md:w-52 md:h-44`.
@@ -153,7 +153,7 @@ Font **Inter** 400/500/600/700 (Google Fonts). Brand: 50 `#F5F8FF`, 100 `#E3EAFF
 
 ## 11. Acceptance criteria (checklist — Dev tự check, QE kiểm tra lại độc lập)
 
-- [ ] SC01: modal 896, 5 quy tắc nguyên văn 14px, mascot `guide-mascot.svg` (giữ file user gửi, Q4), không thẻ thông tin đề, nút Thoát/Bắt đầu đúng vị trí; mobile mascot lên trước.
+- [ ] SC01: modal 896, 5 quy tắc nguyên văn 14px, mascot `guide-mascot.svg` (giữ file user gửi, Q4) ở bên PHẢI trên desktop, không thẻ thông tin đề, nút Thoát/Bắt đầu đúng vị trí; mobile mascot lên trước.
 - [ ] SC02: header 2 hàng (tên đề + "·" + môn + ngày thi), chip email kiểu mới, đồng hồ không đổi màu; watermark nhạt 0.05; thẻ câu có trạng thái lưu + nút bookmark pill + "Báo lỗi" text; TF có dòng "Còn N ý chưa chọn"; footer pill đặc/ring/chấm vàng + nút cuộn + "Mở rộng" sheet theo phần; toast vàng nộp sớm đúng text + tự ẩn 4s; modal rời bài đúng text/nút; khóa 2/3 còn nguyên.
 - [ ] SC03: nhãn "đã làm/chưa làm", icon linear, mascot chim, 3 hàng số liệu cộng khớp, 2 nút đúng hành vi.
 - [ ] SC05 (cả 2 trường hợp): pháo hoa 4 góc chỉ ở desktop + căn giữa dọc; thẻ điểm viền vàng + điểm cam; 4 thẻ Duolingo đúng màu/chữ IN HOA; câu động viên đúng theo mức điểm (< 5 / 5–< 8 / ≥ 8); bảng chỉ khi nhiều phần, cột Điểm "2/44"; nút 3D đúng style; "Làm lại" → modal xác nhận → xác nhận → modal hướng dẫn.
