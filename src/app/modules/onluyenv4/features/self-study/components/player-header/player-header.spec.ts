@@ -165,4 +165,19 @@ describe('PlayerHeader', () => {
     expect(row2.className).toContain('hidden');
     expect(row2.className).toContain('sm:flex');
   });
+
+  it('mobile (< sm): đồng hồ căn giữa header — absolute left-1/2 -translate-x-1/2, về static từ sm (user 2026-11-23 17:01)', () => {
+    const el = render().nativeElement as HTMLElement;
+    const timer = el.querySelector('[role="timer"]') as HTMLElement;
+    // jsdom không đo được layout thật — khóa bằng class/cấu trúc căn giữa;
+    // số đo tâm thật thuộc về verify browser.
+    expect(timer.className).toContain('absolute');
+    expect(timer.className).toContain('left-1/2');
+    expect(timer.className).toContain('-translate-x-1/2');
+    expect(timer.className).toContain('sm:static');
+    expect(timer.className).toContain('sm:translate-x-0');
+    // Hàng header phải là offset parent (relative) của đồng hồ.
+    const row = el.querySelector('header > div') as HTMLElement;
+    expect(row.className).toContain('relative');
+  });
 });

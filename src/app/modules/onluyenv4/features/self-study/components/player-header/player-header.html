@@ -7,11 +7,13 @@
   Nộp bài (trắng). KHÔNG còn pill trạng thái "Đang trực tuyến" (bỏ 2026-11-23).
   Hẹp (< sm): mã hs, toàn màn hình ẩn; chip email ẩn dưới lg. Hàng 2 ẩn
   hẳn dưới sm — header mobile chỉ còn back + đồng hồ + Nộp bài
-  (user 2026-11-23). Nút Nộp luôn bật — bấm sớm thì toast vàng
+  (user 2026-11-23). Đồng hồ căn giữa header ở mobile (absolute
+  left-1/2 -translate-x-1/2 trong hàng relative; về static từ sm — user
+  2026-11-23 17:01). Nút Nộp luôn bật — bấm sớm thì toast vàng
   báo chờ (Q8).
 -->
 <header class="bg-brand text-white">
-  <div class="flex items-center gap-x-3 px-4 py-2.5 md:px-6">
+  <div class="relative flex items-center gap-x-3 px-4 py-2.5 md:px-6">
     <div class="flex min-w-0 flex-1 flex-col gap-0.5">
       <div class="flex min-w-0 items-center gap-2">
         <button
@@ -49,7 +51,7 @@
     <div class="flex shrink-0 items-center gap-2 sm:gap-3">
       @if (mode() === 'attempt') {
         <span
-          class="flex items-center gap-1.5 text-white"
+          class="absolute left-1/2 flex -translate-x-1/2 items-center gap-1.5 text-white sm:static sm:translate-x-0"
           role="timer"
           [attr.aria-label]="'Thời gian còn lại ' + clock()"
         >

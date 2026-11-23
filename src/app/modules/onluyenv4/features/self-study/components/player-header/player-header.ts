@@ -13,6 +13,9 @@ export type ExamHeaderMode = 'attempt' | 'result';
  * KHÔNG còn ngày thi), thụt `pl-12` để tên môn thẳng dưới mã hs; phải
  * (thứ tự): đồng hồ text thường (không box) · toàn màn hình · Nộp bài
  * (trắng, cuối cùng). Pill trạng thái "Đang trực tuyến" đã bỏ hẳn (2026-11-23).
+ * Mobile (< sm): đồng hồ căn giữa header (absolute left-1/2 -translate-x-1/2
+ * trong hàng relative; về static từ sm — user 2026-11-23 17:01, chọn căn giữa
+ * thay vì căn trái; hai bên không đối xứng nên justify-between không cho tâm thật).
  * Dấu "|" CHỈ dùng ở dòng 2 header này — tiêu đề câu SC02/SC06 vẫn không "|".
  *
  * Nút Nộp LUÔN bật: bấm trước mốc 2/3 thời gian thì trang hiện toast vàng
