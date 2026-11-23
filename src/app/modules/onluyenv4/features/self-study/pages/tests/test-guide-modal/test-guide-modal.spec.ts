@@ -91,12 +91,33 @@ describe('TestGuideModal', () => {
     expect(wrap.className).toContain('md:order-2');
     // Mobile vẫn mascot lên trước quy tắc (order-first).
     expect(wrap.className).toContain('order-first');
+    // Modal hẹp 672px: mascot thu còn 160px (md:w-40), không còn 208px.
+    expect(wrap.className).toContain('md:w-40');
+    expect(wrap.className).not.toContain('md:w-52');
   });
 
-  it('cỡ lớn: hộp thoại rộng tối đa 896px (size lg, user chốt 2026-11-16)', () => {
+  it('cỡ base: hộp thoại rộng tối đa 672px (size base, user chốt 2026-11-23 — thu hẹp từ lg 896px)', () => {
     open();
     const dialog = el.querySelector('[role="dialog"]') as HTMLElement;
-    expect(dialog.className).toContain('max-w-4xl');
+    expect(dialog.className).toContain('max-w-2xl');
+    expect(dialog.className).not.toContain('max-w-4xl');
+  });
+
+  it('lề 20px chuẩn card — ghi đè p-3 của ol-modal, chỉ riêng modal này (user chốt 2026-11-23)', () => {
+    open();
+    const modal = el.querySelector('ol-modal') as HTMLElement;
+    expect(modal.className).toContain('guide-modal-roomy');
+    const headerBox = el.querySelector('ol-modal-header > div') as HTMLElement;
+    expect(getComputedStyle(headerBox).paddingLeft).toBe('20px');
+    expect(getComputedStyle(headerBox).paddingRight).toBe('20px');
+    const bodyDiv = [...el.querySelectorAll('[role="dialog"] div')].find((d) =>
+      d.className.includes('space-y-4'),
+    ) as HTMLElement;
+    expect(getComputedStyle(bodyDiv).paddingLeft).toBe('20px');
+    expect(getComputedStyle(bodyDiv).paddingRight).toBe('20px');
+    const footerFrame = el.querySelector('[footer-frame]') as HTMLElement;
+    expect(getComputedStyle(footerFrame).paddingLeft).toBe('20px');
+    expect(getComputedStyle(footerFrame).paddingRight).toBe('20px');
   });
 
   it('bấm "Bắt đầu" phát start đúng một lần, việc đóng để trang lo', () => {

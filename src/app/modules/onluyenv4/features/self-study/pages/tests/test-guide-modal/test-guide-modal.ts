@@ -12,12 +12,19 @@ import { OlModal } from '@edmicro/olkit/modal';
  *
  * Luật #5 (2/3 thời gian) được áp thật ở màn làm bài — nút Nộp luôn bấm
  * được, bấm trước mốc 2/3 thì hiện toast nhắc thời gian còn lại (Stitch Q8).
+ *
+ * Kích thước + lề (user chốt 2026-11-23): `size="base"` (672px — thu hẹp
+ * ~30% ngang từ lg 896px; size base là cỡ DS gần 627px nhất, không sửa thư
+ * viện); lề 20px chuẩn card thay vì 12px của `ol-modal` (ghi đè trong
+ * `test-guide-modal.css`, chỉ riêng modal này — xem chú thích ở đó);
+ * mascot desktop `md:w-40` (160px) cho cân với modal hẹp.
  */
 @Component({
   selector: 'app-test-guide-modal',
   standalone: true,
   imports: [OlModal, OlButton],
   templateUrl: './test-guide-modal.html',
+  styleUrl: './test-guide-modal.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TestGuideModal {
