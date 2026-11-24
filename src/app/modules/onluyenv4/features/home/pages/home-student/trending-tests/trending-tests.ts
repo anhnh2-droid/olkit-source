@@ -10,10 +10,78 @@ export interface TrendingTest {
   title: string;
   /** Thời lượng làm bài, tính bằng **phút**. */
   durationMinutes: number;
-  /** Ảnh bìa. Rỗng thì hiện nền gradient trơn. */
+  /**
+   * Ảnh bìa. Rỗng thì component tự gán một trong các ảnh bìa mẫu
+   * (`TRENDING_COVERS`) — xem `assignCoverImages`.
+   */
   thumbnailUrl: string;
   subject: string;
   route: string;
+}
+
+/**
+ * 5 ảnh bìa mẫu cho dải "thịnh hành" — ảnh 3D user gửi 2026-11-24, đã tối
+ * ưu về 604px WebP (mỗi file 4–10 KB, thẻ chỉ hiển thị 302×142px).
+ *
+ * Đường dẫn tương đối `assets/...` theo quy ước của module (xem
+ * `explore-card.ts`): Angular chép nguyên `src/assets` ra `assets/`.
+ */
+export const TRENDING_COVERS: readonly string[] = [
+  'assets/images/onluyenv4/trending/trending-puzzle.webp',
+  'assets/images/onluyenv4/trending/trending-trophy.webp',
+  'assets/images/onluyenv4/trending/trending-blocks.webp',
+  'assets/images/onluyenv4/trending/trending-book.webp',
+  'assets/images/onluyenv4/trending/trending-notebooks.webp',
+];
+
+/**
+ * Gán ảnh bìa cho danh sách ĐANG HIỂN THỊ — bài nào chưa có ảnh thì nhận một
+ * ảnh mẫu, KHÔNG để hai ảnh kề nhau trùng nhau.
+ *
+ * Cách làm: xáo trộn thứ tự 5 ảnh (Fisher–Yates) rồi gán xoay vòng theo thứ
+ * tự đã xáo, bỏ qua ảnh trùng với ảnh của bài ngay trước đó. Vì thứ tự đã
+ * xáo là một hoán vị nên hai vị trí kề nhau luôn nhận hai ảnh khác nhau — với
+ * MỌI độ dài danh sách, kể cả sau khi lọc môn.
+ *
+ * Gán ở đây (sau lọc môn) chứ không gán cứng vào `home.json`: gán vào dữ liệu
+ * gốc thì hai bài kề nhau sau khi lọc vẫn có thể trùng (vị trí 0 và 5 trong
+ * danh sách đầy đủ nhận cùng một ảnh xoay vòng), còn gán ở tầng hiển thị thì
+ * tính chất "không kề trùng" đúng với đúng thứ người dùng đang nhìn. Dữ liệu
+ * mẫu giữ `"thumbnail": ""`.
+ *
+ * Ảnh thật trong dữ liệu (nếu sau này backend trả về) được giữ nguyên.
+ */
+export function assignCoverImages<T extends { thumbnailUrl: string }>(
+  tests: readonly T[],
+  covers: readonly string[],
+): T[] {
+  if (tests.length === 0 || covers.length === 0) return [...tests];
+  const shuffled = [...covers];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  let next = 0;
+  let prev = '';
+  return tests.map((test) => {
+    if (test.thumbnailUrl) {
+      prev = test.thumbnailUrl;
+      return test;
+    }
+    let cover = shuffled[next % shuffled.length];
+    // Bỏ qua ảnh trùng với ảnh của bài ngay trước — tối đa một ảnh trong
+    // `shuffled` bằng `prev` (các ảnh mẫu khác nhau từng đôi một) nên vòng
+    // lặp luôn dừng.
+    let guard = 0;
+    while (cover === prev && guard < shuffled.length) {
+      next++;
+      cover = shuffled[next % shuffled.length];
+      guard++;
+    }
+    next++;
+    prev = cover;
+    return { ...test, thumbnailUrl: cover };
+  });
 }
 
 /**
@@ -34,6 +102,13 @@ export interface TrendingTest {
  *
  * Bộ lọc chỉ ảnh hưởng đúng dải này. Đưa lên trang cha thì trang phải giữ một
  * signal mà chỉ một khối dùng, và khối này hết tự dùng lại được ở màn khác.
+ *
+ * ## Ảnh bìa mẫu gán ở component này, sau khi lọc môn
+ *
+ * Xem `assignCoverImages`: xáo 5 ảnh rồi gán xoay vòng trên danh sách ĐANG
+ * HIỂN THỊ nên không hai ảnh kề nhau nào trùng — kể cả sau khi lọc môn.
+ * Gán qua `displayTests` (computed) nên chỉ chạy lại khi danh sách hiển thị
+ * đổi, ổn định trong một lượt xem, không xáo lại mỗi lần change detection.
  */
 @Component({
   selector: 'app-trending-tests',
@@ -75,6 +150,15 @@ export class TrendingTests {
     const subject = this.activeSubject();
     return subject ? this.tests().filter((t) => t.subject === subject) : this.tests();
   });
+
+  /**
+   * Danh sách để VẼ — `visibleTests()` cộng ảnh bìa mẫu cho bài chưa có ảnh.
+   *
+   * Template duyệt danh sách này, không duyệt `visibleTests()` trực tiếp.
+   */
+  protected readonly displayTests = computed(() =>
+    assignCoverImages(this.visibleTests(), TRENDING_COVERS),
+  );
 
   protected toggleMenu(): void {
     this.menuOpen.update((open) => !open);

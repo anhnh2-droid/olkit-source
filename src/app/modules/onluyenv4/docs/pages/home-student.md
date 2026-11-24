@@ -35,6 +35,7 @@ core/data/home.json · home-data.ts          đọc home.json, đổi giờ lệ
 src/assets/images/onluyenv4/
 ├── home-hero-bg.svg (nền hiện tại, từ 2026-11-04) · hero-bg.png · hero-bg@2x.png (cũ, giữ lại) · hero-book.png · mascot-owl.svg
 └── explore-{assignment,learn,practice,test,olplus,lab}.png
+└── trending/trending-{puzzle,trophy,blocks,book,notebooks}.webp (ảnh bìa mẫu dải thịnh hành, 604px WebP, 4–10 KB mỗi file — user gửi 2026-11-24)
 ```
 
 ## 3. Dữ liệu mẫu — `core/data/home.json`
@@ -42,7 +43,7 @@ src/assets/images/onluyenv4/
 | khoá              | nội dung                                          | ghi chú                                                                                                    |
 | ----------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | `assignments[]`   | 8 bài tập, **đủ 8 trạng thái** `AssignmentStatus` | `timeStartInHours` / `timeEndInHours` là giờ lệch so với bây giờ — bài "Quá hạn" luôn có hạn trong quá khứ |
-| `trendingTests[]` | 6 bài, 5 môn                                      | `duration` tính GIÂY, trang đổi sang phút; `thumbnail` rỗng → nền gradient                                 |
+| `trendingTests[]` | 6 bài, 5 môn                                      | `duration` tính GIÂY, trang đổi sang phút; `thumbnail` rỗng → component tự gán 1 trong 5 ảnh bìa mẫu (`trending-*.webp`), xáo trộn, không 2 ảnh kề nhau trùng — kể cả sau lọc môn; nền gradient vẫn nằm dưới ảnh |
 
 Tên hiển thị lấy từ `AuthService.displayName()`.
 
@@ -113,7 +114,7 @@ Ngưỡng responsive — **đã đo, đừng chép từ Figma**:
 | `home-hero/home-hero.spec.ts`           | 3 số liệu, bố cục theo container                                                                   |
 | `explore-grid/explore-grid.spec.ts`     | 6 thẻ, ghim lên đầu, sắp trên bản sao                                                              |
 | `explore-card/explore-card.spec.ts`     | màu theo tone, nút ghim, nhãn trợ năng                                                             |
-| `trending-tests/trending-tests.spec.ts` | lọc môn, phát `selectTest`                                                                         |
+| `trending-tests/trending-tests.spec.ts` | lọc môn, phát `selectTest`, gán ảnh bìa mẫu không kề trùng                                         |
 | `e2e/all-pages-health.spec.ts`          | trang mở được, không lỗi                                                                           |
 
 ## 8. Luật khi sửa trang này

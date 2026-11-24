@@ -1,7 +1,12 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { TrendingTests, type TrendingTest } from './trending-tests';
+import {
+  assignCoverImages,
+  TRENDING_COVERS,
+  TrendingTests,
+  type TrendingTest,
+} from './trending-tests';
 
 /**
  * Spec khối "Bài kiểm tra thịnh hành".
@@ -12,6 +17,8 @@ import { TrendingTests, type TrendingTest } from './trending-tests';
  *   2. lọc thật sự lọc, và chọn "Tất cả" trả về đủ
  *   3. cả thẻ là một `<button>`, không lồng nút trong nút
  *   4. thẻ không có ảnh vẫn dựng được — đó là nhánh dễ quên nhất
+ *   5. ảnh bìa mẫu gán ngẫu nhiên, không hai ảnh kề nhau trùng — kể cả sau
+ *      khi lọc môn (xem `assignCoverImages`)
  */
 describe('TrendingTests', () => {
   let fixture: ComponentFixture<TrendingTests>;
@@ -57,6 +64,24 @@ describe('TrendingTests', () => {
       route: '/d',
     },
   ];
+
+
+  /**
+   * Sáu bài KHÔNG ảnh bìa, năm môn (Toán ×2) — mirror dữ liệu thật trong
+   * `home.json` (6 bài, tất cả `"thumbnail": ""`). Dùng để khoá phép gán ảnh
+   * mẫu, cả ở danh sách đầy đủ lẫn sau khi lọc môn.
+   */
+  const NO_THUMB_TESTS: TrendingTest[] = [
+    { id: 'n1', title: 'Toán 12 — Hàm số', durationMinutes: 60, thumbnailUrl: '', subject: 'Toán', route: '/a' },
+    { id: 'n2', title: 'Tiếng Anh — Reading', durationMinutes: 60, thumbnailUrl: '', subject: 'Tiếng Anh', route: '/b' },
+    { id: 'n3', title: 'Vật lí — Dao động', durationMinutes: 45, thumbnailUrl: '', subject: 'Vật lí', route: '/c' },
+    { id: 'n4', title: 'Toán 12 — Tích phân', durationMinutes: 90, thumbnailUrl: '', subject: 'Toán', route: '/d' },
+    { id: 'n5', title: 'Hoá học — Este', durationMinutes: 45, thumbnailUrl: '', subject: 'Hoá học', route: '/e' },
+    { id: 'n6', title: 'Sinh học — Di truyền', durationMinutes: 30, thumbnailUrl: '', subject: 'Sinh học', route: '/f' },
+  ];
+
+  const imgSrcs = () =>
+    [...el.querySelectorAll('li img')].map((i) => i.getAttribute('src') ?? '');
 
   const mo = () => (el.querySelector('[aria-haspopup="listbox"]') as HTMLButtonElement).click();
 
@@ -164,11 +189,17 @@ describe('TrendingTests', () => {
     expect(el.textContent).toContain('Làm bài');
   });
 
-  /** Thẻ không có ảnh vẫn dựng — nền gradient lo phần nhìn. */
-  it('bài không có ảnh bìa vẫn hiện, không vỡ', () => {
+  /**
+   * Bài không có ảnh bìa ĐƯỢC GÁN ảnh mẫu — không còn hiện nền gradient trơn.
+   * Nền gradient vẫn nằm dưới ảnh (`.trending-thumb`) để lúc ảnh chưa tải
+   * xong khung vẫn có màu.
+   */
+  it('bài không có ảnh bìa được gán ảnh mẫu, vẫn hiện không vỡ', () => {
     setInputs({ tests: [TESTS[2]] });
     expect(el.querySelectorAll('li button').length).toBe(1);
-    expect(el.querySelectorAll('li img').length).toBe(0);
+    const imgs = el.querySelectorAll('li img');
+    expect(imgs.length).toBe(1);
+    expect(TRENDING_COVERS).toContain(imgs[0].getAttribute('src'));
     expect(el.querySelector('.trending-thumb')).toBeTruthy();
   });
 
@@ -176,6 +207,92 @@ describe('TrendingTests', () => {
     setInputs({ tests: TESTS, loading: true });
     expect(el.querySelectorAll('li button').length).toBe(0);
     expect(el.querySelectorAll('.animate-pulse').length).toBeGreaterThan(0);
+  });
+
+
+  describe('ảnh bìa mẫu — gán ngẫu nhiên, không kề trùng', () => {
+    it('6 bài chưa có ảnh đều được gán ảnh mẫu, không 2 ảnh kề nhau trùng', () => {
+      setInputs({ tests: NO_THUMB_TESTS });
+      const srcs = imgSrcs();
+      expect(srcs.length).toBe(6);
+      for (const s of srcs) expect(TRENDING_COVERS).toContain(s);
+      for (let i = 1; i < srcs.length; i++) expect(srcs[i]).not.toBe(srcs[i - 1]);
+    });
+
+    it('lọc môn rồi vẫn không 2 ảnh kề nhau trùng', () => {
+      setInputs({ tests: NO_THUMB_TESTS });
+      mo();
+      fixture.detectChanges();
+      (
+        [...el.querySelectorAll('[role="option"]')].find(
+          (o) => o.textContent?.trim() === 'Toán',
+        ) as HTMLButtonElement
+      ).click();
+      fixture.detectChanges();
+      // Toán có 2 bài (vị trí 0 và 3 trong danh sách đầy đủ) — gán trên danh
+      // sách ĐÃ LỌC nên hai thẻ này nhận hai ảnh khác nhau.
+      const srcs = imgSrcs();
+      expect(srcs.length).toBe(2);
+      expect(srcs[0]).not.toBe(srcs[1]);
+    });
+
+    it('ảnh bìa lazy + object-cover', () => {
+      setInputs({ tests: NO_THUMB_TESTS });
+      for (const img of el.querySelectorAll('li img')) {
+        expect(img.getAttribute('loading')).toBe('lazy');
+        expect(img.className).toContain('object-cover');
+      }
+    });
+
+    it('giữ nguyên ảnh thật trong dữ liệu, ảnh mẫu kề nó phải khác nó', () => {
+      setInputs({ tests: TESTS });
+      const srcs = imgSrcs();
+      // t1 'a.jpg', t2 'b.jpg' giữ nguyên; t3 (rỗng) nhận ảnh mẫu; t4 'd.jpg'.
+      expect(srcs).toEqual(['a.jpg', 'b.jpg', expect.any(String), 'd.jpg']);
+      expect(TRENDING_COVERS).toContain(srcs[2]);
+      expect(srcs[2]).not.toBe('b.jpg');
+      expect(srcs[2]).not.toBe('d.jpg');
+    });
+  });
+
+  describe('assignCoverImages', () => {
+    const covers = ['c1', 'c2', 'c3', 'c4', 'c5'];
+    const mk = (n: number): TrendingTest[] =>
+      Array.from({ length: n }, (_, i) => ({
+        id: `x${i}`,
+        title: `T${i}`,
+        durationMinutes: 60,
+        thumbnailUrl: '',
+        subject: 'Toán',
+        route: '/x',
+      }));
+
+    it('mọi bài đều có ảnh thuộc bộ mẫu, không kề trùng — mọi độ dài', () => {
+      for (const n of [0, 1, 2, 3, 5, 6, 10, 11, 12]) {
+        for (let run = 0; run < 20; run++) {
+          const out = assignCoverImages(mk(n), covers);
+          expect(out.length).toBe(n);
+          for (let i = 0; i < n; i++) {
+            expect(covers).toContain(out[i].thumbnailUrl);
+            if (i > 0) expect(out[i].thumbnailUrl).not.toBe(out[i - 1].thumbnailUrl);
+          }
+        }
+      }
+    });
+
+    it('giữ nguyên ảnh thật trong dữ liệu', () => {
+      const tests = mk(3);
+      tests[1] = { ...tests[1], thumbnailUrl: 'real.jpg' };
+      const out = assignCoverImages(tests, covers);
+      expect(out[1].thumbnailUrl).toBe('real.jpg');
+      expect(out[0].thumbnailUrl).not.toBe('real.jpg');
+      expect(out[2].thumbnailUrl).not.toBe('real.jpg');
+    });
+
+    it('không có ảnh mẫu thì trả danh sách y nguyên', () => {
+      const tests = mk(2);
+      expect(assignCoverImages(tests, [])).toEqual(tests);
+    });
   });
 
   it('không có bài nào thì báo rõ, không để trống', () => {
