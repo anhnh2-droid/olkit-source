@@ -86,15 +86,16 @@ Card trắng, bóng md, bo lg:
 | --- | --- |
 | 1 | Icon tài liệu trong ô vuông brand + nhãn `ĐỀ ĐANG LÀM` (in hoa, brand) · dòng `Toán · còn 42 phút` (số phút in đậm) |
 | 2 | Tên đề, tối đa 2 dòng (`line-clamp-2`, semibold) |
-| 3 | Thanh tiến độ + nhãn bên cạnh `13/22 câu` |
+| 3 | Thanh tiến độ + nhãn bên cạnh `13/24 câu` |
 | 4 | Nút `Làm tiếp` (màu brand, rộng hết, icon play) |
 
 Bấm `Làm tiếp` → **vào thẳng màn làm bài**, không qua modal hướng dẫn
 (học sinh đã đọc lúc bắt đầu làm đề này).
 
 Dữ liệu mẫu (khớp Figma): đề `TOANTHPT-0` — "Đề kiểm tra cuối học kì 1 -
-THPT Nguyễn Khuyến - An Giang năm 25-26", môn Toán, đã làm 13/22 câu, còn
-42 phút.
+THPT Nguyễn Khuyến - An Giang năm 25-26", môn Toán, đã làm 13/24 câu, còn
+42 phút. (Tổng 24 = 22 trắc nghiệm + 2 Đúng/Sai; ảnh production user gửi
+hiện "13/22" — dữ liệu cũ trước khi thêm 2 câu Đúng/Sai.)
 
 ## 4. Cột môn học
 
@@ -123,7 +124,7 @@ Hai hàng, dính khi cuộn (§8). Component dùng sẵn của thư viện olkit
 | Phần tử | Hành vi |
 | --- | --- |
 | Ô tìm `Tìm kiếm bài kiểm tra` (icon kính lúp trái, `ol-input size="sm"`) | Gõ rồi **nhấn Enter** mới lọc (không lọc mỗi phím — mỗi phím là một lượt gọi mạng + một dòng lịch sử trình duyệt). **Xoá trắng ô thì bỏ lọc ngay**, không bắt nhấn Enter trên ô rỗng. So khớp **không dấu** |
-| Đổi kiểu xem `Lưới / Bảng` (`ol-segmented`, icon lưới + icon danh sách) | Ẩn dưới 640px bề ngang khối (màn hẹp luôn là lưới). Đổi kiểu xem **không** reset trang, không tính là "bộ lọc đang dùng" |
+| Đổi kiểu xem `Lưới / Bảng` (`ol-segmented`, icon lưới + icon danh sách) | Thiết kế: ẩn dưới 640px bề ngang khối (màn hẹp luôn là lưới). **Thực tế đo 2026-11-25: vẫn hiện ở 390/360px** vì `OlSegmented` có host `[class]` ghi đè class `hidden` của trang — xem `tests-listing-mobile.md` §8.1 (chưa quyết cách sửa). Đổi kiểu xem **không** reset trang, không tính là "bộ lọc đang dùng" |
 
 ### 5.2. Hàng dưới: 3 bộ lọc + xoá bộ lọc
 
@@ -341,7 +342,7 @@ link cũ) về mặc định chứ không ném lỗi — trang vẫn mở đư�
 - [ ] Route `self-study/tests` và `self-study/tests/:subjectId` mở đúng môn;
   vai trò khác học sinh bị chặn.
 - [ ] Hero: nền `#DBEAFE` + hoạ tiết; tiêu đề + dòng phụ đúng chữ; có đề dở
-  thì hiện thẻ "Đề đang làm" (đúng tên đề, `13/22 câu`, `còn 42 phút`, nút
+  thì hiện thẻ "Đề đang làm" (đúng tên đề, `13/24 câu`, `còn 42 phút`, nút
   `Làm tiếp` vào thẳng màn làm bài); không có đề dở thì hiện mascot.
 - [ ] Cột môn: đủ 12 môn, icon đúng từng môn, môn đang xem active; tên dài
   cắt 1 dòng + `title` đầy đủ; màn hẹp thành ô chọn môn.
