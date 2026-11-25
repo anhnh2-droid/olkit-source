@@ -10,8 +10,10 @@ import { OlModal } from '@edmicro/olkit/modal';
  * Thoát / Bắt đầu. Hiện trước khi bắt đầu một đề CHƯA làm; đề đang làm thì
  * vào thẳng.
  *
- * Luật #5 (2/3 thời gian) được áp thật ở màn làm bài — nút Nộp luôn bấm
- * được, bấm trước mốc 2/3 thì hiện toast nhắc thời gian còn lại (Stitch Q8).
+ * Luật #5 (quy định mới — user chốt 2026-11-25): nộp được ở bất kỳ thời
+ * điểm nào, không còn mốc 2/3 thời gian. Bản gốc Figma ghi "chỉ có thể nộp
+ * bài khi đã trôi qua 2/3 thời gian" — đã thay bằng câu mới cho đúng quy
+ * định hiện hành.
  *
  * Kích thước + lề (user chốt 2026-11-23): `size="base"` (672px — thu hẹp
  * ~30% ngang từ lg 896px; size base là cỡ DS gần 627px nhất, không sửa thư
@@ -31,12 +33,13 @@ export class TestGuideModal {
   readonly isOpen = model<boolean>(false);
   readonly start = output<void>();
 
-  /** Nguyên văn Figma `452:22031`. */
+  /** 5 luật — luật #5 theo quy định mới (user 2026-11-25: nộp được bất kỳ
+   * lúc nào); 4 luật đầu nguyên văn Figma `452:22031`. */
   protected readonly rules = [
     'Thời gian làm bài kiểm tra sẽ được đếm lùi dần cho đến khi kết thúc.',
     'Hãy bỏ qua câu hỏi khó, bạn vẫn có thể quay lại làm tiếp khi còn thời gian.',
     'Hãy đánh dấu xem lại sau vào câu hỏi nếu bạn chưa chắc chắn về đáp án.',
     'Bài làm sẽ kết thúc khi hết thời gian hoặc bạn chọn nộp bài.',
-    'Đối với bài kiểm tra, bạn chỉ có thể nộp bài khi đã trôi qua 2/3 thời gian.',
+    'Bạn có thể nộp bài bất cứ lúc nào trước khi hết giờ.',
   ];
 }

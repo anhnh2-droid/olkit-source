@@ -28,14 +28,10 @@ import { ExamWatermark } from '../../components/exam-watermark/exam-watermark';
 import { ReportDraft, ReportQuestionModal } from './report-question-modal/report-question-modal';
 import { SubmitConfirmModal } from '../../components/submit-confirm-modal/submit-confirm-modal';
 import { ExamConfirmModal } from '../../components/exam-confirm-modal/exam-confirm-modal';
-import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
-import { solar_info_circle_linear } from '@edmicro/olkit-icons/solar';
 import {
   clockOffset,
   formatClock,
-  formatMinutesSeconds,
   remainingSeconds,
-  secondsUntilSubmit,
   serverNow,
 } from '../../../../shared/utils/countdown';
 import { sectionDisplay } from '../../../../shared/utils/section-label';
@@ -45,8 +41,6 @@ import { TestSessionStore } from '../../../../core/services/test-session.store';
 const ANSWERED = new Set([StepStatus.Doing, StepStatus.DoingAndReviewLater]);
 const FLAGGED = new Set([StepStatus.ReviewLater, StepStatus.DoingAndReviewLater]);
 
-/** Toast nhắc nộp sớm tự ẩn sau 4 giây (Stitch SC02, Q8). */
-const EARLY_TOAST_MS = 4_000;
 /** Trạng thái "Đang lưu…" hiện bao lâu sau mỗi lần chọn đáp án (Stitch Q7). */
 const SAVING_MS = 400;
 
@@ -70,13 +64,12 @@ const SAVING_MS = 400;
  * `shared/utils/countdown.ts`. Stitch SC02: đồng hồ KHÔNG đổi màu khi sắp hết
  * giờ (bỏ cảnh báo đỏ ≤ 5 phút của bản cũ — Q20).
  *
- * ## Luật nộp
+ * ## Luật nộp (quy định mới — user chốt 2026-11-25)
  *
- * Nút Nộp luôn bấm được (Stitch SC02, Q8). Bấm trước mốc 2/3 thời gian thì
- * hiện toast vàng "Bạn có thể nộp bài sau MM:SS nữa." (tự ẩn sau 4s), không
- * mở pop-up. Qua mốc thì mở pop-up xác nhận (`submit-confirm-modal`); bấm
- * "Nộp bài" trong pop-up mới gọi `confirmSubmit()`. Hết giờ thì tự nộp,
- * không hỏi, bỏ qua luật 2/3.
+ * Nộp được ở BẤT KỲ thời điểm nào — không còn luật khóa 2/3 thời gian, không
+ * còn toast nộp sớm (Stitch Q8 cũ đã bị thay thế). Bấm "Nộp bài" lúc nào
+ * cũng mở pop-up xác nhận (`submit-confirm-modal`); bấm "Nộp bài" trong
+ * pop-up mới gọi `confirmSubmit()`. Hết giờ thì tự nộp, không hỏi.
  */
 @Component({
   selector: 'app-test-player',
@@ -90,9 +83,7 @@ const SAVING_MS = 400;
     ReportQuestionModal,
     SubmitConfirmModal,
     ExamConfirmModal,
-    OlIcon,
   ],
-  providers: [provideOlIcons({ solar_info_circle_linear })],
   templateUrl: './test-player.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -120,10 +111,6 @@ export class TestPlayer implements AfterViewInit, OnDestroy {
   readonly leaveOpen = signal<boolean>(false);
   /** Hàm giải quyết promise của `canLeave()` — `null` = không chờ rời. */
   private leaveResolve: ((value: boolean) => void) | null = null;
-
-  /** Toast nhắc nộp sớm — `null` = không hiện. */
-  readonly earlyToast = signal<string | null>(null);
-  private earlyToastTimer: ReturnType<typeof setTimeout> | null = null;
 
   /** Câu đang trong trạng thái "Đang lưu…" sau khi chọn đáp án. */
   private readonly savingSteps = signal<ReadonlySet<string>>(new Set());
@@ -253,7 +240,6 @@ export class TestPlayer implements AfterViewInit, OnDestroy {
     window.removeEventListener('scroll', this.onScroll);
     if (this.scrollRaf) cancelAnimationFrame(this.scrollRaf);
     this.savingTimers.forEach((t) => clearTimeout(t));
-    if (this.earlyToastTimer) clearTimeout(this.earlyToastTimer);
   }
 
   // ── Mở đề ────────────────────────────────────────────────────────────
@@ -337,19 +323,15 @@ export class TestPlayer implements AfterViewInit, OnDestroy {
   }
 
   /**
-   * Nộp bài. `timeUp` = hết giờ: nộp luôn, không hỏi, không xét luật 2/3.
-   * Chưa hết giờ: chưa qua mốc 2/3 thì toast vàng nhắc thời gian còn lại
-   * (Stitch Q8); qua mốc thì mở pop-up xác nhận (`submit-confirm-modal`);
-   * bấm "Nộp bài" trong pop-up mới gọi `confirmSubmit()`.
+   * Nộp bài. `timeUp` = hết giờ: nộp luôn, không hỏi.
+   * Chưa hết giờ: mở pop-up xác nhận (`submit-confirm-modal`); bấm "Nộp bài"
+   * trong pop-up mới gọi `confirmSubmit()`.
+   * Quy định mới (user 2026-11-25): nộp được ở bất kỳ thời điểm nào — không
+   * còn luật khóa 2/3 thời gian, không còn toast nộp sớm (Q8 cũ).
    */
   submit(timeUp = false): void {
     if (this.submitted) return;
     if (!timeUp) {
-      const wait = this.waitUntilSubmit();
-      if (wait > 0) {
-        this.showEarlyToast(wait);
-        return;
-      }
       this.submitOpen.set(true);
       return;
     }
@@ -392,22 +374,6 @@ export class TestPlayer implements AfterViewInit, OnDestroy {
     const resolve = this.leaveResolve;
     this.leaveResolve = null;
     resolve?.(value);
-  }
-
-  // ── Trợ giúp ────────────────────────────────────────────────────────
-
-  /** Giây còn lại tới mốc được nộp (2/3 thời gian) — 0 = đã qua mốc. */
-  private waitUntilSubmit(): number {
-    const now = this.now();
-    const info = this.info();
-    if (now === null || !info) return 0;
-    return secondsUntilSubmit(info.startTime, info.duration, now);
-  }
-
-  private showEarlyToast(waitSeconds: number): void {
-    this.earlyToast.set(`Bạn có thể nộp bài sau ${formatMinutesSeconds(waitSeconds)} nữa.`);
-    if (this.earlyToastTimer) clearTimeout(this.earlyToastTimer);
-    this.earlyToastTimer = setTimeout(() => this.earlyToast.set(null), EARLY_TOAST_MS);
   }
 
   /** Đánh dấu câu đang lưu ~400ms sau mỗi lần chọn đáp án (Stitch Q7). */

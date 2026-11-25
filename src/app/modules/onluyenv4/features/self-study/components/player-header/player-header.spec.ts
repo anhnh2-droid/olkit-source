@@ -94,7 +94,7 @@ describe('PlayerHeader', () => {
     expect(rightGroup.lastElementChild?.textContent).toContain('Nộp bài');
   });
 
-  it('nút Nộp luôn bật — bấm phát submit ngay cả khi chưa qua 2/3 thời gian (Q8: toast vàng do trang lo)', () => {
+  it('nút Nộp luôn bật — bấm phát submit ngay, mọi thời điểm (quy định mới 2026-11-25: không còn luật khóa 2/3 / toast nộp sớm Q8 cũ)', () => {
     const fixture = render();
     let count = 0;
     fixture.componentInstance.submit.subscribe(() => count++);

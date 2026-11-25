@@ -60,17 +60,6 @@
   }
 </div>
 
-<!-- Toast nhắc nộp sớm (Stitch SC02, Q8): vàng, tự ẩn sau 4 giây. -->
-@if (earlyToast(); as msg) {
-  <div
-    role="status"
-    class="fixed right-4 top-24 z-50 flex max-w-sm items-start gap-2 rounded-lg border border-warning-subtle bg-warning-soft px-4 py-3 text-sm font-medium text-fg-warning shadow-md"
-  >
-    <ol-icon name="solar:info-circle-linear" size="base" class="shrink-0" />
-    <span>{{ msg }}</span>
-  </div>
-}
-
 <app-report-question-modal [(isOpen)]="reportOpen" (send)="sendReport($event)" />
 <app-submit-confirm-modal [(isOpen)]="submitOpen" [summary]="summary()" (confirm)="confirmSubmit()" />
 <app-exam-confirm-modal

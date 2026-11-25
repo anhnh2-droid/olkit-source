@@ -72,7 +72,7 @@ shared/models/test.types.ts              TestItem · TestStatus · TestFilterVal
 shared/models/exam-student.ts           hs1 / hs177@onluyen.edu.vn — mẫu cho header thi + watermark
 core/data/tests.json · test-builder.ts|spec.ts   sinh + lọc đề, hàm thuần
 core/data/subjects.json · subjects-data.ts       12 môn + số đề
-shared/utils/countdown.ts|spec.ts        đếm ngược theo giờ "máy chủ", luật 2/3
+shared/utils/countdown.ts|spec.ts        đếm ngược theo giờ "máy chủ" (không còn luật 2/3 — bỏ 2026-11-25)
 shared/utils/test-query.ts|spec.ts       bộ lọc ↔ query string
 shared/utils/test-status.ts|spec.ts      8 trạng thái → 3 nhãn/nút
 shared/utils/subject-key.ts|spec.ts      mã môn → tên icon môn
@@ -211,7 +211,8 @@ Người dùng chốt 2026-09-30:
 
 - **Route** riêng của Tự học — không dùng `/assessments` (mục của giáo viên). Slug tiếng Anh từ 2026-10-01.
 - **Hai kiểu xem** lưới/bảng, mặc định lưới, dưới 640px bề ngang khối luôn lưới.
-- **Luật 2/3 thời gian áp ở giao diện**: cả hai nút Nộp khoá tới khi qua 2/3
+- ~~**Luật 2/3 thời gian áp ở giao diện**~~ — **ĐÃ BỎ (user chốt 2026-11-25,
+  xem nhóm quyết định mới ở cuối §5)**: luật cũ khoá nút Nộp tới khi qua 2/3
   `duration` tính từ `startTime`; tooltip ghi còn bao lâu. Hết giờ vẫn tự nộp.
 - **Chỉ trắc nghiệm A–D.** Dạng khác hiện "Dạng câu này chưa hỗ trợ trên web".
 
@@ -236,6 +237,17 @@ Người dùng chốt 2026-11-16 (màn kiểm tra theo ảnh trang thi kythi.onl
 - **Đáp án + lời giải mẫu tự tạo** cho màn kết quả (mock trước đây không có đáp án đúng/lời giải).
 - Khung thi (`chrome: 'exam'`): route attempt/result dùng `header: { variant: 'none', chrome: 'exam' }` — khung ẩn sidebars + navbar đáy, khe cột về 0, bỏ `pb-24`; màn tự vẽ header/footer.
 - Đáp án đúng KHÔNG lộ lúc làm bài: `store.question()` trả câu không có `correctOptionId`/`explanation`; chỉ snapshot kết quả sau khi nộp mới có.
+
+Người dùng chốt 2026-11-25 (bỏ luật khóa nộp 2/3):
+
+- **Nộp bài được ở bất kỳ thời điểm, thời gian nào** — không cần qua 2/3
+  thời gian mới được nộp. Bấm "Nộp bài" lúc nào cũng mở pop-up xác nhận;
+  bấm "Nộp bài" trong pop-up mới nộp thật. Hết giờ vẫn tự nộp, không hỏi.
+- Toast nộp sớm (Stitch Q8) bị gỡ hẳn — không còn trường hợp "nộp sớm".
+- Luật #5 trong modal hướng dẫn đổi thành "Bạn có thể nộp bài bất cứ lúc
+  nào trước khi hết giờ." (4 luật đầu giữ nguyên văn Figma).
+- Helper luật 2/3 trong `countdown.ts` (`secondsUntilSubmit`, `formatWait`,
+  `formatMinutesSeconds`) đã gỡ; chỉ giữ đếm ngược + hết giờ tự nộp.
 
 Mặc định đã dựng:
 
@@ -271,7 +283,7 @@ Mặc định đã dựng:
 
 | file                                                                                                                       | gác gì                                                                                                                                                        |
 | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `shared/utils/countdown.spec.ts`                                                                                           | định dạng giờ, lệch giờ máy, luật 2/3 đúng mốc 60′/90′                                                                                                        |
+| `shared/utils/countdown.spec.ts`                                                                                           | định dạng giờ, lệch giờ máy (không còn test luật 2/3 — bỏ 2026-11-25)                                                                                                     |
 | `core/services/test-session.store.spec.ts`                                                                                 | đề đang làm 13/24, vào lại không đếm lại giờ, bắt đầu → Đang làm, trả lời/đánh dấu/nộp, câu cuối, đề không tồn tại, nộp snapshot kết quả (chấm + điểm từng câu, phần thi, giờ bắt đầu/nộp), trả lời Đúng/Sai từng ý + chấm theo ý, câu khi làm bài không lộ đáp án đúng |
 | `core/data/test-builder.spec.ts`                                                                                           | 412 đề, phân trang, lọc tỉnh, đề An Giang không lọt lọc Hà Nội, tìm không dấu, overrides, ổn định khi tải lại                                                 |
 | `shared/utils/test-query.spec.ts`                                                                                          | query ↔ bộ lọc hai chiều, giá trị lạ về mặc định, khoá tiếng Anh                                                                                              |
@@ -280,7 +292,7 @@ Mặc định đã dựng:
 | `tests/{test-filters,test-table,test-hero,resume-test-card,test-guide-modal,report-question-modal}/…spec.ts` | nhãn + phát bộ lọc, tìm khi nộp; sắp theo cột + `aria-sort`; thẻ đề đang làm 13/22; modal mở/đóng hai chiều + cỡ lg 896px, Báo lỗi cắt khoảng trắng |
 | `subject-list/…spec.ts`                                                                                                    | `list`: liên kết theo môn, mục đang chọn; `select`: nhãn chỉ là tên môn, chỉ phát khi đổi môn                                                                 |
 | `pages/tests/tests.spec.ts`                                                                                                | 20 thẻ, "1–20 trong 412", modal trước khi làm, ghi bộ lọc lên đường dẫn                                                                                       |
-| `components/{player-header,question-view,question-navigator,exam-watermark,result-sidebar}/…spec.ts` + `pages/{test-player,test-result}/…spec.ts` | header navy 2 hàng (hs + email, đồng hồ, trực tuyến, Nộp) · câu xếp dọc + chọn/đánh dấu/cuộn tới câu · footer vòng tròn · watermark · player Đúng/Sai (segmented từng ý) · kết quả v2: sidebar (điểm /10, thống kê, lưới 2 phần, in → toast), thẻ câu điểm x/y + pill Đúng/Sai + lời giải (câu 6 không lời giải), vào thẳng khi chưa nộp → rỗng · khoá nộp 2/3, **hết giờ tự nộp**, đề không tồn tại |
+| `components/{player-header,question-view,question-navigator,exam-watermark,result-sidebar}/…spec.ts` + `pages/{test-player,test-result}/…spec.ts` | header navy 2 hàng (hs + email, đồng hồ, trực tuyến, Nộp) · câu xếp dọc + chọn/đánh dấu/cuộn tới câu · footer vòng tròn · watermark · player Đúng/Sai (segmented từng ý) · kết quả v2: sidebar (điểm /10, thống kê, lưới 2 phần, in → toast), thẻ câu điểm x/y + pill Đúng/Sai + lời giải (câu 6 không lời giải), vào thẳng khi chưa nộp → rỗng · nộp được bất kỳ lúc nào (bỏ luật khóa 2/3, 2026-11-25), **hết giờ tự nộp**, đề không tồn tại |
 | `layouts/main-layout/main-layout.spec.ts`                                                                                      | khung thi: sidebars ẩn, khe cột 0, bỏ `pb-24`, rời route thì khung thường trở lại |
 | `e2e/onluyenv4-self-study-tests.spec.ts`                                                                                   | luồng bấm thật (lọc, tìm, bảng, đổi môn, modal, làm bài, rời trang) + tràn ngang 7 mốc × 2 màn                                                                |
 | `components/submit-confirm-modal/…spec.ts` + `pages/test-result-overview/…spec.ts` + `pages/test-result/test-result.spec.ts` (footer) | pop-up nộp: 3 hàng số liệu + mascot, Nộp → tổng quan, Tiếp tục làm bài → đóng, hết giờ tự nộp · tổng quan: 4 chip + bảng theo phần (chỉ khi nhiều phần) từ data thật, 1 phần không có bảng, chưa nộp → rỗng, Thoát / Xem chi tiết / Làm lại (modal hướng dẫn → làm lại) · chi tiết: footer 6 trạng thái (đúng/sai, đang chọn ring, đã lưu chấm), Quay lại → tổng quan |
@@ -294,7 +306,7 @@ tắt tự nộp → 3 test đỏ; hoàn nguyên.
 - Đổi bất kỳ bộ lọc nào khác `page` thì về trang 1.
 - Danh sách đề và thẻ "Đề đang làm" là `computed()` đọc `store.version()` — thay đổi phiên phải `bump()` để danh sách tính lại.
 - Đồng hồ làm bài tính theo `serverTime` của câu; mỗi lần mở câu phải đặt lại cả độ lệch lẫn `tick`.
-- Luật 2/3 thời gian khoá CẢ HAI nút Nộp (thanh trên và dưới lưới số câu); hết giờ thì bỏ qua luật và tự nộp.
+- Nộp bài được ở bất kỳ thời điểm nào — không khóa theo thời gian; bấm Nộp luôn mở pop-up xác nhận; hết giờ thì tự nộp, không hỏi (quy định mới 2026-11-25, bỏ luật khóa 2/3).
 - Dữ liệu mẫu chỉ ở `core/data/tests.json` và `core/data/subjects.json`; đề sinh bằng `test-builder.ts`, không viết tay.
 - Trạng thái đề đổi trong phiên chỉ nằm trong `TestSessionStore`; `test-builder.ts` giữ thuần (nhận overrides làm tham số).
 - Tên icon môn chỉ sinh trong `shared/models/subject.icons.ts`/`shared/utils/subject-key.ts`; không viết `'mon:…'` ở template hay bảng có chữ "icon" trong tên (guard `check:icons` sẽ báo ma).

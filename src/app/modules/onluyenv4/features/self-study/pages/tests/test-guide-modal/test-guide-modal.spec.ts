@@ -50,12 +50,13 @@ describe('TestGuideModal', () => {
     expect(el.textContent).not.toContain('Hướng dẫn làm bài kiểm tra');
   });
 
-  it('đối chứng dương: mở ra đủ 5 luật đánh số 1–5 bằng badge tròn 24px, luật cuối là mốc 2/3 thời gian', () => {
+  it('đối chứng dương: mở ra đủ 5 luật đánh số 1–5 bằng badge tròn 24px, luật cuối là nộp được bất cứ lúc nào (quy định mới 2026-11-25, bỏ mốc 2/3)', () => {
     open();
     const items = [...el.querySelectorAll('ol > li')].map((li) => li.textContent!.trim());
     expect(items).toHaveLength(5);
     expect(items.map((t) => t.slice(0, 1))).toEqual(['1', '2', '3', '4', '5']);
-    expect(items[4]).toContain('2/3 thời gian');
+    expect(items[4]).toContain('nộp bài bất cứ lúc nào');
+    expect(items[4]).not.toContain('2/3');
     expect(el.textContent).not.toContain('#1:');
     const badges = [...el.querySelectorAll('ol > li > span:first-child')].map(
       (s) => (s as HTMLElement).className,

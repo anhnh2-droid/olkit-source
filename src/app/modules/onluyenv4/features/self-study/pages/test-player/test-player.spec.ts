@@ -10,15 +10,6 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const TEST_ID = 'TOANTHPT-1';
 const RESULT = ['/onluyenv4/self-study/tests', TEST_ID, 'result'];
 
-/** Đề bắt đầu từ 2 giờ trước — đã qua 2/3 thời gian, nộp được. */
-@Injectable()
-class OldStartStore extends TestSessionStore {
-  override start(testId: string) {
-    const info = super.start(testId);
-    return { ...info, startTime: info.startTime - 7200 };
-  }
-}
-
 /** Câu trả về đã hết giờ — đồng hồ 00:00:00. */
 @Injectable()
 class TimeUpStore extends TestSessionStore {
@@ -94,22 +85,23 @@ describe('TestPlayer', { timeout: 20_000 }, () => {
     expect(el.textContent).toContain('Trong mỗi ý a, b, c, d ở mỗi câu, hãy chọn Đúng hoặc Sai.');
   });
 
-  it('vừa bắt đầu: nút Nộp KHÔNG khoá, bấm thì toast vàng nhắc thời gian còn lại, tự ẩn sau 4s (Stitch Q8)', async () => {
+  it('vừa bắt đầu (phút đầu của đề): bấm Nộp → mở pop-up xác nhận ngay, không còn toast nộp sớm (quy định mới 2026-11-25 — bỏ luật khóa 2/3)', async () => {
     setup();
+    // Phiên vừa bắt đầu: startTime là "bây giờ", còn gần trọn thời gian.
+    const info = cmp.info()!;
+    expect(Date.now() / 1000 - info.startTime).toBeLessThan(60);
     const submit = [...headerEl().querySelectorAll('button')].find((b) =>
       b.textContent?.includes('Nộp bài'),
     ) as HTMLButtonElement;
     expect(submit.disabled).toBe(false);
     cmp.submit();
-    expect(cmp.submitOpen()).toBe(false);
-    expect(cmp.earlyToast()).toContain('Bạn có thể nộp bài sau');
-    expect(cmp.earlyToast()).toMatch(/\d{2}:\d{2} nữa\./);
+    expect(cmp.submitOpen()).toBe(true);
+    expect(router.navigate).not.toHaveBeenCalled();
     fixture.detectChanges();
-    const toast = el.querySelector('[role="status"]') as HTMLElement;
-    expect(toast.textContent).toContain('Bạn có thể nộp bài sau');
-    expect(toast.className).toContain('bg-warning-soft');
-    await wait(4200);
-    expect(cmp.earlyToast()).toBeNull();
+    // Không còn toast nộp sớm "Bạn có thể nộp bài sau … nữa.".
+    expect(el.querySelector('[role="status"]')).toBeNull();
+    expect(el.textContent).not.toContain('Bạn có thể nộp bài sau');
+    expect(el.textContent).toContain('Bạn muốn nộp bài ngay?');
   });
 
   it('còn 4 phút: đồng hồ KHÔNG đổi màu đỏ (Stitch SC02 bỏ cảnh báo ≤ 5 phút)', () => {
@@ -195,15 +187,8 @@ describe('TestPlayer', { timeout: 20_000 }, () => {
     expect(cmp.reportTarget()).toBeNull();
   });
 
-  it('đã qua 2/3 thời gian: nộp → mở pop-up xác nhận (chưa nộp ngay)', () => {
-    setup(OldStartStore);
-    cmp.submit();
-    expect(cmp.submitOpen()).toBe(true);
-    expect(router.navigate).not.toHaveBeenCalled();
-  });
-
   it('pop-up nộp bài hiện đủ 3 hàng số liệu + mascot, bấm "Nộp bài" thì sang màn kết quả', () => {
-    setup(OldStartStore);
+    setup();
     cmp.submit();
     fixture.detectChanges();
     expect(el.textContent).toContain('Bạn muốn nộp bài ngay?');
@@ -217,7 +202,7 @@ describe('TestPlayer', { timeout: 20_000 }, () => {
   });
 
   it('bấm "Tiếp tục làm bài" trong pop-up thì đóng, không nộp', () => {
-    setup(OldStartStore);
+    setup();
     cmp.submit();
     fixture.detectChanges();
     expect(cmp.submitOpen()).toBe(true);

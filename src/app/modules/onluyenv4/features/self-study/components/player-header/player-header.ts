@@ -18,9 +18,10 @@ export type ExamHeaderMode = 'attempt' | 'result';
  * thay vì căn trái; hai bên không đối xứng nên justify-between không cho tâm thật).
  * Dấu "|" CHỈ dùng ở dòng 2 header này — tiêu đề câu SC02/SC06 vẫn không "|".
  *
- * Nút Nộp LUÔN bật: bấm trước mốc 2/3 thời gian thì trang hiện toast vàng
- * "Bạn có thể nộp bài sau … nữa." (Stitch Q8) thay cho tooltip + nút khoá
- * trước đây. Luật khóa 2/3 vẫn giữ ở `TestPlayer.submit()`.
+ * Nút Nộp LUÔN bật và luôn mở pop-up xác nhận — quy định mới (user chốt
+ * 2026-11-25): nộp được ở bất kỳ thời điểm nào, không còn luật khóa 2/3
+ * thời gian, không còn toast nộp sớm (Stitch Q8 cũ đã bị thay thế). Cổng
+ * khóa 2/3 trước đây nằm ở `TestPlayer.submit()`, nay đã gỡ.
  *
  * Đồng hồ KHÔNG đổi màu khi sắp hết giờ (Stitch không có cảnh báo — bỏ
  * input `urgent` và cảnh báo icon đỏ ≤ 5 phút).

@@ -30,33 +30,3 @@ export function formatClock(totalSeconds: number): string {
   const pad = (n: number) => String(n).padStart(2, '0');
   return `${pad(Math.floor(s / 3600))}:${pad(Math.floor((s % 3600) / 60))}:${pad(s % 60)}`;
 }
-
-/**
- * Số giây nữa mới được nộp — luật "chỉ nộp khi đã qua 2/3 thời gian".
- *
- * API tự học chưa có luật này (chỉ Cuộc thi có `canSubmitAnytime`); người dùng
- * chốt áp ở giao diện ngày 2026-09-30. `0` là nộp được.
- */
-export function secondsUntilSubmit(
-  startTime: number,
-  durationMinutes: number,
-  now: number,
-): number {
-  const unlockAt = startTime + (durationMinutes * 60 * 2) / 3;
-  return Math.max(0, Math.ceil(unlockAt - now));
-}
-
-/** `125` → `2 phút 5 giây` — cho tooltip nút Nộp. */
-export function formatWait(totalSeconds: number): string {
-  const m = Math.floor(totalSeconds / 60);
-  const s = totalSeconds % 60;
-  if (m === 0) return `${s} giây`;
-  return s === 0 ? `${m} phút` : `${m} phút ${s} giây`;
-}
-
-/** `125` → `02:05` — cho toast nộp sớm ("Bạn có thể nộp bài sau 21:01 nữa."). */
-export function formatMinutesSeconds(totalSeconds: number): string {
-  const s = Math.max(0, Math.floor(totalSeconds));
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `${pad(Math.floor(s / 60))}:${pad(s % 60)}`;
-}
