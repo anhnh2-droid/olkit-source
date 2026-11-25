@@ -79,6 +79,23 @@ describe('SubmitConfirmModal', () => {
     expect(dialog.className).toContain('max-w-2xl');
   });
 
+  it('lề 20px chuẩn card — ghi đè p-3 của ol-modal, chỉ riêng modal này (exam-check 2026-11-25)', () => {
+    open();
+    const modal = el.querySelector('ol-modal') as HTMLElement;
+    expect(modal.className).toContain('submit-modal-roomy');
+    const headerBox = el.querySelector('ol-modal-header > div') as HTMLElement;
+    expect(getComputedStyle(headerBox).paddingLeft).toBe('20px');
+    expect(getComputedStyle(headerBox).paddingRight).toBe('20px');
+    const bodyDiv = [...el.querySelectorAll('[role="dialog"] div')].find((d) =>
+      d.className.includes('space-y-4'),
+    ) as HTMLElement;
+    expect(getComputedStyle(bodyDiv).paddingLeft).toBe('20px');
+    expect(getComputedStyle(bodyDiv).paddingRight).toBe('20px');
+    const footerFrame = el.querySelector('[footer-frame]') as HTMLElement;
+    expect(getComputedStyle(footerFrame).paddingLeft).toBe('20px');
+    expect(getComputedStyle(footerFrame).paddingRight).toBe('20px');
+  });
+
   it('bấm "Nộp bài" phát confirm đúng một lần', () => {
     open();
     button('Nộp bài').click();

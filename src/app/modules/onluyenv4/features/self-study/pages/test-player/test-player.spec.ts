@@ -4,6 +4,7 @@ import { ActivatedRoute, Router, convertToParamMap, provideRouter } from '@angul
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { StepStatus } from '../../../../shared/models/test.types';
 import { TestSessionStore } from '../../../../core/services/test-session.store';
+import { NotifyService } from '../../../../core/services/notify.service';
 import { TestPlayer } from './test-player';
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -197,7 +198,11 @@ describe('TestPlayer', { timeout: 20_000 }, () => {
     expect(el.textContent).toContain('Tổng số câu');
     const img = el.querySelector('app-submit-confirm-modal img');
     expect(img?.getAttribute('src')).toContain('submit-mascot.svg');
+    const notify = TestBed.inject(NotifyService);
+    const success = vi.spyOn(notify, 'success');
     cmp.confirmSubmit();
+    // Toast nộp tay giữ lại, đổi câu (user chốt 2026-11-25, thay chỉ thị bỏ toast).
+    expect(success).toHaveBeenCalledWith('Bài thi đã nộp thành công.');
     expect(router.navigate).toHaveBeenCalledWith(RESULT);
   });
 

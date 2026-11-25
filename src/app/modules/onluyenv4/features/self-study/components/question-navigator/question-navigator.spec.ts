@@ -188,6 +188,19 @@ describe('QuestionNavigator', () => {
     expect(picked).toBe('t~2');
   });
 
+  it('pill tròn thật 32×32 — h-8 ép thắng h-9 nội bộ của ol-button (exam-check 2026-11-25)', () => {
+    const el: HTMLElement = render(questions).nativeElement;
+    const hosts = [...el.querySelectorAll('[role="listitem"]')];
+    expect(hosts).toHaveLength(4);
+    for (const h of hosts) {
+      // `!` (important) trên h-8 bắt chiều cao 32px thắng h-9 (36px) của
+      // size sm; jsdom không tính cascade nên chỉ assert class, số đo thật
+      // 32×32 + tâm dọc nút "Mở rộng" = tâm dọc dải kiểm ở browser thật.
+      expect(h.className).toContain('[&>button]:h-8!');
+      expect(h.className).toContain('[&>button]:w-8');
+    }
+  });
+
   it('màn kết quả: 6 trạng thái — đúng/sai, đang chọn (ring-2), đã lưu (chấm)', () => {
     const review: ReviewCell[] = [
       r('t~0', 'correct'),

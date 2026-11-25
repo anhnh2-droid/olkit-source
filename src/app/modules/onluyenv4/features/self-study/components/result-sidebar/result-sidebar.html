@@ -45,10 +45,12 @@
         >
           @for (cell of g.cells; track cell.stepId) {
             <span class="relative inline-flex shrink-0" [class.opacity-40]="cell.dimmed">
+              <!-- pill + h-8!: bo tròn như footer màn làm bài, ép cao 32px thắng h-9 của size sm (exam-check 2026-11-25). -->
               <ol-button
                 role="listitem"
+                [pill]="true"
                 size="sm"
-                class="shrink-0 [&>button]:h-8 [&>button]:w-8 [&>button]:px-0 [&>button]:text-xs"
+                class="shrink-0 [&>button]:h-8! [&>button]:w-8 [&>button]:px-0 [&>button]:text-xs"
                 [class]="cell.current ? 'ring-2 ring-brand-700 ring-offset-2' : ''"
                 [color]="cell.color"
                 [ariaLabel]="cell.label"

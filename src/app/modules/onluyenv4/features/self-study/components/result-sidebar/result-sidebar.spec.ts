@@ -111,6 +111,16 @@ describe('ResultSidebar', () => {
     }
   });
 
+  it('ô lưới bo tròn (pill) như footer màn làm bài + cao 32px thật (exam-check 2026-11-25)', () => {
+    const el: HTMLElement = render(MODEL, 't~1').nativeElement;
+    const buttons = [...el.querySelectorAll('[role="listitem"] button')] as HTMLElement[];
+    expect(buttons).toHaveLength(5);
+    for (const b of buttons) expect(b.className).toContain('rounded-full');
+    // h-8! ép chiều cao 32px thắng h-9 (36px) của size sm — như question-navigator.
+    const hosts = [...el.querySelectorAll('[role="listitem"]')];
+    for (const h of hosts) expect(h.className).toContain('[&>button]:h-8!');
+  });
+
   it('ô đang xem có ring brand, ô khác không (Stitch SC06)', () => {
     const el: HTMLElement = render(MODEL, 't~1').nativeElement;
     const hosts = [...el.querySelectorAll('[role="listitem"]')].map(

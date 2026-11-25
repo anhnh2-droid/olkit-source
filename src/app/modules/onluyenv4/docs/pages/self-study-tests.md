@@ -154,7 +154,7 @@ header navy + card tóm tắt + footer vòng tròn + watermark; player giữ ngu
 | khối                     | component olkit                                                                                            | lệch Figma / olkit thiếu                                             |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
 | Top bar sáng             | nút "‹ Quay lại" + tên đề ở giữa (lấy từ `TestInfo.title`, không hard-code)                               | —                                                                    |
-| Sidebar trái             | `result-sidebar`: điểm lớn `/10` · điểm theo phần (`ol-progress`, ≥80% xanh · ≥50% vàng · dưới đỏ) · thống kê (đúng/sai/tổng/điểm/thời gian/tốc độ/độ chính xác) · lưới câu theo từng phần (ô vuông xanh đúng · đỏ sai · xám chưa làm, ô đang xem viền đậm, bấm để cuộn tới câu) · legend · 3 link in | in đề đợt này chỉ toast "Chưa hỗ trợ in trong bản xem trước" (in thật + print stylesheet theo từng loại là hạng mục riêng) |
+| Sidebar trái             | `result-sidebar`: điểm lớn `/10` · điểm theo phần (`ol-progress`, ≥80% xanh · ≥50% vàng · dưới đỏ) · thống kê (đúng/sai/tổng/điểm/thời gian/tốc độ/độ chính xác) · lưới câu theo từng phần (ô tròn xanh đúng · đỏ sai · xám chưa làm, ô đang xem viền đậm, bấm để cuộn tới câu) · legend · 3 link in | in đề đợt này chỉ toast "Chưa hỗ trợ in trong bản xem trước" (in thật + print stylesheet theo từng loại là hạng mục riêng) |
 | Câu review               | `question-view` chế độ review: ✓/✗/○ + `Câu N \| #số` + `(Điểm số: x/y)` + nhãn dạng câu + lời giải "✦ Giải đáp" (câu không có lời giải thì không hiện khối này); MCQ: đáp án chọn tô theo đúng/sai, đáp án đúng xanh + "Đáp án đúng"; Đúng/Sai: mỗi ý một hàng, pill Đúng/Sai + ✓/✗, ý sai hiện thêm pill đáp án đúng xanh | —                                                                    |
 | Chưa nộp mà vào thẳng    | `ol-empty` "Chưa có kết quả"                                                                              | —                                                                    |
 
@@ -348,7 +348,7 @@ component ol-* (không copy HTML Stitch), giữ logic thật phía dưới.
 - SC03: nhãn "đã làm/chưa làm", icon linear 20px, hộp số liệu có viền.
 - SC05: pháo hoa + căn giữa dọc cho cả 2 loại đề (Q2); màu Duolingo hardcode
   (Q3, chỉ màn này); câu động viên theo điểm (Q17); thẻ điểm viền vàng;
-  bảng `<table>` thường, cột Điểm "x/y"; nút 3D `<button>` thường; "Làm lại"
+  bảng `<table>` thường, cột Tổng số câu + chỉ số "x/y" cuối thanh (bỏ cột Điểm, exam-check 2026-11-25); nút 3D `<button>` thường; "Làm lại"
   → pop-up xác nhận → modal hướng dẫn.
 - SC06: BỎ footer (Q1); chỉ lưới sidebar (ô 32px, ring, chấm vàng, mờ 40%
   khi bị lọc); sidebar thẻ trắng, bỏ thanh theo phần (Q15); chip lọc + thẻ

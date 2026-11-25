@@ -3,30 +3,34 @@
   cho cả đề nhiều phần lẫn 1 phần: nền pháo hoa 4 góc + căn giữa dọc (md),
   màu Duolingo hardcode (Q3 — CHỈ màn này, ngoài token DS), nút 3D (Q18 —
   <button> thường vì ol-button không có biến thể 3D), "Chưa làm" thay
-  "Bỏ qua" (Q12), cột Điểm "x/y" (Q13). Số liệu tính từ data thật.
+  "Bỏ qua" (Q12), bảng theo phần: cột Tổng số câu + chỉ số điểm "x/y" cuối
+  thanh tiến độ (exam-check 2026-11-25, bỏ cột Điểm). Số liệu tính từ data thật.
   Bảng theo phần CHỈ hiện khi đề nhiều phần.
-  Mascot `result-mascot.svg` = đúng file `happy.svg`/`Frame_2610008` user
-  gửi (2026-11-23), KHÔNG còn vòng tròn trắng sau mascot — cú nằm trực
-  tiếp trên nền trang. Mascot + pháo hoa + confetti chuyển động vui vẻ
-  bằng CSS keyframes (`test-result-overview.css`, tôn trọng
-  `prefers-reduced-motion`).
+  Mascot + câu động viên đổi theo 5 mức điểm (user duyệt 2026-11-25):
+  `result-mascot-sad/smile/happy/excited/celebrate.webp` (thay
+  `result-mascot.svg` cố định — file cũ giữ lại, không dùng nữa), KHÔNG còn
+  vòng tròn trắng sau mascot — cú nằm trực tiếp trên nền trang. Mascot +
+  pháo hoa + confetti chuyển động vui vẻ bằng CSS keyframes
+  (`test-result-overview.css`, tôn trọng `prefers-reduced-motion`).
 -->
 <div class="relative flex min-h-[calc(100dvh-2rem)] flex-col">
-  <header
-    class="sticky top-0 z-30 -mx-4 -mt-4 flex items-center gap-3 border-b border-default bg-white/85 px-4 py-3 backdrop-blur-md md:ml-0"
-  >
-    <button
-      type="button"
-      class="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-md px-3 text-body transition-colors hover:bg-neutral-tertiary hover:text-heading"
-      (click)="exit()"
+  <header class="sticky top-0 z-30 -mx-4 -mt-4 border-b border-default bg-neutral-primary">
+    <div
+      class="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between gap-2 px-4 md:px-6"
     >
-      <ol-icon name="solar_alt_arrow_left_linear" size="base" />
-      Thoát
-    </button>
-    <h1 class="min-w-0 flex-1 truncate text-center text-base font-bold text-heading">
-      Hoàn thành bài kiểm tra
-    </h1>
-    <span class="w-24 shrink-0" aria-hidden="true"></span>
+      <button
+        type="button"
+        class="inline-flex h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-md px-3 text-body transition-colors hover:bg-neutral-tertiary hover:text-heading"
+        (click)="exit()"
+      >
+        <ol-icon name="solar_alt_arrow_left_linear" size="base" />
+        Thoát
+      </button>
+      <h1 class="min-w-0 flex-1 truncate text-center text-base font-bold text-heading">
+        Hoàn thành bài kiểm tra
+      </h1>
+      <span class="hidden w-20 shrink-0 sm:block" aria-hidden="true"></span>
+    </div>
   </header>
 
   @if (result(); as r) {
@@ -180,7 +184,7 @@
             ></path>
           </svg>
           <img
-            src="assets/images/onluyenv4/result-mascot.svg"
+            [src]="mascotSrc()"
             alt=""
             aria-hidden="true"
             class="result-mascot relative h-36 w-44 object-contain"
@@ -290,7 +294,7 @@
                 <thead>
                   <tr class="border-b border-default bg-neutral-secondary text-heading">
                     <th scope="col" class="px-4 py-3 font-semibold">Phần thi</th>
-                    <th scope="col" class="px-4 py-3 font-semibold">Điểm</th>
+                    <th scope="col" class="px-4 py-3 font-semibold">Tổng số câu</th>
                     <th scope="col" class="px-4 py-3 font-semibold">Đúng</th>
                     <th scope="col" class="px-4 py-3 font-semibold">Sai</th>
                     <th scope="col" class="px-4 py-3 font-semibold">Chưa làm</th>
@@ -301,17 +305,22 @@
                     <tr>
                       <td class="px-4 py-3">
                         <div class="mb-1.5 font-semibold text-heading">{{ s.name }}</div>
-                        <div
-                          class="h-2.5 w-24 overflow-hidden rounded-full bg-neutral-tertiary md:w-44"
-                        >
+                        <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2">
                           <div
-                            class="h-full rounded-full bg-[#1cb0f6]"
-                            [style.width.%]="s.barPercent"
-                          ></div>
+                            class="h-2.5 w-24 overflow-hidden rounded-full bg-neutral-tertiary sm:w-auto sm:min-w-0 sm:flex-1"
+                          >
+                            <div
+                              class="h-full rounded-full bg-[#1cb0f6]"
+                              [style.width.%]="s.barPercent"
+                            ></div>
+                          </div>
+                          <span class="shrink-0 text-xs font-semibold tabular-nums text-heading"
+                            >{{ fmt1(s.earned) }}/{{ fmt1(s.total) }}</span
+                          >
                         </div>
                       </td>
                       <td class="px-4 py-3 font-semibold tabular-nums text-heading">
-                        {{ fmt1(s.earned) }}/{{ fmt1(s.total) }}
+                        {{ s.totalQuestions }}
                       </td>
                       <td class="px-4 py-3 font-semibold tabular-nums text-[#46a302]">
                         {{ s.correct }}

@@ -70,11 +70,19 @@ describe('TestResultOverview', () => {
     // Bảng là <table> thường (Stitch SC05), không còn ol-table.
     const rows = [...el.querySelectorAll('tbody tr')];
     expect(rows).toHaveLength(2);
+    // Tiêu đề cột mới (exam-check 2026-11-25): bỏ cột Điểm, thêm Tổng số câu.
+    const headers = [...el.querySelectorAll('thead th')].map((h) => h.textContent?.trim());
+    expect(headers).toEqual(['Phần thi', 'Tổng số câu', 'Đúng', 'Sai', 'Chưa làm']);
+    // Angular lược whitespace giữa các element nên textContent của ô Phần thi
+    // nối liền "Phần 1" + "2/44" — nối text từng node con bằng khoảng trắng.
     const cells = (r: Element): string[] =>
-      [...r.querySelectorAll('td')].map((c) => c.textContent?.trim() ?? '');
-    // Cột Điểm "đạt/tổng" (Q13): Phần 1 = 2/44, Phần 2 = 0/4.
-    expect(cells(rows[0])).toEqual(['Phần 1', '2/44', '1', '1', '20']);
-    expect(cells(rows[1])).toEqual(['Phần 2', '0/4', '0', '0', '2']);
+      [...r.querySelectorAll('td')].map((c) =>
+        [...c.childNodes].map((n) => n.textContent?.trim() ?? '').filter(Boolean).join(' '),
+      );
+    // Chỉ số điểm "đạt/tổng" gắn cuối thanh trong ô Phần thi (Q13):
+    // Phần 1 = 2/44, 22 câu; Phần 2 = 0/4, 2 câu.
+    expect(cells(rows[0])).toEqual(['Phần 1 2/44', '22', '1', '1', '20']);
+    expect(cells(rows[1])).toEqual(['Phần 2 0/4', '2', '0', '0', '2']);
     // Thẻ Điểm tổng viền vàng #ffc800 (Stitch SC05).
     const scoreCard = el.querySelector('[aria-label="Điểm tổng"]') as HTMLElement;
     expect(scoreCard.className).toContain('border-[#ffc800]');
@@ -100,10 +108,11 @@ describe('TestResultOverview', () => {
 
   it('mascot + pháo hoa chuyển động vui vẻ; KHÔNG còn vòng tròn trắng sau mascot (2026-11-23)', () => {
     setup(true);
-    // Mascot: đúng file happy.svg/Frame_2610008 (đã dùng), class animation
-    // nhún nhảy áp trên chính <img>.
-    const mascot = el.querySelector('img[src*="result-mascot.svg"]') as HTMLElement;
+    // Mascot đổi theo điểm (5 mức, user duyệt 2026-11-25): setup nộp được
+    // 0.4/10 → mức [0,5) = cú buồn; class animation nhún nhảy áp trên <img>.
+    const mascot = el.querySelector('img.result-mascot') as HTMLImageElement;
     expect(mascot).not.toBeNull();
+    expect(mascot.getAttribute('src')).toContain('result-mascot-sad.webp');
     expect(mascot.className).toContain('result-mascot');
     // Vòng tròn trắng (đĩa bg-white/80 + viền #FDE68A) đã bỏ hẳn.
     expect(el.querySelector('.bg-white\\/80')).toBeNull();
@@ -114,13 +123,28 @@ describe('TestResultOverview', () => {
     expect(el.querySelectorAll('.confetti')).toHaveLength(2);
   });
 
-  it('câu động viên đổi theo điểm: <5 cố gắng, 5–<8 tốt lắm, ≥8 xuất sắc (Q17)', () => {
+  it('câu động viên + mascot đổi theo 5 mức điểm (Q17 — user duyệt 2026-11-25)', () => {
     setup(true);
+    const mascot = () => (cmp as unknown as { mascotSrc: () => string }).mascotSrc();
+    // 0.4/10 → [0,5) cú buồn.
     expect(motivation()).toBe('Cố gắng thêm ở lần sau nhé!');
-    cmp.result.set({ earnedPoints: 30, totalPoints: 48 } as never);
+    expect(mascot()).toContain('result-mascot-sad.webp');
+    // Ngưỡng: đúng 5 → [5,7), đúng 7 → [7,8), đúng 8 → [8,9), đúng 9 → [9,10].
+    cmp.result.set({ earnedPoints: 5, totalPoints: 10 } as never);
     expect(motivation()).toBe('Tốt lắm! Cố thêm một chút nữa nhé!');
-    cmp.result.set({ earnedPoints: 40, totalPoints: 48 } as never);
+    expect(mascot()).toContain('result-mascot-smile.webp');
+    cmp.result.set({ earnedPoints: 7, totalPoints: 10 } as never);
+    expect(motivation()).toBe('Giỏi lắm! Bạn đang tiến bộ rất nhanh!');
+    expect(mascot()).toContain('result-mascot-happy.webp');
+    cmp.result.set({ earnedPoints: 8, totalPoints: 10 } as never);
     expect(motivation()).toBe('Xuất sắc! Bạn làm rất tốt!');
+    expect(mascot()).toContain('result-mascot-excited.webp');
+    cmp.result.set({ earnedPoints: 9, totalPoints: 10 } as never);
+    expect(motivation()).toBe('Hoàn hảo! Không gì có thể ngăn bạn!');
+    expect(mascot()).toContain('result-mascot-celebrate.webp');
+    cmp.result.set({ earnedPoints: 10, totalPoints: 10 } as never);
+    expect(motivation()).toBe('Hoàn hảo! Không gì có thể ngăn bạn!');
+    expect(mascot()).toContain('result-mascot-celebrate.webp');
   });
 
   it('chưa nộp trong phiên: báo rõ "Chưa có kết quả"', () => {

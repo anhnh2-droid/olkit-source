@@ -34,10 +34,12 @@ import { TestSessionStore } from '../../../../core/services/test-session.store';
  * Thiết kế Stitch, biến thể pháo hoa (Q2) cho CẢ đề nhiều phần lẫn 1 phần:
  * nền pháo hoa 4 góc + căn giữa dọc (md), màu Duolingo hardcode (Q3 — CHỈ
  * màn này, ngoài token DS), nút 3D (Q18 — `<button>` thường vì `ol-button`
- * không có biến thể 3D), "Chưa làm" thay "Bỏ qua" (Q12), cột Điểm "x/y"
- * (Q13), câu động viên theo điểm (Q17). Mascot `result-mascot.svg` = đúng
- * file `happy.svg`/`Frame_2610008` user gửi, KHÔNG còn vòng tròn trắng sau
- * mascot (2026-11-23); mascot + pháo hoa + confetti chuyển động bằng CSS
+ * không có biến thể 3D), "Chưa làm" thay "Bỏ qua" (Q12), bảng theo phần:
+ * cột Tổng số câu + chỉ số điểm "x/y" cuối thanh (exam-check 2026-11-25,
+ * bỏ cột Điểm), câu động viên + mascot theo 5 mức điểm (Q17, user duyệt
+ * 2026-11-25). Mascot `result-mascot-*.webp` (5 tâm trạng, thay
+ * `result-mascot.svg` cố định), KHÔNG còn vòng tròn trắng sau mascot
+ * (2026-11-23); mascot + pháo hoa + confetti chuyển động bằng CSS
  * keyframes trong `test-result-overview.css` (tôn trọng
  * `prefers-reduced-motion`).
  *
@@ -93,15 +95,30 @@ export class TestResultOverview {
   });
 
   /**
-   * Câu động viên theo điểm (Q17 — luật tạm thời do agent đề xuất,
-   * user duyệt 2026-11-23, user có thể sửa lại sau):
-   * < 5 cố gắng · 5–<8 tốt lắm · ≥ 8 xuất sắc.
+   * Câu động viên + mascot theo điểm (Q17 — 5 mức, user duyệt 2026-11-25,
+   * thay 3 mức 2026-11-23): [0,5) cú buồn · [5,7) cú mỉm cười ·
+   * [7,8) cú vui vẻ · [8,9) cú hào hứng · [9,10] cú ăn mừng đội vương
+   * miện/cầm cúp. Ngưỡng theo đúng user viết (0-5; 5-7; 7-8; 8-9; 9-10),
+   * điểm = điểm tổng hiển thị (earned/total × 10, 1 thập phân).
    */
   protected readonly motivation = computed(() => {
     const s = this.score10();
+    if (s >= 9) return 'Hoàn hảo! Không gì có thể ngăn bạn!';
     if (s >= 8) return 'Xuất sắc! Bạn làm rất tốt!';
+    if (s >= 7) return 'Giỏi lắm! Bạn đang tiến bộ rất nhanh!';
     if (s >= 5) return 'Tốt lắm! Cố thêm một chút nữa nhé!';
     return 'Cố gắng thêm ở lần sau nhé!';
+  });
+
+  /** Mascot theo cùng 5 mức điểm với `motivation()` (ảnh WebP 512px). */
+  protected readonly mascotSrc = computed(() => {
+    const s = this.score10();
+    const base = 'assets/images/onluyenv4/result-mascot-';
+    if (s >= 9) return `${base}celebrate.webp`;
+    if (s >= 8) return `${base}excited.webp`;
+    if (s >= 7) return `${base}happy.webp`;
+    if (s >= 5) return `${base}smile.webp`;
+    return `${base}sad.webp`;
   });
 
   /** Mô tả pop-up xác nhận làm lại — điểm hiện tại điền từ data thật. */
@@ -144,6 +161,7 @@ export class TestResultOverview {
         correct,
         wrong: items.length - correct - unanswered,
         unanswered,
+        totalQuestions: items.length,
         /** % làm đúng cho thanh tỉ lệ — giữ số thực, template bind trực tiếp. */
         barPercent: total ? (earned / total) * 100 : 0,
       };

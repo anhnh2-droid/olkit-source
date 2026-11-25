@@ -345,7 +345,7 @@ export class TestPlayer implements AfterViewInit, OnDestroy {
     this.submitOpen.set(false);
     this.store.submit(this.testId);
     if (timeUp) this.notify.info('Đã hết giờ, bài đã được nộp.');
-    else this.notify.success('Đã nộp bài.');
+    else this.notify.success('Bài thi đã nộp thành công.');
     void this.router.navigate(['/onluyenv4/self-study/tests', this.testId, 'result']);
   }
 

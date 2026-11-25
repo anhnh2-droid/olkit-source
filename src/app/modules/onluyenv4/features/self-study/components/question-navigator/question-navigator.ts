@@ -57,7 +57,14 @@ const DOT: Record<ReviewCellStatus, string> = {
 const FLAG_DOT =
   'pointer-events-none absolute -right-0.5 -top-0.5 size-2.5 rounded-full bg-warning ring-2 ring-white';
 
-const BASE_BUTTON_CLASS = 'shrink-0 [&>button]:h-8 [&>button]:w-8 [&>button]:px-0';
+/**
+ * Ep chieu cao pill ve dung 32px — `ol-button` size sm tu dat `h-9` (36px)
+ * len nut trong, `[&>button]:h-8` thuong thua no trong cascade nen pill
+ * render 32x36 (oval) va nut "Mo rong" lech tam doc 2px (exam-check
+ * 2026-11-25). `!` (Tailwind v4, important) bat `h-8` thang `h-9`;
+ * KHONG doi sang size xs (28px, sai thiet ke).
+ */
+const BASE_BUTTON_CLASS = 'shrink-0 [&>button]:h-8! [&>button]:w-8 [&>button]:px-0';
 
 /** Vòng ring cho câu đang xem ở chế độ làm bài — Stitch SC02. */
 const ATTEMPT_RING = '[&>button]:ring-2 [&>button]:ring-brand [&>button]:ring-offset-2';

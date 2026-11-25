@@ -30,6 +30,7 @@ import type { TestSummary } from '../../../../shared/models/test.types';
     }),
   ],
   templateUrl: './submit-confirm-modal.html',
+  styleUrl: './submit-confirm-modal.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SubmitConfirmModal {
