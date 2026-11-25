@@ -1,6 +1,9 @@
 /*
  * Màn kết quả tổng quan (SC05) — animation vui vẻ, CSS keyframes thuần,
  * scoped trong component (user 2026-11-23):
+ * Nền trời (user 2026-11-25, file nen.html): gradient xanh nhạt + quầng
+ * sáng + mây trôi + sao vàng + sóng nước đáy trang — giá trị y hệt file
+ * gốc, chỉ đổi `fixed` → `absolute` trong trang (không khóa cuộn).
  * - Mascot cú (`result-mascot.svg` = đúng file `happy.svg`/`Frame_2610008`
  *   user gửi, KHÔNG sửa nội dung SVG): nhảy nhẹ lúc vào trang rồi nhún
  *   nhảy vô hạn. KHÔNG còn vòng tròn trắng sau mascot (bỏ 2026-11-23) —
@@ -115,8 +118,115 @@
 @media (prefers-reduced-motion: reduce) {
   .result-mascot,
   .firework,
-  .confetti {
+  .confetti,
+  .result-sky .cloud,
+  .result-sky .spark {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+}
+
+/* Nền trời (file nen.html user gửi 2026-11-25) — giá trị y hệt file gốc. */
+.result-bg {
+  background: linear-gradient(180deg, #dbe6ff 0%, #e3eaff 28%, #f5f8ff 60%, #e9f0ff 100%);
+}
+
+/* Quầng sáng trắng mờ. */
+.result-sky .orb {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0) 70%);
+}
+
+.result-sky .o1 {
+  width: 520px;
+  height: 520px;
+  top: -180px;
+  right: -120px;
+}
+
+.result-sky .o2 {
+  width: 320px;
+  height: 320px;
+  top: 140px;
+  left: -140px;
+}
+
+/* Mây trắng trôi ngang (drift dùng property `translate` như file gốc —
+ * KHÔNG dùng `transform`, để `scale(.7)` của c2 không bị đè). */
+.result-sky .cloud {
+  position: absolute;
+  width: 150px;
+  height: 46px;
+  background: #fff;
+  border-radius: 40px;
+  opacity: 0.75;
+  animation: result-sky-drift 18s ease-in-out infinite;
+  will-change: translate;
+}
+
+.result-sky .cloud::before,
+.result-sky .cloud::after {
+  content: '';
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.result-sky .cloud::before {
+  width: 64px;
+  height: 64px;
+  left: 22px;
+  top: -30px;
+}
+
+.result-sky .cloud::after {
+  width: 48px;
+  height: 48px;
+  left: 74px;
+  top: -20px;
+}
+
+.result-sky .c1 {
+  top: 110px;
+  right: 12%;
+}
+
+.result-sky .c2 {
+  top: 260px;
+  left: 7%;
+  transform: scale(0.7);
+  animation-delay: -6s;
+}
+
+@keyframes result-sky-drift {
+  50% {
+    translate: 24px 0;
+  }
+}
+
+/* Chấm trắng. */
+.result-sky .dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.9;
+}
+
+/* Sao vàng ✦ nhấp nháy. */
+.result-sky .spark {
+  position: absolute;
+  color: #ffc022;
+  font-size: 18px;
+  animation: result-sky-twinkle 2.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes result-sky-twinkle {
+  50% {
+    opacity: 0.3;
+    transform: scale(0.7);
   }
 }

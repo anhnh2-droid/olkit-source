@@ -32,8 +32,10 @@ import { TestSessionStore } from '../../../../core/services/test-session.store';
  * Tài liệu: `docs/pages/self-study-tests.md`, spec `docs/pages/exam-stitch-spec.md`.
  *
  * Thiết kế Stitch, biến thể pháo hoa (Q2) cho CẢ đề nhiều phần lẫn 1 phần:
- * nền pháo hoa 4 góc + căn giữa dọc (md), màu Duolingo hardcode (Q3 — CHỈ
- * màn này, ngoài token DS), nút 3D (Q18 — `<button>` thường vì `ol-button`
+ * nền gradient xanh nhạt + mây/sao/sóng (file nen.html user gửi
+ * 2026-11-25, thay nền cũ) + pháo hoa 4 góc + căn giữa dọc (md), màu
+ * Duolingo hardcode (Q3 — CHỈ màn này, ngoài token DS), nút 3D (Q18 —
+ * `<button>` thường vì `ol-button`
  * không có biến thể 3D), "Chưa làm" thay "Bỏ qua" (Q12), bảng theo phần:
  * cột Tổng số câu + chỉ số điểm "x/y" cuối thanh (exam-check 2026-11-25,
  * bỏ cột Điểm), câu động viên + mascot theo 5 mức điểm (Q17, user duyệt
@@ -46,6 +48,9 @@ import { TestSessionStore } from '../../../../core/services/test-session.store';
  * Kết quả đọc từ snapshot `TestSessionStore.result()` — chỉ có khi vừa nộp
  * trong phiên này. Vào thẳng link hoặc tải lại trang thì snapshot mất, màn
  * báo rõ "Chưa có kết quả" thay vì vẽ số liệu rỗng.
+ *
+ * Tên đề hiển thị trong header sticky (chuyển từ dưới mascot lên,
+ * 2026-11-25); khi chưa có kết quả thì header giữ "Hoàn thành bài kiểm tra".
  *
  * "Làm lại": mở pop-up xác nhận (Stitch SC05, Q11); bấm "Làm lại" trong
  * pop-up thì mở lại modal hướng dẫn (SC01); bấm "Bắt đầu" thì vào màn làm

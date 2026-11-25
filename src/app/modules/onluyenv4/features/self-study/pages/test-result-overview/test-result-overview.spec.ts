@@ -54,7 +54,8 @@ describe('TestResultOverview', () => {
 
   it('đề 2 phần: đủ 4 chip + bảng theo phần, số liệu tính từ data thật', () => {
     setup(true);
-    expect(el.textContent).toContain('Hoàn thành bài kiểm tra');
+    // Tên đề đã chuyển lên header (2026-11-25) — h1 chứa tên đề.
+    expect(el.querySelector('header h1')?.textContent).toContain('Đề kiểm tra cuối học kì 1');
     expect(el.textContent).toContain('Đề kiểm tra cuối học kì 1');
     expect(el.textContent).toContain('/ 10');
     expect(el.textContent).toContain('0.4');
@@ -98,7 +99,10 @@ describe('TestResultOverview', () => {
 
   it('đề 1 phần: không có bảng kết quả theo phần, vẫn có pháo hoa + căn giữa', () => {
     setup(true, ONE_SECTION_TEST_ID);
-    expect(el.textContent).toContain('Hoàn thành bài kiểm tra');
+    // Tên đề đã chuyển lên header (2026-11-25) — h1 chứa tên đề thật.
+    const h1 = el.querySelector('header h1');
+    expect(h1?.textContent?.trim().length).toBeGreaterThan(0);
+    expect(h1?.textContent).not.toContain('Hoàn thành bài kiểm tra');
     expect(el.textContent).toContain('1.0');
     expect(el.querySelector('table')).toBeNull();
     expect(el.textContent).not.toContain('Kết quả theo từng phần');
@@ -150,6 +154,8 @@ describe('TestResultOverview', () => {
   it('chưa nộp trong phiên: báo rõ "Chưa có kết quả"', () => {
     setup(false);
     expect(el.textContent).toContain('Chưa có kết quả');
+    // Chưa có kết quả thì header giữ tiêu đề mặc định.
+    expect(el.querySelector('header h1')?.textContent).toContain('Hoàn thành bài kiểm tra');
   });
 
   it('bấm "Xem chi tiết" sang màn chi tiết', () => {
@@ -210,6 +216,33 @@ describe('TestResultOverview', () => {
     cancel.click();
     expect(cmp.redoOpen()).toBe(false);
     expect(cmp.guideOpen()).toBe(false);
+  });
+
+  it('nền trời theo file nen.html (2026-11-25): gradient + quầng/mây/chấm/sao/sóng; tên đề trong header', () => {
+    setup(true);
+    // Lớp nền gradient trên root + lớp trời đủ thành phần.
+    expect(el.querySelector('.result-bg')).not.toBeNull();
+    const sky = el.querySelector('.result-sky');
+    expect(sky).not.toBeNull();
+    expect(el.querySelectorAll('.result-sky .orb')).toHaveLength(2);
+    expect(el.querySelectorAll('.result-sky .cloud')).toHaveLength(2);
+    expect(el.querySelectorAll('.result-sky .dot')).toHaveLength(4);
+    expect(el.querySelectorAll('.result-sky .spark')).toHaveLength(3);
+    // Lớp trang trí không chặn tương tác.
+    expect(sky?.getAttribute('aria-hidden')).toBe('true');
+    // Sóng nước đáy trang: SVG 1440×240, 2 lớp path.
+    const wave = el.querySelector('svg.result-wave');
+    expect(wave).not.toBeNull();
+    expect(wave?.getAttribute('viewBox')).toBe('0 0 1440 240');
+    expect(wave?.querySelectorAll('path')).toHaveLength(2);
+    // Tên đề trong header h1, không còn dòng tên đề dưới mascot.
+    const h1 = el.querySelector('header h1');
+    expect(h1?.textContent).toContain('Đề kiểm tra cuối học kì 1');
+    expect(
+      [...el.querySelectorAll('main p')].some((p) =>
+        p.textContent?.includes('Đề kiểm tra cuối học kì 1'),
+      ),
+    ).toBe(false);
   });
 
   it('bấm "Thoát" về danh sách đề', () => {

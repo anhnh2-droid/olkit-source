@@ -1,6 +1,8 @@
 <!--
   Màn kết quả tổng quan (SC05) — thiết kế Stitch, biến thể pháo hoa (Q2)
-  cho cả đề nhiều phần lẫn 1 phần: nền pháo hoa 4 góc + căn giữa dọc (md),
+  cho cả đề nhiều phần lẫn 1 phần: nền gradient xanh nhạt + mây/sao/sóng
+  (file nen.html user gửi 2026-11-25) + pháo hoa 4 góc + căn giữa dọc (md),
+  tên đề hiển thị trong header (chuyển từ dưới mascot lên 2026-11-25).
   màu Duolingo hardcode (Q3 — CHỈ màn này, ngoài token DS), nút 3D (Q18 —
   <button> thường vì ol-button không có biến thể 3D), "Chưa làm" thay
   "Bỏ qua" (Q12), bảng theo phần: cột Tổng số câu + chỉ số điểm "x/y" cuối
@@ -13,8 +15,8 @@
   pháo hoa + confetti chuyển động vui vẻ bằng CSS keyframes
   (`test-result-overview.css`, tôn trọng `prefers-reduced-motion`).
 -->
-<div class="relative flex min-h-[calc(100dvh-2rem)] flex-col">
-  <header class="sticky top-0 z-30 -mx-4 -mt-4 border-b border-default bg-neutral-primary">
+<div class="result-bg relative -mx-4 -mt-4 -mb-4 flex min-h-[calc(100dvh-2rem)] flex-col">
+  <header class="sticky top-0 z-30 border-b border-default bg-neutral-primary">
     <div
       class="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between gap-2 px-4 md:px-6"
     >
@@ -27,13 +29,50 @@
         Thoát
       </button>
       <h1 class="min-w-0 flex-1 truncate text-center text-base font-bold text-heading">
-        Hoàn thành bài kiểm tra
+        {{ result()?.title ?? 'Hoàn thành bài kiểm tra' }}
       </h1>
       <span class="hidden w-20 shrink-0 sm:block" aria-hidden="true"></span>
     </div>
   </header>
 
   @if (result(); as r) {
+    <!-- Nền trời (file nen.html user gửi 2026-11-25): quầng sáng + mây trôi +
+      chấm trắng + sao vàng nhấp nháy — lớp absolute trong trang (KHÔNG fixed,
+      KHÔNG khóa cuộn), phủ hết chiều cao trang, pointer-events none. -->
+    <div aria-hidden="true" class="result-sky pointer-events-none absolute inset-0 overflow-hidden">
+      <div class="orb o1"></div>
+      <div class="orb o2"></div>
+      <div class="cloud c1"></div>
+      <div class="cloud c2"></div>
+      <i class="dot" style="left: 8%; top: 70%"></i>
+      <i class="dot" style="left: 30%; top: 88%"></i>
+      <i class="dot" style="right: 22%; top: 82%"></i>
+      <i class="dot" style="right: 6%; top: 40%"></i>
+      <span class="spark" style="left: 46%; bottom: 30px">✦</span>
+      <span class="spark" style="left: 14%; top: 30%; animation-delay: -1s">✦</span>
+      <span class="spark" style="right: 18%; top: 24%; animation-delay: -2s">✦</span>
+    </div>
+    <!-- Sóng nước dưới cùng (nen.html): 2 lớp SVG, đặt ở ĐÁY TRANG (đáy nội
+      dung, absolute bottom-0) — không fixed ở đáy viewport, để khi trang dài
+      sóng không trôi lơ lửng che nội dung lúc cuộn. -->
+    <svg
+      class="result-wave absolute bottom-0 left-0 block h-[240px] w-full"
+      viewBox="0 0 1440 240"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M0 100 C240 50 420 150 720 106 C1000 66 1200 140 1440 90 V240 H0Z"
+        fill="#c9d8ff"
+        opacity=".7"
+      />
+      <path
+        d="M0 150 C300 110 520 200 820 160 C1080 126 1260 180 1440 150 V240 H0Z"
+        fill="#b5c9ff"
+        opacity=".75"
+      />
+    </svg>
+
     <!-- Pháo hoa 4 góc + 2 dải confetti (Stitch SC05, Q2) — trang trí, ẩn trên mobile. -->
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
       <svg
@@ -191,7 +230,6 @@
           />
         </div>
         <p class="text-2xl font-bold text-[#e59300]">{{ motivation() }}</p>
-        <p class="w-full max-w-full truncate text-sm text-body-subtle">{{ r.title }}</p>
       </section>
 
       <!-- Điểm tổng + thống kê + bảng theo phần -->
