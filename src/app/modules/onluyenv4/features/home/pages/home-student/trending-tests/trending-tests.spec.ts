@@ -211,12 +211,31 @@ describe('TrendingTests', () => {
 
 
   describe('ảnh bìa mẫu — gán ngẫu nhiên, không kề trùng', () => {
+    it('pool đủ 10 ảnh mẫu, khác nhau từng đôi một, đều là WebP trong trending/', () => {
+      expect(TRENDING_COVERS).toHaveLength(10);
+      expect(new Set(TRENDING_COVERS).size).toBe(10);
+      for (const c of TRENDING_COVERS) {
+        expect(c).toMatch(/^assets\/images\/onluyenv4\/trending\/trending-[a-z-]+\.webp$/);
+      }
+      expect(TRENDING_COVERS).toContain(
+        'assets/images/onluyenv4/trending/trending-book-open.webp',
+      );
+      expect(TRENDING_COVERS).toContain(
+        'assets/images/onluyenv4/trending/trending-pencil.webp',
+      );
+      expect(TRENDING_COVERS).toContain(
+        'assets/images/onluyenv4/trending/trending-puzzle.webp',
+      );
+    });
+
     it('6 bài chưa có ảnh đều được gán ảnh mẫu, không 2 ảnh kề nhau trùng', () => {
       setInputs({ tests: NO_THUMB_TESTS });
       const srcs = imgSrcs();
       expect(srcs.length).toBe(6);
       for (const s of srcs) expect(TRENDING_COVERS).toContain(s);
       for (let i = 1; i < srcs.length; i++) expect(srcs[i]).not.toBe(srcs[i - 1]);
+      // Pool 10 ảnh mà chỉ 6 thẻ nên 6 ảnh phải khác nhau từng đôi một.
+      expect(new Set(srcs).size).toBe(6);
     });
 
     it('lọc môn rồi vẫn không 2 ảnh kề nhau trùng', () => {

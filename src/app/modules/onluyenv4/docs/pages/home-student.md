@@ -35,7 +35,7 @@ core/data/home.json · home-data.ts          đọc home.json, đổi giờ lệ
 src/assets/images/onluyenv4/
 ├── home-hero-bg.svg (nền hiện tại, từ 2026-11-04) · hero-bg.png · hero-bg@2x.png (cũ, giữ lại) · hero-book.png · mascot-owl.svg
 └── explore-{assignment,learn,practice,test,olplus,lab}.png
-└── trending/trending-{puzzle,trophy,blocks,book,notebooks}.webp (ảnh bìa mẫu dải thịnh hành, 604px WebP, 4–10 KB mỗi file — user gửi 2026-11-24)
+└── trending/trending-{book-open,pencil,puzzle,globe,graduation,backpack,microscope,calculator,alarm-clock,rocket}.webp (10 ảnh bìa mẫu dải thịnh hành, 604px WebP, 4–9 KB mỗi file — 3 ảnh user gửi 2026-11-24 nền be + 7 ảnh tạo thêm cùng style lean nền be, user duyệt 2026-11-25; 5 ảnh cũ 2026-11-24 đã xóa, chỉ giữ lại tên `trending-puzzle.webp` cho ảnh puzzle mới)
 ```
 
 ## 3. Dữ liệu mẫu — `core/data/home.json`
@@ -43,7 +43,7 @@ src/assets/images/onluyenv4/
 | khoá              | nội dung                                          | ghi chú                                                                                                    |
 | ----------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | `assignments[]`   | 8 bài tập, **đủ 8 trạng thái** `AssignmentStatus` | `timeStartInHours` / `timeEndInHours` là giờ lệch so với bây giờ — bài "Quá hạn" luôn có hạn trong quá khứ |
-| `trendingTests[]` | 6 bài, 5 môn                                      | `duration` tính GIÂY, trang đổi sang phút; `thumbnail` rỗng → component tự gán 1 trong 5 ảnh bìa mẫu (`trending-*.webp`), xáo trộn, không 2 ảnh kề nhau trùng — kể cả sau lọc môn; nền gradient vẫn nằm dưới ảnh |
+| `trendingTests[]` | 6 bài, 5 môn                                      | `duration` tính GIÂY, trang đổi sang phút; `thumbnail` rỗng → component tự gán 1 trong 10 ảnh bìa mẫu (`trending-*.webp`), xáo trộn, mỗi lần tải 6 thẻ hiện 6 ảnh khác nhau từng đôi một, không 2 ảnh kề nhau trùng — kể cả sau lọc môn; nền gradient vẫn nằm dưới ảnh. Trang chủ vẫn 6 thẻ (KHÔNG mở rộng lên 10 đề — quyết định riêng của user) |
 
 Tên hiển thị lấy từ `AuthService.displayName()`.
 

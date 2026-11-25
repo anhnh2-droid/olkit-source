@@ -20,25 +20,33 @@ export interface TrendingTest {
 }
 
 /**
- * 5 ảnh bìa mẫu cho dải "thịnh hành" — ảnh 3D user gửi 2026-11-24, đã tối
- * ưu về 604px WebP (mỗi file 4–10 KB, thẻ chỉ hiển thị 302×142px).
+ * 10 ảnh bìa mẫu cho dải "thịnh hành" — 3 ảnh user gửi 2026-11-24 nền be
+ * (sách mở, bút chì, puzzle) + 7 ảnh tạo thêm cùng style lean nền be
+ * (địa cầu, mũ tốt nghiệp, ba lô, kính hiển vi, máy tính, đồng hồ báo thức,
+ * tên lửa), user duyệt 2026-11-25. Đã tối ưu về 604px WebP (mỗi file 4–9 KB,
+ * thẻ chỉ hiển thị 302×142px).
  *
  * Đường dẫn tương đối `assets/...` theo quy ước của module (xem
  * `explore-card.ts`): Angular chép nguyên `src/assets` ra `assets/`.
  */
 export const TRENDING_COVERS: readonly string[] = [
+  'assets/images/onluyenv4/trending/trending-book-open.webp',
+  'assets/images/onluyenv4/trending/trending-pencil.webp',
   'assets/images/onluyenv4/trending/trending-puzzle.webp',
-  'assets/images/onluyenv4/trending/trending-trophy.webp',
-  'assets/images/onluyenv4/trending/trending-blocks.webp',
-  'assets/images/onluyenv4/trending/trending-book.webp',
-  'assets/images/onluyenv4/trending/trending-notebooks.webp',
+  'assets/images/onluyenv4/trending/trending-globe.webp',
+  'assets/images/onluyenv4/trending/trending-graduation.webp',
+  'assets/images/onluyenv4/trending/trending-backpack.webp',
+  'assets/images/onluyenv4/trending/trending-microscope.webp',
+  'assets/images/onluyenv4/trending/trending-calculator.webp',
+  'assets/images/onluyenv4/trending/trending-alarm-clock.webp',
+  'assets/images/onluyenv4/trending/trending-rocket.webp',
 ];
 
 /**
  * Gán ảnh bìa cho danh sách ĐANG HIỂN THỊ — bài nào chưa có ảnh thì nhận một
  * ảnh mẫu, KHÔNG để hai ảnh kề nhau trùng nhau.
  *
- * Cách làm: xáo trộn thứ tự 5 ảnh (Fisher–Yates) rồi gán xoay vòng theo thứ
+ * Cách làm: xáo trộn thứ tự 10 ảnh (Fisher–Yates) rồi gán xoay vòng theo thứ
  * tự đã xáo, bỏ qua ảnh trùng với ảnh của bài ngay trước đó. Vì thứ tự đã
  * xáo là một hoán vị nên hai vị trí kề nhau luôn nhận hai ảnh khác nhau — với
  * MỌI độ dài danh sách, kể cả sau khi lọc môn.
@@ -105,8 +113,10 @@ export function assignCoverImages<T extends { thumbnailUrl: string }>(
  *
  * ## Ảnh bìa mẫu gán ở component này, sau khi lọc môn
  *
- * Xem `assignCoverImages`: xáo 5 ảnh rồi gán xoay vòng trên danh sách ĐANG
+ * Xem `assignCoverImages`: xáo 10 ảnh rồi gán xoay vòng trên danh sách ĐANG
  * HIỂN THỊ nên không hai ảnh kề nhau nào trùng — kể cả sau khi lọc môn.
+ * Pool 10 ảnh mà trang chỉ hiện 6 thẻ nên mỗi lần tải 6 thẻ nhận 6 ảnh
+ * khác nhau từng đôi một.
  * Gán qua `displayTests` (computed) nên chỉ chạy lại khi danh sách hiển thị
  * đổi, ổn định trong một lượt xem, không xáo lại mỗi lần change detection.
  */
