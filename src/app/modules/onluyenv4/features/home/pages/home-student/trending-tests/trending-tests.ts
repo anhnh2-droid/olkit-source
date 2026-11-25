@@ -20,33 +20,32 @@ export interface TrendingTest {
 }
 
 /**
- * 10 ảnh bìa mẫu cho dải "thịnh hành" — 3 ảnh user gửi 2026-11-24 nền be
- * (sách mở, bút chì, puzzle) + 7 ảnh tạo thêm cùng style lean nền be
- * (địa cầu, mũ tốt nghiệp, ba lô, kính hiển vi, máy tính, đồng hồ báo thức,
- * tên lửa), user duyệt 2026-11-25. Đã tối ưu về 604px WebP (mỗi file 4–9 KB,
- * thẻ chỉ hiển thị 302×142px).
+ * 9 ảnh bìa mẫu cho dải "thịnh hành" — bộ brief-style 2026-11-25 (đất sét
+ * pastel, nền trắng ngà #F8F5EF): khối + đường bóng lăn, tên lửa, mũ tốt
+ * nghiệp, đồng hồ báo thức + lịch, cúp, ba lô, máy tính bỏ túi, sách mở,
+ * bóng đèn. Bỏ ảnh kính hiển vi theo yêu cầu user 2026-11-25. Đã tối ưu về
+ * 810×426 WebP (mỗi file 12–23 KB, thẻ chỉ hiển thị 302×142px).
  *
  * Đường dẫn tương đối `assets/...` theo quy ước của module (xem
  * `explore-card.ts`): Angular chép nguyên `src/assets` ra `assets/`.
  */
 export const TRENDING_COVERS: readonly string[] = [
-  'assets/images/onluyenv4/trending/trending-book-open.webp',
-  'assets/images/onluyenv4/trending/trending-pencil.webp',
-  'assets/images/onluyenv4/trending/trending-puzzle.webp',
-  'assets/images/onluyenv4/trending/trending-globe.webp',
-  'assets/images/onluyenv4/trending/trending-graduation.webp',
-  'assets/images/onluyenv4/trending/trending-backpack.webp',
-  'assets/images/onluyenv4/trending/trending-microscope.webp',
-  'assets/images/onluyenv4/trending/trending-calculator.webp',
-  'assets/images/onluyenv4/trending/trending-alarm-clock.webp',
+  'assets/images/onluyenv4/trending/trending-blocks.webp',
   'assets/images/onluyenv4/trending/trending-rocket.webp',
+  'assets/images/onluyenv4/trending/trending-graduation.webp',
+  'assets/images/onluyenv4/trending/trending-alarm-clock.webp',
+  'assets/images/onluyenv4/trending/trending-trophy.webp',
+  'assets/images/onluyenv4/trending/trending-backpack.webp',
+  'assets/images/onluyenv4/trending/trending-calculator.webp',
+  'assets/images/onluyenv4/trending/trending-book-open.webp',
+  'assets/images/onluyenv4/trending/trending-lightbulb.webp',
 ];
 
 /**
  * Gán ảnh bìa cho danh sách ĐANG HIỂN THỊ — bài nào chưa có ảnh thì nhận một
  * ảnh mẫu, KHÔNG để hai ảnh kề nhau trùng nhau.
  *
- * Cách làm: xáo trộn thứ tự 10 ảnh (Fisher–Yates) rồi gán xoay vòng theo thứ
+ * Cách làm: xáo trộn thứ tự 9 ảnh (Fisher–Yates) rồi gán xoay vòng theo thứ
  * tự đã xáo, bỏ qua ảnh trùng với ảnh của bài ngay trước đó. Vì thứ tự đã
  * xáo là một hoán vị nên hai vị trí kề nhau luôn nhận hai ảnh khác nhau — với
  * MỌI độ dài danh sách, kể cả sau khi lọc môn.
@@ -113,9 +112,9 @@ export function assignCoverImages<T extends { thumbnailUrl: string }>(
  *
  * ## Ảnh bìa mẫu gán ở component này, sau khi lọc môn
  *
- * Xem `assignCoverImages`: xáo 10 ảnh rồi gán xoay vòng trên danh sách ĐANG
+ * Xem `assignCoverImages`: xáo 9 ảnh rồi gán xoay vòng trên danh sách ĐANG
  * HIỂN THỊ nên không hai ảnh kề nhau nào trùng — kể cả sau khi lọc môn.
- * Pool 10 ảnh mà trang chỉ hiện 6 thẻ nên mỗi lần tải 6 thẻ nhận 6 ảnh
+ * Pool 9 ảnh mà trang chỉ hiện 6 thẻ nên mỗi lần tải 6 thẻ nhận 6 ảnh
  * khác nhau từng đôi một.
  * Gán qua `displayTests` (computed) nên chỉ chạy lại khi danh sách hiển thị
  * đổi, ổn định trong một lượt xem, không xáo lại mỗi lần change detection.

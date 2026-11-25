@@ -211,9 +211,9 @@ describe('TrendingTests', () => {
 
 
   describe('ảnh bìa mẫu — gán ngẫu nhiên, không kề trùng', () => {
-    it('pool đủ 10 ảnh mẫu, khác nhau từng đôi một, đều là WebP trong trending/', () => {
-      expect(TRENDING_COVERS).toHaveLength(10);
-      expect(new Set(TRENDING_COVERS).size).toBe(10);
+    it('pool đủ 9 ảnh mẫu, khác nhau từng đôi một, đều là WebP trong trending/', () => {
+      expect(TRENDING_COVERS).toHaveLength(9);
+      expect(new Set(TRENDING_COVERS).size).toBe(9);
       for (const c of TRENDING_COVERS) {
         expect(c).toMatch(/^assets\/images\/onluyenv4\/trending\/trending-[a-z-]+\.webp$/);
       }
@@ -221,10 +221,10 @@ describe('TrendingTests', () => {
         'assets/images/onluyenv4/trending/trending-book-open.webp',
       );
       expect(TRENDING_COVERS).toContain(
-        'assets/images/onluyenv4/trending/trending-pencil.webp',
+        'assets/images/onluyenv4/trending/trending-blocks.webp',
       );
       expect(TRENDING_COVERS).toContain(
-        'assets/images/onluyenv4/trending/trending-puzzle.webp',
+        'assets/images/onluyenv4/trending/trending-trophy.webp',
       );
     });
 
@@ -234,7 +234,7 @@ describe('TrendingTests', () => {
       expect(srcs.length).toBe(6);
       for (const s of srcs) expect(TRENDING_COVERS).toContain(s);
       for (let i = 1; i < srcs.length; i++) expect(srcs[i]).not.toBe(srcs[i - 1]);
-      // Pool 10 ảnh mà chỉ 6 thẻ nên 6 ảnh phải khác nhau từng đôi một.
+      // Pool 9 ảnh mà chỉ 6 thẻ nên 6 ảnh phải khác nhau từng đôi một.
       expect(new Set(srcs).size).toBe(6);
     });
 
