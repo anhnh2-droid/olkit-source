@@ -25,7 +25,7 @@ Hero xếp dọc (§3)
 Thanh lọc — sticky top 116px (§5)
   Hàng 1: ô tìm + Lưới/Bảng
   Hàng 2: Tỉnh thành · Nhóm đề · Trạng thái (cuộn ngang)
-Lưới thẻ 1 cột (§6) — 20 thẻ/trang
+Lưới thẻ 2 cột (§6) — 20 thẻ/trang
 Phân trang mũi tên (§7)
 Thanh điều hướng đáy khung
 ```
@@ -75,8 +75,8 @@ Thanh điều hướng đáy khung
 
 ## 6. Lưới thẻ trên mobile
 
-- **1 cột** (<440px bề ngang khối): 390px và 360px đều 1 cột, 20 thẻ/trang.
-- Thẻ rộng hết; pill thời lượng, tiêu đề tối đa 3 dòng, nút hành động rộng
+- **2 cột** (màn bé, quyết 2026-11-25): 390px và 360px đều 2 cột, 20 thẻ/trang.
+- Thẻ nửa chiều rộng (đo thật: 173px @390, 158px @360); pill thời lượng, tiêu đề tối đa 3 dòng, nút hành động rộng
   hết — giống hệt desktop, chỉ khác số cột.
 - Kiểu xem "Bảng" **không có** trên mobile: bảng ẩn dưới 640px bề ngang
   khối (đo thật: `app-test-table` không hiển thị ở 390/360).
@@ -160,7 +160,7 @@ Thanh điều hướng đáy khung
   không có đề dở thì mascot căn giữa.
 - [ ] Ô chọn môn dính ở 64px, thanh lọc dính ở 116px khi cuộn; nền phủ
   kín, nội dung không lộ dưới hai thanh dính.
-- [ ] Lưới 1 cột, 20 thẻ/trang; thẻ cùng chiều rộng, nút thẳng hàng.
+- [ ] Lưới 2 cột, 20 thẻ/trang; thẻ cùng chiều rộng, nút thẳng hàng.
 - [ ] Bảng không hiện; phân trang chỉ còn mũi tên; "Số lượng xem" + dòng
   "1–20 trong 412" vẫn hiện.
 - [ ] Hàng lọc cuộn ngang được; nút "Trạng thái" tới được bằng cách cuộn.

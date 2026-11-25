@@ -30,6 +30,17 @@ describe('Tests', { timeout: 20_000 }, () => {
     expect(el.textContent).toContain('Đề thi sát cấu trúc');
   });
 
+  it('lưới 2 cột cả màn bé: base grid-cols-2, 3 cột từ 700px bề ngang khối', () => {
+    settle();
+    const classes = fixture.componentInstance.gridClasses();
+    expect(classes).toContain('grid-cols-2');
+    expect(classes).not.toContain('grid-cols-1');
+    expect(classes).not.toContain('@[440px]:grid-cols-2');
+    expect(classes).toContain('@[700px]:grid-cols-3');
+    // Chế độ lưới mặc định: lưới hiện (không ẩn từ 640px như chế độ bảng).
+    expect(classes).not.toContain('@[640px]:hidden');
+  });
+
   it('cuộn xuống: cột môn, ô chọn môn và thanh lọc đều dính phía trên', () => {
     settle();
     const lists = [...el.querySelectorAll('app-subject-list')];

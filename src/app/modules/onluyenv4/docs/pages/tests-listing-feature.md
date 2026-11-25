@@ -154,8 +154,8 @@ theo §6.3.
 
 ### 5.6. Lưới thẻ đề (FR-06)
 
-- FR-06.1. Số cột theo bề ngang KHỐI (`@container`): 1 cột <440px · 2 cột
-  ≥440px · 3 cột ≥700px. Lưới dùng `content-start` để các hàng luôn dồn
+- FR-06.1. Số cột theo bề ngang KHỐI (`@container`): 2 cột <700px (màn bé
+  cũng 2 cột, quyết 2026-11-25) · 3 cột ≥700px. Lưới dùng `content-start` để các hàng luôn dồn
   lên đầu. Đang chọn "Bảng" thì lưới ẩn từ 640px (bảng hiện thay); hẹp hơn
   640px thì lưới vẫn hiện.
 - FR-06.2. Thẻ đề (`ol-card`, đệm md, bo lg, không bóng, cao hết ô):
@@ -251,7 +251,7 @@ trên xuống:
 │ Cột MÔN HỌC (§5.1)   │ Thanh lọc (§5.3–5.5)             │
 │ (240px, desktop)     │  ┌─────────────────────────────┐ │
 │  · Toán              │  │ Lưới thẻ (§5.6) / Bảng (§5.8)│ │
-│  · Ngữ văn           │  │  3 cột · 2 cột · 1 cột      │ │
+│  · Ngữ văn           │  │  3 cột · 2 cột              │ │
 │  · …                 │  └─────────────────────────────┘ │
 │                      │ Phân trang (§5.9)                │
 └──────────────────────┴──────────────────────────────────┘
@@ -279,8 +279,7 @@ Bề ngang cột nội dung ≠ cửa sổ: menu trái của khung hiện từ 7
 
 | Ngưỡng khối | Thay đổi |
 | --- | --- |
-| < 440px | Lưới 1 cột |
-| ≥ 440px | Lưới 2 cột |
+| < 700px | Lưới 2 cột |
 | ≥ 640px | Hiện hàng "Số lượng xem · Lưới/Bảng", bảng dùng được, phân trang đầy đủ |
 | ≥ 700px | Lưới 3 cột |
 | ≥ 720px (hero) | Hero 2 cột, thẻ "Đề đang làm" 320px bên phải |
@@ -385,7 +384,7 @@ interface TestFilterValues {
 - [ ] Tìm kiếm: Enter mới lọc; xoá trắng ô bỏ lọc ngay; tìm không dấu ra đề.
 - [ ] Lọc tỉnh / nhóm / trạng thái lọc đúng danh sách; đổi lọc về trang 1;
   `Xóa bộ lọc` chỉ hiện khi có lọc đang dùng và xoá hết (kể cả chữ đang gõ).
-- [ ] Lưới: 1 cột < 440px, 2 cột ≥ 440px, 3 cột ≥ 700px (bề ngang khối);
+- [ ] Lưới: 2 cột < 700px, 3 cột ≥ 700px (bề ngang khối);
   thẻ cùng hàng cao bằng nhau, nút thẳng hàng.
 - [ ] Thẻ đề: pill thời lượng đúng màu theo thời lượng (45 emerald · 60
   orange · 90 purple · 120 pink), cao 21px; tiêu đề tối đa 3 dòng; nút đúng
