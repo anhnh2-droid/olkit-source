@@ -50,7 +50,8 @@ Ngày: 2026-11-20. Nhánh: `QLSP` (HEAD `fb8add61`, đã push). Không merge `ma
 
 - Thay `DialogService.confirm` hiện tại ở `test-player.submit()` bằng component mới
   `submit-confirm-modal` (`ol-modal`, size `"base"` = 672px).
-- Kích hoạt: nút "Nộp bài" ở header (vẫn giữ luật khóa 2/3 thời gian). Hết giờ → tự
+- Kích hoạt: nút "Nộp bài" ở header (~~vẫn giữ luật khóa 2/3 thời gian~~ —
+  **đã bỏ 2026-11-25: nộp được bất cứ lúc nào**). Hết giờ → tự
   nộp, không pop-up (giữ nguyên SC04).
 - Nội dung (chỉ lấy TEXT + BUTTON từ ảnh, KHÔNG lấy thiết kế ảnh — không thanh header
   navy "Xác nhận nộp bài"):

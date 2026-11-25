@@ -54,7 +54,7 @@ test.describe('Tự học › Kiểm tra — danh sách đề', () => {
 
   test('đối chứng dương: hero, 12 môn, thẻ đề đang làm, dòng 1–20 trong 412', async ({ page }) => {
     await expect(page.getByRole('heading', { name: 'Đề thi sát cấu trúc' })).toBeVisible();
-    await expect(page.locator('app-resume-test-card')).toContainText('13/22 câu');
+    await expect(page.locator('app-resume-test-card')).toContainText('13/24 câu');
     await expect(page.getByText('1–20 trong 412')).toBeVisible();
     // Icon môn đăng ký riêng: phải vẽ ra SVG, không phải thẻ rỗng.
     const icons = page.locator('app-subject-list ol-sidebar-item ol-icon svg');
@@ -96,7 +96,7 @@ test.describe('Tự học › Kiểm tra — danh sách đề', () => {
       .first()
       .click();
     await expect(page.getByText('Hướng dẫn làm bài kiểm tra')).toBeVisible();
-    await expect(page.getByText(/chỉ có thể nộp bài khi đã trôi qua 2\/3 thời gian/)).toBeVisible();
+    await expect(page.getByText(/Bạn có thể nộp bài bất cứ lúc nào trước khi hết giờ/)).toBeVisible();
     await page.getByRole('button', { name: 'Bắt đầu' }).click();
     await expect(page).toHaveURL(/\/attempt$/);
     await expect(page.getByRole('timer')).toContainText(/\d{2}:\d{2}:\d{2}/);
@@ -119,10 +119,15 @@ test.describe('Tự học › Kiểm tra — làm bài', () => {
     await expect(page.locator('app-question-view')).toContainText('Câu: 2');
   });
 
-  test('vừa bắt đầu thì nút Nộp khoá (luật 2/3 thời gian)', async ({ page }) => {
-    await expect(
-      page.locator('app-player-header').getByRole('button', { name: /Nộp bài/ }),
-    ).toBeDisabled();
+  test('vừa bắt đầu thì nút Nộp bật — bấm mở pop-up xác nhận ngay, không toast nộp sớm (quy định mới 2026-11-25)', async ({ page }) => {
+    const submitBtn = page
+      .locator('app-player-header')
+      .getByRole('button', { name: /Nộp bài/ });
+    await expect(submitBtn).toBeEnabled();
+    await submitBtn.click();
+    await expect(page.getByText('Bạn muốn nộp bài ngay?')).toBeVisible();
+    await expect(page.getByText('Số câu đã làm')).toBeVisible();
+    await expect(page.getByText(/Bạn có thể nộp bài sau/)).toHaveCount(0);
   });
 
   test('sang câu khác rồi quay lại vẫn thấy đáp án đã chọn', async ({ page }) => {

@@ -58,7 +58,8 @@ câu hỏi bên phải; <900px lưới số câu thành dải cuộn ngang trên
   mỗi câu một vòng tròn — trạng thái: đã làm / chưa làm / đang đánh dấu.
   Bấm vòng tròn cuộn tới câu đó. Nút Nộp bài vẫn ở header (và có thể thêm ở footer).
 - Giữ nguyên luật nghiệp vụ: chọn đáp án ghi ngay vào `TestSessionStore`
-  (không nút Lưu); khóa nộp tới 2/3 thời gian (`submitHint`); hết giờ tự nộp;
+  (không nút Lưu); ~~khóa nộp tới 2/3 thời gian (`submitHint`)~~ — **ĐÃ BỎ
+  (user chốt 2026-11-25: nộp được bất cứ lúc nào)**; hết giờ tự nộp;
   dialog xác nhận nộp; `leavePlayerGuard` hỏi khi thoát chưa nộp.
 - Số câu hiển thị = số câu thật của đề mẫu (mock hiện 22 câu), không hard-code 5
   như ảnh mẫu (ảnh chỉ có 5 câu).
@@ -146,7 +147,8 @@ review SC01–SC06: `docs/pages/exam-review-sc01-sc06.md`.
   khi chưa hết giờ; mascot `submit-mascot.svg` (Frame_2610007, chim xanh +
   nốt nhạc); tiêu đề "Bạn muốn nộp bài ngay?", 3 hàng số liệu từ `TestSummary`,
   nút "Tiếp tục làm bài" (đóng) + "Nộp bài" (sang tổng quan). Hết giờ vẫn tự
-  nộp, không pop-up. Giữ luật khóa 2/3 thời gian.
+  nộp, không pop-up. ~~Giữ luật khóa 2/3 thời gian.~~ **Đã bỏ 2026-11-25:
+  nộp được bất cứ lúc nào.**
 - **Màn kết quả tổng quan** (`test-result-overview`, route
   `tests/:testId/result`): Thoát góc trên trái, "Hoàn thành bài kiểm tra" +
   tên đề, mascot `result-mascot.svg` (Frame_2610008, cú xanh + confetti),
@@ -173,7 +175,8 @@ Spec: `docs/pages/exam-stitch-spec.md` (quyết định Q1–Q20, user duyệt
 2026-11-23). Nguồn: export `stitch_onluyen_testing_flow_ux.zip` (6 màn
 SC01/SC02/SC03/SC05×2/SC06) + `~/workspace/stitch-exam/RESEARCH.md`.
 KHÔNG copy HTML Stitch nguyên khối — code lại bằng component ol-* của thư
-viện, giữ nguyên logic thật phía dưới (timer, scoring, flags, khóa nộp 2/3).
+viện, giữ nguyên logic thật phía dưới (timer, scoring, flags~~, khóa nộp 2/3~~ —
+đã bỏ 2026-11-25).
 
 - **SC01** (`test-guide-modal`): quy tắc 14px, badge số tròn 24px
   `bg-brand-soft`, mascot lên trước trên mobile (`order-first`, `w-28
@@ -186,8 +189,9 @@ viện, giữ nguyên logic thật phía dưới (timer, scoring, flags, khóa n
   thẻ câu có trạng thái lưu ("Đang lưu…" ~400ms rồi "Đã lưu"), nút "Báo lỗi"
   dạng text + nút bookmark pill, TF nhắc "Còn N ý chưa chọn"; tiêu đề phần
   trước câu đầu mỗi phần (`shared/utils/section-label.ts`); nút Nộp luôn bấm
-  được — bấm trước mốc 2/3 hiện toast vàng "Bạn có thể nộp bài sau MM:SS
-  nữa." (tự ẩn 4s, div riêng không qua `NotifyService`); rời bài mở
+  được — ~~bấm trước mốc 2/3 hiện toast vàng "Bạn có thể nộp bài sau MM:SS
+  nữa." (tự ẩn 4s, div riêng không qua `NotifyService`)~~ **toast nộp sớm đã
+  bỏ 2026-11-25: bấm lúc nào cũng mở pop-up xác nhận**; rời bài mở
   `exam-confirm-modal` "Rời khỏi bài làm?" (mới, dùng chung với xác nhận làm
   lại); footer: pill đáp án nền đặc brand, chấm vàng đã lưu, ring câu hiện
   tại (IntersectionObserver), nút cuộn ±240px + "Mở rộng" sheet theo phần
