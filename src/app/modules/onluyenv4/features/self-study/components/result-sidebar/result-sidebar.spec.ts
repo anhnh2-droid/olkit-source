@@ -121,15 +121,27 @@ describe('ResultSidebar', () => {
     for (const h of hosts) expect(h.className).toContain('[&>button]:h-8!');
   });
 
-  it('ô đang xem có ring brand, ô khác không (Stitch SC06)', () => {
+  it('ô đang xem có ring brand TRÒN trên nút trong, host KHÔNG mang ring (fix 2026-11-25)', () => {
+    // Bài học QE13: ring từng đặt trên host ol-button (vuông) nên viền hiện
+    // vuông bao quanh nút tròn; test cũ chỉ đo nút trong nên không bắt được.
+    // Ring phải nằm trên nút trong ([&>button]:...) — test bắt đúng element
+    // mang ring: host chỉ giữ class [&>button]:ring-*, không có token ring trần.
     const el: HTMLElement = render(MODEL, 't~1').nativeElement;
-    const hosts = [...el.querySelectorAll('[role="listitem"]')].map(
-      (h) => (h as HTMLElement).className,
-    );
-    expect(hosts[1]).toContain('ring-2');
-    expect(hosts[1]).toContain('ring-brand-700');
-    expect(hosts[0]).not.toContain('ring-2');
-    expect(hosts[2]).not.toContain('ring-2');
+    const hosts = [...el.querySelectorAll('[role="listitem"]')] as HTMLElement[];
+    const tokens = (h: HTMLElement) => h.className.split(/\s+/).filter(Boolean);
+    const currentTokens = tokens(hosts[1]);
+    expect(currentTokens).toContain('[&>button]:ring-2');
+    expect(currentTokens).toContain('[&>button]:ring-brand-700');
+    expect(currentTokens).toContain('[&>button]:ring-offset-2');
+    for (const h of hosts) {
+      const t = tokens(h);
+      expect(t).not.toContain('ring-2');
+      expect(t).not.toContain('ring-brand-700');
+      expect(t).not.toContain('ring-offset-2');
+    }
+    // Nút trong bo tròn thật (rounded-full) để ring theo hình tròn.
+    const buttons = [...el.querySelectorAll('[role="listitem"] button')] as HTMLElement[];
+    expect(buttons[1].className).toContain('rounded-full');
   });
 
   it('ô đã đánh dấu có chấm vàng góc trên-phải, ô khác không (Stitch SC06)', () => {
