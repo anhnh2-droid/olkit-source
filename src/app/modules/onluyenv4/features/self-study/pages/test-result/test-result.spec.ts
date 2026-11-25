@@ -131,36 +131,22 @@ describe('TestResult', () => {
     expect(views[2].textContent).toContain('Đã đánh dấu');
   });
 
-  it('chip lọc: đủ 5 chip kèm số lượng; lọc "Câu sai" chỉ hiện 1 câu, "Đã đánh dấu" hiện 2 câu (Stitch SC06, Q14)', () => {
+  it('không còn hàng lọc: luôn hiện đủ 24 câu, không chip lọc, không ô mờ (2026-11-25)', () => {
     setup(true);
-    expect(el.textContent).toContain('Tất cả (24)');
-    expect(el.textContent).toContain('Câu đúng (1)');
-    expect(el.textContent).toContain('Câu sai (1)');
-    expect(el.textContent).toContain('Chưa làm (22)');
-    expect(el.textContent).toContain('Đã đánh dấu (2)');
-    chip('Câu sai').click();
-    fixture.detectChanges();
-    expect(el.querySelectorAll('app-question-view')).toHaveLength(1);
-    expect(el.textContent).toContain('Câu 2');
-    chip('Đã đánh dấu').click();
-    fixture.detectChanges();
-    expect(el.querySelectorAll('app-question-view')).toHaveLength(2);
-    chip('Tất cả').click();
-    fixture.detectChanges();
     expect(el.querySelectorAll('app-question-view')).toHaveLength(24);
-  });
-
-  it('lọc câu thì ô tương ứng trong lưới sidebar mờ 40%, ô khớp không mờ (Stitch SC06, Q14)', () => {
-    setup(true);
-    chip('Câu sai').click();
-    fixture.detectChanges();
+    // Hàng lọc đã bỏ theo yêu cầu user: không còn chip nào kèm số lượng.
+    expect(el.textContent).not.toContain('Tất cả (24)');
+    expect(el.textContent).not.toContain('Câu đúng (');
+    expect(el.textContent).not.toContain('Câu sai (');
+    expect(el.textContent).not.toContain('Chưa làm (');
+    expect(el.textContent).not.toContain('Đã đánh dấu (');
+    expect(el.querySelector('[aria-label="Lọc câu hỏi"]')).toBeNull();
+    // Không còn cơ chế mờ ô theo lọc: mọi ô lưới đều không opacity-40.
     const wraps = [...sidebar().querySelectorAll('[role="listitem"]')].map(
       (h) => (h as HTMLElement).parentElement as HTMLElement,
     );
-    // Chỉ câu 2 (index 1) khớp lọc "Câu sai".
-    expect(wraps[1].className).not.toContain('opacity-40');
-    expect(wraps[0].className).toContain('opacity-40');
-    expect(wraps[2].className).toContain('opacity-40');
+    expect(wraps).toHaveLength(24);
+    for (const w of wraps) expect(w.className).not.toContain('opacity-40');
   });
 
   it('thẻ tóm tắt mobile: điểm + đúng/sai/chưa làm; "Xem thống kê" mở/đóng sidebar (Stitch SC06, Q14)', () => {

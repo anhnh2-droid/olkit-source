@@ -47,26 +47,27 @@ describe('ResultSidebar', () => {
     });
   });
 
-  function render(
-    model: ResultSidebarModel = MODEL,
-    currentStepId = '',
-    dimStepIds: ReadonlySet<string> = new Set(),
-  ) {
+  function render(model: ResultSidebarModel = MODEL, currentStepId = '') {
     const fixture = TestBed.createComponent(ResultSidebar);
     fixture.componentRef.setInput('model', model);
     fixture.componentRef.setInput('currentStepId', currentStepId);
-    fixture.componentRef.setInput('dimStepIds', dimStepIds);
     fixture.detectChanges();
     return fixture;
   }
 
-  it('đối chứng dương: thẻ trắng, điểm lớn căn giữa, điểm theo phần, thống kê, lưới 2 phần — KHÔNG legend, KHÔNG link in (Stitch SC06)', () => {
+  it('đối chứng dương: thẻ trắng, điểm lớn căn giữa, điểm phần cùng hàng tên phần, thống kê, lưới 2 phần — KHÔNG legend, KHÔNG link in (Stitch SC06)', () => {
     const el: HTMLElement = render().nativeElement;
     const aside = el.querySelector('aside') as HTMLElement;
     expect(aside.className).toContain('bg-neutral-primary');
     expect(el.textContent).toContain('8.0');
     expect(el.textContent).toContain('/ 10');
-    expect(el.textContent).toContain('Điểm theo phần');
+    // Điểm tổng nổi bật: số điểm text-5xl (trước đây text-4xl), "/ 10" nhỏ hơn.
+    const bigScore = el.querySelector('.text-5xl') as HTMLElement;
+    expect(bigScore).not.toBeNull();
+    expect(bigScore.textContent).toContain('8.0');
+    // BỎ block "Điểm theo phần" riêng (2026-11-25): điểm phần chuyển xuống
+    // cùng hàng tên phần trong lưới câu hỏi.
+    expect(el.textContent).not.toContain('Điểm theo phần');
     expect(el.textContent).toContain('Phần 1');
     expect(el.textContent).toContain('40/44');
     expect(el.textContent).toContain('3/4');
@@ -89,6 +90,30 @@ describe('ResultSidebar', () => {
     expect(el.textContent).not.toContain('In đề');
     expect(el.textContent).not.toContain('In đề và lời giải');
     expect(el.textContent).not.toContain('In đề và bảng đáp án');
+  });
+
+  it('điểm phần cùng hàng tên phần, căn phải; tên phần in đậm (2026-11-25, theo ảnh user gửi)', () => {
+    const el: HTMLElement = render().nativeElement;
+    for (const [name, points] of [
+      ['Phần 1', '40/44'],
+      ['Phần 2', '3/4'],
+    ] as const) {
+      const section = el.querySelector(`section[aria-label="${name}"]`) as HTMLElement;
+      expect(section).not.toBeNull();
+      // Hàng tiêu đề: tên phần + điểm phần cùng 1 hàng flex justify-between.
+      const row = section.querySelector(':scope > div') as HTMLElement;
+      expect(row.className).toContain('justify-between');
+      expect(row.textContent).toContain(name);
+      expect(row.textContent).toContain(points);
+      // Tên phần in đậm, màu heading (trước đây text-xs semibold màu subtle).
+      const h3 = row.querySelector('h3') as HTMLElement;
+      expect(h3.className).toContain('font-bold');
+      expect(h3.className).toContain('text-heading');
+      // Điểm phần căn phải (shrink-0, tabular-nums) trong hàng.
+      const score = row.querySelector('span') as HTMLElement;
+      expect(score.textContent?.trim()).toBe(points);
+      expect(score.className).toContain('tabular-nums');
+    }
   });
 
   it('lưới câu hỏi: 5 ô 32px, nhãn trạng thái đúng/sai/chưa làm theo từng ô', () => {
@@ -153,16 +178,6 @@ describe('ResultSidebar', () => {
     expect(cell2.querySelector('span.bg-warning.rounded-full')).not.toBeNull();
     const cell1 = el.querySelectorAll('[role="listitem"]')[0].parentElement as HTMLElement;
     expect(cell1.querySelector('span.bg-warning.rounded-full')).toBeNull();
-  });
-
-  it('ô bị lọc ra mờ 40%, ô khác không mờ (Stitch SC06, Q14)', () => {
-    const el: HTMLElement = render(MODEL, '', new Set(['t~1', 't~2'])).nativeElement;
-    const wraps = [...el.querySelectorAll('[role="listitem"]')].map(
-      (h) => (h as HTMLElement).parentElement as HTMLElement,
-    );
-    expect(wraps[0].className).not.toContain('opacity-40');
-    expect(wraps[1].className).toContain('opacity-40');
-    expect(wraps[2].className).toContain('opacity-40');
   });
 
   it('bấm ô trong lưới phát select đúng stepId', () => {

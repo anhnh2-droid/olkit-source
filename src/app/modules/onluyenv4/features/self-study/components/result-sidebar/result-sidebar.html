@@ -1,28 +1,18 @@
 <!--
   Sidebar màn kết quả — Stitch SC06: thẻ trắng, điểm lớn căn giữa,
-  điểm theo phần (chỉ dòng tên + điểm, BỎ thanh tỉ lệ theo Q15),
+  điểm từng phần nằm cùng hàng với tên phần trong lưới câu hỏi (căn phải,
+  2026-11-25 theo ảnh user gửi — BỎ block "Điểm theo phần" riêng),
   thống kê, lưới câu hỏi theo từng phần. Legend + link in đã bỏ theo
   Stitch (fidelity 2026-11-23) — in là hạng mục riêng sau này.
+  Hàng lọc câu (chip lọc Q14) đã bỏ 2026-11-25 theo yêu cầu user — màn
+  chi tiết luôn hiện đủ câu, không lọc.
 -->
 <aside class="flex flex-col gap-4 rounded-md border border-default bg-neutral-primary p-5 shadow-xs">
   <div class="border-b border-default pb-4 text-center">
     <span class="mb-1 block text-xs text-body-subtle">Điểm tổng</span>
-    <span class="text-4xl font-bold tabular-nums text-fg-brand"
-      >{{ model().score10 }} / 10</span
-    >
+    <span class="text-5xl font-bold tabular-nums text-fg-brand">{{ model().score10 }}</span>
+    <span class="text-xl font-semibold text-body-subtle"> / 10</span>
   </div>
-
-  <section aria-label="Điểm theo phần" class="flex flex-col gap-2 border-b border-default pb-4">
-    <h2 class="text-sm font-semibold text-heading">Điểm theo phần</h2>
-    @for (s of model().sections; track s.id) {
-      <div class="flex items-center justify-between text-xs font-medium">
-        <span class="text-body">{{ s.name }}</span>
-        <span class="tabular-nums text-heading"
-          >{{ fmtPoints(s.earnedPoints) }}/{{ fmtPoints(s.totalPoints) }}</span
-        >
-      </div>
-    }
-  </section>
 
   <dl aria-label="Thống kê" class="flex flex-col gap-2 border-b border-default pb-4 text-sm">
     @for (row of model().stats; track row.label) {
@@ -37,14 +27,19 @@
     <h2 class="text-sm font-semibold text-heading">Danh sách câu hỏi</h2>
     @for (g of grids(); track g.id) {
       <section [attr.aria-label]="g.name">
-        <h3 class="text-xs font-semibold text-body-subtle">{{ g.name }}</h3>
+        <div class="flex items-baseline justify-between gap-2">
+          <h3 class="text-sm font-bold text-heading">{{ g.name }}</h3>
+          <span class="shrink-0 text-sm font-medium tabular-nums text-heading">{{
+            g.points
+          }}</span>
+        </div>
         <div
           class="mt-2 flex flex-wrap gap-1.5"
           role="list"
           [attr.aria-label]="'Danh sách câu hỏi ' + g.name"
         >
           @for (cell of g.cells; track cell.stepId) {
-            <span class="relative inline-flex shrink-0" [class.opacity-40]="cell.dimmed">
+            <span class="relative inline-flex shrink-0">
               <!-- pill + h-8!: bo tròn như footer màn làm bài, ép cao 32px thắng h-9 của size sm (exam-check 2026-11-25). Ring ô đang chọn đặt lên NÚT TRONG ([&>button]) như question-navigator: ring trên host ol-button (vuông) vẽ viền vuông bao quanh nút tròn (fix 2026-11-25, user bắt lỗi bằng mắt). -->
               <ol-button
                 role="listitem"
