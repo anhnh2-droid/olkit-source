@@ -55,6 +55,8 @@ describe('TestGuideModal', () => {
     const items = [...el.querySelectorAll('ol > li')].map((li) => li.textContent!.trim());
     expect(items).toHaveLength(5);
     expect(items.map((t) => t.slice(0, 1))).toEqual(['1', '2', '3', '4', '5']);
+    expect(items[0]).toContain('đếm ngược');
+    expect(items[0]).not.toContain('đếm lùi');
     expect(items[4]).toContain('nộp bài bất cứ lúc nào');
     expect(items[4]).not.toContain('2/3');
     expect(el.textContent).not.toContain('#1:');

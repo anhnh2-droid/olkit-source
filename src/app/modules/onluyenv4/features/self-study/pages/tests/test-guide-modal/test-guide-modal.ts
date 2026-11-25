@@ -33,10 +33,11 @@ export class TestGuideModal {
   readonly isOpen = model<boolean>(false);
   readonly start = output<void>();
 
-  /** 5 luật — luật #5 theo quy định mới (user 2026-11-25: nộp được bất kỳ
-   * lúc nào); 4 luật đầu nguyên văn Figma `452:22031`. */
+  /** 5 luật — luật #1 "đếm ngược" (user 2026-11-25, thay cho "đếm lùi dần"
+   * trong Figma); luật #5 theo quy định mới (user 2026-11-25: nộp được bất kỳ
+   * lúc nào); luật #2–#4 nguyên văn Figma `452:22031`. */
   protected readonly rules = [
-    'Thời gian làm bài kiểm tra sẽ được đếm lùi dần cho đến khi kết thúc.',
+    'Thời gian làm bài kiểm tra sẽ được đếm ngược cho đến khi kết thúc.',
     'Hãy bỏ qua câu hỏi khó, bạn vẫn có thể quay lại làm tiếp khi còn thời gian.',
     'Hãy đánh dấu xem lại sau vào câu hỏi nếu bạn chưa chắc chắn về đáp án.',
     'Bài làm sẽ kết thúc khi hết thời gian hoặc bạn chọn nộp bài.',
