@@ -101,8 +101,12 @@ describe('TestResult', () => {
     expect(statValue('Độ chính xác')).toBe('4%');
     expect(sidebar().textContent).toContain('Phần 1');
     expect(sidebar().textContent).toContain('Phần 2');
-    expect(sidebar().textContent).toContain('2/44');
-    expect(sidebar().textContent).toContain('0/4');
+    // 2026-11-26: số cạnh tên phần là số câu đúng/tổng (1/22, 0/2), thay
+    // cho điểm đạt/tổng (2/44, 0/4) trước đây.
+    expect(sidebar().textContent).toContain('1/22');
+    expect(sidebar().textContent).toContain('0/2');
+    expect(sidebar().textContent).not.toContain('2/44');
+    expect(sidebar().textContent).not.toContain('0/4');
     // Stitch SC06 không có link in (fidelity 2026-11-23).
     expect(sidebar().textContent).not.toContain('In đề');
     const aria = [...sidebar().querySelectorAll('[role="listitem"] button')].map((b) =>

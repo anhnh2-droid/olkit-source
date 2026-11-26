@@ -46,9 +46,10 @@ interface GridCellView extends ResultGridCell {
 
 /**
  * Sidebar màn kết quả — Stitch SC06 (Q1: chỉ lưới sidebar, KHÔNG footer):
- * thẻ trắng, điểm lớn căn giữa, điểm từng phần nằm cùng hàng với tên phần
- * trong lưới câu hỏi (căn phải, số màu xanh lá — 2026-11-26 theo lệnh user;
- * 2026-11-25 theo ảnh user gửi — BỎ block
+ * thẻ trắng, điểm lớn căn giữa, số câu đúng từng phần nằm cùng hàng với
+ * tên phần trong lưới câu hỏi (căn phải, số màu xanh lá — 2026-11-26
+ * theo lệnh user: đổi từ điểm đạt/tổng (vd 28/44) sang số câu đúng/tổng
+ * (vd 14/22); 2026-11-25 theo ảnh user gửi — BỎ block
  * "Điểm theo phần" riêng, BỎ thanh tỉ lệ theo Q15), thống kê, lưới câu hỏi
  * theo từng phần. Legend + link in đã bỏ theo Stitch (fidelity 2026-11-23)
  * — in là hạng mục riêng. Hàng lọc câu (chip lọc Q14) đã bỏ 2026-11-25
@@ -71,19 +72,20 @@ export class ResultSidebar {
   readonly select = output<string>();
 
   protected readonly grids = computed<
-    { id: string; name: string; points: string; cells: GridCellView[] }[]
+    { id: string; name: string; count: string; cells: GridCellView[] }[]
   >(() => {
     const current = this.currentStepId();
     const sections = this.model().sections;
     return this.model().grids.map((g) => {
-      // Điểm phần lấy từ sections (cùng id) — hiển thị cùng hàng tên phần.
+      // Số câu đúng phần lấy từ sections (cùng id) — hiển thị cùng hàng tên
+      // phần. 2026-11-26: đổi từ điểm đạt/tổng (vd 28/44) sang số câu đúng /
+      // tổng số câu (vd 14/22) theo lệnh user; Đúng/Sai loại Đúng/Sai chỉ
+      // tính đúng khi cả 4 ý đều đúng (quy ước cũ, xem reviewStatus).
       const sec = sections.find((s) => s.id === g.id);
       return {
         id: g.id,
         name: g.name,
-        points: sec
-          ? `${this.fmtPoints(sec.earnedPoints)}/${this.fmtPoints(sec.totalPoints)}`
-          : '',
+        count: sec ? `${sec.correct}/${sec.total}` : '',
         cells: g.cells.map((cell) => ({
           ...cell,
           color:
@@ -96,9 +98,4 @@ export class ResultSidebar {
       };
     });
   });
-
-  /** Điểm phần: số nguyên giữ nguyên, số lẻ giữ 1 chữ số thập phân. */
-  protected fmtPoints(v: number): string {
-    return Number.isInteger(v) ? `${v}` : v.toFixed(1);
-  }
 }

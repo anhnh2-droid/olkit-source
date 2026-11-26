@@ -54,7 +54,7 @@ describe('ResultSidebar', () => {
     return fixture;
   }
 
-  it('đối chứng dương: thẻ trắng, điểm lớn căn giữa, điểm phần cùng hàng tên phần, thống kê, lưới 2 phần — KHÔNG legend, KHÔNG link in (Stitch SC06)', () => {
+  it('đối chứng dương: thẻ trắng, điểm lớn căn giữa, số câu đúng phần cùng hàng tên phần, thống kê, lưới 2 phần — KHÔNG legend, KHÔNG link in (Stitch SC06)', () => {
     const el: HTMLElement = render().nativeElement;
     const aside = el.querySelector('aside') as HTMLElement;
     expect(aside.className).toContain('bg-neutral-primary');
@@ -64,12 +64,16 @@ describe('ResultSidebar', () => {
     const bigScore = el.querySelector('.text-5xl') as HTMLElement;
     expect(bigScore).not.toBeNull();
     expect(bigScore.textContent).toContain('8.0');
-    // BỎ block "Điểm theo phần" riêng (2026-11-25): điểm phần chuyển xuống
-    // cùng hàng tên phần trong lưới câu hỏi.
+    // BỎ block "Điểm theo phần" riêng (2026-11-25): số câu đúng phần chuyển
+    // xuống cùng hàng tên phần trong lưới câu hỏi. 2026-11-26: số cạnh tên
+    // phần là số câu đúng/tổng (20/22, 1/2) — KHÔNG phải điểm đạt/tổng
+    // (40/44, 3/4) như trước.
     expect(el.textContent).not.toContain('Điểm theo phần');
     expect(el.textContent).toContain('Phần 1');
-    expect(el.textContent).toContain('40/44');
-    expect(el.textContent).toContain('3/4');
+    expect(el.textContent).toContain('20/22');
+    expect(el.textContent).toContain('1/2');
+    expect(el.textContent).not.toContain('40/44');
+    expect(el.textContent).not.toContain('3/4');
     // Bỏ thanh tỉ lệ theo phần (Q15): không còn ol-progress nào.
     expect(el.querySelectorAll('ol-progress')).toHaveLength(0);
     expect(el.textContent).toContain('Số câu đúng');
@@ -95,28 +99,28 @@ describe('ResultSidebar', () => {
     expect(el.textContent).not.toContain('In đề và bảng đáp án');
   });
 
-  it('điểm phần cùng hàng tên phần, căn phải; tên phần in đậm (2026-11-25, theo ảnh user gửi)', () => {
+  it('số câu đúng phần cùng hàng tên phần, căn phải; tên phần in đậm (2026-11-25, theo ảnh user gửi; 2026-11-26 đổi từ điểm sang số câu đúng)', () => {
     const el: HTMLElement = render().nativeElement;
-    for (const [name, points] of [
-      ['Phần 1', '40/44'],
-      ['Phần 2', '3/4'],
+    for (const [name, count] of [
+      ['Phần 1', '20/22'],
+      ['Phần 2', '1/2'],
     ] as const) {
       const section = el.querySelector(`section[aria-label="${name}"]`) as HTMLElement;
       expect(section).not.toBeNull();
-      // Hàng tiêu đề: tên phần + điểm phần cùng 1 hàng flex justify-between.
+      // Hàng tiêu đề: tên phần + số câu đúng phần cùng 1 hàng flex justify-between.
       const row = section.querySelector(':scope > div') as HTMLElement;
       expect(row.className).toContain('justify-between');
       expect(row.textContent).toContain(name);
-      expect(row.textContent).toContain(points);
+      expect(row.textContent).toContain(count);
       // Tên phần in đậm, màu heading (trước đây text-xs semibold màu subtle).
       const h3 = row.querySelector('h3') as HTMLElement;
       expect(h3.className).toContain('font-bold');
       expect(h3.className).toContain('text-heading');
-      // Điểm phần căn phải (shrink-0, tabular-nums) trong hàng.
+      // Số câu đúng phần căn phải (shrink-0, tabular-nums) trong hàng.
       const score = row.querySelector('span') as HTMLElement;
-      expect(score.textContent?.trim()).toBe(points);
+      expect(score.textContent?.trim()).toBe(count);
       expect(score.className).toContain('tabular-nums');
-      // Số điểm phần màu xanh lá (text-fg-success, 2026-11-26 theo lệnh user).
+      // Số câu đúng phần màu xanh lá (text-fg-success, 2026-11-26 theo lệnh user).
       expect(score.className).toContain('text-fg-success');
     }
   });

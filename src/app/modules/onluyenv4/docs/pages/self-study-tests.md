@@ -350,6 +350,6 @@ component ol-* (không copy HTML Stitch), giữ logic thật phía dưới.
   (Q3, chỉ màn này); câu động viên theo điểm (Q17); thẻ điểm viền vàng;
   bảng `<table>` thường, cột Tổng số câu + chỉ số "x/y" cuối thanh (bỏ cột Điểm, exam-check 2026-11-25); nút 3D `<button>` thường; "Làm lại"
   → pop-up xác nhận → modal hướng dẫn.
-- SC06: BỎ footer (Q1); chỉ lưới sidebar (ô 32px, ring, chấm vàng); sidebar thẻ trắng, bỏ thanh theo phần (Q15); điểm phần cùng hàng tên phần (căn phải), tên phần đậm, điểm tổng nổi bật; chip lọc BỎ 2026-11-25 (màn chi tiết luôn hiện đủ câu, không lọc, không mờ ô); thẻ tóm tắt mobile; layout `max-w-[1440px]` 12 cột; thống kê sidebar 7 mục 2026-11-26 — BỎ "Tổng số câu"/"Tổng điểm đạt", THÊM "Số câu bỏ qua"; số điểm phần màu xanh lá.
+- SC06: BỎ footer (Q1); chỉ lưới sidebar (ô 32px, ring, chấm vàng); sidebar thẻ trắng, bỏ thanh theo phần (Q15); số câu đúng phần cùng hàng tên phần (căn phải), tên phần đậm, điểm tổng nổi bật; chip lọc BỎ 2026-11-25 (màn chi tiết luôn hiện đủ câu, không lọc, không mờ ô); thẻ tóm tắt mobile; layout `max-w-[1440px]` 12 cột; thống kê sidebar 7 mục 2026-11-26 — BỎ "Tổng số câu"/"Tổng điểm đạt", THÊM "Số câu bỏ qua"; số câu đúng phần màu xanh lá (2026-11-26: đổi từ điểm đạt/tổng sang số câu đúng/tổng, vd 14/22).
 - SC06 (vòng fix 3): bấm ô cuối sidebar phải tô ring đúng ô cuối — xem
   `shared/utils/visible-question.ts` (`pickVisibleQuestion` + đáy trang).
