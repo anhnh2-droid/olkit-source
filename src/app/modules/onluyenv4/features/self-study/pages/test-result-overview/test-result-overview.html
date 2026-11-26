@@ -2,11 +2,15 @@
   Màn kết quả tổng quan (SC05) — thiết kế Stitch, biến thể pháo hoa (Q2)
   cho cả đề nhiều phần lẫn 1 phần: nền gradient xanh nhạt + mây/sao/sóng
   (file nen.html user gửi 2026-11-25) + pháo hoa 4 góc + căn giữa dọc (md),
-  tên đề hiển thị trong header (chuyển từ dưới mascot lên 2026-11-25).
+  tên đề hiển thị trong header (chuyển từ dưới mascot lên 2026-11-25);
+  header trong suốt, không sticky (bỏ dải trắng, 2026-11-26).
   màu Duolingo hardcode (Q3 — CHỈ màn này, ngoài token DS), nút 3D (Q18 —
-  <button> thường vì ol-button không có biến thể 3D), "Chưa làm" thay
-  "Bỏ qua" (Q12), bảng theo phần: cột Tổng số câu + chỉ số điểm "x/y" cuối
-  thanh tiến độ (exam-check 2026-11-25, bỏ cột Điểm). Số liệu tính từ data thật.
+  <button> thường vì ol-button không có biến thể 3D), bảng theo phần: cột
+  Tổng số câu + chỉ số điểm "x/y" cuối thanh tiến độ (exam-check 2026-11-25,
+  bỏ cột Điểm). Hàng điểm + 4 box thống kê theo ảnh user gửi (2026-11-26):
+  "Điểm của bạn" + điểm phẩy 2 thập phân, 4 box pastel, nhãn "Bỏ qua" thay
+  "Chưa làm" (đảo Q12 — CHỈ 4 box; bảng vẫn giữ "Chưa làm"). Số liệu tính
+  từ data thật.
   Bảng theo phần CHỈ hiện khi đề nhiều phần.
   Mascot + câu động viên đổi theo 5 mức điểm (user duyệt 2026-11-25):
   `result-mascot-sad/smile/happy/excited/celebrate.webp` (thay
@@ -16,7 +20,10 @@
   (`test-result-overview.css`, tôn trọng `prefers-reduced-motion`).
 -->
 <div class="result-bg relative -mx-4 -mt-4 -mb-4 flex min-h-[calc(100dvh-2rem)] flex-col">
-  <header class="sticky top-0 z-30 border-b border-default bg-neutral-primary">
+  <!-- Header trong suốt, KHÔNG sticky (user 2026-11-26): bỏ dải trắng (nền
+    trắng + viền dưới) — "Thoát" + tên đề hiển thị trực tiếp trên nền trời.
+    Non-sticky để nội dung không chui qua dưới header trong suốt lúc cuộn. -->
+  <header>
     <div
       class="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between gap-2 px-4 md:px-6"
     >
@@ -234,77 +241,120 @@
 
       <!-- Điểm tổng + thống kê + bảng theo phần -->
       <div class="flex flex-col gap-5">
+        <!-- Hàng điểm theo ảnh user gửi (2026-11-26): KHÔNG còn card viền vàng/
+          nền trắng — cúp vàng + "Điểm của bạn" trái, điểm lớn phải, kẻ mỏng
+          dưới hàng. Điểm: dấu phẩy, 2 thập phân (fmtScore). -->
         <section
-          class="flex items-center justify-between gap-4 overflow-hidden rounded-2xl border-2 border-[#ffc800] bg-white/95 px-5 py-4 shadow-xs"
-          aria-label="Điểm tổng"
+          class="flex items-center justify-between gap-4 border-b border-[#e5e7eb] pb-4"
+          aria-label="Điểm của bạn"
         >
           <div class="flex items-center gap-3">
             <div
-              class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#fff8dc] text-[#e59300]"
+              class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#fff6d6] text-[#e0a100]"
             >
               <ol-icon name="solar_cup_star_bold" size="lg" />
             </div>
-            <span class="text-base font-bold text-heading">Điểm tổng</span>
+            <span class="text-base font-semibold text-[#5b6386]">Điểm của bạn</span>
           </div>
-          <span class="text-3xl font-bold tabular-nums text-[#e59300] md:text-4xl"
-            >{{ score10().toFixed(1) }} / 10</span
-          >
+          <span class="flex items-baseline gap-1 tabular-nums">
+            <span class="text-5xl font-bold text-[#2b4182]">{{ fmtScore() }}</span>
+            <span class="text-xl font-semibold text-[#6b7280]">/ 10</span>
+          </span>
         </section>
 
+        <!-- 4 box pastel theo ảnh user gửi (2026-11-26): KHÔNG còn card trắng/
+          dải đầu màu — nhãn nhỏ trên + icon tròn màu + số lớn dưới, căn giữa.
+          Màu lấy mẫu từ ảnh: xanh lá #e8f8ee/#22c55e/#15803d · hồng
+          #fde9ec/#f0525a · vàng #fff5df/#f6b324 (nhãn #d97706) · xanh dương
+          #e8eeff/#3a5bc4. Nhãn "Bỏ qua" thay "Chưa làm" (đảo Q12 — CHỈ 4 box
+          này; bảng theo phần vẫn giữ "Chưa làm"). 2×2 ở mobile, 4 cột từ lg. -->
         <section
-          class="grid grid-cols-2 gap-3 md:grid-cols-4"
+          class="grid grid-cols-2 gap-3 lg:grid-cols-4"
           aria-label="Thống kê bài làm"
         >
           <div
-            class="flex flex-col overflow-hidden rounded-2xl border-2 border-[#58cc02] bg-white/95 text-center shadow-sm"
+            class="flex flex-col items-center gap-2 rounded-2xl bg-[#e8f8ee] px-3 py-4 text-center shadow-sm"
           >
-            <div class="bg-[#58cc02] px-2 py-1.5">
-              <span class="text-xs font-bold uppercase tracking-wide text-white">Câu đúng</span>
-            </div>
-            <div class="flex items-center justify-center gap-2 px-3 py-4">
-              <ol-icon name="solar_check_circle_bold" [size]="22" class="text-[#58cc02]" />
-              <span class="text-2xl font-bold tabular-nums text-[#46a302]">{{
+            <span class="text-sm font-semibold text-[#15803d]">Câu đúng</span>
+            <div class="flex items-center justify-center gap-2">
+              <span
+                class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#22c55e]"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M5 12.5l4.5 4.5L19 7.5"
+                    stroke="#fff"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+              <span class="text-2xl font-bold tabular-nums text-[#15803d]">{{
                 counts().correct
               }}</span>
             </div>
           </div>
           <div
-            class="flex flex-col overflow-hidden rounded-2xl border-2 border-[#ff4b4b] bg-white/95 text-center shadow-sm"
+            class="flex flex-col items-center gap-2 rounded-2xl bg-[#fde9ec] px-3 py-4 text-center shadow-sm"
           >
-            <div class="bg-[#ff4b4b] px-2 py-1.5">
-              <span class="text-xs font-bold uppercase tracking-wide text-white">Câu sai</span>
-            </div>
-            <div class="flex items-center justify-center gap-2 px-3 py-4">
-              <ol-icon name="solar_close_circle_bold" [size]="22" class="text-[#ff4b4b]" />
-              <span class="text-2xl font-bold tabular-nums text-[#ea2b2b]">{{
+            <span class="text-sm font-semibold text-[#f0525a]">Câu sai</span>
+            <div class="flex items-center justify-center gap-2">
+              <span
+                class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#f0525a]"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M6 6l12 12M18 6L6 18"
+                    stroke="#fff"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              <span class="text-2xl font-bold tabular-nums text-[#f0525a]">{{
                 counts().wrong
               }}</span>
             </div>
           </div>
           <div
-            class="flex flex-col overflow-hidden rounded-2xl border-2 border-[#ffb800] bg-white/95 text-center shadow-sm"
+            class="flex flex-col items-center gap-2 rounded-2xl bg-[#fff5df] px-3 py-4 text-center shadow-sm"
           >
-            <div class="bg-[#ffb800] px-2 py-1.5">
-              <span class="text-xs font-bold uppercase tracking-wide text-[#5c3d00]"
-                >Chưa làm</span
+            <span class="text-sm font-semibold text-[#d97706]">Bỏ qua</span>
+            <div class="flex items-center justify-center gap-2">
+              <span
+                class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#f6b324]"
               >
-            </div>
-            <div class="flex items-center justify-center gap-2 px-3 py-4">
-              <ol-icon name="solar_minus_circle_bold" [size]="22" class="text-[#e59300]" />
-              <span class="text-2xl font-bold tabular-nums text-[#b87500]">{{
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12h14" stroke="#fff" stroke-width="3" stroke-linecap="round" />
+                </svg>
+              </span>
+              <span class="text-2xl font-bold tabular-nums text-[#f6b324]">{{
                 counts().unanswered
               }}</span>
             </div>
           </div>
           <div
-            class="flex flex-col overflow-hidden rounded-2xl border-2 border-[#1cb0f6] bg-white/95 text-center shadow-sm"
+            class="flex flex-col items-center gap-2 rounded-2xl bg-[#e8eeff] px-3 py-4 text-center shadow-sm"
           >
-            <div class="bg-[#1cb0f6] px-2 py-1.5">
-              <span class="text-xs font-bold uppercase tracking-wide text-white">Thời gian</span>
-            </div>
-            <div class="flex items-center justify-center gap-2 px-3 py-4">
-              <ol-icon name="solar_clock_circle_bold" [size]="22" class="text-[#1cb0f6]" />
-              <span class="text-2xl font-bold tabular-nums text-[#1899d6]"
+            <span class="text-sm font-semibold text-[#3a5bc4]">Thời gian</span>
+            <div class="flex items-center justify-center gap-2">
+              <span
+                class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#3a5bc4]"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="13.5" r="7.5" stroke="#fff" stroke-width="2.5" />
+                  <path
+                    d="M12 10v3.5l2.5 1.5"
+                    stroke="#fff"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path d="M9.5 2.5h5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+              </span>
+              <span class="text-2xl font-bold tabular-nums text-[#3a5bc4]"
                 >{{ minutes() }} phút</span
               >
             </div>

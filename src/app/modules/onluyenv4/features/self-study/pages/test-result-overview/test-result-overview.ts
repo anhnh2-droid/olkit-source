@@ -10,11 +10,7 @@ import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import {
   solar_alt_arrow_left_linear,
   solar_chart_square_bold,
-  solar_check_circle_bold,
-  solar_clock_circle_bold,
-  solar_close_circle_bold,
   solar_cup_star_bold,
-  solar_minus_circle_bold,
 } from '@edmicro/olkit-icons/solar';
 import {
   AnswerType,
@@ -36,7 +32,7 @@ import { TestSessionStore } from '../../../../core/services/test-session.store';
  * 2026-11-25, thay nền cũ) + pháo hoa 4 góc + căn giữa dọc (md), màu
  * Duolingo hardcode (Q3 — CHỈ màn này, ngoài token DS), nút 3D (Q18 —
  * `<button>` thường vì `ol-button`
- * không có biến thể 3D), "Chưa làm" thay "Bỏ qua" (Q12), bảng theo phần:
+ * không có biến thể 3D), bảng theo phần:
  * cột Tổng số câu + chỉ số điểm "x/y" cuối thanh (exam-check 2026-11-25,
  * bỏ cột Điểm), câu động viên + mascot theo 5 mức điểm (Q17, user duyệt
  * 2026-11-25). Mascot `result-mascot-*.webp` (5 tâm trạng, thay
@@ -45,12 +41,19 @@ import { TestSessionStore } from '../../../../core/services/test-session.store';
  * keyframes trong `test-result-overview.css` (tôn trọng
  * `prefers-reduced-motion`).
  *
+ * Hàng điểm + 4 box thống kê theo ảnh user gửi (2026-11-26): header trong
+ * suốt, không sticky (bỏ dải trắng); "Điểm của bạn" + điểm lớn (dấu phẩy,
+ * 2 thập phân — `fmtScore`) + kẻ mỏng dưới hàng; 4 box pastel (màu lấy mẫu
+ * từ ảnh), nhãn "Bỏ qua" thay "Chưa làm" (đảo Q12 — CHỈ 4 box này; bảng
+ * theo phần vẫn giữ "Chưa làm").
+ *
  * Kết quả đọc từ snapshot `TestSessionStore.result()` — chỉ có khi vừa nộp
  * trong phiên này. Vào thẳng link hoặc tải lại trang thì snapshot mất, màn
  * báo rõ "Chưa có kết quả" thay vì vẽ số liệu rỗng.
  *
- * Tên đề hiển thị trong header sticky (chuyển từ dưới mascot lên,
- * 2026-11-25); khi chưa có kết quả thì header giữ "Hoàn thành bài kiểm tra".
+ * Tên đề hiển thị trong header (chuyển từ dưới mascot lên, 2026-11-25);
+ * header trong suốt, không sticky (bỏ dải trắng, 2026-11-26); khi chưa có
+ * kết quả thì header giữ "Hoàn thành bài kiểm tra".
  *
  * "Làm lại": mở pop-up xác nhận (Stitch SC05, Q11); bấm "Làm lại" trong
  * pop-up thì mở lại modal hướng dẫn (SC01); bấm "Bắt đầu" thì vào màn làm
@@ -70,11 +73,7 @@ import { TestSessionStore } from '../../../../core/services/test-session.store';
     provideOlIcons({
       solar_alt_arrow_left_linear,
       solar_chart_square_bold,
-      solar_check_circle_bold,
-      solar_clock_circle_bold,
-      solar_close_circle_bold,
       solar_cup_star_bold,
-      solar_minus_circle_bold,
     }),
   ],
   templateUrl: './test-result-overview.html',
@@ -126,10 +125,15 @@ export class TestResultOverview {
     return `${base}sad.webp`;
   });
 
+  /** Điểm tổng hiển thị — dấu phẩy thập phân, 2 chữ số ("6,75", user 2026-11-26). */
+  protected fmtScore(): string {
+    return this.score10().toFixed(2).replace('.', ',');
+  }
+
   /** Mô tả pop-up xác nhận làm lại — điểm hiện tại điền từ data thật. */
   protected readonly redoDescription = computed(
     () =>
-      `Kết quả hiện tại (${this.score10().toFixed(1)} / 10) sẽ bị xóa. Hệ thống chỉ lưu kết quả của lần làm gần nhất.`,
+      `Kết quả hiện tại (${this.fmtScore()} / 10) sẽ bị xóa. Hệ thống chỉ lưu kết quả của lần làm gần nhất.`,
   );
 
   protected readonly counts = computed(() => {

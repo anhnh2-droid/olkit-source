@@ -58,12 +58,18 @@ describe('TestResultOverview', () => {
     expect(el.querySelector('header h1')?.textContent).toContain('Đề kiểm tra cuối học kì 1');
     expect(el.textContent).toContain('Đề kiểm tra cuối học kì 1');
     expect(el.textContent).toContain('/ 10');
-    expect(el.textContent).toContain('0.4');
+    // Điểm hiển thị dấu phẩy, 2 thập phân (user 2026-11-26):
+    // setup trả lời đúng 1/24 câu = 2/48 điểm → 0,4166… → "0,42".
+    expect(el.textContent).toContain('0,42');
+    expect(el.textContent).not.toContain('0.4');
     // Câu động viên theo điểm (Q17): 0.4 < 5 → "Cố gắng thêm ở lần sau nhé!".
     expect(el.textContent).toContain('Cố gắng thêm ở lần sau nhé!');
-    // Nhãn "Chưa làm" (Q12), không còn "Bỏ qua".
-    expect(el.textContent).toContain('Chưa làm');
-    expect(el.textContent).not.toContain('Bỏ qua');
+    // Nhãn box thống kê "Bỏ qua" (user 2026-11-26, đảo Q12 — CHỈ 4 box);
+    // bảng theo phần vẫn giữ cột "Chưa làm".
+    const stats0 = el.querySelector('[aria-label="Thống kê bài làm"]');
+    expect(stats0?.textContent).toContain('Bỏ qua');
+    expect(stats0?.textContent).not.toContain('Chưa làm');
+    expect(el.querySelector('thead')?.textContent).toContain('Chưa làm');
     const values = [...el.querySelectorAll('.grid .text-2xl.font-bold')].map((n) =>
       n.textContent?.trim(),
     );
@@ -84,9 +90,18 @@ describe('TestResultOverview', () => {
     // Phần 1 = 2/44, 22 câu; Phần 2 = 0/4, 2 câu.
     expect(cells(rows[0])).toEqual(['Phần 1 2/44', '22', '1', '1', '20']);
     expect(cells(rows[1])).toEqual(['Phần 2 0/4', '2', '0', '0', '2']);
-    // Thẻ Điểm tổng viền vàng #ffc800 (Stitch SC05).
-    const scoreCard = el.querySelector('[aria-label="Điểm tổng"]') as HTMLElement;
-    expect(scoreCard.className).toContain('border-[#ffc800]');
+    // Hàng điểm theo ảnh user gửi (2026-11-26): không còn card viền vàng/
+    // nền trắng — cúp + "Điểm của bạn", điểm lớn, kẻ mỏng dưới hàng.
+    const scoreRow = el.querySelector('[aria-label="Điểm của bạn"]') as HTMLElement;
+    expect(scoreRow).not.toBeNull();
+    expect(scoreRow.className).not.toContain('border-[#ffc800]');
+    expect(scoreRow.className).not.toContain('bg-white');
+    expect(scoreRow.className).toContain('border-b');
+    // Header trong suốt, không sticky — không còn dải trắng.
+    const header = el.querySelector('header') as HTMLElement;
+    expect(header.className).not.toContain('bg-neutral-primary');
+    expect(header.className).not.toContain('border-b');
+    expect(header.className).not.toContain('sticky');
     // Nút 3D: viền dưới dày + translate khi bấm (Q18).
     const detail = [...el.querySelectorAll('button')].find((b) =>
       b.textContent?.includes('Xem chi tiết'),
@@ -97,13 +112,35 @@ describe('TestResultOverview', () => {
     expect(el.querySelector('svg[width="160"]')).not.toBeNull();
   });
 
+  it('4 box thống kê pastel theo ảnh user gửi (2026-11-26): nhãn + màu + 2×2 ở mobile', () => {
+    setup(true);
+    const stats = el.querySelector('[aria-label="Thống kê bài làm"]') as HTMLElement;
+    expect(stats).not.toBeNull();
+    // Nhãn 4 box: Câu đúng / Câu sai / Bỏ qua / Thời gian.
+    for (const label of ['Câu đúng', 'Câu sai', 'Bỏ qua', 'Thời gian']) {
+      expect(stats.textContent).toContain(label);
+    }
+    // Màu nền pastel lấy mẫu từ ảnh + không còn card trắng/dải đầu màu.
+    const boxes = [...stats.children] as HTMLElement[];
+    expect(boxes).toHaveLength(4);
+    expect(boxes[0].className).toContain('bg-[#e8f8ee]');
+    expect(boxes[1].className).toContain('bg-[#fde9ec]');
+    expect(boxes[2].className).toContain('bg-[#fff5df]');
+    expect(boxes[3].className).toContain('bg-[#e8eeff]');
+    expect(stats.querySelector('.bg-white')).toBeNull();
+    // Lưới 2 cột ở mobile, 4 cột từ lg (2×2 ở 390/768).
+    expect(stats.className).toContain('grid-cols-2');
+    expect(stats.className).toContain('lg:grid-cols-4');
+    expect(stats.className).not.toContain('md:grid-cols-4');
+  });
+
   it('đề 1 phần: không có bảng kết quả theo phần, vẫn có pháo hoa + căn giữa', () => {
     setup(true, ONE_SECTION_TEST_ID);
     // Tên đề đã chuyển lên header (2026-11-25) — h1 chứa tên đề thật.
     const h1 = el.querySelector('header h1');
     expect(h1?.textContent?.trim().length).toBeGreaterThan(0);
     expect(h1?.textContent).not.toContain('Hoàn thành bài kiểm tra');
-    expect(el.textContent).toContain('1.0');
+    expect(el.textContent).toContain('1,00');
     expect(el.querySelector('table')).toBeNull();
     expect(el.textContent).not.toContain('Kết quả theo từng phần');
     expect(el.querySelector('svg[width="160"]')).not.toBeNull();
@@ -182,7 +219,7 @@ describe('TestResultOverview', () => {
     expect(cmp.redoOpen()).toBe(true);
     expect(cmp.guideOpen()).toBe(false);
     expect(el.textContent).toContain('Làm lại bài kiểm tra?');
-    expect(el.textContent).toContain('Kết quả hiện tại (0.4 / 10) sẽ bị xóa');
+    expect(el.textContent).toContain('Kết quả hiện tại (0,42 / 10) sẽ bị xóa');
     const confirm = [...el.querySelectorAll('[role="dialog"] button')].find((b) =>
       b.textContent?.includes('Làm lại'),
     ) as HTMLButtonElement;
