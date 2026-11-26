@@ -295,7 +295,7 @@ Mặc định đã dựng:
 | `components/{player-header,question-view,question-navigator,exam-watermark,result-sidebar}/…spec.ts` + `pages/{test-player,test-result}/…spec.ts` | header navy 2 hàng (hs + email, đồng hồ, trực tuyến, Nộp) · câu xếp dọc + chọn/đánh dấu/cuộn tới câu · footer vòng tròn · watermark · player Đúng/Sai (segmented từng ý) · kết quả v2: sidebar (điểm /10, thống kê, lưới 2 phần, in → toast), thẻ câu điểm x/y + pill Đúng/Sai + lời giải (câu 6 không lời giải), vào thẳng khi chưa nộp → rỗng · nộp được bất kỳ lúc nào (bỏ luật khóa 2/3, 2026-11-25), **hết giờ tự nộp**, đề không tồn tại |
 | `layouts/main-layout/main-layout.spec.ts`                                                                                      | khung thi: sidebars ẩn, khe cột 0, bỏ `pb-24`, rời route thì khung thường trở lại |
 | `e2e/onluyenv4-self-study-tests.spec.ts`                                                                                   | luồng bấm thật (lọc, tìm, bảng, đổi môn, modal, làm bài, rời trang) + tràn ngang 7 mốc × 2 màn                                                                |
-| `components/submit-confirm-modal/…spec.ts` + `pages/test-result-overview/…spec.ts` + `pages/test-result/test-result.spec.ts` (footer) | pop-up nộp: 3 hàng số liệu + mascot, Nộp → tổng quan, Tiếp tục làm bài → đóng, hết giờ tự nộp · tổng quan: 4 chip + bảng theo phần (chỉ khi nhiều phần) từ data thật, 1 phần không có bảng, chưa nộp → rỗng, Thoát / Xem chi tiết / Làm lại (modal hướng dẫn → làm lại) · chi tiết: footer 6 trạng thái (đúng/sai, đang chọn ring, đã lưu chấm), Quay lại → tổng quan |
+| `components/submit-confirm-modal/…spec.ts` + `pages/test-result-overview/…spec.ts` + `pages/test-result/test-result.spec.ts` (footer) | pop-up nộp: 3 hàng số liệu + mascot, Nộp → tổng quan, Tiếp tục làm bài → đóng, hết giờ tự nộp · tổng quan: 4 box pastel + bảng theo phần 3 cột (chỉ khi nhiều phần) từ data thật, 1 phần không có bảng, chưa nộp → rỗng, Thoát / Xem chi tiết / Làm lại (modal hướng dẫn → làm lại) · chi tiết: footer 6 trạng thái (đúng/sai, đang chọn ring, đã lưu chấm), Quay lại → tổng quan |
 
 Đã tiêm lỗi (2026-09-30 và lại 2026-10-01 sau khi bỏ tầng API): bỏ luật 2/3 và
 tắt tự nộp → 3 test đỏ; hoàn nguyên.
@@ -324,8 +324,7 @@ Footer liệt kê 1 hàng theo phần (`question-navigator` nhóm theo phần, b
 nhãn phần cuộn tới câu đầu phần; 1 phần giữ nguyên vòng tròn phẳng).
 Pop-up nộp bài (`submit-confirm-modal`, `ol-modal` base 672, mascot
 `submit-mascot.svg`) chỉ khi chưa hết giờ; hết giờ tự nộp. Màn tổng quan
-mới ở `tests/:testId/result` (`test-result-overview`: điểm /10, 4 chip, bảng
-theo phần chỉ khi nhiều phần, Xem chi tiết / Làm lại / Thoát); chi tiết ở
+mới ở `tests/:testId/result` (`test-result-overview`: điểm /10 đổi màu theo mốc + format vi-VN, 4 box pastel, bảng theo phần 3 cột chỉ khi nhiều phần, mascot SVG inline duy nhất + câu động viên 4 mốc sao, confetti khi ≥8 điểm, Xem chi tiết / Làm lại / Thoát); chi tiết ở
 `result/detail` thêm footer 6 trạng thái, "đã lưu" = câu đã đánh dấu lúc làm
 bài. Đề mẫu 1 phần `TOANTHPT-2` (15 phút, 10 MCQ) để đi được cả 2 trường hợp.
 
@@ -346,9 +345,7 @@ component ol-* (không copy HTML Stitch), giữ logic thật phía dưới.
   pop-up "Rời khỏi bài làm?"; footer pill đặc + chấm vàng + ring + nút cuộn/
   "Mở rộng" sheet theo phần.
 - SC03: nhãn "đã làm/chưa làm", icon linear 20px, hộp số liệu có viền.
-- SC05: pháo hoa + căn giữa dọc cho cả 2 loại đề (Q2); màu Duolingo hardcode
-  (Q3, chỉ màn này); câu động viên theo điểm (Q17); thẻ điểm viền vàng;
-  bảng `<table>` thường, cột Tổng số câu + chỉ số "x/y" cuối thanh (bỏ cột Điểm, exam-check 2026-11-25); nút 3D `<button>` thường; "Làm lại"
+- SC05: làm lại 2026-11-26 theo file `index.html` user gửi (thay pháo hoa + căn giữa dọc Q2): topbar trong suốt + thẻ trắng bo 32px + mascot SVG inline duy nhất (thay 5 WebP tâm trạng); câu động viên 4 mốc sao (Q17 mới); điểm đổi màu theo mốc (≥8 `#007a55`, ≥6.5 `#2b4182`, ≥5 `#b87a00`, <5 `#ec003f`) + format vi-VN tối đa 2 thập phân, không giữ số 0 cuối; 4 box pastel (cạnh dưới đặc); bảng `<table>` thường, 3 cột Phần thi | Đúng | Sai | Bỏ qua (bỏ cột Tổng số câu, cột "Chưa làm" → "Bỏ qua"; chỉ SC06 còn "Chưa làm") + chỉ số "x/y" cuối thanh (format vi-VN); nút pill 52px 3D (mobile actions sticky đáy); confetti canvas chỉ khi ≥8 điểm; sóng 220px; font Baloo 2 cho nhãn điểm; "Làm lại"
   → pop-up xác nhận → modal hướng dẫn.
 - SC06: BỎ footer (Q1); chỉ lưới sidebar (ô 32px, ring, chấm vàng); sidebar thẻ trắng, bỏ thanh theo phần (Q15); điểm phần cùng hàng tên phần (căn phải), tên phần đậm, điểm tổng nổi bật; chip lọc BỎ 2026-11-25 (màn chi tiết luôn hiện đủ câu, không lọc, không mờ ô); thẻ tóm tắt mobile; layout `max-w-[1440px]` 12 cột; nhãn "Tổng điểm đạt x/y".
 - SC06 (vòng fix 3): bấm ô cuối sidebar phải tô ring đúng ô cuối — xem
