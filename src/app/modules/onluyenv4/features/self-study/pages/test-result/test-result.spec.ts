@@ -131,22 +131,46 @@ describe('TestResult', () => {
     expect(views[2].textContent).toContain('Đã đánh dấu');
   });
 
-  it('không còn hàng lọc: luôn hiện đủ 24 câu, không chip lọc, không ô mờ (2026-11-25)', () => {
+  it('hàng lọc (khôi phục 2026-11-26): chip kèm số lượng, bấm chip lọc câu + mờ ô ngoài nhóm (Stitch SC06, Q14)', () => {
     setup(true);
+    // Mock: 24 câu — đúng 1, sai 1, chưa làm 22, đánh dấu 2.
+    expect(el.textContent).toContain('Tất cả (24)');
+    expect(el.textContent).toContain('Câu đúng (1)');
+    expect(el.textContent).toContain('Câu sai (1)');
+    expect(el.textContent).toContain('Bỏ qua (22)');
+    expect(el.textContent).toContain('Đã đánh dấu (2)');
+    expect(el.querySelector('[aria-label="Lọc câu hỏi"]')).not.toBeNull();
+    // Mặc định "Tất cả": đủ 24 câu, không ô mờ.
     expect(el.querySelectorAll('app-question-view')).toHaveLength(24);
-    // Hàng lọc đã bỏ theo yêu cầu user: không còn chip nào kèm số lượng.
-    expect(el.textContent).not.toContain('Tất cả (24)');
-    expect(el.textContent).not.toContain('Câu đúng (');
-    expect(el.textContent).not.toContain('Câu sai (');
-    expect(el.textContent).not.toContain('Chưa làm (');
-    expect(el.textContent).not.toContain('Đã đánh dấu (');
-    expect(el.querySelector('[aria-label="Lọc câu hỏi"]')).toBeNull();
-    // Không còn cơ chế mờ ô theo lọc: mọi ô lưới đều không opacity-40.
-    const wraps = [...sidebar().querySelectorAll('[role="listitem"]')].map(
-      (h) => (h as HTMLElement).parentElement as HTMLElement,
-    );
-    expect(wraps).toHaveLength(24);
-    for (const w of wraps) expect(w.className).not.toContain('opacity-40');
+    const dimmedCount = () =>
+      [...sidebar().querySelectorAll('[role="listitem"]')].filter((h) =>
+        (h as HTMLElement).parentElement?.className.includes('opacity-40'),
+      ).length;
+    expect(dimmedCount()).toBe(0);
+    // Bấm "Câu đúng": chỉ 1 câu hiện, 23 ô mờ.
+    chip('Câu đúng').click();
+    fixture.detectChanges();
+    expect(el.querySelectorAll('app-question-view')).toHaveLength(1);
+    expect(dimmedCount()).toBe(23);
+    // Bấm "Bỏ qua": 22 câu hiện, 2 ô mờ.
+    chip('Bỏ qua').click();
+    fixture.detectChanges();
+    expect(el.querySelectorAll('app-question-view')).toHaveLength(22);
+    expect(dimmedCount()).toBe(2);
+    // Bấm "Đã đánh dấu": 2 câu hiện (câu 1 và câu 3), 22 ô mờ.
+    chip('Đã đánh dấu').click();
+    fixture.detectChanges();
+    expect(el.querySelectorAll('app-question-view')).toHaveLength(2);
+    expect(dimmedCount()).toBe(22);
+    // Bấm "Câu sai": 1 câu hiện.
+    chip('Câu sai').click();
+    fixture.detectChanges();
+    expect(el.querySelectorAll('app-question-view')).toHaveLength(1);
+    // Về "Tất cả": đủ 24 câu, hết mờ.
+    chip('Tất cả').click();
+    fixture.detectChanges();
+    expect(el.querySelectorAll('app-question-view')).toHaveLength(24);
+    expect(dimmedCount()).toBe(0);
   });
 
   it('thẻ tóm tắt mobile: điểm + đúng/sai/chưa làm; "Xem thống kê" mở/đóng sidebar (Stitch SC06, Q14)', () => {

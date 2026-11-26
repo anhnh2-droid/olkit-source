@@ -42,6 +42,8 @@ interface GridCellView extends ResultGridCell {
   label: string;
   /** Ô đang xem — vòng ring brand (Stitch SC06). */
   current: boolean;
+  /** Ô bị lọc ra — mờ 40% (Stitch SC06, Q14). */
+  dimmed: boolean;
 }
 
 /**
@@ -50,12 +52,12 @@ interface GridCellView extends ResultGridCell {
  * trong lưới câu hỏi (căn phải, 2026-11-25 theo ảnh user gửi — BỎ block
  * "Điểm theo phần" riêng, BỎ thanh tỉ lệ theo Q15), thống kê, lưới câu hỏi
  * theo từng phần. Legend + link in đã bỏ theo Stitch (fidelity 2026-11-23)
- * — in là hạng mục riêng. Hàng lọc câu (chip lọc Q14) đã bỏ 2026-11-25
- * theo yêu cầu user — màn chi tiết luôn hiện đủ câu, không lọc, không mờ ô.
+ * — in là hạng mục riêng. Hàng lọc câu (chip lọc Q14) khôi phục 2026-11-26
+ * theo yêu cầu user (đã bỏ 2026-11-25, user đổi ý) — ô bị lọc ra mờ 40%.
  *
  * Lưới dùng `ol-button` vuông 32px — đúng `success` · sai `danger` · chưa
  * làm `light`; ô đang xem có ring brand, ô đã đánh dấu có chấm vàng góc
- * trên-phải.
+ * trên-phải, ô bị lọc ra mờ 40%.
  */
 @Component({
   selector: 'app-result-sidebar',
@@ -67,12 +69,15 @@ interface GridCellView extends ResultGridCell {
 export class ResultSidebar {
   readonly model = input.required<ResultSidebarModel>();
   readonly currentStepId = input<string>('');
+  /** Các câu bị lọc ra ở màn chi tiết — mờ 40% (Stitch SC06, Q14). */
+  readonly dimStepIds = input<ReadonlySet<string>>(new Set());
   readonly select = output<string>();
 
   protected readonly grids = computed<
     { id: string; name: string; points: string; cells: GridCellView[] }[]
   >(() => {
     const current = this.currentStepId();
+    const dimmed = this.dimStepIds();
     const sections = this.model().sections;
     return this.model().grids.map((g) => {
       // Điểm phần lấy từ sections (cùng id) — hiển thị cùng hàng tên phần.
@@ -91,6 +96,7 @@ export class ResultSidebar {
             cell.status === 'correct' ? 'đúng' : cell.status === 'wrong' ? 'sai' : 'chưa làm'
           }`,
           current: cell.stepId === current,
+          dimmed: dimmed.has(cell.stepId),
         })),
       };
     });
