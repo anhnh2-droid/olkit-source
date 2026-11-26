@@ -5,8 +5,12 @@
  * thắng lớp trước để khỏi "sửa" nhầm khi đối chiếu).
  *
  * Nền trời giữ từ file `nen.html` (2026-11-25): gradient + quầng/mây/
- * chấm/sao + sóng đáy trang — chỉ đổi `fixed` → `absolute` trong trang
- * (không khóa cuộn); sóng theo file mới: cao 220px, viewBox 1440×220.
+ * chấm/sao + sóng đáy trang — FIX 1 (2026-11-26, QE22 D2) trả lại `fixed`
+ * như file (sky + sóng đứng yên khi cuộn; sóng fixed không khóa cuộn);
+ * sóng theo file mới: cao 220px, viewBox 1440×220.
+ * FIX 1 (2026-11-26, QE22 D1): `.wrap` thêm `width: 100%` (max-width
+ * 760px vẫn chặn trên, margin auto căn giữa) — trước đó margin auto vô
+ * hiệu stretch nên thẻ chỉ rộng 609px ở desktop; mobile giữ `width: auto`.
  * Keyframes có tiền tố `sc05-` (file gốc dùng tên trần `enter`/`hop`/
  * `rise`/`fadeIn` — dễ đụng keyframes component khác khi nạp chung).
  * Class theo tên trong file (`.topbar`, `.wrap`, `.score-row`, `.stat`,
@@ -29,6 +33,14 @@
 
 /* Nền trời — gradient trên root (giữ từ nen.html). */
 .result-bg {
+  background: linear-gradient(180deg, #dbe6ff 0%, #e3eaff 28%, #f5f8ff 60%, #e9f0ff 100%);
+}
+
+/* FIX 1 (2026-11-26, QE22 D2): gradient đi cùng lớp `.result-sky` fixed để
+ * đứng yên khi cuộn như file (lớp fixed phủ kín viewport nên nền này là
+ * nền nhìn thấy khi có kết quả; `.result-bg` vẫn giữ gradient làm nền dự
+ * phòng cho trạng thái trống — không render `.result-sky`). */
+.result-sky {
   background: linear-gradient(180deg, #dbe6ff 0%, #e3eaff 28%, #f5f8ff 60%, #e9f0ff 100%);
 }
 
@@ -196,6 +208,7 @@
   position: relative;
   z-index: 1;
   max-width: 760px;
+  width: 100%;
   margin: 56px auto 120px;
   padding: 24px 32px 32px;
   background: #fff;
@@ -604,6 +617,7 @@ td.skip {
   }
 
   .wrap {
+    width: auto;
     margin: 56px 12px 110px;
     padding: 16px 16px 24px;
     border-radius: 24px;

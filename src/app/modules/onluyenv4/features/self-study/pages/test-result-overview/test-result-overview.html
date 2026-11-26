@@ -33,9 +33,9 @@
 
   @if (result(); as r) {
     <!-- Nền trời (file nen.html user gửi 2026-11-25): quầng sáng + mây trôi +
-      chấm trắng + sao vàng nhấp nháy — lớp absolute trong trang (KHÔNG fixed,
-      KHÔNG khóa cuộn), phủ hết chiều cao trang, pointer-events none. -->
-    <div aria-hidden="true" class="result-sky pointer-events-none absolute inset-0 overflow-hidden">
+      chấm trắng + sao vàng nhấp nháy — lớp FIXED theo file (đứng yên khi
+      cuộn), phủ hết viewport, pointer-events none. -->
+    <div aria-hidden="true" class="result-sky pointer-events-none fixed inset-0 overflow-hidden">
       <div class="orb o1"></div>
       <div class="orb o2"></div>
       <div class="cloud c1"></div>
@@ -49,10 +49,10 @@
       <span class="spark" style="right: 18%; top: 24%; animation-delay: -2s">✦</span>
     </div>
     <!-- Sóng nước dưới cùng (file index.html 2026-11-26): 2 lớp SVG, cao
-      220px, viewBox 1440×220 — đặt ở ĐÁY TRANG (đáy nội dung, absolute
-      bottom-0), không fixed ở đáy viewport. -->
+      220px, viewBox 1440×220 — FIXED ở ĐÁY VIEWPORT theo file (đứng yên
+      khi cuộn), pointer-events none để không chặn nút sticky đáy mobile. -->
     <svg
-      class="result-wave absolute bottom-0 left-0 block h-[220px] w-full"
+      class="result-wave pointer-events-none fixed bottom-0 left-0 block h-[220px] w-full"
       viewBox="0 0 1440 220"
       preserveAspectRatio="none"
       aria-hidden="true"
