@@ -166,7 +166,7 @@ describe('TestResultOverview', () => {
     );
   });
 
-  it('đề 1 phần: không có bảng kết quả theo phần, vẫn có mascot SVG', async () => {
+  it('đề 1 phần: không có bảng kết quả theo phần, vẫn có mascot canvas', async () => {
     setup(true, ONE_SECTION_TEST_ID);
     // Tên đề đã chuyển lên header (2026-11-25) — h1 chứa tên đề thật.
     const h1 = el.querySelector('header h1');
@@ -182,18 +182,21 @@ describe('TestResultOverview', () => {
     expect(el.textContent).not.toContain('1,00');
     expect(el.querySelector('table')).toBeNull();
     expect(el.textContent).not.toContain('Kết quả theo từng phần');
-    expect(el.querySelector('svg.mascot')).not.toBeNull();
+    expect(el.querySelector('canvas.owl-canvas')).not.toBeNull();
     expect(el.textContent).toContain(
       'Đây chỉ là bài luyện, sai ở đây để vững hơn khi thi thật nhé!',
     );
   });
 
-  it('mascot là SVG inline duy nhất, nền trong suốt; KHÔNG còn WebP/pháo hoa trang trí', () => {
+  it('mascot là canvas cú vẫy tay trong suốt; KHÔNG còn SVG/WebP/pháo hoa trang trí', () => {
     setup(true);
-    // Mascot SVG copy từ file index.html (2026-11-26) — thay 5 WebP tâm trạng.
-    const mascot = el.querySelector('svg.mascot') as SVGElement;
+    // Mascot canvas port từ file cu-vay-tay user gửi 2026-11-26 (waving-owl.ts)
+    // — thay SVG inline cũ (viewBox 0 0 1092 877) và 5 WebP tâm trạng.
+    const mascot = el.querySelector('canvas.owl-canvas') as HTMLCanvasElement;
     expect(mascot).not.toBeNull();
-    expect(mascot.getAttribute('viewBox')).toBe('0 0 1092 877');
+    expect(mascot.getAttribute('width')).toBe('210');
+    expect(mascot.getAttribute('height')).toBe('200');
+    expect(el.querySelector('svg.mascot')).toBeNull();
     expect(el.querySelector('img.result-mascot')).toBeNull();
     expect(el.querySelectorAll('img')).toHaveLength(0);
     // Pháo hoa SVG 4 góc + 2 dải confetti trang trí đã gỡ (file ẩn bursts).

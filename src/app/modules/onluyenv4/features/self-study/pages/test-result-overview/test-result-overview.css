@@ -11,8 +11,9 @@
  * FIX 1 (2026-11-26, QE22 D1): `.wrap` thêm `width: 100%` (max-width
  * 760px vẫn chặn trên, margin auto căn giữa) — trước đó margin auto vô
  * hiệu stretch nên thẻ chỉ rộng 609px ở desktop; mobile giữ `width: auto`.
- * Keyframes có tiền tố `sc05-` (file gốc dùng tên trần `enter`/`hop`/
- * `rise`/`fadeIn` — dễ đụng keyframes component khác khi nạp chung).
+ * Keyframes có tiền tố `sc05-` (file gốc dùng tên trần `enter`/`rise`/
+ * `fadeIn` — dễ đụng keyframes component khác khi nạp chung; keyframe
+ * `hop` cũ đã bỏ khi đổi sang mascot canvas cú vẫy tay 2026-11-26).
  * Class theo tên trong file (`.topbar`, `.wrap`, `.score-row`, `.stat`,
  * `.table-box`, `.btn`...) để đối chiếu side-by-side với file cho dễ.
  * Reduced-motion theo block cuối file: animation/transition none + ép
@@ -238,19 +239,16 @@
   margin: 0 auto;
 }
 
-.mascot {
+.owl-canvas {
   position: absolute;
   left: 50%;
   bottom: 0;
+  display: block;
   width: 210px;
+  height: 200px;
   transform: translateX(-50%);
-  animation: sc05-hop 2.4s ease-in-out infinite;
-}
-
-@keyframes sc05-hop {
-  50% {
-    transform: translate(-50%, -6px);
-  }
+  /* KHÔNG animation CSS: cánh vẫy + chớp mắt + đồng tử chạy bằng JS trong
+     canvas (waving-owl.ts); hop CSS 2.4s cũ đã bỏ cùng SVG mascot. */
 }
 
 /* Câu động viên: nhẹ, không tranh với điểm. */
