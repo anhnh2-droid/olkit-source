@@ -82,9 +82,11 @@ describe('HomeHero', () => {
       trình đọc màn hình vẫn nhắc tới chúng. */
   it('mọi ảnh đều là trang trí, ẩn khỏi trình đọc màn hình', () => {
     const imgs = [...el.querySelectorAll('img')];
-    // Ba ảnh: nền + HAI bản mascot (một cho màn hẹp, một cho màn rộng — xem
-    // ca "đúng một bản mascot hiện" bên dưới). Sách tím dựng bằng CSS.
-    expect(imgs.length).toBe(3);
+    // Hai ảnh: HAI bản mascot (một cho màn hẹp, một cho màn rộng — xem
+    // ca "đúng một bản mascot hiện" bên dưới). Nền hero nay là gradient CSS
+    // + 2 vòng tròn mờ, không còn ảnh nền (xem ca "nền hero là gradient CSS"
+    // bên dưới). Sách tím dựng bằng CSS.
+    expect(imgs.length).toBe(2);
     for (const img of imgs) {
       expect(img.getAttribute('alt')).toBe('');
       expect(img.getAttribute('aria-hidden')).toBe('true');
@@ -157,35 +159,29 @@ describe('HomeHero', () => {
   });
 
   /**
-   * Ảnh nền hiện ở MỌI bề ngang, trong một khung giữ đúng tỷ lệ 1024:279.
+   * Nền hero là gradient CSS + 2 vòng tròn mờ — KHÔNG còn ảnh nền
+   * (2026-11-26, theo file `H_c_sinh_4.0.html` user gửi).
    *
-   * Bản trước ẩn nó dưới 1280px vì `object-cover` phóng ảnh rồi cắt giữa, làm
-   * lộ mũ tốt nghiệp và đồng hồ vốn phải khuất sau cú mèo. Nhưng ẩn hẳn thì
-   * cả dải 640-1279px mất sạch mây, bút chì, bóng vàng — đo 15 bề ngang ngày
-   * 2026-09-24 thấy rõ.
-   *
-   * Khung nền phủ hết bề ngang và neo đáy; mascot màn rộng nằm TRONG khung đó
-   * nên toạ độ phần trăm của nó quy theo cùng một hệ với ảnh.
+   * `home-hero-bg.svg` giữ lại trong assets để rollback, nhưng hero không
+   * còn tham chiếu tới nó. Hai vòng tròn nằm trong cùng khung trang trí với
+   * mascot màn rộng; gradient/bán kính/bóng đo bằng computed style ở bước
+   * verify trình duyệt (xem `home-hero.css`).
    */
-  it('ảnh nền hiện ở mọi bề ngang, nằm trong khung đúng tỷ lệ', () => {
-    const bg = [...el.querySelectorAll('img')].find((i) =>
-      (i.getAttribute('src') ?? '').includes('hero-bg'),
-    );
-    expect(bg).toBeTruthy();
-    expect(bg!.className).not.toContain('hidden');
+  it('nền hero là gradient CSS + 2 vòng tròn mờ, không còn ảnh nền', () => {
+    // Đối chứng: không ảnh nào trỏ tới file nền nữa.
+    const srcs = [...el.querySelectorAll('img')].map((i) => i.getAttribute('src') ?? '');
+    expect(srcs.some((s) => s.includes('hero-bg'))).toBe(false);
 
-    // Khung cha phủ HẾT bề ngang và neo đáy — KHÔNG dùng `aspect-ratio`.
-    //
-    // `aspect` cộng `max-h` thì trình duyệt ưu tiên chiều cao rồi tự bóp bề
-    // ngang cho khớp tỷ lệ: đo ở 1940px khung tụt còn 1248px trong khi hero
-    // rộng 1606px, hụt 358px thành dải trắng bên phải. Đã chụp và thấy.
-    const stage = bg!.parentElement;
-    expect(stage?.className).toContain('inset-x-0');
-    expect(stage?.className).toContain('bottom-0');
-    expect(stage?.className).not.toContain('aspect-');
+    // Hai vòng tròn mờ, nằm trong khung trang trí phủ hết bề ngang, neo đáy.
+    const frame = el.querySelector('.hero-circle-1')?.parentElement;
+    expect(frame?.className).toContain('inset-x-0');
+    expect(frame?.className).toContain('bottom-0');
+    expect(frame?.className).not.toContain('aspect-');
+    expect(frame?.querySelector('.hero-circle-1')).toBeTruthy();
+    expect(frame?.querySelector('.hero-circle-2')).toBeTruthy();
 
     // Mascot màn rộng nằm CÙNG khung đó — nếu không, toạ độ phần trăm sai hệ.
-    expect(stage?.querySelector('.mascot')).toBeTruthy();
+    expect(frame?.querySelector('.mascot')).toBeTruthy();
   });
 
   /**
