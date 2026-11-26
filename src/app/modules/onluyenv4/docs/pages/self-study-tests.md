@@ -324,7 +324,7 @@ Footer liệt kê 1 hàng theo phần (`question-navigator` nhóm theo phần, b
 nhãn phần cuộn tới câu đầu phần; 1 phần giữ nguyên vòng tròn phẳng).
 Pop-up nộp bài (`submit-confirm-modal`, `ol-modal` base 672, mascot
 `submit-mascot.svg`) chỉ khi chưa hết giờ; hết giờ tự nộp. Màn tổng quan
-mới ở `tests/:testId/result` (`test-result-overview`: điểm /10 đổi màu theo mốc + format vi-VN, 4 box pastel, bảng theo phần 3 cột chỉ khi nhiều phần, mascot SVG inline duy nhất + câu động viên 4 mốc sao, confetti khi ≥8 điểm, Xem chi tiết / Làm lại / Thoát); chi tiết ở
+mới ở `tests/:testId/result` (`test-result-overview`: điểm /10 đổi màu theo mốc + format vi-VN, 4 box pastel, bảng theo phần 3 cột chỉ khi nhiều phần, mascot canvas cú vẫy tay + câu động viên 4 mốc sao, confetti khi ≥8 điểm, Xem chi tiết / Làm lại / Thoát); chi tiết ở
 `result/detail` thêm footer 6 trạng thái, "đã lưu" = câu đã đánh dấu lúc làm
 bài. Đề mẫu 1 phần `TOANTHPT-2` (15 phút, 10 MCQ) để đi được cả 2 trường hợp.
 
@@ -345,7 +345,7 @@ component ol-* (không copy HTML Stitch), giữ logic thật phía dưới.
   pop-up "Rời khỏi bài làm?"; footer pill đặc + chấm vàng + ring + nút cuộn/
   "Mở rộng" sheet theo phần.
 - SC03: nhãn "đã làm/chưa làm", icon linear 20px, hộp số liệu có viền.
-- SC05: làm lại 2026-11-26 theo file `index.html` user gửi (thay pháo hoa + căn giữa dọc Q2): topbar trong suốt + thẻ trắng bo 32px + mascot SVG inline duy nhất (thay 5 WebP tâm trạng); câu động viên 4 mốc sao (Q17 mới); điểm đổi màu theo mốc (≥8 `#007a55`, ≥6.5 `#2b4182`, ≥5 `#b87a00`, <5 `#ec003f`) + format vi-VN tối đa 2 thập phân, không giữ số 0 cuối; 4 box pastel (cạnh dưới đặc); bảng `<table>` thường, 3 cột Phần thi | Đúng | Sai | Bỏ qua (bỏ cột Tổng số câu, cột "Chưa làm" → "Bỏ qua"; chỉ SC06 còn "Chưa làm") + chỉ số "x/y" cuối thanh (format vi-VN); nút pill 52px 3D (mobile actions sticky đáy); confetti canvas chỉ khi ≥8 điểm; sóng 220px; font Baloo 2 cho nhãn điểm; "Làm lại"
+- SC05: làm lại 2026-11-26 theo file `index.html` user gửi (thay pháo hoa + căn giữa dọc Q2): topbar trong suốt + thẻ trắng bo 32px + mascot canvas cú vẫy tay (thay SVG inline + 5 WebP tâm trạng); câu động viên 4 mốc sao (Q17 mới); điểm đổi màu theo mốc (≥8 `#007a55`, ≥6.5 `#2b4182`, ≥5 `#b87a00`, <5 `#ec003f`) + format vi-VN tối đa 2 thập phân, không giữ số 0 cuối; 4 box pastel (cạnh dưới đặc); bảng `<table>` thường, 3 cột Phần thi | Đúng | Sai | Bỏ qua (bỏ cột Tổng số câu, cột "Chưa làm" → "Bỏ qua"; chỉ SC06 còn "Chưa làm") + chỉ số "x/y" cuối thanh (format vi-VN); nút pill 52px 3D (mobile actions sticky đáy); confetti canvas chỉ khi ≥8 điểm; sóng 220px; font Baloo 2 cho nhãn điểm; "Làm lại"
   → pop-up xác nhận → modal hướng dẫn.
 - SC06: BỎ footer (Q1); chỉ lưới sidebar (ô 32px, ring, chấm vàng); sidebar thẻ trắng, bỏ thanh theo phần (Q15); điểm phần cùng hàng tên phần (căn phải), tên phần đậm, điểm tổng nổi bật; chip lọc BỎ 2026-11-25 (màn chi tiết luôn hiện đủ câu, không lọc, không mờ ô); thẻ tóm tắt mobile; layout `max-w-[1440px]` 12 cột; nhãn "Tổng điểm đạt x/y".
 - SC06 (vòng fix 3): bấm ô cuối sidebar phải tô ring đúng ô cuối — xem

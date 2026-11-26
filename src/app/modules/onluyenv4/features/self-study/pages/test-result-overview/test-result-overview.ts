@@ -20,6 +20,7 @@ import { PageState } from '../../../../shared/components/page-state/page-state';
 import { TestGuideModal } from '../tests/test-guide-modal/test-guide-modal';
 import { ExamConfirmModal } from '../../components/exam-confirm-modal/exam-confirm-modal';
 import { TestSessionStore } from '../../../../core/services/test-session.store';
+import { WavingOwl } from './waving-owl';
 
 /**
  * Màn kết quả tổng quan (SC05) — `/onluyenv4/self-study/tests/:testId/result`.
@@ -32,10 +33,12 @@ import { TestSessionStore } from '../../../../core/services/test-session.store';
  * - Topbar trong suốt, không viền, không sticky; "Thoát" (icon X + chữ,
  *   màu brand, đậm 15px) trái; tên đề h1 căn giữa 15px màu brand.
  * - Thẻ chính trắng bo 32px (24px mobile), mascot trồi lên khỏi đỉnh thẻ
- *   (head margin-top −96px); mascot là **SVG inline copy nguyên văn từ
- *   file** (nền trong suốt) — MỘT mascot duy nhất cho mọi mức điểm, thay
- *   5 mascot WebP tâm trạng (file WebP giữ lại trong repo, không tham
- *   chiếu ở đây nữa).
+ *   (head margin-top −96px); mascot là **cú vẫy tay vẽ trên canvas**
+ *   (file `cu-vay-tay_-_Copy_-_Copy.html` user gửi 2026-11-26, port trong
+ *   `waving-owl.ts` — cánh vẫy + chớp mắt + đồng tử, nền trong suốt để lộ
+ *   gradient trời) — MỘT mascot duy nhất cho mọi mức điểm, thay SVG inline
+ *   cũ (bỏ hop CSS 2.4s) và 5 mascot WebP tâm trạng (file WebP giữ lại
+ *   trong repo, không tham chiếu ở đây nữa).
  * - Câu động viên `.cheer` theo mốc sao (4 câu, mảng CHEERS): ≥8 (3 sao),
  *   ≥6.5 (2 sao), ≥5 (1 sao), <5 (0 sao) — thay 5 câu 5 mức cũ.
  * - Hàng điểm: nhãn Baloo 2 22px #5b6386 + cúp 44×44 #fff6d6/#e0a100;
@@ -55,10 +58,11 @@ import { TestSessionStore } from '../../../../core/services/test-session.store';
  *   (file ẩn `.burst{display:none}`; các phần chỉ có trong CSS mà không
  *   có trong HTML body của file — sticker, tag-pill, peek mascot, nút demo
  *   switcher — KHÔNG implement).
- * - Animation: enter (thẻ), hop (mascot), rise so le (4 box), fadeIn so
- *   le (hàng bảng), countUp (điểm + số liệu), drift/twinkle (nền trời).
- *   Reduced-motion: animation/transition none, box/hàng ép hiện, số gán
- *   thẳng giá trị cuối, không confetti.
+ * - Animation: enter (thẻ), rise so le (4 box), fadeIn so le (hàng bảng),
+ *   countUp (điểm + số liệu), drift/twinkle (nền trời), vẫy cánh + chớp
+ *   mắt + đồng tử (mascot canvas — vòng lặp rAF, tạm dừng khi khuất màn
+ *   hình). Reduced-motion: animation/transition none, box/hàng ép hiện,
+ *   số gán thẳng giá trị cuối, không confetti, mascot vẽ 1 frame tĩnh.
  * - Font Baloo 2 cho nhãn điểm (fallback Inter) — nạp trong
  *   `src/index.html` cùng link Google Fonts với Inter.
  *
@@ -111,6 +115,8 @@ export class TestResultOverview implements AfterViewInit, OnDestroy {
 
   @ViewChild('confettiCanvas')
   private readonly confettiCanvas?: ElementRef<HTMLCanvasElement>;
+  @ViewChild('owlCanvas')
+  private readonly owlCanvas?: ElementRef<HTMLCanvasElement>;
   @ViewChild('stage') private readonly stage?: ElementRef<HTMLElement>;
 
   /** `null` = chưa nộp trong phiên này. */
@@ -133,6 +139,8 @@ export class TestResultOverview implements AfterViewInit, OnDestroy {
   private rafIds: number[] = [];
   private confettiRaf: number | null = null;
   private confettiParts: ConfettiPart[] = [];
+  /** Mascot cú vẫy tay (canvas) — dừng trong `ngOnDestroy`. */
+  private owl?: WavingOwl;
 
   /** Điểm thang 10 — vd 8.0. */
   protected readonly score10 = computed(() => {
@@ -228,6 +236,13 @@ export class TestResultOverview implements AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {
     if (!this.result()) return;
+    // Mascot cú vẫy tay (canvas): chạy vòng lặp animation; reduced-motion
+    // thì `WavingOwl` tự vẽ 1 frame tĩnh, không chạy vòng lặp.
+    const canvas = this.owlCanvas?.nativeElement;
+    if (canvas) {
+      this.owl = new WavingOwl(canvas, { reducedMotion: this.reducedMotion });
+      this.owl.start();
+    }
     // Điểm đếm tăng 1000ms (file: countUp(score, total, 1000, .25)).
     this.animateNumber((v) => this.animScore.set(v), this.score10(), 1000, 0, 0.25);
     // 4 box: hiện so le (CSS) + số đếm tăng 700ms sau 650ms (file).
@@ -252,6 +267,8 @@ export class TestResultOverview implements AfterViewInit, OnDestroy {
     if (this.confettiRaf !== null) cancelAnimationFrame(this.confettiRaf);
     this.confettiRaf = null;
     this.confettiParts = [];
+    this.owl?.destroy();
+    this.owl = undefined;
   }
 
   /** Thoát: về danh sách đề. */
