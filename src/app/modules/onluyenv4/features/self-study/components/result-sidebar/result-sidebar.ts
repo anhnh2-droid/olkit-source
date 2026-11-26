@@ -47,7 +47,8 @@ interface GridCellView extends ResultGridCell {
 /**
  * Sidebar màn kết quả — Stitch SC06 (Q1: chỉ lưới sidebar, KHÔNG footer):
  * thẻ trắng, điểm lớn căn giữa, điểm từng phần nằm cùng hàng với tên phần
- * trong lưới câu hỏi (căn phải, 2026-11-25 theo ảnh user gửi — BỎ block
+ * trong lưới câu hỏi (căn phải, số màu xanh lá — 2026-11-26 theo lệnh user;
+ * 2026-11-25 theo ảnh user gửi — BỎ block
  * "Điểm theo phần" riêng, BỎ thanh tỉ lệ theo Q15), thống kê, lưới câu hỏi
  * theo từng phần. Legend + link in đã bỏ theo Stitch (fidelity 2026-11-23)
  * — in là hạng mục riêng. Hàng lọc câu (chip lọc Q14) đã bỏ 2026-11-25

@@ -51,9 +51,10 @@ import { TestSessionStore } from '../../../../core/services/test-session.store';
  * báo rõ "Chưa có kết quả" thay vì vẽ số liệu rỗng.
  *
  * Số liệu sidebar tính từ data thật (không copy số ảnh mẫu): điểm /10, đúng/
- * sai/chưa làm, thời gian làm bài (nộp − bắt đầu), tốc độ (câu đã trả lời /
- * phút), độ chính xác. "Tổng điểm đạt x/y" (Q13, không hậu tố "điểm"). In đề
- * là hạng mục riêng sau này — sidebar hiện không có link in.
+ * sai/bỏ qua, thời gian làm bài (nộp − bắt đầu), tốc độ (câu đã trả lời /
+ * phút), độ chính xác (2026-11-26, user chốt: sidebar chỉ 7 mục + Danh sách
+ * câu hỏi — BỎ "Tổng số câu" và "Tổng điểm đạt", THÊM "Số câu bỏ qua").
+ * In đề là hạng mục riêng sau này — sidebar hiện không có link in.
  */
 @Component({
   selector: 'app-test-result',
@@ -134,6 +135,7 @@ export class TestResult implements AfterViewInit, OnDestroy {
     const withStatus = r.questions.map((q) => ({ q, status: this.reviewStatus(q) }));
     const correct = withStatus.filter(({ status }) => status === 'correct').length;
     const wrong = withStatus.filter(({ status }) => status === 'wrong').length;
+    const unanswered = withStatus.filter(({ status }) => status === 'unanswered').length;
     const minutes = Math.max(0, Math.round((r.submittedAt - r.startedAt) / 60));
     const answered = correct + wrong;
     const speed = minutes > 0 ? `${this.fmt1(answered / minutes)} câu/phút` : '—';
@@ -154,11 +156,7 @@ export class TestResult implements AfterViewInit, OnDestroy {
       stats: [
         { label: 'Số câu đúng', value: `${correct}` },
         { label: 'Số câu sai', value: `${wrong}` },
-        { label: 'Tổng số câu', value: `${r.total}` },
-        {
-          label: 'Tổng điểm đạt',
-          value: `${this.fmt1(r.earnedPoints)}/${this.fmt1(r.totalPoints)}`,
-        },
+        { label: 'Số câu bỏ qua', value: `${unanswered}` },
         { label: 'Thời gian', value: `${minutes} phút` },
         { label: 'Tốc độ', value: speed },
         { label: 'Độ chính xác', value: accuracy },

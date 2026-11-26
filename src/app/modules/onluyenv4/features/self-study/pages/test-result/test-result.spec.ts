@@ -85,14 +85,17 @@ describe('TestResult', () => {
     expect(el.textContent).toContain('Phần 2: Câu hỏi Đúng / Sai');
   });
 
-  it('sidebar: điểm /10, thống kê đúng/sai/tổng, lưới 2 phần theo trạng thái', () => {
+  it('sidebar: điểm /10, thống kê đúng/sai/bỏ qua, lưới 2 phần theo trạng thái', () => {
     setup(true);
     expect(sidebar().textContent).toContain('0.4');
     expect(sidebar().textContent).toContain('/ 10');
     expect(statValue('Số câu đúng')).toBe('1');
     expect(statValue('Số câu sai')).toBe('1');
-    expect(statValue('Tổng số câu')).toBe('24');
-    expect(statValue('Tổng điểm đạt')).toBe('2/48');
+    // 2026-11-26: THÊM "Số câu bỏ qua" (24 − 1 đúng − 1 sai), BỎ
+    // "Tổng số câu" + "Tổng điểm đạt" khỏi sidebar.
+    expect(statValue('Số câu bỏ qua')).toBe('22');
+    expect(sidebar().textContent).not.toContain('Tổng số câu');
+    expect(sidebar().textContent).not.toContain('Tổng điểm đạt');
     expect(statValue('Thời gian')).toBe('0 phút');
     expect(statValue('Tốc độ')).toBe('—');
     expect(statValue('Độ chính xác')).toBe('4%');

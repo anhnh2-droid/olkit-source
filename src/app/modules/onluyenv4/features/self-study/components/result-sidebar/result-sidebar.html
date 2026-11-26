@@ -1,7 +1,8 @@
 <!--
   Sidebar màn kết quả — Stitch SC06: thẻ trắng, điểm lớn căn giữa,
   điểm từng phần nằm cùng hàng với tên phần trong lưới câu hỏi (căn phải,
-  2026-11-25 theo ảnh user gửi — BỎ block "Điểm theo phần" riêng),
+  số màu xanh lá text-fg-success — 2026-11-26 theo lệnh user; 2026-11-25
+  theo ảnh user gửi — BỎ block "Điểm theo phần" riêng),
   thống kê, lưới câu hỏi theo từng phần. Legend + link in đã bỏ theo
   Stitch (fidelity 2026-11-23) — in là hạng mục riêng sau này.
   Hàng lọc câu (chip lọc Q14) đã bỏ 2026-11-25 theo yêu cầu user — màn
@@ -29,7 +30,7 @@
       <section [attr.aria-label]="g.name">
         <div class="flex items-baseline justify-between gap-2">
           <h3 class="text-sm font-bold text-heading">{{ g.name }}</h3>
-          <span class="shrink-0 text-sm font-medium tabular-nums text-heading">{{
+          <span class="shrink-0 text-sm font-medium tabular-nums text-fg-success">{{
             g.points
           }}</span>
         </div>
