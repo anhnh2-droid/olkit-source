@@ -5,8 +5,8 @@
   theo ảnh user gửi — BỎ block "Điểm theo phần" riêng),
   thống kê, lưới câu hỏi theo từng phần. Legend + link in đã bỏ theo
   Stitch (fidelity 2026-11-23) — in là hạng mục riêng sau này.
-  Hàng lọc câu (chip lọc Q14) đã bỏ 2026-11-25 theo yêu cầu user — màn
-  chi tiết luôn hiện đủ câu, không lọc.
+  Hàng lọc câu (chip lọc Q14) khôi phục 2026-11-26 theo yêu cầu user
+  (đã bỏ 2026-11-25, user đổi ý) — ô bị lọc ra mờ 40%.
 -->
 <aside class="flex flex-col gap-4 rounded-md border border-default bg-neutral-primary p-5 shadow-xs">
   <div class="border-b border-default pb-4 text-center">
@@ -40,7 +40,7 @@
           [attr.aria-label]="'Danh sách câu hỏi ' + g.name"
         >
           @for (cell of g.cells; track cell.stepId) {
-            <span class="relative inline-flex shrink-0">
+            <span class="relative inline-flex shrink-0" [class.opacity-40]="cell.dimmed">
               <!-- pill + h-8!: bo tròn như footer màn làm bài, ép cao 32px thắng h-9 của size sm (exam-check 2026-11-25). Ring ô đang chọn đặt lên NÚT TRONG ([&>button]) như question-navigator: ring trên host ol-button (vuông) vẽ viền vuông bao quanh nút tròn (fix 2026-11-25, user bắt lỗi bằng mắt). -->
               <ol-button
                 role="listitem"

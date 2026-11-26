@@ -34,6 +34,9 @@ import { sectionDisplay } from '../../../../shared/utils/section-label';
 import { pickVisibleQuestion } from '../../../../shared/utils/visible-question';
 import { TestSessionStore } from '../../../../core/services/test-session.store';
 
+/** Bộ lọc câu ở màn chi tiết (Stitch SC06, Q14) — khôi phục 2026-11-26 theo yêu cầu user. */
+export type ReviewFilter = 'all' | 'correct' | 'wrong' | 'unanswered' | 'flagged';
+
 /**
  * Xem kết quả chi tiết — `/onluyenv4/self-study/tests/:testId/result/detail`.
  * Tài liệu: `docs/pages/self-study-tests.md`, spec `docs/pages/exam-stitch-spec.md`.
@@ -41,9 +44,10 @@ import { TestSessionStore } from '../../../../core/services/test-session.store';
  * Stitch SC06 (Q1: CHỈ lưới sidebar, KHÔNG footer): top bar sáng (Quay lại
  * + tên đề) + sidebar trái (điểm /10, thống kê, lưới câu hỏi theo phần —
  * điểm phần cùng hàng tên phần, legend + link in đã bỏ theo Stitch,
- * fidelity 2026-11-23) + cột chi tiết (tiêu đề phần, từng câu có điểm
- * x/y, trạng thái đúng/sai, lời giải). Hàng lọc câu (chip lọc Q14) đã bỏ
- * 2026-11-25 theo yêu cầu user — luôn hiện đủ câu, không lọc.
+ * fidelity 2026-11-23) + cột chi tiết (chip lọc dính dưới top bar,
+ * tiêu đề phần, từng câu có điểm x/y, trạng thái đúng/sai, lời giải).
+ * Hàng lọc câu (chip lọc Q14) khôi phục 2026-11-26 theo yêu cầu user
+ * (đã bỏ 2026-11-25, user đổi ý) — nhãn "Bỏ qua" thay "Chưa làm".
  * Mobile: thẻ tóm tắt + nút "Xem thống kê" mở sidebar (Q14).
  *
  * Kết quả đọc từ snapshot `TestSessionStore.result()` — chỉ có khi vừa nộp
@@ -76,6 +80,8 @@ export class TestResult implements AfterViewInit, OnDestroy {
   /** Câu đang xem — ô tương ứng trong lưới sidebar có ring. */
   readonly currentStepId = signal<string>('');
 
+  /** Bộ lọc câu đang chọn (Stitch SC06, Q14). */
+  readonly filter = signal<ReviewFilter>('all');
   /** Sidebar mở trên mobile (nút "Xem thống kê" trong thẻ tóm tắt). */
   readonly mobileStatsOpen = signal<boolean>(false);
 
@@ -107,10 +113,48 @@ export class TestResult implements AfterViewInit, OnDestroy {
     return r && r.totalPoints ? (r.earnedPoints / r.totalPoints) * 10 : 0;
   });
 
-  /** "Đã lưu" = câu đã đánh dấu (flag) lúc làm bài — cho `question-view`. */
+  /** "Đã lưu" = câu đã đánh dấu (flag) lúc làm bài — cho `question-view` + chip lọc. */
   protected readonly flaggedByStep = computed(() => {
     const r = this.result();
     return new Set(r?.flaggedStepIds ?? []);
+  });
+
+  /** Số lượng từng loại cho chip lọc (Stitch SC06, Q14). */
+  protected readonly filterCounts = computed(() => {
+    const r = this.result();
+    if (!r) return { all: 0, correct: 0, wrong: 0, unanswered: 0, flagged: 0 };
+    const flagged = this.flaggedByStep();
+    let correct = 0;
+    let wrong = 0;
+    let unanswered = 0;
+    for (const q of r.questions) {
+      const s = this.reviewStatus(q);
+      if (s === 'correct') correct++;
+      else if (s === 'wrong') wrong++;
+      else unanswered++;
+    }
+    return { all: r.total, correct, wrong, unanswered, flagged: flagged.size };
+  });
+
+  /** Câu đang hiện sau khi lọc — tiêu đề phần + IntersectionObserver theo danh sách này. */
+  protected readonly visibleQuestions = computed(() => {
+    const r = this.result();
+    if (!r) return [];
+    const f = this.filter();
+    if (f === 'all') return r.questions;
+    const flagged = this.flaggedByStep();
+    return r.questions.filter((q) => {
+      if (f === 'flagged') return flagged.has(q.stepId);
+      return this.reviewStatus(q) === f;
+    });
+  });
+
+  /** Các câu bị lọc ra — ô tương ứng trong lưới sidebar mờ 40% (Stitch SC06, Q14). */
+  protected readonly dimStepIds = computed(() => {
+    const r = this.result();
+    if (!r) return new Set<string>();
+    const visible = new Set(this.visibleQuestions().map((q) => q.stepId));
+    return new Set(r.questions.filter((q) => !visible.has(q.stepId)).map((q) => q.stepId));
   });
 
   /** Tóm tắt cho thẻ mobile: điểm + đúng/sai/chưa làm. */
@@ -181,9 +225,9 @@ export class TestResult implements AfterViewInit, OnDestroy {
     this.result.set(result);
     this.currentStepId.set(result?.questions[0]?.stepId ?? '');
 
-    // Kết quả đổi → quan sát lại các thẻ câu sau render.
+    // Lọc đổi danh sách câu trong DOM → quan sát lại các thẻ câu sau render.
     effect(() => {
-      void this.result();
+      void this.visibleQuestions();
       afterNextRender(() => this.observeQuestions(), { injector: this.injector });
     });
   }
@@ -215,6 +259,11 @@ export class TestResult implements AfterViewInit, OnDestroy {
       ?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
   }
 
+  /** Đổi bộ lọc câu (Stitch SC06, Q14). */
+  setFilter(f: ReviewFilter): void {
+    this.filter.set(f);
+  }
+
   /** Mở/đóng sidebar trên mobile (nút "Xem thống kê" trong thẻ tóm tắt). */
   toggleMobileStats(): void {
     this.mobileStatsOpen.update((v) => !v);
@@ -234,9 +283,9 @@ export class TestResult implements AfterViewInit, OnDestroy {
     this.notify.success('Đã gửi báo lỗi. Cảm ơn bạn!');
   }
 
-  /** Câu đầu tiên của một phần trong danh sách — vẽ tiêu đề phần trước nó (Stitch SC06). */
+  /** Câu đầu tiên của một phần trong danh sách ĐANG HIỆN — vẽ tiêu đề phần trước nó (Stitch SC06). */
   isSectionStart(q: QuestionDetail): boolean {
-    const list = this.result()?.questions ?? [];
+    const list = this.visibleQuestions();
     const i = list.findIndex((d) => d.stepId === q.stepId);
     return i === 0 || list[i - 1].sectionId !== q.sectionId;
   }
@@ -287,11 +336,14 @@ export class TestResult implements AfterViewInit, OnDestroy {
     const atBottom =
       window.innerHeight + window.scrollY >=
       document.documentElement.scrollHeight - 4;
-    // 96 phải khớp rootMargin '-96px ...' bên dưới VÀ scroll-mt-24 của thẻ
-    // câu: bấm ô sidebar thì thẻ đích hạ cánh ở 96px, thẻ trước đó đã nằm
-    // ngoài band nên ring đúng ô đã bấm (band 80 cũ lệch 16px → ring kẹt ở
-    // câu trước, vì đáy thẻ trước vẫn giao band).
-    const id = pickVisibleQuestion(rects, 96, window.innerHeight * 0.4, atBottom);
+    // 130 phải khớp rootMargin '-130px ...' bên dưới: top bar 64px + dải
+    // chip lọc dính ~52px = mép dưới dải lọc ở 116px; band 130 nằm trong
+    // khe 16px giữa các thẻ câu (đáy thẻ trước 128px, đỉnh thẻ đích 144px
+    // với scroll-mt-36) nên ring đúng ô đã bấm. (Khi bỏ dải lọc 2026-11-25
+    // band là 96 = scroll-mt-24; khôi phục dải lọc 2026-11-26 thì band
+    // phải về 130 — giữ 96 sẽ che đỉnh thẻ dưới dải lọc và ring kẹt ở
+    // câu trước, vì đáy thẻ trước vẫn giao band.)
+    const id = pickVisibleQuestion(rects, 130, window.innerHeight * 0.4, atBottom);
     if (id) this.currentStepId.set(id);
   }
 
@@ -302,8 +354,8 @@ export class TestResult implements AfterViewInit, OnDestroy {
     const elements = [...document.querySelectorAll('[id^="question-"]')];
     if (!elements.length) return;
     this.observer = new IntersectionObserver(() => this.updateCurrentFromRects(), {
-      // Bằng scroll-mt-24 (96px) của thẻ câu — xem ghi chú ở updateCurrentFromRects.
-      rootMargin: '-96px 0px -60% 0px',
+      // Trừ top bar (64px) + dải chip lọc dính (~52px) để câu đang đọc thật sự là câu trên cùng.
+      rootMargin: '-130px 0px -60% 0px',
     });
     elements.forEach((el) => this.observer?.observe(el));
   }
