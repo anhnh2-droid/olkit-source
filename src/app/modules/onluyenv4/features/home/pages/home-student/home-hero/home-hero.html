@@ -103,49 +103,33 @@
 
   CẬP NHẬT 2026-11-04: ảnh nền đổi sang SVG user gửi (`home-hero-bg.svg`),
   xem ghi chú ở thẻ img nền — lý do chọn PNG ở trên chỉ còn là lịch sử.
+
+  CẬP NHẬT 2026-11-26: BỎ ảnh nền SVG — nền hero nay là gradient CSS
+  (120deg #DDEAFC → #C3DAF9 52% → #B6D0F6) + 2 vòng tròn mờ, theo file
+  `H_c_sinh_4.0.html` user gửi. Giữ file `home-hero-bg.svg` trong assets
+  để rollback. Nội dung hero + mascot không đổi.
 -->
 <!-- `@container` phải nằm ở thẻ BỌC NGOÀI: phần tử khai `container-type` là
      khung đo cho CON CHÁU nó, không cho chính nó. Đặt ngay trên `.hero-stage`
      thì mấy lớp `@[...]` của chính thẻ đó không khớp gì cả. -->
 <div class="@container">
   <div
-    class="hero-stage relative overflow-hidden rounded-lg px-5 py-5 @[600px]:px-8 @[600px]:py-6 @[1000px]:min-h-[279px] @[1000px]:px-10 @[1000px]:py-9 @[1240px]:min-h-[300px]"
+    class="hero-stage relative overflow-hidden px-5 py-5 @[600px]:px-8 @[600px]:py-6 @[1000px]:min-h-[279px] @[1000px]:px-10 @[1000px]:py-9 @[1240px]:min-h-[300px]"
   >
     <!--
-    Nền trang trí — hiện ở MỌI bề ngang, neo theo mép PHẢI DƯỚI.
+    Hai vòng tròn mờ trang trí (2026-11-26, theo file `H_c_sinh_4.0.html`
+    user gửi): xanh góc phải-trên, tím góc trái-dưới. Nền hero nay là
+    gradient CSS + 2 vòng này — KHÔNG còn ảnh `home-hero-bg.svg`
+    (giữ file trong assets để rollback).
 
-    Ảnh vẽ cho khung 1024×279 (tỷ lệ 3,7:1). Bản trước ẩn hẳn dưới 1280px vì
-    `object-cover` phóng ảnh lên rồi cắt giữa, làm lộ mũ tốt nghiệp và đồng hồ
-    vốn phải khuất sau cú mèo. Nhưng ẩn hẳn thì cả dải 640-1279px mất sạch
-    mây, bút chì, bóng vàng — đo 15 bề ngang ngày 2026-09-24 thấy rõ.
-
-    Cách đúng: neo theo BỀ NGANG (`w-full h-auto`) và dán mép DƯỚI.
-
-    Thử neo theo chiều cao trước (`h-full w-auto`) thì ở 1024px ảnh cao hơn
-    khung, phần giữa trồi lên và lộ hẳn mũ tốt nghiệp, đồng hồ, sách mở — vốn
-    phải khuất sau cú mèo. Đã chụp và thấy.
-
-    Neo theo bề ngang thì ảnh luôn đúng tỷ lệ ngang của khung; khung cao hơn
-    ảnh thì phần trên là gradient CSS của `.hero-stage`, đúng như Figma (nửa
-    trên hero vốn là nền trơn để đặt chữ).
+    Khung này phủ hết bề ngang, neo đáy; mascot màn rộng nằm TRONG khung
+    nên toạ độ phần trăm của nó quy theo cùng một hệ với vòng tròn.
 
     `aria-hidden` vì thuần trang trí — trình đọc màn hình không cần biết.
   -->
     <div class="pointer-events-none absolute inset-x-0 bottom-0 h-full" aria-hidden="true">
-      <!--
-        Nền hero — từ 2026-11-04 là SVG user gửi (`home-hero-bg.svg`,
-        1024×279, trời + mây + mặt trời), thay ảnh PNG xuất từ Figma node
-        `286:26664` (`hero-bg.png`, giữ lại trong assets để rollback).
-        Vector nên không cần `srcset` 1x/2x nữa — nét ở mọi mật độ điểm ảnh.
-
-        `mascot-owl.svg` nằm trên nền này, giữ nguyên vị trí phần trăm cũ.
-      -->
-      <img
-        [src]="assetBase + 'home-hero-bg.svg'"
-        alt=""
-        aria-hidden="true"
-        class="hero-decor absolute inset-x-0 bottom-0 w-full @[1000px]:top-0 @[1000px]:h-full @[1000px]:object-cover @[1000px]:object-right-bottom"
-      />
+      <div class="hero-circle-1" aria-hidden="true"></div>
+      <div class="hero-circle-2" aria-hidden="true"></div>
 
       <!--
       Cú mèo nằm TRONG khung tỷ lệ này, không phải trong khung hero.
