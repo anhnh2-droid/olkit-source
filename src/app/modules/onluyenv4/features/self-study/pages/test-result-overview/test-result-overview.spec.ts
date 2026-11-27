@@ -56,6 +56,21 @@ describe('TestResultOverview', () => {
   const fmtNum = (v: number) =>
     (cmp as unknown as { fmtNum: (v: number) => string }).fmtNum(v);
 
+  /** Result giả đầy đủ trường để template render được sau `detectChanges`
+    (multiSection/counts/sectionStats đọc `sections` + `questions`). */
+  const mockResult = (earnedPoints: number) =>
+    ({
+      earnedPoints,
+      totalPoints: 10,
+      sections: [],
+      questions: [],
+      correct: 0,
+      total: 0,
+      title: 'Đề kiểm tra',
+      startedAt: 0,
+      submittedAt: 0,
+    }) as never;
+
   it('đề 2 phần: hàng điểm + 4 box + bảng 3 cột, số liệu tính từ data thật', async () => {
     setup(true);
     // Tên đề đã chuyển lên header (2026-11-25) — h1 chứa tên đề.
@@ -72,10 +87,8 @@ describe('TestResultOverview', () => {
       { timeout: 5000, interval: 50 },
     );
     expect(el.textContent).not.toContain('0.4');
-    // Câu động viên theo sao (file index.html): 0.42 < 5 → 0 sao.
-    expect(el.textContent).toContain(
-      'Đây chỉ là bài luyện, sai ở đây để vững hơn khi thi thật nhé!',
-    );
+    // Câu động viên theo điểm (user 2026-11-27): 0.42 < 5 → band thấp.
+    expect(el.textContent).toContain('Hãy ôn tập thêm và thử lại bạn nhé!');
     // Nhãn "Bỏ qua" ở cả 4 box lẫn cột bảng (file index.html bỏ "Chưa làm"
     // khỏi màn này — đảo Q12 mở rộng).
     const stats0 = el.querySelector('[aria-label="Thống kê bài làm"]');
@@ -166,7 +179,7 @@ describe('TestResultOverview', () => {
     );
   });
 
-  it('đề 1 phần: không có bảng kết quả theo phần, vẫn có mascot canvas', async () => {
+  it('đề 1 phần: không có bảng kết quả theo phần, mascot low (<5)', async () => {
     setup(true, ONE_SECTION_TEST_ID);
     // Tên đề đã chuyển lên header (2026-11-25) — h1 chứa tên đề thật.
     const h1 = el.querySelector('header h1');
@@ -182,55 +195,87 @@ describe('TestResultOverview', () => {
     expect(el.textContent).not.toContain('1,00');
     expect(el.querySelector('table')).toBeNull();
     expect(el.textContent).not.toContain('Kết quả theo từng phần');
-    expect(el.querySelector('canvas.owl-canvas')).not.toBeNull();
-    expect(el.textContent).toContain(
-      'Đây chỉ là bài luyện, sai ở đây để vững hơn khi thi thật nhé!',
-    );
+    // Mascot là <img> SVG theo điểm (user 2026-11-27): điểm 1 < 5 → low.
+    const mascot = el.querySelector('img.mascot-img') as HTMLImageElement;
+    expect(mascot).not.toBeNull();
+    expect(mascot.getAttribute('src')).toContain('result-mascot-low.svg');
+    expect(el.querySelector('canvas.owl-canvas')).toBeNull();
+    expect(el.textContent).toContain('Hãy ôn tập thêm và thử lại bạn nhé!');
   });
 
-  it('mascot là canvas cú vẫy tay trong suốt; KHÔNG còn SVG/WebP/pháo hoa trang trí', () => {
+  it('mascot là <img> SVG theo điểm (user 2026-11-27); KHÔNG còn canvas/pháo hoa trang trí', () => {
     setup(true);
-    // Mascot canvas port từ file cu-vay-tay user gửi 2026-11-26 (waving-owl.ts)
-    // — thay SVG inline cũ (viewBox 0 0 1092 877) và 5 WebP tâm trạng.
-    const mascot = el.querySelector('canvas.owl-canvas') as HTMLCanvasElement;
+    // Điểm 0.42 < 5 → mascot low (0-5.svg, cú mặt buồn).
+    const mascot = el.querySelector('img.mascot-img') as HTMLImageElement;
     expect(mascot).not.toBeNull();
-    expect(mascot.getAttribute('width')).toBe('210');
-    expect(mascot.getAttribute('height')).toBe('200');
+    expect(mascot.getAttribute('src')).toContain('result-mascot-low.svg');
+    expect(el.querySelector('canvas.owl-canvas')).toBeNull();
     expect(el.querySelector('svg.mascot')).toBeNull();
-    expect(el.querySelector('img.result-mascot')).toBeNull();
-    expect(el.querySelectorAll('img')).toHaveLength(0);
+    expect(el.querySelectorAll('img')).toHaveLength(1);
     // Pháo hoa SVG 4 góc + 2 dải confetti trang trí đã gỡ (file ẩn bursts).
     expect(el.querySelectorAll('.firework')).toHaveLength(0);
     expect(el.querySelectorAll('.confetti')).toHaveLength(0);
-    // Confetti canvas luôn render (chỉ bắn khi ≥8 điểm, kiểm ở browser thật).
+    // Confetti canvas luôn render (chỉ bắn khi ≥8 điểm, kiểm ở browser thật);
+    // điểm <5 KHÔNG có confetti (user 2026-11-27).
     expect(el.querySelector('canvas.confetti-canvas')).not.toBeNull();
+    // Điểm ≥5 → mascot high (9-10.svg, cú reo hò + confetti).
+    cmp.result.set(mockResult(9.5));
+    fixture.detectChanges();
+    expect(mascot.getAttribute('src')).toContain('result-mascot-high.svg');
   });
 
-  it('câu động viên + màu điểm theo 4 mốc sao (file index.html 2026-11-26)', () => {
+  it('câu động viên theo 4 band điểm (user 2026-11-27); màu điểm + sao theo mốc cũ', () => {
     setup(true);
-    // 0.42/10 → 0 sao.
-    expect(cheer()).toBe(
-      'Đây chỉ là bài luyện, sai ở đây để vững hơn khi thi thật nhé!',
-    );
+    // 0.42/10 → band 0–<5.
+    expect(cheer()).toBe('Hãy ôn tập thêm và thử lại bạn nhé!');
     expect(scoreColor()).toBe('#ec003f');
     expect(stars()).toBe(0);
-    // Ngưỡng: đúng 5 → 1 sao; 6.5 → 2 sao; 8 → 3 sao; 10 → 3 sao.
-    cmp.result.set({ earnedPoints: 5, totalPoints: 10 } as never);
-    expect(cheer()).toBe('Nền tảng đã có, xem lại câu sai là lần sau lên điểm ngay!');
+    // 5 → band 5–<7 (màu/sao giữ mốc cũ: 1 sao, vàng).
+    cmp.result.set(mockResult(5));
+    expect(cheer()).toBe('Hãy cố gắng thêm chút nhé!');
     expect(scoreColor()).toBe('#b87a00');
     expect(stars()).toBe(1);
-    cmp.result.set({ earnedPoints: 6.5, totalPoints: 10 } as never);
-    expect(cheer()).toBe('Bạn đang tiến bộ rõ, cố thêm chút nữa là chạm mốc 8 điểm!');
+    // 6.5 → vẫn band 5–<7.
+    cmp.result.set(mockResult(6.5));
+    expect(cheer()).toBe('Hãy cố gắng thêm chút nhé!');
     expect(scoreColor()).toBe('#2b4182');
     expect(stars()).toBe(2);
-    cmp.result.set({ earnedPoints: 8, totalPoints: 10 } as never);
-    expect(cheer()).toBe('Phong độ tuyệt vời, giữ vững nhịp này nhé!');
+    // 7 → band 7–<9.
+    cmp.result.set(mockResult(7));
+    expect(cheer()).toBe('Giỏi quá, giữ vững phong độ nhé!');
+    expect(scoreColor()).toBe('#2b4182');
+    expect(stars()).toBe(2);
+    // 8 → vẫn band 7–<9 (màu/sao: 3 sao, xanh lá).
+    cmp.result.set(mockResult(8));
+    expect(cheer()).toBe('Giỏi quá, giữ vững phong độ nhé!');
     expect(scoreColor()).toBe('#007a55');
     expect(stars()).toBe(3);
-    cmp.result.set({ earnedPoints: 10, totalPoints: 10 } as never);
-    expect(cheer()).toBe('Phong độ tuyệt vời, giữ vững nhịp này nhé!');
+    // 9 và 10 → band 9–10: 1 trong 2 câu, ổn định qua re-render.
+    const TOP = ['Tuyệt vời, giỏi quá!', 'Xuất sắc, quá giỏi luôn!'];
+    cmp.result.set(mockResult(9));
+    expect(TOP).toContain(cheer());
+    const first = cheer();
+    fixture.detectChanges();
+    fixture.detectChanges();
+    expect(cheer()).toBe(first);
+    cmp.result.set(mockResult(10));
+    expect(TOP).toContain(cheer());
     expect(scoreColor()).toBe('#007a55');
     expect(stars()).toBe(3);
+  });
+
+  it('band 9–10: random chọn 1 trong 2 câu, cả 2 câu đều ra được', () => {
+    // topCheer random 1 lần ở khởi tạo → mock Math.random TRƯỚC khi tạo component.
+    const randomSpy = vi.spyOn(Math, 'random').mockReturnValue(0);
+    setup(true);
+    cmp.result.set(mockResult(9.5));
+    expect(cheer()).toBe('Tuyệt vời, giỏi quá!');
+    randomSpy.mockRestore();
+    const randomSpy2 = vi.spyOn(Math, 'random').mockReturnValue(0.999);
+    setup(true);
+    cmp.result.set(mockResult(9.5));
+    expect(cheer()).toBe('Xuất sắc, quá giỏi luôn!');
+    randomSpy2.mockRestore();
   });
 
   it('định dạng số vi-VN: dấu phẩy, tối đa 2 thập phân, không giữ số 0 cuối', () => {

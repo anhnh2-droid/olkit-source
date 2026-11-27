@@ -1,10 +1,11 @@
 <!--
   Màn kết quả tổng quan (SC05) — thiết kế theo file `index.html` user gửi
   2026-11-26 (trạng thái CUỐI sau xếp chồng CSS trong file):
-  topbar trong suốt + thẻ trắng bo 32px + mascot cú vẫy tay (canvas)
-  trồi lên khỏi đỉnh thẻ + câu động viên theo sao + hàng điểm (màu theo
-  mốc, format vi-VN) + 4 box pastel + bảng 3 cột (Phần thi | Đúng | Sai |
-  Bỏ qua) + nút pill 3D + confetti canvas khi ≥8 điểm.
+  topbar trong suốt + thẻ trắng bo 32px + mascot SVG theo điểm (<5 low,
+  ≥5 high) trồi lên khỏi đỉnh thẻ + câu động viên theo 4 band điểm +
+  hàng điểm (màu theo mốc, format vi-VN) + 4 box pastel + bảng 3 cột
+  (Phần thi | Đúng | Sai | Bỏ qua) + nút pill 3D + confetti canvas khi
+  ≥8 điểm (<5 không confetti).
   KHÔNG còn: pháo hoa SVG 4 góc, dải confetti trang trí, 5 mascot WebP
   tâm trạng, thẻ điểm viền vàng, bảng 5 cột (Tổng số câu / Chưa làm).
   Bảng theo phần CHỈ hiện khi đề nhiều phần (giữ quyết định v4).
@@ -73,17 +74,16 @@
     <main class="wrap">
       <div class="head">
         <div class="stage" #stage>
-          <!-- Mascot cú vẫy tay (canvas, file user gửi 2026-11-26):
-            canvas trong suốt để lộ gradient trời phía sau; animation vẫy
-            cánh + chớp mắt + đồng tử chạy bằng JS (waving-owl.ts), bỏ hop
-            CSS cũ. Reduced-motion → 1 frame tĩnh. -->
-          <canvas
-            #owlCanvas
-            class="owl-canvas"
-            width="210"
-            height="200"
+          <!-- Mascot SVG theo điểm (user gửi 2026-11-27): <5 →
+            result-mascot-low.svg (0-5.svg, cú mặt buồn), ≥5 →
+            result-mascot-high.svg (9-10.svg, cú reo hò + confetti).
+            Ảnh tĩnh + bob CSS nhẹ; reduced-motion → tĩnh. -->
+          <img
+            class="mascot-img"
+            [src]="mascotSrc()"
+            alt=""
             aria-hidden="true"
-          ></canvas>
+          />
         </div>
         <p class="cheer">{{ cheer() }}</p>
       </div>
