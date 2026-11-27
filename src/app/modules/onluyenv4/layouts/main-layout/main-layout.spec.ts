@@ -310,6 +310,51 @@ describe('MainLayout', () => {
     });
   });
 
+  /**
+   * Khung thi (`chrome: 'exam'`): màn làm bài / xem kết quả tự vẽ header
+   * navy + footer riêng nên khung PHẢI nhường trọn bề ngang: ẩn sidebars,
+   * khe cột về 0, bỏ đệm `pb-24` (không còn navbar đáy để chừa chỗ).
+   */
+  describe('khung thi (exam chrome)', () => {
+    async function goExam() {
+      const router = TestBed.inject(Router);
+      router.resetConfig([
+        {
+          path: 'thi',
+          children: [],
+          data: { header: { variant: 'none', chrome: 'exam' } },
+        },
+        { path: '**', children: [] },
+      ]);
+      await router.navigateByUrl('/thi');
+      fixture.detectChanges();
+    }
+
+    it('route exam bật isExamChrome, khe cột về 0', async () => {
+      await goExam();
+      expect(component.isExamChrome()).toBe(true);
+      expect(component.columnOffset()).toBe('0px');
+    });
+
+    it('khung thi ẩn sidebars và bỏ đệm pb-24 của cột', async () => {
+      await goExam();
+      const el = fixture.nativeElement as HTMLElement;
+      expect(el.querySelector('app-sidebars')).toBeNull();
+      const column = el.querySelector('div.flex.min-h-screen') as HTMLElement;
+      expect(column).toBeTruthy();
+      expect(column.classList.contains('pb-24')).toBe(false);
+    });
+
+    it('rời route exam thì khung thường trở lại', async () => {
+      await goExam();
+      const router = TestBed.inject(Router);
+      await router.navigateByUrl('/bat-ky');
+      fixture.detectChanges();
+      expect(component.isExamChrome()).toBe(false);
+      expect(component.columnOffset()).toBe('calc(var(--sidebar-width) + 3rem)');
+    });
+  });
+
   describe('bề rộng menu', () => {
     it('đổi theo cờ thu gọn', () => {
       expect(component.navWidth()).toBe('270px');

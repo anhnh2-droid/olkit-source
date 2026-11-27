@@ -1,0 +1,47 @@
+<ol-modal [(isOpen)]="isOpen" title="Bạn muốn nộp bài ngay?" size="base" class="submit-modal-roomy">
+  <div class="flex flex-col items-center gap-3 text-center">
+    <img
+      src="assets/images/onluyenv4/submit-mascot.svg"
+      alt=""
+      aria-hidden="true"
+      class="h-28 w-32 md:h-36 md:w-44"
+    />
+    <p class="text-sm text-body">Bạn vẫn còn thời gian làm bài. Hãy kiểm tra lại trước khi nộp nhé!</p>
+  </div>
+
+  @if (summary(); as s) {
+    <dl
+      class="mt-4 flex flex-col divide-y divide-default overflow-hidden rounded-lg border border-default"
+    >
+      <div class="flex items-center justify-between gap-2 px-4 py-3 text-sm">
+        <dt class="flex items-center gap-2 text-body">
+          <ol-icon name="solar_check_circle_linear" size="base" class="text-fg-brand" />
+          Số câu đã làm
+        </dt>
+        <dd class="font-bold text-heading">{{ s.attempted }}</dd>
+      </div>
+      <div class="flex items-center justify-between gap-2 px-4 py-3 text-sm">
+        <dt class="flex items-center gap-2 text-body">
+          <ol-icon name="solar_minus_circle_linear" size="base" class="text-body-subtle" />
+          Số câu chưa làm
+        </dt>
+        <dd class="font-bold text-fg-danger">{{ s.unAttempted }}</dd>
+      </div>
+      <div class="flex items-center justify-between gap-2 bg-neutral-secondary px-4 py-3 text-sm">
+        <dt class="flex items-center gap-2 text-body">
+          <ol-icon name="solar_document_text_linear" size="base" class="text-fg-brand" />
+          Tổng số câu
+        </dt>
+        <dd class="font-bold text-heading">{{ s.totalQuestion }}</dd>
+      </div>
+    </dl>
+  }
+
+  <div footer>
+    <!-- ol-button không có input class phụ: class đặt lên host chỉ đệm
+         ngoài nút, không đổi padding trong. Nút giữ px-4 mặc định của size
+         base (Stitch: px-5/px-6) — lệch 4–8px, ghi nhận là library gap. -->
+    <ol-button color="secondary" (btnClick)="isOpen.set(false)">Tiếp tục làm bài</ol-button>
+    <ol-button color="brand" (btnClick)="confirm.emit()">Nộp bài</ol-button>
+  </div>
+</ol-modal>

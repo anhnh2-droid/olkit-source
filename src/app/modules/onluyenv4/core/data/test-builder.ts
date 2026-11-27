@@ -18,6 +18,9 @@ import { TestStatus } from '../../shared/models/test.types';
 /** Đề đang làm dở của học sinh mẫu — trùng thẻ "Đề đang làm" ở hero. */
 export const RESUME_TEST_ID = TESTS.resumeTest.testId;
 
+/** Đề mẫu 1 phần — 10 MCQ đầu, chỉ Phần 1 (user chốt Q2 2026-11-20). */
+export const ONE_SECTION_TEST_ID = TESTS.oneSectionTest.testId;
+
 /** Trạng thái đề đã đổi trong phiên (bắt đầu, nộp) — store truyền vào. */
 export type StatusOverrides = ReadonlyMap<string, TestStatus>;
 
@@ -41,17 +44,24 @@ function buildTest(subjectId: string, index: number): TestItem {
   const province = TESTS.provinces[index % TESTS.provinces.length];
   const school = TESTS.schools[index % TESTS.schools.length];
   const isResume = testId === RESUME_TEST_ID;
+  const isOneSection = testId === ONE_SECTION_TEST_ID;
   return {
     testId,
     title: isResume
       ? TESTS.resumeTest.title
-      : `${titlePrefix(group.name)} - THPT ${school} - ${province.cityName} năm 25-26`,
+      : isOneSection
+        ? TESTS.oneSectionTest.title
+        : `${titlePrefix(group.name)} - THPT ${school} - ${province.cityName} năm 25-26`,
     subjectId,
-    duration: TESTS.durations[index % TESTS.durations.length],
+    duration: isOneSection
+      ? TESTS.oneSectionTest.duration
+      : TESTS.durations[index % TESTS.durations.length],
     status: baseStatus(testId, index),
     hashtags: isResume
       ? TESTS.resumeTest.hashtags
-      : [`tinh:${province.cityId}`, `nhom:${group.code}`],
+      : isOneSection
+        ? TESTS.oneSectionTest.hashtags
+        : [`tinh:${province.cityId}`, `nhom:${group.code}`],
     isAccess: true,
   };
 }

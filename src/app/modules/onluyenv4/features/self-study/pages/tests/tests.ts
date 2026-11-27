@@ -118,13 +118,15 @@ export class Tests {
   }));
 
   /**
-   * Lớp của lưới thẻ. Đang chọn "Bảng" thì lưới ẩn từ 640px (bảng hiện thay),
-   * hẹp hơn thì lưới vẫn hiện. Gộp một chuỗi vì `[class.@[640px]:hidden]`
-   * không dùng được — Angular cắt tên class ở ký tự đặc biệt.
+   * Lớp của lưới thẻ. Màn bé cũng 2 cột (quyết 2026-11-25): base `grid-cols-2`,
+   * 3 cột từ 700px bề ngang khối. Đang chọn "Bảng" thì lưới ẩn từ 640px
+   * (bảng hiện thay), hẹp hơn thì lưới vẫn hiện. Gộp một chuỗi vì
+   * `[class.@[640px]:hidden]` không dùng được — Angular cắt tên class ở ký tự
+   * đặc biệt.
    */
   readonly gridClasses = computed(
     () =>
-      'grid content-start grid-cols-1 gap-3 @[440px]:grid-cols-2 @[700px]:grid-cols-3' +
+      'grid content-start grid-cols-2 gap-3 @[700px]:grid-cols-3' +
       (this.filters().view === 'table' ? ' @[640px]:hidden' : ''),
   );
 

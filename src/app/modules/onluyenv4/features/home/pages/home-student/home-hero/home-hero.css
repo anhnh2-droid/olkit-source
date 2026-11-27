@@ -24,21 +24,57 @@
  */
 
 /**
- * Nền gradient hero — GHIM CỨNG hex theo yêu cầu (anh Vinh chốt 2026-09-23).
+ * Nền hero — gradient + bo + bóng (2026-11-26, theo file `H_c_sinh_4.0.html`
+ * user gửi; hero trong file 1024×286).
  *
- * Lấy nguyên từ Figma `hero-bg.svg`: `linearGradient` từ (0.76, 5.50) tới
- * (1016.30, 274.93) trên khung 1026×282, tức nghiêng 14,85° dưới phương
- * ngang — CSS `104.85deg` (CSS lấy 0deg = hướng lên, 90deg = sang phải).
+ * Gradient 120deg #DDEAFC → #C3DAF9 (52%) → #B6D0F6. Bo 32px, bóng xanh
+ * `rgb(20 71 230 / 0.55) 0 18px 32px -22px`.
  *
- * Bốn điểm dừng đúng bằng Figma. Dùng CSS thay vì thẻ `<img>` nền: một phần
- * tử ít hơn, và gradient CSS co giãn theo khung mà không cần `object-fit`.
+ * Trước đây là gradient 104.85deg lấy từ Figma `hero-bg.svg` + ảnh nền SVG
+ * đè lên trên; nay BỎ ảnh nền, gradient CSS này là nền duy nhất (cộng 2
+ * vòng tròn mờ `.hero-circle-1/2` bên dưới).
  *
- * KHÔNG token hoá bốn màu này: chúng chỉ dùng ở một màn, đưa vào `tokens.css`
- * là làm phình hệ thống dùng chung. Thiết kế cũng chưa khai biến màu cho
- * chúng — CÒN NỢ: hỏi thiết kế bổ sung biến.
+ * GHIM CỨNG hex như trước: các màu này chỉ dùng ở một màn, chưa có token.
  */
 .hero-stage {
-  background-image: linear-gradient(104.85deg, #dbedfe 0%, #e1f0fe 31%, #bae1fe 59%, #a2d6fd 93%);
+  background-image: linear-gradient(120deg, #ddeafc 0%, #c3daf9 52%, #b6d0f6 100%);
+  border-radius: 32px;
+  box-shadow: rgb(20 71 230 / 0.55) 0 18px 32px -22px;
+}
+
+/**
+ * Hai vòng tròn mờ trang trí trong hero (2026-11-26, theo file
+ * `H_c_sinh_4.0.html` user gửi — hero trong file 1024×286).
+ *
+ * Kích thước theo PHẦN TRĂM bề ngang hero (31,25% ≈ 320/1024;
+ * 25,4% ≈ 260/1024) + `aspect-ratio: 1` nên co giãn cùng hero, không
+ * hard-code px theo 1024px. Vị trí tràn ra ngoài hai góc; `overflow: hidden`
+ * của `.hero-stage` cắt phần thừa nên không gây tràn ngang ở màn hẹp.
+ *
+ * `top`/`bottom` dùng `clamp()` theo `vw`: ở 1440px cho đúng −120px/−130px
+ * như file, ở màn hẹp thu lại để vòng không trồi hẳn ra ngoài hero.
+ * Độ mờ thấp (0,12 / 0,10) nên chữ đè lên vẫn đọc rõ.
+ */
+.hero-circle-1 {
+  position: absolute;
+  right: -8.8%;
+  top: clamp(-130px, -8.5vw, -35px);
+  width: 31.25%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(38 132 252 / 0.12);
+  pointer-events: none;
+}
+
+.hero-circle-2 {
+  position: absolute;
+  left: -6.8%;
+  bottom: clamp(-140px, -9vw, -40px);
+  width: 25.4%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(108 99 240 / 0.1);
+  pointer-events: none;
 }
 
 /* Cú mèo nhấp nhô + nghiêng nhẹ. Bản đầu chỉ nhấp nhô 7px trên tổng chiều
@@ -107,52 +143,6 @@
   }
 }
 
-/**
- * Mép TRÊN của ảnh trang trí phải tan dần, không cắt ngang.
- *
- * `hero-bg.png` ĐỤC 100% — đo 285.417/285.417 pixel, không một pixel trong
- * suốt — và **bốn góc của nó là TRẮNG**: Figma xuất kèm khung bo góc của hero,
- * phần nằm ngoài bán kính thành nền trắng.
- *
- * Với `object-cover` bốn góc ảnh trùng bốn góc hero nên `overflow-hidden` cắt
- * mất, không ai thấy. Với `object-contain` ảnh chỉ còn là dải đáy, nên HAI GÓC
- * TRÊN của nó rơi vào giữa hero thành hai vệt trắng.
- *
- * Đo ngày 2026-09-24: so hai hàng pixel cách mép ảnh 3px, đã ẩn chữ. Chỗ lệch
- * nhất luôn nằm sát mép PHẢI — xanh (162,214,253) bên trên, trắng
- * (255,255,255) bên dưới, lệch tới 93/255 ở cửa sổ 1280.
- *
- * Phép đo này ban đầu SAI: quên ẩn chữ nên "chỗ lệch nhất" toàn là màu glyph
- * (28,39,76 là màu tiêu đề), chỉ vào giữa hero chứ không vào mép ảnh.
- *
- * Tan dần 14% đầu vừa xoá được hai góc trắng (rộng ~7px, tức ~3% chiều cao
- * dải) vừa nối liền ảnh với gradient CSS bên trên.
- *
- * ĐIỀU KIỆN để mask có tác dụng: hộp của thẻ `<img>` phải TRÙNG ảnh đã vẽ.
- *
- * Bản đầu để `inset-0 h-full w-full object-contain`, tức hộp cao bằng cả hero
- * còn ảnh chỉ chiếm dải đáy. Mask phủ theo HỘP nên 14% của nó rơi ở đỉnh hero,
- * cách mép ảnh rất xa — đo trước và sau ra số giống hệt từng chữ số, mask khai
- * đúng trong `getComputedStyle` mà không đổi được gì.
- *
- * Nay dưới 1000px dùng `inset-x-0 bottom-0 w-full`: preflight của Tailwind cho
- * `img { height: auto }` nên ảnh tự giữ tỷ lệ và hộp trùng đúng ảnh. Không cần
- * `object-fit` nữa. Từ 1000px mới quay lại `top-0 h-full object-cover`.
- *
- * Từ 1000px trở lên bỏ mask: ở đó ảnh phủ kín khung, mép trên nằm ngoài vùng
- * nhìn, mask chỉ làm nhạt mất phần mây phía trên.
- */
-.hero-decor {
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 14%);
-}
-
-@container (min-width: 1000px) {
-  .hero-decor {
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-}
 
 /**
  * Cuốn sách tím cạnh tên học sinh.

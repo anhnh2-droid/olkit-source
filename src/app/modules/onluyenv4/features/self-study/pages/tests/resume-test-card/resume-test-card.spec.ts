@@ -6,7 +6,7 @@ import { TestSessionStore } from '../../../../../core/services/test-session.stor
 import { ResumeTestCard } from './resume-test-card';
 
 describe('ResumeTestCard', () => {
-  /** Đề đang làm của học sinh mẫu — 13/22 câu, lấy thẳng từ store. */
+  /** Đề đang làm của học sinh mẫu — 13/24 câu, lấy thẳng từ store. */
   let resume: ResumeTest;
 
   beforeEach(() => {
@@ -27,19 +27,19 @@ describe('ResumeTestCard', () => {
 
   const bar = (el: HTMLElement) => el.querySelector('[role="progressbar"]') as HTMLElement;
 
-  it('đối chứng dương: hiện môn, số phút còn lại, tên đề và "13/22 câu"', () => {
+  it('đối chứng dương: hiện môn, số phút còn lại, tên đề và "13/24 câu"', () => {
     const text = render().nativeElement.textContent as string;
     expect(text).toContain('Đề đang làm');
     expect(text).toContain(resume.subjectName);
     expect(text).toContain(`${resume.remainingMinutes}`);
     expect(text).toContain(resume.title);
-    expect(text).toContain('13/22 câu');
+    expect(text).toContain('13/24 câu');
   });
 
-  it('thanh tiến độ làm tròn phần trăm câu đã làm: 13/22 → 59', () => {
+  it('thanh tiến độ làm tròn phần trăm câu đã làm: 13/24 → 54', () => {
     const el: HTMLElement = render().nativeElement;
-    expect(bar(el).getAttribute('aria-valuenow')).toBe('59');
-    expect(bar(el).getAttribute('aria-label')).toBe('13/22 câu');
+    expect(bar(el).getAttribute('aria-valuenow')).toBe('54');
+    expect(bar(el).getAttribute('aria-label')).toBe('13/24 câu');
   });
 
   it('đề chưa có câu nào (total 0) thì tiến độ 0, không chia cho 0', () => {

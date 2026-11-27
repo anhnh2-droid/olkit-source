@@ -1,0 +1,177 @@
+<!--
+  Xem kết quả chi tiết — Stitch SC06 (Q1: CHỈ lưới sidebar, KHÔNG footer).
+  Top bar sáng + sidebar trái + cột chi tiết (chip lọc dính dưới top bar,
+  tiêu đề phần, từng câu). Mobile: thẻ tóm tắt + nút "Xem thống kê" mở
+  sidebar. Sidebar dính khi cuộn trên desktop, xếp dưới thẻ tóm tắt ở màn hẹp.
+  Hàng lọc câu (chip lọc Q14) khôi phục 2026-11-26 theo yêu cầu user
+  (đã bỏ 2026-11-25, user đổi ý) — nhãn "Bỏ qua" thay "Chưa làm".
+-->
+<div class="flex flex-col">
+  @if (result(); as r) {
+    <header
+      class="sticky top-0 z-30 -mx-4 -mt-4 border-b border-default bg-neutral-primary"
+    >
+      <div
+        class="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between gap-2 px-4 md:px-6"
+      >
+        <button
+          type="button"
+          class="inline-flex h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-md px-3 text-body transition-colors hover:bg-neutral-tertiary hover:text-heading"
+          (click)="exit()"
+        >
+          <ol-icon name="solar_alt_arrow_left_linear" size="base" />
+          <span class="text-sm font-medium">Quay lại</span>
+        </button>
+        <h1 class="min-w-0 flex-1 truncate text-center text-base font-bold text-heading">
+          {{ r.title }}
+        </h1>
+        <span class="hidden w-20 shrink-0 sm:block" aria-hidden="true"></span>
+      </div>
+    </header>
+
+    <div
+      class="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-start gap-6 px-4 py-6 md:px-6 lg:grid-cols-12"
+    >
+      <!-- Thẻ tóm tắt thu gọn trên mobile (Stitch SC06, Q14). -->
+      <section
+        class="flex items-center justify-between gap-2 rounded-md border border-default bg-neutral-primary p-4 lg:hidden"
+      >
+        <div class="text-sm font-medium tabular-nums text-heading">
+          <span class="font-bold text-fg-brand">{{ summaryCounts().score10 }} / 10</span>
+          · Đúng {{ summaryCounts().correct }} · Sai {{ summaryCounts().wrong }} · Chưa làm
+          {{ summaryCounts().unanswered }}
+        </div>
+        <button
+          type="button"
+          class="shrink-0 cursor-pointer text-xs font-medium text-fg-brand hover:underline"
+          (click)="toggleMobileStats()"
+        >
+          {{ mobileStatsOpen() ? 'Ẩn thống kê' : 'Xem thống kê' }}
+        </button>
+      </section>
+
+      @if (sidebarModel(); as model) {
+        <app-result-sidebar
+          class="lg:col-span-3 lg:sticky lg:top-20 lg:block lg:self-start"
+          [class.hidden]="!mobileStatsOpen()"
+          [model]="model"
+          [currentStepId]="currentStepId()"
+          [dimStepIds]="dimStepIds()"
+          (select)="scrollTo($event)"
+        />
+      }
+
+      <main class="flex min-w-0 flex-col gap-4 lg:col-span-9">
+        <!-- Chip lọc câu dính dưới top bar (Stitch SC06, Q14). -->
+        <div class="sticky top-16 z-20 bg-neutral-secondary py-2">
+          <div
+            class="flex items-center gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            role="group"
+            aria-label="Lọc câu hỏi"
+          >
+            <button
+              type="button"
+              class="h-9 shrink-0 cursor-pointer whitespace-nowrap rounded-full px-4 text-xs font-medium"
+              [class]="
+                filter() === 'all'
+                  ? 'bg-brand text-white'
+                  : 'border border-default bg-neutral-primary text-body hover:bg-neutral-tertiary'
+              "
+              [attr.aria-pressed]="filter() === 'all'"
+              (click)="setFilter('all')"
+            >
+              Tất cả ({{ filterCounts().all }})
+            </button>
+            <button
+              type="button"
+              class="h-9 shrink-0 cursor-pointer whitespace-nowrap rounded-full px-4 text-xs font-medium"
+              [class]="
+                filter() === 'correct'
+                  ? 'bg-brand text-white'
+                  : 'border border-default bg-neutral-primary text-body hover:bg-neutral-tertiary'
+              "
+              [attr.aria-pressed]="filter() === 'correct'"
+              (click)="setFilter('correct')"
+            >
+              Câu đúng ({{ filterCounts().correct }})
+            </button>
+            <button
+              type="button"
+              class="h-9 shrink-0 cursor-pointer whitespace-nowrap rounded-full px-4 text-xs font-medium"
+              [class]="
+                filter() === 'wrong'
+                  ? 'bg-brand text-white'
+                  : 'border border-default bg-neutral-primary text-body hover:bg-neutral-tertiary'
+              "
+              [attr.aria-pressed]="filter() === 'wrong'"
+              (click)="setFilter('wrong')"
+            >
+              Câu sai ({{ filterCounts().wrong }})
+            </button>
+            <button
+              type="button"
+              class="h-9 shrink-0 cursor-pointer whitespace-nowrap rounded-full px-4 text-xs font-medium"
+              [class]="
+                filter() === 'unanswered'
+                  ? 'bg-brand text-white'
+                  : 'border border-default bg-neutral-primary text-body hover:bg-neutral-tertiary'
+              "
+              [attr.aria-pressed]="filter() === 'unanswered'"
+              (click)="setFilter('unanswered')"
+            >
+              Bỏ qua ({{ filterCounts().unanswered }})
+            </button>
+            <button
+              type="button"
+              class="h-9 shrink-0 cursor-pointer whitespace-nowrap rounded-full px-4 text-xs font-medium"
+              [class]="
+                filter() === 'flagged'
+                  ? 'bg-brand text-white'
+                  : 'border border-default bg-neutral-primary text-body hover:bg-neutral-tertiary'
+              "
+              [attr.aria-pressed]="filter() === 'flagged'"
+              (click)="setFilter('flagged')"
+            >
+              Đã đánh dấu ({{ filterCounts().flagged }})
+            </button>
+          </div>
+        </div>
+
+        @for (q of visibleQuestions(); track q.stepId) {
+          @if (isSectionStart(q)) {
+            <div class="flex flex-wrap items-center gap-2">
+              <!-- Đề 1 phần (2026-11-26, user chốt): ẩn pill tên phần, chỉ giữ
+                   caption hướng dẫn (không phải tên phần). Đề nhiều phần giữ nguyên. -->
+              @if (!singleSection()) {
+                <span
+                  class="rounded-md bg-brand-soft px-3 py-1 text-sm font-bold text-fg-brand-strong"
+                  >{{ sectionLabel(q).label }}</span
+                >
+              }
+              <span class="text-xs text-body-subtle">{{ sectionLabel(q).hint }}</span>
+            </div>
+          }
+          <app-question-view
+            mode="review"
+            scrollMt="scroll-mt-36"
+            [question]="q"
+            [selectedId]="q.userOptionId[0] ?? ''"
+            [flagged]="flaggedByStep().has(q.stepId)"
+            (report)="openReport(q)"
+          />
+        }
+      </main>
+    </div>
+  } @else {
+    <div class="@container mx-auto w-full max-w-5xl">
+      <app-page-state
+        state="empty"
+        emptyIcon="solar:document-text-bold-duotone"
+        emptyTitle="Chưa có kết quả"
+        emptyDescription="Bạn chưa nộp bài này trong phiên này. Nộp bài rồi quay lại đây để xem kết quả."
+      />
+    </div>
+  }
+</div>
+
+<app-report-question-modal [(isOpen)]="reportOpen" (send)="sendReport($event)" />

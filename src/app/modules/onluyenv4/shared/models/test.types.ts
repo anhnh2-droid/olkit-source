@@ -74,6 +74,10 @@ export enum StepStatus {
 export interface TestInfo {
   testId: string;
   title: string;
+  /** Môn của đề — hiện ở header thi ("Toán | Ngày thi: …"). */
+  subjectName: string;
+  /** Ngày thi, dạng dd/MM/yyyy — từ mốc bắt đầu phiên. */
+  examDate: string;
   /** Thời lượng, **PHÚT**. */
   duration: number;
   countQuestion: number;
@@ -88,13 +92,33 @@ export interface SidebarQuestion {
   index: number;
   stepId: string;
   status: StepStatus;
+  /** Phần thi chứa câu — footer liệt kê 1 hàng nhóm ô theo phần. */
+  sectionId: string;
+  sectionName: string;
 }
 
-/** Dạng câu — lượt này chỉ hỗ trợ `SingleChoice`. */
+/** Dạng câu — `SingleChoice` trắc nghiệm 1 đáp án, `TrueFalse` Đúng/Sai từng ý. */
 export enum AnswerType {
   SingleChoice = 0,
   TrueFalse = 1,
   Essay = 3,
+}
+
+/** Một phần thi — đề mẫu có 2 phần (Phần 1 trắc nghiệm, Phần 2 Đúng/Sai). */
+export interface TestSection {
+  id: string;
+  name: string;
+}
+
+/** Một ý trong câu Đúng/Sai. */
+export interface TrueFalseStatement {
+  id: string;
+  /** HTML nội dung ý. */
+  content: string;
+  /** Đáp án đúng — chỉ có ở màn kết quả (withKey), không lộ khi làm bài. */
+  correct?: boolean;
+  /** Lựa chọn của học sinh — null = chưa trả lời ý này. */
+  userAnswer: boolean | null;
 }
 
 export interface QuestionOption {
@@ -113,11 +137,25 @@ export interface QuestionDetail {
   totalStep: number;
   /** Mã câu hiển thị. */
   numberQuestion: number;
+  /** Phần thi chứa câu này. */
+  sectionId: string;
+  sectionName: string;
   /** HTML đề bài. */
   question: string;
   typeAnswer: AnswerType;
   options: QuestionOption[];
   userOptionId: string[];
+  /** Số điểm của câu — ảnh mẫu: mỗi câu 2 điểm. */
+  points: number;
+  /** Điểm đạt được của câu — chỉ có ở snapshot kết quả. MCQ: đúng = đủ điểm,
+      sai = 0; Đúng/Sai: mỗi ý đúng = points / số ý. */
+  earnedPoints?: number;
+  /** Đáp án đúng — chỉ có ở màn kết quả, không lộ khi làm bài. */
+  correctOptionId?: string;
+  /** Lời giải — chỉ có ở màn kết quả. */
+  explanation?: string;
+  /** Các ý — chỉ khi typeAnswer là TrueFalse. */
+  statements?: TrueFalseStatement[];
   /** Epoch GIÂY. Đồng hồ = `endTimeByTest − serverTime`. */
   startTimeByTest: number;
   endTimeByTest: number;
@@ -129,6 +167,43 @@ export interface TestSummary {
   attempted: number;
   unAttempted: number;
   totalQuestion: number;
+}
+
+/** Kết quả một lần nộp — snapshot trong `TestSessionStore`, tải lại trang là mất. */
+export interface TestResult {
+  testId: string;
+  title: string;
+  subjectName: string;
+  /** Ngày thi, dạng dd/MM/yyyy. */
+  examDate: string;
+  questions: QuestionDetail[];
+  /** Các phần thi của đề. */
+  sections: TestSection[];
+  /** Mốc bắt đầu / nộp bài, epoch GIÂY — tính thời gian làm bài. */
+  startedAt: number;
+  submittedAt: number;
+  /** Số câu đúng / tổng số câu. */
+  correct: number;
+  total: number;
+  /** stepId các câu đã đánh dấu lúc làm bài — footer chi tiết tô "đã lưu". */
+  flaggedStepIds: string[];
+  /** Điểm đạt được / tổng điểm. */
+  earnedPoints: number;
+  totalPoints: number;
+}
+
+/** Trạng thái một câu ở màn kết quả — cho vòng tròn số câu dưới footer. */
+export type ReviewCellStatus = 'correct' | 'wrong' | 'unanswered';
+
+/** Một ô vòng tròn số câu ở màn kết quả. */
+export interface ReviewCell {
+  stepId: string;
+  status: ReviewCellStatus;
+  /** Phần thi chứa câu — footer liệt kê 1 hàng nhóm ô theo phần. */
+  sectionId: string;
+  sectionName: string;
+  /** Câu đã đánh dấu lúc làm bài ("đã lưu", user chốt Q1 2026-11-20). */
+  saved: boolean;
 }
 
 /** Báo lỗi một câu — `error`: 0 nội dung · 1 đáp án · 2 hình ảnh · 3 học liệu. */

@@ -13,6 +13,11 @@ export type HeaderVariant = 'full' | 'custom' | 'none';
 
 export interface HeaderConfig {
   variant?: HeaderVariant;
+  /**
+   * Khung thi (`exam`): ẩn menu trái + navbar đáy, màn tự vẽ header/footer
+   * (màn làm bài + xem kết quả). Chỉ dùng kèm `variant: 'none'`.
+   */
+  chrome?: 'exam';
   /** Ô truy cập theo ID (`full`). Mặc định TẮT — chỉ trang chủ bật (2026-10-07). */
   search?: boolean;
   /**

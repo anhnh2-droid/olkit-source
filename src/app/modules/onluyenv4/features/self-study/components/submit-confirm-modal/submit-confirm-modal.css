@@ -1,0 +1,21 @@
+/**
+ * Lề 20px cho riêng modal nộp bài — LỆCH DS CÓ CHỦ Ý (user chốt 2026-11-25,
+ * exam-check: 12px đúng DS nhưng lệch modal hướng dẫn đã chốt 20px).
+ *
+ * Sao chép kỹ thuật của `test-guide-modal.css` (`guide-modal-roomy`): ghi đè
+ * bằng `::ng-deep` scoped dưới class đánh dấu `submit-modal-roomy` đặt trên
+ * chính `<ol-modal>` này — chỉ dialog này đổi, mọi modal khác giữ nguyên
+ * 12px. Ba vùng lấy theo móc ổn định của thư viện: `ol-modal-header > div`
+ * (khung tiêu đề), `div.space-y-4` (thân bài), `[footer-frame]` (khung footer).
+ * Viết thẳng `20px` thay vì `1.25rem` để test unit (jsdom không quy đổi
+ * rem → px) và browser thật đo ra cùng một giá trị.
+ *
+ * Rủi ro đã biết: nếu thư viện đổi cấu trúc template modal, ghi đè sẽ lặng
+ * lẽ mất tác dụng — kiểm tra lại bằng mắt ở browser thật sau mỗi lần nâng
+ * cấp `ol-modal`.
+ */
+:host ::ng-deep .submit-modal-roomy ol-modal-header > div,
+:host ::ng-deep .submit-modal-roomy [role='dialog'] > div > div.space-y-4,
+:host ::ng-deep .submit-modal-roomy [footer-frame] {
+  padding: 20px;
+}
