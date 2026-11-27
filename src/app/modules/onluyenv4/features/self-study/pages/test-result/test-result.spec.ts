@@ -8,6 +8,7 @@ import { TestResult } from './test-result';
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const TEST_ID = 'TOANTHPT-1';
+const ONE_SECTION_TEST_ID = 'TOANTHPT-2';
 
 describe('TestResult', () => {
   let fixture: ComponentFixture<TestResult>;
@@ -15,7 +16,7 @@ describe('TestResult', () => {
   let router: Router;
   let cmp: TestResult;
 
-  function setup(submitted: boolean) {
+  function setup(submitted: boolean, testId: string = TEST_ID) {
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({
       imports: [TestResult],
@@ -24,7 +25,7 @@ describe('TestResult', () => {
         provideRouter([]),
         {
           provide: ActivatedRoute,
-          useValue: { snapshot: { paramMap: convertToParamMap({ testId: TEST_ID }) } },
+          useValue: { snapshot: { paramMap: convertToParamMap({ testId }) } },
         },
       ],
     });
@@ -32,13 +33,13 @@ describe('TestResult', () => {
     vi.spyOn(router, 'navigate').mockResolvedValue(true);
     if (submitted) {
       const store = TestBed.inject(TestSessionStore);
-      store.start(TEST_ID);
-      store.answer(`${TEST_ID}~0`, '3'); // Q0 đúng (240)
-      store.answer(`${TEST_ID}~1`, '0'); // Q1 sai (đúng là B)
+      store.start(testId);
+      store.answer(`${testId}~0`, '3'); // Q0 đúng (240)
+      store.answer(`${testId}~1`, '0'); // Q1 sai (đúng là B)
       // Câu 1 (đúng) và câu 3 (chưa làm) được đánh dấu lúc làm bài.
-      store.toggleFlag(`${TEST_ID}~0`);
-      store.toggleFlag(`${TEST_ID}~2`);
-      store.submit(TEST_ID);
+      store.toggleFlag(`${testId}~0`);
+      store.toggleFlag(`${testId}~2`);
+      store.submit(testId);
     }
     fixture = TestBed.createComponent(TestResult);
     cmp = fixture.componentInstance;
@@ -219,6 +220,26 @@ describe('TestResult', () => {
     fixture.detectChanges();
     expect(cmp.reportOpen()).toBe(true);
     expect(cmp.reportTarget()?.stepIndex).toBe(0);
+  });
+
+  it('đề 1 phần (TOANTHPT-2): màn chi tiết ẨN tên phần — sidebar không tiêu đề nhóm, cột nội dung không pill nhãn phần, chỉ giữ caption hướng dẫn (2026-11-26, user chốt)', () => {
+    setup(true, ONE_SECTION_TEST_ID);
+    expect(el.querySelectorAll('app-question-view')).toHaveLength(10);
+    // Sidebar: 10 ô, không tiêu đề nhóm "Phần 1" / số "X/Y" của phần.
+    const cells = [...sidebar().querySelectorAll('[role="listitem"] button')].map((b) =>
+      b.getAttribute('aria-label'),
+    );
+    expect(cells).toHaveLength(10);
+    expect(sidebar().textContent).not.toContain('Phần');
+    expect(sidebar().textContent).toContain('Danh sách câu hỏi');
+    // Thống kê 7 mục vẫn đủ.
+    expect(statValue('Số câu đúng')).not.toBeNull();
+    expect(statValue('Số câu bỏ qua')).not.toBeNull();
+    // Cột nội dung: không pill "Phần 1: Câu hỏi Trắc nghiệm", chỉ caption hướng dẫn.
+    expect(el.textContent).not.toContain('Phần 1: Câu hỏi Trắc nghiệm');
+    expect(el.textContent).toContain('Hãy chọn một đáp án đúng nhất cho mỗi câu hỏi.');
+    // Chip lọc vẫn đủ với số lượng của đề 1 phần.
+    expect(el.textContent).toContain('Tất cả (10)');
   });
 
   it('nút Quay lại về màn kết quả tổng quan', () => {
