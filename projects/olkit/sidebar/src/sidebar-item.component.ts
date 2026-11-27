@@ -1,8 +1,20 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import {
+  afterEveryRender,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  input,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { CommonModule, NgTemplateOutlet } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { OlIcon } from '@edmicro/olkit-icons';
 import { OlBadge, BadgeColor } from '@edmicro/olkit/badge';
+import { OlSidebar } from './sidebar.component';
+import { SIDEBAR_BADGE_CLASS } from './sidebar-badge';
 
 @Component({
   selector: 'ol-sidebar-item',
@@ -10,8 +22,18 @@ import { OlBadge, BadgeColor } from '@edmicro/olkit/badge';
   imports: [CommonModule, RouterModule, OlIcon, OlBadge, NgTemplateOutlet],
   templateUrl: './sidebar-item.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '[class.collapsed]': 'collapsed()',
+    '[attr.data-collapsed]': 'collapsed() || null',
+  },
 })
 export class OlSidebarItem {
+  /** Nội dung chiếu vào là cha của element injector, nên tìm thấy `ol-sidebar` bọc ngoài. */
+  private readonly sidebar = inject(OlSidebar, { optional: true });
+
+  /** Theo `ol-sidebar` cha; đứng ngoài sidebar thì luôn `false`. */
+  readonly collapsed = computed(() => this.sidebar?.collapsed() ?? false);
+
   readonly routerLink = input<string | any[] | null>(null);
   readonly routerLinkActive = input<string>('active');
   readonly routerLinkActiveOptions = input<{ exact: boolean }>({ exact: false });
@@ -23,13 +45,48 @@ export class OlSidebarItem {
   readonly disabled = input<boolean>(false);
   readonly dot = input<boolean>(false);
 
+  private readonly labelEl = viewChild<ElementRef<HTMLElement>>('nhan');
+  private readonly labelText = signal('');
+
+  /**
+   * Tooltip gốc khi thu gọn — nhãn đã `sr-only` nên rê chuột là cách duy nhất
+   * người nhìn biết mục này là gì.
+   *
+   * Lấy chữ SAU khi render chứ không bind thẳng `nhan.textContent`: lúc thẻ
+   * `<a>` được tính binding, `ngTemplateOutlet` chưa chiếu nhãn vào nên chữ
+   * còn rỗng — đo thử: khởi tạo ở trạng thái thu gọn thì `title=""`, và
+   * OnPush không tính lại nên rỗng mãi.
+   */
+  readonly titleText = computed(() => (this.collapsed() ? this.labelText() || null : null));
+
+  constructor() {
+    afterEveryRender({
+      read: () => {
+        this.labelText.set(this.labelEl()?.nativeElement.textContent?.trim() ?? '');
+      },
+    });
+  }
+
+  protected readonly innerClasses = computed(
+    () => `flex items-center min-w-0 ${this.collapsed() ? 'gap-0' : 'gap-3'}`,
+  );
+
+  /** Thu gọn: `sr-only` chứ KHÔNG `hidden` — nhãn vẫn là tên trợ năng của liên kết. */
+  protected readonly labelClasses = computed(() => (this.collapsed() ? 'sr-only' : 'truncate'));
+
+  protected readonly badgeClasses = computed(() =>
+    this.collapsed() ? `${SIDEBAR_BADGE_CLASS} absolute top-0.5 end-0.5` : SIDEBAR_BADGE_CLASS,
+  );
+
   /**
    * Bo 12px = `--radius-md`. Figma `ol-sidebar-item` (#1149:82699) để `cornerRadius: 12` ở
    * 7/8 variant. `rounded-xl` là 24px, gấp đôi thiết kế.
    */
   readonly itemClasses = computed(() => {
     return [
-      'group flex items-center justify-between gap-3 px-3 py-2.5 text-sm font-medium rounded-md transition-all duration-150',
+      'group flex items-center gap-3 py-2.5 text-sm font-medium rounded-md transition-all duration-150',
+      // Thu gọn: chỉ còn icon ở giữa; `relative` để badge neo vào góc mục.
+      this.collapsed() ? 'relative justify-center px-0' : 'justify-between px-3',
       /**
        * Hover CHỈ áp dụng cho mục KHÔNG active — `not-[.active]:` là bắt buộc,
        * không phải cho gọn.

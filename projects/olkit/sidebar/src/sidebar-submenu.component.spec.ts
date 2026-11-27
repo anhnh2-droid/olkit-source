@@ -5,8 +5,8 @@ import { OlSidebarSubmenu } from './sidebar-submenu.component';
 /**
  * Spec khoá class trạng thái của `ol-sidebar-submenu`.
  *
- * Nút mở nhóm sáng lên khi `active()` HOẶC khi nhóm đang mở (`isOpen()`).
- * `text-body` + `font-medium` gắn vô điều kiện, `text-fg-brand` +
+ * Nút mở nhóm CHỈ sáng lên khi `active()` — mở (`isOpen()`) không phải là
+ * active. `text-body` + `font-medium` gắn vô điều kiện, `text-fg-brand` +
  * `font-semibold` gắn thêm — class trạng thái thắng nhờ thứ tự luật CSS
  * (đo DOM: #2B4182 thắng #4A5565, 600 thắng 500).
  */
@@ -44,11 +44,82 @@ describe('OlSidebarSubmenu — class trạng thái của nút mở nhóm', () =>
     expect(classes()).toContain('font-semibold');
   });
 
-  it('đang mở — cũng sáng lên dù không active', () => {
+  /**
+   * Mở KHÔNG phải active. Trước đây nhóm mở cũng tô nền brand, nên nhóm luôn
+   * mở (`[isOpen]="true"`) trông như mục đang chọn. Mũi tên xoay đã báo mở.
+   */
+  it('đang mở mà không active — KHÔNG tô nền, chỉ xoay mũi tên', () => {
     setInputs({ isOpen: true });
 
-    expect(classes()).toContain('text-fg-brand');
-    expect(classes()).toContain('font-semibold');
+    expect(classes()).not.toContain('active');
+    expect(classes()).not.toContain('bg-brand-soft');
+    expect(classes()).not.toContain('font-semibold');
+    expect(el.querySelector('ol-icon.rotate-90')).toBeTruthy();
+  });
+
+  describe('variant="header"', () => {
+    it('chữ hoa nhỏ, nhạt, đệm dọc gọn; giữ px-3 cho thẳng hàng với mục con', () => {
+      setInputs({ variant: 'header' });
+
+      for (const c of [
+        'uppercase',
+        'text-xs',
+        'py-1.5',
+        'font-medium',
+        'text-body-subtle',
+        'px-3',
+      ]) {
+        expect(classes()).toContain(c);
+      }
+      // ĐỐI CHỨNG: class của bản mặc định phải biến mất, không đè nhau
+      expect(classes()).not.toContain('text-sm');
+      expect(classes()).not.toContain('py-2.5');
+      expect(classes()).not.toContain('text-body');
+    });
+
+    it('giữ hover brand-softer / fg-brand như bản mặc định', () => {
+      setInputs({ variant: 'header' });
+      expect(classes()).toContain('not-[.active]:hover:bg-brand-softer');
+      expect(classes()).toContain('not-[.active]:hover:text-fg-brand');
+    });
+
+    it('không bao giờ tô nền active, kể cả khi active()', () => {
+      setInputs({ variant: 'header', active: true, isOpen: true });
+      expect(classes()).not.toContain('active');
+      expect(classes()).not.toContain('bg-brand-soft');
+    });
+  });
+
+  /** Bản cũ `ml-5 pl-4 pr-1 border-l-2` làm mục con quá hẹp trong sidebar 260px. */
+  it('khối mục con: thụt ms-3 ps-2, viền 1px, ẩn khi đóng', () => {
+    const children = () => [...(el.querySelector(':scope > div > div') as HTMLElement).classList];
+
+    for (const c of ['ms-3', 'ps-2', 'pe-0', 'border-s', 'border-default-subtle']) {
+      expect(children()).toContain(c);
+    }
+    expect(children()).not.toContain('ml-5');
+    expect(children()).not.toContain('border-l-2');
+    expect(children()).toContain('hidden');
+
+    setInputs({ isOpen: true });
+    expect(children()).not.toContain('hidden');
+  });
+
+  it('badge sidebar: không viền, cao 20px, tối thiểu 20px, đệm ngang 4px', () => {
+    setInputs({ badge: 3 });
+    const badge = el.querySelector('ol-badge') as HTMLElement;
+
+    for (const c of [
+      '[&>span]:h-5',
+      '[&>span]:min-w-5',
+      '[&>span]:px-1',
+      '[&>span]:justify-center',
+    ]) {
+      expect([...badge.classList]).toContain(c);
+    }
+    // class tĩnh trên host của chính badge vẫn còn, không bị [class] ghi đè
+    expect([...badge.classList]).toContain('inline-flex');
+    expect([...badge.querySelector('span')!.classList]).toContain('border-transparent');
   });
 
   it('aria-expanded phản ánh đúng trạng thái mở', () => {
@@ -61,13 +132,20 @@ describe('OlSidebarSubmenu — class trạng thái của nút mở nhóm', () =>
   it('không còn tên màu thô ở mọi tổ hợp', () => {
     for (const active of [false, true]) {
       for (const isOpen of [false, true]) {
-        setInputs({ active, isOpen });
-        const rawColors = classes().filter((c) =>
-          /^(?:(?:dark|hover|focus):)*(?:bg|text|border)-(?:gray|red|green|yellow|blue|slate|amber|purple|indigo)-\d{2,3}$/.test(
-            c,
-          ),
-        );
-        expect({ active, isOpen, mauTho: rawColors }).toEqual({ active, isOpen, mauTho: [] });
+        for (const variant of ['default', 'header']) {
+          setInputs({ active, isOpen, variant });
+          const rawColors = classes().filter((c) =>
+            /^(?:(?:dark|hover|focus):)*(?:bg|text|border)-(?:gray|red|green|yellow|blue|slate|amber|purple|indigo)-\d{2,3}$/.test(
+              c,
+            ),
+          );
+          expect({ active, isOpen, variant, mauTho: rawColors }).toEqual({
+            active,
+            isOpen,
+            variant,
+            mauTho: [],
+          });
+        }
       }
     }
   });

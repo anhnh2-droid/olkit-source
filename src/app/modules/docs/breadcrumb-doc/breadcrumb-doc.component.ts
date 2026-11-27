@@ -3,7 +3,12 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { OlBadge } from '@edmicro/olkit/badge'
-import { OlBreadcrumb, OlBreadcrumbItem } from '@edmicro/olkit/breadcrumb'
+import {
+  BREADCRUMB_SIZES,
+  BreadcrumbSize,
+  OlBreadcrumb,
+  OlBreadcrumbItem,
+} from '@edmicro/olkit/breadcrumb';
 import { OlButton } from '@edmicro/olkit/button'
 import { OlButtonGroup } from '@edmicro/olkit/button-group';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
@@ -77,6 +82,14 @@ export class BreadcrumbDocComponent {
       default: 'chevron',
       hint: 'Ký hiệu ngăn giữa các mục',
     },
+    {
+      name: 'size',
+      type: 'select',
+      options: ['xs', 'sm', 'base', 'lg', 'xl'],
+      value: 'base',
+      default: 'base',
+      hint: 'Cỡ chữ, icon, dấu ngăn và khoảng cách đổi cùng nhau',
+    },
     { name: 'contained', type: 'boolean', value: false, default: false },
     /*
      * Hai control dưới đây thuộc `ol-breadcrumb-item`, KHÔNG phải
@@ -124,6 +137,56 @@ export class BreadcrumbDocComponent {
     default: 'Chữ trần, không nền',
     background: 'Có nền — dùng khi đặt trên ảnh hoặc vùng màu',
   };
+
+  // ── Kích thước ─────────────────────────────────────────────────
+  /** Lấy từ `BREADCRUMB_SIZES` — thêm cỡ ở thư viện là ví dụ tự có thêm hàng. */
+  readonly breadcrumbSizes = Object.keys(BREADCRUMB_SIZES) as BreadcrumbSize[];
+
+  readonly sizeHints: Record<BreadcrumbSize, string> = {
+    xs: 'Chữ 10px — chú thích, thẻ nhỏ',
+    sm: 'Chữ 12px — bảng, khung phụ',
+    base: 'Chữ 14px — mặc định, đầu trang',
+    lg: 'Chữ 16px — trang nội dung rộng',
+    xl: 'Chữ 18px — tiêu đề lớn, màn trình chiếu',
+  };
+
+  readonly sizeCode = `<!-- size đặt trên ol-breadcrumb; mọi mục con tự theo -->
+<ol-breadcrumb size="xs">…</ol-breadcrumb>
+<ol-breadcrumb size="sm">…</ol-breadcrumb>
+<ol-breadcrumb>…</ol-breadcrumb>  <!-- base, mặc định -->
+<ol-breadcrumb size="lg">…</ol-breadcrumb>
+
+<ol-breadcrumb size="xl">
+  <ol-breadcrumb-item routerLink="/" icon="home">Trang chủ</ol-breadcrumb-item>
+  <ol-breadcrumb-item routerLink="/luyen-thi">Luyện thi THPT</ol-breadcrumb-item>
+  <ol-breadcrumb-item routerLink="/luyen-thi/toan">Toán 12</ol-breadcrumb-item>
+  <ol-breadcrumb-item [current]="true">Đề thi thử lần 2</ol-breadcrumb-item>
+</ol-breadcrumb>
+
+<!-- Ghi đè riêng một mục: size trên ol-breadcrumb-item thắng cỡ của cha -->
+<ol-breadcrumb size="sm">
+  <ol-breadcrumb-item routerLink="/" icon="home">Trang chủ</ol-breadcrumb-item>
+  <ol-breadcrumb-item [current]="true" size="base">Đề thi thử lần 2</ol-breadcrumb-item>
+</ol-breadcrumb>`;
+
+  readonly sizeTs = `import { Component } from '@angular/core';
+import {
+  BREADCRUMB_SIZES,
+  BreadcrumbSize,
+  OlBreadcrumb,
+  OlBreadcrumbItem,
+} from '@edmicro/olkit/breadcrumb';
+
+@Component({
+  selector: 'app-breadcrumb-size-example',
+  standalone: true,
+  imports: [OlBreadcrumb, OlBreadcrumbItem],
+  templateUrl: './breadcrumb-size-example.component.html',
+})
+export class BreadcrumbSizeExampleComponent {
+  // BREADCRUMB_SIZES là bảng token của từng cỡ (chữ, icon, khoảng cách, đệm)
+  readonly sizes = Object.keys(BREADCRUMB_SIZES) as BreadcrumbSize[];
+}`;
 
   // 1. Default & Background Code & TS
   /**
@@ -395,6 +458,13 @@ export class BreadcrumbWithBadgeExampleComponent {}`;
       description: 'Ký hiệu phân cách giữa các cấp (mặc định mũi tên angle-right).',
     },
     {
+      name: 'size',
+      type: "input<'xs' | 'sm' | 'base' | 'lg' | 'xl'>",
+      default: "'base'",
+      description:
+        'Kích thước: cỡ chữ (10 · 12 · 14 · 16 · 18px), icon, dấu ngăn, khoảng cách giữa các chặng và đệm của variant="background" đổi cùng nhau. base giữ đúng giao diện trước khi có input này. Mọi ol-breadcrumb-item con tự theo, trừ mục có size riêng. Kiểu BreadcrumbSize và bảng token BREADCRUMB_SIZES được xuất từ @edmicro/olkit/breadcrumb.',
+    },
+    {
       name: 'contained',
       type: 'input<boolean>',
       default: 'false',
@@ -457,6 +527,13 @@ export class BreadcrumbWithBadgeExampleComponent {}`;
       type: "'chevron' | 'slash' | 'arrow' | 'dot' | null",
       default: 'null',
       description: 'Dấu phân cách riêng cho mục này, thắng separator của breadcrumb cha.',
+    },
+    {
+      name: 'size',
+      type: "input<'xs' | 'sm' | 'base' | 'lg' | 'xl' | null>",
+      default: 'null',
+      description:
+        'Kích thước riêng cho mục này. Để null thì theo size của ol-breadcrumb cha (đứng ngoài breadcrumb thì là base).',
     },
     {
       name: 'disabled',

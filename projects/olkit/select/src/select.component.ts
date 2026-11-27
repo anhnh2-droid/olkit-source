@@ -454,11 +454,12 @@ export class OlSelect implements ControlValueAccessor {
   readonly paddingStartClass = computed(() => {
     const size = this.resolvedSize();
     const start = this.leftIcon() ? FIELD_ICON_RESERVE_START[size] : FIELD_PADDING_START[size];
-    const padY = this.multiple() ? ` ${multiValuePadY(this.floatingOutlined())}` : '';
+    const padY = this.multiple() ? ` ${multiValuePadY(this.chipsUnderLabel(), size)}` : '';
     return `${start} ${FIELD_ICON_RESERVE_END[size]}${padY}`;
   });
-  private readonly floatingOutlined = computed(
-    () => this.floatingLabel() && this.floatingVariant() === 'outlined',
+  /** Chỉ chip mới cần tránh nhãn nổi — chưa có chip thì placeholder phải đúng tâm như đơn chọn. */
+  private readonly chipsUnderLabel = computed(
+    () => this.floatingLabel() && this.floatingVariant() === 'outlined' && this.hasValue(),
   );
   /** Icon trái và cụm nút phải nằm ở lề theo cỡ, như `ol-input`. */
   protected readonly leftIconPadClass = computed(() => FIELD_PADDING_START[this.resolvedSize()]);
