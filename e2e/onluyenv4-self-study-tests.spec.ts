@@ -61,12 +61,23 @@ test.describe('Tự học › Kiểm tra — danh sách đề', () => {
     await expect(icons).toHaveCount(12);
   });
 
-  test('lọc tỉnh ghi lên đường dẫn và đổi nhãn nút', async ({ page }) => {
-    await page.getByRole('button', { name: /Tỉnh: Mặc định/ }).click();
-    await page.getByText('Hà Nội', { exact: true }).click();
+  test('lọc tỉnh ghi lên đường dẫn, nhãn nút giữ nguyên, chip đã chọn được đánh dấu', async ({
+    page,
+  }) => {
+    // Nhãn lọc TĨNH (QLSP 2026-11-11): nút luôn ghi "Tỉnh thành", không đổi
+    // thành "Tỉnh: <tên>" — trạng thái đã chọn nằm ở chip trong menu.
+    const provinceBtn = page
+      .locator('app-test-filters')
+      .getByRole('button', { name: 'Tỉnh thành' });
+    const haNoiChip = page.locator('ol-checkbox-radio-form', { hasText: /^\s*Hà Nội\s*$/ });
+    await provinceBtn.click();
+    await haNoiChip.click();
     await expect(page).toHaveURL(/province=1/);
-    await expect(page.getByRole('button', { name: /Tỉnh: Hà Nội/ })).toBeVisible();
     await expect(page.locator('app-test-card').first()).toContainText('Hà Nội');
+    await page.keyboard.press('Escape');
+    await expect(provinceBtn).toHaveAccessibleName('Tỉnh thành');
+    await provinceBtn.click();
+    await expect(haNoiChip.locator('input')).toBeChecked();
   });
 
   test('tìm không dấu vẫn ra đề có dấu', async ({ page }) => {
