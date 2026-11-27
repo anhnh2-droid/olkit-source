@@ -7,6 +7,7 @@
   Stitch (fidelity 2026-11-23) — in là hạng mục riêng sau này.
   Hàng lọc câu (chip lọc Q14) khôi phục 2026-11-26 theo yêu cầu user
   (đã bỏ 2026-11-25, user đổi ý) — ô bị lọc ra mờ 40%.
+  Đề 1 phần (2026-11-26, user chốt): ẩn hàng tiêu đề nhóm.
 -->
 <aside class="flex flex-col gap-4 rounded-md border border-default bg-neutral-primary p-5 shadow-xs">
   <div class="border-b border-default pb-4 text-center">
@@ -28,12 +29,17 @@
     <h2 class="text-sm font-semibold text-heading">Danh sách câu hỏi</h2>
     @for (g of grids(); track g.id) {
       <section [attr.aria-label]="g.name">
-        <div class="flex items-baseline justify-between gap-2">
-          <h3 class="text-sm font-bold text-heading">{{ g.name }}</h3>
-          <span class="shrink-0 text-sm font-medium tabular-nums text-fg-success">{{
-            g.count
-          }}</span>
-        </div>
+        <!-- Đề 1 phần (2026-11-26, user chốt): ẩn hàng tiêu đề nhóm
+             (tên phần + số câu đúng phần) — lưới ô hiện thẳng dưới
+             "Danh sách câu hỏi". Đề nhiều phần giữ nguyên. -->
+        @if (grids().length > 1) {
+          <div class="flex items-baseline justify-between gap-2">
+            <h3 class="text-sm font-bold text-heading">{{ g.name }}</h3>
+            <span class="shrink-0 text-sm font-medium tabular-nums text-fg-success">{{
+              g.count
+            }}</span>
+          </div>
+        }
         <div
           class="mt-2 flex flex-wrap gap-1.5"
           role="list"

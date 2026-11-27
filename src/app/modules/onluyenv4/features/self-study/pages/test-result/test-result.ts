@@ -48,6 +48,9 @@ export type ReviewFilter = 'all' | 'correct' | 'wrong' | 'unanswered' | 'flagged
  * tiêu đề phần, từng câu có điểm x/y, trạng thái đúng/sai, lời giải).
  * Hàng lọc câu (chip lọc Q14) khôi phục 2026-11-26 theo yêu cầu user
  * (đã bỏ 2026-11-25, user đổi ý) — nhãn "Bỏ qua" thay "Chưa làm".
+ * Đề 1 phần (2026-11-26, user chốt): màn chi tiết ẩn tên phần — pill
+ * nhãn phần ở cột nội dung + hàng tiêu đề nhóm trong sidebar; caption
+ * hướng dẫn giữ lại.
  * Mobile: thẻ tóm tắt + nút "Xem thống kê" mở sidebar (Q14).
  *
  * Kết quả đọc từ snapshot `TestSessionStore.result()` — chỉ có khi vừa nộp
@@ -282,6 +285,13 @@ export class TestResult implements AfterViewInit, OnDestroy {
     this.reportOpen.set(false);
     this.notify.success('Đã gửi báo lỗi. Cảm ơn bạn!');
   }
+
+  /**
+   * Đề chỉ có 1 phần (2026-11-26, user chốt): màn chi tiết ẩn tên phần —
+   * pill nhãn phần ở cột nội dung + hàng tiêu đề nhóm trong sidebar.
+   * Tính từ số section trong kết quả, không hard-code theo testId.
+   */
+  protected readonly singleSection = computed(() => (this.result()?.sections.length ?? 0) === 1);
 
   /** Câu đầu tiên của một phần trong danh sách ĐANG HIỆN — vẽ tiêu đề phần trước nó (Stitch SC06). */
   isSectionStart(q: QuestionDetail): boolean {

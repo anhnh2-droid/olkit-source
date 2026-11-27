@@ -38,6 +38,31 @@ const MODEL: ResultSidebarModel = {
   ],
 };
 
+/** Đề 1 phần (2026-11-26): chỉ 1 section, 3 câu. */
+const SINGLE_SECTION_MODEL: ResultSidebarModel = {
+  score10: '5.0',
+  sections: [{ id: 's1', name: 'Phần 1', correct: 2, total: 3, earnedPoints: 4, totalPoints: 6 }],
+  stats: [
+    { label: 'Số câu đúng', value: '2' },
+    { label: 'Số câu sai', value: '1' },
+    { label: 'Số câu bỏ qua', value: '0' },
+    { label: 'Thời gian', value: '5 phút' },
+    { label: 'Tốc độ', value: '0.6 câu/phút' },
+    { label: 'Độ chính xác', value: '67%' },
+  ],
+  grids: [
+    {
+      id: 's1',
+      name: 'Phần 1',
+      cells: [
+        { stepId: 't~0', number: 1, status: 'correct' },
+        { stepId: 't~1', number: 2, status: 'wrong' },
+        { stepId: 't~2', number: 3, status: 'correct' },
+      ],
+    },
+  ],
+};
+
 describe('ResultSidebar', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -204,6 +229,23 @@ describe('ResultSidebar', () => {
     expect(cell2.querySelector('span.bg-warning.rounded-full')).not.toBeNull();
     const cell1 = el.querySelectorAll('[role="listitem"]')[0].parentElement as HTMLElement;
     expect(cell1.querySelector('span.bg-warning.rounded-full')).toBeNull();
+  });
+
+  it('đề 1 phần: ẨN hàng tiêu đề nhóm (tên phần + số câu đúng phần), chỉ hiện lưới ô — thống kê + ô vẫn đủ (2026-11-26, user chốt)', () => {
+    const el: HTMLElement = render(SINGLE_SECTION_MODEL).nativeElement;
+    // Không còn chữ "Phần" nào hiện ra (aria-label của section không tính — không phải text hiện).
+    expect(el.textContent).not.toContain('Phần');
+    expect(el.textContent).not.toContain('2/3');
+    // Lưới ô vẫn đủ 3 ô, nhãn trạng thái đúng.
+    const aria = [...el.querySelectorAll('[role="listitem"] button')].map((b) =>
+      b.getAttribute('aria-label'),
+    );
+    expect(aria).toEqual(['Câu 1, đúng', 'Câu 2, sai', 'Câu 3, đúng']);
+    // Thống kê + điểm tổng + tiêu đề danh sách nguyên vẹn.
+    expect(el.textContent).toContain('5.0');
+    expect(el.textContent).toContain('Số câu đúng');
+    expect(el.textContent).toContain('Số câu bỏ qua');
+    expect(el.textContent).toContain('Danh sách câu hỏi');
   });
 
   it('bấm ô trong lưới phát select đúng stepId', () => {
