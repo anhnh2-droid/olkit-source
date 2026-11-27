@@ -1,0 +1,79 @@
+<!--
+  Header thi navy (`bg-brand` = #2B4182) — hai hàng, dính đỉnh, tràn mép cột.
+  Trái: hàng 1 ← · mã hs + chip email; hàng 2: môn (semibold) | tên đề
+  (truncate 1 dòng, KHÔNG còn ngày thi — user 2026-11-23). Hàng 2 thụt
+  `pl-12` (48px = nút back 40 + gap 8) để tên môn thẳng dưới mã hs.
+  Phải (thứ tự): đồng hồ text thường (không box) · toàn màn hình ·
+  Nộp bài (trắng). KHÔNG còn pill trạng thái "Đang trực tuyến" (bỏ 2026-11-23).
+  Hẹp (< sm): mã hs, toàn màn hình ẩn; chip email ẩn dưới lg. Hàng 2 ẩn
+  hẳn dưới sm — header mobile chỉ còn back + đồng hồ + Nộp bài
+  (user 2026-11-23). Đồng hồ căn giữa header ở mobile (absolute
+  left-1/2 -translate-x-1/2 trong hàng relative; về static từ sm — user
+  2026-11-23 17:01). Nút Nộp luôn bật — bấm là mở pop-up xác nhận
+  (quy định mới 2026-11-25: nộp được bất kỳ lúc nào, không còn
+  luật khóa 2/3 / toast nộp sớm Q8 cũ).
+-->
+<header class="bg-brand text-white">
+  <div class="relative flex items-center gap-x-3 px-4 py-2.5 md:px-6">
+    <div class="flex min-w-0 flex-1 flex-col gap-0.5">
+      <div class="flex min-w-0 items-center gap-2">
+        <button
+          type="button"
+          class="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-md text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          [attr.aria-label]="exitLabel()"
+          (click)="exit.emit()"
+        >
+          <ol-icon name="solar_arrow_left_linear" size="base" />
+        </button>
+
+        <span class="hidden shrink-0 text-base font-semibold text-white sm:inline">{{
+          student.code
+        }}</span>
+        <span
+          class="hidden max-w-[10rem] truncate rounded-full border border-brand-200/20 bg-brand-800 px-2.5 py-1 text-xs font-medium text-brand-100 lg:inline"
+          [attr.title]="student.email"
+        >
+          {{ student.email }}
+        </span>
+      </div>
+
+      <p class="hidden min-w-0 items-center gap-1 pl-12 text-xs text-brand-100 sm:flex">
+        <span class="shrink-0 font-semibold">{{ subjectName() }}</span>
+        @if (title()) {
+          <span class="shrink-0" aria-hidden="true">|</span>
+          <span class="min-w-0 flex-1 truncate">{{ title() }}</span>
+        }
+        @if (mode() === 'result') {
+          <span class="shrink-0">· Đã nộp</span>
+        }
+      </p>
+    </div>
+
+    <div class="flex shrink-0 items-center gap-2 sm:gap-3">
+      @if (mode() === 'attempt') {
+        <span
+          class="absolute left-1/2 flex -translate-x-1/2 items-center gap-1.5 text-white sm:static sm:translate-x-0"
+          role="timer"
+          [attr.aria-label]="'Thời gian còn lại ' + clock()"
+        >
+          <ol-icon name="solar_clock_circle_bold" size="base" class="shrink-0 text-white" />
+          <span class="text-base font-bold tabular-nums text-white">{{ clock() }}</span>
+        </span>
+
+        <button
+          type="button"
+          class="hidden size-10 shrink-0 cursor-pointer items-center justify-center rounded-md text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:flex"
+          aria-label="Toàn màn hình"
+          (click)="toggleFullscreen.emit()"
+        >
+          <ol-icon name="solar_maximize_linear" size="base" />
+        </button>
+
+        <ol-button color="tertiary" (btnClick)="submit.emit()">Nộp bài</ol-button>
+      } @else {
+        <span class="text-base font-bold text-white">{{ scoreLabel() }}</span>
+        <ol-button color="tertiary" (btnClick)="exit.emit()">Danh sách đề</ol-button>
+      }
+    </div>
+  </div>
+</header>

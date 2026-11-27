@@ -109,9 +109,9 @@
         </div>
       }
     </div>
-  } @else if (visibleTests().length > 0) {
+  } @else if (displayTests().length > 0) {
     <ul class="trending-rail">
-      @for (test of visibleTests(); track test.id) {
+      @for (test of displayTests(); track test.id) {
         <li class="w-[302px] shrink-0">
           <!--
             Cả thẻ là một nút bấm được, không chỉ riêng chữ "Làm bài".

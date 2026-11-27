@@ -1,0 +1,110 @@
+<!--
+  Dải vòng tròn số câu cố định dưới cùng — cuộn ngang khi nhiều câu.
+  Nhiều phần: nhãn phần + vòng tròn của phần đó nối tiếp nhau trên 1 hàng.
+  Bấm nhãn phần thì tới câu đầu phần đó; bấm một ô thì trang cuộn tới câu đó
+  (`select`); màn kết quả cũng cuộn. Nút mũi tên cuộn dải ±240px; nút
+  "Mở rộng" thay dải thu gọn bằng sheet lưới theo phần (Stitch SC02).
+-->
+<ng-template #pill let-cell>
+  <span class="relative shrink-0">
+    <ol-button
+      role="listitem"
+      [pill]="true"
+      size="sm"
+      [class]="cell.buttonClass"
+      [color]="cell.color"
+      [outline]="cell.outline"
+      [ariaLabel]="cell.label"
+      (btnClick)="select.emit(cell.stepId)"
+    >
+      {{ cell.number }}
+    </ol-button>
+    @if (cell.saved) {
+      <span [class]="cell.dotClass" aria-hidden="true"></span>
+    }
+  </span>
+</ng-template>
+
+<div class="mx-auto flex w-full max-w-[1440px] items-end justify-between gap-1.5 px-3 py-1.5 md:px-6">
+  <!-- Dải thu gọn: mũi tên + vòng tròn cuộn ngang 1 hàng -->
+  @if (!expanded()) {
+    <div class="flex min-w-0 flex-1 items-center gap-1.5">
+      <button
+        type="button"
+        class="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md border border-default bg-neutral-primary text-body hover:bg-neutral-secondary"
+        aria-label="Cuộn danh sách câu sang trái"
+        (click)="scrollStrip(-240)"
+      >
+        <ol-icon name="solar:alt-arrow-left-linear" size="sm" />
+      </button>
+
+      <div
+        #strip
+        class="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        role="list"
+        aria-label="Danh sách câu hỏi"
+      >
+        @for (group of groups(); track group.id) {
+          @if (showLabels()) {
+            <button
+              type="button"
+              class="h-8 shrink-0 cursor-pointer whitespace-nowrap rounded-md bg-brand-soft px-2 text-xs font-medium text-fg-brand-strong hover:bg-brand-softer"
+              [attr.aria-label]="'Tới ' + group.name"
+              (click)="select.emit(group.cells[0].stepId)"
+            >
+              {{ group.name }}
+            </button>
+          }
+          @for (cell of group.cells; track cell.stepId) {
+            <ng-container *ngTemplateOutlet="pill; context: { $implicit: cell }" />
+          }
+        }
+      </div>
+
+      <button
+        type="button"
+        class="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md border border-default bg-neutral-primary text-body hover:bg-neutral-secondary"
+        aria-label="Cuộn danh sách câu sang phải"
+        (click)="scrollStrip(240)"
+      >
+        <ol-icon name="solar:alt-arrow-right-linear" size="sm" />
+      </button>
+    </div>
+  } @else {
+    <!-- Sheet lưới theo phần: mỗi phần một hàng, cuộn dọc tối đa 368px -->
+    <div
+      class="flex max-h-[368px] min-w-0 flex-1 flex-col gap-3 overflow-y-auto py-1"
+      role="list"
+      aria-label="Danh sách câu hỏi theo phần"
+    >
+      @for (group of groups(); track group.id) {
+        <div class="flex flex-wrap items-center gap-1.5">
+          @if (showLabels()) {
+            <span
+              class="mr-1 inline-flex h-8 shrink-0 items-center rounded-md bg-brand-soft px-2 text-xs font-medium text-fg-brand-strong"
+            >
+              {{ group.name }}
+            </span>
+          }
+          @for (cell of group.cells; track cell.stepId) {
+            <ng-container *ngTemplateOutlet="pill; context: { $implicit: cell }" />
+          }
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Nút Mở rộng / Thu gọn — luôn cố định ở góc dưới phải -->
+  <button
+    type="button"
+    class="my-1 inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded-md border border-default bg-neutral-primary px-2.5 text-xs font-medium text-heading hover:bg-neutral-secondary"
+    [attr.aria-label]="expanded() ? 'Thu gọn danh sách câu hỏi' : 'Mở rộng danh sách câu hỏi'"
+    (click)="toggleExpand()"
+  >
+    <ol-icon
+      [name]="expanded() ? 'solar:alt-arrow-down-linear' : 'solar:alt-arrow-up-linear'"
+      size="sm"
+    />
+    {{ expanded() ? 'Thu gọn' : 'Mở rộng' }}
+  </button>
+</div>
