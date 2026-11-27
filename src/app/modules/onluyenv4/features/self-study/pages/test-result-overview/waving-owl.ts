@@ -17,7 +17,10 @@
  *   `?bg=transparent`; ở đây canvas LUÔN trong suốt (chỉ `clearRect`) để
  *   lộ gradient trời + mây/sóng của màn SC05 phía sau.
  * - Kích thước: canvas CSS 210×200 (khớp stage mascot cũ); owl fit theo hộp
- *   nội dung x∈[0,878], y∈[0,814] (kể cả bóng đổ), giữ tỉ lệ, không méo.
+ *   nội dung x∈[0,878], y∈[0,814] (kể cả bóng đổ), giữ tỉ lệ, không méo —
+ *   NHƯNG chừa thêm 18 đơn vị OWL phía trên cho hop/thở (fix cụt tai
+ *   2026-11-26: đỉnh tai ở y=0 OWL, lề trên cũ 1px không đủ cho cú nhún lên
+ *   tới ~17 đơn vị OWL khi vẫy).
  * - Reduced-motion: vẽ 1 frame tĩnh (cánh ở vị trí nghỉ, mắt mở, đồng tử
  *   giữa), không chạy vòng lặp — khớp luật reduced-motion của màn.
  */
@@ -164,6 +167,36 @@ interface OwlItem {
   i: number;
 }
 
+/**
+ * Fit cú vào canvas (đơn vị CSS px) — pure, test được bằng jsdom.
+ *
+ * Hộp tĩnh của cú là x∈[0,878], y∈[0,814] (kể cả bóng đổ; đỉnh tai trái —
+ * điểm cao nhất của hình — nằm đúng y=0 OWL, đo bằng Bezier extrema trên
+ * dữ liệu OWL gốc). Nhưng animation đẩy toàn bộ cú LÊN TRÊN: hop khi vẫy
+ * `lift = −wave.bob` tới −10 đơn vị OWL, thở co dọc quanh chân tới −5.5
+ * đơn vị ở đỉnh tai, mặt nghiêng `faceXf(−0.4)` tới −1.6 đơn vị — tổng
+ * ≈ −17.4 đơn vị (≈ −4.1px ở scale cũ) trong khi lề trên cũ chỉ có 1px
+ * (`L.y = 1`) → đỉnh tai bị cắt phẳng ở mép canvas (cụt tai, 2026-11-26).
+ * File gốc không gặp vì canvas full-viewport, cú chỉ chiếm ≤56% chiều cao.
+ *
+ * Fit theo envelope động: chừa HEAD đơn vị OWL phía trên cho hop/thở/mặt,
+ * đảm bảo ở mọi pha: đỉnh tai ≥ TOP_MIN px và bóng đổ ≤ cssH − BOT_MIN px.
+ */
+export interface OwlFit {
+  /** Tỉ lệ fit (OWL → CSS px). */
+  s: number;
+  /** Gốc trái-trên của hộp cú (873×792) trong canvas, CSS px. */
+  x: number;
+  y: number;
+}
+export function owlFit(cssW: number, cssH: number): OwlFit {
+  const HEAD = 18; // đơn vị OWL chừa trên cho hop (10) + thở (5.5) + mặt (1.6)
+  const TOP_MIN = 3; // px: đỉnh tai không bao giờ chạm mép trên
+  const BOT_MIN = 1; // px: bóng đổ không chạm mép dưới
+  const s = Math.min(cssW / 878, (cssH - TOP_MIN - BOT_MIN) / (814 + HEAD));
+  return { s, x: (cssW - OWL.w * s) / 2, y: TOP_MIN + HEAD * s };
+}
+
 interface WaveAct {
   name: string;
   start: number;
@@ -295,7 +328,11 @@ export class WavingOwl {
     this.resizeObserver = null;
   }
 
-  /** Fit hộp nội dung x∈[0,878], y∈[0,814] (kể cả bóng đổ) vào canvas, giữ tỉ lệ. */
+  /**
+   * Fit hộp nội dung (kể cả bóng đổ) + headroom cho hop/thở vào canvas,
+   * giữ tỉ lệ — xem `owlFit` (đỉnh tai ở y=0 OWL, animation đẩy cú lên tới
+   * ~17 đơn vị OWL; fit hộp tĩnh sát mép sẽ cụt tai).
+   */
   private resize(): void {
     if (!this.ctx) return;
     const cssW = this.canvas.clientWidth || 210;
@@ -303,9 +340,7 @@ export class WavingOwl {
     this.dpr = Math.min(window.devicePixelRatio || 1, 2);
     this.canvas.width = Math.round(cssW * this.dpr);
     this.canvas.height = Math.round(cssH * this.dpr);
-    this.L.s = Math.min(cssW / 878, (cssH - 2) / 814);
-    this.L.x = (cssW - OWL.w * this.L.s) / 2;
-    this.L.y = 1;
+    this.L = owlFit(cssW, cssH);
   }
 
   /** Dựng `items` + thứ tự vẽ từ `OWL.paths` (file gốc). */

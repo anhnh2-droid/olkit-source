@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { waveAngle, WavingOwl } from './waving-owl';
+import { owlFit, waveAngle, WavingOwl } from './waving-owl';
 
 /**
  * Cú vẫy tay (SC05) — port từ file `cu-vay-tay_-_Copy_-_Copy.html` user gửi
@@ -34,6 +34,41 @@ describe('waveAngle', () => {
     expect(on).toBeLessThanOrEqual(1);
     expect(bob).toBeGreaterThan(0);
     expect(bob).toBeLessThanOrEqual(6);
+  });
+});
+
+describe('owlFit', () => {
+  // Đỉnh tai trái ở y=0 OWL; animation đẩy toàn bộ cú lên tới ~17.4 đơn vị
+  // OWL (hop 10 + thở 5.5 + mặt nghiêng 1.6) — fit cũ (lề trên 1px) cắt
+  // phẳng đỉnh tai (cụt tai, 2026-11-26). Fit mới phải chừa đủ headroom.
+  const WORST_UP = 17.4;
+
+  it('canvas 210×200: đỉnh tai ≥ 3px ở pha đẩy lên mạnh nhất, bóng đổ không chạm đáy', () => {
+    const { s, x, y } = owlFit(210, 200);
+    expect(s).toBeCloseTo(196 / 832, 10);
+    expect(y).toBeCloseTo(3 + 18 * s, 10);
+    expect(y - WORST_UP * s).toBeGreaterThanOrEqual(3);
+    expect(y + 814 * s).toBeLessThanOrEqual(199);
+    expect(x).toBeGreaterThanOrEqual(0);
+    expect(x + 878 * s).toBeLessThanOrEqual(210);
+  });
+
+  it('fit giữ tỉ lệ + headroom ở nhiều cỡ canvas', () => {
+    for (const [w, h] of [
+      [210, 200],
+      [420, 400],
+      [105, 100],
+    ] as const) {
+      const { s, x, y } = owlFit(w, h);
+      expect(y - WORST_UP * s).toBeGreaterThanOrEqual(3);
+      // +1e-9: ở cỡ height-bound, y + 814*s = h-1 đúng về toán học
+      // (3 + 832*s) nhưng float cho 99.00000000000001 — không phải tràn thật.
+      expect(y + 814 * s).toBeLessThanOrEqual(h - 1 + 1e-9);
+      expect(x).toBeGreaterThanOrEqual(0);
+      // Hộp fit 878 rộng hơn cú vẽ thật 873 (OWL.w) 2.5 đơn vị mỗi bên:
+      // assert theo mép phải của cú vẽ, không phải mép hộp.
+      expect(x + 873 * s).toBeLessThanOrEqual(w);
+    }
   });
 });
 
