@@ -76,22 +76,19 @@ export class SidebarDocComponent {
     </div>
 
     @for (item of menu; track item.id) {
-      <!-- Dùng thật thì truyền routerLink; ol-sidebar-item không có output nào -->
+      <!-- Dùng thật thì truyền routerLink; ol-sidebar-item không có output nào.
+           Giữ nhãn cả khi thu gọn: sidebar tự ẩn nhãn (sr-only) và hiện tooltip. -->
       <ol-sidebar-item
         [icon]="item.icon"
         [routerLink]="item.route"
         routerLinkActive="active"
-      >
-        @if (!collapsed()) {
-          {{ item.label }}
-        }
-      </ol-sidebar-item>
+      >{{ item.label }}</ol-sidebar-item>
     }
   </ol-sidebar>
 </div>`;
 
   readonly onluyenSidebarTs = `import { Component, signal } from '@angular/core';
-import { OlSidebar } from '@edmicro/olkit/sidebar';
+import { OlSidebar, OlSidebarItem } from '@edmicro/olkit/sidebar';
 
 @Component({
   selector: 'app-vi-du',
@@ -117,6 +114,73 @@ export class ViDuComponent {
     },
   ];
 }`;
+
+  // ── Ví dụ 7: thu gọn — icon ở giữa, nhóm dạng tiêu đề ──────────────
+  readonly compactCollapsed = signal<boolean>(true);
+
+  readonly collapsedSidebarCode = `<div class="h-120">
+  <ol-sidebar
+    class="h-full"
+    [(collapsed)]="collapsed"
+    [showRail]="true"
+    railPlacement="inside"
+    bodyPadding="compact"
+  >
+    <!-- Nhãn vẫn truyền đủ: khi thu gọn sidebar tự ẩn chữ (sr-only, vẫn là
+         tên trợ năng), hiện tooltip title và dời badge lên góc icon. -->
+    <ol-sidebar-submenu label="Học tập" variant="header" [isOpen]="true">
+      <ol-sidebar-item icon="solar:home-smile-bold-duotone" [active]="true">Tổng quan</ol-sidebar-item>
+      <ol-sidebar-item icon="solar:calendar-add-bold-duotone" [badge]="3">Lớp học số</ol-sidebar-item>
+      <ol-sidebar-item icon="solar:notes-bold-duotone" [badge]="12" badgeColor="danger">
+        Bài tập chưa nộp
+      </ol-sidebar-item>
+    </ol-sidebar-submenu>
+
+    <!-- Thu gọn: nút mở nhóm bị ẩn, mục con hiện phẳng dù isOpen là gì -->
+    <ol-sidebar-submenu label="Luyện thi" variant="header" [isOpen]="true">
+      <ol-sidebar-item icon="solar:document-text-bold-duotone" [badge]="2">Đề thi thử THPT</ol-sidebar-item>
+      <ol-sidebar-item icon="solar:cup-star-bold-duotone">Cuộc thi</ol-sidebar-item>
+      <ol-sidebar-item icon="solar:chart-2-bold-duotone">Kết quả học tập</ol-sidebar-item>
+    </ol-sidebar-submenu>
+  </ol-sidebar>
+</div>
+
+<ol-button size="xs" color="secondary" (btnClick)="collapsed.update((v) => !v)">
+  {{ collapsed() ? 'Mở rộng' : 'Thu gọn' }}
+</ol-button>`;
+
+  readonly collapsedSidebarTs = `import { Component, signal } from '@angular/core';
+import { OlButton } from '@edmicro/olkit/button';
+import { OlSidebar, OlSidebarItem, OlSidebarSubmenu } from '@edmicro/olkit/sidebar';
+
+@Component({
+  selector: 'app-vi-du',
+  standalone: true,
+  imports: [OlSidebar, OlSidebarItem, OlSidebarSubmenu, OlButton],
+  templateUrl: './vi-du.component.html',
+})
+export class ViDuComponent {
+  readonly collapsed = signal(true);
+}`;
+
+  // ── Ví dụ 8: submenu variant="header" ────────────────────────────
+  readonly submenuVariantCode = `<!-- default: nút mở nhóm như một mục. MỞ không tô nền — chỉ [active] mới tô. -->
+<ol-sidebar-submenu label="Bài tập" icon="solar:notes-bold-duotone" [isOpen]="true">
+  <ol-sidebar-item [dot]="true">Bài tập về nhà</ol-sidebar-item>
+  <ol-sidebar-item [dot]="true">Bài kiểm tra 15 phút</ol-sidebar-item>
+</ol-sidebar-submenu>
+
+<!-- default + [active]: nhóm đang chứa trang hiện tại -->
+<ol-sidebar-submenu label="Luyện thi" icon="solar:cup-star-bold-duotone" [isOpen]="true" [active]="true">
+  <ol-sidebar-item [dot]="true" [active]="true">Đề thi thử THPT</ol-sidebar-item>
+  <ol-sidebar-item [dot]="true">Đề thi ĐGNL ĐHQG</ol-sidebar-item>
+</ol-sidebar-submenu>
+
+<!-- header: chữ hoa 12px, nhạt, không bao giờ tô nền active -->
+<ol-sidebar-submenu label="Học tập" variant="header" [isOpen]="true">
+  <ol-sidebar-item icon="solar:calendar-add-bold-duotone">Lớp học số</ol-sidebar-item>
+  <ol-sidebar-item icon="solar:lightbulb-bold-duotone">Tự học</ol-sidebar-item>
+</ol-sidebar-submenu>`;
 
   readonly appNavCollapsed = signal<boolean>(false);
   readonly appNavActive = signal<string>('lop-hoc-so');
@@ -721,7 +785,7 @@ export class SidebarHeadersComponent {}`;
 
   readonly sidebarItemStatesTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlSidebarGroup, OlSidebarItem } from '@edmicro/olkit';
+import { OlSidebarGroup, OlSidebarItem } from '@edmicro/olkit/sidebar';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';;
 import { solar_database_linear, solar_sort_linear } from '@edmicro/olkit-icons/solar';
 import { lucide_chart_bar, lucide_chevron_down, lucide_earth, lucide_headphones, lucide_info, lucide_search, lucide_settings, lucide_store } from '@edmicro/olkit-icons/lucide';
@@ -746,7 +810,7 @@ export class SidebarItemStatesComponent {}`;
       type: 'model<boolean>',
       default: 'false',
       description:
-        'Trạng thái thu gọn mini mode của thanh bên (hỗ trợ two-way binding [(collapsed)]).',
+        'Thu gọn còn collapsedWidth (hai chiều [(collapsed)]). Khi thu gọn, các con tự đổi theo qua DI: ol-sidebar-item thành icon căn giữa — nhãn chuyển sang sr-only (vẫn là tên trợ năng), tooltip title hiện nhãn, badge dời lên góc icon; ol-sidebar-submenu ẩn nút mở nhóm và hiện các mục con phẳng, bất kể isOpen. Vì vậy cứ truyền nhãn bình thường, đừng tự bỏ chữ khi thu gọn. Host mang class .collapsed và data-collapsed để CSS nơi dùng bám vào.',
     },
     {
       name: 'width',
@@ -778,6 +842,20 @@ export class SidebarItemStatesComponent {}`;
       default: 'false',
       description:
         'Hiện thanh kéo ở mép phải để thu gọn / mở rộng. Ẩn dưới md — màn hẹp thường thay thanh bên bằng ngăn kéo trượt. Không vẽ khi collapsible=false.',
+    },
+    {
+      name: 'railPlacement',
+      type: "input<'outside' | 'inside'>",
+      default: "'outside'",
+      description:
+        'Vị trí thanh kéo (khi showRail bật). outside: nằm NGOÀI mép phải, sidebar tự chừa thêm 16px (4px hở · vạch 8px · 4px hở). inside: nằm sát TRONG mép, rộng 28px, không chừa khoảng trống — dùng khi layout ngoài không muốn thêm một cột trống cạnh sidebar; đổi lại nút đè lên 28px cuối vùng nội dung.',
+    },
+    {
+      name: 'bodyPadding',
+      type: "input<'default' | 'compact'>",
+      default: "'default'",
+      description:
+        'Đệm vùng cuộn chứa các mục: default = px-3 py-4, compact = p-2. compact hợp với sidebar thu gọn 72px để icon có đủ chỗ ở giữa.',
     },
   ];
 
@@ -817,7 +895,8 @@ export class SidebarItemStatesComponent {}`;
       name: 'badge',
       type: 'input<string | number>',
       default: 'null',
-      description: 'Nội dung huy hiệu đếm bên phải (Figma Badge: 4).',
+      description:
+        'Nội dung huy hiệu đếm bên phải (Figma Badge: 4). Không viền, cao 20px: số một chữ số thành hình tròn, từ hai chữ số giãn thành viên thuốc. Khi sidebar thu gọn, huy hiệu neo vào góc trên phải của icon.',
     },
     {
       name: 'badgeColor',
@@ -883,13 +962,22 @@ export class SidebarItemStatesComponent {}`;
       name: 'isOpen',
       type: 'model<boolean>',
       default: 'false',
-      description: 'Trạng thái mở/đóng, hai chiều — dùng [(isOpen)] để điều khiển từ ngoài.',
+      description:
+        'Trạng thái mở/đóng, hai chiều — dùng [(isOpen)] để điều khiển từ ngoài. Mở KHÔNG tô nền active (mũi tên xoay 90° đã báo nhóm đang mở). Khi sidebar thu gọn, giá trị này bị bỏ qua: mục con luôn hiện phẳng.',
     },
     {
       name: 'active',
       type: 'input<boolean>',
       default: 'false',
-      description: 'Đánh dấu menu con đang chứa route hiện tại.',
+      description:
+        'Đánh dấu menu con đang chứa route hiện tại — cách DUY NHẤT để nút mở nhóm được tô nền active (brand-soft). Không có tác dụng với variant="header".',
+    },
+    {
+      name: 'variant',
+      type: "input<'default' | 'header'>",
+      default: "'default'",
+      description:
+        'default: nút mở nhóm trông như một mục (icon, chữ 14px). header: nút mở nhóm thành tiêu đề mục — chữ hoa 12px, màu nhạt, không bao giờ tô nền active. Dùng khi nhóm luôn mở và chỉ để đặt tên cho các mục con.',
     },
   ];
 
@@ -898,6 +986,22 @@ export class SidebarItemStatesComponent {}`;
     { name: 'collapsible', type: 'boolean', value: true, default: true },
     { name: 'bordered', type: 'boolean', value: true, default: true },
     { name: 'showRail', type: 'boolean', value: false, default: false },
+    {
+      name: 'railPlacement',
+      type: 'select',
+      options: ['outside', 'inside'],
+      value: 'outside',
+      default: 'outside',
+      hint: 'Chỉ thấy khác khi bật showRail',
+    },
+    {
+      name: 'bodyPadding',
+      type: 'select',
+      options: ['default', 'compact'],
+      value: 'default',
+      default: 'default',
+      hint: 'compact = p-2',
+    },
     { name: 'width', type: 'text', value: '260px', default: '260px' },
     { name: 'collapsedWidth', type: 'text', value: '72px', default: '72px' },
   ];

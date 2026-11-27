@@ -9,7 +9,12 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { OlBreadcrumb, BreadcrumbSeparator } from './breadcrumb.component';
+import {
+  BREADCRUMB_SIZES,
+  BreadcrumbSeparator,
+  BreadcrumbSize,
+  OlBreadcrumb,
+} from './breadcrumb.component';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 
 export type BreadcrumbItemStatus = 'initial' | 'hover' | 'active';
@@ -53,6 +58,8 @@ export class OlBreadcrumbItem {
   readonly status = input<BreadcrumbItemStatus>('initial');
   readonly showSeparator = input<boolean>(true);
   readonly separator = input<BreadcrumbSeparator | null>(null);
+  /** Để trống thì theo `size` của `ol-breadcrumb` cha. */
+  readonly size = input<BreadcrumbSize | null>(null);
 
   /**
    * Chặng không bấm được — ví dụ cấp cha mà người dùng chưa có quyền xem.
@@ -106,6 +113,22 @@ export class OlBreadcrumbItem {
   readonly effectiveSeparator = computed<BreadcrumbSeparator>(() => {
     return this.separator() || this.parentBreadcrumb?.separator() || 'chevron';
   });
+
+  readonly effectiveSize = computed<BreadcrumbSize>(
+    () => this.size() ?? this.parentBreadcrumb?.size() ?? 'base',
+  );
+
+  private readonly sizeTokens = computed(() => BREADCRUMB_SIZES[this.effectiveSize()]);
+
+  /** Cỡ chữ + khoảng cách của nhãn chặng (`a` hoặc `span`). */
+  protected readonly labelSizeClasses = computed(() => {
+    const { gap, text } = this.sizeTokens();
+    return `${gap} ${text}`;
+  });
+  protected readonly itemGap = computed(() => this.sizeTokens().gap);
+  protected readonly iconSize = computed(() => this.sizeTokens().icon);
+  protected readonly separatorTextClass = computed(() => this.sizeTokens().separatorText);
+  protected readonly separatorIconSize = computed(() => this.sizeTokens().separatorIcon);
 
   /**
    * `disabled` phải chặn ở ĐÂY, không chỉ đổi màu: còn sinh thẻ `<a href>` thì

@@ -35,25 +35,31 @@
   title="Thử nhanh ol-sidebar"
   description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
   tag="ol-sidebar"
-  slotContent='<ol-sidebar-item icon="chart-pie" [active]="true">Tổng quan</ol-sidebar-item>
-<ol-sidebar-item icon="users-group">Lớp học số</ol-sidebar-item>
-<ol-sidebar-item icon="wallet" badge="4">Học phí</ol-sidebar-item>'
+  slotContent='<ol-sidebar-submenu label="Học tập" variant="header" [isOpen]="true">
+  <ol-sidebar-item icon="home-smile" [active]="true">Trang chủ</ol-sidebar-item>
+  <ol-sidebar-item icon="notebook" [badge]="3">Bài tập</ol-sidebar-item>
+  <ol-sidebar-item icon="chart-bar">Thống kê</ol-sidebar-item>
+</ol-sidebar-submenu>'
   [controls]="playgroundControls"
   (stateChange)="pgState.set($event)"
 >
-  <div class="h-64 overflow-hidden rounded-md border border-default">
+  <div class="h-80 overflow-hidden rounded-md border border-default">
     <ol-sidebar
       [collapsed]="$any(pgState()['collapsed'])"
       [collapsible]="$any(pgState()['collapsible'])"
       [bordered]="$any(pgState()['bordered'])"
       [showRail]="$any(pgState()['showRail'])"
+      [railPlacement]="$any(pgState()['railPlacement'])"
+      [bodyPadding]="$any(pgState()['bodyPadding'])"
       [width]="$any(pgState()['width'])"
       [collapsedWidth]="$any(pgState()['collapsedWidth'])"
     >
       <!-- `ol-sidebar-item` KHÔNG có input `label`: nhãn đi qua nội dung lồng. -->
-      <ol-sidebar-item icon="home-smile" [active]="true">Trang chủ</ol-sidebar-item>
-      <ol-sidebar-item icon="notebook">Bài tập</ol-sidebar-item>
-      <ol-sidebar-item icon="chart-bar">Thống kê</ol-sidebar-item>
+      <ol-sidebar-submenu label="Học tập" variant="header" [isOpen]="true">
+        <ol-sidebar-item icon="home-smile" [active]="true">Trang chủ</ol-sidebar-item>
+        <ol-sidebar-item icon="notebook" [badge]="3">Bài tập</ol-sidebar-item>
+        <ol-sidebar-item icon="chart-bar">Thống kê</ol-sidebar-item>
+      </ol-sidebar-submenu>
     </ol-sidebar>
   </div>
 </app-doc-playground>
@@ -253,6 +259,94 @@
             </ul>
           </div>
         </div>
+      </div>
+    </div>
+  </app-doc-example>
+
+  <!-- Ví dụ 1b: thu gọn — icon ở giữa, nhóm dạng tiêu đề -->
+  <app-doc-example
+    title="1b. Thu gọn: icon căn giữa, badge ở góc, nhóm hiện phẳng"
+    description="Hành vi mặc định khi [collapsed] bật — không cần input nào thêm. Mục thành icon căn giữa; nhãn chuyển sang sr-only nên vẫn là tên trợ năng của liên kết, rê chuột thấy tooltip title là nhãn; badge neo vào góc icon. Submenu ẩn nút mở nhóm và hiện các mục con phẳng, bất kể isOpen. Mẫu này kèm thanh kéo railPlacement=&quot;inside&quot; (nằm trong mép, không chừa 16px) và bodyPadding=&quot;compact&quot; (p-2)."
+    [htmlCode]="collapsedSidebarCode"
+    [tsCode]="collapsedSidebarTs"
+  >
+    <div class="rounded-lg border border-default bg-neutral-secondary p-6">
+      <div class="mb-4 flex flex-wrap items-center gap-2">
+        <ol-button size="xs" color="secondary" (btnClick)="compactCollapsed.update((v) => !v)">
+          {{ compactCollapsed() ? 'Mở rộng' : 'Thu gọn' }}
+        </ol-button>
+        <span class="text-xs text-body-subtle">
+          hoặc rê chuột vào mép phải bên trong thanh bên để thấy thanh kéo
+        </span>
+      </div>
+
+      <!-- Khung cao cố định: `ol-sidebar` cao 100% của cha. -->
+      <div class="h-120">
+        <ol-sidebar
+          class="h-full"
+          [(collapsed)]="compactCollapsed"
+          [showRail]="true"
+          railPlacement="inside"
+          bodyPadding="compact"
+        >
+          <ol-sidebar-submenu label="Học tập" variant="header" [isOpen]="true">
+            <ol-sidebar-item icon="solar:home-smile-bold-duotone" [active]="true"
+              >Tổng quan</ol-sidebar-item
+            >
+            <ol-sidebar-item icon="solar:calendar-add-bold-duotone" [badge]="3"
+              >Lớp học số</ol-sidebar-item
+            >
+            <ol-sidebar-item icon="solar:notes-bold-duotone" [badge]="12" badgeColor="danger"
+              >Bài tập chưa nộp</ol-sidebar-item
+            >
+          </ol-sidebar-submenu>
+
+          <ol-sidebar-submenu label="Luyện thi" variant="header" [isOpen]="true">
+            <ol-sidebar-item icon="solar:document-text-bold-duotone" [badge]="2"
+              >Đề thi thử THPT</ol-sidebar-item
+            >
+            <ol-sidebar-item icon="solar:cup-star-bold-duotone">Cuộc thi</ol-sidebar-item>
+            <ol-sidebar-item icon="solar:chart-2-bold-duotone">Kết quả học tập</ol-sidebar-item>
+          </ol-sidebar-submenu>
+        </ol-sidebar>
+      </div>
+    </div>
+  </app-doc-example>
+
+  <!-- Ví dụ 1c: submenu variant="header" -->
+  <app-doc-example
+    title="1c. Menu con dạng tiêu đề (variant=&quot;header&quot;)"
+    description="variant=&quot;header&quot; biến nút mở nhóm thành tiêu đề mục: chữ hoa 12px, màu nhạt, không bao giờ tô nền active — dùng khi nhóm luôn mở và chỉ để đặt tên cho các mục con. Với variant mặc định, nhóm đang MỞ không còn được tô nền; chỉ [active] (nhóm chứa trang hiện tại) mới tô. Mục con thụt vào ít hơn, có viền trái 1px."
+    [htmlCode]="submenuVariantCode"
+  >
+    <div class="grid grid-cols-1 gap-4 rounded-lg border border-default bg-neutral-secondary p-6 md:grid-cols-3">
+      <div class="space-y-2 rounded-md border border-default bg-neutral-primary p-2">
+        <p class="px-1 text-2xs font-semibold uppercase text-body-subtle">default · đang mở</p>
+        <ol-sidebar-submenu label="Bài tập" icon="solar:notes-bold-duotone" [isOpen]="true">
+          <ol-sidebar-item [dot]="true">Bài tập về nhà</ol-sidebar-item>
+          <ol-sidebar-item [dot]="true">Bài kiểm tra 15 phút</ol-sidebar-item>
+        </ol-sidebar-submenu>
+      </div>
+
+      <div class="space-y-2 rounded-md border border-default bg-neutral-primary p-2">
+        <p class="px-1 text-2xs font-semibold uppercase text-body-subtle">default · [active]</p>
+        <ol-sidebar-submenu
+          label="Luyện thi"
+          icon="solar:cup-star-bold-duotone"
+          [isOpen]="true"
+          [active]="true"
+        >
+          <ol-sidebar-item [dot]="true" [active]="true">Đề thi thử THPT</ol-sidebar-item>
+          <ol-sidebar-item [dot]="true">Đề thi ĐGNL ĐHQG</ol-sidebar-item>
+        </ol-sidebar-submenu>
+      </div>
+
+      <div class="space-y-2 rounded-md border border-default bg-neutral-primary p-2">
+        <p class="px-1 text-2xs font-semibold uppercase text-body-subtle">header</p>
+        <ol-sidebar-submenu label="Học tập" variant="header" [isOpen]="true">
+          <ol-sidebar-item icon="solar:calendar-add-bold-duotone">Lớp học số</ol-sidebar-item>
+          <ol-sidebar-item icon="solar:lightbulb-bold-duotone">Tự học</ol-sidebar-item>
+        </ol-sidebar-submenu>
       </div>
     </div>
   </app-doc-example>
@@ -812,7 +906,7 @@
 
   <app-doc-example
     title="6. Sidebar Ôn Luyện — thanh kéo thu gọn và màu brand"
-    description="Mẫu dùng thật: thanh kéo nằm NGOÀI sidebar, giữa sidebar và nội dung, hở đều 4px hai bên (showRail tự chừa 16px). Hover nền brand-softer (#F5F8FF), mục đang mở nền brand-soft (#E3EAFF) — không còn gạch mép trái, nền đã đánh dấu đủ rõ. Thanh kéo ẩn dưới md — màn hẹp thường thay sidebar bằng ngăn kéo trượt, và một vạch 8px sát mép rất khó trúng bằng ngón tay."
+    description="Mẫu dùng thật: thanh kéo nằm NGOÀI sidebar, giữa sidebar và nội dung, hở đều 4px hai bên (showRail tự chừa 16px). Hover nền brand-softer (#F5F8FF), mục đang chọn nền brand-soft (#E3EAFF) — không còn gạch mép trái, nền đã đánh dấu đủ rõ. Nhóm menu con đang MỞ không được tô nền; chỉ [active] mới tô. Thanh kéo ẩn dưới md — màn hẹp thường thay sidebar bằng ngăn kéo trượt, và một vạch 8px sát mép rất khó trúng bằng ngón tay."
     [htmlCode]="onluyenSidebarCode"
     [tsCode]="onluyenSidebarTs"
   >
@@ -858,9 +952,9 @@
 
           @for (item of onluyenMenu; track item.id) {
             <!--
-              Nhãn truyền qua `ng-content`, không có input `label`. Khi thu gọn
-              thì bỏ hẳn chữ chứ không ẩn bằng `hidden`: chữ ẩn kiểu đó trình
-              đọc màn hình vẫn đọc, và ô 72px sẽ có chữ tràn ra ngoài.
+              Nhãn truyền qua `ng-content`, không có input `label`. Giữ nhãn cả
+              khi thu gọn: ol-sidebar-item tự chuyển nhãn sang sr-only (vẫn là
+              tên trợ năng) và hiện tooltip title — bỏ chữ thì mất cả hai.
             -->
             <!--
               `ol-sidebar-item` KHÔNG có output nào — nội dung qua `ng-content`,
@@ -873,11 +967,9 @@
               [attr.aria-current]="item.id === onluyenActiveId() ? 'page' : null"
               (click)="onluyenActiveId.set(item.id)"
             >
-              <ol-sidebar-item [icon]="item.icon" [active]="item.id === onluyenActiveId()">
-                @if (!onluyenCollapsed()) {
-                  {{ item.label }}
-                }
-              </ol-sidebar-item>
+              <ol-sidebar-item [icon]="item.icon" [active]="item.id === onluyenActiveId()">{{
+                item.label
+              }}</ol-sidebar-item>
             </button>
           }
         </ol-sidebar>

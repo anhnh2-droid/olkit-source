@@ -29,6 +29,7 @@
     [contained]="$any(pgState()['contained'])"
     [variant]="$any(pgState()['variant'])"
     [separator]="$any(pgState()['separator'])"
+    [size]="$any(pgState()['size'])"
   >
     <!--
       Chặng giữa trỏ `/badge` — một route CÓ THẬT và KHÁC trang hiện tại.
@@ -143,6 +144,46 @@
           <ol-breadcrumb-item href="#">Học sinh</ol-breadcrumb-item>
           <ol-breadcrumb-item [current]="true">Tất cả học sinh</ol-breadcrumb-item>
         </ol-breadcrumb>
+      </div>
+    </div>
+  </app-doc-example>
+
+  <!-- Ví dụ 1b: Kích thước -->
+  <app-doc-example
+    title="1b. Kích thước (size)"
+    description="Năm cỡ xs · sm · base · lg · xl đặt trên ol-breadcrumb — cỡ chữ, icon, dấu ngăn và khoảng cách giữa các chặng đổi cùng nhau, mọi mục con tự theo. base là mặc định và giữ đúng giao diện cũ. Cần một mục khác cỡ thì đặt size ngay trên ol-breadcrumb-item đó."
+    [htmlCode]="sizeCode"
+    [tsCode]="sizeTs"
+  >
+    <div class="p-6 bg-neutral-primary rounded-lg border border-default overflow-x-auto">
+      <div class="space-y-5">
+        @for (size of breadcrumbSizes; track size) {
+          <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
+            <div class="w-56 shrink-0">
+              <code class="text-xs font-semibold text-heading">size="{{ size }}"</code>
+              <p class="text-xs text-body-subtle">{{ sizeHints[size] }}</p>
+            </div>
+            <ol-breadcrumb [size]="size">
+              <ol-breadcrumb-item href="#" icon="home">Trang chủ</ol-breadcrumb-item>
+              <ol-breadcrumb-item href="#">Luyện thi THPT</ol-breadcrumb-item>
+              <ol-breadcrumb-item href="#">Toán 12</ol-breadcrumb-item>
+              <ol-breadcrumb-item [current]="true">Đề thi thử lần 2</ol-breadcrumb-item>
+            </ol-breadcrumb>
+          </div>
+        }
+
+        <div
+          class="flex flex-col gap-2 border-t border-default pt-5 sm:flex-row sm:items-center sm:gap-6"
+        >
+          <div class="w-56 shrink-0">
+            <code class="text-xs font-semibold text-heading">size="sm" + mục cuối size="base"</code>
+            <p class="text-xs text-body-subtle">size trên ol-breadcrumb-item thắng cỡ của cha</p>
+          </div>
+          <ol-breadcrumb size="sm">
+            <ol-breadcrumb-item href="#" icon="home">Trang chủ</ol-breadcrumb-item>
+            <ol-breadcrumb-item [current]="true" size="base">Đề thi thử lần 2</ol-breadcrumb-item>
+          </ol-breadcrumb>
+        </div>
       </div>
     </div>
   </app-doc-example>
