@@ -86,6 +86,14 @@ describe('TestPlayer', { timeout: 20_000 }, () => {
     expect(el.textContent).toContain('Trong mỗi ý a, b, c, d ở mỗi câu, hãy chọn Đúng hoặc Sai.');
   });
 
+  it('đề 1 phần: ẩn pill tên phần ở màn làm bài, chỉ giữ caption hướng dẫn (user chốt 2026-11-27)', () => {
+    setup(TestSessionStore, 'TOANTHPT-2');
+    expect(cmp.details()).toHaveLength(10);
+    expect(el.textContent).not.toContain('Phần 1');
+    expect(el.textContent).not.toContain('Phần 2');
+    expect(el.textContent).toContain('Hãy chọn một đáp án đúng nhất cho mỗi câu hỏi.');
+  });
+
   it('vừa bắt đầu (phút đầu của đề): bấm Nộp → mở pop-up xác nhận ngay, không còn toast nộp sớm (quy định mới 2026-11-25 — bỏ luật khóa 2/3)', async () => {
     setup();
     // Phiên vừa bắt đầu: startTime là "bây giờ", còn gần trọn thời gian.

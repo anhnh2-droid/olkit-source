@@ -177,6 +177,21 @@ describe('QuestionNavigator', () => {
     expect(sectionLabels(el)).toEqual([]);
   });
 
+  it('sheet "Mở rộng" ở đề 1 phần thì không hiện nhãn phần (fix 2026-11-27)', () => {
+    const fixture = render(questions);
+    const el = fixture.nativeElement as HTMLElement;
+    const expand = [...el.querySelectorAll('button')].find((b) =>
+      b.textContent?.includes('Mở rộng'),
+    ) as HTMLButtonElement;
+    expand.click();
+    fixture.detectChanges();
+    const sheet = el.querySelector('[aria-label="Danh sách câu hỏi theo phần"]') as HTMLElement;
+    expect(sheet.textContent).not.toContain('Phần');
+    expect(
+      [...sheet.querySelectorAll('span')].some((s) => s.textContent?.trim() === 'Phần 1'),
+    ).toBe(false);
+  });
+
   it('bấm nhãn phần thì tới câu đầu phần đó', () => {
     const multi = [q(0, StepStatus.Todo), q(1, StepStatus.Doing), q(2, StepStatus.Todo, 's2', 'Phần 2')];
     const fixture = render(multi);
