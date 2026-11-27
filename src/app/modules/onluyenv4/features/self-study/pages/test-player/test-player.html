@@ -31,10 +31,14 @@
         @for (q of details(); track q.stepId) {
           @if (isSectionStart(q)) {
             <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
-              <span
-                class="inline-flex w-fit shrink-0 rounded-md bg-brand-soft px-2.5 py-1 text-sm font-bold text-fg-brand-strong"
-                >{{ sectionLabel(q).label }}</span
-              >
+              <!-- Đề 1 phần (2026-11-27, user chốt): ẩn pill tên phần, chỉ giữ
+                   caption hướng dẫn (không phải tên phần). Đề nhiều phần giữ nguyên. -->
+              @if (!singleSection()) {
+                <span
+                  class="inline-flex w-fit shrink-0 rounded-md bg-brand-soft px-2.5 py-1 text-sm font-bold text-fg-brand-strong"
+                  >{{ sectionLabel(q).label }}</span
+                >
+              }
               <p class="text-xs text-body-subtle">{{ sectionLabel(q).hint }}</p>
             </div>
           }

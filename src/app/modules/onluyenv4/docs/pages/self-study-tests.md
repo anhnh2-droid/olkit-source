@@ -342,7 +342,7 @@ component ol-* (không copy HTML Stitch), giữ logic thật phía dưới.
   nút bookmark pill, "Báo lỗi" text, nhắc "Còn N ý chưa chọn"; tiêu đề phần
   (`shared/utils/section-label.ts`); nút Nộp luôn bấm được, nộp bất cứ lúc nào trước khi hết giờ (luật khóa nộp 2/3 + toast vàng nộp sớm đã bỏ 2026-11-25); rời bài mở
   pop-up "Rời khỏi bài làm?"; footer pill đặc + chấm vàng + ring + nút cuộn/
-  "Mở rộng" sheet theo phần.
+  "Mở rộng" sheet theo phần; đề 1 phần ẩn pill nhãn phần ở màn làm bài + sheet "Mở rộng" (2026-11-27).
 - SC03: nhãn "đã làm/chưa làm", icon linear 20px, hộp số liệu có viền.
 - SC05: làm lại 2026-11-26 theo file `index.html` user gửi (thay pháo hoa + căn giữa dọc Q2): topbar trong suốt + thẻ trắng bo 32px + mascot canvas cú vẫy tay (thay SVG inline + 5 WebP tâm trạng); câu động viên 4 mốc sao (Q17 mới); điểm đổi màu theo mốc (≥8 `#007a55`, ≥6.5 `#2b4182`, ≥5 `#b87a00`, <5 `#ec003f`) + format vi-VN tối đa 2 thập phân, không giữ số 0 cuối; 4 box pastel (cạnh dưới đặc); bảng `<table>` thường, 3 cột Phần thi | Đúng | Sai | Bỏ qua (bỏ cột Tổng số câu, cột "Chưa làm" → "Bỏ qua"; chỉ SC06 còn "Chưa làm") + chỉ số "x/y" cuối thanh (format vi-VN); nút pill 52px 3D (mobile actions sticky đáy); confetti canvas chỉ khi ≥8 điểm; sóng 220px; font Baloo 2 cho nhãn điểm; fix cụt tai 2026-11-27 (`owlFit()` chừa 18 đơn vị OWL headroom, đỉnh tai ≥3px mọi pha, QE26 minY 4–8 @1440/768/390); "Làm lại"
   → pop-up xác nhận → modal hướng dẫn.

@@ -79,11 +79,13 @@
     >
       @for (group of groups(); track group.id) {
         <div class="flex flex-wrap items-center gap-1.5">
-          <span
-            class="mr-1 inline-flex h-8 shrink-0 items-center rounded-md bg-brand-soft px-2 text-xs font-medium text-fg-brand-strong"
-          >
-            {{ group.name }}
-          </span>
+          @if (showLabels()) {
+            <span
+              class="mr-1 inline-flex h-8 shrink-0 items-center rounded-md bg-brand-soft px-2 text-xs font-medium text-fg-brand-strong"
+            >
+              {{ group.name }}
+            </span>
+          }
           @for (cell of group.cells; track cell.stepId) {
             <ng-container *ngTemplateOutlet="pill; context: { $implicit: cell }" />
           }

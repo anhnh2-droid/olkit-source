@@ -394,6 +394,14 @@ export class TestPlayer implements AfterViewInit, OnDestroy {
     );
   }
 
+  /**
+   * Đề chỉ có 1 phần thì ẩn pill tên phần ở màn làm bài (user chốt
+   * 2026-11-27) — tính từ số section trong model, không hard-code testId.
+   */
+  protected readonly singleSection = computed(
+    () => new Set(this.details().map((d) => d.sectionId)).size === 1,
+  );
+
   /** Câu đầu tiên của một phần — vẽ tiêu đề phần trước nó (Stitch SC02). */
   isSectionStart(q: QuestionDetail): boolean {
     const list = this.details();
