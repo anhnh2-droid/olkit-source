@@ -264,8 +264,9 @@ describe('DocPlaygroundComponent', () => {
     it('khai extraImports thì lớp đó vào cả import lẫn imports[]', () => {
       setInputs({ tag: 'ol-button', extraImports: ['OlTooltipDirective'] });
       const ts = pg().generatedTs();
-      expect(ts).toContain("import { OlButton } from '@edmicro/olkit/button'
-import { OlTooltipDirective } from '@edmicro/olkit/tooltip'");
+      expect(ts).toContain(
+        "import { OlButton } from '@edmicro/olkit/button'\nimport { OlTooltipDirective } from '@edmicro/olkit/tooltip'",
+      );
       expect(ts).toContain('imports: [OlButton, OlTooltipDirective]');
     });
 
