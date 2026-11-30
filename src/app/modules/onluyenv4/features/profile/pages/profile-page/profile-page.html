@@ -1,0 +1,157 @@
+<section class="mx-auto flex w-full max-w-[1024px] flex-col gap-4 px-4 pb-10 pt-2 sm:px-6">
+  <h1 class="text-[28px] font-bold leading-tight text-heading">Hồ sơ</h1>
+
+  <!-- Banner navy: avatar + tên + pill lớp + nút "Đổi lớp học". -->
+  <div
+    class="profile-banner relative flex items-center gap-4 overflow-hidden rounded-2xl px-5 py-4 text-white sm:px-6"
+  >
+    <button
+      type="button"
+      class="relative shrink-0 rounded-full"
+      (click)="openDetail()"
+      aria-label="Xem hồ sơ chi tiết"
+    >
+      @if (user().avatarUrl) {
+        <img
+          [src]="user().avatarUrl"
+          alt=""
+          class="h-16 w-16 rounded-full object-cover"
+        />
+      } @else {
+        <span
+          class="flex h-16 w-16 items-center justify-center rounded-full bg-white text-[28px] font-bold text-heading"
+          >{{ initials() }}</span
+        >
+      }
+      <!-- Huy hiệu bút chì đỏ góc dưới phải avatar (theo Figma). -->
+      <span
+        aria-hidden="true"
+        class="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-[#ec003f] text-white ring-2 ring-[#2b4182]"
+      >
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+        </svg>
+      </span>
+    </button>
+    <div class="min-w-0 flex-1">
+      <p class="truncate text-xl font-semibold leading-snug">{{ user().name }}</p>
+      <span
+        class="mt-1.5 inline-flex rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-heading"
+        >{{ user().classLabel }}</span
+      >
+    </div>
+    <ol-button color="yellow" (btnClick)="openClassModal()">Đổi lớp học</ol-button>
+  </div>
+
+  <!-- Hàng "Thanh toán học phí" — chưa có màn đích, bấm báo đang xây dựng. -->
+  <button
+    type="button"
+    (click)="onTuition()"
+    class="flex w-full items-center gap-3 rounded-2xl border border-[#e5e7eb] bg-white px-4 py-4 text-left transition-colors hover:border-brand-300"
+  >
+    <span aria-hidden="true" class="shrink-0 text-body-subtle">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 7H5a2 2 0 0 1 0-4h13v4" />
+        <path d="M3 5v14a2 2 0 0 0 2 2h16a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5" />
+        <circle cx="17" cy="15" r="1.2" fill="currentColor" stroke="none" />
+      </svg>
+    </span>
+    <span class="flex-1 text-[15px] font-medium text-heading">Thanh toán học phí</span>
+    <span aria-hidden="true" class="shrink-0 text-body-subtle">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m9 6 6 6-6 6" />
+      </svg>
+    </span>
+  </button>
+
+  <!-- Section "Gói học tập": dãy thẻ cuộn ngang + mũi tên ‹ ›. -->
+  <section aria-label="Gói học tập" class="mt-1">
+    <h2 class="flex items-center gap-2 text-lg font-bold text-heading">
+      <span aria-hidden="true" class="text-heading">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5Z" />
+          <path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5" />
+        </svg>
+      </span>
+      Gói học tập
+    </h2>
+    <div class="relative mt-3 px-10">
+      <div
+        #packageTrack
+        class="profile-packages flex gap-4 overflow-x-auto pb-1"
+        role="list"
+      >
+        @for (pkg of packages; track pkg.id) {
+          <button
+            type="button"
+            role="listitem"
+            (click)="openPackage(pkg)"
+            class="flex min-w-[210px] flex-1 flex-col rounded-2xl border border-[#e5e7eb] bg-white p-4 text-left transition-colors hover:border-brand-300"
+          >
+            <img [src]="owlSrc" alt="" class="mx-auto h-[104px] w-auto" />
+            <span class="mt-2 text-[15px] font-bold leading-snug text-heading">{{
+              pkg.name
+            }}</span>
+            <span class="mt-2 flex flex-wrap items-center gap-2 text-sm text-body-subtle">
+              Trạng thái:
+              <span
+                class="inline-flex items-center gap-1.5 rounded-full bg-[#ecfdf5] px-2 py-0.5 text-xs font-semibold text-[#15803d]"
+              >
+                <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#22c55e]"></span>
+                {{ statusLabel[pkg.status] }}
+              </span>
+            </span>
+            <span class="mt-1.5 text-sm text-body-subtle">
+              Ngày đăng kí:
+              <b class="font-semibold text-heading">{{ pkg.registeredDate }}</b>
+            </span>
+            <span class="mt-1 text-sm text-body-subtle">
+              Ngày hết hạn:
+              <b class="font-semibold text-heading">{{ pkg.expiryDate }}</b>
+            </span>
+          </button>
+        }
+      </div>
+      <button
+        type="button"
+        class="profile-arrow left-0"
+        (click)="scrollPackages(-1)"
+        aria-label="Xem gói trước"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m15 6-6 6 6 6" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        class="profile-arrow right-0"
+        (click)="scrollPackages(1)"
+        aria-label="Xem gói sau"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m9 6 6 6-6 6" />
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- Hàng "Đổi mật khẩu" — mở modal đổi mật khẩu (tái dùng của menu tài khoản). -->
+  <button
+    type="button"
+    (click)="openPasswordModal()"
+    class="flex w-full items-center gap-3 rounded-2xl border border-[#e5e7eb] bg-white px-4 py-4 text-left transition-colors hover:border-brand-300"
+  >
+    <span aria-hidden="true" class="shrink-0 text-body-subtle">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="11" width="16" height="10" rx="2" />
+        <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+      </svg>
+    </span>
+    <span class="flex-1 text-[15px] font-medium text-heading">Đổi mật khẩu</span>
+    <span aria-hidden="true" class="text-sm font-bold tracking-[0.2em] text-body-subtle">***</span>
+  </button>
+
+  <app-change-class-modal [(isOpen)]="classModalOpen" />
+  <app-package-detail-modal [pkg]="selectedPackage()" [(isOpen)]="packageModalOpen" />
+  <app-account-password-modal [(isOpen)]="passwordModalOpen" />
+</section>

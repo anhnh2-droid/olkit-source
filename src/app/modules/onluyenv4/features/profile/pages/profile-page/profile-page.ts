@@ -1,0 +1,93 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  computed,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { Router } from '@angular/router';
+import { OlButton } from '@edmicro/olkit/button';
+import { ProfileStore } from '../../../../core/services/profile.store';
+import { NotifyService } from '../../../../core/services/notify.service';
+import {
+  PACKAGE_STATUS_LABEL,
+  profileInitials,
+  type StudyPackage,
+} from '../../../../shared/models/profile-data';
+import { AccountPasswordModal } from '../../../../layouts/main-layout/account-password-modal/account-password-modal';
+import { ChangeClassModal } from '../../components/change-class-modal/change-class-modal';
+import { PackageDetailModal } from '../../components/package-detail-modal/package-detail-modal';
+
+/**
+ * Trang Hồ sơ cá nhân — `/onluyenv4/profile`. Figma node 840-10173;
+ * tài liệu `docs/pages/profile.md`.
+ *
+ * Banner navy (tên + pill lớp + nút "Đổi lớp học"), hàng "Thanh toán học phí",
+ * dãy thẻ "Gói học tập" (cuộn ngang + mũi tên ‹ ›) và hàng "Đổi mật khẩu".
+ * Dữ liệu mẫu từ `ProfileStore` (chưa có API).
+ *
+ * Lưu ý thư viện: `ol-carousel` chỉ trình chiếu 1 slide/lần nên KHÔNG dùng
+ * cho dãy 4 thẻ gói (Figma hiện 4 thẻ cùng lúc) — dãy này là hàng cuộn ngang
+ * với 2 nút mũi tên tự cuộn (`scrollPackages`), xem `docs/pages/profile.md`.
+ */
+@Component({
+  selector: 'app-profile-page',
+  standalone: true,
+  imports: [OlButton, AccountPasswordModal, ChangeClassModal, PackageDetailModal],
+  templateUrl: './profile-page.html',
+  styleUrl: './profile-page.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class ProfilePage {
+  private readonly store = inject(ProfileStore);
+  private readonly notify = inject(NotifyService);
+  private readonly router = inject(Router);
+
+  readonly user = this.store.user;
+  readonly packages = this.store.packages;
+  readonly initials = computed(() => profileInitials(this.user().name));
+  readonly statusLabel = PACKAGE_STATUS_LABEL;
+
+  /** Ảnh cú xanh trên thẻ gói — cùng file `guide-mascot.svg` dùng ở modal hướng dẫn. */
+  readonly owlSrc = 'assets/images/onluyenv4/guide-mascot.svg';
+
+  readonly classModalOpen = signal(false);
+  readonly passwordModalOpen = signal(false);
+  readonly packageModalOpen = signal(false);
+  readonly selectedPackage = signal<StudyPackage | null>(null);
+
+  private readonly packageTrack = viewChild<ElementRef<HTMLElement>>('packageTrack');
+
+  openDetail(): void {
+    void this.router.navigate(['/onluyenv4/profile/detail']);
+  }
+
+  openClassModal(): void {
+    this.classModalOpen.set(true);
+  }
+
+  openPasswordModal(): void {
+    this.passwordModalOpen.set(true);
+  }
+
+  openPackage(pkg: StudyPackage): void {
+    this.selectedPackage.set(pkg);
+    this.packageModalOpen.set(true);
+  }
+
+  /** Chưa có màn thanh toán học phí trong app — báo đang xây dựng, không bịa route. */
+  onTuition(): void {
+    this.notify.info('Tính năng đang được xây dựng');
+  }
+
+  /** Cuộn dãy thẻ gói sang trái/phải một thẻ (nút ‹ › hai bên dãy). */
+  scrollPackages(dir: 1 | -1): void {
+    const track = this.packageTrack()?.nativeElement;
+    if (!track) return;
+    const card = track.querySelector<HTMLElement>(':scope > *');
+    const step = (card?.offsetWidth ?? 210) + 16;
+    track.scrollBy({ left: dir * step, behavior: 'smooth' });
+  }
+}
