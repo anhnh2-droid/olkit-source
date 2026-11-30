@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
-import { ProfilePage } from './profile-page';
+import { ProfilePage, packageArrowState } from './profile-page';
 import { ProfileStore } from '../../../../core/services/profile.store';
 import { NotifyService } from '../../../../core/services/notify.service';
 import { PROFILE_USER } from '../../../../shared/models/profile-data';
@@ -25,6 +25,24 @@ describe('ProfilePage', () => {
     fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
+  };
+
+  const track = () => el().querySelector<HTMLElement>('.profile-packages')!;
+  const prevArrow = () =>
+    el().querySelector<HTMLButtonElement>('button[aria-label="Xem gói trước"]');
+  const nextArrow = () =>
+    el().querySelector<HTMLButtonElement>('button[aria-label="Xem gói sau"]');
+  /**
+   * jsdom không đo `scrollWidth`/`clientWidth` thật (luôn 0) nên giả lập
+   * kích thước track rồi phát sự kiện `scroll` để component đo lại.
+   */
+  const setTrackScroll = async (scrollLeft: number, scrollWidth: number, clientWidth: number) => {
+    const t = track();
+    Object.defineProperty(t, 'scrollLeft', { value: scrollLeft, configurable: true });
+    Object.defineProperty(t, 'scrollWidth', { value: scrollWidth, configurable: true });
+    Object.defineProperty(t, 'clientWidth', { value: clientWidth, configurable: true });
+    t.dispatchEvent(new Event('scroll'));
+    await render();
   };
 
   beforeEach(async () => {
@@ -71,14 +89,42 @@ describe('ProfilePage', () => {
     expect([...(badge?.classList ?? [])].some((c) => c.startsWith('ring'))).toBe(false);
   });
 
-  it('nút mũi tên carousel: căn giữa dọc theo ảnh cú (top 68px)', () => {
-    const arrow = el().querySelector('.profile-arrow') as HTMLElement | null;
+  it('nút mũi tên carousel: căn giữa dọc theo ảnh cú (top 68px)', async () => {
+    // jsdom đo track = 0 nên mặc định cả 2 nút ẩn — giả lập dãy cuộn được
+    // (đang ở đầu: chỉ nút › hiện) rồi mới đo vị trí nút.
+    await setTrackScroll(0, 1000, 400);
+    const arrow = nextArrow() as HTMLElement | null;
     expect(arrow).not.toBeNull();
     const cs = getComputedStyle(arrow!);
     expect(cs.top).toBe('68px');
     // Không còn transform căn giữa: jsdom trả '' còn browser thật trả 'none'
     // khi không đặt transform — cả hai đều không chứa translateY.
     expect(cs.transform).not.toContain('translateY');
+  });
+
+  it('packageArrowState: đầu dãy chỉ hiện ›, cuối dãy chỉ hiện ‹, vừa khung ẩn cả 2', () => {
+    expect(packageArrowState(0, 1000, 400)).toEqual({ prev: false, next: true });
+    expect(packageArrowState(300, 1000, 400)).toEqual({ prev: true, next: true });
+    expect(packageArrowState(600, 1000, 400)).toEqual({ prev: true, next: false });
+    expect(packageArrowState(0, 400, 400)).toEqual({ prev: false, next: false });
+    // Ngưỡng làm tròn 2px: lệch 1px vẫn tính là đầu/cuối dãy.
+    expect(packageArrowState(1, 1000, 400)).toEqual({ prev: false, next: true });
+    expect(packageArrowState(599, 1000, 400)).toEqual({ prev: true, next: false });
+  });
+
+  it('nút mũi tên: ở đầu dãy chỉ hiện ›, cuộn tới cuối chỉ hiện ‹', async () => {
+    await setTrackScroll(0, 1000, 400);
+    expect(prevArrow()).toBeNull();
+    expect(nextArrow()).not.toBeNull();
+    await setTrackScroll(600, 1000, 400);
+    expect(prevArrow()).not.toBeNull();
+    expect(nextArrow()).toBeNull();
+  });
+
+  it('nút mũi tên: dãy vừa khung (không cuộn được) thì ẩn cả 2 nút', async () => {
+    await setTrackScroll(0, 400, 400);
+    expect(prevArrow()).toBeNull();
+    expect(nextArrow()).toBeNull();
   });
 
   it('thẻ gói có affordance hover: class profile-package-card (phóng to + shadow + con trỏ)', () => {
