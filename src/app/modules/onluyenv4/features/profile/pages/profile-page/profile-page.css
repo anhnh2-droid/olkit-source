@@ -1,18 +1,20 @@
 /**
  * Trang Hồ sơ — CSS riêng (nhỏ, dưới ngưỡng 8kB của `anyComponentStyle`).
  *
- * - `.profile-banner`: nền navy `#2b4182` + hoạ tiết chevron mờ vẽ bằng SVG
- *   data-URI. Ảnh Figma cho thấy hoạ tiết là các đường zigzag nhạt trên nền
- *   navy (file `Watermarks*.png` đính kèm là hoạ tiết icon giáo dục của một
- *   lớp khác, không phải hoạ tiết trên banner này).
+ * - `.profile-banner`: chỉ giữ shadow xanh của file nền
+ *   (`profile-banner-bg.svg` — gradient nhạt, vòng tròn, sóng; file gốc
+ *   `Background_pro5.svg` của user đã cắt về khung thẻ, bỏ lề + shadow thừa).
+ *   Nền là `<img>` phủ kín banner trong template (stretch theo khung banner),
+ *   bo tròn + `overflow: hidden` của banner giữ mép; pattern chevron navy cũ
+ *   đã bỏ.
  * - `.profile-packages`: ẩn thanh cuộn của dãy thẻ gói (vẫn cuộn bằng tay
  *   và bằng 2 nút mũi tên).
- * - `.profile-arrow`: nút tròn navy ‹ › hai bên dãy thẻ gói.
+ * - `.profile-arrow`: nút tròn TRẮNG ‹ › chồng lên mép trong của dãy thẻ gói
+ *   (căn giữa dọc theo ảnh cú trên thẻ, không che tên gói — căn giữa cả thẻ
+ *   thì nút đè lên dòng tên; xem chú thích ở `top`).
  */
 .profile-banner {
-  background-color: #2b4182;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48' viewBox='0 0 96 48'%3E%3Cpath d='M0 24 L24 0 L48 24 L72 0 L96 24' fill='none' stroke='%23ffffff' stroke-opacity='0.08' stroke-width='1.5'/%3E%3Cpath d='M0 48 L24 24 L48 48 L72 24 L96 48' fill='none' stroke='%23ffffff' stroke-opacity='0.08' stroke-width='1.5'/%3E%3C/svg%3E");
-  background-size: 96px 48px;
+  box-shadow: 0 18px 32px -16px rgba(20, 71, 230, 0.45);
 }
 
 .profile-packages {
@@ -25,7 +27,9 @@
 
 .profile-arrow {
   position: absolute;
-  top: 50%;
+  /* Căn giữa dọc theo ảnh cú trên thẻ: đệm trên track 20px (py-5) + đệm
+     trong thẻ 16px (p-4) + nửa ảnh 52px − nửa nút 20px = 68px. */
+  top: 68px;
   z-index: 10;
   display: flex;
   width: 40px;
@@ -33,15 +37,14 @@
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  background: #2b4182;
-  color: #fff;
-  box-shadow: 0 2px 8px rgba(16, 24, 40, 0.25);
-  transform: translateY(-50%);
+  background: #fff;
+  color: #2b4182;
+  box-shadow: 0 4px 12px rgba(16, 24, 40, 0.25);
   cursor: pointer;
 }
 
 .profile-arrow:hover {
-  background: #22356e;
+  background: #f3f4f6;
 }
 
 /**
@@ -50,9 +53,11 @@
  *
  * - position relative + z-index 10 khi hover: the dang hover noi len
  *   tren 2 the ke (phong to 10% lan vao khe gap-4 16px hai ben).
- * - Track profile-packages da chua dem px-4 py-5 (xem template):
- *   the cao ~270px, phong to lan ~14px moi phia, dem 20px du cho cho
- *   ca phan phong to lan shadow; track overflow-x-auto khong cat mat.
+ * - Track profile-packages chua dem px-4 py-5 + margin am -mx-4 (xem
+ *   template): the cao ~270px, phong to lan ~14px moi phia, dem 20px du
+ *   cho cho ca phan phong to lan shadow; track overflow-x-auto khong cat
+ *   mat. Margin am de mep the dau/cuoi thang le voi banner (dem px-4 van
+ *   giu cho phong to o 2 dau).
  * - prefers-reduced-motion reduce: tat transition + khong phong to
  *   (theo pattern @media cuoi file cua cac component khac trong module).
  */

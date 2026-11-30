@@ -46,8 +46,8 @@ describe('ProfilePage', () => {
 
   afterEach(() => document.querySelector('.ol-overlay-container')?.remove());
 
-  it('đối chứng dương: tiêu đề, banner tên + pill lớp, 4 thẻ gói, 2 hàng', () => {
-    expect(el().querySelector('h1')?.textContent?.trim()).toBe('Hồ sơ');
+  it('đối chứng dương: banner tên + pill lớp, 4 thẻ gói, 2 hàng — không còn h1 "Hồ sơ"', () => {
+    expect(el().querySelector('h1')).toBeNull();
     expect(el().textContent).toContain('Nguyễn Minh Anh');
     expect(el().textContent).toContain('Lớp 12');
     for (const name of [
@@ -67,6 +67,17 @@ describe('ProfilePage', () => {
   it('thẻ gói có affordance hover: class profile-package-card (phóng to + shadow + con trỏ)', () => {
     const card = buttonContaining('Free School');
     expect(card?.classList.contains('profile-package-card')).toBe(true);
+  });
+
+  it('bấm avatar: mở pop-up Hồ sơ chi tiết (không còn sang trang riêng)', async () => {
+    const avatar = el().querySelector(
+      'button[aria-label="Xem hồ sơ chi tiết"]',
+    ) as HTMLButtonElement | null;
+    avatar?.click();
+    await render();
+    expect(dialog()?.textContent).toContain('Hồ sơ chi tiết');
+    expect(dialog()?.textContent).toContain('Tên hiển thị');
+    expect(dialog()?.textContent).toContain('Lưu thay đổi');
   });
 
   it('bấm "Thanh toán học phí": báo "Tính năng đang được xây dựng", không chuyển trang', async () => {

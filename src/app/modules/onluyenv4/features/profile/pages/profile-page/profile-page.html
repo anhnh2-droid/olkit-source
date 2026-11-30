@@ -1,10 +1,16 @@
 <section class="mx-auto flex w-full max-w-[1024px] flex-col gap-4 px-4 pb-10 pt-2 sm:px-6">
-  <h1 class="text-[28px] font-bold leading-tight text-heading">Hồ sơ</h1>
-
-  <!-- Banner navy: avatar + tên + pill lớp + nút "Đổi lớp học". -->
+  <!-- Banner: avatar + tên + pill lớp + nút "Đổi lớp học". Nền là file SVG
+       gradient xanh nhạt user gửi (`profile-banner-bg.svg`); ảnh phủ kín
+       banner (object-fit mặc định = stretch), chữ navy trên nền nhạt. -->
   <div
-    class="profile-banner relative flex items-center gap-4 overflow-hidden rounded-2xl px-5 py-4 text-white sm:px-6"
+    class="profile-banner relative flex items-center gap-4 overflow-hidden rounded-2xl px-5 py-4 sm:px-6"
   >
+    <img
+      [src]="bannerBgSrc"
+      alt=""
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 h-full w-full"
+    />
     <button
       type="button"
       class="relative shrink-0 rounded-full"
@@ -33,14 +39,14 @@
         </svg>
       </span>
     </button>
-    <div class="min-w-0 flex-1">
-      <p class="truncate text-xl font-semibold leading-snug">{{ user().name }}</p>
+    <div class="relative min-w-0 flex-1">
+      <p class="truncate text-xl font-semibold leading-snug text-[#2b4182]">{{ user().name }}</p>
       <span
         class="mt-1.5 inline-flex rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-heading"
         >{{ user().classLabel }}</span
       >
     </div>
-    <ol-button color="yellow" (btnClick)="openClassModal()">Đổi lớp học</ol-button>
+    <ol-button color="yellow" (btnClick)="openClassModal()" class="relative">Đổi lớp học</ol-button>
   </div>
 
   <!-- Hàng "Thanh toán học phí" — chưa có màn đích, bấm báo đang xây dựng. -->
@@ -67,18 +73,13 @@
   <!-- Section "Gói học tập": dãy thẻ cuộn ngang + mũi tên ‹ ›. -->
   <section aria-label="Gói học tập" class="mt-1">
     <h2 class="flex items-center gap-2 text-lg font-bold text-heading">
-      <span aria-hidden="true" class="text-heading">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5Z" />
-          <path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5" />
-        </svg>
-      </span>
+      <img [src]="cartSrc" alt="" aria-hidden="true" class="h-5 w-5 shrink-0" />
       Gói học tập
     </h2>
-    <div class="relative mt-3 px-10">
+    <div class="relative mt-3">
       <div
         #packageTrack
-        class="profile-packages flex gap-4 overflow-x-auto px-4 py-5"
+        class="profile-packages -mx-4 flex gap-4 overflow-x-auto px-4 py-5"
         role="list"
       >
         @for (pkg of packages; track pkg.id) {
@@ -114,7 +115,7 @@
       </div>
       <button
         type="button"
-        class="profile-arrow left-0"
+        class="profile-arrow left-3"
         (click)="scrollPackages(-1)"
         aria-label="Xem gói trước"
       >
@@ -124,7 +125,7 @@
       </button>
       <button
         type="button"
-        class="profile-arrow right-0"
+        class="profile-arrow right-3"
         (click)="scrollPackages(1)"
         aria-label="Xem gói sau"
       >
@@ -154,4 +155,5 @@
   <app-change-class-modal [(isOpen)]="classModalOpen" />
   <app-package-detail-modal [pkg]="selectedPackage()" [(isOpen)]="packageModalOpen" />
   <app-account-password-modal [(isOpen)]="passwordModalOpen" />
+  <app-profile-detail-modal [(isOpen)]="detailModalOpen" />
 </section>
