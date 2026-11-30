@@ -71,12 +71,14 @@ export class Headerbar {
 
   /**
    * Đường dẫn (khung dựng từ menu + route + màn). ≥ 2 mục thì thay dòng vai
-   * phía trên tiêu đề, và TIÊU ĐỀ là mục cuối (trang đang xem).
+   * phía trên tiêu đề, và TIÊU ĐỀ là mục cuối (trang đang xem). 1 mục (route
+   * ẩn breadcrumb, vd: Hồ sơ) thì tiêu đề vẫn là mục đó — không rơi về nhãn
+   * menu ("Trang chủ") khi route đã có `data.title`.
    */
   readonly breadcrumbs = input<HeaderCrumb[]>([]);
   readonly title = computed(() => {
     const crumbs = this.breadcrumbs();
-    return crumbs.length >= 2 ? crumbs[crumbs.length - 1].label : this.activeLabel();
+    return crumbs.length >= 1 ? crumbs[crumbs.length - 1].label : this.activeLabel();
   });
 
   /** Cấu hình header của màn đang mở (route `data.header`). */

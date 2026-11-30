@@ -13,43 +13,58 @@ Figma node 840-10173 (file Onluyen-v4_học-sinh, khung "Hồ sơ"). Bản rende
 | URL | Màn |
 | --- | --- |
 | `/onluyenv4/profile` | Màn chính "Hồ sơ" (`ProfilePage`) |
-| `/onluyenv4/profile/detail` | Màn "Hồ sơ chi tiết" (`ProfileDetail`) |
 
 Route cấp một khai ở `onluyenv4.routes.ts` (`loadChildren` →
 `features/profile/profile.routes.ts`); route con khai trong
 `profile.routes.ts`. Vào được mọi vai (`roleGuard(ALL_ROLES)`).
+Màn "Hồ sơ chi tiết" là pop-up mở trên trang Hồ sơ (bấm avatar), không
+còn route riêng `/profile/detail` (xóa 2026-11-30).
 
 ## Màn chính — Hồ sơ
 
-- Tiêu đề trang "Hồ sơ".
-- **Banner navy `#2b4182`** + hoạ tiết chevron mờ (SVG data-URI trong
-  `profile-page.css`): avatar tròn trắng chữ "N" + huy hiệu bút chì đỏ
-  `#ec003f` góc dưới phải (bấm avatar/huy hiệu → sang màn chi tiết), tên
-  "Nguyễn Minh Anh" trắng, pill trắng "Lớp 12", nút vàng "Đổi lớp học" bên
-  phải (`ol-button color="yellow"`).
-  - Lưu ý: file `Watermarks*.png` đính kèm là hoạ tiết icon giáo dục của
-    một lớp khác — hoạ tiết TRÊN BANNER trong ảnh render là các đường
-    zigzag, không phải icon giáo dục.
+- **Không có h1 riêng và không hiện dòng breadcrumb** "Trang chủ › Hồ sơ"
+  trên header (route khai `header.hideBreadcrumbs` — chỉ còn "Trang chủ"
+  thì vô nghĩa); tiêu đề "Hồ sơ" vẫn hiện ở header nhờ `data.title`.
+  Trang bắt đầu thẳng bằng banner.
+- **Banner** (nền file SVG user gửi `Background_pro5.svg`, đã cắt về khung
+  thẻ `profile-banner-bg.svg`: gradient xanh nhạt `#DDEAFC → #C3DAF9 →
+  #B6D0F6`, vòng tròn trắng mờ góc phải trên, 2 dải sóng xanh ở đáy; ảnh
+  phủ kín banner bằng `<img>` stretch, bo tròn + `overflow: hidden`,
+  shadow xanh của file vẽ bằng CSS): avatar tròn trắng chữ "N" + huy hiệu
+  bút chì đỏ `#ec003f` góc dưới phải (bấm avatar/huy hiệu → mở pop-up Hồ
+  sơ chi tiết), tên "Nguyễn Minh Anh" màu navy `#2b4182` (nền nhạt nên
+  chữ trắng không đọc được), pill trắng "Lớp 12", nút vàng "Đổi lớp học"
+  bên phải (`ol-button color="yellow"`).
 - **Hàng "Thanh toán học phí"** (icon ví + mũi tên →): trong app chưa có
   màn thanh toán học phí nào nên bấm vào chỉ hiện toast
   "Tính năng đang được xây dựng" (`NotifyService.info`). Chưa bịa route
   mới — chờ user quyết đích đến.
-- **Section "Gói học tập"**: carousel ngang 4 thẻ gói, mũi tên ‹ › hai bên
-  (nút tròn navy). Mỗi thẻ: ảnh cú xanh `guide-mascot.svg` (dùng lại file
-  của modal hướng dẫn), tên gói, "Trạng thái: [Đăng ký]" (pill xanh lá
-  `#ecfdf5`), "Ngày đăng kí: …", "Ngày hết hạn: …". Bấm thẻ → modal
-  "Thông tin chi tiết gói".
+- **Section "Gói học tập"** (icon giỏ hàng navy `cart.svg` trước tiêu đề):
+  dãy thẻ gói cuộn ngang, mép trái thẻ đầu và mép phải thẻ cuối (khi cuộn
+  hết sang phải) thẳng lề với banner / các hàng trên (track `px-4 py-5` +
+  margin âm `-mx-4` để vẫn chừa chỗ cho hover phóng to 10% không bị cắt);
+  mũi tên ‹ › là nút tròn trắng có shadow, chồng lên mép trong của dãy thẻ
+  (căn giữa dọc theo ảnh cú trên thẻ để không che tên gói). Mỗi thẻ: ảnh cú
+  xanh `guide-mascot.svg` (dùng lại file của modal hướng dẫn), tên gói,
+  "Trạng thái: [Đăng ký]" (pill xanh lá `#ecfdf5`), "Ngày đăng kí: …",
+  "Ngày hết hạn: …". Bấm thẻ → modal "Thông tin chi tiết gói". Di chuột
+  vào thẻ → phóng to 10% + shadow (xem `profile-page.css`).
 - **Hàng "Đổi mật khẩu"** (icon khoá + "***" bên phải): mở modal đổi mật khẩu.
 
-## Màn Hồ sơ chi tiết
+## Pop-up "Hồ sơ chi tiết"
 
-Card bo tròn, form 2 cột. Trái: "Tên hiển thị" (icon người), "Số điện thoại"
-(icon điện thoại), "Ngày sinh" (icon lịch) — dùng `ol-input` với slot
+`ol-modal size="base"`, tiêu đề "Hồ sơ chi tiết" + nút X. Form 2 cột từ
+`sm` (640px), 1 cột ở màn hẹp. Trái: "Tên hiển thị" (icon người), "Số điện
+thoại" (icon điện thoại), "Ngày sinh" (icon lịch) — dùng `ol-input` với slot
 `[leftIcon]`. Phải: avatar tròn xám "N" (hoặc ảnh đã upload), nút outline
-"Thay đổi ảnh đại diện", ghi chú "Ảnh tối đa 1MB", nút "Lưu thay đổi".
+"Thay đổi ảnh đại diện", ghi chú "Ảnh tối đa 1MB". Footer: nút "Hủy" +
+"Lưu thay đổi".
 
 - **Nút "Lưu thay đổi" disabled khi chưa sửa gì** (so form với dữ liệu đã
   lưu trong `ProfileStore`).
+- **Đóng khi chưa lưu = hủy thay đổi** (X / bấm nền / ESC / "Hủy" — mở lại
+  thì form nạp lại từ store). **Lưu xong thì đóng pop-up** (theo mẫu modal
+  đổi mật khẩu) + toast "Đã lưu thay đổi (bản mẫu — chưa nối API).".
 - **Upload ảnh**: input file thật, chỉ nhận ảnh ≤ 1MB (quá cỡ → toast lỗi
   "Ảnh tối đa 1MB."), xem trước ngay bằng data URL. Lưu chỉ đổi state
   local trong store — tải lại trang thì mất.
@@ -102,13 +117,17 @@ trong bộ nhớ — tải lại trang thì về lại mẫu Figma).
   bề rộng một thẻ (`ProfilePage.scrollPackages`). Nếu thư viện bổ sung chế
   độ "hiện nhiều thẻ" thì đổi sang dùng `ol-carousel`.
 - `ol-modal` size `sm` (448px) dùng cho pop-up "Đổi lớp học" (Figma 480px)
-  và size `base` (672px) cho modal chi tiết gói (Figma ~760px) — lệch nhỏ,
-  chấp nhận theo size DS.
+  và size `base` (672px) cho modal chi tiết gói và pop-up Hồ sơ chi tiết
+  (Figma ~760px) — lệch nhỏ, chấp nhận theo size DS.
 
 ## Kiểm thử
 
-Spec colocated từng component: màn chính (render + bấm hàng học phí +
-mở modal gói/lớp), màn chi tiết (form nạp mẫu, Lưu disabled/dirty, tên
-trống không lưu), pop-up đổi lớp (17 lựa chọn, nút xác nhận, đổi pill),
+Spec colocated từng component: màn chính (render + bấm avatar mở pop-up
+chi tiết + bấm hàng học phí + mở modal gói/lớp), pop-up chi tiết (form nạp
+mẫu, Lưu disabled/dirty, tên trống không lưu, đóng thì hủy thay đổi, Hủy
+không lưu), pop-up đổi lớp (17 lựa chọn, nút xác nhận, đổi pill),
 modal chi tiết gói (đúng gói, đóng), modal mật khẩu (luật cũ + giao diện
 mới: placeholder, hint, nút mắt riêng từng ô, Lưu tắt khi trống).
+Khung header: route khai `header.hideBreadcrumbs` thì breadcrumb chỉ còn
+1 mục là `data.title` (dòng breadcrumb ẩn); headerbar với 1 mục thì tiêu
+đề vẫn là mục đó, không vẽ `ol-breadcrumb`.

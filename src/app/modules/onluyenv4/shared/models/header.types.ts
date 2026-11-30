@@ -25,6 +25,11 @@ export interface HeaderConfig {
   /** Nút ← : đường dẫn cố định, hoặc `'history'` = trang trước. */
   back?: string;
   backLabel?: string;
+  /**
+   * Ẩn dòng breadcrumb trên header — dùng khi breadcrumb chỉ còn "Trang chủ"
+   * thì vô nghĩa (vd: trang Hồ sơ). Tiêu đề trang (từ `data.title`) vẫn hiện.
+   */
+  hideBreadcrumbs?: boolean;
 }
 
 /** Nút ← do màn khai lúc chạy (đích phụ thuộc trạng thái) — `HeaderSlotStore.setBack`. */

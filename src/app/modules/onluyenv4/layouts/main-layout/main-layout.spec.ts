@@ -266,6 +266,22 @@ describe('MainLayout', () => {
       expect(labels().at(-1)).toBe('Kết quả bài kiểm tra');
     });
 
+    it('breadcrumb: route khai header.hideBreadcrumbs thì chỉ còn 1 mục là data.title (dòng breadcrumb ẩn)', async () => {
+      const router = TestBed.inject(Router);
+      router.resetConfig([
+        {
+          path: 'onluyenv4/profile',
+          children: [],
+          data: { title: 'Hồ sơ', header: { hideBreadcrumbs: true } },
+        },
+        { path: '**', children: [] },
+      ]);
+      const labels = () => component.breadcrumbs().map((c) => c.label);
+
+      await router.navigateByUrl('/onluyenv4/profile');
+      expect(labels()).toEqual(['Hồ sơ']);
+    });
+
     it('ô ID chỉ ở trang chủ: route trang chủ thật khai header.search = true, trang khác không', async () => {
       const { ONLUYENV4_ROUTES } = await import('../../onluyenv4.routes');
       const shell = (ONLUYENV4_ROUTES[0].children ?? []).find(

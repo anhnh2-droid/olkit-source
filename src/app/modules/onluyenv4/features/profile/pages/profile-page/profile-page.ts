@@ -7,7 +7,6 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { Router } from '@angular/router';
 import { OlButton } from '@edmicro/olkit/button';
 import { ProfileStore } from '../../../../core/services/profile.store';
 import { NotifyService } from '../../../../core/services/notify.service';
@@ -19,6 +18,7 @@ import {
 import { AccountPasswordModal } from '../../../../layouts/main-layout/account-password-modal/account-password-modal';
 import { ChangeClassModal } from '../../components/change-class-modal/change-class-modal';
 import { PackageDetailModal } from '../../components/package-detail-modal/package-detail-modal';
+import { ProfileDetailModal } from '../../components/profile-detail-modal/profile-detail-modal';
 
 /**
  * Trang Hồ sơ cá nhân — `/onluyenv4/profile`. Figma node 840-10173;
@@ -28,6 +28,11 @@ import { PackageDetailModal } from '../../components/package-detail-modal/packag
  * dãy thẻ "Gói học tập" (cuộn ngang + mũi tên ‹ ›) và hàng "Đổi mật khẩu".
  * Dữ liệu mẫu từ `ProfileStore` (chưa có API).
  *
+ * Bấm avatar mở pop-up "Hồ sơ chi tiết" (không còn sang trang riêng).
+ * Không hiện dòng breadcrumb "Trang chủ › Hồ sơ" trên header
+ * (`data.header.hideBreadcrumbs` ở `profile.routes.ts`) và không có h1
+ * riêng — trang bắt đầu thẳng bằng banner.
+ *
  * Lưu ý thư viện: `ol-carousel` chỉ trình chiếu 1 slide/lần nên KHÔNG dùng
  * cho dãy 4 thẻ gói (Figma hiện 4 thẻ cùng lúc) — dãy này là hàng cuộn ngang
  * với 2 nút mũi tên tự cuộn (`scrollPackages`), xem `docs/pages/profile.md`.
@@ -35,7 +40,7 @@ import { PackageDetailModal } from '../../components/package-detail-modal/packag
 @Component({
   selector: 'app-profile-page',
   standalone: true,
-  imports: [OlButton, AccountPasswordModal, ChangeClassModal, PackageDetailModal],
+  imports: [OlButton, AccountPasswordModal, ChangeClassModal, PackageDetailModal, ProfileDetailModal],
   templateUrl: './profile-page.html',
   styleUrl: './profile-page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -43,7 +48,6 @@ import { PackageDetailModal } from '../../components/package-detail-modal/packag
 export class ProfilePage {
   private readonly store = inject(ProfileStore);
   private readonly notify = inject(NotifyService);
-  private readonly router = inject(Router);
 
   readonly user = this.store.user;
   readonly packages = this.store.packages;
@@ -53,15 +57,22 @@ export class ProfilePage {
   /** Ảnh cú xanh trên thẻ gói — cùng file `guide-mascot.svg` dùng ở modal hướng dẫn. */
   readonly owlSrc = 'assets/images/onluyenv4/guide-mascot.svg';
 
+  /** Nền banner — file user gửi (`Background_pro5.svg`), đã cắt về khung thẻ. */
+  readonly bannerBgSrc = 'assets/images/onluyenv4/profile-banner-bg.svg';
+
+  /** Icon giỏ hàng trước tiêu đề "Gói học tập" — file user gửi (`cart.svg`). */
+  readonly cartSrc = 'assets/images/onluyenv4/cart.svg';
+
   readonly classModalOpen = signal(false);
   readonly passwordModalOpen = signal(false);
   readonly packageModalOpen = signal(false);
+  readonly detailModalOpen = signal(false);
   readonly selectedPackage = signal<StudyPackage | null>(null);
 
   private readonly packageTrack = viewChild<ElementRef<HTMLElement>>('packageTrack');
 
   openDetail(): void {
-    void this.router.navigate(['/onluyenv4/profile/detail']);
+    this.detailModalOpen.set(true);
   }
 
   openClassModal(): void {

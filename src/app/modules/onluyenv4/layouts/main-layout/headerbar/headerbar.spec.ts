@@ -195,6 +195,15 @@ describe('Headerbar', () => {
     expect(header.textContent).not.toContain('Học sinh · Ôn Luyện');
   });
 
+  it('breadcrumb 1 mục (route ẩn breadcrumb): không vẽ dòng breadcrumb, tiêu đề vẫn là mục đó', () => {
+    fixture.componentRef.setInput('breadcrumbs', [{ label: 'Hồ sơ' }]);
+    fixture.detectChanges();
+    const header = fixture.nativeElement.querySelector('header') as HTMLElement;
+    expect(header.querySelector('ol-breadcrumb')).toBeNull();
+    expect(header.querySelector('h1')!.textContent!.trim()).toBe('Hồ sơ');
+    expect(header.textContent).toContain('Học sinh · Ôn Luyện');
+  });
+
   describe('chip chuỗi ngày (chỉ học sinh)', () => {
     const chip = () =>
       fixture.nativeElement.querySelector('button[aria-label^="Chuỗi"]') as HTMLElement | null;
