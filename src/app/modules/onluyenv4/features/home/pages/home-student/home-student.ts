@@ -5,7 +5,7 @@ import { ASSIGNMENTS, TRENDING_TESTS } from '../../../../core/data/home-data';
 import { AuthService } from '../../../../core/services/auth.service';
 import { HomeHero } from './home-hero/home-hero';
 import { ExploreGrid } from './explore-grid/explore-grid';
-import { OnboardingModal } from './onboarding-modal/onboarding-modal';
+import { OnboardingGuide } from './onboarding-guide/onboarding-guide';
 import { TrendingTests, type TrendingTest } from './trending-tests/trending-tests';
 
 /**
@@ -32,7 +32,7 @@ import { TrendingTests, type TrendingTest } from './trending-tests/trending-test
 @Component({
   selector: 'app-home-student',
   standalone: true,
-  imports: [HomeHero, ExploreGrid, TrendingTests, OnboardingModal],
+  imports: [HomeHero, ExploreGrid, TrendingTests, OnboardingGuide],
   templateUrl: './home-student.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

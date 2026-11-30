@@ -96,6 +96,8 @@ describe('HomeStudent', () => {
     const el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
     expect(el.querySelector('app-home-hero')).toBeTruthy();
+    expect(el.querySelector('app-onboarding-guide')).toBeTruthy();
+    expect(el.querySelector('app-onboarding-modal')).toBeNull();
     expect(el.querySelector('app-streak-bar')).toBeNull();
     expect(el.querySelector('app-explore-grid')).toBeTruthy();
     expect(el.querySelector('app-trending-tests')).toBeTruthy();
