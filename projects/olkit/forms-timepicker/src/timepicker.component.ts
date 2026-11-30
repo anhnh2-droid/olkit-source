@@ -68,7 +68,8 @@ export type OlTimepickerAddonType = 'none' | 'left' | 'right';
       multi: true,
     },
     provideOlIcons({
-      'clock-circle': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 7v5l4 2"/></svg>',
+      'clock-circle':
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 7v5l4 2"/></svg>',
     }),
   ],
 })
@@ -248,6 +249,7 @@ export class OlTimepicker implements ControlValueAccessor, OnDestroy {
   readonly timestampChange = output<number | null>();
   readonly isoChange = output<string | null>();
   readonly timeObjectChange = output<TimeObject | null>();
+  readonly cancelPicker = output<void>();
 
   private onChange: (val: string) => void = () => {};
   private onTouched: () => void = () => {};
@@ -288,10 +290,7 @@ export class OlTimepicker implements ControlValueAccessor, OnDestroy {
   }
 
   constructor(private readonly elementRef: ElementRef) {
-
-
     // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
-
 
     this.overlayContainer = inject(OlOverlayContainer);
     /**
@@ -386,8 +385,7 @@ export class OlTimepicker implements ControlValueAccessor, OnDestroy {
     const host = this.elementRef.nativeElement as HTMLElement;
     const panelEl = this.panel()?.nativeElement;
     const inside =
-      target instanceof Node &&
-      (host.contains(target) || (!!panelEl && panelEl.contains(target)));
+      target instanceof Node && (host.contains(target) || (!!panelEl && panelEl.contains(target)));
     this.closingFromOutsideClick = !inside;
     return inside;
   }
@@ -550,6 +548,7 @@ export class OlTimepicker implements ControlValueAccessor, OnDestroy {
   }
 
   cancel(): void {
+    this.cancelPicker.emit();
     this.closeAfterPick();
   }
 
