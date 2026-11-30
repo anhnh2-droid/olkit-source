@@ -147,13 +147,14 @@ export const ONLUYENV4_ROUTES: Routes = [
           },
           /**
            * Menu tài khoản của `ol-app-nav` (Trang cá nhân · Đổi mật khẩu) — mọi vai.
-           * Chưa dựng màn; `main-layout.ts` `onUserAction` điều hướng tới đây.
+           * Màn đã dựng theo Figma node 840-10173 (`features/profile/`,
+           * tài liệu `docs/pages/profile.md`).
            */
           {
             path: 'profile',
             canMatch: [roleGuard(ALL_ROLES)],
-            component: PlaceholderPage,
-            data: { title: 'Trang cá nhân' },
+            loadChildren: () =>
+              import('./features/profile/profile.routes').then((m) => m.PROFILE_ROUTES),
           },
           {
             path: 'change-password',

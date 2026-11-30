@@ -13,7 +13,11 @@ class Host {
   readonly open = signal(false);
 }
 
-/** Popup Đổi mật khẩu của menu tài khoản — luật kiểm ở `shared/utils/password.spec.ts`. */
+/**
+ * Popup Đổi mật khẩu của menu tài khoản — luật kiểm ở `shared/utils/password.spec.ts`.
+ * Giao diện theo Figma node 840-10173: icon khoá, placeholder, hint "lớn hơn
+ * 6 ký tự", nút mắt riêng từng ô, nút "Hủy" + "Lưu thay đổi".
+ */
 describe('AccountPasswordModal', () => {
   let fixture: ComponentFixture<Host>;
   let host: Host;
@@ -27,6 +31,10 @@ describe('AccountPasswordModal', () => {
   const button = (text: string) =>
     [...el().querySelectorAll('button')].find(
       (b) => b.textContent?.trim() === text,
+    ) as HTMLButtonElement;
+  const eyeButton = (label: string) =>
+    [...el().querySelectorAll('button')].find(
+      (b) => b.getAttribute('aria-label') === label,
     ) as HTMLButtonElement;
   const render = async () => {
     fixture.detectChanges();
@@ -48,17 +56,33 @@ describe('AccountPasswordModal', () => {
 
   afterEach(() => document.querySelector('.ol-overlay-container')?.remove());
 
-  it('đối chứng dương: tiêu đề + 3 ô mật khẩu ẩn ký tự, chưa đỏ khi chưa gửi', () => {
-    expect(el().querySelector('[role="dialog"]')!.getAttribute('aria-label')).toBe('Đổi mật khẩu');
+  it('đối chứng dương: 3 ô mật khẩu ẩn ký tự + placeholder + hint, nút Lưu đang tắt', () => {
     expect(inputs()).toHaveLength(3);
     expect(inputs().every((i) => i.type === 'password')).toBe(true);
+    expect(inputs().map((i) => i.placeholder)).toEqual([
+      'Nhập mật khẩu hiện tại',
+      'Nhập mật khẩu mới',
+      'Nhập lại mật khẩu mới',
+    ]);
+    expect(el().textContent).toContain('Mật khẩu mới phải lớn hơn 6 ký tự');
+    expect(button('Lưu thay đổi').disabled).toBe(true);
     expect(modal().errors()).toEqual({});
   });
 
-  it('gửi khi trống: báo lỗi cả ba ô, KHÔNG đóng, không báo thành công', async () => {
-    button('Đổi mật khẩu').click();
+  it('chưa nhập gì: nút Lưu tắt nên không gửi được', async () => {
+    expect(button('Lưu thay đổi').disabled).toBe(true);
+    expect(notify.success).not.toHaveBeenCalled();
+    expect(host.open()).toBe(true);
+  });
+
+  it('nhập đủ 3 ô nhưng mật khẩu mới quá ngắn: báo lỗi, KHÔNG đóng, không báo thành công', async () => {
+    modal().current.set('cu123456');
+    modal().next.set('moi');
+    modal().confirm.set('moi');
     await render();
-    expect(Object.keys(modal().errors()).sort()).toEqual(['confirm', 'current', 'next']);
+    button('Lưu thay đổi').click();
+    await render();
+    expect(modal().errors().next).toBeTruthy();
     expect(host.open()).toBe(true);
     expect(notify.success).not.toHaveBeenCalled();
   });
@@ -67,7 +91,8 @@ describe('AccountPasswordModal', () => {
     modal().current.set('cu123456');
     modal().next.set('moi12345');
     modal().confirm.set('moi12345');
-    button('Đổi mật khẩu').click();
+    await render();
+    button('Lưu thay đổi').click();
     await render();
     expect(notify.success).toHaveBeenCalledTimes(1);
     expect(host.open()).toBe(false);
@@ -78,9 +103,11 @@ describe('AccountPasswordModal', () => {
     expect(modal().submitted()).toBe(false);
   });
 
-  it('"Hiện mật khẩu" đổi cả ba ô sang chữ thường', async () => {
-    modal().showPassword.set(true);
+  it('nút mắt đổi riêng từng ô sang chữ thường', async () => {
+    eyeButton('Hiện mật khẩu mới').click();
     await render();
-    expect(inputs().every((i) => i.type === 'text')).toBe(true);
+    expect(inputs()[1].type).toBe('text');
+    expect(inputs()[0].type).toBe('password');
+    expect(inputs()[2].type).toBe('password');
   });
 });

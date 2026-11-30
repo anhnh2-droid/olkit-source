@@ -1,0 +1,45 @@
+/**
+ * Trang Hồ sơ — CSS riêng (nhỏ, dưới ngưỡng 8kB của `anyComponentStyle`).
+ *
+ * - `.profile-banner`: nền navy `#2b4182` + hoạ tiết chevron mờ vẽ bằng SVG
+ *   data-URI. Ảnh Figma cho thấy hoạ tiết là các đường zigzag nhạt trên nền
+ *   navy (file `Watermarks*.png` đính kèm là hoạ tiết icon giáo dục của một
+ *   lớp khác, không phải hoạ tiết trên banner này).
+ * - `.profile-packages`: ẩn thanh cuộn của dãy thẻ gói (vẫn cuộn bằng tay
+ *   và bằng 2 nút mũi tên).
+ * - `.profile-arrow`: nút tròn navy ‹ › hai bên dãy thẻ gói.
+ */
+.profile-banner {
+  background-color: #2b4182;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48' viewBox='0 0 96 48'%3E%3Cpath d='M0 24 L24 0 L48 24 L72 0 L96 24' fill='none' stroke='%23ffffff' stroke-opacity='0.08' stroke-width='1.5'/%3E%3Cpath d='M0 48 L24 24 L48 48 L72 24 L96 48' fill='none' stroke='%23ffffff' stroke-opacity='0.08' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-size: 96px 48px;
+}
+
+.profile-packages {
+  scrollbar-width: none;
+}
+
+.profile-packages::-webkit-scrollbar {
+  display: none;
+}
+
+.profile-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 10;
+  display: flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: #2b4182;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(16, 24, 40, 0.25);
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.profile-arrow:hover {
+  background: #22356e;
+}
