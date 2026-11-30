@@ -64,6 +64,21 @@ describe('ProfilePage', () => {
     expect(el().textContent).toContain('30/12/2026');
   });
 
+  it('huy hiệu bút chì trên avatar: đỏ trơn, không còn viền navy (ring đã bỏ)', () => {
+    const avatar = el().querySelector('button[aria-label="Xem hồ sơ chi tiết"]');
+    const badge = avatar?.querySelector('span[aria-hidden="true"]');
+    expect(badge).not.toBeNull();
+    expect([...(badge?.classList ?? [])].some((c) => c.startsWith('ring'))).toBe(false);
+  });
+
+  it('nút mũi tên carousel: căn giữa dọc thẻ (top 50% + translateY -50%)', () => {
+    const arrow = el().querySelector('.profile-arrow') as HTMLElement | null;
+    expect(arrow).not.toBeNull();
+    const cs = getComputedStyle(arrow!);
+    expect(cs.top).toBe('50%');
+    expect(cs.transform).toContain('translateY(-50%)');
+  });
+
   it('thẻ gói có affordance hover: class profile-package-card (phóng to + shadow + con trỏ)', () => {
     const card = buttonContaining('Free School');
     expect(card?.classList.contains('profile-package-card')).toBe(true);

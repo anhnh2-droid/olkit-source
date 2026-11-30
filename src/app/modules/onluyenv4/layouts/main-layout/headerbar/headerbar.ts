@@ -81,6 +81,18 @@ export class Headerbar {
     return crumbs.length >= 1 ? crumbs[crumbs.length - 1].label : this.activeLabel();
   });
 
+  /**
+   * Khối tiêu đề hiển thị (dòng vai + tiêu đề): route khai `header.hideTitle`
+   * thì ẩn CẢ khối — kit (`ol-app-header`) chỉ vẽ `h1` khi `title()` khác
+   * rỗng và chỉ vẽ dòng vai khi `subtitle()` khác rỗng, nên truyền rỗng là
+   * đủ, không cần cờ riêng trong kit.
+   */
+  readonly showTitleBlock = computed(() => !this.config().hideTitle);
+  readonly displayTitle = computed(() => (this.showTitleBlock() ? this.title() : ''));
+  readonly displaySubtitle = computed(() =>
+    this.showTitleBlock() ? this.subtitle() : '',
+  );
+
   /** Cấu hình header của màn đang mở (route `data.header`). */
   readonly config = input<HeaderConfig>({});
 
