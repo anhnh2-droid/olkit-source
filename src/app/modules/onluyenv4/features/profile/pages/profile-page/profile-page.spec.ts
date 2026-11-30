@@ -64,6 +64,11 @@ describe('ProfilePage', () => {
     expect(el().textContent).toContain('30/12/2026');
   });
 
+  it('thẻ gói có affordance hover: class profile-package-card (phóng to + shadow + con trỏ)', () => {
+    const card = buttonContaining('Free School');
+    expect(card?.classList.contains('profile-package-card')).toBe(true);
+  });
+
   it('bấm "Thanh toán học phí": báo "Tính năng đang được xây dựng", không chuyển trang', async () => {
     buttonContaining('Thanh toán học phí')?.click();
     await render();

@@ -78,7 +78,7 @@
     <div class="relative mt-3 px-10">
       <div
         #packageTrack
-        class="profile-packages flex gap-4 overflow-x-auto pb-1"
+        class="profile-packages flex gap-4 overflow-x-auto px-4 py-5"
         role="list"
       >
         @for (pkg of packages; track pkg.id) {
@@ -86,7 +86,7 @@
             type="button"
             role="listitem"
             (click)="openPackage(pkg)"
-            class="flex min-w-[210px] flex-1 flex-col rounded-2xl border border-[#e5e7eb] bg-white p-4 text-left transition-colors hover:border-brand-300"
+            class="profile-package-card flex min-w-[210px] flex-1 flex-col rounded-2xl border border-[#e5e7eb] bg-white p-4 text-left hover:border-brand-300"
           >
             <img [src]="owlSrc" alt="" class="mx-auto h-[104px] w-auto" />
             <span class="mt-2 text-[15px] font-bold leading-snug text-heading">{{
