@@ -43,3 +43,42 @@
 .profile-arrow:hover {
   background: #22356e;
 }
+
+/**
+ * Hieu ung hover cho the goi: phong to 10% + shadow ro de thay bam duoc
+ * (mo modal chi tiet goi).
+ *
+ * - position relative + z-index 10 khi hover: the dang hover noi len
+ *   tren 2 the ke (phong to 10% lan vao khe gap-4 16px hai ben).
+ * - Track profile-packages da chua dem px-4 py-5 (xem template):
+ *   the cao ~270px, phong to lan ~14px moi phia, dem 20px du cho cho
+ *   ca phan phong to lan shadow; track overflow-x-auto khong cat mat.
+ * - prefers-reduced-motion reduce: tat transition + khong phong to
+ *   (theo pattern @media cuoi file cua cac component khac trong module).
+ */
+.profile-package-card {
+  position: relative;
+  cursor: pointer;
+  transition:
+    transform 200ms ease-out,
+    box-shadow 200ms ease-out,
+    border-color 200ms ease-out;
+}
+
+.profile-package-card:hover {
+  z-index: 10;
+  transform: scale(1.1);
+  box-shadow:
+    0 20px 25px -5px rgba(16, 24, 40, 0.18),
+    0 8px 10px -6px rgba(16, 24, 40, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-package-card {
+    transition: none;
+  }
+
+  .profile-package-card:hover {
+    transform: none;
+  }
+}
