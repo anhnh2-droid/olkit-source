@@ -64,6 +64,23 @@ describe('ProfilePage', () => {
     expect(el().textContent).toContain('30/12/2026');
   });
 
+  it('huy hiệu bút chì trên avatar: đỏ trơn, không còn viền navy (ring đã bỏ)', () => {
+    const avatar = el().querySelector('button[aria-label="Xem hồ sơ chi tiết"]');
+    const badge = avatar?.querySelector('span[aria-hidden="true"]');
+    expect(badge).not.toBeNull();
+    expect([...(badge?.classList ?? [])].some((c) => c.startsWith('ring'))).toBe(false);
+  });
+
+  it('nút mũi tên carousel: căn giữa dọc theo ảnh cú (top 68px)', () => {
+    const arrow = el().querySelector('.profile-arrow') as HTMLElement | null;
+    expect(arrow).not.toBeNull();
+    const cs = getComputedStyle(arrow!);
+    expect(cs.top).toBe('68px');
+    // Không còn transform căn giữa: jsdom trả '' còn browser thật trả 'none'
+    // khi không đặt transform — cả hai đều không chứa translateY.
+    expect(cs.transform).not.toContain('translateY');
+  });
+
   it('thẻ gói có affordance hover: class profile-package-card (phóng to + shadow + con trỏ)', () => {
     const card = buttonContaining('Free School');
     expect(card?.classList.contains('profile-package-card')).toBe(true);

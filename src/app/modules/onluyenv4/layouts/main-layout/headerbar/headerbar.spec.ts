@@ -74,6 +74,26 @@ describe('Headerbar', () => {
     expect(header.querySelector('p')!.textContent).toContain('Giáo viên');
   });
 
+  it('route khai header.hideTitle: ẩn CẢ khối tiêu đề (không h1, không dòng vai)', () => {
+    const header = fixture.nativeElement.querySelector('header') as HTMLElement;
+    fixture.componentRef.setInput('breadcrumbs', [{ label: 'Hồ sơ' }]);
+    fixture.componentRef.setInput('config', { hideTitle: true });
+    fixture.detectChanges();
+    expect(header.querySelector('h1')).toBeNull();
+    expect(
+      [...header.querySelectorAll('p')].some((p) => p.textContent?.includes('Học sinh')),
+    ).toBe(false);
+  });
+
+  it('không khai hideTitle: tiêu đề + dòng vai vẫn hiện (đối chứng)', () => {
+    const header = fixture.nativeElement.querySelector('header') as HTMLElement;
+    fixture.componentRef.setInput('breadcrumbs', [{ label: 'Hồ sơ' }]);
+    fixture.componentRef.setInput('config', {});
+    fixture.detectChanges();
+    expect(header.querySelector('h1')!.textContent!.trim()).toBe('Hồ sơ');
+    expect(header.querySelector('p')!.textContent).toContain('Học sinh');
+  });
+
   it('ô ID: rỗng thì Enter không đi đâu, có ID thì sang học liệu, không tải lại trang', () => {
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
     const form = fixture.nativeElement.querySelector(

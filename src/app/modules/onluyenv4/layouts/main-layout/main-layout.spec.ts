@@ -282,6 +282,13 @@ describe('MainLayout', () => {
       expect(labels()).toEqual(['Hồ sơ']);
     });
 
+    it('route Hồ sơ thật khai header.hideTitle: tiêu đề shell ẩn ở trang Hồ sơ (data.title vẫn giữ)', async () => {
+      const { PROFILE_ROUTES } = await import('../../features/profile/profile.routes');
+      const main = PROFILE_ROUTES[0];
+      expect(main.data?.['title']).toBe('Hồ sơ');
+      expect(main.data?.['header']).toEqual({ hideBreadcrumbs: true, hideTitle: true });
+    });
+
     it('ô ID chỉ ở trang chủ: route trang chủ thật khai header.search = true, trang khác không', async () => {
       const { ONLUYENV4_ROUTES } = await import('../../onluyenv4.routes');
       const shell = (ONLUYENV4_ROUTES[0].children ?? []).find(
