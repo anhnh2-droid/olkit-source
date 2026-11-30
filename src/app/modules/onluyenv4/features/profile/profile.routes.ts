@@ -7,11 +7,12 @@ import { Routes } from '@angular/router';
  * Chỉ còn màn chính — màn "Hồ sơ chi tiết" là pop-up mở trên trang Hồ sơ
  * (bấm avatar), không còn route riêng `/profile/detail` (xóa 2026-11-30).
  *
- * Trang Hồ sơ không hiện dòng breadcrumb "Trang chủ › Hồ sơ" trên header
- * (`header.hideBreadcrumbs` — chỉ còn "Trang chủ" thì vô nghĩa) và cũng
- * không hiện khối tiêu đề shell (`header.hideTitle` — user chốt 2026-11-30
- * "Bỏ luôn tiêu đề Hồ sơ"); trang bắt đầu thẳng bằng banner. `data.title`
- * vẫn giữ (còn dùng làm mục đường dẫn).
+ * Trang Hồ sơ hiện lại dòng breadcrumb "Trang chủ › Hồ sơ" trên header
+ * (user chốt 2026-11-30 — trước đó ẩn bằng `header.hideBreadcrumbs`, gỡ
+ * 2026-11-30) nhưng vẫn không hiện khối tiêu đề shell
+ * (`header.hideTitle` — user chốt 2026-11-30 "Bỏ luôn tiêu đề Hồ sơ");
+ * trang bắt đầu thẳng bằng banner. `data.title` vẫn giữ (còn dùng làm
+ * mục đường dẫn).
  */
 export const PROFILE_ROUTES: Routes = [
   {
@@ -19,7 +20,7 @@ export const PROFILE_ROUTES: Routes = [
     loadComponent: () => import('./pages/profile-page/profile-page').then((m) => m.ProfilePage),
     data: {
       title: 'Hồ sơ',
-      header: { hideBreadcrumbs: true, hideTitle: true },
+      header: { hideTitle: true },
     },
   },
 ];

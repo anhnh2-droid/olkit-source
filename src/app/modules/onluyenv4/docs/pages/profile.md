@@ -22,12 +22,13 @@ còn route riêng `/profile/detail` (xóa 2026-11-30).
 
 ## Màn chính — Hồ sơ
 
-- **Không có h1 riêng, không hiện dòng breadcrumb** "Trang chủ › Hồ sơ"
-  trên header (route khai `header.hideBreadcrumbs` — chỉ còn "Trang chủ"
-  thì vô nghĩa) và **không hiện khối tiêu đề shell** (route khai
-  `header.hideTitle` — user chốt 2026-11-30 "Bỏ luôn tiêu đề Hồ sơ").
-  `data.title` vẫn giữ (còn dùng làm mục đường dẫn). Trang bắt đầu thẳng
-  bằng banner.
+- **Hiện lại dòng breadcrumb** "Trang chủ › Hồ sơ" trên header (gỡ cờ
+  `header.hideBreadcrumbs` ở route — user chốt 2026-11-30) nhưng **không
+  hiện khối tiêu đề shell** (route khai `header.hideTitle` — user chốt
+  2026-11-30 "Bỏ luôn tiêu đề Hồ sơ"). `data.title` vẫn giữ (còn dùng
+  làm mục đường dẫn). Trang bắt đầu thẳng bằng banner. Lưu ý: thư viện
+  `ol-breadcrumb` có class `hidden sm:block` nên dưới 640px (390) dòng
+  đường dẫn ẩn theo chuẩn chung của mọi trang, không riêng trang Hồ sơ.
 - **Banner** (nền file SVG user gửi `Background_pro5.svg`, đã cắt về khung
   thẻ `profile-banner-bg.svg`: gradient xanh nhạt `#DDEAFC → #C3DAF9 →
   #B6D0F6`, vòng tròn trắng mờ góc phải trên, 2 dải sóng xanh ở đáy; ảnh
@@ -46,7 +47,10 @@ còn route riêng `/profile/detail` (xóa 2026-11-30).
   hết sang phải) thẳng lề với banner / các hàng trên (track `px-4 py-5` +
   margin âm `-mx-4` để vẫn chừa chỗ cho hover phóng to 10% không bị cắt);
   mũi tên ‹ › là nút tròn trắng có shadow, chồng lên mép trong của dãy thẻ
-  (căn giữa dọc theo ảnh cú trên thẻ để không che tên gói). Mỗi thẻ: ảnh cú
+  (căn giữa dọc theo ảnh cú trên thẻ để không che tên gói). **Nút chỉ hiện
+  khi còn gói để cuộn tới ở hướng đó** (user chốt 2026-11-30): ở đầu dãy
+  chỉ hiện ›, ở cuối dãy chỉ hiện ‹, dãy vừa khung (4 thẻ @1440) thì ẩn
+  cả 2 — đo lại khi cuộn track, khi resize và sau render (ngưỡng 2px). Mỗi thẻ: ảnh cú
   xanh `guide-mascot.svg` (dùng lại file của modal hướng dẫn), tên gói,
   "Trạng thái: [Đăng ký]" (pill xanh lá `#ecfdf5`), "Ngày đăng kí: …",
   "Ngày hết hạn: …". Bấm thẻ → modal "Thông tin chi tiết gói". Di chuột
@@ -132,7 +136,10 @@ modal chi tiết gói (đúng gói, đóng), modal mật khẩu (luật cũ + gi
 mới: placeholder, hint, nút mắt riêng từng ô, Lưu tắt khi trống).
 Khung header: route khai `header.hideBreadcrumbs` thì breadcrumb chỉ còn
 1 mục là `data.title` (dòng breadcrumb ẩn); headerbar với 1 mục thì tiêu
-đề vẫn là mục đó, không vẽ `ol-breadcrumb`. Route Hồ sơ khai thêm
-`header.hideTitle` nên khối tiêu đề (dòng vai + tiêu đề) cũng ẩn hẳn —
+đề vẫn là mục đó, không vẽ `ol-breadcrumb`. Route Hồ sơ KHÔNG khai cờ
+này nữa (breadcrumb "Trang chủ › Hồ sơ" hiện lại từ 2026-11-30) mà chỉ
+khai `header.hideTitle` nên khối tiêu đề (dòng vai + tiêu đề) ẩn hẳn —
 `headerbar` truyền rỗng `title`/`subtitle` xuống `ol-app-header` (kit chỉ
-vẽ `h1`/dòng vai khi khác rỗng).
+vẽ `h1`/dòng vai khi khác rỗng). Nút mũi tên carousel: hàm thuần
+`packageArrowState` (đầu/cuối/vừa khung + ngưỡng 2px) + test component
+giả lập kích thước track (jsdom không đo `scrollWidth` thật).

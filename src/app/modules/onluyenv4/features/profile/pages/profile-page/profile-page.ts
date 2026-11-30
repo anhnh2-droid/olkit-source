@@ -1,7 +1,9 @@
 import {
+  AfterViewInit,
   ChangeDetectionStrategy,
   Component,
   ElementRef,
+  HostListener,
   computed,
   inject,
   signal,
@@ -29,14 +31,36 @@ import { ProfileDetailModal } from '../../components/profile-detail-modal/profil
  * Dữ liệu mẫu từ `ProfileStore` (chưa có API).
  *
  * Bấm avatar mở pop-up "Hồ sơ chi tiết" (không còn sang trang riêng).
- * Không hiện dòng breadcrumb "Trang chủ › Hồ sơ" trên header
- * (`data.header.hideBreadcrumbs` ở `profile.routes.ts`) và không có h1
- * riêng — trang bắt đầu thẳng bằng banner.
+ * Breadcrumb "Trang chủ › Hồ sơ" hiện lại trên header (gỡ cờ
+ * `header.hideBreadcrumbs` 2026-11-30); khối tiêu đề shell vẫn ẩn
+ * (`header.hideTitle`), trang bắt đầu thẳng bằng banner, không có h1 riêng.
  *
  * Lưu ý thư viện: `ol-carousel` chỉ trình chiếu 1 slide/lần nên KHÔNG dùng
  * cho dãy 4 thẻ gói (Figma hiện 4 thẻ cùng lúc) — dãy này là hàng cuộn ngang
  * với 2 nút mũi tên tự cuộn (`scrollPackages`), xem `docs/pages/profile.md`.
+ * Nút ‹ chỉ hiện khi còn gói phía trước, nút › chỉ khi còn gói phía sau
+ * (`packageArrowState` + `updateArrowState` — user chốt 2026-11-30).
  */
+
+/**
+ * Trạng thái hiện/ẩn 2 nút mũi tên theo vị trí cuộn của dãy thẻ gói —
+ * hàm thuần để unit test được (jsdom không đo `scrollWidth` thật).
+ *
+ * - `prev`: còn gói phía trước ⇔ đã cuộn sang phải quá ngưỡng làm tròn.
+ * - `next`: còn gói phía sau ⇔ còn phần chưa cuộn tới (quá ngưỡng làm tròn).
+ * Dãy vừa khung (`scrollWidth == clientWidth`) thì cả hai đều ẩn.
+ */
+export function packageArrowState(
+  scrollLeft: number,
+  scrollWidth: number,
+  clientWidth: number,
+  tolerance = 2,
+): { prev: boolean; next: boolean } {
+  return {
+    prev: scrollLeft > tolerance,
+    next: scrollLeft + clientWidth < scrollWidth - tolerance,
+  };
+}
 @Component({
   selector: 'app-profile-page',
   standalone: true,
@@ -45,7 +69,7 @@ import { ProfileDetailModal } from '../../components/profile-detail-modal/profil
   styleUrl: './profile-page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ProfilePage {
+export class ProfilePage implements AfterViewInit {
   private readonly store = inject(ProfileStore);
   private readonly notify = inject(NotifyService);
 
@@ -69,7 +93,30 @@ export class ProfilePage {
   readonly detailModalOpen = signal(false);
   readonly selectedPackage = signal<StudyPackage | null>(null);
 
+  /** Nút ‹ / › chỉ hiện khi còn gói để cuộn tới ở hướng đó. */
+  readonly canScrollPrev = signal(false);
+  readonly canScrollNext = signal(false);
+
   private readonly packageTrack = viewChild<ElementRef<HTMLElement>>('packageTrack');
+
+  ngAfterViewInit(): void {
+    this.updateArrowState();
+  }
+
+  /** Cập nhật hiện/ẩn nút mũi tên từ vị trí cuộn thật của dãy thẻ. */
+  updateArrowState(): void {
+    const track = this.packageTrack()?.nativeElement;
+    if (!track) return;
+    const state = packageArrowState(track.scrollLeft, track.scrollWidth, track.clientWidth);
+    this.canScrollPrev.set(state.prev);
+    this.canScrollNext.set(state.next);
+  }
+
+  /** Dãy co/giãn theo màn hình — đo lại khi resize. */
+  @HostListener('window:resize')
+  onResize(): void {
+    this.updateArrowState();
+  }
 
   openDetail(): void {
     this.detailModalOpen.set(true);
