@@ -71,12 +71,14 @@ describe('ProfilePage', () => {
     expect([...(badge?.classList ?? [])].some((c) => c.startsWith('ring'))).toBe(false);
   });
 
-  it('nút mũi tên carousel: căn giữa dọc thẻ (top 50% + translateY -50%)', () => {
+  it('nút mũi tên carousel: căn giữa dọc theo ảnh cú (top 68px)', () => {
     const arrow = el().querySelector('.profile-arrow') as HTMLElement | null;
     expect(arrow).not.toBeNull();
     const cs = getComputedStyle(arrow!);
-    expect(cs.top).toBe('50%');
-    expect(cs.transform).toContain('translateY(-50%)');
+    expect(cs.top).toBe('68px');
+    // Không còn transform căn giữa: jsdom trả '' còn browser thật trả 'none'
+    // khi không đặt transform — cả hai đều không chứa translateY.
+    expect(cs.transform).not.toContain('translateY');
   });
 
   it('thẻ gói có affordance hover: class profile-package-card (phóng to + shadow + con trỏ)', () => {

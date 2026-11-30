@@ -27,13 +27,11 @@
 
 .profile-arrow {
   position: absolute;
-  /* Căn giữa dọc thẻ (top 50% + translateY -50%) theo lệnh user 2026-11-30
-     ("căn giữa nút >< giùm đi"). Tâm nút trùng tâm thẻ (khung chứa cao bằng
-     track = thẻ + đệm py-5 hai đầu nên tâm khung = tâm thẻ). Nút 40px ở giữa
-     thẻ (~305px) rơi vào vùng tên gói nên CÓ THỂ che chữ — đã đo thật ở
-     browser (xem báo cáo Dev), user tự quyết tiếp nếu muốn đổi. */
-  top: 50%;
-  transform: translateY(-50%);
+  /* Căn giữa dọc theo ảnh cú trên thẻ (top 68px = py-5 20 + p-4 16 + nửa ảnh
+     52 - nửa nút 20): nút nằm ngang ảnh cú, không che tên gói. Vị trí cũ
+     trước khi căn giữa dọc thẻ (user chốt về lại như cũ 2026-11-30 sau khi
+     QE34 đo được nút căn giữa che tên gói 722px2 @1440). */
+  top: 68px;
   z-index: 10;
   display: flex;
   width: 40px;
