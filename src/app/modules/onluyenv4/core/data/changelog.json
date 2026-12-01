@@ -1,6 +1,91 @@
 {
   "releases": [
     {
+      "version": "0.11.0",
+      "date": "2026-11-11",
+      "olkit": "2.1.20",
+      "summary": "Chi tiết bài tập GVBM (Figma 211:2670) và popup Gia hạn bài tập toàn lớp (160:5974) ở cả màn báo cáo lẫn màn chi tiết và vẽ lại màn Báo cáo bài tập theo bố cục 552:5183; dữ liệu mock.",
+      "changes": [
+        {
+          "type": "changed",
+          "text": "Vẽ lại màn /onluyenv4/reports/assignments theo Figma 552:5183",
+          "details": [
+            "Xếp dọc: tiêu đề & bộ lọc → 3 thẻ KPI → Danh sách bài tập → Kết quả học tập học sinh. Ba thẻ KPI luôn chung một hàng từ khối ≥ 640px (thẻ tự thu chữ, ẩn hình khi hẹp), vòng Tỉ lệ nộp bài theo 758:6399",
+            "Danh sách bài tập 8 bài mỗi trang, chân bảng \"Hiển thị a–b trên n bài tập\" + phân trang (552:5548); đổi tab/bộ lọc thì về trang 1",
+            "Hình mũ tốt nghiệp và hình Bài đã giao lấy lại từ Figma 758:6387 / 758:6373; bỏ kpi-submit-rate.svg",
+            "Playwright 320/375/1024/1440/1920px: tràn ngang 0, console 0 lỗi"
+          ],
+          "files": [
+            "features/reports/pages/assignment-report/assignment-report.html",
+            "features/reports/pages/assignment-report/assignment-list/",
+            "features/reports/pages/assignment-report/assignment-report.ts"
+          ]
+        },
+        {
+          "type": "added",
+          "text": "Màn /onluyenv4/reports/assignments/:assignmentId — Chi tiết bài tập, mở từ ⋯ › Chi tiết bài tập",
+          "details": [
+            "Thông tin bài (hình thức, nguồn, Làm lại được, Song ngữ, giờ giao/hạn); nút quay lại giữ nguyên bộ lọc của màn báo cáo",
+            "Danh sách học sinh: tìm không dấu, lọc Đã làm / Chờ chấm / Chưa làm, 10 em mỗi trang, chưa nộp ghi \"—\"; xuất .xlsx theo lọc",
+            "Ba biểu đồ: tỉ lệ đúng theo học sinh (đường TB chỉ tính bài đã nộp), tỉ lệ nộp bài, đúng sai theo câu; bài nộp tệp hiện trạng thái trống",
+            "Bỏ Trợ lý AI (Phase 1). Nhắc HS, Cập nhật điểm, Xem câu hỏi, Làm thử, Xoá: chỉ báo chưa có trong bản mẫu"
+          ],
+          "files": [
+            "features/reports/pages/assignment-detail/",
+            "shared/utils/assignment-report-stats.ts",
+            "shared/utils/assignment-report-export.ts"
+          ]
+        },
+        {
+          "type": "added",
+          "text": "Popup Gia hạn bài tập toàn lớp — Figma 160:5974, dùng chung cho màn báo cáo (⋯ › Gia hạn toàn lớp) và màn chi tiết",
+          "details": [
+            "Ngày bắt đầu (khoá) · Ngày kết thúc (ô ngày + ô giờ, olkit chưa có ô gộp) · Xem kết quả · Cho phép làm lại nhiều lần",
+            "Hạn mới phải sau hiện tại và không sớm hơn hạn đang có; nút Gia hạn khoá tới khi có thay đổi hợp lệ",
+            "Lưu trong DeadlineExtensionStore (bộ nhớ phiên, chưa API) — hai màn đọc hạn mới ngay",
+            "Hai lựa chọn Xem kết quả ngoài Figma (sau khi hết hạn / Không) là giả định",
+            "Playwright 1440/375px: tràn 0, console 0 lỗi; spec phần báo cáo 104/104"
+          ],
+          "files": [
+            "features/reports/components/extend-deadline-modal/",
+            "core/services/deadline-extension.store.ts",
+            "shared/utils/deadline-extension.ts"
+          ]
+        },
+        {
+          "type": "added",
+          "text": "Popup Gia hạn cho học sinh quá hạn (Figma 181:2460) và popup Gia hạn thành công trượt từ dưới lên (217:3308)",
+          "details": [
+            "Gia hạn cho HS: danh sách em chưa làm có chọn tất cả, ngày giao chỉ xem, hạn mới ngày + giờ; phải chọn ≥ 1 em, hạn sau hiện tại",
+            "Gia hạn thành công: tin nhắn soạn sẵn cho phụ huynh/học sinh, nút Sao chép tin nhắn",
+            "Bốn popup chỉnh theo Figma: tiêu đề 18px medium có đường kẻ, lề 24px, đúng bề rộng; Phổ điểm đúng màu cột",
+            "Thẻ KPI theo 769:6548, vòng % chạy số; nút Xem bài làm dạng chữ + mũi tên (769:7619)",
+            "Gia hạn riêng xong cũng mở popup thành công (259:1013) với danh sách học sinh được gia hạn; lịch chọn ngày bỏ hàng Xóa/Hôm nay để hết thanh cuộn"
+          ],
+          "files": [
+            "features/reports/pages/assignment-detail/extend-students-modal/extend-students-modal.ts",
+            "features/reports/components/extend-success-modal/extend-success-modal.ts",
+            "features/reports/pages/assignment-report/assignment-report.html"
+          ]
+        },
+        {
+          "type": "added",
+          "text": "Popup Nhắc nhở làm bài (196:1819), thanh công cụ bảng học sinh (257:2503), Phổ điểm dạng biểu đồ có trục (375:2600)",
+          "details": [
+            "Nhắc nhở: tin nhắn soạn sẵn liệt kê học sinh chưa làm, sao chép một chạm",
+            "Bảng học sinh: tìm · sắp xếp theo tên/CSDL · lọc Xem tất cả ▾ · Gia hạn HS chưa làm · Xuất Excel chỉ icon",
+            "Phổ điểm: trục Y số học sinh 0–10 (tự giãn), trục X điểm, số trên đầu cột",
+            "Các popup luồng gia hạn cùng rộng 560px cho chuyển khung mượt"
+          ],
+          "files": [
+            "features/reports/pages/assignment-detail/remind-modal/remind-modal.ts",
+            "features/reports/pages/assignment-detail/detail-student-table/detail-student-table.html",
+            "features/reports/pages/assignment-report/score-distribution-modal/score-distribution-modal.html"
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.10.0",
       "date": "2026-11-10",
       "olkit": "2.1.20",

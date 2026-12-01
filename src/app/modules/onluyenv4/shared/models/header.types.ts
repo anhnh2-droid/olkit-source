@@ -13,6 +13,11 @@ export type HeaderVariant = 'full' | 'custom' | 'none';
 
 export interface HeaderConfig {
   variant?: HeaderVariant;
+  /**
+   * Khung thi (`exam`): ẩn menu trái + navbar đáy, màn tự vẽ header/footer
+   * (màn làm bài + xem kết quả). Chỉ dùng kèm `variant: 'none'`.
+   */
+  chrome?: 'exam';
   /** Ô truy cập theo ID (`full`). Mặc định TẮT — chỉ trang chủ bật (2026-10-07). */
   search?: boolean;
   /**
@@ -26,6 +31,19 @@ export interface HeaderConfig {
   /** Nút ← : đường dẫn cố định, hoặc `'history'` = trang trước. */
   back?: string;
   backLabel?: string;
+  /**
+   * Ẩn dòng breadcrumb trên header — dùng khi breadcrumb chỉ còn "Trang chủ"
+   * thì vô nghĩa (vd: trang Hồ sơ). Tiêu đề trang (từ `data.title`) vẫn hiện.
+   */
+  hideBreadcrumbs?: boolean;
+  /**
+   * Ẩn CẢ khối tiêu đề trên header (dòng vai phía trên + tiêu đề) — dùng khi
+   * trang không muốn tiêu đề nào ở đầu trang (vd: trang Hồ sơ — breadcrumb +
+   * h1 của trang đã bỏ, tiêu đề shell còn lại cũng bỏ theo lệnh user
+   * 2026-11-30). `data.title` vẫn giữ nguyên (còn dùng làm mục đường dẫn);
+   * chỉ ẩn hiển thị.
+   */
+  hideTitle?: boolean;
 }
 
 /** Nút ← do màn khai lúc chạy (đích phụ thuộc trạng thái) — `HeaderSlotStore.setBack`. */

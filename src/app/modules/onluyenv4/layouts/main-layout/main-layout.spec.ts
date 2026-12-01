@@ -266,6 +266,29 @@ describe('MainLayout', () => {
       expect(labels().at(-1)).toBe('Kết quả bài kiểm tra');
     });
 
+    it('breadcrumb: route khai header.hideBreadcrumbs thì chỉ còn 1 mục là data.title (dòng breadcrumb ẩn)', async () => {
+      const router = TestBed.inject(Router);
+      router.resetConfig([
+        {
+          path: 'onluyenv4/profile',
+          children: [],
+          data: { title: 'Hồ sơ', header: { hideBreadcrumbs: true } },
+        },
+        { path: '**', children: [] },
+      ]);
+      const labels = () => component.breadcrumbs().map((c) => c.label);
+
+      await router.navigateByUrl('/onluyenv4/profile');
+      expect(labels()).toEqual(['Hồ sơ']);
+    });
+
+    it('route Hồ sơ thật: breadcrumb hiện lại (chỉ còn header.hideTitle — tiêu đề shell ẩn, data.title vẫn giữ)', async () => {
+      const { PROFILE_ROUTES } = await import('../../features/profile/profile.routes');
+      const main = PROFILE_ROUTES[0];
+      expect(main.data?.['title']).toBe('Hồ sơ');
+      expect(main.data?.['header']).toEqual({ hideTitle: true });
+    });
+
     it('ô ID chỉ ở trang chủ: route trang chủ thật khai header.search = true, trang khác không', async () => {
       const { ONLUYENV4_ROUTES } = await import('../../onluyenv4.routes');
       const shell = (ONLUYENV4_ROUTES[0].children ?? []).find(
@@ -306,6 +329,51 @@ describe('MainLayout', () => {
       media.fire(true);
       media.fire(false);
 
+      expect(component.columnOffset()).toBe('calc(var(--sidebar-width) + 3rem)');
+    });
+  });
+
+  /**
+   * Khung thi (`chrome: 'exam'`): màn làm bài / xem kết quả tự vẽ header
+   * navy + footer riêng nên khung PHẢI nhường trọn bề ngang: ẩn sidebars,
+   * khe cột về 0, bỏ đệm `pb-24` (không còn navbar đáy để chừa chỗ).
+   */
+  describe('khung thi (exam chrome)', () => {
+    async function goExam() {
+      const router = TestBed.inject(Router);
+      router.resetConfig([
+        {
+          path: 'thi',
+          children: [],
+          data: { header: { variant: 'none', chrome: 'exam' } },
+        },
+        { path: '**', children: [] },
+      ]);
+      await router.navigateByUrl('/thi');
+      fixture.detectChanges();
+    }
+
+    it('route exam bật isExamChrome, khe cột về 0', async () => {
+      await goExam();
+      expect(component.isExamChrome()).toBe(true);
+      expect(component.columnOffset()).toBe('0px');
+    });
+
+    it('khung thi ẩn sidebars và bỏ đệm pb-24 của cột', async () => {
+      await goExam();
+      const el = fixture.nativeElement as HTMLElement;
+      expect(el.querySelector('app-sidebars')).toBeNull();
+      const column = el.querySelector('div.flex.min-h-screen') as HTMLElement;
+      expect(column).toBeTruthy();
+      expect(column.classList.contains('pb-24')).toBe(false);
+    });
+
+    it('rời route exam thì khung thường trở lại', async () => {
+      await goExam();
+      const router = TestBed.inject(Router);
+      await router.navigateByUrl('/bat-ky');
+      fixture.detectChanges();
+      expect(component.isExamChrome()).toBe(false);
       expect(component.columnOffset()).toBe('calc(var(--sidebar-width) + 3rem)');
     });
   });

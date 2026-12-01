@@ -1,0 +1,204 @@
+<ol-card padding="lg" rounded="lg" shadow="none" [class]="scrollMt()" [attr.id]="'question-' + question().stepId">
+  <div class="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-default pb-3">
+    @if (isReview()) {
+      <ol-icon [name]="statusIcon()" size="base" [class]="statusIconClass()" aria-hidden="true" />
+      <span class="sr-only">
+        @if (reviewState() === 'correct') {
+          Câu này đúng
+        } @else if (reviewState() === 'wrong') {
+          Câu này sai
+        } @else {
+          Câu này chưa làm
+        }
+      </span>
+      <h2 class="flex flex-wrap items-center gap-x-2 text-sm font-bold text-heading">
+        Câu {{ question().stepIndex + 1 }}
+        <span class="font-normal text-body-subtle">#{{ question().numberQuestion }}</span>
+        <span [class]="scoreClass()">(Điểm số: {{ earnedLabel() }})</span>
+      </h2>
+      <div class="ms-auto flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          class="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-body-subtle hover:text-heading"
+          (click)="report.emit()"
+        >
+          <ol-icon name="solar:flag-linear" size="sm" />
+          Báo lỗi
+        </button>
+        @if (flagged()) {
+          <span
+            class="inline-flex h-6 items-center gap-1 rounded-sm border border-warning-subtle bg-warning-soft px-2 text-xs font-medium text-fg-warning"
+          >
+            <ol-icon name="solar:bookmark-bold" size="xs" />
+            Đã đánh dấu
+          </span>
+        }
+      </div>
+    } @else {
+      <h2 class="flex flex-wrap items-center gap-x-2 text-sm font-bold text-heading">
+        Câu {{ question().stepIndex + 1 }}
+        <span class="text-fg-danger">({{ question().points }} điểm)</span>
+      </h2>
+      <div class="ms-auto flex flex-wrap items-center gap-3">
+        @if (saveState() === 'saved') {
+          <span class="inline-flex items-center gap-1 text-xs text-body-subtle">
+            <ol-icon name="solar:check-circle-linear" size="sm" class="text-fg-success" />
+            Đã lưu
+          </span>
+          <span class="text-body-subtle" aria-hidden="true">·</span>
+        } @else if (saveState() === 'saving') {
+          <span class="inline-flex items-center gap-1 text-xs text-body-subtle">
+            <ol-icon
+              name="solar:refresh-circle-linear"
+              size="sm"
+              class="animate-spin text-fg-success"
+            />
+            Đang lưu…
+          </span>
+          <span class="text-body-subtle" aria-hidden="true">·</span>
+        }
+        <button
+          type="button"
+          class="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-body-subtle hover:text-heading"
+          (click)="report.emit()"
+        >
+          <ol-icon name="solar:flag-linear" size="sm" />
+          Báo lỗi
+        </button>
+        <span class="text-body-subtle" aria-hidden="true">·</span>
+        <button
+          type="button"
+          class="inline-flex cursor-pointer items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium"
+          [class]="
+            flagged()
+              ? 'border border-warning-subtle bg-warning-soft text-fg-warning'
+              : 'border border-default bg-neutral-primary text-body'
+          "
+          [attr.aria-pressed]="flagged()"
+          (click)="toggleFlag.emit()"
+        >
+          <ol-icon [name]="flagIcon()" size="sm" [class]="flagIconClass()" />
+          {{ flagged() ? 'Đã đánh dấu' : 'Đánh dấu' }}
+        </button>
+      </div>
+    }
+  </div>
+
+  @if (isReview() && typeLabel()) {
+    <p class="mt-4 text-xs text-body-subtle">{{ typeLabel() }}</p>
+  }
+
+  <div class="mt-4 text-base leading-7 text-heading" [innerHTML]="question().question"></div>
+
+  @if (question().typeAnswer === AnswerType.SingleChoice) {
+    <ol-checkbox-radio-group
+      role="radiogroup"
+      layout="stack"
+      class="mt-4 block"
+      [attr.aria-label]="'Đáp án câu ' + (question().stepIndex + 1)"
+    >
+      @for (option of question().options; track option.id; let i = $index) {
+        <div [class]="optionRowClass(option.id)">
+          <ol-checkbox-radio-form
+            shape="bare"
+            control="radio"
+            class="min-w-0 flex-1"
+            [name]="answerGroup()"
+            [value]="option.id"
+            [ariaLabel]="letters[i] + '. ' + plain(option.content)"
+            [checked]="option.id === selectedId()"
+            [disabled]="isReview()"
+            (changed)="choose.emit(option.id)"
+          >
+            <span
+              lead
+              class="shrink-0 text-base font-semibold"
+              [class]="optionTextClass(option.id)"
+              >{{ letters[i] }}.</span
+            >
+            <span
+              class="text-base"
+              [class]="optionTextClass(option.id)"
+              [innerHTML]="option.content"
+            ></span>
+          </ol-checkbox-radio-form>
+          @if (isReview() && optionStatus(option.id) === 'correct') {
+            <span class="flex shrink-0 items-center gap-1.5">
+              @if (option.id === selectedId()) {
+                <span
+                  class="inline-flex h-6 items-center rounded-sm border border-success-subtle bg-neutral-primary px-2 text-xs font-medium text-fg-success"
+                  >Bạn đã chọn</span
+                >
+              }
+              <span
+                class="inline-flex h-6 items-center rounded-sm bg-success px-2 text-xs font-medium text-white"
+                >Đáp án đúng</span
+              >
+            </span>
+          }
+          @if (isReview() && optionStatus(option.id) === 'wrong') {
+            <span
+              class="inline-flex h-6 shrink-0 items-center rounded-sm border border-danger-subtle bg-neutral-primary px-2 text-xs font-medium text-fg-danger"
+              >Bạn đã chọn</span
+            >
+          }
+        </div>
+      }
+    </ol-checkbox-radio-group>
+  } @else if (question().typeAnswer === AnswerType.TrueFalse) {
+    <div
+      class="mt-4 flex flex-col gap-3"
+      role="group"
+      [attr.aria-label]="'Các ý câu ' + (question().stepIndex + 1)"
+    >
+      @for (stmt of question().statements ?? []; track stmt.id; let i = $index) {
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <span class="shrink-0 text-sm font-semibold text-heading">{{ tfLetter(i) }})</span>
+          <span class="min-w-0 flex-1 text-base text-heading" [innerHTML]="stmt.content"></span>
+          @if (isReview()) {
+            <span class="flex shrink-0 items-center gap-2">
+              <span [class]="tfPillClass(stmt, true)">Đúng</span>
+              <span [class]="tfPillClass(stmt, false)">Sai</span>
+              <ol-icon
+                [name]="tfStatusIcon(stmt)"
+                size="base"
+                [class]="tfStatusIconClass(stmt)"
+                aria-hidden="true"
+              />
+              <span class="sr-only">{{ tfStatusLabel(stmt) }}</span>
+            </span>
+          } @else {
+            <ol-segmented
+              size="sm"
+              [ariaLabel]="'Ý ' + tfLetter(i) + ' câu ' + (question().stepIndex + 1)"
+              [options]="tfOptions"
+              [value]="tfValue(stmt)"
+              (valueChange)="onTfChange(stmt.id, $event)"
+            />
+          }
+        </div>
+      }
+    </div>
+    @if (!isReview() && unansweredTfCount() > 0) {
+      <p class="mt-3 flex items-center gap-1.5 text-xs font-medium text-fg-warning">
+        <ol-icon name="solar:info-circle-linear" size="sm" />
+        Còn {{ unansweredTfCount() }} ý chưa chọn
+      </p>
+    }
+  } @else {
+    <ol-empty
+      class="mt-4 block"
+      icon="solar:ruler-pen-bold-duotone"
+      title="Dạng câu này chưa hỗ trợ trên web"
+      description="Bạn có thể sang câu tiếp và quay lại làm trên ứng dụng Ôn Luyện."
+      size="sm"
+    />
+  }
+
+  @if (isReview() && question().explanation) {
+    <div class="mt-4 rounded-md bg-neutral-secondary p-3">
+      <p class="text-sm font-bold text-heading">Giải đáp</p>
+      <p class="mt-1 text-sm leading-6 text-body" [innerHTML]="question().explanation"></p>
+    </div>
+  }
+</ol-card>

@@ -80,112 +80,382 @@
     "Phan Bội Châu",
     "Hùng Vương"
   ],
-  "durations": [45, 60, 90, 120],
+  "durations": [
+    45,
+    60,
+    90,
+    120
+  ],
   "resumeTest": {
     "testId": "TOANTHPT-0",
     "title": "Đề kiểm tra cuối học kì 1 - THPT Nguyễn Khuyến - An Giang năm 25-26",
-    "hashtags": ["tinh:89", "nhom:CUOI_HK1"],
+    "hashtags": [
+      "tinh:89",
+      "nhom:CUOI_HK1"
+    ],
     "answered": 13,
     "minutesLeft": 42
   },
+  "oneSectionTest": {
+    "testId": "TOANTHPT-2",
+    "title": "Đề kiểm tra 15 phút - THPT Nguyễn Khuyến - An Giang năm 25-26",
+    "duration": 15,
+    "hashtags": [
+      "tinh:89",
+      "nhom:CUOI_HK1"
+    ]
+  },
+  "sections": [
+    {
+      "id": "s1",
+      "name": "Phần 1"
+    },
+    {
+      "id": "s2",
+      "name": "Phần 2"
+    }
+  ],
   "questions": [
     {
+      "section": "s1",
+      "type": "singleChoice",
       "question": "Cho cấp số cộng (u<sub>n</sub>) biết số hạng đầu u<sub>1</sub> = −5 và công sai d = 3. Tính tổng của 15 số hạng đầu của dãy số (u<sub>n</sub>).",
       "options": [
         "S<sub>15</sub> = 270.",
         "S<sub>15</sub> = 480.",
         "S<sub>15</sub> = 525/2.",
         "S<sub>15</sub> = 240."
-      ]
+      ],
+      "correct": 3,
+      "explanation": "Sₙ = n/2 · [2u₁ + (n − 1)d]. Với n = 15: S₁₅ = 15/2 · [2·(−5) + 14·3] = 15/2 · 32 = 240."
     },
     {
+      "section": "s1",
+      "type": "singleChoice",
       "question": "Tập xác định của hàm số y = log<sub>2</sub>(x − 1) là",
-      "options": ["(1; +∞).", "[1; +∞).", "(−∞; 1).", "ℝ \\ {1}."]
+      "options": [
+        "[1; +∞).",
+        "(1; +∞).",
+        "(−∞; 1).",
+        "ℝ \\ {1}."
+      ],
+      "correct": 1,
+      "explanation": "log₂(x − 1) xác định khi x − 1 > 0 ⇔ x > 1. Tập xác định là (1; +∞)."
     },
     {
+      "section": "s1",
+      "type": "singleChoice",
       "question": "Đạo hàm của hàm số y = x<sup>3</sup> − 3x + 2 là",
       "options": [
         "y' = 3x<sup>2</sup> − 3.",
         "y' = 3x<sup>2</sup> + 3.",
         "y' = x<sup>2</sup> − 3.",
         "y' = 3x − 3."
-      ]
+      ],
+      "correct": 0,
+      "explanation": "y' = (x³)' − (3x)' + (2)' = 3x² − 3."
     },
     {
+      "section": "s1",
+      "type": "singleChoice",
       "question": "Hàm số y = x<sup>4</sup> − 2x<sup>2</sup> + 1 có bao nhiêu điểm cực trị?",
-      "options": ["3.", "2.", "1.", "0."]
+      "options": [
+        "2.",
+        "1.",
+        "3.",
+        "0."
+      ],
+      "correct": 2,
+      "explanation": "y' = 4x³ − 4x = 4x(x − 1)(x + 1). y' = 0 ⇔ x = −1, x = 0, x = 1 — ba nghiệm đơn nên hàm số có 3 điểm cực trị."
     },
     {
+      "section": "s1",
+      "type": "singleChoice",
       "question": "Giá trị lớn nhất của hàm số y = −x<sup>2</sup> + 4x trên đoạn [0; 3] bằng",
-      "options": ["4.", "3.", "0.", "5."]
+      "options": [
+        "3.",
+        "4.",
+        "0.",
+        "5."
+      ],
+      "correct": 1,
+      "explanation": "y' = −2x + 4; y' = 0 ⇔ x = 2. y(0) = 0, y(2) = 4, y(3) = 3 nên giá trị lớn nhất trên [0; 3] là 4."
     },
     {
+      "section": "s1",
+      "type": "singleChoice",
       "question": "Nguyên hàm của hàm số f(x) = 2x là",
-      "options": ["x<sup>2</sup> + C.", "2x<sup>2</sup> + C.", "x + C.", "2 + C."]
+      "options": [
+        "2x<sup>2</sup> + C.",
+        "x + C.",
+        "2 + C.",
+        "x<sup>2</sup> + C."
+      ],
+      "correct": 3
     },
     {
+      "section": "s1",
+      "type": "singleChoice",
       "question": "Tích phân ∫<sub>0</sub><sup>1</sup> 3x<sup>2</sup> dx bằng",
-      "options": ["1.", "3.", "1/3.", "0."]
+      "options": [
+        "1.",
+        "3.",
+        "1/3.",
+        "0."
+      ],
+      "correct": 0,
+      "explanation": "∫₀¹ 3x² dx = [x³]₀¹ = 1 − 0 = 1."
     },
     {
+      "section": "s1",
+      "type": "singleChoice",
       "question": "Số phức z = 3 − 4i có môđun bằng",
-      "options": ["5.", "7.", "1.", "25."]
+      "options": [
+        "7.",
+        "1.",
+        "5.",
+        "25."
+      ],
+      "correct": 2,
+      "explanation": "|z| = √(a² + b²) = √(9 + 16) = 5."
     },
     {
+      "section": "s1",
+      "type": "singleChoice",
       "question": "Thể tích khối lập phương cạnh a bằng",
-      "options": ["a<sup>3</sup>.", "a<sup>2</sup>.", "3a.", "a<sup>3</sup>/3."]
+      "options": [
+        "a<sup>2</sup>.",
+        "a<sup>3</sup>.",
+        "3a.",
+        "a<sup>3</sup>/3."
+      ],
+      "correct": 1,
+      "explanation": "Thể tích khối lập phương cạnh a là V = a³."
     },
     {
+      "section": "s1",
+      "type": "singleChoice",
       "question": "Trong không gian Oxyz, khoảng cách từ gốc toạ độ O đến điểm A(1; 2; 2) bằng",
-      "options": ["3.", "5.", "9.", "√5."]
+      "options": [
+        "5.",
+        "9.",
+        "√5.",
+        "3."
+      ],
+      "correct": 3,
+      "explanation": "OA = √(1² + 2² + 2²) = √9 = 3."
     },
     {
+      "section": "s1",
+      "type": "singleChoice",
       "question": "Cho cấp số nhân (u<sub>n</sub>) có u<sub>1</sub> = 2 và công bội q = 3. Giá trị u<sub>4</sub> bằng",
-      "options": ["54.", "18.", "162.", "24."]
+      "options": [
+        "54.",
+        "18.",
+        "162.",
+        "24."
+      ],
+      "correct": 0,
+      "explanation": "uₙ = u₁·qⁿ⁻¹ nên u₄ = 2 · 3³ = 54."
     },
     {
+      "section": "s1",
+      "type": "singleChoice",
       "question": "Nghiệm của phương trình 2<sup>x</sup> = 8 là",
-      "options": ["x = 3.", "x = 4.", "x = 2.", "x = 8."]
+      "options": [
+        "x = 4.",
+        "x = 3.",
+        "x = 2.",
+        "x = 8."
+      ],
+      "correct": 1,
+      "explanation": "2ˣ = 8 ⇔ 2ˣ = 2³ ⇔ x = 3."
     },
     {
+      "section": "s1",
+      "type": "singleChoice",
       "question": "Tiệm cận ngang của đồ thị hàm số y = (2x + 1)/(x − 1) là",
-      "options": ["y = 2.", "y = 1.", "x = 1.", "y = −1."]
+      "options": [
+        "y = 1.",
+        "x = 1.",
+        "y = 2.",
+        "y = −1."
+      ],
+      "correct": 2,
+      "explanation": "Hàm phân thức có bậc tử bằng bậc mẫu thì tiệm cận ngang là y = 2/1 = 2."
     },
     {
+      "section": "s1",
+      "type": "singleChoice",
       "question": "Có bao nhiêu cách chọn 2 học sinh từ một nhóm 10 học sinh?",
-      "options": ["45.", "90.", "20.", "100."]
+      "options": [
+        "45.",
+        "90.",
+        "20.",
+        "100."
+      ],
+      "correct": 0,
+      "explanation": "Số cách chọn 2 học sinh từ 10 học sinh là C₁₀² = 10·9/2 = 45."
     },
     {
+      "section": "s1",
+      "type": "singleChoice",
       "question": "Gieo một con xúc xắc cân đối. Xác suất xuất hiện mặt có số chấm chẵn là",
-      "options": ["1/2.", "1/3.", "1/6.", "2/3."]
+      "options": [
+        "1/3.",
+        "1/6.",
+        "2/3.",
+        "1/2."
+      ],
+      "correct": 3,
+      "explanation": "Các mặt chẵn là 2, 4, 6 — 3 mặt trong 6 mặt nên xác suất là 3/6 = 1/2."
     },
     {
+      "section": "s1",
+      "type": "singleChoice",
       "question": "Diện tích mặt cầu bán kính r bằng",
-      "options": ["4πr<sup>2</sup>.", "πr<sup>2</sup>.", "4πr<sup>3</sup>/3.", "2πr<sup>2</sup>."]
+      "options": [
+        "πr<sup>2</sup>.",
+        "4πr<sup>2</sup>.",
+        "4πr<sup>3</sup>/3.",
+        "2πr<sup>2</sup>."
+      ],
+      "correct": 1,
+      "explanation": "Diện tích mặt cầu bán kính r là S = 4πr²."
     },
     {
+      "section": "s1",
+      "type": "singleChoice",
       "question": "Hàm số y = x<sup>3</sup> − 3x đồng biến trên khoảng nào sau đây?",
-      "options": ["(1; +∞).", "(−1; 1).", "(−∞; 1).", "(0; 2)."]
+      "options": [
+        "(−1; 1).",
+        "(−∞; 1).",
+        "(1; +∞).",
+        "(0; 2)."
+      ],
+      "correct": 2,
+      "explanation": "y' = 3x² − 3; y' > 0 ⇔ x² > 1 ⇔ x < −1 hoặc x > 1. Trong các đáp án, hàm số đồng biến trên (1; +∞)."
     },
     {
+      "section": "s1",
+      "type": "singleChoice",
       "question": "Giá trị của log<sub>3</sub> 81 bằng",
-      "options": ["4.", "3.", "27.", "9."]
+      "options": [
+        "4.",
+        "3.",
+        "27.",
+        "9."
+      ],
+      "correct": 0,
+      "explanation": "81 = 3⁴ nên log₃ 81 = 4."
     },
     {
+      "section": "s1",
+      "type": "singleChoice",
       "question": "Trong không gian Oxyz, vectơ pháp tuyến của mặt phẳng 2x − y + 3z − 1 = 0 là",
-      "options": ["(2; −1; 3).", "(2; 1; 3).", "(−1; 3; −1).", "(2; −1; −1)."]
+      "options": [
+        "(2; 1; 3).",
+        "(2; −1; 3).",
+        "(−1; 3; −1).",
+        "(2; −1; −1)."
+      ],
+      "correct": 1,
+      "explanation": "Mặt phẳng ax + by + cz + d = 0 có vectơ pháp tuyến (a; b; c) = (2; −1; 3)."
     },
     {
+      "section": "s1",
+      "type": "singleChoice",
       "question": "Số giao điểm của đồ thị hàm số y = x<sup>3</sup> − x với trục hoành là",
-      "options": ["3.", "2.", "1.", "0."]
+      "options": [
+        "2.",
+        "1.",
+        "0.",
+        "3."
+      ],
+      "correct": 3,
+      "explanation": "x³ − x = 0 ⇔ x = −1, x = 0, x = 1 — đồ thị cắt trục hoành tại 3 điểm."
     },
     {
+      "section": "s1",
+      "type": "singleChoice",
       "question": "Cho hình nón có bán kính đáy r = 3 và chiều cao h = 4. Độ dài đường sinh bằng",
-      "options": ["5.", "7.", "√7.", "12."]
+      "options": [
+        "7.",
+        "√7.",
+        "5.",
+        "12."
+      ],
+      "correct": 2,
+      "explanation": "Độ dài đường sinh l = √(r² + h²) = √(3² + 4²) = 5."
     },
     {
+      "section": "s1",
+      "type": "singleChoice",
       "question": "Tập nghiệm của bất phương trình 3<sup>x</sup> > 9 là",
-      "options": ["(2; +∞).", "(−∞; 2).", "[2; +∞).", "(3; +∞)."]
+      "options": [
+        "(2; +∞).",
+        "(−∞; 2).",
+        "[2; +∞).",
+        "(3; +∞)."
+      ],
+      "correct": 0,
+      "explanation": "3ˣ > 9 ⇔ 3ˣ > 3² ⇔ x > 2 (cơ số 3 > 1 nên giữ chiều bất đẳng thức)."
+    },
+    {
+      "section": "s2",
+      "type": "trueFalse",
+      "question": "Cho hàm số y = x<sup>3</sup> − 3x + 2.",
+      "statements": [
+        {
+          "id": "a",
+          "content": "Hàm số đồng biến trên khoảng (1; +∞).",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "content": "Hàm số đạt cực đại tại x = 1.",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "content": "Đồ thị hàm số có đúng 2 điểm chung với trục hoành.",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "content": "Giá trị cực tiểu của hàm số bằng 0.",
+          "correct": true
+        }
+      ],
+      "explanation": "y' = 3x² − 3; y' = 0 ⇔ x = ±1. Hàm số đạt cực đại tại x = −1, cực tiểu tại x = 1 với y(1) = 0; y = (x − 1)²(x + 2) nên đồ thị gặp trục hoành tại x = −2 và x = 1."
+    },
+    {
+      "section": "s2",
+      "type": "trueFalse",
+      "question": "Cho hàm số f(x) = x<sup>2</sup> − 4x + 3.",
+      "statements": [
+        {
+          "id": "a",
+          "content": "f'(x) = 2x − 4.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "content": "Hàm số nghịch biến trên khoảng (2; +∞).",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "content": "Giá trị nhỏ nhất của hàm số bằng −1.",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "content": "Hàm số đạt cực đại tại x = 2.",
+          "correct": false
+        }
+      ],
+      "explanation": "f'(x) = 2x − 4; f'(x) = 0 ⇔ x = 2. Hàm số nghịch biến trên (−∞; 2), đồng biến trên (2; +∞) nên đạt cực tiểu tại x = 2 (không phải cực đại), giá trị nhỏ nhất f(2) = −1."
     }
   ]
 }

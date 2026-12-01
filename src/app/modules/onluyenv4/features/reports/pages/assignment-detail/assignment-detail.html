@@ -32,11 +32,11 @@
             Chấm bài
           </ol-button>
         }
-        <ol-button color="secondary" size="sm" (btnClick)="notBuilt('Nhắc học sinh chưa làm')">
+        <ol-button color="secondary" size="sm" (btnClick)="openRemind()">
           <ol-icon leftIcon name="solar:bell-linear" size="sm" />
           Nhắc HS chưa làm
         </ol-button>
-        <ol-button color="secondary" size="sm" (btnClick)="notBuilt('Gia hạn toàn lớp')">
+        <ol-button color="secondary" size="sm" (btnClick)="extendOpen.set(true)">
           <ol-icon leftIcon name="solar:calendar-add-linear" size="sm" />
           Gia hạn toàn lớp
         </ol-button>
@@ -81,7 +81,7 @@
     [rows]="rows()"
     [questionCount]="a.questionCount"
     (filterChange)="filter.set($event)"
-    (extend)="notBuilt('Gia hạn cho học sinh chưa làm')"
+    (extend)="studentsExtendOpen.set(true)"
     (viewWork)="notBuilt('Xem bài làm')"
     (export)="exportExcel($event)"
   />
@@ -95,6 +95,25 @@
     [submitPct]="submitPct()"
     [avgCorrect]="avgCorrect()"
     [hasQuestionData]="a.questionCount !== null"
+  />
+
+  <app-remind-modal [(isOpen)]="remindOpen" [notice]="reminder()" />
+
+  <app-extend-students-modal
+    [(isOpen)]="studentsExtendOpen"
+    [assignment]="a"
+    [students]="notSubmittedRows()"
+    [now]="today"
+    [className]="className()"
+    [subjectName]="subjectName()"
+  />
+
+  <app-extend-deadline-modal
+    [(isOpen)]="extendOpen"
+    [assignment]="a"
+    [now]="today"
+    [className]="className()"
+    [subjectName]="subjectName()"
   />
 } @else {
   <div class="rounded-lg bg-neutral-primary p-6">

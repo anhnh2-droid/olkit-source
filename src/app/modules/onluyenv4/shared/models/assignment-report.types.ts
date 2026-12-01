@@ -85,6 +85,75 @@ export interface ReportAssignment {
   retakeAllowed: boolean;
   /** Đề song ngữ (nhãn "Song ngữ"). */
   bilingual: boolean;
+  /** Khi nào học sinh xem được kết quả; không khai = sau khi làm xong. */
+  resultVisibility?: ResultVisibility;
+}
+
+/**
+ * Thời điểm học sinh xem kết quả — ô "Xem kết quả" của popup Gia hạn (Figma `160:5985`).
+ * Figma chỉ vẽ "Có (sau khi làm xong)"; hai lựa chọn còn lại là GIẢ ĐỊNH theo màn giao bài.
+ */
+export type ResultVisibility = 'after-submit' | 'after-due' | 'never';
+
+export const RESULT_VISIBILITY_LABELS: Record<ResultVisibility, string> = {
+  'after-submit': 'Có (sau khi làm xong)',
+  'after-due': 'Có (sau khi hết hạn)',
+  never: 'Không',
+};
+
+/**
+ * Gốc link bài cho học sinh trong tin nhắn "Gia hạn thành công" (Figma `217:3329`:
+ * `https://app.onluyen.vn/school/test/<mã>`). Bản mẫu ghép với mã bài mock — GIẢ ĐỊNH, chờ API.
+ */
+export const STUDENT_TEST_URL = 'https://app.onluyen.vn/school/test/';
+
+/** Câu nhắc cuối tin nhắn gia hạn — Figma `217:3330`. */
+export const NOTICE_REMINDER = 'Các bạn sắp xếp thời gian hoàn thành bài tập đúng hạn nhé!';
+
+/** Câu nhắc cuối tin nhắn gia hạn riêng — Figma `259:1035`. */
+export const NOTICE_REMINDER_STUDENTS =
+  'Các bạn sắp xếp thời gian hoàn thành bài tập trước hạn mới nhé!';
+
+/** Dữ liệu tin nhắn báo phụ huynh/học sinh sau khi gia hạn — Figma `217:3308`. */
+export interface ExtensionNotice {
+  className: string;
+  subjectName: string;
+  title: string;
+  dueAt: string;
+  link: string;
+  /** Có = gia hạn RIÊNG cho các em này (Figma `259:1013`); không có = gia hạn toàn lớp. */
+  students?: string[];
+}
+
+/**
+ * Gia hạn riêng cho một nhóm học sinh chưa làm — popup Figma `181:2460`. Ngày giao không đổi;
+ * `dueAt` (ISO) là hạn mới của riêng các em trong `studentIds`.
+ */
+export interface StudentExtension {
+  assignmentId: string;
+  studentIds: string[];
+  dueAt: string;
+}
+
+/** Dữ liệu tin nhắn "Nhắc nhở làm bài" — Figma `196:1819`. Thời gian ISO. */
+export interface ReminderNotice {
+  className: string;
+  subjectName: string;
+  title: string;
+  assignedAt: string;
+  dueAt: string;
+  /** "Không giới hạn · 20 câu" — hình thức + số câu (bài nộp tệp không có số câu). */
+  duration: string;
+  link: string;
+  students: string[];
+}
+
+/** Một lần gia hạn toàn lớp — popup Figma `160:5974`. `dueAt` là ISO như `ReportAssignment`. */
+export interface DeadlineExtension {
+  assignmentId: string;
+  dueAt: string;
+  resultVisibility: ResultVisibility;
+  retakeAllowed: boolean;
 }
 
 /** Kết quả một câu trong một lần làm — bốn nhóm của biểu đồ `211:2670`. */

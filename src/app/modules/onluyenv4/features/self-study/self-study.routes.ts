@@ -29,15 +29,29 @@ export const SELF_STUDY_ROUTES: Routes = [
         path: 'tests/:testId/attempt',
         loadComponent: () => import('./pages/test-player/test-player').then((m) => m.TestPlayer),
         canDeactivate: [leavePlayerGuard],
-        // Header của khung giữ khung, ruột là thanh làm bài (`appHeaderContent`)
-        data: { header: { variant: 'custom' } },
+        // Khung thi: không header chung, không menu — màn tự vẽ header navy + footer số câu
+        data: { header: { variant: 'none', chrome: 'exam' } },
       },
       {
         path: 'tests/:testId/result',
-        component: PlaceholderPage,
+        loadComponent: () =>
+          import('./pages/test-result-overview/test-result-overview').then(
+            (m) => m.TestResultOverview,
+          ),
+        // Tổng quan (SC05, 2026-11-20): mascot cú, điểm tổng /10, 4 chip, bảng
+        // theo phần (chỉ khi nhiều phần), nút Xem chi tiết / Làm lại / Thoát
         data: {
           title: 'Kết quả bài kiểm tra',
-          header: { back: '/onluyenv4/self-study/tests', backLabel: 'Danh sách đề' },
+          header: { variant: 'none', chrome: 'exam' },
+        },
+      },
+      {
+        path: 'tests/:testId/result/detail',
+        loadComponent: () => import('./pages/test-result/test-result').then((m) => m.TestResult),
+        // Chi tiết từng câu (v2) — Quay lại về màn tổng quan
+        data: {
+          title: 'Chi tiết bài kiểm tra',
+          header: { variant: 'none', chrome: 'exam' },
         },
       },
       {

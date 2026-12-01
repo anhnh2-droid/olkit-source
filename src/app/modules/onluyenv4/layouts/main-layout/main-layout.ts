@@ -162,6 +162,9 @@ export class MainLayout {
    */
   readonly headerConfig = signal<HeaderConfig>({});
 
+  /** Màn thi: ẩn menu trái + navbar đáy, trang tự vẽ header/footer. */
+  readonly isExamChrome = computed(() => this.headerConfig().chrome === 'exam');
+
   /** `data.title` của route sâu nhất (trang chờ, tab con…) — một mục đường dẫn. */
   private readonly routeTitle = signal<string>('');
   private readonly headerSlot = inject(HeaderSlotStore);
@@ -174,12 +177,17 @@ export class MainLayout {
    */
   readonly breadcrumbs = computed<HeaderCrumb[]>(() => {
     if (this.showPattern()) return [];
+    const title = this.routeTitle();
+    // Route khai `header.hideBreadcrumbs`: chỉ còn 1 mục (tiêu đề) nên
+    // `ol-app-header` tự ẩn dòng breadcrumb (`showBreadcrumbs` cần ≥ 2 mục).
+    if (this.headerConfig().hideBreadcrumbs) {
+      return title ? [{ label: title }] : [{ label: 'Trang chủ', link: '/onluyenv4' }];
+    }
     const crumbs: HeaderCrumb[] = [{ label: 'Trang chủ', link: '/onluyenv4' }];
     for (const item of menuTrail(this.config().groups, this.currentUrl())) {
       if (item.route === '/onluyenv4') continue;
       crumbs.push({ label: item.label, link: item.route });
     }
-    const title = this.routeTitle();
     if (title && title !== crumbs[crumbs.length - 1].label) crumbs.push({ label: title });
     const tail = this.headerSlot.crumb()?.();
     if (tail) crumbs.push({ label: tail });
@@ -265,9 +273,11 @@ export class MainLayout {
    * Mobile: **0**. Menu trái ẩn hẳn dưới `md`, nên chừa lề cho nó là cắt mất
    * bề ngang không vì lý do gì — ở 375px cột chỉ còn 241px, mất thêm 118px nữa
    * là không còn gì để hiện.
+   *
+   * Màn thi: **0** cả desktop — menu trái đã ẩn, không còn gì để chừa lề.
    */
   readonly columnOffset = computed(() =>
-    this.isNarrow() ? '0px' : 'calc(var(--sidebar-width) + 3rem)',
+    this.isExamChrome() || this.isNarrow() ? '0px' : 'calc(var(--sidebar-width) + 3rem)',
   );
 
   // ── Hộp xác nhận dùng chung ────────────────────────────────────────

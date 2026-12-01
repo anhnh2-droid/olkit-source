@@ -1,34 +1,40 @@
 <div>
-  <button
-    type="button"
-    (click)="toggle()"
-    [class]="triggerClasses()"
-    [attr.aria-expanded]="isOpen()"
-  >
-    <div class="flex items-center gap-3 min-w-0">
-      @if (icon()) {
-        <ol-icon [name]="icon()!" size="base" class="shrink-0 transition-colors"></ol-icon>
-      }
-      <span class="truncate">{{ label() }}</span>
-    </div>
+  @if (!collapsed()) {
+    <button
+      type="button"
+      (click)="toggle()"
+      [class]="triggerClasses()"
+      [attr.aria-expanded]="isOpen()"
+    >
+      <div class="flex items-center gap-3 min-w-0">
+        @if (icon()) {
+          <ol-icon [name]="icon()!" size="base" class="shrink-0 transition-colors"></ol-icon>
+        }
+        <span class="truncate">{{ label() }}</span>
+      </div>
 
-    <div class="flex items-center gap-2">
-      @if (badge() !== null && badge() !== undefined && badge() !== '') {
-        <ol-badge [color]="badgeColor()" size="xs" shape="pill">{{ badge() }}</ol-badge>
-      }
-      <ol-icon
-        name="chevron_right"
-        size="xs"
-        class="text-body-subtle transition-transform duration-200 shrink-0"
-        [class.rotate-90]="isOpen()"
-      ></ol-icon>
-    </div>
-  </button>
+      <div class="flex items-center gap-2">
+        @if (badge() !== null && badge() !== undefined && badge() !== '') {
+          <ol-badge
+            [color]="badgeColor()"
+            size="xs"
+            shape="pill"
+            [bordered]="false"
+            [class]="badgeClass"
+            >{{ badge() }}</ol-badge
+          >
+        }
+        <ol-icon
+          name="chevron_right"
+          size="xs"
+          class="text-body-subtle transition-transform duration-200 shrink-0"
+          [class.rotate-90]="isOpen()"
+        ></ol-icon>
+      </div>
+    </button>
+  }
 
-  <div
-    class="pl-4 pr-1 py-1 space-y-1 border-l-2 border-default-subtle ml-5 my-1 transition-all duration-150"
-    [class.hidden]="!isOpen()"
-  >
+  <div [class]="childrenClasses()">
     <ng-content />
   </div>
 </div>

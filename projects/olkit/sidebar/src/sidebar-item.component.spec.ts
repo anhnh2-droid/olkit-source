@@ -71,6 +71,24 @@ describe('OlSidebarItem — class trạng thái', () => {
     expect(classes()).not.toContain('text-white');
   });
 
+  it('badge sidebar: không viền, cao 20px, tối thiểu 20px, đệm ngang 4px', () => {
+    setInputs({ badge: 12, badgeColor: 'danger' });
+    const badge = el.querySelector('ol-badge') as HTMLElement;
+
+    for (const c of [
+      '[&>span]:h-5',
+      '[&>span]:min-w-5',
+      '[&>span]:px-1',
+      '[&>span]:justify-center',
+    ]) {
+      expect([...badge.classList]).toContain(c);
+    }
+    expect([...badge.classList]).toContain('inline-flex');
+    expect([...badge.querySelector('span')!.classList]).toContain('border-transparent');
+    // Đứng ngoài ol-sidebar thì không thu gọn: badge nằm trong luồng
+    expect([...badge.classList]).not.toContain('absolute');
+  });
+
   it('disabled — mờ đi và chặn tương tác, không còn cursor-pointer', () => {
     setInputs({ disabled: true });
 

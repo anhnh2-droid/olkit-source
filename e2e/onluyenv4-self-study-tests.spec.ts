@@ -54,19 +54,30 @@ test.describe('Tự học › Kiểm tra — danh sách đề', () => {
 
   test('đối chứng dương: hero, 12 môn, thẻ đề đang làm, dòng 1–20 trong 412', async ({ page }) => {
     await expect(page.getByRole('heading', { name: 'Đề thi sát cấu trúc' })).toBeVisible();
-    await expect(page.locator('app-resume-test-card')).toContainText('13/22 câu');
+    await expect(page.locator('app-resume-test-card')).toContainText('13/24 câu');
     await expect(page.getByText('1–20 trong 412')).toBeVisible();
     // Icon môn đăng ký riêng: phải vẽ ra SVG, không phải thẻ rỗng.
     const icons = page.locator('app-subject-list ol-sidebar-item ol-icon svg');
     await expect(icons).toHaveCount(12);
   });
 
-  test('lọc tỉnh ghi lên đường dẫn và đổi nhãn nút', async ({ page }) => {
-    await page.getByRole('button', { name: /Tỉnh: Mặc định/ }).click();
-    await page.getByText('Hà Nội', { exact: true }).click();
+  test('lọc tỉnh ghi lên đường dẫn, nhãn nút giữ nguyên, chip đã chọn được đánh dấu', async ({
+    page,
+  }) => {
+    // Nhãn lọc TĨNH (QLSP 2026-11-11): nút luôn ghi "Tỉnh thành", không đổi
+    // thành "Tỉnh: <tên>" — trạng thái đã chọn nằm ở chip trong menu.
+    const provinceBtn = page
+      .locator('app-test-filters')
+      .getByRole('button', { name: 'Tỉnh thành' });
+    const haNoiChip = page.locator('ol-checkbox-radio-form', { hasText: /^\s*Hà Nội\s*$/ });
+    await provinceBtn.click();
+    await haNoiChip.click();
     await expect(page).toHaveURL(/province=1/);
-    await expect(page.getByRole('button', { name: /Tỉnh: Hà Nội/ })).toBeVisible();
     await expect(page.locator('app-test-card').first()).toContainText('Hà Nội');
+    await page.keyboard.press('Escape');
+    await expect(provinceBtn).toHaveAccessibleName('Tỉnh thành');
+    await provinceBtn.click();
+    await expect(haNoiChip.locator('input')).toBeChecked();
   });
 
   test('tìm không dấu vẫn ra đề có dấu', async ({ page }) => {
@@ -96,56 +107,79 @@ test.describe('Tự học › Kiểm tra — danh sách đề', () => {
       .first()
       .click();
     await expect(page.getByText('Hướng dẫn làm bài kiểm tra')).toBeVisible();
-    await expect(page.getByText(/chỉ có thể nộp bài khi đã trôi qua 2\/3 thời gian/)).toBeVisible();
+    await expect(
+      page.getByText(/Bạn có thể nộp bài bất cứ lúc nào trước khi hết giờ/),
+    ).toBeVisible();
     await page.getByRole('button', { name: 'Bắt đầu' }).click();
     await expect(page).toHaveURL(/\/attempt$/);
     await expect(page.getByRole('timer')).toContainText(/\d{2}:\d{2}:\d{2}/);
   });
 });
 
+/**
+ * Player xếp MỌI câu dọc trên một trang (không còn nút Câu tiếp/Câu trước,
+ * không còn bảng thống kê `dl`); nhảy câu bằng ô số ở footer
+ * `app-question-navigator`, nhãn ô dạng "Câu N, đã làm, đánh dấu, đang xem".
+ */
+const questionView = (page: Page, n: number) => page.locator('app-question-view').nth(n - 1);
+const navCell = (page: Page, n: number) =>
+  page.locator('app-question-navigator').getByRole('button', { name: new RegExp(`^Câu ${n},`) });
+
 test.describe('Tự học › Kiểm tra — làm bài', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto(PLAYER);
-    await expect(page.locator('app-question-view')).toContainText('Câu: 1');
+    await expect(page.locator('app-question-view')).toHaveCount(10);
+    await expect(questionView(page, 1)).toContainText('Câu 1');
   });
 
-  test('chọn đáp án, đánh dấu, sang câu 2 — thống kê đổi theo', async ({ page }) => {
-    await page.locator('app-question-view ol-checkbox-radio-form').nth(1).click();
-    await page.getByRole('button', { name: /^Đánh dấu$/ }).click();
-    const stats = page.locator('app-question-navigator[layout="panel"] dl');
-    await expect(stats).toContainText(/Câu đã làm\s*1/);
-    await expect(stats).toContainText(/Câu đánh dấu\s*1/);
-    await page.getByRole('button', { name: /Câu tiếp/ }).click();
-    await expect(page.locator('app-question-view')).toContainText('Câu: 2');
+  test('chọn đáp án, đánh dấu — ô số câu ở footer đổi theo, bấm ô 2 cuộn tới câu 2', async ({
+    page,
+  }) => {
+    await expect(navCell(page, 1)).toHaveAccessibleName(/chưa làm/);
+    await questionView(page, 1).locator('ol-checkbox-radio-form').nth(1).click();
+    await questionView(page, 1)
+      .getByRole('button', { name: /^Đánh dấu$/ })
+      .click();
+    await expect(navCell(page, 1)).toHaveAccessibleName(/^Câu 1, đã làm, đánh dấu/);
+    await expect(navCell(page, 2)).toHaveAccessibleName(/^Câu 2, chưa làm/);
+    await navCell(page, 2).click();
+    await expect(questionView(page, 2)).toBeInViewport();
   });
 
-  test('vừa bắt đầu thì nút Nộp khoá (luật 2/3 thời gian)', async ({ page }) => {
-    await expect(
-      page.locator('app-player-header').getByRole('button', { name: /Nộp bài/ }),
-    ).toBeDisabled();
+  test('vừa bắt đầu thì nút Nộp bật — bấm mở pop-up xác nhận ngay, không toast nộp sớm (quy định mới 2026-11-25)', async ({
+    page,
+  }) => {
+    const submitBtn = page.locator('app-player-header').getByRole('button', { name: /Nộp bài/ });
+    await expect(submitBtn).toBeEnabled();
+    await submitBtn.click();
+    await expect(page.getByText('Bạn muốn nộp bài ngay?')).toBeVisible();
+    await expect(page.getByText('Số câu đã làm')).toBeVisible();
+    await expect(page.getByText(/Bạn có thể nộp bài sau/)).toHaveCount(0);
   });
 
   test('sang câu khác rồi quay lại vẫn thấy đáp án đã chọn', async ({ page }) => {
-    await page.locator('app-question-view ol-checkbox-radio-form').nth(2).click();
-    await page.getByRole('button', { name: /Câu tiếp/ }).click();
-    await expect(page.locator('app-question-view')).toContainText('Câu: 2');
-    await page.getByRole('button', { name: /Câu trước/ }).click();
-    await expect(page.locator('app-question-view')).toContainText('Câu: 1');
+    await questionView(page, 1).locator('ol-checkbox-radio-form').nth(2).click();
+    await navCell(page, 5).click();
+    await expect(questionView(page, 5)).toBeInViewport();
+    await navCell(page, 1).click();
+    await expect(questionView(page, 1)).toBeInViewport();
     await expect(
-      page.locator('app-question-view ol-checkbox-radio-form input').nth(2),
+      questionView(page, 1).locator('ol-checkbox-radio-form input').nth(2),
     ).toBeChecked();
+    // Đáp án chỉ ở câu 1, không lan sang câu khác.
+    await expect(questionView(page, 5).locator('ol-checkbox-radio-form input:checked')).toHaveCount(
+      0,
+    );
   });
 
   test('rời trang khi chưa nộp thì hỏi lại', async ({ page }) => {
-    // "Lớp học số" của học sinh nay là mục cha có menu con (nút, không điều
-    // hướng) — rời trang bằng một liên kết lá trong menu dọc.
-    await page
-      .locator('nav[aria-label="Menu điều hướng"]')
-      .getByRole('link', { name: /Lớp học trực tuyến/ })
-      .click();
-    await expect(page.getByText('Thoát khi chưa nộp bài?')).toBeVisible();
-    await page.getByRole('button', { name: 'Làm tiếp' }).click();
+    // Khung thi không có menu trái — rời trang bằng nút "Thoát bài làm" góc trái
+    // header, `leavePlayerGuard` mở pop-up "Rời khỏi bài làm?" (Stitch SC02, Q9).
+    await page.locator('app-player-header').getByRole('button', { name: 'Thoát bài làm' }).click();
+    await expect(page.getByText('Rời khỏi bài làm?')).toBeVisible();
+    await page.getByRole('button', { name: 'Ở lại làm bài' }).click();
     await expect(page).toHaveURL(/\/attempt$/);
+    await expect(page.getByText('Rời khỏi bài làm?')).toBeHidden();
   });
 });
 

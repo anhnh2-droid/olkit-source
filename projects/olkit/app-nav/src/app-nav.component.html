@@ -22,13 +22,13 @@
 <nav
   [class]="
     bgColor() +
-    ' hidden md:flex relative h-full overflow-hidden py-2 flex-col rounded-2xl pt-5 transition-[width] duration-200' +
+    ' hidden md:flex relative h-full overflow-hidden py-2 flex-col rounded-2xl pt-5 transition-[width] duration-200 ease-out will-change-[width] [contain:layout_style]' +
     railDisplay()
   "
   [style.width]="navWidth()"
   [attr.aria-label]="'Menu điều hướng'"
 >
-  <div class="h-full overflow-y-scroll w-full flex flex-col justify-between">
+  <div class="h-full overflow-y-auto overflow-x-hidden w-full flex flex-col justify-between">
     <!--
     THANH KÉO (rail) — thu gọn / mở lại bằng một cú bấm ở mép phải.
 
@@ -58,11 +58,11 @@
         <span class="flex flex-col items-center">
           <span
             aria-hidden="true"
-            class="block h-2 w-0.5 origin-bottom rounded-t-full bg-white/40 transition-all duration-100 ease-linear group-hover/rail:rotate-40 group-hover/rail:bg-white/70"
+            class="block h-2 w-0.5 origin-bottom rounded-t-full bg-white/40 transition-[transform,background-color] duration-100 ease-linear group-hover/rail:rotate-40 group-hover/rail:bg-white/70"
           ></span>
           <span
             aria-hidden="true"
-            class="block h-2 w-0.5 origin-top rounded-b-full bg-white/40 transition-all duration-100 ease-linear group-hover/rail:rotate-[-40deg] group-hover/rail:bg-white/70"
+            class="block h-2 w-0.5 origin-top rounded-b-full bg-white/40 transition-[transform,background-color] duration-100 ease-linear group-hover/rail:rotate-[-40deg] group-hover/rail:bg-white/70"
           ></span>
         </span>
 
@@ -72,7 +72,7 @@
         `group-hover` của chính nút.
       -->
         <span
-          class="pointer-events-none absolute inset-s-full -ms-1 -translate-x-0.5 whitespace-nowrap rounded-md border border-default bg-heading px-2 py-0.5 text-xs font-medium text-white opacity-0 shadow-xs transition-all duration-200 ease-out group-hover/rail:translate-x-0 group-hover/rail:opacity-100"
+          class="pointer-events-none absolute inset-s-full -ms-1 -translate-x-0.5 whitespace-nowrap rounded-md border border-default bg-heading px-2 py-0.5 text-xs font-medium text-white opacity-0 shadow-xs transition-[opacity,transform] duration-200 ease-out group-hover/rail:translate-x-0 group-hover/rail:opacity-100"
         >
           {{ railLabel() }}
         </span>

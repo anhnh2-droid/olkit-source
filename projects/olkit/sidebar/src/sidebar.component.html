@@ -5,13 +5,14 @@
   aria-label="Thanh điều hướng bên"
 >
   <!--
-    THANH KÉO thu gọn / mở rộng — nằm NGOÀI sidebar, giữa sidebar và nội dung.
+    THANH KÉO thu gọn / mở rộng. Mặc định (`railPlacement="outside"`) nằm
+    NGOÀI sidebar, giữa sidebar và nội dung; `inside` thì nằm sát TRONG mép.
 
     Đặt ở mép chứ không thành một nút riêng trong phần đầu: nút trong đầu
     chiếm một dòng và biến mất khi sidebar thu gọn, đúng lúc người dùng cần nó
     nhất để mở lại.
 
-    ## Bố cục 4 + 8 + 4
+    ## `railPlacement="outside"` — bố cục 4 + 8 + 4
 
     Bật `showRail` thì `sidebarClasses` thêm `me-4` (16px) — chính sidebar tự
     chừa chỗ, không trông chờ layout ngoài. Nút neo `-end-4` nên đứng trọn
@@ -30,6 +31,12 @@
     Chiều cao `h-12` (48px) bù lại — mục tiêu 8×48 vẫn trúng được bằng chuột,
     và nút đã ẩn dưới `md` nên không phải lo ngón tay.
 
+    ## `railPlacement="inside"`
+
+    Không có `me-4`, nút neo `end-0` và rộng `w-7` (28px): đứng trọn trong
+    sidebar, sát mép phải. Không còn khoảng hở 4 + 8 + 4 để giữ nên vùng bấm
+    rộng ra được — đổi lại nút đè lên 28px cuối của vùng nội dung sidebar.
+
     `absolute` cần `relative` trên chính `<aside>` — xem `sidebarClasses`.
 
     Ẩn dưới `md`: màn hẹp thường thay sidebar bằng ngăn kéo trượt, và một vạch
@@ -38,7 +45,7 @@
   @if (showRail() && collapsible()) {
     <button
       type="button"
-      class="group/rail absolute end-[-13px] top-1/2 z-20 hidden h-12 w-2 -translate-y-1/2 cursor-pointer items-center justify-center outline-none focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-brand md:flex"
+      [class]="railClasses()"
       [attr.aria-label]="railLabel() + ' thanh điều hướng'"
       [attr.aria-expanded]="!collapsed()"
       (click)="toggle()"
@@ -89,7 +96,7 @@
   </div>
 
   <!-- Sidebar Main Scrollable Content -->
-  <div class="flex-1 overflow-y-auto overflow-x-hidden px-3 py-4 space-y-4">
+  <div [class]="bodyClasses()">
     <ng-content />
   </div>
 

@@ -35,7 +35,7 @@ GV giáo viên · PH phụ huynh. Chặn quyền đang **tắt** tới khi có �
 | `self-study/tests[/:subjectId]`                                | Tự học › Kiểm tra — danh sách đề                              | HS              | `features/self-study/pages/tests/`          | [self-study-tests.md](pages/self-study-tests.md)   |
 | `self-study/tests/:testId/attempt`                             | Tự học › Kiểm tra — làm bài                                   | HS              | `features/self-study/pages/test-player/`    | [self-study-tests.md](pages/self-study-tests.md)   |
 | `reports/teaching` (`reports` chuyển về)                       | Báo cáo giáo viên bộ môn                                      | GV              | `features/reports/pages/reports/`           | [reports.md](pages/reports.md)                     |
-| `reports/assignments`                                          | Báo cáo thống kê bài tập GVBM (G01, dữ liệu mock)             | GV              | `features/reports/pages/assignment-report/` | [assignment-report.md](pages/assignment-report.md) |
+| `reports/assignments` · `assignments/:assignmentId`            | Báo cáo bài tập GVBM (G01) + Chi tiết bài tập, dữ liệu mock   | GV              | `features/reports/pages/assignment-report/` | [assignment-report.md](pages/assignment-report.md) |
 | `homeroom/students` · `assignments` · `assignments/:studentId` | Lớp chủ nhiệm — danh sách HS, báo cáo bài tập, bài tập một HS | GV              | `features/homeroom/pages/homeroom/`         | [homeroom.md](pages/homeroom.md)                   |
 | `assessments` · `assessments/:taskId`                          | Bài tập - Nhiệm vụ (kanban / bảng) · Quản lý bài              | GV              | `features/assessments/pages/assessments/`   | [assessments.md](pages/assessments.md)             |
 | `lms-hanoi-report`                                             | Trục LMS Hà Nội — 23 chỉ số đẩy lên Trục của Sở               | Quản trị trường | `features/lms-hanoi-report/`                | [lms-hanoi-report.md](pages/lms-hanoi-report.md)   |
@@ -64,7 +64,6 @@ Dùng chung `PlaceholderPage`. Thư mục dự kiến và dữ liệu gợi ý:
 | `material-builder`                          | Xây dựng học liệu số           | GV           |
 | `department`                                | Quản lý chuyên môn             | GV           |
 | `payments`                                  | Theo dõi thanh toán            | GV           |
-| `reports/assignments/:assignmentId`         | Chi tiết bài tập (GVBM)        | GV           |
 | `reports/assignments/:assignmentId/grading` | Chấm bài (màn hiện có)         | GV           |
 | `reports/students/:studentId`               | Quá trình học tập của học sinh | GV           |
 | `results`                                   | Kết quả học tập                | PH           |

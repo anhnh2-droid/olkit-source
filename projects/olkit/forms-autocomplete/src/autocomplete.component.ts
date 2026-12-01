@@ -157,9 +157,13 @@ export class OlAutocomplete implements ControlValueAccessor {
   protected readonly boxPaddingClass = computed(() => {
     const size = this.resolvedSize();
     return this.multiple()
-      ? `${FIELD_PADDING_START[size]} ${FIELD_ICON_RESERVE_END[size]} ${multiValuePadY(this.floatingLabel() && this.floatingVariant() === 'outlined')}`
+      ? `${FIELD_PADDING_START[size]} ${FIELD_ICON_RESERVE_END[size]} ${multiValuePadY(this.chipsUnderLabel(), size)}`
       : FIELD_PADDING_X[size];
   });
+  /** Chỉ chip mới cần tránh nhãn nổi — chưa có chip thì placeholder phải đúng tâm như đơn chọn. */
+  private readonly chipsUnderLabel = computed(
+    () => this.floatingLabel() && this.floatingVariant() === 'outlined' && this.hasChips(),
+  );
 
   /**
    * Cụm nút cuối (xoá / chevron / spinner). Rộng icon 16px + `ps-0.5` để chữ

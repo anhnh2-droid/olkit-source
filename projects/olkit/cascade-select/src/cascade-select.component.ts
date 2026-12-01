@@ -232,16 +232,21 @@ export class OlCascadeSelect implements ControlValueAccessor {
   /**
    * Trigger con sát mép PHẢI: khe tới vạch ngăn bên trái, lề phải theo cỡ.
    *
-   * Đa chọn thêm đệm dọc của khung chip (`multiValuePadY`) — chip xuống dòng
-   * thì dòng dưới không dính sát viền, và nhãn nổi Bordered không đè lên chip.
-   * Đơn chọn giữ nguyên chuỗi cũ.
+   * Đa chọn thêm đệm dọc của khung chip (`multiValuePadY`): mặc định `py-1`
+   * đối xứng — chưa có chip thì placeholder (chỗ nhãn nổi đo vị trí nằm yên)
+   * đúng tâm như đơn chọn. Chỉ khi ĐANG CÓ CHIP dưới nhãn nổi Bordered mới
+   * thêm khoảng tránh nhãn, theo cỡ. Đơn chọn giữ nguyên chuỗi cũ.
    */
   protected readonly childPadClass = computed(() => {
-    const base = `ps-2 ${FIELD_PADDING_END[this.size()]}`;
+    const size = this.size();
+    const base = `ps-2 ${FIELD_PADDING_END[size]}`;
     if (!this.multiple()) return base;
-    const outlined = this.floatingLabel() && this.floatingVariant() === 'outlined';
-    return `${base} ${multiValuePadY(outlined)}`;
+    return `${base} ${multiValuePadY(this.chipsUnderLabel(), size)}`;
   });
+  /** Chỉ chip mới cần tránh nhãn nổi — đa chọn thì `hasChild` là có chip. */
+  private readonly chipsUnderLabel = computed(
+    () => this.floatingLabel() && this.floatingVariant() === 'outlined' && this.hasChild(),
+  );
 
   // ── CVA ──────────────────────────────────────────────────────────
   private onChange: (val: any) => void = () => {};

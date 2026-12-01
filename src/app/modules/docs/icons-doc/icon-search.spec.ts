@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { SOLAR_METADATA } from '../../../../../projects/olkit/src/lib/icon/registries/solar.metadata';
-import { OLKIT_METADATA } from '../../../../../projects/olkit/src/lib/icon/registries/olkit.metadata';
+import { SOLAR_METADATA } from '../../../../../projects/olkit-icons/src/lib/icon/registries/solar.metadata';
+import { OLKIT_METADATA } from '../../../../../projects/olkit-icons/src/lib/icon/registries/olkit.metadata';
 import {
   SearchableIcon,
   normalizeSearch,
@@ -18,9 +18,16 @@ const icon = (name: string, prefix = 'solar'): SearchableIcon => ({
 
 const names = (list: SearchableIcon[]) => list.map((i) => i.name);
 
-/** Dữ liệu thật — bảng đồng nghĩa phải khớp TÊN thật, không phải tên đoán. */
-const fromMetadata = (m: typeof SOLAR_METADATA) =>
-  m.icons.map((i) => ({ ...icon(i.name, m.prefix), category: i.category, keywords: i.keywords }));
+/**
+ * Dữ liệu thật — bảng đồng nghĩa phải khớp TÊN thật, không phải tên đoán.
+ * Metadata sau khi tách `olkit-icons` (f8dbd35a) chỉ còn `{ name: 'solar:star-bold' }`
+ * — không còn `prefix`/`category`/`keywords` — nên tách tiền tố khỏi tên ở đây.
+ */
+const fromMetadata = (list: typeof SOLAR_METADATA) =>
+  list.map(({ name }) => {
+    const [prefix, bare] = name.split(':');
+    return icon(bare, prefix);
+  });
 const SOLAR = fromMetadata(SOLAR_METADATA);
 const OLKIT = fromMetadata(OLKIT_METADATA);
 

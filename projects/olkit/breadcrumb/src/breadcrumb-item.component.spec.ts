@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
+import { Component, signal } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import { describe, expect, it, beforeEach } from 'vitest';
 
 import { OlBreadcrumbItem } from './breadcrumb-item.component';
+import { BreadcrumbSeparator, BreadcrumbSize, OlBreadcrumb } from './breadcrumb.component';
 
 /**
  * `ol-breadcrumb-item` khai **9 input** mà trước đây KHÔNG spec nào chạm tới —
@@ -74,7 +75,7 @@ describe('OlBreadcrumbItem', () => {
     const iconNamesOf = (inputs: Record<string, unknown>) =>
       build(inputs)
         .debugElement.queryAll(By.css('ol-icon'))
-        .map((d) => (d.componentInstance as { name: () => string }).name());
+        .map((d) => (d.componentInstance as { name: string }).name);
     expect(iconNamesOf({ label: 'X', icon: 'home' })).toContain('home');
     expect(iconNamesOf({ label: 'X' })).not.toContain('home');
   });
@@ -191,5 +192,152 @@ describe('OlBreadcrumbItem', () => {
     expect(cls).toContain('text-heading');
     expect(cls).not.toContain('text-body-subtle');
     expect(cls).not.toContain('dark:text-heading');
+  });
+
+  /**
+   * `size` của mục: để trống thì theo `ol-breadcrumb` cha (giống
+   * `effectiveSeparator`), đặt riêng thì thắng cha, không có cha thì `base`.
+   *
+   * Phải khoá ở CẢ BỐN nhánh render của nhãn — ba thẻ `<a>` và `<span>` — vì
+   * mỗi nhánh tự khai class; sót một nhánh là chặng đó lệch cỡ chữ im lặng.
+   */
+  describe('size', () => {
+    @Component({
+      standalone: true,
+      imports: [OlBreadcrumb, OlBreadcrumbItem],
+      template: `<ol-breadcrumb [size]="parentSize()">
+        <ol-breadcrumb-item
+          label="Chặng"
+          [size]="itemSize()"
+          [routerLink]="routerLink()"
+          [href]="href()"
+          [clickable]="clickable()"
+          [current]="current()"
+          [disabled]="disabled()"
+          [icon]="icon()"
+          [separator]="separator()"
+        />
+      </ol-breadcrumb>`,
+    })
+    class SizeHost {
+      readonly parentSize = signal<BreadcrumbSize>('base');
+      readonly itemSize = signal<BreadcrumbSize | null>(null);
+      readonly routerLink = signal<string | null>(null);
+      readonly href = signal<string | null>(null);
+      readonly clickable = signal(true);
+      readonly current = signal(false);
+      readonly disabled = signal(false);
+      readonly icon = signal<string | null>(null);
+      readonly separator = signal<BreadcrumbSeparator | null>(null);
+    }
+
+    type HostProps = Partial<{
+      parentSize: BreadcrumbSize;
+      itemSize: BreadcrumbSize | null;
+      routerLink: string | null;
+      href: string | null;
+      clickable: boolean;
+      current: boolean;
+      disabled: boolean;
+      icon: string | null;
+      separator: BreadcrumbSeparator | null;
+    }>;
+
+    const render = (props: HostProps) => {
+      const f = TestBed.createComponent(SizeHost);
+      for (const [k, v] of Object.entries(props)) {
+        (f.componentInstance[k as keyof HostProps] as { set(v: unknown): void }).set(v);
+      }
+      f.detectChanges();
+      return f;
+    };
+
+    /** Nhãn là phần tử đầu của `<li>`: `<a>` hoặc `<span>`, tuỳ nhánh. */
+    const labelOf = (f: ComponentFixture<SizeHost>) => {
+      const li = (f.nativeElement as HTMLElement).querySelector('li')!;
+      return { li, label: li.firstElementChild as HTMLElement };
+    };
+
+    const TEXT_SIZE = /^text-(?:2xs|xs|sm|base|lg)$/;
+    const sizeClassesOf = (el: HTMLElement) =>
+      [...el.classList].filter((c) => TEXT_SIZE.test(c) || c.startsWith('gap-'));
+
+    const iconSizeOf = (f: ComponentFixture<SizeHost>, name: string) =>
+      f.debugElement
+        .queryAll(By.css('ol-icon'))
+        .map((d) => d.componentInstance as { name: string; size: string })
+        .find((i) => i.name === name)?.size;
+
+    const branches: { nhanh: string; props: HostProps; tag: string }[] = [
+      { nhanh: 'routerLink', props: { routerLink: '/a' }, tag: 'A' },
+      {
+        nhanh: 'routerLink + clickable=false',
+        props: { routerLink: '/a', clickable: false },
+        tag: 'A',
+      },
+      { nhanh: 'href', props: { href: '/a' }, tag: 'A' },
+      { nhanh: 'current', props: { routerLink: '/a', current: true }, tag: 'SPAN' },
+      { nhanh: 'disabled', props: { routerLink: '/a', disabled: true }, tag: 'SPAN' },
+    ];
+
+    it('mặc định base — nhãn giữ đúng class cũ', () => {
+      const { li, label } = labelOf(render({ routerLink: '/a' }));
+      expect([...label.classList].sort()).toEqual(
+        'inline-flex items-center gap-1.5 text-sm font-medium text-body hover:text-fg-brand dark:hover:text-fg-brand transition-colors select-none'
+          .split(' ')
+          .sort(),
+      );
+      expect([...li.classList].sort()).toEqual(['gap-1.5', 'inline-flex', 'items-center']);
+    });
+
+    for (const { nhanh, props, tag } of branches) {
+      it(`mục theo size của cha — nhánh ${nhanh}`, () => {
+        const { li, label } = labelOf(render({ parentSize: 'xs', ...props }));
+        expect(label.tagName).toBe(tag);
+        expect(sizeClassesOf(label).sort()).toEqual(['gap-1', 'text-2xs']);
+        expect(sizeClassesOf(li)).toEqual(['gap-1']);
+      });
+    }
+
+    it('size riêng của mục thắng size của cha', () => {
+      const f = render({ parentSize: 'xs', itemSize: 'xl', routerLink: '/a' });
+      expect(sizeClassesOf(labelOf(f).label).sort()).toEqual(['gap-2', 'text-lg']);
+    });
+
+    it('không có cha thì mục là base', () => {
+      const f = build({ label: 'X', routerLink: '/a' });
+      expect(f.componentInstance.effectiveSize()).toBe('base');
+      const a = (f.nativeElement as HTMLElement).querySelector('a')!;
+      expect(sizeClassesOf(a as HTMLElement).sort()).toEqual(['gap-1.5', 'text-sm']);
+    });
+
+    const rows: { size: BreadcrumbSize; icon: string; sepText: string; sepIcon: string }[] = [
+      { size: 'xs', icon: 'xs', sepText: 'text-2xs', sepIcon: 'xs' },
+      { size: 'sm', icon: 'xs', sepText: 'text-xs', sepIcon: 'xs' },
+      { size: 'base', icon: 'sm', sepText: 'text-xs', sepIcon: 'xs' },
+      { size: 'lg', icon: 'base', sepText: 'text-sm', sepIcon: 'sm' },
+      { size: 'xl', icon: 'lg', sepText: 'text-base', sepIcon: 'sm' },
+    ];
+
+    for (const row of rows) {
+      it(`size=${row.size} — icon và dấu ngăn theo bảng`, () => {
+        const chevron = render({ parentSize: row.size, icon: 'home', routerLink: '/a' });
+        expect(iconSizeOf(chevron, 'home')).toBe(row.icon);
+        expect(iconSizeOf(chevron, 'alt_arrow_right')).toBe(row.sepIcon);
+
+        for (const separator of ['slash', 'arrow', 'dot'] as const) {
+          const f = render({ parentSize: row.size, separator, routerLink: '/a' });
+          const glyph = (f.nativeElement as HTMLElement).querySelector(
+            '[aria-hidden="true"] > span',
+          ) as HTMLElement;
+          expect({ separator, cls: [...glyph.classList].filter((c) => TEXT_SIZE.test(c)) }).toEqual(
+            {
+              separator,
+              cls: [row.sepText],
+            },
+          );
+        }
+      });
+    }
   });
 });

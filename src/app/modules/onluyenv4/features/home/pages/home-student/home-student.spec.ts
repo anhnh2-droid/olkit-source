@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { HomeStudent } from './home-student';
+import { TRENDING_COVERS } from './trending-tests/trending-tests';
 import { AssignmentStatus } from '../../../../shared/models/home.types';
 
 /**
@@ -95,11 +96,27 @@ describe('HomeStudent', () => {
     const el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
     expect(el.querySelector('app-home-hero')).toBeTruthy();
+    expect(el.querySelector('app-onboarding-guide')).toBeTruthy();
+    expect(el.querySelector('app-onboarding-modal')).toBeNull();
     expect(el.querySelector('app-streak-bar')).toBeNull();
     expect(el.querySelector('app-explore-grid')).toBeTruthy();
     expect(el.querySelector('app-trending-tests')).toBeTruthy();
     expect(el.querySelector('ol-card')).toBeNull();
     expect(el.textContent).not.toContain('Bài giảng đang học');
     expect(el.textContent).not.toContain('Môn học của bạn');
+  });
+
+  /**
+   * Dải thịnh hành ở tầng trang: 6 thẻ thật (dữ liệu `home.json`, tất cả
+   * `"thumbnail": ""`) đều có ảnh bìa mẫu, không hai ảnh kề nhau trùng.
+   */
+  it('dải thịnh hành: 6 thẻ đều có ảnh bìa mẫu, không kề trùng', () => {
+    const el = fixture.nativeElement as HTMLElement;
+    fixture.detectChanges();
+    const imgs = [...el.querySelectorAll('app-trending-tests li img')] as HTMLImageElement[];
+    expect(imgs.length).toBe(6);
+    const srcs = imgs.map((i) => i.getAttribute('src') ?? '');
+    for (const s of srcs) expect(TRENDING_COVERS).toContain(s);
+    for (let i = 1; i < srcs.length; i++) expect(srcs[i]).not.toBe(srcs[i - 1]);
   });
 });

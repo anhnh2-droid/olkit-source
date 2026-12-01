@@ -224,9 +224,15 @@ ol-alert .rounded-md {
    chuyển màu đúng. Phần dưới đây đi thêm một bước: cho nó khớp thang màu của
    design system thay vì màu hệ điều hành.
 
-   Dùng CẢ HAI cú pháp vì không trình duyệt nào hiểu đủ:
-     · `scrollbar-color` + `scrollbar-width` — chuẩn CSS, Firefox và Chrome 121+
-     · `::-webkit-scrollbar-*` — Safari và Chrome cũ
+   Hai cú pháp, mỗi trình duyệt chỉ nhận MỘT:
+     · `::-webkit-scrollbar-*` — Chrome, Edge, Safari
+     · `scrollbar-color` + `scrollbar-width` — chỉ Firefox (bọc trong
+       `@supports not selector(::-webkit-scrollbar)`)
+
+   Vì sao phải tách: từ Chrome 121, phần tử nào có `scrollbar-width` hoặc
+   `scrollbar-color` thì Chrome BỎ QUA toàn bộ `::-webkit-scrollbar`. Đặt hai
+   thuộc tính chuẩn lên `*` thì trên macOS Chrome giữ thanh cuộn overlay của hệ
+   điều hành — vẽ đè lên nội dung thay vì chiếm 10px riêng như luật webkit.
 
    Không đặt `!important`: đây là kiểu dáng nền, nơi dùng ghi đè được. Khác các
    luật trên trong file này — chúng chống CSS reset của consumer nên cần
@@ -235,9 +241,11 @@ ol-alert .rounded-md {
    KHÔNG đụng tới thanh cuộn của `<select>` gốc và vùng có `scrollbar-width:
    none` (thanh ẩn có chủ ý, như dải tab cuộn ngang).
    --------------------------------------------------------------------------- */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--border-default-strong, #d1d5db) transparent;
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-default-strong, #d1d5db) transparent;
+  }
 }
 
 *::-webkit-scrollbar {

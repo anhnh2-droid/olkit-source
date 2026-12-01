@@ -50,8 +50,11 @@ describe('ScoreDistributionModal', () => {
     expect(c.average()).toBe('7,5');
     expect(c.summary()).toBe('2 bài làm có điểm · lần làm gần nhất · chưa tính 1 bài chưa chấm');
     expect(c.bars()[9].aria).toBe('Từ 9 đến 10 điểm: 1 học sinh');
-    expect(c.bars()[6].height).toBeGreaterThan(0);
-    expect(c.bars()[0].height).toBe(0);
+    expect(c.bars()[6].pct).toBeGreaterThan(0);
+    expect(c.bars()[0].pct).toBe(0);
+    // Figma 375:2627: trục Y tối thiểu 0–10, chia 5 nấc
+    expect(c.yMax()).toBe(10);
+    expect(c.yTicks()).toEqual([10, 8, 6, 4, 2, 0]);
   });
 
   it('chưa chọn bài thì không có cột', () => {

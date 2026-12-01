@@ -102,14 +102,32 @@ export const FIELD_PADDING_END: Record<FieldSize, string> = {
 export const FIELD_ICON_GAP = 'gap-2';
 
 /**
- * Đệm dọc của khung CHỌN NHIỀU (chip cao 24px). Nhãn nổi Bordered nằm vắt
- * qua viền trên, nửa dưới lấn vào khung ~10px — đệm 4px thường lệ để chip
- * nằm dưới chữ nhãn (đo 2026-09-29: đè 3px, 32/96 ô). Chừa 10px thì một
- * dòng chip vẫn cao đúng 40px: 1 + 10 + 24 + 4 + 1.
+ * Đệm dọc của khung CHỌN NHIỀU (chip cao 24px).
+ *
+ * Mặc định `py-1` — ĐỐI XỨNG, nên placeholder / ô gõ / chip nằm đúng tâm
+ * khung như ô đơn chọn. Nhãn nổi đo vị trí nằm yên từ placeholder, nên đệm
+ * lệch ở đây là nhãn nằm yên lệch theo (bản cũ đẩy cả placeholder khi chưa
+ * có chip → nhãn thấp 3px ở mọi cỡ).
+ *
+ * `chipsUnderLabel`: ĐANG CÓ CHIP dưới nhãn nổi Bordered. Nhãn vắt qua viền
+ * trên, lấn vào khung ~10px — chip phải cách mép trên 10px (đo 2026-09-29:
+ * `py-1` đè 3px, 32/96 ô):
+ * - sm/base: không đủ chỗ cho 10px hai đầu → `pt-2.5 pb-1`. Một dòng base
+ *   vẫn 40px (1 + 10 + 24 + 4 + 1); sm buộc giãn 36 → 40px.
+ * - lg/xl: `py-2.5` vừa trong 48/52px → chip vẫn đúng tâm, và khi xuống
+ *   dòng thì dòng đầu vẫn tránh nhãn.
+ *
+ * `size` mặc định `'base'` để host chưa truyền cỡ giữ nguyên chuỗi cũ.
  */
-export function multiValuePadY(floatingOutlined: boolean): string {
-  return floatingOutlined ? 'pt-2.5 pb-1' : 'py-1';
+export function multiValuePadY(chipsUnderLabel: boolean, size: FieldSize = 'base'): string {
+  return chipsUnderLabel ? MULTI_VALUE_LABEL_CLEARANCE[size] : 'py-1';
 }
+const MULTI_VALUE_LABEL_CLEARANCE: Record<FieldSize, string> = {
+  sm: 'pt-2.5 pb-1',
+  base: 'pt-2.5 pb-1',
+  lg: 'py-2.5',
+  xl: 'py-2.5',
+};
 
 /**
  * Chỗ dành cho icon 16px nằm `absolute` ở đầu/cuối khung: lề cỡ + 16px +

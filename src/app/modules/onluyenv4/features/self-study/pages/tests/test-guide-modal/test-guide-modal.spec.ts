@@ -50,12 +50,26 @@ describe('TestGuideModal', () => {
     expect(el.textContent).not.toContain('Hướng dẫn làm bài kiểm tra');
   });
 
-  it('đối chứng dương: mở ra đủ 5 luật đánh số #1–#5, luật cuối là mốc 2/3 thời gian', () => {
+  it('đối chứng dương: mở ra đủ 5 luật đánh số 1–5 bằng badge tròn 24px, luật cuối là nộp được bất cứ lúc nào (quy định mới 2026-11-25, bỏ mốc 2/3)', () => {
     open();
     const items = [...el.querySelectorAll('ol > li')].map((li) => li.textContent!.trim());
     expect(items).toHaveLength(5);
-    expect(items.map((t) => t.slice(0, 3))).toEqual(['#1:', '#2:', '#3:', '#4:', '#5:']);
-    expect(items[4]).toContain('2/3 thời gian');
+    expect(items.map((t) => t.slice(0, 1))).toEqual(['1', '2', '3', '4', '5']);
+    expect(items[0]).toContain('đếm ngược');
+    expect(items[0]).not.toContain('đếm lùi');
+    expect(items[4]).toContain('nộp bài bất cứ lúc nào');
+    expect(items[4]).not.toContain('2/3');
+    expect(el.textContent).not.toContain('#1:');
+    const badges = [...el.querySelectorAll('ol > li > span:first-child')].map(
+      (s) => (s as HTMLElement).className,
+    );
+    expect(badges).toHaveLength(5);
+    for (const c of badges) {
+      expect(c).toContain('h-6');
+      expect(c).toContain('w-6');
+      expect(c).toContain('rounded-full');
+      expect(c).toContain('bg-brand-soft');
+    }
     expect(el.querySelector('[role="dialog"]')?.getAttribute('aria-label')).toBe(
       'Hướng dẫn làm bài kiểm tra',
     );
@@ -67,6 +81,46 @@ describe('TestGuideModal', () => {
     expect(img?.getAttribute('src')).toContain('guide-mascot.svg');
     expect(img?.getAttribute('aria-hidden')).toBe('true');
     expect(el.textContent).not.toContain('Đề:');
+    // Mascot hiện cả trên mobile (order-first), không còn hidden @[480px]:block.
+    const wrap = img?.parentElement as HTMLElement;
+    expect(wrap.className).toContain('order-first');
+    expect(wrap.className).not.toContain('hidden');
+  });
+
+  it('desktop: mascot sang bên phải — quy tắc trái, mascot phải (user chốt 2026-11-23)', () => {
+    open();
+    const img = el.querySelector('img');
+    const wrap = img?.parentElement as HTMLElement;
+    expect(wrap.className).toContain('md:order-2');
+    // Mobile vẫn mascot lên trước quy tắc (order-first).
+    expect(wrap.className).toContain('order-first');
+    // Modal hẹp 672px: mascot thu còn 160px (md:w-40), không còn 208px.
+    expect(wrap.className).toContain('md:w-40');
+    expect(wrap.className).not.toContain('md:w-52');
+  });
+
+  it('cỡ base: hộp thoại rộng tối đa 672px (size base, user chốt 2026-11-23 — thu hẹp từ lg 896px)', () => {
+    open();
+    const dialog = el.querySelector('[role="dialog"]') as HTMLElement;
+    expect(dialog.className).toContain('max-w-2xl');
+    expect(dialog.className).not.toContain('max-w-4xl');
+  });
+
+  it('lề 20px chuẩn card — ghi đè p-3 của ol-modal, chỉ riêng modal này (user chốt 2026-11-23)', () => {
+    open();
+    const modal = el.querySelector('ol-modal') as HTMLElement;
+    expect(modal.className).toContain('guide-modal-roomy');
+    const headerBox = el.querySelector('ol-modal-header > div') as HTMLElement;
+    expect(getComputedStyle(headerBox).paddingLeft).toBe('20px');
+    expect(getComputedStyle(headerBox).paddingRight).toBe('20px');
+    const bodyDiv = [...el.querySelectorAll('[role="dialog"] div')].find((d) =>
+      d.className.includes('space-y-4'),
+    ) as HTMLElement;
+    expect(getComputedStyle(bodyDiv).paddingLeft).toBe('20px');
+    expect(getComputedStyle(bodyDiv).paddingRight).toBe('20px');
+    const footerFrame = el.querySelector('[footer-frame]') as HTMLElement;
+    expect(getComputedStyle(footerFrame).paddingLeft).toBe('20px');
+    expect(getComputedStyle(footerFrame).paddingRight).toBe('20px');
   });
 
   it('bấm "Bắt đầu" phát start đúng một lần, việc đóng để trang lo', () => {

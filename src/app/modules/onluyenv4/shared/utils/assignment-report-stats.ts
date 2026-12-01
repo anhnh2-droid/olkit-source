@@ -370,3 +370,16 @@ export function detailCounts(rows: readonly AssignmentDetailRow[]): Record<Detai
     'not-submitted': count('not-submitted'),
   };
 }
+
+/**
+ * Sắp danh sách học sinh theo TÊN kiểu Việt: so tên gọi (từ cuối) trước, trùng thì so cả họ tên
+ * ("Bùi Minh Nghĩa" xếp theo "Nghĩa"). Không đổi mảng gốc.
+ */
+export function sortDetailRowsByName(rows: readonly AssignmentDetailRow[]): AssignmentDetailRow[] {
+  const given = (name: string) => name.trim().split(/\s+/).pop() ?? '';
+  return [...rows].sort(
+    (a, b) =>
+      given(a.student.name).localeCompare(given(b.student.name), 'vi') ||
+      a.student.name.localeCompare(b.student.name, 'vi'),
+  );
+}

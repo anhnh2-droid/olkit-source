@@ -1,0 +1,186 @@
+<!--
+  Pop-up hướng dẫn 4 bước — bọc `ol-modal`, KHÔNG dùng header/footer mặc
+  định của nó. `title=""` + `[showClose]="false"` tắt header mặc định;
+  `<div footer>` rỗng chặn nút "Đóng" mặc định (khung footer bị ẩn bằng
+  CSS riêng). Nút X là nút tự vẽ trong nội dung theo CSS `.close` của file
+  gốc (file gốc định nghĩa CSS nhưng không có nút đóng trong HTML).
+-->
+<ol-modal
+  [isOpen]="isOpen()"
+  (isOpenChange)="onOlModalChange($event)"
+  title=""
+  [showClose]="false"
+  size="xl"
+>
+  <div class="og-pop">
+    <!-- Nút X tự vẽ — góc phải trên (file gốc có CSS `.close` nhưng
+         không có nút trong HTML, bổ sung theo yêu cầu). -->
+    <button
+      type="button"
+      data-testid="og-close"
+      aria-label="Đóng"
+      class="og-close"
+      (click)="closeByX()"
+    >
+      <span aria-hidden="true">×</span>
+    </button>
+
+    <!-- Tiêu đề: logo cú + "Khám phá 4 bước tự học cùng Ôn Luyện".
+         File gốc trỏ `animatic/logo-full.png` (không tồn tại trong repo)
+         nên dùng mascot cú sẵn có của app (`mascot-owl.svg`). -->
+    <div class="og-head">
+      <span class="og-owl" aria-hidden="true">
+        <img src="assets/images/onluyenv4/mascot-owl.svg" alt="" />
+      </span>
+      <h1 id="og-title">Khám phá 4 bước tự học cùng Ôn Luyện</h1>
+    </div>
+
+    <div class="og-body">
+      <!-- Stepper dọc (mobile: ngang). File gốc không cho bấm vào từng
+           bước — chỉ đi bằng "Xem tiếp" / "Quay lại", giữ nguyên. -->
+      <div class="og-steps" aria-label="Các bước hướng dẫn">
+        @for (s of steps; track s.id; let i = $index) {
+          @if (i > 0) {
+            <div class="og-link" aria-hidden="true" [style.--p]="linkFill(i - 1) + '%'">
+              <i></i>
+            </div>
+          }
+          <div
+            class="og-step"
+            [class.active]="i === step()"
+            [class.done]="watched()[i] && i !== step()"
+            [attr.aria-current]="i === step() ? 'step' : null"
+          >
+            <svg
+              class="og-spark"
+              viewBox="0 0 30 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3.2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M5 14 2 9M15 11V2M25 14l3-5" />
+            </svg>
+            <span class="og-num" aria-hidden="true">
+              @if (watched()[i] && i !== step()) {
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m6 12.5 4 4 8-9" />
+                </svg>
+              } @else {
+                {{ i + 1 }}
+              }
+            </span>
+            <span class="og-txt">
+              <span class="og-lbl">{{ s.label }}</span>
+              <span class="og-sub">{{ s.sub }}</span>
+            </span>
+          </div>
+        }
+      </div>
+
+      <!-- Cột phải: stage video 16/9 + mô tả dưới video.
+           File gốc định nghĩa `desc` + CSS `.desc` nhưng không có phần tử
+           nào render nó — hiển thị ở đây (xem ghi chú trong `.ts`). -->
+      <div class="og-right">
+        <div class="og-stage">
+          <video
+            #guideVideo
+            [poster]="currentStep().poster"
+            muted
+            playsinline
+            preload="auto"
+            (timeupdate)="onTimeUpdate()"
+            (ended)="onVideoEnded()"
+            (play)="onVideoPlay()"
+            (pause)="onVideoPause()"
+            (error)="onVideoError()"
+            (click)="togglePlay()"
+          ></video>
+          @if (showPlay()) {
+            <button
+              type="button"
+              class="og-play"
+              aria-label="Phát video"
+              (click)="togglePlay()"
+            ></button>
+          }
+          <button
+            type="button"
+            class="og-snd"
+            [class.muted]="!soundOn()"
+            [attr.aria-label]="soundOn() ? 'Tắt tiếng' : 'Bật tiếng'"
+            (click)="toggleSound()"
+          >
+            @if (soundOn()) {
+              <svg
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                fill="none"
+                stroke="#fff"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M11 5 6 9H3v6h3l5 4z" fill="#fff" />
+                <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
+              </svg>
+            } @else {
+              <svg
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                fill="none"
+                stroke="#fff"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M11 5 6 9H3v6h3l5 4z" fill="#fff" />
+                <path d="m16 9 5 6M21 9l-5 6" />
+              </svg>
+            }
+          </button>
+        </div>
+        <p class="og-desc">{{ currentStep().desc }}</p>
+      </div>
+    </div>
+
+    <div class="og-actions">
+      <button
+        type="button"
+        class="og-back"
+        [style.visibility]="step() === 0 ? 'hidden' : 'visible'"
+        (click)="back()"
+      >
+        ← Quay lại
+      </button>
+      <div class="og-right-btns">
+        <button type="button" class="og-btn og-sec" (click)="stepCta()">
+          {{ currentStep().cta }}
+        </button>
+        <span class="og-wrapbtn">
+          <button type="button" class="og-btn og-prim" (click)="next()">
+            {{ isLastStep() ? 'Đóng' : 'Xem tiếp' }}
+          </button>
+          @if (watched()[step()]) {
+            <span class="og-ring" aria-hidden="true"></span>
+          }
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer rỗng: chặn nút "Đóng" mặc định của `ol-modal` (khung bị ẩn bằng CSS). -->
+  <div footer></div>
+</ol-modal>

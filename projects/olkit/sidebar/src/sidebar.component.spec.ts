@@ -53,6 +53,39 @@ describe('OlSidebar', () => {
     expect(build({ bordered: false }).componentInstance.sidebarClasses()).not.toContain('border-r');
   });
 
+  describe('vùng cuộn', () => {
+    const body = (t: Record<string, unknown> = {}) => [
+      ...(
+        (build(t).nativeElement as HTMLElement).querySelector('aside > div.flex-1') as HTMLElement
+      ).classList,
+    ];
+
+    it('mặc định px-3 py-4', () => {
+      expect(body()).toContain('px-3');
+      expect(body()).toContain('py-4');
+      expect(body()).not.toContain('p-2');
+    });
+
+    it('bodyPadding="compact" thì p-2, không còn px-3 py-4', () => {
+      const cls = body({ bodyPadding: 'compact' });
+      expect(cls).toContain('p-2');
+      expect(cls).not.toContain('px-3');
+      expect(cls).not.toContain('py-4');
+    });
+  });
+
+  it('host mang class collapsed và data-collapsed theo trạng thái', () => {
+    const f = build();
+    const host = f.nativeElement as HTMLElement;
+    expect(host.classList).not.toContain('collapsed');
+    expect(host.hasAttribute('data-collapsed')).toBe(false);
+
+    f.componentInstance.collapsed.set(true);
+    f.detectChanges();
+    expect(host.classList).toContain('collapsed');
+    expect(host.getAttribute('data-collapsed')).toBe('true');
+  });
+
   describe('thanh kéo thu gọn / mở rộng', () => {
     const rail = (f: ReturnType<typeof build>) =>
       (f.nativeElement as HTMLElement).querySelector('button.group\\/rail');
@@ -102,7 +135,8 @@ describe('OlSidebar', () => {
     /**
      * Nút nằm NGOÀI sidebar, giữa sidebar và nội dung, hở đều 4px hai bên.
      *
-     * Ba lớp phải đi CÙNG NHAU, thiếu một là hỏng bố cục mà build vẫn xanh:
+     * Mặc định `railPlacement="outside"`. Ba lớp phải đi CÙNG NHAU, thiếu một
+     * là hỏng bố cục mà build vẫn xanh:
      *   `me-4` trên `<aside>`   chừa 16px — không có thì nút đè lên nội dung
      *   `w-2` trên nút          vạch 8px
      *   `end-[-13px]`           đẩy ra: 4 + 8 + 4 = 16
@@ -133,8 +167,28 @@ describe('OlSidebar', () => {
 
       expect([...aside({ showRail: false }).classList]).not.toContain('me-4');
       expect([...aside({ showRail: true, collapsible: false }).classList]).not.toContain('me-4');
-      // ĐỐI CHỨNG DƯƠNG: bật cả hai thì có
+      expect([...aside({ showRail: true, railPlacement: 'inside' }).classList]).not.toContain(
+        'me-4',
+      );
+      // ĐỐI CHỨNG DƯƠNG: bật cả hai, nút nằm ngoài thì có
       expect([...aside({ showRail: true }).classList]).toContain('me-4');
+    });
+
+    /**
+     * `inside`: nút đứng trọn TRONG mép, rộng 28px, sidebar không chừa 16px.
+     * Thiếu một trong ba thì hoặc vẫn dư cột trống, hoặc nút văng ra ngoài.
+     */
+    it('railPlacement="inside" — không me-4, nút end-0 w-7', () => {
+      const f = build({ showRail: true, railPlacement: 'inside' });
+      const cls = [...(rail(f) as HTMLElement).classList];
+
+      expect(cls).toContain('end-0');
+      expect(cls).toContain('w-7');
+      expect(cls).not.toContain('end-[-13px]');
+      expect(cls).not.toContain('w-2');
+
+      const aside = (f.nativeElement as HTMLElement).querySelector('aside')!;
+      expect([...aside.classList]).not.toContain('me-4');
     });
 
     it('có tên trợ năng và trạng thái đóng/mở cho trình đọc màn hình', () => {

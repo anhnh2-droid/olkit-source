@@ -19,6 +19,86 @@ xuất hiện là tự mở.
 
 ---
 
+## 2.1.27 — 2026-11-27
+
+### Thêm mới
+
+**`ol-breadcrumb` — `size`**: `xs` · `sm` · `base` · `lg` · `xl`, mặc định
+`base` (14px, không đổi hành vi cũ). Cỡ chữ, khoảng cách, icon, dấu ngăn và đệm
+của `variant="background"` đổi theo. `ol-breadcrumb-item` nhận `size` của
+`ol-breadcrumb` cha, hoặc tự đặt `size` riêng để ghi đè. Bảng giá trị xuất ra
+qua `BREADCRUMB_SIZES` và `BreadcrumbSize`.
+
+**`ol-sidebar` — `railPlacement`**: `'outside'` (mặc định, như cũ) · `'inside'`.
+`inside` đặt thanh kéo nằm trong mép sidebar, rộng 28px, và không chừa thêm 16px
+(`me-4`) bên cạnh.
+
+**`ol-sidebar` — `bodyPadding`**: `'default'` (mặc định, `px-3 py-4`) ·
+`'compact'` (`p-2`).
+
+**`ol-sidebar-submenu` — `variant`**: `'default'` · `'header'`. `header` biến
+nút mở thành tiêu đề nhóm: chữ hoa (chỉ bằng CSS, trình đọc màn hình vẫn đọc
+chuỗi gốc), 12px, màu `text-body-subtle`, không tô nền khi mở.
+
+### Sửa lỗi
+
+**`ol-select`, `ol-autocomplete`, `ol-cascade-select` — `multiple` +
+`floatingLabel` lệch xuống 3px.** Ô chọn nhiều luôn
+có đệm trên 10px và dưới 4px để chừa chỗ cho nhãn nổi, kể cả khi chưa có chip
+nào. Nhãn lúc nằm trong ô, placeholder và ô tìm kiếm vì vậy thấp hơn tâm 3px ở
+mọi `size`, lệch so với chế độ chọn một và với `ol-input`. Giờ đệm chỉ lệch khi
+đang có chip. Ở `lg`/`xl`, chip được căn giữa và ô giữ đúng chiều cao chuẩn.
+
+### Thay đổi
+
+**`ol-sidebar` thu gọn giờ đổi luôn cả nội dung bên trong.** Trước đây
+`collapsed` chỉ thu hẹp `<aside>`, nên chữ của các mục bị cắt và icon không nằm
+giữa. Giờ:
+
+- `ol-sidebar-item` chỉ còn icon, căn giữa. Nhãn bị ẩn khỏi màn hình nhưng vẫn
+  là tên truy cập của liên kết, và hiện thành tooltip (`title`) khi rê chuột.
+  Badge nằm ở góc trên của icon.
+- `ol-sidebar-submenu` ẩn nút mở và hiện thẳng các mục con, kể cả khi
+  `isOpen` là `false`.
+- `ol-sidebar`, `ol-sidebar-item` và `ol-sidebar-submenu` có class `collapsed`
+  và `data-collapsed` trên host khi đang thu gọn. Không cần tự gắn
+  `[class.collapsed]` nữa.
+
+**`ol-sidebar-submenu` đang mở không còn được tô như mục active.** Chỉ
+`[active]="true"` mới tô nền. Mũi tên xoay vẫn cho biết submenu đang mở.
+
+**`ol-sidebar-submenu` thụt lề ít hơn:** khối mục con thụt `ms-3 ps-2` (trước là
+`ml-5 pl-4 pr-1`), viền trái 1px (trước 2px). Mục con rộng thêm 21px.
+
+**Badge trong `ol-sidebar-item` và `ol-sidebar-submenu`** cao 20px, không viền,
+tròn với số một chữ số và giãn thành viên thuốc khi số dài hơn.
+
+**`ol-breadcrumb` có `shrink-0` trên host**, nên không bị ép thấp khi nằm trong
+một cột flex có chiều cao cố định. Ngoài flex thì class này không có tác dụng.
+
+---
+
+## 2.1.24 — 2026-11-13
+
+### Sửa lỗi
+
+**`ol-progress-bar-top` không bao giờ chạy tới 100% và về 0 khi các request
+nối tiếp nhau.** Thanh bị gỡ khỏi DOM ngay khi việc cuối xong, nên người dùng
+chỉ thấy thanh bò tới khoảng 30% rồi biến mất. Màn gọi request nối tiếp
+(A xong → B bắt đầu) thì thanh liên tục hiện, biến mất rồi chạy lại từ 0.
+
+Giờ khi việc cuối xong, thanh chờ 100ms. Nếu có việc mới bắt đầu trong lúc
+đó, thanh chạy tiếp từ chỗ đang dừng trong cùng một lượt. Nếu không, thanh
+đầy tới 100%, giữ thêm 300ms cho hiệu ứng chạy hết rồi mới ẩn. Các request
+song song vẫn chỉ chạy một lượt, tới 100% khi việc cuối cùng xong.
+
+**`OlProgressBarService.barVisible`** (mới): thanh còn trên màn hình hay không,
+tính cả lúc đang kết thúc. Hành vi của `visible` không đổi: vẫn tắt ngay khi
+việc cuối xong, nên dùng tiếp cho chặn thao tác hay `aria-busy`. Muốn vẽ thanh
+riêng thì dùng `barVisible`. `reset()` vẫn ẩn thanh ngay lập tức.
+
+---
+
 ## 2.1.9 — 2026-10-19
 
 ### Thêm mới
