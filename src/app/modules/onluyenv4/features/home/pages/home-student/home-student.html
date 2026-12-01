@@ -3,10 +3,11 @@
   Dữ liệu mẫu đồng bộ từ `core/data/home.json` (qua `core/data/home-data.ts`).
 -->
 
-<!-- Modal onboarding 5 màn: tự mở khi học sinh chưa hoàn tất (xem
-     `onboarding-modal.ts`); nút "Hướng dẫn sử dụng" trong `explore-grid`
-     mở lại từ màn 1 qua biến mẫu `#onboarding` dưới đây. -->
-<app-onboarding-modal #onboarding [autoOpen]="true" />
+<!-- Pop-up onboarding 4 bước: tự mở lần đầu vào trang chủ khi học sinh
+     chưa hoàn tất (xem `onboarding-guide/`); text "Xem hướng dẫn" trong
+     `explore-grid` mở lại từ bước 1 qua biến mẫu `#guide` dưới đây.
+     Thay thế hoàn toàn modal onboarding 5 màn cũ (đã xóa). -->
+<app-onboarding-guide #guide [autoOpen]="true" />
 
 <!-- ── Hero: lời chào + ba số liệu hôm nay ─────────────────────────
      Toàn bộ ảnh, hoạt hoạ và responsive gom trong `home-hero/`. -->
@@ -24,7 +25,7 @@
      Sáu điểm vào tính năng. Dữ liệu ghim CỨNG trong `explore-grid`, không
      qua API: đây là menu tính năng cố định, không đổi theo người dùng nên
      thêm một lượt gọi mạng cho nó là thừa. -->
-<app-explore-grid (guideClick)="onboarding.openManual()" />
+<app-explore-grid (guideClick)="guide.openManual()" />
 
 <!-- ── Bài kiểm tra thịnh hành ─────────────────────────────────────
      Dải cuộn ngang, kèm lọc theo môn. Figma đặt ngay sau "Gợi ý khám phá". -->

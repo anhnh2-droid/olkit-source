@@ -1,0 +1,447 @@
+/*
+ * Pop-up hướng dẫn 4 bước — CSS port từ file user gửi
+ * (`onboarding-popup.html`), class đổi sang tiền tố `og-`.
+ *
+ * `ViewEncapsulation.None` để chạm panel của `ol-modal`; chỉ selector
+ * chạm panel mới giữ tiền tố `.og-host`, còn lại dùng class duy nhất
+ * tiền tố `og-` nên không rò sang component khác (trừ `@keyframes`).
+ * KHÔNG sửa `projects/olkit/modal`. Giữ CSS dưới ngưỡng error 8kB nên
+ * comment ngắn, class ngắn (xem ghi chú dài trong `onboarding-guide.ts`).
+ *
+ * Lệch khỏi file gốc: `.og-desc` dùng quy tắc `.desc` thứ hai (chú thích
+ * giữa video, căn giữa); connector đầy theo biến `--p` (file đặt
+ * `height:100%!important` ở mobile nên tiến độ không hiện được); dưới
+ * 480px connector co lại + vòng số 36px (stepper file tràn ở ≤~500px);
+ * nút đóng `.og-close` lấy từ CSS `.close` của file (file không có nút);
+ * `.sticker`, `.vbar`, `.tip`, `.cloud`, `.star` chỉ có CSS trong file,
+ * không có phần tử nào render — không port.
+ */
+
+/* Panel ol-modal: chiều rộng theo công thức của file gốc. */
+.og-host [role='dialog'] {
+  width: min(1060px, 100%, calc((100vh - 330px) * 1.78 + 296px));
+  max-width: none;
+  animation: og-pop-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes og-pop-in {
+  from {
+    transform: scale(0.85) translateY(30px);
+    opacity: 0;
+  }
+}
+.og-host [role='dialog'] > div {
+  border-radius: 32px;
+}
+/* Thân modal có đệm p-3: bỏ đệm để nội dung tự lo. `:has(> .og-pop)`
+   bền hơn `:first-child` (header/footer-frame không chứa nó). */
+.og-host [role='dialog'] > div > div:has(> .og-pop) {
+  padding: 0;
+}
+/* Footer-frame luôn render: footer chiếu vào là rỗng nên ẩn hẳn khung. */
+.og-host [role='dialog'] [footer-frame] {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .og-host [role='dialog'] {
+    animation: none;
+  }
+}
+
+.og-pop {
+  position: relative;
+  padding: 28px 32px 26px;
+}
+.og-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 0;
+  background: #f1f5fc;
+  color: #22327a;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 2;
+}
+.og-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 44px 0 0;
+  margin: -4px 0 0;
+}
+.og-owl {
+  width: 34px;
+  height: 34px;
+  overflow: hidden;
+  flex: none;
+}
+.og-owl img {
+  height: 34px;
+  display: block;
+}
+.og-head h1 {
+  font: 800 22px/1 'Baloo 2';
+  color: #22327a;
+  margin-top: 4px;
+}
+.og-body {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 32px;
+  margin-top: 22px;
+  align-items: center;
+}
+.og-steps {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+.og-step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  padding: 8px 18px 8px 8px;
+  border-radius: 22px;
+  transition: background 0.3s;
+}
+.og-step.active {
+  background: #e4ecff;
+}
+.og-num {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border: 2px solid #d6e1f5;
+  color: #4a6ee0;
+  background: #fff;
+  transition: 0.3s;
+  font: 800 18px/1 'Baloo 2';
+  padding-top: 2px;
+}
+.og-num svg {
+  width: 20px;
+  height: 20px;
+}
+.og-lbl {
+  font: 700 17px/1.1 'Baloo 2';
+  color: #7f90c4;
+  transition: 0.3s;
+  white-space: nowrap;
+}
+.og-step.active .og-num {
+  background: #3566f0;
+  border-color: #3566f0;
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(53, 102, 240, 0.35);
+  transform: scale(1.06);
+}
+.og-step.active .og-lbl {
+  color: #22327a;
+  font-size: 18px;
+}
+.og-step.done .og-num {
+  background: #2ecc71;
+  border-color: #2ecc71;
+  color: #fff;
+}
+.og-step.done .og-lbl {
+  color: #5168ac;
+}
+.og-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.og-sub {
+  font: 500 13px/1.3 Inter;
+  color: #9aa8cf;
+  max-width: 190px;
+  transition: 0.3s;
+}
+.og-step.active .og-sub {
+  color: #5168ac;
+}
+.og-spark {
+  position: absolute;
+  left: 4px;
+  top: -18px;
+  width: 30px;
+  height: 20px;
+  color: #ffc83d;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: 0.3s;
+  pointer-events: none;
+}
+.og-step.active .og-spark {
+  opacity: 1;
+  transform: none;
+  animation: og-sparkle 1.6s ease-in-out infinite;
+}
+@keyframes og-sparkle {
+  50% {
+    transform: translateY(-2px) scale(1.1);
+  }
+}
+/* Connector: đầy theo `--p` (0–100%). Dọc đầy theo cao, ngang đầy theo rộng. */
+.og-link {
+  flex: none;
+  height: 16px;
+  width: 3px;
+  margin: 2px 0 2px 27px;
+  background: #dbe5f6;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.og-link i {
+  display: block;
+  width: 100%;
+  height: var(--p, 0%);
+  background: #3566f0;
+  transition: height 0.2s linear;
+}
+.og-stage {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #eef4fd;
+  border: 1px solid #e3eaf6;
+  aspect-ratio: 16/9;
+}
+.og-stage video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  background: #dbe9fb;
+  cursor: pointer;
+}
+.og-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(34, 50, 122, 0.78);
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s;
+}
+.og-play:hover {
+  transform: scale(1.08);
+}
+.og-play:after {
+  content: '';
+  position: absolute;
+  left: 33px;
+  top: 24px;
+  border-style: solid;
+  border-width: 18px 0 18px 28px;
+  border-color: transparent transparent transparent #fff;
+}
+.og-snd {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2.5px solid #fff;
+  background: #22327a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  box-shadow: 0 4px 14px rgba(20, 30, 70, 0.35);
+  transition: transform 0.15s;
+}
+.og-snd:hover {
+  transform: scale(1.08);
+}
+/* Tắt tiếng: gợn sóng navy chậm mỗi 2,4s cho tới khi bật tiếng. */
+.og-snd.muted:before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  animation: og-snd-ripple 2.4s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes og-snd-ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+/* Mô tả dưới video: quy tắc `.desc` thứ hai của file (xem ghi chú `.ts`). */
+.og-desc {
+  text-align: center;
+  font: 700 20px 'Baloo 2';
+  color: #22327a;
+  margin: 20px 0 4px;
+  min-height: 28px;
+}
+.og-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 26px;
+}
+.og-btn {
+  font: 800 19px 'Baloo 2';
+  padding: 12px 26px 9px;
+  border-radius: 16px;
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition:
+    transform 0.1s,
+    filter 0.2s;
+  min-width: 150px;
+}
+.og-btn:active:not(:disabled) {
+  transform: translateY(3px);
+}
+.og-back {
+  background: none;
+  border: 0;
+  padding: 8px 4px;
+  font: 800 19px 'Baloo 2';
+  color: #5168ac;
+  cursor: pointer;
+}
+.og-back:hover {
+  color: #22327a;
+}
+.og-prim {
+  background: #ffc83d;
+  color: #22327a;
+  border-color: #fff;
+  box-shadow: 0 5px 0 #e9a600;
+}
+.og-sec {
+  background: #22327a;
+  color: #fff;
+  box-shadow: 0 5px 0 #141f52;
+}
+.og-ring {
+  display: block;
+  position: absolute;
+  inset: -3px;
+  border-radius: 16px;
+  border: 3px solid #ffc83d;
+  animation: og-pulse 1.2s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes og-pulse {
+  to {
+    inset: -12px;
+    opacity: 0;
+  }
+}
+.og-right-btns {
+  display: flex;
+  gap: 12px;
+}
+.og-wrapbtn {
+  position: relative;
+}
+@media (max-width: 760px) {
+  .og-body {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .og-steps {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+  .og-link {
+    flex: none;
+    width: 24px;
+    height: 3px;
+    margin: 0 4px;
+  }
+  .og-link i {
+    height: 100%;
+    width: var(--p, 0%);
+    transition: width 0.2s linear;
+  }
+  .og-step {
+    padding: 5px;
+  }
+  .og-step.active {
+    padding-right: 16px;
+  }
+  .og-spark {
+    display: none;
+  }
+  .og-sub {
+    display: none;
+  }
+  .og-step:not(.active) .og-txt {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .og-step:not(.active) .og-lbl {
+    display: none;
+  }
+  /* File có thêm `.step .lbl{font-size:11px}` sau quy tắc 14px
+     `!important` trên — `!important` thắng nên 11px không bao giờ
+     áp dụng, không port (quy tắc chết). */
+  .og-step .og-lbl {
+    font-size: 14px !important;
+  }
+  .og-pop {
+    padding: 20px 16px;
+  }
+  .og-btn {
+    min-width: 0;
+    padding: 10px 14px 7px;
+    font-size: 16px;
+  }
+}
+/* Dưới 480px stepper ngang của file tràn (bước 4 bị cắt ở 390px):
+   cho connector co lại và vòng số nhỏ xuống 36px để vừa khung. */
+@media (max-width: 480px) {
+  .og-link {
+    flex: 1 1 0;
+    min-width: 6px;
+    width: auto;
+    margin: 0 1px;
+  }
+  .og-step {
+    gap: 8px;
+    padding: 4px;
+  }
+  .og-step.active {
+    padding-right: 8px;
+  }
+  .og-num {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+}

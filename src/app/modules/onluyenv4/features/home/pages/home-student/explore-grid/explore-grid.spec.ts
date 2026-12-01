@@ -133,6 +133,23 @@ describe('ExploreGrid', () => {
     expect(seen).toEqual(['learn']);
   });
 
+  /** Nút góc phải là text "Xem hướng dẫn", không dấu "?", không nền nút. */
+  it('nút góc phải là text "Xem hướng dẫn", không dấu "?"', () => {
+    const button = el.querySelector('.onboarding-guide-button') as HTMLButtonElement;
+    expect(button).toBeTruthy();
+    expect(button.textContent?.trim()).toBe('Xem hướng dẫn');
+    expect(button.querySelector('.onboarding-guide-mark')).toBeNull();
+    expect(button.textContent).not.toContain('?');
+  });
+
+  /** Bấm "Xem hướng dẫn" phát guideClick cho trang chủ mở pop-up. */
+  it('bấm "Xem hướng dẫn" phát guideClick', () => {
+    let count = 0;
+    fixture.componentInstance.guideClick.subscribe(() => count++);
+    (el.querySelector('.onboarding-guide-button') as HTMLButtonElement).click();
+    expect(count).toBe(1);
+  });
+
   /** Sáu thẻ là một danh sách thật để trình đọc màn hình báo độ dài. */
   it('sáu thẻ nằm trong một danh sách', () => {
     const list = el.querySelector('ul');

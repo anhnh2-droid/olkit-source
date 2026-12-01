@@ -324,7 +324,7 @@ export class TestResultOverview implements AfterViewInit, OnDestroy {
     return q.userOptionId[0] === q.correctOptionId ? 'correct' : 'wrong';
   }
 
-  /** `prefers-reduced-motion: reduce` — theo pattern `onboarding-modal.ts`. */
+  /** `prefers-reduced-motion: reduce` — theo pattern `onboarding-guide.ts`. */
   private get reducedMotion(): boolean {
     return (
       typeof window.matchMedia === 'function' &&
