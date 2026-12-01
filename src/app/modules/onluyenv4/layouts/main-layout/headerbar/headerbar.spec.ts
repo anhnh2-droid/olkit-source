@@ -74,6 +74,26 @@ describe('Headerbar', () => {
     expect(header.querySelector('p')!.textContent).toContain('Giáo viên');
   });
 
+  it('route khai header.hideTitle: ẩn CẢ khối tiêu đề (không h1, không dòng vai)', () => {
+    const header = fixture.nativeElement.querySelector('header') as HTMLElement;
+    fixture.componentRef.setInput('breadcrumbs', [{ label: 'Hồ sơ' }]);
+    fixture.componentRef.setInput('config', { hideTitle: true });
+    fixture.detectChanges();
+    expect(header.querySelector('h1')).toBeNull();
+    expect(
+      [...header.querySelectorAll('p')].some((p) => p.textContent?.includes('Học sinh')),
+    ).toBe(false);
+  });
+
+  it('không khai hideTitle: tiêu đề + dòng vai vẫn hiện (đối chứng)', () => {
+    const header = fixture.nativeElement.querySelector('header') as HTMLElement;
+    fixture.componentRef.setInput('breadcrumbs', [{ label: 'Hồ sơ' }]);
+    fixture.componentRef.setInput('config', {});
+    fixture.detectChanges();
+    expect(header.querySelector('h1')!.textContent!.trim()).toBe('Hồ sơ');
+    expect(header.querySelector('p')!.textContent).toContain('Học sinh');
+  });
+
   it('ô ID: rỗng thì Enter không đi đâu, có ID thì sang học liệu, không tải lại trang', () => {
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
     const form = fixture.nativeElement.querySelector(
@@ -193,6 +213,15 @@ describe('Headerbar', () => {
     expect(header.querySelector('ol-breadcrumb')).toBeTruthy();
     expect(header.querySelector('h1')!.textContent!.trim()).toBe('Kiểm tra');
     expect(header.textContent).not.toContain('Học sinh · Ôn Luyện');
+  });
+
+  it('breadcrumb 1 mục (route ẩn breadcrumb): không vẽ dòng breadcrumb, tiêu đề vẫn là mục đó', () => {
+    fixture.componentRef.setInput('breadcrumbs', [{ label: 'Hồ sơ' }]);
+    fixture.detectChanges();
+    const header = fixture.nativeElement.querySelector('header') as HTMLElement;
+    expect(header.querySelector('ol-breadcrumb')).toBeNull();
+    expect(header.querySelector('h1')!.textContent!.trim()).toBe('Hồ sơ');
+    expect(header.textContent).toContain('Học sinh · Ôn Luyện');
   });
 
   describe('chip chuỗi ngày (chỉ học sinh)', () => {

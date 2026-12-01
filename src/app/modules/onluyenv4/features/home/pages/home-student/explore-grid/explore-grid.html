@@ -8,22 +8,16 @@
 -->
 <section class="@container">
   <!--
-    Hàng tiêu đề: h2 bên trái, nút "Hướng dẫn sử dụng" bên phải.
-    Nút này là neo cho modal onboarding: mở lại từ màn 1, modal đóng
-    thì trả focus về đúng nút này và nháy một vòng (xem
-    `onboarding-modal.ts` + `explore-grid.css`). Vì vậy `id` là một phần
-    của hợp đồng, không đổi tuỳ tiện.
+    Hàng tiêu đề: h2 bên trái, text "Xem hướng dẫn" bên phải — chỉ text
+    xám nhạt, không dấu "?", không nền. Bấm thì phát `guideClick`, trang
+    chủ mở pop-up onboarding 4 bước (`onboarding-guide/`). Modal cũ
+    (`onboarding-modal/`) đã xóa 2026-11-30 nên không còn hợp đồng `id`
+    hay hiệu ứng nháy vòng quanh nút này nữa.
   -->
   <div class="mb-3 flex items-center justify-between gap-3">
     <h2 class="text-sm font-semibold text-heading">Gợi ý khám phá</h2>
-    <button
-      type="button"
-      id="onboarding-guide-button"
-      class="onboarding-guide-button"
-      (click)="guideClick.emit()"
-    >
-      <span aria-hidden="true" class="onboarding-guide-mark">?</span>
-      Hướng dẫn sử dụng
+    <button type="button" class="onboarding-guide-button" (click)="guideClick.emit()">
+      Xem hướng dẫn
     </button>
   </div>
 

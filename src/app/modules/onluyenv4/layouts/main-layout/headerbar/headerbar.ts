@@ -71,13 +71,27 @@ export class Headerbar {
 
   /**
    * Đường dẫn (khung dựng từ menu + route + màn). ≥ 2 mục thì thay dòng vai
-   * phía trên tiêu đề, và TIÊU ĐỀ là mục cuối (trang đang xem).
+   * phía trên tiêu đề, và TIÊU ĐỀ là mục cuối (trang đang xem). 1 mục (route
+   * ẩn breadcrumb, vd: Hồ sơ) thì tiêu đề vẫn là mục đó — không rơi về nhãn
+   * menu ("Trang chủ") khi route đã có `data.title`.
    */
   readonly breadcrumbs = input<HeaderCrumb[]>([]);
   readonly title = computed(() => {
     const crumbs = this.breadcrumbs();
-    return crumbs.length >= 2 ? crumbs[crumbs.length - 1].label : this.activeLabel();
+    return crumbs.length >= 1 ? crumbs[crumbs.length - 1].label : this.activeLabel();
   });
+
+  /**
+   * Khối tiêu đề hiển thị (dòng vai + tiêu đề): route khai `header.hideTitle`
+   * thì ẩn CẢ khối — kit (`ol-app-header`) chỉ vẽ `h1` khi `title()` khác
+   * rỗng và chỉ vẽ dòng vai khi `subtitle()` khác rỗng, nên truyền rỗng là
+   * đủ, không cần cờ riêng trong kit.
+   */
+  readonly showTitleBlock = computed(() => !this.config().hideTitle);
+  readonly displayTitle = computed(() => (this.showTitleBlock() ? this.title() : ''));
+  readonly displaySubtitle = computed(() =>
+    this.showTitleBlock() ? this.subtitle() : '',
+  );
 
   /** Cấu hình header của màn đang mở (route `data.header`). */
   readonly config = input<HeaderConfig>({});

@@ -177,12 +177,17 @@ export class MainLayout {
    */
   readonly breadcrumbs = computed<HeaderCrumb[]>(() => {
     if (this.showPattern()) return [];
+    const title = this.routeTitle();
+    // Route khai `header.hideBreadcrumbs`: chỉ còn 1 mục (tiêu đề) nên
+    // `ol-app-header` tự ẩn dòng breadcrumb (`showBreadcrumbs` cần ≥ 2 mục).
+    if (this.headerConfig().hideBreadcrumbs) {
+      return title ? [{ label: title }] : [{ label: 'Trang chủ', link: '/onluyenv4' }];
+    }
     const crumbs: HeaderCrumb[] = [{ label: 'Trang chủ', link: '/onluyenv4' }];
     for (const item of menuTrail(this.config().groups, this.currentUrl())) {
       if (item.route === '/onluyenv4') continue;
       crumbs.push({ label: item.label, link: item.route });
     }
-    const title = this.routeTitle();
     if (title && title !== crumbs[crumbs.length - 1].label) crumbs.push({ label: title });
     const tail = this.headerSlot.crumb()?.();
     if (tail) crumbs.push({ label: tail });
