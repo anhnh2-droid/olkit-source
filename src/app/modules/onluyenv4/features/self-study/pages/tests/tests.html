@@ -8,26 +8,27 @@
   (sticky) để đổi môn / tìm / lọc không cần cuộn ngược lên — vị trí dính
   tính theo vùng đã dính phía trên.
 
-  CẢNH BÁO: top của thanh lọc KHÔNG được dùng container query (@[900px]):
-  container gần nhất của nó là <section> (rộng tối đa ~768px) nên mốc 900px
-  không bao giờ khớp — lỗi này từng làm thanh lọc dính lệch 68px ở desktop.
+  CẢNH BÁO: top của thanh lọc KHÔNG được dùng container query:
+  container gần nhất của nó là <section> (rộng tối đa ~768px) nên mốc
+  container query không khớp chắc chắn — lỗi này từng làm thanh lọc dính
+  lệch 68px ở desktop.
   Dùng mốc cửa sổ: màn hẹp 116px mobile / 68px md+ (dưới ô chọn môn), màn
   rộng xl (1280px, đúng ngưỡng cột môn hiện) top-4 ngang hàng sidebar.
 -->
 <div class="@container mx-auto flex w-full max-w-5xl flex-col gap-6">
   <app-test-hero [resumeTest]="resumeTest()" (resume)="resume($event)" />
 
-  <div class="flex flex-col gap-4 @[900px]:flex-row @[900px]:items-start">
-    <!-- Môn học: ô chọn ở màn hẹp, cột trái 238px từ 900px bề ngang khối. -->
+  <div class="flex flex-col gap-4 @[768px]:flex-row @[768px]:items-start">
+    <!-- Môn học: ô chọn ở màn hẹp, cột trái 238px từ 768px bề ngang khối. -->
     <app-subject-list
-      class="sticky top-4 z-20 block bg-neutral-secondary max-md:top-16 md:top-0 md:pt-4 @[900px]:hidden"
+      class="sticky top-4 z-20 block bg-neutral-secondary max-md:top-16 md:top-0 md:pt-4 @[768px]:hidden"
       layout="select"
       [subjects]="subjects"
       [activeId]="subjectId()"
       (subjectChange)="changeSubject($event)"
     />
     <app-subject-list
-      class="sticky top-0 z-20 hidden max-h-[calc(100vh-1rem)] w-60 shrink-0 overflow-y-auto pt-4 @[900px]:block"
+      class="sticky top-0 z-20 hidden max-h-[calc(100vh-1rem)] w-60 shrink-0 overflow-y-auto pt-4 @[768px]:block"
       layout="list"
       [subjects]="subjects"
       [activeId]="subjectId()"

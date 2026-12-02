@@ -41,6 +41,20 @@ describe('Tests', { timeout: 20_000 }, () => {
     expect(classes).not.toContain('@[640px]:hidden');
   });
 
+  it('cột môn trái hiện từ 768px bề ngang khối (màn 1280 chắc chắn hiện)', () => {
+    settle();
+    const row = el.querySelector('app-subject-list')!.parentElement!;
+    expect(row.classList.contains('@[768px]:flex-row')).toBe(true);
+    expect(row.classList.contains('@[900px]:flex-row')).toBe(false);
+    const lists = [...el.querySelectorAll('app-subject-list')];
+    const list = lists.find((n) => n.classList.contains('w-60'))!;
+    const select = lists.find((n) => !n.classList.contains('w-60'))!;
+    expect(list.classList.contains('@[768px]:block')).toBe(true);
+    expect(list.classList.contains('@[900px]:block')).toBe(false);
+    expect(select.classList.contains('@[768px]:hidden')).toBe(true);
+    expect(select.classList.contains('@[900px]:hidden')).toBe(false);
+  });
+
   it('cuộn xuống: cột môn, ô chọn môn và thanh lọc đều dính phía trên', () => {
     settle();
     const lists = [...el.querySelectorAll('app-subject-list')];
