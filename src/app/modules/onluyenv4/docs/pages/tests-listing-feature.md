@@ -85,7 +85,7 @@ theo §6.3.
 - FR-01.2. Môn nằm trên **đường dẫn**: `/tests/:subjectId`; mỗi môn là một
   liên kết thật (Tab tới được, mở tab mới được). Không có `:subjectId` thì
   hiện môn đầu tiên (Toán).
-- FR-01.3. Màn rộng (≥900px bề ngang khối, tương đương cửa sổ ~1280px):
+- FR-01.3. Màn rộng (≥768px bề ngang khối, tương đương cửa sổ ~1102px):
   card `MÔN HỌC` 240px bên trái, môn đang chọn tô active.
 - FR-01.4. Màn hẹp: ô chọn môn `ol-select` một dòng (nhãn chỉ là tên môn);
   chọn môn khác thì điều hướng, danh sách về trang 1.
@@ -269,8 +269,8 @@ trên xuống:
   `bg-neutral-secondary`, `z-20` (dưới header mobile `z-30`).
 - **CẢNH BÁO khi code:** top của thanh lọc dùng mốc **cửa sổ**, KHÔNG dùng
   container query: container gần nhất của nó là `<section>` (≤768px) nên
-  `@[900px]` không bao giờ khớp — lỗi này từng làm thanh lọc dính lệch 68px
-  ở desktop.
+  mốc container query không khớp chắc chắn — lỗi này từng làm thanh lọc
+  dính lệch 68px ở desktop.
 
 ### 6.3. Responsive (ngưỡng theo bề ngang KHỐI, không theo cửa sổ)
 
@@ -283,9 +283,9 @@ Bề ngang cột nội dung ≠ cửa sổ: menu trái của khung hiện từ 7
 | ≥ 640px | Hiện hàng "Số lượng xem · Lưới/Bảng", bảng dùng được, phân trang đầy đủ |
 | ≥ 700px | Lưới 3 cột |
 | ≥ 720px (hero) | Hero 2 cột, thẻ "Đề đang làm" 320px bên phải |
-| ≥ 900px | Cột môn học 240px bên trái (dưới ngưỡng: ô chọn môn) |
+| ≥ 768px | Cột môn học 240px bên trái (dưới ngưỡng: ô chọn môn) |
 
-Theo cửa sổ (đo 2026-09-30): cột môn hiện từ **1280px** (ở 1024px cột nội
+Theo cửa sổ (đo 2026-12-02): cột môn hiện từ **~1102px** (ở 1024px cột nội
 dung chỉ ~690px). Bản mobile chi tiết (số đo thật 390/360): xem
 `tests-listing-mobile.md`.
 
@@ -404,7 +404,7 @@ interface TestFilterValues {
   bài; đề đang làm / đã làm không mở modal.
 - [ ] Responsive 7 mốc (320 · 375 · 768 · 1024 · 1280 · 1440 · 1920px):
   **0px tràn ngang**, 0 nút ra ngoài khung, 0 lỗi console; cột môn hiện
-  từ 1280px.
+  từ ~1102px.
 - [ ] Tràn ngang 0px ở cả 2 kiểu xem (lưới + bảng).
 
 ## 10. Rủi ro & lệch đã biết
