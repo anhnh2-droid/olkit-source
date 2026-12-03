@@ -55,11 +55,12 @@
             [id]="inputId()"
             type="text"
             [value]="inputValue()"
-            (input)="onInputChange($any($event.target).value)"
+            (input)="onInputChange($any($event.target).value, $event)"
             (click)="togglePopup($event)"
             [placeholder]="placeholder()"
             [disabled]="disabled()"
             [class]="inputSizeClasses()"
+            (blur)="onInputBlur()"
             class="ol-field-box block w-full border text-heading placeholder:text-body-subtle focus:outline-hidden shadow-xs transition-colors cursor-pointer"
           />
 

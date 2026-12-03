@@ -51,8 +51,10 @@ let uniqueDatepickerId = 0;
       multi: true,
     },
     provideOlIcons({
-      'calendar': '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M2 12C2 8.22876 2 6.34315 3.17157 5.17157C4.34315 4 6.22876 4 10 4H14C17.7712 4 19.6569 4 20.8284 5.17157C22 6.34315 22 8.22876 22 12V14C22 17.7712 22 19.6569 20.8284 20.8284C19.6569 22 17.7712 22 14 22H10C6.22876 22 4.34315 22 3.17157 20.8284C2 19.6569 2 17.7712 2 14V12Z" stroke="currentColor" stroke-width="1.5"/> <path d="M7 4V2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/> <path d="M17 4V2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/> <path d="M2.5 9H21.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/> <path d="M18 17C18 17.5523 17.5523 18 17 18C16.4477 18 16 17.5523 16 17C16 16.4477 16.4477 16 17 16C17.5523 16 18 16.4477 18 17Z" fill="currentColor"/> <path d="M18 13C18 13.5523 17.5523 14 17 14C16.4477 14 16 13.5523 16 13C16 12.4477 16.4477 12 17 12C17.5523 12 18 12.4477 18 13Z" fill="currentColor"/> <path d="M13 17C13 17.5523 12.5523 18 12 18C11.4477 18 11 17.5523 11 17C11 16.4477 11.4477 16 12 16C12.5523 16 13 16.4477 13 17Z" fill="currentColor"/> <path d="M13 13C13 13.5523 12.5523 14 12 14C11.4477 14 11 13.5523 11 13C11 12.4477 11.4477 12 12 12C12.5523 12 13 12.4477 13 13Z" fill="currentColor"/> <path d="M8 17C8 17.5523 7.55228 18 7 18C6.44772 18 6 17.5523 6 17C6 16.4477 6.44772 16 7 16C7.55228 16 8 16.4477 8 17Z" fill="currentColor"/> <path d="M8 13C8 13.5523 7.55228 14 7 14C6.44772 14 6 13.5523 6 13C6 12.4477 6.44772 12 7 12C7.55228 12 8 12.4477 8 13Z" fill="currentColor"/> </svg>',
-      'close': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg>',
+      calendar:
+        '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M2 12C2 8.22876 2 6.34315 3.17157 5.17157C4.34315 4 6.22876 4 10 4H14C17.7712 4 19.6569 4 20.8284 5.17157C22 6.34315 22 8.22876 22 12V14C22 17.7712 22 19.6569 20.8284 20.8284C19.6569 22 17.7712 22 14 22H10C6.22876 22 4.34315 22 3.17157 20.8284C2 19.6569 2 17.7712 2 14V12Z" stroke="currentColor" stroke-width="1.5"/> <path d="M7 4V2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/> <path d="M17 4V2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/> <path d="M2.5 9H21.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/> <path d="M18 17C18 17.5523 17.5523 18 17 18C16.4477 18 16 17.5523 16 17C16 16.4477 16.4477 16 17 16C17.5523 16 18 16.4477 18 17Z" fill="currentColor"/> <path d="M18 13C18 13.5523 17.5523 14 17 14C16.4477 14 16 13.5523 16 13C16 12.4477 16.4477 12 17 12C17.5523 12 18 12.4477 18 13Z" fill="currentColor"/> <path d="M13 17C13 17.5523 12.5523 18 12 18C11.4477 18 11 17.5523 11 17C11 16.4477 11.4477 16 12 16C12.5523 16 13 16.4477 13 17Z" fill="currentColor"/> <path d="M13 13C13 13.5523 12.5523 14 12 14C11.4477 14 11 13.5523 11 13C11 12.4477 11.4477 12 12 12C12.5523 12 13 12.4477 13 13Z" fill="currentColor"/> <path d="M8 17C8 17.5523 7.55228 18 7 18C6.44772 18 6 17.5523 6 17C6 16.4477 6.44772 16 7 16C7.55228 16 8 16.4477 8 17Z" fill="currentColor"/> <path d="M8 13C8 13.5523 7.55228 14 7 14C6.44772 14 6 13.5523 6 13C6 12.4477 6.44772 12 7 12C7.55228 12 8 12.4477 8 13Z" fill="currentColor"/> </svg>',
+      close:
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg>',
     }),
   ],
   templateUrl: './datepicker.component.html',
@@ -207,6 +209,8 @@ export class OlDatepicker implements ControlValueAccessor {
 
   readonly isOpen = signal<boolean>(false);
   readonly inputValue = signal<string>('');
+  readonly isEditing = signal(false);
+  private lastInputValue = '';
 
   /**
    * Có gì để xoá hay không — dựa vào CHỮ TRONG Ô, không chỉ `value`.
@@ -231,13 +235,9 @@ export class OlDatepicker implements ControlValueAccessor {
   }
 
   constructor() {
-
-
     // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
 
-
     this.hostEl = inject(ElementRef);
-
 
     this.overlayContainer = inject(OlOverlayContainer);
     /**
@@ -308,7 +308,11 @@ export class OlDatepicker implements ControlValueAccessor {
     effect(() => {
       const val = this.value();
       this.pickerState.initSingle(val);
-      this.inputValue.set(val ? formatDate(val, this.format()) : '');
+
+      // Don't replace the text under the user's caret while they're typing.
+      if (!this.isEditing()) {
+        this.inputValue.set(val ? formatDate(val, this.format()) : '');
+      }
     });
   }
 
@@ -493,20 +497,82 @@ export class OlDatepicker implements ControlValueAccessor {
     if (focusLost) inputEl?.focus();
   }
 
-  onInputChange(val: string): void {
-    this.inputValue.set(val);
-    const parsed = parseDate(val, this.format());
-    if (parsed) {
-      this.value.set(parsed);
-      this.onChange(parsed);
-      this.emitAllChanges(parsed);
-      this.pickerState.initSingle(parsed);
-    } else if (!val.trim()) {
+  onInputChange(raw: string, event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const caretStart = input.selectionStart ?? raw.length;
+    const caretEnd = input.selectionEnd ?? caretStart;
+    const parts = raw.split('/');
+    const maxLength = [2, 2, 4]; // DD/MM/YYYY
+    const tooLong = parts.some((part, index) => part.length > maxLength[index]);
+
+    if (parts.length > 3 || tooLong || parts.some((part) => !/^\d*$/.test(part))) {
+      this.restoreInput(input, this.lastInputValue, caretStart, caretEnd);
+      return;
+    }
+
+    // Keep incomplete input editable; reject malformed separators or non-digits.
+    if (parts.length > 3 || parts.some((part) => !/^\d*$/.test(part))) {
+      this.restoreInput(input, this.lastInputValue, caretStart, caretEnd);
+      return;
+    }
+
+    // Clamp two-digit day/month values as soon as they are entered.
+
+    if (/^[2-9]$/.test(parts[1] ?? '')) {
+      parts[1] = `0${parts[1]}`;
+    }
+
+    if (parts[0]?.length === 2) {
+      parts[0] = String(Math.min(Number(parts[0]), 31)).padStart(2, '0');
+    }
+    if (parts[1]?.length === 2) {
+      parts[1] = String(Math.min(Number(parts[1]), 12)).padStart(2, '0');
+    }
+    let corrected = parts.join('/');
+
+    // Once complete, also clamp to the actual number of days in that month.
+    if (
+      parts.length === 3 &&
+      parts[0].length === 2 &&
+      parts[1].length === 2 &&
+      parts[2].length === 4
+    ) {
+      const day = Number(parts[0]);
+      const month = Number(parts[1]);
+      const year = Number(parts[2]);
+
+      if (month >= 1 && month <= 12) {
+        const lastDay = new Date(year, month, 0).getDate();
+        parts[0] = String(Math.min(day, lastDay)).padStart(2, '0');
+        corrected = parts.join('/');
+
+        const date = new Date(year, month - 1, Number(parts[0]));
+        this.value.set(date);
+        this.onChange(date);
+        this.emitAllChanges(date);
+        this.pickerState.initSingle(date);
+      }
+    }
+
+    this.isEditing.set(true);
+    this.lastInputValue = corrected;
+    this.inputValue.set(corrected);
+
+    // Restore the caret so correcting 32 → 31 or 13 → 12 doesn't move it.
+    input.value = corrected;
+    input.setSelectionRange(caretStart, caretEnd);
+
+    if (!corrected.trim()) {
       this.value.set(null);
       this.onChange(null);
       this.emitAllChanges(null);
       this.pickerState.initSingle(null);
     }
+  }
+
+  private restoreInput(input: HTMLInputElement, value: string, start: number, end: number): void {
+    input.value = value;
+    input.setSelectionRange(Math.min(start, value.length), Math.min(end, value.length));
   }
 
   clearInput(event: MouseEvent): void {
@@ -516,6 +582,27 @@ export class OlDatepicker implements ControlValueAccessor {
     this.onChange(null);
     this.emitAllChanges(null);
     this.pickerState.clear();
+  }
+
+  onInputBlur(): void {
+    const raw = this.inputValue();
+    const parsed = parseDate(raw, this.format());
+
+    if (parsed) {
+      // Clamp the entered day to the last day of the entered month.
+      // Use the parsed year/month, but the day from the raw input.
+      const day = Number(raw.split('/')[0]);
+      const lastDay = new Date(parsed.getFullYear(), parsed.getMonth() + 1, 0).getDate();
+
+      parsed.setDate(Math.min(day, lastDay));
+
+      this.value.set(parsed);
+      this.onChange(parsed);
+      this.emitAllChanges(parsed);
+      this.inputValue.set(formatDate(parsed, this.format()));
+    }
+
+    this.isEditing.set(false);
   }
 
   /** Ngắt theo dõi vị trí và trả panel về chỗ cũ. Gọi được nhiều lần. */

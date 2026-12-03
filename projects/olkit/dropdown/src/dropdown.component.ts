@@ -38,6 +38,7 @@ export type DropdownPlacement =
  */
 export type DropdownTrigger = 'click' | 'hover' | 'context';
 export type DropdownAutoClose = boolean | 'inside' | 'outside';
+export type DropdownDisplayMode = 'vertical' | 'horizontal';
 
 let nextDropdownId = 0;
 const HOVER_HIDE_DELAY_MS = 150;
@@ -53,7 +54,8 @@ const HOVER_HIDE_DELAY_MS = 150;
   },
   providers: [
     provideOlIcons({
-      'chevron-down': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m6 9l6 6l6-6"/></svg>',
+      'chevron-down':
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m6 9l6 6l6-6"/></svg>',
     }),
   ],
 })
@@ -112,24 +114,19 @@ export class OlDropdown {
   readonly disabled = input<boolean>(false);
   readonly triggerClass = input<string>('');
   readonly menuClass = input<string>('');
+  readonly displayMode = input<DropdownDisplayMode>('vertical');
 
   readonly opened = output<void>();
   readonly closed = output<void>();
 
   constructor() {
-
-
     // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
-
 
     this.elementRef = inject(ElementRef);
 
-
     this.destroyRef = inject(DestroyRef);
 
-
     this.positioning = inject(OlPositioningService);
-
 
     this.overlayContainer = inject(OlOverlayContainer);
     // Định vị thật bằng floating-ui thay vì class tĩnh top-full/left-0.

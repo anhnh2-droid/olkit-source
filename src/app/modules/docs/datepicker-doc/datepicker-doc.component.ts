@@ -3,10 +3,16 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule, FormControl } from '@angular/forms';
-import { OlDatepicker, OlDateRangePicker, type DateRange, type DatepickerPreset, formatDate } from '@edmicro/olkit/datepicker'
-import { OlInput } from '@edmicro/olkit/input'
-import { type FieldSize } from '@edmicro/olkit/forms-shared'
-import { OlSelect, type SelectOption } from '@edmicro/olkit/select'
+import {
+  OlDatepicker,
+  OlDateRangePicker,
+  type DateRange,
+  type DatepickerPreset,
+  formatDate,
+} from '@edmicro/olkit/datepicker';
+import { OlInput } from '@edmicro/olkit/input';
+import { type FieldSize } from '@edmicro/olkit/forms-shared';
+import { OlSelect, type SelectOption } from '@edmicro/olkit/select';
 import { OlTimepicker } from '@edmicro/olkit/forms-timepicker';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
@@ -42,7 +48,7 @@ import {
   ],
   templateUrl: './datepicker-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ lucide_info })]
+  providers: [provideOlIcons({ lucide_info })],
 })
 export class DatepickerDocComponent {
   readonly floatingDatepickerHtml = `<ol-datepicker label="Ngày thi" [floatingLabel]="true" />
@@ -146,10 +152,16 @@ export class DatepickerDocComponent {
   // Range limiting test
   readonly rangeLimitedDate = signal<DateRange | null>(null);
   readonly rangeDaysLimit = signal<number>(30);
+  readonly rangeInclusive = signal<boolean>(false);
 
   // Year allowed test
   readonly yearAllowedDate = signal<DateRange | null>(null);
   readonly allowedYear = signal<number>(2026);
+
+  // Month limit test
+  readonly monthLimitedDate = signal<DateRange | null>(null);
+  readonly rangeMonthsLimit = signal<number>(3);
+  readonly rangeMonthsInclusive = signal<boolean>(true);
 
   // Data output demo signals
   readonly outputDateObj = signal<Date | null>(new Date());
