@@ -2,19 +2,43 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlAvatar } from '@edmicro/olkit/avatar'
-import { OlBadge } from '@edmicro/olkit/badge'
-import { OlButton } from '@edmicro/olkit/button'
-import { stripDiacritics } from '@edmicro/olkit/core'
-import { OlDatepicker, OlDateRangePicker, type DateRange } from '@edmicro/olkit/datepicker'
-import { OlDropdown, OlDropdownItem, OlDropdownHeader, OlDropdownSearch, OlDropdownState } from '@edmicro/olkit/dropdown'
-import { OlCheckbox } from '@edmicro/olkit/checkbox'
-import { OlInputCounter } from '@edmicro/olkit/forms-input-counter'
-import { OlRadio } from '@edmicro/olkit/radio'
-import { OlSelect, type SelectOption } from '@edmicro/olkit/select'
+import { OlAvatar } from '@edmicro/olkit/avatar';
+import { OlBadge } from '@edmicro/olkit/badge';
+import { OlButton } from '@edmicro/olkit/button';
+import { stripDiacritics } from '@edmicro/olkit/core';
+import { OlDatepicker, OlDateRangePicker, type DateRange } from '@edmicro/olkit/datepicker';
+import {
+  OlDropdown,
+  OlDropdownItem,
+  OlDropdownHeader,
+  OlDropdownSearch,
+  OlDropdownState,
+} from '@edmicro/olkit/dropdown';
+import { OlCheckbox } from '@edmicro/olkit/checkbox';
+import { OlInputCounter } from '@edmicro/olkit/forms-input-counter';
+import { OlRadio } from '@edmicro/olkit/radio';
+import { OlSelect, type SelectOption } from '@edmicro/olkit/select';
 import { OlToggle } from '@edmicro/olkit/forms-toggle';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
-import { lucide_bold, lucide_book_open, lucide_chart_pie, lucide_chevron_down, lucide_cog, lucide_credit_card, lucide_delete, lucide_earth, lucide_headphones, lucide_info, lucide_list, lucide_mail, lucide_pen, lucide_plus, lucide_rocket, lucide_settings, lucide_x } from '@edmicro/olkit-icons/lucide';
+import {
+  lucide_bold,
+  lucide_book_open,
+  lucide_chart_pie,
+  lucide_chevron_down,
+  lucide_cog,
+  lucide_credit_card,
+  lucide_delete,
+  lucide_earth,
+  lucide_headphones,
+  lucide_info,
+  lucide_list,
+  lucide_mail,
+  lucide_pen,
+  lucide_plus,
+  lucide_rocket,
+  lucide_settings,
+  lucide_x,
+} from '@edmicro/olkit-icons/lucide';
 import { solar_copy_linear } from '@edmicro/olkit-icons/solar';
 import { mynaui_dots_vertical } from '@edmicro/olkit-icons/mynaui';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
@@ -99,7 +123,29 @@ const TEACHERS = [
   ],
   templateUrl: './dropdown-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ lucide_bold, lucide_book_open, lucide_chart_pie, lucide_chevron_down, lucide_cog, lucide_credit_card, lucide_delete, lucide_earth, lucide_headphones, lucide_info, lucide_list, lucide_mail, lucide_pen, lucide_plus, lucide_rocket, lucide_settings, lucide_x, solar_copy_linear, mynaui_dots_vertical })]
+  providers: [
+    provideOlIcons({
+      lucide_bold,
+      lucide_book_open,
+      lucide_chart_pie,
+      lucide_chevron_down,
+      lucide_cog,
+      lucide_credit_card,
+      lucide_delete,
+      lucide_earth,
+      lucide_headphones,
+      lucide_info,
+      lucide_list,
+      lucide_mail,
+      lucide_pen,
+      lucide_plus,
+      lucide_rocket,
+      lucide_settings,
+      lucide_x,
+      solar_copy_linear,
+      mynaui_dots_vertical,
+    }),
+  ],
 })
 export class DropdownDocComponent {
   // ── Tìm kiếm trong menu (ol-dropdown-search + ol-dropdown-state) ──
@@ -357,8 +403,7 @@ loadClasses(): void {
     const [from, to] = filter.range ?? [null, null];
     const day = (d: Date | null) => (d ? d.toLocaleDateString('vi-VN') : '…');
     const time = from || to ? `${day(from)} – ${day(to)}` : 'Mọi ngày thi';
-    const level =
-      this.levelOptions.find((o) => o.value === filter.level)?.label ?? 'Mọi cấp học';
+    const level = this.levelOptions.find((o) => o.value === filter.level)?.label ?? 'Mọi cấp học';
     return `Đang lọc: ${time} · ${level}`;
   });
 
@@ -1488,6 +1533,70 @@ import { OlDropdownState } from '@edmicro/olkit';
 })
 export class SystemStatesDemoComponent {}`;
 
+  // 21. Horizontal Dropdown
+  readonly horizontalDropdownHtml = `  <div class="flex flex-col gap-6 py-2">
+    <!-- Icon Picker Example -->
+    <div>
+      <span class="text-xs font-semibold text-body-subtle uppercase tracking-wider block mb-2">
+        Icon Picker
+      </span>
+      <ol-dropdown label="Chọn biểu tượng" displayMode="horizontal" menuClass="w-[50vw]">
+        <ol-dropdown-item label="🏠 Nhà" />
+        <ol-dropdown-item label="⭐ Yêu thích" />
+        <ol-dropdown-item label="🔥 Hot" />
+        <ol-dropdown-item label="💎 Premium" />
+        <ol-dropdown-item label="📚 Học liệu" />
+        <ol-dropdown-item label="✏️ Bài tập" />
+        <ol-dropdown-item label="📊 Báo cáo" />
+        <ol-dropdown-item label="🎯 Mục tiêu" />
+        <ol-dropdown-item label="🏆 Thành tích" />
+        <ol-dropdown-item label="📅 Lịch" />
+        <ol-dropdown-item label="💬 Trò chuyện" />
+        <ol-dropdown-item label="🔔 Thông báo" />
+      </ol-dropdown>
+    </div>
+
+    <!-- Tag Filter Example -->
+    <div>
+      <span class="text-xs font-semibold text-body-subtle uppercase tracking-wider block mb-2">
+        Tag Filter / Category Selector
+      </span>
+      <ol-dropdown label="Chọn môn học" displayMode="horizontal">
+        <ol-dropdown-item label="Toán học" icon="book-open" [selected]="true" />
+        <ol-dropdown-item label="Ngữ văn" icon="book-open" />
+        <ol-dropdown-item label="Tiếng Anh" icon="book-open" />
+        <ol-dropdown-item label="Vật lý" icon="book-open" />
+        <ol-dropdown-item label="Hóa học" icon="book-open" />
+        <ol-dropdown-item label="Sinh học" icon="book-open" />
+        <ol-dropdown-item label="Lịch sử" icon="book-open" />
+        <ol-dropdown-item label="Địa lý" icon="book-open" />
+        <ol-dropdown-item label="Tin học" icon="book-open" />
+      </ol-dropdown>
+    </div>
+
+    <!-- Color Picker Example -->
+    <div>
+      <span class="text-xs font-semibold text-body-subtle uppercase tracking-wider block mb-2">
+        Color Palette
+      </span>
+      <ol-dropdown label="Chọn màu" displayMode="horizontal" menuClass="w-96">
+        <ol-dropdown-item customClass="bg-red-500 text-white hover:bg-red-600" label="Đỏ" />
+        <ol-dropdown-item
+          customClass="bg-blue-500 text-white hover:bg-blue-600"
+          label="Xanh dương"
+        />
+        <ol-dropdown-item
+          customClass="bg-green-500 text-white hover:bg-green-600"
+          label="Xanh lá"
+        />
+        <ol-dropdown-item customClass="bg-yellow-500 text-white hover:bg-yellow-600" label="Vàng" />
+        <ol-dropdown-item customClass="bg-purple-500 text-white hover:bg-purple-600" label="Tím" />
+        <ol-dropdown-item customClass="bg-pink-500 text-white hover:bg-pink-600" label="Hồng" />
+        <ol-dropdown-item customClass="bg-orange-500 text-white hover:bg-orange-600" label="Cam" />
+        <ol-dropdown-item customClass="bg-gray-500 text-white hover:bg-gray-600" label="Xám" />
+      </ol-dropdown>
+    </div>
+  </div>`;
   // API Tables
   readonly contextHtml = `<ol-dropdown trigger="context" menuClass="w-56">
   <div trigger class="h-32 border border-dashed rounded-md">Bấm chuột phải vào đây</div>

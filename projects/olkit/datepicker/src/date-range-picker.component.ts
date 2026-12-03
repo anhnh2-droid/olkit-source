@@ -220,8 +220,14 @@ export class OlDateRangePicker implements ControlValueAccessor {
   readonly isOpen = signal<boolean>(false);
   readonly startInputValue = signal<string>('');
   readonly endInputValue = signal<string>('');
+  readonly isEditingStart = signal(false);
+  readonly isEditingEnd = signal(false);
+  private lastStartInputValue = '';
+  private lastEndInputValue = '';
 
   readonly rangeDays = input<number | null>(null);
+  readonly rangeMonths = input<number | null>(null);
+  readonly rangeInclusive = input<boolean>(false);
   // Truyền năm vào (VD: 2025, 2026,...), chỉ cho phép chọn các ngày trong năm đó
   readonly yearAllowed = input<number | null>(null);
 
@@ -292,7 +298,6 @@ export class OlDateRangePicker implements ControlValueAccessor {
     effect(() => {
       const start = this.pickerState.rangeStart();
       const end = this.pickerState.rangeEnd();
-      const rangeDays = this.rangeDays();
       const allowedYear = this.yearAllowed();
 
       let minDate = this.minDate();
@@ -301,26 +306,21 @@ export class OlDateRangePicker implements ControlValueAccessor {
       if (allowedYear !== null) {
         const yearStart = new Date(allowedYear, 0, 1);
         const yearEnd = new Date(allowedYear, 11, 31, 23, 59, 59, 999);
-
         minDate = minDate && minDate > yearStart ? minDate : yearStart;
         maxDate = maxDate && maxDate < yearEnd ? maxDate : yearEnd;
       }
 
-      if (start && !end  && rangeDays !== null) {
+      // Only limit while the user is choosing the end date.
+      if (start && !end) {
         const rangeStart = startOfDay(start);
-        const rangeEnd = new Date(rangeStart);
-        rangeEnd.setDate(rangeEnd.getDate() + rangeDays);
+        const limit = this.rangeLimitEnd(rangeStart);
 
-        // The end date must be on or after the selected start date.
-        if (!minDate || rangeStart > minDate) {
-          minDate = rangeStart;
-        }
-
-        // Keep the earlier of the parent maxDate and the range limit.
-        if (!maxDate || rangeEnd < maxDate) {
-          maxDate = rangeEnd;
+        if (limit) {
+          if (!minDate || rangeStart > minDate) minDate = rangeStart;
+          if (!maxDate || limit < maxDate) maxDate = limit;
         }
       }
+
       this.pickerState.minDate.set(minDate);
       this.pickerState.maxDate.set(maxDate);
       this.pickerState.daysDisabled.set(this.daysDisabled());
@@ -332,10 +332,15 @@ export class OlDateRangePicker implements ControlValueAccessor {
     effect(() => {
       const val = this.value();
       this.pickerState.initRange(val);
-      const start = val && val[0] ? formatDate(val[0], this.format()) : '';
-      const end = val && val[1] ? formatDate(val[1], this.format()) : '';
-      this.startInputValue.set(start);
-      this.endInputValue.set(end);
+
+      if (!this.isEditingStart()) {
+        const start = val && val[0] ? formatDate(val[0], this.format()) : '';
+        this.startInputValue.set(start);
+      }
+      if (!this.isEditingEnd()) {
+        const end = val && val[1] ? formatDate(val[1], this.format()) : '';
+        this.endInputValue.set(end);
+      }
     });
   }
 
@@ -597,12 +602,83 @@ export class OlDateRangePicker implements ControlValueAccessor {
     this.pickerState.clear();
   }
 
-  onStartInputChange(val: string): void {
-    this.startInputValue.set(val);
-    const parsed = parseDate(val, this.format());
-    const currentEnd = this.value()?.[1] || null;
-    if (parsed) {
-      const range: DateRange = [parsed, currentEnd];
+  onStartInputChange(raw: string, event: Event): void {
+    this.handleInputChange(raw, event, 'start');
+  }
+
+  onEndInputChange(raw: string, event: Event): void {
+    this.handleInputChange(raw, event, 'end');
+  }
+
+  private handleInputChange(raw: string, event: Event, field: 'start' | 'end'): void {
+    const input = event.target as HTMLInputElement;
+    const caretStart = input.selectionStart ?? raw.length;
+    const caretEnd = input.selectionEnd ?? caretStart;
+    const parts = raw.split('/');
+    const maxLength = [2, 2, 4]; // DD/MM/YYYY
+    const tooLong = parts.some((part, index) => part.length > maxLength[index]);
+
+    const lastValue = field === 'start' ? this.lastStartInputValue : this.lastEndInputValue;
+
+    if (parts.length > 3 || tooLong || parts.some((part) => !/^\d*$/.test(part))) {
+      this.restoreInput(input, lastValue, caretStart, caretEnd);
+      return;
+    }
+
+    if (/^[2-9]$/.test(parts[1] ?? '')) {
+      parts[1] = `0${parts[1]}`;
+    }
+
+    if (parts[0]?.length === 2) {
+      parts[0] = String(Math.min(Number(parts[0]), 31)).padStart(2, '0');
+    }
+    if (parts[1]?.length === 2) {
+      parts[1] = String(Math.min(Number(parts[1]), 12)).padStart(2, '0');
+    }
+    let corrected = parts.join('/');
+
+    if (
+      parts.length === 3 &&
+      parts[0].length === 2 &&
+      parts[1].length === 2 &&
+      parts[2].length === 4
+    ) {
+      const day = Number(parts[0]);
+      const month = Number(parts[1]);
+      const year = Number(parts[2]);
+
+      if (month >= 1 && month <= 12) {
+        const lastDay = new Date(year, month, 0).getDate();
+        parts[0] = String(Math.min(day, lastDay)).padStart(2, '0');
+        corrected = parts.join('/');
+
+        const parsed = new Date(year, month - 1, Number(parts[0]));
+        const other = field === 'start' ? this.value()?.[1] : this.value()?.[0];
+        const range: DateRange =
+          field === 'start' ? [parsed, other || null] : [other || null, parsed];
+        this.value.set(range);
+        this.onChange(range);
+        this.rangeChange.emit(range);
+        this.pickerState.initRange(range);
+      }
+    }
+
+    if (field === 'start') {
+      this.isEditingStart.set(true);
+      this.lastStartInputValue = corrected;
+      this.startInputValue.set(corrected);
+    } else {
+      this.isEditingEnd.set(true);
+      this.lastEndInputValue = corrected;
+      this.endInputValue.set(corrected);
+    }
+
+    input.value = corrected;
+    input.setSelectionRange(caretStart, caretEnd);
+
+    if (!corrected.trim()) {
+      const other = field === 'start' ? this.value()?.[1] : this.value()?.[0];
+      const range: DateRange = field === 'start' ? [null, other || null] : [other || null, null];
       this.value.set(range);
       this.onChange(range);
       this.rangeChange.emit(range);
@@ -610,17 +686,49 @@ export class OlDateRangePicker implements ControlValueAccessor {
     }
   }
 
-  onEndInputChange(val: string): void {
-    this.endInputValue.set(val);
-    const parsed = parseDate(val, this.format());
-    const currentStart = this.value()?.[0] || null;
+  private restoreInput(input: HTMLInputElement, value: string, start: number, end: number): void {
+    input.value = value;
+    input.setSelectionRange(Math.min(start, value.length), Math.min(end, value.length));
+  }
+
+  onStartInputBlur(): void {
+    const raw = this.startInputValue();
+    const parsed = parseDate(raw, this.format());
+
     if (parsed) {
+      const day = Number(raw.split('/')[0]);
+      const lastDay = new Date(parsed.getFullYear(), parsed.getMonth() + 1, 0).getDate();
+      parsed.setDate(Math.min(day, lastDay));
+
+      const currentEnd = this.value()?.[1] || null;
+      const range: DateRange = [parsed, currentEnd];
+      this.value.set(range);
+      this.onChange(range);
+      this.rangeChange.emit(range);
+      this.startInputValue.set(formatDate(parsed, this.format()));
+    }
+
+    this.isEditingStart.set(false);
+  }
+
+  onEndInputBlur(): void {
+    const raw = this.endInputValue();
+    const parsed = parseDate(raw, this.format());
+
+    if (parsed) {
+      const day = Number(raw.split('/')[0]);
+      const lastDay = new Date(parsed.getFullYear(), parsed.getMonth() + 1, 0).getDate();
+      parsed.setDate(Math.min(day, lastDay));
+
+      const currentStart = this.value()?.[0] || null;
       const range: DateRange = [currentStart, parsed];
       this.value.set(range);
       this.onChange(range);
       this.rangeChange.emit(range);
-      this.pickerState.initRange(range);
+      this.endInputValue.set(formatDate(parsed, this.format()));
     }
+
+    this.isEditingEnd.set(false);
   }
 
   clearRange(event: MouseEvent): void {
@@ -662,6 +770,36 @@ export class OlDateRangePicker implements ControlValueAccessor {
     if (!(target instanceof Node)) return false;
     const panelEl = this.panel()?.nativeElement;
     return this.hostEl.nativeElement.contains(target) || (!!panelEl && panelEl.contains(target));
+  }
+
+  private rangeLimitEnd(start: Date): Date | null {
+    const months = this.rangeMonths();
+    const days = this.rangeDays();
+    const inclusive = this.rangeInclusive();
+    const from = startOfDay(start);
+    const candidates: Date[] = [];
+
+    if (months !== null && months > 0) {
+      // Day 1 first so the month can't overflow (Jan 31 + 1 would become Mar 3).
+      const end = new Date(from.getFullYear(), from.getMonth() + months, 1);
+      const lastDay = new Date(end.getFullYear(), end.getMonth() + 1, 0).getDate();
+      const clamped = from.getDate() > lastDay;
+      end.setDate(Math.min(from.getDate(), lastDay));
+
+      // Inclusive: Jul 15 -> Aug 14. If clamped (Jan 31 -> Feb 28), that date
+      // is already the end of the month, so don't subtract again.
+      if (inclusive && !clamped) end.setDate(end.getDate() - 1);
+      candidates.push(end);
+    }
+
+    if (days !== null && days > 0) {
+      const end = new Date(from);
+      end.setDate(end.getDate() + (inclusive ? days - 1 : days));
+      candidates.push(end);
+    }
+
+    if (!candidates.length) return null;
+    return candidates.reduce((a, b) => (a < b ? a : b));
   }
 
   /**
