@@ -14,6 +14,9 @@ import {
  * Công tắc "Chọn nhiều" (`multipleToggle`) trong trigger CON, ngay trước ô
  * ✕ / ⌄: người dùng tự lật đơn chọn ↔ đa chọn, `multiple` hai chiều qua
  * `[(multiple)]`. Bấm công tắc không mở / đóng danh sách.
+ *
+ * Có công tắc thì giá trị con LUÔN là mảng ở cả hai chế độ — đơn chọn là mảng
+ * tối đa một phần tử, lật chỉ đổi số phần tử chứ không đổi kiểu.
  */
 @Component({
   standalone: true,
@@ -297,9 +300,9 @@ describe('OlCascadeSelect — công tắc Chọn nhiều trong trigger con', () 
     });
   });
 
-  describe('chuẩn hoá giá trị', () => {
-    it('bật khi đang 102 thì ra [102]; form và multipleChange đều nhận', () => {
-      h().ctrl.setValue(102);
+  describe('giá trị LUÔN là mảng khi có công tắc', () => {
+    it('bật khi đang [102] thì giữ nguyên [102]; form và multipleChange đều nhận', () => {
+      h().ctrl.setValue([102]);
       on();
       formValues.length = 0;
       openChild();
@@ -310,7 +313,7 @@ describe('OlCascadeSelect — công tắc Chọn nhiều trong trigger con', () 
       expect(h().multiple()).toBe(true);
     });
 
-    it('bật khi đang null thì ra []', () => {
+    it('bật khi đang [] thì vẫn []', () => {
       h().grade.set(10);
       on();
       openChild();
@@ -320,7 +323,7 @@ describe('OlCascadeSelect — công tắc Chọn nhiều trong trigger con', () 
       expect(cmp.hasChild()).toBe(false);
     });
 
-    it('tắt khi đang [101, 102] thì giữ 101', () => {
+    it('tắt khi đang [101, 102] thì còn [101]', () => {
       h().multiple.set(true);
       on();
       h().ctrl.setValue([101, 102]);
@@ -328,13 +331,13 @@ describe('OlCascadeSelect — công tắc Chọn nhiều trong trigger con', () 
       formValues.length = 0;
       openChild();
       clickToggle();
-      expect(h().ctrl.value).toBe(101);
-      expect(formValues).toEqual([101]);
+      expect(h().ctrl.value).toEqual([101]);
+      expect(formValues).toEqual([[101]]);
       expect(multipleChanges).toEqual([false]);
       expect(h().multiple()).toBe(false);
     });
 
-    it('tắt khi đang [] thì ra null', () => {
+    it('tắt khi đang [] thì vẫn [], không về null', () => {
       h().multiple.set(true);
       h().grade.set(10);
       on();
@@ -343,15 +346,312 @@ describe('OlCascadeSelect — công tắc Chọn nhiều trong trigger con', () 
       formValues.length = 0;
       openChild();
       clickToggle();
-      expect(h().ctrl.value).toBeNull();
-      expect(formValues).toEqual([null]);
+      expect(h().ctrl.value).toEqual([]);
+      expect(formValues).toEqual([[]]);
       expect(multipleChanges).toEqual([false]);
+    });
+
+    it('đơn chọn: chọn một mục thì ghi [v] và panel ĐÓNG như đơn chọn', () => {
+      h().grade.set(10);
+      on();
+      openChild();
+      clickOption('10A2');
+      expect(h().ctrl.value).toEqual([102]);
+      expect(formValues).toEqual([[102]]);
+      expect(listbox()).toBeNull();
+      expect(h().closedSides).toEqual(['child']);
+      expect(childTrigger().textContent).toContain('10A2');
+      // Đơn chọn: một nhãn, không chip.
+      expect(removeBtn('10A2')).toBeNull();
+
+      // Chọn mục khác thì THAY, không cộng dồn.
+      openChild();
+      clickOption('10A3');
+      expect(h().ctrl.value).toEqual([103]);
+    });
+
+    it('đơn chọn: mở lại panel thì đánh dấu đúng mục trong [v]', () => {
+      h().ctrl.setValue([102]);
+      on();
+      openChild();
+      const selected = queryAllOverlay<HTMLElement>(el, '[role=option][aria-selected=true]');
+      expect(selected.map((o) => o.textContent!.trim())).toEqual(['10A2']);
+    });
+
+    it('đơn chọn: nút ✕ ghi [], không ghi null', () => {
+      h().ctrl.setValue([102]);
+      on();
+      formValues.length = 0;
+      const clearBtn = el.querySelector('button[aria-label="Xoá lựa chọn"]') as HTMLButtonElement;
+      expect(clearBtn).toBeTruthy();
+      clearBtn.click();
+      on();
+      expect(h().ctrl.value).toEqual([]);
+      expect(formValues).toEqual([[]]);
+      expect(cmp.hasChild()).toBe(false);
+      expect(el.querySelector('button[aria-label="Xoá lựa chọn"]')).toBeNull();
+    });
+
+    it('đơn chọn: đổi cha thì con về [], không về null', () => {
+      h().ctrl.setValue([102]);
+      on();
+      expect(h().grade()).toBe(10);
+      formValues.length = 0;
+      parentTrigger().click();
+      on();
+      clickOption('Khối 11');
+      expect(h().grade()).toBe(11);
+      expect(h().ctrl.value).toEqual([]);
+      expect(formValues).toEqual([[]]);
+    });
+
+    it('writeValue: giá trị trần được bọc [v], rỗng thì []', () => {
+      h().ctrl.setValue(102);
+      on();
+      expect(cmp.value()).toEqual([102]);
+      expect(childTrigger().textContent).toContain('10A2');
+      // Cha vẫn được điền theo mục con.
+      expect(h().grade()).toBe(10);
+
+      for (const empty of [null, undefined, '']) {
+        h().ctrl.setValue(empty);
+        on();
+        expect(cmp.value(), `ghi ${String(empty)}`).toEqual([]);
+        expect(cmp.hasChild()).toBe(false);
+      }
+
+      h().multiple.set(true);
+      on();
+      h().ctrl.setValue(101);
+      on();
+      expect(cmp.value()).toEqual([101]);
+      expect(removeBtn('10A1')).toBeTruthy();
+    });
+
+    it('writeValue mảng khi đơn chọn: giữ đúng phần tử ĐẦU, kể cả rỗng', () => {
+      h().classes = [{ label: 'Tất cả', value: null, grade: 10 }, ...h().classes];
+      h().grade.set(10);
+      on();
+
+      h().ctrl.setValue([null, 102, 103]);
+      on();
+      expect(cmp.value()).toEqual([null]);
+      expect(cmp.hasChild()).toBe(true);
+      expect(childTrigger().textContent).toContain('Tất cả');
+      expect(el.querySelector('button[aria-label="Xoá lựa chọn"]')).toBeTruthy();
+
+      h().ctrl.setValue([101, 102]);
+      on();
+      expect(cmp.value()).toEqual([101]);
+
+      h().ctrl.setValue([]);
+      on();
+      expect(cmp.value()).toEqual([]);
+      expect(cmp.hasChild()).toBe(false);
+
+      // Đối chứng: đa chọn giữ nguyên mảng, không tỉa.
+      h().multiple.set(true);
+      on();
+      h().ctrl.setValue([101, 102]);
+      on();
+      expect(cmp.value()).toEqual([101, 102]);
+    });
+
+    it('[null] mà không có mục value null: trigger để trống, không in chữ "null"', () => {
+      h().grade.set(10);
+      on();
+      h().ctrl.setValue([null]);
+      on();
+      expect(cmp.hasChild()).toBe(true);
+      expect(childTrigger().textContent).not.toContain('null');
+    });
+
+    it('đơn chọn: chọn "Tất cả" (value null) thì ghi [null], đánh dấu và hiện nhãn; ✕ về []', () => {
+      h().classes = [{ label: 'Tất cả', value: null, grade: 10 }, ...h().classes];
+      h().ctrl.setValue([102]);
+      on();
+      expect(h().grade()).toBe(10);
+      formValues.length = 0;
+
+      openChild();
+      clickOption('Tất cả');
+      expect(h().ctrl.value).toEqual([null]);
+      expect(formValues).toEqual([[null]]);
+      expect(cmp.hasChild()).toBe(true);
+      expect(listbox()).toBeNull();
+      expect(childTrigger().textContent).toContain('Tất cả');
+      const clearBtn = el.querySelector('button[aria-label="Xoá lựa chọn"]') as HTMLButtonElement;
+      expect(clearBtn).toBeTruthy();
+
+      openChild();
+      const marked = () =>
+        queryAllOverlay<HTMLElement>(el, '[role=option][aria-selected=true]').map((o) =>
+          o.textContent!.trim(),
+        );
+      expect(marked()).toEqual(['Tất cả']);
+      cmp.close();
+      on();
+
+      // ✕ về `[]` = chưa chọn: như đơn chọn không công tắc đang `null` —
+      // placeholder trên trigger, mục `value: null` vẫn được đánh dấu.
+      clearBtn.click();
+      on();
+      expect(h().ctrl.value).toEqual([]);
+      expect(cmp.hasChild()).toBe(false);
+      expect(childTrigger().querySelector('[data-ol-field-placeholder]')).toBeTruthy();
+      openChild();
+      expect(marked()).toEqual(['Tất cả']);
+    });
+
+    it('form đang giữ giá trị trần: lật công tắc thì form nhận về mảng', () => {
+      h().ctrl.setValue(102);
+      on();
+      formValues.length = 0;
+      clickToggle();
+      expect(h().ctrl.value).toEqual([102]);
+      expect(formValues).toEqual([[102]]);
+    });
+
+    it('đối chứng âm: không có công tắc thì đơn chọn vẫn là giá trị trần / null', () => {
+      h().multipleToggle.set(false);
+      h().grade.set(10);
+      on();
+      openChild();
+      clickOption('10A2');
+      expect(h().ctrl.value).toBe(102);
+
+      (el.querySelector('button[aria-label="Xoá lựa chọn"]') as HTMLButtonElement).click();
+      on();
+      expect(h().ctrl.value).toBeNull();
+
+      h().ctrl.setValue(103);
+      on();
+      expect(cmp.value()).toBe(103);
+    });
+  });
+
+  describe('đa chọn: mục giá trị rỗng ("Tất cả") loại trừ mục khác', () => {
+    const marked = () =>
+      queryAllOverlay<HTMLElement>(el, '[role=option][aria-selected=true]').map((o) =>
+        o.textContent!.trim(),
+      );
+    const setup = (withToggle: boolean, value: any[]) => {
+      h().multipleToggle.set(withToggle);
+      h().multiple.set(true);
+      h().classes = [{ label: 'Tất cả', value: null, grade: 10 }, ...h().classes];
+      h().grade.set(10);
+      on();
+      h().ctrl.setValue(value);
+      on();
+      openChild();
+    };
+
+    it('chọn "Tất cả" thì bỏ hết mục khác; chọn mục thường thì bỏ "Tất cả"; chọn lại "Tất cả" thì về []', () => {
+      setup(true, [101, 102]);
+
+      clickOption('Tất cả');
+      expect(h().ctrl.value).toEqual([null]);
+      expect(listbox()).toBeTruthy();
+      expect(marked()).toEqual(['Tất cả']);
+      expect(removeBtn('Tất cả')).toBeTruthy();
+      expect(removeBtn('10A1')).toBeNull();
+
+      clickOption('10A3');
+      expect(h().ctrl.value).toEqual([103]);
+      expect(marked()).toEqual(['10A3']);
+      expect(removeBtn('Tất cả')).toBeNull();
+
+      clickOption('Tất cả');
+      expect(h().ctrl.value).toEqual([null]);
+      clickOption('Tất cả');
+      expect(h().ctrl.value).toEqual([]);
+      // Đa chọn: `[]` thì KHÔNG đánh dấu "Tất cả" — dấu chọn luôn khớp chip.
+      expect(marked()).toEqual([]);
+    });
+
+    it('áp cả cho [multiple] thường, không có công tắc', () => {
+      setup(false, [101]);
+      expect(toggleSwitch()).toBeNull();
+
+      clickOption('Tất cả');
+      expect(h().ctrl.value).toEqual([null]);
+      clickOption('10A2');
+      expect(h().ctrl.value).toEqual([102]);
+      clickOption('10A1');
+      expect(h().ctrl.value).toEqual([102, 101]);
+    });
+
+    it('form ghi [null, 102] thì giữ nguyên; chọn 102 thì bỏ "Tất cả" và GIỮ 102, không bỏ chọn', () => {
+      setup(true, [null, 102]);
+      expect(cmp.value()).toEqual([null, 102]);
+      expect(marked()).toEqual(['Tất cả', '10A2']);
+
+      clickOption('10A2');
+      expect(h().ctrl.value).toEqual([102]);
+      expect(marked()).toEqual(['10A2']);
+
+      // Hết mục rỗng thì bật/tắt như thường.
+      clickOption('10A2');
+      expect(h().ctrl.value).toEqual([]);
+    });
+
+    it('form ghi [null, 102]; chọn "Tất cả" (đã có) thì về [null], không bỏ chọn', () => {
+      setup(true, [null, 102]);
+      clickOption('Tất cả');
+      expect(h().ctrl.value).toEqual([null]);
+      expect(marked()).toEqual(['Tất cả']);
+      // Chỉ còn mục rỗng thì bật/tắt như thường.
+      clickOption('Tất cả');
+      expect(h().ctrl.value).toEqual([]);
+    });
+
+    it('form ghi [null, 102]; chọn mục chưa có thì bỏ "Tất cả" và thêm vào', () => {
+      setup(false, [null, 102]);
+      clickOption('10A1');
+      expect(h().ctrl.value).toEqual([102, 101]);
+    });
+  });
+
+  describe('mỗi cha có mục "Tất cả" (value null) riêng — không suy cha từ giá trị rỗng', () => {
+    beforeEach(() => {
+      h().grades = [...h().grades, { label: 'Khối 12', value: 12 }];
+      h().classes = [
+        ...[10, 11, 12].map((g) => ({ label: 'Tất cả', value: null, grade: g })),
+        ...h().classes,
+        { label: '12A1', value: 121, grade: 12 },
+      ];
+      on();
+    });
+
+    for (const multiple of [true, false]) {
+      it(`${multiple ? 'đa chọn' : 'đơn chọn + công tắc'}: chọn "Tất cả" dưới Khối 12 thì cha GIỮ 12, giá trị [null]`, () => {
+        h().multiple.set(multiple);
+        h().grade.set(12);
+        on();
+        openChild();
+        clickOption('Tất cả');
+        expect(h().ctrl.value).toEqual([null]);
+        expect(h().grade()).toBe(12);
+        expect(parentTrigger().textContent).toContain('Khối 12');
+      });
+    }
+
+    it('form ghi [null] khi chưa có cha thì cha vẫn trống; giá trị thường vẫn suy cha như cũ', () => {
+      h().ctrl.setValue([null]);
+      on();
+      expect(h().grade()).toBeNull();
+
+      h().multiple.set(true);
+      on();
+      h().ctrl.setValue([null, 121]);
+      on();
+      expect(h().grade()).toBe(12);
     });
   });
 
   describe('chọn sau khi lật', () => {
     it('bật xong: chọn thì panel GIỮ MỞ và trigger hiện chip', () => {
-      h().ctrl.setValue(102);
+      h().ctrl.setValue([102]);
       on();
       openChild();
       clickToggle();
@@ -364,7 +664,7 @@ describe('OlCascadeSelect — công tắc Chọn nhiều trong trigger con', () 
       expect(removeBtn('10A2')).toBeTruthy();
     });
 
-    it('tắt xong: trigger về một nhãn, chọn thì panel ĐÓNG', () => {
+    it('tắt xong: trigger về một nhãn, chọn thì ghi [v] và panel ĐÓNG', () => {
       h().multiple.set(true);
       on();
       h().ctrl.setValue([101, 102]);
@@ -375,7 +675,7 @@ describe('OlCascadeSelect — công tắc Chọn nhiều trong trigger con', () 
       expect(listbox()).toBeTruthy();
 
       clickOption('10A3');
-      expect(h().ctrl.value).toBe(103);
+      expect(h().ctrl.value).toEqual([103]);
       expect(listbox()).toBeNull();
       expect(h().closedSides).toEqual(['child']);
       expect(childTrigger().textContent).toContain('10A3');

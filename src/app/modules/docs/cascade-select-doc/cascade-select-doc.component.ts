@@ -12,7 +12,10 @@ import {
   DocPlaygroundComponent,
   PlaygroundControl,
 } from '../../../common/doc-playground/doc-playground.component';
-import { reshapeForMultiple } from '../../../common/doc-playground/reshape-for-multiple';
+import {
+  MultipleShape,
+  reshapeForMultiple,
+} from '../../../common/doc-playground/reshape-for-multiple';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiEvent,
@@ -209,13 +212,33 @@ export class CascadeSelectDocComponent {
 
   // ── 10. Chọn nhiều bật/tắt ───────────────────────────────────────
   readonly switchMultiple = signal(false);
-  /** Một mã lớp khi chọn một, mảng mã lớp khi chọn nhiều — công tắc đổi cả kiểu. */
-  readonly switchControl = new FormControl<number | number[] | null>(102);
+  /**
+   * Có `multipleToggle` thì giá trị form LUÔN là mảng mã lớp, ở cả hai chế độ —
+   * khai một kiểu `number[]`. Ghi `102` trần cũng được (ô bọc thành `[102]`),
+   * nhưng form vẫn giữ `102` cho tới thao tác kế tiếp, nên khởi tạo bằng mảng.
+   */
+  readonly switchControl = new FormControl<number[]>([102], { nonNullable: true });
   readonly switchControlValue = toSignal(this.switchControl.valueChanges, {
     initialValue: this.switchControl.value,
   });
   readonly switchValueJson = computed(() => JSON.stringify(this.switchControlValue()));
   readonly switchGrade = signal<number | null>(null);
+
+  // ── 11. Mục "Tất cả lớp" loại trừ ────────────────────────────────
+  readonly allGrade = signal<number | null>(12);
+  /**
+   * Chỉ dựng MỘT mục "Tất cả lớp" cho khối đang chọn. Rải một mục `value: null`
+   * vào mọi khối thì `[null]` tra ra mục của Khối 10 trước, và ô tự điền cha
+   * kéo Khối về 10.
+   */
+  readonly allClassOptions = computed<CascadeOption[]>(() => {
+    const grade = this.allGrade();
+    return grade === null
+      ? CLASS_OPTIONS
+      : [{ label: 'Tất cả lớp', value: null, parent: grade }, ...CLASS_OPTIONS];
+  });
+  readonly allClasses = signal<(number | null)[]>([null]);
+  readonly allClassesJson = computed(() => JSON.stringify(this.allClasses()));
 
   // ── Mã mẫu ───────────────────────────────────────────────────────
   readonly basicHtml = `<ol-cascade-select
@@ -631,7 +654,7 @@ export class MockExamAssignComponent {
   [(parentValue)]="grade"
 />
 
-<!-- Xem kiểu giá trị form đổi theo công tắc -->
+<!-- Giá trị form luôn là MẢNG, công tắc chỉ đổi số phần tử -->
 <p>multiple: {{ multiple() }}</p>
 <p>Giá trị form: {{ classValueJson() }}</p>`;
 
@@ -662,10 +685,12 @@ export class PracticeAssignComponent {
   // Công tắc trong ô Lớp ghi ngược ra đây qua [(multiple)].
   readonly multiple = signal(false);
 
-  // Bật: 102 -> [102] (trống -> []). Tắt: giữ lớp ĐẦU (trống -> null).
-  // Giá trị form đổi KIỂU nên khai cả hai dạng. Tự đổi [multiple] bằng mã
-  // thì phải tự ghi giá trị đúng kiểu — component không tự chuẩn hoá.
-  readonly classControl = new FormControl<number | number[] | null>(102);
+  // Có multipleToggle thì giá trị form LUÔN là mảng mã lớp, ở cả hai chế độ:
+  // chọn một -> [102] (tối đa một phần tử); bấm ✕ hay đổi Khối -> [].
+  // Bật công tắc: giữ nguyên mảng. Tắt: giữ lớp ĐẦU ([102, 103] -> [102]).
+  // Ghi 102 trần vào form cũng được (ô bọc thành [102]), nhưng khai một kiểu
+  // mảng cho gọn — form không còn phải nhận hai dạng.
+  readonly classControl = new FormControl<number[]>([102], { nonNullable: true });
 
   readonly grade = signal<number | null>(null); // -> 10 sau khi dựng
 
@@ -674,6 +699,56 @@ export class PracticeAssignComponent {
     initialValue: this.classControl.value,
   });
   readonly classValueJson = computed(() => JSON.stringify(this.classValue()));
+}`;
+
+  readonly allHtml = `<!-- Mục "Tất cả lớp" mang value: null — LOẠI TRỪ mọi lớp khác -->
+<ol-cascade-select
+  label="Xem bảng điểm thi thử"
+  parentAriaLabel="Khối"
+  placeholder="Chọn lớp"
+  [multiple]="true"
+  [parentOptions]="gradeOptions"
+  [options]="classOptions()"
+  [(parentValue)]="grade"
+  [(value)]="classIds"
+/>
+
+<p>value: {{ classIdsJson() }}</p>`;
+
+  readonly allTs = `import { Component, computed, signal } from '@angular/core';
+import { OlCascadeSelect, type CascadeOption } from '@edmicro/olkit/cascade-select';
+
+const CLASSES: CascadeOption[] = [
+  { label: '12A1', value: 121, parent: 12 },
+  { label: '12A2', value: 122, parent: 12 },
+  { label: '12D1', value: 123, parent: 12 },
+  // ...
+];
+
+@Component({
+  selector: 'app-score-filter',
+  standalone: true,
+  imports: [OlCascadeSelect],
+  templateUrl: './score-filter.component.html',
+})
+export class ScoreFilterComponent {
+  readonly gradeOptions: CascadeOption[] = [/* Khối 10 ... Khối 12 */];
+  readonly grade = signal<number | null>(12);
+
+  // Chỉ MỘT mục "Tất cả lớp", gắn vào khối đang chọn: nhiều mục cùng
+  // value null thì [null] tra ra mục của khối đầu tiên, ô tự điền cha
+  // sẽ kéo Khối về khối đó.
+  readonly classOptions = computed<CascadeOption[]>(() => {
+    const grade = this.grade();
+    return grade === null
+      ? CLASSES
+      : [{ label: 'Tất cả lớp', value: null, parent: grade }, ...CLASSES];
+  });
+
+  // [null] = "Tất cả lớp"; [] = chưa chọn gì.
+  // Đang [null] mà chọn 12A1 -> [121]; chọn lại "Tất cả lớp" -> [null].
+  readonly classIds = signal<(number | null)[]>([null]);
+  readonly classIdsJson = computed(() => JSON.stringify(this.classIds()));
 }`;
 
   // ── Playground ───────────────────────────────────────────────────
@@ -797,12 +872,17 @@ export class PracticeAssignComponent {
    * Suy từ `parentValue` thay vì một control riêng: hai control độc lập cho
    * phép dựng cặp lệch "Khối 11 | 10A2".
    *
-   * Bật `multiple` thì bọc thành mảng (`[102]`): đa chọn coi giá trị không
-   * phải mảng là `[]`, để số trần thì bật lên là bên Lớp trống trơn.
+   * Bật `multiple` hay `multipleToggle` thì bọc thành mảng (`[102]`): khi đó
+   * `[(value)]` coi giá trị không phải mảng là `[]` (chỉ `writeValue` của form
+   * mới tự bọc), để số trần thì bên Lớp trống trơn.
    */
   private pgDefaultClass(state: Record<string, string | number | boolean>): unknown {
     const v = { 10: 102, 11: 112, 12: 121 }[state['parentValue'] as 10 | 11 | 12] ?? null;
-    return reshapeForMultiple(v, state['multiple'] === true);
+    return reshapeForMultiple(v, this.pgShape(state));
+  }
+
+  private pgShape(state: Record<string, string | number | boolean>): MultipleShape {
+    return { multiple: state['multiple'] === true, multipleToggle: state['multipleToggle'] === true };
   }
 
   /** Hai chiều với ô xem trước — giữ lựa chọn của người dùng khi đổi control khác. */
@@ -810,18 +890,21 @@ export class PracticeAssignComponent {
 
   /**
    * Chỉ control của playground mới đổi `pgClassValue`: đổi Khối thì nạp lớp đi
-   * kèm, đổi `multiple` thì đổi dạng giá trị đang có. Công tắc trong ô Lớp đã
-   * tự đổi dạng — `onPgMultipleChange` ghi trước vào `pgState`, nên lần
-   * `stateChange` theo sau không thấy `multiple` đổi và không bọc lần nữa
-   * (tránh `[[102]]`).
+   * kèm, đổi `multiple` / `multipleToggle` thì đổi dạng giá trị đang có. Công
+   * tắc trong ô Lớp đã tự ghi đúng dạng — `onPgMultipleChange` ghi trước vào
+   * `pgState`, nên lần `stateChange` theo sau không thấy `multiple` đổi
+   * (mà có chạy lại thì `reshapeForMultiple` cũng giữ nguyên, không ra `[[102]]`).
    */
   onPgStateChange(next: Record<string, string | number | boolean>): void {
     const prev = this.pgState();
     this.pgState.set(next);
     if (next['parentValue'] !== prev['parentValue']) {
       this.pgClassValue.set(this.pgDefaultClass(next));
-    } else if (next['multiple'] !== prev['multiple']) {
-      this.pgClassValue.update((v) => reshapeForMultiple(v, next['multiple'] === true));
+    } else if (
+      next['multiple'] !== prev['multiple'] ||
+      next['multipleToggle'] !== prev['multipleToggle']
+    ) {
+      this.pgClassValue.update((v) => reshapeForMultiple(v, this.pgShape(next)));
     }
   }
 
@@ -877,21 +960,21 @@ export class PracticeAssignComponent {
       type: 'model<any>',
       default: 'null',
       description:
-        'Giá trị con, hai chiều qua `[(value)]`. Đây cũng là giá trị ControlValueAccessor báo lên `formControl` / `formControlName`. Bị xoá khi người dùng chọn một cha khác. `multiple` bật thì đây là MẢNG giá trị con, `[]` khi chưa chọn (form ghi `null` cũng về `[]`); đổi cha thì về `[]`, chọn lại đúng cha cũ thì giữ nguyên.',
+        'Giá trị con, hai chiều qua `[(value)]`. Đây cũng là giá trị ControlValueAccessor báo lên `formControl` / `formControlName`. Bị xoá khi người dùng chọn một cha khác (chọn lại đúng cha cũ thì giữ nguyên). Là MẢNG giá trị con khi bật `multiple` HOẶC `multipleToggle`: `[]` là chưa chọn (form ghi `null` cũng về `[]`), đổi cha thì về `[]`. Có `multipleToggle` thì kể cả đơn chọn cũng là mảng tối đa một phần tử — `[102]`, hay `[null]` khi chọn mục "Tất cả" mang `value: null`. Không có cả hai thì là một giá trị, `null` khi chưa chọn.',
     },
     {
       name: 'multiple',
       type: 'model<boolean>',
       default: 'false',
       description:
-        'Chọn NHIỀU mục con — chỉ bên con, bên cha vẫn chọn một. Bật thì `value` / giá trị form là mảng, mỗi lựa chọn là một chip có nút × để gỡ (Backspace khi ô tìm trống gỡ chip cuối). Bấm hoặc Enter trên một mục là bật/tắt nó, panel GIỮ MỞ và chữ đang tìm không bị xoá. Hai chiều: `[(multiple)]` — công tắc `multipleToggle` ghi ngược ra đây; `[multiple]="true"` vẫn chạy như cũ. Tự đổi `[multiple]` bằng mã thì component KHÔNG đổi dạng `value` — tự ghi giá trị đúng kiểu (mảng khi bật, một giá trị hoặc `null` khi tắt).',
+        'Chọn NHIỀU mục con — chỉ bên con, bên cha vẫn chọn một. Bật thì `value` / giá trị form là mảng, mỗi lựa chọn là một chip có nút × để gỡ (Backspace khi ô tìm trống gỡ chip cuối). Bấm hoặc Enter trên một mục là bật/tắt nó, panel GIỮ MỞ và chữ đang tìm không bị xoá. Mục con có giá trị rỗng (thường là "Tất cả", `value: null`) LOẠI TRỪ các mục khác: chọn nó thì giá trị thành `[null]`; đang có nó mà chọn một mục thường thì nó bị bỏ (`[null]` → `[121]`); bấm lại "Tất cả" khi đang `[null]` thì về `[]`. Hai chiều: `[(multiple)]` — công tắc `multipleToggle` ghi ngược ra đây; `[multiple]="true"` vẫn chạy như cũ. Không có `multipleToggle` mà tự đổi `[multiple]` bằng mã thì component KHÔNG đổi dạng `value` — tự ghi giá trị đúng kiểu (mảng khi bật, một giá trị hoặc `null` khi tắt).',
     },
     {
       name: 'multipleToggle',
       type: 'boolean',
       default: 'false',
       description:
-        'Hiện một công tắc nhỏ không chữ NGAY TRONG trigger CON (Lớp) — sau giá trị / placeholder / chip, trước nút ✕ / mũi tên ⌄; trigger cha không có — để người dùng tự bật/tắt đa chọn. Bấm công tắc không mở hay đóng panel (đổi được cả khi panel đóng); Tab tới được, Space / Enter để bật/tắt. Bật: `value` thành `[v]` (trống thì `[]`), panel giữ mở. Tắt: chỉ giữ mục ĐẦU (trống thì `null`), lần chọn kế tiếp đóng panel. Giá trị form đổi KIỂU (mảng ↔ một giá trị) nên form có kiểu chặt hoặc validator chỉ nhận một dạng có thể vỡ — dùng kèm `[(multiple)]` và khai `FormControl` nhận cả hai dạng.',
+        'Hiện một công tắc nhỏ không chữ NGAY TRONG trigger CON (Lớp) — sau giá trị / placeholder / chip, trước nút ✕ / mũi tên ⌄; trigger cha không có — để người dùng tự bật/tắt đa chọn. Bấm công tắc không mở hay đóng panel (đổi được cả khi panel đóng); Tab tới được, Space / Enter để bật/tắt. Có input này thì giá trị con / giá trị form LUÔN là MẢNG ở cả hai chế độ, nên `FormControl` chỉ cần khai một kiểu mảng. Đơn chọn: tối đa một phần tử — chọn ghi `[v]` (cả mục "Tất cả" `value: null` → `[null]`, ô hiện nhãn và nút ✕), nút ✕ hay đổi cha ghi `[]`. Bật công tắc: giữ nguyên mảng, panel giữ mở. Tắt: chỉ giữ mục ĐẦU (`[a, b]` → `[a]`), lần chọn kế tiếp đóng panel. Form ghi vào giá trị trần cũng được: rỗng → `[]`, `v` → `[v]`; đơn chọn mà ghi mảng thì cắt còn phần tử đầu. Riêng `[(value)]` không qua form nên phải tự khởi tạo bằng mảng. Dùng kèm `[(multiple)]` để biết chế độ hiện tại.',
     },
     {
       name: 'multipleToggleText',
@@ -999,7 +1082,7 @@ export class PracticeAssignComponent {
       type: 'boolean',
       default: 'true',
       description:
-        'Nút ✕ xoá giá trị CON (về `null`, hoặc `[]` khi `multiple`). Bên cha không có nút xoá — chọn cha khác là đủ.',
+        'Nút ✕ xoá giá trị CON (về `null`, hoặc `[]` khi `multiple` / `multipleToggle`). Bên cha không có nút xoá — chọn cha khác là đủ.',
     },
     {
       name: 'autoOpenChild',
@@ -1070,7 +1153,7 @@ export class PracticeAssignComponent {
       name: 'valueChange',
       type: 'any',
       description:
-        'Sinh từ model `value` — phần "nửa sau" của `[(value)]`. Phát MẢNG khi `multiple` bật.',
+        'Sinh từ model `value` — phần "nửa sau" của `[(value)]`. Phát MẢNG khi bật `multiple` hoặc `multipleToggle`.',
     },
     {
       name: 'multipleChange',

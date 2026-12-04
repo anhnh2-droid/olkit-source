@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { describe, expect, it, beforeEach } from 'vitest';
 
 import { DocPlaygroundComponent, PlaygroundControl } from './doc-playground.component';
+import { reshapeForMultiple } from './reshape-for-multiple';
 
 describe('DocPlaygroundComponent', () => {
   let fixture: ComponentFixture<DocPlaygroundComponent>;
@@ -340,5 +341,56 @@ describe('DocPlaygroundComponent', () => {
       expect(html).toContain('[multipleToggle]="true"');
       expect(html).not.toContain('[multiple]=');
     });
+  });
+});
+
+/**
+ * Playground của `ol-select` / `ol-cascade-select` bind `[(value)]` (không qua
+ * `writeValue`), nên trang phải tự đưa giá trị về đúng dạng khi control
+ * `multiple` / `multipleToggle` đổi — cùng luật với component.
+ */
+describe('reshapeForMultiple', () => {
+  const TOGGLE_SINGLE = { multiple: false, multipleToggle: true };
+  const TOGGLE_MULTI = { multiple: true, multipleToggle: true };
+  const PLAIN_SINGLE = { multiple: false, multipleToggle: false };
+  const PLAIN_MULTI = { multiple: true, multipleToggle: false };
+
+  it('có multipleToggle: giá trị trần thành [v], trống thành [] — ở cả hai chế độ', () => {
+    for (const shape of [TOGGLE_SINGLE, TOGGLE_MULTI]) {
+      expect(reshapeForMultiple('toan', shape)).toEqual(['toan']);
+      expect(reshapeForMultiple(0, shape)).toEqual([0]);
+      expect(reshapeForMultiple(null, shape)).toEqual([]);
+      expect(reshapeForMultiple(undefined, shape)).toEqual([]);
+      expect(reshapeForMultiple('', shape)).toEqual([]);
+    }
+  });
+
+  it('có multipleToggle, đơn chọn: cắt còn phần tử ĐẦU, không lọc mục rỗng', () => {
+    expect(reshapeForMultiple(['toan', 'li'], TOGGLE_SINGLE)).toEqual(['toan']);
+    // [null] là đã chọn "Tất cả" — phải giữ, không về [].
+    expect(reshapeForMultiple([null], TOGGLE_SINGLE)).toEqual([null]);
+    expect(reshapeForMultiple([null, 'toan'], TOGGLE_SINGLE)).toEqual([null]);
+    expect(reshapeForMultiple([], TOGGLE_SINGLE)).toEqual([]);
+  });
+
+  it('có multipleToggle, đa chọn: mảng giữ nguyên', () => {
+    const arr = ['toan', 'li'];
+    expect(reshapeForMultiple(arr, TOGGLE_MULTI)).toBe(arr);
+    expect(reshapeForMultiple([null], TOGGLE_MULTI)).toEqual([null]);
+  });
+
+  it('không có công tắc: đa chọn bọc [v], đơn chọn giữ mục đầu hoặc null', () => {
+    expect(reshapeForMultiple('toan', PLAIN_MULTI)).toEqual(['toan']);
+    expect(reshapeForMultiple(null, PLAIN_MULTI)).toEqual([]);
+    expect(reshapeForMultiple(['toan', 'li'], PLAIN_SINGLE)).toBe('toan');
+    expect(reshapeForMultiple([], PLAIN_SINGLE)).toBeNull();
+    expect(reshapeForMultiple('toan', PLAIN_SINGLE)).toBe('toan');
+  });
+
+  it('gọi lại trên giá trị đã đúng dạng thì giữ nguyên, không bọc lồng [[v]]', () => {
+    for (const shape of [TOGGLE_SINGLE, TOGGLE_MULTI, PLAIN_MULTI]) {
+      const once = reshapeForMultiple('toan', shape);
+      expect(reshapeForMultiple(once, shape)).toEqual(['toan']);
+    }
   });
 });

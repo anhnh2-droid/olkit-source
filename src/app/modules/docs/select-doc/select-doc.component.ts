@@ -240,16 +240,22 @@ export class SelectDocComponent {
   readonly pgValue = signal<unknown>(null);
 
   /**
-   * Chỉ control `multiple` của playground mới đổi dạng `pgValue` (component
-   * không tự đổi khi `[multiple]` đổi từ ngoài). Công tắc trong ô thì đã tự
-   * đổi dạng — `onPgMultipleChange` ghi trước vào `pgState`, nên lần
-   * `stateChange` theo sau không thấy `multiple` đổi và không đổi dạng lần nữa.
+   * Control `multiple` / `multipleToggle` của playground đổi thì đưa `pgValue`
+   * về đúng dạng: `[(value)]` không qua `writeValue`, nên component không tự
+   * bọc giá trị trần (bật `multipleToggle` mà để `'toan'` trần thì ô trống).
+   * Công tắc trong ô thì đã tự ghi đúng dạng — `onPgMultipleChange` ghi trước
+   * vào `pgState`, nên lần `stateChange` theo sau không thấy `multiple` đổi.
    */
   onPgStateChange(next: Record<string, string | number | boolean>): void {
-    const prevMultiple = this.pgState()['multiple'];
+    const prev = this.pgState();
     this.pgState.set(next);
-    if (next['multiple'] !== prevMultiple) {
-      this.pgValue.update((v) => reshapeForMultiple(v, next['multiple'] === true));
+    if (next['multiple'] !== prev['multiple'] || next['multipleToggle'] !== prev['multipleToggle']) {
+      this.pgValue.update((v) =>
+        reshapeForMultiple(v, {
+          multiple: next['multiple'] === true,
+          multipleToggle: next['multipleToggle'] === true,
+        }),
+      );
     }
   }
 
@@ -283,9 +289,25 @@ export class SelectDocComponent {
 
   // ── 2b. Chọn nhiều bật/tắt ───────────────────────────────────────
   readonly switchMultiple = signal(false);
-  /** Chuỗi khi chọn một, mảng khi chọn nhiều — công tắc đổi cả kiểu. */
-  readonly switchSubjects = signal<string | string[] | null>('toan');
+  /**
+   * Có `multipleToggle` thì LUÔN là mảng, ở cả hai chế độ. Phải khởi tạo
+   * `['toan']`, không phải `'toan'`: `[(value)]` không qua `writeValue` nên
+   * giá trị trần không được bọc, ô sẽ hiện trống.
+   */
+  readonly switchSubjects = signal<string[]>(['toan']);
   readonly switchSubjectsJson = computed(() => JSON.stringify(this.switchSubjects()));
+
+  // ── 2c. Mục "Tất cả" loại trừ ────────────────────────────────────
+  readonly allSubjectOptions = [{ label: 'Tất cả môn', value: null }, ...this.pgOptions];
+  readonly reportSubjects = signal<(string | null)[]>([null]);
+  readonly reportSubjectsJson = computed(() => JSON.stringify(this.reportSubjects()));
+  /** Mục bị bỏ ra do luật loại trừ cũng phát `(removed)` — ghi lại để thấy. */
+  readonly reportRemoved = signal<string[]>([]);
+
+  onReportRemoved(val: string | null): void {
+    const label = this.allSubjectOptions.find((o) => o.value === val)?.label ?? String(val);
+    this.reportRemoved.update((log) => [label, ...log].slice(0, 4));
+  }
 
   // ── 3. Gom nhóm ──────────────────────────────────────────────────
   readonly groupedSubject = signal<string>('');
@@ -927,6 +949,46 @@ export class ViDuComponent {
   readonly daChon = signal<string[]>(['toan', 'li']);
 }`;
 
+  readonly tatCaHtml = `<!-- Mục "Tất cả môn" mang value: null — LOẠI TRỪ mọi môn khác -->
+<ol-select
+  label="Lọc bảng điểm thi thử theo môn"
+  [options]="dsMon"
+  [multiple]="true"
+  [(value)]="monLoc"
+  (removed)="daBo($event)"
+  placeholder="Chọn môn..."
+/>
+
+<p>value: {{ monLocJson() }}</p>`;
+
+  readonly tatCaTs = `import { Component, computed, signal } from '@angular/core';
+import { OlSelect } from '@edmicro/olkit/select';
+
+@Component({
+  selector: 'app-vi-du',
+  standalone: true,
+  imports: [OlSelect],
+  templateUrl: './vi-du.component.html',
+})
+export class ViDuComponent {
+  readonly dsMon = [
+    { label: 'Tất cả môn', value: null },
+    { label: 'Toán', value: 'toan' },
+    { label: 'Ngữ văn', value: 'van' },
+    { label: 'Tiếng Anh', value: 'anh' },
+  ];
+
+  // [null] = "Tất cả môn"; [] = chưa chọn gì.
+  // Chọn "Tất cả" -> [null]; đang [null] mà chọn Toán -> ['toan'].
+  readonly monLoc = signal<(string | null)[]>([null]);
+  readonly monLocJson = computed(() => JSON.stringify(this.monLoc()));
+
+  // Mục bị bỏ ra vì luật loại trừ cũng phát (removed).
+  daBo(mon: string | null): void {
+    console.log('Đã bỏ', mon);
+  }
+}`;
+
   readonly batTatNhieuHtml = `<!-- Công tắc "Chọn nhiều" (không chữ) nằm TRONG ô, ngay trước nút ✕ / mũi tên ⌄ -->
 <ol-select
   label="Môn muốn luyện đề"
@@ -937,7 +999,7 @@ export class ViDuComponent {
   placeholder="Chọn môn..."
 />
 
-<!-- Xem kiểu giá trị đổi theo công tắc -->
+<!-- Giá trị luôn là MẢNG, công tắc chỉ đổi số phần tử -->
 <p>multiple: {{ chonNhieu() }}</p>
 <p>value: {{ monLuyenJson() }}</p>`;
 
@@ -960,9 +1022,11 @@ export class ViDuComponent {
   // Công tắc ghi ngược ra đây qua [(multiple)]
   readonly chonNhieu = signal(false);
 
-  // Bật: 'toan' -> ['toan'] (trống -> []). Tắt: giữ mục ĐẦU (trống -> null).
-  // Tự đổi [multiple] bằng mã thì phải tự ghi giá trị đúng kiểu.
-  readonly monLuyen = signal<string | string[] | null>('toan');
+  // Có multipleToggle thì value LUÔN là mảng, ở cả hai chế độ:
+  // chọn một -> ['toan'] (tối đa một phần tử), chưa chọn / bấm ✕ -> [].
+  // Bật công tắc: giữ nguyên mảng. Tắt: giữ mục ĐẦU (['toan', 'van'] -> ['toan']).
+  // Khởi tạo bằng mảng: [(value)] không tự bọc giá trị trần 'toan'.
+  readonly monLuyen = signal<string[]>(['toan']);
   readonly monLuyenJson = computed(() => JSON.stringify(this.monLuyen()));
 }`;
 
@@ -1108,7 +1172,8 @@ taiDeThi(): void {
       name: 'value',
       type: 'any',
       default: 'null',
-      description: 'Giá trị đang chọn. `multiple` bật thì đây là MẢNG. Hai chiều: `[(value)]`.',
+      description:
+        'Giá trị đang chọn. Hai chiều: `[(value)]`. Là MẢNG khi bật `multiple` HOẶC `multipleToggle` — có `multipleToggle` thì kể cả đơn chọn cũng là mảng tối đa một phần tử (`[v]`; `[]` là chưa chọn, `[null]` là đã chọn mục "Tất cả" mang `value: null`). Không có cả hai thì là một giá trị, `null` khi chưa chọn.',
     },
     {
       name: 'options',
@@ -1176,14 +1241,14 @@ taiDeThi(): void {
       type: 'model<boolean>',
       default: 'false',
       description:
-        'Cho chọn nhiều. `value` chuyển thành mảng, mỗi mục hiện thành một chip. Hai chiều: `[(multiple)]` — công tắc `multipleToggle` ghi ngược ra đây; `[multiple]="x"` vẫn chạy như cũ. Tự đổi `[multiple]` bằng mã thì component KHÔNG đổi dạng `value` — tự ghi giá trị đúng kiểu (mảng khi bật, một giá trị hoặc `null` khi tắt).',
+        'Cho chọn nhiều. `value` là mảng, mỗi mục hiện thành một chip. Mục có giá trị rỗng (thường là "Tất cả", `value: null`) LOẠI TRỪ các mục khác: chọn nó thì giá trị thành `[null]` (mọi mục khác bị bỏ, kể cả mục `locked`); đang có nó mà chọn một mục thường thì nó bị bỏ (`[null]` → `[\'toan\']`); bấm lại "Tất cả" khi đang `[null]` thì về `[]`. Mục bị bỏ vì luật này cũng phát `(removed)`. Hai chiều: `[(multiple)]` — công tắc `multipleToggle` ghi ngược ra đây; `[multiple]="x"` vẫn chạy như cũ. Không có `multipleToggle` mà tự đổi `[multiple]` bằng mã thì component KHÔNG đổi dạng `value` — tự ghi giá trị đúng kiểu (mảng khi bật, một giá trị hoặc `null` khi tắt).',
     },
     {
       name: 'multipleToggle',
       type: 'boolean',
       default: 'false',
       description:
-        'Hiện một công tắc nhỏ không chữ NGAY TRONG Ô — sau giá trị / placeholder / chip, trước nút ✕ / mũi tên ⌄ — để người dùng tự bật/tắt đa chọn. Bấm công tắc không mở hay đóng danh sách (đổi được cả khi danh sách đóng); Tab tới được, Space / Enter để bật/tắt. Bật: `value` thành `[v]` (trống thì `[]`), danh sách giữ mở. Tắt: chỉ giữ mục ĐẦU (trống thì `null`), lần chọn kế tiếp đóng danh sách. Giá trị form đổi KIỂU (mảng ↔ một giá trị) nên form có kiểu chặt hoặc validator chỉ nhận một dạng có thể vỡ — dùng kèm `[(multiple)]` và chấp nhận cả hai dạng.',
+        'Hiện một công tắc nhỏ không chữ NGAY TRONG Ô — sau giá trị / placeholder / chip, trước nút ✕ / mũi tên ⌄ — để người dùng tự bật/tắt đa chọn. Bấm công tắc không mở hay đóng danh sách (đổi được cả khi danh sách đóng); Tab tới được, Space / Enter để bật/tắt. Có input này thì `value` / giá trị form LUÔN là MẢNG ở cả hai chế độ, nên form chỉ cần khai một kiểu mảng. Đơn chọn: tối đa một phần tử — chọn ghi `[v]` (cả mục "Tất cả" `value: null` → `[null]`), nút ✕ ghi `[]`. Bật công tắc: giữ nguyên mảng, danh sách giữ mở. Tắt: chỉ giữ mục ĐẦU (`[a, b]` → `[a]`), lần chọn kế tiếp đóng danh sách. Form ghi vào giá trị trần cũng được: rỗng → `[]`, `v` → `[v]`; đơn chọn mà ghi mảng thì cắt còn phần tử đầu. Riêng `[(value)]` không qua form nên phải tự khởi tạo bằng mảng (`[\'toan\']`, không phải `\'toan\'`). Dùng kèm `[(multiple)]` để biết chế độ hiện tại.',
     },
     {
       name: 'multipleToggleText',
@@ -1405,7 +1470,12 @@ taiDeThi(): void {
     { name: 'closed', type: 'void', description: 'Danh sách vừa đóng.' },
     { name: 'cleared', type: 'void', description: 'Vừa bấm nút xoá tất cả.' },
     { name: 'added', type: 'any', description: 'Vừa thêm một mục (chỉ khi `multiple`).' },
-    { name: 'removed', type: 'any', description: 'Vừa bỏ một mục (chỉ khi `multiple`).' },
+    {
+      name: 'removed',
+      type: 'any',
+      description:
+        'Vừa bỏ một mục (chỉ khi `multiple`). Cũng phát cho từng mục bị bỏ ra vì luật loại trừ của mục "Tất cả" (`value: null`).',
+    },
     {
       name: 'selectionChange',
       type: 'any',

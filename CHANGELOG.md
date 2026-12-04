@@ -24,11 +24,20 @@ nút ✕/⌄, có một công tắc nhỏ (không chữ) để người dùng t�
 (mặc định `'Chọn nhiều'`, là `aria-label` của công tắc) và
 `multipleToggleTooltip` (mặc định `'Bật để chọn nhiều mục cùng lúc'`).
 
-- Bật: giá trị `v` thành `[v]` (chưa chọn thì `[]`); các lần chọn sau giữ panel mở.
-- Tắt: giữ mục **đầu tiên** (không có thì `null`); lần chọn kế tiếp đóng panel.
+Có `multipleToggle` thì giá trị form (ở `ol-cascade-select` là giá trị con)
+**luôn là mảng**, ở cả hai chế độ — kiểu form không đổi khi người dùng gạt
+công tắc, khai báo `FormControl<T[]>` là đủ.
+
+- Đơn chọn: mảng tối đa một mục. Chọn mục `v` → `[v]`, kể cả mục giá trị rỗng
+  như "Tất cả" → `[null]` (hiện nhãn và nút ✕). Nút ✕ → `[]`; đổi cha ở
+  `ol-cascade-select` → con về `[]`. `[]` nghĩa là chưa chọn gì.
+- Bật công tắc: giữ nguyên mảng; các lần chọn sau giữ panel mở.
+- Tắt công tắc: giữ mục **đầu tiên** dưới dạng `[a]` (không có thì `[]`); lần
+  chọn kế tiếp đóng panel.
+- Form ghi vào: giá trị đơn `v` → `[v]`, rỗng → `[]`; ở đơn chọn, mảng bị cắt
+  còn mục đầu. Việc bọc này nằm trong component, không gọi `onChange` — giá trị
+  trong form giữ như đã ghi cho tới thao tác kế tiếp của người dùng.
 - Gạt công tắc không mở/đóng panel. Tab tới được; Space/Enter để gạt.
-- Giá trị form **đổi kiểu** (mảng ↔ một giá trị) khi người dùng gạt công tắc —
-  validator hay kiểu form chỉ nhận một dạng cần xử lý cả hai.
 
 **`@edmicro/olkit/forms-shared` — `FIELD_SWITCH_ICON_RESERVE_END`**: đệm phải
 theo `size` chừa chỗ cho công tắc + một icon ở mép phải ô.
@@ -37,8 +46,23 @@ theo `size` chừa chỗ cho công tắc + một icon ở mép phải ô.
 
 **`ol-select`, `ol-cascade-select` — `multiple` giờ là `model()`**, dùng được
 `[(multiple)]` và có sự kiện `multipleChange`. `[multiple]="x"` vẫn chạy như cũ.
-Chỉ công tắc `multipleToggle` mới đổi kiểu giá trị; nơi gọi tự đổi `[multiple]`
-bằng mã thì phải tự ghi giá trị đúng kiểu.
+Không có `multipleToggle` thì nơi gọi tự đổi `[multiple]` bằng mã phải tự ghi
+giá trị đúng kiểu.
+
+**`ol-select`, `ol-cascade-select` — đa chọn: mục giá trị rỗng ("Tất cả")
+loại trừ các mục khác**, có hay không có `multipleToggle`. Trước đây chọn được
+cả `[null, 102]`.
+
+- Chọn "Tất cả" → `[null]`, mọi mục khác bị bỏ (ở `ol-select` bỏ cả mục
+  `locked`). Chọn lại "Tất cả" khi đang `[null]` → `[]`.
+- Chọn mục thường khi đang có giá trị rỗng → bỏ giá trị rỗng, thêm mục đó:
+  `[null]` + 102 → `[102]`. Mục đã có thì giữ, không bị bỏ chọn.
+- `ol-select` phát `(removed)` cho từng mục bị bỏ, rồi mới `(added)` (chỉ khi
+  mục chưa có). `maxSelectedItems` tính sau khi đã bỏ: giới hạn 1 vẫn đổi được
+  `[null]` → `[b]`.
+- Chỉ thao tác chọn mới áp luật; form ghi `[null, 102]` vào thì giữ nguyên.
+- Đa chọn chỉ đánh dấu mục có trong mảng: `[]` không còn đánh dấu "Tất cả"
+  (`ol-cascade-select`).
 
 **`olTooltip` giờ treo vào lớp nổi chung (`.ol-overlay-container`)** thay vì
 thẳng vào `<body>`, và nhận z-index từ `nextZIndex()` (từ 1001) thay cho
@@ -50,6 +74,11 @@ thẳng vào `<body>`, và nhận z-index từ `nextZIndex()` (từ 1001) thay c
 nổi treo ở `<body>` (panel `ol-select`, modal…) vẽ dưới lớp đó: tooltip ở
 z-index 90, còn lớp nổi ở 1000+. Giờ tooltip luôn nằm trên lớp nổi đã mở trước
 nó. Xem `documents/bugs/BUG-036-tooltip-bi-lop-noi-che.md`.
+
+**`ol-cascade-select` — cụm ✕ / ⌄ / công tắc lệch tâm khi đa chọn.** Có chip
+dưới nhãn nổi (sm/base), cả cụm bị đẩy xuống ~3px theo chip. Giờ chỉ chip dời
+để tránh nhãn, cụm cuối luôn đúng tâm ô — như `ol-select`. Xem
+`documents/bugs/BUG-037-cascade-select-cum-x-lech-tam-khi-da-chon.md`.
 
 **`ol-cascade-select` — Enter/Space trên nút × của chip và nút xoá.** Trước đây
 phím bị ô chọn bắt (mở danh sách) nên không gỡ được chip bằng bàn phím. Giờ
