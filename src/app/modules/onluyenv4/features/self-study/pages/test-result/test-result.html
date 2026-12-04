@@ -1,7 +1,9 @@
 <!--
   Xem kết quả chi tiết — chỉ danh sách câu hỏi (user chốt 2026-12-04:
   BỎ sidebar + thẻ tóm tắt mobile). Top bar sáng (Quay lại + tên đề) +
-  chip lọc dính dưới top bar + tiêu đề phần + từng câu.
+  từng câu. Footer dính đáy (user chốt 2026-12-04 19:06): hàng 1 = chip
+  lọc (chuyển từ dải chip dính ở đầu nội dung xuống — đầu nội dung không
+  còn chip), hàng 2 = danh sách câu hỏi 32×32, bấm ô cuộn tới thẻ câu đó.
   Hàng lọc câu (chip lọc Q14) khôi phục 2026-11-26 theo yêu cầu user
   (đã bỏ 2026-11-25, user đổi ý) — nhãn "Bỏ qua" thay "Chưa làm".
 -->
@@ -29,82 +31,8 @@
     </header>
 
     <!-- Chỉ danh sách câu hỏi (user chốt 2026-12-04): không sidebar, không thẻ tóm tắt. -->
-    <main class="mx-auto flex w-full max-w-[1440px] min-w-0 flex-col gap-4 px-4 py-6 md:px-6">
-        <!-- Chip lọc câu dính dưới top bar (Stitch SC06, Q14). -->
-        <div class="sticky top-16 z-20 bg-neutral-secondary py-2">
-          <div
-            class="flex items-center gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            role="group"
-            aria-label="Lọc câu hỏi"
-          >
-            <button
-              type="button"
-              class="h-9 shrink-0 cursor-pointer whitespace-nowrap rounded-full px-4 text-xs font-medium"
-              [class]="
-                filter() === 'all'
-                  ? 'bg-brand text-white'
-                  : 'border border-default bg-neutral-primary text-body hover:bg-neutral-tertiary'
-              "
-              [attr.aria-pressed]="filter() === 'all'"
-              (click)="setFilter('all')"
-            >
-              Tất cả ({{ filterCounts().all }})
-            </button>
-            <button
-              type="button"
-              class="h-9 shrink-0 cursor-pointer whitespace-nowrap rounded-full px-4 text-xs font-medium"
-              [class]="
-                filter() === 'correct'
-                  ? 'bg-brand text-white'
-                  : 'border border-default bg-neutral-primary text-body hover:bg-neutral-tertiary'
-              "
-              [attr.aria-pressed]="filter() === 'correct'"
-              (click)="setFilter('correct')"
-            >
-              Câu đúng ({{ filterCounts().correct }})
-            </button>
-            <button
-              type="button"
-              class="h-9 shrink-0 cursor-pointer whitespace-nowrap rounded-full px-4 text-xs font-medium"
-              [class]="
-                filter() === 'wrong'
-                  ? 'bg-brand text-white'
-                  : 'border border-default bg-neutral-primary text-body hover:bg-neutral-tertiary'
-              "
-              [attr.aria-pressed]="filter() === 'wrong'"
-              (click)="setFilter('wrong')"
-            >
-              Câu sai ({{ filterCounts().wrong }})
-            </button>
-            <button
-              type="button"
-              class="h-9 shrink-0 cursor-pointer whitespace-nowrap rounded-full px-4 text-xs font-medium"
-              [class]="
-                filter() === 'unanswered'
-                  ? 'bg-brand text-white'
-                  : 'border border-default bg-neutral-primary text-body hover:bg-neutral-tertiary'
-              "
-              [attr.aria-pressed]="filter() === 'unanswered'"
-              (click)="setFilter('unanswered')"
-            >
-              Bỏ qua ({{ filterCounts().unanswered }})
-            </button>
-            <button
-              type="button"
-              class="h-9 shrink-0 cursor-pointer whitespace-nowrap rounded-full px-4 text-xs font-medium"
-              [class]="
-                filter() === 'flagged'
-                  ? 'bg-brand text-white'
-                  : 'border border-default bg-neutral-primary text-body hover:bg-neutral-tertiary'
-              "
-              [attr.aria-pressed]="filter() === 'flagged'"
-              (click)="setFilter('flagged')"
-            >
-              Đã đánh dấu ({{ filterCounts().flagged }})
-            </button>
-          </div>
-        </div>
-
+    <!-- pb-32: chừa chỗ cho footer dính đáy để thẻ câu cuối cuộn lên xem được trọn vẹn. -->
+    <main class="mx-auto flex w-full max-w-[1440px] min-w-0 flex-col gap-4 px-4 pt-6 pb-32 md:px-6">
         @for (q of visibleQuestions(); track q.stepId) {
           @if (isSectionStart(q)) {
             <div class="flex flex-wrap items-center gap-2">
@@ -122,6 +50,7 @@
           <app-question-view
             mode="review"
             scrollMt="scroll-mt-36"
+            [attr.data-step-id]="q.stepId"
             [question]="q"
             [selectedId]="q.userOptionId[0] ?? ''"
             [flagged]="flaggedByStep().has(q.stepId)"
@@ -129,6 +58,110 @@
           />
         }
     </main>
+
+    <!-- Footer dính đáy (user chốt 2026-12-04 19:06): chip lọc + danh sách câu hỏi. -->
+    <footer class="sticky bottom-0 z-30 border-t border-default bg-neutral-primary shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
+      <div class="mx-auto flex w-full max-w-[1440px] flex-col gap-2 px-4 py-2 md:px-6">
+        <!-- Chip lọc câu (Stitch SC06, Q14) — đã chuyển từ đầu nội dung xuống footer. -->
+        <div
+          class="flex items-center gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          role="group"
+          aria-label="Lọc câu hỏi"
+        >
+          <button
+            type="button"
+            class="h-9 shrink-0 cursor-pointer whitespace-nowrap rounded-full px-4 text-xs font-medium"
+            [class]="
+              filter() === 'all'
+                ? 'bg-brand text-white'
+                : 'border border-default bg-neutral-primary text-body hover:bg-neutral-tertiary'
+            "
+            [attr.aria-pressed]="filter() === 'all'"
+            (click)="setFilter('all')"
+          >
+            Tất cả ({{ filterCounts().all }})
+          </button>
+          <button
+            type="button"
+            class="h-9 shrink-0 cursor-pointer whitespace-nowrap rounded-full px-4 text-xs font-medium"
+            [class]="
+              filter() === 'correct'
+                ? 'bg-brand text-white'
+                : 'border border-default bg-neutral-primary text-body hover:bg-neutral-tertiary'
+            "
+            [attr.aria-pressed]="filter() === 'correct'"
+            (click)="setFilter('correct')"
+          >
+            Câu đúng ({{ filterCounts().correct }})
+          </button>
+          <button
+            type="button"
+            class="h-9 shrink-0 cursor-pointer whitespace-nowrap rounded-full px-4 text-xs font-medium"
+            [class]="
+              filter() === 'wrong'
+                ? 'bg-brand text-white'
+                : 'border border-default bg-neutral-primary text-body hover:bg-neutral-tertiary'
+            "
+            [attr.aria-pressed]="filter() === 'wrong'"
+            (click)="setFilter('wrong')"
+          >
+            Câu sai ({{ filterCounts().wrong }})
+          </button>
+          <button
+            type="button"
+            class="h-9 shrink-0 cursor-pointer whitespace-nowrap rounded-full px-4 text-xs font-medium"
+            [class]="
+              filter() === 'unanswered'
+                ? 'bg-brand text-white'
+                : 'border border-default bg-neutral-primary text-body hover:bg-neutral-tertiary'
+            "
+            [attr.aria-pressed]="filter() === 'unanswered'"
+            (click)="setFilter('unanswered')"
+          >
+            Bỏ qua ({{ filterCounts().unanswered }})
+          </button>
+          <button
+            type="button"
+            class="h-9 shrink-0 cursor-pointer whitespace-nowrap rounded-full px-4 text-xs font-medium"
+            [class]="
+              filter() === 'flagged'
+                ? 'bg-brand text-white'
+                : 'border border-default bg-neutral-primary text-body hover:bg-neutral-tertiary'
+            "
+            [attr.aria-pressed]="filter() === 'flagged'"
+            (click)="setFilter('flagged')"
+          >
+            Đã đánh dấu ({{ filterCounts().flagged }})
+          </button>
+        </div>
+
+        <!-- Danh sách câu hỏi: 1 hàng cuộn ngang, ô 32×32, bấm ô cuộn tới thẻ câu đó. -->
+        <div
+          class="flex items-center gap-1.5 overflow-x-auto py-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          role="list"
+          aria-label="Danh sách câu hỏi"
+        >
+          @for (cell of reviewCells(); track cell.stepId) {
+            <button
+              type="button"
+              role="listitem"
+              [class]="cellClass(cell)"
+              [attr.aria-label]="cellLabel(cell)"
+              [attr.aria-current]="cell.stepId === currentStepId() ? 'true' : null"
+              (click)="jumpTo(cell.stepId)"
+            >
+              {{ cell.number }}
+              @if (cell.flagged) {
+                <span
+                  class="pointer-events-none absolute -right-0.5 -top-0.5 size-2.5 rounded-full bg-warning ring-2 ring-white"
+                  aria-hidden="true"
+                ></span>
+              }
+            </button>
+          }
+        </div>
+      </div>
+    </footer>
   } @else {
     <div class="@container mx-auto w-full max-w-5xl">
       <app-page-state

@@ -21,6 +21,14 @@ import { TestSessionStore } from '../../../../core/services/test-session.store';
 /** Bộ lọc câu ở màn chi tiết (Stitch SC06, Q14) — khôi phục 2026-11-26 theo yêu cầu user. */
 export type ReviewFilter = 'all' | 'correct' | 'wrong' | 'unanswered' | 'flagged';
 
+/** Một ô trong danh sách câu hỏi ở footer màn chi tiết (2026-12-04). */
+export interface ReviewCellView {
+  stepId: string;
+  number: number;
+  status: ReviewCellStatus;
+  flagged: boolean;
+}
+
 /**
  * Xem kết quả chi tiết — `/onluyenv4/self-study/tests/:testId/result/detail`.
  * Tài liệu: `docs/pages/self-study-tests.md`, spec `docs/pages/exam-stitch-spec.md`.
@@ -28,10 +36,11 @@ export type ReviewFilter = 'all' | 'correct' | 'wrong' | 'unanswered' | 'flagged
  * Chỉ danh sách câu hỏi (user chốt 2026-12-04: BỎ sidebar + thẻ tóm tắt
  * mobile — không còn Điểm tổng, số câu đúng/sai/bỏ qua tổng, Thời gian,
  * Tốc độ, Độ chính xác, lưới ô câu theo phần): top bar sáng (Quay lại
- * + tên đề) + chip lọc dính dưới top bar + tiêu đề phần + từng câu có
- * điểm x/y, trạng thái đúng/sai, lời giải.
- * Hàng lọc câu (chip lọc Q14) khôi phục 2026-11-26 theo yêu cầu user
- * (đã bỏ 2026-11-25, user đổi ý) — nhãn "Bỏ qua" thay "Chưa làm".
+ * + tên đề) + từng câu có điểm x/y, trạng thái đúng/sai, lời giải.
+ * Footer dính đáy (user chốt 2026-12-04 19:06): hàng 1 = chip lọc
+ * (chuyển từ dải chip dính ở đầu nội dung xuống), hàng 2 = danh sách
+ * câu hỏi 32×32, bấm ô cuộn tới thẻ câu đó. Không scroll-spy (từng có
+ * bug ring lệch 1 ô) — chỉ đổi ô hiện tại khi bấm.
  * Đề 1 phần (2026-11-26, user chốt): màn chi tiết ẩn tên phần — pill
  * nhãn phần ở cột nội dung; caption hướng dẫn giữ lại.
  *
@@ -58,6 +67,9 @@ export class TestResult {
 
   /** Bộ lọc câu đang chọn (Stitch SC06, Q14). */
   readonly filter = signal<ReviewFilter>('all');
+
+  /** Câu đang chọn trong footer danh sách câu hỏi ('' = chưa chọn ô nào). */
+  readonly currentStepId = signal<string>('');
 
   /** Câu đang mở hộp Báo lỗi (`null` = không mở). */
   readonly reportTarget = signal<QuestionDetail | null>(null);
@@ -99,6 +111,19 @@ export class TestResult {
     });
   });
 
+  /** Ô danh sách câu hỏi ở footer — trạng thái luôn phản ánh kết quả thật, không đổi theo bộ lọc. */
+  protected readonly reviewCells = computed<ReviewCellView[]>(() => {
+    const r = this.result();
+    if (!r) return [];
+    const flagged = this.flaggedByStep();
+    return r.questions.map((q, i) => ({
+      stepId: q.stepId,
+      number: i + 1,
+      status: this.reviewStatus(q),
+      flagged: flagged.has(q.stepId),
+    }));
+  });
+
   constructor() {
     const result = this.store.result(this.testId);
     this.result.set(result);
@@ -112,6 +137,46 @@ export class TestResult {
   /** Đổi bộ lọc câu (Stitch SC06, Q14). */
   setFilter(f: ReviewFilter): void {
     this.filter.set(f);
+  }
+
+  /** Bấm ô ở footer: đặt ô hiện tại rồi cuộn tới thẻ câu đó (thẻ đã có `scroll-mt-36` chống header dính che). */
+  jumpTo(stepId: string): void {
+    this.currentStepId.set(stepId);
+    const target = document.querySelector(`[data-step-id="${stepId}"]`);
+    if (target && typeof (target as HTMLElement).scrollIntoView === 'function') {
+      (target as HTMLElement).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  /** Class đầy đủ cho ô danh sách câu hỏi — màu theo trạng thái, ring khi là ô hiện tại (ring đặt thẳng lên nút, không qua host). */
+  cellClass(cell: ReviewCellView): string {
+    const base =
+      'relative h-8 w-8 shrink-0 cursor-pointer rounded-full text-xs font-bold transition-colors';
+    const fill =
+      cell.status === 'correct'
+        ? 'bg-success text-white'
+        : cell.status === 'wrong'
+          ? 'bg-danger text-white'
+          : 'border border-default bg-neutral-200 text-body';
+    if (cell.stepId !== this.currentStepId()) return `${base} ${fill}`;
+    const ring =
+      cell.status === 'correct'
+        ? ' ring-2 ring-success'
+        : cell.status === 'wrong'
+          ? ' ring-2 ring-danger'
+          : ' ring-2 ring-brand';
+    return `${base} ${fill}${ring}`;
+  }
+
+  /** Nhãn đọc màn hình cho ô — cùng quy ước như `question-navigator` chế độ review. */
+  cellLabel(cell: ReviewCellView): string {
+    const state =
+      cell.status === 'correct' ? 'đúng' : cell.status === 'wrong' ? 'sai' : 'chưa làm';
+    const extra = [
+      cell.stepId === this.currentStepId() ? 'đang chọn' : '',
+      cell.flagged ? 'đã đánh dấu' : '',
+    ].filter(Boolean);
+    return `Câu ${cell.number}, ${[state, ...extra].join(', ')}`;
   }
 
   openReport(question: QuestionDetail): void {
