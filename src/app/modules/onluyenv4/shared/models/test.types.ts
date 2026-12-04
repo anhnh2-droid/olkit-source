@@ -104,10 +104,15 @@ export enum AnswerType {
   Essay = 3,
 }
 
-/** Một phần thi — đề mẫu có 2 phần (Phần 1 trắc nghiệm, Phần 2 Đúng/Sai). */
+/**
+ * Một phần thi — đề mẫu có 2 phần (Phần 1 trắc nghiệm, Phần 2 Đúng/Sai).
+ * `weight`: trọng số thang 10 của phần (user chốt 2026-12-04: Phần 1 = 6,
+ * Phần 2 = 4, tổng 10); không có → fallback tỉ lệ điểm thô (xem section-score).
+ */
 export interface TestSection {
   id: string;
   name: string;
+  weight?: number;
 }
 
 /** Một ý trong câu Đúng/Sai. */

@@ -86,14 +86,17 @@ describe('TestResultOverview', () => {
   const fmtNum = (v: number) =>
     (cmp as unknown as { fmtNum: (v: number) => string }).fmtNum(v);
 
-  /** Result giả đầy đủ trường để template render được sau `detectChanges`
-    (multiSection/counts/sectionStats đọc `sections` + `questions`). */
-  const mockResult = (earnedPoints: number) =>
+  /**
+   * Result giả đủ điểm để test band/mascot: 1 phần trọng số 10, 1 câu 10 điểm
+   * đạt `score10` — điểm tính qua trọng số như data thật (xem section-score),
+   * không gán thẳng earnedPoints/totalPoints nữa.
+   */
+  const mockResult = (score10: number) =>
     ({
-      earnedPoints,
+      earnedPoints: score10,
       totalPoints: 10,
-      sections: [],
-      questions: [],
+      sections: [{ id: 's1', name: 'Phần 1', weight: 10 }],
+      questions: [{ sectionId: 's1', points: 10, earnedPoints: score10 }],
       correct: 0,
       total: 0,
       title: 'Đề kiểm tra',
@@ -108,16 +111,16 @@ describe('TestResultOverview', () => {
     expect(el.textContent).toContain('Đề kiểm tra cuối học kì 1');
     expect(el.textContent).toContain('/ 10');
     // Điểm hiển thị vi-VN, tối đa 2 thập phân (file index.html 2026-11-26):
-    // setup trả lời đúng 1/24 câu = 2/48 điểm → 0,4166… → "0,42".
+    // setup trả lời đúng 1 câu Phần 1 = 2/44 điểm thô × trọng số 6 → 0,2727… → "0,27".
     // Điểm đếm tăng 1000ms nên chờ animation xong.
     await vi.waitFor(
       () => {
-        expect(el.querySelector('.score b')?.textContent?.trim()).toBe('0,42');
+        expect(el.querySelector('.score b')?.textContent?.trim()).toBe('0,27');
       },
       { timeout: 5000, interval: 50 },
     );
     expect(el.textContent).not.toContain('0.4');
-    // Câu động viên theo điểm (user 2026-11-27): 0.42 < 5 → band thấp.
+    // Câu động viên theo điểm (user 2026-11-27): 0.27 < 5 → band thấp.
     expect(el.textContent).toContain('Hãy ôn tập thêm và thử lại bạn nhé!');
     // Nhãn "Bỏ qua" ở cả 4 box lẫn cột bảng (file index.html bỏ "Chưa làm"
     // khỏi màn này — đảo Q12 mở rộng).
@@ -134,7 +137,7 @@ describe('TestResultOverview', () => {
     const headers = [...el.querySelectorAll('thead th')].map((h) => h.textContent?.trim());
     expect(headers).toEqual(['Phần thi', 'Đúng', 'Sai', 'Bỏ qua']);
     // Angular lược whitespace giữa các element trong template nên
-    // textContent của ô Phần thi nối liền "Phần 1" + "2/44" — đọc tên phần
+    // textContent của ô Phần thi nối liền "Phần 1" + "0,27/6" — đọc tên phần
     // và chỉ số điểm riêng rồi nối bằng khoảng trắng.
     const cells = (r: Element): string[] =>
       [...r.querySelectorAll('td')].map((c) => {
@@ -143,12 +146,13 @@ describe('TestResultOverview', () => {
         if (name && pt) return `${name.textContent?.trim()} ${pt.textContent?.trim()}`;
         return (c.textContent ?? '').replace(/\s+/g, ' ').trim();
       });
-    // Chỉ số điểm "đạt/tổng" gắn cuối thanh trong ô Phần thi (Q13):
-    // Phần 1 = 2/44, 22 câu; Phần 2 = 0/4, 2 câu.
-    expect(cells(rows[0])).toEqual(['Phần 1 2/44', '1', '1', '20']);
+    // Chỉ số điểm "đạt/tổng" gắn cuối thanh trong ô Phần thi (Q13) — thang 10
+    // có trọng số (user chốt 2026-12-04): Phần 1 = 0,27/6 (2/44 điểm thô × 6),
+    // 22 câu; Phần 2 = 0/4, 2 câu.
+    expect(cells(rows[0])).toEqual(['Phần 1 0,27/6', '1', '1', '20']);
     expect(cells(rows[1])).toEqual(['Phần 2 0/4', '0', '0', '2']);
     // Hàng điểm theo file index.html: cúp + "Điểm của bạn", điểm lớn,
-    // kẻ mỏng dưới hàng; màu điểm theo mốc qua biến --tone (0.42 < 5 → đỏ).
+    // kẻ mỏng dưới hàng; màu điểm theo mốc qua biến --tone (0.27 < 5 → đỏ).
     const scoreRow = el.querySelector('[aria-label="Điểm của bạn"]') as HTMLElement;
     expect(scoreRow).not.toBeNull();
     expect(scoreRow.className).toContain('score-row');
@@ -233,6 +237,8 @@ describe('TestResultOverview', () => {
     type Stat = {
       earned: number;
       total: number;
+      earned10: number;
+      weight: number;
       correct: number;
       wrong: number;
       unanswered: number;
@@ -242,10 +248,12 @@ describe('TestResultOverview', () => {
       cmp as unknown as { sectionStats: () => Stat[] }
     ).sectionStats();
     expect(stats).toHaveLength(2);
-    // Phần 1: bỏ qua hết → 0/44, bar 0%.
+    // Phần 1: bỏ qua hết → 0/44 điểm thô, bar 0%, điểm thang 10 0/6.
     expect(stats[0]).toMatchObject({
       earned: 0,
       total: 44,
+      earned10: 0,
+      weight: 6,
       correct: 0,
       wrong: 0,
       unanswered: 22,
@@ -256,14 +264,17 @@ describe('TestResultOverview', () => {
     expect(stats[1]).toMatchObject({
       earned: 1,
       total: 4,
+      earned10: 1,
+      weight: 4,
       correct: 0,
       wrong: 1,
       unanswered: 1,
       barPercent: 25,
     });
-    // Chỉ số điểm hiển thị "1/4" ở hàng Phần 2.
+    // Chỉ số điểm hiển thị thang 10 có trọng số: Phần 1 "0/6", Phần 2 "1/4".
     const rows = [...el.querySelectorAll('tbody tr')];
     expect(rows).toHaveLength(2);
+    expect(rows[0].querySelector('.p-pt')?.textContent?.trim()).toBe('0/6');
     expect(rows[1].querySelector('.p-pt')?.textContent?.trim()).toBe('1/4');
   });
 
@@ -293,7 +304,7 @@ describe('TestResultOverview', () => {
 
   it('mascot là <img> SVG theo điểm (user 2026-11-27); KHÔNG còn canvas/pháo hoa trang trí', () => {
     setup(true);
-    // Điểm 0.42 < 5 → mascot low (0-5.svg, cú mặt buồn).
+    // Điểm 0.27 < 5 → mascot low (0-5.svg, cú mặt buồn).
     const mascot = el.querySelector('img.mascot-img') as HTMLImageElement;
     expect(mascot).not.toBeNull();
     expect(mascot.getAttribute('src')).toContain('result-mascot-low.svg');
@@ -314,7 +325,7 @@ describe('TestResultOverview', () => {
 
   it('câu động viên theo 4 band điểm (user 2026-11-27); màu điểm + sao theo mốc cũ', () => {
     setup(true);
-    // 0.42/10 → band 0–<5.
+    // 0.27/10 → band 0–<5.
     expect(cheer()).toBe('Hãy ôn tập thêm và thử lại bạn nhé!');
     expect(scoreColor()).toBe('#ec003f');
     expect(stars()).toBe(0);
@@ -407,7 +418,7 @@ describe('TestResultOverview', () => {
     expect(cmp.redoOpen()).toBe(true);
     expect(cmp.guideOpen()).toBe(false);
     expect(el.textContent).toContain('Làm lại bài kiểm tra?');
-    expect(el.textContent).toContain('Kết quả hiện tại (0,42 / 10) sẽ bị xóa');
+    expect(el.textContent).toContain('Kết quả hiện tại (0,27 / 10) sẽ bị xóa');
     const confirm = [...el.querySelectorAll('[role="dialog"] button')].find((b) =>
       b.textContent?.includes('Làm lại'),
     ) as HTMLButtonElement;

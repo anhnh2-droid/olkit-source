@@ -108,11 +108,13 @@
   "sections": [
     {
       "id": "s1",
-      "name": "Phần 1"
+      "name": "Phần 1",
+      "weight": 6
     },
     {
       "id": "s2",
-      "name": "Phần 2"
+      "name": "Phần 2",
+      "weight": 4
     }
   ],
   "questions": [

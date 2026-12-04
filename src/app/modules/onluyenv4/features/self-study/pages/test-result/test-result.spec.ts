@@ -88,7 +88,7 @@ describe('TestResult', () => {
 
   it('sidebar: điểm /10, thống kê đúng/sai/bỏ qua, lưới 2 phần theo trạng thái', () => {
     setup(true);
-    expect(sidebar().textContent).toContain('0.4');
+    expect(sidebar().textContent).toContain('0.3');
     expect(sidebar().textContent).toContain('/ 10');
     expect(statValue('Số câu đúng')).toBe('1');
     expect(statValue('Số câu sai')).toBe('1');
@@ -102,12 +102,14 @@ describe('TestResult', () => {
     expect(statValue('Độ chính xác')).toBe('4%');
     expect(sidebar().textContent).toContain('Phần 1');
     expect(sidebar().textContent).toContain('Phần 2');
-    // 2026-11-26: số cạnh tên phần là số câu đúng/tổng (1/22, 0/2), thay
-    // cho điểm đạt/tổng (2/44, 0/4) trước đây.
-    expect(sidebar().textContent).toContain('1/22');
-    expect(sidebar().textContent).toContain('0/2');
+    // 2026-12-04 (thang 10 có trọng số, thay quyết định 2026-11-26): số cạnh
+    // tên phần là điểm đạt/tổng phần trên thang 10 (0,27/6, 0/4), thay số câu
+    // đúng/tổng (1/22, 0/2) và điểm thô (2/44).
+    expect(sidebar().textContent).toContain('0,27/6');
+    expect(sidebar().textContent).toContain('0/4');
+    expect(sidebar().textContent).not.toContain('1/22');
+    expect(sidebar().textContent).not.toContain('0/2');
     expect(sidebar().textContent).not.toContain('2/44');
-    expect(sidebar().textContent).not.toContain('0/4');
     // Stitch SC06 không có link in (fidelity 2026-11-23).
     expect(sidebar().textContent).not.toContain('In đề');
     const aria = [...sidebar().querySelectorAll('[role="listitem"] button')].map((b) =>
@@ -183,7 +185,7 @@ describe('TestResult', () => {
 
   it('thẻ tóm tắt mobile: điểm + đúng/sai/chưa làm; "Xem thống kê" mở/đóng sidebar (Stitch SC06, Q14)', () => {
     setup(true);
-    expect(el.textContent).toContain('0.4 / 10');
+    expect(el.textContent).toContain('0.3 / 10');
     expect(el.textContent).toContain('Đúng 1 · Sai 1 · Chưa làm 22');
     const toggle = chip('Xem thống kê');
     expect(sidebar().className).toContain('hidden');

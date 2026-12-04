@@ -20,6 +20,7 @@ import {
   type ReviewCellStatus,
   type TestResult as TestResultData,
 } from '../../../../shared/models/test.types';
+import { sectionScores, totalScore10 } from '../../../../shared/utils/section-score';
 import { PageState } from '../../../../shared/components/page-state/page-state';
 import { QuestionView } from '../../components/question-view/question-view';
 import {
@@ -110,10 +111,10 @@ export class TestResult implements AfterViewInit, OnDestroy {
     });
   };
 
-  /** Điểm thang 10 — vd 8.0. */
+  /** Điểm thang 10 = tổng điểm các phần (trọng số 6/4, user chốt 2026-12-04). */
   protected readonly score10 = computed(() => {
     const r = this.result();
-    return r && r.totalPoints ? (r.earnedPoints / r.totalPoints) * 10 : 0;
+    return r ? totalScore10(r) : 0;
   });
 
   /** "Đã lưu" = câu đã đánh dấu (flag) lúc làm bài — cho `question-view` + chip lọc. */
@@ -179,6 +180,7 @@ export class TestResult implements AfterViewInit, OnDestroy {
     const r = this.result();
     if (!r) return null;
     const flagged = this.flaggedByStep();
+    const scores = new Map(sectionScores(r).map((s) => [s.id, s]));
     const withStatus = r.questions.map((q) => ({ q, status: this.reviewStatus(q) }));
     const correct = withStatus.filter(({ status }) => status === 'correct').length;
     const wrong = withStatus.filter(({ status }) => status === 'wrong').length;
@@ -190,14 +192,12 @@ export class TestResult implements AfterViewInit, OnDestroy {
     return {
       score10: this.score10().toFixed(1),
       sections: r.sections.map((section) => {
-        const items = withStatus.filter(({ q }) => q.sectionId === section.id);
+        const sc = scores.get(section.id) ?? { weight: 0, earned10: 0 };
         return {
           id: section.id,
           name: section.name,
-          correct: items.filter(({ status }) => status === 'correct').length,
-          total: items.length,
-          earnedPoints: items.reduce((sum, { q }) => sum + (q.earnedPoints ?? 0), 0),
-          totalPoints: items.reduce((sum, { q }) => sum + q.points, 0),
+          earned10: sc.earned10,
+          weight: sc.weight,
         };
       }),
       stats: [

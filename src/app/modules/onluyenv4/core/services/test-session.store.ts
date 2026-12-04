@@ -54,7 +54,7 @@ const testIdOfStep = (stepId: string): string => stepId.slice(0, stepId.lastInde
 const indexOfStep = (stepId: string): number => Number(stepId.slice(stepId.lastIndexOf('~') + 1));
 
 const QUESTIONS = TESTS.questions as unknown as SourceQuestion[];
-const SECTIONS = TESTS.sections as { id: string; name: string }[];
+const SECTIONS = TESTS.sections as { id: string; name: string; weight?: number }[];
 
 /** Đề 1 phần chỉ dùng 10 MCQ đầu (đều thuộc Phần 1). */
 const ONE_SECTION_COUNT = 10;
@@ -63,9 +63,12 @@ const ONE_SECTION_COUNT = 10;
 const questionsOf = (testId: string): SourceQuestion[] =>
   testId === ONE_SECTION_TEST_ID ? QUESTIONS.slice(0, ONE_SECTION_COUNT) : QUESTIONS;
 
-/** Các phần thi của từng đề — đề 1 phần chỉ có Phần 1. */
-const sectionsOf = (testId: string): { id: string; name: string }[] =>
-  testId === ONE_SECTION_TEST_ID ? [SECTIONS[0]] : SECTIONS;
+/**
+ * Các phần thi của từng đề — đề 1 phần chỉ có Phần 1, đáng cả 10 điểm
+ * thang 10 (user chốt 2026-12-04: đề 1 phần trọng số 10).
+ */
+const sectionsOf = (testId: string): { id: string; name: string; weight?: number }[] =>
+  testId === ONE_SECTION_TEST_ID ? [{ ...SECTIONS[0], weight: 10 }] : SECTIONS;
 
 /** Mỗi câu 2 điểm — theo ảnh mẫu trang thi (mọi câu đều "(2 điểm)"). */
 const POINTS_PER_QUESTION = 2;
@@ -315,7 +318,7 @@ export class TestSessionStore {
       subjectName: TEST_SUBJECTS.find((s) => s.id === test?.subjectId)?.name ?? '',
       examDate: formatExamDate(session.startTime),
       questions,
-      sections: sectionsOf(testId).map((s) => ({ id: s.id, name: s.name })),
+      sections: sectionsOf(testId).map((s) => ({ id: s.id, name: s.name, weight: s.weight })),
       startedAt: session.startTime,
       submittedAt: now(),
       correct,
