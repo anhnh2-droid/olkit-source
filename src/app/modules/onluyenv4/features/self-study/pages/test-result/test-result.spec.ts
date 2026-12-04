@@ -53,14 +53,21 @@ describe('TestResult', () => {
       b.textContent?.includes(label),
     ) as HTMLButtonElement;
 
+  /** Ô danh sách câu hỏi trong footer (role listitem, theo thứ tự câu). */
+  const cells = () =>
+    [...el.querySelectorAll('footer [role="listitem"]')] as HTMLButtonElement[];
+
+  const footer = () => el.querySelector('footer') as HTMLElement;
+
   it('chưa nộp trong phiên thì báo rõ, không vẽ số liệu rỗng', () => {
     setup(false);
     expect(el.textContent).toContain('Chưa có kết quả');
     expect(el.querySelectorAll('app-question-view')).toHaveLength(0);
     expect(el.querySelectorAll('app-result-sidebar')).toHaveLength(0);
+    expect(el.querySelector('footer')).toBeNull();
   });
 
-  it('layout SC06 (chỉ danh sách câu, user chốt 2026-12-04): top bar sáng + chip lọc + 24 câu, KHÔNG sidebar/thẻ tóm tắt/điểm tổng, KHÔNG footer navigator/header navy/watermark v1', () => {
+  it('layout SC06 (chỉ danh sách câu + footer chip lọc/danh sách câu, user chốt 2026-12-04): top bar sáng + 24 câu, KHÔNG sidebar/thẻ tóm tắt/điểm tổng, KHÔNG footer navigator/header navy/watermark v1', () => {
     setup(true);
     expect(el.textContent).toContain('Quay lại');
     expect(el.textContent).toContain('Đề kiểm tra cuối học kì 1 - THPT Nguyễn Khuyến');
@@ -88,6 +95,88 @@ describe('TestResult', () => {
     expect(el.textContent).toContain('Phần 2: Câu hỏi Đúng / Sai');
   });
 
+  it('footer dính đáy (2026-12-04): chip lọc + danh sách câu hỏi đều ở footer, đầu nội dung còn 0 chip', () => {
+    setup(true);
+    const f = footer();
+    expect(f).not.toBeNull();
+    expect(f.className).toContain('sticky');
+    expect(f.className).toContain('bottom-0');
+    // Chip lọc đã chuyển xuống footer, đầu nội dung không còn chip nào.
+    expect(f.querySelector('[aria-label="Lọc câu hỏi"]')).not.toBeNull();
+    expect(el.querySelector('main [aria-label="Lọc câu hỏi"]')).toBeNull();
+    // Hàng 2: danh sách câu hỏi đủ 24 ô, mỗi ô 32×32.
+    expect(f.querySelector('[aria-label="Danh sách câu hỏi"]')).not.toBeNull();
+    expect(cells()).toHaveLength(24);
+    for (const c of cells()) {
+      expect(c.className).toContain('h-8');
+      expect(c.className).toContain('w-8');
+    }
+    // Đáy trang chừa chỗ cho footer để thẻ câu cuối cuộn lên xem được trọn vẹn.
+    const main = el.querySelector('main') as HTMLElement;
+    expect(main.className).toContain('pb-32');
+  });
+
+  it('footer danh sách câu: trạng thái ô đúng/sai/bỏ qua + chấm vàng câu đã đánh dấu (2026-12-04)', () => {
+    setup(true);
+    // Mock: Q0 đúng + đánh dấu, Q1 sai, Q2 chưa làm + đánh dấu, còn lại chưa làm.
+    const cs = cells();
+    expect(cs).toHaveLength(24);
+    expect(cs[0].getAttribute('aria-label')).toBe('Câu 1, đúng, đã đánh dấu');
+    expect(cs[0].className).toContain('bg-success');
+    expect(cs[0].querySelector('.bg-warning')).not.toBeNull();
+    expect(cs[1].getAttribute('aria-label')).toBe('Câu 2, sai');
+    expect(cs[1].className).toContain('bg-danger');
+    expect(cs[1].querySelector('.bg-warning')).toBeNull();
+    expect(cs[2].getAttribute('aria-label')).toBe('Câu 3, chưa làm, đã đánh dấu');
+    expect(cs[2].className).toContain('bg-neutral-200');
+    expect(cs[2].querySelector('.bg-warning')).not.toBeNull();
+    expect(cs[3].getAttribute('aria-label')).toBe('Câu 4, chưa làm');
+    // Chưa bấm ô nào: chưa có ô hiện tại.
+    expect(cmp.currentStepId()).toBe('');
+    expect(cs.some((c) => c.className.includes('ring-2'))).toBe(false);
+  });
+
+  it('bấm ô ở footer: đặt ô hiện tại (ring) + cuộn tới thẻ câu đó; lọc không đổi trạng thái ô', () => {
+    setup(true);
+    const target = el.querySelector(
+      '[data-step-id="TOANTHPT-1~2"]',
+    ) as HTMLElement;
+    expect(target).not.toBeNull();
+    // QE44 F1: jumpTo cuộn thẻ bên trong (ol-card có scroll-mt-36), không cuộn host.
+    const card = target.querySelector('[id^="question-"]') as HTMLElement;
+    expect(card).not.toBeNull();
+    const scrollSpy = vi.fn();
+    Object.defineProperty(card, 'scrollIntoView', {
+      value: scrollSpy,
+      configurable: true,
+    });
+    cells()[2].click();
+    fixture.detectChanges();
+    expect(cmp.currentStepId()).toBe('TOANTHPT-1~2');
+    expect(scrollSpy).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' });
+    const cs = cells();
+    expect(cs[2].className).toContain('ring-2');
+    expect(cs[2].getAttribute('aria-current')).toBe('true');
+    expect(cs[2].getAttribute('aria-label')).toBe('Câu 3, chưa làm, đang chọn, đã đánh dấu');
+    expect(cs[0].className).not.toContain('ring-2');
+    // Lọc "Câu đúng": chỉ 1 thẻ câu hiện, nhưng ô footer vẫn đủ 24 và trạng thái không đổi.
+    chip('Câu đúng').click();
+    fixture.detectChanges();
+    expect(el.querySelectorAll('app-question-view')).toHaveLength(1);
+    expect(cells()).toHaveLength(24);
+    expect(cells()[0].className).toContain('bg-success');
+    expect(cells()[2].className).toContain('ring-2');
+  });
+
+  it('QE44 F1: host thẻ câu mang scroll-mt-36 để bấm ô footer không bị header dính che @390', () => {
+    setup(true);
+    const hosts = [...el.querySelectorAll('app-question-view[data-step-id]')] as HTMLElement[];
+    expect(hosts).toHaveLength(24);
+    for (const h of hosts) {
+      expect(h.className).toContain('scroll-mt-36');
+    }
+  });
+
   it('thẻ câu: điểm x/y từng câu, 23 khối giải đáp (câu 6 không có lời giải), 2 câu Đúng/Sai', () => {
     setup(true);
     expect(el.textContent).toContain('(Điểm số: 2/2)');
@@ -106,7 +195,7 @@ describe('TestResult', () => {
     expect(views[2].textContent).toContain('Đã đánh dấu');
   });
 
-  it('hàng lọc (khôi phục 2026-11-26): chip kèm số lượng, bấm chip lọc câu (Stitch SC06, Q14)', () => {
+  it('hàng lọc (khôi phục 2026-11-26, nay ở footer): chip kèm số lượng, bấm chip lọc câu (Stitch SC06, Q14)', () => {
     setup(true);
     // Mock: 24 câu — đúng 1, sai 1, chưa làm 22, đánh dấu 2.
     expect(el.textContent).toContain('Tất cả (24)');
@@ -115,6 +204,8 @@ describe('TestResult', () => {
     expect(el.textContent).toContain('Bỏ qua (22)');
     expect(el.textContent).toContain('Đã đánh dấu (2)');
     expect(el.querySelector('[aria-label="Lọc câu hỏi"]')).not.toBeNull();
+    // Chip lọc nằm trong footer, không còn ở đầu nội dung.
+    expect(chip('Câu đúng').closest('footer')).not.toBeNull();
     // Mặc định "Tất cả": đủ 24 câu.
     expect(el.querySelectorAll('app-question-view')).toHaveLength(24);
     // Bấm "Câu đúng": chỉ 1 câu hiện.
@@ -160,6 +251,8 @@ describe('TestResult', () => {
     expect(el.textContent).toContain('Hãy chọn một đáp án đúng nhất cho mỗi câu hỏi.');
     // Chip lọc vẫn đủ với số lượng của đề 1 phần.
     expect(el.textContent).toContain('Tất cả (10)');
+    // Footer danh sách câu: 10 ô, không nhãn phần.
+    expect(cells()).toHaveLength(10);
   });
 
   it('nút Quay lại về màn kết quả tổng quan', () => {
