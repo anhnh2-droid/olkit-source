@@ -12,6 +12,7 @@ import {
   DocPlaygroundComponent,
   PlaygroundControl,
 } from '../../../common/doc-playground/doc-playground.component';
+import { reshapeForMultiple } from '../../../common/doc-playground/reshape-for-multiple';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiEvent,
@@ -205,6 +206,16 @@ export class CascadeSelectDocComponent {
   resetAssignment(): void {
     this.assignControl.reset([121, 123]);
   }
+
+  // ── 10. Chọn nhiều bật/tắt ───────────────────────────────────────
+  readonly switchMultiple = signal(false);
+  /** Một mã lớp khi chọn một, mảng mã lớp khi chọn nhiều — công tắc đổi cả kiểu. */
+  readonly switchControl = new FormControl<number | number[] | null>(102);
+  readonly switchControlValue = toSignal(this.switchControl.valueChanges, {
+    initialValue: this.switchControl.value,
+  });
+  readonly switchValueJson = computed(() => JSON.stringify(this.switchControlValue()));
+  readonly switchGrade = signal<number | null>(null);
 
   // ── Mã mẫu ───────────────────────────────────────────────────────
   readonly basicHtml = `<ol-cascade-select
@@ -607,6 +618,64 @@ export class MockExamAssignComponent {
   }
 }`;
 
+  readonly switchHtml = `<!-- Công tắc "Chọn nhiều" (không chữ) nằm TRONG ô Lớp, ngay trước nút ✕ / mũi tên ⌄ (ô Khối không có) -->
+<ol-cascade-select
+  label="Giao bài luyện tập cho lớp"
+  parentAriaLabel="Khối"
+  placeholder="Chọn lớp"
+  [multipleToggle]="true"
+  [(multiple)]="multiple"
+  [parentOptions]="gradeOptions"
+  [options]="classOptions"
+  [formControl]="classControl"
+  [(parentValue)]="grade"
+/>
+
+<!-- Xem kiểu giá trị form đổi theo công tắc -->
+<p>multiple: {{ multiple() }}</p>
+<p>Giá trị form: {{ classValueJson() }}</p>`;
+
+  readonly switchTs = `import { Component, computed, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { OlCascadeSelect, type CascadeOption } from '@edmicro/olkit/cascade-select';
+
+@Component({
+  selector: 'app-practice-assign',
+  standalone: true,
+  imports: [ReactiveFormsModule, OlCascadeSelect],
+  templateUrl: './practice-assign.component.html',
+})
+export class PracticeAssignComponent {
+  readonly gradeOptions: CascadeOption[] = [
+    { label: 'Khối 10', value: 10 },
+    { label: 'Khối 11', value: 11 },
+    { label: 'Khối 12', value: 12 },
+  ];
+  readonly classOptions: CascadeOption[] = [
+    { label: '10A1', value: 101, parent: 10 },
+    { label: '10A2', value: 102, parent: 10 },
+    { label: '10A3', value: 103, parent: 10 },
+    // ...
+  ];
+
+  // Công tắc trong ô Lớp ghi ngược ra đây qua [(multiple)].
+  readonly multiple = signal(false);
+
+  // Bật: 102 -> [102] (trống -> []). Tắt: giữ lớp ĐẦU (trống -> null).
+  // Giá trị form đổi KIỂU nên khai cả hai dạng. Tự đổi [multiple] bằng mã
+  // thì phải tự ghi giá trị đúng kiểu — component không tự chuẩn hoá.
+  readonly classControl = new FormControl<number | number[] | null>(102);
+
+  readonly grade = signal<number | null>(null); // -> 10 sau khi dựng
+
+  // App zoneless: đọc giá trị form qua signal để template cập nhật.
+  readonly classValue = toSignal(this.classControl.valueChanges, {
+    initialValue: this.classControl.value,
+  });
+  readonly classValueJson = computed(() => JSON.stringify(this.classValue()));
+}`;
+
   // ── Playground ───────────────────────────────────────────────────
   readonly playgroundControls: PlaygroundControl[] = [
     { name: 'label', type: 'text', value: 'Lớp', default: '' },
@@ -645,6 +714,28 @@ export class MockExamAssignComponent {
       value: false,
       default: false,
       hint: 'Chọn nhiều Lớp (chỉ bên con); value thành mảng',
+      twoWayWhen: 'multipleToggle',
+    },
+    {
+      name: 'multipleToggle',
+      type: 'boolean',
+      value: false,
+      default: false,
+      hint: 'Công tắc "Chọn nhiều" trong ô Lớp; bấm là ghi ngược ra multiple',
+    },
+    {
+      name: 'multipleToggleText',
+      type: 'text',
+      value: 'Chọn nhiều',
+      default: 'Chọn nhiều',
+      hint: 'aria-label của công tắc',
+    },
+    {
+      name: 'multipleToggleTooltip',
+      type: 'text',
+      value: 'Bật để chọn nhiều mục cùng lúc',
+      default: 'Bật để chọn nhiều mục cùng lúc',
+      hint: 'Tooltip khi rê chuột lên công tắc',
     },
     /**
      * `number` chứ không `select`: ô `<select>` của playground trả CHUỖI
@@ -709,11 +800,36 @@ export class MockExamAssignComponent {
    * Bật `multiple` thì bọc thành mảng (`[102]`): đa chọn coi giá trị không
    * phải mảng là `[]`, để số trần thì bật lên là bên Lớp trống trơn.
    */
-  readonly pgClassValue = computed(() => {
-    const v = { 10: 102, 11: 112, 12: 121 }[this.pgState()['parentValue'] as 10 | 11 | 12] ?? null;
-    if (!this.pgState()['multiple']) return v;
-    return v === null ? [] : [v];
-  });
+  private pgDefaultClass(state: Record<string, string | number | boolean>): unknown {
+    const v = { 10: 102, 11: 112, 12: 121 }[state['parentValue'] as 10 | 11 | 12] ?? null;
+    return reshapeForMultiple(v, state['multiple'] === true);
+  }
+
+  /** Hai chiều với ô xem trước — giữ lựa chọn của người dùng khi đổi control khác. */
+  readonly pgClassValue = signal<unknown>(this.pgDefaultClass(this.pgState()));
+
+  /**
+   * Chỉ control của playground mới đổi `pgClassValue`: đổi Khối thì nạp lớp đi
+   * kèm, đổi `multiple` thì đổi dạng giá trị đang có. Công tắc trong ô Lớp đã
+   * tự đổi dạng — `onPgMultipleChange` ghi trước vào `pgState`, nên lần
+   * `stateChange` theo sau không thấy `multiple` đổi và không bọc lần nữa
+   * (tránh `[[102]]`).
+   */
+  onPgStateChange(next: Record<string, string | number | boolean>): void {
+    const prev = this.pgState();
+    this.pgState.set(next);
+    if (next['parentValue'] !== prev['parentValue']) {
+      this.pgClassValue.set(this.pgDefaultClass(next));
+    } else if (next['multiple'] !== prev['multiple']) {
+      this.pgClassValue.update((v) => reshapeForMultiple(v, next['multiple'] === true));
+    }
+  }
+
+  /** Công tắc trong ô Lớp vừa lật `multiple`: chỉ đồng bộ control, không đụng giá trị. */
+  onPgMultipleChange(on: boolean, pg: DocPlaygroundComponent): void {
+    this.pgState.update((s) => ({ ...s, multiple: on }));
+    pg.setValue('multiple', on);
+  }
 
   // ── API ──────────────────────────────────────────────────────────
   readonly apiProperties: DocApiProperty[] = [
@@ -765,10 +881,29 @@ export class MockExamAssignComponent {
     },
     {
       name: 'multiple',
+      type: 'model<boolean>',
+      default: 'false',
+      description:
+        'Chọn NHIỀU mục con — chỉ bên con, bên cha vẫn chọn một. Bật thì `value` / giá trị form là mảng, mỗi lựa chọn là một chip có nút × để gỡ (Backspace khi ô tìm trống gỡ chip cuối). Bấm hoặc Enter trên một mục là bật/tắt nó, panel GIỮ MỞ và chữ đang tìm không bị xoá. Hai chiều: `[(multiple)]` — công tắc `multipleToggle` ghi ngược ra đây; `[multiple]="true"` vẫn chạy như cũ. Tự đổi `[multiple]` bằng mã thì component KHÔNG đổi dạng `value` — tự ghi giá trị đúng kiểu (mảng khi bật, một giá trị hoặc `null` khi tắt).',
+    },
+    {
+      name: 'multipleToggle',
       type: 'boolean',
       default: 'false',
       description:
-        'Chọn NHIỀU mục con — chỉ bên con, bên cha vẫn chọn một. Bật thì `value` / giá trị form là mảng, mỗi lựa chọn là một chip có nút × để gỡ (Backspace khi ô tìm trống gỡ chip cuối). Bấm hoặc Enter trên một mục là bật/tắt nó, panel GIỮ MỞ và chữ đang tìm không bị xoá. Viết `[multiple]="true"`.',
+        'Hiện một công tắc nhỏ không chữ NGAY TRONG trigger CON (Lớp) — sau giá trị / placeholder / chip, trước nút ✕ / mũi tên ⌄; trigger cha không có — để người dùng tự bật/tắt đa chọn. Bấm công tắc không mở hay đóng panel (đổi được cả khi panel đóng); Tab tới được, Space / Enter để bật/tắt. Bật: `value` thành `[v]` (trống thì `[]`), panel giữ mở. Tắt: chỉ giữ mục ĐẦU (trống thì `null`), lần chọn kế tiếp đóng panel. Giá trị form đổi KIỂU (mảng ↔ một giá trị) nên form có kiểu chặt hoặc validator chỉ nhận một dạng có thể vỡ — dùng kèm `[(multiple)]` và khai `FormControl` nhận cả hai dạng.',
+    },
+    {
+      name: 'multipleToggleText',
+      type: 'string',
+      default: "'Chọn nhiều'",
+      description: '`aria-label` của công tắc `multipleToggle` — không hiện thành chữ trên giao diện, chỉ để trình đọc màn hình đọc.',
+    },
+    {
+      name: 'multipleToggleTooltip',
+      type: 'string',
+      default: "'Bật để chọn nhiều mục cùng lúc'",
+      description: 'Tooltip hiện khi rê chuột lên công tắc.',
     },
     {
       name: 'disabled',
@@ -936,6 +1071,12 @@ export class MockExamAssignComponent {
       type: 'any',
       description:
         'Sinh từ model `value` — phần "nửa sau" của `[(value)]`. Phát MẢNG khi `multiple` bật.',
+    },
+    {
+      name: 'multipleChange',
+      type: 'boolean',
+      description:
+        'Sinh từ model `multiple` — phần "nửa sau" của `[(multiple)]`. Phát khi người dùng bấm công tắc `multipleToggle`.',
     },
     {
       name: 'disabledChange',

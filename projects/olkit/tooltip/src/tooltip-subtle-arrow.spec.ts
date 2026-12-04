@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { OlTooltip, OlTooltipTheme } from './tooltip.component';
 import { OlTooltipDirective } from './tooltip.directive';
-import { OlPositioningService } from '../shared/services/positioning.service';
+import { OlPositioningService } from '@edmicro/olkit/core';
 
 @Component({
   standalone: true,

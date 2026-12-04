@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  signal,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { form, FormField } from '@angular/forms/signals';
@@ -18,6 +25,7 @@ import {
   DocPlaygroundComponent,
   PlaygroundControl,
 } from '../../../common/doc-playground/doc-playground.component';
+import { reshapeForMultiple } from '../../../common/doc-playground/reshape-for-multiple';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 
 @Component({
@@ -69,7 +77,35 @@ export class SelectDocComponent {
       value: 'default',
       default: 'default',
     },
-    { name: 'multiple', type: 'boolean', value: false, default: false, hint: 'Chọn nhiều giá trị' },
+    {
+      name: 'multiple',
+      type: 'boolean',
+      value: false,
+      default: false,
+      hint: 'Chọn nhiều giá trị',
+      twoWayWhen: 'multipleToggle',
+    },
+    {
+      name: 'multipleToggle',
+      type: 'boolean',
+      value: false,
+      default: false,
+      hint: 'Công tắc "Chọn nhiều" ngay trong ô; bấm là ghi ngược ra multiple',
+    },
+    {
+      name: 'multipleToggleText',
+      type: 'text',
+      value: 'Chọn nhiều',
+      default: 'Chọn nhiều',
+      hint: 'aria-label của công tắc',
+    },
+    {
+      name: 'multipleToggleTooltip',
+      type: 'text',
+      value: 'Bật để chọn nhiều mục cùng lúc',
+      default: 'Bật để chọn nhiều mục cùng lúc',
+      hint: 'Tooltip khi rê chuột lên công tắc',
+    },
     {
       name: 'searchable',
       type: 'boolean',
@@ -203,6 +239,26 @@ export class SelectDocComponent {
   );
   readonly pgValue = signal<unknown>(null);
 
+  /**
+   * Chỉ control `multiple` của playground mới đổi dạng `pgValue` (component
+   * không tự đổi khi `[multiple]` đổi từ ngoài). Công tắc trong ô thì đã tự
+   * đổi dạng — `onPgMultipleChange` ghi trước vào `pgState`, nên lần
+   * `stateChange` theo sau không thấy `multiple` đổi và không đổi dạng lần nữa.
+   */
+  onPgStateChange(next: Record<string, string | number | boolean>): void {
+    const prevMultiple = this.pgState()['multiple'];
+    this.pgState.set(next);
+    if (next['multiple'] !== prevMultiple) {
+      this.pgValue.update((v) => reshapeForMultiple(v, next['multiple'] === true));
+    }
+  }
+
+  /** Công tắc trong ô vừa lật `multiple`: chỉ đồng bộ control, không đụng giá trị. */
+  onPgMultipleChange(on: boolean, pg: DocPlaygroundComponent): void {
+    this.pgState.update((s) => ({ ...s, multiple: on }));
+    pg.setValue('multiple', on);
+  }
+
   readonly pgOptions = [
     { label: 'Toán', value: 'toan' },
     { label: 'Ngữ văn', value: 'van' },
@@ -224,6 +280,12 @@ export class SelectDocComponent {
 
   // ── 2. Chọn nhiều ────────────────────────────────────────────────
   readonly multiSubjects = signal<string[]>(['toan', 'li']);
+
+  // ── 2b. Chọn nhiều bật/tắt ───────────────────────────────────────
+  readonly switchMultiple = signal(false);
+  /** Chuỗi khi chọn một, mảng khi chọn nhiều — công tắc đổi cả kiểu. */
+  readonly switchSubjects = signal<string | string[] | null>('toan');
+  readonly switchSubjectsJson = computed(() => JSON.stringify(this.switchSubjects()));
 
   // ── 3. Gom nhóm ──────────────────────────────────────────────────
   readonly groupedSubject = signal<string>('');
@@ -865,6 +927,45 @@ export class ViDuComponent {
   readonly daChon = signal<string[]>(['toan', 'li']);
 }`;
 
+  readonly batTatNhieuHtml = `<!-- Công tắc "Chọn nhiều" (không chữ) nằm TRONG ô, ngay trước nút ✕ / mũi tên ⌄ -->
+<ol-select
+  label="Môn muốn luyện đề"
+  [options]="dsMon"
+  [multipleToggle]="true"
+  [(multiple)]="chonNhieu"
+  [(value)]="monLuyen"
+  placeholder="Chọn môn..."
+/>
+
+<!-- Xem kiểu giá trị đổi theo công tắc -->
+<p>multiple: {{ chonNhieu() }}</p>
+<p>value: {{ monLuyenJson() }}</p>`;
+
+  readonly batTatNhieuTs = `import { Component, computed, signal } from '@angular/core';
+import { OlSelect } from '@edmicro/olkit/select';
+
+@Component({
+  selector: 'app-vi-du',
+  standalone: true,
+  imports: [OlSelect],
+  templateUrl: './vi-du.component.html',
+})
+export class ViDuComponent {
+  readonly dsMon = [
+    { label: 'Toán', value: 'toan' },
+    { label: 'Ngữ văn', value: 'van' },
+    { label: 'Tiếng Anh', value: 'anh' },
+  ];
+
+  // Công tắc ghi ngược ra đây qua [(multiple)]
+  readonly chonNhieu = signal(false);
+
+  // Bật: 'toan' -> ['toan'] (trống -> []). Tắt: giữ mục ĐẦU (trống -> null).
+  // Tự đổi [multiple] bằng mã thì phải tự ghi giá trị đúng kiểu.
+  readonly monLuyen = signal<string | string[] | null>('toan');
+  readonly monLuyenJson = computed(() => JSON.stringify(this.monLuyen()));
+}`;
+
   readonly modalTs = `import { Component, signal } from '@angular/core';
 import { OlButton } from '@edmicro/olkit/button'
 import { OlSelect } from '@edmicro/olkit/select'
@@ -1072,9 +1173,29 @@ taiDeThi(): void {
     },
     {
       name: 'multiple',
+      type: 'model<boolean>',
+      default: 'false',
+      description:
+        'Cho chọn nhiều. `value` chuyển thành mảng, mỗi mục hiện thành một chip. Hai chiều: `[(multiple)]` — công tắc `multipleToggle` ghi ngược ra đây; `[multiple]="x"` vẫn chạy như cũ. Tự đổi `[multiple]` bằng mã thì component KHÔNG đổi dạng `value` — tự ghi giá trị đúng kiểu (mảng khi bật, một giá trị hoặc `null` khi tắt).',
+    },
+    {
+      name: 'multipleToggle',
       type: 'boolean',
       default: 'false',
-      description: 'Cho chọn nhiều. `value` chuyển thành mảng, mỗi mục hiện thành một chip.',
+      description:
+        'Hiện một công tắc nhỏ không chữ NGAY TRONG Ô — sau giá trị / placeholder / chip, trước nút ✕ / mũi tên ⌄ — để người dùng tự bật/tắt đa chọn. Bấm công tắc không mở hay đóng danh sách (đổi được cả khi danh sách đóng); Tab tới được, Space / Enter để bật/tắt. Bật: `value` thành `[v]` (trống thì `[]`), danh sách giữ mở. Tắt: chỉ giữ mục ĐẦU (trống thì `null`), lần chọn kế tiếp đóng danh sách. Giá trị form đổi KIỂU (mảng ↔ một giá trị) nên form có kiểu chặt hoặc validator chỉ nhận một dạng có thể vỡ — dùng kèm `[(multiple)]` và chấp nhận cả hai dạng.',
+    },
+    {
+      name: 'multipleToggleText',
+      type: 'string',
+      default: "'Chọn nhiều'",
+      description: '`aria-label` của công tắc `multipleToggle` — không hiện thành chữ trên giao diện, chỉ để trình đọc màn hình đọc.',
+    },
+    {
+      name: 'multipleToggleTooltip',
+      type: 'string',
+      default: "'Bật để chọn nhiều mục cùng lúc'",
+      description: 'Tooltip hiện khi rê chuột lên công tắc.',
     },
     {
       name: 'searchable',
@@ -1289,6 +1410,12 @@ taiDeThi(): void {
       name: 'selectionChange',
       type: 'any',
       description: 'Giá trị vừa đổi. Dùng khi không muốn bind hai chiều.',
+    },
+    {
+      name: 'multipleChange',
+      type: 'boolean',
+      description:
+        'Sinh từ model `multiple` — "nửa sau" của `[(multiple)]`. Phát khi người dùng bấm công tắc `multipleToggle`.',
     },
   ];
 }

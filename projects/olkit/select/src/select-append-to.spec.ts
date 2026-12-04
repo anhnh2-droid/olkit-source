@@ -2,7 +2,7 @@ import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { OlSelect } from './select.component';
-import { OlOverlayContainer } from '../../shared/services/overlay-container.service';
+import { OlOverlayContainer } from '@edmicro/olkit/core';
 
 /**
  * Dropdown đặt trong modal / drawer / bảng bị lấp hoặc bị cắt.

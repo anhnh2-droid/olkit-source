@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Component, DebugElement, signal } from '@angular/core';
 import { By } from '@angular/platform-browser';
 import { OlTooltipDirective } from './tooltip.directive';
-import { OlPositioningService } from '../shared/services/positioning.service';
+import { OlPositioningService } from '@edmicro/olkit/core';
 
 @Component({
   template: `
@@ -550,7 +550,7 @@ describe('OlTooltipDirective', () => {
       fixture.detectChanges();
 
       const tooltip = document.querySelector('[role="tooltip"]');
-      expect(tooltip?.parentElement).toBe(document.body);
+      expect(tooltip?.parentElement?.classList).toContain('ol-overlay-container');
 
       fixture.destroy();
       vi.advanceTimersByTime(0);
@@ -591,13 +591,14 @@ describe('OlTooltipDirective', () => {
   });
 
   describe('Edge Cases', () => {
-    it('should handle tooltip appended to body', () => {
+    it('should append tooltip to the overlay container on body', () => {
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
       vi.advanceTimersByTime(150);
       fixture.detectChanges();
 
       const tooltip = document.querySelector('[role="tooltip"]');
-      expect(tooltip?.parentElement).toBe(document.body);
+      expect(tooltip?.parentElement?.classList).toContain('ol-overlay-container');
+      expect(tooltip?.parentElement?.parentElement).toBe(document.body);
     });
     it('should handle position changes', () => {
       component.position.set('top');

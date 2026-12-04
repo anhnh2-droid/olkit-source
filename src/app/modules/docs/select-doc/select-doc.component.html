@@ -18,8 +18,9 @@
   title="Thử nhanh ol-select"
   description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
   tag="ol-select"
+  #pg
   [controls]="playgroundControls"
-  (stateChange)="pgState.set($event)"
+  (stateChange)="onPgStateChange($event)"
 >
   <ol-select
     [floatingLabel]="$any(pgState()['floatingLabel'])"
@@ -34,6 +35,10 @@
     [matchTriggerWidth]="$any(pgState()['matchTriggerWidth'])"
     [menuClass]="$any(pgState()['menuClass'])"
     [multiple]="$any(pgState()['multiple'])"
+    (multipleChange)="onPgMultipleChange($event, pg)"
+    [multipleToggle]="$any(pgState()['multipleToggle'])"
+    [multipleToggleText]="$any(pgState()['multipleToggleText'])"
+    [multipleToggleTooltip]="$any(pgState()['multipleToggleTooltip'])"
     [searchable]="$any(pgState()['searchable'])"
     [clearable]="$any(pgState()['clearable'])"
     [loading]="$any(pgState()['loading'])"
@@ -214,6 +219,30 @@
       placeholder="Chọn tối đa 4 môn..."
       helperText="Đã chọn {{ multiSubjects().length }}/4 môn"
     />
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="2b. Chọn nhiều bật/tắt"
+  description='[multipleToggle]="true" thêm một công tắc nhỏ không chữ NGAY TRONG Ô, nằm sau giá trị / chip, trước nút ✕ / mũi tên ⌄ — để học sinh tự đổi chế độ. Bấm công tắc không mở hay đóng danh sách, nên đổi được cả khi danh sách đang đóng; dùng bàn phím thì Tab tới công tắc rồi bấm Space / Enter. Rê chuột lên công tắc để xem tooltip (multipleToggleTooltip); multipleToggleText là nhãn đọc cho trình đọc màn hình. Đang chọn một: bấm một môn là danh sách đóng. Bật công tắc: giá trị thành MẢNG (["toan"], hoặc [] nếu chưa chọn), danh sách giữ mở, chọn tiếp thì thêm chip. Tắt công tắc: chỉ giữ môn ĐẦU TIÊN (hoặc null), lần chọn kế tiếp đóng danh sách. Bind [(multiple)] để biết chế độ hiện tại; giá trị đổi KIỂU (chuỗi ↔ mảng) nên nơi nhận phải chấp nhận cả hai. Chỉ công tắc mới tự đổi dạng giá trị — tự đặt [multiple] bằng mã thì phải tự ghi giá trị đúng kiểu.'
+  [htmlCode]="batTatNhieuHtml"
+  [tsCode]="batTatNhieuTs"
+>
+  <div class="max-w-sm space-y-3">
+    <ol-select
+      label="Môn muốn luyện đề"
+      [options]="pgOptions"
+      [multipleToggle]="true"
+      [(multiple)]="switchMultiple"
+      [(value)]="switchSubjects"
+      placeholder="Chọn môn..."
+    />
+    <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
+      <dt class="text-body">multiple</dt>
+      <dd class="font-mono font-semibold text-heading">{{ switchMultiple() }}</dd>
+      <dt class="text-body">value</dt>
+      <dd class="font-mono font-semibold text-heading">{{ switchSubjectsJson() }}</dd>
+    </dl>
   </div>
 </app-doc-example>
 

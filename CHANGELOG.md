@@ -17,6 +17,44 @@ accordion — các nhánh mở/đóng độc lập. Nhánh người dùng đã �
 `config` dựng lại hay đổi trang; chỉ đường tới trang đang mở và mục cha mới
 xuất hiện là tự mở.
 
+**`ol-select`, `ol-cascade-select` — `multipleToggle`** (mặc định `false`,
+không đổi hành vi cũ). Bật thì trong ô, ngay sau giá trị/placeholder và trước
+nút ✕/⌄, có một công tắc nhỏ (không chữ) để người dùng tự bật/tắt đa chọn. Ở
+`ol-cascade-select` công tắc chỉ nằm ở bên con. Đi kèm `multipleToggleText`
+(mặc định `'Chọn nhiều'`, là `aria-label` của công tắc) và
+`multipleToggleTooltip` (mặc định `'Bật để chọn nhiều mục cùng lúc'`).
+
+- Bật: giá trị `v` thành `[v]` (chưa chọn thì `[]`); các lần chọn sau giữ panel mở.
+- Tắt: giữ mục **đầu tiên** (không có thì `null`); lần chọn kế tiếp đóng panel.
+- Gạt công tắc không mở/đóng panel. Tab tới được; Space/Enter để gạt.
+- Giá trị form **đổi kiểu** (mảng ↔ một giá trị) khi người dùng gạt công tắc —
+  validator hay kiểu form chỉ nhận một dạng cần xử lý cả hai.
+
+**`@edmicro/olkit/forms-shared` — `FIELD_SWITCH_ICON_RESERVE_END`**: đệm phải
+theo `size` chừa chỗ cho công tắc + một icon ở mép phải ô.
+
+### Thay đổi
+
+**`ol-select`, `ol-cascade-select` — `multiple` giờ là `model()`**, dùng được
+`[(multiple)]` và có sự kiện `multipleChange`. `[multiple]="x"` vẫn chạy như cũ.
+Chỉ công tắc `multipleToggle` mới đổi kiểu giá trị; nơi gọi tự đổi `[multiple]`
+bằng mã thì phải tự ghi giá trị đúng kiểu.
+
+**`olTooltip` giờ treo vào lớp nổi chung (`.ol-overlay-container`)** thay vì
+thẳng vào `<body>`, và nhận z-index từ `nextZIndex()` (từ 1001) thay cho
+`--z-tooltip: 90`. Tooltip vì thế nằm trên mọi thứ dưới mốc 1000, kể cả toast.
+
+### Sửa lỗi
+
+**`olTooltip` bị panel/modal che mất.** Tooltip của phần tử nằm TRONG một lớp
+nổi treo ở `<body>` (panel `ol-select`, modal…) vẽ dưới lớp đó: tooltip ở
+z-index 90, còn lớp nổi ở 1000+. Giờ tooltip luôn nằm trên lớp nổi đã mở trước
+nó. Xem `documents/bugs/BUG-036-tooltip-bi-lop-noi-che.md`.
+
+**`ol-cascade-select` — Enter/Space trên nút × của chip và nút xoá.** Trước đây
+phím bị ô chọn bắt (mở danh sách) nên không gỡ được chip bằng bàn phím. Giờ
+phím từ nút bên trong ô để nút tự xử lý.
+
 ---
 
 ## 2.1.27 — 2026-11-27
