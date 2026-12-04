@@ -20,6 +20,7 @@ import { PageState } from '../../../../shared/components/page-state/page-state';
 import { TestGuideModal } from '../tests/test-guide-modal/test-guide-modal';
 import { ExamConfirmModal } from '../../components/exam-confirm-modal/exam-confirm-modal';
 import { TestSessionStore } from '../../../../core/services/test-session.store';
+import { sectionScores, totalScore10 } from '../../../../shared/utils/section-score';
 
 /**
  * Màn kết quả tổng quan (SC05) — `/onluyenv4/self-study/tests/:testId/result`.
@@ -137,10 +138,10 @@ export class TestResultOverview implements AfterViewInit, OnDestroy {
   private confettiRaf: number | null = null;
   private confettiParts: ConfettiPart[] = [];
 
-  /** Điểm thang 10 — vd 8.0. */
+  /** Điểm thang 10 = tổng điểm các phần (trọng số 6/4, user chốt 2026-12-04) — vd 4,27. */
   protected readonly score10 = computed(() => {
     const r = this.result();
-    return r && r.totalPoints ? (r.earnedPoints / r.totalPoints) * 10 : 0;
+    return r ? totalScore10(r) : 0;
   });
 
   /** Số sao theo điểm (file index.html, TONES): ≥8 → 3, ≥6.5 → 2, ≥5 → 1, <5 → 0. */
@@ -225,17 +226,22 @@ export class TestResultOverview implements AfterViewInit, OnDestroy {
   protected readonly sectionStats = computed(() => {
     const r = this.result();
     if (!r) return [];
+    const scores = new Map(sectionScores(r).map((s) => [s.id, s]));
     return r.sections.map((section) => {
       const items = r.questions.filter((q) => q.sectionId === section.id);
       const correct = items.filter((q) => this.reviewStatus(q) === 'correct').length;
       const unanswered = items.filter((q) => this.reviewStatus(q) === 'unanswered').length;
       const earned = items.reduce((sum, q) => sum + (q.earnedPoints ?? 0), 0);
       const total = items.reduce((sum, q) => sum + q.points, 0);
+      const sc = scores.get(section.id) ?? { weight: 0, earned10: 0 };
       return {
         id: section.id,
         name: section.name,
         earned,
         total,
+        /** Điểm phần trên thang 10 (trọng số) — hiển thị "đạt/tổng", vd 3,27/6. */
+        earned10: sc.earned10,
+        weight: sc.weight,
         correct,
         wrong: items.length - correct - unanswered,
         unanswered,

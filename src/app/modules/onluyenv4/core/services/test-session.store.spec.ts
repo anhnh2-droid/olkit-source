@@ -115,8 +115,8 @@ describe('TestSessionStore', () => {
     expect(r.questions[1].userOptionId).toEqual(['0']);
     expect(r.questions[2].userOptionId).toEqual([]);
     expect(r.sections).toEqual([
-      { id: 's1', name: 'Phần 1' },
-      { id: 's2', name: 'Phần 2' },
+      { id: 's1', name: 'Phần 1', weight: 6 },
+      { id: 's2', name: 'Phần 2', weight: 4 },
     ]);
     expect(r.submittedAt).toBeGreaterThanOrEqual(r.startedAt);
   });
@@ -201,7 +201,7 @@ describe('TestSessionStore', () => {
     const r = store.result('TOANTHPT-2')!;
     expect(r.total).toBe(10);
     expect(r.totalPoints).toBe(20);
-    expect(r.sections).toEqual([{ id: 's1', name: 'Phần 1' }]);
+    expect(r.sections).toEqual([{ id: 's1', name: 'Phần 1', weight: 10 }]);
     expect(r.correct).toBe(1);
   });
 

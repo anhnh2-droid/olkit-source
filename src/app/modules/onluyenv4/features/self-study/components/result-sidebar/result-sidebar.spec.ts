@@ -6,8 +6,8 @@ import { ResultSidebar, type ResultSidebarModel } from './result-sidebar';
 const MODEL: ResultSidebarModel = {
   score10: '8.0',
   sections: [
-    { id: 's1', name: 'Phần 1', correct: 20, total: 22, earnedPoints: 40, totalPoints: 44 },
-    { id: 's2', name: 'Phần 2', correct: 1, total: 2, earnedPoints: 3, totalPoints: 4 },
+    { id: 's1', name: 'Phần 1', earned10: (40 / 44) * 6, weight: 6 },
+    { id: 's2', name: 'Phần 2', earned10: 3, weight: 4 },
   ],
   stats: [
     { label: 'Số câu đúng', value: '21' },
@@ -41,7 +41,7 @@ const MODEL: ResultSidebarModel = {
 /** Đề 1 phần (2026-11-26): chỉ 1 section, 3 câu. */
 const SINGLE_SECTION_MODEL: ResultSidebarModel = {
   score10: '5.0',
-  sections: [{ id: 's1', name: 'Phần 1', correct: 2, total: 3, earnedPoints: 4, totalPoints: 6 }],
+  sections: [{ id: 's1', name: 'Phần 1', earned10: 5, weight: 10 }],
   stats: [
     { label: 'Số câu đúng', value: '2' },
     { label: 'Số câu sai', value: '1' },
@@ -63,14 +63,15 @@ const SINGLE_SECTION_MODEL: ResultSidebarModel = {
   ],
 };
 
-/** Điểm theo phần (2026-12-04): 12 MCQ đúng Phần 1 → 24/44; TF đúng 2/4 ý
+/** Điểm theo phần trên thang 10 có trọng số (2026-12-04, thay "24/44" điểm
+ * thô): 12 MCQ đúng Phần 1 → 3,27/6 (24/44 điểm thô × 6); TF đúng 2/4 ý
  * Phần 2 → 1/4 (câu vẫn tính sai); TF đúng 1/4 ý Phần 3 → 0,5/2. */
 const POINTS_MODEL: ResultSidebarModel = {
   score10: '5.2',
   sections: [
-    { id: 's1', name: 'Phần 1', correct: 12, total: 22, earnedPoints: 24, totalPoints: 44 },
-    { id: 's2', name: 'Phần 2', correct: 0, total: 2, earnedPoints: 1, totalPoints: 4 },
-    { id: 's3', name: 'Phần 3', correct: 0, total: 1, earnedPoints: 0.5, totalPoints: 2 },
+    { id: 's1', name: 'Phần 1', earned10: (24 / 44) * 6, weight: 6 },
+    { id: 's2', name: 'Phần 2', earned10: 1, weight: 4 },
+    { id: 's3', name: 'Phần 3', earned10: 0.5, weight: 2 },
   ],
   stats: [
     { label: 'Số câu đúng', value: '12' },
@@ -127,11 +128,12 @@ describe('ResultSidebar', () => {
     expect(bigScore.textContent).toContain('8.0');
     // BỎ block "Điểm theo phần" riêng (2026-11-25): điểm đạt được / tổng
     // điểm phần chuyển xuống cùng hàng tên phần trong lưới câu hỏi.
-    // 2026-12-04: số cạnh tên phần là điểm đạt/tổng (40/44, 3/4) — THAY
-    // quyết định 2026-11-26 hiển thị số câu đúng/tổng (20/22, 1/2).
+    // 2026-12-04: số cạnh tên phần là điểm đạt/tổng trên thang 10 có trọng số
+    // (5,45/6, 3/4) — THAY quyết định 2026-11-26 hiển thị số câu đúng/tổng
+    // (20/22, 1/2) và điểm thô "40/44".
     expect(el.textContent).not.toContain('Điểm theo phần');
     expect(el.textContent).toContain('Phần 1');
-    expect(el.textContent).toContain('40/44');
+    expect(el.textContent).toContain('5,45/6');
     expect(el.textContent).toContain('3/4');
     expect(el.textContent).not.toContain('20/22');
     expect(el.textContent).not.toContain('1/2');
@@ -163,7 +165,7 @@ describe('ResultSidebar', () => {
   it('điểm đạt được / tổng điểm phần cùng hàng tên phần, căn phải; tên phần in đậm (2026-11-25, theo ảnh user gửi; 2026-12-04 đổi từ số câu đúng sang điểm)', () => {
     const el: HTMLElement = render().nativeElement;
     for (const [name, count] of [
-      ['Phần 1', '40/44'],
+      ['Phần 1', '5,45/6'],
       ['Phần 2', '3/4'],
     ] as const) {
       const section = el.querySelector(`section[aria-label="${name}"]`) as HTMLElement;
@@ -186,10 +188,10 @@ describe('ResultSidebar', () => {
     }
   });
 
-  it('số theo phần là điểm đạt được / tổng điểm: 12 câu đúng → 24/44, TF đúng 2/4 ý → 1/4, TF đúng 1/4 ý → 0,5/2 (2026-12-04)', () => {
+  it('số theo phần là điểm đạt được / tổng điểm trên thang 10 có trọng số: 12 câu đúng → 3,27/6, TF đúng 2/4 ý → 1/4, TF đúng 1/4 ý → 0,5/2 (2026-12-04)', () => {
     const el: HTMLElement = render(POINTS_MODEL).nativeElement;
     for (const [name, count] of [
-      ['Phần 1', '24/44'],
+      ['Phần 1', '3,27/6'],
       ['Phần 2', '1/4'],
       ['Phần 3', '0,5/2'],
     ] as const) {
