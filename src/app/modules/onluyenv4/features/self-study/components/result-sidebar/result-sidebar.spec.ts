@@ -63,6 +63,42 @@ const SINGLE_SECTION_MODEL: ResultSidebarModel = {
   ],
 };
 
+/** Điểm theo phần (2026-12-04): 12 MCQ đúng Phần 1 → 24/44; TF đúng 2/4 ý
+ * Phần 2 → 1/4 (câu vẫn tính sai); TF đúng 1/4 ý Phần 3 → 0,5/2. */
+const POINTS_MODEL: ResultSidebarModel = {
+  score10: '5.2',
+  sections: [
+    { id: 's1', name: 'Phần 1', correct: 12, total: 22, earnedPoints: 24, totalPoints: 44 },
+    { id: 's2', name: 'Phần 2', correct: 0, total: 2, earnedPoints: 1, totalPoints: 4 },
+    { id: 's3', name: 'Phần 3', correct: 0, total: 1, earnedPoints: 0.5, totalPoints: 2 },
+  ],
+  stats: [
+    { label: 'Số câu đúng', value: '12' },
+    { label: 'Số câu sai', value: '2' },
+    { label: 'Số câu bỏ qua', value: '10' },
+    { label: 'Thời gian', value: '41 phút' },
+    { label: 'Tốc độ', value: '0.6 câu/phút' },
+    { label: 'Độ chính xác', value: '50%' },
+  ],
+  grids: [
+    {
+      id: 's1',
+      name: 'Phần 1',
+      cells: [{ stepId: 't~0', number: 1, status: 'correct' }],
+    },
+    {
+      id: 's2',
+      name: 'Phần 2',
+      cells: [{ stepId: 't~22', number: 23, status: 'wrong' }],
+    },
+    {
+      id: 's3',
+      name: 'Phần 3',
+      cells: [{ stepId: 't~23', number: 24, status: 'wrong' }],
+    },
+  ],
+};
+
 describe('ResultSidebar', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -79,7 +115,7 @@ describe('ResultSidebar', () => {
     return fixture;
   }
 
-  it('đối chứng dương: thẻ trắng, điểm lớn căn giữa, số câu đúng phần cùng hàng tên phần, thống kê, lưới 2 phần — KHÔNG legend, KHÔNG link in (Stitch SC06)', () => {
+  it('đối chứng dương: thẻ trắng, điểm lớn căn giữa, điểm đạt được / tổng điểm phần cùng hàng tên phần, thống kê, lưới 2 phần — KHÔNG legend, KHÔNG link in (Stitch SC06)', () => {
     const el: HTMLElement = render().nativeElement;
     const aside = el.querySelector('aside') as HTMLElement;
     expect(aside.className).toContain('bg-neutral-primary');
@@ -89,16 +125,16 @@ describe('ResultSidebar', () => {
     const bigScore = el.querySelector('.text-5xl') as HTMLElement;
     expect(bigScore).not.toBeNull();
     expect(bigScore.textContent).toContain('8.0');
-    // BỎ block "Điểm theo phần" riêng (2026-11-25): số câu đúng phần chuyển
-    // xuống cùng hàng tên phần trong lưới câu hỏi. 2026-11-26: số cạnh tên
-    // phần là số câu đúng/tổng (20/22, 1/2) — KHÔNG phải điểm đạt/tổng
-    // (40/44, 3/4) như trước.
+    // BỎ block "Điểm theo phần" riêng (2026-11-25): điểm đạt được / tổng
+    // điểm phần chuyển xuống cùng hàng tên phần trong lưới câu hỏi.
+    // 2026-12-04: số cạnh tên phần là điểm đạt/tổng (40/44, 3/4) — THAY
+    // quyết định 2026-11-26 hiển thị số câu đúng/tổng (20/22, 1/2).
     expect(el.textContent).not.toContain('Điểm theo phần');
     expect(el.textContent).toContain('Phần 1');
-    expect(el.textContent).toContain('20/22');
-    expect(el.textContent).toContain('1/2');
-    expect(el.textContent).not.toContain('40/44');
-    expect(el.textContent).not.toContain('3/4');
+    expect(el.textContent).toContain('40/44');
+    expect(el.textContent).toContain('3/4');
+    expect(el.textContent).not.toContain('20/22');
+    expect(el.textContent).not.toContain('1/2');
     // Bỏ thanh tỉ lệ theo phần (Q15): không còn ol-progress nào.
     expect(el.querySelectorAll('ol-progress')).toHaveLength(0);
     expect(el.textContent).toContain('Số câu đúng');
@@ -124,15 +160,15 @@ describe('ResultSidebar', () => {
     expect(el.textContent).not.toContain('In đề và bảng đáp án');
   });
 
-  it('số câu đúng phần cùng hàng tên phần, căn phải; tên phần in đậm (2026-11-25, theo ảnh user gửi; 2026-11-26 đổi từ điểm sang số câu đúng)', () => {
+  it('điểm đạt được / tổng điểm phần cùng hàng tên phần, căn phải; tên phần in đậm (2026-11-25, theo ảnh user gửi; 2026-12-04 đổi từ số câu đúng sang điểm)', () => {
     const el: HTMLElement = render().nativeElement;
     for (const [name, count] of [
-      ['Phần 1', '20/22'],
-      ['Phần 2', '1/2'],
+      ['Phần 1', '40/44'],
+      ['Phần 2', '3/4'],
     ] as const) {
       const section = el.querySelector(`section[aria-label="${name}"]`) as HTMLElement;
       expect(section).not.toBeNull();
-      // Hàng tiêu đề: tên phần + số câu đúng phần cùng 1 hàng flex justify-between.
+      // Hàng tiêu đề: tên phần + điểm phần cùng 1 hàng flex justify-between.
       const row = section.querySelector(':scope > div') as HTMLElement;
       expect(row.className).toContain('justify-between');
       expect(row.textContent).toContain(name);
@@ -141,13 +177,34 @@ describe('ResultSidebar', () => {
       const h3 = row.querySelector('h3') as HTMLElement;
       expect(h3.className).toContain('font-bold');
       expect(h3.className).toContain('text-heading');
-      // Số câu đúng phần căn phải (shrink-0, tabular-nums) trong hàng.
+      // Điểm phần căn phải (shrink-0, tabular-nums) trong hàng.
       const score = row.querySelector('span') as HTMLElement;
       expect(score.textContent?.trim()).toBe(count);
       expect(score.className).toContain('tabular-nums');
-      // Số câu đúng phần màu xanh lá (text-fg-success, 2026-11-26 theo lệnh user).
+      // Điểm phần màu xanh lá (text-fg-success, giữ nguyên khi đổi số).
       expect(score.className).toContain('text-fg-success');
     }
+  });
+
+  it('số theo phần là điểm đạt được / tổng điểm: 12 câu đúng → 24/44, TF đúng 2/4 ý → 1/4, TF đúng 1/4 ý → 0,5/2 (2026-12-04)', () => {
+    const el: HTMLElement = render(POINTS_MODEL).nativeElement;
+    for (const [name, count] of [
+      ['Phần 1', '24/44'],
+      ['Phần 2', '1/4'],
+      ['Phần 3', '0,5/2'],
+    ] as const) {
+      const section = el.querySelector(`section[aria-label="${name}"]`) as HTMLElement;
+      expect(section).not.toBeNull();
+      const row = section.querySelector(':scope > div') as HTMLElement;
+      expect(row.textContent).toContain(count);
+      const score = row.querySelector('span') as HTMLElement;
+      expect(score.textContent?.trim()).toBe(count);
+      expect(score.className).toContain('text-fg-success');
+    }
+    // Không hiện số câu đúng/tổng ở đâu (12/22, 0/2, 0/1).
+    expect(el.textContent).not.toContain('12/22');
+    expect(el.textContent).not.toContain('0/2');
+    expect(el.textContent).not.toContain('0/1');
   });
 
   it('thống kê sidebar chỉ 7 mục theo đúng thứ tự: Điểm tổng + đúng/sai/bỏ qua/thời gian/tốc độ/độ chính xác (2026-11-26)', () => {
@@ -236,6 +293,7 @@ describe('ResultSidebar', () => {
     // Không còn chữ "Phần" nào hiện ra (aria-label của section không tính — không phải text hiện).
     expect(el.textContent).not.toContain('Phần');
     expect(el.textContent).not.toContain('2/3');
+    expect(el.textContent).not.toContain('4/6');
     // Lưới ô vẫn đủ 3 ô, nhãn trạng thái đúng.
     const aria = [...el.querySelectorAll('[role="listitem"] button')].map((b) =>
       b.getAttribute('aria-label'),
