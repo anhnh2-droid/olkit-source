@@ -167,7 +167,15 @@
           [class.focus-visible:bg-neutral-tertiary-medium]="!disabled()"
         >
           @if (multiple()) {
-            <div class="flex min-w-0 flex-1 flex-wrap items-center gap-1">
+            <!--
+              Đệm dọc (`chipRowPadClass`) nằm Ở ĐÂY, không ở trigger: cụm công tắc
+              / ✕ / ⌄ đứng ngoài hộp này nên luôn đúng tâm chiều cao khung, kể cả
+              khi chip tránh nhãn nổi hay xuống nhiều dòng — như `ol-select`.
+            -->
+            <div
+              class="flex min-w-0 flex-1 flex-wrap items-center gap-1"
+              [class]="chipRowPadClass()"
+            >
               <!-- `h-6` cố định và bảng màu brand — chép chip của `ol-select`. -->
               @for (val of selectedValues(); track val) {
                 <span

@@ -224,7 +224,7 @@
 
 <app-doc-example
   title="2b. Chọn nhiều bật/tắt"
-  description='[multipleToggle]="true" thêm một công tắc nhỏ không chữ NGAY TRONG Ô, nằm sau giá trị / chip, trước nút ✕ / mũi tên ⌄ — để học sinh tự đổi chế độ. Bấm công tắc không mở hay đóng danh sách, nên đổi được cả khi danh sách đang đóng; dùng bàn phím thì Tab tới công tắc rồi bấm Space / Enter. Rê chuột lên công tắc để xem tooltip (multipleToggleTooltip); multipleToggleText là nhãn đọc cho trình đọc màn hình. Đang chọn một: bấm một môn là danh sách đóng. Bật công tắc: giá trị thành MẢNG (["toan"], hoặc [] nếu chưa chọn), danh sách giữ mở, chọn tiếp thì thêm chip. Tắt công tắc: chỉ giữ môn ĐẦU TIÊN (hoặc null), lần chọn kế tiếp đóng danh sách. Bind [(multiple)] để biết chế độ hiện tại; giá trị đổi KIỂU (chuỗi ↔ mảng) nên nơi nhận phải chấp nhận cả hai. Chỉ công tắc mới tự đổi dạng giá trị — tự đặt [multiple] bằng mã thì phải tự ghi giá trị đúng kiểu.'
+  description='[multipleToggle]="true" thêm một công tắc nhỏ không chữ NGAY TRONG Ô, nằm sau giá trị / chip, trước nút ✕ / mũi tên ⌄ — để học sinh tự đổi chế độ. Bấm công tắc không mở hay đóng danh sách, nên đổi được cả khi danh sách đang đóng; dùng bàn phím thì Tab tới công tắc rồi bấm Space / Enter. Rê chuột lên công tắc để xem tooltip (multipleToggleTooltip); multipleToggleText là nhãn đọc cho trình đọc màn hình. Có công tắc thì giá trị LUÔN là MẢNG, ở cả hai chế độ — nơi nhận chỉ cần một kiểu. Đang chọn một: mảng tối đa một môn (["toan"]), bấm một môn là danh sách đóng, nút ✕ về []. Bật công tắc: giữ nguyên mảng, danh sách giữ mở, chọn tiếp thì thêm chip. Tắt công tắc: chỉ giữ môn ĐẦU TIÊN (["toan", "van"] → ["toan"]), lần chọn kế tiếp đóng danh sách. Bind [(multiple)] để biết chế độ hiện tại. Dùng [(value)] thì khởi tạo bằng mảng (["toan"]) — chỉ form mới tự bọc giá trị trần "toan" thành ["toan"].'
   [htmlCode]="batTatNhieuHtml"
   [tsCode]="batTatNhieuTs"
 >
@@ -242,6 +242,30 @@
       <dd class="font-mono font-semibold text-heading">{{ switchMultiple() }}</dd>
       <dt class="text-body">value</dt>
       <dd class="font-mono font-semibold text-heading">{{ switchSubjectsJson() }}</dd>
+    </dl>
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title='2c. Mục "Tất cả" loại trừ các mục khác'
+  description='Khi chọn nhiều (có hay không có công tắc), mục mang giá trị rỗng — thường là "Tất cả" với value: null — LOẠI TRỪ mọi mục khác. Chọn "Tất cả môn" thì giá trị thành [null] và mọi môn khác bị bỏ; đang [null] mà chọn Toán thì "Tất cả" bị bỏ, giá trị thành ["toan"]; bấm lại "Tất cả môn" khi đang [null] thì về [] (chưa chọn gì). Mỗi mục bị bỏ ra vì luật này đều phát (removed), như khi người dùng tự gỡ chip. Có multipleToggle mà đang chọn một thì "Tất cả" ghi [null] như mọi mục khác.'
+  [htmlCode]="tatCaHtml"
+  [tsCode]="tatCaTs"
+>
+  <div class="max-w-sm space-y-3">
+    <ol-select
+      label="Lọc bảng điểm thi thử theo môn"
+      [options]="allSubjectOptions"
+      [multiple]="true"
+      [(value)]="reportSubjects"
+      (removed)="onReportRemoved($event)"
+      placeholder="Chọn môn..."
+    />
+    <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
+      <dt class="text-body">value</dt>
+      <dd class="font-mono font-semibold text-heading">{{ reportSubjectsJson() }}</dd>
+      <dt class="text-body">(removed) gần nhất</dt>
+      <dd class="font-semibold text-heading">{{ reportRemoved().join(', ') || '—' }}</dd>
     </dl>
   </div>
 </app-doc-example>
