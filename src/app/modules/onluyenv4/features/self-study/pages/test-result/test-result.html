@@ -1,8 +1,7 @@
 <!--
-  Xem kết quả chi tiết — Stitch SC06 (Q1: CHỈ lưới sidebar, KHÔNG footer).
-  Top bar sáng + sidebar trái + cột chi tiết (chip lọc dính dưới top bar,
-  tiêu đề phần, từng câu). Mobile: thẻ tóm tắt + nút "Xem thống kê" mở
-  sidebar. Sidebar dính khi cuộn trên desktop, xếp dưới thẻ tóm tắt ở màn hẹp.
+  Xem kết quả chi tiết — chỉ danh sách câu hỏi (user chốt 2026-12-04:
+  BỎ sidebar + thẻ tóm tắt mobile). Top bar sáng (Quay lại + tên đề) +
+  chip lọc dính dưới top bar + tiêu đề phần + từng câu.
   Hàng lọc câu (chip lọc Q14) khôi phục 2026-11-26 theo yêu cầu user
   (đã bỏ 2026-11-25, user đổi ý) — nhãn "Bỏ qua" thay "Chưa làm".
 -->
@@ -29,39 +28,8 @@
       </div>
     </header>
 
-    <div
-      class="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-start gap-6 px-4 py-6 md:px-6 lg:grid-cols-12"
-    >
-      <!-- Thẻ tóm tắt thu gọn trên mobile (Stitch SC06, Q14). -->
-      <section
-        class="flex items-center justify-between gap-2 rounded-md border border-default bg-neutral-primary p-4 lg:hidden"
-      >
-        <div class="text-sm font-medium tabular-nums text-heading">
-          <span class="font-bold text-fg-brand">{{ summaryCounts().score10 }} / 10</span>
-          · Đúng {{ summaryCounts().correct }} · Sai {{ summaryCounts().wrong }} · Chưa làm
-          {{ summaryCounts().unanswered }}
-        </div>
-        <button
-          type="button"
-          class="shrink-0 cursor-pointer text-xs font-medium text-fg-brand hover:underline"
-          (click)="toggleMobileStats()"
-        >
-          {{ mobileStatsOpen() ? 'Ẩn thống kê' : 'Xem thống kê' }}
-        </button>
-      </section>
-
-      @if (sidebarModel(); as model) {
-        <app-result-sidebar
-          class="lg:col-span-3 lg:sticky lg:top-20 lg:block lg:self-start"
-          [class.hidden]="!mobileStatsOpen()"
-          [model]="model"
-          [currentStepId]="currentStepId()"
-          [dimStepIds]="dimStepIds()"
-          (select)="scrollTo($event)"
-        />
-      }
-
-      <main class="flex min-w-0 flex-col gap-4 lg:col-span-9">
+    <!-- Chỉ danh sách câu hỏi (user chốt 2026-12-04): không sidebar, không thẻ tóm tắt. -->
+    <main class="mx-auto flex w-full max-w-[1440px] min-w-0 flex-col gap-4 px-4 py-6 md:px-6">
         <!-- Chip lọc câu dính dưới top bar (Stitch SC06, Q14). -->
         <div class="sticky top-16 z-20 bg-neutral-secondary py-2">
           <div
@@ -160,8 +128,7 @@
             (report)="openReport(q)"
           />
         }
-      </main>
-    </div>
+    </main>
   } @else {
     <div class="@container mx-auto w-full max-w-5xl">
       <app-page-state
