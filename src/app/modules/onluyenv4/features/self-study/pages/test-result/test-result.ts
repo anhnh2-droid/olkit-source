@@ -139,12 +139,20 @@ export class TestResult {
     this.filter.set(f);
   }
 
-  /** Bấm ô ở footer: đặt ô hiện tại rồi cuộn tới thẻ câu đó (thẻ đã có `scroll-mt-36` chống header dính che). */
+  /**
+   * Bấm ô ở footer: đặt ô hiện tại rồi cuộn tới thẻ câu đó.
+   * Cuộn thẻ bên trong (ol-card, đã có `scroll-mt-36` = 144px) thay vì cuộn
+   * host `app-question-view` — QE44 F1: scroll-margin nằm trên thẻ trong,
+   * cuộn host (scroll-margin 0) làm tiêu đề thẻ chui dưới header dính @390.
+   * Host cũng mang `scroll-mt-36` (xem template) để khóa lỗi ở cả 2 lớp.
+   */
   jumpTo(stepId: string): void {
     this.currentStepId.set(stepId);
-    const target = document.querySelector(`[data-step-id="${stepId}"]`);
-    if (target && typeof (target as HTMLElement).scrollIntoView === 'function') {
-      (target as HTMLElement).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const host = document.querySelector(`[data-step-id="${stepId}"]`);
+    const card = host?.querySelector('[id^="question-"]') as HTMLElement | null;
+    const target = card ?? (host as HTMLElement | null);
+    if (target && typeof target.scrollIntoView === 'function') {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
 

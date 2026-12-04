@@ -142,8 +142,11 @@ describe('TestResult', () => {
       '[data-step-id="TOANTHPT-1~2"]',
     ) as HTMLElement;
     expect(target).not.toBeNull();
+    // QE44 F1: jumpTo cuộn thẻ bên trong (ol-card có scroll-mt-36), không cuộn host.
+    const card = target.querySelector('[id^="question-"]') as HTMLElement;
+    expect(card).not.toBeNull();
     const scrollSpy = vi.fn();
-    Object.defineProperty(target, 'scrollIntoView', {
+    Object.defineProperty(card, 'scrollIntoView', {
       value: scrollSpy,
       configurable: true,
     });
@@ -163,6 +166,15 @@ describe('TestResult', () => {
     expect(cells()).toHaveLength(24);
     expect(cells()[0].className).toContain('bg-success');
     expect(cells()[2].className).toContain('ring-2');
+  });
+
+  it('QE44 F1: host thẻ câu mang scroll-mt-36 để bấm ô footer không bị header dính che @390', () => {
+    setup(true);
+    const hosts = [...el.querySelectorAll('app-question-view[data-step-id]')] as HTMLElement[];
+    expect(hosts).toHaveLength(24);
+    for (const h of hosts) {
+      expect(h.className).toContain('scroll-mt-36');
+    }
   });
 
   it('thẻ câu: điểm x/y từng câu, 23 khối giải đáp (câu 6 không có lời giải), 2 câu Đúng/Sai', () => {
