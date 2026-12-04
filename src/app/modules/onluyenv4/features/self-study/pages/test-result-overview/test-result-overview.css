@@ -328,12 +328,20 @@
   color: #6b7280;
 }
 
-/* 4 box pastel — nền var(--sb), cạnh dưới đặc 0 4px 0 var(--sh). */
+/* 4 box pastel — nền var(--sb), cạnh dưới đặc 0 4px 0 var(--sh).
+   Responsive (user chốt 2026-12-04, màn chuẩn 1280): 2 cột dưới lg (1024px),
+   4 cột từ lg trở lên. Khối ≤600px đã 2 cột trong media dưới — giữ nguyên. */
 .stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 12px;
   margin-top: 20px;
+}
+
+@media (min-width: 1024px) {
+  .stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 .stat {

@@ -48,6 +48,36 @@ describe('TestResultOverview', () => {
 
   afterEach(() => fixture?.destroy());
 
+  /** Nộp chỉ 1 câu Đúng/Sai đúng một phần: câu 23 (Phần 2) đúng 2/4 ý
+    (đáp án đúng a=T b=F c=T d=T), còn lại bỏ qua — để kiểm bar theo % điểm. */
+  function setupTfPartial(): void {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      imports: [TestResultOverview],
+      providers: [
+        provideZonelessChangeDetection(),
+        provideRouter([]),
+        {
+          provide: ActivatedRoute,
+          useValue: { snapshot: { paramMap: convertToParamMap({ testId: TEST_ID }) } },
+        },
+      ],
+    });
+    router = TestBed.inject(Router);
+    vi.spyOn(router, 'navigate').mockResolvedValue(true);
+    const store = TestBed.inject(TestSessionStore);
+    store.start(TEST_ID);
+    store.answerTrueFalse(`${TEST_ID}~22`, 'a', true); // đúng
+    store.answerTrueFalse(`${TEST_ID}~22`, 'b', false); // đúng (b đúng là Sai)
+    store.answerTrueFalse(`${TEST_ID}~22`, 'c', false); // sai (c đúng là Đúng)
+    store.answerTrueFalse(`${TEST_ID}~22`, 'd', false); // sai (d đúng là Đúng)
+    store.submit(TEST_ID);
+    fixture = TestBed.createComponent(TestResultOverview);
+    cmp = fixture.componentInstance;
+    el = fixture.nativeElement;
+    fixture.detectChanges();
+  }
+
   /** `cheer`/`scoreColor`/`stars` là computed protected — đọc qua cast. */
   const cheer = () => (cmp as unknown as { cheer: () => string }).cheer();
   const scoreColor = () =>
@@ -177,6 +207,64 @@ describe('TestResultOverview', () => {
       },
       { timeout: 5000, interval: 50 },
     );
+  });
+
+  it('lưới 4 box: 2 cột dưới lg (1024px), 4 cột từ lg trở lên (user chốt 2026-12-04, màn chuẩn 1280)', () => {
+    setup(true);
+    // jsdom không tính layout theo viewport nên đọc thẳng text CSS của component
+    // (TestBed chèn style vào <head> — như test getComputedStyle ở trên đã dùng).
+    // Chỉ lấy 1 bản style chứa `.stats`: mỗi lần setup() chèn thêm 1 bản giống hệt.
+    const styleEl = [...document.querySelectorAll('style')].find((s) =>
+      (s.textContent ?? '').includes('.stats'),
+    );
+    const css = (styleEl?.textContent ?? '').replace(/\s+/g, '');
+    // Quy tắc gốc của `.stats` (khối đầu tiên): 2 cột, không phải 4.
+    const statsRule = css.match(/\.stats\[[^\]]*\]\{[^}]*\}/)?.[0] ?? '';
+    expect(statsRule).toContain('grid-template-columns:repeat(2,1fr)');
+    expect(statsRule).not.toContain('repeat(4,1fr)');
+    // Chỉ trong @media (min-width: 1024px) `.stats` mới 4 cột.
+    expect(css).toMatch(
+      /@media\(min-width:1024px\)\{\.stats\[[^\]]*\]\{grid-template-columns:repeat\(4,1fr\);?\}\}/,
+    );
+  });
+
+  it('thanh tiến độ từng phần chỉ % ĐIỂM đạt được (user 2026-12-04): TF đúng 2/4 ý → bar 25%, không phải 0% số câu đúng', () => {
+    setupTfPartial();
+    type Stat = {
+      earned: number;
+      total: number;
+      correct: number;
+      wrong: number;
+      unanswered: number;
+      barPercent: number;
+    };
+    const stats = (
+      cmp as unknown as { sectionStats: () => Stat[] }
+    ).sectionStats();
+    expect(stats).toHaveLength(2);
+    // Phần 1: bỏ qua hết → 0/44, bar 0%.
+    expect(stats[0]).toMatchObject({
+      earned: 0,
+      total: 44,
+      correct: 0,
+      wrong: 0,
+      unanswered: 22,
+      barPercent: 0,
+    });
+    // Phần 2: câu 23 đúng 2/4 ý = 1/2 câu × 2 điểm = 1 điểm; câu 24 bỏ qua.
+    // Số câu đúng = 0 (Đúng/Sai chỉ đúng khi đủ 4 ý) nhưng % điểm = 1/4 = 25%.
+    expect(stats[1]).toMatchObject({
+      earned: 1,
+      total: 4,
+      correct: 0,
+      wrong: 1,
+      unanswered: 1,
+      barPercent: 25,
+    });
+    // Chỉ số điểm hiển thị "1/4" ở hàng Phần 2.
+    const rows = [...el.querySelectorAll('tbody tr')];
+    expect(rows).toHaveLength(2);
+    expect(rows[1].querySelector('.p-pt')?.textContent?.trim()).toBe('1/4');
   });
 
   it('đề 1 phần: không có bảng kết quả theo phần, mascot low (<5)', async () => {
