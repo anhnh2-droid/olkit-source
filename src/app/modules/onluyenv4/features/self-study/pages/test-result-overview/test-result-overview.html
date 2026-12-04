@@ -184,13 +184,15 @@
       </div>
 
       <!-- Bảng theo phần — CHỈ khi đề nhiều phần. KHÔNG tiêu đề bảng; cột
-        Phần thi | Đúng | Sai | Bỏ qua (bỏ cột "Tổng số câu" theo file). -->
+        Phần thi | Điểm | Đúng | Sai | Bỏ qua (cột "Điểm" chứa thanh tiến độ
+        + chỉ số "x/y", user 2026-12-04). -->
       @if (multiSection()) {
         <div class="table-box" aria-label="Kết quả theo từng phần">
           <table class="num">
             <thead>
               <tr>
                 <th scope="col">Phần thi</th>
+                <th scope="col" class="c">Điểm</th>
                 <th scope="col" class="c">Đúng</th>
                 <th scope="col" class="c">Sai</th>
                 <th scope="col" class="c">Bỏ qua</th>
@@ -200,14 +202,14 @@
               @for (s of sectionStats(); track s.id; let i = $index) {
                 <tr class="row" [style.--i]="i">
                   <td class="name">
-                    <div class="p-line">
-                      <span class="p-name">{{ s.name }}</span>
-                      <div class="p-prog">
-                        <div class="p-bar">
-                          <i [style.width.%]="barsShown() ? s.barPercent : 0"></i>
-                        </div>
-                        <span class="p-pt">{{ fmtNum(s.earned10) }}/{{ fmtNum(s.weight) }}</span>
+                    <span class="p-name">{{ s.name }}</span>
+                  </td>
+                  <td class="c pts" data-l="Điểm">
+                    <div class="p-prog">
+                      <div class="p-bar">
+                        <i [style.width.%]="barsShown() ? s.barPercent : 0"></i>
                       </div>
+                      <span class="p-pt">{{ fmtNum(s.earned10) }}/{{ fmtNum(s.weight) }}</span>
                     </div>
                   </td>
                   <td class="c ok" data-l="Đúng">{{ s.correct }}</td>

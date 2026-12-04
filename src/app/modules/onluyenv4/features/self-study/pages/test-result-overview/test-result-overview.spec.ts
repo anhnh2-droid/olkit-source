@@ -132,25 +132,23 @@ describe('TestResultOverview', () => {
     // Bảng là <table> thường (Stitch SC05), không còn ol-table.
     const rows = [...el.querySelectorAll('tbody tr')];
     expect(rows).toHaveLength(2);
-    // Tiêu đề cột mới (file index.html 2026-11-26): bỏ cột Tổng số câu,
-    // cột "Chưa làm" đổi thành "Bỏ qua".
+    // Tiêu đề cột (user 2026-12-04): tách cột "Điểm" riêng cho thanh tiến
+    // độ + chỉ số "x/y"; cột "Phần thi" chỉ còn tên phần. Thứ tự:
+    // Phần thi | Điểm | Đúng | Sai | Bỏ qua.
     const headers = [...el.querySelectorAll('thead th')].map((h) => h.textContent?.trim());
-    expect(headers).toEqual(['Phần thi', 'Đúng', 'Sai', 'Bỏ qua']);
-    // Angular lược whitespace giữa các element trong template nên
-    // textContent của ô Phần thi nối liền "Phần 1" + "0,27/6" — đọc tên phần
-    // và chỉ số điểm riêng rồi nối bằng khoảng trắng.
+    expect(headers).toEqual(['Phần thi', 'Điểm', 'Đúng', 'Sai', 'Bỏ qua']);
+    // Thanh + chỉ số điểm nằm trong ô cột Điểm, KHÔNG còn trong ô tên phần.
     const cells = (r: Element): string[] =>
-      [...r.querySelectorAll('td')].map((c) => {
-        const name = c.querySelector('.p-name');
-        const pt = c.querySelector('.p-pt');
-        if (name && pt) return `${name.textContent?.trim()} ${pt.textContent?.trim()}`;
-        return (c.textContent ?? '').replace(/\s+/g, ' ').trim();
-      });
-    // Chỉ số điểm "đạt/tổng" gắn cuối thanh trong ô Phần thi (Q13) — thang 10
-    // có trọng số (user chốt 2026-12-04): Phần 1 = 0,27/6 (2/44 điểm thô × 6),
+      [...r.querySelectorAll('td')].map((c) => (c.textContent ?? '').replace(/\s+/g, ' ').trim());
+    expect(rows[0].querySelector('td.name .p-pt')).toBeNull();
+    expect(rows[0].querySelector('td.name .p-bar')).toBeNull();
+    expect(rows[0].querySelector('td.pts .p-bar')).not.toBeNull();
+    expect(rows[0].querySelector('td.pts')?.getAttribute('data-l')).toBe('Điểm');
+    // Chỉ số điểm "đạt/tổng" trong cột Điểm (Q13) — thang 10 có trọng số
+    // (user chốt 2026-12-04): Phần 1 = 0,27/6 (2/44 điểm thô × 6),
     // 22 câu; Phần 2 = 0/4, 2 câu.
-    expect(cells(rows[0])).toEqual(['Phần 1 0,27/6', '1', '1', '20']);
-    expect(cells(rows[1])).toEqual(['Phần 2 0/4', '0', '0', '2']);
+    expect(cells(rows[0])).toEqual(['Phần 1', '0,27/6', '1', '1', '20']);
+    expect(cells(rows[1])).toEqual(['Phần 2', '0/4', '0', '0', '2']);
     // Hàng điểm theo file index.html: cúp + "Điểm của bạn", điểm lớn,
     // kẻ mỏng dưới hàng; màu điểm theo mốc qua biến --tone (0.27 < 5 → đỏ).
     const scoreRow = el.querySelector('[aria-label="Điểm của bạn"]') as HTMLElement;
