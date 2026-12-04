@@ -312,4 +312,33 @@ describe('DocPlaygroundComponent', () => {
       expect(pg().generatedCode().length).toBeLessThan(lengthWithDefaults);
     });
   });
+  /**
+   * `twoWayWhen`: prop là `model()` mà component tự ghi ngược (ví dụ
+   * `multiple` khi bật `multipleToggle`) thì mã mẫu phải là `[(multiple)]`,
+   * không phải `[multiple]="false"` — copy về sẽ lệch với công tắc trong ô.
+   */
+  describe('twoWayWhen', () => {
+    const CONTROLS: PlaygroundControl[] = [
+      { name: 'multiple', type: 'boolean', value: false, default: false, twoWayWhen: 'multipleToggle' },
+      { name: 'multipleToggle', type: 'boolean', value: false, default: false },
+    ];
+
+    it('control điều kiện tắt thì vẫn sinh một chiều', () => {
+      setInputs({ tag: 'ol-select', controls: CONTROLS });
+      const html = pg().generatedCode();
+      expect(html).toContain('[multiple]="false"');
+      expect(html).not.toContain('[(multiple)]');
+    });
+
+    it('control điều kiện bật thì sinh [(multiple)], kể cả khi showDefaults tắt', () => {
+      setInputs({ tag: 'ol-select', controls: CONTROLS });
+      pg().showDefaults.set(false);
+      pg().setValue('multipleToggle', true);
+      fixture.detectChanges();
+      const html = pg().generatedCode();
+      expect(html).toContain('[(multiple)]="multiple"');
+      expect(html).toContain('[multipleToggle]="true"');
+      expect(html).not.toContain('[multiple]=');
+    });
+  });
 });

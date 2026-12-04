@@ -12,7 +12,7 @@ import {
   effect,
 } from '@angular/core';
 import { OlTooltip, type OlTooltipPosition, type OlTooltipTheme } from './tooltip.component';
-import { OlPositioningService } from '@edmicro/olkit/core';
+import { OlOverlayContainer, OlPositioningService } from '@edmicro/olkit/core';
 
 /**
  * Tooltip Directive
@@ -39,6 +39,7 @@ export class OlTooltipDirective implements OnDestroy {
   private readonly appRef: ApplicationRef;
   private readonly injector: EnvironmentInjector;
   private readonly positioningService: OlPositioningService;
+  private readonly overlayContainer: OlOverlayContainer;
 
   /** Tooltip content */
   readonly olTooltip = input.required<string>();
@@ -97,6 +98,7 @@ export class OlTooltipDirective implements OnDestroy {
 
 
     this.positioningService = inject(OlPositioningService);
+    this.overlayContainer = inject(OlOverlayContainer);
     // Setup event listeners
     this.setupListeners();
 
@@ -281,8 +283,25 @@ export class OlTooltipDirective implements OnDestroy {
     this.tooltipElement = this.tooltipComponent.location.nativeElement
       .firstElementChild as HTMLElement;
 
-    // Append to body
-    document.body.appendChild(this.tooltipElement);
+    // Vào `.ol-overlay-container` chứ không thẳng `<body>`: panel select,
+    // modal… nằm trong container đó (z-index 1000 trở lên), còn `z-tooltip`
+    // chỉ là 90 — tooltip trên phần tử BÊN TRONG một lớp nổi bị vẽ dưới lớp
+    // ấy, không thấy được. Cấp `nextZIndex()` để nó luôn trên lớp mở trước.
+    //
+    // Không dùng `attach()`: nó ghi lại cha cũ (ở đây là host
+    // `ol-tooltip-internal` chưa gắn vào trang) và hoàn tác bằng cách trả về
+    // đó — tooltip phải bị gỡ hẳn, việc `destroyTooltip()` vẫn làm.
+    //
+    // `width: max-content`: container rộng 0px, phần tử `absolute` co theo
+    // khối chứa đó nên chữ bị bẻ dòng ở từng từ. `max-w-xs` vẫn là trần.
+    // `pointer-events: auto` vì container tắt chúng — giữ như khi ở `<body>`
+    // (chọn được chữ, không bấm xuyên tooltip).
+    Object.assign(this.tooltipElement.style, {
+      width: 'max-content',
+      pointerEvents: 'auto',
+      zIndex: String(this.overlayContainer.nextZIndex()),
+    });
+    this.overlayContainer.getContainer().appendChild(this.tooltipElement);
 
     // Set ARIA attribute on host element
     this.renderer.setAttribute(this.elementRef.nativeElement, 'aria-describedby', this.tooltipId);
@@ -355,7 +374,10 @@ export class OlTooltipDirective implements OnDestroy {
       ? (floatingElement.querySelector('[class*="rotate-45"]') as HTMLElement)
       : undefined;
 
-    // Initial positioning
+    // Initial positioning. Strategy `absolute` của service vẫn đúng trong
+    // container `fixed` ở 0,0: Floating UI tính theo offsetParent (chính
+    // container) nên ra toạ độ viewport, và `autoUpdate` tính lại khi cuộn —
+    // giống `trackOverlayPosition` cho panel.
     const coordinates = await this.positioningService.computeAndApply(
       referenceElement,
       floatingElement,

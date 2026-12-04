@@ -238,6 +238,36 @@
               >
             }
           }
+          <!--
+            CÔNG TẮC "CHỌN NHIỀU" (`multipleToggle`) — chỉ bên CON, vì đa chọn chỉ
+            áp cho bên con. Đứng NGOÀI `@if (multiple())`: lật chế độ không dựng
+            lại nó, focus ở yên trên công tắc. Nút `<button>` thường, Tab tới được
+            như nút × của chip; `click` chặn nổi bọt để không mở/đóng danh sách,
+            phím trên nó `onKeyDown` bỏ qua (xem đó).
+
+            Rãnh tắt dùng `bg-neutral-quaternary`, không `bg-neutral-tertiary`:
+            tertiary trùng nền focus-visible của trigger.
+          -->
+          @if (multipleToggle()) {
+            <button
+              type="button"
+              role="switch"
+              [attr.aria-checked]="multiple()"
+              [attr.aria-label]="multipleToggleText()"
+              [olTooltip]="multipleToggleTooltip()"
+              [disabled]="disabled()"
+              (click)="toggleMultiple(); $event.stopPropagation()"
+              class="relative inline-flex h-4 w-7 shrink-0 items-center rounded-full p-0.5 transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-subtle disabled:cursor-not-allowed disabled:opacity-50"
+              [class.cursor-pointer]="!disabled()"
+              [class.bg-brand]="multiple()"
+              [class.bg-neutral-quaternary]="!multiple()"
+            >
+              <span
+                class="size-3 rounded-full bg-white shadow-xs transition-transform"
+                [class.translate-x-3]="multiple()"
+              ></span>
+            </button>
+          }
           <!-- MỘT ô điều khiển đổi vai xoá / chevron, không xếp cạnh nhau — cùng lối `ol-select`. -->
           @if (clearable() && hasChild() && !disabled()) {
             <button

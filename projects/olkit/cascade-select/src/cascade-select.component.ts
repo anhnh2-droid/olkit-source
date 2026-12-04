@@ -17,6 +17,7 @@ import {
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { OlOverlayContainer, stripDiacritics, trackOverlayPosition } from '@edmicro/olkit/core';
+import { OlTooltipDirective } from '@edmicro/olkit/tooltip';
 import {
   FIELD_MIN_HEIGHT,
   FIELD_PADDING_END,
@@ -74,7 +75,7 @@ function isEmpty(v: unknown): boolean {
 @Component({
   selector: 'ol-cascade-select',
   standalone: true,
-  imports: [OlIcon, OlFieldLabel, OlFieldFrame],
+  imports: [OlIcon, OlFieldLabel, OlFieldFrame, OlTooltipDirective],
   templateUrl: './cascade-select.component.html',
   host: {
     class: 'block w-full',
@@ -123,8 +124,17 @@ export class OlCascadeSelect implements ControlValueAccessor {
    *
    * Bật thì `value` / giá trị form là mảng, bấm một mục là bật/tắt nó và panel
    * GIỮ MỞ để chọn tiếp — cùng lối đa chọn của `ol-select`.
+   *
+   * Hai chiều qua `[(multiple)]`: công tắc `multipleToggle` trong trigger con
+   * đổi được nó. Chỉ công tắc mới đổi kiểu giá trị form (mảng ↔ một giá trị);
+   * nơi gọi tự đặt `[multiple]` bằng mã thì phải tự ghi giá trị đúng kiểu.
    */
-  readonly multiple = input<boolean>(false);
+  readonly multiple = model<boolean>(false);
+  /** Hiện công tắc "Chọn nhiều" trong trigger CON, ngay trước ô ✕ / ⌄. */
+  readonly multipleToggle = input<boolean>(false);
+  /** Tên đọc (`aria-label`) của công tắc — công tắc không có nhãn chữ. */
+  readonly multipleToggleText = input<string>('Chọn nhiều');
+  readonly multipleToggleTooltip = input<string>('Bật để chọn nhiều mục cùng lúc');
 
   // ── Khung ô ──────────────────────────────────────────────────────
   readonly label = input<string>('');
@@ -552,16 +562,20 @@ export class OlCascadeSelect implements ControlValueAccessor {
     // chọn cha, focus đang ở đâu đó ngoài ô.
     setTimeout(() => {
       if (this.activeSide() !== side) return;
-      const search =
-        this.searchPosition() === 'panel'
-          ? this.panelSearch()
-          : side === 'parent'
-            ? this.parentSearch()
-            : this.childSearch();
-      (search?.nativeElement ?? this.triggerEl(side))?.focus();
+      this.focusSearchOrTrigger(side);
       const i = this.activeIndex();
       if (i >= 0) this.scrollToOption(i);
     });
+  }
+
+  private focusSearchOrTrigger(side: CascadeSide): void {
+    const search =
+      this.searchPosition() === 'panel'
+        ? this.panelSearch()
+        : side === 'parent'
+          ? this.parentSearch()
+          : this.childSearch();
+    (search?.nativeElement ?? this.triggerEl(side))?.focus();
   }
 
   close(): void {
@@ -630,6 +644,40 @@ export class OlCascadeSelect implements ControlValueAccessor {
     this.searchQuery.set('');
   }
 
+  /**
+   * Công tắc "Chọn nhiều" trong trigger con. Chuẩn hoá giá trị NGAY TẠI ĐÂY,
+   * trong thao tác của người dùng — không làm trong `effect`, vì như thế là
+   * `onChange` phát ra từ `effect`.
+   *
+   * Panel giữ nguyên trạng thái (mở vẫn mở, đóng vẫn đóng); về đơn chọn thì
+   * lần chọn kế tiếp mới đóng (`selectItem` rẽ nhánh theo `multiple()`).
+   */
+  toggleMultiple(): void {
+    if (this.disabled()) return;
+    const next = !this.multiple();
+    // Đọc TRƯỚC khi lật: `selectedValues()` phụ thuộc `multiple()`.
+    const v = this.value();
+    const first = this.selectedValues()[0];
+    this.multiple.set(next);
+    // Đã là mảng (nơi gọi đổi `[multiple]` bằng mã mà không ghi lại giá trị)
+    // thì giữ nguyên, không bọc thành mảng lồng mảng.
+    if (next) this.setValue(Array.isArray(v) ? v : isEmpty(v) ? [] : [v]);
+    else this.setValue(first ?? null);
+
+    // Ô tìm inline của bên con nằm ở hai nhánh `@if (multiple())` khác nhau:
+    // lật chế độ là dựng LẠI ô đó, nếu nó đang giữ focus thì focus rơi về
+    // `<body>`. Chỉ trả focus khi nó THẬT SỰ rơi: bấm/gõ chính công tắc thì
+    // focus đang ở công tắc và phải ở yên đó. (Safari không focus nút khi bấm
+    // chuột — focus rời ô tìm về `<body>`, nhánh này đưa nó lại ô tìm.)
+    if (this.activeSide() === 'child') {
+      setTimeout(() => {
+        const active = document.activeElement;
+        const lost = !active || active === document.body || !active.isConnected;
+        if (lost && this.activeSide() === 'child') this.focusSearchOrTrigger('child');
+      });
+    }
+  }
+
   private setValue(v: any): void {
     this.value.set(v);
     this.onChange(v);
@@ -648,6 +696,11 @@ export class OlCascadeSelect implements ControlValueAccessor {
   // ── Bàn phím ─────────────────────────────────────────────────────
   onKeyDown(e: KeyboardEvent, side: CascadeSide): void {
     if (this.disabled()) return;
+    // Phím gõ trên NÚT nằm trong trigger (công tắc, × của chip, ✕ xoá) là của
+    // nút đó: Space/Enter để trình duyệt kích `click` của nút — `preventDefault`
+    // ở đây sẽ nuốt mất cú kích ấy. Chỉ Tab (đóng panel lơ lửng khi rời ô) và
+    // Escape (đường lui) vẫn đi tiếp.
+    if (e.target instanceof HTMLButtonElement && e.key !== 'Tab' && e.key !== 'Escape') return;
     const isOpen = this.activeSide() === side;
 
     switch (e.key) {

@@ -234,9 +234,37 @@
         theo mép SVG — thứ mắt người nhìn thấy.
       -->
           <div
-            class="absolute inset-y-0 inset-e-0 flex items-center justify-end"
+            class="absolute inset-y-0 inset-e-0 flex items-center justify-end gap-2"
             [class]="controlPadClass()"
           >
+            <!--
+              Công tắc "Chọn nhiều" đứng NGOÀI mọi nhánh @if theo `multiple()`:
+              lật chế độ mà dựng lại nút là mất focus. Nút thật nên Tab tới được
+              như nút × của thẻ; Enter/Space để nút tự kích hoạt (`onKeyDown`
+              bỏ qua). `stopPropagation` để không mở/đóng panel; `mousedown`
+              chặn mặc định để focus ở lại ô tìm khi panel đang mở.
+            -->
+            @if (multipleToggle()) {
+              <button
+                type="button"
+                role="switch"
+                data-ol-multiple-toggle
+                [attr.aria-checked]="multiple()"
+                [attr.aria-label]="multipleToggleText()"
+                [olTooltip]="multipleToggleTooltip()"
+                [disabled]="disabled() || readonly()"
+                (mousedown)="$event.preventDefault()"
+                (click)="toggleMultiple(); $event.stopPropagation()"
+                class="relative inline-flex h-4 w-7 shrink-0 cursor-pointer items-center rounded-full transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-subtle disabled:cursor-not-allowed disabled:opacity-50"
+                [class.bg-brand]="multiple()"
+                [class.bg-neutral-quaternary]="!multiple()"
+              >
+                <span
+                  class="ms-0.5 size-3 rounded-full bg-white shadow-xs transition-transform"
+                  [class.translate-x-3]="multiple()"
+                ></span>
+              </button>
+            }
             @if (loading()) {
               <ol-spinner size="xs" color="brand" />
             } @else if (clearable() && hasContent() && !disabled() && !readonly()) {

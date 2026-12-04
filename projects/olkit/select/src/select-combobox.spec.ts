@@ -2,7 +2,7 @@ import {
   queryOverlay,
   queryAllOverlay,
   overlayTextContent,
-} from '../../shared/testing/overlay-query';
+} from '../../core/src/testing/overlay-query';
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

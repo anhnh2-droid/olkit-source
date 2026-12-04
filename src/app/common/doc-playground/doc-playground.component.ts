@@ -49,6 +49,12 @@ export interface PlaygroundControl {
   /** Control này không sinh ra thuộc tính mà sinh phần tử con vào slot.
    *  Ví dụ slot='leftIcon' -> <ol-icon leftIcon name="..." /> */
   slot?: string;
+  /**
+   * Tên một control boolean. Control đó bật thì prop này sinh thành
+   * `[(name)]="name"` thay vì `[name]="giá trị"` — cho `model()` mà component
+   * tự ghi ngược, ví dụ `multiple` khi bật `multipleToggle`.
+   */
+  twoWayWhen?: string;
 }
 
 /**
@@ -126,11 +132,17 @@ export class DocPlaygroundComponent {
    */
   readonly showDefaults = signal<boolean>(true);
 
+  private isTwoWay(control: PlaygroundControl): boolean {
+    return !!control.twoWayWhen && this.state()[control.twoWayWhen] === true;
+  }
+
   private readonly activeAttrs = computed(() =>
     this.controls()
       .map((c) => ({ control: c, value: this.state()[c.name] }))
       .filter(({ control, value }) => {
         if (value === null || value === undefined) return false;
+        // Hai chiều thì luôn sinh, kể cả đang ở giá trị mặc định.
+        if (this.isTwoWay(control)) return true;
         if (this.showDefaults()) return value !== '' || control.default !== undefined;
         const fallback = control.default ?? (control.type === 'boolean' ? false : '');
         return value !== fallback && value !== '' && value !== undefined;
@@ -144,6 +156,7 @@ export class DocPlaygroundComponent {
     const attrs = active
       .filter(({ control }) => !control.slot)
       .map(({ control, value }) => {
+        if (this.isTwoWay(control)) return `  [(${control.name})]="${control.name}"`;
         if (control.type === 'boolean' || control.type === 'number') {
           return `  [${control.name}]="${value}"`;
         }

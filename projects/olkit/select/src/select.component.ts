@@ -22,11 +22,13 @@ import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { stripDiacritics } from '@edmicro/olkit/core';
 import { OlDropdownState } from '@edmicro/olkit/dropdown';
 import { OlSpinner } from '@edmicro/olkit/spinner';
+import { OlTooltipDirective } from '@edmicro/olkit/tooltip';
 import {
   OlFieldFrame,
   OlFieldLabel,
   FIELD_ICON_RESERVE_START,
   FIELD_ICON_RESERVE_END,
+  FIELD_SWITCH_ICON_RESERVE_END,
   FIELD_PADDING_START,
   FIELD_PADDING_END,
   multiValuePadY,
@@ -142,6 +144,7 @@ let nextSelectId = 0;
     OlFieldFrame,
     OlFieldLabel,
     OlDropdownState,
+    OlTooltipDirective,
   ],
   templateUrl: './select.component.html',
   host: {
@@ -211,7 +214,16 @@ export class OlSelect implements ControlValueAccessor {
   /** Kiểu nhãn nổi — Figma Bordered / With background / Default. */
   readonly floatingVariant = input<FloatingVariant>('outlined');
   readonly placeholder = input<string>('Chọn...');
-  readonly multiple = input<boolean>(false);
+  /**
+   * `model()` để công tắc "Chọn nhiều" trong ô (`multipleToggle`) ghi
+   * ngược ra được: `[(multiple)]`. `[multiple]="x"` vẫn chạy như cũ.
+   */
+  readonly multiple = model<boolean>(false);
+  /** Hiện công tắc "Chọn nhiều" trong ô, ngay trước nút xoá / chevron, để người dùng tự bật/tắt đa chọn. */
+  readonly multipleToggle = input<boolean>(false);
+  /** `aria-label` của công tắc — công tắc không có nhãn chữ hiển thị. */
+  readonly multipleToggleText = input<string>('Chọn nhiều');
+  readonly multipleToggleTooltip = input<string>('Bật để chọn nhiều mục cùng lúc');
   readonly searchable = input<boolean>(true);
   readonly clearable = input<boolean>(true);
   readonly loading = input<boolean>(false);
@@ -455,7 +467,10 @@ export class OlSelect implements ControlValueAccessor {
     const size = this.resolvedSize();
     const start = this.leftIcon() ? FIELD_ICON_RESERVE_START[size] : FIELD_PADDING_START[size];
     const padY = this.multiple() ? ` ${multiValuePadY(this.chipsUnderLabel(), size)}` : '';
-    return `${start} ${FIELD_ICON_RESERVE_END[size]}${padY}`;
+    const end = this.multipleToggle()
+      ? FIELD_SWITCH_ICON_RESERVE_END[size]
+      : FIELD_ICON_RESERVE_END[size];
+    return `${start} ${end}${padY}`;
   });
   /** Chỉ chip mới cần tránh nhãn nổi — chưa có chip thì placeholder phải đúng tâm như đơn chọn. */
   private readonly chipsUnderLabel = computed(
@@ -1118,6 +1133,25 @@ export class OlSelect implements ControlValueAccessor {
     this.cleared.emit();
   }
 
+  /**
+   * Công tắc "Chọn nhiều" trong ô: lật `multiple` và đổi dạng giá trị cho
+   * khớp — bật: `v` → `[v]` (trống → `[]`); tắt: giữ mục ĐẦU (trống → `null`).
+   *
+   * Chỉ chạy từ cú bấm của người dùng, không đặt trong `effect`: chuẩn hoá ở
+   * effect là phát `onChange` mỗi khi nơi gọi đổi `[multiple]` từ code.
+   *
+   * KHÔNG đóng panel ở cả hai chiều — người dùng cần thấy chế độ đã đổi. Ở chế
+   * độ đơn, lần chọn kế tiếp tự đóng vì `shouldClose()` theo `multiple()`.
+   */
+  toggleMultiple(): void {
+    if (this.disabled() || this.readonly()) return;
+    const next = !this.multiple();
+    // Đọc TRƯỚC khi lật: `selectedValues()` diễn giải `value` theo `multiple()`.
+    const current = this.selectedValues();
+    this.multiple.set(next);
+    this.setValue(next ? [...current] : (current[0] ?? null));
+  }
+
   private setValue(v: any): void {
     this.value.set(v);
     this.onChange(v);
@@ -1128,6 +1162,9 @@ export class OlSelect implements ControlValueAccessor {
   // ── Bàn phím ─────────────────────────────────────────────────────
   onKeyDown(e: KeyboardEvent): void {
     if (this.disabled() || this.readonly()) return;
+    // Enter/Space trên công tắc là để nút tự kích hoạt (→ `click` → lật chế độ).
+    // Không chặn ở đây thì nhánh Enter/Space dưới `preventDefault` + mở panel.
+    if ((e.key === 'Enter' || e.key === ' ') && this.isMultipleSwitch(e.target)) return;
     const ds = this.selectableItems();
 
     switch (e.key) {
@@ -1178,6 +1215,10 @@ export class OlSelect implements ControlValueAccessor {
         }
         break;
     }
+  }
+
+  private isMultipleSwitch(target: EventTarget | null): boolean {
+    return target instanceof Element && target.hasAttribute('data-ol-multiple-toggle');
   }
 
   private moveActive(step: 1 | -1, total: number): void {

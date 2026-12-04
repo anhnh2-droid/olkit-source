@@ -156,6 +156,17 @@ export const FIELD_CLEAR_RESERVE_END: Record<FieldSize, string> = {
 };
 
 /**
+ * Như `FIELD_ICON_RESERVE_END` nhưng cụm cuối ô có thêm công tắc 28px (`w-7`)
+ * đứng trước icon 16px: lề cỡ + 28 + 8 + 16 + 8 = 70 / 72 / 74 / 76.
+ */
+export const FIELD_SWITCH_ICON_RESERVE_END: Record<FieldSize, string> = {
+  sm: 'pe-17.5',
+  base: 'pe-18',
+  lg: 'pe-18.5',
+  xl: 'pe-19',
+};
+
+/**
  * Như `FIELD_ICON_RESERVE_START` nhưng cho icon lịch của datepicker, vốn to
  * theo cỡ ô (14 / 16 / 20 / 20px): lề cỡ + icon + 8px = 32 / 36 / 42 / 44.
  */
