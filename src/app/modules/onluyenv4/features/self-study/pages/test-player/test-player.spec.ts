@@ -263,4 +263,15 @@ describe('TestPlayer', { timeout: 20_000 }, () => {
     expect(el.textContent).toContain('Không tìm thấy bài kiểm tra');
     expect(await cmp.canLeave()).toBe(true);
   });
+
+  it('khối câu hỏi có lề trái 16px ở 768–1279 (user chốt 2026-12-04): md:ps-4, bỏ từ xl=1280', () => {
+    setup();
+    // Shell (main-layout) cho p-4 hai bên dưới md và md:ps-0 từ md trở lên —
+    // nên ở 768–1279 thẻ câu sát mép trái; wrapper tự bù ps-4, bỏ từ xl
+    // (từ 1280 khối max-w-5xl đã căn giữa). Dưới 768 shell đã có lề 16px.
+    const wrap = el.querySelector('.max-w-5xl') as HTMLElement;
+    expect(wrap).not.toBeNull();
+    expect(wrap.className).toContain('md:ps-4');
+    expect(wrap.className).toContain('xl:ps-0');
+  });
 });

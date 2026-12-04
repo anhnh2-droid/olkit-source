@@ -24,7 +24,10 @@
       (toggleFullscreen)="toggleFullscreen()"
     />
 
-    <div class="@container mx-auto flex w-full max-w-5xl flex-col gap-4">
+    <!-- Khối câu hỏi: lề trái 16px ở 768–1279 (md:ps-4, bỏ từ xl=1280 vì đã căn
+      giữa theo max-w-5xl). Dưới 768 shell đã cho p-4 hai bên; trên 1280 không đổi.
+      (user chốt 2026-12-04: màn chuẩn 1280, layout 1280 = 1440) -->
+    <div class="@container mx-auto flex w-full max-w-5xl flex-col gap-4 md:ps-4 xl:ps-0">
       <div class="relative flex flex-col gap-4 pb-20">
         <app-exam-watermark />
 
