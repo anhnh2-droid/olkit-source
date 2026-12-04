@@ -482,22 +482,12 @@ tr.row {
   }
 }
 
-/* Ô đầu: tên phần + thanh tiến độ + điểm "x/y".
- * LƯU Ý cascade trong file: lớp "bảng gọn" đặt `.p-prog{flex-basis:100%}`
- * nhưng lớp sau "thanh tiến độ thẳng hàng" đặt `.p-prog{flex:1}` (flex-basis
- * 0%) — lớp sau thắng nên thanh KHÔNG xuống dòng mà nằm cùng hàng với tên
- * phần (khớp ảnh render file ở 390). Giữ đúng thứ tự này khi sửa. */
-.p-line {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
+/* Cột "Phần thi" chỉ còn tên phần; cột "Điểm" chứa thanh tiến độ + điểm
+ * "x/y" (user 2026-12-04). Thanh nằm trong ô riêng nên không còn `.p-line`
+ * bọc tên + thanh như trước. */
 .p-name {
   font-weight: 600;
   white-space: nowrap;
-  flex: none;
-  width: 190px;
 }
 
 .p-prog {
@@ -704,13 +694,10 @@ td.skip {
     color: #6b7280;
   }
 
-  .p-line {
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .p-name {
-    width: auto;
+  /* Ô Điểm chiếm trọn hàng (nhãn "Điểm" từ data-l như các ô số khác) để
+   * thanh tiến độ đủ dài; 3 ô Đúng/Sai/Bỏ qua xếp 3 cột bên dưới. */
+  .table-box td.pts {
+    grid-column: 1 / -1;
   }
 
   .p-prog {
