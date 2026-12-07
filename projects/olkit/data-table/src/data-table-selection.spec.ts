@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { OlDataTable } from './data-table.component';
 import { OL_DATA_TABLE_TEMPLATES } from './data-table-templates';
 import type {
@@ -54,8 +54,10 @@ function deferred<T>() {
       (selectionChange)="changes.push($event)"
       (rowClick)="clicks.push($event)"
     >
-      <ng-template olDataTableBulkActions let-rows let-count="count">
-        <button type="button" class="bulk-delete">Xoá {{ count }} / {{ rows.length }}</button>
+      <ng-template olDataTableBulkActions let-rows let-keys="keys" let-count="count">
+        <button type="button" class="bulk-delete">
+          Xoá {{ count }} / {{ rows.length }} / {{ keys.join(',') }}
+        </button>
       </ng-template>
     </ol-data-table>
   `,
@@ -93,6 +95,12 @@ describe('OlDataTable — chọn nhiều', () => {
   const selectAllButton = () =>
     el.querySelector('[data-ol-data-table-select-all] button') as HTMLButtonElement | null;
   const live = () => el.querySelector('[data-ol-data-table-live]')!.textContent!.trim();
+  const bulkDelete = () =>
+    el.querySelector('.bulk-delete')!.textContent!.replace(/\s+/g, ' ').trim();
+  const setContainerWidth = async (width: number) => {
+    (table() as unknown as { containerWidth: { set(v: number): void } }).containerWidth.set(width);
+    await render();
+  };
   const clickRowCell = (i: number) =>
     (bodyRows()[i].querySelectorAll('td')[1] as HTMLElement).click();
 
@@ -141,7 +149,7 @@ describe('OlDataTable — chọn nhiều', () => {
     expect(bulkBar()!.textContent).toContain('Đã chọn 1');
     expect(live()).toBe('Đã chọn 1 dòng');
     // Template hàng loạt nhận rows + count.
-    expect(el.querySelector('.bulk-delete')!.textContent!.trim()).toBe('Xoá 1 / 1');
+    expect(el.querySelector('.bulk-delete')!.textContent!.trim()).toBe('Xoá 1 / 1 / 2');
   });
 
   it('bấm ô chọn KHÔNG phát rowClick', async () => {
@@ -349,6 +357,175 @@ describe('OlDataTable — chọn nhiều', () => {
       rowCheckbox(0).click();
       await render();
       expect(selectAllButton()!.textContent).toContain('Chọn tất cả 12.345');
+    });
+  });
+
+  describe('"Chọn tất cả N" — chờ fetchAll', () => {
+    const startSelectAll = async () => {
+      const pending = deferred<Student[]>();
+      let calls = 0;
+      host.fetchAll.set(() => {
+        calls++;
+        return pending.promise;
+      });
+      rowCheckbox(0).click();
+      await render();
+      const done = table().selectAllMatching();
+      await render();
+      return { pending, done, calls: () => calls };
+    };
+
+    it('bấm "Bỏ chọn" lúc đang chờ: kết quả về KHÔNG chọn lại hết', async () => {
+      const { pending, done } = await startSelectAll();
+      table().clearSelection();
+      await render();
+      const emits = host.changes.length;
+      pending.resolve(makeRows(6));
+      await done;
+      await render();
+      expect(host.selectedKeys()).toEqual([]);
+      expect(host.changes.length).toBe(emits);
+      expect(bulkBar()).toBeNull();
+    });
+
+    it('chọn thêm dòng lúc đang chờ: giữ thao tác mới, bỏ kết quả', async () => {
+      const { pending, done } = await startSelectAll();
+      rowCheckbox(1).click();
+      await render();
+      pending.resolve(makeRows(6));
+      await done;
+      await render();
+      expect(host.selectedKeys()).toEqual([1, 2]);
+    });
+
+    it('sang trang (rows đổi) lúc đang chờ: bỏ kết quả', async () => {
+      const { pending, done } = await startSelectAll();
+      host.rows.set(makeRows(3, 4));
+      await render();
+      pending.resolve(makeRows(6));
+      await done;
+      await render();
+      expect(host.selectedKeys()).toEqual([1]);
+    });
+
+    it('gọi lại khi đang chạy: trả CHÍNH Promise đang chạy, fetchAll một lần', async () => {
+      const { pending, done, calls } = await startSelectAll();
+      const again = table().selectAllMatching();
+      expect(again).toBe(done);
+      expect(calls()).toBe(1);
+      pending.resolve(makeRows(6));
+      await again;
+      await render();
+      expect(host.selectedKeys()).toEqual([1, 2, 3, 4, 5, 6]);
+      // Xong rồi thì lần gọi sau chạy mới.
+      expect(table().selectAllMatching()).not.toBe(done);
+    });
+
+    it('bảng huỷ lúc đang chờ: không phát, không cảnh báo (NG0953)', async () => {
+      const warn = vi.spyOn(console, 'warn');
+      const { pending, done } = await startSelectAll();
+      const emits = host.changes.length;
+      fixture.destroy();
+      pending.resolve(makeRows(6));
+      await done;
+      expect(host.changes.length).toBe(emits);
+      expect(warn).not.toHaveBeenCalled();
+      warn.mockRestore();
+    });
+  });
+
+  describe('khoá', () => {
+    it('selectedKeys có khoá chưa từng thấy dòng: count/keys theo khoá, rows chỉ dòng đã thấy', async () => {
+      host.selectedKeys.set([1, 99]);
+      await render();
+      expect(el.querySelector('[data-ol-data-table-bulk-count]')!.textContent).toContain(
+        'Đã chọn 2',
+      );
+      expect(bulkDelete()).toBe('Xoá 2 / 1 / 1,99');
+    });
+
+    it('rowKey trùng: chọn cả trang chỉ thêm mỗi khoá một lần, "Đã chọn 2"', async () => {
+      host.total.set(null);
+      host.rows.set([
+        { id: 1, name: 'A', score: 5 },
+        { id: 1, name: 'B', score: 6 },
+        { id: 2, name: 'C', score: 7 },
+      ]);
+      await render();
+      pageCheckbox().click();
+      await render();
+      expect(host.selectedKeys()).toEqual([1, 2]);
+      expect(live()).toBe('Đã chọn 2 dòng');
+      expect(el.querySelector('[data-ol-data-table-bulk-count]')!.textContent).toContain(
+        'Đã chọn 2',
+      );
+      expect(pageCheckbox().checked).toBe(true);
+    });
+
+    it('dòng thiếu khoá: ô chọn bị khoá, cảnh báo một lần, chọn cả trang / tất cả bỏ qua', async () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+      const noKey = (name: string) => ({ name, score: 5 }) as unknown as Student;
+      host.total.set(null);
+      host.mode.set('client');
+      host.rows.set([{ id: 1, name: 'A', score: 5 }, noKey('X'), noKey('Y')]);
+      await render();
+      await render();
+      expect(rowCheckbox(0).disabled).toBe(false);
+      expect(rowCheckbox(1).disabled).toBe(true);
+      expect(rowCheckbox(2).disabled).toBe(true);
+      const missingWarnings = warn.mock.calls.filter((c) => String(c[0]).includes('rowKey'));
+      expect(missingWarnings.length).toBe(1);
+
+      pageCheckbox().click();
+      await render();
+      expect(host.selectedKeys()).toEqual([1]);
+      expect(pageCheckbox().checked).toBe(true);
+
+      // Bấm dòng thiếu khoá khi đang chọn: không chọn được.
+      clickRowCell(1);
+      await render();
+      expect(host.selectedKeys()).toEqual([1]);
+
+      await table().selectAllMatching();
+      await render();
+      expect(host.selectedKeys()).toEqual([1]);
+
+      // Đổi rows vẫn chỉ cảnh báo một lần.
+      host.rows.set([noKey('Z')]);
+      await render();
+      expect(warn.mock.calls.filter((c) => String(c[0]).includes('rowKey')).length).toBe(1);
+      warn.mockRestore();
+    });
+  });
+
+  describe('thanh hàng loạt khối hẹp', () => {
+    it('375px: hàng 1 có "Chọn tất cả" (chữ ngắn, số ở sr-only) + ✕; hàng 2 chỉ nút app, cuộn ngang', async () => {
+      host.fetchAll.set(() => Promise.resolve(makeRows(6)));
+      await setContainerWidth(375);
+      rowCheckbox(0).click();
+      await render();
+      const bar = bulkBar()!;
+      const rowsOfBar = [...bar.children] as HTMLElement[];
+      expect(rowsOfBar.length).toBe(2);
+      const [summary, actions] = rowsOfBar;
+      expect(summary.querySelector('[data-ol-data-table-select-all]')).not.toBeNull();
+      expect(summary.querySelector('[data-ol-data-table-clear-selection]')).not.toBeNull();
+      const selectAll = selectAllButton()!;
+      expect(selectAll.textContent!.replace(/\s+/g, ' ').trim()).toBe('Chọn tất cả 6');
+      expect(selectAll.querySelector('.sr-only')!.textContent!.trim()).toBe('6');
+      expect(actions.hasAttribute('data-ol-data-table-bulk-actions')).toBe(true);
+      expect(actions.querySelector('[data-ol-data-table-select-all]')).toBeNull();
+      expect(actions.className).toContain('overflow-x-auto');
+      expect(actions.className).not.toContain('flex-wrap');
+    });
+
+    it('600px: chữ đủ "Chọn tất cả N" (không sr-only)', async () => {
+      host.fetchAll.set(() => Promise.resolve(makeRows(6)));
+      await setContainerWidth(600);
+      rowCheckbox(0).click();
+      await render();
+      expect(selectAllButton()!.querySelector('.sr-only')).toBeNull();
+      expect(selectAllButton()!.textContent).toContain('Chọn tất cả 6');
     });
   });
 });

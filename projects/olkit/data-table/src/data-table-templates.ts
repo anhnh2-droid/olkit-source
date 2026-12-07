@@ -1,5 +1,6 @@
 import { Directive, TemplateRef, inject, input } from '@angular/core';
-import type { DataTableColumn } from './data-table.types';
+import type { ButtonSize } from '@edmicro/olkit/button';
+import type { DataTableColumn, DataTableRowKey } from './data-table.types';
 
 /**
  * Template tuỳ biến đặt trong nội dung `ol-data-table`, bảng gom bằng
@@ -25,15 +26,27 @@ export interface DataTableErrorContext {
   $implicit: string;
 }
 
+/** Cỡ `ol-button` của thanh hàng loạt. */
+export type DataTableBulkButtonSize = Extract<ButtonSize, 'sm' | 'l'>;
+
 export interface DataTableBulkActionsContext<T = any> {
+  /**
+   * Dòng đã chọn mà bảng CÓ dữ liệu: dòng đã từng nằm trong `rows` (hoặc lấy
+   * qua "Chọn tất cả N"). Khoá app tự đặt vào `selectedKeys` mà bảng chưa từng
+   * thấy dòng thì không có ở đây — khi đó `rows.length < count`. Thao tác theo
+   * khoá (xoá, gửi API) dùng `keys`.
+   */
   $implicit: T[];
+  /** MỌI khoá đang chọn (mọi trang), kể cả khoá chưa từng thấy dòng. */
+  keys: DataTableRowKey[];
+  /** Số khoá đang chọn (= `keys.length`) — số hiện ở "Đã chọn N". */
   count: number;
   /**
    * Cỡ `ol-button` thanh đang dùng: `'l'` (48px, ≥ 44px vùng chạm) khi khối
    * hẹp, `'sm'` khi rộng — nút của app trong thanh đặt `[size]="buttonSize"`
    * để cao bằng "Bỏ chọn".
    */
-  buttonSize: 'sm' | 'l';
+  buttonSize: DataTableBulkButtonSize;
 }
 
 export interface DataTableCardActionsContext<T = any> {
@@ -111,7 +124,7 @@ export class OlDataTableError {
   }
 }
 
-/** `<ng-template olDataTableBulkActions let-rows let-count="count" let-size="buttonSize">` — nút trong thanh hàng loạt. */
+/** `<ng-template olDataTableBulkActions let-rows let-keys="keys" let-count="count" let-size="buttonSize">` — nút trong thanh hàng loạt. */
 @Directive({ selector: 'ng-template[olDataTableBulkActions]', standalone: true })
 export class OlDataTableBulkActions {
   readonly template: TemplateRef<DataTableBulkActionsContext>;

@@ -84,6 +84,11 @@ export class OlDataTableRowMenu {
   readonly opener = input<HTMLElement | null>(null);
   /** Mở bằng bàn phím → đưa tiêu điểm vào mục đầu không bị khoá. */
   readonly autoFocus = input<boolean>(false);
+  /**
+   * Khối hẹp (cảm ứng): mục cao ≥ 44px (Apple HIG) thay vì 36px. Bảng truyền
+   * cùng cờ đã dùng cho ô chọn / nút "⋯".
+   */
+  readonly touch = input<boolean>(false);
   readonly ariaLabel = input<string>('Thao tác');
 
   /** Người dùng chọn một mục không bị khoá. Menu KHÔNG tự đóng. */
@@ -97,8 +102,9 @@ export class OlDataTableRowMenu {
 
   protected readonly open = computed(() => this.anchor() != null && this.items().length > 0);
 
-  protected readonly itemViews = computed<MenuItemView[]>(() =>
-    this.items().map((item, index) => ({
+  protected readonly itemViews = computed<MenuItemView[]>(() => {
+    const touch = this.touch();
+    return this.items().map((item, index) => ({
       item,
       index,
       separatorBefore: !!item.divider && index > 0,
@@ -106,6 +112,8 @@ export class OlDataTableRowMenu {
         // Hình học theo `ol-dropdown-item` (Figma 1149:39652): lề 8px, cao
         // 36px, icon 16px cách chữ 6px, bo 8px, chữ 14px medium.
         'flex w-full items-center gap-1.5 rounded px-2 py-2 text-left text-sm font-medium whitespace-nowrap transition-colors',
+        // Khối hẹp: 36px dưới mức vùng chạm 44px (đo 375px trước sửa: 36px).
+        touch ? 'min-h-11' : '',
         'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand',
         item.disabled
           ? // KHÔNG `pointer-events-none` như `ol-dropdown-item`: mục khoá
@@ -114,9 +122,11 @@ export class OlDataTableRowMenu {
           : item.danger
             ? 'cursor-pointer text-fg-danger hover:bg-danger-soft focus:bg-danger-soft'
             : 'cursor-pointer text-body hover:bg-neutral-tertiary-medium hover:text-heading focus:bg-neutral-tertiary-medium focus:text-heading',
-      ].join(' '),
-    })),
-  );
+      ]
+        .filter(Boolean)
+        .join(' '),
+    }));
+  });
 
   /** Panel đang treo ở overlay container: hàm trả về chỗ cũ. */
   private detachPanel: (() => void) | null = null;
@@ -147,11 +157,10 @@ export class OlDataTableRowMenu {
           return;
         }
         this.setup(panel);
-        this.position(panel, anchor);
-        if (autoFocus && this.focusedFor !== anchor) {
-          this.focusedFor = anchor;
-          this.focusItem(this.firstEnabledIndex());
-        }
+        // Đưa tiêu điểm SAU khi định vị: panel mới bị `visibility: hidden` tới
+        // lúc có toạ độ, mà Chromium bỏ qua `focus()` lên phần tử ẩn — gọi
+        // đồng bộ ở đây thì tiêu điểm kẹt lại ở nút "⋯" / dòng.
+        this.position(panel, anchor, autoFocus && this.focusedFor !== anchor);
       });
     });
 
@@ -240,7 +249,7 @@ export class OlDataTableRowMenu {
     this.closeRequest.emit({ reason, shiftKey });
   }
 
-  private position(panel: HTMLElement, anchor: DataTableMenuAnchor): void {
+  private position(panel: HTMLElement, anchor: DataTableMenuAnchor, focusFirst: boolean): void {
     const token = ++this.positionToken;
     const reference: HTMLElement | VirtualElement = isPoint(anchor)
       ? {
@@ -284,7 +293,19 @@ export class OlDataTableRowMenu {
         visibility: '',
       });
       panel.dataset['placement'] = placement;
+      if (focusFirst && this.open() && this.anchor() === anchor) this.focusFirstFor(anchor);
     });
+  }
+
+  /**
+   * Vào mục đầu không khoá. Chỉ ghi nhớ "đã focus cho neo này" khi tiêu điểm
+   * THẬT SỰ tới mục — lần định vị sau (đổi mục) còn thử lại được.
+   */
+  private focusFirstFor(anchor: DataTableMenuAnchor): void {
+    const element = this.itemElements()[this.firstEnabledIndex()];
+    if (!element) return;
+    element.focus({ preventScroll: true });
+    if (this.document.activeElement === element) this.focusedFor = anchor;
   }
 
   // ---- Bàn phím ----

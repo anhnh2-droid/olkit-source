@@ -303,6 +303,73 @@ for (const width of WIDTHS_2B) {
         await expect(menuPanel(page)).toHaveCount(0);
       });
 
+      test('bàn phím: Enter/↓/Shift+F10 vào menu, ↓↓ Enter chọn đúng mục, Esc trả focus', async ({
+        page,
+      }) => {
+        const table = page.locator('[data-testid="dt-menu"]');
+        const rows = table.locator('tbody ol-table-row');
+        const firstButton = rows.nth(0).locator('[data-ol-data-table-menu-button]');
+        const active = () =>
+          page.evaluate(() => {
+            const el = document.activeElement as HTMLElement | null;
+            return {
+              role: el?.getAttribute('role') ?? null,
+              id: el?.getAttribute('data-item-id') ?? null,
+              disabled: el?.getAttribute('aria-disabled') ?? null,
+              inMenu: !!el?.closest('[data-ol-data-table-row-menu]'),
+            };
+          });
+
+        // Tab từ dòng 1 (dòng bấm được) tới nút "⋯" của nó.
+        await rows.nth(0).scrollIntoViewIfNeeded();
+        await rows.nth(0).focus();
+        await page.keyboard.press('Tab');
+        await expect(firstButton).toBeFocused();
+
+        // Enter trên nút: tiêu điểm vào mục đầu KHÔNG khoá.
+        await page.keyboard.press('Enter');
+        await expect(menuPanel(page)).toBeVisible();
+        await expect.poll(active).toEqual({
+          role: 'menuitem',
+          id: 'view',
+          disabled: null,
+          inMenu: true,
+        });
+        // Vùng chạm mục: ≥ 44px trên khối hẹp.
+        const itemBox = (await menuPanel(page).locator('[role="menuitem"]').first().boundingBox())!;
+        if (width < 768) expect(itemBox.height, 'mục menu cao ≥ 44px').toBeGreaterThanOrEqual(44);
+        else expect(itemBox.height).toBeGreaterThanOrEqual(36);
+
+        // ↓↓ Enter: Xem → Sửa → Chuyển lớp (dòng 1 đang học nên không khoá).
+        await page.keyboard.press('ArrowDown');
+        await page.keyboard.press('ArrowDown');
+        await expect.poll(async () => (await active()).id).toBe('move');
+        await page.keyboard.press('Enter');
+        await expect(menuPanel(page)).toHaveCount(0);
+        await expect(page.getByTestId('dt-menu-status')).toContainText('Chuyển lớp:');
+        await expect(page.getByTestId('dt-menu-status')).toContainText('HS0001');
+        await expect(firstButton).toBeFocused();
+
+        // ↓ trên nút cũng mở và vào mục đầu; Esc → focus về nút.
+        await page.keyboard.press('ArrowDown');
+        await expect.poll(async () => (await active()).id).toBe('view');
+        await page.keyboard.press('Escape');
+        await expect(menuPanel(page)).toHaveCount(0);
+        await expect(firstButton).toBeFocused();
+
+        // Shift+F10 trên dòng: vào menu; Esc → focus về dòng.
+        const row = rows.nth(1);
+        await row.focus();
+        await page.keyboard.press('Shift+F10');
+        await expect(menuPanel(page)).toBeVisible();
+        await expect.poll(async () => (await active()).inMenu).toBe(true);
+        expect((await active()).id).toBe('view');
+        await page.keyboard.press('Escape');
+        await expect(menuPanel(page)).toHaveCount(0);
+        await expect(row).toBeFocused();
+        await expectNoHorizontalOverflow(page);
+      });
+
       test('chọn 2 dòng → thanh hàng loạt; "Chọn tất cả" → 120; vùng chạm; ảnh', async ({
         page,
       }) => {
@@ -390,4 +457,58 @@ for (const width of WIDTHS_2B) {
       });
     });
   }
+}
+
+/**
+ * Thanh hàng loạt trên điện thoại: tối đa 2 hàng (trước sửa ở 390px xếp 3
+ * hàng, cao ~1/4 màn). `SHOT_DIR` có giá trị thì chụp `dt2b-bar-<rộng>.png`.
+ */
+for (const width of [375, 390] as const) {
+  test(`Bảng dữ liệu 2b — thanh hàng loạt ${width}px tối đa 2 hàng, nút ≥ 44px`, async ({
+    page,
+  }) => {
+    const consoleErrors: string[] = [];
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') consoleErrors.push(msg.text());
+    });
+    page.on('pageerror', (err) => consoleErrors.push(err.message));
+    await openDocs(page, width, 'light');
+    const table = page.locator('[data-testid="dt-select"]');
+    const rows = table.locator('tbody ol-table-row');
+    await table.scrollIntoViewIfNeeded();
+    await rows.nth(0).locator('[data-ol-data-table-select-row] label').click();
+    const bar = table.locator('[data-ol-data-table-bulk]');
+    await expect(bar).toBeVisible();
+
+    // Các nút trong thanh (Chọn tất cả, ✕, nút của app): gom hàng theo TÂM
+    // dọc (nút cao khác nhau — ✕ chỉ-icon và nút chữ — nên đỉnh lệch vài px).
+    const buttons = bar.locator('button');
+    const count = await buttons.count();
+    expect(count).toBeGreaterThanOrEqual(4);
+    const centers: number[] = [];
+    for (let i = 0; i < count; i++) {
+      const box = (await buttons.nth(i).boundingBox())!;
+      expect(box.height, `nút ${i} cao ≥ 44px`).toBeGreaterThanOrEqual(44);
+      const center = box.y + box.height / 2;
+      if (!centers.some((c) => Math.abs(c - center) <= 2)) centers.push(center);
+    }
+    expect(centers.length, 'thanh tối đa 2 hàng').toBeLessThanOrEqual(2);
+    // Hàng 1 có "Chọn tất cả" (tên đọc vẫn đủ số) và ✕.
+    const selectAll = bar.locator('[data-ol-data-table-select-all] button');
+    await expect(selectAll).toHaveAccessibleName(/Chọn tất cả 120/);
+    const clear = (await bar.locator('[data-ol-data-table-clear-selection] button').boundingBox())!;
+    const selectAllBox = (await selectAll.boundingBox())!;
+    expect(Math.abs(selectAllBox.y - clear.y), '"Chọn tất cả" cùng hàng ✕').toBeLessThanOrEqual(2);
+    const barBox = (await bar.boundingBox())!;
+    expect(barBox.height, 'thanh ≤ 2 hàng nút').toBeLessThanOrEqual(2 * 48 + 8 + 16 + 2);
+    await expectNoHorizontalOverflow(page);
+
+    const shotDir = process.env['SHOT_DIR'];
+    if (shotDir) {
+      await bar.evaluate((el) => el.scrollIntoView({ block: 'end' }));
+      await page.waitForTimeout(100);
+      await page.screenshot({ path: `${shotDir}/dt2b-bar-${width}.png` });
+    }
+    expect(consoleErrors, 'không lỗi console').toEqual([]);
+  });
 }

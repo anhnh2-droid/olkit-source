@@ -13,6 +13,11 @@
       @if (view.separatorBefore) {
         <div role="separator" class="-mx-2 my-0.5 border-t border-default"></div>
       }
+      <!-- Lý do khoá đọc qua aria-description (luôn có, kể cả lúc vừa focus).
+           Tooltip chỉ gắn aria-describedby SAU khi hiện (trễ 150ms) và gỡ khi
+           ẩn — không dựa vào nó được. Khi cả hai cùng có, tên mô tả tính theo
+           aria-describedby (accname 1.2: describedby thắng description) và hai
+           chuỗi trùng nhau, nên trình đọc vẫn chỉ nghe lý do một lần. -->
       <button
         type="button"
         role="menuitem"

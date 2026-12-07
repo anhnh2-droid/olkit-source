@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { OlDataTable } from './data-table.component';
 import { buildExportTable, normalizeExportValue } from './data-table-export';
 import type {
@@ -190,5 +190,38 @@ describe('OlDataTable — xuất', () => {
     await render();
     await table().requestExport('all');
     expect(host.exports.at(-1)!.rows.length).toBe(7);
+  });
+
+  it("'all' gọi lại khi đang chạy: trả chính Promise, một lần phát, exporting giữ tới khi xong", async () => {
+    let resolve!: (rows: Student[]) => void;
+    let calls = 0;
+    host.fetchAll.set(() => {
+      calls++;
+      return new Promise((r) => (resolve = r));
+    });
+    await render();
+    const first = table().requestExport('all');
+    const second = table().requestExport('all');
+    expect(second).toBe(first);
+    expect(calls).toBe(1);
+    expect(table().exporting()).toBe(true);
+    resolve(makeRows(4));
+    await second;
+    expect(table().exporting()).toBe(false);
+    expect(host.exports.filter((e) => e.scope === 'all').length).toBe(1);
+  });
+
+  it("'all' bảng huỷ lúc đang chờ: không phát, không cảnh báo (NG0953)", async () => {
+    const warn = vi.spyOn(console, 'warn');
+    let resolve!: (rows: Student[]) => void;
+    host.fetchAll.set(() => new Promise((r) => (resolve = r)));
+    await render();
+    const done = table().requestExport('all');
+    fixture.destroy();
+    resolve(makeRows(4));
+    await done;
+    expect(host.exports.length).toBe(0);
+    expect(warn).not.toHaveBeenCalled();
+    warn.mockRestore();
   });
 });

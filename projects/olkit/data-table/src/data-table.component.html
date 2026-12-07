@@ -137,6 +137,7 @@
                       [ariaLabel]="'Chọn dòng ' + view.label"
                       [class]="checkboxClass()"
                       [checked]="selected"
+                      [disabled]="view.missingKey"
                       (checkedChange)="setRowSelected(view, $event)"
                       data-ol-data-table-select-row
                     />
@@ -245,9 +246,8 @@
 
   @if (selectable() && selectedCount() > 0) {
     <!-- Khối rộng: [Đã chọn N][Chọn tất cả N] ……… [nút app][Bỏ chọn].
-         Khối hẹp (cảm ứng): hàng 1 [Đã chọn N] ……… [✕ 44px]; hàng 2
-         [Chọn tất cả N][nút app] — nút chữ cỡ 'l' (48px) không đủ chỗ cho
-         "Bỏ chọn" bằng chữ trên cùng hàng. -->
+         Khối hẹp (cảm ứng), tối đa 2 hàng: hàng 1 [Đã chọn N][Chọn tất cả N]
+         …… [✕ 44px]; hàng 2 [nút app] cuộn ngang trong thanh nếu nhiều. -->
     <div
       role="region"
       aria-label="Thao tác hàng loạt"
@@ -258,7 +258,7 @@
         <span class="text-sm font-semibold text-heading tabular-nums" data-ol-data-table-bulk-count
           >Đã chọn {{ selectedCountLabel() }}</span
         >
-        @if (!touchTargets() && canSelectAllMatching()) {
+        @if (canSelectAllMatching()) {
           <ng-container *ngTemplateOutlet="selectAllButton" />
         }
         @if (touchTargets()) {
@@ -274,11 +274,8 @@
           /></ol-button>
         }
       </div>
-      @if (bulkActionsTemplate() || !touchTargets() || canSelectAllMatching()) {
-        <div [class]="bulkActionsClass()">
-          @if (touchTargets() && canSelectAllMatching()) {
-            <ng-container *ngTemplateOutlet="selectAllButton" />
-          }
+      @if (bulkActionsTemplate() || !touchTargets()) {
+        <div [class]="bulkActionsClass()" data-ol-data-table-bulk-actions>
           @if (bulkActionsTemplate(); as tpl) {
             <ng-container *ngTemplateOutlet="tpl.template; context: bulkContext()" />
           }
@@ -301,8 +298,13 @@
         [loading]="selectingAll()"
         (btnClick)="onSelectAllClick()"
         data-ol-data-table-select-all
-        >Chọn tất cả {{ totalCountLabel() }}</ol-button
       >
+        @if (bulkShortLabel()) {
+          Chọn tất cả<span class="sr-only"> {{ totalCountLabel() }}</span>
+        } @else {
+          Chọn tất cả {{ totalCountLabel() }}
+        }
+      </ol-button>
     </ng-template>
   }
 
@@ -312,6 +314,7 @@
       [anchor]="menuState()?.anchor ?? null"
       [opener]="menuState()?.opener ?? null"
       [autoFocus]="menuState()?.autoFocus ?? false"
+      [touch]="touchTargets()"
       [ariaLabel]="menuAriaLabel()"
       (itemSelect)="onMenuItemSelect($event)"
       (closeRequest)="onMenuCloseRequest($event)"

@@ -204,11 +204,17 @@
       <ng-template olDataTableCell="status" let-row let-value="value">
         <ol-badge [color]="colorOf(row)" [dot]="true">{{ value }}</ol-badge>
       </ng-template>
-      <ng-template olDataTableBulkActions let-rows let-count="count" let-size="buttonSize">
+      <ng-template
+        olDataTableBulkActions
+        let-rows
+        let-keys="keys"
+        let-count="count"
+        let-size="buttonSize"
+      >
         <ol-button color="alternative" [size]="size" (btnClick)="notify(rows)"
           >Gửi thông báo</ol-button
         >
-        <ol-button color="danger" [size]="size" (btnClick)="notify(rows, true)"
+        <ol-button color="danger" [size]="size" (btnClick)="remove(keys)"
           >Xoá {{ count }}</ol-button
         >
       </ng-template>
@@ -246,7 +252,7 @@
 
 <app-doc-example
   title="8. Xuất theo phạm vi"
-  description="requestExport('page' | 'selected' | 'all') gom tiêu đề + giá trị rồi phát (exportRequest) — bảng không tự ghi file, app chọn CSV hay xlsx. Cột xuất là cột người dùng đang bật (kể cả cột tự ẩn vì khối hẹp), giá trị lấy exportValue → value → row[key]. Ví dụ này hiện tóm tắt JSON thay vì ghi file."
+  description="requestExport('page' | 'selected' | 'all') gom tiêu đề + giá trị rồi phát (exportRequest) — bảng không tự ghi file, app chọn CSV hay xlsx. Cột xuất là các cột người dùng đang bật (kể cả cột tự ẩn do khối hẹp), không gồm cột hệ thống; giá trị lấy exportValue → value → row[key]. Ví dụ này hiện tóm tắt JSON thay vì ghi file."
   [htmlCode]="exportHtml"
   [tsCode]="exportTs"
 >

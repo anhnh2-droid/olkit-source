@@ -324,10 +324,15 @@ export class DataTableDocComponent {
     );
   }
 
-  notify(rows: StudentRecord[], remove = false): void {
+  notify(rows: StudentRecord[]): void {
     this.selectionStatus.set(
-      `${remove ? 'Xoá' : 'Gửi thông báo cho'} ${rows.length.toLocaleString('vi-VN')} học sinh (giả lập).`,
+      `Gửi thông báo cho ${rows.length.toLocaleString('vi-VN')} học sinh (giả lập).`,
     );
+  }
+
+  /** Xoá theo KHOÁ (count = số khoá), không theo `rows` — rows chỉ có dòng bảng đã thấy. */
+  remove(keys: DataTableRowKey[]): void {
+    this.selectionStatus.set(`Xoá ${keys.length.toLocaleString('vi-VN')} học sinh (giả lập).`);
   }
 
   // ---- 7. Menu dòng ----
@@ -417,9 +422,16 @@ export class DataTableDocComponent {
   (selectionChange)="selected.set($event)"
 >
   <!-- Nút riêng trong thanh hàng loạt; "Đã chọn N", "Chọn tất cả N", "Bỏ chọn" có sẵn -->
-  <ng-template olDataTableBulkActions let-rows let-count="count" let-size="buttonSize">
+  <!-- rows: dòng bảng đã thấy; keys: mọi khoá đang chọn; count = keys.length -->
+  <ng-template
+    olDataTableBulkActions
+    let-rows
+    let-keys="keys"
+    let-count="count"
+    let-size="buttonSize"
+  >
     <ol-button color="alternative" [size]="size" (btnClick)="notify(rows)">Gửi thông báo</ol-button>
-    <ol-button color="danger" [size]="size" (btnClick)="remove(rows)">Xoá {{ count }}</ol-button>
+    <ol-button color="danger" [size]="size" (btnClick)="remove(keys)">Xoá {{ count }}</ol-button>
   </ng-template>
 </ol-data-table>`;
 
@@ -450,12 +462,18 @@ onMenu({ item, row }: DataTableMenuSelectEvent<Student>) {
 
   readonly exportHtml = `<ol-button (btnClick)="table.requestExport('page')">Xuất trang này</ol-button>
 <ol-button (btnClick)="table.requestExport('selected')">Xuất dòng đã chọn</ol-button>
-<ol-button [loading]="table.exporting()" (btnClick)="table.requestExport('all')">Xuất toàn bộ</ol-button>
+<ol-button [loading]="table.exporting()" (btnClick)="exportAll(table)">Xuất toàn bộ</ol-button>
 
 <ol-data-table #table [columns]="columns" [rows]="rows()" [selectable]="true"
   [fetchAll]="fetchAll" (exportRequest)="download($event)" />`;
 
-  readonly exportTs = `// Bảng chỉ gom dữ liệu; app tự ghi file (CSV ở đây, xlsx thì dùng thư viện riêng).
+  readonly exportTs = `// 'all' chờ fetchAll(): lỗi thì Promise bị từ chối — PHẢI .catch, không thì
+// thành lỗi chưa bắt (bảng đã báo vùng live; app hiện thông báo riêng).
+exportAll(table: OlDataTable<Student>) {
+  table.requestExport('all').catch(() => this.toast.error('Không xuất được dữ liệu.'));
+}
+
+// Bảng chỉ gom dữ liệu; app tự ghi file (CSV ở đây, xlsx thì dùng thư viện riêng).
 download({ headers, values }: DataTableExportEvent<Student>) {
   const csv = [headers, ...values]
     .map((line) => line.map((v) => JSON.stringify(v ?? '')).join(','))
@@ -668,7 +686,7 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       type: 'model<(string | number)[]>',
       default: '[]',
       description:
-        'Khoá dòng đã chọn, giữ qua trang. Bảng nhớ DÒNG ứng với khoá lúc dòng còn trong rows, nên selectedRows() vẫn có dòng của trang khác ở mode server.',
+        'Khoá dòng đã chọn, giữ qua trang. Bảng nhớ DÒNG ứng với khoá lúc dòng còn trong rows, nên selectedRows() vẫn có dòng của trang khác ở mode server. Khoá app đặt mà bảng chưa từng thấy dòng vẫn được đếm (“Đã chọn N”) nhưng không có trong selectedRows(). Dòng không lấy được khoá từ rowKey: ô chọn bị khoá (dev có cảnh báo console).',
     },
     {
       name: 'fetchAll',
@@ -682,7 +700,7 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       type: '((row: T) => DataTableMenuItem[]) | null',
       default: 'null',
       description:
-        'Có = cột “⋯” 52px cuối dòng + chuột phải / Shift+F10 mở menu. Mục: id, label, icon, danger, divider (vạch trước mục), disabled, disabledReason (tooltip + aria-description). Dòng trả mảng rỗng: không có nút, chuột phải ra menu trình duyệt.',
+        'Có = cột “⋯” 52px cuối dòng + chuột phải / Shift+F10 mở menu. Mục: id, label, icon, danger, divider (vạch trước mục), disabled, disabledReason (tooltip + aria-description). Khối < 768px: mục cao ≥ 44px. Dòng trả mảng rỗng: không có nút, chuột phải ra menu trình duyệt.',
     },
   ];
 
@@ -745,7 +763,7 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       name: 'exportRequest',
       type: 'DataTableExportEvent<T>',
       description:
-        '{ scope, rows, headers, values } — headers là nhãn cột người dùng đang bật (bỏ cột hệ thống, giữ cột tự ẩn); values: exportValue → value → row[key], undefined → null, Date → ISO, object khác → String().',
+        "{ scope, rows, headers, values } — headers là nhãn các cột người dùng đang bật (kể cả cột tự ẩn do khối hẹp), không gồm cột hệ thống; values: exportValue → value → row[key], undefined → null, Date → ISO, object khác → String(). Scope 'selected' chỉ xuất dòng bảng có dữ liệu (đã từng thấy trong rows hoặc lấy qua “Chọn tất cả N”) — khoá app tự đặt mà chưa thấy dòng thì không có.",
     },
   ];
 
@@ -792,7 +810,7 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       name: 'selectAllMatching',
       returnType: 'Promise<void>',
       description:
-        'Chọn mọi dòng khớp điều kiện (fetchAll / mode client: mọi dòng). Lỗi: giữ nguyên lựa chọn, báo vùng live, Promise bị từ chối.',
+        'Chọn mọi dòng khớp điều kiện (fetchAll / mode client: mọi dòng). Đang chạy mà gọi lại thì trả chính Promise đó. Trong lúc chờ mà người dùng đổi chọn, rows/fetchAll đổi hoặc bảng bị huỷ: bỏ kết quả. Lỗi: giữ nguyên lựa chọn, báo vùng live, Promise bị từ chối.',
     },
     { name: 'clearSelection', returnType: 'void', description: 'Bỏ chọn mọi dòng mọi trang.' },
     {
@@ -800,13 +818,15 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       parameters: "scope: 'page' | 'selected' | 'all'",
       returnType: 'Promise<void>',
       description:
-        "Gom dữ liệu rồi phát (exportRequest). 'all' cần fetchAll ở mode server; lỗi thì không phát và Promise bị từ chối.",
+        "Gom dữ liệu rồi phát (exportRequest). 'all' cần fetchAll ở mode server; đang chạy mà gọi lại thì trả chính Promise đó (một lần phát); lỗi thì không phát và Promise bị từ chối — gọi phải có .catch.",
     },
     {
       name: 'openRowMenu',
-      parameters: 'row: T, anchor: HTMLElement | { x: number; y: number }',
+      parameters:
+        'row: T, anchor: HTMLElement | { x: number; y: number }, options?: { autoFocus?: boolean }',
       returnType: 'void',
-      description: 'Mở menu dòng tại phần tử hoặc điểm trên cửa sổ (vd từ thẻ ở view khác).',
+      description:
+        'Mở menu dòng tại phần tử hoặc điểm trên cửa sổ (vd từ thẻ ở view khác). autoFocus: true (mở bằng bàn phím) đưa tiêu điểm vào mục đầu không khoá.',
     },
     { name: 'closeRowMenu', returnType: 'void', description: 'Đóng menu dòng.' },
   ];
@@ -831,9 +851,9 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
     },
     {
       name: 'olDataTableBulkActions',
-      type: 'let-rows · let-count="count" · let-size="buttonSize"',
+      type: 'let-rows · let-keys="keys" · let-count="count" · let-size="buttonSize"',
       description:
-        "Nút riêng trong thanh hàng loạt, đứng trước “Bỏ chọn”. buttonSize là 'l' (48px) khi khối hẹp, 'sm' khi rộng — đặt [size]=\"size\" để nút cao bằng nút của thanh.",
+        "Nút riêng trong thanh hàng loạt, đứng trước “Bỏ chọn”. rows chỉ gồm dòng bảng đã từng thấy (trong rows hoặc qua “Chọn tất cả N”); keys là MỌI khoá đang chọn; count = số khoá (số ở “Đã chọn N”) — thao tác theo khoá (xoá, gọi API) dùng keys. buttonSize ('sm' | 'l', Extract<ButtonSize>) là 'l' (48px) khi khối hẹp, 'sm' khi rộng — đặt [size]=\"size\" để nút cao bằng nút của thanh. Khối hẹp: nút của app nằm một hàng riêng, nhiều nút thì cuộn ngang trong thanh.",
     },
   ];
 }

@@ -86,8 +86,16 @@ export type DataTableExportScope = 'page' | 'selected' | 'all';
 
 export interface DataTableExportEvent<T = any> {
   scope: DataTableExportScope;
+  /**
+   * Dòng xuất. `'selected'`: chỉ dòng bảng CÓ dữ liệu (đã từng thấy trong
+   * `rows` hoặc lấy qua "Chọn tất cả N") — khoá app tự đặt mà chưa từng thấy
+   * dòng thì không có.
+   */
   rows: T[];
-  /** Nhãn các cột đang hiện (bỏ cột hệ thống). */
+  /**
+   * Nhãn các cột người dùng đang bật — KỂ CẢ cột tự ẩn do khối hẹp (file xuất
+   * không phụ thuộc bề rộng màn), KHÔNG gồm cột hệ thống (chọn, STT, "⋯").
+   */
   headers: string[];
   /** `exportValue` từng ô, cùng thứ tự `headers`. */
   values: (string | number | boolean | null)[][];

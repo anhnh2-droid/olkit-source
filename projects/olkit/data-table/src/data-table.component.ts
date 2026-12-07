@@ -10,6 +10,7 @@ import {
   effect,
   inject,
   input,
+  isDevMode,
   model,
   output,
   signal,
@@ -43,6 +44,7 @@ import {
   OlDataTableError,
   OlDataTableHeader,
   type DataTableBulkActionsContext,
+  type DataTableBulkButtonSize,
   type DataTableCellContext,
   type DataTableHeaderContext,
 } from './data-table-templates';
@@ -132,6 +134,11 @@ const COMPACT_PAGINATION_TEXT_BELOW = 480;
  * làm hàng mật độ "Gọn" (40px) phình ra.
  */
 const TOUCH_TARGET_BELOW = 768;
+/**
+ * Khối hẹp hơn mức này: nút "Chọn tất cả N" bỏ số (số vẫn đọc qua chữ
+ * `sr-only`) để hàng 1 của thanh vừa "Đã chọn N" + nút + ✕ ở 375px.
+ */
+const BULK_SHORT_LABEL_BELOW = 480;
 
 /** Chuột phải lên các phần tử này giữ menu trình duyệt (mở liên kết tab mới, dán…). */
 const NATIVE_CONTEXT_MENU_SELECTOR =
@@ -178,6 +185,11 @@ interface BodyCellView<T> {
 interface RowView<T> {
   row: T;
   key: DataTableRowKey;
+  /**
+   * Dòng thiếu khoá (`rowKey` không ra chuỗi/số) → `key` là `__index_<i>`
+   * theo vị trí. Khoá đó trùng giữa các trang nên dòng này KHÔNG chọn được.
+   */
+  missingKey: boolean;
   /** `String(key)` — khoá so sánh chọn/menu (khoá số và chuỗi "1" là một). */
   keyString: string;
   /** Tên dòng cho nhãn đọc màn hình: giá trị cột người dùng đầu tiên. */
@@ -311,6 +323,22 @@ export class OlDataTable<T = any> {
   /** Có = cột "⋯" cuối dòng + chuột phải / Shift+F10 mở menu. */
   readonly rowMenu = input<((row: T) => DataTableMenuItem[]) | null>(null);
 
+  /** Bảng đã huỷ: kết quả `fetchAll()` về muộn thì bỏ, không phát vào output đã huỷ (NG0953). */
+  private destroyed = false;
+  /**
+   * Thế hệ lựa chọn: tăng mỗi lần lựa chọn đổi (`commitSelection`,
+   * `clearSelection`). "Chọn tất cả N" ghi lại số này trước khi chờ
+   * `fetchAll()`; về mà số đã khác (người dùng bỏ chọn / chọn thêm trong lúc
+   * chờ) thì bỏ kết quả — không ghi đè thao tác mới hơn.
+   */
+  private selectionGeneration = 0;
+  /** "Chọn tất cả N" đang chạy — gọi lại thì trả chính Promise này. */
+  private pendingSelectAll: Promise<void> | null = null;
+  /** Xuất `'all'` đang chạy — gọi lại thì trả chính Promise này. */
+  private pendingExportAll: Promise<void> | null = null;
+  /** Đã cảnh báo thiếu `rowKey` (một lần mỗi bảng). */
+  private warnedMissingKey = false;
+
   // ---- Sự kiện ----
   readonly rowClick = output<DataTableRowClickEvent<T>>();
   readonly pageChange = output<DataTablePageEvent>();
@@ -345,6 +373,7 @@ export class OlDataTable<T = any> {
 
   constructor() {
     this.destroyRef = inject(DestroyRef);
+    this.destroyRef.onDestroy(() => (this.destroyed = true));
 
     // `output()` không cho biết có ai nghe; bọc `subscribe` (API công khai
     // của OutputRef) để đếm. Listener của template gắn SAU constructor nên
@@ -386,6 +415,17 @@ export class OlDataTable<T = any> {
         }
         if (changed) this.rowCacheVersion.update((v) => v + 1);
       });
+    });
+
+    // Dòng thiếu khoá khi bật chọn: ô chọn của nó bị khoá — báo app MỘT lần.
+    effect(() => {
+      if (!this.selectable() || this.warnedMissingKey || !isDevMode()) return;
+      if (!this.rowViews().some((v) => v.missingKey)) return;
+      this.warnedMissingKey = true;
+      console.warn(
+        'ol-data-table: có dòng không lấy được khoá từ `rowKey` — ô chọn của dòng đó bị khoá. ' +
+          'Đặt `rowKey` (tên trường hoặc hàm) trả về chuỗi/số duy nhất cho mỗi dòng.',
+      );
     });
 
     // Đổi trang / tải lại: nút "⋯" đang neo có thể đã bị gỡ khỏi DOM.
@@ -573,7 +613,8 @@ export class OlDataTable<T = any> {
     const labelColumn = this.userColumns()[0] ?? null;
     const rowMenu = this.rowMenu();
     return rows.map((row, index) => {
-      const key = keyOf(row, index);
+      const own = keyOf(row);
+      const key = own ?? `__index_${index}`;
       const values: Record<string, unknown> = {};
       for (const column of columns) values[column.key] = this.cellValue(row, column);
       const number = offset + index + 1;
@@ -581,6 +622,7 @@ export class OlDataTable<T = any> {
       return {
         row,
         key,
+        missingKey: own === null,
         keyString: String(key),
         label: this.isBlank(labelValue) ? `dòng ${number}` : String(labelValue),
         hasMenu: !!rowMenu && rowMenu(row).length > 0,
@@ -592,14 +634,20 @@ export class OlDataTable<T = any> {
     });
   });
 
+  /**
+   * Khoá RIÊNG của dòng, `null` khi thiếu. Nơi vẽ dòng rơi về `__index_<i>`
+   * (`track` trùng khoá làm Angular báo lỗi và dựng lại sai dòng); nơi chọn
+   * bỏ qua dòng `null` — khoá theo vị trí trùng giữa các trang, chọn dòng 1
+   * trang 1 sẽ thành chọn luôn dòng 1 mọi trang.
+   */
   private readonly keyResolver = computed(() => {
     const rowKey = this.rowKey();
-    if (typeof rowKey === 'function') return (row: T) => rowKey(row);
-    return (row: T, index: number) => {
-      const value = (row as Record<string, unknown> | null)?.[rowKey];
-      // Thiếu khoá thì rơi về vị trí: `track` trùng khoá làm Angular báo lỗi
-      // và dựng lại sai dòng.
-      return typeof value === 'string' || typeof value === 'number' ? value : `__index_${index}`;
+    return (row: T): DataTableRowKey | null => {
+      const value =
+        typeof rowKey === 'function'
+          ? (rowKey(row) as unknown)
+          : (row as Record<string, unknown> | null)?.[rowKey];
+      return typeof value === 'string' || typeof value === 'number' ? value : null;
     };
   });
 
@@ -633,7 +681,10 @@ export class OlDataTable<T = any> {
   private readonly currentRowsByKey = computed(() => {
     const keyOf = this.keyResolver();
     const map = new Map<string, T>();
-    (this.rows() ?? []).forEach((row, index) => map.set(String(keyOf(row, index)), row));
+    for (const row of this.rows() ?? []) {
+      const key = keyOf(row);
+      if (key !== null) map.set(String(key), row);
+    }
     return map;
   });
 
@@ -666,12 +717,22 @@ export class OlDataTable<T = any> {
   readonly exporting = signal(false);
 
   protected isSelected(view: RowView<T>): boolean {
-    return this.selectedKeySet().has(view.keyString);
+    return !view.missingKey && this.selectedKeySet().has(view.keyString);
   }
+
+  /** Dòng của trang chọn được (có khoá riêng), mỗi khoá một lần. */
+  private readonly selectablePageViews = computed(() => {
+    const seen = new Set<string>();
+    return this.rowViews().filter((v) => {
+      if (v.missingKey || seen.has(v.keyString)) return false;
+      seen.add(v.keyString);
+      return true;
+    });
+  });
 
   /** Trạng thái ô "Chọn cả trang". */
   protected readonly pageSelection = computed<'none' | 'some' | 'all'>(() => {
-    const views = this.rowViews();
+    const views = this.selectablePageViews();
     if (!views.length) return 'none';
     const selected = this.selectedKeySet();
     const count = views.filter((v) => selected.has(v.keyString)).length;
@@ -691,11 +752,13 @@ export class OlDataTable<T = any> {
 
   protected readonly bulkContext = computed<DataTableBulkActionsContext<T>>(() => ({
     $implicit: this.selectedRows(),
+    keys: this.selectedKeys(),
     count: this.selectedCount(),
     buttonSize: this.bulkButtonSize(),
   }));
 
   protected setRowSelected(view: RowView<T>, selected: boolean): void {
+    if (view.missingKey) return;
     const keys = this.selectedKeys();
     const has = this.selectedKeySet().has(view.keyString);
     if (selected === has) return;
@@ -720,7 +783,8 @@ export class OlDataTable<T = any> {
 
   /** Ô "Chọn cả trang": chọn mọi dòng của trang, hoặc bỏ chọn chúng. */
   protected setPageSelected(selected: boolean): void {
-    const views = this.rowViews();
+    // Đã khử trùng: hai dòng cùng `rowKey` chỉ thêm khoá một lần.
+    const views = this.selectablePageViews();
     const keys = this.selectedKeys();
     const set = this.selectedKeySet();
     if (selected) {
@@ -738,6 +802,7 @@ export class OlDataTable<T = any> {
 
   /** Bỏ chọn mọi dòng (mọi trang). */
   clearSelection(): void {
+    this.selectionGeneration++;
     if (!this.selectedKeys().length) return;
     this.commitSelection([]);
   }
@@ -746,30 +811,55 @@ export class OlDataTable<T = any> {
    * Chọn MỌI dòng khớp điều kiện (không chỉ trang này): `fetchAll()` nếu có,
    * mode `client` thì dòng đang có. Lỗi: giữ nguyên lựa chọn, báo qua vùng
    * live và trả Promise bị từ chối để app hiện thông báo riêng.
+   *
+   * Đang chạy mà gọi lại → trả chính Promise đang chạy (không gọi `fetchAll`
+   * lần hai). Trong lúc chờ mà lựa chọn đổi, `rows` / `fetchAll` đổi (sang
+   * trang, đổi bộ lọc) hoặc bảng bị huỷ → bỏ kết quả: không đổi chọn, không
+   * phát. Dòng không lấy được khoá từ `rowKey` bị bỏ qua.
    */
-  async selectAllMatching(): Promise<void> {
-    if (this.selectingAll()) return;
-    this.selectingAll.set(true);
-    try {
-      const rows = await this.loadAllRows();
-      const keyOf = this.keyResolver();
-      const keys: DataTableRowKey[] = [];
-      const seen = new Set<string>();
-      rows.forEach((row, index) => {
-        const key = keyOf(row, index);
-        const id = String(key);
-        if (seen.has(id)) return;
-        seen.add(id);
-        this.rowCache.set(id, row);
-        keys.push(key);
-      });
-      this.commitSelection(keys);
-    } catch (error) {
-      this.announce('Không chọn được tất cả. Vui lòng thử lại.');
-      throw error;
-    } finally {
+  selectAllMatching(): Promise<void> {
+    if (this.pendingSelectAll) return this.pendingSelectAll;
+    const run = this.runSelectAll().finally(() => {
+      this.pendingSelectAll = null;
       this.selectingAll.set(false);
+    });
+    this.pendingSelectAll = run;
+    return run;
+  }
+
+  private async runSelectAll(): Promise<void> {
+    this.selectingAll.set(true);
+    const generation = this.selectionGeneration;
+    const rowsBefore = this.rows();
+    const fetchAllBefore = this.fetchAll();
+    let rows: T[];
+    try {
+      rows = await this.loadAllRows();
+    } catch (error) {
+      if (!this.destroyed) this.announce('Không chọn được tất cả. Vui lòng thử lại.');
+      throw error;
     }
+    if (
+      this.destroyed ||
+      generation !== this.selectionGeneration ||
+      rowsBefore !== this.rows() ||
+      fetchAllBefore !== this.fetchAll()
+    ) {
+      return;
+    }
+    const keyOf = this.keyResolver();
+    const keys: DataTableRowKey[] = [];
+    const seen = new Set<string>();
+    for (const row of rows) {
+      const key = keyOf(row);
+      if (key === null) continue;
+      const id = String(key);
+      if (seen.has(id)) continue;
+      seen.add(id);
+      this.rowCache.set(id, row);
+      keys.push(key);
+    }
+    this.commitSelection(keys);
   }
 
   /** Nút "Chọn tất cả N" của thanh: lỗi đã báo qua vùng live, không để lọt thành lỗi chưa bắt. */
@@ -777,12 +867,21 @@ export class OlDataTable<T = any> {
     this.selectAllMatching().catch(() => undefined);
   }
 
+  /** Ghi lựa chọn của NGƯỜI DÙNG: khử trùng theo `String(key)` (khoá 1 và "1" là một). */
   private commitSelection(keys: DataTableRowKey[]): void {
-    this.selectedKeys.set(keys);
+    this.selectionGeneration++;
+    const seen = new Set<string>();
+    const unique = keys.filter((key) => {
+      const id = String(key);
+      if (seen.has(id)) return false;
+      seen.add(id);
+      return true;
+    });
+    this.selectedKeys.set(unique);
     this.rowCacheVersion.update((v) => v + 1);
     this.selectionChange.emit(this.selectedRows());
     this.announce(
-      keys.length ? `Đã chọn ${formatCount(keys.length)} dòng` : 'Đã bỏ chọn tất cả dòng',
+      unique.length ? `Đã chọn ${formatCount(unique.length)} dòng` : 'Đã bỏ chọn tất cả dòng',
     );
   }
 
@@ -817,26 +916,41 @@ export class OlDataTable<T = any> {
   /**
    * Gom dữ liệu xuất rồi phát `exportRequest` — bảng không tự ghi file (không
    * kéo thư viện xlsx vào gói). `'page'`: dòng đang hiện; `'selected'`: dòng đã
-   * chọn; `'all'`: `fetchAll()` (mode `client`: mọi dòng). `fetchAll` lỗi thì
-   * không phát, báo qua vùng live và trả Promise bị từ chối.
+   * chọn mà bảng CÓ dữ liệu (đã từng thấy trong `rows`, hoặc lấy qua "Chọn tất
+   * cả N") — khoá app tự đặt mà chưa từng thấy dòng thì không xuất được;
+   * `'all'`: `fetchAll()` (mode `client`: mọi dòng). `fetchAll` lỗi thì không
+   * phát, báo qua vùng live và trả Promise bị từ chối.
+   *
+   * `'all'` đang chạy mà gọi lại → trả chính Promise đang chạy (một lần phát).
+   * Bảng bị huỷ trong lúc chờ → không phát.
    */
-  async requestExport(scope: DataTableExportScope): Promise<void> {
-    let rows: T[];
-    if (scope === 'page') {
-      rows = this.rowViews().map((v) => v.row);
-    } else if (scope === 'selected') {
-      rows = this.selectedRows();
-    } else {
-      this.exporting.set(true);
-      try {
-        rows = await this.loadAllRows();
-      } catch (error) {
-        this.announce('Không xuất được dữ liệu. Vui lòng thử lại.');
-        throw error;
-      } finally {
-        this.exporting.set(false);
-      }
+  requestExport(scope: DataTableExportScope): Promise<void> {
+    if (scope !== 'all') {
+      const rows = scope === 'page' ? this.rowViews().map((v) => v.row) : this.selectedRows();
+      this.emitExport(scope, rows);
+      return Promise.resolve();
     }
+    if (this.pendingExportAll) return this.pendingExportAll;
+    this.exporting.set(true);
+    const run = this.loadAllRows()
+      .then(
+        (rows) => {
+          if (!this.destroyed) this.emitExport('all', rows);
+        },
+        (error: unknown) => {
+          if (!this.destroyed) this.announce('Không xuất được dữ liệu. Vui lòng thử lại.');
+          throw error;
+        },
+      )
+      .finally(() => {
+        this.pendingExportAll = null;
+        this.exporting.set(false);
+      });
+    this.pendingExportAll = run;
+    return run;
+  }
+
+  private emitExport(scope: DataTableExportScope, rows: T[]): void {
     const { headers, values } = buildExportTable(rows, this.exportColumns());
     this.exportRequest.emit({ scope, rows, headers, values });
   }
@@ -856,12 +970,13 @@ export class OlDataTable<T = any> {
   /**
    * Mở menu của `row` tại `anchor` (phần tử hoặc điểm trên cửa sổ). `row`
    * không cần nằm trong trang (vd thẻ ở view khác). `rowMenu` rỗng → không mở.
+   * `autoFocus: true` (mở bằng bàn phím) → tiêu điểm vào mục đầu không khoá.
    */
-  openRowMenu(row: T, anchor: DataTableMenuAnchor): void {
+  openRowMenu(row: T, anchor: DataTableMenuAnchor, options?: { autoFocus?: boolean }): void {
     const view = this.rowViews().find((v) => v.row === row);
     this.openMenu(row, view?.keyString ?? null, anchor, {
       opener: anchor instanceof HTMLElement ? anchor : null,
-      autoFocus: false,
+      autoFocus: options?.autoFocus ?? false,
       returnFocus: anchor instanceof HTMLElement ? anchor : null,
     });
   }
@@ -980,7 +1095,7 @@ export class OlDataTable<T = any> {
         // Đi tiếp NHƯ THỂ menu chưa mở: phần tử kế (hoặc trước) chỗ mở menu.
         // Panel treo cuối `<body>` nên Tab mặc định sẽ rơi xuống cuối trang.
         const from = state.returnFocus;
-        if (from) this.focusSibling(from, event.shiftKey ? -1 : 1);
+        if (from) this.focusSibling(from, event.shiftKey ? -1 : 1, this.menuPanel());
         break;
       }
       default:
@@ -999,11 +1114,24 @@ export class OlDataTable<T = any> {
     return this.box()?.nativeElement.ownerDocument.activeElement ?? null;
   }
 
-  private focusSibling(from: HTMLElement, step: 1 | -1): void {
-    const doc = from.ownerDocument;
-    const all = [...doc.body.querySelectorAll<HTMLElement>(TABBABLE_SELECTOR)].filter(
+  /** Panel menu dòng của CHÍNH bảng này (còn trong DOM tới lượt CD sau khi đóng). */
+  private menuPanel(): HTMLElement | null {
+    const id = this.menuPanelId();
+    const hostDocument = this.box()?.nativeElement.ownerDocument;
+    return id && hostDocument ? hostDocument.getElementById(id) : null;
+  }
+
+  /**
+   * Chỉ loại panel menu của chính bảng — KHÔNG loại cả `.ol-overlay-container`:
+   * bảng nằm trong `ol-popover` / `ol-dropdown` / ngăn kéo cũng treo ở đó, loại
+   * hết thì không tìm thấy `from` và Tab bị nuốt.
+   */
+  private focusSibling(from: HTMLElement, step: 1 | -1, exclude: HTMLElement | null): void {
+    const hostDocument = from.ownerDocument;
+    const all = [...hostDocument.body.querySelectorAll<HTMLElement>(TABBABLE_SELECTOR)].filter(
       (el) =>
-        !el.closest('.ol-overlay-container, [hidden], [aria-hidden="true"]') &&
+        !(exclude && exclude.contains(el)) &&
+        !el.closest('[hidden], [aria-hidden="true"]') &&
         !(el as HTMLButtonElement).disabled,
     );
     const index = all.indexOf(from);
@@ -1068,17 +1196,27 @@ export class OlDataTable<T = any> {
 
   protected readonly bulkSummaryClass = computed(() =>
     this.touchTargets()
-      ? 'flex w-full min-w-0 items-center gap-3'
+      ? 'flex w-full min-w-0 items-center gap-2'
       : 'flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2',
   );
 
+  /**
+   * Khối hẹp: nút của app một hàng, nhiều nút thì cuộn ngang TRONG thanh
+   * (không làm trang tràn). Trước sửa ở 390px thanh xếp 3 hàng, cao ~1/4 màn.
+   */
   protected readonly bulkActionsClass = computed(() =>
     this.touchTargets()
-      ? 'flex w-full flex-wrap items-center gap-2'
+      ? 'flex w-full min-w-0 items-center gap-2 overflow-x-auto [&>*]:shrink-0'
       : 'ms-auto flex flex-wrap items-center gap-2',
   );
 
-  protected readonly bulkButtonSize = computed<'sm' | 'l'>(() =>
+  /** Khối rất hẹp: "Chọn tất cả" bỏ số trên chữ hiện (số vẫn có ở chữ `sr-only`). */
+  protected readonly bulkShortLabel = computed(() => {
+    const width = this.containerWidth();
+    return width > 0 && width < BULK_SHORT_LABEL_BELOW;
+  });
+
+  protected readonly bulkButtonSize = computed<DataTableBulkButtonSize>(() =>
     this.touchTargets() ? 'l' : 'sm',
   );
 

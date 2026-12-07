@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   clearOverlayContainer,
   queryAllOverlay,
@@ -121,7 +121,24 @@ describe('OlDataTable — menu dòng', () => {
     return event;
   };
 
+  const setContainerWidth = async (width: number) => {
+    (table() as unknown as { containerWidth: { set(v: number): void } }).containerWidth.set(width);
+    await render();
+  };
+
   beforeEach(async () => {
+    // Giả lập Chromium: `focus()` lên phần tử trong panel còn `visibility:
+    // hidden` (chưa định vị xong) KHÔNG đổi tiêu điểm. jsdom thì vẫn focus —
+    // thiếu stub này spec xanh mà trình duyệt thật kẹt tiêu điểm ở nút "⋯".
+    const realFocus = HTMLElement.prototype.focus;
+    vi.spyOn(HTMLElement.prototype, 'focus').mockImplementation(function (
+      this: HTMLElement,
+      options?: FocusOptions,
+    ) {
+      const menu = this.closest<HTMLElement>('[data-ol-data-table-row-menu]');
+      if (menu && menu.style.visibility === 'hidden') return;
+      realFocus.call(this, options);
+    });
     await TestBed.configureTestingModule({ imports: [Host] }).compileComponents();
     fixture = TestBed.createComponent(Host);
     host = fixture.componentInstance;
@@ -134,6 +151,7 @@ describe('OlDataTable — menu dòng', () => {
     fixture.destroy();
     el.remove();
     clearOverlayContainer();
+    vi.restoreAllMocks();
   });
 
   describe('cột "⋯"', () => {
@@ -267,6 +285,19 @@ describe('OlDataTable — menu dòng', () => {
       expect(panel()).toBeNull();
     });
 
+    it('openRowMenu { autoFocus: true }: vào mục đầu không khoá; mặc định không cướp focus', async () => {
+      const outside = el.querySelector<HTMLElement>('.before')!;
+      outside.focus();
+      table().openRowMenu(ROWS[0], { x: 10, y: 20 });
+      await render();
+      expect(document.activeElement).toBe(outside);
+      table().closeRowMenu();
+      await render();
+      table().openRowMenu(ROWS[0], { x: 10, y: 20 }, { autoFocus: true });
+      await render();
+      expect(document.activeElement).toBe(item('view'));
+    });
+
     it('openRowMenu với dòng menu rỗng: không mở', async () => {
       table().openRowMenu(ROWS[2], { x: 10, y: 20 });
       await render();
@@ -348,6 +379,26 @@ describe('OlDataTable — menu dòng', () => {
       expect(document.activeElement).toBe(item('view'));
     });
 
+    it('focus vào mục chỉ sau khi panel hết visibility: hidden (đã định vị)', async () => {
+      const focusSpy = vi.mocked(HTMLElement.prototype.focus);
+      focusSpy.mockClear();
+      const button = menuButton(0)!;
+      button.focus();
+      // Ngay khi mở, trước khi `computePosition` xong: panel còn ẩn, focus
+      // vẫn ở nút — chưa được gọi focus lên mục nào.
+      key(button, 'ArrowDown');
+      fixture.detectChanges();
+      expect(panel()!.style.visibility).toBe('hidden');
+      expect(document.activeElement).toBe(button);
+      await render();
+      expect(panel()!.style.visibility).toBe('');
+      expect(document.activeElement).toBe(item('view'));
+      const itemCalls = focusSpy.mock.contexts.filter((ctx) =>
+        (ctx as HTMLElement).matches?.('[role="menuitem"]'),
+      );
+      expect(itemCalls.length).toBe(1);
+    });
+
     it('↑/↓ vòng, Home/End', async () => {
       await openByKeyboard();
       key(document.activeElement!, 'ArrowDown');
@@ -394,6 +445,24 @@ describe('OlDataTable — menu dòng', () => {
       expect(document.activeElement).toBe(bodyRows()[1]);
     });
 
+    it('bảng nằm trong lớp nổi (.ol-overlay-container): Tab vẫn đi tiếp, không bị nuốt', async () => {
+      // Bảng trong `ol-popover` / `ol-dropdown` / ngăn kéo: cả bảng treo ở overlay container.
+      const overlay = document.createElement('div');
+      overlay.className = 'ol-overlay-container';
+      document.body.appendChild(overlay);
+      overlay.appendChild(el);
+      try {
+        await openByKeyboard();
+        key(document.activeElement!, 'Tab');
+        await render();
+        expect(panel()).toBeNull();
+        expect(document.activeElement).toBe(bodyRows()[1]);
+      } finally {
+        document.body.appendChild(el);
+        overlay.remove();
+      }
+    });
+
     it('Shift+Tab: đóng rồi lùi về phần tử trước nút "⋯"', async () => {
       await openByKeyboard();
       key(document.activeElement!, 'Tab', { shiftKey: true });
@@ -410,6 +479,8 @@ describe('OlDataTable — menu dòng', () => {
       const approve = item('approve');
       expect(approve.getAttribute('aria-disabled')).toBe('true');
       expect(approve.getAttribute('aria-description')).toBe('Bạn không có quyền duyệt');
+      // Một nguồn mô tả lúc mở: tooltip chưa hiện thì chưa có aria-describedby.
+      expect(approve.hasAttribute('aria-describedby')).toBe(false);
       mouseClick(approve);
       approve.focus();
       key(approve, 'Enter');
@@ -434,6 +505,18 @@ describe('OlDataTable — menu dòng', () => {
       await render();
       expect(item('view').hasAttribute('aria-disabled')).toBe(false);
       expect(item('view').hasAttribute('aria-description')).toBe(false);
+    });
+
+    it('khối hẹp (< 768): mục cao ≥ 44px (min-h-11); khối rộng: không', async () => {
+      await setContainerWidth(375);
+      mouseClick(menuButton(0)!);
+      await render();
+      expect(items().every((i) => i.className.includes('min-h-11'))).toBe(true);
+      table().closeRowMenu();
+      await setContainerWidth(1200);
+      mouseClick(menuButton(0)!);
+      await render();
+      expect(items().some((i) => i.className.includes('min-h-11'))).toBe(false);
     });
 
     it('divider: separator TRƯỚC mục; danger: màu token danger', async () => {
