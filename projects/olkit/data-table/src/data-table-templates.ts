@@ -1,0 +1,151 @@
+import { Directive, TemplateRef, inject, input } from '@angular/core';
+import type { DataTableColumn } from './data-table.types';
+
+/**
+ * Template tuỳ biến đặt trong nội dung `ol-data-table`, bảng gom bằng
+ * `contentChildren`. Mỗi directive giữ `TemplateRef` của chính nó.
+ *
+ * Ngữ cảnh khai `any` cho dòng: Angular không suy được `T` của bảng cha từ
+ * một `ng-template` con, nên `let-row` luôn là `any` dù có khai generic.
+ */
+
+export interface DataTableCellContext<T = any> {
+  $implicit: T;
+  value: unknown;
+  /** Vị trí trong trang đang hiện (0-based). */
+  index: number;
+  column: DataTableColumn<T>;
+}
+
+export interface DataTableHeaderContext<T = any> {
+  $implicit: DataTableColumn<T>;
+}
+
+export interface DataTableErrorContext {
+  $implicit: string;
+}
+
+export interface DataTableBulkActionsContext<T = any> {
+  $implicit: T[];
+  count: number;
+}
+
+export interface DataTableCardActionsContext<T = any> {
+  $implicit: T;
+}
+
+/** `<ng-template olDataTableCell="key" let-row let-value="value" let-index="index">` */
+@Directive({ selector: 'ng-template[olDataTableCell]', standalone: true })
+export class OlDataTableCell {
+  readonly key = input.required<string>({ alias: 'olDataTableCell' });
+  readonly template: TemplateRef<DataTableCellContext>;
+
+  constructor() {
+    this.template = inject(TemplateRef);
+  }
+
+  static ngTemplateContextGuard(_dir: OlDataTableCell, ctx: unknown): ctx is DataTableCellContext {
+    return true;
+  }
+}
+
+/** `<ng-template olDataTableHeader="key" let-column>` — nội dung tiêu đề cột. */
+@Directive({ selector: 'ng-template[olDataTableHeader]', standalone: true })
+export class OlDataTableHeader {
+  readonly key = input.required<string>({ alias: 'olDataTableHeader' });
+  readonly template: TemplateRef<DataTableHeaderContext>;
+
+  constructor() {
+    this.template = inject(TemplateRef);
+  }
+
+  static ngTemplateContextGuard(
+    _dir: OlDataTableHeader,
+    ctx: unknown,
+  ): ctx is DataTableHeaderContext {
+    return true;
+  }
+}
+
+/** `<ng-template olDataTableFilter="key">` — nội dung ô lọc trong tiêu đề (gói sau). */
+@Directive({ selector: 'ng-template[olDataTableFilter]', standalone: true })
+export class OlDataTableFilter {
+  readonly key = input.required<string>({ alias: 'olDataTableFilter' });
+  readonly template: TemplateRef<unknown>;
+
+  constructor() {
+    this.template = inject(TemplateRef);
+  }
+}
+
+/** `<ng-template olDataTableEmpty>` — thay khối `ol-empty` mặc định. */
+@Directive({ selector: 'ng-template[olDataTableEmpty]', standalone: true })
+export class OlDataTableEmpty {
+  readonly template: TemplateRef<unknown>;
+
+  constructor() {
+    this.template = inject(TemplateRef);
+  }
+}
+
+/** `<ng-template olDataTableError let-error>` — thay khối lỗi mặc định. */
+@Directive({ selector: 'ng-template[olDataTableError]', standalone: true })
+export class OlDataTableError {
+  readonly template: TemplateRef<DataTableErrorContext>;
+
+  constructor() {
+    this.template = inject(TemplateRef);
+  }
+
+  static ngTemplateContextGuard(
+    _dir: OlDataTableError,
+    ctx: unknown,
+  ): ctx is DataTableErrorContext {
+    return true;
+  }
+}
+
+/** `<ng-template olDataTableBulkActions let-rows let-count="count">` (gói sau). */
+@Directive({ selector: 'ng-template[olDataTableBulkActions]', standalone: true })
+export class OlDataTableBulkActions {
+  readonly template: TemplateRef<DataTableBulkActionsContext>;
+
+  constructor() {
+    this.template = inject(TemplateRef);
+  }
+
+  static ngTemplateContextGuard(
+    _dir: OlDataTableBulkActions,
+    ctx: unknown,
+  ): ctx is DataTableBulkActionsContext {
+    return true;
+  }
+}
+
+/** `<ng-template olDataTableCardActions let-row>` (gói sau). */
+@Directive({ selector: 'ng-template[olDataTableCardActions]', standalone: true })
+export class OlDataTableCardActions {
+  readonly template: TemplateRef<DataTableCardActionsContext>;
+
+  constructor() {
+    this.template = inject(TemplateRef);
+  }
+
+  static ngTemplateContextGuard(
+    _dir: OlDataTableCardActions,
+    ctx: unknown,
+  ): ctx is DataTableCardActionsContext {
+    return true;
+  }
+}
+
+/** Gom sẵn để `imports: [OlDataTable, OL_DATA_TABLE_TEMPLATES]`. */
+export const OL_DATA_TABLE_TEMPLATES = [
+  OlDataTableCell,
+  OlDataTableHeader,
+  OlDataTableFilter,
+  OlDataTableEmpty,
+  OlDataTableError,
+  OlDataTableBulkActions,
+  OlDataTableCardActions,
+] as const;

@@ -33,6 +33,7 @@ export * from '@edmicro/olkit/chat-bubble';
 export * from '@edmicro/olkit/clipboard';
 export * from '@edmicro/olkit/collapse';
 export * from '@edmicro/olkit/command';
+export * from '@edmicro/olkit/data-table';
 export * from '@edmicro/olkit/datepicker';
 export * from '@edmicro/olkit/device-mockup';
 export * from '@edmicro/olkit/drawer';

@@ -1,0 +1,186 @@
+<div #box [class]="boxClass()" [style.height.px]="height()">
+  <div [class]="scrollerClass()" data-ol-data-table-scroller>
+    <table
+      class="w-full table-fixed border-collapse text-left text-sm text-body-subtle rtl:text-right [&>tbody>*:last-child]:border-b-0"
+      [style.min-width.px]="layout().minWidth"
+      [attr.aria-label]="ariaLabel()"
+      [attr.aria-busy]="state() === 'loading' ? true : null"
+    >
+      <colgroup>
+        @if (showIndex()) {
+          <col [style.width.px]="indexWidth" />
+        }
+        @for (cell of headerCells(); track cell.column.key) {
+          <col [style.width.px]="cell.width" />
+        }
+      </colgroup>
+
+      <thead>
+        <tr>
+          @if (showIndex()) {
+            <th scope="col" [class]="indexHeaderClass()">STT</th>
+          }
+          @for (cell of headerCells(); track cell.column.key) {
+            <th scope="col" [class]="cell.thClass" [attr.aria-sort]="cell.ariaSort">
+              @if (cell.sortable) {
+                <button
+                  type="button"
+                  [class]="cell.buttonClass"
+                  [attr.aria-label]="'Sắp xếp theo ' + cell.column.label"
+                  (click)="toggleSort(cell.column)"
+                >
+                  <span class="min-w-0 truncate">
+                    @if (cell.template) {
+                      <ng-container
+                        *ngTemplateOutlet="cell.template; context: { $implicit: cell.column }"
+                      />
+                    } @else {
+                      {{ cell.column.label }}
+                    }
+                  </span>
+                  <ol-icon
+                    [name]="cell.icon"
+                    size="xs"
+                    [class]="cell.iconClass"
+                    aria-hidden="true"
+                  />
+                </button>
+              } @else {
+                <span class="block truncate">
+                  @if (cell.template) {
+                    <ng-container
+                      *ngTemplateOutlet="cell.template; context: { $implicit: cell.column }"
+                    />
+                  } @else {
+                    {{ cell.column.label }}
+                  }
+                </span>
+              }
+            </th>
+          }
+        </tr>
+      </thead>
+
+      @switch (state()) {
+        @case ('loading') {
+          <tbody>
+            @for (i of skeletonRows(); track i) {
+              <ol-table-row [hoverable]="false">
+                @if (showIndex()) {
+                  <td [class]="indexCellClass()"><ol-skeleton type="text" height="12px" /></td>
+                }
+                @for (cell of bodyCells(); track cell.column.key) {
+                  <td [class]="cell.tdClass"><ol-skeleton type="text" height="12px" /></td>
+                }
+              </ol-table-row>
+            }
+          </tbody>
+        }
+        @case ('data') {
+          <tbody>
+            @for (view of rowViews(); track view.key) {
+              <ol-table-row
+                [selected]="view.active"
+                [hoverable]="clickable()"
+                [class]="rowClass()"
+                [attr.tabindex]="clickable() ? 0 : null"
+                [attr.aria-current]="view.active ? 'true' : null"
+                [attr.data-row-key]="view.key"
+                (click)="onRowClick($event, view)"
+                (keydown)="onRowKeydown($event, view)"
+              >
+                @if (showIndex()) {
+                  <td [class]="indexCellClass()">{{ view.number }}</td>
+                }
+                @for (cell of bodyCells(); track cell.column.key) {
+                  <td [class]="cell.tdClass">
+                    @if (cell.template) {
+                      <ng-container
+                        *ngTemplateOutlet="
+                          cell.template;
+                          context: {
+                            $implicit: view.row,
+                            value: cellValue(view.row, cell.column),
+                            index: view.index,
+                            column: cell.column,
+                          }
+                        "
+                      />
+                    } @else {
+                      @let value = cellValue(view.row, cell.column);
+                      @if (isBlank(value)) {
+                        <span class="text-fg-disabled" aria-hidden="true">–</span
+                        ><span class="sr-only">Trống</span>
+                      } @else {
+                        {{ value }}
+                      }
+                    }
+                  </td>
+                }
+              </ol-table-row>
+            }
+          </tbody>
+        }
+      }
+    </table>
+
+    @if (state() === 'loading') {
+      <span class="sr-only" role="status">Đang tải dữ liệu</span>
+    }
+
+    @if (state() === 'empty') {
+      <!-- Ngoài <table>: khối rộng bằng khung nhìn, không bằng bảng (bảng có thể
+           rộng hơn khung khi cuộn ngang), nên nội dung luôn ở giữa phần đang thấy. -->
+      <div class="sticky left-0 w-full" data-ol-data-table-empty>
+        @if (emptyTemplate(); as tpl) {
+          <ng-container *ngTemplateOutlet="tpl.template" />
+        } @else {
+          <ol-empty
+            icon="document_text"
+            [title]="emptyTitle()"
+            [description]="emptyDescription()"
+          />
+        }
+      </div>
+    }
+
+    @if (state() === 'error') {
+      <div class="sticky left-0 w-full" data-ol-data-table-error>
+        @if (errorTemplate(); as tpl) {
+          <ng-container *ngTemplateOutlet="tpl.template; context: { $implicit: error() ?? '' }" />
+        } @else {
+          <div role="alert" class="flex flex-col items-center gap-2 px-6 py-12 text-center">
+            <ol-icon name="danger_circle" size="lg" class="text-fg-danger" aria-hidden="true" />
+            <p class="text-base font-semibold text-heading">Không tải được dữ liệu</p>
+            @if (error()) {
+              <p class="max-w-sm text-sm text-body-subtle">{{ error() }}</p>
+            }
+            <div class="mt-2">
+              <ol-button color="alternative" size="sm" (btnClick)="retry.emit()">Thử lại</ol-button>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  @if (showFooter()) {
+    <div
+      class="flex shrink-0 items-center border-t border-default bg-neutral-primary px-4 py-3 [&_ol-pagination_div]:flex-wrap"
+      data-ol-data-table-footer
+    >
+      <ol-pagination
+        [type]="paginationType()"
+        [withDropdown]="true"
+        [showText]="showPaginationText()"
+        paginationUnit="bản ghi"
+        [total]="totalCount()"
+        [pageIndex]="pageIndex()"
+        [pageSize]="pageSize()"
+        [pageSizeOptions]="pageSizeOptions()"
+        (pageChange)="onPageIndexChange($event)"
+        (pageSizeChange)="onPageSizeChange($event)"
+      />
+    </div>
+  }
+</div>

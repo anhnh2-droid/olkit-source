@@ -387,6 +387,13 @@ export const routes: Routes = [
           import('./modules/docs/table-doc/table-doc.component').then((m) => m.TableDocComponent),
       },
       {
+        path: 'data-table',
+        loadChildren: () =>
+          import('./modules/docs/data-table-doc/data-table-doc.routes').then(
+            (m) => m.DATA_TABLE_DOC_ROUTES,
+          ),
+      },
+      {
         path: 'chart',
         loadComponent: () =>
           import('./modules/docs/chart-doc/chart-doc.component').then((m) => m.ChartDocComponent),

@@ -1,0 +1,178 @@
+<header class="mb-8">
+  <h1 class="mb-2 text-3xl font-extrabold tracking-tight text-heading">
+    Bảng dữ liệu (Data table)
+  </h1>
+  <p class="text-base leading-relaxed text-body">
+    Khai báo cột và dòng, bảng tự vẽ tiêu đề, ô, STT, phân trang, sắp xếp, trạng thái đang tải /
+    rỗng / lỗi và tự ẩn cột khi khối hẹp. Dựng từ các mảnh có sẵn của kit:
+    <code class="font-mono text-fg-brand">ol-table-row</code>,
+    <code class="font-mono text-fg-brand">ol-pagination</code>,
+    <code class="font-mono text-fg-brand">ol-empty</code>,
+    <code class="font-mono text-fg-brand">ol-skeleton</code>. Cần bảng tự do từng thẻ
+    <code class="font-mono text-fg-brand">&lt;td&gt;</code> thì dùng
+    <code class="font-mono text-fg-brand">ol-table</code>.
+  </p>
+</header>
+
+<app-doc-example
+  title="1. Chế độ máy chủ: phân trang, sắp xếp, dòng đang xem"
+  description="Bảng chỉ nhận đúng một trang (120 học sinh mẫu, phân trang ngoài). Bấm tiêu đề có mũi tên để sắp xếp: tăng → giảm → bỏ. Bấm dòng (hoặc Tab tới dòng rồi Enter) để đánh dấu dòng đang xem. Cột Ghi chú ẩn mặc định (defaultHidden)."
+  [htmlCode]="serverHtml"
+  [tsCode]="serverTs"
+>
+  <div class="flex w-full min-w-0 flex-col gap-3">
+    <div class="flex flex-wrap items-center gap-3">
+      <ol-button color="alternative" size="sm" (btnClick)="simulateLoad()"
+        >Giả lập tải lại</ol-button
+      >
+      <ol-segmented
+        size="sm"
+        ariaLabel="Mật độ hàng"
+        [options]="densityOptions"
+        [value]="density()"
+        (valueChange)="onDensityChange($event)"
+      />
+      <span class="text-sm text-body-subtle" aria-live="polite">{{ lastClicked() }}</span>
+    </div>
+
+    <ol-data-table
+      [columns]="columns"
+      [rows]="pageRows()"
+      [total]="total"
+      [(pageIndex)]="pageIndex"
+      [(pageSize)]="pageSize"
+      [sort]="sort()"
+      (sortChange)="onSortChange($event)"
+      [loading]="loading()"
+      [activeKey]="activeKey()"
+      [showIndex]="true"
+      [density]="density()"
+      ariaLabel="Danh sách học sinh"
+      data-testid="dt-server"
+      (pageChange)="onPageChange($event)"
+      (rowClick)="onRowClick($event)"
+    >
+      <ng-template olDataTableCell="name" let-row>
+        <span class="font-medium text-heading">{{ row.name }}</span>
+      </ng-template>
+      <ng-template olDataTableCell="status" let-row let-value="value">
+        <ol-badge [color]="colorOf(row)" [dot]="true">{{ value }}</ol-badge>
+      </ng-template>
+    </ol-data-table>
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="2. Trạng thái: đang tải, rỗng, lỗi"
+  description='Đang tải: khung xương giữ đúng các cột đang hiện và bề rộng của chúng, bảng có aria-busy. Rỗng: ol-empty (hoặc template olDataTableEmpty). Lỗi: khối role="alert" có nút “Thử lại” phát (retry).'
+  [htmlCode]="statesHtml"
+>
+  <div class="flex w-full min-w-0 flex-col gap-3">
+    <div class="flex flex-wrap items-center gap-3">
+      <ol-segmented
+        size="sm"
+        ariaLabel="Trạng thái bảng"
+        [options]="stateOptions"
+        [value]="demoState()"
+        (valueChange)="onStateChange($event)"
+      />
+      @if (retryCount() > 0) {
+        <span class="text-sm text-body-subtle">Đã bấm “Thử lại” {{ retryCount() }} lần</span>
+      }
+    </div>
+    <ol-data-table
+      [columns]="columns"
+      [rows]="stateRows()"
+      [loading]="demoState() === 'loading'"
+      [error]="stateError()"
+      [paginated]="false"
+      emptyTitle="Chưa có học sinh"
+      emptyDescription="Thêm học sinh hoặc đổi bộ lọc để xem danh sách."
+      ariaLabel="Ví dụ trạng thái bảng"
+      data-testid="dt-states"
+      (retry)="onRetry()"
+    >
+      <ng-template olDataTableCell="status" let-row let-value="value">
+        <ol-badge [color]="colorOf(row)" [dot]="true">{{ value }}</ol-badge>
+      </ng-template>
+    </ol-data-table>
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="3. Chiều cao cố định"
+  description='[height]="330": khung cao cố định, thân bảng cuộn dọc, tiêu đề dính đầu khung, chân phân trang dính đáy ngoài vùng cuộn. Không đặt height thì bảng cao theo nội dung.'
+  [htmlCode]="heightHtml"
+>
+  <div class="flex w-full min-w-0 flex-col gap-3">
+    <ol-segmented
+      size="sm"
+      ariaLabel="Chiều cao khung"
+      [options]="heightOptions"
+      [value]="fixedHeight()"
+      (valueChange)="onHeightChange($event)"
+    />
+    <ol-data-table
+      [columns]="columns"
+      [rows]="heightRows()"
+      [total]="120"
+      [(pageIndex)]="heightPageIndex"
+      [(pageSize)]="heightPageSize"
+      [height]="fixedHeight()"
+      [showIndex]="true"
+      ariaLabel="Bảng chiều cao cố định"
+      data-testid="dt-height"
+    />
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="4. Tự ẩn cột theo bề rộng khối"
+  description="Cột có hidePriority tự ẩn khi KHỐI chứa bảng hẹp (đo bằng ResizeObserver, không theo viewport) — số lớn ẩn trước: Email (4) → Ngày sinh (3) → Điện thoại (2) → Điểm TB (1). Hết cột ẩn được thì khung bảng cuộn ngang, trang không tràn. Thừa chỗ thì cột cố định giãn tối đa 1,4 lần."
+  [htmlCode]="autoHideHtml"
+  [enableViewport]="false"
+>
+  <div class="flex w-full min-w-0 flex-col gap-3">
+    <div class="flex flex-wrap items-center gap-3">
+      <ol-segmented
+        size="sm"
+        ariaLabel="Bề rộng khối"
+        [options]="widthOptions"
+        [value]="boxWidth()"
+        (valueChange)="onWidthChange($event)"
+      />
+    </div>
+    <div class="max-w-full" [style.width]="boxWidth()">
+      <ol-data-table
+        #autoHideTable
+        [columns]="columns"
+        [rows]="autoHideRows"
+        [paginated]="false"
+        [showIndex]="true"
+        ariaLabel="Bảng tự ẩn cột"
+        data-testid="dt-autohide"
+      >
+        <ng-template olDataTableCell="status" let-row let-value="value">
+          <ol-badge [color]="colorOf(row)" [dot]="true">{{ value }}</ol-badge>
+        </ng-template>
+      </ol-data-table>
+    </div>
+    <!-- Đặt SAU bảng: ref đọc trước khi bảng nhận input bắt buộc `columns` sẽ ném NG0950. -->
+    <p class="text-sm text-body-subtle" data-testid="dt-autohide-count">
+      Đang tự ẩn {{ autoHideTable.autoHiddenColumns().length }} cột:
+      {{ autoHiddenLabels(autoHideTable.autoHiddenColumns()) }}
+    </p>
+  </div>
+</app-doc-example>
+
+<app-doc-api-table
+  title="Đặc tả API OlDataTable (ol-data-table)"
+  [properties]="apiProperties"
+  [events]="apiEvents"
+  [methods]="apiMethods"
+/>
+
+<app-doc-api-table
+  title="Template tuỳ biến (ng-template trong ol-data-table)"
+  [properties]="templateProperties"
+/>
