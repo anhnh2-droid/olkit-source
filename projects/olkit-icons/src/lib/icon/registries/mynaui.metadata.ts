@@ -9,9 +9,22 @@
 
 export interface IconMetadata {
   name: string;
+  keywords?: string[];
 }
 
 export const MYNAUI_METADATA: IconMetadata[] = [
+  {
+    "name": "mynaui:a-arrow-down"
+  },
+  {
+    "name": "mynaui:a-arrow-down-solid"
+  },
+  {
+    "name": "mynaui:a-arrow-up"
+  },
+  {
+    "name": "mynaui:a-arrow-up-solid"
+  },
   {
     "name": "mynaui:accessibility"
   },
@@ -37,6 +50,12 @@ export const MYNAUI_METADATA: IconMetadata[] = [
     "name": "mynaui:add-queue-solid"
   },
   {
+    "name": "mynaui:air-vent"
+  },
+  {
+    "name": "mynaui:air-vent-solid"
+  },
+  {
     "name": "mynaui:airplay"
   },
   {
@@ -47,12 +66,6 @@ export const MYNAUI_METADATA: IconMetadata[] = [
   },
   {
     "name": "mynaui:airpods-solid"
-  },
-  {
-    "name": "mynaui:air-vent"
-  },
-  {
-    "name": "mynaui:air-vent-solid"
   },
   {
     "name": "mynaui:alarm-clock"
@@ -154,12 +167,6 @@ export const MYNAUI_METADATA: IconMetadata[] = [
     "name": "mynaui:ampersand"
   },
   {
-    "name": "mynaui:ampersands"
-  },
-  {
-    "name": "mynaui:ampersands-solid"
-  },
-  {
     "name": "mynaui:ampersand-solid"
   },
   {
@@ -167,6 +174,12 @@ export const MYNAUI_METADATA: IconMetadata[] = [
   },
   {
     "name": "mynaui:ampersand-square-solid"
+  },
+  {
+    "name": "mynaui:ampersands"
+  },
+  {
+    "name": "mynaui:ampersands-solid"
   },
   {
     "name": "mynaui:anchor"
@@ -226,16 +239,13 @@ export const MYNAUI_METADATA: IconMetadata[] = [
     "name": "mynaui:ar"
   },
   {
+    "name": "mynaui:ar-solid"
+  },
+  {
     "name": "mynaui:archive"
   },
   {
     "name": "mynaui:archive-solid"
-  },
-  {
-    "name": "mynaui:arrows-up-from-line"
-  },
-  {
-    "name": "mynaui:arrows-up-from-line-solid"
   },
   {
     "name": "mynaui:arrow-big-down"
@@ -550,7 +560,10 @@ export const MYNAUI_METADATA: IconMetadata[] = [
     "name": "mynaui:arrow-up-waves-solid"
   },
   {
-    "name": "mynaui:ar-solid"
+    "name": "mynaui:arrows-up-from-line"
+  },
+  {
+    "name": "mynaui:arrows-up-from-line-solid"
   },
   {
     "name": "mynaui:asterisk-circle"
@@ -592,25 +605,13 @@ export const MYNAUI_METADATA: IconMetadata[] = [
     "name": "mynaui:at"
   },
   {
+    "name": "mynaui:at-solid"
+  },
+  {
     "name": "mynaui:atom"
   },
   {
     "name": "mynaui:atom-solid"
-  },
-  {
-    "name": "mynaui:at-solid"
-  },
-  {
-    "name": "mynaui:a-arrow-down"
-  },
-  {
-    "name": "mynaui:a-arrow-down-solid"
-  },
-  {
-    "name": "mynaui:a-arrow-up"
-  },
-  {
-    "name": "mynaui:a-arrow-up-solid"
   },
   {
     "name": "mynaui:baby"
@@ -640,13 +641,13 @@ export const MYNAUI_METADATA: IconMetadata[] = [
     "name": "mynaui:ban"
   },
   {
+    "name": "mynaui:ban-solid"
+  },
+  {
     "name": "mynaui:bank"
   },
   {
     "name": "mynaui:bank-solid"
-  },
-  {
-    "name": "mynaui:ban-solid"
   },
   {
     "name": "mynaui:baseball"
@@ -856,66 +857,6 @@ export const MYNAUI_METADATA: IconMetadata[] = [
     "name": "mynaui:book"
   },
   {
-    "name": "mynaui:bookmark"
-  },
-  {
-    "name": "mynaui:bookmark-check"
-  },
-  {
-    "name": "mynaui:bookmark-check-solid"
-  },
-  {
-    "name": "mynaui:bookmark-dot"
-  },
-  {
-    "name": "mynaui:bookmark-dot-solid"
-  },
-  {
-    "name": "mynaui:bookmark-home"
-  },
-  {
-    "name": "mynaui:bookmark-home-solid"
-  },
-  {
-    "name": "mynaui:bookmark-minus"
-  },
-  {
-    "name": "mynaui:bookmark-minus-solid"
-  },
-  {
-    "name": "mynaui:bookmark-off"
-  },
-  {
-    "name": "mynaui:bookmark-off-solid"
-  },
-  {
-    "name": "mynaui:bookmark-plus"
-  },
-  {
-    "name": "mynaui:bookmark-plus-solid"
-  },
-  {
-    "name": "mynaui:bookmark-snooze"
-  },
-  {
-    "name": "mynaui:bookmark-snooze-solid"
-  },
-  {
-    "name": "mynaui:bookmark-solid"
-  },
-  {
-    "name": "mynaui:bookmark-user"
-  },
-  {
-    "name": "mynaui:bookmark-user-solid"
-  },
-  {
-    "name": "mynaui:bookmark-x"
-  },
-  {
-    "name": "mynaui:bookmark-x-solid"
-  },
-  {
     "name": "mynaui:book-check"
   },
   {
@@ -983,6 +924,66 @@ export const MYNAUI_METADATA: IconMetadata[] = [
   },
   {
     "name": "mynaui:book-x-solid"
+  },
+  {
+    "name": "mynaui:bookmark"
+  },
+  {
+    "name": "mynaui:bookmark-check"
+  },
+  {
+    "name": "mynaui:bookmark-check-solid"
+  },
+  {
+    "name": "mynaui:bookmark-dot"
+  },
+  {
+    "name": "mynaui:bookmark-dot-solid"
+  },
+  {
+    "name": "mynaui:bookmark-home"
+  },
+  {
+    "name": "mynaui:bookmark-home-solid"
+  },
+  {
+    "name": "mynaui:bookmark-minus"
+  },
+  {
+    "name": "mynaui:bookmark-minus-solid"
+  },
+  {
+    "name": "mynaui:bookmark-off"
+  },
+  {
+    "name": "mynaui:bookmark-off-solid"
+  },
+  {
+    "name": "mynaui:bookmark-plus"
+  },
+  {
+    "name": "mynaui:bookmark-plus-solid"
+  },
+  {
+    "name": "mynaui:bookmark-snooze"
+  },
+  {
+    "name": "mynaui:bookmark-snooze-solid"
+  },
+  {
+    "name": "mynaui:bookmark-solid"
+  },
+  {
+    "name": "mynaui:bookmark-user"
+  },
+  {
+    "name": "mynaui:bookmark-user-solid"
+  },
+  {
+    "name": "mynaui:bookmark-x"
+  },
+  {
+    "name": "mynaui:bookmark-x-solid"
   },
   {
     "name": "mynaui:bounding-box"
@@ -1453,60 +1454,6 @@ export const MYNAUI_METADATA: IconMetadata[] = [
     "name": "mynaui:check-waves-solid"
   },
   {
-    "name": "mynaui:chevrons-down"
-  },
-  {
-    "name": "mynaui:chevrons-down-left"
-  },
-  {
-    "name": "mynaui:chevrons-down-left-solid"
-  },
-  {
-    "name": "mynaui:chevrons-down-right"
-  },
-  {
-    "name": "mynaui:chevrons-down-right-solid"
-  },
-  {
-    "name": "mynaui:chevrons-down-solid"
-  },
-  {
-    "name": "mynaui:chevrons-left"
-  },
-  {
-    "name": "mynaui:chevrons-left-solid"
-  },
-  {
-    "name": "mynaui:chevrons-right"
-  },
-  {
-    "name": "mynaui:chevrons-right-solid"
-  },
-  {
-    "name": "mynaui:chevrons-up"
-  },
-  {
-    "name": "mynaui:chevrons-up-down"
-  },
-  {
-    "name": "mynaui:chevrons-up-down-solid"
-  },
-  {
-    "name": "mynaui:chevrons-up-left"
-  },
-  {
-    "name": "mynaui:chevrons-up-left-solid"
-  },
-  {
-    "name": "mynaui:chevrons-up-right"
-  },
-  {
-    "name": "mynaui:chevrons-up-right-solid"
-  },
-  {
-    "name": "mynaui:chevrons-up-solid"
-  },
-  {
     "name": "mynaui:chevron-down"
   },
   {
@@ -1699,6 +1646,60 @@ export const MYNAUI_METADATA: IconMetadata[] = [
     "name": "mynaui:chevron-up-waves-solid"
   },
   {
+    "name": "mynaui:chevrons-down"
+  },
+  {
+    "name": "mynaui:chevrons-down-left"
+  },
+  {
+    "name": "mynaui:chevrons-down-left-solid"
+  },
+  {
+    "name": "mynaui:chevrons-down-right"
+  },
+  {
+    "name": "mynaui:chevrons-down-right-solid"
+  },
+  {
+    "name": "mynaui:chevrons-down-solid"
+  },
+  {
+    "name": "mynaui:chevrons-left"
+  },
+  {
+    "name": "mynaui:chevrons-left-solid"
+  },
+  {
+    "name": "mynaui:chevrons-right"
+  },
+  {
+    "name": "mynaui:chevrons-right-solid"
+  },
+  {
+    "name": "mynaui:chevrons-up"
+  },
+  {
+    "name": "mynaui:chevrons-up-down"
+  },
+  {
+    "name": "mynaui:chevrons-up-down-solid"
+  },
+  {
+    "name": "mynaui:chevrons-up-left"
+  },
+  {
+    "name": "mynaui:chevrons-up-left-solid"
+  },
+  {
+    "name": "mynaui:chevrons-up-right"
+  },
+  {
+    "name": "mynaui:chevrons-up-right-solid"
+  },
+  {
+    "name": "mynaui:chevrons-up-solid"
+  },
+  {
     "name": "mynaui:chrome"
   },
   {
@@ -1870,12 +1871,6 @@ export const MYNAUI_METADATA: IconMetadata[] = [
     "name": "mynaui:cloud"
   },
   {
-    "name": "mynaui:cloudy"
-  },
-  {
-    "name": "mynaui:cloudy-solid"
-  },
-  {
     "name": "mynaui:cloud-download"
   },
   {
@@ -1966,6 +1961,12 @@ export const MYNAUI_METADATA: IconMetadata[] = [
     "name": "mynaui:cloud-upload-solid"
   },
   {
+    "name": "mynaui:cloudy"
+  },
+  {
+    "name": "mynaui:cloudy-solid"
+  },
+  {
     "name": "mynaui:cocktail"
   },
   {
@@ -1973,18 +1974,6 @@ export const MYNAUI_METADATA: IconMetadata[] = [
   },
   {
     "name": "mynaui:code"
-  },
-  {
-    "name": "mynaui:codepen"
-  },
-  {
-    "name": "mynaui:codepen-solid"
-  },
-  {
-    "name": "mynaui:codesandbox"
-  },
-  {
-    "name": "mynaui:codesandbox-solid"
   },
   {
     "name": "mynaui:code-circle"
@@ -2024,6 +2013,18 @@ export const MYNAUI_METADATA: IconMetadata[] = [
   },
   {
     "name": "mynaui:code-waves-solid"
+  },
+  {
+    "name": "mynaui:codepen"
+  },
+  {
+    "name": "mynaui:codepen-solid"
+  },
+  {
+    "name": "mynaui:codesandbox"
+  },
+  {
+    "name": "mynaui:codesandbox-solid"
   },
   {
     "name": "mynaui:coffee"
@@ -2131,6 +2132,9 @@ export const MYNAUI_METADATA: IconMetadata[] = [
     "name": "mynaui:copy"
   },
   {
+    "name": "mynaui:copy-solid"
+  },
+  {
     "name": "mynaui:copyleft"
   },
   {
@@ -2147,9 +2151,6 @@ export const MYNAUI_METADATA: IconMetadata[] = [
   },
   {
     "name": "mynaui:copyright-solid"
-  },
-  {
-    "name": "mynaui:copy-solid"
   },
   {
     "name": "mynaui:corner-down-left"
@@ -2545,13 +2546,10 @@ export const MYNAUI_METADATA: IconMetadata[] = [
     "name": "mynaui:drop"
   },
   {
+    "name": "mynaui:drop-solid"
+  },
+  {
     "name": "mynaui:droplet"
-  },
-  {
-    "name": "mynaui:droplets"
-  },
-  {
-    "name": "mynaui:droplets-solid"
   },
   {
     "name": "mynaui:droplet-off"
@@ -2563,16 +2561,13 @@ export const MYNAUI_METADATA: IconMetadata[] = [
     "name": "mynaui:droplet-solid"
   },
   {
-    "name": "mynaui:drop-solid"
+    "name": "mynaui:droplets"
+  },
+  {
+    "name": "mynaui:droplets-solid"
   },
   {
     "name": "mynaui:ear"
-  },
-  {
-    "name": "mynaui:earth"
-  },
-  {
-    "name": "mynaui:earth-solid"
   },
   {
     "name": "mynaui:ear-off"
@@ -2582,6 +2577,12 @@ export const MYNAUI_METADATA: IconMetadata[] = [
   },
   {
     "name": "mynaui:ear-solid"
+  },
+  {
+    "name": "mynaui:earth"
+  },
+  {
+    "name": "mynaui:earth-solid"
   },
   {
     "name": "mynaui:eclipse"
@@ -2728,16 +2729,16 @@ export const MYNAUI_METADATA: IconMetadata[] = [
     "name": "mynaui:eye-solid"
   },
   {
-    "name": "mynaui:facebook"
-  },
-  {
-    "name": "mynaui:facebook-solid"
-  },
-  {
     "name": "mynaui:face-id"
   },
   {
     "name": "mynaui:face-id-solid"
+  },
+  {
+    "name": "mynaui:facebook"
+  },
+  {
+    "name": "mynaui:facebook-solid"
   },
   {
     "name": "mynaui:fat-corner-down-left"
@@ -3109,13 +3110,13 @@ export const MYNAUI_METADATA: IconMetadata[] = [
     "name": "mynaui:frame"
   },
   {
+    "name": "mynaui:frame-solid"
+  },
+  {
     "name": "mynaui:framer"
   },
   {
     "name": "mynaui:framer-solid"
-  },
-  {
-    "name": "mynaui:frame-solid"
   },
   {
     "name": "mynaui:funny"
@@ -3155,18 +3156,6 @@ export const MYNAUI_METADATA: IconMetadata[] = [
   },
   {
     "name": "mynaui:gift-solid"
-  },
-  {
-    "name": "mynaui:github"
-  },
-  {
-    "name": "mynaui:github-solid"
-  },
-  {
-    "name": "mynaui:gitlab"
-  },
-  {
-    "name": "mynaui:gitlab-solid"
   },
   {
     "name": "mynaui:git-branch"
@@ -3233,6 +3222,18 @@ export const MYNAUI_METADATA: IconMetadata[] = [
   },
   {
     "name": "mynaui:git-waves-solid"
+  },
+  {
+    "name": "mynaui:github"
+  },
+  {
+    "name": "mynaui:github-solid"
+  },
+  {
+    "name": "mynaui:gitlab"
+  },
+  {
+    "name": "mynaui:gitlab-solid"
   },
   {
     "name": "mynaui:glasses"
@@ -3718,6 +3719,9 @@ export const MYNAUI_METADATA: IconMetadata[] = [
     "name": "mynaui:key"
   },
   {
+    "name": "mynaui:key-solid"
+  },
+  {
     "name": "mynaui:keyboard"
   },
   {
@@ -3734,9 +3738,6 @@ export const MYNAUI_METADATA: IconMetadata[] = [
   },
   {
     "name": "mynaui:keyboard-solid"
-  },
-  {
-    "name": "mynaui:key-solid"
   },
   {
     "name": "mynaui:label"
@@ -4966,12 +4967,6 @@ export const MYNAUI_METADATA: IconMetadata[] = [
     "name": "mynaui:link"
   },
   {
-    "name": "mynaui:linkedin"
-  },
-  {
-    "name": "mynaui:linkedin-solid"
-  },
-  {
     "name": "mynaui:link-one"
   },
   {
@@ -4985,6 +4980,12 @@ export const MYNAUI_METADATA: IconMetadata[] = [
   },
   {
     "name": "mynaui:link-two-solid"
+  },
+  {
+    "name": "mynaui:linkedin"
+  },
+  {
+    "name": "mynaui:linkedin-solid"
   },
   {
     "name": "mynaui:lira-circle"
@@ -5227,12 +5228,6 @@ export const MYNAUI_METADATA: IconMetadata[] = [
     "name": "mynaui:map-pin"
   },
   {
-    "name": "mynaui:map-pinned"
-  },
-  {
-    "name": "mynaui:map-pinned-solid"
-  },
-  {
     "name": "mynaui:map-pin-check"
   },
   {
@@ -5312,6 +5307,12 @@ export const MYNAUI_METADATA: IconMetadata[] = [
   },
   {
     "name": "mynaui:map-pin-x-solid"
+  },
+  {
+    "name": "mynaui:map-pinned"
+  },
+  {
+    "name": "mynaui:map-pinned-solid"
   },
   {
     "name": "mynaui:map-solid"
@@ -5395,6 +5396,9 @@ export const MYNAUI_METADATA: IconMetadata[] = [
     "name": "mynaui:message-x-solid"
   },
   {
+    "name": "mynaui:messages.icons"
+  },
+  {
     "name": "mynaui:microchip"
   },
   {
@@ -5465,6 +5469,9 @@ export const MYNAUI_METADATA: IconMetadata[] = [
   },
   {
     "name": "mynaui:minus-waves-solid"
+  },
+  {
+    "name": "mynaui:misc.icons"
   },
   {
     "name": "mynaui:mobile"
@@ -5947,13 +5954,13 @@ export const MYNAUI_METADATA: IconMetadata[] = [
     "name": "mynaui:pen"
   },
   {
+    "name": "mynaui:pen-solid"
+  },
+  {
     "name": "mynaui:pencil"
   },
   {
     "name": "mynaui:pencil-solid"
-  },
-  {
-    "name": "mynaui:pen-solid"
   },
   {
     "name": "mynaui:percentage"
@@ -6001,13 +6008,13 @@ export const MYNAUI_METADATA: IconMetadata[] = [
     "name": "mynaui:pin"
   },
   {
+    "name": "mynaui:pin-solid"
+  },
+  {
     "name": "mynaui:pinterest"
   },
   {
     "name": "mynaui:pinterest-solid"
-  },
-  {
-    "name": "mynaui:pin-solid"
   },
   {
     "name": "mynaui:pizza"
@@ -6019,13 +6026,13 @@ export const MYNAUI_METADATA: IconMetadata[] = [
     "name": "mynaui:plane"
   },
   {
+    "name": "mynaui:plane-solid"
+  },
+  {
     "name": "mynaui:planet"
   },
   {
     "name": "mynaui:planet-solid"
-  },
-  {
-    "name": "mynaui:plane-solid"
   },
   {
     "name": "mynaui:play"
@@ -6436,6 +6443,12 @@ export const MYNAUI_METADATA: IconMetadata[] = [
     "name": "mynaui:scissors-solid"
   },
   {
+    "name": "mynaui:sea-waves"
+  },
+  {
+    "name": "mynaui:sea-waves-solid"
+  },
+  {
     "name": "mynaui:search"
   },
   {
@@ -6530,12 +6543,6 @@ export const MYNAUI_METADATA: IconMetadata[] = [
   },
   {
     "name": "mynaui:search-x-solid"
-  },
-  {
-    "name": "mynaui:sea-waves"
-  },
-  {
-    "name": "mynaui:sea-waves-solid"
   },
   {
     "name": "mynaui:select-multiple"
@@ -6886,13 +6893,13 @@ export const MYNAUI_METADATA: IconMetadata[] = [
     "name": "mynaui:snow"
   },
   {
+    "name": "mynaui:snow-solid"
+  },
+  {
     "name": "mynaui:snowflake"
   },
   {
     "name": "mynaui:snowflake-solid"
-  },
-  {
-    "name": "mynaui:snow-solid"
   },
   {
     "name": "mynaui:sofa"
@@ -7042,18 +7049,6 @@ export const MYNAUI_METADATA: IconMetadata[] = [
     "name": "mynaui:sun"
   },
   {
-    "name": "mynaui:sunrise"
-  },
-  {
-    "name": "mynaui:sunrise-solid"
-  },
-  {
-    "name": "mynaui:sunset"
-  },
-  {
-    "name": "mynaui:sunset-solid"
-  },
-  {
     "name": "mynaui:sun-dim"
   },
   {
@@ -7075,6 +7070,18 @@ export const MYNAUI_METADATA: IconMetadata[] = [
     "name": "mynaui:sun-solid"
   },
   {
+    "name": "mynaui:sunrise"
+  },
+  {
+    "name": "mynaui:sunrise-solid"
+  },
+  {
+    "name": "mynaui:sunset"
+  },
+  {
+    "name": "mynaui:sunset-solid"
+  },
+  {
     "name": "mynaui:support"
   },
   {
@@ -7090,13 +7097,13 @@ export const MYNAUI_METADATA: IconMetadata[] = [
     "name": "mynaui:table"
   },
   {
+    "name": "mynaui:table-solid"
+  },
+  {
     "name": "mynaui:tablet"
   },
   {
     "name": "mynaui:tablet-solid"
-  },
-  {
-    "name": "mynaui:table-solid"
   },
   {
     "name": "mynaui:tag"
@@ -7366,12 +7373,6 @@ export const MYNAUI_METADATA: IconMetadata[] = [
     "name": "mynaui:tree"
   },
   {
-    "name": "mynaui:trees"
-  },
-  {
-    "name": "mynaui:trees-solid"
-  },
-  {
     "name": "mynaui:tree-deciduous"
   },
   {
@@ -7391,6 +7392,12 @@ export const MYNAUI_METADATA: IconMetadata[] = [
   },
   {
     "name": "mynaui:tree-solid"
+  },
+  {
+    "name": "mynaui:trees"
+  },
+  {
+    "name": "mynaui:trees-solid"
   },
   {
     "name": "mynaui:trello"
@@ -7564,18 +7571,6 @@ export const MYNAUI_METADATA: IconMetadata[] = [
     "name": "mynaui:user"
   },
   {
-    "name": "mynaui:users"
-  },
-  {
-    "name": "mynaui:users-group"
-  },
-  {
-    "name": "mynaui:users-group-solid"
-  },
-  {
-    "name": "mynaui:users-solid"
-  },
-  {
     "name": "mynaui:user-check"
   },
   {
@@ -7643,6 +7638,18 @@ export const MYNAUI_METADATA: IconMetadata[] = [
   },
   {
     "name": "mynaui:user-x-solid"
+  },
+  {
+    "name": "mynaui:users"
+  },
+  {
+    "name": "mynaui:users-group"
+  },
+  {
+    "name": "mynaui:users-group-solid"
+  },
+  {
+    "name": "mynaui:users-solid"
   },
   {
     "name": "mynaui:video"
@@ -7726,13 +7733,13 @@ export const MYNAUI_METADATA: IconMetadata[] = [
     "name": "mynaui:wheel"
   },
   {
+    "name": "mynaui:wheel-solid"
+  },
+  {
     "name": "mynaui:wheelchair"
   },
   {
     "name": "mynaui:wheelchair-solid"
-  },
-  {
-    "name": "mynaui:wheel-solid"
   },
   {
     "name": "mynaui:wifi"
@@ -7786,12 +7793,6 @@ export const MYNAUI_METADATA: IconMetadata[] = [
     "name": "mynaui:wind"
   },
   {
-    "name": "mynaui:winds"
-  },
-  {
-    "name": "mynaui:winds-solid"
-  },
-  {
     "name": "mynaui:wind-arrow-down"
   },
   {
@@ -7799,6 +7800,12 @@ export const MYNAUI_METADATA: IconMetadata[] = [
   },
   {
     "name": "mynaui:wind-solid"
+  },
+  {
+    "name": "mynaui:winds"
+  },
+  {
+    "name": "mynaui:winds-solid"
   },
   {
     "name": "mynaui:wine"

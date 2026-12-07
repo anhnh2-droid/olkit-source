@@ -9,1336 +9,4047 @@
 
 export interface IconMetadata {
   name: string;
+  keywords?: string[];
 }
 
 export const OLKIT_METADATA: IconMetadata[] = [
   {
-    "name": "olkit:3d"
-  },
-  {
-    "name": "olkit:add-circle"
-  },
-  {
-    "name": "olkit:add-folder"
-  },
-  {
-    "name": "olkit:add-square"
-  },
-  {
-    "name": "olkit:alarm"
-  },
-  {
-    "name": "olkit:alarm-add"
-  },
-  {
-    "name": "olkit:alarm-pause"
-  },
-  {
-    "name": "olkit:alarm-play"
-  },
-  {
-    "name": "olkit:alarm-remove"
-  },
-  {
-    "name": "olkit:alarm-sleep"
-  },
-  {
-    "name": "olkit:alarm-turn-off"
-  },
-  {
-    "name": "olkit:align-bottom"
-  },
-  {
-    "name": "olkit:align-horizontal-center"
-  },
-  {
-    "name": "olkit:align-horizonta-spacing"
-  },
-  {
-    "name": "olkit:align-left"
-  },
-  {
-    "name": "olkit:align-right"
-  },
-  {
-    "name": "olkit:align-top"
-  },
-  {
-    "name": "olkit:align-vertical-center"
-  },
-  {
-    "name": "olkit:align-vertical-spacing"
-  },
-  {
-    "name": "olkit:alt-arrow-down"
-  },
-  {
-    "name": "olkit:alt-arrow-left"
-  },
-  {
-    "name": "olkit:alt-arrow-right"
-  },
-  {
-    "name": "olkit:alt-arrow-up"
-  },
-  {
-    "name": "olkit:arrow-down"
-  },
-  {
-    "name": "olkit:arrow-left"
-  },
-  {
-    "name": "olkit:arrow-left-down"
-  },
-  {
-    "name": "olkit:arrow-left-up"
-  },
-  {
-    "name": "olkit:arrow-right"
-  },
-  {
-    "name": "olkit:arrow-right-down"
-  },
-  {
-    "name": "olkit:arrow-right-up"
-  },
-  {
-    "name": "olkit:arrow-to-down-left"
-  },
-  {
-    "name": "olkit:arrow-to-down-right"
-  },
-  {
-    "name": "olkit:arrow-to-top-left"
-  },
-  {
-    "name": "olkit:arrow-to-top-right"
-  },
-  {
-    "name": "olkit:arrow-up"
-  },
-  {
-    "name": "olkit:audio"
-  },
-  {
-    "name": "olkit:backpack"
-  },
-  {
-    "name": "olkit:bell"
-  },
-  {
-    "name": "olkit:bell-bing"
-  },
-  {
-    "name": "olkit:bell-off"
-  },
-  {
-    "name": "olkit:bomb"
-  },
-  {
-    "name": "olkit:bomb-emoji"
-  },
-  {
-    "name": "olkit:bomb-minimalistic"
-  },
-  {
-    "name": "olkit:book"
-  },
-  {
-    "name": "olkit:bookmark"
-  },
-  {
-    "name": "olkit:bookmark-circle"
-  },
-  {
-    "name": "olkit:bookmark-opened"
-  },
-  {
-    "name": "olkit:bookmark-square"
-  },
-  {
-    "name": "olkit:bookmark-square-minimalistic"
-  },
-  {
-    "name": "olkit:book-2"
-  },
-  {
-    "name": "olkit:book-bookmark"
-  },
-  {
-    "name": "olkit:book-bookmark-minimalistic"
-  },
-  {
-    "name": "olkit:book-minimalistic"
-  },
-  {
-    "name": "olkit:calculator"
-  },
-  {
-    "name": "olkit:calculator-minimalistic"
-  },
-  {
-    "name": "olkit:calendar"
-  },
-  {
-    "name": "olkit:calendar-add"
-  },
-  {
-    "name": "olkit:calendar-date"
-  },
-  {
-    "name": "olkit:calendar-mark"
-  },
-  {
-    "name": "olkit:calendar-minimalistic"
-  },
-  {
-    "name": "olkit:calendar-search"
-  },
-  {
-    "name": "olkit:case"
-  },
-  {
-    "name": "olkit:case-minimalistic"
-  },
-  {
-    "name": "olkit:case-round"
-  },
-  {
-    "name": "olkit:case-round-minimalistic"
-  },
-  {
-    "name": "olkit:chat-dots"
-  },
-  {
-    "name": "olkit:chat-line"
-  },
-  {
-    "name": "olkit:chat-round"
-  },
-  {
-    "name": "olkit:chat-round-call"
-  },
-  {
-    "name": "olkit:chat-round-check"
-  },
-  {
-    "name": "olkit:chat-round-dots"
-  },
-  {
-    "name": "olkit:chat-round-like"
-  },
-  {
-    "name": "olkit:chat-round-line"
-  },
-  {
-    "name": "olkit:chat-round-money"
-  },
-  {
-    "name": "olkit:chat-round-unread"
-  },
-  {
-    "name": "olkit:chat-round-video"
-  },
-  {
-    "name": "olkit:chat-square"
-  },
-  {
-    "name": "olkit:chat-square-arrow"
-  },
-  {
-    "name": "olkit:chat-square-call"
-  },
-  {
-    "name": "olkit:chat-square-check"
-  },
-  {
-    "name": "olkit:chat-square-code"
-  },
-  {
-    "name": "olkit:chat-square-like"
-  },
-  {
-    "name": "olkit:chat-unread"
-  },
-  {
-    "name": "olkit:check-circle"
-  },
-  {
-    "name": "olkit:check-read"
-  },
-  {
-    "name": "olkit:check-square"
-  },
-  {
-    "name": "olkit:circle-bottom-down"
-  },
-  {
-    "name": "olkit:circle-bottom-up"
-  },
-  {
-    "name": "olkit:circle-top-down"
-  },
-  {
-    "name": "olkit:circle-top-up"
-  },
-  {
-    "name": "olkit:clock-circle"
-  },
-  {
-    "name": "olkit:clock-square"
-  },
-  {
-    "name": "olkit:close-circle"
-  },
-  {
-    "name": "olkit:close-square"
-  },
-  {
-    "name": "olkit:cloudy-moon"
-  },
-  {
-    "name": "olkit:cloud-bolt"
-  },
-  {
-    "name": "olkit:cloud-bolt-minimalistic"
-  },
-  {
-    "name": "olkit:cloud-check"
-  },
-  {
-    "name": "olkit:cloud-download"
-  },
-  {
-    "name": "olkit:cloud-file"
-  },
-  {
-    "name": "olkit:cloud-minus"
-  },
-  {
-    "name": "olkit:cloud-rain"
-  },
-  {
-    "name": "olkit:cloud-snowfall"
-  },
-  {
-    "name": "olkit:cloud-snowfall-minimalistic"
-  },
-  {
-    "name": "olkit:cloud-storm"
-  },
-  {
-    "name": "olkit:cloud-sun"
-  },
-  {
-    "name": "olkit:cloud-sun-2"
-  },
-  {
-    "name": "olkit:cloud-upload"
-  },
-  {
-    "name": "olkit:cloud-waterdrop"
-  },
-  {
-    "name": "olkit:cloud-waterdrops"
-  },
-  {
-    "name": "olkit:clound-cross"
-  },
-  {
-    "name": "olkit:code-file"
-  },
-  {
-    "name": "olkit:colour-tuneing"
-  },
-  {
-    "name": "olkit:crop"
-  },
-  {
-    "name": "olkit:crop-minimalistic"
-  },
-  {
-    "name": "olkit:danger"
-  },
-  {
-    "name": "olkit:danger-circle"
-  },
-  {
-    "name": "olkit:danger-square"
-  },
-  {
-    "name": "olkit:danger-triangle"
-  },
-  {
-    "name": "olkit:dialog"
-  },
-  {
-    "name": "olkit:dialog-2"
-  },
-  {
-    "name": "olkit:diploma"
-  },
-  {
-    "name": "olkit:diploma-verified"
-  },
-  {
-    "name": "olkit:dislike"
-  },
-  {
-    "name": "olkit:document"
-  },
-  {
-    "name": "olkit:docx"
-  },
-  {
-    "name": "olkit:double-alt-arrow-down"
-  },
-  {
-    "name": "olkit:double-alt-arrow-left"
-  },
-  {
-    "name": "olkit:double-alt-arrow-right"
-  },
-  {
-    "name": "olkit:double-alt-arrow-up"
-  },
-  {
-    "name": "olkit:download"
-  },
-  {
-    "name": "olkit:download-minimalistic"
-  },
-  {
-    "name": "olkit:download-square"
-  },
-  {
-    "name": "olkit:download-twice-square"
-  },
-  {
-    "name": "olkit:exit"
-  },
-  {
-    "name": "olkit:export"
-  },
-  {
-    "name": "olkit:eye"
-  },
-  {
-    "name": "olkit:eye-closed"
-  },
-  {
-    "name": "olkit:figma-file"
-  },
-  {
-    "name": "olkit:file"
-  },
-  {
-    "name": "olkit:file-check"
-  },
-  {
-    "name": "olkit:file-corrupted"
-  },
-  {
-    "name": "olkit:file-download"
-  },
-  {
-    "name": "olkit:file-favourite"
-  },
-  {
-    "name": "olkit:file-left"
-  },
-  {
-    "name": "olkit:file-remove"
-  },
-  {
-    "name": "olkit:file-right"
-  },
-  {
-    "name": "olkit:file-send"
-  },
-  {
-    "name": "olkit:file-smile"
-  },
-  {
-    "name": "olkit:file-text"
-  },
-  {
-    "name": "olkit:filters"
-  },
-  {
-    "name": "olkit:flip-horizontal"
-  },
-  {
-    "name": "olkit:flip-vertical"
-  },
-  {
-    "name": "olkit:fog"
-  },
-  {
-    "name": "olkit:folder"
-  },
-  {
-    "name": "olkit:folder-2"
-  },
-  {
-    "name": "olkit:folder-check"
-  },
-  {
-    "name": "olkit:folder-cloud"
-  },
-  {
-    "name": "olkit:folder-error"
-  },
-  {
-    "name": "olkit:folder-favourite-bookmark"
-  },
-  {
-    "name": "olkit:folder-favourite-star"
-  },
-  {
-    "name": "olkit:folder-open"
-  },
-  {
-    "name": "olkit:folder-path-connect"
-  },
-  {
-    "name": "olkit:folder-security"
-  },
-  {
-    "name": "olkit:folder-with-files"
-  },
-  {
-    "name": "olkit:forbidden"
-  },
-  {
-    "name": "olkit:forbidden-circle"
-  },
-  {
-    "name": "olkit:forward"
-  },
-  {
-    "name": "olkit:forward-2"
-  },
-  {
-    "name": "olkit:heart"
-  },
-  {
-    "name": "olkit:hearts"
-  },
-  {
-    "name": "olkit:heart-angle"
-  },
-  {
-    "name": "olkit:heart-broken"
-  },
-  {
-    "name": "olkit:heart-lock"
-  },
-  {
-    "name": "olkit:heart-shine"
-  },
-  {
-    "name": "olkit:heart-unlock"
-  },
-  {
-    "name": "olkit:history"
-  },
-  {
-    "name": "olkit:history-2"
-  },
-  {
-    "name": "olkit:history-3"
-  },
-  {
-    "name": "olkit:home"
-  },
-  {
-    "name": "olkit:home-2"
-  },
-  {
-    "name": "olkit:home-add"
-  },
-  {
-    "name": "olkit:home-angle"
-  },
-  {
-    "name": "olkit:home-angle-2"
-  },
-  {
-    "name": "olkit:home-smile"
-  },
-  {
-    "name": "olkit:home-wifi"
-  },
-  {
-    "name": "olkit:hourglass"
-  },
-  {
-    "name": "olkit:hourglass-line"
-  },
-  {
-    "name": "olkit:import"
-  },
-  {
-    "name": "olkit:inbox"
-  },
-  {
-    "name": "olkit:inbox-archive"
-  },
-  {
-    "name": "olkit:inbox-in"
-  },
-  {
-    "name": "olkit:inbox-line"
-  },
-  {
-    "name": "olkit:inbox-out"
-  },
-  {
-    "name": "olkit:inbox-unread"
-  },
-  {
-    "name": "olkit:info-circle"
-  },
-  {
-    "name": "olkit:info-square"
-  },
-  {
-    "name": "olkit:layers"
-  },
-  {
-    "name": "olkit:layers-minimalistic"
-  },
-  {
-    "name": "olkit:letter"
-  },
-  {
-    "name": "olkit:letter-opened"
-  },
-  {
-    "name": "olkit:letter-unread"
-  },
-  {
-    "name": "olkit:like"
-  },
-  {
-    "name": "olkit:lock"
-  },
-  {
-    "name": "olkit:lock-keyhole"
-  },
-  {
-    "name": "olkit:lock-keyhole-minimalistic"
-  },
-  {
-    "name": "olkit:lock-keyhole-minimalistic-unlocked"
-  },
-  {
-    "name": "olkit:lock-keyhole-unlocked"
-  },
-  {
-    "name": "olkit:lock-password"
-  },
-  {
-    "name": "olkit:lock-password-unlocked"
-  },
-  {
-    "name": "olkit:lock-unlocked"
-  },
-  {
-    "name": "olkit:login"
-  },
-  {
-    "name": "olkit:login-2"
-  },
-  {
-    "name": "olkit:login-3"
-  },
-  {
-    "name": "olkit:logout"
-  },
-  {
-    "name": "olkit:logout-2"
-  },
-  {
-    "name": "olkit:logout-3"
-  },
-  {
-    "name": "olkit:magnifer"
-  },
-  {
-    "name": "olkit:magnifer-bug"
-  },
-  {
-    "name": "olkit:magnifer-zoom-in"
-  },
-  {
-    "name": "olkit:magnifer-zoom-out"
-  },
-  {
-    "name": "olkit:mailbox"
-  },
-  {
-    "name": "olkit:maximize"
-  },
-  {
-    "name": "olkit:maximize-square"
-  },
-  {
-    "name": "olkit:maximize-square-2"
-  },
-  {
-    "name": "olkit:maximize-square-3"
-  },
-  {
-    "name": "olkit:maximize-square-minimalistic"
-  },
-  {
-    "name": "olkit:medal-ribbon"
-  },
-  {
-    "name": "olkit:medal-ribbons-star"
-  },
-  {
-    "name": "olkit:medal-ribbon-star"
-  },
-  {
-    "name": "olkit:medal-star"
-  },
-  {
-    "name": "olkit:medal-star-circle"
-  },
-  {
-    "name": "olkit:medal-star-square"
-  },
-  {
-    "name": "olkit:menu-dots"
-  },
-  {
-    "name": "olkit:menu-dots-circle"
-  },
-  {
-    "name": "olkit:menu-dots-square"
-  },
-  {
-    "name": "olkit:minimalistic-magnifer"
-  },
-  {
-    "name": "olkit:minimalistic-magnifer-bug"
-  },
-  {
-    "name": "olkit:minimalistic-magnifer-zoom-in"
-  },
-  {
-    "name": "olkit:minimalistic-magnifer-zoom-out"
-  },
-  {
-    "name": "olkit:minimize"
-  },
-  {
-    "name": "olkit:minimize-square"
-  },
-  {
-    "name": "olkit:minimize-square-2"
-  },
-  {
-    "name": "olkit:minimize-square-3"
-  },
-  {
-    "name": "olkit:minimize-square-minimalistic"
-  },
-  {
-    "name": "olkit:minus-circle"
-  },
-  {
-    "name": "olkit:minus-square"
-  },
-  {
-    "name": "olkit:mirror-left"
-  },
-  {
-    "name": "olkit:mirror-right"
-  },
-  {
-    "name": "olkit:moon"
-  },
-  {
-    "name": "olkit:moon-fog"
-  },
-  {
-    "name": "olkit:moon-sleep"
-  },
-  {
-    "name": "olkit:moon-stars"
-  },
-  {
-    "name": "olkit:move-to-folder"
-  },
-  {
-    "name": "olkit:multiple-forward-left"
-  },
-  {
-    "name": "olkit:multiple-forward-right"
-  },
-  {
-    "name": "olkit:notebook"
-  },
-  {
-    "name": "olkit:notebook-bookmark"
-  },
-  {
-    "name": "olkit:notebook-minimalistic"
-  },
-  {
-    "name": "olkit:notebook-square"
-  },
-  {
-    "name": "olkit:notification-lines-remove"
-  },
-  {
-    "name": "olkit:notification-remove"
-  },
-  {
-    "name": "olkit:notification-unread"
-  },
-  {
-    "name": "olkit:notification-unread-lines"
-  },
-  {
-    "name": "olkit:onluyen-ai"
-  },
-  {
-    "name": "olkit:onluyen-logo"
-  },
-  {
-    "name": "olkit:paint-roller"
-  },
-  {
-    "name": "olkit:palette"
-  },
-  {
-    "name": "olkit:palette-round"
-  },
-  {
-    "name": "olkit:pallete-2"
-  },
-  {
-    "name": "olkit:passport"
-  },
-  {
-    "name": "olkit:passport-minimalistic"
-  },
-  {
-    "name": "olkit:password"
-  },
-  {
-    "name": "olkit:password-minimalistic"
-  },
-  {
-    "name": "olkit:password-minimalistic-input"
-  },
-  {
-    "name": "olkit:pdf"
-  },
-  {
-    "name": "olkit:pen"
-  },
-  {
-    "name": "olkit:pen-2"
-  },
-  {
-    "name": "olkit:pen-new-round"
-  },
-  {
-    "name": "olkit:pen-new-square"
-  },
-  {
-    "name": "olkit:photo"
-  },
-  {
-    "name": "olkit:pipette"
-  },
-  {
-    "name": "olkit:plus-minus"
-  },
-  {
-    "name": "olkit:pptx"
-  },
-  {
-    "name": "olkit:question-circle"
-  },
-  {
-    "name": "olkit:question-square"
-  },
-  {
-    "name": "olkit:radial-blur"
-  },
-  {
-    "name": "olkit:recive-square"
-  },
-  {
-    "name": "olkit:recive-twice-square"
-  },
-  {
-    "name": "olkit:refresh"
-  },
-  {
-    "name": "olkit:refresh-circle"
-  },
-  {
-    "name": "olkit:refresh-square"
-  },
-  {
-    "name": "olkit:remove-folder"
-  },
-  {
-    "name": "olkit:reorder"
-  },
-  {
-    "name": "olkit:reply"
-  },
-  {
-    "name": "olkit:reply-2"
-  },
-  {
-    "name": "olkit:restart"
-  },
-  {
-    "name": "olkit:restart-circle"
-  },
-  {
-    "name": "olkit:restart-square"
-  },
-  {
-    "name": "olkit:revote"
-  },
-  {
-    "name": "olkit:rounded-magnifer"
-  },
-  {
-    "name": "olkit:rounded-magnifer-bug"
-  },
-  {
-    "name": "olkit:rounded-magnifer-zoom-in"
-  },
-  {
-    "name": "olkit:rounded-magnifer-zoom-out"
-  },
-  {
-    "name": "olkit:round-alt-arrow-down"
-  },
-  {
-    "name": "olkit:round-alt-arrow-left"
-  },
-  {
-    "name": "olkit:round-alt-arrow-right"
-  },
-  {
-    "name": "olkit:round-alt-arrow-up"
-  },
-  {
-    "name": "olkit:round-arrow-down"
-  },
-  {
-    "name": "olkit:round-arrow-left"
-  },
-  {
-    "name": "olkit:round-arrow-left-down"
-  },
-  {
-    "name": "olkit:round-arrow-left-up"
-  },
-  {
-    "name": "olkit:round-arrow-right"
-  },
-  {
-    "name": "olkit:round-arrow-right-down"
-  },
-  {
-    "name": "olkit:round-arrow-right-up"
-  },
-  {
-    "name": "olkit:round-arrow-up"
-  },
-  {
-    "name": "olkit:round-double-alt-arrow-down"
-  },
-  {
-    "name": "olkit:round-double-alt-arrow-left"
-  },
-  {
-    "name": "olkit:round-double-alt-arrow-right"
-  },
-  {
-    "name": "olkit:round-double-alt-arrow-up"
-  },
-  {
-    "name": "olkit:round-sort-horizontal"
-  },
-  {
-    "name": "olkit:round-sort-vertical"
-  },
-  {
-    "name": "olkit:round-transfer-diagonal"
-  },
-  {
-    "name": "olkit:round-transfer-horizontal"
-  },
-  {
-    "name": "olkit:round-transfer-vertical"
-  },
-  {
-    "name": "olkit:ruler"
-  },
-  {
-    "name": "olkit:ruler-angular"
-  },
-  {
-    "name": "olkit:ruler-cross-pen"
-  },
-  {
-    "name": "olkit:ruler-pen"
-  },
-  {
-    "name": "olkit:scale"
-  },
-  {
-    "name": "olkit:screen-share"
-  },
-  {
-    "name": "olkit:send-square"
-  },
-  {
-    "name": "olkit:send-twice-square"
-  },
-  {
-    "name": "olkit:settings"
-  },
-  {
-    "name": "olkit:settings-minimalistic"
-  },
-  {
-    "name": "olkit:siren"
-  },
-  {
-    "name": "olkit:siren-rounded"
-  },
-  {
-    "name": "olkit:smart-home"
-  },
-  {
-    "name": "olkit:snowflake"
-  },
-  {
-    "name": "olkit:sort-horizontal"
-  },
-  {
-    "name": "olkit:sort-vertical"
-  },
-  {
-    "name": "olkit:square-academic-cap"
-  },
-  {
-    "name": "olkit:square-academic-cap-2"
-  },
-  {
-    "name": "olkit:square-alt-arrow-down"
-  },
-  {
-    "name": "olkit:square-alt-arrow-left"
-  },
-  {
-    "name": "olkit:square-alt-arrow-right"
-  },
-  {
-    "name": "olkit:square-alt-arrow-up"
-  },
-  {
-    "name": "olkit:square-arrow-down"
-  },
-  {
-    "name": "olkit:square-arrow-left"
-  },
-  {
-    "name": "olkit:square-arrow-left-down"
-  },
-  {
-    "name": "olkit:square-arrow-left-up"
-  },
-  {
-    "name": "olkit:square-arrow-right"
-  },
-  {
-    "name": "olkit:square-arrow-right-down"
-  },
-  {
-    "name": "olkit:square-arrow-right-up"
-  },
-  {
-    "name": "olkit:square-arrow-up"
-  },
-  {
-    "name": "olkit:square-bottom-down"
-  },
-  {
-    "name": "olkit:square-bottom-up"
-  },
-  {
-    "name": "olkit:square-double-alt-arrow-down"
-  },
-  {
-    "name": "olkit:square-double-alt-arrow-left"
-  },
-  {
-    "name": "olkit:square-double-alt-arrow-right"
-  },
-  {
-    "name": "olkit:square-double-alt-arrow-up"
-  },
-  {
-    "name": "olkit:square-forward"
-  },
-  {
-    "name": "olkit:square-sort-horizontal"
-  },
-  {
-    "name": "olkit:square-sort-vertical"
-  },
-  {
-    "name": "olkit:square-top-down"
-  },
-  {
-    "name": "olkit:square-top-up"
-  },
-  {
-    "name": "olkit:square-transfer-horizontal"
-  },
-  {
-    "name": "olkit:square-transfer-vertical"
-  },
-  {
-    "name": "olkit:star"
-  },
-  {
-    "name": "olkit:stars"
-  },
-  {
-    "name": "olkit:star-shine"
-  },
-  {
-    "name": "olkit:stopwatch"
-  },
-  {
-    "name": "olkit:stopwatch-pause"
-  },
-  {
-    "name": "olkit:stopwatch-play"
-  },
-  {
-    "name": "olkit:sun"
-  },
-  {
-    "name": "olkit:sunrise"
-  },
-  {
-    "name": "olkit:sunset"
-  },
-  {
-    "name": "olkit:sun-2"
-  },
-  {
-    "name": "olkit:sun-fog"
-  },
-  {
-    "name": "olkit:temperature"
-  },
-  {
-    "name": "olkit:three-squares"
-  },
-  {
-    "name": "olkit:tornado"
-  },
-  {
-    "name": "olkit:tornado-small"
-  },
-  {
-    "name": "olkit:transfer-horizontal"
-  },
-  {
-    "name": "olkit:transfer-vertical"
-  },
-  {
-    "name": "olkit:tuning"
-  },
-  {
-    "name": "olkit:tuning-2"
-  },
-  {
-    "name": "olkit:tuning-3"
-  },
-  {
-    "name": "olkit:tuning-4"
-  },
-  {
-    "name": "olkit:tuning-square"
-  },
-  {
-    "name": "olkit:tuning-square-2"
-  },
-  {
-    "name": "olkit:undo-left"
-  },
-  {
-    "name": "olkit:undo-left-round"
-  },
-  {
-    "name": "olkit:undo-left-round-square"
-  },
-  {
-    "name": "olkit:undo-left-square"
-  },
-  {
-    "name": "olkit:undo-right"
-  },
-  {
-    "name": "olkit:undo-right-round"
-  },
-  {
-    "name": "olkit:undo-right-round-square"
-  },
-  {
-    "name": "olkit:undo-right-square"
-  },
-  {
-    "name": "olkit:unread"
-  },
-  {
-    "name": "olkit:upload"
-  },
-  {
-    "name": "olkit:upload-minimalistic"
-  },
-  {
-    "name": "olkit:upload-square"
-  },
-  {
-    "name": "olkit:upload-twice-square"
-  },
-  {
-    "name": "olkit:user"
-  },
-  {
-    "name": "olkit:users-group-rounded"
-  },
-  {
-    "name": "olkit:users-group-two-rounded"
-  },
-  {
-    "name": "olkit:user-block"
-  },
-  {
-    "name": "olkit:user-block-rounded"
-  },
-  {
-    "name": "olkit:user-check"
-  },
-  {
-    "name": "olkit:user-check-rounded"
-  },
-  {
-    "name": "olkit:user-circle"
-  },
-  {
-    "name": "olkit:user-cross"
-  },
-  {
-    "name": "olkit:user-cross-rounded"
-  },
-  {
-    "name": "olkit:user-hands"
-  },
-  {
-    "name": "olkit:user-hand-up"
-  },
-  {
-    "name": "olkit:user-heart"
-  },
-  {
-    "name": "olkit:user-heart-rounded"
-  },
-  {
-    "name": "olkit:user-id"
-  },
-  {
-    "name": "olkit:user-minus"
-  },
-  {
-    "name": "olkit:user-minus-rounded"
-  },
-  {
-    "name": "olkit:user-plus"
-  },
-  {
-    "name": "olkit:user-plus-rounded"
-  },
-  {
-    "name": "olkit:user-rounded"
-  },
-  {
-    "name": "olkit:user-speak"
-  },
-  {
-    "name": "olkit:user-speak-rounded"
-  },
-  {
-    "name": "olkit:video"
-  },
-  {
-    "name": "olkit:watch-round"
-  },
-  {
-    "name": "olkit:watch-square"
-  },
-  {
-    "name": "olkit:watch-square-minimalistic"
-  },
-  {
-    "name": "olkit:watch-square-minimalistic-charge"
-  },
-  {
-    "name": "olkit:waterdrops"
-  },
-  {
-    "name": "olkit:widget"
-  },
-  {
-    "name": "olkit:widget-2"
-  },
-  {
-    "name": "olkit:widget-3"
-  },
-  {
-    "name": "olkit:widget-4"
-  },
-  {
-    "name": "olkit:widget-5"
-  },
-  {
-    "name": "olkit:widget-6"
-  },
-  {
-    "name": "olkit:widget-add"
-  },
-  {
-    "name": "olkit:wind"
-  },
-  {
-    "name": "olkit:xlsx"
-  },
-  {
-    "name": "olkit:zip"
-  },
-  {
-    "name": "olkit:zip-file"
+    "name": "olkit:3d",
+    "keywords": [
+      "3d",
+      "object",
+      "model",
+      "mesh",
+      "khong gian 3d",
+      "file-3d"
+    ]
+  },
+  {
+    "name": "olkit:add-circle",
+    "keywords": [
+      "add-circle",
+      "add circle",
+      "essentional-ui",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:add-folder",
+    "keywords": [
+      "add-folder",
+      "add folder",
+      "folders",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:add-square",
+    "keywords": [
+      "add-square",
+      "add square",
+      "essentional-ui",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:alarm",
+    "keywords": [
+      "alarm",
+      "alarm",
+      "time",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:alarm-add",
+    "keywords": [
+      "alarm-add",
+      "alarm add",
+      "time",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:alarm-pause",
+    "keywords": [
+      "alarm-pause",
+      "alarm pause",
+      "time",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:alarm-play",
+    "keywords": [
+      "alarm-play",
+      "alarm play",
+      "time",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:alarm-remove",
+    "keywords": [
+      "alarm-remove",
+      "alarm remove",
+      "time",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:alarm-sleep",
+    "keywords": [
+      "alarm-sleep",
+      "alarm sleep",
+      "time",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:alarm-turn-off",
+    "keywords": [
+      "alarm-turn-off",
+      "alarm turn off",
+      "time",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:align-bottom",
+    "keywords": [
+      "align-bottom",
+      "align bottom",
+      "design-tools",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:align-horizonta-spacing",
+    "keywords": [
+      "align-horizonta-spacing",
+      "align horizonta spacing",
+      "design-tools",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:align-horizontal-center",
+    "keywords": [
+      "align-horizontal-center",
+      "align horizontal center",
+      "design-tools",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:align-left",
+    "keywords": [
+      "align-left",
+      "align left",
+      "design-tools",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:align-right",
+    "keywords": [
+      "align-right",
+      "align right",
+      "design-tools",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:align-top",
+    "keywords": [
+      "align-top",
+      "align top",
+      "design-tools",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:align-vertical-center",
+    "keywords": [
+      "align-vertical-center",
+      "align vertical center",
+      "design-tools",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:align-vertical-spacing",
+    "keywords": [
+      "align-vertical-spacing",
+      "align vertical spacing",
+      "design-tools",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:alt-arrow-down",
+    "keywords": [
+      "alt-arrow-down",
+      "alt arrow down",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:alt-arrow-left",
+    "keywords": [
+      "alt-arrow-left",
+      "alt arrow left",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:alt-arrow-right",
+    "keywords": [
+      "alt-arrow-right",
+      "alt arrow right",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:alt-arrow-up",
+    "keywords": [
+      "alt-arrow-up",
+      "alt arrow up",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:arrow-down",
+    "keywords": [
+      "arrow-down",
+      "arrow down",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:arrow-left",
+    "keywords": [
+      "arrow-left",
+      "arrow left",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:arrow-left-down",
+    "keywords": [
+      "arrow-left-down",
+      "arrow left down",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:arrow-left-up",
+    "keywords": [
+      "arrow-left-up",
+      "arrow left up",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:arrow-right",
+    "keywords": [
+      "arrow-right",
+      "arrow right",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:arrow-right-down",
+    "keywords": [
+      "arrow-right-down",
+      "arrow right down",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:arrow-right-up",
+    "keywords": [
+      "arrow-right-up",
+      "arrow right up",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:arrow-to-down-left",
+    "keywords": [
+      "arrow-to-down-left",
+      "arrow to down left",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:arrow-to-down-right",
+    "keywords": [
+      "arrow-to-down-right",
+      "arrow to down right",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:arrow-to-top-left",
+    "keywords": [
+      "arrow-to-top-left",
+      "arrow to top left",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:arrow-to-top-right",
+    "keywords": [
+      "arrow-to-top-right",
+      "arrow to top right",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:arrow-up",
+    "keywords": [
+      "arrow-up",
+      "arrow up",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:arrows.icons"
+  },
+  {
+    "name": "olkit:audio",
+    "keywords": [
+      "audio",
+      "mp3",
+      "sound",
+      "nhac",
+      "am thanh",
+      "file-audio"
+    ]
+  },
+  {
+    "name": "olkit:backpack",
+    "keywords": [
+      "backpack",
+      "backpack",
+      "school",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:bell",
+    "keywords": [
+      "bell",
+      "bell",
+      "notifications",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:bell-bing",
+    "keywords": [
+      "bell-bing",
+      "bell bing",
+      "notifications",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:bell-off",
+    "keywords": [
+      "bell-off",
+      "bell off",
+      "notifications",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:bomb",
+    "keywords": [
+      "bomb",
+      "bomb",
+      "security",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:bomb-emoji",
+    "keywords": [
+      "bomb-emoji",
+      "bomb emoji",
+      "security",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:bomb-minimalistic",
+    "keywords": [
+      "bomb-minimalistic",
+      "bomb minimalistic",
+      "security",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:book",
+    "keywords": [
+      "book",
+      "book",
+      "school",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:book-2",
+    "keywords": [
+      "book-2",
+      "book 2",
+      "school",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:book-bookmark",
+    "keywords": [
+      "book-bookmark",
+      "book bookmark",
+      "school",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:book-bookmark-minimalistic",
+    "keywords": [
+      "book-bookmark-minimalistic",
+      "book bookmark minimalistic",
+      "school",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:book-minimalistic",
+    "keywords": [
+      "book-minimalistic",
+      "book minimalistic",
+      "school",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:bookmark",
+    "keywords": [
+      "bookmark",
+      "bookmark",
+      "school",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:bookmark-circle",
+    "keywords": [
+      "bookmark-circle",
+      "bookmark circle",
+      "school",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:bookmark-opened",
+    "keywords": [
+      "bookmark-opened",
+      "bookmark opened",
+      "school",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:bookmark-square",
+    "keywords": [
+      "bookmark-square",
+      "bookmark square",
+      "school",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:bookmark-square-minimalistic",
+    "keywords": [
+      "bookmark-square-minimalistic",
+      "bookmark square minimalistic",
+      "school",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:calculator",
+    "keywords": [
+      "calculator",
+      "calculator",
+      "school",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:calculator-minimalistic",
+    "keywords": [
+      "calculator-minimalistic",
+      "calculator minimalistic",
+      "school",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:calendar",
+    "keywords": [
+      "calendar",
+      "calendar",
+      "time",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:calendar-add",
+    "keywords": [
+      "calendar-add",
+      "calendar add",
+      "time",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:calendar-date",
+    "keywords": [
+      "calendar-date",
+      "calendar date",
+      "time",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:calendar-mark",
+    "keywords": [
+      "calendar-mark",
+      "calendar mark",
+      "time",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:calendar-minimalistic",
+    "keywords": [
+      "calendar-minimalistic",
+      "calendar minimalistic",
+      "time",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:calendar-search",
+    "keywords": [
+      "calendar-search",
+      "calendar search",
+      "time",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:case",
+    "keywords": [
+      "case",
+      "case",
+      "school",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:case-minimalistic",
+    "keywords": [
+      "case-minimalistic",
+      "case minimalistic",
+      "school",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:case-round",
+    "keywords": [
+      "case-round",
+      "case round",
+      "school",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:case-round-minimalistic",
+    "keywords": [
+      "case-round-minimalistic",
+      "case round minimalistic",
+      "school",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:chat-dots",
+    "keywords": [
+      "chat-dots",
+      "chat dots",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:chat-line",
+    "keywords": [
+      "chat-line",
+      "chat line",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:chat-round",
+    "keywords": [
+      "chat-round",
+      "chat round",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:chat-round-call",
+    "keywords": [
+      "chat-round-call",
+      "chat round call",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:chat-round-check",
+    "keywords": [
+      "chat-round-check",
+      "chat round check",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:chat-round-dots",
+    "keywords": [
+      "chat-round-dots",
+      "chat round dots",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:chat-round-like",
+    "keywords": [
+      "chat-round-like",
+      "chat round like",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:chat-round-line",
+    "keywords": [
+      "chat-round-line",
+      "chat round line",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:chat-round-money",
+    "keywords": [
+      "chat-round-money",
+      "chat round money",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:chat-round-unread",
+    "keywords": [
+      "chat-round-unread",
+      "chat round unread",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:chat-round-video",
+    "keywords": [
+      "chat-round-video",
+      "chat round video",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:chat-square",
+    "keywords": [
+      "chat-square",
+      "chat square",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:chat-square-arrow",
+    "keywords": [
+      "chat-square-arrow",
+      "chat square arrow",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:chat-square-call",
+    "keywords": [
+      "chat-square-call",
+      "chat square call",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:chat-square-check",
+    "keywords": [
+      "chat-square-check",
+      "chat square check",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:chat-square-code",
+    "keywords": [
+      "chat-square-code",
+      "chat square code",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:chat-square-like",
+    "keywords": [
+      "chat-square-like",
+      "chat square like",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:chat-unread",
+    "keywords": [
+      "chat-unread",
+      "chat unread",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:check-circle",
+    "keywords": [
+      "check-circle",
+      "check circle",
+      "essentional-ui",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:check-read",
+    "keywords": [
+      "check-read",
+      "check read",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:check-square",
+    "keywords": [
+      "check-square",
+      "check square",
+      "essentional-ui",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:circle-bottom-down",
+    "keywords": [
+      "circle-bottom-down",
+      "circle bottom down",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:circle-bottom-up",
+    "keywords": [
+      "circle-bottom-up",
+      "circle bottom up",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:circle-top-down",
+    "keywords": [
+      "circle-top-down",
+      "circle top down",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:circle-top-up",
+    "keywords": [
+      "circle-top-up",
+      "circle top up",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:clock-circle",
+    "keywords": [
+      "clock-circle",
+      "clock circle",
+      "time",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:clock-square",
+    "keywords": [
+      "clock-square",
+      "clock square",
+      "time",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:close-circle",
+    "keywords": [
+      "close-circle",
+      "close circle",
+      "essentional-ui",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:close-square",
+    "keywords": [
+      "close-square",
+      "close square",
+      "essentional-ui",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:cloud-bolt",
+    "keywords": [
+      "cloud-bolt",
+      "cloud bolt",
+      "weather",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:cloud-bolt-minimalistic",
+    "keywords": [
+      "cloud-bolt-minimalistic",
+      "cloud bolt minimalistic",
+      "weather",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:cloud-check",
+    "keywords": [
+      "cloud-check",
+      "cloud check",
+      "weather",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:cloud-download",
+    "keywords": [
+      "cloud-download",
+      "cloud download",
+      "weather",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:cloud-file",
+    "keywords": [
+      "cloud-file",
+      "cloud file",
+      "files",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:cloud-minus",
+    "keywords": [
+      "cloud-minus",
+      "cloud minus",
+      "weather",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:cloud-rain",
+    "keywords": [
+      "cloud-rain",
+      "cloud rain",
+      "weather",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:cloud-snowfall",
+    "keywords": [
+      "cloud-snowfall",
+      "cloud snowfall",
+      "weather",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:cloud-snowfall-minimalistic",
+    "keywords": [
+      "cloud-snowfall-minimalistic",
+      "cloud snowfall minimalistic",
+      "weather",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:cloud-storm",
+    "keywords": [
+      "cloud-storm",
+      "cloud storm",
+      "weather",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:cloud-sun",
+    "keywords": [
+      "cloud-sun",
+      "cloud sun",
+      "weather",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:cloud-sun-2",
+    "keywords": [
+      "cloud-sun-2",
+      "cloud sun 2",
+      "weather",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:cloud-upload",
+    "keywords": [
+      "cloud-upload",
+      "cloud upload",
+      "weather",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:cloud-waterdrop",
+    "keywords": [
+      "cloud-waterdrop",
+      "cloud waterdrop",
+      "weather",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:cloud-waterdrops",
+    "keywords": [
+      "cloud-waterdrops",
+      "cloud waterdrops",
+      "weather",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:cloudy-moon",
+    "keywords": [
+      "cloudy-moon",
+      "cloudy moon",
+      "weather",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:clound-cross",
+    "keywords": [
+      "clound-cross",
+      "clound cross",
+      "weather",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:code-file",
+    "keywords": [
+      "code-file",
+      "code file",
+      "files",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:colour-tuneing",
+    "keywords": [
+      "colour-tuneing",
+      "colour tuneing",
+      "design-tools",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:crop",
+    "keywords": [
+      "crop",
+      "crop",
+      "design-tools",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:crop-minimalistic",
+    "keywords": [
+      "crop-minimalistic",
+      "crop minimalistic",
+      "design-tools",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:danger",
+    "keywords": [
+      "danger",
+      "danger",
+      "essentional-ui",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:danger-circle",
+    "keywords": [
+      "danger-circle",
+      "danger circle",
+      "essentional-ui",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:danger-square",
+    "keywords": [
+      "danger-square",
+      "danger square",
+      "essentional-ui",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:danger-triangle",
+    "keywords": [
+      "danger-triangle",
+      "danger triangle",
+      "essentional-ui",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:design-tools.icons"
+  },
+  {
+    "name": "olkit:dialog",
+    "keywords": [
+      "dialog",
+      "dialog",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:dialog-2",
+    "keywords": [
+      "dialog-2",
+      "dialog 2",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:diploma",
+    "keywords": [
+      "diploma",
+      "diploma",
+      "school",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:diploma-verified",
+    "keywords": [
+      "diploma-verified",
+      "diploma verified",
+      "school",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:dislike",
+    "keywords": [
+      "dislike",
+      "dislike",
+      "like",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:document",
+    "keywords": [
+      "document",
+      "document",
+      "school",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:docx",
+    "keywords": [
+      "docx",
+      "doc",
+      "word",
+      "file",
+      "van ban",
+      "tai lieu",
+      "file-docx"
+    ]
+  },
+  {
+    "name": "olkit:double-alt-arrow-down",
+    "keywords": [
+      "double-alt-arrow-down",
+      "double alt arrow down",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:double-alt-arrow-left",
+    "keywords": [
+      "double-alt-arrow-left",
+      "double alt arrow left",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:double-alt-arrow-right",
+    "keywords": [
+      "double-alt-arrow-right",
+      "double alt arrow right",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:double-alt-arrow-up",
+    "keywords": [
+      "double-alt-arrow-up",
+      "double alt arrow up",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:download",
+    "keywords": [
+      "download",
+      "download",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:download-minimalistic",
+    "keywords": [
+      "download-minimalistic",
+      "download minimalistic",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:download-square",
+    "keywords": [
+      "download-square",
+      "download square",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:download-twice-square",
+    "keywords": [
+      "download-twice-square",
+      "download twice square",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:essentional-ui.icons"
+  },
+  {
+    "name": "olkit:exit",
+    "keywords": [
+      "exit",
+      "exit",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:export",
+    "keywords": [
+      "export",
+      "export",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:eye",
+    "keywords": [
+      "eye",
+      "eye",
+      "security",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:eye-closed",
+    "keywords": [
+      "eye-closed",
+      "eye closed",
+      "security",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:figma-file",
+    "keywords": [
+      "figma-file",
+      "figma file",
+      "files",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:file",
+    "keywords": [
+      "file",
+      "file",
+      "files",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:file-types.icons"
+  },
+  {
+    "name": "olkit:file-check",
+    "keywords": [
+      "file-check",
+      "file check",
+      "files",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:file-corrupted",
+    "keywords": [
+      "file-corrupted",
+      "file corrupted",
+      "files",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:file-download",
+    "keywords": [
+      "file-download",
+      "file download",
+      "files",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:file-favourite",
+    "keywords": [
+      "file-favourite",
+      "file favourite",
+      "files",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:file-left",
+    "keywords": [
+      "file-left",
+      "file left",
+      "files",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:file-remove",
+    "keywords": [
+      "file-remove",
+      "file remove",
+      "files",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:file-right",
+    "keywords": [
+      "file-right",
+      "file right",
+      "files",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:file-send",
+    "keywords": [
+      "file-send",
+      "file send",
+      "files",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:file-smile",
+    "keywords": [
+      "file-smile",
+      "file smile",
+      "files",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:file-text",
+    "keywords": [
+      "file-text",
+      "file text",
+      "files",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:files.icons"
+  },
+  {
+    "name": "olkit:filters",
+    "keywords": [
+      "filters",
+      "filters",
+      "design-tools",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:flip-horizontal",
+    "keywords": [
+      "flip-horizontal",
+      "flip horizontal",
+      "design-tools",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:flip-vertical",
+    "keywords": [
+      "flip-vertical",
+      "flip vertical",
+      "design-tools",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:fog",
+    "keywords": [
+      "fog",
+      "fog",
+      "weather",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:folder",
+    "keywords": [
+      "folder",
+      "folder",
+      "folders",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:folder-2",
+    "keywords": [
+      "folder-2",
+      "folder 2",
+      "folders",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:folder-check",
+    "keywords": [
+      "folder-check",
+      "folder check",
+      "folders",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:folder-cloud",
+    "keywords": [
+      "folder-cloud",
+      "folder cloud",
+      "folders",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:folder-error",
+    "keywords": [
+      "folder-error",
+      "folder error",
+      "folders",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:folder-favourite-bookmark",
+    "keywords": [
+      "folder-favourite-bookmark",
+      "folder favourite bookmark",
+      "folders",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:folder-favourite-star",
+    "keywords": [
+      "folder-favourite-star",
+      "folder favourite star",
+      "folders",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:folder-open",
+    "keywords": [
+      "folder-open",
+      "folder open",
+      "folders",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:folder-path-connect",
+    "keywords": [
+      "folder-path-connect",
+      "folder path connect",
+      "folders",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:folder-security",
+    "keywords": [
+      "folder-security",
+      "folder security",
+      "folders",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:folder-with-files",
+    "keywords": [
+      "folder-with-files",
+      "folder with files",
+      "folders",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:forbidden",
+    "keywords": [
+      "forbidden",
+      "forbidden",
+      "essentional-ui",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:forbidden-circle",
+    "keywords": [
+      "forbidden-circle",
+      "forbidden circle",
+      "essentional-ui",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:forward",
+    "keywords": [
+      "forward",
+      "forward",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:forward-2",
+    "keywords": [
+      "forward-2",
+      "forward 2",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:heart",
+    "keywords": [
+      "heart",
+      "heart",
+      "like",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:heart-angle",
+    "keywords": [
+      "heart-angle",
+      "heart angle",
+      "like",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:heart-broken",
+    "keywords": [
+      "heart-broken",
+      "heart broken",
+      "like",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:heart-lock",
+    "keywords": [
+      "heart-lock",
+      "heart lock",
+      "like",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:heart-shine",
+    "keywords": [
+      "heart-shine",
+      "heart shine",
+      "like",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:heart-unlock",
+    "keywords": [
+      "heart-unlock",
+      "heart unlock",
+      "like",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:hearts",
+    "keywords": [
+      "hearts",
+      "hearts",
+      "like",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:history",
+    "keywords": [
+      "history",
+      "history",
+      "time",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:history-2",
+    "keywords": [
+      "history-2",
+      "history 2",
+      "time",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:history-3",
+    "keywords": [
+      "history-3",
+      "history 3",
+      "time",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:home",
+    "keywords": [
+      "home",
+      "home",
+      "essentional-ui",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:home-2",
+    "keywords": [
+      "home-2",
+      "home 2",
+      "essentional-ui",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:home-add",
+    "keywords": [
+      "home-add",
+      "home add",
+      "essentional-ui",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:home-angle",
+    "keywords": [
+      "home-angle",
+      "home angle",
+      "essentional-ui",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:home-angle-2",
+    "keywords": [
+      "home-angle-2",
+      "home angle 2",
+      "essentional-ui",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:home-smile",
+    "keywords": [
+      "home-smile",
+      "home smile",
+      "essentional-ui",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:home-wifi",
+    "keywords": [
+      "home-wifi",
+      "home wifi",
+      "essentional-ui",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:hourglass",
+    "keywords": [
+      "hourglass",
+      "hourglass",
+      "time",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:hourglass-line",
+    "keywords": [
+      "hourglass-line",
+      "hourglass line",
+      "time",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:import",
+    "keywords": [
+      "import",
+      "import",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:inbox",
+    "keywords": [
+      "inbox",
+      "inbox",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:inbox-archive",
+    "keywords": [
+      "inbox-archive",
+      "inbox archive",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:inbox-in",
+    "keywords": [
+      "inbox-in",
+      "inbox in",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:inbox-line",
+    "keywords": [
+      "inbox-line",
+      "inbox line",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:inbox-out",
+    "keywords": [
+      "inbox-out",
+      "inbox out",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:inbox-unread",
+    "keywords": [
+      "inbox-unread",
+      "inbox unread",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:info-circle",
+    "keywords": [
+      "info-circle",
+      "info circle",
+      "essentional-ui",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:info-square",
+    "keywords": [
+      "info-square",
+      "info square",
+      "essentional-ui",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:layers",
+    "keywords": [
+      "layers",
+      "layers",
+      "design-tools",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:layers-minimalistic",
+    "keywords": [
+      "layers-minimalistic",
+      "layers minimalistic",
+      "design-tools",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:letter",
+    "keywords": [
+      "letter",
+      "letter",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:letter-opened",
+    "keywords": [
+      "letter-opened",
+      "letter opened",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:letter-unread",
+    "keywords": [
+      "letter-unread",
+      "letter unread",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:like",
+    "keywords": [
+      "like",
+      "like",
+      "like",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:lock",
+    "keywords": [
+      "lock",
+      "lock",
+      "security",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:lock-keyhole",
+    "keywords": [
+      "lock-keyhole",
+      "lock keyhole",
+      "security",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:lock-keyhole-minimalistic",
+    "keywords": [
+      "lock-keyhole-minimalistic",
+      "lock keyhole minimalistic",
+      "security",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:lock-keyhole-minimalistic-unlocked",
+    "keywords": [
+      "lock-keyhole-minimalistic-unlocked",
+      "lock keyhole minimalistic unlocked",
+      "security",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:lock-keyhole-unlocked",
+    "keywords": [
+      "lock-keyhole-unlocked",
+      "lock keyhole unlocked",
+      "security",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:lock-password",
+    "keywords": [
+      "lock-password",
+      "lock password",
+      "security",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:lock-password-unlocked",
+    "keywords": [
+      "lock-password-unlocked",
+      "lock password unlocked",
+      "security",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:lock-unlocked",
+    "keywords": [
+      "lock-unlocked",
+      "lock unlocked",
+      "security",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:login",
+    "keywords": [
+      "login",
+      "login",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:login-2",
+    "keywords": [
+      "login-2",
+      "login 2",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:login-3",
+    "keywords": [
+      "login-3",
+      "login 3",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:logout",
+    "keywords": [
+      "logout",
+      "logout",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:logout-2",
+    "keywords": [
+      "logout-2",
+      "logout 2",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:logout-3",
+    "keywords": [
+      "logout-3",
+      "logout 3",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:magnifer",
+    "keywords": [
+      "magnifer",
+      "magnifer",
+      "search",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:magnifer-bug",
+    "keywords": [
+      "magnifer-bug",
+      "magnifer bug",
+      "search",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:magnifer-zoom-in",
+    "keywords": [
+      "magnifer-zoom-in",
+      "magnifer zoom in",
+      "search",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:magnifer-zoom-out",
+    "keywords": [
+      "magnifer-zoom-out",
+      "magnifer zoom out",
+      "search",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:mailbox",
+    "keywords": [
+      "mailbox",
+      "mailbox",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:maximize",
+    "keywords": [
+      "maximize",
+      "maximize",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:maximize-square",
+    "keywords": [
+      "maximize-square",
+      "maximize square",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:maximize-square-2",
+    "keywords": [
+      "maximize-square-2",
+      "maximize square 2",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:maximize-square-3",
+    "keywords": [
+      "maximize-square-3",
+      "maximize square 3",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:maximize-square-minimalistic",
+    "keywords": [
+      "maximize-square-minimalistic",
+      "maximize square minimalistic",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:medal-ribbon",
+    "keywords": [
+      "medal-ribbon",
+      "medal ribbon",
+      "like",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:medal-ribbon-star",
+    "keywords": [
+      "medal-ribbon-star",
+      "medal ribbon star",
+      "like",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:medal-ribbons-star",
+    "keywords": [
+      "medal-ribbons-star",
+      "medal ribbons star",
+      "like",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:medal-star",
+    "keywords": [
+      "medal-star",
+      "medal star",
+      "like",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:medal-star-circle",
+    "keywords": [
+      "medal-star-circle",
+      "medal star circle",
+      "like",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:medal-star-square",
+    "keywords": [
+      "medal-star-square",
+      "medal star square",
+      "like",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:menu-dots",
+    "keywords": [
+      "menu-dots",
+      "menu dots",
+      "essentional-ui",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:menu-dots-circle",
+    "keywords": [
+      "menu-dots-circle",
+      "menu dots circle",
+      "essentional-ui",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:menu-dots-square",
+    "keywords": [
+      "menu-dots-square",
+      "menu dots square",
+      "essentional-ui",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:messages.icons"
+  },
+  {
+    "name": "olkit:minimalistic-magnifer",
+    "keywords": [
+      "minimalistic-magnifer",
+      "minimalistic magnifer",
+      "search",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:minimalistic-magnifer-bug",
+    "keywords": [
+      "minimalistic-magnifer-bug",
+      "minimalistic magnifer bug",
+      "search",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:minimalistic-magnifer-zoom-in",
+    "keywords": [
+      "minimalistic-magnifer-zoom-in",
+      "minimalistic magnifer zoom in",
+      "search",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:minimalistic-magnifer-zoom-out",
+    "keywords": [
+      "minimalistic-magnifer-zoom-out",
+      "minimalistic magnifer zoom out",
+      "search",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:minimize",
+    "keywords": [
+      "minimize",
+      "minimize",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:minimize-square",
+    "keywords": [
+      "minimize-square",
+      "minimize square",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:minimize-square-2",
+    "keywords": [
+      "minimize-square-2",
+      "minimize square 2",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:minimize-square-3",
+    "keywords": [
+      "minimize-square-3",
+      "minimize square 3",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:minimize-square-minimalistic",
+    "keywords": [
+      "minimize-square-minimalistic",
+      "minimize square minimalistic",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:minus-circle",
+    "keywords": [
+      "minus-circle",
+      "minus circle",
+      "essentional-ui",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:minus-square",
+    "keywords": [
+      "minus-square",
+      "minus square",
+      "essentional-ui",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:mirror-left",
+    "keywords": [
+      "mirror-left",
+      "mirror left",
+      "design-tools",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:mirror-right",
+    "keywords": [
+      "mirror-right",
+      "mirror right",
+      "design-tools",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:moon",
+    "keywords": [
+      "moon",
+      "moon",
+      "weather",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:moon-fog",
+    "keywords": [
+      "moon-fog",
+      "moon fog",
+      "weather",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:moon-sleep",
+    "keywords": [
+      "moon-sleep",
+      "moon sleep",
+      "weather",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:moon-stars",
+    "keywords": [
+      "moon-stars",
+      "moon stars",
+      "weather",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:move-to-folder",
+    "keywords": [
+      "move-to-folder",
+      "move to folder",
+      "folders",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:multiple-forward-left",
+    "keywords": [
+      "multiple-forward-left",
+      "multiple forward left",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:multiple-forward-right",
+    "keywords": [
+      "multiple-forward-right",
+      "multiple forward right",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:notebook",
+    "keywords": [
+      "notebook",
+      "notebook",
+      "school",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:notebook-bookmark",
+    "keywords": [
+      "notebook-bookmark",
+      "notebook bookmark",
+      "school",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:notebook-minimalistic",
+    "keywords": [
+      "notebook-minimalistic",
+      "notebook minimalistic",
+      "school",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:notebook-square",
+    "keywords": [
+      "notebook-square",
+      "notebook square",
+      "school",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:notification-lines-remove",
+    "keywords": [
+      "notification-lines-remove",
+      "notification lines remove",
+      "notifications",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:notification-remove",
+    "keywords": [
+      "notification-remove",
+      "notification remove",
+      "notifications",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:notification-unread",
+    "keywords": [
+      "notification-unread",
+      "notification unread",
+      "notifications",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:notification-unread-lines",
+    "keywords": [
+      "notification-unread-lines",
+      "notification unread lines",
+      "notifications",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:onluyen-ai",
+    "keywords": [
+      "ai",
+      "onluyen ai",
+      "sparkles",
+      "tri tue nhan tao",
+      "magic",
+      "smart"
+    ]
+  },
+  {
+    "name": "olkit:onluyen-logo",
+    "keywords": [
+      "logo",
+      "onluyen",
+      "brand",
+      "brandmark"
+    ]
+  },
+  {
+    "name": "olkit:paint-roller",
+    "keywords": [
+      "paint-roller",
+      "paint roller",
+      "design-tools",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:palette",
+    "keywords": [
+      "palette",
+      "palette",
+      "design-tools",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:palette-round",
+    "keywords": [
+      "palette-round",
+      "palette round",
+      "design-tools",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:pallete-2",
+    "keywords": [
+      "pallete-2",
+      "pallete 2",
+      "design-tools",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:passport",
+    "keywords": [
+      "passport",
+      "passport",
+      "school",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:passport-minimalistic",
+    "keywords": [
+      "passport-minimalistic",
+      "passport minimalistic",
+      "school",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:password",
+    "keywords": [
+      "password",
+      "password",
+      "security",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:password-minimalistic",
+    "keywords": [
+      "password-minimalistic",
+      "password minimalistic",
+      "security",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:password-minimalistic-input",
+    "keywords": [
+      "password-minimalistic-input",
+      "password minimalistic input",
+      "security",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:pdf",
+    "keywords": [
+      "pdf",
+      "adobe",
+      "file",
+      "tai lieu",
+      "file-pdf"
+    ]
+  },
+  {
+    "name": "olkit:pen",
+    "keywords": [
+      "pen",
+      "pen",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:pen-2",
+    "keywords": [
+      "pen-2",
+      "pen 2",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:pen-new-round",
+    "keywords": [
+      "pen-new-round",
+      "pen new round",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:pen-new-square",
+    "keywords": [
+      "pen-new-square",
+      "pen new square",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:photo",
+    "keywords": [
+      "photo",
+      "image",
+      "png",
+      "jpg",
+      "anh",
+      "hinh anh",
+      "file-photo"
+    ]
+  },
+  {
+    "name": "olkit:pipette",
+    "keywords": [
+      "pipette",
+      "pipette",
+      "design-tools",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:plus-minus",
+    "keywords": [
+      "plus-minus",
+      "plus minus",
+      "school",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:pptx",
+    "keywords": [
+      "pptx",
+      "ppt",
+      "powerpoint",
+      "slide",
+      "trinh chieu",
+      "file-pptx"
+    ]
+  },
+  {
+    "name": "olkit:question-circle",
+    "keywords": [
+      "question-circle",
+      "question circle",
+      "essentional-ui",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:question-square",
+    "keywords": [
+      "question-square",
+      "question square",
+      "essentional-ui",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:radial-blur",
+    "keywords": [
+      "radial-blur",
+      "radial blur",
+      "design-tools",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:recive-square",
+    "keywords": [
+      "recive-square",
+      "recive square",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:recive-twice-square",
+    "keywords": [
+      "recive-twice-square",
+      "recive twice square",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:refresh",
+    "keywords": [
+      "refresh",
+      "refresh",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:refresh-circle",
+    "keywords": [
+      "refresh-circle",
+      "refresh circle",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:refresh-square",
+    "keywords": [
+      "refresh-square",
+      "refresh square",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:remove-folder",
+    "keywords": [
+      "remove-folder",
+      "remove folder",
+      "folders",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:reorder",
+    "keywords": [
+      "reorder",
+      "reorder",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:reply",
+    "keywords": [
+      "reply",
+      "reply",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:reply-2",
+    "keywords": [
+      "reply-2",
+      "reply 2",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:restart",
+    "keywords": [
+      "restart",
+      "restart",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:restart-circle",
+    "keywords": [
+      "restart-circle",
+      "restart circle",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:restart-square",
+    "keywords": [
+      "restart-square",
+      "restart square",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:revote",
+    "keywords": [
+      "revote",
+      "revote",
+      "essentional-ui",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:round-alt-arrow-down",
+    "keywords": [
+      "round-alt-arrow-down",
+      "round alt arrow down",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:round-alt-arrow-left",
+    "keywords": [
+      "round-alt-arrow-left",
+      "round alt arrow left",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:round-alt-arrow-right",
+    "keywords": [
+      "round-alt-arrow-right",
+      "round alt arrow right",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:round-alt-arrow-up",
+    "keywords": [
+      "round-alt-arrow-up",
+      "round alt arrow up",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:round-arrow-down",
+    "keywords": [
+      "round-arrow-down",
+      "round arrow down",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:round-arrow-left",
+    "keywords": [
+      "round-arrow-left",
+      "round arrow left",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:round-arrow-left-down",
+    "keywords": [
+      "round-arrow-left-down",
+      "round arrow left down",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:round-arrow-left-up",
+    "keywords": [
+      "round-arrow-left-up",
+      "round arrow left up",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:round-arrow-right",
+    "keywords": [
+      "round-arrow-right",
+      "round arrow right",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:round-arrow-right-down",
+    "keywords": [
+      "round-arrow-right-down",
+      "round arrow right down",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:round-arrow-right-up",
+    "keywords": [
+      "round-arrow-right-up",
+      "round arrow right up",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:round-arrow-up",
+    "keywords": [
+      "round-arrow-up",
+      "round arrow up",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:round-double-alt-arrow-down",
+    "keywords": [
+      "round-double-alt-arrow-down",
+      "round double alt arrow down",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:round-double-alt-arrow-left",
+    "keywords": [
+      "round-double-alt-arrow-left",
+      "round double alt arrow left",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:round-double-alt-arrow-right",
+    "keywords": [
+      "round-double-alt-arrow-right",
+      "round double alt arrow right",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:round-double-alt-arrow-up",
+    "keywords": [
+      "round-double-alt-arrow-up",
+      "round double alt arrow up",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:round-sort-horizontal",
+    "keywords": [
+      "round-sort-horizontal",
+      "round sort horizontal",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:round-sort-vertical",
+    "keywords": [
+      "round-sort-vertical",
+      "round sort vertical",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:round-transfer-diagonal",
+    "keywords": [
+      "round-transfer-diagonal",
+      "round transfer diagonal",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:round-transfer-horizontal",
+    "keywords": [
+      "round-transfer-horizontal",
+      "round transfer horizontal",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:round-transfer-vertical",
+    "keywords": [
+      "round-transfer-vertical",
+      "round transfer vertical",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:rounded-magnifer",
+    "keywords": [
+      "rounded-magnifer",
+      "rounded magnifer",
+      "search",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:rounded-magnifer-bug",
+    "keywords": [
+      "rounded-magnifer-bug",
+      "rounded magnifer bug",
+      "search",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:rounded-magnifer-zoom-in",
+    "keywords": [
+      "rounded-magnifer-zoom-in",
+      "rounded magnifer zoom in",
+      "search",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:rounded-magnifer-zoom-out",
+    "keywords": [
+      "rounded-magnifer-zoom-out",
+      "rounded magnifer zoom out",
+      "search",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:ruler",
+    "keywords": [
+      "ruler",
+      "ruler",
+      "design-tools",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:ruler-angular",
+    "keywords": [
+      "ruler-angular",
+      "ruler angular",
+      "design-tools",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:ruler-cross-pen",
+    "keywords": [
+      "ruler-cross-pen",
+      "ruler cross pen",
+      "design-tools",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:ruler-pen",
+    "keywords": [
+      "ruler-pen",
+      "ruler pen",
+      "design-tools",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:scale",
+    "keywords": [
+      "scale",
+      "scale",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:school.icons"
+  },
+  {
+    "name": "olkit:screen-share",
+    "keywords": [
+      "screen-share",
+      "screen share",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:send-square",
+    "keywords": [
+      "send-square",
+      "send square",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:send-twice-square",
+    "keywords": [
+      "send-twice-square",
+      "send twice square",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:settings",
+    "keywords": [
+      "settings",
+      "settings",
+      "settings-fine-tuning",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:settings-minimalistic",
+    "keywords": [
+      "settings-minimalistic",
+      "settings minimalistic",
+      "settings-fine-tuning",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:siren",
+    "keywords": [
+      "siren",
+      "siren",
+      "security",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:siren-rounded",
+    "keywords": [
+      "siren-rounded",
+      "siren rounded",
+      "security",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:smart-home",
+    "keywords": [
+      "smart-home",
+      "smart home",
+      "essentional-ui",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:snowflake",
+    "keywords": [
+      "snowflake",
+      "snowflake",
+      "weather",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:sort-horizontal",
+    "keywords": [
+      "sort-horizontal",
+      "sort horizontal",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:sort-vertical",
+    "keywords": [
+      "sort-vertical",
+      "sort vertical",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:square-academic-cap",
+    "keywords": [
+      "square-academic-cap",
+      "square academic cap",
+      "school",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:square-academic-cap-2",
+    "keywords": [
+      "square-academic-cap-2",
+      "square academic cap 2",
+      "school",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:square-alt-arrow-down",
+    "keywords": [
+      "square-alt-arrow-down",
+      "square alt arrow down",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:square-alt-arrow-left",
+    "keywords": [
+      "square-alt-arrow-left",
+      "square alt arrow left",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:square-alt-arrow-right",
+    "keywords": [
+      "square-alt-arrow-right",
+      "square alt arrow right",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:square-alt-arrow-up",
+    "keywords": [
+      "square-alt-arrow-up",
+      "square alt arrow up",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:square-arrow-down",
+    "keywords": [
+      "square-arrow-down",
+      "square arrow down",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:square-arrow-left",
+    "keywords": [
+      "square-arrow-left",
+      "square arrow left",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:square-arrow-left-down",
+    "keywords": [
+      "square-arrow-left-down",
+      "square arrow left down",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:square-arrow-left-up",
+    "keywords": [
+      "square-arrow-left-up",
+      "square arrow left up",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:square-arrow-right",
+    "keywords": [
+      "square-arrow-right",
+      "square arrow right",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:square-arrow-right-down",
+    "keywords": [
+      "square-arrow-right-down",
+      "square arrow right down",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:square-arrow-right-up",
+    "keywords": [
+      "square-arrow-right-up",
+      "square arrow right up",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:square-arrow-up",
+    "keywords": [
+      "square-arrow-up",
+      "square arrow up",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:square-bottom-down",
+    "keywords": [
+      "square-bottom-down",
+      "square bottom down",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:square-bottom-up",
+    "keywords": [
+      "square-bottom-up",
+      "square bottom up",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:square-double-alt-arrow-down",
+    "keywords": [
+      "square-double-alt-arrow-down",
+      "square double alt arrow down",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:square-double-alt-arrow-left",
+    "keywords": [
+      "square-double-alt-arrow-left",
+      "square double alt arrow left",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:square-double-alt-arrow-right",
+    "keywords": [
+      "square-double-alt-arrow-right",
+      "square double alt arrow right",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:square-double-alt-arrow-up",
+    "keywords": [
+      "square-double-alt-arrow-up",
+      "square double alt arrow up",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:square-forward",
+    "keywords": [
+      "square-forward",
+      "square forward",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:square-sort-horizontal",
+    "keywords": [
+      "square-sort-horizontal",
+      "square sort horizontal",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:square-sort-vertical",
+    "keywords": [
+      "square-sort-vertical",
+      "square sort vertical",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:square-top-down",
+    "keywords": [
+      "square-top-down",
+      "square top down",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:square-top-up",
+    "keywords": [
+      "square-top-up",
+      "square top up",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:square-transfer-horizontal",
+    "keywords": [
+      "square-transfer-horizontal",
+      "square transfer horizontal",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:square-transfer-vertical",
+    "keywords": [
+      "square-transfer-vertical",
+      "square transfer vertical",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:star",
+    "keywords": [
+      "star",
+      "star",
+      "like",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:star-shine",
+    "keywords": [
+      "star-shine",
+      "star shine",
+      "like",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:stars",
+    "keywords": [
+      "stars",
+      "stars",
+      "weather",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:stopwatch",
+    "keywords": [
+      "stopwatch",
+      "stopwatch",
+      "time",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:stopwatch-pause",
+    "keywords": [
+      "stopwatch-pause",
+      "stopwatch pause",
+      "time",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:stopwatch-play",
+    "keywords": [
+      "stopwatch-play",
+      "stopwatch play",
+      "time",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:sun",
+    "keywords": [
+      "sun",
+      "sun",
+      "weather",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:sun-2",
+    "keywords": [
+      "sun-2",
+      "sun 2",
+      "weather",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:sun-fog",
+    "keywords": [
+      "sun-fog",
+      "sun fog",
+      "weather",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:sunrise",
+    "keywords": [
+      "sunrise",
+      "sunrise",
+      "weather",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:sunset",
+    "keywords": [
+      "sunset",
+      "sunset",
+      "weather",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:temperature",
+    "keywords": [
+      "temperature",
+      "temperature",
+      "weather",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:three-squares",
+    "keywords": [
+      "three-squares",
+      "three squares",
+      "design-tools",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:time.icons"
+  },
+  {
+    "name": "olkit:tornado",
+    "keywords": [
+      "tornado",
+      "tornado",
+      "weather",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:tornado-small",
+    "keywords": [
+      "tornado-small",
+      "tornado small",
+      "weather",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:transfer-horizontal",
+    "keywords": [
+      "transfer-horizontal",
+      "transfer horizontal",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:transfer-vertical",
+    "keywords": [
+      "transfer-vertical",
+      "transfer vertical",
+      "arrows",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:tuning",
+    "keywords": [
+      "tuning",
+      "tuning",
+      "settings-fine-tuning",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:tuning-2",
+    "keywords": [
+      "tuning-2",
+      "tuning 2",
+      "settings-fine-tuning",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:tuning-3",
+    "keywords": [
+      "tuning-3",
+      "tuning 3",
+      "settings-fine-tuning",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:tuning-4",
+    "keywords": [
+      "tuning-4",
+      "tuning 4",
+      "settings-fine-tuning",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:tuning-square",
+    "keywords": [
+      "tuning-square",
+      "tuning square",
+      "settings-fine-tuning",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:tuning-square-2",
+    "keywords": [
+      "tuning-square-2",
+      "tuning square 2",
+      "settings-fine-tuning",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:undo-left",
+    "keywords": [
+      "undo-left",
+      "undo left",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:undo-left-round",
+    "keywords": [
+      "undo-left-round",
+      "undo left round",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:undo-left-round-square",
+    "keywords": [
+      "undo-left-round-square",
+      "undo left round square",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:undo-left-square",
+    "keywords": [
+      "undo-left-square",
+      "undo left square",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:undo-right",
+    "keywords": [
+      "undo-right",
+      "undo right",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:undo-right-round",
+    "keywords": [
+      "undo-right-round",
+      "undo right round",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:undo-right-round-square",
+    "keywords": [
+      "undo-right-round-square",
+      "undo right round square",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:undo-right-square",
+    "keywords": [
+      "undo-right-square",
+      "undo right square",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:unread",
+    "keywords": [
+      "unread",
+      "unread",
+      "messages-conversation",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:upload",
+    "keywords": [
+      "upload",
+      "upload",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:upload-minimalistic",
+    "keywords": [
+      "upload-minimalistic",
+      "upload minimalistic",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:upload-square",
+    "keywords": [
+      "upload-square",
+      "upload square",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:upload-twice-square",
+    "keywords": [
+      "upload-twice-square",
+      "upload twice square",
+      "arrows-action",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:user",
+    "keywords": [
+      "user",
+      "user",
+      "users",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:user-block",
+    "keywords": [
+      "user-block",
+      "user block",
+      "users",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:user-block-rounded",
+    "keywords": [
+      "user-block-rounded",
+      "user block rounded",
+      "users",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:user-check",
+    "keywords": [
+      "user-check",
+      "user check",
+      "users",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:user-check-rounded",
+    "keywords": [
+      "user-check-rounded",
+      "user check rounded",
+      "users",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:user-circle",
+    "keywords": [
+      "user-circle",
+      "user circle",
+      "users",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:user-cross",
+    "keywords": [
+      "user-cross",
+      "user cross",
+      "users",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:user-cross-rounded",
+    "keywords": [
+      "user-cross-rounded",
+      "user cross rounded",
+      "users",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:user-hand-up",
+    "keywords": [
+      "user-hand-up",
+      "user hand up",
+      "users",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:user-hands",
+    "keywords": [
+      "user-hands",
+      "user hands",
+      "users",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:user-heart",
+    "keywords": [
+      "user-heart",
+      "user heart",
+      "users",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:user-heart-rounded",
+    "keywords": [
+      "user-heart-rounded",
+      "user heart rounded",
+      "users",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:user-id",
+    "keywords": [
+      "user-id",
+      "user id",
+      "users",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:user-minus",
+    "keywords": [
+      "user-minus",
+      "user minus",
+      "users",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:user-minus-rounded",
+    "keywords": [
+      "user-minus-rounded",
+      "user minus rounded",
+      "users",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:user-plus",
+    "keywords": [
+      "user-plus",
+      "user plus",
+      "users",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:user-plus-rounded",
+    "keywords": [
+      "user-plus-rounded",
+      "user plus rounded",
+      "users",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:user-rounded",
+    "keywords": [
+      "user-rounded",
+      "user rounded",
+      "users",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:user-speak",
+    "keywords": [
+      "user-speak",
+      "user speak",
+      "users",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:user-speak-rounded",
+    "keywords": [
+      "user-speak-rounded",
+      "user speak rounded",
+      "users",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:users.icons"
+  },
+  {
+    "name": "olkit:users-group-rounded",
+    "keywords": [
+      "users-group-rounded",
+      "users group rounded",
+      "users",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:users-group-two-rounded",
+    "keywords": [
+      "users-group-two-rounded",
+      "users group two rounded",
+      "users",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:video",
+    "keywords": [
+      "video",
+      "mp4",
+      "movie",
+      "phim",
+      "clip",
+      "file-video"
+    ]
+  },
+  {
+    "name": "olkit:watch-round",
+    "keywords": [
+      "watch-round",
+      "watch round",
+      "time",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:watch-square",
+    "keywords": [
+      "watch-square",
+      "watch square",
+      "time",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:watch-square-minimalistic",
+    "keywords": [
+      "watch-square-minimalistic",
+      "watch square minimalistic",
+      "time",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:watch-square-minimalistic-charge",
+    "keywords": [
+      "watch-square-minimalistic-charge",
+      "watch square minimalistic charge",
+      "time",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:waterdrops",
+    "keywords": [
+      "waterdrops",
+      "waterdrops",
+      "weather",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:weather.icons"
+  },
+  {
+    "name": "olkit:widget",
+    "keywords": [
+      "widget",
+      "widget",
+      "settings-fine-tuning",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:widget-2",
+    "keywords": [
+      "widget-2",
+      "widget 2",
+      "settings-fine-tuning",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:widget-3",
+    "keywords": [
+      "widget-3",
+      "widget 3",
+      "settings-fine-tuning",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:widget-4",
+    "keywords": [
+      "widget-4",
+      "widget 4",
+      "settings-fine-tuning",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:widget-5",
+    "keywords": [
+      "widget-5",
+      "widget 5",
+      "settings-fine-tuning",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:widget-6",
+    "keywords": [
+      "widget-6",
+      "widget 6",
+      "settings-fine-tuning",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:widget-add",
+    "keywords": [
+      "widget-add",
+      "widget add",
+      "settings-fine-tuning",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:wind",
+    "keywords": [
+      "wind",
+      "wind",
+      "weather",
+      "linear"
+    ]
+  },
+  {
+    "name": "olkit:xlsx",
+    "keywords": [
+      "xlsx",
+      "xls",
+      "excel",
+      "bang tinh",
+      "sheet",
+      "file",
+      "file-xlsx"
+    ]
+  },
+  {
+    "name": "olkit:zip",
+    "keywords": [
+      "zip",
+      "rar",
+      "archive",
+      "nen",
+      "tep nen",
+      "file-zip"
+    ]
+  },
+  {
+    "name": "olkit:zip-file",
+    "keywords": [
+      "zip-file",
+      "zip file",
+      "files",
+      "linear"
+    ]
   }
 ];

@@ -1,0 +1,3306 @@
+{
+  "solar": {
+    "align-horizontal-spacing-broken": [
+      "align-horizonta-spacing-broken"
+    ],
+    "align-horizontal-spacing-line-duotone": [
+      "align-horizonta-spacing-line-duotone"
+    ],
+    "align-horizontal-spacing-linear": [
+      "align-horizonta-spacing-linear"
+    ],
+    "align-horizontal-spacing-outline": [
+      "align-horizonta-spacing-outline"
+    ],
+    "bell-ring-broken": [
+      "bell-bing-broken"
+    ],
+    "bell-ring-line-duotone": [
+      "bell-bing-line-duotone"
+    ],
+    "bell-ring-linear": [
+      "bell-bing-linear"
+    ],
+    "bone-fracture-bold": [
+      "bone-broken-bold"
+    ],
+    "bone-fracture-broken": [
+      "bone-broken-broken"
+    ],
+    "bone-fracture-line-duotone": [
+      "bone-broken-line-duotone"
+    ],
+    "bone-fracture-linear": [
+      "bone-broken-linear"
+    ],
+    "car-battery-broken": [
+      "accumulator-broken"
+    ],
+    "car-battery-line-duotone": [
+      "accumulator-line-duotone"
+    ],
+    "car-battery-linear": [
+      "accumulator-linear"
+    ],
+    "car-battery-outline": [
+      "accumulator-outline"
+    ],
+    "card-receive-outline": [
+      "card-recive-outline"
+    ],
+    "cloud-cross-bold": [
+      "clound-cross-bold"
+    ],
+    "cloud-cross-bold-duotone": [
+      "clound-cross-bold-duotone"
+    ],
+    "cloud-cross-broken": [
+      "clound-cross-broken"
+    ],
+    "cloud-cross-line-duotone": [
+      "clound-cross-line-duotone"
+    ],
+    "cloud-cross-linear": [
+      "clound-cross-linear"
+    ],
+    "cloud-cross-outline": [
+      "clound-cross-outline"
+    ],
+    "colour-tuning-bold": [
+      "colour-tuneing-bold"
+    ],
+    "colour-tuning-broken": [
+      "colour-tuneing-broken"
+    ],
+    "colour-tuning-line-duotone": [
+      "colour-tuneing-line-duotone"
+    ],
+    "colour-tuning-linear": [
+      "colour-tuneing-linear"
+    ],
+    "colour-tuning-outline": [
+      "colour-tuneing-outline"
+    ],
+    "conditioner-2-broken": [
+      "condicioner-2-broken"
+    ],
+    "conditioner-2-line-duotone": [
+      "condicioner-2-line-duotone"
+    ],
+    "conditioner-2-linear": [
+      "condicioner-2-linear"
+    ],
+    "conditioner-2-outline": [
+      "condicioner-2-outline"
+    ],
+    "conditioner-broken": [
+      "condicioner-broken"
+    ],
+    "conditioner-line-duotone": [
+      "condicioner-line-duotone"
+    ],
+    "conditioner-linear": [
+      "condicioner-linear"
+    ],
+    "file-favorite-outline": [
+      "file-favourite-outline"
+    ],
+    "folder-favorite-bookmark-broken": [
+      "folder-favourite-bookmark-broken"
+    ],
+    "folder-favorite-bookmark-line-duotone": [
+      "folder-favourite-bookmark-line-duotone"
+    ],
+    "folder-favorite-bookmark-linear": [
+      "folder-favourite-bookmark-linear"
+    ],
+    "folder-favorite-bookmark-outline": [
+      "folder-favourite-bookmark-outline"
+    ],
+    "folder-favorite-star-bold": [
+      "folder-favourite-star-bold"
+    ],
+    "folder-favorite-star-broken": [
+      "folder-favourite-star-broken"
+    ],
+    "folder-favorite-star-line-duotone": [
+      "folder-favourite-star-line-duotone"
+    ],
+    "folder-favorite-star-linear": [
+      "folder-favourite-star-linear"
+    ],
+    "folder-favorite-star-outline": [
+      "folder-favourite-star-outline"
+    ],
+    "four-k-bold": [
+      "4k-bold"
+    ],
+    "four-k-outline": [
+      "4k-outline"
+    ],
+    "gallery-favorite-outline": [
+      "gallery-favourite-outline"
+    ],
+    "globe-broken": [
+      "globus-broken"
+    ],
+    "globe-line-duotone": [
+      "globus-line-duotone"
+    ],
+    "globe-linear": [
+      "globus-linear"
+    ],
+    "globe-outline": [
+      "globus-outline"
+    ],
+    "heart-crack-line-duotone": [
+      "heart-broken-line-duotone"
+    ],
+    "heart-crack-linear": [
+      "heart-broken-linear"
+    ],
+    "heart-crack-outline": [
+      "heart-broken-outline"
+    ],
+    "home-wi-fi-angle-bold": [
+      "home-wifi-angle-bold"
+    ],
+    "home-wi-fi-angle-broken": [
+      "home-wifi-angle-broken"
+    ],
+    "home-wi-fi-angle-line-duotone": [
+      "home-wifi-angle-line-duotone"
+    ],
+    "home-wi-fi-angle-linear": [
+      "home-wifi-angle-linear"
+    ],
+    "home-wi-fi-bold": [
+      "home-wifi-bold"
+    ],
+    "home-wi-fi-broken": [
+      "home-wifi-broken"
+    ],
+    "home-wi-fi-line-duotone": [
+      "home-wifi-line-duotone"
+    ],
+    "home-wi-fi-linear": [
+      "home-wifi-linear"
+    ],
+    "i-phone-bold": [
+      "iphone-bold"
+    ],
+    "i-phone-broken": [
+      "iphone-broken"
+    ],
+    "i-phone-line-duotone": [
+      "iphone-line-duotone"
+    ],
+    "i-phone-linear": [
+      "iphone-linear"
+    ],
+    "i-phone-outline": [
+      "iphone-outline"
+    ],
+    "infinite-bold": [
+      "infinity-bold",
+      "infinity-outline"
+    ],
+    "infinite-broken": [
+      "infinity-broken"
+    ],
+    "infinite-line-duotone": [
+      "infinity-line-duotone",
+      "infinity-linear"
+    ],
+    "magic-wand-2-bold": [
+      "magic-stick-2-bold"
+    ],
+    "magic-wand-2-outline": [
+      "magic-stick-2-outline"
+    ],
+    "magic-wand-3-bold": [
+      "magic-stick-3-bold"
+    ],
+    "magic-wand-3-broken": [
+      "magic-stick-3-broken"
+    ],
+    "magic-wand-3-line-duotone": [
+      "magic-stick-3-line-duotone"
+    ],
+    "magic-wand-3-linear": [
+      "magic-stick-3-linear"
+    ],
+    "magic-wand-3-outline": [
+      "magic-stick-3-outline"
+    ],
+    "magic-wand-bold": [
+      "magic-stick-bold"
+    ],
+    "magic-wand-outline": [
+      "magic-stick-outline"
+    ],
+    "magnifier-bold": [
+      "magnifer-bold"
+    ],
+    "magnifier-broken": [
+      "magnifer-broken"
+    ],
+    "magnifier-bug-bold": [
+      "magnifer-bug-bold"
+    ],
+    "magnifier-bug-broken": [
+      "magnifer-bug-broken"
+    ],
+    "magnifier-bug-linear": [
+      "magnifer-bug-linear"
+    ],
+    "magnifier-bug-outline": [
+      "magnifer-bug-outline"
+    ],
+    "magnifier-linear": [
+      "magnifer-linear"
+    ],
+    "magnifier-outline": [
+      "magnifer-outline"
+    ],
+    "magnifier-zoom-in-bold": [
+      "magnifer-zoom-in-bold"
+    ],
+    "magnifier-zoom-in-broken": [
+      "magnifer-zoom-in-broken"
+    ],
+    "magnifier-zoom-in-linear": [
+      "magnifer-zoom-in-linear"
+    ],
+    "magnifier-zoom-in-outline": [
+      "magnifer-zoom-in-outline"
+    ],
+    "magnifier-zoom-out-bold": [
+      "magnifer-zoom-out-bold"
+    ],
+    "magnifier-zoom-out-broken": [
+      "magnifer-zoom-out-broken"
+    ],
+    "magnifier-zoom-out-linear": [
+      "magnifer-zoom-out-linear"
+    ],
+    "magnifier-zoom-out-outline": [
+      "magnifer-zoom-out-outline"
+    ],
+    "map-point-favorite-bold": [
+      "map-point-favourite-bold"
+    ],
+    "map-point-favorite-outline": [
+      "map-point-favourite-outline"
+    ],
+    "mask-happy-bold": [
+      "mask-happly-bold"
+    ],
+    "mask-happy-broken": [
+      "mask-happly-broken"
+    ],
+    "mask-happy-line-duotone": [
+      "mask-happly-line-duotone"
+    ],
+    "mask-happy-linear": [
+      "mask-happly-linear"
+    ],
+    "minimalistic-magnifier-broken": [
+      "minimalistic-magnifer-broken"
+    ],
+    "minimalistic-magnifier-bug-bold": [
+      "minimalistic-magnifer-bug-bold"
+    ],
+    "minimalistic-magnifier-bug-broken": [
+      "minimalistic-magnifer-bug-broken"
+    ],
+    "minimalistic-magnifier-bug-linear": [
+      "minimalistic-magnifer-bug-linear"
+    ],
+    "minimalistic-magnifier-bug-outline": [
+      "minimalistic-magnifer-bug-outline"
+    ],
+    "minimalistic-magnifier-linear": [
+      "minimalistic-magnifer-linear"
+    ],
+    "minimalistic-magnifier-outline": [
+      "minimalistic-magnifer-outline"
+    ],
+    "minimalistic-magnifier-zoom-in-broken": [
+      "minimalistic-magnifer-zoom-in-broken"
+    ],
+    "minimalistic-magnifier-zoom-in-linear": [
+      "minimalistic-magnifer-zoom-in-linear"
+    ],
+    "money-roll-bold": [
+      "wad-of-money-bold"
+    ],
+    "money-roll-broken": [
+      "wad-of-money-broken"
+    ],
+    "money-roll-line-duotone": [
+      "wad-of-money-line-duotone"
+    ],
+    "money-roll-linear": [
+      "wad-of-money-linear"
+    ],
+    "money-roll-outline": [
+      "wad-of-money-outline"
+    ],
+    "palette-2-bold": [
+      "pallete-2-bold"
+    ],
+    "palette-2-broken": [
+      "pallete-2-broken"
+    ],
+    "palette-2-line-duotone": [
+      "pallete-2-line-duotone"
+    ],
+    "palette-2-outline": [
+      "pallete-2-outline"
+    ],
+    "panel-right-close-bold": [
+      "sidebar-close-bold"
+    ],
+    "panel-right-close-bold-duotone": [
+      "sidebar-close-bold-duotone"
+    ],
+    "panel-right-close-broken": [
+      "sidebar-close-broken"
+    ],
+    "panel-right-close-line-duotone": [
+      "sidebar-close-line-duotone"
+    ],
+    "panel-right-close-linear": [
+      "sidebar-close-linear"
+    ],
+    "panel-right-close-outline": [
+      "sidebar-close-outline"
+    ],
+    "panel-right-open-bold": [
+      "sidebar-open-bold"
+    ],
+    "panel-right-open-bold-duotone": [
+      "sidebar-open-bold-duotone"
+    ],
+    "panel-right-open-broken": [
+      "sidebar-open-broken"
+    ],
+    "panel-right-open-line-duotone": [
+      "sidebar-open-line-duotone"
+    ],
+    "panel-right-open-linear": [
+      "sidebar-open-linear"
+    ],
+    "panel-right-open-outline": [
+      "sidebar-open-outline"
+    ],
+    "panel-text-right-broken": [
+      "siderbar-broken"
+    ],
+    "panel-text-right-line-duotone": [
+      "siderbar-line-duotone"
+    ],
+    "panel-text-right-linear": [
+      "siderbar-linear"
+    ],
+    "plane-2-bold": [
+      "plain-2-bold"
+    ],
+    "plane-2-broken": [
+      "plain-2-broken"
+    ],
+    "plane-2-line-duotone": [
+      "plain-2-line-duotone"
+    ],
+    "plane-2-linear": [
+      "plain-2-linear"
+    ],
+    "plane-2-outline": [
+      "plain-2-outline"
+    ],
+    "plane-3-bold": [
+      "plain-3-bold"
+    ],
+    "plane-3-broken": [
+      "plain-3-broken"
+    ],
+    "plane-3-line-duotone": [
+      "plain-3-line-duotone"
+    ],
+    "plane-3-linear": [
+      "plain-3-linear"
+    ],
+    "plane-3-outline": [
+      "plain-3-outline"
+    ],
+    "plane-bold": [
+      "plain-bold"
+    ],
+    "plane-outline": [
+      "plain-outline"
+    ],
+    "playlist-minimalistic-broken": [
+      "plaaylist-minimalistic-broken"
+    ],
+    "playlist-minimalistic-line-duotone": [
+      "plaaylist-minimalistic-line-duotone"
+    ],
+    "playlist-minimalistic-linear": [
+      "plaaylist-minimalistic-linear"
+    ],
+    "playlist-minimalistic-outline": [
+      "plaaylist-minimalistic-outline"
+    ],
+    "receive-square-bold": [
+      "recive-square-bold"
+    ],
+    "receive-twice-square-bold": [
+      "recive-twice-square-bold"
+    ],
+    "rounded-magnifier-broken": [
+      "rounded-magnifer-broken"
+    ],
+    "rounded-magnifier-bug-broken": [
+      "rounded-magnifer-bug-broken"
+    ],
+    "rounded-magnifier-bug-linear": [
+      "rounded-magnifer-bug-linear"
+    ],
+    "rounded-magnifier-bug-outline": [
+      "rounded-magnifer-bug-outline"
+    ],
+    "rounded-magnifier-linear": [
+      "rounded-magnifer-linear"
+    ],
+    "rounded-magnifier-outline": [
+      "rounded-magnifer-outline"
+    ],
+    "rounded-magnifier-zoom-in-broken": [
+      "rounded-magnifer-zoom-in-broken"
+    ],
+    "rounded-magnifier-zoom-in-linear": [
+      "rounded-magnifer-zoom-in-linear"
+    ],
+    "rounded-magnifier-zoom-in-outline": [
+      "rounded-magnifer-zoom-in-outline"
+    ],
+    "rounded-magnifier-zoom-out-broken": [
+      "rounded-magnifer-zoom-out-broken"
+    ],
+    "rounded-magnifier-zoom-out-linear": [
+      "rounded-magnifer-zoom-out-linear"
+    ],
+    "rounded-magnifier-zoom-out-outline": [
+      "rounded-magnifer-zoom-out-outline"
+    ],
+    "scale-bold": [
+      "weigher-bold"
+    ],
+    "scale-broken": [
+      "weigher-broken"
+    ],
+    "scale-line-duotone": [
+      "weigher-line-duotone"
+    ],
+    "scale-linear": [
+      "weigher-linear"
+    ],
+    "scale-outline": [
+      "weigher-outline"
+    ],
+    "sort-alphabetically-bold": [
+      "sort-by-alphabet-bold",
+      "sort-by-alphabet-outline"
+    ],
+    "speedometer-low-bold": [
+      "spedometer-low-bold"
+    ],
+    "speedometer-low-broken": [
+      "spedometer-low-broken"
+    ],
+    "speedometer-low-line-duotone": [
+      "spedometer-low-line-duotone"
+    ],
+    "speedometer-low-linear": [
+      "spedometer-low-linear"
+    ],
+    "speedometer-low-outline": [
+      "spedometer-low-outline"
+    ],
+    "speedometer-max-bold": [
+      "spedometer-max-bold"
+    ],
+    "speedometer-max-broken": [
+      "spedometer-max-broken"
+    ],
+    "speedometer-max-line-duotone": [
+      "spedometer-max-line-duotone"
+    ],
+    "speedometer-max-linear": [
+      "spedometer-max-linear"
+    ],
+    "speedometer-max-outline": [
+      "spedometer-max-outline"
+    ],
+    "speedometer-middle-bold": [
+      "spedometer-middle-bold"
+    ],
+    "speedometer-middle-broken": [
+      "spedometer-middle-broken"
+    ],
+    "speedometer-middle-line-duotone": [
+      "spedometer-middle-line-duotone"
+    ],
+    "speedometer-middle-linear": [
+      "spedometer-middle-linear"
+    ],
+    "speedometer-middle-outline": [
+      "spedometer-middle-outline"
+    ],
+    "text-format-broken": [
+      "text-broken"
+    ],
+    "text-format-line-duotone": [
+      "text-line-duotone"
+    ],
+    "text-format-linear": [
+      "text-linear"
+    ],
+    "text-format-outline": [
+      "text-outline"
+    ],
+    "ticket-star-bold": [
+      "ticker-star-bold"
+    ],
+    "ticket-star-bold-duotone": [
+      "ticker-star-bold-duotone"
+    ],
+    "ticket-star-broken": [
+      "ticker-star-broken"
+    ],
+    "ticket-star-line-duotone": [
+      "ticker-star-line-duotone"
+    ],
+    "ticket-star-linear": [
+      "ticker-star-linear"
+    ],
+    "ticket-star-outline": [
+      "ticker-star-outline"
+    ],
+    "unlink-bold": [
+      "link-broken-bold",
+      "link-broken-outline"
+    ],
+    "unlink-broken": [
+      "link-broken-broken"
+    ],
+    "unlink-line-duotone": [
+      "link-broken-line-duotone"
+    ],
+    "unlink-linear": [
+      "link-broken-linear"
+    ],
+    "unlink-minimalistic-broken": [
+      "link-broken-minimalistic-broken"
+    ],
+    "unlink-minimalistic-line-duotone": [
+      "link-broken-minimalistic-line-duotone"
+    ],
+    "unlink-minimalistic-linear": [
+      "link-broken-minimalistic-bold",
+      "link-broken-minimalistic-linear"
+    ],
+    "unlink-minimalistic-outline": [
+      "link-broken-minimalistic-outline"
+    ],
+    "vanity-bold": [
+      "trellis-bold"
+    ],
+    "vanity-outline": [
+      "trellis-outline"
+    ]
+  },
+  "olkit": {
+    "3d": [
+      "3d",
+      "object",
+      "model",
+      "mesh",
+      "khong gian 3d",
+      "file-3d"
+    ],
+    "add-circle": [
+      "add-circle",
+      "add circle",
+      "essentional-ui",
+      "linear"
+    ],
+    "add-folder": [
+      "add-folder",
+      "add folder",
+      "folders",
+      "linear"
+    ],
+    "add-square": [
+      "add-square",
+      "add square",
+      "essentional-ui",
+      "linear"
+    ],
+    "alarm": [
+      "alarm",
+      "alarm",
+      "time",
+      "linear"
+    ],
+    "alarm-add": [
+      "alarm-add",
+      "alarm add",
+      "time",
+      "linear"
+    ],
+    "alarm-pause": [
+      "alarm-pause",
+      "alarm pause",
+      "time",
+      "linear"
+    ],
+    "alarm-play": [
+      "alarm-play",
+      "alarm play",
+      "time",
+      "linear"
+    ],
+    "alarm-remove": [
+      "alarm-remove",
+      "alarm remove",
+      "time",
+      "linear"
+    ],
+    "alarm-sleep": [
+      "alarm-sleep",
+      "alarm sleep",
+      "time",
+      "linear"
+    ],
+    "alarm-turn-off": [
+      "alarm-turn-off",
+      "alarm turn off",
+      "time",
+      "linear"
+    ],
+    "align-bottom": [
+      "align-bottom",
+      "align bottom",
+      "design-tools",
+      "linear"
+    ],
+    "align-horizonta-spacing": [
+      "align-horizonta-spacing",
+      "align horizonta spacing",
+      "design-tools",
+      "linear"
+    ],
+    "align-horizontal-center": [
+      "align-horizontal-center",
+      "align horizontal center",
+      "design-tools",
+      "linear"
+    ],
+    "align-left": [
+      "align-left",
+      "align left",
+      "design-tools",
+      "linear"
+    ],
+    "align-right": [
+      "align-right",
+      "align right",
+      "design-tools",
+      "linear"
+    ],
+    "align-top": [
+      "align-top",
+      "align top",
+      "design-tools",
+      "linear"
+    ],
+    "align-vertical-center": [
+      "align-vertical-center",
+      "align vertical center",
+      "design-tools",
+      "linear"
+    ],
+    "align-vertical-spacing": [
+      "align-vertical-spacing",
+      "align vertical spacing",
+      "design-tools",
+      "linear"
+    ],
+    "alt-arrow-down": [
+      "alt-arrow-down",
+      "alt arrow down",
+      "arrows",
+      "linear"
+    ],
+    "alt-arrow-left": [
+      "alt-arrow-left",
+      "alt arrow left",
+      "arrows",
+      "linear"
+    ],
+    "alt-arrow-right": [
+      "alt-arrow-right",
+      "alt arrow right",
+      "arrows",
+      "linear"
+    ],
+    "alt-arrow-up": [
+      "alt-arrow-up",
+      "alt arrow up",
+      "arrows",
+      "linear"
+    ],
+    "arrow-down": [
+      "arrow-down",
+      "arrow down",
+      "arrows",
+      "linear"
+    ],
+    "arrow-left": [
+      "arrow-left",
+      "arrow left",
+      "arrows",
+      "linear"
+    ],
+    "arrow-left-down": [
+      "arrow-left-down",
+      "arrow left down",
+      "arrows",
+      "linear"
+    ],
+    "arrow-left-up": [
+      "arrow-left-up",
+      "arrow left up",
+      "arrows",
+      "linear"
+    ],
+    "arrow-right": [
+      "arrow-right",
+      "arrow right",
+      "arrows",
+      "linear"
+    ],
+    "arrow-right-down": [
+      "arrow-right-down",
+      "arrow right down",
+      "arrows",
+      "linear"
+    ],
+    "arrow-right-up": [
+      "arrow-right-up",
+      "arrow right up",
+      "arrows",
+      "linear"
+    ],
+    "arrow-to-down-left": [
+      "arrow-to-down-left",
+      "arrow to down left",
+      "arrows-action",
+      "linear"
+    ],
+    "arrow-to-down-right": [
+      "arrow-to-down-right",
+      "arrow to down right",
+      "arrows-action",
+      "linear"
+    ],
+    "arrow-to-top-left": [
+      "arrow-to-top-left",
+      "arrow to top left",
+      "arrows-action",
+      "linear"
+    ],
+    "arrow-to-top-right": [
+      "arrow-to-top-right",
+      "arrow to top right",
+      "arrows-action",
+      "linear"
+    ],
+    "arrow-up": [
+      "arrow-up",
+      "arrow up",
+      "arrows",
+      "linear"
+    ],
+    "audio": [
+      "audio",
+      "mp3",
+      "sound",
+      "nhac",
+      "am thanh",
+      "file-audio"
+    ],
+    "backpack": [
+      "backpack",
+      "backpack",
+      "school",
+      "linear"
+    ],
+    "bell": [
+      "bell",
+      "bell",
+      "notifications",
+      "linear"
+    ],
+    "bell-bing": [
+      "bell-bing",
+      "bell bing",
+      "notifications",
+      "linear"
+    ],
+    "bell-off": [
+      "bell-off",
+      "bell off",
+      "notifications",
+      "linear"
+    ],
+    "bomb": [
+      "bomb",
+      "bomb",
+      "security",
+      "linear"
+    ],
+    "bomb-emoji": [
+      "bomb-emoji",
+      "bomb emoji",
+      "security",
+      "linear"
+    ],
+    "bomb-minimalistic": [
+      "bomb-minimalistic",
+      "bomb minimalistic",
+      "security",
+      "linear"
+    ],
+    "book": [
+      "book",
+      "book",
+      "school",
+      "linear"
+    ],
+    "book-2": [
+      "book-2",
+      "book 2",
+      "school",
+      "linear"
+    ],
+    "book-bookmark": [
+      "book-bookmark",
+      "book bookmark",
+      "school",
+      "linear"
+    ],
+    "book-bookmark-minimalistic": [
+      "book-bookmark-minimalistic",
+      "book bookmark minimalistic",
+      "school",
+      "linear"
+    ],
+    "book-minimalistic": [
+      "book-minimalistic",
+      "book minimalistic",
+      "school",
+      "linear"
+    ],
+    "bookmark": [
+      "bookmark",
+      "bookmark",
+      "school",
+      "linear"
+    ],
+    "bookmark-circle": [
+      "bookmark-circle",
+      "bookmark circle",
+      "school",
+      "linear"
+    ],
+    "bookmark-opened": [
+      "bookmark-opened",
+      "bookmark opened",
+      "school",
+      "linear"
+    ],
+    "bookmark-square": [
+      "bookmark-square",
+      "bookmark square",
+      "school",
+      "linear"
+    ],
+    "bookmark-square-minimalistic": [
+      "bookmark-square-minimalistic",
+      "bookmark square minimalistic",
+      "school",
+      "linear"
+    ],
+    "calculator": [
+      "calculator",
+      "calculator",
+      "school",
+      "linear"
+    ],
+    "calculator-minimalistic": [
+      "calculator-minimalistic",
+      "calculator minimalistic",
+      "school",
+      "linear"
+    ],
+    "calendar": [
+      "calendar",
+      "calendar",
+      "time",
+      "linear"
+    ],
+    "calendar-add": [
+      "calendar-add",
+      "calendar add",
+      "time",
+      "linear"
+    ],
+    "calendar-date": [
+      "calendar-date",
+      "calendar date",
+      "time",
+      "linear"
+    ],
+    "calendar-mark": [
+      "calendar-mark",
+      "calendar mark",
+      "time",
+      "linear"
+    ],
+    "calendar-minimalistic": [
+      "calendar-minimalistic",
+      "calendar minimalistic",
+      "time",
+      "linear"
+    ],
+    "calendar-search": [
+      "calendar-search",
+      "calendar search",
+      "time",
+      "linear"
+    ],
+    "case": [
+      "case",
+      "case",
+      "school",
+      "linear"
+    ],
+    "case-minimalistic": [
+      "case-minimalistic",
+      "case minimalistic",
+      "school",
+      "linear"
+    ],
+    "case-round": [
+      "case-round",
+      "case round",
+      "school",
+      "linear"
+    ],
+    "case-round-minimalistic": [
+      "case-round-minimalistic",
+      "case round minimalistic",
+      "school",
+      "linear"
+    ],
+    "chat-dots": [
+      "chat-dots",
+      "chat dots",
+      "messages-conversation",
+      "linear"
+    ],
+    "chat-line": [
+      "chat-line",
+      "chat line",
+      "messages-conversation",
+      "linear"
+    ],
+    "chat-round": [
+      "chat-round",
+      "chat round",
+      "messages-conversation",
+      "linear"
+    ],
+    "chat-round-call": [
+      "chat-round-call",
+      "chat round call",
+      "messages-conversation",
+      "linear"
+    ],
+    "chat-round-check": [
+      "chat-round-check",
+      "chat round check",
+      "messages-conversation",
+      "linear"
+    ],
+    "chat-round-dots": [
+      "chat-round-dots",
+      "chat round dots",
+      "messages-conversation",
+      "linear"
+    ],
+    "chat-round-like": [
+      "chat-round-like",
+      "chat round like",
+      "messages-conversation",
+      "linear"
+    ],
+    "chat-round-line": [
+      "chat-round-line",
+      "chat round line",
+      "messages-conversation",
+      "linear"
+    ],
+    "chat-round-money": [
+      "chat-round-money",
+      "chat round money",
+      "messages-conversation",
+      "linear"
+    ],
+    "chat-round-unread": [
+      "chat-round-unread",
+      "chat round unread",
+      "messages-conversation",
+      "linear"
+    ],
+    "chat-round-video": [
+      "chat-round-video",
+      "chat round video",
+      "messages-conversation",
+      "linear"
+    ],
+    "chat-square": [
+      "chat-square",
+      "chat square",
+      "messages-conversation",
+      "linear"
+    ],
+    "chat-square-arrow": [
+      "chat-square-arrow",
+      "chat square arrow",
+      "messages-conversation",
+      "linear"
+    ],
+    "chat-square-call": [
+      "chat-square-call",
+      "chat square call",
+      "messages-conversation",
+      "linear"
+    ],
+    "chat-square-check": [
+      "chat-square-check",
+      "chat square check",
+      "messages-conversation",
+      "linear"
+    ],
+    "chat-square-code": [
+      "chat-square-code",
+      "chat square code",
+      "messages-conversation",
+      "linear"
+    ],
+    "chat-square-like": [
+      "chat-square-like",
+      "chat square like",
+      "messages-conversation",
+      "linear"
+    ],
+    "chat-unread": [
+      "chat-unread",
+      "chat unread",
+      "messages-conversation",
+      "linear"
+    ],
+    "check-circle": [
+      "check-circle",
+      "check circle",
+      "essentional-ui",
+      "linear"
+    ],
+    "check-read": [
+      "check-read",
+      "check read",
+      "messages-conversation",
+      "linear"
+    ],
+    "check-square": [
+      "check-square",
+      "check square",
+      "essentional-ui",
+      "linear"
+    ],
+    "circle-bottom-down": [
+      "circle-bottom-down",
+      "circle bottom down",
+      "arrows-action",
+      "linear"
+    ],
+    "circle-bottom-up": [
+      "circle-bottom-up",
+      "circle bottom up",
+      "arrows-action",
+      "linear"
+    ],
+    "circle-top-down": [
+      "circle-top-down",
+      "circle top down",
+      "arrows-action",
+      "linear"
+    ],
+    "circle-top-up": [
+      "circle-top-up",
+      "circle top up",
+      "arrows-action",
+      "linear"
+    ],
+    "clock-circle": [
+      "clock-circle",
+      "clock circle",
+      "time",
+      "linear"
+    ],
+    "clock-square": [
+      "clock-square",
+      "clock square",
+      "time",
+      "linear"
+    ],
+    "close-circle": [
+      "close-circle",
+      "close circle",
+      "essentional-ui",
+      "linear"
+    ],
+    "close-square": [
+      "close-square",
+      "close square",
+      "essentional-ui",
+      "linear"
+    ],
+    "cloud-bolt": [
+      "cloud-bolt",
+      "cloud bolt",
+      "weather",
+      "linear"
+    ],
+    "cloud-bolt-minimalistic": [
+      "cloud-bolt-minimalistic",
+      "cloud bolt minimalistic",
+      "weather",
+      "linear"
+    ],
+    "cloud-check": [
+      "cloud-check",
+      "cloud check",
+      "weather",
+      "linear"
+    ],
+    "cloud-download": [
+      "cloud-download",
+      "cloud download",
+      "weather",
+      "linear"
+    ],
+    "cloud-file": [
+      "cloud-file",
+      "cloud file",
+      "files",
+      "linear"
+    ],
+    "cloud-minus": [
+      "cloud-minus",
+      "cloud minus",
+      "weather",
+      "linear"
+    ],
+    "cloud-rain": [
+      "cloud-rain",
+      "cloud rain",
+      "weather",
+      "linear"
+    ],
+    "cloud-snowfall": [
+      "cloud-snowfall",
+      "cloud snowfall",
+      "weather",
+      "linear"
+    ],
+    "cloud-snowfall-minimalistic": [
+      "cloud-snowfall-minimalistic",
+      "cloud snowfall minimalistic",
+      "weather",
+      "linear"
+    ],
+    "cloud-storm": [
+      "cloud-storm",
+      "cloud storm",
+      "weather",
+      "linear"
+    ],
+    "cloud-sun": [
+      "cloud-sun",
+      "cloud sun",
+      "weather",
+      "linear"
+    ],
+    "cloud-sun-2": [
+      "cloud-sun-2",
+      "cloud sun 2",
+      "weather",
+      "linear"
+    ],
+    "cloud-upload": [
+      "cloud-upload",
+      "cloud upload",
+      "weather",
+      "linear"
+    ],
+    "cloud-waterdrop": [
+      "cloud-waterdrop",
+      "cloud waterdrop",
+      "weather",
+      "linear"
+    ],
+    "cloud-waterdrops": [
+      "cloud-waterdrops",
+      "cloud waterdrops",
+      "weather",
+      "linear"
+    ],
+    "cloudy-moon": [
+      "cloudy-moon",
+      "cloudy moon",
+      "weather",
+      "linear"
+    ],
+    "clound-cross": [
+      "clound-cross",
+      "clound cross",
+      "weather",
+      "linear"
+    ],
+    "code-file": [
+      "code-file",
+      "code file",
+      "files",
+      "linear"
+    ],
+    "colour-tuneing": [
+      "colour-tuneing",
+      "colour tuneing",
+      "design-tools",
+      "linear"
+    ],
+    "crop": [
+      "crop",
+      "crop",
+      "design-tools",
+      "linear"
+    ],
+    "crop-minimalistic": [
+      "crop-minimalistic",
+      "crop minimalistic",
+      "design-tools",
+      "linear"
+    ],
+    "danger": [
+      "danger",
+      "danger",
+      "essentional-ui",
+      "linear"
+    ],
+    "danger-circle": [
+      "danger-circle",
+      "danger circle",
+      "essentional-ui",
+      "linear"
+    ],
+    "danger-square": [
+      "danger-square",
+      "danger square",
+      "essentional-ui",
+      "linear"
+    ],
+    "danger-triangle": [
+      "danger-triangle",
+      "danger triangle",
+      "essentional-ui",
+      "linear"
+    ],
+    "dialog": [
+      "dialog",
+      "dialog",
+      "messages-conversation",
+      "linear"
+    ],
+    "dialog-2": [
+      "dialog-2",
+      "dialog 2",
+      "messages-conversation",
+      "linear"
+    ],
+    "diploma": [
+      "diploma",
+      "diploma",
+      "school",
+      "linear"
+    ],
+    "diploma-verified": [
+      "diploma-verified",
+      "diploma verified",
+      "school",
+      "linear"
+    ],
+    "dislike": [
+      "dislike",
+      "dislike",
+      "like",
+      "linear"
+    ],
+    "document": [
+      "document",
+      "document",
+      "school",
+      "linear"
+    ],
+    "docx": [
+      "docx",
+      "doc",
+      "word",
+      "file",
+      "van ban",
+      "tai lieu",
+      "file-docx"
+    ],
+    "double-alt-arrow-down": [
+      "double-alt-arrow-down",
+      "double alt arrow down",
+      "arrows",
+      "linear"
+    ],
+    "double-alt-arrow-left": [
+      "double-alt-arrow-left",
+      "double alt arrow left",
+      "arrows",
+      "linear"
+    ],
+    "double-alt-arrow-right": [
+      "double-alt-arrow-right",
+      "double alt arrow right",
+      "arrows",
+      "linear"
+    ],
+    "double-alt-arrow-up": [
+      "double-alt-arrow-up",
+      "double alt arrow up",
+      "arrows",
+      "linear"
+    ],
+    "download": [
+      "download",
+      "download",
+      "arrows-action",
+      "linear"
+    ],
+    "download-minimalistic": [
+      "download-minimalistic",
+      "download minimalistic",
+      "arrows-action",
+      "linear"
+    ],
+    "download-square": [
+      "download-square",
+      "download square",
+      "arrows-action",
+      "linear"
+    ],
+    "download-twice-square": [
+      "download-twice-square",
+      "download twice square",
+      "arrows-action",
+      "linear"
+    ],
+    "exit": [
+      "exit",
+      "exit",
+      "arrows-action",
+      "linear"
+    ],
+    "export": [
+      "export",
+      "export",
+      "arrows-action",
+      "linear"
+    ],
+    "eye": [
+      "eye",
+      "eye",
+      "security",
+      "linear"
+    ],
+    "eye-closed": [
+      "eye-closed",
+      "eye closed",
+      "security",
+      "linear"
+    ],
+    "figma-file": [
+      "figma-file",
+      "figma file",
+      "files",
+      "linear"
+    ],
+    "file": [
+      "file",
+      "file",
+      "files",
+      "linear"
+    ],
+    "file-check": [
+      "file-check",
+      "file check",
+      "files",
+      "linear"
+    ],
+    "file-corrupted": [
+      "file-corrupted",
+      "file corrupted",
+      "files",
+      "linear"
+    ],
+    "file-download": [
+      "file-download",
+      "file download",
+      "files",
+      "linear"
+    ],
+    "file-favourite": [
+      "file-favourite",
+      "file favourite",
+      "files",
+      "linear"
+    ],
+    "file-left": [
+      "file-left",
+      "file left",
+      "files",
+      "linear"
+    ],
+    "file-remove": [
+      "file-remove",
+      "file remove",
+      "files",
+      "linear"
+    ],
+    "file-right": [
+      "file-right",
+      "file right",
+      "files",
+      "linear"
+    ],
+    "file-send": [
+      "file-send",
+      "file send",
+      "files",
+      "linear"
+    ],
+    "file-smile": [
+      "file-smile",
+      "file smile",
+      "files",
+      "linear"
+    ],
+    "file-text": [
+      "file-text",
+      "file text",
+      "files",
+      "linear"
+    ],
+    "filters": [
+      "filters",
+      "filters",
+      "design-tools",
+      "linear"
+    ],
+    "flip-horizontal": [
+      "flip-horizontal",
+      "flip horizontal",
+      "design-tools",
+      "linear"
+    ],
+    "flip-vertical": [
+      "flip-vertical",
+      "flip vertical",
+      "design-tools",
+      "linear"
+    ],
+    "fog": [
+      "fog",
+      "fog",
+      "weather",
+      "linear"
+    ],
+    "folder": [
+      "folder",
+      "folder",
+      "folders",
+      "linear"
+    ],
+    "folder-2": [
+      "folder-2",
+      "folder 2",
+      "folders",
+      "linear"
+    ],
+    "folder-check": [
+      "folder-check",
+      "folder check",
+      "folders",
+      "linear"
+    ],
+    "folder-cloud": [
+      "folder-cloud",
+      "folder cloud",
+      "folders",
+      "linear"
+    ],
+    "folder-error": [
+      "folder-error",
+      "folder error",
+      "folders",
+      "linear"
+    ],
+    "folder-favourite-bookmark": [
+      "folder-favourite-bookmark",
+      "folder favourite bookmark",
+      "folders",
+      "linear"
+    ],
+    "folder-favourite-star": [
+      "folder-favourite-star",
+      "folder favourite star",
+      "folders",
+      "linear"
+    ],
+    "folder-open": [
+      "folder-open",
+      "folder open",
+      "folders",
+      "linear"
+    ],
+    "folder-path-connect": [
+      "folder-path-connect",
+      "folder path connect",
+      "folders",
+      "linear"
+    ],
+    "folder-security": [
+      "folder-security",
+      "folder security",
+      "folders",
+      "linear"
+    ],
+    "folder-with-files": [
+      "folder-with-files",
+      "folder with files",
+      "folders",
+      "linear"
+    ],
+    "forbidden": [
+      "forbidden",
+      "forbidden",
+      "essentional-ui",
+      "linear"
+    ],
+    "forbidden-circle": [
+      "forbidden-circle",
+      "forbidden circle",
+      "essentional-ui",
+      "linear"
+    ],
+    "forward": [
+      "forward",
+      "forward",
+      "arrows-action",
+      "linear"
+    ],
+    "forward-2": [
+      "forward-2",
+      "forward 2",
+      "arrows-action",
+      "linear"
+    ],
+    "heart": [
+      "heart",
+      "heart",
+      "like",
+      "linear"
+    ],
+    "heart-angle": [
+      "heart-angle",
+      "heart angle",
+      "like",
+      "linear"
+    ],
+    "heart-broken": [
+      "heart-broken",
+      "heart broken",
+      "like",
+      "linear"
+    ],
+    "heart-lock": [
+      "heart-lock",
+      "heart lock",
+      "like",
+      "linear"
+    ],
+    "heart-shine": [
+      "heart-shine",
+      "heart shine",
+      "like",
+      "linear"
+    ],
+    "heart-unlock": [
+      "heart-unlock",
+      "heart unlock",
+      "like",
+      "linear"
+    ],
+    "hearts": [
+      "hearts",
+      "hearts",
+      "like",
+      "linear"
+    ],
+    "history": [
+      "history",
+      "history",
+      "time",
+      "linear"
+    ],
+    "history-2": [
+      "history-2",
+      "history 2",
+      "time",
+      "linear"
+    ],
+    "history-3": [
+      "history-3",
+      "history 3",
+      "time",
+      "linear"
+    ],
+    "home": [
+      "home",
+      "home",
+      "essentional-ui",
+      "linear"
+    ],
+    "home-2": [
+      "home-2",
+      "home 2",
+      "essentional-ui",
+      "linear"
+    ],
+    "home-add": [
+      "home-add",
+      "home add",
+      "essentional-ui",
+      "linear"
+    ],
+    "home-angle": [
+      "home-angle",
+      "home angle",
+      "essentional-ui",
+      "linear"
+    ],
+    "home-angle-2": [
+      "home-angle-2",
+      "home angle 2",
+      "essentional-ui",
+      "linear"
+    ],
+    "home-smile": [
+      "home-smile",
+      "home smile",
+      "essentional-ui",
+      "linear"
+    ],
+    "home-wifi": [
+      "home-wifi",
+      "home wifi",
+      "essentional-ui",
+      "linear"
+    ],
+    "hourglass": [
+      "hourglass",
+      "hourglass",
+      "time",
+      "linear"
+    ],
+    "hourglass-line": [
+      "hourglass-line",
+      "hourglass line",
+      "time",
+      "linear"
+    ],
+    "import": [
+      "import",
+      "import",
+      "arrows-action",
+      "linear"
+    ],
+    "inbox": [
+      "inbox",
+      "inbox",
+      "messages-conversation",
+      "linear"
+    ],
+    "inbox-archive": [
+      "inbox-archive",
+      "inbox archive",
+      "messages-conversation",
+      "linear"
+    ],
+    "inbox-in": [
+      "inbox-in",
+      "inbox in",
+      "messages-conversation",
+      "linear"
+    ],
+    "inbox-line": [
+      "inbox-line",
+      "inbox line",
+      "messages-conversation",
+      "linear"
+    ],
+    "inbox-out": [
+      "inbox-out",
+      "inbox out",
+      "messages-conversation",
+      "linear"
+    ],
+    "inbox-unread": [
+      "inbox-unread",
+      "inbox unread",
+      "messages-conversation",
+      "linear"
+    ],
+    "info-circle": [
+      "info-circle",
+      "info circle",
+      "essentional-ui",
+      "linear"
+    ],
+    "info-square": [
+      "info-square",
+      "info square",
+      "essentional-ui",
+      "linear"
+    ],
+    "layers": [
+      "layers",
+      "layers",
+      "design-tools",
+      "linear"
+    ],
+    "layers-minimalistic": [
+      "layers-minimalistic",
+      "layers minimalistic",
+      "design-tools",
+      "linear"
+    ],
+    "letter": [
+      "letter",
+      "letter",
+      "messages-conversation",
+      "linear"
+    ],
+    "letter-opened": [
+      "letter-opened",
+      "letter opened",
+      "messages-conversation",
+      "linear"
+    ],
+    "letter-unread": [
+      "letter-unread",
+      "letter unread",
+      "messages-conversation",
+      "linear"
+    ],
+    "like": [
+      "like",
+      "like",
+      "like",
+      "linear"
+    ],
+    "lock": [
+      "lock",
+      "lock",
+      "security",
+      "linear"
+    ],
+    "lock-keyhole": [
+      "lock-keyhole",
+      "lock keyhole",
+      "security",
+      "linear"
+    ],
+    "lock-keyhole-minimalistic": [
+      "lock-keyhole-minimalistic",
+      "lock keyhole minimalistic",
+      "security",
+      "linear"
+    ],
+    "lock-keyhole-minimalistic-unlocked": [
+      "lock-keyhole-minimalistic-unlocked",
+      "lock keyhole minimalistic unlocked",
+      "security",
+      "linear"
+    ],
+    "lock-keyhole-unlocked": [
+      "lock-keyhole-unlocked",
+      "lock keyhole unlocked",
+      "security",
+      "linear"
+    ],
+    "lock-password": [
+      "lock-password",
+      "lock password",
+      "security",
+      "linear"
+    ],
+    "lock-password-unlocked": [
+      "lock-password-unlocked",
+      "lock password unlocked",
+      "security",
+      "linear"
+    ],
+    "lock-unlocked": [
+      "lock-unlocked",
+      "lock unlocked",
+      "security",
+      "linear"
+    ],
+    "login": [
+      "login",
+      "login",
+      "arrows-action",
+      "linear"
+    ],
+    "login-2": [
+      "login-2",
+      "login 2",
+      "arrows-action",
+      "linear"
+    ],
+    "login-3": [
+      "login-3",
+      "login 3",
+      "arrows-action",
+      "linear"
+    ],
+    "logout": [
+      "logout",
+      "logout",
+      "arrows-action",
+      "linear"
+    ],
+    "logout-2": [
+      "logout-2",
+      "logout 2",
+      "arrows-action",
+      "linear"
+    ],
+    "logout-3": [
+      "logout-3",
+      "logout 3",
+      "arrows-action",
+      "linear"
+    ],
+    "magnifer": [
+      "magnifer",
+      "magnifer",
+      "search",
+      "linear"
+    ],
+    "magnifer-bug": [
+      "magnifer-bug",
+      "magnifer bug",
+      "search",
+      "linear"
+    ],
+    "magnifer-zoom-in": [
+      "magnifer-zoom-in",
+      "magnifer zoom in",
+      "search",
+      "linear"
+    ],
+    "magnifer-zoom-out": [
+      "magnifer-zoom-out",
+      "magnifer zoom out",
+      "search",
+      "linear"
+    ],
+    "mailbox": [
+      "mailbox",
+      "mailbox",
+      "messages-conversation",
+      "linear"
+    ],
+    "maximize": [
+      "maximize",
+      "maximize",
+      "arrows-action",
+      "linear"
+    ],
+    "maximize-square": [
+      "maximize-square",
+      "maximize square",
+      "arrows-action",
+      "linear"
+    ],
+    "maximize-square-2": [
+      "maximize-square-2",
+      "maximize square 2",
+      "arrows-action",
+      "linear"
+    ],
+    "maximize-square-3": [
+      "maximize-square-3",
+      "maximize square 3",
+      "arrows-action",
+      "linear"
+    ],
+    "maximize-square-minimalistic": [
+      "maximize-square-minimalistic",
+      "maximize square minimalistic",
+      "arrows-action",
+      "linear"
+    ],
+    "medal-ribbon": [
+      "medal-ribbon",
+      "medal ribbon",
+      "like",
+      "linear"
+    ],
+    "medal-ribbon-star": [
+      "medal-ribbon-star",
+      "medal ribbon star",
+      "like",
+      "linear"
+    ],
+    "medal-ribbons-star": [
+      "medal-ribbons-star",
+      "medal ribbons star",
+      "like",
+      "linear"
+    ],
+    "medal-star": [
+      "medal-star",
+      "medal star",
+      "like",
+      "linear"
+    ],
+    "medal-star-circle": [
+      "medal-star-circle",
+      "medal star circle",
+      "like",
+      "linear"
+    ],
+    "medal-star-square": [
+      "medal-star-square",
+      "medal star square",
+      "like",
+      "linear"
+    ],
+    "menu-dots": [
+      "menu-dots",
+      "menu dots",
+      "essentional-ui",
+      "linear"
+    ],
+    "menu-dots-circle": [
+      "menu-dots-circle",
+      "menu dots circle",
+      "essentional-ui",
+      "linear"
+    ],
+    "menu-dots-square": [
+      "menu-dots-square",
+      "menu dots square",
+      "essentional-ui",
+      "linear"
+    ],
+    "minimalistic-magnifer": [
+      "minimalistic-magnifer",
+      "minimalistic magnifer",
+      "search",
+      "linear"
+    ],
+    "minimalistic-magnifer-bug": [
+      "minimalistic-magnifer-bug",
+      "minimalistic magnifer bug",
+      "search",
+      "linear"
+    ],
+    "minimalistic-magnifer-zoom-in": [
+      "minimalistic-magnifer-zoom-in",
+      "minimalistic magnifer zoom in",
+      "search",
+      "linear"
+    ],
+    "minimalistic-magnifer-zoom-out": [
+      "minimalistic-magnifer-zoom-out",
+      "minimalistic magnifer zoom out",
+      "search",
+      "linear"
+    ],
+    "minimize": [
+      "minimize",
+      "minimize",
+      "arrows-action",
+      "linear"
+    ],
+    "minimize-square": [
+      "minimize-square",
+      "minimize square",
+      "arrows-action",
+      "linear"
+    ],
+    "minimize-square-2": [
+      "minimize-square-2",
+      "minimize square 2",
+      "arrows-action",
+      "linear"
+    ],
+    "minimize-square-3": [
+      "minimize-square-3",
+      "minimize square 3",
+      "arrows-action",
+      "linear"
+    ],
+    "minimize-square-minimalistic": [
+      "minimize-square-minimalistic",
+      "minimize square minimalistic",
+      "arrows-action",
+      "linear"
+    ],
+    "minus-circle": [
+      "minus-circle",
+      "minus circle",
+      "essentional-ui",
+      "linear"
+    ],
+    "minus-square": [
+      "minus-square",
+      "minus square",
+      "essentional-ui",
+      "linear"
+    ],
+    "mirror-left": [
+      "mirror-left",
+      "mirror left",
+      "design-tools",
+      "linear"
+    ],
+    "mirror-right": [
+      "mirror-right",
+      "mirror right",
+      "design-tools",
+      "linear"
+    ],
+    "moon": [
+      "moon",
+      "moon",
+      "weather",
+      "linear"
+    ],
+    "moon-fog": [
+      "moon-fog",
+      "moon fog",
+      "weather",
+      "linear"
+    ],
+    "moon-sleep": [
+      "moon-sleep",
+      "moon sleep",
+      "weather",
+      "linear"
+    ],
+    "moon-stars": [
+      "moon-stars",
+      "moon stars",
+      "weather",
+      "linear"
+    ],
+    "move-to-folder": [
+      "move-to-folder",
+      "move to folder",
+      "folders",
+      "linear"
+    ],
+    "multiple-forward-left": [
+      "multiple-forward-left",
+      "multiple forward left",
+      "messages-conversation",
+      "linear"
+    ],
+    "multiple-forward-right": [
+      "multiple-forward-right",
+      "multiple forward right",
+      "messages-conversation",
+      "linear"
+    ],
+    "notebook": [
+      "notebook",
+      "notebook",
+      "school",
+      "linear"
+    ],
+    "notebook-bookmark": [
+      "notebook-bookmark",
+      "notebook bookmark",
+      "school",
+      "linear"
+    ],
+    "notebook-minimalistic": [
+      "notebook-minimalistic",
+      "notebook minimalistic",
+      "school",
+      "linear"
+    ],
+    "notebook-square": [
+      "notebook-square",
+      "notebook square",
+      "school",
+      "linear"
+    ],
+    "notification-lines-remove": [
+      "notification-lines-remove",
+      "notification lines remove",
+      "notifications",
+      "linear"
+    ],
+    "notification-remove": [
+      "notification-remove",
+      "notification remove",
+      "notifications",
+      "linear"
+    ],
+    "notification-unread": [
+      "notification-unread",
+      "notification unread",
+      "notifications",
+      "linear"
+    ],
+    "notification-unread-lines": [
+      "notification-unread-lines",
+      "notification unread lines",
+      "notifications",
+      "linear"
+    ],
+    "onluyen-ai": [
+      "ai",
+      "onluyen ai",
+      "sparkles",
+      "tri tue nhan tao",
+      "magic",
+      "smart"
+    ],
+    "onluyen-logo": [
+      "logo",
+      "onluyen",
+      "brand",
+      "brandmark"
+    ],
+    "paint-roller": [
+      "paint-roller",
+      "paint roller",
+      "design-tools",
+      "linear"
+    ],
+    "palette": [
+      "palette",
+      "palette",
+      "design-tools",
+      "linear"
+    ],
+    "palette-round": [
+      "palette-round",
+      "palette round",
+      "design-tools",
+      "linear"
+    ],
+    "pallete-2": [
+      "pallete-2",
+      "pallete 2",
+      "design-tools",
+      "linear"
+    ],
+    "passport": [
+      "passport",
+      "passport",
+      "school",
+      "linear"
+    ],
+    "passport-minimalistic": [
+      "passport-minimalistic",
+      "passport minimalistic",
+      "school",
+      "linear"
+    ],
+    "password": [
+      "password",
+      "password",
+      "security",
+      "linear"
+    ],
+    "password-minimalistic": [
+      "password-minimalistic",
+      "password minimalistic",
+      "security",
+      "linear"
+    ],
+    "password-minimalistic-input": [
+      "password-minimalistic-input",
+      "password minimalistic input",
+      "security",
+      "linear"
+    ],
+    "pdf": [
+      "pdf",
+      "adobe",
+      "file",
+      "tai lieu",
+      "file-pdf"
+    ],
+    "pen": [
+      "pen",
+      "pen",
+      "messages-conversation",
+      "linear"
+    ],
+    "pen-2": [
+      "pen-2",
+      "pen 2",
+      "messages-conversation",
+      "linear"
+    ],
+    "pen-new-round": [
+      "pen-new-round",
+      "pen new round",
+      "messages-conversation",
+      "linear"
+    ],
+    "pen-new-square": [
+      "pen-new-square",
+      "pen new square",
+      "messages-conversation",
+      "linear"
+    ],
+    "photo": [
+      "photo",
+      "image",
+      "png",
+      "jpg",
+      "anh",
+      "hinh anh",
+      "file-photo"
+    ],
+    "pipette": [
+      "pipette",
+      "pipette",
+      "design-tools",
+      "linear"
+    ],
+    "plus-minus": [
+      "plus-minus",
+      "plus minus",
+      "school",
+      "linear"
+    ],
+    "pptx": [
+      "pptx",
+      "ppt",
+      "powerpoint",
+      "slide",
+      "trinh chieu",
+      "file-pptx"
+    ],
+    "question-circle": [
+      "question-circle",
+      "question circle",
+      "essentional-ui",
+      "linear"
+    ],
+    "question-square": [
+      "question-square",
+      "question square",
+      "essentional-ui",
+      "linear"
+    ],
+    "radial-blur": [
+      "radial-blur",
+      "radial blur",
+      "design-tools",
+      "linear"
+    ],
+    "recive-square": [
+      "recive-square",
+      "recive square",
+      "arrows-action",
+      "linear"
+    ],
+    "recive-twice-square": [
+      "recive-twice-square",
+      "recive twice square",
+      "arrows-action",
+      "linear"
+    ],
+    "refresh": [
+      "refresh",
+      "refresh",
+      "arrows",
+      "linear"
+    ],
+    "refresh-circle": [
+      "refresh-circle",
+      "refresh circle",
+      "arrows",
+      "linear"
+    ],
+    "refresh-square": [
+      "refresh-square",
+      "refresh square",
+      "arrows",
+      "linear"
+    ],
+    "remove-folder": [
+      "remove-folder",
+      "remove folder",
+      "folders",
+      "linear"
+    ],
+    "reorder": [
+      "reorder",
+      "reorder",
+      "arrows-action",
+      "linear"
+    ],
+    "reply": [
+      "reply",
+      "reply",
+      "arrows-action",
+      "linear"
+    ],
+    "reply-2": [
+      "reply-2",
+      "reply 2",
+      "arrows-action",
+      "linear"
+    ],
+    "restart": [
+      "restart",
+      "restart",
+      "arrows",
+      "linear"
+    ],
+    "restart-circle": [
+      "restart-circle",
+      "restart circle",
+      "arrows",
+      "linear"
+    ],
+    "restart-square": [
+      "restart-square",
+      "restart square",
+      "arrows",
+      "linear"
+    ],
+    "revote": [
+      "revote",
+      "revote",
+      "essentional-ui",
+      "linear"
+    ],
+    "round-alt-arrow-down": [
+      "round-alt-arrow-down",
+      "round alt arrow down",
+      "arrows",
+      "linear"
+    ],
+    "round-alt-arrow-left": [
+      "round-alt-arrow-left",
+      "round alt arrow left",
+      "arrows",
+      "linear"
+    ],
+    "round-alt-arrow-right": [
+      "round-alt-arrow-right",
+      "round alt arrow right",
+      "arrows",
+      "linear"
+    ],
+    "round-alt-arrow-up": [
+      "round-alt-arrow-up",
+      "round alt arrow up",
+      "arrows",
+      "linear"
+    ],
+    "round-arrow-down": [
+      "round-arrow-down",
+      "round arrow down",
+      "arrows",
+      "linear"
+    ],
+    "round-arrow-left": [
+      "round-arrow-left",
+      "round arrow left",
+      "arrows",
+      "linear"
+    ],
+    "round-arrow-left-down": [
+      "round-arrow-left-down",
+      "round arrow left down",
+      "arrows",
+      "linear"
+    ],
+    "round-arrow-left-up": [
+      "round-arrow-left-up",
+      "round arrow left up",
+      "arrows",
+      "linear"
+    ],
+    "round-arrow-right": [
+      "round-arrow-right",
+      "round arrow right",
+      "arrows",
+      "linear"
+    ],
+    "round-arrow-right-down": [
+      "round-arrow-right-down",
+      "round arrow right down",
+      "arrows",
+      "linear"
+    ],
+    "round-arrow-right-up": [
+      "round-arrow-right-up",
+      "round arrow right up",
+      "arrows",
+      "linear"
+    ],
+    "round-arrow-up": [
+      "round-arrow-up",
+      "round arrow up",
+      "arrows",
+      "linear"
+    ],
+    "round-double-alt-arrow-down": [
+      "round-double-alt-arrow-down",
+      "round double alt arrow down",
+      "arrows",
+      "linear"
+    ],
+    "round-double-alt-arrow-left": [
+      "round-double-alt-arrow-left",
+      "round double alt arrow left",
+      "arrows",
+      "linear"
+    ],
+    "round-double-alt-arrow-right": [
+      "round-double-alt-arrow-right",
+      "round double alt arrow right",
+      "arrows",
+      "linear"
+    ],
+    "round-double-alt-arrow-up": [
+      "round-double-alt-arrow-up",
+      "round double alt arrow up",
+      "arrows",
+      "linear"
+    ],
+    "round-sort-horizontal": [
+      "round-sort-horizontal",
+      "round sort horizontal",
+      "arrows",
+      "linear"
+    ],
+    "round-sort-vertical": [
+      "round-sort-vertical",
+      "round sort vertical",
+      "arrows",
+      "linear"
+    ],
+    "round-transfer-diagonal": [
+      "round-transfer-diagonal",
+      "round transfer diagonal",
+      "arrows",
+      "linear"
+    ],
+    "round-transfer-horizontal": [
+      "round-transfer-horizontal",
+      "round transfer horizontal",
+      "arrows",
+      "linear"
+    ],
+    "round-transfer-vertical": [
+      "round-transfer-vertical",
+      "round transfer vertical",
+      "arrows",
+      "linear"
+    ],
+    "rounded-magnifer": [
+      "rounded-magnifer",
+      "rounded magnifer",
+      "search",
+      "linear"
+    ],
+    "rounded-magnifer-bug": [
+      "rounded-magnifer-bug",
+      "rounded magnifer bug",
+      "search",
+      "linear"
+    ],
+    "rounded-magnifer-zoom-in": [
+      "rounded-magnifer-zoom-in",
+      "rounded magnifer zoom in",
+      "search",
+      "linear"
+    ],
+    "rounded-magnifer-zoom-out": [
+      "rounded-magnifer-zoom-out",
+      "rounded magnifer zoom out",
+      "search",
+      "linear"
+    ],
+    "ruler": [
+      "ruler",
+      "ruler",
+      "design-tools",
+      "linear"
+    ],
+    "ruler-angular": [
+      "ruler-angular",
+      "ruler angular",
+      "design-tools",
+      "linear"
+    ],
+    "ruler-cross-pen": [
+      "ruler-cross-pen",
+      "ruler cross pen",
+      "design-tools",
+      "linear"
+    ],
+    "ruler-pen": [
+      "ruler-pen",
+      "ruler pen",
+      "design-tools",
+      "linear"
+    ],
+    "scale": [
+      "scale",
+      "scale",
+      "arrows-action",
+      "linear"
+    ],
+    "screen-share": [
+      "screen-share",
+      "screen share",
+      "arrows-action",
+      "linear"
+    ],
+    "send-square": [
+      "send-square",
+      "send square",
+      "arrows-action",
+      "linear"
+    ],
+    "send-twice-square": [
+      "send-twice-square",
+      "send twice square",
+      "arrows-action",
+      "linear"
+    ],
+    "settings": [
+      "settings",
+      "settings",
+      "settings-fine-tuning",
+      "linear"
+    ],
+    "settings-minimalistic": [
+      "settings-minimalistic",
+      "settings minimalistic",
+      "settings-fine-tuning",
+      "linear"
+    ],
+    "siren": [
+      "siren",
+      "siren",
+      "security",
+      "linear"
+    ],
+    "siren-rounded": [
+      "siren-rounded",
+      "siren rounded",
+      "security",
+      "linear"
+    ],
+    "smart-home": [
+      "smart-home",
+      "smart home",
+      "essentional-ui",
+      "linear"
+    ],
+    "snowflake": [
+      "snowflake",
+      "snowflake",
+      "weather",
+      "linear"
+    ],
+    "sort-horizontal": [
+      "sort-horizontal",
+      "sort horizontal",
+      "arrows",
+      "linear"
+    ],
+    "sort-vertical": [
+      "sort-vertical",
+      "sort vertical",
+      "arrows",
+      "linear"
+    ],
+    "square-academic-cap": [
+      "square-academic-cap",
+      "square academic cap",
+      "school",
+      "linear"
+    ],
+    "square-academic-cap-2": [
+      "square-academic-cap-2",
+      "square academic cap 2",
+      "school",
+      "linear"
+    ],
+    "square-alt-arrow-down": [
+      "square-alt-arrow-down",
+      "square alt arrow down",
+      "arrows",
+      "linear"
+    ],
+    "square-alt-arrow-left": [
+      "square-alt-arrow-left",
+      "square alt arrow left",
+      "arrows",
+      "linear"
+    ],
+    "square-alt-arrow-right": [
+      "square-alt-arrow-right",
+      "square alt arrow right",
+      "arrows",
+      "linear"
+    ],
+    "square-alt-arrow-up": [
+      "square-alt-arrow-up",
+      "square alt arrow up",
+      "arrows",
+      "linear"
+    ],
+    "square-arrow-down": [
+      "square-arrow-down",
+      "square arrow down",
+      "arrows",
+      "linear"
+    ],
+    "square-arrow-left": [
+      "square-arrow-left",
+      "square arrow left",
+      "arrows",
+      "linear"
+    ],
+    "square-arrow-left-down": [
+      "square-arrow-left-down",
+      "square arrow left down",
+      "arrows",
+      "linear"
+    ],
+    "square-arrow-left-up": [
+      "square-arrow-left-up",
+      "square arrow left up",
+      "arrows",
+      "linear"
+    ],
+    "square-arrow-right": [
+      "square-arrow-right",
+      "square arrow right",
+      "arrows",
+      "linear"
+    ],
+    "square-arrow-right-down": [
+      "square-arrow-right-down",
+      "square arrow right down",
+      "arrows",
+      "linear"
+    ],
+    "square-arrow-right-up": [
+      "square-arrow-right-up",
+      "square arrow right up",
+      "arrows",
+      "linear"
+    ],
+    "square-arrow-up": [
+      "square-arrow-up",
+      "square arrow up",
+      "arrows",
+      "linear"
+    ],
+    "square-bottom-down": [
+      "square-bottom-down",
+      "square bottom down",
+      "arrows-action",
+      "linear"
+    ],
+    "square-bottom-up": [
+      "square-bottom-up",
+      "square bottom up",
+      "arrows-action",
+      "linear"
+    ],
+    "square-double-alt-arrow-down": [
+      "square-double-alt-arrow-down",
+      "square double alt arrow down",
+      "arrows",
+      "linear"
+    ],
+    "square-double-alt-arrow-left": [
+      "square-double-alt-arrow-left",
+      "square double alt arrow left",
+      "arrows",
+      "linear"
+    ],
+    "square-double-alt-arrow-right": [
+      "square-double-alt-arrow-right",
+      "square double alt arrow right",
+      "arrows",
+      "linear"
+    ],
+    "square-double-alt-arrow-up": [
+      "square-double-alt-arrow-up",
+      "square double alt arrow up",
+      "arrows",
+      "linear"
+    ],
+    "square-forward": [
+      "square-forward",
+      "square forward",
+      "messages-conversation",
+      "linear"
+    ],
+    "square-sort-horizontal": [
+      "square-sort-horizontal",
+      "square sort horizontal",
+      "arrows",
+      "linear"
+    ],
+    "square-sort-vertical": [
+      "square-sort-vertical",
+      "square sort vertical",
+      "arrows",
+      "linear"
+    ],
+    "square-top-down": [
+      "square-top-down",
+      "square top down",
+      "arrows-action",
+      "linear"
+    ],
+    "square-top-up": [
+      "square-top-up",
+      "square top up",
+      "arrows-action",
+      "linear"
+    ],
+    "square-transfer-horizontal": [
+      "square-transfer-horizontal",
+      "square transfer horizontal",
+      "arrows",
+      "linear"
+    ],
+    "square-transfer-vertical": [
+      "square-transfer-vertical",
+      "square transfer vertical",
+      "arrows",
+      "linear"
+    ],
+    "star": [
+      "star",
+      "star",
+      "like",
+      "linear"
+    ],
+    "star-shine": [
+      "star-shine",
+      "star shine",
+      "like",
+      "linear"
+    ],
+    "stars": [
+      "stars",
+      "stars",
+      "weather",
+      "linear"
+    ],
+    "stopwatch": [
+      "stopwatch",
+      "stopwatch",
+      "time",
+      "linear"
+    ],
+    "stopwatch-pause": [
+      "stopwatch-pause",
+      "stopwatch pause",
+      "time",
+      "linear"
+    ],
+    "stopwatch-play": [
+      "stopwatch-play",
+      "stopwatch play",
+      "time",
+      "linear"
+    ],
+    "sun": [
+      "sun",
+      "sun",
+      "weather",
+      "linear"
+    ],
+    "sun-2": [
+      "sun-2",
+      "sun 2",
+      "weather",
+      "linear"
+    ],
+    "sun-fog": [
+      "sun-fog",
+      "sun fog",
+      "weather",
+      "linear"
+    ],
+    "sunrise": [
+      "sunrise",
+      "sunrise",
+      "weather",
+      "linear"
+    ],
+    "sunset": [
+      "sunset",
+      "sunset",
+      "weather",
+      "linear"
+    ],
+    "temperature": [
+      "temperature",
+      "temperature",
+      "weather",
+      "linear"
+    ],
+    "three-squares": [
+      "three-squares",
+      "three squares",
+      "design-tools",
+      "linear"
+    ],
+    "tornado": [
+      "tornado",
+      "tornado",
+      "weather",
+      "linear"
+    ],
+    "tornado-small": [
+      "tornado-small",
+      "tornado small",
+      "weather",
+      "linear"
+    ],
+    "transfer-horizontal": [
+      "transfer-horizontal",
+      "transfer horizontal",
+      "arrows",
+      "linear"
+    ],
+    "transfer-vertical": [
+      "transfer-vertical",
+      "transfer vertical",
+      "arrows",
+      "linear"
+    ],
+    "tuning": [
+      "tuning",
+      "tuning",
+      "settings-fine-tuning",
+      "linear"
+    ],
+    "tuning-2": [
+      "tuning-2",
+      "tuning 2",
+      "settings-fine-tuning",
+      "linear"
+    ],
+    "tuning-3": [
+      "tuning-3",
+      "tuning 3",
+      "settings-fine-tuning",
+      "linear"
+    ],
+    "tuning-4": [
+      "tuning-4",
+      "tuning 4",
+      "settings-fine-tuning",
+      "linear"
+    ],
+    "tuning-square": [
+      "tuning-square",
+      "tuning square",
+      "settings-fine-tuning",
+      "linear"
+    ],
+    "tuning-square-2": [
+      "tuning-square-2",
+      "tuning square 2",
+      "settings-fine-tuning",
+      "linear"
+    ],
+    "undo-left": [
+      "undo-left",
+      "undo left",
+      "arrows-action",
+      "linear"
+    ],
+    "undo-left-round": [
+      "undo-left-round",
+      "undo left round",
+      "arrows-action",
+      "linear"
+    ],
+    "undo-left-round-square": [
+      "undo-left-round-square",
+      "undo left round square",
+      "arrows-action",
+      "linear"
+    ],
+    "undo-left-square": [
+      "undo-left-square",
+      "undo left square",
+      "arrows-action",
+      "linear"
+    ],
+    "undo-right": [
+      "undo-right",
+      "undo right",
+      "arrows-action",
+      "linear"
+    ],
+    "undo-right-round": [
+      "undo-right-round",
+      "undo right round",
+      "arrows-action",
+      "linear"
+    ],
+    "undo-right-round-square": [
+      "undo-right-round-square",
+      "undo right round square",
+      "arrows-action",
+      "linear"
+    ],
+    "undo-right-square": [
+      "undo-right-square",
+      "undo right square",
+      "arrows-action",
+      "linear"
+    ],
+    "unread": [
+      "unread",
+      "unread",
+      "messages-conversation",
+      "linear"
+    ],
+    "upload": [
+      "upload",
+      "upload",
+      "arrows-action",
+      "linear"
+    ],
+    "upload-minimalistic": [
+      "upload-minimalistic",
+      "upload minimalistic",
+      "arrows-action",
+      "linear"
+    ],
+    "upload-square": [
+      "upload-square",
+      "upload square",
+      "arrows-action",
+      "linear"
+    ],
+    "upload-twice-square": [
+      "upload-twice-square",
+      "upload twice square",
+      "arrows-action",
+      "linear"
+    ],
+    "user": [
+      "user",
+      "user",
+      "users",
+      "linear"
+    ],
+    "user-block": [
+      "user-block",
+      "user block",
+      "users",
+      "linear"
+    ],
+    "user-block-rounded": [
+      "user-block-rounded",
+      "user block rounded",
+      "users",
+      "linear"
+    ],
+    "user-check": [
+      "user-check",
+      "user check",
+      "users",
+      "linear"
+    ],
+    "user-check-rounded": [
+      "user-check-rounded",
+      "user check rounded",
+      "users",
+      "linear"
+    ],
+    "user-circle": [
+      "user-circle",
+      "user circle",
+      "users",
+      "linear"
+    ],
+    "user-cross": [
+      "user-cross",
+      "user cross",
+      "users",
+      "linear"
+    ],
+    "user-cross-rounded": [
+      "user-cross-rounded",
+      "user cross rounded",
+      "users",
+      "linear"
+    ],
+    "user-hand-up": [
+      "user-hand-up",
+      "user hand up",
+      "users",
+      "linear"
+    ],
+    "user-hands": [
+      "user-hands",
+      "user hands",
+      "users",
+      "linear"
+    ],
+    "user-heart": [
+      "user-heart",
+      "user heart",
+      "users",
+      "linear"
+    ],
+    "user-heart-rounded": [
+      "user-heart-rounded",
+      "user heart rounded",
+      "users",
+      "linear"
+    ],
+    "user-id": [
+      "user-id",
+      "user id",
+      "users",
+      "linear"
+    ],
+    "user-minus": [
+      "user-minus",
+      "user minus",
+      "users",
+      "linear"
+    ],
+    "user-minus-rounded": [
+      "user-minus-rounded",
+      "user minus rounded",
+      "users",
+      "linear"
+    ],
+    "user-plus": [
+      "user-plus",
+      "user plus",
+      "users",
+      "linear"
+    ],
+    "user-plus-rounded": [
+      "user-plus-rounded",
+      "user plus rounded",
+      "users",
+      "linear"
+    ],
+    "user-rounded": [
+      "user-rounded",
+      "user rounded",
+      "users",
+      "linear"
+    ],
+    "user-speak": [
+      "user-speak",
+      "user speak",
+      "users",
+      "linear"
+    ],
+    "user-speak-rounded": [
+      "user-speak-rounded",
+      "user speak rounded",
+      "users",
+      "linear"
+    ],
+    "users-group-rounded": [
+      "users-group-rounded",
+      "users group rounded",
+      "users",
+      "linear"
+    ],
+    "users-group-two-rounded": [
+      "users-group-two-rounded",
+      "users group two rounded",
+      "users",
+      "linear"
+    ],
+    "video": [
+      "video",
+      "mp4",
+      "movie",
+      "phim",
+      "clip",
+      "file-video"
+    ],
+    "watch-round": [
+      "watch-round",
+      "watch round",
+      "time",
+      "linear"
+    ],
+    "watch-square": [
+      "watch-square",
+      "watch square",
+      "time",
+      "linear"
+    ],
+    "watch-square-minimalistic": [
+      "watch-square-minimalistic",
+      "watch square minimalistic",
+      "time",
+      "linear"
+    ],
+    "watch-square-minimalistic-charge": [
+      "watch-square-minimalistic-charge",
+      "watch square minimalistic charge",
+      "time",
+      "linear"
+    ],
+    "waterdrops": [
+      "waterdrops",
+      "waterdrops",
+      "weather",
+      "linear"
+    ],
+    "widget": [
+      "widget",
+      "widget",
+      "settings-fine-tuning",
+      "linear"
+    ],
+    "widget-2": [
+      "widget-2",
+      "widget 2",
+      "settings-fine-tuning",
+      "linear"
+    ],
+    "widget-3": [
+      "widget-3",
+      "widget 3",
+      "settings-fine-tuning",
+      "linear"
+    ],
+    "widget-4": [
+      "widget-4",
+      "widget 4",
+      "settings-fine-tuning",
+      "linear"
+    ],
+    "widget-5": [
+      "widget-5",
+      "widget 5",
+      "settings-fine-tuning",
+      "linear"
+    ],
+    "widget-6": [
+      "widget-6",
+      "widget 6",
+      "settings-fine-tuning",
+      "linear"
+    ],
+    "widget-add": [
+      "widget-add",
+      "widget add",
+      "settings-fine-tuning",
+      "linear"
+    ],
+    "wind": [
+      "wind",
+      "wind",
+      "weather",
+      "linear"
+    ],
+    "xlsx": [
+      "xlsx",
+      "xls",
+      "excel",
+      "bang tinh",
+      "sheet",
+      "file",
+      "file-xlsx"
+    ],
+    "zip": [
+      "zip",
+      "rar",
+      "archive",
+      "nen",
+      "tep nen",
+      "file-zip"
+    ],
+    "zip-file": [
+      "zip-file",
+      "zip file",
+      "files",
+      "linear"
+    ]
+  }
+}
