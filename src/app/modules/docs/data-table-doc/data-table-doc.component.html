@@ -165,6 +165,17 @@
   </div>
 </app-doc-example>
 
+<app-doc-example
+  title="5. Tiêu đề dính"
+  description="Không đặt height: tiêu đề bảng dính theo TRANG khi cuộn, cách mép trên bằng biến CSS --ol-data-table-sticky-top (mặc định 0px). App có thanh đầu trang cố định thì đặt biến bằng chiều cao thanh — trang này đặt 57px (di động) / 65px (từ md) cho khớp thanh đầu trang của docs. Có height thì tiêu đề dính đầu khung, biến không có tác dụng."
+  [htmlCode]="stickyCss"
+  [enableViewport]="false"
+>
+  <p class="text-sm text-body-subtle">
+    Cuộn trang ở ví dụ 1 để thấy tiêu đề bảng dừng ngay dưới thanh đầu trang.
+  </p>
+</app-doc-example>
+
 <app-doc-api-table
   title="Đặc tả API OlDataTable (ol-data-table)"
   [properties]="apiProperties"

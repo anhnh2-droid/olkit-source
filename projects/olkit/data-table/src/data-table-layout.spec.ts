@@ -33,7 +33,7 @@ describe('computeColumnLayout', () => {
     expect(r.widths['city']).toBe(224);
     // Cột co giãn không đặt width — tự nhận phần còn lại.
     expect(r.widths['name']).toBeNull();
-    expect(r.minWidth).toBe(240 + Math.round(600 * 1.4));
+    expect(r.minWidth).toBe(240 + 140 + 224 + 196 + 280);
     expect(r.autoHidden).toEqual([]);
   });
 
@@ -41,7 +41,7 @@ describe('computeColumnLayout', () => {
     // (1100 - 0 - 1 * 240 * 1.5) / 600 = 740 / 600 ≈ 1,233
     const r = computeColumnLayout(COLUMNS, 1100);
     expect(r.scale).toBeCloseTo(740 / 600, 5);
-    expect(r.widths['code']).toBe(Math.round(100 * (740 / 600)));
+    expect(r.widths['code']).toBe(Math.floor(100 * (740 / 600)));
   });
 
   it('vừa khít nhưng không thừa: scale = 1', () => {
@@ -79,6 +79,64 @@ describe('computeColumnLayout', () => {
     expect(keys(r.visible)).toEqual(['a', 'b']);
     expect(r.minWidth).toBe(600);
     expect(r.minWidth).toBeGreaterThan(320);
+  });
+
+  it('ca A: cột co giãn minWidth 400 — chừa đủ minWidth, giãn xong vẫn vừa khối 760', () => {
+    const cols: DataTableColumn[] = [
+      { key: 'name', label: 'Tên', minWidth: 400 },
+      { key: 'a', label: 'A', width: 100 },
+      { key: 'b', label: 'B', width: 100 },
+      { key: 'c', label: 'C', width: 100 },
+    ];
+    // Chưa giãn: 400 + 300 = 700 ≤ 760.
+    const r = computeColumnLayout(cols, 760);
+    expect(r.autoHidden).toEqual([]);
+    expect(r.minWidth).toBeLessThanOrEqual(760);
+    // Chừa max(400, 360) = 400 → scale = (760 − 400) / 300 = 1,2.
+    expect(r.scale).toBeCloseTo(1.2, 5);
+    expect(r.widths['a']).toBe(120);
+  });
+
+  it('ca B: ba cột 100 ở khối 401 — làm tròn xuống, không ra 402', () => {
+    const cols: DataTableColumn[] = [
+      { key: 'a', label: 'A', width: 100 },
+      { key: 'b', label: 'B', width: 100 },
+      { key: 'c', label: 'C', width: 100 },
+    ];
+    const r = computeColumnLayout(cols, 401);
+    expect(r.scale).toBeCloseTo(401 / 300, 5);
+    expect(r.widths['a']).toBe(133);
+    expect(r.minWidth).toBe(399);
+    expect(r.minWidth).toBeLessThanOrEqual(401);
+  });
+
+  it('thuộc tính: bản chưa giãn vừa khối thì bản đã giãn cũng vừa (500 cấu hình tất định)', () => {
+    // LCG cố định hạt giống: lần chạy nào cũng cùng 500 cấu hình.
+    let seed = 20261208;
+    const rand = (n: number) => {
+      seed = (seed * 1103515245 + 12345) % 2147483648;
+      return seed % n;
+    };
+    let checked = 0;
+    for (let i = 0; i < 500; i++) {
+      const count = 1 + rand(7);
+      const cols: DataTableColumn[] = Array.from({ length: count }, (_, k) => {
+        const kind = rand(3);
+        if (kind === 0) return { key: `f${k}`, label: 'F' };
+        if (kind === 1) return { key: `m${k}`, label: 'M', minWidth: 80 + rand(500) };
+        return { key: `w${k}`, label: 'W', width: 40 + rand(300) + (rand(2) ? 0.5 : 0) };
+      });
+      const extra = [0, 52, 96, 148][rand(4)];
+      const container = 200 + rand(2400);
+      const base = computeColumnLayout(cols, 0, extra).minWidth;
+      if (base > container) continue;
+      checked++;
+      const r = computeColumnLayout(cols, container, extra);
+      expect(r.autoHidden).toEqual([]);
+      expect(r.minWidth, `cấu hình ${i}: khối ${container}`).toBeLessThanOrEqual(container);
+    }
+    // Đủ nhiều ca thật sự chạm nhánh giãn, không lọt hết vì "không vừa".
+    expect(checked).toBeGreaterThan(100);
   });
 
   it('cột co giãn dùng minWidth riêng nếu có', () => {

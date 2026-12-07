@@ -113,6 +113,11 @@ type DemoState = 'data' | 'loading' | 'empty' | 'error';
   ],
   templateUrl: './data-table-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    // Thanh đầu trang của docs app dính `top-0`, cao `h-14 md:h-16` + viền 1px
+    // → tiêu đề bảng dính ngay dưới thanh: 57px / 65px.
+    class: 'block [--ol-data-table-sticky-top:57px] md:[--ol-data-table-sticky-top:65px]',
+  },
 })
 export class DataTableDocComponent {
   private readonly destroyRef: DestroyRef;
@@ -328,11 +333,18 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
   emptyTitle="Chưa có học sinh"
   emptyDescription="Thêm học sinh hoặc đổi bộ lọc để xem danh sách."
   (retry)="reload()"
-/>
+>
+  <!-- Thay khối mặc định bằng template riêng (tuỳ chọn) — đặt TRONG ol-data-table -->
+  <ng-template olDataTableEmpty>…</ng-template>
+  <ng-template olDataTableError let-error>…</ng-template>
+</ol-data-table>`;
 
-<!-- Thay khối mặc định bằng template riêng (tuỳ chọn) -->
-<ng-template olDataTableEmpty>…</ng-template>
-<ng-template olDataTableError let-error>…</ng-template>`;
+  readonly stickyCss = `/* Tiêu đề bảng (không đặt height) dính theo TRANG. App có thanh đầu trang
+   cố định thì đặt khoảng cách bằng chiều cao thanh, ở đâu cũng được
+   (biến CSS kế thừa xuống bảng). */
+:root {
+  --ol-data-table-sticky-top: 64px;
+}`;
 
   readonly heightHtml = `<ol-data-table [columns]="columns" [rows]="rows()" [total]="120" [height]="330" />`;
 
@@ -427,7 +439,8 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       name: 'activeKey',
       type: 'string | number | null',
       default: 'null',
-      description: 'Dòng đang xem, tô nền (ol-table-row [selected]) + aria-current.',
+      description:
+        'Dòng đang xem: nền bg-brand-softer + aria-current="true" (không aria-selected — đó là của chọn nhiều dòng).',
     },
     {
       name: 'showIndex',
@@ -446,13 +459,13 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       type: 'number | null',
       default: 'null',
       description:
-        'px: khung cao cố định, thân cuộn dọc, tiêu đề dính đầu, chân dính đáy. null = theo nội dung.',
+        'px: khung cao cố định, thân cuộn dọc, tiêu đề dính đầu, chân dính đáy. null = theo nội dung, tiêu đề dính theo trang cách mép trên var(--ol-data-table-sticky-top, 0px).',
     },
     {
       name: 'density',
       type: "model<'comfortable' | 'default' | 'compact'>",
       default: "'default'",
-      description: 'Chiều cao hàng khoảng 56 / 48 / 40px.',
+      description: 'Chiều cao hàng 56 / 48 / 40px (đệm py-4.5 / py-3.5 / py-2.5 + dòng chữ 20px).',
     },
     {
       name: 'emptyTitle',
@@ -474,14 +487,38 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       name: 'rowClick',
       type: 'DataTableRowClickEvent<T>',
       description:
-        'Bấm dòng, hoặc Enter/Space khi dòng đang focus. Không phát khi bấm nút, liên kết, ô nhập… trong ô hoặc phần tử có data-ol-no-row-click. Có người nghe thì dòng mới nhận focus.',
+        'Bấm dòng, hoặc Enter/Space khi dòng đang focus. Không phát khi bấm phần tử tương tác trong ô (nút, liên kết, ô nhập, combobox như ol-select, checkbox/switch/radio, tab, option, contenteditable, phần tử có tabindex ≥ 0 hoặc data-ol-no-row-click), và khi người dùng đang bôi chọn chữ trong dòng. Có người nghe thì dòng mới nhận focus.',
     },
     {
       name: 'pageChange',
       type: 'DataTablePageEvent',
       description: '{ pageIndex, pageSize } — phát một lần mỗi lần đổi, cùng lúc với model.',
     },
-    { name: 'sortChange', type: 'DataTableSort | null', description: 'Phát từ model sort.' },
+    {
+      name: 'pageIndexChange',
+      type: 'number',
+      description: 'Phát từ model pageIndex (dùng [(pageIndex)]).',
+    },
+    {
+      name: 'pageSizeChange',
+      type: 'number',
+      description: 'Phát từ model pageSize (dùng [(pageSize)]).',
+    },
+    {
+      name: 'sortChange',
+      type: 'DataTableSort | null',
+      description: 'Phát từ model sort khi bấm tiêu đề (dùng [(sort)]).',
+    },
+    {
+      name: 'hiddenColumnsChange',
+      type: 'string[] | null',
+      description: 'Phát từ model hiddenColumns khi gọi toggleColumn().',
+    },
+    {
+      name: 'densityChange',
+      type: "'comfortable' | 'default' | 'compact'",
+      description: 'Phát từ model density (dùng [(density)]).',
+    },
     { name: 'retry', type: 'void', description: 'Bấm "Thử lại" ở khối lỗi.' },
   ];
 

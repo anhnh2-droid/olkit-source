@@ -51,14 +51,46 @@ import type {
 /**
  * Phần tử tương tác bên trong ô: bấm vào đây là thao tác của phần tử đó,
  * KHÔNG phải "mở dòng". Thiếu bộ lọc này thì bấm nút "Sửa" trong ô vừa sửa
- * vừa mở chi tiết dòng.
+ * vừa mở chi tiết dòng; bấm `ol-select` (khung là `div[role=combobox]`) hay
+ * ô chọn giờ cũng vậy.
+ *
+ * `[tabindex]` bắt mọi phần tử tự làm cho focus được — nhưng chính dòng cũng
+ * có `tabindex=0`, nên `onRowClick` chỉ tính phần tử nằm TRONG dòng.
  */
-const INTERACTIVE_SELECTOR =
-  'button, a, input, select, textarea, label, [role=button], [role=menuitem], [data-ol-no-row-click]';
+const INTERACTIVE_SELECTOR = [
+  'button',
+  'a',
+  'input',
+  'select',
+  'textarea',
+  'label',
+  'summary',
+  '[role=button]',
+  '[role=menuitem]',
+  '[role=menuitemcheckbox]',
+  '[role=menuitemradio]',
+  '[role=combobox]',
+  '[role=checkbox]',
+  '[role=switch]',
+  '[role=radio]',
+  '[role=tab]',
+  '[role=option]',
+  '[role=link]',
+  '[contenteditable]:not([contenteditable="false"])',
+  '[tabindex]:not([tabindex="-1"])',
+  '[data-ol-no-row-click]',
+].join(', ');
 
-/** Đệm dọc của ô theo mật độ: chữ 14px dòng 20px → hàng 56 / 48 / 40px. */
+/**
+ * Đệm dọc của ô theo mật độ. Chữ `text-sm` dòng 20px, hàng cao = 2 × đệm + 20
+ * (chưa tính viền dưới 1px):
+ *   comfortable `py-4.5` (18px, `--spacing-4_5`) → 18 + 20 + 18 = 56px
+ *   default     `py-3.5` (14px)                  → 14 + 20 + 14 = 48px
+ *   compact     `py-2.5` (10px)                  → 10 + 20 + 10 = 40px
+ * Trước đây comfortable là `py-4` → 52px, lệch chú thích 56px.
+ */
 const CELL_PADDING: Record<DataTableDensity, string> = {
-  comfortable: 'py-4',
+  comfortable: 'py-4.5',
   default: 'py-3.5',
   compact: 'py-2.5',
 };
@@ -69,6 +101,8 @@ const ALIGN_FLEX = {
   center: 'justify-center',
   end: 'justify-end',
 } as const;
+
+let nextId = 0;
 
 /** Số dòng xương tối đa khi đang tải — đủ lấp khung, không dựng cả trang 100 dòng. */
 const MAX_SKELETON_ROWS = 10;
@@ -103,6 +137,8 @@ interface RowView<T> {
   index: number;
   number: number;
   active: boolean;
+  /** Giá trị ô theo `column.key`, tính sẵn một lần — khỏi gọi rows × cột mỗi lượt CD. */
+  values: Record<string, unknown>;
 }
 
 /**
@@ -170,12 +206,23 @@ export class OlDataTable<T = any> {
   readonly error = input<string | null>(null);
 
   // ---- Hiển thị ----
-  /** Dòng đang xem — tô nền `ol-table-row [selected]`. */
+  /**
+   * Dòng đang xem — tô nền `bg-brand-softer` (cùng màu "Đã chọn" của
+   * `ol-table-row`) và gắn `aria-current="true"`. KHÔNG dùng
+   * `ol-table-row [selected]`: nó sinh `aria-selected`, vô nghĩa trên `<table>`
+   * thường và sẽ lẫn với chọn nhiều dòng.
+   */
   readonly activeKey = input<DataTableRowKey | null>(null);
   readonly showIndex = input<boolean>(false);
   /** `null` = `(pageIndex - 1) * pageSize`. */
   readonly indexOffset = input<number | null>(null);
-  /** px: khung cao cố định, thân cuộn dọc, tiêu đề + chân dính. `null` = theo nội dung. */
+  /**
+   * px: khung cao cố định, thân cuộn dọc, tiêu đề + chân dính. `null` = theo
+   * nội dung — khi đó tiêu đề dính theo TRANG, cách mép trên một khoảng bằng
+   * biến CSS `--ol-data-table-sticky-top` (mặc định `0px`). App có thanh đầu
+   * trang cố định thì đặt biến này bằng chiều cao thanh, vd
+   * `ol-data-table { --ol-data-table-sticky-top: 64px; }`.
+   */
   readonly height = input<number | null>(null);
   readonly density = model<DataTableDensity>('default');
   readonly emptyTitle = input<string>('Không có dữ liệu');
@@ -256,7 +303,10 @@ export class OlDataTable<T = any> {
   );
 
   /** Cột đang vẽ (sau khi trừ cột người dùng tắt và cột tự ẩn). */
-  readonly visibleColumns = computed(() => this.layout().visible);
+  readonly visibleColumns = computed(() => this.layout().visible, {
+    // Đổi bề rộng khối mà vẫn đúng các cột đó thì không dựng lại ô/tiêu đề.
+    equal: (a, b) => a.length === b.length && a.every((c, i) => c === b[i]),
+  });
   /** Cột bị tự ẩn vì khối hẹp. */
   readonly autoHiddenColumns = computed(() => this.layout().autoHidden);
 
@@ -284,7 +334,7 @@ export class OlDataTable<T = any> {
       const sortable = !!column.sortKey;
       const direction = sortable && sort && sort.key === column.sortKey ? sort.direction : null;
       const thClass = [
-        'sticky top-0 z-raised bg-brand-softer px-4 align-middle',
+        'sticky z-raised bg-brand-softer px-4 align-middle',
         'text-xs font-semibold uppercase tracking-wide text-body',
         'shadow-[inset_0_-1px_0_var(--color-default)]',
         headerPadding,
@@ -294,7 +344,9 @@ export class OlDataTable<T = any> {
       const buttonClass = [
         '-mx-1 inline-flex max-w-full cursor-pointer items-center gap-1 rounded-xs px-1',
         'font-semibold uppercase tracking-wide transition-colors hover:text-heading',
-        'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-subtle',
+        // Cùng vòng focus với dòng: outline 2px màu brand (≥ 3:1 trên nền tiêu
+        // đề). `ring-brand-subtle` cũ chỉ đạt ~1,36:1.
+        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand',
         ALIGN_FLEX[align],
         direction ? 'text-heading' : '',
       ].join(' ');
@@ -324,9 +376,19 @@ export class OlDataTable<T = any> {
     });
   });
 
+  /**
+   * `top` của ô tiêu đề dính. Có `height`: dính đầu khung cuộn (0). Không
+   * `height`: dính theo trang, chừa thanh đầu trang cố định của app qua
+   * `--ol-data-table-sticky-top`. Gắn bằng `style` chứ không bằng lớp
+   * Tailwind: app dùng thư viện không phải quét mã nguồn thư viện mới có lớp.
+   */
+  protected readonly stickyTop = computed(() =>
+    this.height() != null ? '0px' : 'var(--ol-data-table-sticky-top, 0px)',
+  );
+
   protected readonly indexHeaderClass = computed(() =>
     [
-      'sticky top-0 z-raised bg-brand-softer px-2 text-center align-middle',
+      'sticky z-raised bg-brand-softer px-2 text-center align-middle',
       'text-xs font-semibold uppercase tracking-wide text-body',
       'shadow-[inset_0_-1px_0_var(--color-default)]',
       this.density() === 'compact' ? 'py-2' : 'py-3',
@@ -360,14 +422,18 @@ export class OlDataTable<T = any> {
     const keyOf = this.keyResolver();
     const active = this.activeKey();
     const offset = this.indexOffset() ?? (Math.max(1, this.pageIndex()) - 1) * this.pageSize();
+    const columns = this.visibleColumns();
     return rows.map((row, index) => {
       const key = keyOf(row, index);
+      const values: Record<string, unknown> = {};
+      for (const column of columns) values[column.key] = this.cellValue(row, column);
       return {
         row,
         key,
         index,
         number: offset + index + 1,
         active: active != null && String(active) === String(key),
+        values,
       };
     });
   });
@@ -388,6 +454,16 @@ export class OlDataTable<T = any> {
       ? 'cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand'
       : '',
   );
+
+  /**
+   * Dòng đang xem: nền `bg-brand-softer` có `!` để thắng nền mặc định
+   * (`bg-neutral-primary`) mà `ol-table-row` tự gắn — thứ tự lớp trong CSS
+   * không quyết định được bên nào thắng.
+   */
+  protected rowClassOf(view: RowView<T>): string {
+    const base = this.rowClass();
+    return view.active ? `${base} bg-brand-softer!`.trim() : base;
+  }
 
   /** Dòng xương: giữ số dòng đang có (khỏi giật khi chuyển trang), tối đa 10. */
   protected readonly skeletonRows = computed(() => {
@@ -465,6 +541,16 @@ export class OlDataTable<T = any> {
     return value == null || value === '';
   }
 
+  /** Mô tả dùng chung cho mọi nút sắp xếp (`aria-describedby`), một phần tử cho cả bảng. */
+  protected readonly sortHintId = `ol-data-table-sort-hint-${nextId++}`;
+
+  protected readonly hasSortable = computed(() => this.headerCells().some((c) => c.sortable));
+
+  /** Chữ của vùng live: luôn có trong DOM, chỉ đổi nội dung để trình đọc màn hình đọc. */
+  protected readonly liveMessage = computed(() =>
+    this.state() === 'loading' ? 'Đang tải dữ liệu' : '',
+  );
+
   // ---- Hành vi ----
 
   /** Tăng → giảm → bỏ sắp xếp. Cột khác đang sắp thì bắt đầu lại từ tăng. */
@@ -517,8 +603,21 @@ export class OlDataTable<T = any> {
     const rowElement = event.currentTarget as Element | null;
     const target = event.target as Element | null;
     const interactive = target?.closest?.(INTERACTIVE_SELECTOR);
-    if (interactive && rowElement?.contains(interactive)) return;
+    // Chính dòng khớp `[tabindex]` — chỉ phần tử nằm TRONG dòng mới tính.
+    if (interactive && interactive !== rowElement && rowElement?.contains(interactive)) return;
+    if (rowElement && this.isSelectingTextIn(rowElement)) return;
     this.rowClick.emit({ row: view.row, index: view.index, event });
+  }
+
+  /** Người dùng vừa bôi chọn chữ trong dòng (để sao chép) — không phải "mở dòng". */
+  private isSelectingTextIn(rowElement: Element): boolean {
+    const selection = rowElement.ownerDocument?.defaultView?.getSelection?.();
+    if (!selection || selection.isCollapsed || !selection.toString()) return false;
+    const { anchorNode, focusNode } = selection;
+    return (
+      (!!anchorNode && rowElement.contains(anchorNode)) ||
+      (!!focusNode && rowElement.contains(focusNode))
+    );
   }
 
   protected onRowKeydown(event: KeyboardEvent, view: RowView<T>): void {

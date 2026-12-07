@@ -45,8 +45,10 @@ export function resolveUserColumns<T>(
  * 1. Khối hẹp hơn tổng bề rộng: lần lượt bỏ cột có `hidePriority` LỚN nhất
  *    (không bao giờ bỏ cột `required` hoặc cột không khai `hidePriority`).
  *    Hết cột bỏ được thì dừng — khung bảng cuộn ngang, trang không tràn.
- * 2. Còn thừa chỗ: giãn cột cố định tối đa 1,4 lần, vẫn chừa 1,5 × 240px cho
- *    mỗi cột co giãn để cột tên không bị bóp.
+ * 2. Còn thừa chỗ: giãn cột cố định tối đa 1,4 lần, vẫn chừa
+ *    `max(minWidth, 1,5 × 240px)` cho mỗi cột co giãn để cột tên không bị bóp.
+ *    Bất biến: bản chưa giãn vừa khối thì bản đã giãn cũng vừa khối
+ *    (`minWidth <= containerWidth`).
  *
  * `containerWidth <= 0` nghĩa là chưa đo được (SSR, jsdom, chưa gắn vào DOM):
  * không ẩn gì, không giãn.
@@ -74,22 +76,30 @@ export function computeColumnLayout<T>(
   }
 
   const fixedSum = visible.reduce((sum, c) => sum + (c.width ?? 0), 0);
-  const flexCount = visible.filter((c) => c.width == null).length;
+  // Mỗi cột co giãn chừa ít nhất 1,5 × 240px — hoặc `minWidth` riêng nếu lớn
+  // hơn. Chừa thiếu `minWidth` thì khối 760 (cột co giãn min 400 + ba cột 100)
+  // giãn ra `min-width` 799 > 760: bảng tràn dù trước khi giãn đã vừa.
+  const flexReserve = visible
+    .filter((c) => c.width == null)
+    .reduce(
+      (sum, c) => sum + Math.max(c.minWidth ?? DATA_TABLE_FLEX_MIN, DATA_TABLE_FLEX_MIN * 1.5),
+      0,
+    );
   const scale =
     measured && fixedSum > 0
       ? Math.min(
           DATA_TABLE_MAX_SCALE,
-          Math.max(
-            1,
-            (containerWidth - fixedExtra - flexCount * DATA_TABLE_FLEX_MIN * 1.5) / fixedSum,
-          ),
+          Math.max(1, (containerWidth - fixedExtra - flexReserve) / fixedSum),
         )
       : 1;
 
+  // Làm tròn XUỐNG khi giãn: làm tròn thường cộng dồn phần lẻ — ba cột 100 ở
+  // khối 401 ra 134 × 3 = 402 > 401. Với floor và phần chừa ≥ minWidth của cột
+  // co giãn: tổng ≤ hệ thống + chừa + fixedSum × scale ≤ containerWidth.
   const widths: Record<string, number | null> = {};
   let minWidth = fixedExtra;
   for (const c of visible) {
-    const w = c.width == null ? null : Math.round(c.width * scale);
+    const w = c.width == null ? null : scale === 1 ? c.width : Math.floor(c.width * scale);
     widths[c.key] = w;
     minWidth += w ?? c.minWidth ?? DATA_TABLE_FLEX_MIN;
   }

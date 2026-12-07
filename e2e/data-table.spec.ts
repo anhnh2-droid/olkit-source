@@ -154,22 +154,45 @@ test.describe('Bảng dữ liệu — hành vi trên trình duyệt thật', () 
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/data-table', { waitUntil: 'networkidle' });
     const table = page.locator('[data-testid="dt-server"]');
-    const sortBtn = table.getByRole('button', { name: 'Sắp xếp theo Điểm TB' });
+    // Tên nút lấy từ nội dung tiêu đề (không aria-label đè lên tên cột).
+    const sortBtn = table.getByRole('button', { name: 'Điểm TB', exact: true });
     // `has` phải là locator TƯƠNG ĐỐI (tính từ page), không phải con của `table`.
     const th = table
       .locator('thead th')
-      .filter({ has: page.getByRole('button', { name: 'Sắp xếp theo Điểm TB' }) });
+      .filter({ has: page.getByRole('button', { name: 'Điểm TB', exact: true }) });
+    const notLoading = () =>
+      expect(table.locator('table')).not.toHaveAttribute('aria-busy', 'true');
 
     await expect(th).toHaveAttribute('aria-sort', 'none');
+    await expect(sortBtn).toHaveAttribute('aria-describedby', /.+/);
     await sortBtn.click();
     await expect(th).toHaveAttribute('aria-sort', 'ascending');
     await sortBtn.click();
     await expect(th).toHaveAttribute('aria-sort', 'descending');
+    // Demo giả trễ 700ms sau mỗi lần sắp: chờ hết trạng thái tải rồi mới focus
+    // dòng, không thì dòng vừa focus bị thay bằng dòng xương và Enter rơi vào
+    // khoảng trống (lần chạy đầu timeout).
+    await notLoading();
     await expect(table.locator('tbody ol-table-row')).toHaveCount(20);
+    await expect(table.locator('ol-skeleton')).toHaveCount(0);
 
     const row = table.locator('tbody ol-table-row').nth(1);
     await row.focus();
+    await expect(row).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(row).toHaveAttribute('aria-current', 'true');
+    await expect(row).not.toHaveAttribute('aria-selected', /.*/);
+  });
+
+  test('tiêu đề dính dưới thanh đầu trang của docs (--ol-data-table-sticky-top)', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/data-table', { waitUntil: 'networkidle' });
+    const top = await page
+      .locator('[data-testid="dt-server"] thead th')
+      .first()
+      .evaluate((el) => getComputedStyle(el).top);
+    expect(top).toBe('65px');
   });
 });

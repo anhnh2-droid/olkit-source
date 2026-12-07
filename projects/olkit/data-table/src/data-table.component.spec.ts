@@ -65,6 +65,9 @@ const COLUMNS: DataTableColumn<Student>[] = [
       <ng-template olDataTableCell="className" let-row let-value="value" let-index="index">
         <span class="class-chip">{{ value }}#{{ index }}</span>
         <button type="button" class="edit-btn">Sửa {{ row.name }}</button>
+        <div role="combobox" class="fake-select"><span class="inner">Chọn</span></div>
+        <a href="#" class="row-link" (click)="$event.preventDefault()">Xem</a>
+        <input class="row-input" />
       </ng-template>
       <ng-template olDataTableHeader="score"><b class="score-head">Điểm TB</b></ng-template>
       @if (customStates()) {
@@ -212,8 +215,27 @@ describe('OlDataTable', () => {
 
   describe('sắp xếp', () => {
     const sortButton = (label: string) =>
-      el.querySelector(`button[aria-label="Sắp xếp theo ${label}"]`) as HTMLButtonElement;
-    const thOf = (label: string) => sortButton(label).closest('th')!;
+      ([...el.querySelectorAll('thead th button')] as HTMLButtonElement[]).find(
+        (b) => b.textContent!.trim() === label,
+      ) ?? null;
+    const thOf = (label: string) => sortButton(label)!.closest('th')!;
+
+    it('tên nút sắp xếp lấy từ nội dung (không aria-label đè), gợi ý qua aria-describedby dùng chung', () => {
+      const buttons = [...el.querySelectorAll('thead th button')];
+      expect(buttons.length).toBe(2);
+      const ids = new Set(buttons.map((b) => b.getAttribute('aria-describedby')));
+      expect(ids.size).toBe(1);
+      for (const b of buttons) expect(b.hasAttribute('aria-label')).toBe(false);
+      const hints = el.querySelectorAll(`[id="${[...ids][0]}"]`);
+      expect(hints.length).toBe(1);
+      expect(hints[0].className).toContain('sr-only');
+    });
+
+    it('vòng focus nút sắp xếp dùng outline brand như dòng (không ring nhạt)', () => {
+      const cls = sortButton('Lớp')!.className;
+      expect(cls).toContain('focus-visible:outline-brand');
+      expect(cls).not.toContain('ring-brand-subtle');
+    });
 
     it('chỉ cột có sortKey mới có nút và aria-sort', () => {
       expect(sortButton('Lớp')).toBeTruthy();
@@ -224,17 +246,17 @@ describe('OlDataTable', () => {
     });
 
     it('chu kỳ tăng → giảm → bỏ, aria-sort theo', async () => {
-      sortButton('Lớp').click();
+      sortButton('Lớp')!.click();
       await render();
       expect(host.sort()).toEqual({ key: 'class_name', direction: 'asc' });
       expect(thOf('Lớp').getAttribute('aria-sort')).toBe('ascending');
 
-      sortButton('Lớp').click();
+      sortButton('Lớp')!.click();
       await render();
       expect(host.sort()).toEqual({ key: 'class_name', direction: 'desc' });
       expect(thOf('Lớp').getAttribute('aria-sort')).toBe('descending');
 
-      sortButton('Lớp').click();
+      sortButton('Lớp')!.click();
       await render();
       expect(host.sort()).toBeNull();
       expect(thOf('Lớp').getAttribute('aria-sort')).toBe('none');
@@ -243,7 +265,7 @@ describe('OlDataTable', () => {
     it('bấm cột khác đang sắp bắt đầu lại từ tăng; server không tự sắp dòng', async () => {
       host.sort.set({ key: 'class_name', direction: 'desc' });
       await render();
-      sortButton('Điểm').click();
+      sortButton('Điểm TB')!.click();
       await render();
       expect(host.sort()).toEqual({ key: 'score', direction: 'asc' });
       expect(thOf('Lớp').getAttribute('aria-sort')).toBe('none');
@@ -256,7 +278,7 @@ describe('OlDataTable', () => {
     });
 
     it('nút sắp xếp vẫn dùng template tiêu đề', () => {
-      expect(sortButton('Điểm').querySelector('.score-head')).toBeTruthy();
+      expect(sortButton('Điểm TB')!.querySelector('.score-head')).toBeTruthy();
     });
   });
 
@@ -336,6 +358,53 @@ describe('OlDataTable', () => {
       expect(host.clicks.length).toBe(0);
     });
 
+    it('bấm combobox (ol-select), liên kết, ô nhập trong ô KHÔNG phát rowClick', () => {
+      const row = bodyRows()[0];
+      (row.querySelector('.fake-select .inner') as HTMLElement).click();
+      (row.querySelector('.row-link') as HTMLElement).click();
+      (row.querySelector('.row-input') as HTMLElement).click();
+      expect(host.clicks.length).toBe(0);
+      // Dòng tự có tabindex=0 nhưng không vì thế mà chặn chính nó.
+      (row.querySelector('.class-chip') as HTMLElement).click();
+      expect(host.clicks.length).toBe(1);
+    });
+
+    it('đang bôi chọn chữ trong dòng thì bấm không phát rowClick', () => {
+      const cell = bodyRows()[0].querySelector('td') as HTMLElement;
+      const selection = window.getSelection()!;
+      const range = document.createRange();
+      range.selectNodeContents(cell);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      try {
+        expect(selection.toString()).toContain('Học sinh 1');
+        cell.click();
+        expect(host.clicks.length).toBe(0);
+      } finally {
+        selection.removeAllRanges();
+      }
+      cell.click();
+      expect(host.clicks.length).toBe(1);
+    });
+
+    it('vùng chọn chữ nằm NGOÀI dòng không chặn rowClick', () => {
+      const outside = document.createElement('p');
+      outside.textContent = 'chữ ngoài bảng';
+      document.body.appendChild(outside);
+      const selection = window.getSelection()!;
+      const range = document.createRange();
+      range.selectNodeContents(outside);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      try {
+        (bodyRows()[0].querySelector('td') as HTMLElement).click();
+        expect(host.clicks.length).toBe(1);
+      } finally {
+        selection.removeAllRanges();
+        outside.remove();
+      }
+    });
+
     it('Enter và Space trên dòng phát rowClick; Space chặn cuộn trang', () => {
       const row = bodyRows()[2];
       row.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
@@ -362,13 +431,25 @@ describe('OlDataTable', () => {
   });
 
   describe('activeKey', () => {
-    it('tô dòng đang xem bằng ol-table-row [selected]', async () => {
+    it('tô dòng đang xem bằng nền token + aria-current, KHÔNG aria-selected', async () => {
       host.activeKey.set(2);
       await render();
       const rows = bodyRows();
       expect(rows[1].className).toContain('bg-brand-softer');
       expect(rows[1].getAttribute('aria-current')).toBe('true');
+      expect(rows[1].hasAttribute('aria-selected')).toBe(false);
+      // Dòng đang xem không bật nền rê chuột (đè nền brand).
+      expect(rows[1].className).not.toContain('hover:bg-neutral-tertiary');
       expect(rows[0].className).not.toContain('bg-brand-softer');
+      expect(rows[0].hasAttribute('aria-current')).toBe(false);
+      for (const r of rows) expect(r.hasAttribute('aria-selected')).toBe(false);
+    });
+
+    it('dòng mang role="row" tường minh', async () => {
+      for (const r of bodyRows()) expect(r.getAttribute('role')).toBe('row');
+      host.loading.set(true);
+      await render();
+      for (const r of bodyRows()) expect(r.getAttribute('role')).toBe('row');
     });
 
     it('so khoá dạng chuỗi với số', async () => {
@@ -384,7 +465,8 @@ describe('OlDataTable', () => {
       expect(firstCell()).toContain('py-3.5');
       host.density.set('comfortable');
       await render();
-      expect(firstCell()).toContain('py-4');
+      // 18 + 20 + 18 = 56px; `py-4` cũ chỉ ra 52px.
+      expect(firstCell().split(' ')).toContain('py-4.5');
       host.density.set('compact');
       await render();
       expect(firstCell()).toContain('py-2.5');
@@ -405,6 +487,24 @@ describe('OlDataTable', () => {
       expect(el.querySelector('[role="status"]')!.textContent).toContain('Đang tải');
       // Tiêu đề và colgroup vẫn giữ — bề rộng cột không đổi khi dữ liệu về.
       expect(el.querySelectorAll('colgroup col').length).toBe(5);
+    });
+
+    it('vùng live luôn có trong DOM, chỉ đổi chữ khi tải', async () => {
+      const live = () => el.querySelector('[data-ol-data-table-live]') as HTMLElement;
+      const before = live();
+      expect(before).toBeTruthy();
+      expect(before.getAttribute('role')).toBe('status');
+      expect(before.getAttribute('aria-live')).toBe('polite');
+      expect(before.textContent!.trim()).toBe('');
+      host.loading.set(true);
+      await render();
+      // Cùng một phần tử — không chèn mới.
+      expect(live()).toBe(before);
+      expect(before.textContent!.trim()).toBe('Đang tải dữ liệu');
+      host.loading.set(false);
+      await render();
+      expect(live()).toBe(before);
+      expect(before.textContent!.trim()).toBe('');
     });
 
     it('rỗng: ol-empty với emptyTitle', async () => {
@@ -441,6 +541,23 @@ describe('OlDataTable', () => {
       await render();
       expect(el.querySelector('.custom-error')!.textContent).toContain('Lỗi: 500');
       expect(el.querySelector('[role="alert"]')).toBeNull();
+    });
+  });
+
+  describe('tiêu đề dính', () => {
+    it('không height: top theo biến --ol-data-table-sticky-top (mặc định 0px)', async () => {
+      host.showIndex.set(true);
+      await render();
+      for (const th of [...el.querySelectorAll('thead th')] as HTMLElement[]) {
+        expect(th.getAttribute('style') ?? '').toContain('var(--ol-data-table-sticky-top');
+      }
+    });
+
+    it('có height: dính đầu khung cuộn, top 0', async () => {
+      host.height.set(330);
+      await render();
+      const th = el.querySelector('thead th') as HTMLElement;
+      expect(th.style.top).toBe('0px');
     });
   });
 

@@ -18,15 +18,20 @@
       <thead>
         <tr>
           @if (showIndex()) {
-            <th scope="col" [class]="indexHeaderClass()">STT</th>
+            <th scope="col" [class]="indexHeaderClass()" [style.top]="stickyTop()">STT</th>
           }
           @for (cell of headerCells(); track cell.column.key) {
-            <th scope="col" [class]="cell.thClass" [attr.aria-sort]="cell.ariaSort">
+            <th
+              scope="col"
+              [class]="cell.thClass"
+              [style.top]="stickyTop()"
+              [attr.aria-sort]="cell.ariaSort"
+            >
               @if (cell.sortable) {
                 <button
                   type="button"
                   [class]="cell.buttonClass"
-                  [attr.aria-label]="'Sắp xếp theo ' + cell.column.label"
+                  [attr.aria-describedby]="sortHintId"
                   (click)="toggleSort(cell.column)"
                 >
                   <span class="min-w-0 truncate">
@@ -65,7 +70,7 @@
         @case ('loading') {
           <tbody>
             @for (i of skeletonRows(); track i) {
-              <ol-table-row [hoverable]="false">
+              <ol-table-row role="row" [hoverable]="false">
                 @if (showIndex()) {
                   <td [class]="indexCellClass()"><ol-skeleton type="text" height="12px" /></td>
                 }
@@ -80,9 +85,9 @@
           <tbody>
             @for (view of rowViews(); track view.key) {
               <ol-table-row
-                [selected]="view.active"
-                [hoverable]="clickable()"
-                [class]="rowClass()"
+                role="row"
+                [hoverable]="clickable() && !view.active"
+                [class]="rowClassOf(view)"
                 [attr.tabindex]="clickable() ? 0 : null"
                 [attr.aria-current]="view.active ? 'true' : null"
                 [attr.data-row-key]="view.key"
@@ -100,14 +105,14 @@
                           cell.template;
                           context: {
                             $implicit: view.row,
-                            value: cellValue(view.row, cell.column),
+                            value: view.values[cell.column.key],
                             index: view.index,
                             column: cell.column,
                           }
                         "
                       />
                     } @else {
-                      @let value = cellValue(view.row, cell.column);
+                      @let value = view.values[cell.column.key];
                       @if (isBlank(value)) {
                         <span class="text-fg-disabled" aria-hidden="true">–</span
                         ><span class="sr-only">Trống</span>
@@ -124,8 +129,13 @@
       }
     </table>
 
-    @if (state() === 'loading') {
-      <span class="sr-only" role="status">Đang tải dữ liệu</span>
+    <!-- Vùng live luôn có trong DOM, chỉ đổi chữ: chèn cả vùng lẫn chữ cùng lúc
+         thì trình đọc màn hình không kịp đăng ký nên không đọc. -->
+    <span class="sr-only" role="status" aria-live="polite" data-ol-data-table-live>{{
+      liveMessage()
+    }}</span>
+    @if (hasSortable()) {
+      <span class="sr-only" [id]="sortHintId">Bấm để đổi thứ tự sắp xếp</span>
     }
 
     @if (state() === 'empty') {
