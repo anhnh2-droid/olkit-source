@@ -1,0 +1,68 @@
+{
+  "user": {
+    "name": "Nguyễn Minh Anh",
+    "classLabel": "Lớp 12",
+    "phone": "0912 345 678",
+    "birthdate": "15/03/2008",
+    "avatarUrl": null
+  },
+  "packages": [
+    {
+      "id": "free-school",
+      "name": "Free School",
+      "status": "registered",
+      "registeredDate": "24/08/2026",
+      "expiryDate": "24/08/2027",
+      "descriptionHeadline": "Dùng thử 60 ngày đầy đủ tính năng:",
+      "descriptionBullets": [
+        "Làm được nhiệm vụ của thầy/cô giao.",
+        "Làm được Bài tập/Kiểm tra của thầy cô giao.",
+        "Làm được Bài thi của trường/Phòng/Sở tổ chức.",
+        "Sử dụng tính năng tự học"
+      ],
+      "kind": ""
+    },
+    {
+      "id": "ielts-school",
+      "name": "IELTS - School",
+      "status": "registered",
+      "registeredDate": "10/06/2026",
+      "expiryDate": "10/06/2027",
+      "descriptionHeadline": "Luyện thi IELTS theo lộ trình của trường:",
+      "descriptionBullets": [
+        "Bài giảng và bài tập theo từng kỹ năng Nghe, Nói, Đọc, Viết.",
+        "Đề thi thử bám sát cấu trúc đề thi thật.",
+        "Chấm điểm và chữa chi tiết sau mỗi bài kiểm tra."
+      ],
+      "kind": ""
+    },
+    {
+      "id": "online-class",
+      "name": "Gói truy cập tính năng Lớp học trực tuyến",
+      "status": "registered",
+      "registeredDate": "28/09/2026",
+      "expiryDate": "28/09/2027",
+      "descriptionHeadline": "Mở toàn bộ tính năng của lớp học trực tuyến:",
+      "descriptionBullets": [
+        "Tham gia lớp học trực tuyến của thầy/cô.",
+        "Nộp bài tập và bài kiểm tra trong lớp.",
+        "Theo dõi tiến độ học tập của lớp."
+      ],
+      "kind": ""
+    },
+    {
+      "id": "school-full",
+      "name": "Trường học - Đầy đủ tính năng",
+      "status": "registered",
+      "registeredDate": "29/12/2025",
+      "expiryDate": "30/12/2026",
+      "descriptionHeadline": "Gói đầy đủ tính năng dành cho học sinh của trường:",
+      "descriptionBullets": [
+        "Sử dụng tính năng tự học không giới hạn.",
+        "Làm bài kiểm tra và bài thi của trường tổ chức.",
+        "Tham gia lớp học trực tuyến."
+      ],
+      "kind": ""
+    }
+  ]
+}

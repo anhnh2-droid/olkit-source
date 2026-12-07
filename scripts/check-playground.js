@@ -20,7 +20,9 @@ const path = require('path');
 
 const GOC = path.join(__dirname, '..');
 const DOCS = path.join(GOC, 'src/app/modules/docs');
-const LIB = path.join(GOC, 'projects/olkit/src/lib');
+// Thư viện tách secondary entry (f8dbd35a, 2026-10-28): component nằm ở
+// projects/olkit/<entry>/, không còn src/lib — đường cũ làm guard chết ENOENT.
+const LIB = path.join(GOC, 'projects/olkit');
 
 /** Input kỹ thuật, không cần control. */
 const BO_QUA_INPUT = new Set([
@@ -100,6 +102,10 @@ const NGUONG = {
   // còn minDate · maxDate · daysDisabled · datesDisabled · datesEnabled là dữ
   // liệu miền hợp lệ. Trang đã có ví dụ riêng cho từng cái.
   'datepicker-doc': 6,
+  // Hai mảng dữ liệu (cha · con, nối bằng `parentKey`) và `value` là model hai
+  // chiều — không dựng được bằng ô điều khiển. Playground dùng dữ liệu tĩnh có
+  // sẵn trong trang; ví dụ cơ bản bên dưới nối `[(value)]` (thêm 2026-12-07).
+  'cascade-select-doc': 3,
 };
 
 const doc = (p) => fs.readFileSync(p, 'utf8');
@@ -245,7 +251,63 @@ if (chiTiet) {
   for (const x of [...thieuControl, ...chuaNoi]) console.log(x);
 }
 
-const loi = [...thieuControl, ...chuaNoi];
+/**
+ * Bảng lớp → đường import của mã mẫu (`src/app/common/doc-playground/olkit-entries.ts`)
+ * phải khớp `export class Ol…` thật trong từng thư mục có `ng-package.json` của
+ * `projects/olkit/` và `projects/olkit-icons/` (thêm 2026-12-07). Lệch thì mã mẫu
+ * import sai entry, người copy về sẽ lỗi build.
+ */
+const bangLech = [];
+{
+  const quetGoi = (thuMucGoi, tenGoi, ra) => {
+    const thuMucEntry = (f) => {
+      let d = path.dirname(f);
+      while (!fs.existsSync(path.join(d, 'ng-package.json'))) d = path.dirname(d);
+      return d;
+    };
+    const di = (d) => {
+      for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+        const p = path.join(d, e.name);
+        if (e.isDirectory()) {
+          if (e.name !== 'node_modules') di(p);
+        } else if (e.name.endsWith('.ts') && !e.name.endsWith('.spec.ts')) {
+          const entry = path.relative(thuMucGoi, thuMucEntry(p));
+          const mod = entry ? `${tenGoi}/${entry}` : tenGoi;
+          for (const m of fs.readFileSync(p, 'utf8').matchAll(/export class (Ol\w+)/g)) {
+            ra.set(m[1], mod);
+          }
+        }
+      }
+    };
+    di(thuMucGoi);
+  };
+  const that = new Map();
+  quetGoi(path.join(GOC, 'projects/olkit'), '@edmicro/olkit', that);
+  quetGoi(path.join(GOC, 'projects/olkit-icons'), '@edmicro/olkit-icons', that);
+  const bang = new Map(
+    [
+      ...fs
+        .readFileSync(path.join(GOC, 'src/app/common/doc-playground/olkit-entries.ts'), 'utf8')
+        .matchAll(/^\s+(Ol\w+): '([^']+)',$/gm),
+    ].map((m) => [m[1], m[2]]),
+  );
+  if (that.size < 100 || bang.size < 100) {
+    console.error(
+      `SCRIPT HỎNG — quét được ${that.size} lớp thư viện, ${bang.size} dòng bảng (phải > 100)`,
+    );
+    process.exit(2);
+  }
+  for (const [c, mod] of that) {
+    if (bang.get(c) !== mod)
+      bangLech.push(`  olkit-entries.ts: ${c} phải là '${mod}' (đang: ${bang.get(c) ?? 'thiếu'})`);
+  }
+  for (const c of bang.keys()) {
+    if (!that.has(c)) bangLech.push(`  olkit-entries.ts: ${c} không còn trong thư viện — xoá dòng`);
+  }
+  console.log(`Bảng import mã mẫu: ${bang.size} dòng · thư viện ${that.size} lớp`);
+}
+
+const loi = [...thieuControl, ...chuaNoi, ...bangLech];
 if (loi.length) {
   console.error(`\nKHÔNG ĐẠT — ${loi.length} vấn đề:`);
   for (const x of loi) console.error(x);

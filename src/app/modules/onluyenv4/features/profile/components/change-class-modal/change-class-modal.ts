@@ -11,10 +11,8 @@ import { OlButton } from '@edmicro/olkit/button';
 import { OlModal } from '@edmicro/olkit/modal';
 import { ProfileStore } from '../../../../core/services/profile.store';
 import { NotifyService } from '../../../../core/services/notify.service';
-import {
-  CLASS_OPTIONS,
-  profileInitials,
-} from '../../../../shared/models/profile-data';
+import { CLASS_OPTIONS } from '../../../../shared/models/profile.types';
+import { profileInitials } from '../../../../shared/utils/profile-format';
 
 /**
  * Pop-up "Đổi lớp học" — mở từ nút "Đổi lớp học" trên banner trang Hồ sơ.

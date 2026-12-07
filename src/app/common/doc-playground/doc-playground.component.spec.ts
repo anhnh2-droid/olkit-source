@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { describe, expect, it, beforeEach } from 'vitest';
 
+import { OLKIT_CLASS_MODULE } from './olkit-entries';
 import { DocPlaygroundComponent, PlaygroundControl } from './doc-playground.component';
 import { reshapeForMultiple } from './reshape-for-multiple';
 
@@ -55,7 +56,8 @@ describe('DocPlaygroundComponent', () => {
     it.each(SPECIAL_CLASS_NAMES)('%s dùng tên class thật %s', (tag, className) => {
       setInputs({ tag: tag });
       const ts = pg().generatedTs();
-      expect(ts).toContain(`import { ${className} } from '@edmicro/olkit'`);
+      expect(OLKIT_CLASS_MODULE[className], `${className} thiếu trong bảng entry`).toBeTruthy();
+      expect(ts).toContain(`import { ${className} } from '${OLKIT_CLASS_MODULE[className]}';`);
       expect(ts).toContain(`imports: [${className}]`);
     });
 
@@ -80,7 +82,9 @@ describe('DocPlaygroundComponent', () => {
       ['ol-otp-input', 'OlOtpInput'],
     ])('%s vẫn suy được thành %s', (tag, className) => {
       setInputs({ tag: tag });
-      expect(pg().generatedTs()).toContain(`import { ${className} } from '@edmicro/olkit'`);
+      expect(pg().generatedTs()).toContain(
+        `import { ${className} } from '${OLKIT_CLASS_MODULE[className]}';`,
+      );
     });
   });
 
@@ -266,7 +270,7 @@ describe('DocPlaygroundComponent', () => {
       setInputs({ tag: 'ol-button', extraImports: ['OlTooltipDirective'] });
       const ts = pg().generatedTs();
       expect(ts).toContain(
-        "import { OlButton } from '@edmicro/olkit/button'\nimport { OlTooltipDirective } from '@edmicro/olkit/tooltip'",
+        "import { OlButton } from '@edmicro/olkit/button';\nimport { OlTooltipDirective } from '@edmicro/olkit/tooltip';",
       );
       expect(ts).toContain('imports: [OlButton, OlTooltipDirective]');
     });
@@ -320,7 +324,13 @@ describe('DocPlaygroundComponent', () => {
    */
   describe('twoWayWhen', () => {
     const CONTROLS: PlaygroundControl[] = [
-      { name: 'multiple', type: 'boolean', value: false, default: false, twoWayWhen: 'multipleToggle' },
+      {
+        name: 'multiple',
+        type: 'boolean',
+        value: false,
+        default: false,
+        twoWayWhen: 'multipleToggle',
+      },
       { name: 'multipleToggle', type: 'boolean', value: false, default: false },
     ];
 

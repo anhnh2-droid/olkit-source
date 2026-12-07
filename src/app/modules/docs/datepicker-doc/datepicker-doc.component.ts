@@ -101,6 +101,16 @@ export class DatepickerDocComponent {
       default: false,
       hint: 'Vẽ thẳng bảng lịch thay vì ô nhập bung popup.',
     },
+    {
+      name: 'yearAllowed',
+      label: 'Chỉ cho chọn năm',
+      type: 'number',
+      value: 0,
+      default: 0,
+      min: 0,
+      max: 2100,
+      hint: 'VD 2026: chỉ chọn được ngày trong năm đó. 0 = không giới hạn (null).',
+    },
     { name: 'disabled', label: 'Vô hiệu', type: 'boolean', value: false, default: false },
     {
       name: 'appendTo',

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
 import { OlButton } from '@edmicro/olkit/button';
 import { OlModal } from '@edmicro/olkit/modal';
-import type { StudyPackage } from '../../../../shared/models/profile-data';
+import type { StudyPackage } from '../../../../shared/models/profile.types';
 
 /**
  * Modal "Thông tin chi tiết gói" — mở khi bấm một thẻ gói trên trang Hồ sơ.

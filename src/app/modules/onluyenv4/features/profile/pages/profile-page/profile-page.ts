@@ -12,11 +12,8 @@ import {
 import { OlButton } from '@edmicro/olkit/button';
 import { ProfileStore } from '../../../../core/services/profile.store';
 import { NotifyService } from '../../../../core/services/notify.service';
-import {
-  PACKAGE_STATUS_LABEL,
-  profileInitials,
-  type StudyPackage,
-} from '../../../../shared/models/profile-data';
+import { PACKAGE_STATUS_LABEL, type StudyPackage } from '../../../../shared/models/profile.types';
+import { profileInitials } from '../../../../shared/utils/profile-format';
 import { AccountPasswordModal } from '../../../../layouts/main-layout/account-password-modal/account-password-modal';
 import { ChangeClassModal } from '../../components/change-class-modal/change-class-modal';
 import { PackageDetailModal } from '../../components/package-detail-modal/package-detail-modal';
@@ -64,7 +61,13 @@ export function packageArrowState(
 @Component({
   selector: 'app-profile-page',
   standalone: true,
-  imports: [OlButton, AccountPasswordModal, ChangeClassModal, PackageDetailModal, ProfileDetailModal],
+  imports: [
+    OlButton,
+    AccountPasswordModal,
+    ChangeClassModal,
+    PackageDetailModal,
+    ProfileDetailModal,
+  ],
   templateUrl: './profile-page.html',
   styleUrl: './profile-page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

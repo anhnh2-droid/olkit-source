@@ -11,6 +11,10 @@ const path = require('path');
 const COLLECTIONS = ['solar', 'lucide', 'mynaui', 'olkit'];
 const COLLECTIONS_DIR = path.join(__dirname, '../projects/olkit-icons/src/lib/icon/collections');
 const METADATA_DIR = path.join(__dirname, '../projects/olkit-icons/src/lib/icon/registries');
+// Từ khoá tìm kiếm (bí danh Iconify `magnifer-*` → `magnifier-*`, từ khoá tiếng
+// Việt của bộ olkit). Lấy lại từ metadata trước đợt tách icon 137de3eb
+// (2026-10-09) — bản tách bỏ mất trường này. Sửa tay file JSON, không sửa metadata.
+const KEYWORDS = JSON.parse(fs.readFileSync(path.join(METADATA_DIR, 'keywords.json'), 'utf-8'));
 
 // Ensure metadata dir exists
 if (!fs.existsSync(METADATA_DIR)) {
@@ -20,30 +24,27 @@ if (!fs.existsSync(METADATA_DIR)) {
 console.log('🔨 Generating metadata files for icon collections...\n');
 
 for (const collection of COLLECTIONS) {
-  const collectionDir = path.join(COLLECTIONS_DIR, collection);
-  
-  if (!fs.existsSync(collectionDir)) {
-    console.warn(`⚠️  Collection directory not found: ${collection}`);
+  // Nguồn tên icon là `collections/<bộ>.json` — đúng file docs app nạp để VẼ icon
+  // (`src/app/app.config.ts`) và khớp entry `@edmicro/olkit-icons/<bộ>`. Thư mục
+  // `collections/<bộ>/` bị rút gọn ở a600fe18 (2026-10-15): solar 3.963 so với
+  // 8.931 trong JSON, nên trang /icons mất hơn nửa bộ khi tìm (đo 2026-12-07).
+  const jsonFile = path.join(COLLECTIONS_DIR, `${collection}.json`);
+
+  if (!fs.existsSync(jsonFile)) {
+    console.warn(`⚠️  Collection JSON not found: ${collection}.json`);
     continue;
   }
 
-  // Read all .ts files in collection directory
-  const files = fs.readdirSync(collectionDir)
-    .filter(f => f.endsWith('.ts') && !f.endsWith('.icons.ts'));
+  const keys = Object.keys(JSON.parse(fs.readFileSync(jsonFile, 'utf-8'))).sort();
 
-  console.log(`📦 ${collection}: ${files.length} icons`);
+  console.log(`📦 ${collection}: ${keys.length} icons`);
 
-  // Extract icon names from filenames
-  // Filename format: icon_name.ts → icon:name or collection:icon-name
-  const metadata = files.map(filename => {
-    const nameWithoutExt = filename.replace(/\.ts$/, '');
-    const iconName = nameWithoutExt.replace(/_/g, '-');
-    
-    return {
-      name: `${collection}:${iconName}`,
-      // We don't need full metadata for docs app - just the name
-      // The actual SVG will be loaded via provideOlIcons when needed
-    };
+  // Khoá JSON dạng snake_case (`star_bold`) → tên `bộ:star-bold`
+  const kwOf = KEYWORDS[collection] ?? {};
+  const metadata = keys.map((key) => {
+    const name = key.replace(/_/g, '-');
+    const keywords = kwOf[name];
+    return keywords ? { name: `${collection}:${name}`, keywords } : { name: `${collection}:${name}` };
   });
 
   // Write metadata file
@@ -59,6 +60,7 @@ for (const collection of COLLECTIONS) {
 
 export interface IconMetadata {
   name: string;
+  keywords?: string[];
 }
 
 export const ${collection.toUpperCase()}_METADATA: IconMetadata[] = ${JSON.stringify(metadata, null, 2)};

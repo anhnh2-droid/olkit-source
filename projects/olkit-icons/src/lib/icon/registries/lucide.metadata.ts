@@ -9,9 +9,19 @@
 
 export interface IconMetadata {
   name: string;
+  keywords?: string[];
 }
 
 export const LUCIDE_METADATA: IconMetadata[] = [
+  {
+    "name": "lucide:a-arrow-down"
+  },
+  {
+    "name": "lucide:a-arrow-up"
+  },
+  {
+    "name": "lucide:a-large-small"
+  },
   {
     "name": "lucide:accessibility"
   },
@@ -22,10 +32,10 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:ad"
   },
   {
-    "name": "lucide:airplay"
+    "name": "lucide:air-vent"
   },
   {
-    "name": "lucide:air-vent"
+    "name": "lucide:airplay"
   },
   {
     "name": "lucide:alarm-clock"
@@ -139,13 +149,13 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:aperture"
   },
   {
-    "name": "lucide:apple"
-  },
-  {
     "name": "lucide:app-window"
   },
   {
     "name": "lucide:app-window-mac"
+  },
+  {
+    "name": "lucide:apple"
   },
   {
     "name": "lucide:archive"
@@ -158,9 +168,6 @@ export const LUCIDE_METADATA: IconMetadata[] = [
   },
   {
     "name": "lucide:armchair"
-  },
-  {
-    "name": "lucide:arrows-up-from-line"
   },
   {
     "name": "lucide:arrow-big-down"
@@ -289,16 +296,22 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:arrow-up-z-a"
   },
   {
+    "name": "lucide:arrows.icons"
+  },
+  {
+    "name": "lucide:arrows-up-from-line"
+  },
+  {
     "name": "lucide:asterisk"
   },
   {
     "name": "lucide:astroid"
   },
   {
-    "name": "lucide:atom"
+    "name": "lucide:at-sign"
   },
   {
-    "name": "lucide:at-sign"
+    "name": "lucide:atom"
   },
   {
     "name": "lucide:audio-lines"
@@ -320,15 +333,6 @@ export const LUCIDE_METADATA: IconMetadata[] = [
   },
   {
     "name": "lucide:axis-3d"
-  },
-  {
-    "name": "lucide:a-arrow-down"
-  },
-  {
-    "name": "lucide:a-arrow-up"
-  },
-  {
-    "name": "lucide:a-large-small"
   },
   {
     "name": "lucide:baby"
@@ -586,24 +590,6 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:book"
   },
   {
-    "name": "lucide:bookmark"
-  },
-  {
-    "name": "lucide:bookmark-check"
-  },
-  {
-    "name": "lucide:bookmark-minus"
-  },
-  {
-    "name": "lucide:bookmark-off"
-  },
-  {
-    "name": "lucide:bookmark-plus"
-  },
-  {
-    "name": "lucide:bookmark-x"
-  },
-  {
     "name": "lucide:book-a"
   },
   {
@@ -679,19 +665,37 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:book-x"
   },
   {
+    "name": "lucide:bookmark"
+  },
+  {
+    "name": "lucide:bookmark-check"
+  },
+  {
+    "name": "lucide:bookmark-minus"
+  },
+  {
+    "name": "lucide:bookmark-off"
+  },
+  {
+    "name": "lucide:bookmark-plus"
+  },
+  {
+    "name": "lucide:bookmark-x"
+  },
+  {
     "name": "lucide:boom-box"
   },
   {
     "name": "lucide:bot"
   },
   {
-    "name": "lucide:bottle-wine"
-  },
-  {
     "name": "lucide:bot-message-square"
   },
   {
     "name": "lucide:bot-off"
+  },
+  {
+    "name": "lucide:bottle-wine"
   },
   {
     "name": "lucide:bow-arrow"
@@ -805,9 +809,6 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:calendar"
   },
   {
-    "name": "lucide:calendars"
-  },
-  {
     "name": "lucide:calendar-1"
   },
   {
@@ -871,6 +872,9 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:calendar-x-2"
   },
   {
+    "name": "lucide:calendars"
+  },
+  {
     "name": "lucide:camera"
   },
   {
@@ -878,6 +882,9 @@ export const LUCIDE_METADATA: IconMetadata[] = [
   },
   {
     "name": "lucide:can"
+  },
+  {
+    "name": "lucide:can-soda"
   },
   {
     "name": "lucide:candy"
@@ -895,9 +902,6 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:cannabis-off"
   },
   {
-    "name": "lucide:can-soda"
-  },
-  {
     "name": "lucide:captions"
   },
   {
@@ -905,6 +909,15 @@ export const LUCIDE_METADATA: IconMetadata[] = [
   },
   {
     "name": "lucide:car"
+  },
+  {
+    "name": "lucide:car-battery"
+  },
+  {
+    "name": "lucide:car-front"
+  },
+  {
+    "name": "lucide:car-taxi-front"
   },
   {
     "name": "lucide:caravan"
@@ -920,15 +933,6 @@ export const LUCIDE_METADATA: IconMetadata[] = [
   },
   {
     "name": "lucide:carton-off"
-  },
-  {
-    "name": "lucide:car-battery"
-  },
-  {
-    "name": "lucide:car-front"
-  },
-  {
-    "name": "lucide:car-taxi-front"
   },
   {
     "name": "lucide:case-lower"
@@ -1027,6 +1031,9 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:chart-spline"
   },
   {
+    "name": "lucide:charts.icons"
+  },
+  {
     "name": "lucide:check"
   },
   {
@@ -1060,6 +1067,24 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:chess-rook"
   },
   {
+    "name": "lucide:chevron-down"
+  },
+  {
+    "name": "lucide:chevron-first"
+  },
+  {
+    "name": "lucide:chevron-last"
+  },
+  {
+    "name": "lucide:chevron-left"
+  },
+  {
+    "name": "lucide:chevron-right"
+  },
+  {
+    "name": "lucide:chevron-up"
+  },
+  {
     "name": "lucide:chevrons-down"
   },
   {
@@ -1085,24 +1110,6 @@ export const LUCIDE_METADATA: IconMetadata[] = [
   },
   {
     "name": "lucide:chevrons-up-down"
-  },
-  {
-    "name": "lucide:chevron-down"
-  },
-  {
-    "name": "lucide:chevron-first"
-  },
-  {
-    "name": "lucide:chevron-last"
-  },
-  {
-    "name": "lucide:chevron-left"
-  },
-  {
-    "name": "lucide:chevron-right"
-  },
-  {
-    "name": "lucide:chevron-up"
   },
   {
     "name": "lucide:church"
@@ -1372,9 +1379,6 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:cloud"
   },
   {
-    "name": "lucide:cloudy"
-  },
-  {
     "name": "lucide:cloud-alert"
   },
   {
@@ -1432,6 +1436,9 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:cloud-upload"
   },
   {
+    "name": "lucide:cloudy"
+  },
+  {
     "name": "lucide:clover"
   },
   {
@@ -1439,6 +1446,9 @@ export const LUCIDE_METADATA: IconMetadata[] = [
   },
   {
     "name": "lucide:code"
+  },
+  {
+    "name": "lucide:code.icons"
   },
   {
     "name": "lucide:code-xml"
@@ -1469,6 +1479,12 @@ export const LUCIDE_METADATA: IconMetadata[] = [
   },
   {
     "name": "lucide:command"
+  },
+  {
+    "name": "lucide:commerce.icons"
+  },
+  {
+    "name": "lucide:communication.icons"
   },
   {
     "name": "lucide:compass"
@@ -1510,12 +1526,6 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:copy"
   },
   {
-    "name": "lucide:copyleft"
-  },
-  {
-    "name": "lucide:copyright"
-  },
-  {
     "name": "lucide:copy-check"
   },
   {
@@ -1529,6 +1539,12 @@ export const LUCIDE_METADATA: IconMetadata[] = [
   },
   {
     "name": "lucide:copy-x"
+  },
+  {
+    "name": "lucide:copyleft"
+  },
+  {
+    "name": "lucide:copyright"
   },
   {
     "name": "lucide:corner-down-left"
@@ -1651,6 +1667,9 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:dessert"
   },
   {
+    "name": "lucide:devices.icons"
+  },
+  {
     "name": "lucide:diameter"
   },
   {
@@ -1664,9 +1683,6 @@ export const LUCIDE_METADATA: IconMetadata[] = [
   },
   {
     "name": "lucide:diamond-plus"
-  },
-  {
-    "name": "lucide:dices"
   },
   {
     "name": "lucide:dice-1"
@@ -1685,6 +1701,9 @@ export const LUCIDE_METADATA: IconMetadata[] = [
   },
   {
     "name": "lucide:dice-6"
+  },
+  {
+    "name": "lucide:dices"
   },
   {
     "name": "lucide:diff"
@@ -1759,10 +1778,10 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:droplet"
   },
   {
-    "name": "lucide:droplets"
+    "name": "lucide:droplet-off"
   },
   {
-    "name": "lucide:droplet-off"
+    "name": "lucide:droplets"
   },
   {
     "name": "lucide:drum"
@@ -1777,16 +1796,19 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:ear"
   },
   {
+    "name": "lucide:ear-off"
+  },
+  {
     "name": "lucide:earth"
   },
   {
     "name": "lucide:earth-lock"
   },
   {
-    "name": "lucide:ear-off"
+    "name": "lucide:eclipse"
   },
   {
-    "name": "lucide:eclipse"
+    "name": "lucide:edit.icons"
   },
   {
     "name": "lucide:egg"
@@ -1895,9 +1917,6 @@ export const LUCIDE_METADATA: IconMetadata[] = [
   },
   {
     "name": "lucide:file"
-  },
-  {
-    "name": "lucide:files"
   },
   {
     "name": "lucide:file-archive"
@@ -2062,6 +2081,12 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:file-x-corner"
   },
   {
+    "name": "lucide:files"
+  },
+  {
+    "name": "lucide:files.icons"
+  },
+  {
     "name": "lucide:film"
   },
   {
@@ -2074,16 +2099,16 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:fish"
   },
   {
-    "name": "lucide:fishing-hook"
-  },
-  {
-    "name": "lucide:fishing-rod"
-  },
-  {
     "name": "lucide:fish-off"
   },
   {
     "name": "lucide:fish-symbol"
+  },
+  {
+    "name": "lucide:fishing-hook"
+  },
+  {
+    "name": "lucide:fishing-rod"
   },
   {
     "name": "lucide:flag"
@@ -2128,10 +2153,13 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:focus"
   },
   {
-    "name": "lucide:folder"
+    "name": "lucide:fold-horizontal"
   },
   {
-    "name": "lucide:folders"
+    "name": "lucide:fold-vertical"
+  },
+  {
+    "name": "lucide:folder"
   },
   {
     "name": "lucide:folder-archive"
@@ -2224,10 +2252,7 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:folder-x"
   },
   {
-    "name": "lucide:fold-horizontal"
-  },
-  {
-    "name": "lucide:fold-vertical"
+    "name": "lucide:folders"
   },
   {
     "name": "lucide:footprints"
@@ -2368,10 +2393,10 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:git-pull-request-draft"
   },
   {
-    "name": "lucide:glasses"
+    "name": "lucide:glass-water"
   },
   {
-    "name": "lucide:glass-water"
+    "name": "lucide:glasses"
   },
   {
     "name": "lucide:globe"
@@ -2446,12 +2471,6 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:hand"
   },
   {
-    "name": "lucide:handbag"
-  },
-  {
-    "name": "lucide:handshake"
-  },
-  {
     "name": "lucide:hand-coins"
   },
   {
@@ -2471,6 +2490,12 @@ export const LUCIDE_METADATA: IconMetadata[] = [
   },
   {
     "name": "lucide:hand-platter"
+  },
+  {
+    "name": "lucide:handbag"
+  },
+  {
+    "name": "lucide:handshake"
   },
   {
     "name": "lucide:hard-drive"
@@ -2521,10 +2546,10 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:heading-6"
   },
   {
-    "name": "lucide:headphones"
+    "name": "lucide:headphone-off"
   },
   {
-    "name": "lucide:headphone-off"
+    "name": "lucide:headphones"
   },
   {
     "name": "lucide:headset"
@@ -2614,9 +2639,6 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:image"
   },
   {
-    "name": "lucide:images"
-  },
-  {
     "name": "lucide:image-down"
   },
   {
@@ -2636,6 +2658,9 @@ export const LUCIDE_METADATA: IconMetadata[] = [
   },
   {
     "name": "lucide:image-upscale"
+  },
+  {
+    "name": "lucide:images"
   },
   {
     "name": "lucide:import"
@@ -2683,6 +2708,12 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:key"
   },
   {
+    "name": "lucide:key-round"
+  },
+  {
+    "name": "lucide:key-square"
+  },
+  {
     "name": "lucide:keyboard"
   },
   {
@@ -2690,12 +2721,6 @@ export const LUCIDE_METADATA: IconMetadata[] = [
   },
   {
     "name": "lucide:keyboard-off"
-  },
-  {
-    "name": "lucide:key-round"
-  },
-  {
-    "name": "lucide:key-square"
   },
   {
     "name": "lucide:lamp"
@@ -2716,10 +2741,10 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:lamp-wall-up"
   },
   {
-    "name": "lucide:landmark"
+    "name": "lucide:land-plot"
   },
   {
-    "name": "lucide:land-plot"
+    "name": "lucide:landmark"
   },
   {
     "name": "lucide:languages"
@@ -2740,6 +2765,12 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:lasso-select"
   },
   {
+    "name": "lucide:layer-arrow-down"
+  },
+  {
+    "name": "lucide:layer-arrow-up"
+  },
+  {
     "name": "lucide:layers"
   },
   {
@@ -2758,10 +2789,7 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:layers-plus"
   },
   {
-    "name": "lucide:layer-arrow-down"
-  },
-  {
-    "name": "lucide:layer-arrow-up"
+    "name": "lucide:layout.icons"
   },
   {
     "name": "lucide:layout-arrow-down"
@@ -2947,13 +2975,13 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:lock-open"
   },
   {
-    "name": "lucide:logs"
-  },
-  {
     "name": "lucide:log-in"
   },
   {
     "name": "lucide:log-out"
+  },
+  {
+    "name": "lucide:logs"
   },
   {
     "name": "lucide:lollipop"
@@ -2966,12 +2994,6 @@ export const LUCIDE_METADATA: IconMetadata[] = [
   },
   {
     "name": "lucide:mail"
-  },
-  {
-    "name": "lucide:mailbox"
-  },
-  {
-    "name": "lucide:mails"
   },
   {
     "name": "lucide:mail-badge"
@@ -3007,6 +3029,12 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:mail-x"
   },
   {
+    "name": "lucide:mailbox"
+  },
+  {
+    "name": "lucide:mails"
+  },
+  {
     "name": "lucide:map"
   },
   {
@@ -3014,9 +3042,6 @@ export const LUCIDE_METADATA: IconMetadata[] = [
   },
   {
     "name": "lucide:map-pin"
-  },
-  {
-    "name": "lucide:map-pinned"
   },
   {
     "name": "lucide:map-pin-check"
@@ -3055,7 +3080,13 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:map-pin-x-inside"
   },
   {
+    "name": "lucide:map-pinned"
+  },
+  {
     "name": "lucide:map-plus"
+  },
+  {
+    "name": "lucide:maps.icons"
   },
   {
     "name": "lucide:mars"
@@ -3076,6 +3107,9 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:medal"
   },
   {
+    "name": "lucide:media.icons"
+  },
+  {
     "name": "lucide:megaphone"
   },
   {
@@ -3089,9 +3123,6 @@ export const LUCIDE_METADATA: IconMetadata[] = [
   },
   {
     "name": "lucide:merge"
-  },
-  {
-    "name": "lucide:messages-square"
   },
   {
     "name": "lucide:message-circle"
@@ -3184,19 +3215,13 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:message-square-x"
   },
   {
+    "name": "lucide:messages-square"
+  },
+  {
     "name": "lucide:metronome"
   },
   {
     "name": "lucide:mic"
-  },
-  {
-    "name": "lucide:microchip"
-  },
-  {
-    "name": "lucide:microscope"
-  },
-  {
-    "name": "lucide:microwave"
   },
   {
     "name": "lucide:mic-audio-lines"
@@ -3209,6 +3234,15 @@ export const LUCIDE_METADATA: IconMetadata[] = [
   },
   {
     "name": "lucide:mic-vocal"
+  },
+  {
+    "name": "lucide:microchip"
+  },
+  {
+    "name": "lucide:microscope"
+  },
+  {
+    "name": "lucide:microwave"
   },
   {
     "name": "lucide:midi-port"
@@ -3391,6 +3425,9 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:music-4"
   },
   {
+    "name": "lucide:nature.icons"
+  },
+  {
     "name": "lucide:navigation"
   },
   {
@@ -3466,6 +3503,9 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:origami"
   },
   {
+    "name": "lucide:other.icons"
+  },
+  {
     "name": "lucide:package"
   },
   {
@@ -3490,31 +3530,22 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:package-x"
   },
   {
-    "name": "lucide:paintbrush"
-  },
-  {
-    "name": "lucide:paintbrush-vertical"
-  },
-  {
     "name": "lucide:paint-bucket"
   },
   {
     "name": "lucide:paint-roller"
   },
   {
+    "name": "lucide:paintbrush"
+  },
+  {
+    "name": "lucide:paintbrush-vertical"
+  },
+  {
     "name": "lucide:palette"
   },
   {
     "name": "lucide:panda"
-  },
-  {
-    "name": "lucide:panels-left-bottom"
-  },
-  {
-    "name": "lucide:panels-right-bottom"
-  },
-  {
-    "name": "lucide:panels-top-left"
   },
   {
     "name": "lucide:panel-bottom"
@@ -3571,10 +3602,19 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:panel-top-open"
   },
   {
-    "name": "lucide:paperclip"
+    "name": "lucide:panels-left-bottom"
+  },
+  {
+    "name": "lucide:panels-right-bottom"
+  },
+  {
+    "name": "lucide:panels-top-left"
   },
   {
     "name": "lucide:paper-bag"
+  },
+  {
+    "name": "lucide:paperclip"
   },
   {
     "name": "lucide:parasol"
@@ -3604,6 +3644,15 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:pen"
   },
   {
+    "name": "lucide:pen-line"
+  },
+  {
+    "name": "lucide:pen-off"
+  },
+  {
+    "name": "lucide:pen-tool"
+  },
+  {
     "name": "lucide:pencil"
   },
   {
@@ -3622,13 +3671,7 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:pentagon"
   },
   {
-    "name": "lucide:pen-line"
-  },
-  {
-    "name": "lucide:pen-off"
-  },
-  {
-    "name": "lucide:pen-tool"
+    "name": "lucide:people.icons"
   },
   {
     "name": "lucide:percent"
@@ -3721,6 +3764,9 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:play"
   },
   {
+    "name": "lucide:play-off"
+  },
+  {
     "name": "lucide:playing-card"
   },
   {
@@ -3728,9 +3774,6 @@ export const LUCIDE_METADATA: IconMetadata[] = [
   },
   {
     "name": "lucide:playing-cards-fan"
-  },
-  {
-    "name": "lucide:play-off"
   },
   {
     "name": "lucide:plug"
@@ -3994,10 +4037,10 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:route"
   },
   {
-    "name": "lucide:router"
+    "name": "lucide:route-off"
   },
   {
-    "name": "lucide:route-off"
+    "name": "lucide:router"
   },
   {
     "name": "lucide:rows-2"
@@ -4144,6 +4187,9 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:section"
   },
   {
+    "name": "lucide:security.icons"
+  },
+  {
     "name": "lucide:send"
   },
   {
@@ -4181,6 +4227,9 @@ export const LUCIDE_METADATA: IconMetadata[] = [
   },
   {
     "name": "lucide:shapes"
+  },
+  {
+    "name": "lucide:shapes.icons"
   },
   {
     "name": "lucide:share"
@@ -4426,18 +4475,6 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:square"
   },
   {
-    "name": "lucide:squares-exclude"
-  },
-  {
-    "name": "lucide:squares-intersect"
-  },
-  {
-    "name": "lucide:squares-subtract"
-  },
-  {
-    "name": "lucide:squares-unite"
-  },
-  {
     "name": "lucide:square-activity"
   },
   {
@@ -4660,6 +4697,18 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:square-x"
   },
   {
+    "name": "lucide:squares-exclude"
+  },
+  {
+    "name": "lucide:squares-intersect"
+  },
+  {
+    "name": "lucide:squares-subtract"
+  },
+  {
+    "name": "lucide:squares-unite"
+  },
+  {
     "name": "lucide:squircle"
   },
   {
@@ -4708,9 +4757,6 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:sticky-note"
   },
   {
-    "name": "lucide:sticky-notes"
-  },
-  {
     "name": "lucide:sticky-note-check"
   },
   {
@@ -4724,6 +4770,9 @@ export const LUCIDE_METADATA: IconMetadata[] = [
   },
   {
     "name": "lucide:sticky-note-x"
+  },
+  {
+    "name": "lucide:sticky-notes"
   },
   {
     "name": "lucide:stone"
@@ -4750,12 +4799,6 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:sun"
   },
   {
-    "name": "lucide:sunrise"
-  },
-  {
-    "name": "lucide:sunset"
-  },
-  {
     "name": "lucide:sun-dim"
   },
   {
@@ -4766,6 +4809,12 @@ export const LUCIDE_METADATA: IconMetadata[] = [
   },
   {
     "name": "lucide:sun-snow"
+  },
+  {
+    "name": "lucide:sunrise"
+  },
+  {
+    "name": "lucide:sunset"
   },
   {
     "name": "lucide:superscript"
@@ -4792,15 +4841,6 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:table"
   },
   {
-    "name": "lucide:tablet"
-  },
-  {
-    "name": "lucide:tablets"
-  },
-  {
-    "name": "lucide:tablet-smartphone"
-  },
-  {
     "name": "lucide:table-2"
   },
   {
@@ -4822,16 +4862,25 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:table-rows-split"
   },
   {
-    "name": "lucide:tag"
+    "name": "lucide:tablet"
   },
   {
-    "name": "lucide:tags"
+    "name": "lucide:tablet-smartphone"
+  },
+  {
+    "name": "lucide:tablets"
+  },
+  {
+    "name": "lucide:tag"
   },
   {
     "name": "lucide:tag-plus"
   },
   {
     "name": "lucide:tag-x"
+  },
+  {
+    "name": "lucide:tags"
   },
   {
     "name": "lucide:tally-1"
@@ -4870,10 +4919,13 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:test-tube"
   },
   {
+    "name": "lucide:test-tube-diagonal"
+  },
+  {
     "name": "lucide:test-tubes"
   },
   {
-    "name": "lucide:test-tube-diagonal"
+    "name": "lucide:text.icons"
   },
   {
     "name": "lucide:text-align-center"
@@ -4924,13 +4976,10 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:thumbs-up"
   },
   {
+    "name": "lucide:tic-tac-toe"
+  },
+  {
     "name": "lucide:ticket"
-  },
-  {
-    "name": "lucide:tickets"
-  },
-  {
-    "name": "lucide:tickets-plane"
   },
   {
     "name": "lucide:ticket-check"
@@ -4951,7 +5000,10 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:ticket-x"
   },
   {
-    "name": "lucide:tic-tac-toe"
+    "name": "lucide:tickets"
+  },
+  {
+    "name": "lucide:tickets-plane"
   },
   {
     "name": "lucide:timeline"
@@ -4975,10 +5027,10 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:toilet"
   },
   {
-    "name": "lucide:toolbox"
+    "name": "lucide:tool-case"
   },
   {
-    "name": "lucide:tool-case"
+    "name": "lucide:toolbox"
   },
   {
     "name": "lucide:toothbrush"
@@ -5038,9 +5090,6 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:trash-off"
   },
   {
-    "name": "lucide:trees"
-  },
-  {
     "name": "lucide:tree-deciduous"
   },
   {
@@ -5048,6 +5097,9 @@ export const LUCIDE_METADATA: IconMetadata[] = [
   },
   {
     "name": "lucide:tree-pine"
+  },
+  {
+    "name": "lucide:trees"
   },
   {
     "name": "lucide:trending-down"
@@ -5062,12 +5114,6 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:triangle"
   },
   {
-    "name": "lucide:triangles-centerline-dashed-horizontal"
-  },
-  {
-    "name": "lucide:triangles-centerline-dashed-vertical"
-  },
-  {
     "name": "lucide:triangle-alert"
   },
   {
@@ -5075,6 +5121,12 @@ export const LUCIDE_METADATA: IconMetadata[] = [
   },
   {
     "name": "lucide:triangle-right"
+  },
+  {
+    "name": "lucide:triangles-centerline-dashed-horizontal"
+  },
+  {
+    "name": "lucide:triangles-centerline-dashed-vertical"
   },
   {
     "name": "lucide:trophy"
@@ -5161,12 +5213,6 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:user"
   },
   {
-    "name": "lucide:users"
-  },
-  {
-    "name": "lucide:users-round"
-  },
-  {
     "name": "lucide:user-check"
   },
   {
@@ -5236,6 +5282,12 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:user-x"
   },
   {
+    "name": "lucide:users"
+  },
+  {
+    "name": "lucide:users-round"
+  },
+  {
     "name": "lucide:utensils"
   },
   {
@@ -5281,10 +5333,10 @@ export const LUCIDE_METADATA: IconMetadata[] = [
     "name": "lucide:video"
   },
   {
-    "name": "lucide:videotape"
+    "name": "lucide:video-off"
   },
   {
-    "name": "lucide:video-off"
+    "name": "lucide:videotape"
   },
   {
     "name": "lucide:view"
@@ -5363,6 +5415,9 @@ export const LUCIDE_METADATA: IconMetadata[] = [
   },
   {
     "name": "lucide:waypoints"
+  },
+  {
+    "name": "lucide:weather.icons"
   },
   {
     "name": "lucide:webcam"

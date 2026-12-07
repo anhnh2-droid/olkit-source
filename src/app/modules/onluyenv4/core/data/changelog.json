@@ -1,6 +1,153 @@
 {
   "releases": [
     {
+      "version": "0.12.1",
+      "date": "2026-12-07",
+      "olkit": "2.1.33",
+      "summary": "Sửa 2 lỗi cấu trúc của trang Hồ sơ (guard đỏ trên master), sửa 9 unit test đỏ có sẵn ở LMS Hà Nội và màn kết quả SC05, đồng bộ tài liệu module với code và ghi bù nhật ký đợt 12/11–01/12.",
+      "changes": [
+        {
+          "type": "fixed",
+          "text": "Tách shared/models/profile-data.ts theo luật xếp file — check:onluyenv4-structure xanh lại",
+          "details": [
+            "Trước: npm run check:onluyenv4-structure báo KHÔNG ĐẠT 2 chỗ trên master 5a83fefb — profile-data.ts chứa hàm nên không được nằm ở shared/models/, và core/services/profile.store.ts thiếu spec.",
+            "Dữ liệu mẫu (học sinh Nguyễn Minh Anh + 4 gói học tập) chuyển sang core/data/profile.json, đọc qua core/data/profile-data.ts (PROFILE_USER, STUDY_PACKAGES) — đúng luật mỗi màn một JSON đọc qua bộ đọc; giá trị giữ nguyên từng chữ.",
+            "Kiểu + hằng (ProfileUser, StudyPackage, PackageStatus, PACKAGE_STATUS_LABEL, CLASS_OPTIONS, MAX_AVATAR_BYTES) ở shared/models/profile.types.ts; hàm profileInitials sang shared/utils/profile-format.ts kèm spec 3 ca.",
+            "Thêm core/services/profile.store.spec.ts 5 ca: khởi đầu bằng mẫu, updateUser chỉ đổi trường truyền vào, setClass, setAvatar đặt/xoá, sửa trong phiên không làm bẩn hằng mẫu.",
+            "Sửa import ở 9 file của features/profile và profile.store.ts; không đổi giao diện hay hành vi.",
+            "Đo: guard ĐẠT (353 file .ts, 93 component, đối chứng dương 18/18); unit 6 file, 29 test xanh; tiêm lỗi bỏ toUpperCase thì 2 ca profile-format đỏ, hoàn nguyên lại xanh."
+          ],
+          "files": [
+            "shared/models/profile.types.ts",
+            "core/data/profile.json",
+            "core/data/profile-data.ts",
+            "shared/utils/profile-format.ts",
+            "shared/utils/profile-format.spec.ts",
+            "core/services/profile.store.ts",
+            "core/services/profile.store.spec.ts",
+            "features/profile/pages/profile-page/profile-page.ts",
+            "features/profile/pages/profile-page/profile-page.spec.ts",
+            "features/profile/components/change-class-modal/change-class-modal.ts",
+            "features/profile/components/change-class-modal/change-class-modal.spec.ts",
+            "features/profile/components/profile-detail-modal/profile-detail-modal.ts",
+            "features/profile/components/profile-detail-modal/profile-detail-modal.spec.ts",
+            "features/profile/components/package-detail-modal/package-detail-modal.ts",
+            "features/profile/components/package-detail-modal/package-detail-modal.spec.ts"
+          ]
+        },
+        {
+          "type": "fixed",
+          "text": "6 unit test LMS Hà Nội đỏ sẵn trên master — sửa theo code hiện tại, dữ liệu mẫu phủ lại nhánh \"Không\"",
+          "details": [
+            "lms-hanoi-report.spec.ts: tiêu đề màn đã đổi thành \"Báo cáo Trục LMS Hà Nội\" ở lần merge 639b3cc2 (2026-11-12) — test cập nhật theo; nhãn menu vẫn \"Trục LMS Hà Nội\", giữ nguyên ca menu.",
+            "Cùng lần merge đó tên quận bị ẩn khỏi dải cập nhật (dòng comment trong template) — ca test đổi thành: hiện tên trường + mốc cập nhật, KHÔNG hiện \"Quận …\".",
+            "metric-table.spec.ts: mô tả chỉ số online-lessons trong JSON bỏ chữ \"trong kỳ\" — test theo chuỗi mới.",
+            "core/data/lms-hanoi-report.json: share-commitment đổi flag true → false. Tài liệu màn (mục test) và luật dữ liệu yêu cầu mẫu phủ cả Có lẫn Không; git chưa từng có giá trị false nên ca 'phủ cả hai nhánh' đỏ từ khi merge. Màn hiện ô Cam kết chia sẻ học liệu = Không.",
+            "Đo: 3 file, 40 test xanh."
+          ],
+          "files": [
+            "features/lms-hanoi-report/pages/lms-hanoi-report/lms-hanoi-report.spec.ts",
+            "features/lms-hanoi-report/pages/lms-hanoi-report/metric-table/metric-table.spec.ts",
+            "core/data/lms-hanoi-report.json",
+            "docs/pages/lms-hanoi-report.md"
+          ]
+        },
+        {
+          "type": "fixed",
+          "text": "3 ca màn kết quả SC05 chập chờn theo tải máy — bỏ chờ hiệu ứng đếm số thời gian thật",
+          "details": [
+            "Ba ca chờ số đếm (animateNumber, rAF thời gian thật, tới ~1,35 giây) vượt hạn 5000ms khi chạy bộ đủ 166 file trên edmicro2; chạy riêng 5/5 lần xanh — lỗi theo tải, không phải sai số.",
+            "Spec giả lập prefers-reduced-motion (vi.stubGlobal matchMedia) ở 3 ca đó để số gán thẳng giá trị cuối; code màn không đổi. File spec chạy còn ~0,6 giây.",
+            "Tiêm lỗi: nhánh reduced-motion gán 0 thay vì giá trị thật → 3 ca đỏ; hoàn nguyên → 13/13 xanh."
+          ],
+          "files": ["features/self-study/pages/test-result-overview/test-result-overview.spec.ts"]
+        },
+        {
+          "type": "changed",
+          "text": "Đồng bộ tài liệu module với code hiện tại",
+          "details": [
+            "docs/README.md: bảng Đã dựng thêm home-teachers, kết quả bài kiểm tra (result · result/detail) và profile; bỏ dòng result khỏi bảng Chưa dựng; sửa vai home-students thành HS (route chỉ canMatch student); thêm mục dẫn tới 10 tài liệu màn thi/hồ sơ trước đó không có link.",
+            "docs/pages/not-built.md: bỏ màn kết quả bài kiểm tra (đã dựng), đoạn trang chủ theo vai ghi home-teacher đã dựng, mục test liệt kê lại route con chưa quét.",
+            "docs/pages/profile.md: trỏ đúng chỗ dữ liệu mẫu mới; docs/pages/home-teacher.md: đánh dấu đã merge 2026-11-11 (26c8aa48)."
+          ],
+          "files": [
+            "docs/README.md",
+            "docs/pages/not-built.md",
+            "docs/pages/profile.md",
+            "docs/pages/home-teacher.md"
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.12.0",
+      "date": "2026-12-01",
+      "olkit": "2.1.28",
+      "summary": "Ghi bù đợt 12/11–01/12 (trước đó chưa ghi nhật ký): bộ màn thi Tự học › Kiểm tra theo thiết kế Stitch SC01–SC06, trang Hồ sơ cá nhân, pop-up hướng dẫn 4 bước ở trang chủ học sinh.",
+      "changes": [
+        {
+          "type": "added",
+          "text": "Bộ màn thi SC01–SC06: làm bài, kết quả tổng quan, kết quả chi tiết",
+          "details": [
+            "16/11: màn làm bài xếp dọc, màn kết quả v2 (top bar sáng + sidebar trái, dạng Đúng/Sai, theo phần thi).",
+            "20–23/11: tên đề lên header, footer liệt kê một hàng theo phần, pop-up nộp bài, màn kết quả tổng quan; code lại theo thiết kế Stitch SC01–SC06 (e5ce2c92), header mobile chỉ còn quay lại + đồng hồ + Nộp bài.",
+            "25/11: bỏ luật khoá nộp 2/3 — nộp được bất kỳ lúc nào; pill 32px, toast mới, mascot.",
+            "26–27/11: SC05 làm lại theo file người dùng gửi (thẻ 760px, nền trời/sóng, mascot cú vẫy tay vẽ canvas, câu nói theo 4 dải điểm); SC06 khôi phục bộ lọc, sidebar số câu đúng theo phần; đề 1 phần ẩn tên phần ở cả màn làm bài và màn chi tiết.",
+            "Route: self-study/tests/:testId/result (SC05) · result/detail (SC06). PRD viết theo code: docs/pages/exam-taking-prd.md (mục 11: 5 câu hỏi mở)."
+          ],
+          "files": [
+            "features/self-study/self-study.routes.ts",
+            "features/self-study/pages/test-player/test-player.ts",
+            "features/self-study/pages/test-result-overview/test-result-overview.ts",
+            "features/self-study/pages/test-result/test-result.ts",
+            "docs/pages/exam-taking-prd.md"
+          ]
+        },
+        {
+          "type": "added",
+          "text": "Danh sách đề: dải bài kiểm tra thịnh hành có ảnh bìa, màn bé hiện 2 cột thẻ",
+          "details": [
+            "24–25/11: gắn ảnh bìa cho dải thịnh hành (bộ 9 ảnh), màn hẹp hiện 2 cột thẻ và giữ danh sách môn; đặc tả docs/pages/tests-listing-feature.md + tests-listing-mobile.md."
+          ],
+          "files": [
+            "features/self-study/pages/tests/tests.html",
+            "features/home/pages/home-student/trending-tests/trending-tests.ts",
+            "docs/pages/tests-listing-feature.md",
+            "docs/pages/tests-listing-mobile.md"
+          ]
+        },
+        {
+          "type": "added",
+          "text": "Trang Hồ sơ cá nhân /onluyenv4/profile theo Figma 840-10173",
+          "details": [
+            "Banner hồ sơ, thẻ gói học tập có carousel, pop-up hồ sơ chi tiết (sửa tên/SĐT/ngày sinh/ảnh ≤ 1MB), chi tiết gói, đổi lớp; modal đổi mật khẩu restyle giữ luật kiểm cũ. Dữ liệu giữ trong ProfileStore, chưa nối API. Làm trên nhánh QLSP (QE31–QE37), vào master ở 561f70c5.",
+            "Tài liệu: docs/pages/profile.md."
+          ],
+          "files": [
+            "features/profile/profile.routes.ts",
+            "features/profile/pages/profile-page/profile-page.ts",
+            "core/services/profile.store.ts",
+            "layouts/main-layout/account-password-modal/account-password-modal.ts",
+            "onluyenv4.routes.ts",
+            "docs/pages/profile.md"
+          ]
+        },
+        {
+          "type": "changed",
+          "text": "Trang chủ học sinh: pop-up hướng dẫn 4 bước thay modal onboarding 5 màn; hero nền gradient",
+          "details": [
+            "26/11: hero nền gradient + 2 vòng tròn mờ theo file H_c_sinh_4.0.html.",
+            "01/12: onboarding-modal bị xoá, thay bằng onboarding-guide 4 bước theo file người dùng gửi."
+          ],
+          "files": [
+            "features/home/pages/home-student/onboarding-guide/onboarding-guide.ts",
+            "features/home/pages/home-student/home-student.ts",
+            "features/home/pages/home-student/home-hero/home-hero.ts"
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.11.0",
       "date": "2026-11-11",
       "olkit": "2.1.20",

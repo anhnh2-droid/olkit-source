@@ -1,134 +1,146 @@
 /**
- * Sinh BỘ ICON LÕI — `projects/olkit/src/lib/icon/core.icons.ts`.
+ * Guard BỘ ICON LÕI — `projects/olkit-icons/src/lib/icon/core.icons.ts`.
  *
- * Chạy:  npx tsx scripts/gen-core-icons.mjs          (ghi file)
- *        npx tsx scripts/gen-core-icons.mjs --check  (guard: file lõi còn đúng?)
+ * Chạy:  npx tsx scripts/gen-core-icons.mjs --check  (guard: icon thư viện tự vẽ có trong lõi?)
+ *        npx tsx scripts/gen-core-icons.mjs          (bổ sung icon còn thiếu vào lõi)
  *
  * ## Vì sao cần
  *
- * Component tự vẽ vài chục icon (mũi tên, ✕, ✓, kính lúp, lịch…). Trước đây
- * mỗi icon đó tra qua registry theo BỘ, nạp nguyên bộ: đo 2026-09-29 một app
- * chỉ có ô nhập + select + nút + alert tải 12,9 MB JS, 10,4 MB là bộ Solar.
- * Bộ lõi chép sẵn SVG của đúng các icon thư viện dùng (vài chục KB) vào bundle
- * chính; `OlIconService` tra nó trước, thấy thì không nạp bộ nào.
+ * Component tự vẽ vài chục icon (mũi tên, ✕, ✓, kính lúp, lịch…). App khách
+ * không đặt `registryLoader` như app docs, nên icon nào component dùng mà
+ * KHÔNG có trong `CORE_ICONS` (và component không tự `provideOlIcons`) thì
+ * hiện ô trống — không lỗi build, không lỗi lúc chạy, chỉ một cảnh báo console.
+ * App docs nạp đủ bốn bộ JSON nên không bao giờ thấy lỗi này.
  *
- * ## Vì sao CHÉP chuỗi SVG, không import hằng
+ * ## Đổi từ đợt tách gói `@edmicro/olkit-icons` (137de3eb, a600fe18)
  *
- * `scripts/gen-used-icons.js` ghi lại lần thử import hằng vào thư viện chính:
- * rollup (lúc build thư viện) giữ nguyên cả file nguồn 7,9 MB, bundle ban đầu
- * của docs vọt 564 KB → 11,4 MB. Chép chuỗi thì không kéo theo gì.
+ * Bản cũ SINH LẠI cả file từ `registries/<bộ>.registry.ts` và so từng byte.
+ * Từ khi tách gói, registry không còn, `core.icons.ts` được biên tập tay (khoá
+ * snake_case, thêm khoá `solar_*_linear`), và đường `projects/olkit/src/lib/icon`
+ * không còn — guard chết ENOENT mà không ai thấy. Nay guard kiểm điều thực sự
+ * quan trọng: mọi tên icon thư viện gọi đều TRA RA được theo đúng thuật toán của
+ * `OlIconService` chỉ với `CORE_ICONS` + icon component tự cấp
+ * (`provideOlIcons({...})` trong cùng file component). Chế độ ghi chỉ THÊM khoá
+ * thiếu (SVG lấy từ `collections/<bộ>.json`), không đụng khoá đang có.
  *
- * ## Tra tên y như lúc chạy
- *
- * Danh sách tên lấy từ `check-icons.js --lib-names` (bộ quét có mẫu thử). Mỗi
- * tên tra đúng thuật toán của `OlIconService.getIconSync`: bí danh
- * (`icon-aliases.ts`) thắng tuyệt đối; tên có tiền tố bộ chỉ tra bộ đó; tên
- * trần tra olkit → solar → mynaui → lucide.
+ * Danh sách lượt gọi lấy từ `check-icons.js --lib-calls` (bộ quét có mẫu thử);
+ * thuật toán tra ở `scripts/icon-tra-cuu.cjs`.
  */
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import prettier from 'prettier';
 
+const require = createRequire(import.meta.url);
+const {
+  BO,
+  dangKy,
+  docJsonBo,
+  tapKhoaLoi,
+  THU_MUC_ICON,
+  traDuoc,
+  ungVien,
+} = require('./icon-tra-cuu.cjs');
+
 const ROOT = process.cwd();
-const OUT = join(ROOT, 'projects/olkit/src/lib/icon/core.icons.ts');
+const OUT = join(THU_MUC_ICON, 'core.icons.ts');
 const CHECK = process.argv.includes('--check');
 
-const { ICON_ALIASES } = await import(join(ROOT, 'projects/olkit/src/lib/icon/icon-aliases.ts'));
-const REGISTRIES = {
-  olkit: (await import(join(ROOT, 'projects/olkit/src/lib/icon/registries/olkit.registry.ts')))
-    .OLKIT_ICONS_REGISTRY,
-  solar: (await import(join(ROOT, 'projects/olkit/src/lib/icon/registries/solar.registry.ts')))
-    .SOLAR_ICONS_REGISTRY,
-  mynaui: (await import(join(ROOT, 'projects/olkit/src/lib/icon/registries/mynaui.registry.ts')))
-    .MYNAUI_ICONS_REGISTRY,
-  lucide: (await import(join(ROOT, 'projects/olkit/src/lib/icon/registries/lucide.registry.ts')))
-    .LUCIDE_ICONS_REGISTRY,
-};
-const BARE_ORDER = ['olkit', 'solar', 'mynaui', 'lucide'];
-
-/** Đúng `OlIconService.getCollectionFromName` + `getIconSync`. */
-function resolveSvg(name) {
-  const norm = name.trim().toLowerCase();
-  const resolved = ICON_ALIASES[norm] || norm;
-  const hasAlias = resolved !== norm;
-  const prefix = ['solar', 'mynaui', 'olkit'].find((p) => norm.startsWith(p + ':'));
-  const order = prefix ? [prefix] : BARE_ORDER;
-  for (const set of order) {
-    const registry = REGISTRIES[set];
-    const getter = hasAlias ? registry[resolved] : registry[name] || registry[norm];
-    if (getter) return { norm, set, svg: getter() };
-  }
-  return null;
-}
-
-const names = JSON.parse(
-  execFileSync('node', ['scripts/check-icons.js', '--lib-names'], { encoding: 'utf8' }),
+const calls = JSON.parse(
+  execFileSync('node', ['scripts/check-icons.js', '--lib-calls'], { encoding: 'utf8' }),
 );
 // Đối chứng dương: tên thư viện chắc chắn dùng phải có mặt.
+const names = new Set(calls.map((c) => c.ten));
 for (const must of ['close', 'check', 'chevron-down', 'magnifer']) {
-  if (!names.includes(must)) {
+  if (!names.has(must)) {
     console.error(`SCRIPT HỎNG — danh sách tên thư viện thiếu "${must}".`);
     process.exit(2);
   }
 }
 
-const entries = [];
-const missing = [];
-for (const name of names) {
-  const hit = resolveSvg(name);
-  if (hit?.svg) entries.push(hit);
-  else missing.push(name);
-}
-if (missing.length) {
-  console.error(`HỎNG: ${missing.length} tên không tra ra SVG: ${missing.join(', ')}`);
-  process.exit(1);
+/** Khoá icon component tự cấp bằng `provideOlIcons({...})` trong file .ts của nó. */
+const provided = new Map();
+function providedKeys(file) {
+  const ts = join(ROOT, file.replace(/\.html$/, '.ts'));
+  if (provided.has(ts)) return provided.get(ts);
+  const keys = new Set();
+  if (existsSync(ts)) {
+    const src = readFileSync(ts, 'utf8');
+    for (const block of src.matchAll(/provideOlIcons\(\{([\s\S]*?)\}\)/g)) {
+      const names = [...block[1].matchAll(/^\s*(?:'([^']+)'|([A-Za-z_$][\w$]*))\s*[:,]/gm)].map(
+        (m) => m[1] ?? m[2],
+      );
+      dangKy(keys, names);
+    }
+  }
+  provided.set(ts, keys);
+  return keys;
 }
 
-const bySet = {};
-for (const e of entries) bySet[e.set] = (bySet[e.set] || 0) + 1;
-const body = entries
-  .sort((a, b) => a.norm.localeCompare(b.norm))
-  .map((e) => `  ${JSON.stringify(e.norm)}: ${JSON.stringify(e.svg)},`)
-  .join('\n');
+const core = tapKhoaLoi();
+const missing = new Map();
+for (const c of calls) {
+  if (traDuoc(c.ten, core) || traDuoc(c.ten, providedKeys(c.file))) continue;
+  if (!missing.has(c.ten)) missing.set(c.ten, []);
+  missing.get(c.ten).push(c.file);
+}
 
-const source = `/**
- * Bộ icon lõi — SVG của đúng các icon mà component trong thư viện tự vẽ.
- * Sinh tự động bởi scripts/gen-core-icons.mjs — đừng sửa tay.
- *
- * \`OlIconService\` tra bảng này TRƯỚC registry theo bộ: component chỉ dùng
- * icon lõi thì không tải bộ nào (bộ Solar 10 MB). Khoá là tên ĐÃ CHUẨN HOÁ
- * (chữ thường) mà component truyền vào, giá trị là SVG đã tra theo bí danh.
- *
- * ${entries.length} icon · ${Object.entries(bySet)
-   .map(([s, n]) => `${s} ${n}`)
-   .join(' · ')}
- */
-export const CORE_ICONS: Readonly<Record<string, string>> = {
-${body}
-};
-`;
-const formatted = await prettier.format(source, {
-  ...(await prettier.resolveConfig(OUT)),
-  filepath: OUT,
-});
+// Đối chứng dương cho bộ đọc `provideOlIcons`: đọc hỏng thì mọi icon tự cấp
+// thành "thiếu", hoặc tệ hơn, khoá rác lọt vào làm guard xanh giả.
+const selectKeys = providedKeys('projects/olkit/select/src/select.component.ts');
+if (!traDuoc('magnifier', selectKeys) || traDuoc('ten-icon-khong-co-that', selectKeys)) {
+  console.error('SCRIPT HỎNG — không đọc đúng `provideOlIcons({...})` của ol-select.');
+  process.exit(2);
+}
 
 if (CHECK) {
-  let current = '';
-  try {
-    current = readFileSync(OUT, 'utf8');
-  } catch {
-    /* chưa có file */
-  }
-  if (current !== formatted) {
+  if (missing.size) {
     console.error(
-      'KHÔNG ĐẠT: core.icons.ts lệch với tên icon thư viện đang dùng.\n' +
-        '  Sửa: npx tsx scripts/gen-core-icons.mjs',
+      `KHÔNG ĐẠT: ${missing.size} icon thư viện dùng nhưng app khách không tra ra (thiếu trong CORE_ICONS):`,
     );
+    for (const [ten, files] of missing)
+      console.error(`  ${ten}  ← ${[...new Set(files)].join(', ')}`);
+    console.error('  Sửa: npx tsx scripts/gen-core-icons.mjs  (thêm SVG từ collections/<bộ>.json)');
     process.exit(1);
   }
-  console.log(`ĐẠT: bộ lõi khớp ${entries.length} icon thư viện dùng.`);
-} else {
-  writeFileSync(OUT, formatted);
-  console.log(`Ghi ${OUT} — ${entries.length} icon · ${(formatted.length / 1024).toFixed(1)} KB`);
+  console.log(
+    `ĐẠT: ${names.size} tên icon thư viện dùng đều tra ra từ CORE_ICONS hoặc provideOlIcons cục bộ.`,
+  );
+  process.exit(0);
 }
+
+if (!missing.size) {
+  console.log('Lõi đã đủ — không ghi gì.');
+  process.exit(0);
+}
+
+/** Tìm SVG cho một tên trong bốn bộ JSON, theo thứ tự ứng viên của service. */
+const json = Object.fromEntries(BO.map((b) => [b, docJsonBo(b)]));
+function findSvg(ten) {
+  for (const cand of ungVien(ten)) {
+    const m = cand.match(/^(olkit|solar|mynaui|lucide)[:_](.+)$/);
+    const sets = m ? [m[1]] : BO;
+    const bare = (m ? m[2] : cand).replace(/-/g, '_');
+    for (const b of sets) if (json[b][bare]) return json[b][bare];
+  }
+  return null;
+}
+
+let src = readFileSync(OUT, 'utf8');
+const added = [];
+for (const ten of missing.keys()) {
+  const svg = findSvg(ten);
+  if (!svg) {
+    console.error(`HỎNG: "${ten}" không có trong bộ JSON nào — sửa tên ở component.`);
+    process.exit(1);
+  }
+  const key = ten.toLowerCase().replace(/[:\-]/g, '_');
+  src = src.replace(/\n\};\s*$/, `\n  ${JSON.stringify(key)}: ${JSON.stringify(svg)},\n};\n`);
+  added.push(key);
+}
+writeFileSync(
+  OUT,
+  await prettier.format(src, { ...(await prettier.resolveConfig(OUT)), filepath: OUT }),
+);
+console.log(`Thêm ${added.length} icon vào ${OUT}: ${added.join(', ')}`);

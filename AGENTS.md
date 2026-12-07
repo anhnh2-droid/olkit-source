@@ -12,6 +12,7 @@ This Angular workspace contains the documentation application in `src/` and the 
 - `npm run build:lib` packages the reusable library in `dist/olkit/`.
 - `npm test -- --watch=false` runs the Angular/Vitest test target once.
 - `npm run build:css` produces the minified library stylesheet.
+- Icon guards: `npm run check:icons` (ghost icon names), `check:icon-core` (every icon a library component draws resolves from `CORE_ICONS` or a local `provideOlIcons`), `check:icon-entries` (`projects/olkit-icons/<set>/` entries match `projects/olkit-icons/src/lib/icon/collections/<set>.json`, the source of truth). All three share the lookup in `scripts/icon-tra-cuu.cjs`, which mirrors `OlIconService` and the docs `registryLoader` — change it when either changes. Many other `check:*` scripts still read the pre-split path `projects/olkit/src/lib` and die with ENOENT.
 
 Run the relevant build before opening a pull request. Do not commit generated `dist/` or `.angular/` cache changes.
 
