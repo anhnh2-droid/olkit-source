@@ -24,7 +24,7 @@
       "label": "Cam kết chia sẻ học liệu",
       "description": "Trường đã ký cam kết chia sẻ học liệu lên Trục hay chưa",
       "kind": "flag",
-      "flag": true
+      "flag": false
     },
     {
       "id": "teacher-accounts",

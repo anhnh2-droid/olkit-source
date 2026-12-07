@@ -165,7 +165,7 @@ describe('MetricTable', () => {
   it('Diễn giải hiện ở cột 2, và lặp trong ô đầu để khối hẹp vẫn đọc được', () => {
     const el = render(METRICS.filter((m) => m.id === 'online-lessons'));
     const cells = cellsOf(dataRows(el)[0]!);
-    const text = 'Số tiết dạy trực tuyến đã diễn ra trong kỳ';
+    const text = 'Số tiết dạy trực tuyến đã diễn ra';
 
     expect(cells[1]?.textContent?.trim()).toBe(text);
     expect(cells[0]?.textContent).toContain(text);

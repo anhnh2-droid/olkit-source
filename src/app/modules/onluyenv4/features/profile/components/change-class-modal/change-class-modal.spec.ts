@@ -4,7 +4,7 @@ import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
 import { ChangeClassModal } from './change-class-modal';
 import { ProfileStore } from '../../../../core/services/profile.store';
 import { NotifyService } from '../../../../core/services/notify.service';
-import { PROFILE_USER } from '../../../../shared/models/profile-data';
+import { PROFILE_USER } from '../../../../core/data/profile-data';
 
 describe('ChangeClassModal', () => {
   let fixture: ComponentFixture<ChangeClassModal>;
@@ -26,10 +26,7 @@ describe('ChangeClassModal', () => {
     notify.success.mockReset();
     TestBed.configureTestingModule({
       imports: [ChangeClassModal],
-      providers: [
-        provideZonelessChangeDetection(),
-        { provide: NotifyService, useValue: notify },
-      ],
+      providers: [provideZonelessChangeDetection(), { provide: NotifyService, useValue: notify }],
     });
     TestBed.inject(ProfileStore).updateUser({ ...PROFILE_USER, avatarUrl: null });
     fixture = TestBed.createComponent(ChangeClassModal);

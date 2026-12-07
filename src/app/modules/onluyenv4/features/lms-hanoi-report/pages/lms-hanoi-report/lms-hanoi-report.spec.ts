@@ -25,7 +25,7 @@ describe('LmsHanoiReport', () => {
   it('đối chứng dương: dựng được màn, có tiêu đề và bảng 23 dòng', () => {
     const el = render().nativeElement as HTMLElement;
 
-    expect(el.querySelector('h1')?.textContent?.trim()).toBe('Trục LMS Hà Nội');
+    expect(el.querySelector('h1')?.textContent?.trim()).toBe('Báo cáo Trục LMS Hà Nội');
     expect(dataRows(el)).toHaveLength(23);
   });
 
@@ -45,11 +45,15 @@ describe('LmsHanoiReport', () => {
    * dải này là thứ duy nhất nói số đã cũ bao lâu. Mốc phải có GIỜ: Trục chụp
    * mỗi giờ, chỉ ghi ngày thì không biết đang xem ảnh nào.
    */
-  it('dải cập nhật hiện tên trường, quận và MỐC CẬP NHẬT kèm giờ', () => {
+  /**
+   * Tên quận đã ẩn khỏi dải (comment trong template, lần merge 2026-11-12) —
+   * chỉ còn tên trường + mốc cập nhật.
+   */
+  it('dải cập nhật hiện tên trường và MỐC CẬP NHẬT kèm giờ, không hiện quận', () => {
     const text = textOf();
 
     expect(text).toContain(LMS_SCHOOL.name);
-    expect(text).toContain(LMS_SCHOOL.district);
+    expect(text).not.toContain(`Quận ${LMS_SCHOOL.district}`);
     expect(text).toMatch(/Cập nhật \d{2}:\d{2} · \d{2}\/\d{2}\/\d{4}/);
   });
 

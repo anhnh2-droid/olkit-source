@@ -15,10 +15,8 @@ import { OlInput } from '@edmicro/olkit/input';
 import { OlModal } from '@edmicro/olkit/modal';
 import { ProfileStore } from '../../../../core/services/profile.store';
 import { NotifyService } from '../../../../core/services/notify.service';
-import {
-  MAX_AVATAR_BYTES,
-  profileInitials,
-} from '../../../../shared/models/profile-data';
+import { MAX_AVATAR_BYTES } from '../../../../shared/models/profile.types';
+import { profileInitials } from '../../../../shared/utils/profile-format';
 
 /**
  * Pop-up "Hồ sơ chi tiết" — mở khi bấm avatar trên trang Hồ sơ.
@@ -60,8 +58,7 @@ export class ProfileDetailModal {
   readonly avatarPreview = signal<string | null>(null);
   readonly nameError = signal('');
 
-  private readonly avatarFile =
-    viewChild<ElementRef<HTMLInputElement>>('avatarFile');
+  private readonly avatarFile = viewChild<ElementRef<HTMLInputElement>>('avatarFile');
 
   constructor() {
     this.reset();

@@ -4,7 +4,7 @@ import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
 import { ProfileDetailModal } from './profile-detail-modal';
 import { ProfileStore } from '../../../../core/services/profile.store';
 import { NotifyService } from '../../../../core/services/notify.service';
-import { PROFILE_USER } from '../../../../shared/models/profile-data';
+import { PROFILE_USER } from '../../../../core/data/profile-data';
 
 describe('ProfileDetailModal', () => {
   let fixture: ComponentFixture<ProfileDetailModal>;
@@ -12,12 +12,13 @@ describe('ProfileDetailModal', () => {
   const notify = { success: vi.fn(), error: vi.fn(), info: vi.fn(), warning: vi.fn() };
 
   const dialog = () => document.querySelector<HTMLElement>('[role="dialog"]');
-  const inputs = () =>
-    [...(dialog()?.querySelectorAll<HTMLInputElement>('input:not([type="file"])') ?? [])];
+  const inputs = () => [
+    ...(dialog()?.querySelectorAll<HTMLInputElement>('input:not([type="file"])') ?? []),
+  ];
   const button = (text: string) =>
-    [...(dialog()?.querySelectorAll('button') ?? [])].find((b) => b.textContent?.trim() === text) as
-      | HTMLButtonElement
-      | undefined;
+    [...(dialog()?.querySelectorAll('button') ?? [])].find(
+      (b) => b.textContent?.trim() === text,
+    ) as HTMLButtonElement | undefined;
   const render = async () => {
     fixture.detectChanges();
     await fixture.whenStable();
@@ -29,10 +30,7 @@ describe('ProfileDetailModal', () => {
     notify.error.mockReset();
     TestBed.configureTestingModule({
       imports: [ProfileDetailModal],
-      providers: [
-        provideZonelessChangeDetection(),
-        { provide: NotifyService, useValue: notify },
-      ],
+      providers: [provideZonelessChangeDetection(), { provide: NotifyService, useValue: notify }],
     });
     TestBed.inject(ProfileStore).updateUser({ ...PROFILE_USER, avatarUrl: null });
     fixture = TestBed.createComponent(ProfileDetailModal);

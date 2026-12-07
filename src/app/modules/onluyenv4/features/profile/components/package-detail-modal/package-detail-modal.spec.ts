@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { describe, expect, it, beforeEach, afterEach } from 'vitest';
 import { PackageDetailModal } from './package-detail-modal';
-import { STUDY_PACKAGES } from '../../../../shared/models/profile-data';
+import { STUDY_PACKAGES } from '../../../../core/data/profile-data';
 
 describe('PackageDetailModal', () => {
   let fixture: ComponentFixture<PackageDetailModal>;
