@@ -6,57 +6,16 @@
  * không lỗi lúc chạy, chỉ là một ô trống. Đã bắt được ba lần theo cách thủ công
  * (`close` ở ol-helper, `newspaper` ở docs toggle, `gift`/`cookie` ở banner).
  *
- * Tra trong `registries/` chứ KHÔNG phải `collections/`: collections khai hằng
- * SVG viết hoa, registry mới là bảng tra tên thật mà OlIconService dùng.
+ * Tra bằng `scripts/icon-tra-cuu.cjs` — chép đúng thuật toán của
+ * `OlIconService` và loader JSON của app docs. Từ đợt tách `@edmicro/olkit-icons`
+ * (137de3eb, a600fe18) không còn `registries/*.registry.ts` để đọc khoá; bản cũ
+ * đọc đường `projects/olkit/src/lib/icon/` nên chết ENOENT từ đó mà không ai thấy.
  */
 const fs = require('fs');
 const path = require('path');
+const { dangKy, tapKhoaDocs, traDuoc } = require('./icon-tra-cuu.cjs');
 
 const GOC = path.join(__dirname, '..');
-const THU_MUC_REGISTRY = path.join(GOC, 'projects/olkit/src/lib/icon/registries');
-const BANG_BI_DANH = path.join(GOC, 'projects/olkit/src/lib/icon/icon-aliases.ts');
-
-/** Mọi khoá tra được: khoá trần lẫn khoá có tiền tố bộ. */
-function docKhoaRegistry() {
-  const khoa = new Set();
-  for (const ten of fs.readdirSync(THU_MUC_REGISTRY)) {
-    if (!ten.endsWith('.registry.ts')) continue;
-    const noiDung = fs.readFileSync(path.join(THU_MUC_REGISTRY, ten), 'utf8');
-    for (const dong of noiDung.split('\n')) {
-      const m = dong.match(/^\s*(?:'([^']+)'|([A-Za-z_$][\w$-]*)):\s*\(\)\s*=>/);
-      if (m) khoa.add(m[1] ?? m[2]);
-    }
-  }
-  return khoa;
-}
-
-/**
- * Bí danh trong aliasMap cũng tra được, phải tính là hợp lệ.
- *
- * Bắt CẢ HAI cách viết khoá. Bản cũ chỉ khớp `'ten': …` có nháy, nên mọi khoá
- * viết trần (`check: 'lucide:check'`, `close: 'lucide:x'` — hợp lệ trong JS vì
- * không có dấu gạch nối) đều lọt. Đo 2026-09-17: regex cũ chạy trên file thật
- * bắt được **0 bí danh**, tức nhánh này chưa từng bảo vệ gì — `check` đã nằm
- * đó từ lâu mà guard vẫn xanh chỉ vì `check` cũng có trong registry.
- */
-function docBiDanh() {
-  const biDanh = new Set();
-  const noiDung = fs.readFileSync(BANG_BI_DANH, 'utf8');
-  const khoi = noiDung.match(/ICON_ALIASES[^{]*\{([\s\S]*?)\n\};/);
-  // `'ten-co-gach':` hoặc `tenTran:` — bỏ qua dòng trong chú thích.
-  for (const dong of khoi[1].split('\n')) {
-    const sach = dong.replace(/^\s*(\*|\/\/).*$/, '');
-    const m = sach.match(/^\s*(?:'([^']+)'|([A-Za-z_$][\w$]*))\s*:/);
-    if (m) biDanh.add(m[1] ?? m[2]);
-  }
-  // Đọc hỏng (đổi tên biến, dời file) trông giống hệt "không có bí danh" —
-  // bản trước trả Set rỗng im lặng, guard sẽ báo ma mọi `close`/`check`.
-  if (biDanh.size < 20) {
-    console.error(`SCRIPT HỎNG — chỉ đọc được ${biDanh.size} bí danh từ ${BANG_BI_DANH}.`);
-    process.exit(2);
-  }
-  return biDanh;
-}
 
 /**
  * Khoanh vùng nơi một tên icon có thể nằm. Quét `name:` trần là SAI: mảng
@@ -88,6 +47,12 @@ const ICON_MOI_THE_BINDING = /\[[a-zA-Z]*[iI]con(?:Name)?\]="'([a-z0-9][a-z0-9:-
 const KHOA_TS =
   /\b(?:icon|iconName|labelIconName|actionIcon|leftIcon|rightIcon)\s*:\s*'([a-z0-9][a-z0-9:-]*)'/g;
 /**
+ * Giá trị của `icon:` có thể là KÍCH THƯỚC icon chứ không phải tên: bảng
+ * `BREADCRUMB_SIZES` khai `{ icon: 'xs', separatorIcon: 'xs' }`. Không lọc thì
+ * guard báo ma `xs`/`sm`/`base`/`lg` trên mã đúng (đo 2026-12-07).
+ */
+const KICH_THUOC_ICON = new Set(['2xs', 'xs', 'sm', 'md', 'base', 'lg', 'xl', '2xl']);
+/**
  * **Bảng tra icon**: `const DEFAULT_ICONS: Record<AlertType, string> = { warning:
  * 'exclamation-circle', … }`. Ở đây KHOÁ là tên trạng thái, GIÁ TRỊ mới là tên
  * icon — ngược với `KHOA_TS`, nên nhánh này lọt lưới hoàn toàn.
@@ -107,6 +72,18 @@ const BANG_TRA_ICON = /\b\w*[iI][cC][oO][nN]\w*\s*:\s*Record<[^>]*>\s*=\s*\{([^}
 // `p*-`/`m*-`/`gap-`: bảng chỗ dành cho icon (`FIELD_ICON_RESERVE_*`) chứa class đệm.
 const BO_QUA_CLASS_CSS =
   /^(?:text|bg|border|ring|fill|stroke|shadow|outline|divide|from|to|via|p[xytrblse]?|m[xytrblse]?|gap)-/;
+/**
+ * Chỉ lấy chuỗi ở vị trí GIÁ TRỊ của bảng tra, không lấy khoá có nháy
+ * (`'share-zalo': …`) hay khoá tra bảng khác (`NAMES['list-details']`).
+ * Bản trước lấy mọi chuỗi trong khối nên báo ma `share-zalo`, `exam-bank`,
+ * `list-details`… ở onluyenv4 (đo 2026-12-07).
+ */
+function giaTriBangTra(khoi) {
+  const sach = khoi.replace(/\[\s*'[^']*'\s*\]/g, '[]');
+  return [...sach.matchAll(/:\s*'([a-z0-9][a-z0-9:-]*)'/g)]
+    .map((c) => c[1])
+    .filter((t) => !BO_QUA_CLASS_CSS.test(t));
+}
 /**
  * Giá trị MẶC ĐỊNH của một input tên icon. Nhánh này lọt lưới ở bản trước:
  * `ol-alert-dialog` khai `icon = input<string>('danger-triangle')` mà guard vẫn
@@ -230,22 +207,48 @@ function quet(thuMuc, ketQua) {
     }
     for (const mau of [KHOA_TS, MAC_DINH_INPUT, MAC_DINH_SIGNAL]) {
       for (const m of noiDung.matchAll(mau)) {
+        if (mau === KHOA_TS && KICH_THUOC_ICON.has(m[1])) continue;
         ketQua.push({ ten: m[1], file, dong: noiDung.slice(0, m.index).split('\n').length });
       }
     }
     for (const m of noiDung.matchAll(BANG_TRA_ICON)) {
       const dong = noiDung.slice(0, m.index).split('\n').length;
-      for (const c of m[1].matchAll(/'([a-z0-9][a-z0-9:-]*)'/g)) {
-        if (BO_QUA_CLASS_CSS.test(c[1])) continue;
-        ketQua.push({ ten: c[1], file, dong });
-      }
+      for (const ten of giaTriBangTra(m[1])) ketQua.push({ ten, file, dong });
     }
     quetBieuThuc(noiDung, file, ketQua);
   }
 }
 
-const hopLe = docKhoaRegistry();
-for (const b of docBiDanh()) hopLe.add(b);
+const tapKhoa = tapKhoaDocs();
+/**
+ * Icon app TỰ đăng ký (`inject(OlIconService).register(X)` / `provideOlIcons(X)`)
+ * khai trong bảng `export const X: Record<string, string> = { 'report:book': … }`
+ * ở các file `*.icons.ts` của `src/app` — vd `report:*` chép SVG từ Figma ở
+ * onluyenv4. Tên đó tra được lúc chạy, guard phải tính là hợp lệ.
+ */
+function docBangIconCuaApp(thuMuc, ra) {
+  for (const muc of fs.readdirSync(thuMuc, { withFileTypes: true })) {
+    const p = path.join(thuMuc, muc.name);
+    if (muc.isDirectory()) docBangIconCuaApp(p, ra);
+    else if (muc.name.endsWith('.icons.ts')) {
+      const nd = fs.readFileSync(p, 'utf8');
+      for (const b of nd.matchAll(
+        /export const \w+\s*:\s*Record<string,\s*string>\s*=\s*\{([^}]*)\}/g,
+      )) {
+        for (const k of b[1].matchAll(/^\s*(?:'([^']+)'|([A-Za-z_$][\w$]*))\s*:/gm))
+          ra.push(k[1] ?? k[2]);
+      }
+    }
+  }
+  return ra;
+}
+const tenAppDangKy = docBangIconCuaApp(path.join(GOC, 'src/app'), []);
+if (!tenAppDangKy.includes('report:book')) {
+  console.error('SCRIPT HỎNG — không đọc được bảng icon app tự đăng ký (thiếu `report:book`).');
+  process.exit(2);
+}
+dangKy(tapKhoa, tenAppDangKy);
+const hopLe = { has: (ten) => traDuoc(ten, tapKhoa), size: tapKhoa.size };
 
 /**
  * ĐỐI CHỨNG DƯƠNG. Không có nó thì registry đọc hỏng (0 khoá) và script sẽ
@@ -280,6 +283,9 @@ const MAU_THU = `
     danger: 'ten-icon-khong-co-that-l',
   };
   const FIELD_ICON_RESERVE_START: Record<FieldSize, string> = { sm: 'ps-8.5', base: 'ps-9' };
+  const MENU_ICONS: Record<Action, string> = {
+    'khoa-bang-khong-phai-icon': NAMES['khoa-tra-khong-phai-icon'],
+  };
 `;
 const thuKetQua = [];
 {
@@ -295,10 +301,7 @@ const thuKetQua = [];
     for (const m of MAU_THU.matchAll(mau)) thuKetQua.push({ ten: m[1], file: '(mẫu thử)' });
   }
   for (const m of MAU_THU.matchAll(BANG_TRA_ICON)) {
-    for (const c of m[1].matchAll(/'([a-z0-9][a-z0-9:-]*)'/g)) {
-      if (BO_QUA_CLASS_CSS.test(c[1])) continue;
-      thuKetQua.push({ ten: c[1], file: '(mẫu thử)' });
-    }
+    for (const ten of giaTriBangTra(m[1])) thuKetQua.push({ ten, file: '(mẫu thử)' });
   }
 }
 const batDuoc = new Set(thuKetQua.map((g) => g.ten));
@@ -327,19 +330,33 @@ if (batDuoc.has('ps-9')) {
   process.exit(2);
 }
 
+if (batDuoc.has('khoa-bang-khong-phai-icon') || batDuoc.has('khoa-tra-khong-phai-icon')) {
+  console.error('SCRIPT HỎNG — nhặt khoá của bảng tra icon làm tên icon.');
+  process.exit(2);
+}
+
 if (batDuoc.has('ten-cot-khong-phai-icon')) {
   console.error('SCRIPT HỎNG — nhặt cả chuỗi làm vế so sánh, sẽ báo ma trên mã đúng.');
   process.exit(2);
 }
 
 const luotGoi = [];
-quet(path.join(GOC, 'projects/olkit/src'), luotGoi);
+// Thư viện tách secondary entry (f8dbd35a): component ở `projects/olkit/<entry>/`;
+// component icon ở gói riêng `projects/olkit-icons/src/`.
+quet(path.join(GOC, 'projects/olkit'), luotGoi);
+quet(path.join(GOC, 'projects/olkit-icons/src'), luotGoi);
 
 /**
  * `--lib-names`: in tên icon mà CHÍNH THƯ VIỆN dùng (đã qua mẫu thử ở trên),
  * cho `scripts/gen-core-icons.mjs` đóng gói sẵn — component tự vẽ icon mà không
  * phải tải cả bộ 10 MB. Chỉ lấy tên có thật trong registry.
  */
+if (process.argv.includes('--lib-calls')) {
+  // Như `--lib-names` nhưng giữ FILE từng lượt gọi — gen-core-icons cần biết
+  // component nào tự cấp icon bằng `provideOlIcons({...})` cục bộ.
+  process.stdout.write(JSON.stringify(luotGoi.filter((g) => hopLe.has(g.ten))));
+  process.exit(0);
+}
 if (process.argv.includes('--lib-names')) {
   const ten = [...new Set(luotGoi.map((g) => g.ten))].filter((t) => hopLe.has(t)).sort();
   if (ten.length < 20) {

@@ -84,6 +84,11 @@ dưới nhãn nổi (sm/base), cả cụm bị đẩy xuống ~3px theo chip. Gi
 phím bị ô chọn bắt (mở danh sách) nên không gỡ được chip bằng bàn phím. Giờ
 phím từ nút bên trong ô để nút tự xử lý.
 
+**`@edmicro/olkit-icons/olkit` — `olkit_moon` lệch bản docs.** File entry
+`olkit/collections/moon.ts` còn bản tô đặc cũ, trong khi `collections/olkit.json`
+(nguồn của trang /icons và bộ lõi) đã là bản nét. Giờ entry chép lại từ JSON;
+guard `npm run check:icon-entries` gác cả bốn bộ (13.895 file entry + barrel).
+
 ---
 
 ## 2.1.27 — 2026-11-27

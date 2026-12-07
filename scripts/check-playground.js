@@ -102,6 +102,10 @@ const NGUONG = {
   // còn minDate · maxDate · daysDisabled · datesDisabled · datesEnabled là dữ
   // liệu miền hợp lệ. Trang đã có ví dụ riêng cho từng cái.
   'datepicker-doc': 6,
+  // Hai mảng dữ liệu (cha · con, nối bằng `parentKey`) và `value` là model hai
+  // chiều — không dựng được bằng ô điều khiển. Playground dùng dữ liệu tĩnh có
+  // sẵn trong trang; ví dụ cơ bản bên dưới nối `[(value)]` (thêm 2026-12-07).
+  'cascade-select-doc': 3,
 };
 
 const doc = (p) => fs.readFileSync(p, 'utf8');
