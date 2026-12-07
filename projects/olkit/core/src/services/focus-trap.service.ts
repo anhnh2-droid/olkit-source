@@ -272,11 +272,28 @@ export class OlFocusTrapService {
    * `drawer-overlays.spec.ts` (a3): trước khi sửa focus về nút "Đóng".
    *
    * `preventDefault()` nghĩa là trình duyệt sẽ không dời focus, tức bước Tab
-   * này đã xong — bẫy chỉ cần lo những lần Tab trình duyệt sắp tự đi.
+   * này đã xong — bẫy BỎ bước vòng đầu–cuối.
+   *
+   * Nhưng vẫn giữ lưới chặn "focus đã ra ngoài bẫy". `nextFocusableAfter()`
+   * của `ol-dropdown`/`ol-popover` quét CẢ `document.body`: trigger là phần
+   * tử cuối của ngăn kéo/modal mà trang còn phần tử focus được nằm sau
+   * `<ol-drawer>` trong DOM, thì Tab ở mục cuối menu đưa focus RA NGOÀI bẫy.
+   * Lớp con dời focus đồng bộ trong handler của nó, trước khi sự kiện nổi tới
+   * `document`, nên lúc này `activeElement` đã là phần tử mới — ở ngoài thì
+   * kéo về đầu (Tab) hoặc cuối (Shift+Tab). Spec: `focus-trap-child-tab.spec.ts`, `drawer-overlays.spec.ts` (a5),
+   * `modal-dropdown-tab.spec.ts`.
    */
   private handleKeyDown = (event: KeyboardEvent): void => {
     if (event.key !== 'Tab' || !this.trapElement) return;
-    if (event.defaultPrevented) return;
+    if (event.defaultPrevented) {
+      if (this.isLogicallyInside(document.activeElement)) return;
+      this.updateFocusableElements();
+      const target = event.shiftKey
+        ? this.focusableElements[this.focusableElements.length - 1]
+        : this.focusableElements[0];
+      target?.focus();
+      return;
+    }
 
     this.updateFocusableElements();
 

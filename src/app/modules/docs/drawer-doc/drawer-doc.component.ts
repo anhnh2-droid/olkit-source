@@ -69,8 +69,8 @@ export class DrawerDocComponent {
   readonly formHtml = `<!-- Biểu mẫu: KHÔNG đóng khi lỡ bấm ra ngoài — tắt closeOnBackdrop,
      để closeOnClickOutside mặc định (false). Esc và nút Huỷ vẫn đóng. -->
 <ol-drawer
-  #nganKeo
-  [(isOpen)]="mo"
+  #drawer
+  [(isOpen)]="open"
   placement="right"
   size="lg"
   ariaLabel="Thêm học sinh vào lớp"
@@ -83,17 +83,18 @@ export class DrawerDocComponent {
 
     <!-- Panel của select/datepicker/dropdown treo ra body (appendTo mặc định):
          bấm vào panel không bị coi là bấm ra ngoài ngăn kéo, Esc đóng panel trước. -->
-    <ol-select label="Môn đăng ký" [options]="monHoc" [multiple]="true" [(value)]="mon" />
-    <ol-datepicker label="Ngày sinh" [(value)]="ngaySinh" />
+    <ol-select label="Môn đăng ký" [options]="subjectOptions" [multiple]="true" [(value)]="subjects" />
+    <ol-datepicker label="Ngày sinh" [(value)]="birthday" />
   </div>
 
   <ol-drawer-footer layout="three-buttons">
-    <ol-button color="tertiary" (btnClick)="nganKeo.close()">Huỷ</ol-button>
+    <ol-button color="tertiary" (btnClick)="drawer.close()">Huỷ</ol-button>
     <ol-dropdown label="Thêm" placement="top-start">
-      <ol-dropdown-item label="Lưu và thêm tiếp" (itemClick)="luuVaThemTiep()" />
-      <ol-dropdown-item label="Lưu nháp" (itemClick)="luuNhap()" />
+      <ol-dropdown-item label="Lưu và thêm tiếp" (itemClick)="saveAndAddNext()" />
+      <ol-dropdown-item label="Lưu nháp" (itemClick)="saveDraft()" />
     </ol-dropdown>
-    <ol-button color="brand" (btnClick)="luu()">Lưu</ol-button>
+    <!-- close() chứ không open.set(false): (closed) vẫn bắn như khi đóng bằng Esc. -->
+    <ol-button color="brand" (btnClick)="save(); drawer.close()">Lưu</ol-button>
   </ol-drawer-footer>
 </ol-drawer>`;
 
@@ -106,23 +107,37 @@ import { OlInput } from '@edmicro/olkit/input';
 import { OlSelect, type SelectOption } from '@edmicro/olkit/select';
 
 @Component({
-  selector: 'app-vi-du',
+  selector: 'app-drawer-form-example',
   standalone: true,
   imports: [
     OlDrawer, OlDrawerHeader, OlDrawerFooter, OlButton,
     OlInput, OlSelect, OlDatepicker, OlDropdown, OlDropdownItem,
   ],
-  templateUrl: './vi-du.component.html',
+  templateUrl: './drawer-form-example.component.html',
 })
-export class ViDuComponent {
-  readonly mo = signal(false);
-  readonly mon = signal<string[]>([]);
-  readonly ngaySinh = signal<Date | null>(null);
-  readonly monHoc: SelectOption[] = [
+export class DrawerFormExampleComponent {
+  readonly open = signal(false);
+  readonly subjects = signal<string[]>([]);
+  readonly birthday = signal<Date | null>(null);
+  readonly subjectOptions: SelectOption[] = [
     { label: 'Toán', value: 'toan' },
     { label: 'Ngữ văn', value: 'van' },
     { label: 'Tiếng Anh', value: 'anh' },
   ];
+
+  save(): void {
+    // Gửi biểu mẫu lên máy chủ.
+  }
+
+  saveDraft(): void {
+    // Lưu nháp, ngăn kéo vẫn mở để điền tiếp.
+  }
+
+  saveAndAddNext(): void {
+    this.save();
+    this.subjects.set([]);
+    this.birthday.set(null);
+  }
 }`;
 
   // ── 5. Ngăn kéo bắt buộc hoàn tất ────────────────────────────────
@@ -362,13 +377,14 @@ export class ViDuComponent {
       type: 'input<boolean>',
       default: 'false',
       description:
-        'Bấm ra ngoài panel thì đóng, kể cả khi `backdrop=false` (nền mờ cũng tính là ngoài). Bấm vào panel select/datepicker/dropdown mở từ trong ngăn kéo (treo ra body) KHÔNG tính là ngoài. Biểu mẫu nên để `false` kèm `[closeOnBackdrop]="false"` để không mất dữ liệu khi lỡ bấm nền.',
+        'Bấm ra ngoài panel thì đóng, kể cả khi `backdrop=false` (nền mờ cũng tính là ngoài). Bấm vào panel select/datepicker/dropdown mở từ trong ngăn kéo (treo ra body) KHÔNG tính là ngoài. Giới hạn: lớp mở sau ngăn kéo mà không khai vùng bấm với ngăn xếp (`ol-select`, modal/alert-dialog khai báo ngoài ngăn kéo) thì cú bấm ra ngoài có thể đóng cả ngăn kéo cùng lượt. Biểu mẫu nên để `false` kèm `[closeOnBackdrop]="false"` để không mất dữ liệu khi lỡ bấm nền.',
     },
     {
       name: 'closeOnEscape',
       type: 'input<boolean>',
       default: 'true',
-      description: 'Nhấn phím Esc thì đóng.',
+      description:
+        'Nhấn phím Esc thì đóng. Tắt thì Esc không bị ngăn kéo nuốt: đi tiếp tới lớp nhận Esc bên dưới hoặc handler của trang.',
     },
     {
       name: 'showClose',

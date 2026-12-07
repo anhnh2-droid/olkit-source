@@ -71,6 +71,12 @@ export class OlDrawer {
    * `[closeOnBackdrop]="false"` — lỡ tay bấm ra ngoài là mất dữ liệu đang
    * điền dở. Bật thì nền mờ cũng tính là "ngoài", kể cả khi
    * `closeOnBackdrop=false`.
+   *
+   * Giới hạn: chỉ lớp con CÓ khai vùng bấm với ngăn xếp (vd `ol-datepicker`)
+   * mới được bóc trước. Lớp mở sau ngăn kéo mà không khai — `ol-select` (tự
+   * nghe click), modal/alert-dialog khai báo NGOÀI ngăn kéo — thì cú bấm ra
+   * ngoài có thể đóng luôn cả ngăn kéo cùng lượt, hoặc bấm vào trong modal đó
+   * bị tính là "ngoài" ngăn kéo. Thêm một lý do để biểu mẫu giữ `false`.
    */
   readonly closeOnClickOutside = input<boolean>(false);
 
@@ -109,33 +115,28 @@ export class OlDrawer {
      * ngăn kéo rồi nhấn Escape là mất cả hai.
      */
     effect((onCleanup) => {
-      const escape = this.closeOnEscape();
-      const outside = this.closeOnClickOutside();
-      if (!this.isOpen() || (!escape && !outside)) return;
+      if (!this.isOpen()) return;
 
       /**
        * MỘT lớp trong ngăn xếp cho cả Escape lẫn click-ngoài, để thứ tự lớp
-       * đúng với cả hai. Ngăn xếp gọi `close` của lớp cho cả hai đường, nên
-       * phải biết lần gọi này từ đâu: ngăn xếp click LUÔN hỏi `contains()`
-       * ngay trước khi gọi `close()` cùng lớp (đồng bộ, trong cùng sự kiện),
-       * còn ngăn xếp Escape không bao giờ hỏi. Cờ `outsideClick` ghi lại câu
-       * trả lời gần nhất và bị tiêu ngay trong `close` — `closeOnEscape=false`
-       * mà `closeOnClickOutside=true` thì Escape không đóng được ngăn kéo.
+       * đúng với cả hai. Effect CHỈ phụ thuộc `isOpen()`: hai cờ được hỏi
+       * qua hàm mỗi lần có phím/cú bấm. Bản trước đọc cờ trong effect, nên
+       * đổi `closeOnEscape` khi lịch con đang mở làm effect gỡ rồi đăng ký
+       * lại ngăn kéo — lên TRÊN lịch, Escape kế tiếp đóng ngăn kéo trước.
+       *
+       * Lớp luôn đăng ký khi mở, kể cả khi cả hai cờ tắt: lớp không nhận
+       * Escape bị ngăn xếp bỏ qua (phím đi tiếp tới trang), lớp không nhận
+       * click-ngoài cũng vậy. Ngăn xếp chỉ gọi `close` khi lớp nhận đường
+       * tương ứng, nên `close` không cần đoán lần gọi từ đâu.
        */
-      let outsideClick = false;
-      const contains = outside
-        ? (target: EventTarget | null) => {
-            const inside = this.ownsTarget(target);
-            outsideClick = !inside;
-            return inside;
-          }
-        : undefined;
-
-      const release = this.overlayContainer.register(() => {
-        const fromClick = outsideClick;
-        outsideClick = false;
-        if (fromClick || escape) this.close();
-      }, contains);
+      const release = this.overlayContainer.register(
+        () => this.close(),
+        (target) => this.ownsTarget(target),
+        {
+          escape: () => this.closeOnEscape(),
+          clickOutside: () => this.closeOnClickOutside(),
+        },
+      );
       onCleanup(release);
     });
 

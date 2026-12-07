@@ -48,12 +48,22 @@ ra ngoài panel là đóng, kể cả khi `backdrop=false`; nền mờ cũng tí
 kể cả khi `closeOnBackdrop=false`. Bấm vào panel `ol-select`, `ol-datepicker`,
 `ol-dropdown`… mở từ trong ngăn kéo (treo ra `.ol-overlay-container`) KHÔNG
 tính là ngoài. Lớp con có khai vùng bấm (vd `ol-datepicker`) đang mở thì cú bấm
-ngoài đầu tiên chỉ đóng lớp con. `closeOnEscape=false` vẫn chặn Escape khi bật
-cờ này.
+ngoài đầu tiên chỉ đóng lớp con. Bật cờ này cùng `closeOnEscape=false` thì
+Escape không đóng ngăn kéo và cũng không bị ngăn kéo nuốt: phím đi tiếp tới lớp
+nhận Escape bên dưới hoặc handler `(keydown.escape)`/`document` của trang. Đổi
+hai cờ khi ngăn kéo đang mở không làm sai thứ tự lớp (lớp con mở sau vẫn đóng
+trước).
 
-Ngăn kéo chứa **biểu mẫu** nên để `closeOnClickOutside` là `false` và đặt
-thêm `[closeOnBackdrop]="false"` — lỡ bấm ra ngoài là mất dữ liệu đang điền.
-Ví dụ "Biểu mẫu trong ngăn kéo" ở trang `/drawer` dùng đúng cấu hình này.
+Giới hạn: lớp mở sau ngăn kéo mà không khai vùng bấm với ngăn xếp (`ol-select`,
+modal/alert-dialog khai báo ngoài ngăn kéo) thì cú bấm ra ngoài có thể đóng cả
+ngăn kéo cùng lượt. Ngăn kéo chứa **biểu mẫu** nên để `closeOnClickOutside` là
+`false` và đặt thêm `[closeOnBackdrop]="false"` — lỡ bấm ra ngoài là mất dữ
+liệu đang điền. Ví dụ "Biểu mẫu trong ngăn kéo" ở trang `/drawer` dùng đúng cấu
+hình này.
+
+**`OlOverlayContainer.register()` — tham số thứ ba `options`** (`escape`,
+`clickOutside`, đều là hàm hỏi lại mỗi lần): lớp trả `false` bị ngăn xếp bỏ
+qua cho đường tương ứng thay vì nuốt sự kiện.
 
 ### Thay đổi
 
@@ -100,8 +110,10 @@ phím từ nút bên trong ô để nút tự xử lý.
 **Bẫy focus (`ol-drawer`, `ol-modal`…) — một phím Tab đi hai bước.** Tab ở mục
 cuối menu `ol-dropdown` đặt trong ngăn kéo/hộp thoại: dropdown đã đưa focus
 sang phần tử ngay sau nút trigger, nhưng nếu đó là phần tử cuối của bẫy (nút
-"Lưu" ở chân) thì bẫy lại vòng focus về nút ✕ ở đầu. Giờ bẫy bỏ qua phím Tab đã
-bị lớp con `preventDefault()`.
+"Lưu" ở chân) thì bẫy lại vòng focus về nút ✕ ở đầu. Giờ phím Tab đã bị lớp
+con `preventDefault()` thì bẫy không vòng đầu–cuối nữa, nhưng vẫn kéo focus về
+(đầu khi Tab, cuối khi Shift+Tab) nếu lớp con đã đưa nó ra ngoài bẫy — trigger
+là phần tử cuối của ngăn kéo/hộp thoại và trang còn phần tử sau đó.
 
 **`ol-drawer` — `size="lg"`/`"xl"` bị cắt mép trên màn hẹp.** `lg` rộng 384px,
 màn 375px thì panel thò ra mép trái 9px, nhãn và ô nhập bị cắt. Giờ panel không

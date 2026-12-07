@@ -46,7 +46,7 @@ import {
     OlDropdownItem,
   ],
   template: `
-    <button type="button" id="ngoai">Ngoài ngăn kéo</button>
+    <button type="button" id="outside">Ngoài ngăn kéo</button>
     <ol-drawer
       [(isOpen)]="open"
       placement="right"
@@ -60,15 +60,15 @@ import {
       <ol-drawer-header heading="Thêm học sinh" />
       <div class="space-y-3">
         <ol-input label="Họ tên" />
-        <ol-select label="Môn" [options]="opts" [multiple]="true" [(value)]="mon" />
-        <ol-datepicker label="Ngày sinh" [(value)]="ngay" />
+        <ol-select label="Môn" [options]="opts" [multiple]="true" [(value)]="subjects" />
+        <ol-datepicker label="Ngày sinh" [(value)]="birthday" />
         <ol-dropdown label="Thao tác">
           <ol-dropdown-item label="Sao chép" />
           <ol-dropdown-item label="Đặt lại" />
         </ol-dropdown>
       </div>
       <ol-drawer-footer>
-        <button type="button" id="luu">Lưu</button>
+        <button type="button" id="save">Lưu</button>
       </ol-drawer-footer>
     </ol-drawer>
   `,
@@ -84,8 +84,8 @@ class FormDrawerHost {
     { label: 'Vật lí', value: 'li' },
     { label: 'Hoá học', value: 'hoa' },
   ];
-  readonly mon = signal<string[]>([]);
-  readonly ngay = signal<Date | null>(null);
+  readonly subjects = signal<string[]>([]);
+  readonly birthday = signal<Date | null>(null);
 }
 
 /** Chờ `setTimeout` (select đưa focus vào ô tìm) rồi cho effect chạy xong. */
@@ -206,7 +206,7 @@ describe('OlDrawer — biểu mẫu có lớp nổi treo ra body', () => {
       await settle();
 
       expect(enter.defaultPrevented).toBe(true);
-      expect(host.mon()).toEqual(['toan', 'li']);
+      expect(host.subjects()).toEqual(['toan', 'li']);
       expect(select().isOpen()).toBe(true);
       expect(drawer().isOpen()).toBe(true);
       // Focus vẫn ở select (combobox hoặc ô tìm bên trong), không về nút đầu ngăn kéo.
@@ -245,13 +245,13 @@ describe('OlDrawer — biểu mẫu có lớp nổi treo ra body', () => {
 
       expect(ev.defaultPrevented).toBe(true);
       expect(dropdown().isOpen()).toBe(false);
-      expect(document.activeElement?.id).toBe('luu');
+      expect(document.activeElement?.id).toBe('save');
       expect(drawer().isOpen()).toBe(true);
     });
 
     it('a4: đối chứng — focus rơi ra ngoài ngăn kéo thì Tab vẫn bị kéo về', async () => {
       await setup();
-      (root().querySelector('#ngoai') as HTMLElement).focus();
+      (root().querySelector('#outside') as HTMLElement).focus();
 
       const ev = press('Tab');
 
@@ -271,7 +271,7 @@ describe('OlDrawer — biểu mẫu có lớp nổi treo ra body', () => {
       await click(option('Vật lí'));
       await click(option('Hoá học'));
 
-      expect(host.mon()).toEqual(['li', 'hoa']);
+      expect(host.subjects()).toEqual(['li', 'hoa']);
       expect(drawer().isOpen()).toBe(true);
     });
 
@@ -281,7 +281,7 @@ describe('OlDrawer — biểu mẫu có lớp nổi treo ra body', () => {
 
       await click(dayButton(10));
 
-      expect(host.ngay()?.getDate()).toBe(10);
+      expect(host.birthday()?.getDate()).toBe(10);
       expect(datepicker().isOpen()).toBe(false);
       expect(drawer().isOpen()).toBe(true);
     });
@@ -337,6 +337,26 @@ describe('OlDrawer — biểu mẫu có lớp nổi treo ra body', () => {
       menuItems()[0].focus();
       await escTwice(() => dropdown().isOpen());
     });
+
+    /**
+     * Đổi cờ khi lớp con đang mở. Bản trước đọc cờ trong effect đăng ký nên
+     * effect chạy lại: gỡ ngăn kéo khỏi ngăn xếp rồi đăng ký lại — lên TRÊN
+     * lịch, Esc lần một đóng ngăn kéo, lịch mồ côi.
+     */
+    it('c4: lịch đang mở, đổi closeOnEscape/closeOnClickOutside — Esc vẫn đóng lịch trước', async () => {
+      await setup();
+      await openDatepicker();
+
+      host.closeOnEscape.set(false);
+      await settle();
+      host.closeOnEscape.set(true);
+      host.closeOnClickOutside.set(true);
+      await settle();
+      expect(datepicker().isOpen()).toBe(true);
+
+      dayButton(10)!.focus();
+      await escTwice(() => datepicker().isOpen());
+    });
   });
 
   // ── closeOnClickOutside ─────────────────────────────────────────────
@@ -346,7 +366,7 @@ describe('OlDrawer — biểu mẫu có lớp nổi treo ra body', () => {
       await setup({ backdrop: false });
       expect(drawer().closeOnClickOutside()).toBe(false);
 
-      await click(root().querySelector('#ngoai'));
+      await click(root().querySelector('#outside'));
       await click(document.body);
 
       expect(drawer().isOpen()).toBe(true);
@@ -357,7 +377,7 @@ describe('OlDrawer — biểu mẫu có lớp nổi treo ra body', () => {
       let closedCount = 0;
       drawer().closed.subscribe(() => closedCount++);
 
-      await click(root().querySelector('#ngoai'));
+      await click(root().querySelector('#outside'));
 
       expect(drawer().isOpen()).toBe(false);
       expect(closedCount).toBe(1);
@@ -365,7 +385,7 @@ describe('OlDrawer — biểu mẫu có lớp nổi treo ra body', () => {
 
     it('true: bấm bên trong ngăn kéo — không đóng', async () => {
       await setup({ backdrop: false, closeOnClickOutside: true });
-      await click(root().querySelector('#luu'));
+      await click(root().querySelector('#save'));
       await click(drawerPanel());
       expect(drawer().isOpen()).toBe(true);
     });
@@ -378,7 +398,7 @@ describe('OlDrawer — biểu mẫu có lớp nổi treo ra body', () => {
 
       await click(opt);
 
-      expect(host.mon()).toEqual(['toan']);
+      expect(host.subjects()).toEqual(['toan']);
       expect(drawer().isOpen()).toBe(true);
     });
 
@@ -386,7 +406,7 @@ describe('OlDrawer — biểu mẫu có lớp nổi treo ra body', () => {
       await setup({ backdrop: false, closeOnClickOutside: true });
       await openDatepicker();
       await click(dayButton(10));
-      expect(host.ngay()?.getDate()).toBe(10);
+      expect(host.birthday()?.getDate()).toBe(10);
       expect(drawer().isOpen()).toBe(true);
     });
 
@@ -415,6 +435,59 @@ describe('OlDrawer — biểu mẫu có lớp nổi treo ra body', () => {
       expect(drawer().isOpen()).toBe(false);
     });
 
+    /**
+     * Ngăn kéo ở trong ngăn xếp (vì click-ngoài) nhưng không nhận Esc. Bản
+     * trước listener Escape của ngăn xếp vẫn coi nó là lớp trên cùng:
+     * `preventDefault` + `stopPropagation` ở pha capture — phím chết, handler
+     * `(keydown.escape)` trong ngăn kéo và listener `document` của trang không
+     * nhận được gì.
+     */
+    it('true + closeOnEscape=false: Esc đi tới handler trong ngăn kéo và document, không bị chặn', async () => {
+      await setup({ backdrop: false, closeOnClickOutside: true });
+      host.closeOnEscape.set(false);
+      await settle();
+
+      const input = root().querySelector<HTMLInputElement>('ol-input input')!;
+      let inputHeard = 0;
+      let documentHeard = 0;
+      const onInput = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') inputHeard++;
+      };
+      const onDocument = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') documentHeard++;
+      };
+      input.addEventListener('keydown', onInput);
+      document.addEventListener('keydown', onDocument);
+      try {
+        input.focus();
+        const ev = press('Escape');
+        await settle();
+
+        expect(ev.defaultPrevented).toBe(false);
+        expect(inputHeard).toBe(1);
+        expect(documentHeard).toBe(1);
+        expect(drawer().isOpen()).toBe(true);
+      } finally {
+        input.removeEventListener('keydown', onInput);
+        document.removeEventListener('keydown', onDocument);
+      }
+    });
+
+    it('true + closeOnEscape=false, lịch con đang mở: Esc vẫn đóng lịch (lớp không nhận Esc bị bỏ qua)', async () => {
+      await setup({ backdrop: false, closeOnClickOutside: true });
+      host.closeOnEscape.set(false);
+      await settle();
+      await openDatepicker();
+      dayButton(10)!.focus();
+
+      const ev = press('Escape');
+      await settle();
+
+      expect(ev.defaultPrevented).toBe(true);
+      expect(datepicker().isOpen()).toBe(false);
+      expect(drawer().isOpen()).toBe(true);
+    });
+
     it('true + có nền mờ, closeOnBackdrop=false: bấm nền mờ vẫn đóng (nền mờ nằm ngoài panel)', async () => {
       await setup({ closeOnBackdrop: false, closeOnClickOutside: true });
       await click(root().querySelector('ol-drawer div.fixed.inset-0[aria-hidden="true"]'));
@@ -426,5 +499,74 @@ describe('OlDrawer — biểu mẫu có lớp nổi treo ra body', () => {
       await click(root().querySelector('ol-drawer div.fixed.inset-0[aria-hidden="true"]'));
       expect(drawer().isOpen()).toBe(true);
     });
+  });
+});
+
+// ── Trigger dropdown là phần tử CUỐI, trang còn phần tử sau ngăn kéo ──
+
+/**
+ * `ol-dropdown` Tab ở mục cuối menu: tự tìm "phần tử ngay sau trigger" bằng
+ * cách quét CẢ `document.body`. Trigger là phần tử cuối của ngăn kéo nên phần
+ * tử kế tiếp là `#after` — NGOÀI ngăn kéo. Dropdown `preventDefault()`, bẫy
+ * focus bản trước thấy `defaultPrevented` thì đứng ngoài, focus thoát khỏi
+ * hộp thoại `aria-modal` đang mở.
+ */
+@Component({
+  standalone: true,
+  imports: [OlDrawer, OlDropdown, OlDropdownItem],
+  template: `
+    <ol-drawer [(isOpen)]="open" ariaLabel="Bộ lọc">
+      <button type="button" id="first">Đầu</button>
+      <ol-dropdown label="Thêm">
+        <ol-dropdown-item label="Một" />
+        <ol-dropdown-item label="Hai" />
+      </ol-dropdown>
+    </ol-drawer>
+    <button type="button" id="after">Sau ngăn kéo</button>
+  `,
+})
+class TriggerLastHost {
+  readonly open = signal(true);
+}
+
+describe('OlDrawer — trigger dropdown là phần tử cuối', () => {
+  let fixture: ComponentFixture<TriggerLastHost>;
+
+  afterEach(() => {
+    fixture?.destroy();
+    clearOverlayContainer();
+    TestBed.resetTestingModule();
+  });
+
+  async function settle(): Promise<void> {
+    fixture.detectChanges();
+    await fixture.whenStable();
+    await tick();
+    fixture.detectChanges();
+  }
+
+  it('a5: Tab ở mục cuối menu — focus không thoát ra #after, bị kéo về trong ngăn kéo', async () => {
+    await TestBed.configureTestingModule({
+      imports: [TriggerLastHost],
+      providers: [provideRouter([])],
+    }).compileComponents();
+    fixture = TestBed.createComponent(TriggerLastHost);
+    await settle();
+
+    const root = fixture.nativeElement as HTMLElement;
+    (root.querySelector('ol-dropdown button[aria-haspopup="true"]') as HTMLElement).click();
+    await settle();
+    const items = queryAllOverlay<HTMLElement>(root, '[role="menuitem"]');
+    expect(items.length).toBe(2);
+
+    items[1].focus();
+    const ev = new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true });
+    items[1].dispatchEvent(ev);
+    await settle();
+
+    const dialog = root.querySelector('[role="dialog"]')!;
+    expect(ev.defaultPrevented).toBe(true);
+    expect(dialog.contains(document.activeElement)).toBe(true);
+    expect(document.activeElement?.id).not.toBe('after');
   });
 });
