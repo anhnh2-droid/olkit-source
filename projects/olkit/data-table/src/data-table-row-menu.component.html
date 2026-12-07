@@ -1,0 +1,42 @@
+@if (open()) {
+  <div
+    #panel
+    [id]="menuId"
+    role="menu"
+    tabindex="-1"
+    [attr.aria-label]="ariaLabel()"
+    class="flex min-w-48 max-w-80 flex-col gap-1 overflow-y-auto rounded-md border border-default bg-neutral-primary p-2 shadow-lg focus:outline-hidden"
+    data-ol-data-table-row-menu
+    (keydown)="onKeydown($event)"
+  >
+    @for (view of itemViews(); track view.item.id) {
+      @if (view.separatorBefore) {
+        <div role="separator" class="-mx-2 my-0.5 border-t border-default"></div>
+      }
+      <button
+        type="button"
+        role="menuitem"
+        tabindex="-1"
+        [class]="view.className"
+        [attr.aria-disabled]="view.item.disabled ? 'true' : null"
+        [attr.aria-description]="
+          view.item.disabled && view.item.disabledReason ? view.item.disabledReason : null
+        "
+        [attr.data-item-id]="view.item.id"
+        [olTooltip]="view.item.disabled ? (view.item.disabledReason ?? '') : ''"
+        (click)="onItemClick(view.item)"
+      >
+        @if (view.item.icon) {
+          <ol-icon
+            [name]="view.item.icon"
+            size="sm"
+            class="shrink-0"
+            [color]="view.item.danger && !view.item.disabled ? 'danger' : 'current'"
+            aria-hidden="true"
+          />
+        }
+        <span class="min-w-0 truncate">{{ view.item.label }}</span>
+      </button>
+    }
+  </div>
+}

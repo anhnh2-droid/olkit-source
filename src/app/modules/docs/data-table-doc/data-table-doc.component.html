@@ -176,6 +176,122 @@
   </p>
 </app-doc-example>
 
+<app-doc-example
+  title="6. Chọn nhiều, thanh hàng loạt, “Chọn tất cả N”"
+  description="[selectable]: cột ô chọn đầu dòng, ô đầu cột chọn/bỏ cả trang (gạch ngang khi chọn một phần). Lựa chọn GIỮ QUA TRANG — sang trang 2 rồi quay lại vẫn còn. Đang có dòng chọn thì bấm dòng là chọn/bỏ dòng đó. Thanh hàng loạt dính đáy khung bảng; “Chọn tất cả 120” gọi fetchAll (giả trễ 800ms). Nội dung thanh tuỳ biến bằng olDataTableBulkActions."
+  [htmlCode]="selectionHtml"
+  [tsCode]="selectionTs"
+>
+  <div class="flex w-full min-w-0 flex-col gap-3">
+    <p class="text-sm text-body-subtle" aria-live="polite" data-testid="dt-select-status">
+      {{ selectionStatus() }}
+    </p>
+    <ol-data-table
+      [columns]="columns"
+      [rows]="selectRows()"
+      [total]="total"
+      [(pageIndex)]="selectPageIndex"
+      [(pageSize)]="selectPageSize"
+      [selectable]="true"
+      [(selectedKeys)]="selectedKeys"
+      [fetchAll]="fetchAllStudents"
+      [rowMenu]="rowMenu"
+      ariaLabel="Chọn nhiều học sinh"
+      data-testid="dt-select"
+      (selectionChange)="onSelectionChange($event)"
+      (menuSelect)="onMenuSelect($event)"
+    >
+      <ng-template olDataTableCell="status" let-row let-value="value">
+        <ol-badge [color]="colorOf(row)" [dot]="true">{{ value }}</ol-badge>
+      </ng-template>
+      <ng-template olDataTableBulkActions let-rows let-count="count" let-size="buttonSize">
+        <ol-button color="alternative" [size]="size" (btnClick)="notify(rows)"
+          >Gửi thông báo</ol-button
+        >
+        <ol-button color="danger" [size]="size" (btnClick)="notify(rows, true)"
+          >Xoá {{ count }}</ol-button
+        >
+      </ng-template>
+    </ol-data-table>
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="7. Menu dòng: nút “⋯” và chuột phải"
+  description="[rowMenu]: hàm trả mục menu cho từng dòng. Mở bằng nút “⋯” cuối dòng, chuột phải lên dòng, hoặc Shift+F10 / phím Menu khi dòng đang focus. Một panel dùng chung cho cả bảng, treo ra body, tự lật lên khi sát đáy màn, đóng khi cuộn. Mục có divider (vạch ngăn trước), danger (màu đỏ), disabled kèm lý do (rê chuột để xem). Học sinh đã tốt nghiệp không “Chuyển lớp” được."
+  [htmlCode]="menuHtml"
+  [tsCode]="menuTs"
+>
+  <div class="flex w-full min-w-0 flex-col gap-3">
+    <p class="text-sm text-body-subtle" aria-live="polite" data-testid="dt-menu-status">
+      {{ menuStatus() }}
+    </p>
+    <ol-data-table
+      [columns]="columns"
+      [rows]="menuRows"
+      [paginated]="false"
+      [height]="330"
+      [rowMenu]="rowMenu"
+      ariaLabel="Menu dòng học sinh"
+      data-testid="dt-menu"
+      (menuSelect)="onMenuSelect($event)"
+      (rowClick)="onMenuRowClick($event)"
+    >
+      <ng-template olDataTableCell="status" let-row let-value="value">
+        <ol-badge [color]="colorOf(row)" [dot]="true">{{ value }}</ol-badge>
+      </ng-template>
+    </ol-data-table>
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="8. Xuất theo phạm vi"
+  description="requestExport('page' | 'selected' | 'all') gom tiêu đề + giá trị rồi phát (exportRequest) — bảng không tự ghi file, app chọn CSV hay xlsx. Cột xuất là cột người dùng đang bật (kể cả cột tự ẩn vì khối hẹp), giá trị lấy exportValue → value → row[key]. Ví dụ này hiện tóm tắt JSON thay vì ghi file."
+  [htmlCode]="exportHtml"
+  [tsCode]="exportTs"
+>
+  <div class="flex w-full min-w-0 flex-col gap-3">
+    <div class="flex flex-wrap items-center gap-2">
+      <ol-button color="alternative" size="sm" (btnClick)="exportTable.requestExport('page')"
+        >Xuất trang này</ol-button
+      >
+      <ol-button
+        color="alternative"
+        size="sm"
+        [disabled]="!exportSelectedKeys().length"
+        (btnClick)="exportTable.requestExport('selected')"
+        >Xuất {{ exportSelectedKeys().length }} dòng đã chọn</ol-button
+      >
+      <ol-button
+        color="alternative"
+        size="sm"
+        [loading]="exportTable.exporting()"
+        (btnClick)="exportAll(exportTable)"
+        >Xuất toàn bộ {{ total }}</ol-button
+      >
+    </div>
+    <ol-data-table
+      #exportTable
+      [columns]="exportColumns"
+      [rows]="exportRows()"
+      [total]="total"
+      [(pageIndex)]="exportPageIndex"
+      [pageSize]="10"
+      [pageSizeOptions]="[10, 20]"
+      [selectable]="true"
+      [(selectedKeys)]="exportSelectedKeys"
+      [fetchAll]="fetchAllStudents"
+      ariaLabel="Xuất dữ liệu học sinh"
+      data-testid="dt-export"
+      (exportRequest)="onExport($event)"
+    />
+    <pre
+      class="max-h-64 overflow-auto rounded-base border border-default bg-neutral-secondary-soft p-3 font-mono text-xs text-body"
+      data-testid="dt-export-result"
+      >{{ exportSummary() }}</pre>
+  </div>
+</app-doc-example>
+
 <app-doc-api-table
   title="Đặc tả API OlDataTable (ol-data-table)"
   [properties]="apiProperties"

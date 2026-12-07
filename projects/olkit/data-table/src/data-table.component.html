@@ -7,16 +7,35 @@
       [attr.aria-busy]="state() === 'loading' ? true : null"
     >
       <colgroup>
+        @if (selectable()) {
+          <col [style.width.px]="selectWidth" />
+        }
         @if (showIndex()) {
           <col [style.width.px]="indexWidth" />
         }
         @for (cell of headerCells(); track cell.column.key) {
           <col [style.width.px]="cell.width" />
         }
+        @if (rowMenu()) {
+          <col [style.width.px]="menuWidth" />
+        }
       </colgroup>
 
       <thead>
         <tr>
+          @if (selectable()) {
+            <th scope="col" [class]="systemHeaderClass()" [style.top]="stickyTop()">
+              <ol-checkbox
+                ariaLabel="Chọn cả trang"
+                [class]="checkboxClass()"
+                [checked]="pageSelection() === 'all'"
+                [indeterminate]="pageSelection() === 'some'"
+                [disabled]="state() !== 'data'"
+                (checkedChange)="setPageSelected($event)"
+                data-ol-data-table-select-page
+              />
+            </th>
+          }
           @if (showIndex()) {
             <th scope="col" [class]="indexHeaderClass()" [style.top]="stickyTop()">STT</th>
           }
@@ -63,6 +82,11 @@
               }
             </th>
           }
+          @if (rowMenu()) {
+            <th scope="col" [class]="systemHeaderClass()" [style.top]="stickyTop()">
+              <span class="sr-only">Thao tác</span>
+            </th>
+          }
         </tr>
       </thead>
 
@@ -71,11 +95,17 @@
           <tbody>
             @for (i of skeletonRows(); track i) {
               <ol-table-row role="row" [hoverable]="false">
+                @if (selectable()) {
+                  <td [class]="selectCellClass"></td>
+                }
                 @if (showIndex()) {
                   <td [class]="indexCellClass()"><ol-skeleton type="text" height="12px" /></td>
                 }
                 @for (cell of bodyCells(); track cell.column.key) {
                   <td [class]="cell.tdClass"><ol-skeleton type="text" height="12px" /></td>
+                }
+                @if (rowMenu()) {
+                  <td [class]="menuCellClass"></td>
                 }
               </ol-table-row>
             }
@@ -84,16 +114,34 @@
         @case ('data') {
           <tbody>
             @for (view of rowViews(); track view.key) {
+              @let selected = isSelected(view);
               <ol-table-row
                 role="row"
-                [hoverable]="clickable() && !view.active"
-                [class]="rowClassOf(view)"
-                [attr.tabindex]="clickable() ? 0 : null"
+                [hoverable]="rowsInteractive() && !view.active && !selected"
+                [class]="rowClassOf(view, selected)"
+                [attr.tabindex]="rowsInteractive() ? 0 : null"
                 [attr.aria-current]="view.active ? 'true' : null"
                 [attr.data-row-key]="view.key"
+                [attr.data-selected]="selected ? '' : null"
                 (click)="onRowClick($event, view)"
                 (keydown)="onRowKeydown($event, view)"
+                (contextmenu)="onRowContextMenu($event, view)"
               >
+                @if (selectable()) {
+                  <td
+                    [class]="selectCellClass"
+                    data-ol-no-row-click
+                    (click)="onSelectCellClick($event, view)"
+                  >
+                    <ol-checkbox
+                      [ariaLabel]="'Chọn dòng ' + view.label"
+                      [class]="checkboxClass()"
+                      [checked]="selected"
+                      (checkedChange)="setRowSelected(view, $event)"
+                      data-ol-data-table-select-row
+                    />
+                  </td>
+                }
                 @if (showIndex()) {
                   <td [class]="indexCellClass()">{{ view.number }}</td>
                 }
@@ -119,6 +167,27 @@
                       } @else {
                         {{ value }}
                       }
+                    }
+                  </td>
+                }
+                @if (rowMenu()) {
+                  <td [class]="menuCellClass" data-ol-no-row-click>
+                    @if (view.hasMenu) {
+                      <button
+                        type="button"
+                        [class]="menuButtonClass()"
+                        aria-haspopup="menu"
+                        [attr.aria-expanded]="menuOpenKey() === view.keyString"
+                        [attr.aria-controls]="
+                          menuOpenKey() === view.keyString ? menuPanelId() : null
+                        "
+                        [attr.aria-label]="'Thao tác cho ' + view.label"
+                        data-ol-data-table-menu-button
+                        (click)="onMenuButtonClick($event, view)"
+                        (keydown)="onMenuButtonKeydown($event, view)"
+                      >
+                        <ol-icon name="data_table_more" size="sm" aria-hidden="true" />
+                      </button>
                     }
                   </td>
                 }
@@ -173,6 +242,81 @@
       </div>
     }
   </div>
+
+  @if (selectable() && selectedCount() > 0) {
+    <!-- Khối rộng: [Đã chọn N][Chọn tất cả N] ……… [nút app][Bỏ chọn].
+         Khối hẹp (cảm ứng): hàng 1 [Đã chọn N] ……… [✕ 44px]; hàng 2
+         [Chọn tất cả N][nút app] — nút chữ cỡ 'l' (48px) không đủ chỗ cho
+         "Bỏ chọn" bằng chữ trên cùng hàng. -->
+    <div
+      role="region"
+      aria-label="Thao tác hàng loạt"
+      [class]="bulkBarClass()"
+      data-ol-data-table-bulk
+    >
+      <div [class]="bulkSummaryClass()">
+        <span class="text-sm font-semibold text-heading tabular-nums" data-ol-data-table-bulk-count
+          >Đã chọn {{ selectedCountLabel() }}</span
+        >
+        @if (!touchTargets() && canSelectAllMatching()) {
+          <ng-container *ngTemplateOutlet="selectAllButton" />
+        }
+        @if (touchTargets()) {
+          <ol-button
+            class="ms-auto"
+            color="ghost"
+            size="l"
+            [iconOnly]="true"
+            ariaLabel="Bỏ chọn"
+            (btnClick)="clearSelection()"
+            data-ol-data-table-clear-selection
+            ><ol-icon leftIcon name="close" aria-hidden="true"
+          /></ol-button>
+        }
+      </div>
+      @if (bulkActionsTemplate() || !touchTargets() || canSelectAllMatching()) {
+        <div [class]="bulkActionsClass()">
+          @if (touchTargets() && canSelectAllMatching()) {
+            <ng-container *ngTemplateOutlet="selectAllButton" />
+          }
+          @if (bulkActionsTemplate(); as tpl) {
+            <ng-container *ngTemplateOutlet="tpl.template; context: bulkContext()" />
+          }
+          @if (!touchTargets()) {
+            <ol-button
+              color="alternative"
+              size="sm"
+              (btnClick)="clearSelection()"
+              data-ol-data-table-clear-selection
+              >Bỏ chọn</ol-button
+            >
+          }
+        </div>
+      }
+    </div>
+    <ng-template #selectAllButton>
+      <ol-button
+        color="alternative"
+        [size]="bulkButtonSize()"
+        [loading]="selectingAll()"
+        (btnClick)="onSelectAllClick()"
+        data-ol-data-table-select-all
+        >Chọn tất cả {{ totalCountLabel() }}</ol-button
+      >
+    </ng-template>
+  }
+
+  @if (rowMenu()) {
+    <ol-data-table-row-menu
+      [items]="menuState()?.items ?? []"
+      [anchor]="menuState()?.anchor ?? null"
+      [opener]="menuState()?.opener ?? null"
+      [autoFocus]="menuState()?.autoFocus ?? false"
+      [ariaLabel]="menuAriaLabel()"
+      (itemSelect)="onMenuItemSelect($event)"
+      (closeRequest)="onMenuCloseRequest($event)"
+    />
+  }
 
   @if (showFooter()) {
     <div

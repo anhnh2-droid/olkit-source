@@ -7,11 +7,13 @@ import {
   computed,
   contentChild,
   contentChildren,
+  effect,
   inject,
   input,
   model,
   output,
   signal,
+  untracked,
   viewChild,
   type OutputRefSubscription,
   type TemplateRef,
@@ -19,31 +21,44 @@ import {
 import { NgTemplateOutlet } from '@angular/common';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { OlButton } from '@edmicro/olkit/button';
+import { OlCheckbox } from '@edmicro/olkit/checkbox';
 import { OlEmpty } from '@edmicro/olkit/empty';
 import { OlPagination, type PaginationType } from '@edmicro/olkit/pagination';
 import { OlSkeleton } from '@edmicro/olkit/skeleton';
 import { OlTableRow } from '@edmicro/olkit/table';
 
+import { buildExportTable } from './data-table-export';
 import {
   DATA_TABLE_INDEX_WIDTH,
+  DATA_TABLE_MENU_WIDTH,
+  DATA_TABLE_SELECT_WIDTH,
   computeColumnLayout,
   resolveUserColumns,
 } from './data-table-layout';
+import { OlDataTableRowMenu } from './data-table-row-menu.component';
 import {
+  OlDataTableBulkActions,
   OlDataTableCell,
   OlDataTableEmpty,
   OlDataTableError,
   OlDataTableHeader,
+  type DataTableBulkActionsContext,
   type DataTableCellContext,
   type DataTableHeaderContext,
 } from './data-table-templates';
 import type {
   DataTableColumn,
   DataTableDensity,
+  DataTableExportEvent,
+  DataTableExportScope,
+  DataTableMenuAnchor,
+  DataTableMenuItem,
+  DataTableMenuSelectEvent,
   DataTableMode,
   DataTablePageEvent,
   DataTableRowClickEvent,
   DataTableRowKey,
+  DataTableRowMenuCloseEvent,
   DataTableSort,
   DataTableSortDirection,
 } from './data-table.types';
@@ -111,6 +126,35 @@ const MAX_SKELETON_ROWS = 10;
 const COMPACT_PAGINATION_BELOW = 640;
 /** Khối hẹp hơn mức này thì bỏ dòng "Hiển thị x - y trong z". */
 const COMPACT_PAGINATION_TEXT_BELOW = 480;
+/**
+ * Khối hẹp hơn mức này coi là màn cảm ứng: ô chọn, nút "⋯" và nút của thanh
+ * hàng loạt nở ra ≥ 44px (Apple HIG). Trên đó 36px — đủ cho chuột mà không
+ * làm hàng mật độ "Gọn" (40px) phình ra.
+ */
+const TOUCH_TARGET_BELOW = 768;
+
+/** Chuột phải lên các phần tử này giữ menu trình duyệt (mở liên kết tab mới, dán…). */
+const NATIVE_CONTEXT_MENU_SELECTOR =
+  'a[href], input, textarea, select, [contenteditable]:not([contenteditable="false"])';
+
+/** Phần tử nhận tiêu điểm bằng Tab — để đi tiếp sau khi Tab đóng menu dòng. */
+const TABBABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+const formatCount = (value: number) => value.toLocaleString('vi-VN');
+
+interface RowMenuState<T> {
+  row: T;
+  /** `String(key)` của dòng, `null` khi mở cho dòng không nằm trong trang. */
+  key: string | null;
+  items: DataTableMenuItem[];
+  anchor: DataTableMenuAnchor;
+  /** Nút "⋯" đã mở menu — bấm lại nó không tính là bấm ngoài. */
+  opener: HTMLElement | null;
+  autoFocus: boolean;
+  /** Đóng bằng Escape / Tab / chọn mục thì trả tiêu điểm về đây. */
+  returnFocus: HTMLElement | null;
+}
 
 interface HeaderCellView<T> {
   column: DataTableColumn<T>;
@@ -134,6 +178,12 @@ interface BodyCellView<T> {
 interface RowView<T> {
   row: T;
   key: DataTableRowKey;
+  /** `String(key)` — khoá so sánh chọn/menu (khoá số và chuỗi "1" là một). */
+  keyString: string;
+  /** Tên dòng cho nhãn đọc màn hình: giá trị cột người dùng đầu tiên. */
+  label: string;
+  /** `rowMenu(row)` có mục nào không — không có thì không vẽ nút "⋯". */
+  hasMenu: boolean;
   index: number;
   number: number;
   active: boolean;
@@ -152,11 +202,23 @@ interface RowView<T> {
  * bật cuộn ngang khi bảng thật sự rộng hơn khối (xem `scrollerClass`).
  *
  * Gói 2a: chỉ chạy nhánh `mode="server"` (bảng không tự lọc/sắp/cắt trang).
+ * Gói 2b: chọn nhiều giữ qua trang + thanh hàng loạt, menu dòng dùng chung
+ * (`ol-data-table-row-menu`), xuất theo phạm vi (`requestExport`).
  */
 @Component({
   selector: 'ol-data-table',
   standalone: true,
-  imports: [NgTemplateOutlet, OlIcon, OlButton, OlEmpty, OlPagination, OlSkeleton, OlTableRow],
+  imports: [
+    NgTemplateOutlet,
+    OlIcon,
+    OlButton,
+    OlCheckbox,
+    OlDataTableRowMenu,
+    OlEmpty,
+    OlPagination,
+    OlSkeleton,
+    OlTableRow,
+  ],
   templateUrl: './data-table.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -171,6 +233,8 @@ interface RowView<T> {
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
       data_table_sort_desc:
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><path d="M12 5v14m0 0 6-6m-6 6-6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      data_table_more:
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.75"/><circle cx="12" cy="12" r="1.75"/><circle cx="19" cy="12" r="1.75"/></svg>',
     }),
   ],
 })
@@ -229,18 +293,44 @@ export class OlDataTable<T = any> {
   readonly emptyDescription = input<string>('');
   readonly ariaLabel = input<string>('Bảng dữ liệu');
 
+  // ---- Chọn nhiều / menu dòng / xuất ----
+  /** Cột ô chọn đầu dòng + thanh thao tác hàng loạt. */
+  readonly selectable = input<boolean>(false);
+  /**
+   * Khoá các dòng đã chọn — giữ qua trang. Bảng nhớ cả DÒNG ứng với khoá (lúc
+   * dòng còn nằm trong `rows`), nên `selectedRows()` / `selectionChange` vẫn
+   * có dòng của trang khác ở mode `server`.
+   */
+  readonly selectedKeys = model<DataTableRowKey[]>([]);
+  /**
+   * Lấy TOÀN BỘ dòng khớp điều kiện hiện tại — cho "Chọn tất cả N" và xuất
+   * phạm vi `'all'`. Bắt buộc ở mode `server` nếu muốn hai việc đó; mode
+   * `client` không có thì dùng dòng đang có.
+   */
+  readonly fetchAll = input<(() => Promise<T[]>) | null>(null);
+  /** Có = cột "⋯" cuối dòng + chuột phải / Shift+F10 mở menu. */
+  readonly rowMenu = input<((row: T) => DataTableMenuItem[]) | null>(null);
+
   // ---- Sự kiện ----
   readonly rowClick = output<DataTableRowClickEvent<T>>();
   readonly pageChange = output<DataTablePageEvent>();
   readonly retry = output<void>();
+  /** Chọn một mục không bị khoá trong menu dòng. */
+  readonly menuSelect = output<DataTableMenuSelectEvent<T>>();
+  /** `requestExport()` đã gom xong dữ liệu — app tự ghi file (CSV/xlsx). */
+  readonly exportRequest = output<DataTableExportEvent<T>>();
+  /** Các dòng đã chọn, sau mỗi lần NGƯỜI DÙNG đổi chọn (không phát khi app đặt `selectedKeys`). */
+  readonly selectionChange = output<T[]>();
 
   // ---- Template tuỳ biến ----
   private readonly cellTemplates = contentChildren(OlDataTableCell);
   private readonly headerTemplates = contentChildren(OlDataTableHeader);
   protected readonly emptyTemplate = contentChild(OlDataTableEmpty);
   protected readonly errorTemplate = contentChild(OlDataTableError);
+  protected readonly bulkActionsTemplate = contentChild(OlDataTableBulkActions);
 
   private readonly box = viewChild<ElementRef<HTMLElement>>('box');
+  private readonly rowMenuComponent = viewChild(OlDataTableRowMenu);
 
   /** Bề rộng nội dung khung ngoài; 0 = chưa đo được (SSR, jsdom). */
   protected readonly containerWidth = signal(0);
@@ -275,6 +365,37 @@ export class OlDataTable<T = any> {
       } satisfies OutputRefSubscription;
     };
 
+    // Nhớ DÒNG của mọi khoá đang chọn khi dòng đó còn trong `rows` — sang
+    // trang khác (server) `rows` không còn nó nữa. Khoá bị bỏ chọn thì quên.
+    effect(() => {
+      const selected = this.selectedKeySet();
+      const current = this.currentRowsByKey();
+      untracked(() => {
+        let changed = false;
+        for (const [key, row] of current) {
+          if (selected.has(key) && this.rowCache.get(key) !== row) {
+            this.rowCache.set(key, row);
+            changed = true;
+          }
+        }
+        for (const key of [...this.rowCache.keys()]) {
+          if (!selected.has(key)) {
+            this.rowCache.delete(key);
+            changed = true;
+          }
+        }
+        if (changed) this.rowCacheVersion.update((v) => v + 1);
+      });
+    });
+
+    // Đổi trang / tải lại: nút "⋯" đang neo có thể đã bị gỡ khỏi DOM.
+    effect(() => {
+      this.rows();
+      untracked(() => {
+        if (this.menuState()) this.menuState.set(null);
+      });
+    });
+
     afterNextRender(() => {
       const Observer = globalThis.ResizeObserver;
       const element = this.box()?.nativeElement;
@@ -292,7 +413,12 @@ export class OlDataTable<T = any> {
 
   // ---- Cột ----
 
-  private readonly fixedExtra = computed(() => (this.showIndex() ? DATA_TABLE_INDEX_WIDTH : 0));
+  private readonly fixedExtra = computed(
+    () =>
+      (this.showIndex() ? DATA_TABLE_INDEX_WIDTH : 0) +
+      (this.selectable() ? DATA_TABLE_SELECT_WIDTH : 0) +
+      (this.rowMenu() ? DATA_TABLE_MENU_WIDTH : 0),
+  );
 
   private readonly userColumns = computed(() =>
     resolveUserColumns(this.columns(), this.hiddenColumns()),
@@ -312,12 +438,18 @@ export class OlDataTable<T = any> {
 
   /** Số cột của bảng, kể cả cột hệ thống — cho `colspan`. */
   protected readonly columnCount = computed(
-    () => this.visibleColumns().length + (this.showIndex() ? 1 : 0),
+    () =>
+      this.visibleColumns().length +
+      (this.showIndex() ? 1 : 0) +
+      (this.selectable() ? 1 : 0) +
+      (this.rowMenu() ? 1 : 0),
   );
 
   readonly totalCount = computed(() => this.total() ?? this.rows().length);
 
   protected readonly indexWidth = DATA_TABLE_INDEX_WIDTH;
+  protected readonly selectWidth = DATA_TABLE_SELECT_WIDTH;
+  protected readonly menuWidth = DATA_TABLE_MENU_WIDTH;
 
   protected readonly cellPadding = computed(
     () => CELL_PADDING[this.density()] ?? CELL_PADDING.default,
@@ -383,8 +515,23 @@ export class OlDataTable<T = any> {
    * Tailwind: app dùng thư viện không phải quét mã nguồn thư viện mới có lớp.
    */
   protected readonly stickyTop = computed(() =>
-    this.height() != null ? '0px' : 'var(--ol-data-table-sticky-top, 0px)',
+    this.height() != null || this.measuredHorizontalScroll()
+      ? '0px'
+      : 'var(--ol-data-table-sticky-top, 0px)',
   );
+
+  /**
+   * Đã đo và bảng rộng hơn khối → khung bật `overflow-x: auto`, mà một trục
+   * `auto` kéo trục kia thành `auto` theo CSS: khung thành khung cuộn, `thead`
+   * dính theo KHUNG chứ không theo trang. Khi đó `top` phải là 0 — để biến
+   * `--ol-data-table-sticky-top` thì `thead` tụt xuống đè dòng đầu đúng bằng
+   * chừng ấy px. Đo /data-table 375px (sửa 2b): `th` top 616 trong khi dòng
+   * đầu top 599 — đè 57px, chặn luôn ô chọn của dòng đầu.
+   */
+  private readonly measuredHorizontalScroll = computed(() => {
+    const width = this.containerWidth();
+    return width > 0 && this.layout().minWidth > width;
+  });
 
   protected readonly indexHeaderClass = computed(() =>
     [
@@ -423,15 +570,22 @@ export class OlDataTable<T = any> {
     const active = this.activeKey();
     const offset = this.indexOffset() ?? (Math.max(1, this.pageIndex()) - 1) * this.pageSize();
     const columns = this.visibleColumns();
+    const labelColumn = this.userColumns()[0] ?? null;
+    const rowMenu = this.rowMenu();
     return rows.map((row, index) => {
       const key = keyOf(row, index);
       const values: Record<string, unknown> = {};
       for (const column of columns) values[column.key] = this.cellValue(row, column);
+      const number = offset + index + 1;
+      const labelValue = labelColumn ? this.cellValue(row, labelColumn) : null;
       return {
         row,
         key,
+        keyString: String(key),
+        label: this.isBlank(labelValue) ? `dòng ${number}` : String(labelValue),
+        hasMenu: !!rowMenu && rowMenu(row).length > 0,
         index,
-        number: offset + index + 1,
+        number,
         active: active != null && String(active) === String(key),
         values,
       };
@@ -450,20 +604,483 @@ export class OlDataTable<T = any> {
   });
 
   protected readonly rowClass = computed(() =>
-    this.clickable()
+    this.rowsInteractive()
       ? 'cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand'
       : '',
   );
 
   /**
-   * Dòng đang xem: nền `bg-brand-softer` có `!` để thắng nền mặc định
-   * (`bg-neutral-primary`) mà `ol-table-row` tự gắn — thứ tự lớp trong CSS
-   * không quyết định được bên nào thắng.
+   * Dòng đang xem hoặc đã chọn: nền `bg-brand-softer` (màu "Đã chọn" của
+   * `ol-table-row`) có `!` để thắng nền mặc định (`bg-neutral-primary`) mà
+   * `ol-table-row` tự gắn — thứ tự lớp trong CSS không quyết định được bên
+   * nào thắng. Trạng thái chọn cho trình đọc màn hình nằm ở ô chọn, không ở
+   * dòng (`aria-selected` chỉ có nghĩa trong `grid`).
    */
-  protected rowClassOf(view: RowView<T>): string {
+  protected rowClassOf(view: RowView<T>, selected: boolean): string {
     const base = this.rowClass();
-    return view.active ? `${base} bg-brand-softer!`.trim() : base;
+    return view.active || selected ? `${base} bg-brand-softer!`.trim() : base;
   }
+
+  // ---- Chọn nhiều ----
+
+  /** Dòng của khoá đã chọn, ghi lúc dòng còn trong `rows` (xem effect trong constructor). */
+  private readonly rowCache = new Map<string, T>();
+  /** `rowCache` là Map thường: bump số này để `selectedRows` tính lại. */
+  private readonly rowCacheVersion = signal(0);
+
+  private readonly selectedKeySet = computed(() => new Set(this.selectedKeys().map(String)));
+
+  private readonly currentRowsByKey = computed(() => {
+    const keyOf = this.keyResolver();
+    const map = new Map<string, T>();
+    (this.rows() ?? []).forEach((row, index) => map.set(String(keyOf(row, index)), row));
+    return map;
+  });
+
+  /** Các dòng đã chọn, theo thứ tự chọn; khoá không còn tìm được dòng thì bỏ qua. */
+  readonly selectedRows = computed<T[]>(() => {
+    this.rowCacheVersion();
+    const current = this.currentRowsByKey();
+    const rows: T[] = [];
+    for (const key of this.selectedKeys()) {
+      const id = String(key);
+      const row = current.has(id) ? current.get(id) : this.rowCache.get(id);
+      if (row !== undefined) rows.push(row as T);
+    }
+    return rows;
+  });
+
+  protected readonly selectedCount = computed(() => this.selectedKeySet().size);
+
+  /** Đang có dòng chọn: bấm dòng = chọn/bỏ dòng đó, không mở dòng. */
+  protected readonly selectionActive = computed(
+    () => this.selectable() && this.selectedCount() > 0,
+  );
+
+  /** Dòng bấm được (có focus, con trỏ tay): có người nghe `rowClick` hoặc đang chọn. */
+  protected readonly rowsInteractive = computed(() => this.clickable() || this.selectionActive());
+
+  /** Đang chờ `fetchAll()` của "Chọn tất cả N". */
+  readonly selectingAll = signal(false);
+  /** Đang chờ `fetchAll()` của xuất phạm vi `'all'`. */
+  readonly exporting = signal(false);
+
+  protected isSelected(view: RowView<T>): boolean {
+    return this.selectedKeySet().has(view.keyString);
+  }
+
+  /** Trạng thái ô "Chọn cả trang". */
+  protected readonly pageSelection = computed<'none' | 'some' | 'all'>(() => {
+    const views = this.rowViews();
+    if (!views.length) return 'none';
+    const selected = this.selectedKeySet();
+    const count = views.filter((v) => selected.has(v.keyString)).length;
+    if (count === 0) return 'none';
+    return count === views.length ? 'all' : 'some';
+  });
+
+  /** "Chọn tất cả N": còn dòng chưa chọn và có cách lấy hết. */
+  protected readonly canSelectAllMatching = computed(
+    () =>
+      this.selectedCount() < this.totalCount() &&
+      (this.mode() === 'client' || this.fetchAll() != null),
+  );
+
+  protected readonly selectedCountLabel = computed(() => formatCount(this.selectedCount()));
+  protected readonly totalCountLabel = computed(() => formatCount(this.totalCount()));
+
+  protected readonly bulkContext = computed<DataTableBulkActionsContext<T>>(() => ({
+    $implicit: this.selectedRows(),
+    count: this.selectedCount(),
+    buttonSize: this.bulkButtonSize(),
+  }));
+
+  protected setRowSelected(view: RowView<T>, selected: boolean): void {
+    const keys = this.selectedKeys();
+    const has = this.selectedKeySet().has(view.keyString);
+    if (selected === has) return;
+    if (selected) {
+      this.rowCache.set(view.keyString, view.row);
+      this.commitSelection([...keys, view.key]);
+    } else {
+      this.commitSelection(keys.filter((k) => String(k) !== view.keyString));
+    }
+  }
+
+  protected toggleRowSelection(view: RowView<T>): void {
+    this.setRowSelected(view, !this.isSelected(view));
+  }
+
+  /** Bấm vùng ô chọn ngoài nhãn của checkbox: cũng là chọn/bỏ (vùng chạm cả ô). */
+  protected onSelectCellClick(event: MouseEvent, view: RowView<T>): void {
+    const target = event.target as Element | null;
+    if (target?.closest?.('label, input')) return;
+    this.toggleRowSelection(view);
+  }
+
+  /** Ô "Chọn cả trang": chọn mọi dòng của trang, hoặc bỏ chọn chúng. */
+  protected setPageSelected(selected: boolean): void {
+    const views = this.rowViews();
+    const keys = this.selectedKeys();
+    const set = this.selectedKeySet();
+    if (selected) {
+      const added = views.filter((v) => !set.has(v.keyString));
+      if (!added.length) return;
+      for (const v of added) this.rowCache.set(v.keyString, v.row);
+      this.commitSelection([...keys, ...added.map((v) => v.key)]);
+    } else {
+      const page = new Set(views.map((v) => v.keyString));
+      const next = keys.filter((k) => !page.has(String(k)));
+      if (next.length === keys.length) return;
+      this.commitSelection(next);
+    }
+  }
+
+  /** Bỏ chọn mọi dòng (mọi trang). */
+  clearSelection(): void {
+    if (!this.selectedKeys().length) return;
+    this.commitSelection([]);
+  }
+
+  /**
+   * Chọn MỌI dòng khớp điều kiện (không chỉ trang này): `fetchAll()` nếu có,
+   * mode `client` thì dòng đang có. Lỗi: giữ nguyên lựa chọn, báo qua vùng
+   * live và trả Promise bị từ chối để app hiện thông báo riêng.
+   */
+  async selectAllMatching(): Promise<void> {
+    if (this.selectingAll()) return;
+    this.selectingAll.set(true);
+    try {
+      const rows = await this.loadAllRows();
+      const keyOf = this.keyResolver();
+      const keys: DataTableRowKey[] = [];
+      const seen = new Set<string>();
+      rows.forEach((row, index) => {
+        const key = keyOf(row, index);
+        const id = String(key);
+        if (seen.has(id)) return;
+        seen.add(id);
+        this.rowCache.set(id, row);
+        keys.push(key);
+      });
+      this.commitSelection(keys);
+    } catch (error) {
+      this.announce('Không chọn được tất cả. Vui lòng thử lại.');
+      throw error;
+    } finally {
+      this.selectingAll.set(false);
+    }
+  }
+
+  /** Nút "Chọn tất cả N" của thanh: lỗi đã báo qua vùng live, không để lọt thành lỗi chưa bắt. */
+  protected onSelectAllClick(): void {
+    this.selectAllMatching().catch(() => undefined);
+  }
+
+  private commitSelection(keys: DataTableRowKey[]): void {
+    this.selectedKeys.set(keys);
+    this.rowCacheVersion.update((v) => v + 1);
+    this.selectionChange.emit(this.selectedRows());
+    this.announce(
+      keys.length ? `Đã chọn ${formatCount(keys.length)} dòng` : 'Đã bỏ chọn tất cả dòng',
+    );
+  }
+
+  /**
+   * Toàn bộ dòng khớp điều kiện: `fetchAll()` → mode `client` thì dòng sau
+   * lọc → mode `server` không có `fetchAll` thì không lấy được.
+   */
+  private async loadAllRows(): Promise<T[]> {
+    const fetchAll = this.fetchAll();
+    if (fetchAll) return [...((await fetchAll()) ?? [])];
+    if (this.mode() === 'client') return this.clientMatchingRows();
+    throw new Error('ol-data-table: mode "server" cần `fetchAll` để lấy toàn bộ dòng.');
+  }
+
+  /**
+   * Dòng khớp tìm kiếm + bộ lọc ở mode `client`.
+   * TODO(2c): thay bằng kết quả lọc phía máy (`data-table-client.ts`) — gói
+   * 2b chưa có tìm/lọc nên tạm là toàn bộ `rows()`.
+   */
+  private clientMatchingRows(): T[] {
+    return [...(this.rows() ?? [])];
+  }
+
+  // ---- Xuất ----
+
+  /**
+   * Cột xuất: cột NGƯỜI DÙNG đang bật (kể cả cột tự ẩn vì khối hẹp — file
+   * xuất không phụ thuộc bề rộng màn), bỏ cột hệ thống (chọn, STT, "⋯").
+   */
+  private readonly exportColumns = computed(() => this.userColumns());
+
+  /**
+   * Gom dữ liệu xuất rồi phát `exportRequest` — bảng không tự ghi file (không
+   * kéo thư viện xlsx vào gói). `'page'`: dòng đang hiện; `'selected'`: dòng đã
+   * chọn; `'all'`: `fetchAll()` (mode `client`: mọi dòng). `fetchAll` lỗi thì
+   * không phát, báo qua vùng live và trả Promise bị từ chối.
+   */
+  async requestExport(scope: DataTableExportScope): Promise<void> {
+    let rows: T[];
+    if (scope === 'page') {
+      rows = this.rowViews().map((v) => v.row);
+    } else if (scope === 'selected') {
+      rows = this.selectedRows();
+    } else {
+      this.exporting.set(true);
+      try {
+        rows = await this.loadAllRows();
+      } catch (error) {
+        this.announce('Không xuất được dữ liệu. Vui lòng thử lại.');
+        throw error;
+      } finally {
+        this.exporting.set(false);
+      }
+    }
+    const { headers, values } = buildExportTable(rows, this.exportColumns());
+    this.exportRequest.emit({ scope, rows, headers, values });
+  }
+
+  // ---- Menu dòng ----
+
+  protected readonly menuState = signal<RowMenuState<T> | null>(null);
+  protected readonly menuOpenKey = computed(() => this.menuState()?.key ?? null);
+  protected readonly menuPanelId = computed(() => this.rowMenuComponent()?.menuId ?? null);
+  protected readonly menuAriaLabel = computed(() => {
+    const state = this.menuState();
+    if (!state) return 'Thao tác';
+    const view = this.rowViews().find((v) => v.keyString === state.key);
+    return view ? `Thao tác cho ${view.label}` : 'Thao tác';
+  });
+
+  /**
+   * Mở menu của `row` tại `anchor` (phần tử hoặc điểm trên cửa sổ). `row`
+   * không cần nằm trong trang (vd thẻ ở view khác). `rowMenu` rỗng → không mở.
+   */
+  openRowMenu(row: T, anchor: DataTableMenuAnchor): void {
+    const view = this.rowViews().find((v) => v.row === row);
+    this.openMenu(row, view?.keyString ?? null, anchor, {
+      opener: anchor instanceof HTMLElement ? anchor : null,
+      autoFocus: false,
+      returnFocus: anchor instanceof HTMLElement ? anchor : null,
+    });
+  }
+
+  closeRowMenu(): void {
+    this.menuState.set(null);
+  }
+
+  private openMenu(
+    row: T,
+    key: string | null,
+    anchor: DataTableMenuAnchor,
+    options: Pick<RowMenuState<T>, 'opener' | 'autoFocus' | 'returnFocus'>,
+  ): void {
+    const items = this.rowMenu()?.(row) ?? [];
+    if (!items.length) {
+      this.menuState.set(null);
+      return;
+    }
+    this.menuState.set({ row, key, items, anchor, ...options });
+  }
+
+  private menuButtonOf(rowElement: Element | null): HTMLElement | null {
+    return rowElement?.querySelector<HTMLElement>('[data-ol-data-table-menu-button]') ?? null;
+  }
+
+  /**
+   * Nút "⋯". Click do bàn phím (Enter/Space → `detail === 0`) thì đưa tiêu
+   * điểm vào mục đầu; click chuột thì không cướp tiêu điểm. Bấm lại nút của
+   * dòng đang mở = đóng.
+   */
+  protected onMenuButtonClick(event: MouseEvent, view: RowView<T>): void {
+    const button = event.currentTarget as HTMLElement;
+    if (this.menuOpenKey() === view.keyString && this.menuState()?.opener === button) {
+      this.menuState.set(null);
+      return;
+    }
+    this.openMenu(view.row, view.keyString, button, {
+      opener: button,
+      autoFocus: event.detail === 0,
+      returnFocus: button,
+    });
+  }
+
+  /** ↓ trên nút "⋯" cũng mở và vào mục đầu (WAI-ARIA menu button). */
+  protected onMenuButtonKeydown(event: KeyboardEvent, view: RowView<T>): void {
+    if (event.key !== 'ArrowDown') return;
+    event.preventDefault();
+    const button = event.currentTarget as HTMLElement;
+    this.openMenu(view.row, view.keyString, button, {
+      opener: button,
+      autoFocus: true,
+      returnFocus: button,
+    });
+  }
+
+  /**
+   * Chuột phải trên dòng có menu: chặn menu trình duyệt, mở menu dòng tại
+   * con trỏ. Dòng không có menu, hoặc chuột phải lên liên kết / ô nhập trong
+   * ô → để menu trình duyệt.
+   */
+  protected onRowContextMenu(event: MouseEvent, view: RowView<T>): void {
+    if (!view.hasMenu) return;
+    const target = event.target as Element | null;
+    const rowElement = event.currentTarget as HTMLElement;
+    if (target?.closest?.(NATIVE_CONTEXT_MENU_SELECTOR)) return;
+    event.preventDefault();
+    if (event.button !== 2) {
+      // `contextmenu` do phím (Shift+F10 / phím Menu) — keydown đã mở menu
+      // rồi thì bỏ qua, không mở lần hai ở toạ độ phím.
+      if (this.menuOpenKey() === view.keyString) return;
+      this.openMenuFromKeyboard(rowElement, view);
+      return;
+    }
+    this.openMenu(
+      view.row,
+      view.keyString,
+      { x: event.clientX, y: event.clientY },
+      {
+        opener: null,
+        autoFocus: false,
+        returnFocus: this.menuButtonOf(rowElement) ?? rowElement,
+      },
+    );
+  }
+
+  private openMenuFromKeyboard(rowElement: HTMLElement, view: RowView<T>): void {
+    const button = this.menuButtonOf(rowElement);
+    const rect = rowElement.getBoundingClientRect();
+    this.openMenu(view.row, view.keyString, button ?? { x: rect.left + 40, y: rect.bottom }, {
+      opener: button,
+      autoFocus: true,
+      returnFocus: rowElement,
+    });
+  }
+
+  protected onMenuItemSelect(item: DataTableMenuItem): void {
+    const state = this.menuState();
+    if (!state) return;
+    // Đóng + trả tiêu điểm TRƯỚC khi phát: app mở hộp thoại trong handler thì
+    // hộp thoại giành tiêu điểm sau, không bị bảng giật lại.
+    this.closeMenuAndRestoreFocus(state, true);
+    this.menuSelect.emit({ item, row: state.row });
+  }
+
+  protected onMenuCloseRequest(event: DataTableRowMenuCloseEvent): void {
+    const state = this.menuState();
+    if (!state) return;
+    const focusInMenu = !!this.focusedElement()?.closest('[data-ol-data-table-row-menu]');
+    switch (event.reason) {
+      case 'escape':
+        this.closeMenuAndRestoreFocus(state, true);
+        break;
+      case 'tab': {
+        this.closeMenuAndRestoreFocus(state, true);
+        // Đi tiếp NHƯ THỂ menu chưa mở: phần tử kế (hoặc trước) chỗ mở menu.
+        // Panel treo cuối `<body>` nên Tab mặc định sẽ rơi xuống cuối trang.
+        const from = state.returnFocus;
+        if (from) this.focusSibling(from, event.shiftKey ? -1 : 1);
+        break;
+      }
+      default:
+        // Bấm ngoài: tiêu điểm đã đi theo cú bấm. Cuộn / đổi cỡ khi tiêu
+        // điểm đang trong menu: trả về, đừng để rơi xuống `<body>`.
+        this.closeMenuAndRestoreFocus(state, focusInMenu && event.reason !== 'outside');
+    }
+  }
+
+  private closeMenuAndRestoreFocus(state: RowMenuState<T>, restore: boolean): void {
+    this.menuState.set(null);
+    if (restore && state.returnFocus?.isConnected) state.returnFocus.focus({ preventScroll: true });
+  }
+
+  private focusedElement(): Element | null {
+    return this.box()?.nativeElement.ownerDocument.activeElement ?? null;
+  }
+
+  private focusSibling(from: HTMLElement, step: 1 | -1): void {
+    const doc = from.ownerDocument;
+    const all = [...doc.body.querySelectorAll<HTMLElement>(TABBABLE_SELECTOR)].filter(
+      (el) =>
+        !el.closest('.ol-overlay-container, [hidden], [aria-hidden="true"]') &&
+        !(el as HTMLButtonElement).disabled,
+    );
+    const index = all.indexOf(from);
+    if (index === -1) return;
+    all[index + step]?.focus();
+  }
+
+  // ---- Lớp cột hệ thống ----
+
+  /** Khối hẹp (cảm ứng): ô chọn / "⋯" / nút thanh hàng loạt ≥ 44px. */
+  protected readonly touchTargets = computed(() => {
+    const width = this.containerWidth();
+    return width > 0 && width < TOUCH_TARGET_BELOW;
+  });
+
+  protected readonly systemHeaderClass = computed(() =>
+    [
+      // Không đệm dọc: ô chọn đã cao 36/44px, thêm đệm thì hàng tiêu đề cao
+      // hơn các tiêu đề chữ (đo 375px: 56px so với 40px).
+      'sticky z-raised bg-brand-softer p-0 text-center align-middle',
+      'shadow-[inset_0_-1px_0_var(--color-default)]',
+    ].join(' '),
+  );
+
+  /**
+   * Ô chọn: KHÔNG đệm dọc — nhãn của `ol-checkbox` nở thành vùng chạm vuông
+   * 36px (44px trên khối hẹp) chính giữa ô; chiều cao hàng vẫn do ô dữ liệu
+   * quyết (40/48/56). Nhãn là thứ bấm được nên cả vùng đó bật/tắt ô.
+   */
+  protected readonly selectCellClass = 'p-0 text-center align-middle';
+
+  protected readonly checkboxClass = computed(() =>
+    [
+      'inline-flex align-middle',
+      '[&_label]:relative [&_label]:flex [&_label]:items-center [&_label]:justify-center',
+      this.touchTargets() ? '[&_label]:size-11' : '[&_label]:size-9',
+    ].join(' '),
+  );
+
+  protected readonly menuCellClass = 'p-0 pe-1 text-end align-middle';
+
+  protected readonly menuButtonClass = computed(() =>
+    [
+      'inline-flex items-center justify-center rounded-base text-body-subtle transition-colors',
+      'hover:bg-neutral-tertiary-medium hover:text-heading',
+      'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand',
+      'aria-expanded:bg-neutral-tertiary-medium aria-expanded:text-heading',
+      this.touchTargets() ? 'size-11' : 'size-9',
+    ].join(' '),
+  );
+
+  protected readonly bulkBarClass = computed(() =>
+    [
+      // Dính ĐÁY khung bảng: có `height` thì là phần tử co cố định cuối khung;
+      // không `height` thì `sticky bottom-0` theo trang (khung `overflow-clip`
+      // không tạo khung cuộn). Không `position: fixed` — thanh không được che
+      // nội dung ngoài bảng.
+      'sticky bottom-0 z-sticky flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2',
+      'border-t border-default bg-surface-raised px-4 py-2 shadow-top',
+    ].join(' '),
+  );
+
+  protected readonly bulkSummaryClass = computed(() =>
+    this.touchTargets()
+      ? 'flex w-full min-w-0 items-center gap-3'
+      : 'flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2',
+  );
+
+  protected readonly bulkActionsClass = computed(() =>
+    this.touchTargets()
+      ? 'flex w-full flex-wrap items-center gap-2'
+      : 'ms-auto flex flex-wrap items-center gap-2',
+  );
+
+  protected readonly bulkButtonSize = computed<'sm' | 'l'>(() =>
+    this.touchTargets() ? 'l' : 'sm',
+  );
 
   /** Dòng xương: giữ số dòng đang có (khỏi giật khi chuyển trang), tối đa 10. */
   protected readonly skeletonRows = computed(() => {
@@ -546,9 +1163,16 @@ export class OlDataTable<T = any> {
 
   protected readonly hasSortable = computed(() => this.headerCells().some((c) => c.sortable));
 
+  /** Thông báo gần nhất cho trình đọc màn hình (số dòng đã chọn, lỗi lấy toàn bộ…). */
+  private readonly announcement = signal('');
+
+  private announce(message: string): void {
+    this.announcement.set(message);
+  }
+
   /** Chữ của vùng live: luôn có trong DOM, chỉ đổi nội dung để trình đọc màn hình đọc. */
   protected readonly liveMessage = computed(() =>
-    this.state() === 'loading' ? 'Đang tải dữ liệu' : '',
+    this.state() === 'loading' ? 'Đang tải dữ liệu' : this.announcement(),
   );
 
   // ---- Hành vi ----
@@ -599,14 +1223,19 @@ export class OlDataTable<T = any> {
   }
 
   protected onRowClick(event: MouseEvent, view: RowView<T>): void {
-    if (!this.clickable()) return;
+    if (!this.rowsInteractive()) return;
     const rowElement = event.currentTarget as Element | null;
     const target = event.target as Element | null;
     const interactive = target?.closest?.(INTERACTIVE_SELECTOR);
     // Chính dòng khớp `[tabindex]` — chỉ phần tử nằm TRONG dòng mới tính.
     if (interactive && interactive !== rowElement && rowElement?.contains(interactive)) return;
     if (rowElement && this.isSelectingTextIn(rowElement)) return;
-    this.rowClick.emit({ row: view.row, index: view.index, event });
+    // Đang chọn nhiều: bấm dòng là chọn/bỏ dòng đó (như ds-admin), không mở dòng.
+    if (this.selectionActive()) {
+      this.toggleRowSelection(view);
+      return;
+    }
+    if (this.clickable()) this.rowClick.emit({ row: view.row, index: view.index, event });
   }
 
   /** Người dùng vừa bôi chọn chữ trong dòng (để sao chép) — không phải "mở dòng". */
@@ -621,13 +1250,23 @@ export class OlDataTable<T = any> {
   }
 
   protected onRowKeydown(event: KeyboardEvent, view: RowView<T>): void {
-    if (!this.clickable()) return;
     // Phím bấm trên nút/ô nhập TRONG dòng là của phần tử đó.
     if (event.target !== event.currentTarget) return;
+    if ((event.key === 'F10' && event.shiftKey) || event.key === 'ContextMenu') {
+      if (!view.hasMenu) return;
+      event.preventDefault();
+      this.openMenuFromKeyboard(event.currentTarget as HTMLElement, view);
+      return;
+    }
+    if (!this.rowsInteractive()) return;
     if (event.key === 'Enter' || event.key === ' ') {
       // Space mặc định cuộn trang.
       event.preventDefault();
-      this.rowClick.emit({ row: view.row, index: view.index, event });
+      if (this.selectionActive()) {
+        this.toggleRowSelection(view);
+        return;
+      }
+      if (this.clickable()) this.rowClick.emit({ row: view.row, index: view.index, event });
     }
   }
 }

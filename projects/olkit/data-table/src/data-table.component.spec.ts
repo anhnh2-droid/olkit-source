@@ -553,6 +553,19 @@ describe('OlDataTable', () => {
       }
     });
 
+    it('khối hẹp hơn bảng (khung cuộn ngang): top 0, không theo biến trang', async () => {
+      // Khung `overflow-x: auto` là khung cuộn — thead dính theo khung; giữ
+      // biến trang (vd 57px) thì thead tụt xuống đè dòng đầu.
+      (table() as unknown as { containerWidth: { set(v: number): void } }).containerWidth.set(300);
+      await render();
+      const th = el.querySelector('thead th') as HTMLElement;
+      expect(th.style.top).toBe('0px');
+
+      (table() as unknown as { containerWidth: { set(v: number): void } }).containerWidth.set(2000);
+      await render();
+      expect(th.getAttribute('style') ?? '').toContain('var(--ol-data-table-sticky-top');
+    });
+
     it('có height: dính đầu khung cuộn, top 0', async () => {
       host.height.set(330);
       await render();

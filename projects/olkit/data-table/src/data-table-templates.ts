@@ -28,6 +28,12 @@ export interface DataTableErrorContext {
 export interface DataTableBulkActionsContext<T = any> {
   $implicit: T[];
   count: number;
+  /**
+   * Cỡ `ol-button` thanh đang dùng: `'l'` (48px, ≥ 44px vùng chạm) khi khối
+   * hẹp, `'sm'` khi rộng — nút của app trong thanh đặt `[size]="buttonSize"`
+   * để cao bằng "Bỏ chọn".
+   */
+  buttonSize: 'sm' | 'l';
 }
 
 export interface DataTableCardActionsContext<T = any> {
@@ -105,7 +111,7 @@ export class OlDataTableError {
   }
 }
 
-/** `<ng-template olDataTableBulkActions let-rows let-count="count">` (gói sau). */
+/** `<ng-template olDataTableBulkActions let-rows let-count="count" let-size="buttonSize">` — nút trong thanh hàng loạt. */
 @Directive({ selector: 'ng-template[olDataTableBulkActions]', standalone: true })
 export class OlDataTableBulkActions {
   readonly template: TemplateRef<DataTableBulkActionsContext>;

@@ -103,3 +103,21 @@ export interface DataTablePrefs {
   view: DataTableView;
   density: DataTableDensity;
 }
+
+/** Điểm neo menu dòng theo toạ độ cửa sổ (chuột phải). */
+export interface DataTableMenuPoint {
+  x: number;
+  y: number;
+}
+
+/** Neo của menu dòng: phần tử (nút "⋯") hoặc một điểm trên cửa sổ. */
+export type DataTableMenuAnchor = HTMLElement | DataTableMenuPoint;
+
+/** Vì sao menu dòng xin đóng. */
+export type DataTableRowMenuCloseReason = 'escape' | 'outside' | 'tab' | 'scroll' | 'resize';
+
+export interface DataTableRowMenuCloseEvent {
+  reason: DataTableRowMenuCloseReason;
+  /** `reason === 'tab'`: người dùng nhấn Shift+Tab (lùi). */
+  shiftKey: boolean;
+}
