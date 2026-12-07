@@ -52,9 +52,12 @@ export interface OlPreviewImage {
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     provideOlIcons({
-      'lucide:close': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg>',
-      'lucide:zoom-in': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21l-4.35-4.35M11 8v6m3 0h-6"/></svg>',
-      'lucide:zoom-out': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21l-4.35-4.35M8 11h6"/></svg>',
+      'lucide:close':
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg>',
+      'lucide:zoom-in':
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21l-4.35-4.35M11 8v6m3 0h-6"/></svg>',
+      'lucide:zoom-out':
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21l-4.35-4.35M8 11h6"/></svg>',
     }),
   ],
 })
@@ -114,13 +117,9 @@ export class OlImagePreview {
   protected readonly image = computed(() => this.images()[this.current()]);
 
   constructor() {
-
-
     // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
 
-
     this.focusTrap = inject(OlFocusTrapService);
-
 
     this.overlayContainer = inject(OlOverlayContainer);
     effect(() => {

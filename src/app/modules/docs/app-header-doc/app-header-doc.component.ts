@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { OlAppHeader, OL_APP_HEADER_TEMPLATES } from '@edmicro/olkit/app-header'
-import { OlBadge } from '@edmicro/olkit/badge'
-import { OlButton } from '@edmicro/olkit/button'
+import { OlAppHeader, OL_APP_HEADER_TEMPLATES } from '@edmicro/olkit/app-header';
+import { OlBadge } from '@edmicro/olkit/badge';
+import { OlButton } from '@edmicro/olkit/button';
 import { OlProgress } from '@edmicro/olkit/progress';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { solar_bell_bold_duotone } from '@edmicro/olkit-icons/solar';
@@ -34,7 +34,7 @@ import {
   ],
   templateUrl: './app-header-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ solar_bell_bold_duotone })]
+  providers: [provideOlIcons({ solar_bell_bold_duotone })],
 })
 export class AppHeaderDocComponent {
   readonly lastBack = signal(0);
@@ -231,4 +231,3 @@ export class Page {}`;
     },
   ];
 }
-

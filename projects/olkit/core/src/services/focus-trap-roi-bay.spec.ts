@@ -87,12 +87,12 @@ describe('OlFocusTrapService — Tab khi tiêu điểm đã rời bẫy', () => 
   });
 
   it('tái hiện đúng ca thật: phần tử đang focus bị gỡ khỏi DOM rồi nhấn Tab', () => {
-    const tam = document.createElement('button');
-    tam.textContent = '15';
-    byId('cho-lich').appendChild(tam);
-    undo = overlay.attach(tam);
-    tam.focus();
-    tam.remove(); // lịch đóng/vẽ lại — tiêu điểm rơi về body
+    const tempButton = document.createElement('button');
+    tempButton.textContent = '15';
+    byId('cho-lich').appendChild(tempButton);
+    undo = overlay.attach(tempButton);
+    tempButton.focus();
+    tempButton.remove(); // lịch đóng/vẽ lại — tiêu điểm rơi về body
 
     expect(document.activeElement).toBe(document.body);
     expect(tab().defaultPrevented).toBe(true);

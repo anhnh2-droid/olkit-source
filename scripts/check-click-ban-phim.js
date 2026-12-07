@@ -25,7 +25,7 @@ const fs = require('fs');
 const path = require('path');
 
 const GOC = path.join(__dirname, '..');
-const LIB = path.join(GOC, 'projects/olkit/src/lib');
+const LIB = path.join(GOC, 'projects/olkit');
 
 /** Thẻ vốn đã bấm được bằng bàn phím. */
 const BAM_DUOC = new Set(['button', 'a', 'input', 'select', 'textarea', 'summary', 'label']);

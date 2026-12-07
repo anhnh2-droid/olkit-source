@@ -588,13 +588,13 @@ export class OlTimepicker implements ControlValueAccessor, OnDestroy {
    */
   private isFocusLost(): boolean {
     const host = this.elementRef.nativeElement as HTMLElement;
-    const doc = host.ownerDocument;
-    const active = doc?.activeElement ?? null;
+    const ownerDocument = host.ownerDocument;
+    const active = ownerDocument?.activeElement ?? null;
     const comboEl = this.combobox()?.nativeElement;
     const panelEl = this.panel()?.nativeElement;
     return (
       !active ||
-      active === doc.body ||
+      active === ownerDocument.body ||
       (!!panelEl && panelEl.contains(active)) ||
       // Trong host nhưng không phải combobox — gồm nút "×" và cả panel khi `appendTo=null`.
       (active !== comboEl && host.contains(active))

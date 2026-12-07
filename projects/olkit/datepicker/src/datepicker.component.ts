@@ -481,13 +481,13 @@ export class OlDatepicker implements ControlValueAccessor {
    */
   private closeAfterPick(): void {
     const host = this.hostEl.nativeElement as HTMLElement;
-    const doc = host.ownerDocument;
-    const active = doc?.activeElement ?? null;
+    const ownerDocument = host.ownerDocument;
+    const active = ownerDocument?.activeElement ?? null;
     const inputEl = this.inputEl()?.nativeElement;
     const panelEl = this.panel()?.nativeElement;
     const focusLost =
       !active ||
-      active === doc.body ||
+      active === ownerDocument.body ||
       (!!panelEl && panelEl.contains(active)) ||
       // Trong host nhưng không phải ô nhập — gồm cả panel khi `appendTo=null`.
       (active !== inputEl && host.contains(active));

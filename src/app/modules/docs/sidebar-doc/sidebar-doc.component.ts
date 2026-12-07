@@ -7,13 +7,30 @@ import {
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { OlAppNav, OL_APP_NAV_TEMPLATES, type AppNavConfig, type AppNavItem, type AppNavUserAction } from '@edmicro/olkit/app-nav'
-import { OlAvatar } from '@edmicro/olkit/avatar'
-import { OlButton } from '@edmicro/olkit/button'
-import { OlDropdownItem } from '@edmicro/olkit/dropdown'
+import {
+  OlAppNav,
+  OL_APP_NAV_TEMPLATES,
+  type AppNavConfig,
+  type AppNavItem,
+  type AppNavUserAction,
+} from '@edmicro/olkit/app-nav';
+import { OlAvatar } from '@edmicro/olkit/avatar';
+import { OlButton } from '@edmicro/olkit/button';
+import { OlDropdownItem } from '@edmicro/olkit/dropdown';
 import { OlSidebar, OlSidebarGroup, OlSidebarItem, OlSidebarSubmenu } from '@edmicro/olkit/sidebar';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
-import { lucide_chart_bar, lucide_chevron_down, lucide_earth, lucide_headphones, lucide_info, lucide_search, lucide_settings, lucide_shopping_bag, lucide_store, lucide_wallet } from '@edmicro/olkit-icons/lucide';
+import {
+  lucide_chart_bar,
+  lucide_chevron_down,
+  lucide_earth,
+  lucide_headphones,
+  lucide_info,
+  lucide_search,
+  lucide_settings,
+  lucide_shopping_bag,
+  lucide_store,
+  lucide_wallet,
+} from '@edmicro/olkit-icons/lucide';
 import { mynaui_users_group } from '@edmicro/olkit-icons/mynaui';
 import { solar_database_linear, solar_sort_linear } from '@edmicro/olkit-icons/solar';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
@@ -46,7 +63,23 @@ import {
   ],
   templateUrl: './sidebar-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ lucide_chart_bar, lucide_chevron_down, lucide_earth, lucide_headphones, lucide_info, lucide_search, lucide_settings, lucide_shopping_bag, lucide_store, lucide_wallet, mynaui_users_group, solar_database_linear, solar_sort_linear })]
+  providers: [
+    provideOlIcons({
+      lucide_chart_bar,
+      lucide_chevron_down,
+      lucide_earth,
+      lucide_headphones,
+      lucide_info,
+      lucide_search,
+      lucide_settings,
+      lucide_shopping_bag,
+      lucide_store,
+      lucide_wallet,
+      mynaui_users_group,
+      solar_database_linear,
+      solar_sort_linear,
+    }),
+  ],
 })
 export class SidebarDocComponent {
   // ── Ví dụ 6: sidebar Ôn Luyện ─────────────────────────────────────
@@ -253,6 +286,49 @@ export class ViDuComponent {
     ],
     user: { name: 'Nguyễn Nhật Linh', subtitle: 'hocsinh.demo@onluyen.vn' },
   };
+
+  /** Cấu hình CÓ mục cha cho ví dụ 5c (expandAll · mobileParentTiles). */
+  readonly appNavTreeConfig: AppNavConfig = {
+    groups: [
+      {
+        section: 'main',
+        items: [
+          { id: 'tong-quan', label: 'Tổng quan', icon: 'solar:home-2-bold-duotone' },
+          {
+            id: 'lop-hoc',
+            label: 'Lớp học',
+            icon: 'solar:users-group-rounded-bold-duotone',
+            children: [
+              { id: 'lop-10a1', label: 'Lớp 10A1', icon: 'solar:users-group-rounded-linear' },
+              { id: 'lop-10a2', label: 'Lớp 10A2', icon: 'solar:users-group-rounded-linear' },
+            ],
+          },
+          {
+            id: 'bai-tap',
+            label: 'Bài tập',
+            icon: 'solar:notes-bold-duotone',
+            children: [
+              { id: 'bai-tap-giao', label: 'Đã giao', icon: 'solar:document-text-linear' },
+              { id: 'bai-tap-cham', label: 'Chờ chấm', icon: 'solar:pen-linear' },
+            ],
+          },
+          { id: 'tu-hoc-5c', label: 'Tự học', icon: 'solar:lightbulb-bold-duotone' },
+        ],
+      },
+    ],
+    user: { name: 'Nguyễn Nhật Linh', subtitle: 'giaovien.demo@onluyen.vn' },
+  };
+  readonly appNavTreeSheetOpen = signal(false);
+  readonly appNavTreeCode = `<!-- Mở sẵn mọi mục cha, bỏ luật accordion -->
+<ol-app-nav class="h-full" [config]="navConfig" [expandAll]="true" />
+
+<!-- Mobile: mục cha lên thanh đáy, chạm thì mở khay đúng nhánh đó -->
+<ol-app-nav
+  layout="mobile"
+  [config]="navConfig"
+  [mobileParentTiles]="true"
+  [(mobileMenuOpen)]="menuOpen"
+/>`;
 
   readonly appNavCode = `<!--
   layout="auto": từ md là menu dọc; dưới md là thanh đáy + khay menu.
@@ -502,6 +578,12 @@ export class ViDuComponent {
       default: '—',
       description:
         'Ruột popup tài khoản (và phần tài khoản trong khay mobile): `let-user` · `actions` · `initials` · `select(action)` (phát `userAction` + đóng) · `close()`. Nhập `OL_APP_NAV_TEMPLATES` để dùng bốn directive.',
+    },
+    {
+      name: 'bgColor',
+      type: 'input<string>',
+      default: "'bg-brand'",
+      description: 'Class nền của thanh điều hướng trên desktop. Dùng token màu, ví dụ bg-dark.',
     },
   ];
 

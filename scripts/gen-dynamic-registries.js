@@ -13,7 +13,7 @@ const COLLECTIONS = [
   { name: 'solar', prefix: 'SOLAR' },
   { name: 'mynaui', prefix: 'MYNAUI' },
   { name: 'lucide', prefix: 'LUCIDE' },
-  { name: 'olkit', prefix: 'OLKIT' }
+  { name: 'olkit', prefix: 'OLKIT' },
 ];
 
 /**
@@ -37,10 +37,8 @@ function filenameToExport(filename, prefix) {
 function getCollectionFiles(collectionName) {
   const collectionPath = path.join(COLLECTIONS_BASE, collectionName);
   const files = fs.readdirSync(collectionPath);
-  
-  return files
-    .filter(f => f.endsWith('.ts') && !f.endsWith('.icons.ts'))
-    .sort();
+
+  return files.filter((f) => f.endsWith('.ts') && !f.endsWith('.icons.ts')).sort();
 }
 
 /**
@@ -49,25 +47,25 @@ function getCollectionFiles(collectionName) {
 function generateRegistry(collection) {
   const { name, prefix } = collection;
   const files = getCollectionFiles(name);
-  
+
   console.log(`🔨 Generating ${name} registry with ${files.length} icons (dynamic imports)...`);
-  
+
   const entries = [];
-  
+
   // Generate dynamic import entries
-  files.forEach(filename => {
+  files.forEach((filename) => {
     const key = filenameToKey(filename);
     const exportName = filenameToExport(filename, prefix);
     const importPath = `../collections/${name}/${filename.replace(/\.ts$/, '')}`;
-    
+
     // Dynamic import as arrow function - bundler can tree-shake unused ones
     const loader = `() => import('${importPath}').then(m => m.${exportName})`;
-    
+
     // Registry entries (without prefix and with prefix)
     entries.push(`  '${key}': ${loader}`);
     entries.push(`  '${name}:${key}': ${loader}`);
   });
-  
+
   const registryName = `${prefix}_ICONS_REGISTRY`;
   const content = `/**
  * ${name.toUpperCase()} Icons Registry
@@ -84,13 +82,20 @@ export const ${registryName}: Record<string, () => Promise<string>> = {
 ${entries.join(',\n')}
 };
 `;
-  
+
   const outputPath = path.join(REGISTRIES_BASE, `${name}.registry.ts`);
   fs.writeFileSync(outputPath, content, 'utf8');
-  
-  console.log(`✓ Generated ${outputPath} (${entries.length} entries, ${(content.length / 1024).toFixed(1)} KB)`);
-  
-  return { name, iconCount: files.length, entryCount: entries.length, sizeKB: (content.length / 1024).toFixed(1) };
+
+  console.log(
+    `✓ Generated ${outputPath} (${entries.length} entries, ${(content.length / 1024).toFixed(1)} KB)`,
+  );
+
+  return {
+    name,
+    iconCount: files.length,
+    entryCount: entries.length,
+    sizeKB: (content.length / 1024).toFixed(1),
+  };
 }
 
 /**
@@ -98,23 +103,27 @@ ${entries.join(',\n')}
  */
 function main() {
   console.log('🚀 Generating dynamic import registries for all collections...\n');
-  
+
   const results = [];
-  
+
   for (const collection of COLLECTIONS) {
     const result = generateRegistry(collection);
     results.push(result);
   }
-  
+
   console.log('\n✅ All registries generated successfully!\n');
   console.log('Summary:');
-  results.forEach(r => {
-    console.log(`  ${r.name.padEnd(10)} → ${r.iconCount.toString().padStart(5)} icons, ${r.entryCount.toString().padStart(6)} entries, ${r.sizeKB.padStart(8)} KB`);
+  results.forEach((r) => {
+    console.log(
+      `  ${r.name.padEnd(10)} → ${r.iconCount.toString().padStart(5)} icons, ${r.entryCount.toString().padStart(6)} entries, ${r.sizeKB.padStart(8)} KB`,
+    );
   });
-  
+
   const totalIcons = results.reduce((sum, r) => sum + r.iconCount, 0);
   const totalEntries = results.reduce((sum, r) => sum + r.entryCount, 0);
-  console.log(`  ${'TOTAL'.padEnd(10)} → ${totalIcons.toString().padStart(5)} icons, ${totalEntries.toString().padStart(6)} entries`);
+  console.log(
+    `  ${'TOTAL'.padEnd(10)} → ${totalIcons.toString().padStart(5)} icons, ${totalEntries.toString().padStart(6)} entries`,
+  );
 }
 
 main();

@@ -1,8 +1,13 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { CommonModule } from '@angular/common';
-import { OlButton } from '@edmicro/olkit/button'
-import { OlDrawer, OlDrawerHeader, OlDrawerFooter, type DrawerPlacement } from '@edmicro/olkit/drawer';
+import { OlButton } from '@edmicro/olkit/button';
+import {
+  OlDrawer,
+  OlDrawerHeader,
+  OlDrawerFooter,
+  type DrawerPlacement,
+} from '@edmicro/olkit/drawer';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
@@ -34,7 +39,7 @@ import {
   ],
   templateUrl: './drawer-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ lucide_info })]
+  providers: [provideOlIcons({ lucide_info })],
 })
 export class DrawerDocComponent {
   // ── 5. Ngăn kéo bắt buộc hoàn tất ────────────────────────────────

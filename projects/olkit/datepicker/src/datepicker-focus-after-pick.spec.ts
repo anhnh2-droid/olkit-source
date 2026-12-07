@@ -243,8 +243,10 @@ describe('OlDateRangePicker — giữ focus sau khi chốt khoảng', () => {
   let cmp: OlDateRangePicker;
 
   const el = () => f.nativeElement as HTMLElement;
-  const startInput = () => el().querySelector<HTMLInputElement>('ol-date-range-picker input[id$="-start"]')!;
-  const endInput = () => el().querySelector<HTMLInputElement>('ol-date-range-picker input[id$="-end"]')!;
+  const startInput = () =>
+    el().querySelector<HTMLInputElement>('ol-date-range-picker input[id$="-start"]')!;
+  const endInput = () =>
+    el().querySelector<HTMLInputElement>('ol-date-range-picker input[id$="-end"]')!;
 
   async function setup(
     variant: 'dual-inputs' | 'joined' = 'dual-inputs',

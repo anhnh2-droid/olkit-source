@@ -1,6 +1,7 @@
 // Với mỗi input<Union literal>, kiểm từng giá trị có được nhắc tới trong template/ts của component không.
 const fs = require('fs'),
   path = require('path');
+const { fileLib } = require('../olkit-duong.cjs');
 function walk(d, out = []) {
   for (const f of fs.readdirSync(d)) {
     const p = path.join(d, f);
@@ -12,7 +13,7 @@ function walk(d, out = []) {
 }
 const ketqua = [];
 let tongInput = 0;
-for (const f of walk('projects/olkit/src/lib')) {
+for (const f of fileLib()) {
   const ts = fs.readFileSync(f, 'utf8');
   const html = fs.existsSync(f.replace(/\.ts$/, '.html'))
     ? fs.readFileSync(f.replace(/\.ts$/, '.html'), 'utf8')

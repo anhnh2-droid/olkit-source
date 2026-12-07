@@ -29,7 +29,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const GOC = 'projects/olkit/src/lib';
+const GOC = 'projects/olkit';
 const RE_UNION = /export type (\w+)\s*=\s*((?:\s*\|?\s*'[^']+')+)\s*;/g;
 
 /**

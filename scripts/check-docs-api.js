@@ -32,8 +32,10 @@ const fs = require('fs');
 const path = require('path');
 
 const GOC = path.join(__dirname, '..');
-const LIB = path.join(GOC, 'projects', 'olkit', 'src', 'lib');
+// Mã thư viện ở `projects/olkit/<entry>/` và `projects/olkit-icons/src/lib/`
+// (ol-icon, ol-icon-shape…) — xem scripts/olkit-duong.cjs.
 const DOCS = path.join(GOC, 'src', 'app', 'modules', 'docs');
+const { fileLib } = require('./olkit-duong.cjs');
 
 /**
  * Cặp selector → thuộc tính chắc chắn tồn tại. Thiếu bất kỳ cặp nào nghĩa là
@@ -97,7 +99,7 @@ function duyet(thuMuc, duoi, ra = []) {
 /** selector → tập tên input/model/output của component đó. */
 function traInput() {
   const bang = new Map();
-  for (const f of duyet(LIB, /\.ts$/)) {
+  for (const f of fileLib(/\.ts$/)) {
     if (f.endsWith('.spec.ts')) continue;
     const src = fs.readFileSync(f, 'utf8');
     const sel = src.match(/selector:\s*'(ol-[a-z-]+)'/);
@@ -135,7 +137,7 @@ function traDirective() {
   const ten = new Set();
   const sel = new Set();
   let soDirective = 0;
-  for (const f of duyet(LIB, /\.ts$/)) {
+  for (const f of fileLib(/\.ts$/)) {
     if (f.endsWith('.spec.ts')) continue;
     const src = fs.readFileSync(f, 'utf8');
     const khop = src.match(/selector:\s*'\[([a-zA-Z0-9_]+)\]'/);

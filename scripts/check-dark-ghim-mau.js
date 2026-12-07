@@ -30,7 +30,7 @@ const fs = require('fs');
 const path = require('path');
 
 const GOC = path.join(__dirname, '..');
-const QUET = [path.join(GOC, 'src'), path.join(GOC, 'projects/olkit/src/lib')];
+const QUET = [path.join(GOC, 'src'), path.join(GOC, 'projects/olkit')];
 
 /**
  * Token ngữ nghĩa — thứ ĐÃ tự đổi theo theme, nên không được đè.

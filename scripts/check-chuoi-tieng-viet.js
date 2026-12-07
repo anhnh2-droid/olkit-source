@@ -29,7 +29,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const GOC = 'projects/olkit/src/lib';
+const GOC = 'projects/olkit';
 
 /** Chuỗi hiển thị viết thẳng trong attribute template. */
 const RE_ATTR = /(aria-label|title|alt|placeholder)="([^"{}]+)"/g;
@@ -55,7 +55,10 @@ const RE_SR_ONLY = /<span[^>]*class="(?:[^"]*\s)?sr-only(?:\s[^"]*)?"[^>]*>([^<{
 const RE_TS = /'([A-Z][a-z]+(?: [A-Za-z]+){0,4})'/g;
 
 /** Tiếng Việt KHÔNG DẤU — sai dương (1). Thêm vào đây phải là chữ Việt thật. */
-const VIET_KHONG_DAU = new Set(['Trang sau', 'Trang truoc', 'Sau', 'Truoc', 'Dong', 'Huy']);
+// `Menu`: từ mượn dùng nguyên trong giao diện tiếng Việt — chữ mặc định của nút
+// mở khay ở thanh đáy `ol-app-nav` (bc92829d), người dùng đổi được qua
+// `mobileMenuLabel`. Không có từ thuần Việt nào ngắn và quen bằng.
+const VIET_KHONG_DAU = new Set(['Trang sau', 'Trang truoc', 'Sau', 'Truoc', 'Dong', 'Huy', 'Menu']);
 
 /** Giá trị kỹ thuật, không phải chữ cho người đọc. */
 const KY_THUAT =

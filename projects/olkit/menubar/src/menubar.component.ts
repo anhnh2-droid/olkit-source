@@ -81,16 +81,11 @@ export class OlMenubar {
   private releaseEscape: (() => void) | null = null;
 
   constructor() {
-
-
     // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
-
 
     this.elementRef = inject(ElementRef);
 
-
     this.destroyRef = inject(DestroyRef);
-
 
     this.overlayContainer = inject(OlOverlayContainer);
     this.destroyRef.onDestroy(() => this.closeAll());

@@ -157,13 +157,9 @@ export class OlNavbar {
   readonly hasPanelContent = signal(false);
 
   constructor() {
-
-
     // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
 
-
     this.elementRef = inject(ElementRef);
-
 
     this.destroyRef = inject(DestroyRef);
     afterNextRender(() => {

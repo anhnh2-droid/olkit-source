@@ -3,7 +3,7 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlSegmented, type SegmentedOption } from '@edmicro/olkit/forms-segmented'
+import { OlSegmented, type SegmentedOption } from '@edmicro/olkit/forms-segmented';
 import { OlToggle } from '@edmicro/olkit/forms-toggle';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
@@ -36,7 +36,7 @@ import {
   ],
   templateUrl: './toggle-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ lucide_info })]
+  providers: [provideOlIcons({ lucide_info })],
 })
 export class ToggleDocComponent {
   /** `ToggleSize` chỉ có hai bậc: `base` và `lg` — không có `sm`/`md`. */

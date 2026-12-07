@@ -1,1 +1,0 @@
-export const SOLAR_CHEVRONS_RIGHT_LEFT_LINEAR = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M21 18L15 12L21 6"/><path d="M3 18L9 12L3 6"/></g></svg>`;

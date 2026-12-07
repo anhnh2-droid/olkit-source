@@ -122,7 +122,7 @@ describe('OlModal — đóng bằng mã thì đóng luôn lớp nổi lồng bê
   const pickerPanelInContainer = () =>
     document.querySelector('.ol-overlay-container ol-datepicker-popup');
 
-  const nhanEscape = async (fixture: ComponentFixture<unknown>) => {
+  const pressEscape = async (fixture: ComponentFixture<unknown>) => {
     document.dispatchEvent(
       new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }),
     );
@@ -180,11 +180,11 @@ describe('OlModal — đóng bằng mã thì đóng luôn lớp nổi lồng bê
     const fixture = await setup(RangeInModalHost);
     const picker = await openBoth(fixture);
 
-    await nhanEscape(fixture);
+    await pressEscape(fixture);
     expect(picker.isOpen()).toBe(false);
     expect(modalOf(fixture).isOpen()).toBe(true);
 
-    await nhanEscape(fixture);
+    await pressEscape(fixture);
     expect(modalOf(fixture).isOpen()).toBe(false);
   });
 

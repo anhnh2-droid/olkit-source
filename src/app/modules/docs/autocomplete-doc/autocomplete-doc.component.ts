@@ -3,8 +3,8 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlButton } from '@edmicro/olkit/button'
-import { OlAutocomplete } from '@edmicro/olkit/forms-autocomplete'
+import { OlButton } from '@edmicro/olkit/button';
+import { OlAutocomplete } from '@edmicro/olkit/forms-autocomplete';
 import { OlModal } from '@edmicro/olkit/modal';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
@@ -39,7 +39,7 @@ import {
   ],
   templateUrl: './autocomplete-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ lucide_info })]
+  providers: [provideOlIcons({ lucide_info })],
 })
 export class AutocompleteDocComponent {
   readonly modalOpen = signal<boolean>(false);

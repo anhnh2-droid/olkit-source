@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlAspectRatio } from '@edmicro/olkit/aspect-ratio'
-import { OlButton } from '@edmicro/olkit/button'
-import { OlCard } from '@edmicro/olkit/card'
-import { OlCommand, type CommandGroup, type CommandItem } from '@edmicro/olkit/command'
-import { OlEmpty } from '@edmicro/olkit/empty'
-import { OlFrame } from '@edmicro/olkit/frame'
-import { OlScrollArea, type ScrollAreaScrollbar } from '@edmicro/olkit/scroll-area'
-import { OlScrollspy, type OlScrollspyItem } from '@edmicro/olkit/scrollspy'
+import { OlAspectRatio } from '@edmicro/olkit/aspect-ratio';
+import { OlButton } from '@edmicro/olkit/button';
+import { OlCard } from '@edmicro/olkit/card';
+import { OlCommand, type CommandGroup, type CommandItem } from '@edmicro/olkit/command';
+import { OlEmpty } from '@edmicro/olkit/empty';
+import { OlFrame } from '@edmicro/olkit/frame';
+import { OlScrollArea, type ScrollAreaScrollbar } from '@edmicro/olkit/scroll-area';
+import { OlScrollspy, type OlScrollspyItem } from '@edmicro/olkit/scrollspy';
 import { OlSeparator } from '@edmicro/olkit/separator';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
@@ -51,7 +51,7 @@ import {
   ],
   templateUrl: './utilities-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ lucide_info })]
+  providers: [provideOlIcons({ lucide_info })],
 })
 export class UtilitiesDocComponent {
   // ── ol-frame ─────────────────────────────────────────────────────

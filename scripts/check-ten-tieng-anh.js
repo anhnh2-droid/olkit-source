@@ -353,8 +353,10 @@ const BO_QUA = new Set([
  */
 // `olkit/icons/<bộ>/src`: bản sao y hệt `icon/collections` (scripts/sync-icon-entries.mjs),
 // tên hằng theo tên icon gốc của từng bộ (LUCIDE_HAM là icon "ham" của Lucide).
+// Sau tách gói (137de3eb): entry `olkit-icons/<bộ>/collections/` và bảng bí
+// danh `icon-aliases.ts` — khoá là TÊN ICON của bộ gốc (`academic_cap` của Heroicons).
 const MIEN_TRU =
-  /node_modules|[/\\]dist[/\\]|[/\\]icon[/\\](collections|registries)[/\\]|[/\\]olkit[/\\]icons[/\\][a-z]+[/\\]src[/\\]/;
+  /node_modules|[/\\]dist[/\\]|[/\\]icon[/\\](collections|registries)[/\\]|[/\\]olkit[/\\]icons[/\\][a-z]+[/\\]src[/\\]|[/\\]olkit-icons[/\\][a-z]+[/\\]collections[/\\]|[/\\]icon-aliases\.ts$/;
 
 /**
  * XOÁ chú thích và chuỗi, giữ nguyên số dòng.
@@ -364,12 +366,73 @@ const MIEN_TRU =
  * template literal đều là chuỗi hiển thị — đúng quy ước, không phải lỗi.
  */
 function locNguon(src) {
-  return src
-    .replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, ' '))
-    .replace(/\/\/[^\n]*/g, (m) => ' '.repeat(m.length))
-    .replace(/`(?:\\.|\$\{[^}]*\}|[^`\\])*`/g, (m) => m.replace(/[^\n]/g, ' '))
-    .replace(/'(?:\\.|[^'\\])*'/g, (m) => ' '.repeat(m.length))
-    .replace(/"(?:\\.|[^"\\])*"/g, (m) => ' '.repeat(m.length));
+  // Quét từng ký tự, không regex: template literal lồng `${ … `…` … }` làm
+  // regex cũ lệch cặp dấu huyền — chuỗi mã mẫu `export class ViDuComponent`
+  // trong doc-playground bị coi là mã (đo 2026-12-07). Biểu thức trong `${}`
+  // là MÃ thật nên giữ lại.
+  const ra = src.split('');
+  const xoa = (a, b) => {
+    for (let k = a; k < b; k++) if (ra[k] !== '\n') ra[k] = ' ';
+  };
+  const ngoac = []; // mỗi mức `${`: số `{` đang mở bên trong
+  let i = 0;
+  const n = src.length;
+  const docTemplate = () => {
+    // i đứng sau dấu huyền mở; trả true nếu gặp `${` (đi vào mã)
+    const dau = i;
+    while (i < n) {
+      const c = src[i];
+      if (c === '\\') i += 2;
+      else if (c === '`') {
+        xoa(dau, i);
+        i++;
+        return false;
+      } else if (c === '$' && src[i + 1] === '{') {
+        xoa(dau, i);
+        i += 2;
+        ngoac.push(0);
+        return true;
+      } else i++;
+    }
+    xoa(dau, n);
+    return false;
+  };
+  while (i < n) {
+    const c = src[i];
+    const d = src[i + 1];
+    if (c === '/' && d === '/') {
+      const j = src.indexOf('\n', i);
+      const het = j === -1 ? n : j;
+      xoa(i, het);
+      i = het;
+    } else if (c === '/' && d === '*') {
+      const j = src.indexOf('*/', i + 2);
+      const het = j === -1 ? n : j + 2;
+      xoa(i, het);
+      i = het;
+    } else if (c === "'" || c === '"') {
+      let j = i + 1;
+      while (j < n && src[j] !== c && src[j] !== '\n') j += src[j] === '\\' ? 2 : 1;
+      xoa(i, Math.min(j + 1, n));
+      i = j + 1;
+    } else if (c === '`') {
+      i++;
+      docTemplate();
+    } else if (ngoac.length && c === '{') {
+      ngoac[ngoac.length - 1]++;
+      i++;
+    } else if (ngoac.length && c === '}') {
+      if (ngoac[ngoac.length - 1] === 0) {
+        ngoac.pop();
+        i++;
+        docTemplate(); // quay lại phần chữ của template
+      } else {
+        ngoac[ngoac.length - 1]--;
+        i++;
+      }
+    } else i++;
+  }
+  return ra.join('');
 }
 
 const RE_KHAI =

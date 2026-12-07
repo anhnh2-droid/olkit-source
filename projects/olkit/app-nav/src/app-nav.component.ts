@@ -115,8 +115,10 @@ let nextId = 0;
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     provideOlIcons({
-      'solar:hamburger-menu-linear': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M3 6h18M3 12h18M3 18h18"/></svg>',
-      'alt-arrow-right': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m9 5l7 7l-7 7"/></svg>',
+      'solar:hamburger-menu-linear':
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M3 6h18M3 12h18M3 18h18"/></svg>',
+      'alt-arrow-right':
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m9 5l7 7l-7 7"/></svg>',
     }),
   ],
 })
@@ -150,7 +152,7 @@ export class OlAppNav {
     // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
     this.overlayContainer = inject(OlOverlayContainer);
     this.router = inject(Router);
-    
+
     // Khởi tạo currentUrl sau khi router đã sẵn sàng
     this.currentUrl = toSignal(
       this.router.events.pipe(
@@ -173,7 +175,9 @@ export class OlAppNav {
      */
     effect(() => {
       this.currentUrl();
-      const roots = this.allGroups().map((g) => g.items).reduce((a, b) => a.concat(b), []);
+      const roots = this.allGroups()
+        .map((g) => g.items)
+        .reduce((a, b) => a.concat(b), []);
       const ids = this.activeAncestorIds(roots);
       if (this.expandAll()) {
         const fresh = AppNavTreeIds.parents(roots).filter((id) => !this.seededParentIds.has(id));
@@ -355,13 +359,18 @@ export class OlAppNav {
   );
 
   /** Mục gốc của phần trên, phẳng (cho thanh đáy mobile). */
-  readonly mainItems = computed<AppNavItem[]>(() => this.mainGroups().map((g) => g.items).reduce((a, b) => a.concat(b), []));
+  readonly mainItems = computed<AppNavItem[]>(() =>
+    this.mainGroups()
+      .map((g) => g.items)
+      .reduce((a, b) => a.concat(b), []),
+  );
 
   /** Mục của phần dưới, nằm sát thẻ tài khoản. */
   readonly footerItems = computed<AppNavItem[]>(() =>
     this.config()
       .groups.filter((g) => g.section === 'footer')
-      .map((g) => g.items).reduce((a, b) => a.concat(b), []),
+      .map((g) => g.items)
+      .reduce((a, b) => a.concat(b), []),
   );
 
   /**
@@ -373,8 +382,7 @@ export class OlAppNav {
    */
   readonly primaryItems = computed(() => {
     const ids = this.config().mobileBar;
-    const fitsBar = (i: AppNavItem) =>
-      i.children?.length ? this.mobileParentTiles() : !!i.route;
+    const fitsBar = (i: AppNavItem) => (i.children?.length ? this.mobileParentTiles() : !!i.route);
     if (!ids) {
       return this.mainItems().filter(fitsBar).slice(0, this.mobilePrimaryCount());
     }
@@ -385,7 +393,11 @@ export class OlAppNav {
         byId.set(i.id, i);
         if (i.children) collect(i.children);
       });
-    collect(this.allGroups().map((g) => g.items).reduce((a, b) => a.concat(b), []));
+    collect(
+      this.allGroups()
+        .map((g) => g.items)
+        .reduce((a, b) => a.concat(b), []),
+    );
     return ids
       .map((id) => {
         const item = byId.get(id);
@@ -417,7 +429,11 @@ export class OlAppNav {
   });
 
   /** Phần còn lại, phẳng — giữ cho nơi dùng đã đọc trước đây. */
-  readonly overflowItems = computed(() => this.sheetGroups().map((g) => g.items).reduce((a, b) => a.concat(b), []));
+  readonly overflowItems = computed(() =>
+    this.sheetGroups()
+      .map((g) => g.items)
+      .reduce((a, b) => a.concat(b), []),
+  );
 
   /**
    * Khoảng cách popup tài khoản → thẻ, để popup nằm HẲN ngoài sidebar, cách
@@ -528,7 +544,9 @@ export class OlAppNav {
     this.expandedIds.update((set) => {
       const next = new Set(set);
       if (this.expandAll()) return next.add(item.id);
-      const roots = this.allGroups().map((g) => g.items).reduce((a, b) => a.concat(b), []);
+      const roots = this.allGroups()
+        .map((g) => g.items)
+        .reduce((a, b) => a.concat(b), []);
       for (const sibling of AppNavTreeIds.siblings(roots, item.id)) {
         if (sibling.id === item.id) continue;
         for (const id of AppNavTreeIds.subtree(sibling)) next.delete(id);
@@ -842,7 +860,12 @@ export class OlAppNav {
 const AppNavTreeIds = {
   /** Id của mục và mọi con cháu. */
   subtree(item: AppNavItem): string[] {
-    return [item.id, ...(item.children ?? []).map((c) => AppNavTreeIds.subtree(c)).reduce((a, b) => a.concat(b), [])];
+    return [
+      item.id,
+      ...(item.children ?? [])
+        .map((c) => AppNavTreeIds.subtree(c))
+        .reduce((a, b) => a.concat(b), []),
+    ];
   },
 
   /** Id mọi mục có con, mọi cấp. */

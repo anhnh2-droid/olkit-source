@@ -14,7 +14,7 @@
     (touchstart)="onTouchStart($event)"
     (touchmove)="onTouchMove($event)"
     (touchend)="onTouchEnd()"
-    class="fixed z-50 flex h-14 w-14 cursor-grab items-center justify-center rounded-full bg-blue-600 text-white shadow-lg transition-transform hover:bg-blue-700 hover:scale-105 active:cursor-grabbing active:scale-100 focus:outline-none focus:ring-4 focus:ring-blue-300 dark:bg-blue-500 dark:hover:bg-blue-600 dark:focus:ring-blue-800"
+    class="fixed z-50 flex h-14 w-14 cursor-grab items-center justify-center rounded-full bg-brand text-white shadow-lg transition-transform hover:bg-brand-strong hover:scale-105 active:cursor-grabbing active:scale-100 focus:outline-none focus:ring-4 focus:ring-brand-medium"
     aria-label="Tạo mã QR"
   >
     <svg class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -32,14 +32,14 @@
     (click)="closeModal()"
   >
     <div
-      class="relative w-full max-w-md rounded-lg bg-white p-6 shadow-xl dark:bg-gray-800"
+      class="relative w-full max-w-md rounded-lg bg-neutral-primary-medium p-6 shadow-xl"
       (click)="$event.stopPropagation()"
     >
       <!-- Close Button -->
       <button
         type="button"
         (click)="closeModal()"
-        class="absolute right-4 top-4 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+        class="absolute right-4 top-4 text-body-subtle hover:text-body"
         aria-label="Đóng"
       >
         <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -53,25 +53,23 @@
       </button>
 
       <!-- Header -->
-      <h2 class="mb-4 text-xl font-semibold text-gray-900 dark:text-gray-100">
-        Mã QR của trang hiện tại
-      </h2>
+      <h2 class="mb-4 text-xl font-semibold text-heading">Mã QR của trang hiện tại</h2>
 
       <!-- QR Code -->
-      <div class="mb-4 flex justify-center rounded-lg bg-white p-4 dark:bg-gray-700">
+      <div class="mb-4 flex justify-center rounded-lg bg-white p-4">
         @if (qrCodeUrl()) {
           <img
             [src]="qrCodeUrl()"
             alt="QR Code"
-            class="h-64 w-64 rounded border-4 border-gray-100 dark:border-gray-600"
+            class="h-64 w-64 rounded border-4 border-default-subtle"
           />
         }
       </div>
 
       <!-- Current URL -->
-      <div class="mb-4 rounded-lg bg-gray-100 p-3 dark:bg-gray-700">
-        <p class="text-sm font-semibold text-gray-800 dark:text-gray-200 mb-1">URL:</p>
-        <p class="break-all text-sm text-gray-700 dark:text-gray-300">
+      <div class="mb-4 rounded-lg bg-neutral-secondary-medium p-3">
+        <p class="text-sm font-semibold text-heading mb-1">URL:</p>
+        <p class="break-all text-sm text-body">
           {{ qrCodeService.getFullUrl(currentUrl()) }}
         </p>
       </div>
@@ -81,7 +79,7 @@
         <button
           type="button"
           (click)="copyUrl()"
-          class="w-full rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600"
+          class="w-full rounded-lg bg-neutral-secondary-medium px-4 py-2 text-sm font-medium text-body transition-colors hover:bg-neutral-tertiary-medium"
         >
           Copy URL
         </button>

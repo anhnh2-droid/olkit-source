@@ -7,17 +7,23 @@ import {
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlAvatar } from '@edmicro/olkit/avatar'
-import { OlBadge } from '@edmicro/olkit/badge'
-import { OlButton } from '@edmicro/olkit/button'
-import { OlEmpty } from '@edmicro/olkit/empty'
-import { OlCheckbox } from '@edmicro/olkit/checkbox'
-import { OlPagination } from '@edmicro/olkit/pagination'
-import { OlProgress } from '@edmicro/olkit/progress'
-import { OlRating } from '@edmicro/olkit/rating'
+import { OlAvatar } from '@edmicro/olkit/avatar';
+import { OlBadge } from '@edmicro/olkit/badge';
+import { OlButton } from '@edmicro/olkit/button';
+import { OlEmpty } from '@edmicro/olkit/empty';
+import { OlCheckbox } from '@edmicro/olkit/checkbox';
+import { OlPagination } from '@edmicro/olkit/pagination';
+import { OlProgress } from '@edmicro/olkit/progress';
+import { OlRating } from '@edmicro/olkit/rating';
 import { OlTable, OlTableRow, OlTableLoading } from '@edmicro/olkit/table';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
-import { lucide_chevron_down, lucide_delete, lucide_info, lucide_plus, lucide_search } from '@edmicro/olkit-icons/lucide';
+import {
+  lucide_chevron_down,
+  lucide_delete,
+  lucide_info,
+  lucide_plus,
+  lucide_search,
+} from '@edmicro/olkit-icons/lucide';
 import { mynaui_edit } from '@edmicro/olkit-icons/mynaui';
 import { solar_filter_linear } from '@edmicro/olkit-icons/solar';
 import {
@@ -81,7 +87,17 @@ export interface StudentScoreRecord {
   ],
   templateUrl: './table-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ lucide_chevron_down, lucide_delete, lucide_info, lucide_plus, lucide_search, mynaui_edit, solar_filter_linear })]
+  providers: [
+    provideOlIcons({
+      lucide_chevron_down,
+      lucide_delete,
+      lucide_info,
+      lucide_plus,
+      lucide_search,
+      mynaui_edit,
+      solar_filter_linear,
+    }),
+  ],
 })
 export class TableDocComponent {
   // ── Khung xương bảng ─────────────────────────────────────────────

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon } from '@edmicro/olkit-icons';
 
 /** Một khối demo trên trang Blocks. `id` phải trùng thuộc tính neo của khối. */
 export interface DocBlockEntry {

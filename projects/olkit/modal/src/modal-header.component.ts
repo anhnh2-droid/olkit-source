@@ -87,7 +87,8 @@ import { OlIcon, OlIconShape, provideOlIcons } from '@edmicro/olkit-icons';
   host: { class: 'block' },
   providers: [
     provideOlIcons({
-      'lucide:x': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg>',
+      'lucide:x':
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg>',
     }),
   ],
 })
@@ -145,4 +146,3 @@ export class OlModalHeader {
 
   readonly closeClick = output<void>();
 }
-

@@ -6,16 +6,38 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlAvatar } from '@edmicro/olkit/avatar'
-import { OlButton } from '@edmicro/olkit/button'
+import { OlAvatar } from '@edmicro/olkit/avatar';
+import { OlButton } from '@edmicro/olkit/button';
 import { OlSegmented, type SegmentedOption } from '@edmicro/olkit/forms-segmented';
-import { OlSelect, type SelectOption } from '@edmicro/olkit/select'
-import { OlInput } from '@edmicro/olkit/input'
-import { OlNavbar, OlNavbarItem, OlNavDropdown, type NavbarCollapseAt } from '@edmicro/olkit/navbar';
+import { OlSelect, type SelectOption } from '@edmicro/olkit/select';
+import { OlInput } from '@edmicro/olkit/input';
+import {
+  OlNavbar,
+  OlNavbarItem,
+  OlNavDropdown,
+  type NavbarCollapseAt,
+} from '@edmicro/olkit/navbar';
 import { OlDropdownItem } from '@edmicro/olkit/dropdown';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
-import { lucide_chevron_down, lucide_earth, lucide_file_text, lucide_info, lucide_pen, lucide_search, lucide_sparkles, lucide_users } from '@edmicro/olkit-icons/lucide';
-import { solar_alt_arrow_down_linear, solar_bell_linear, solar_hamburger_menu_linear, solar_logout_2_linear, solar_monitor_linear, solar_phone_linear, solar_user_circle_linear } from '@edmicro/olkit-icons/solar';
+import {
+  lucide_chevron_down,
+  lucide_earth,
+  lucide_file_text,
+  lucide_info,
+  lucide_pen,
+  lucide_search,
+  lucide_sparkles,
+  lucide_users,
+} from '@edmicro/olkit-icons/lucide';
+import {
+  solar_alt_arrow_down_linear,
+  solar_bell_linear,
+  solar_hamburger_menu_linear,
+  solar_logout_2_linear,
+  solar_monitor_linear,
+  solar_phone_linear,
+  solar_user_circle_linear,
+} from '@edmicro/olkit-icons/solar';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -60,7 +82,25 @@ interface LmsNotification {
   ],
   templateUrl: './navbar-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ lucide_chevron_down, lucide_earth, lucide_file_text, lucide_info, lucide_pen, lucide_search, lucide_sparkles, lucide_users, solar_alt_arrow_down_linear, solar_bell_linear, solar_hamburger_menu_linear, solar_logout_2_linear, solar_monitor_linear, solar_phone_linear, solar_user_circle_linear })]
+  providers: [
+    provideOlIcons({
+      lucide_chevron_down,
+      lucide_earth,
+      lucide_file_text,
+      lucide_info,
+      lucide_pen,
+      lucide_search,
+      lucide_sparkles,
+      lucide_users,
+      solar_alt_arrow_down_linear,
+      solar_bell_linear,
+      solar_hamburger_menu_linear,
+      solar_logout_2_linear,
+      solar_monitor_linear,
+      solar_phone_linear,
+      solar_user_circle_linear,
+    }),
+  ],
 })
 export class NavbarDocComponent {
   // ── Mega-menu nhiều cột ──────────────────────────────────────────
@@ -1105,4 +1145,3 @@ export class NavbarFloatingComponent {}`;
     Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
   );
 }
-

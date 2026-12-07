@@ -15,14 +15,14 @@
 
 ## 📚 Danh Sách Registry Đã Kiểm Tra
 
-| Registry | Số Lượng Icon | File |
-|----------|---------------|------|
-| CORE_ICONS | 48 | `core.icons.ts` |
-| olkit | 453 | `olkit.registry.ts` |
-| lucide | 1,847 | `lucide.registry.ts` |
-| solar | 8,931 | `solar.registry.ts` |
-| mynaui | 2,660 | `mynaui.registry.ts` |
-| **TỔNG** | **13,939** | |
+| Registry   | Số Lượng Icon | File                 |
+| ---------- | ------------- | -------------------- |
+| CORE_ICONS | 48            | `core.icons.ts`      |
+| olkit      | 453           | `olkit.registry.ts`  |
+| lucide     | 1,847         | `lucide.registry.ts` |
+| solar      | 8,931         | `solar.registry.ts`  |
+| mynaui     | 2,660         | `mynaui.registry.ts` |
+| **TỔNG**   | **13,939**    |                      |
 
 ---
 
@@ -30,13 +30,13 @@
 
 ### Top 5 Icon Được Sử Dụng Nhiều Nhất
 
-| Icon | Số Lần Xuất Hiện | Collection Gợi Ý |
-|------|------------------|-------------------|
-| `document-text` | 40 | Nên thêm vào CORE_ICONS hoặc olkit |
-| `cog` | 24 | Nên thêm vào CORE_ICONS |
-| `headphones` | 23 | Nên thêm vào olkit |
-| `list` | 19 | Nên thêm vào CORE_ICONS |
-| `users-group` | 16 | Nên thêm vào olkit |
+| Icon            | Số Lần Xuất Hiện | Collection Gợi Ý                   |
+| --------------- | ---------------- | ---------------------------------- |
+| `document-text` | 40               | Nên thêm vào CORE_ICONS hoặc olkit |
+| `cog`           | 24               | Nên thêm vào CORE_ICONS            |
+| `headphones`    | 23               | Nên thêm vào olkit                 |
+| `list`          | 19               | Nên thêm vào CORE_ICONS            |
+| `users-group`   | 16               | Nên thêm vào olkit                 |
 
 ### Danh Sách Đầy Đủ
 
@@ -342,7 +342,9 @@
 ## 💡 Khuyến Nghị
 
 ### 1. Ưu Tiên Cao (Icon sử dụng > 15 lần)
+
 Nên thêm vào **CORE_ICONS** hoặc **olkit registry**:
+
 - `document-text` (40 lần)
 - `cog` (24 lần)
 - `headphones` (23 lần)
@@ -350,13 +352,17 @@ Nên thêm vào **CORE_ICONS** hoặc **olkit registry**:
 - `users-group` (16 lần)
 
 ### 2. Ưu Tiên Trung Bình (Icon sử dụng 10-15 lần)
+
 Nên thêm vào **olkit registry**:
+
 - `check` (14 lần)
 - `clock` (12 lần)
 - `x` (12 lần)
 
 ### 3. Ưu Tiên Thấp (Icon sử dụng < 10 lần)
+
 Cân nhắc thêm vào **olkit registry** hoặc thay thế bằng icon tương tự đã có:
+
 - `chart-bar` (9 lần)
 - `plus` (9 lần)
 - `shield-check` (9 lần)
@@ -367,7 +373,9 @@ Cân nhắc thêm vào **olkit registry** hoặc thay thế bằng icon tương 
 - Các icon còn lại < 5 lần
 
 ### 4. Tìm Icon Thay Thế
+
 Một số icon thiếu có thể đã tồn tại với tên khác trong registry:
+
 - `document-text` → kiểm tra `solar:document-text`, `lucide:file-text`
 - `users-group` → kiểm tra `solar:users-group-rounded`, `lucide:users`
 - `cog` → kiểm tra `solar:settings`, `lucide:settings`

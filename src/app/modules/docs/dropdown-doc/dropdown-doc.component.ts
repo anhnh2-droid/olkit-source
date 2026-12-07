@@ -1588,20 +1588,20 @@ export class SystemStatesDemoComponent {}`;
         Color Palette
       </span>
       <ol-dropdown label="Chọn màu" displayMode="horizontal" menuClass="w-96">
-        <ol-dropdown-item customClass="bg-red-500 text-white hover:bg-red-600" label="Đỏ" />
+        <ol-dropdown-item customClass="bg-danger text-white hover:bg-danger-strong" label="Đỏ" />
         <ol-dropdown-item
-          customClass="bg-blue-500 text-white hover:bg-blue-600"
+          customClass="bg-brand text-white hover:bg-brand-strong"
           label="Xanh dương"
         />
         <ol-dropdown-item
-          customClass="bg-green-500 text-white hover:bg-green-600"
+          customClass="bg-success text-white hover:bg-success-strong"
           label="Xanh lá"
         />
-        <ol-dropdown-item customClass="bg-yellow-500 text-white hover:bg-yellow-600" label="Vàng" />
-        <ol-dropdown-item customClass="bg-purple-500 text-white hover:bg-purple-600" label="Tím" />
-        <ol-dropdown-item customClass="bg-pink-500 text-white hover:bg-pink-600" label="Hồng" />
-        <ol-dropdown-item customClass="bg-orange-500 text-white hover:bg-orange-600" label="Cam" />
-        <ol-dropdown-item customClass="bg-gray-500 text-white hover:bg-gray-600" label="Xám" />
+        <ol-dropdown-item customClass="bg-warning text-white hover:bg-warning-strong" label="Vàng" />
+        <ol-dropdown-item customClass="bg-purple text-white hover:bg-purple/85" label="Tím" />
+        <ol-dropdown-item customClass="bg-pink text-white hover:bg-pink/85" label="Hồng" />
+        <ol-dropdown-item customClass="bg-orange text-white hover:bg-orange/85" label="Cam" />
+        <ol-dropdown-item customClass="bg-dark text-white hover:bg-dark-strong" label="Xám" />
       </ol-dropdown>
     </div>
   </div>`;
@@ -1677,6 +1677,13 @@ export class SystemStatesDemoComponent {}`;
       default: '"body"',
       description:
         "Đặt 'body' để đẩy menu ra ngoài cây DOM của component. Cần khi component nằm trong modal / drawer / bảng có overflow:hidden — khung modal tạo stacking context nên z-index không thoát ra được, và overflow:hidden cắt luôn phần tràn. Cùng tên và ý nghĩa với appendTo của ng-select và PrimeNG.",
+    },
+    {
+      name: 'displayMode',
+      type: "input<'vertical' | 'horizontal'>",
+      default: "'vertical'",
+      description:
+        "Cách xếp mục trong menu. 'horizontal' xếp các ol-dropdown-item thành hàng ngang (ví dụ bảng chọn màu).",
     },
   ];
 
@@ -1905,6 +1912,13 @@ export class MyComponent {}`;
       type: 'boolean',
       default: 'false',
       description: 'Đánh dấu mục đang được chọn trong danh sách.',
+    },
+    {
+      name: 'customClass',
+      type: 'input<string>',
+      default: "''",
+      description:
+        'Class thêm vào mục, đứng SAU class mặc định nên đè được nền/chữ (ví dụ bg-danger text-white).',
     },
   ];
 

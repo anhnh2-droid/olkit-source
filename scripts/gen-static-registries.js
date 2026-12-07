@@ -13,7 +13,7 @@ const COLLECTIONS = [
   { name: 'solar', prefix: 'SOLAR' },
   { name: 'mynaui', prefix: 'MYNAUI' },
   { name: 'lucide', prefix: 'LUCIDE' },
-  { name: 'olkit', prefix: 'OLKIT' }
+  { name: 'olkit', prefix: 'OLKIT' },
 ];
 
 /**
@@ -37,10 +37,8 @@ function filenameToExport(filename, prefix) {
 function getCollectionFiles(collectionName) {
   const collectionPath = path.join(COLLECTIONS_BASE, collectionName);
   const files = fs.readdirSync(collectionPath);
-  
-  return files
-    .filter(f => f.endsWith('.ts') && !f.endsWith('.icons.ts'))
-    .sort();
+
+  return files.filter((f) => f.endsWith('.ts') && !f.endsWith('.icons.ts')).sort();
 }
 
 /**
@@ -49,26 +47,26 @@ function getCollectionFiles(collectionName) {
 function generateRegistry(collection) {
   const { name, prefix } = collection;
   const files = getCollectionFiles(name);
-  
+
   console.log(`🔨 Generating ${name} registry with ${files.length} icons (static imports)...`);
-  
+
   const imports = [];
   const entries = [];
-  
+
   // Generate imports and entries
-  files.forEach(filename => {
+  files.forEach((filename) => {
     const key = filenameToKey(filename);
     const exportName = filenameToExport(filename, prefix);
     const importPath = `../collections/${name}/${filename.replace(/\.ts$/, '')}`;
-    
+
     // Static import
     imports.push(`import { ${exportName} } from '${importPath}';`);
-    
+
     // Registry entries (without prefix and with prefix)
     entries.push(`  '${key}': ${exportName}`);
     entries.push(`  '${name}:${key}': ${exportName}`);
   });
-  
+
   const registryName = `${prefix}_ICONS_REGISTRY`;
   const content = `/**
  * ${name.toUpperCase()} Icons Registry
@@ -86,13 +84,20 @@ export const ${registryName}: Record<string, string> = {
 ${entries.join(',\n')}
 };
 `;
-  
+
   const outputPath = path.join(REGISTRIES_BASE, `${name}.registry.ts`);
   fs.writeFileSync(outputPath, content, 'utf8');
-  
-  console.log(`✓ Generated ${outputPath} (${entries.length} entries, ${(content.length / 1024).toFixed(1)} KB)`);
-  
-  return { name, iconCount: files.length, entryCount: entries.length, sizeKB: (content.length / 1024).toFixed(1) };
+
+  console.log(
+    `✓ Generated ${outputPath} (${entries.length} entries, ${(content.length / 1024).toFixed(1)} KB)`,
+  );
+
+  return {
+    name,
+    iconCount: files.length,
+    entryCount: entries.length,
+    sizeKB: (content.length / 1024).toFixed(1),
+  };
 }
 
 /**
@@ -100,14 +105,16 @@ ${entries.join(',\n')}
  */
 function main() {
   console.log('📦 Generating static icon registries...\n');
-  
+
   const results = COLLECTIONS.map(generateRegistry);
-  
+
   console.log('\n✅ Summary:');
-  results.forEach(r => {
-    console.log(`  ${r.name.padEnd(8)} : ${r.iconCount} icons → ${r.entryCount} entries (${r.sizeKB} KB)`);
+  results.forEach((r) => {
+    console.log(
+      `  ${r.name.padEnd(8)} : ${r.iconCount} icons → ${r.entryCount} entries (${r.sizeKB} KB)`,
+    );
   });
-  
+
   const totalIcons = results.reduce((sum, r) => sum + r.iconCount, 0);
   const totalEntries = results.reduce((sum, r) => sum + r.entryCount, 0);
   console.log(`  ${'Total'.padEnd(8)} : ${totalIcons} icons → ${totalEntries} entries`);

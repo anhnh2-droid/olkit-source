@@ -65,7 +65,7 @@ describe('OlPopover — lớp nổi lồng bên trong treo ra body', () => {
     f.detectChanges();
   };
 
-  const moPopover = () => {
+  const openPopover = () => {
     bam(el.querySelector('ol-popover > div > button') as HTMLButtonElement);
     expect(popover.isOpen()).toBe(true);
   };
@@ -88,15 +88,13 @@ describe('OlPopover — lớp nổi lồng bên trong treo ra body', () => {
   });
 
   it('T16: chọn một lựa chọn của ol-select trong popover — popover vẫn mở, lựa chọn được chọn', () => {
-    moPopover();
+    openPopover();
 
     const combobox = queryOverlay(el, '[role=combobox]');
     expect(combobox).toBeTruthy();
     bam(combobox!);
 
-    const option = queryAllOverlay(el, '[role=option]').find(
-      (o) => o.textContent?.trim() === 'Lý',
-    );
+    const option = queryAllOverlay(el, '[role=option]').find((o) => o.textContent?.trim() === 'Lý');
     expect(option).toBeTruthy();
     // Đối chứng: panel select thật sự đã treo ra ngoài host popover — không
     // thì test này không chứng minh gì.
@@ -109,7 +107,7 @@ describe('OlPopover — lớp nổi lồng bên trong treo ra body', () => {
   });
 
   it('T17: bấm một ô ngày của ol-datepicker trong popover — popover vẫn mở', () => {
-    moPopover();
+    openPopover();
 
     const input = queryOverlay<HTMLInputElement>(el, 'ol-datepicker input[type=text]');
     expect(input).toBeTruthy();
@@ -129,7 +127,7 @@ describe('OlPopover — lớp nổi lồng bên trong treo ra body', () => {
   });
 
   it('T18: pointerdown trên document.body — popover đóng', () => {
-    moPopover();
+    openPopover();
 
     document.body.dispatchEvent(
       new MouseEvent('pointerdown', { bubbles: true, composed: true, cancelable: true }),
@@ -167,17 +165,16 @@ describe('OlPopover — tự đóng thì đóng luôn lớp nổi lồng bên tr
     f.detectChanges();
   };
 
-  const moPopover = () => {
+  const openPopover = () => {
     bam(el.querySelector('ol-popover > div > button') as HTMLButtonElement);
     expect(popover.isOpen()).toBe(true);
     // Nội dung chiếu vào (`ng-content` trong `@if`) chỉ hiện trong cây debug
     // khi popover đã mở — tra instance ở đây, không trong `beforeEach`.
-    datepicker = f.debugElement.query(By.directive(OlDatepicker))
-      .componentInstance as OlDatepicker;
+    datepicker = f.debugElement.query(By.directive(OlDatepicker)).componentInstance as OlDatepicker;
     select = f.debugElement.query(By.directive(OlSelect)).componentInstance as OlSelect;
   };
 
-  const moDatepicker = () => {
+  const openDatepicker = () => {
     const input = queryOverlay<HTMLInputElement>(el, 'ol-datepicker input[type=text]');
     expect(input).toBeTruthy();
     bam(input!);
@@ -188,7 +185,7 @@ describe('OlPopover — tự đóng thì đóng luôn lớp nổi lồng bên tr
     expect(el.contains(lich)).toBe(false);
   };
 
-  const moSelect = () => {
+  const openSelect = () => {
     const combobox = queryOverlay(el, '[role=combobox]');
     expect(combobox).toBeTruthy();
     bam(combobox!);
@@ -198,7 +195,7 @@ describe('OlPopover — tự đóng thì đóng luôn lớp nổi lồng bên tr
     expect(el.contains(option)).toBe(false);
   };
 
-  const nhanEscape = () => {
+  const pressEscape = () => {
     document.dispatchEvent(
       new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }),
     );
@@ -221,8 +218,8 @@ describe('OlPopover — tự đóng thì đóng luôn lớp nổi lồng bên tr
   });
 
   it('T22: popover.close() khi datepicker đang mở — đóng cả popover lẫn datepicker', () => {
-    moPopover();
-    moDatepicker();
+    openPopover();
+    openDatepicker();
 
     popover.close();
     f.detectChanges();
@@ -234,8 +231,8 @@ describe('OlPopover — tự đóng thì đóng luôn lớp nổi lồng bên tr
   });
 
   it('T23: popover.close() khi select đang mở — đóng cả popover lẫn select', () => {
-    moPopover();
-    moSelect();
+    openPopover();
+    openSelect();
 
     popover.close();
     f.detectChanges();
@@ -246,20 +243,20 @@ describe('OlPopover — tự đóng thì đóng luôn lớp nổi lồng bên tr
   });
 
   it('T24: Escape lần 1 chỉ đóng datepicker, lần 2 mới đóng popover', () => {
-    moPopover();
-    moDatepicker();
+    openPopover();
+    openDatepicker();
 
-    nhanEscape();
+    pressEscape();
     expect(datepicker.isOpen()).toBe(false);
     expect(popover.isOpen()).toBe(true);
 
-    nhanEscape();
+    pressEscape();
     expect(popover.isOpen()).toBe(false);
   });
 
   it('T25: nơi dùng đặt isOpen = false (như [(isOpen)]) khi datepicker đang mở — datepicker cũng đóng', () => {
-    moPopover();
-    moDatepicker();
+    openPopover();
+    openDatepicker();
 
     // Ghi thẳng vào `model()` — đúng đường `[(isOpen)]` của component cha,
     // KHÔNG đi qua `close()`.

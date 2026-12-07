@@ -5,7 +5,15 @@ import { DocPlaygroundComponent } from '../../../common/doc-playground/doc-playg
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlSpeedDial, OlSpeedDialItem, type SpeedDialDirection, type SpeedDialType, type SpeedDialTrigger, type SpeedDialColor, type SpeedDialAction } from '@edmicro/olkit/speed-dial'
+import {
+  OlSpeedDial,
+  OlSpeedDialItem,
+  type SpeedDialDirection,
+  type SpeedDialType,
+  type SpeedDialTrigger,
+  type SpeedDialColor,
+  type SpeedDialAction,
+} from '@edmicro/olkit/speed-dial';
 import { OlToastService } from '@edmicro/olkit/toast';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_printer } from '@edmicro/olkit-icons/lucide';
@@ -34,7 +42,7 @@ import {
   ],
   templateUrl: './speed-dial-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ lucide_printer, mynaui_share })]
+  providers: [provideOlIcons({ lucide_printer, mynaui_share })],
 })
 export class SpeedDialDocComponent {
   private readonly toast = inject(OlToastService);
@@ -153,9 +161,11 @@ export class ViDuComponent {
   type="default"
   [actions]="actions"
   (actionClick)="onAction($event)"
+  (onOpen)="lastEvent.set('onOpen')"
+  (onClose)="lastEvent.set('onClose')"
 ></ol-speed-dial>`;
 
-  readonly basicTs = `import { Component, inject } from '@angular/core';
+  readonly basicTs = `import { Component, inject, signal } from '@angular/core';
 import { OlSpeedDial } from '@edmicro/olkit/speed-dial'
 import { OlToastService } from '@edmicro/olkit/toast';
 
@@ -167,6 +177,9 @@ import { OlToastService } from '@edmicro/olkit/toast';
 })
 export class SpeedDialBasicDemoComponent {
   private readonly toast = inject(OlToastService);
+
+  /** Sự kiện mở/đóng gần nhất (onOpen / onClose). */
+  readonly lastEvent = signal('');
 
   readonly actions: SpeedDialAction[] = [
     { id: 'share', label: 'Chia sẻ', icon: 'screen-share', tooltip: 'Chia sẻ' },

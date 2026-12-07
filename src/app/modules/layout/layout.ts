@@ -14,11 +14,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_menu, lucide_rocket } from '@edmicro/olkit-icons/lucide';
-import {
-  OlCommand,
-  type CommandGroup,
-  type CommandItem,
-} from '@edmicro/olkit/command';
+import { OlCommand, type CommandGroup, type CommandItem } from '@edmicro/olkit/command';
 
 export interface ComponentMenuItem {
   id: string;
