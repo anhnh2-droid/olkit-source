@@ -27,6 +27,7 @@
     [ariaLabel]="$any(pgState()['ariaLabel'])"
     [backdrop]="$any(pgState()['backdrop'])"
     [closeOnBackdrop]="$any(pgState()['closeOnBackdrop'])"
+    [closeOnClickOutside]="$any(pgState()['closeOnClickOutside'])"
     [showClose]="$any(pgState()['showClose'])"
     [isOpen]="$any(pgState()['isOpen'])"
   >
@@ -235,7 +236,65 @@
   </ol-drawer>
 </app-doc-example>
 
-<!-- 6. API -->
+<!-- 6. Biểu mẫu trong ngăn kéo -->
+<app-doc-example
+  title="6. Biểu mẫu trong ngăn kéo — select, datepicker, dropdown bên trong"
+  description="Panel của ol-select, ol-datepicker, ol-dropdown treo ra body (appendTo mặc định) nhưng vẫn thuộc ngăn kéo: bấm vào panel không đóng ngăn kéo, ↑/↓/Enter/Tab trong panel không bị bẫy tiêu điểm kéo về, Esc lần một chỉ đóng panel, lần hai mới đóng ngăn kéo. Biểu mẫu tắt closeOnBackdrop và để closeOnClickOutside mặc định (false) để lỡ bấm nền không mất dữ liệu đang điền."
+  [htmlCode]="formHtml"
+  [tsCode]="formTs"
+>
+  <div class="flex flex-wrap items-center gap-3">
+    <ol-button color="brand" (btnClick)="formOpen.set(true)">Thêm học sinh</ol-button>
+    @if (formLastAction()) {
+      <span class="text-xs text-body-subtle">{{ formLastAction() }}</span>
+    }
+  </div>
+
+  <ol-drawer
+    #formDrawer
+    [(isOpen)]="formOpen"
+    placement="right"
+    size="lg"
+    ariaLabel="Thêm học sinh vào lớp"
+    [closeOnBackdrop]="false"
+  >
+    <ol-drawer-header heading="Thêm học sinh vào lớp" description="Điền thông tin rồi bấm Lưu" />
+
+    <div class="flex-1 space-y-4 py-4">
+      <ol-input label="Họ và tên" placeholder="Nguyễn Văn A" />
+      <ol-select
+        label="Môn đăng ký"
+        placeholder="Chọn môn"
+        [options]="SUBJECT_OPTIONS"
+        [multiple]="true"
+        [(value)]="formSubjects"
+      />
+      <ol-datepicker label="Ngày sinh" [(value)]="formBirthday" />
+    </div>
+
+    <!-- Dropdown đứng ngay trước nút cuối: Tab qua hết menu phải sang "Lưu",
+         bẫy tiêu điểm không được vòng về đầu ngăn kéo. -->
+    <ol-drawer-footer layout="three-buttons">
+      <ol-button color="tertiary" (btnClick)="formDrawer.close()">Huỷ</ol-button>
+      <ol-dropdown label="Thêm" placement="top-start">
+        <ol-dropdown-item
+          label="Lưu và thêm tiếp"
+          (itemClick)="formLastAction.set('Đã lưu, mời thêm học sinh tiếp'); formSubjects.set([])"
+        />
+        <ol-dropdown-item label="Lưu nháp" (itemClick)="formLastAction.set('Đã lưu nháp')" />
+      </ol-dropdown>
+      <ol-button
+        color="brand"
+        (btnClick)="
+          formLastAction.set('Đã lưu ' + formSubjects().length + ' môn'); formDrawer.close()
+        "
+        >Lưu</ol-button
+      >
+    </ol-drawer-footer>
+  </ol-drawer>
+</app-doc-example>
+
+<!-- 7. API -->
 <div class="space-y-8 mt-12">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">API Reference</h2>

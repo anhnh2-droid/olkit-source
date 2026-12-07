@@ -42,6 +42,19 @@ công tắc, khai báo `FormControl<T[]>` là đủ.
 **`@edmicro/olkit/forms-shared` — `FIELD_SWITCH_ICON_RESERVE_END`**: đệm phải
 theo `size` chừa chỗ cho công tắc + một icon ở mép phải ô.
 
+**`ol-drawer` — `closeOnClickOutside`** (mặc định `false`, không đổi hành vi
+cũ: ngăn kéo vẫn chỉ đóng khi bấm nền mờ, theo `closeOnBackdrop`). Bật thì bấm
+ra ngoài panel là đóng, kể cả khi `backdrop=false`; nền mờ cũng tính là ngoài,
+kể cả khi `closeOnBackdrop=false`. Bấm vào panel `ol-select`, `ol-datepicker`,
+`ol-dropdown`… mở từ trong ngăn kéo (treo ra `.ol-overlay-container`) KHÔNG
+tính là ngoài. Lớp con có khai vùng bấm (vd `ol-datepicker`) đang mở thì cú bấm
+ngoài đầu tiên chỉ đóng lớp con. `closeOnEscape=false` vẫn chặn Escape khi bật
+cờ này.
+
+Ngăn kéo chứa **biểu mẫu** nên để `closeOnClickOutside` là `false` và đặt
+thêm `[closeOnBackdrop]="false"` — lỡ bấm ra ngoài là mất dữ liệu đang điền.
+Ví dụ "Biểu mẫu trong ngăn kéo" ở trang `/drawer` dùng đúng cấu hình này.
+
 ### Thay đổi
 
 **`ol-select`, `ol-cascade-select` — `multiple` giờ là `model()`**, dùng được
@@ -83,6 +96,16 @@ dưới nhãn nổi (sm/base), cả cụm bị đẩy xuống ~3px theo chip. Gi
 **`ol-cascade-select` — Enter/Space trên nút × của chip và nút xoá.** Trước đây
 phím bị ô chọn bắt (mở danh sách) nên không gỡ được chip bằng bàn phím. Giờ
 phím từ nút bên trong ô để nút tự xử lý.
+
+**Bẫy focus (`ol-drawer`, `ol-modal`…) — một phím Tab đi hai bước.** Tab ở mục
+cuối menu `ol-dropdown` đặt trong ngăn kéo/hộp thoại: dropdown đã đưa focus
+sang phần tử ngay sau nút trigger, nhưng nếu đó là phần tử cuối của bẫy (nút
+"Lưu" ở chân) thì bẫy lại vòng focus về nút ✕ ở đầu. Giờ bẫy bỏ qua phím Tab đã
+bị lớp con `preventDefault()`.
+
+**`ol-drawer` — `size="lg"`/`"xl"` bị cắt mép trên màn hẹp.** `lg` rộng 384px,
+màn 375px thì panel thò ra mép trái 9px, nhãn và ô nhập bị cắt. Giờ panel không
+rộng (trái/phải) hay cao (trên/dưới) quá khung nhìn.
 
 ---
 

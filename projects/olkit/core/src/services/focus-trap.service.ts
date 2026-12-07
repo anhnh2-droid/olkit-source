@@ -260,9 +260,23 @@ export class OlFocusTrapService {
    * chính (phần tử đang focus bị gỡ); `<body>` lại là TỔ TIÊN của bẫy nên phải
    * loại riêng — `isWithin()` hỏi chiều ngược lại nên không bắt nhầm, nhưng
    * ghi rõ để không ai "tối ưu" bằng phép so sánh khác.
+   *
+   * ## Phím Tab đã có người xử lý (`defaultPrevented`) thì đứng ngoài
+   *
+   * Trình nghe này ở `document`, nên chạy SAU trình nghe của lớp nổi con. Lớp
+   * con tự lo Tab — `ol-dropdown` Tab ở mục cuối menu thì đóng menu, tự đưa
+   * focus tới phần tử ngay sau nút trigger rồi `preventDefault()`. Nếu phần
+   * tử đó lại là phần tử CUỐI của bẫy (nút "Lưu" ở chân ngăn kéo), bẫy thấy
+   * `activeElement === lastElement` và "vòng về đầu" lần nữa: một phím Tab đi
+   * hai bước, focus nhảy lên nút ✕ ở đầu ngăn kéo. Đo bằng spec
+   * `drawer-overlays.spec.ts` (a3): trước khi sửa focus về nút "Đóng".
+   *
+   * `preventDefault()` nghĩa là trình duyệt sẽ không dời focus, tức bước Tab
+   * này đã xong — bẫy chỉ cần lo những lần Tab trình duyệt sắp tự đi.
    */
   private handleKeyDown = (event: KeyboardEvent): void => {
     if (event.key !== 'Tab' || !this.trapElement) return;
+    if (event.defaultPrevented) return;
 
     this.updateFocusableElements();
 

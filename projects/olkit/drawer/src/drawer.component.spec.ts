@@ -157,6 +157,24 @@ describe('OlDrawer', () => {
     });
   });
 
+  describe('không vượt khung nhìn', () => {
+    /** `lg` = `w-96` (384px) rộng hơn màn 375px: không có trần là panel bị cắt mép trái. */
+    it('cạnh ngang có max-w-full, cạnh dọc có max-h-full, ở mọi cỡ', () => {
+      for (const size of ['sm', 'base', 'lg', 'xl', 'full'] as DrawerSize[]) {
+        setInputs({ placement: 'right', size });
+        expect({ size, cls: component.panelClasses().split(' ') }).toEqual({
+          size,
+          cls: expect.arrayContaining(['max-w-full']),
+        });
+        setInputs({ placement: 'bottom', size });
+        expect({ size, cls: component.panelClasses().split(' ') }).toEqual({
+          size,
+          cls: expect.arrayContaining(['max-h-full']),
+        });
+      }
+    });
+  });
+
   describe('tương tác Backdrop & Nhãn trợ năng', () => {
     it('onBackdropClick() đóng drawer khi closeOnBackdrop=true', () => {
       setInputs({ isOpen: true, closeOnBackdrop: true });
