@@ -6,8 +6,8 @@ This Angular workspace contains the documentation application in `src/` and the 
 
 ## Build, Test, and Development Commands
 
-- `npm install` installs the locked dependencies from `package-lock.json`.
-- `npm start` runs the documentation app locally, normally at `http://localhost:4200`.
+- `npm install` installs dependencies. Note: no `package-lock.json` is currently committed — `.gitignore` lists it (line ~101) even though the comment near the top says it must not be ignored; resolve before relying on locked versions.
+- `npm start` runs the documentation app locally, normally at `http://localhost:4201` (cố định trong `angular.json`).
 - `npm run build` creates a production application build in `dist/olkit-source/`.
 - `npm run build:lib` packages the reusable library in `dist/olkit/`.
 - `npm test -- --watch=false` runs the Angular/Vitest test target once.

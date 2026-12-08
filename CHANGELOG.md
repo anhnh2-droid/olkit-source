@@ -42,6 +42,29 @@ công tắc, khai báo `FormControl<T[]>` là đủ.
 **`@edmicro/olkit/forms-shared` — `FIELD_SWITCH_ICON_RESERVE_END`**: đệm phải
 theo `size` chừa chỗ cho công tắc + một icon ở mép phải ô.
 
+**`ol-drawer` — `closeOnClickOutside`** (mặc định `false`, không đổi hành vi
+cũ: ngăn kéo vẫn chỉ đóng khi bấm nền mờ, theo `closeOnBackdrop`). Bật thì bấm
+ra ngoài panel là đóng, kể cả khi `backdrop=false`; nền mờ cũng tính là ngoài,
+kể cả khi `closeOnBackdrop=false`. Bấm vào panel `ol-select`, `ol-datepicker`,
+`ol-dropdown`… mở từ trong ngăn kéo (treo ra `.ol-overlay-container`) KHÔNG
+tính là ngoài. Lớp con có khai vùng bấm (vd `ol-datepicker`) đang mở thì cú bấm
+ngoài đầu tiên chỉ đóng lớp con. Bật cờ này cùng `closeOnEscape=false` thì
+Escape không đóng ngăn kéo và cũng không bị ngăn kéo nuốt: phím đi tiếp tới lớp
+nhận Escape bên dưới hoặc handler `(keydown.escape)`/`document` của trang. Đổi
+hai cờ khi ngăn kéo đang mở không làm sai thứ tự lớp (lớp con mở sau vẫn đóng
+trước).
+
+Giới hạn: lớp mở sau ngăn kéo mà không khai vùng bấm với ngăn xếp (`ol-select`,
+modal/alert-dialog khai báo ngoài ngăn kéo) thì cú bấm ra ngoài có thể đóng cả
+ngăn kéo cùng lượt. Ngăn kéo chứa **biểu mẫu** nên để `closeOnClickOutside` là
+`false` và đặt thêm `[closeOnBackdrop]="false"` — lỡ bấm ra ngoài là mất dữ
+liệu đang điền. Ví dụ "Biểu mẫu trong ngăn kéo" ở trang `/drawer` dùng đúng cấu
+hình này.
+
+**`OlOverlayContainer.register()` — tham số thứ ba `options`** (`escape`,
+`clickOutside`, đều là hàm hỏi lại mỗi lần): lớp trả `false` bị ngăn xếp bỏ
+qua cho đường tương ứng thay vì nuốt sự kiện.
+
 ### Thay đổi
 
 **`ol-select` — công tắc `multipleToggle` giờ là nút icon** thay cho công tắc
@@ -102,6 +125,18 @@ phím từ nút bên trong ô để nút tự xử lý.
 `olkit/collections/moon.ts` còn bản tô đặc cũ, trong khi `collections/olkit.json`
 (nguồn của trang /icons và bộ lõi) đã là bản nét. Giờ entry chép lại từ JSON;
 guard `npm run check:icon-entries` gác cả bốn bộ (13.895 file entry + barrel).
+
+**Bẫy focus (`ol-drawer`, `ol-modal`…) — một phím Tab đi hai bước.** Tab ở mục
+cuối menu `ol-dropdown` đặt trong ngăn kéo/hộp thoại: dropdown đã đưa focus
+sang phần tử ngay sau nút trigger, nhưng nếu đó là phần tử cuối của bẫy (nút
+"Lưu" ở chân) thì bẫy lại vòng focus về nút ✕ ở đầu. Giờ phím Tab đã bị lớp
+con `preventDefault()` thì bẫy không vòng đầu–cuối nữa, nhưng vẫn kéo focus về
+(đầu khi Tab, cuối khi Shift+Tab) nếu lớp con đã đưa nó ra ngoài bẫy — trigger
+là phần tử cuối của ngăn kéo/hộp thoại và trang còn phần tử sau đó.
+
+**`ol-drawer` — `size="lg"`/`"xl"` bị cắt mép trên màn hẹp.** `lg` rộng 384px,
+màn 375px thì panel thò ra mép trái 9px, nhãn và ô nhập bị cắt. Giờ panel không
+rộng (trái/phải) hay cao (trên/dưới) quá khung nhìn.
 
 ---
 

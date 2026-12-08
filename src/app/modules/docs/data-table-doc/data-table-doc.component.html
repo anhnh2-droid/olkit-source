@@ -1,0 +1,529 @@
+<header class="mb-8">
+  <h1 class="mb-2 text-3xl font-extrabold tracking-tight text-heading">
+    Bảng dữ liệu (Data table)
+  </h1>
+  <p class="text-base leading-relaxed text-body">
+    Khai báo cột và dòng, bảng tự vẽ tiêu đề, ô, STT, phân trang, sắp xếp, trạng thái đang tải /
+    rỗng / lỗi và tự ẩn cột khi khối hẹp. Dựng từ các mảnh có sẵn của kit:
+    <code class="font-mono text-fg-brand">ol-table-row</code>,
+    <code class="font-mono text-fg-brand">ol-pagination</code>,
+    <code class="font-mono text-fg-brand">ol-empty</code>,
+    <code class="font-mono text-fg-brand">ol-skeleton</code>. Cần bảng tự do từng thẻ
+    <code class="font-mono text-fg-brand">&lt;td&gt;</code> thì dùng
+    <code class="font-mono text-fg-brand">ol-table</code>.
+  </p>
+</header>
+
+<app-doc-example
+  title="1. Chế độ máy chủ: phân trang, sắp xếp, dòng đang xem"
+  description="Bảng chỉ nhận đúng một trang (120 học sinh mẫu, phân trang ngoài). Bấm tiêu đề có mũi tên để sắp xếp: tăng → giảm → bỏ. Bấm dòng (hoặc Tab tới dòng rồi Enter) để đánh dấu dòng đang xem. Cột Ghi chú ẩn mặc định (defaultHidden)."
+  [htmlCode]="serverHtml"
+  [tsCode]="serverTs"
+>
+  <div class="flex w-full min-w-0 flex-col gap-3">
+    <div class="flex flex-wrap items-center gap-3">
+      <ol-button color="alternative" size="sm" (btnClick)="simulateLoad()"
+        >Giả lập tải lại</ol-button
+      >
+      <ol-segmented
+        size="sm"
+        ariaLabel="Mật độ hàng"
+        [options]="densityOptions"
+        [value]="density()"
+        (valueChange)="onDensityChange($event)"
+      />
+      <span class="text-sm text-body-subtle" aria-live="polite">{{ lastClicked() }}</span>
+    </div>
+
+    <ol-data-table
+      [columns]="columns"
+      [rows]="pageRows()"
+      [total]="total"
+      [(pageIndex)]="pageIndex"
+      [(pageSize)]="pageSize"
+      [sort]="sort()"
+      (sortChange)="onSortChange($event)"
+      [loading]="loading()"
+      [activeKey]="activeKey()"
+      [showIndex]="true"
+      [density]="density()"
+      ariaLabel="Danh sách học sinh"
+      data-testid="dt-server"
+      (pageChange)="onPageChange($event)"
+      (rowClick)="onRowClick($event)"
+    >
+      <ng-template olDataTableCell="name" let-row>
+        <span class="font-medium text-heading">{{ row.name }}</span>
+      </ng-template>
+      <ng-template olDataTableCell="status" let-row let-value="value">
+        <ol-badge [color]="colorOf(row)" [dot]="true">{{ value }}</ol-badge>
+      </ng-template>
+    </ol-data-table>
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="2. Trạng thái: đang tải, rỗng, lỗi"
+  description='Đang tải: khung xương giữ đúng các cột đang hiện và bề rộng của chúng, bảng có aria-busy. Rỗng: ol-empty (hoặc template olDataTableEmpty). Lỗi: khối role="alert" có nút “Thử lại” phát (retry).'
+  [htmlCode]="statesHtml"
+>
+  <div class="flex w-full min-w-0 flex-col gap-3">
+    <div class="flex flex-wrap items-center gap-3">
+      <ol-segmented
+        size="sm"
+        ariaLabel="Trạng thái bảng"
+        [options]="stateOptions"
+        [value]="demoState()"
+        (valueChange)="onStateChange($event)"
+      />
+      @if (retryCount() > 0) {
+        <span class="text-sm text-body-subtle">Đã bấm “Thử lại” {{ retryCount() }} lần</span>
+      }
+    </div>
+    <ol-data-table
+      [columns]="columns"
+      [rows]="stateRows()"
+      [loading]="demoState() === 'loading'"
+      [error]="stateError()"
+      [paginated]="false"
+      emptyTitle="Chưa có học sinh"
+      emptyDescription="Thêm học sinh hoặc đổi bộ lọc để xem danh sách."
+      ariaLabel="Ví dụ trạng thái bảng"
+      data-testid="dt-states"
+      (retry)="onRetry()"
+    >
+      <ng-template olDataTableCell="status" let-row let-value="value">
+        <ol-badge [color]="colorOf(row)" [dot]="true">{{ value }}</ol-badge>
+      </ng-template>
+    </ol-data-table>
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="3. Chiều cao cố định"
+  description='[height]="330": khung cao cố định, thân bảng cuộn dọc, tiêu đề dính đầu khung, chân phân trang dính đáy ngoài vùng cuộn. Không đặt height thì bảng cao theo nội dung.'
+  [htmlCode]="heightHtml"
+>
+  <div class="flex w-full min-w-0 flex-col gap-3">
+    <ol-segmented
+      size="sm"
+      ariaLabel="Chiều cao khung"
+      [options]="heightOptions"
+      [value]="fixedHeight()"
+      (valueChange)="onHeightChange($event)"
+    />
+    <ol-data-table
+      [columns]="columns"
+      [rows]="heightRows()"
+      [total]="120"
+      [(pageIndex)]="heightPageIndex"
+      [(pageSize)]="heightPageSize"
+      [height]="fixedHeight()"
+      [showIndex]="true"
+      ariaLabel="Bảng chiều cao cố định"
+      data-testid="dt-height"
+    />
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="4. Tự ẩn cột theo bề rộng khối"
+  description='Cột có hidePriority tự ẩn khi KHỐI chứa bảng hẹp (đo bằng ResizeObserver, không theo viewport) — số lớn ẩn trước: Email (4) → Ngày sinh (3) → Điện thoại (2) → Điểm TB (1). Hết cột ẩn được thì khung bảng cuộn ngang, trang không tràn. Thừa chỗ thì cột cố định giãn tối đa 1,4 lần. Ví dụ này đặt [cardBreakpoint]="0" để luôn là bảng (mặc định khối < 768px chuyển sang thẻ — xem ví dụ 10).'
+  [htmlCode]="autoHideHtml"
+  [enableViewport]="false"
+>
+  <div class="flex w-full min-w-0 flex-col gap-3">
+    <div class="flex flex-wrap items-center gap-3">
+      <ol-segmented
+        size="sm"
+        ariaLabel="Bề rộng khối"
+        [options]="widthOptions"
+        [value]="boxWidth()"
+        (valueChange)="onWidthChange($event)"
+      />
+    </div>
+    <div class="max-w-full" [style.width]="boxWidth()">
+      <ol-data-table
+        #autoHideTable
+        [columns]="columns"
+        [rows]="autoHideRows"
+        [paginated]="false"
+        [showIndex]="true"
+        [cardBreakpoint]="0"
+        ariaLabel="Bảng tự ẩn cột"
+        data-testid="dt-autohide"
+      >
+        <ng-template olDataTableCell="status" let-row let-value="value">
+          <ol-badge [color]="colorOf(row)" [dot]="true">{{ value }}</ol-badge>
+        </ng-template>
+      </ol-data-table>
+    </div>
+    <!-- Đặt SAU bảng: ref đọc trước khi bảng nhận input bắt buộc `columns` sẽ ném NG0950. -->
+    <p class="text-sm text-body-subtle" data-testid="dt-autohide-count">
+      Đang tự ẩn {{ autoHideTable.autoHiddenColumns().length }} cột:
+      {{ autoHiddenLabels(autoHideTable.autoHiddenColumns()) }}
+    </p>
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="5. Tiêu đề dính"
+  description="Không đặt height: tiêu đề bảng dính theo TRANG khi cuộn, cách mép trên bằng biến CSS --ol-data-table-sticky-top (mặc định 0px). App có thanh đầu trang cố định thì đặt biến bằng chiều cao thanh — trang này đặt 57px (di động) / 65px (từ md) cho khớp thanh đầu trang của docs. Có height thì tiêu đề dính đầu khung, biến không có tác dụng."
+  [htmlCode]="stickyCss"
+  [enableViewport]="false"
+>
+  <p class="text-sm text-body-subtle">
+    Cuộn trang ở ví dụ 1 để thấy tiêu đề bảng dừng ngay dưới thanh đầu trang.
+  </p>
+</app-doc-example>
+
+<app-doc-example
+  title="6. Chọn nhiều, thanh hàng loạt, “Chọn tất cả N”"
+  description='[selectable]: cột ô chọn đầu dòng, ô đầu cột chọn/bỏ cả trang (gạch ngang khi chọn một phần). Lựa chọn GIỮ QUA TRANG — sang trang 2 rồi quay lại vẫn còn. Đang có dòng chọn thì bấm dòng là chọn/bỏ dòng đó. Thanh hàng loạt dính đáy khung bảng; “Chọn tất cả 120” gọi fetchAll (giả trễ 800ms). Nội dung thanh tuỳ biến bằng olDataTableBulkActions. Thẻ không có chọn nhiều nên ví dụ này đặt [cardBreakpoint]="0" — vẫn là bảng (ô chọn 44px) trên điện thoại.'
+  [htmlCode]="selectionHtml"
+  [tsCode]="selectionTs"
+>
+  <div class="flex w-full min-w-0 flex-col gap-3">
+    <p class="text-sm text-body-subtle" aria-live="polite" data-testid="dt-select-status">
+      {{ selectionStatus() }}
+    </p>
+    <ol-data-table
+      [columns]="columns"
+      [rows]="selectRows()"
+      [total]="total"
+      [(pageIndex)]="selectPageIndex"
+      [(pageSize)]="selectPageSize"
+      [selectable]="true"
+      [(selectedKeys)]="selectedKeys"
+      [fetchAll]="fetchAllStudents"
+      [rowMenu]="rowMenu"
+      [cardBreakpoint]="0"
+      ariaLabel="Chọn nhiều học sinh"
+      data-testid="dt-select"
+      (selectionChange)="onSelectionChange($event)"
+      (menuSelect)="onMenuSelect($event)"
+    >
+      <ng-template olDataTableCell="status" let-row let-value="value">
+        <ol-badge [color]="colorOf(row)" [dot]="true">{{ value }}</ol-badge>
+      </ng-template>
+      <ng-template
+        olDataTableBulkActions
+        let-rows
+        let-keys="keys"
+        let-count="count"
+        let-size="buttonSize"
+      >
+        <ol-button color="alternative" [size]="size" (btnClick)="notify(rows)"
+          >Gửi thông báo</ol-button
+        >
+        <ol-button color="danger" [size]="size" (btnClick)="remove(keys)"
+          >Xoá {{ count }}</ol-button
+        >
+      </ng-template>
+    </ol-data-table>
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="7. Menu dòng: nút “⋯” và chuột phải"
+  description="[rowMenu]: hàm trả mục menu cho từng dòng. Mở bằng nút “⋯” cuối dòng, chuột phải lên dòng, hoặc Shift+F10 / phím Menu khi dòng đang focus. Một panel dùng chung cho cả bảng, treo ra body, tự lật lên khi sát đáy màn, đóng khi cuộn. Mục có divider (vạch ngăn trước), danger (màu đỏ), disabled kèm lý do (rê chuột để xem). Học sinh đã tốt nghiệp không “Chuyển lớp” được."
+  [htmlCode]="menuHtml"
+  [tsCode]="menuTs"
+>
+  <div class="flex w-full min-w-0 flex-col gap-3">
+    <p class="text-sm text-body-subtle" aria-live="polite" data-testid="dt-menu-status">
+      {{ menuStatus() }}
+    </p>
+    <ol-data-table
+      [columns]="columns"
+      [rows]="menuRows"
+      [paginated]="false"
+      [height]="330"
+      [rowMenu]="rowMenu"
+      ariaLabel="Menu dòng học sinh"
+      data-testid="dt-menu"
+      (menuSelect)="onMenuSelect($event)"
+      (rowClick)="onMenuRowClick($event)"
+    >
+      <ng-template olDataTableCell="status" let-row let-value="value">
+        <ol-badge [color]="colorOf(row)" [dot]="true">{{ value }}</ol-badge>
+      </ng-template>
+    </ol-data-table>
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="8. Xuất theo phạm vi"
+  description="requestExport('page' | 'selected' | 'all') gom tiêu đề + giá trị rồi phát (exportRequest) — bảng không tự ghi file, app chọn CSV hay xlsx. Cột xuất là các cột người dùng đang bật (kể cả cột tự ẩn do khối hẹp), không gồm cột hệ thống; giá trị lấy exportValue → value → row[key]. Ví dụ này hiện tóm tắt JSON thay vì ghi file."
+  [htmlCode]="exportHtml"
+  [tsCode]="exportTs"
+>
+  <div class="flex w-full min-w-0 flex-col gap-3">
+    <div class="flex flex-wrap items-center gap-2">
+      <ol-button color="alternative" size="sm" (btnClick)="exportTable.requestExport('page')"
+        >Xuất trang này</ol-button
+      >
+      <ol-button
+        color="alternative"
+        size="sm"
+        [disabled]="!exportSelectedKeys().length"
+        (btnClick)="exportTable.requestExport('selected')"
+        >Xuất {{ exportSelectedKeys().length }} dòng đã chọn</ol-button
+      >
+      <ol-button
+        color="alternative"
+        size="sm"
+        [loading]="exportTable.exporting()"
+        (btnClick)="exportAll(exportTable)"
+        >Xuất toàn bộ {{ total }}</ol-button
+      >
+    </div>
+    <ol-data-table
+      #exportTable
+      [columns]="exportColumns"
+      [rows]="exportRows()"
+      [total]="total"
+      [(pageIndex)]="exportPageIndex"
+      [pageSize]="10"
+      [pageSizeOptions]="[10, 20]"
+      [selectable]="true"
+      [(selectedKeys)]="exportSelectedKeys"
+      [fetchAll]="fetchAllStudents"
+      ariaLabel="Xuất dữ liệu học sinh"
+      data-testid="dt-export"
+      (exportRequest)="onExport($event)"
+    />
+    <pre
+      class="max-h-64 overflow-auto rounded-base border border-default bg-neutral-secondary-soft p-3 font-mono text-xs text-body"
+      data-testid="dt-export-result"
+      >{{ exportSummary() }}</pre>
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="9. Dữ liệu phía máy (client): tìm không dấu, lọc trong tiêu đề, sắp xếp tiếng Việt"
+  description='mode="client": rows là toàn bộ 300 học sinh; bảng tự tìm, lọc, sắp, cắt trang. Gõ “nguyen” (không dấu) vẫn ra “Nguyễn”, “dang” ra “Đặng”. Cột Lớp và Giới tính có nút phễu trong tiêu đề (olDataTableFilter) — danh sách ô chọn dựng từ options. Sắp xếp theo Collator tiếng Việt: lớp 6 trước lớp 10, ô điểm trống luôn cuối. “Chọn tất cả N” và Xuất toàn bộ dùng đúng số dòng sau lọc; dòng đã chọn bị lọc mất vẫn được giữ. Lọc nằm trong tiêu đề nên ví dụ này đặt [cardBreakpoint]="0" (luôn là bảng) cho tới khi có thanh công cụ.'
+  [htmlCode]="clientHtml"
+  [tsCode]="clientTs"
+>
+  <div class="flex w-full min-w-0 flex-col gap-3">
+    <div class="flex flex-wrap items-end gap-3">
+      <ol-input
+        class="w-full sm:w-80"
+        ariaLabel="Tìm học sinh"
+        placeholder="Tìm tên, lớp, tỉnh (không dấu cũng được)"
+        [clearable]="true"
+        [value]="searchText()"
+        (valueChange)="onSearchInput($event)"
+        (cleared)="onSearchInput('')"
+        data-testid="dt-client-search"
+      />
+      @if (clientTable.filterCount() || clientSearch()) {
+        <ol-button color="alternative" size="sm" (btnClick)="clearClientQuery()"
+          >Xoá bộ lọc{{
+            clientTable.filterCount() ? ' (' + clientTable.filterCount() + ' cột)' : ''
+          }}</ol-button
+        >
+      }
+      <span
+        class="text-sm tabular-nums text-body-subtle"
+        aria-live="polite"
+        data-testid="dt-client-range"
+        >{{ rangeLabel(clientTable.totalCount()) }}</span
+      >
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <ol-button color="alternative" size="sm" (btnClick)="exportClient(clientTable, 'page')"
+        >Xuất trang này</ol-button
+      >
+      <ol-button
+        color="alternative"
+        size="sm"
+        [disabled]="!clientSelectedKeys().length"
+        (btnClick)="exportClient(clientTable, 'selected')"
+        >Xuất {{ clientSelectedKeys().length }} dòng đã chọn</ol-button
+      >
+      <ol-button color="alternative" size="sm" (btnClick)="exportClient(clientTable, 'all')"
+        >Xuất {{ clientTable.totalCount() }} dòng khớp</ol-button
+      >
+      <span class="text-sm text-body-subtle" aria-live="polite" data-testid="dt-client-export">{{
+        clientExportSummary()
+      }}</span>
+    </div>
+    <ol-data-table
+      #clientTable
+      mode="client"
+      [columns]="pupilColumns"
+      [rows]="pupils"
+      [(search)]="clientSearch"
+      [(filters)]="clientFilters"
+      [(sort)]="clientSort"
+      [(pageIndex)]="clientPageIndex"
+      [(pageSize)]="clientPageSize"
+      [selectable]="true"
+      [(selectedKeys)]="clientSelectedKeys"
+      [cardBreakpoint]="0"
+      emptyTitle="Không có học sinh khớp"
+      emptyDescription="Thử từ khoá khác hoặc bỏ bớt bộ lọc."
+      ariaLabel="Học sinh (dữ liệu phía máy)"
+      data-testid="dt-client"
+      (exportRequest)="onClientExport($event)"
+    >
+      <ng-template olDataTableCell="name" let-row>
+        <span class="font-medium text-heading">{{ row.name }}</span>
+      </ng-template>
+      <ng-template
+        olDataTableFilter="className"
+        let-values
+        let-options="options"
+        let-setValues="setValues"
+        let-clear="clear"
+      >
+        <div
+          class="flex max-h-64 flex-col gap-1 overflow-y-auto"
+          data-testid="dt-client-class-options"
+        >
+          @for (option of options; track option) {
+            <ol-checkbox
+              [label]="'' + option"
+              [checked]="values.includes(option)"
+              (checkedChange)="setValues(toggleValue(values, option, $event))"
+            />
+          }
+        </div>
+        <ol-button color="alternative" size="sm" [disabled]="!values.length" (btnClick)="clear()"
+          >Bỏ lọc</ol-button
+        >
+      </ng-template>
+      <ng-template
+        olDataTableFilter="gender"
+        let-values
+        let-options="options"
+        let-setValues="setValues"
+        let-clear="clear"
+      >
+        <div class="flex flex-col gap-1" data-testid="dt-client-gender-options">
+          @for (option of options; track option) {
+            <ol-checkbox
+              [label]="'' + option"
+              [checked]="values.includes(option)"
+              (checkedChange)="setValues(toggleValue(values, option, $event))"
+            />
+          }
+        </div>
+        <ol-button color="alternative" size="sm" [disabled]="!values.length" (btnClick)="clear()"
+          >Bỏ lọc</ol-button
+        >
+      </ng-template>
+      <ng-template olDataTableBulkActions let-size="buttonSize">
+        <ol-button
+          color="alternative"
+          [size]="size"
+          (btnClick)="exportClient(clientTable, 'selected')"
+          >Xuất đã chọn</ol-button
+        >
+      </ng-template>
+    </ol-data-table>
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="10. Chế độ xem & thẻ trên điện thoại"
+  description="Bảng / Gọn / Thẻ / Lưới qua [(view)] (allowedViews có 'grid'). Khối chứa bảng hẹp hơn cardBreakpoint (768px, đo khối chứ không theo viewport) thì luôn vẽ thẻ — không còn cuộn ngang trên điện thoại. Thẻ sinh từ cột theo column.card: Họ tên là tiêu đề, Mã HS phụ đề, Trạng thái huy hiệu (dùng template ô của cột), còn lại là lưới nhãn–giá trị, ô trống tự ẩn. “⋯” 44px và chuột phải mở cùng menu dòng; olDataTableCardActions là thao tác nhanh (máy có chuột: hiện khi rê/focus). storageKey=&quot;docs-demo&quot; nhớ chế độ, mật độ và cột đã ẩn qua lần tải lại; “Khôi phục” gọi resetPrefs()."
+  [htmlCode]="viewsHtml"
+  [tsCode]="viewsTs"
+>
+  <div class="flex w-full min-w-0 flex-col gap-3">
+    <div class="flex flex-wrap items-center gap-3">
+      <ol-segmented
+        size="sm"
+        ariaLabel="Chế độ xem"
+        [options]="viewOptions"
+        [value]="viewMode()"
+        (valueChange)="onViewModeChange($event)"
+        data-testid="dt-view-mode"
+      />
+      <ol-segmented
+        size="sm"
+        ariaLabel="Mật độ hàng (ví dụ 10)"
+        [options]="densityOptions"
+        [value]="viewDensity()"
+        (valueChange)="onViewDensityChange($event)"
+      />
+      <ol-button
+        color="alternative"
+        size="sm"
+        (btnClick)="viewTable.resetPrefs()"
+        data-testid="dt-view-reset"
+        >Khôi phục</ol-button
+      >
+    </div>
+    <fieldset class="flex flex-wrap items-center gap-x-4 gap-y-1" data-testid="dt-view-columns">
+      <legend class="sr-only">Cột hiển thị</legend>
+      @for (column of toggleableColumns; track column.key) {
+        <ol-checkbox
+          [label]="column.label"
+          [disabled]="!!column.required"
+          [checked]="isViewColumnShown(column)"
+          (checkedChange)="viewTable.toggleColumn(column.key)"
+        />
+      }
+    </fieldset>
+    <p class="text-sm text-body-subtle" aria-live="polite" data-testid="dt-view-status">
+      Đang hiện:
+      <span data-testid="dt-view-effective">{{ viewLabels[viewTable.effectiveView()] }}</span> ·
+      {{ viewStatus() }}
+    </p>
+    <ol-data-table
+      #viewTable
+      mode="client"
+      [columns]="columns"
+      [rows]="allStudents"
+      [pageSize]="12"
+      [pageSizeOptions]="[12, 24, 48]"
+      [(view)]="viewMode"
+      [(density)]="viewDensity"
+      [(hiddenColumns)]="viewHidden"
+      [allowedViews]="allViews"
+      storageKey="docs-demo"
+      [rowMenu]="rowMenu"
+      [activeKey]="viewActiveKey()"
+      [showIndex]="true"
+      ariaLabel="Học sinh (chế độ xem)"
+      data-testid="dt-view"
+      (rowClick)="onViewRowClick($event)"
+      (menuSelect)="onViewMenuSelect($event)"
+    >
+      <ng-template olDataTableCell="status" let-row let-value="value">
+        <ol-badge [color]="colorOf(row)" [dot]="true">{{ value }}</ol-badge>
+      </ng-template>
+      <ng-template olDataTableCardActions let-row let-size="buttonSize">
+        <ol-button color="alternative" [size]="size" (btnClick)="onQuickAction('Gọi điện', row)"
+          >Gọi điện</ol-button
+        >
+        <ol-button color="alternative" [size]="size" (btnClick)="onQuickAction('Nhắn tin', row)"
+          >Nhắn tin</ol-button
+        >
+      </ng-template>
+    </ol-data-table>
+  </div>
+</app-doc-example>
+
+<app-doc-api-table
+  title="Đặc tả API OlDataTable (ol-data-table)"
+  [properties]="apiProperties"
+  [events]="apiEvents"
+  [methods]="apiMethods"
+/>
+
+<app-doc-api-table
+  title="DataTableColumn&lt;T&gt; (phần tử của columns)"
+  [properties]="columnFields"
+/>
+
+<app-doc-api-table title="DataTableMenuItem (menu dòng, menu “⋯”)" [properties]="menuItemFields" />
+
+<app-doc-api-table
+  title="Template tuỳ biến (ng-template trong ol-data-table)"
+  [properties]="templateProperties"
+/>
