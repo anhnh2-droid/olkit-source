@@ -244,7 +244,7 @@ describe('OlSelect — phần đầu mục và vị trí ô tìm', () => {
   const iconNameOf = (el: Element | null | undefined): string | null => {
     if (!el) return null;
     const debugEl = f.debugElement.query((d) => d.nativeElement === el);
-    return debugEl ? ((debugEl.componentInstance as { name: () => string }).name() ?? null) : null;
+    return debugEl ? ((debugEl.componentInstance as { name: string }).name ?? null) : null;
   };
 
   it('icon ô tìm KHÔNG đổi theo mục đang chọn', () => {

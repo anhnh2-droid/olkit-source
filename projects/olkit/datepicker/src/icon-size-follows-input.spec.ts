@@ -32,8 +32,8 @@ describe('Datepicker — icon lịch co theo size của ô', () => {
     f.componentRef.setInput('size', size);
     f.detectChanges();
     return (f.debugElement.queryAll(By.css('ol-icon')) as { componentInstance: unknown }[])
-      .filter((d) => (d.componentInstance as { name: () => string }).name() === 'calendar')
-      .map((d) => (d.componentInstance as { size: () => string }).size());
+      .filter((d) => (d.componentInstance as { name: string }).name === 'calendar')
+      .map((d) => (d.componentInstance as { size: string }).size);
   };
 
   const singleIconSizes = (size: string) =>

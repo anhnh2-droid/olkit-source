@@ -248,7 +248,7 @@ describe('OlCheckboxRadioForm — dấu tích trên nền brand phải trắng',
     f.detectChanges();
     const ic = f.debugElement
       .queryAll(By.css('ol-icon'))
-      .map((d) => (d.componentInstance as { color: () => string }).color());
+      .map((d) => (d.componentInstance as { color: string }).color);
     // ĐỐI CHỨNG DƯƠNG: phải có icon để đo
     expect(ic.length).toBeGreaterThan(0);
     expect(ic).toContain('white');

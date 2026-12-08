@@ -162,8 +162,8 @@ describe('OlCheckbox — icon trên nền brand phải trắng', () => {
     for (const [k, v] of Object.entries(inputs)) f.componentRef.setInput(k, v);
     f.detectChanges();
     return f.debugElement.queryAll(By.css('ol-icon')).map((d) => ({
-      name: (d.componentInstance as { name: () => string }).name(),
-      color: (d.componentInstance as { color: () => string }).color(),
+      name: (d.componentInstance as { name: string }).name,
+      color: (d.componentInstance as { color: string }).color,
     }));
   };
 
