@@ -22,9 +22,33 @@ export const SELF_STUDY_ROUTES: Routes = [
     children: [
       /** Hub Tự học — chưa dựng. */
       { path: '', component: PlaceholderPage, data: { title: 'Tự học' } },
-      /** Menu con "Tự học" (sidebar code-demo): Bài giảng · Tự luyện — chưa dựng. */
-      { path: 'lessons', component: PlaceholderPage, data: { title: 'Bài giảng' } },
+      /** Menu con "Tự học" (sidebar code-demo): Tự luyện — chưa dựng. */
       { path: 'practice', component: PlaceholderPage, data: { title: 'Tự luyện' } },
+      {
+        path: 'lessons',
+        loadComponent: () => import('./pages/lessons/lessons').then((m) => m.Lessons),
+        /**
+         * `hideTitle`: màn tự vẽ đầu trang (tiêu đề + khối lớp) nên khối
+         * tiêu đề của khung phải tắt — để cả hai thì chữ "Bài giảng" hiện
+         * hai lần cách nhau 60px. `title` vẫn giữ vì breadcrumb đọc nó.
+         */
+        data: { title: 'Bài giảng', header: { hideTitle: true } },
+      },
+      {
+        /**
+         * Màn học khoá MẪU — MỌI môn dùng chung đường dẫn này, không còn
+         * `:courseId` (quyết 2026-12-08, người dùng). Chỉ `?lesson=<mã mục>`
+         * giữ mục đang xem; xem chú thích lớp `CourseDetail`.
+         *
+         * `chrome: 'player'`: khung app ẩn menu trái + navbar đáy, màn tự vẽ
+         * thanh trên (Thoát · tên mục · công tắc mục lục). Cùng cơ chế với
+         * màn làm bài, khác giá trị để sau này hai loại màn lệch nhau được.
+         */
+        path: 'lessons/course-detail',
+        loadComponent: () =>
+          import('./pages/course-detail/course-detail').then((m) => m.CourseDetail),
+        data: { title: 'Bài giảng', header: { variant: 'none', chrome: 'player' } },
+      },
       {
         path: 'tests/:testId/attempt',
         loadComponent: () => import('./pages/test-player/test-player').then((m) => m.TestPlayer),

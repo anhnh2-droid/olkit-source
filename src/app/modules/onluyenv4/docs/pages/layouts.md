@@ -75,6 +75,21 @@ của vai hiện tại; không khớp thì tiêu đề là "Trang chủ".
 - `--sidebar-width` là biến CSS ở phần tử gốc — header và nội dung trượt cùng
   nhịp 200ms với menu.
 - Dưới 768px menu tự thu gọn và cột nội dung lề trái **0** (`matchMedia`).
+- **Lề của cột nội dung do `columnPadding()` quyết, ba mức** (2026-12-08):
+
+  | màn                      | lớp                         | vì sao                                                                                               |
+  | ------------------------ | --------------------------- | ---------------------------------------------------------------------------------------------------- |
+  | học (`chrome: 'player'`) | _(rỗng)_                    | chiếm trọn cửa sổ, thanh trên chạy sát mép như trình phát thật (người dùng)                          |
+  | thi (`chrome: 'exam'`)   | `p-4 md:pb-4 md:ps-0`       | **phải giữ lề**: `player-header` · `test-result` · `test-result-overview` tràn ra bằng `-mx-4 -mt-4` |
+  | còn lại                  | `p-4 pb-24 md:pb-4 md:ps-0` | lề 16px khớp lề menu trái; `pb-24` chừa chỗ cho navbar đáy `fixed`                                   |
+
+  Bỏ lề ở màn thi thì ba component kia tràn **16px ra ngoài cửa sổ** (đo
+  2026-12-08: màn làm bài tràn ngang 16px ở mọi bề ngang, mép trái header bị
+  cắt). Muốn bỏ thì gỡ `-mx-4 -mt-4` ở ba chỗ đó trước.
+
+- `<main>` **không** có `gap-4` (gỡ 2026-12-08): nó chỉ có hai con, mà một con
+  là `<router-outlet>` cao 0 — khe đó không ngăn cách được gì, chỉ đẩy nội
+  dung mọi màn xuống 16px.
 - Navbar đáy đúng **4** mục + nút Menu (375px chia 5 ô 75px vừa nhãn). Bốn mục
   lấy thẳng từ đầu nhóm `main`.
 - `ol-progress-bar-top`, `ol-loading-overlay`, `ol-alert-dialog` chỉ ở khung.

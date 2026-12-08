@@ -145,6 +145,11 @@ describe('MainLayout', () => {
 
     expect(column.className).toContain('pb-24');
     expect(column.className).toContain('md:pb-4');
+    // Lề 16px khớp lề menu trái — chỉ màn khung toàn màn hình mới bỏ (ca ở
+    // nhóm "khung toàn màn hình"). Màn thường mà mất lề thì nội dung dán sát
+    // mép cửa sổ.
+    expect(column.className).toContain('p-4');
+    expect(column.className).toContain('md:ps-0');
   });
 
   describe('trạng thái chảy xuống phần con', () => {
@@ -334,31 +339,45 @@ describe('MainLayout', () => {
   });
 
   /**
-   * Khung thi (`chrome: 'exam'`): màn làm bài / xem kết quả tự vẽ header
-   * navy + footer riêng nên khung PHẢI nhường trọn bề ngang: ẩn sidebars,
-   * khe cột về 0, bỏ đệm `pb-24` (không còn navbar đáy để chừa chỗ).
+   * Khung toàn màn hình (`chrome: 'exam'` thi · `'player'` học bài giảng):
+   * màn tự vẽ header + footer riêng nên khung PHẢI nhường trọn bề ngang: ẩn
+   * sidebars, khe cột về 0, và bỏ HẾT lề của cột (không còn navbar đáy để
+   * chừa chỗ, cũng không còn menu trái để khớp lề).
    */
-  describe('khung thi (exam chrome)', () => {
-    async function goExam() {
+  describe('khung toàn màn hình (exam · player chrome)', () => {
+    async function goChrome(chrome: 'exam' | 'player' = 'exam') {
       const router = TestBed.inject(Router);
       router.resetConfig([
         {
           path: 'thi',
           children: [],
-          data: { header: { variant: 'none', chrome: 'exam' } },
+          data: { header: { variant: 'none', chrome } },
         },
         { path: '**', children: [] },
       ]);
       await router.navigateByUrl('/thi');
       fixture.detectChanges();
     }
+    const goExam = () => goChrome('exam');
 
-    it('route exam bật isExamChrome, khe cột về 0', async () => {
+    it('màn học bài giảng (`player`) cũng ẩn khung, y như màn thi', async () => {
+      await goChrome('player');
+      expect(component.isFullscreenChrome()).toBe(true);
+      expect(component.columnOffset()).toBe('0px');
+      expect((fixture.nativeElement as HTMLElement).querySelector('app-sidebars')).toBeNull();
+    });
+
+    it('route exam bật isFullscreenChrome, khe cột về 0', async () => {
       await goExam();
-      expect(component.isExamChrome()).toBe(true);
+      expect(component.isFullscreenChrome()).toBe(true);
       expect(component.columnOffset()).toBe('0px');
     });
 
+    /**
+     * Gỡ HẾT lề của cột ở màn khung toàn màn hình (người dùng 2026-12-08):
+     * màn học và màn thi chiếm trọn cửa sổ, thanh trên của chúng phải chạy
+     * sát mép như thanh của một trình phát.
+     */
     it('khung thi ẩn sidebars và bỏ đệm pb-24 của cột', async () => {
       await goExam();
       const el = fixture.nativeElement as HTMLElement;
@@ -368,12 +387,37 @@ describe('MainLayout', () => {
       expect(column.classList.contains('pb-24')).toBe(false);
     });
 
+    /**
+     * Màn HỌC bỏ HẾT lề (người dùng 2026-12-08): nó chiếm trọn cửa sổ, thanh
+     * trên của nó phải chạy sát mép như thanh của một trình phát.
+     */
+    it('màn học bài giảng KHÔNG còn lề nào', async () => {
+      await goChrome('player');
+      expect(component.columnPadding()).toBe('');
+      const column = (fixture.nativeElement as HTMLElement).querySelector(
+        'div.flex.min-h-screen',
+      ) as HTMLElement;
+      for (const cls of ['p-4', 'pb-24', 'md:pb-4', 'md:ps-0'])
+        expect(column.classList.contains(cls)).toBe(false);
+    });
+
+    /**
+     * Màn THI thì NGƯỢC LẠI, vẫn phải còn lề: ba màn thi có component tự tràn
+     * ra khỏi lề bằng `-mx-4 -mt-4` (`player-header`, `test-result`,
+     * `test-result-overview`). Bỏ lề ở đây thì ba chỗ đó tràn 16px ra NGOÀI
+     * cửa sổ — đo 2026-12-08 ở mọi bề ngang, mép trái header bị cắt mất.
+     */
+    it('màn thi VẪN giữ lề — component của nó tràn ra khỏi lề bằng `-mx-4`', async () => {
+      await goExam();
+      expect(component.columnPadding()).toContain('p-4');
+    });
+
     it('rời route exam thì khung thường trở lại', async () => {
       await goExam();
       const router = TestBed.inject(Router);
       await router.navigateByUrl('/bat-ky');
       fixture.detectChanges();
-      expect(component.isExamChrome()).toBe(false);
+      expect(component.isFullscreenChrome()).toBe(false);
       expect(component.columnOffset()).toBe('calc(var(--sidebar-width) + 3rem)');
     });
   });

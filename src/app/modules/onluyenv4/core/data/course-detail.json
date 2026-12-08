@@ -1,0 +1,216 @@
+{
+  "bookSeries": [
+    {
+      "id": "kntt",
+      "name": "Kết nối tri thức với cuộc sống",
+      "shortName": "KNTT"
+    },
+    {
+      "id": "ctst",
+      "name": "Chân trời sáng tạo",
+      "shortName": "CTST"
+    },
+    {
+      "id": "cd",
+      "name": "Cánh diều",
+      "shortName": "CD"
+    }
+  ],
+  "defaultBookSeriesId": "kntt",
+  "outline": [
+    {
+      "title": "Chương 1. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "units": [
+        {
+          "title": "Bài 1. Tính đơn điệu và cực trị của hàm số",
+          "lessons": [
+            {
+              "title": "Lý thuyết trọng tâm và ví dụ cơ bản minh họa về tính đơn điệu",
+              "kind": "video"
+            },
+            {
+              "title": "Tài liệu: Sơ đồ tư duy tính đơn điệu và cực trị",
+              "kind": "document"
+            },
+            {
+              "title": "Dạng 1. Xét tính đơn điệu của hàm số (khi biết BBT, đồ thị, hàm số f(x) và f'(x))",
+              "kind": "video"
+            },
+            {
+              "title": "Dạng 2. Các bài toán ứng dụng thực tiễn về tính đơn điệu",
+              "kind": "video"
+            },
+            {
+              "title": "Dạng 3. Một số bài toán hàm hợp về tính đơn điệu",
+              "kind": "video"
+            },
+            {
+              "title": "Dạng 4. Các bài toán chứa tham số về đơn điệu",
+              "kind": "video"
+            },
+            {
+              "title": "Tự luyện về tính đơn điệu của hàm số",
+              "kind": "practice"
+            },
+            {
+              "title": "Lý thuyết trọng tâm và ví dụ cơ bản minh họa về cực trị",
+              "kind": "video"
+            },
+            {
+              "title": "Dạng 1. Tìm cực trị của hàm số khi biết BBT, đồ thị",
+              "kind": "video"
+            },
+            {
+              "title": "Dạng 2. Các bài toán chứa tham số về cực trị",
+              "kind": "video"
+            },
+            {
+              "title": "Tự luyện về cực trị của hàm số",
+              "kind": "practice"
+            },
+            {
+              "title": "Kiểm tra 15 phút: Tính đơn điệu và cực trị",
+              "kind": "quiz"
+            }
+          ]
+        },
+        {
+          "title": "Bài 2. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số",
+          "lessons": [
+            {
+              "title": "Lý thuyết trọng tâm và ví dụ cơ bản về giá trị lớn nhất, nhỏ nhất",
+              "kind": "video"
+            },
+            {
+              "title": "Dạng 1. Tìm GTLN, GTNN của hàm số trên một đoạn",
+              "kind": "video"
+            },
+            {
+              "title": "Dạng 2. Các bài toán thực tiễn về GTLN, GTNN",
+              "kind": "video"
+            },
+            {
+              "title": "Tương tác: Kéo thả ghép bảng biến thiên với đồ thị",
+              "kind": "interactive"
+            },
+            {
+              "title": "Tự luyện về giá trị lớn nhất và giá trị nhỏ nhất",
+              "kind": "practice"
+            }
+          ]
+        },
+        {
+          "title": "Bài 3. Đường tiệm cận của đồ thị hàm số",
+          "lessons": [
+            {
+              "title": "Lý thuyết trọng tâm về đường tiệm cận",
+              "kind": "video"
+            },
+            {
+              "title": "Media: Thư viện hình ảnh đồ thị và tiệm cận trong thực tế",
+              "kind": "media"
+            },
+            {
+              "title": "Dạng 1. Tìm tiệm cận đứng và tiệm cận ngang",
+              "kind": "video"
+            },
+            {
+              "title": "Dạng 2. Tiệm cận xiên của đồ thị hàm số",
+              "kind": "video"
+            },
+            {
+              "title": "Tự luyện về đường tiệm cận của đồ thị hàm số",
+              "kind": "practice"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Chương 2. Vectơ và hệ trục toạ độ trong không gian",
+      "units": [
+        {
+          "title": "Bài 1. Vectơ và các phép toán trong không gian",
+          "lessons": [
+            {
+              "title": "Lý thuyết trọng tâm về vectơ trong không gian",
+              "kind": "video"
+            },
+            {
+              "title": "Dạng 1. Các phép toán vectơ trong không gian",
+              "kind": "video"
+            },
+            {
+              "title": "Tự luyện về vectơ trong không gian",
+              "kind": "practice"
+            },
+            {
+              "title": "Speaking: Trình bày lời giải bài toán vectơ bằng lời",
+              "kind": "speaking"
+            }
+          ]
+        },
+        {
+          "title": "Bài 2. Hệ trục toạ độ trong không gian",
+          "lessons": [
+            {
+              "title": "Lý thuyết trọng tâm về hệ trục toạ độ Oxyz",
+              "kind": "video"
+            },
+            {
+              "title": "Dạng 1. Toạ độ của điểm và của vectơ",
+              "kind": "video"
+            },
+            {
+              "title": "Dạng 2. Phương trình mặt cầu trong không gian",
+              "kind": "video"
+            },
+            {
+              "title": "Tự luyện về hệ trục toạ độ trong không gian",
+              "kind": "practice"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Chương 3. Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm",
+      "units": [
+        {
+          "title": "Bài 1. Khoảng biến thiên và khoảng tứ phân vị",
+          "lessons": [
+            {
+              "title": "Lý thuyết trọng tâm về khoảng biến thiên, khoảng tứ phân vị",
+              "kind": "video"
+            },
+            {
+              "title": "Dạng 1. Tính khoảng biến thiên, khoảng tứ phân vị",
+              "kind": "video"
+            },
+            {
+              "title": "Tự luyện về khoảng biến thiên và khoảng tứ phân vị",
+              "kind": "practice"
+            }
+          ]
+        },
+        {
+          "title": "Bài 2. Phương sai và độ lệch chuẩn",
+          "lessons": [
+            {
+              "title": "Lý thuyết trọng tâm về phương sai và độ lệch chuẩn",
+              "kind": "video"
+            },
+            {
+              "title": "Dạng 1. Tính phương sai và độ lệch chuẩn",
+              "kind": "video"
+            },
+            {
+              "title": "Tự luyện về phương sai và độ lệch chuẩn",
+              "kind": "practice"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

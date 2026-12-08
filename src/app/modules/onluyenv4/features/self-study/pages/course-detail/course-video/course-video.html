@@ -1,0 +1,106 @@
+<!--
+  Khung phát. `#stage` là thứ được phóng toàn màn hình, nên nền tối phải nằm
+  TRÊN nó: phóng một khối trong suốt thì hai bên video là hai dải trắng chói.
+-->
+<div #stage class="overflow-hidden rounded-lg bg-dark-strong">
+  @if (hasPlayer()) {
+    <!--
+      `relative` để nút phát và lớp phủ bám theo khung ảnh. Mọi con của
+      `ol-aspect-ratio` bị ép `h-full w-full object-cover`, nên lớp phủ cũng
+      tự lấp đầy — không cần thêm class.
+    -->
+    <div class="relative">
+      <ol-aspect-ratio [ratio]="16 / 9">
+        @if (posterUrl(); as src) {
+          <img [src]="src" alt="" decoding="async" />
+        } @else {
+          <div class="bg-dark-strong"></div>
+        }
+      </ol-aspect-ratio>
+
+      <!--
+        Lớp phủ tối: ảnh bìa môn nền sáng, nút phát trắng đặt thẳng lên sẽ
+        chìm. Khi đang phát thì nhạt bớt để thấy hình.
+      -->
+      <div
+        class="pointer-events-none absolute inset-0 transition-colors"
+        [class]="playing() ? 'bg-overlay-subtle' : 'bg-overlay-medium'"
+        aria-hidden="true"
+      ></div>
+
+      <!--
+        Nút phát phủ CẢ khung: bấm chỗ nào trên video cũng phát/dừng, đúng thói
+        quen của trình phát. Vòng tròn bên trong chỉ là phần nhìn thấy.
+      -->
+      <button
+        type="button"
+        class="absolute inset-0 flex cursor-pointer items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
+        [attr.aria-label]="(playing() ? 'Tạm dừng: ' : 'Phát: ') + title()"
+        [attr.aria-pressed]="playing()"
+        (click)="toggle()"
+      >
+        <span
+          class="flex size-16 items-center justify-center rounded-full bg-overlay-strong text-white transition-transform hover:scale-105"
+        >
+          <ol-icon [name]="playing() ? 'solar_pause_bold' : 'solar_play_bold'" size="xl" />
+        </span>
+      </button>
+    </div>
+
+    <!--
+      Thanh điều khiển. Nền tối đặc để tách khỏi video; đồng hồ `tabular-nums`
+      cho số không nhảy ngang mỗi giây.
+    -->
+    <div class="flex items-center gap-3 bg-dark-strong px-3 py-2.5">
+      <button
+        type="button"
+        class="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-white transition-colors hover:bg-overlay-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        [attr.aria-label]="playing() ? 'Tạm dừng' : 'Phát'"
+        (click)="toggle()"
+      >
+        <ol-icon [name]="playing() ? 'solar_pause_bold' : 'solar_play_bold'" size="base" />
+      </button>
+
+      <ol-progress
+        class="min-w-0 flex-1"
+        [progress]="percent()"
+        color="brand"
+        size="sm"
+        [attr.aria-label]="'Tiến độ xem: ' + clock()"
+      />
+
+      <span class="shrink-0 text-xs font-medium tabular-nums text-white">{{ clock() }}</span>
+
+      <button
+        type="button"
+        class="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-white transition-colors hover:bg-overlay-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        aria-label="Toàn màn hình"
+        (click)="toggleFullscreen()"
+      >
+        <ol-icon name="solar_maximize_linear" size="base" />
+      </button>
+    </div>
+  } @else {
+    <!--
+      SÁU loại còn lại (Tự luyện · Kiểm tra · Tài liệu · Tương tác · Speaking
+      · Media): chưa dựng màn riêng nên nói thẳng, thay vì vẽ một trình phát
+      có nút phát bấm không ra gì.
+
+      Icon và tên loại tra từ `COURSE_LESSON_KIND_META` chứ KHÔNG viết cứng
+      "Phần tự luyện" như bản trước — từ 2026-12-08 nhánh này gánh cả sáu
+      loại, câu cũ sẽ gọi một bài kiểm tra là phần tự luyện.
+    -->
+    <div class="flex flex-col items-center justify-center gap-3 px-6 py-16 text-center">
+      <ol-icon [name]="kindMeta().icon" size="xl" class="text-white" />
+      <span
+        class="rounded-full bg-overlay-soft px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-white"
+        >{{ kindMeta().label }}</span
+      >
+      <p class="text-base font-bold text-white">{{ title() }}</p>
+      <p class="max-w-md text-sm text-neutral-300">
+        Mục {{ kindMeta().label }} đang được xây dựng. Hãy chọn một bài giảng trong mục lục để xem
+        trước.
+      </p>
+    </div>
+  }
+</div>

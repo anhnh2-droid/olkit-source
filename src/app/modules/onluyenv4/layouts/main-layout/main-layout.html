@@ -54,7 +54,7 @@
       [opacity]="homePattern().opacity"
     />
   }
-  @if (!isExamChrome()) {
+  @if (!isFullscreenChrome()) {
     <app-sidebars
       class="contents [&>*]:z-[1]"
       [config]="config()"
@@ -83,10 +83,19 @@
     `pb-24` chừa chỗ cho navbar đáy: navbar `fixed` nên KHÔNG chiếm chỗ trong
     dòng chảy — thiếu đệm này thì nó đè lên phần cuối nội dung, và ở trang
     dài người dùng không cuộn tới được mục cuối.
+
+    ## Màn HỌC không có lề (gỡ 2026-12-08, người dùng)
+
+    `columnPadding()` trả chuỗi rỗng khi `chrome: 'player'`: màn học chiếm
+    TRỌN cửa sổ, thanh trên của nó chạy sát mép như một trình phát thật.
+
+    Màn THI vẫn giữ lề — ba màn thi có component tự tràn ra khỏi lề bằng
+    `-mx-4 -mt-4`, bỏ lề ở đó thì chúng tràn 16px ra NGOÀI cửa sổ. Các màn
+    thường giữ nguyên cả lề 16px lẫn `pb-24`. Chi tiết ở `columnPadding()`.
   -->
   <div
-    class="flex min-h-screen flex-col gap-4 p-4 pb-24 transition-[margin] duration-200 md:pb-4 md:ps-0"
-    [class.pb-24]="!isExamChrome()"
+    class="flex min-h-screen flex-col gap-4 transition-[margin] duration-200"
+    [class]="columnPadding()"
     [style.margin-inline-start]="columnOffset()"
   >
     <!-- Header theo màn: `none` không vẽ; `full` / `custom` truyền cấu hình xuống -->
@@ -107,7 +116,20 @@
       khối kiểm cuộn), nên khung không dùng lại được cho màn nào khác. Nay là
       `<router-outlet />`: khung lo menu và thanh trên, màn lo phần ruột.
     -->
-    <main class="flex flex-1 flex-col gap-4">
+    <!--
+      KHÔNG `gap-4` ở đây (gỡ 2026-12-08, người dùng).
+
+      `<main>` chỉ có HAI con: `<router-outlet>` và component của màn mà router
+      chèn vào ngay SAU nó. Outlet là phần tử thật, cao 0 nhưng vẫn là một flex
+      item, nên khe 16px không bao giờ ngăn cách hai thứ nhìn thấy được — nó
+      chỉ đẩy nội dung mọi màn xuống thêm 16px.
+
+      Đo Chromium 2026-12-08, trước khi gỡ: `<main>` ở 96px thì nội dung bắt
+      đầu ở 112px trên /onluyenv4 và /self-study/lessons; màn khung toàn màn
+      hình thì `<main>` ở 16px, nội dung ở 32px. Gỡ xong, nội dung bắt đầu
+      đúng mép `<main>` và lề trên khớp `p-4` của cột như ba lề còn lại.
+    -->
+    <main class="flex flex-1 flex-col">
       <router-outlet />
     </main>
   </div>
