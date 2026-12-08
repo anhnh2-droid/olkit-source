@@ -46,7 +46,6 @@ class ThrowingStorage extends MemoryStorage {
 }
 
 const CONTEXT: DataTablePrefsContext = {
-  columnKeys: ['name', 'email', 'phone', 'note'],
   allowedViews: ['table', 'compact', 'card'],
 };
 
@@ -58,10 +57,10 @@ describe('data-table-prefs', () => {
       ).toEqual({ hiddenColumns: ['email'], view: 'card', density: 'compact' });
     });
 
-    it('khoá cột không còn trong columns bị lọc, trùng và không phải chuỗi cũng bỏ', () => {
+    it('giữ cả khoá cột chưa khai (cột nạp muộn); trùng và không phải chuỗi thì bỏ', () => {
       expect(
         sanitizePrefs({ hiddenColumns: ['email', 'gone', 3, null, 'email', 'note'] }, CONTEXT),
-      ).toEqual({ hiddenColumns: ['email', 'note'] });
+      ).toEqual({ hiddenColumns: ['email', 'gone', 'note'] });
     });
 
     it('view hợp lệ nhưng không thuộc allowedViews → table', () => {

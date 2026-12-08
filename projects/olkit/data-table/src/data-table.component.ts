@@ -171,7 +171,7 @@ const BULK_SHORT_LABEL_BELOW = 480;
 const MIN_SKELETON_CARDS = 3;
 const MAX_SKELETON_CARDS = 5;
 
-/** Mặc định của các tuỳ chọn người dùng — `resetPrefs()` trả về đây. */
+/** Mặc định của các tuỳ chọn người dùng khi app không truyền. */
 const DEFAULT_VIEW: DataTableView = 'table';
 const DEFAULT_DENSITY: DataTableDensity = 'default';
 
@@ -190,10 +190,26 @@ const NATIVE_CONTEXT_MENU_SELECTOR =
 const TABBABLE_SELECTOR =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+/** `matchMedia('(pointer: coarse)')`, `null` khi không có hoặc ném (SSR, môi trường test cũ). */
+function coarsePointerQuery(): MediaQueryList | null {
+  try {
+    return globalThis.matchMedia?.('(pointer: coarse)') ?? null;
+  } catch {
+    return null;
+  }
+}
+
 const formatCount = (value: number) => value.toLocaleString('vi-VN');
 
 /** Một mảng rỗng dùng chung: `filterValues` không đổi tham chiếu mỗi lượt tính. */
 const EMPTY_VALUES: readonly unknown[] = Object.freeze([]);
+
+/** Ba tuỳ chọn người dùng đổi được, `hiddenColumns: null` = theo `defaultHidden`. */
+interface DataTableUserPrefs {
+  hiddenColumns: string[] | null;
+  view: DataTableView;
+  density: DataTableDensity;
+}
 
 interface RowMenuState<T> {
   row: T;
@@ -417,8 +433,9 @@ export class OlDataTable<T = any> implements OnInit {
   readonly cardBreakpoint = input<number>(768);
   /**
    * Có = nhớ `{ hiddenColumns, view, density }` người dùng chọn ở
-   * `localStorage['ol-data-table:' + storageKey]`. Đọc MỘT lần khi khởi tạo
-   * (tuỳ chọn đã lưu thắng giá trị app truyền vào), ghi mỗi lần đổi về sau.
+   * `localStorage['ol-data-table:' + storageKey]`. Đọc khi khởi tạo (tuỳ chọn
+   * đã lưu thắng giá trị app truyền vào) và mỗi khi khoá đổi, ghi mỗi lần đổi
+   * về sau. Khoá phải RIÊNG cho mỗi bảng (hai bảng chung khoá đè lẫn nhau).
    */
   readonly storageKey = input<string | null>(null);
   readonly emptyTitle = input<string>('Không có dữ liệu');
@@ -542,6 +559,8 @@ export class OlDataTable<T = any> implements OnInit {
       });
     });
 
+    this.watchCoarsePointer();
+
     // Dòng thiếu khoá khi bật chọn: ô chọn của nó bị khoá — báo app MỘT lần.
     effect(() => {
       if (!this.selectable() || this.warnedMissingKey || !isDevMode()) return;
@@ -597,9 +616,14 @@ export class OlDataTable<T = any> implements OnInit {
     });
 
     afterNextRender(() => {
-      const Observer = globalThis.ResizeObserver;
       const element = this.box()?.nativeElement;
-      if (!Observer || !element) return;
+      if (!element) return;
+      // Đo ĐỒNG BỘ trước khi chờ ResizeObserver: callback đầu của nó đến sau
+      // một khung hình, khối hẹp sẽ hiện bảng một khung rồi mới nhảy sang thẻ.
+      const width = Math.floor(element.clientWidth);
+      if (width > 0) this.containerWidth.set(width);
+      const Observer = globalThis.ResizeObserver;
+      if (!Observer) return;
       const observer = new Observer((entries) => {
         const entry = entries[entries.length - 1];
         // Làm tròn xuống: số lẻ px dao động khi thanh cuộn hiện/ẩn làm cột
@@ -609,6 +633,17 @@ export class OlDataTable<T = any> implements OnInit {
       observer.observe(element);
       this.destroyRef.onDestroy(() => observer.disconnect());
     });
+  }
+
+  /** Theo dõi `(pointer: coarse)`; không có `matchMedia` (SSR, jsdom cũ) thì coi là có chuột. */
+  private watchCoarsePointer(): void {
+    const query = coarsePointerQuery();
+    if (!query) return;
+    this.coarsePointer.set(!!query.matches);
+    const onChange = (event: MediaQueryListEvent) => this.coarsePointer.set(event.matches);
+    if (typeof query.addEventListener !== 'function') return;
+    query.addEventListener('change', onChange);
+    this.destroyRef.onDestroy(() => query.removeEventListener('change', onChange));
   }
 
   /**
@@ -681,6 +716,16 @@ export class OlDataTable<T = any> implements OnInit {
    * lại khoá vừa xoá.
    */
   private prefsBaseline: string | null = null;
+  /**
+   * Giá trị app truyền vào lúc khởi tạo, chụp TRƯỚC khi áp tuỳ chọn đã lưu —
+   * `resetPrefs()` và đổi `storageKey` sang khoá chưa lưu gì trả về đây, không
+   * về mặc định của kit (app đặt `view="card"` thì "Khôi phục" phải ra thẻ).
+   */
+  private initialPrefs: DataTableUserPrefs = {
+    hiddenColumns: null,
+    view: DEFAULT_VIEW,
+    density: DEFAULT_DENSITY,
+  };
 
   private currentPrefs(): DataTableStoredPrefs {
     const hiddenColumns = this.hiddenColumns();
@@ -691,25 +736,34 @@ export class OlDataTable<T = any> implements OnInit {
     };
   }
 
-  /** Đọc tuỳ chọn đã lưu (một lần, khi `columns` đã có) rồi theo dõi để ghi. */
+  /**
+   * Chụp giá trị ban đầu, đọc tuỳ chọn của khoá hiện tại (đồng bộ, để lượt vẽ
+   * đầu đã đúng view), rồi theo dõi: đổi `storageKey` (kể cả `null` → có khoá
+   * khi app biết khoá muộn) thì đọc khoá mới; ngoài ra mỗi lần đổi thì ghi.
+   */
   private initPrefs(): void {
-    const storageKey = this.storageKey();
-    if (!storageKey) return;
-    this.prefsStorage = resolvePrefsStorage();
-    const stored = readPrefs(this.prefsStorage, storageKey, {
-      columnKeys: (this.columns() ?? []).map((c) => c.key),
-      allowedViews: this.allowedViews() ?? [],
-    });
-    if (stored?.hiddenColumns) this.hiddenColumns.set(stored.hiddenColumns);
-    if (stored?.view) this.view.set(stored.view);
-    if (stored?.density) this.density.set(stored.density);
-    this.prefsBaseline = JSON.stringify(this.currentPrefs());
+    const hiddenColumns = this.hiddenColumns();
+    this.initialPrefs = {
+      hiddenColumns: hiddenColumns ? [...hiddenColumns] : null,
+      view: this.view() ?? DEFAULT_VIEW,
+      density: this.density() ?? DEFAULT_DENSITY,
+    };
+    let appliedKey = this.storageKey() || null;
+    if (appliedKey) this.loadPrefs(appliedKey, false);
 
     effect(
       () => {
-        const key = this.storageKey();
+        const key = this.storageKey() || null;
         const prefs = this.currentPrefs();
         untracked(() => {
+          if (key !== appliedKey) {
+            appliedKey = key;
+            // Lượt đổi khoá chỉ ĐỌC: giá trị đang hiện thuộc khoá cũ, ghi lúc
+            // này là đè tuỳ chọn của khoá mới bằng của bảng khác.
+            if (key) this.loadPrefs(key, true);
+            else this.prefsBaseline = null;
+            return;
+          }
           const text = JSON.stringify(prefs);
           if (!key || text === this.prefsBaseline) return;
           this.prefsBaseline = text;
@@ -721,16 +775,35 @@ export class OlDataTable<T = any> implements OnInit {
   }
 
   /**
-   * Xoá tuỳ chọn đã lưu và về mặc định: cột theo `defaultHidden`
-   * (`hiddenColumns = null`), view `'table'`, mật độ `'default'`.
+   * Đọc tuỳ chọn của `key` rồi áp. `fromInitial`: khoá đổi sau khởi tạo —
+   * phần khoá mới không lưu thì về giá trị ban đầu của app, không giữ của khoá
+   * cũ (hai danh sách khác nhau dùng chung một bảng).
+   */
+  private loadPrefs(key: string, fromInitial: boolean): void {
+    this.prefsStorage ??= resolvePrefsStorage();
+    const stored = readPrefs(this.prefsStorage, key, { allowedViews: this.allowedViews() ?? [] });
+    if (fromInitial) this.applyPrefs(this.initialPrefs);
+    if (stored?.hiddenColumns) this.hiddenColumns.set(stored.hiddenColumns);
+    if (stored?.view) this.view.set(stored.view);
+    if (stored?.density) this.density.set(stored.density);
+    this.prefsBaseline = JSON.stringify(this.currentPrefs());
+  }
+
+  private applyPrefs(prefs: DataTableUserPrefs): void {
+    this.hiddenColumns.set(prefs.hiddenColumns ? [...prefs.hiddenColumns] : null);
+    this.view.set(prefs.view);
+    this.density.set(prefs.density);
+  }
+
+  /**
+   * Xoá tuỳ chọn đã lưu và về giá trị app truyền lúc khởi tạo (`view`,
+   * `density`, `hiddenColumns` — `null` thì cột theo `defaultHidden`).
    */
   resetPrefs(): void {
     const storageKey = this.storageKey();
     if (storageKey) clearPrefs(this.prefsStorage ?? resolvePrefsStorage(), storageKey);
-    this.prefsBaseline = JSON.stringify({ view: DEFAULT_VIEW, density: DEFAULT_DENSITY });
-    this.hiddenColumns.set(null);
-    this.view.set(DEFAULT_VIEW);
-    this.density.set(DEFAULT_DENSITY);
+    this.applyPrefs(this.initialPrefs);
+    this.prefsBaseline = JSON.stringify(this.currentPrefs());
   }
 
   // ---- Cột ----
@@ -1120,7 +1193,7 @@ export class OlDataTable<T = any> implements OnInit {
     return groups;
   });
 
-  /** Dòng ở dạng thẻ — chỉ tính khi đang vẽ thẻ. Ô rỗng (trừ tiêu đề) bị bỏ. */
+  /** Dòng ở dạng thẻ — chỉ tính khi đang vẽ thẻ. Ô rỗng không template (trừ tiêu đề) bị bỏ. */
   protected readonly cardViews = computed<CardView<T>[]>(() => {
     if (!this.isCardView()) return [];
     const groups = this.cardColumns();
@@ -1133,7 +1206,9 @@ export class OlDataTable<T = any> implements OnInit {
             template: cell.template,
             value: view.values[cell.column.key],
           }))
-          .filter((cell) => keepBlank || !this.isCardBlank(cell.value));
+          // Ô có template luôn lên thẻ: template tự dựng nội dung (huy hiệu
+          // từ cột khác, nút…) dù giá trị thô của cột rỗng hay không có.
+          .filter((cell) => keepBlank || !!cell.template || !this.isCardBlank(cell.value));
       return {
         view,
         title: cells(groups.title, true),
@@ -1151,12 +1226,13 @@ export class OlDataTable<T = any> implements OnInit {
     return typeof value === 'string' && CARD_BLANK_TEXT.has(value.trim());
   }
 
-  /** Danh sách thẻ: 1 cột (`card`) hoặc lưới tự chia cột ≥ 260px (`grid`). */
+  /** Danh sách thẻ: 1 cột (`card`) hoặc lưới tự chia cột ≥ 260px (`grid`, hẹp hơn thì 1 cột vừa khối). */
   protected readonly cardListClass = computed(() =>
     [
       'gap-3 bg-neutral-secondary-soft p-3',
       this.effectiveView() === 'grid'
-        ? 'grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))]'
+        ? // `min(260px,100%)`: khối hẹp hơn 260px (popup, cột phụ) không tràn ngang.
+          'grid grid-cols-[repeat(auto-fill,minmax(min(260px,100%),1fr))]'
         : 'flex flex-col',
     ].join(' '),
   );
@@ -1244,13 +1320,12 @@ export class OlDataTable<T = any> implements OnInit {
 
   protected readonly selectedCount = computed(() => this.selectedKeySet().size);
 
-  /** Đang có dòng chọn: bấm dòng = chọn/bỏ dòng đó, không mở dòng. */
+  /**
+   * Đang có dòng chọn ở dạng bảng: bấm dòng = chọn/bỏ dòng đó, không mở dòng;
+   * và hiện thanh hàng loạt. Thẻ/lưới không chọn nhiều — lựa chọn vẫn giữ
+   * trong model, về bảng thì hiện lại.
+   */
   protected readonly selectionActive = computed(
-    () => this.selectable() && this.selectedCount() > 0 && !this.isCardView(),
-  );
-
-  /** Thanh hàng loạt: chỉ ở dạng bảng (thẻ/lưới không chọn nhiều; lựa chọn vẫn giữ trong model). */
-  protected readonly showBulkBar = computed(
     () => this.selectable() && this.selectedCount() > 0 && !this.isCardView(),
   );
 
@@ -1766,8 +1841,15 @@ export class OlDataTable<T = any> implements OnInit {
     return width > 0 && width < BULK_SHORT_LABEL_BELOW;
   });
 
+  /**
+   * Thiết bị cảm ứng (`pointer: coarse`): máy tính bảng ngang có khối rộng hơn
+   * 768 nhưng vẫn bấm bằng ngón tay — nút thao tác vẫn phải ≥ 44px.
+   */
+  private readonly coarsePointer = signal(false);
+
+  /** Nút thao tác nhanh trên thẻ và nút của thanh hàng loạt: lớn khi khối hẹp HOẶC cảm ứng. */
   protected readonly bulkButtonSize = computed<DataTableBulkButtonSize>(() =>
-    this.touchTargets() ? 'l' : 'sm',
+    this.touchTargets() || this.coarsePointer() ? 'l' : 'sm',
   );
 
   /** Dòng xương: giữ số dòng đang có (khỏi giật khi chuyển trang), tối đa 10. */

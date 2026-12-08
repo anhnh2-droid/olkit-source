@@ -23,8 +23,6 @@ export const DATA_TABLE_DENSITIES: readonly DataTableDensity[] = [
 export type DataTableStoredPrefs = Partial<DataTablePrefs>;
 
 export interface DataTablePrefsContext {
-  /** `key` của mọi cột đang khai — khoá cột đã bỏ khỏi `columns` bị lọc đi. */
-  columnKeys: readonly string[];
   /** View đã lưu không thuộc đây → `'table'`. */
   allowedViews: readonly DataTableView[];
 }
@@ -42,9 +40,13 @@ export function resolvePrefsStorage(): Storage | null {
 
 /**
  * Giữ lại phần hợp lệ của dữ liệu đọc ra. Phần sai kiểu thì bỏ (bảng giữ giá
- * trị hiện có); khoá cột không còn trong `columns` thì lọc khỏi
- * `hiddenColumns`; view hợp lệ nhưng không thuộc `allowedViews` thì về
+ * trị hiện có); view hợp lệ nhưng không thuộc `allowedViews` thì về
  * `'table'` (app vừa tắt chế độ đó).
+ *
+ * KHÔNG lọc `hiddenColumns` theo cột đang khai: app hay nạp `columns` muộn
+ * (rỗng lúc khởi tạo, có cột sau khi gọi API cấu hình) — lọc lúc đó xoá
+ * trắng cột người dùng đã ẩn. Khoá cột lạ vô hại: `resolveUserColumns` chỉ
+ * xét cột có thật.
  */
 export function sanitizePrefs(raw: unknown, context: DataTablePrefsContext): DataTableStoredPrefs {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
@@ -52,10 +54,9 @@ export function sanitizePrefs(raw: unknown, context: DataTablePrefsContext): Dat
   const prefs: DataTableStoredPrefs = {};
 
   if (Array.isArray(source['hiddenColumns'])) {
-    const known = new Set(context.columnKeys);
     const kept = new Set<string>();
     for (const key of source['hiddenColumns']) {
-      if (typeof key === 'string' && known.has(key)) kept.add(key);
+      if (typeof key === 'string') kept.add(key);
     }
     prefs.hiddenColumns = [...kept];
   }

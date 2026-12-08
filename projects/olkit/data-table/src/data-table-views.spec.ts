@@ -79,7 +79,7 @@ const COLUMNS: DataTableColumn<Pupil>[] = [
   imports: [OlDataTable, ...OL_DATA_TABLE_TEMPLATES],
   template: `
     <ol-data-table
-      [columns]="columns"
+      [columns]="columns()"
       [rows]="rows()"
       [(view)]="view"
       [allowedViews]="allowedViews()"
@@ -99,6 +99,9 @@ const COLUMNS: DataTableColumn<Pupil>[] = [
       <ng-template olDataTableCell="status" let-value="value">
         <span class="status-chip">{{ value }}</span>
       </ng-template>
+      <ng-template olDataTableCell="tags" let-row>
+        <span class="tag-chip">nhãn {{ row.id }}</span>
+      </ng-template>
       <ng-template olDataTableCardActions let-row let-size="buttonSize">
         <button type="button" class="quick-edit" [attr.data-size]="size">Sửa {{ row.name }}</button>
       </ng-template>
@@ -106,7 +109,7 @@ const COLUMNS: DataTableColumn<Pupil>[] = [
   `,
 })
 class Host {
-  readonly columns = COLUMNS;
+  readonly columns = signal<DataTableColumn<Pupil>[]>(COLUMNS);
   readonly rows = signal<Pupil[]>(PUPILS);
   readonly view = signal<DataTableView>('table');
   readonly allowedViews = signal<DataTableView[]>(['table', 'compact', 'card']);
@@ -223,7 +226,7 @@ describe('OlDataTable — chế độ xem, thẻ, tuỳ chọn đã lưu', () =>
       host.view.set('grid');
       await render();
       const list = el.querySelector('[data-ol-data-table-cards]')!;
-      expect(list.className).toContain('grid-cols-[repeat(auto-fill,minmax(260px,1fr))]');
+      expect(list.className).toContain('grid-cols-[repeat(auto-fill,minmax(min(260px,100%),1fr))]');
       host.view.set('card');
       await render();
       expect(el.querySelector('[data-ol-data-table-cards]')!.className).toContain('flex-col');
@@ -238,6 +241,37 @@ describe('OlDataTable — chế độ xem, thẻ, tuỳ chọn đã lưu', () =>
       host.view.set('table');
       await render();
       expect(el.querySelector('tbody td')!.className).toContain('py-3.5');
+    });
+  });
+
+  describe('đo khối lần đầu', () => {
+    it('khối hẹp → thẻ ngay sau lượt vẽ ổn định đầu, không chờ callback ResizeObserver', async () => {
+      const observed: Element[] = [];
+      class SilentObserver {
+        observe(target: Element) {
+          observed.push(target);
+        }
+        unobserve() {}
+        disconnect() {}
+      }
+      vi.stubGlobal('ResizeObserver', SilentObserver);
+      vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(375);
+      try {
+        await create();
+        await render();
+        expect(observed).toHaveLength(1);
+        expect(el.querySelector('ol-data-table')!.getAttribute('data-view')).toBe('card');
+        expect(el.querySelector('table')).toBeNull();
+      } finally {
+        vi.unstubAllGlobals();
+      }
+    });
+
+    it('chưa đo được (clientWidth 0): giữ theo view', async () => {
+      vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(0);
+      await create();
+      await render();
+      expect(el.querySelector('ol-data-table')!.getAttribute('data-view')).toBe('table');
     });
   });
 
@@ -279,6 +313,14 @@ describe('OlDataTable — chế độ xem, thẻ, tuỳ chọn đã lưu', () =>
       expect(third.querySelector('[data-ol-data-table-card-subtitle]')).toBeNull();
       expect(second.querySelector('[data-ol-data-table-card-badges] ol-badge')).toBeNull();
       expect(third.querySelector('[data-ol-data-table-card-badges] ol-badge')).toBeNull();
+    });
+
+    it('cột chỉ có template (không value, row[key] undefined) vẫn lên thẻ', async () => {
+      host.columns.set([...COLUMNS, { key: 'tags', label: 'Nhãn', card: 'meta' }]);
+      await render();
+      const card = cards()[1];
+      expect(metaLabels(card)).toEqual(['Lớp', 'Nhãn']);
+      expect(card.querySelector('.tag-chip')!.textContent!.trim()).toBe('nhãn 2');
     });
 
     it('cột card: "hide" và cột defaultHidden không lên thẻ', () => {
@@ -391,6 +433,45 @@ describe('OlDataTable — chế độ xem, thẻ, tuỳ chọn đã lưu', () =>
       expect(actions.className).toContain('group-hover:opacity-100');
       expect(actions.className).toContain('group-focus-within:opacity-100');
       expect(cards()[0].className).toContain('group');
+    });
+
+    it('thiết bị cảm ứng (pointer: coarse): buttonSize "l" kể cả khối rộng', async () => {
+      fixture.destroy();
+      el.remove();
+      vi.stubGlobal(
+        'matchMedia',
+        (query: string) =>
+          ({
+            matches: query === '(pointer: coarse)',
+            media: query,
+            addEventListener() {},
+            removeEventListener() {},
+          }) as unknown as MediaQueryList,
+      );
+      try {
+        await create();
+        host.view.set('card');
+        await render();
+        expect(cards()[0].querySelector('.quick-edit')!.getAttribute('data-size')).toBe('l');
+      } finally {
+        vi.unstubAllGlobals();
+      }
+    });
+
+    it('matchMedia ném lỗi: không vỡ, coi như có chuột', async () => {
+      fixture.destroy();
+      el.remove();
+      vi.stubGlobal('matchMedia', () => {
+        throw new Error('không hỗ trợ');
+      });
+      try {
+        await create();
+        host.view.set('card');
+        await render();
+        expect(cards()[0].querySelector('.quick-edit')!.getAttribute('data-size')).toBe('sm');
+      } finally {
+        vi.unstubAllGlobals();
+      }
     });
 
     it('thao tác nhanh nhận row + buttonSize ("l" khi khối hẹp, "sm" khi rộng)', async () => {
@@ -531,14 +612,104 @@ describe('OlDataTable — chế độ xem, thẻ, tuỳ chọn đã lưu', () =>
       expect(host.view()).toBe('compact');
     });
 
-    it('khoá cột không còn tồn tại bị bỏ; view không thuộc allowedViews → table', async () => {
+    it('khoá cột lạ giữ trong model nhưng vô hại; view không thuộc allowedViews → table', async () => {
       localStorage.setItem(KEY, JSON.stringify({ hiddenColumns: ['gone', 'phone'], view: 'grid' }));
       await create();
       host.storageKey.set('pupils');
       host.view.set('card');
       await render();
-      expect(host.hiddenColumns()).toEqual(['phone']);
+      expect(host.hiddenColumns()).toEqual(['gone', 'phone']);
       expect(host.view()).toBe('table');
+      expect(
+        table()
+          .visibleColumns()
+          .map((c) => c.key),
+      ).not.toContain('phone');
+    });
+
+    it('columns rỗng lúc khởi tạo, có cột sau: cột đã lưu vẫn ẩn đúng', async () => {
+      localStorage.setItem(KEY, JSON.stringify({ hiddenColumns: ['email', 'phone'] }));
+      await create();
+      host.columns.set([]);
+      host.storageKey.set('pupils');
+      await render();
+      expect(host.hiddenColumns()).toEqual(['email', 'phone']);
+
+      host.columns.set(COLUMNS);
+      await render();
+      const keys = table()
+        .visibleColumns()
+        .map((c) => c.key);
+      expect(keys).not.toContain('email');
+      expect(keys).not.toContain('phone');
+      expect(keys).toContain('className');
+      expect(stored()).toEqual({ hiddenColumns: ['email', 'phone'] });
+    });
+
+    it('storageKey null lúc khởi tạo rồi có khoá: đọc khoá mới, không ghi trong lượt đó', async () => {
+      localStorage.setItem(KEY, JSON.stringify({ view: 'card', density: 'compact' }));
+      const setItem = vi.spyOn(Storage.prototype, 'setItem');
+      await create();
+      await render();
+      expect(host.view()).toBe('table');
+
+      host.storageKey.set('pupils');
+      await render();
+      expect(host.view()).toBe('card');
+      expect(host.density()).toBe('compact');
+      expect(setItem).not.toHaveBeenCalled();
+
+      host.density.set('comfortable');
+      await render();
+      expect(stored()).toEqual({ view: 'card', density: 'comfortable' });
+    });
+
+    it('đổi keyA → keyB: đọc keyB, không đè keyB bằng tuỳ chọn của keyA', async () => {
+      const keyA = DATA_TABLE_PREFS_PREFIX + 'a';
+      const keyB = DATA_TABLE_PREFS_PREFIX + 'b';
+      localStorage.setItem(keyA, JSON.stringify({ view: 'card', density: 'compact' }));
+      localStorage.setItem(keyB, JSON.stringify({ density: 'comfortable' }));
+      await create();
+      host.storageKey.set('a');
+      await render();
+      expect(host.view()).toBe('card');
+
+      host.storageKey.set('b');
+      await render();
+      // keyB không lưu view → về view app truyền lúc khởi tạo ('table'), không giữ thẻ của A.
+      expect(host.view()).toBe('table');
+      expect(host.density()).toBe('comfortable');
+      expect(JSON.parse(localStorage.getItem(keyB)!)).toEqual({ density: 'comfortable' });
+      expect(JSON.parse(localStorage.getItem(keyA)!)).toEqual({ view: 'card', density: 'compact' });
+
+      // Về null: không đọc, không ghi nữa.
+      host.storageKey.set(null);
+      await render();
+      host.view.set('compact');
+      await render();
+      expect(JSON.parse(localStorage.getItem(keyB)!)).toEqual({ density: 'comfortable' });
+    });
+
+    it('resetPrefs: về giá trị app truyền lúc khởi tạo, không về mặc định kit', async () => {
+      localStorage.setItem(
+        KEY,
+        JSON.stringify({ hiddenColumns: [], view: 'table', density: 'compact' }),
+      );
+      await create();
+      host.view.set('card');
+      host.density.set('comfortable');
+      host.hiddenColumns.set(['email']);
+      host.storageKey.set('pupils');
+      await render();
+      expect(host.view()).toBe('table');
+      expect(host.hiddenColumns()).toEqual([]);
+
+      table().resetPrefs();
+      await render();
+      expect(localStorage.getItem(KEY)).toBeNull();
+      expect(host.view()).toBe('card');
+      expect(host.density()).toBe('comfortable');
+      expect(host.hiddenColumns()).toEqual(['email']);
     });
 
     it('resetPrefs: xoá khoá, về mặc định, không ghi lại', async () => {

@@ -574,8 +574,9 @@ columns: DataTableColumn<Student>[] = [
   { key: 'note', label: 'Ghi chú', width: 160, card: 'hide' },
 ];
 
-// storageKey: { hiddenColumns, view, density } lưu ở localStorage['ol-data-table:docs-demo'],
-// đọc một lần khi khởi tạo (thắng giá trị app truyền), ghi mỗi lần đổi; resetPrefs() xoá.
+// storageKey (RIÊNG mỗi bảng): { hiddenColumns, view, density } lưu ở localStorage['ol-data-table:docs-demo'],
+// đọc khi khởi tạo và khi khoá đổi (thắng giá trị app truyền), ghi mỗi lần đổi;
+// resetPrefs() xoá và về giá trị app truyền lúc khởi tạo.
 view = signal<DataTableView>('table');
 density = signal<DataTableDensity>('default');
 hiddenColumns = signal<string[] | null>(null);`;
@@ -864,8 +865,7 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
     {
       name: 'columns',
       type: 'DataTableColumn<T>[]',
-      description:
-        "Khai báo cột (bắt buộc): key, label, width, minWidth, align, required, defaultHidden, hidePriority, sortKey, value, headerClass, cellClass, card ('title' | 'subtitle' | 'badge' | 'meta' | 'hide' — vai trò trên thẻ, mặc định 'meta').",
+      description: 'Khai báo cột (bắt buộc) — từng trường xem bảng “DataTableColumn<T>” bên dưới.',
     },
     {
       name: 'rows',
@@ -911,7 +911,7 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       type: 'model<number>',
       default: '1',
       description:
-        'Trang hiện tại, bắt đầu từ 1. Hai chiều: [(pageIndex)]. Client: vượt số trang sau lọc thì tự kẹp về trang cuối hợp lệ (không kẹp khi loading).',
+        'Trang hiện tại, bắt đầu từ 1. Hai chiều: [(pageIndex)]. Đổi search/filters → về trang 1, TRỪ khi app đặt pageIndex cùng lượt (khôi phục ?q=…&page=3 từ URL) — nhưng chỉ nhận ra khi giá trị pageIndex khác cũ: đặt đúng số trang đang có thì vẫn về trang 1. Client: vượt số trang sau lọc thì tự kẹp về trang cuối hợp lệ (không kẹp khi loading).',
     },
     {
       name: 'pageSize',
@@ -1015,7 +1015,7 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       type: 'string | null',
       default: 'null',
       description:
-        "Có = nhớ { hiddenColumns, view, density } ở localStorage['ol-data-table:' + key]. Đọc một lần khi khởi tạo (thắng giá trị app truyền, báo ra model): JSON hỏng thì bỏ, khoá cột không còn trong columns bị lọc, view ngoài allowedViews → 'table'. Ghi mỗi lần đổi về sau (không ghi lần dựng đầu). Không có localStorage (SSR, bị chặn) → bỏ qua im lặng.",
+        "Có = nhớ { hiddenColumns, view, density } ở localStorage['ol-data-table:' + key]. Khoá phải RIÊNG cho mỗi bảng — hai bảng chung khoá đè tuỳ chọn của nhau. Đọc khi khởi tạo (thắng giá trị app truyền, báo ra model): JSON hỏng thì bỏ, view ngoài allowedViews → 'table'; khoá cột chưa có trong columns vẫn giữ (columns nạp muộn không làm mất cột đã ẩn, khoá lạ vô hại). Đổi khoá sau khởi tạo (kể cả null → có khoá): đọc khoá mới, phần khoá mới không lưu về giá trị app truyền lúc khởi tạo, KHÔNG ghi trong lượt đổi; null = ngừng đọc/ghi. Ghi mỗi lần người dùng đổi về sau (không ghi lần dựng đầu). Không có localStorage (SSR, bị chặn) → bỏ qua im lặng.",
     },
     {
       name: 'emptyTitle',
@@ -1028,7 +1028,8 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       name: 'ariaLabel',
       type: 'string',
       default: "'Bảng dữ liệu'",
-      description: 'Nhãn của <table> cho trình đọc màn hình.',
+      description:
+        'Nhãn cho trình đọc màn hình: của <table> ở dạng bảng, và của danh sách role="list" ở dạng thẻ/lưới.',
     },
     {
       name: 'selectable',
@@ -1139,7 +1140,7 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       name: 'resetPrefs',
       returnType: 'void',
       description:
-        "Xoá tuỳ chọn đã lưu (storageKey) và về mặc định: hiddenColumns null (theo defaultHidden), view 'table', density 'default'.",
+        'Xoá tuỳ chọn đã lưu (storageKey) và về giá trị app truyền lúc khởi tạo (view, density, hiddenColumns — null thì theo defaultHidden), không về mặc định của kit. Không ghi lại khoá vừa xoá.',
     },
     {
       name: 'visibleColumns',
@@ -1226,6 +1227,146 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
     { name: 'closeRowMenu', returnType: 'void', description: 'Đóng menu dòng.' },
   ];
 
+  /** Trường của `DataTableColumn<T>` — đối chiếu `data-table.types.ts`. */
+  readonly columnFields: DocApiProperty[] = [
+    {
+      name: 'key',
+      type: 'string',
+      description:
+        'Định danh cột (bắt buộc, duy nhất): khoá của hiddenColumns, filters, template ô/tiêu đề/lọc; giá trị mặc định là row[key].',
+    },
+    {
+      name: 'label',
+      type: 'string',
+      description:
+        'Chữ tiêu đề cột (bắt buộc); cũng là nhãn trên thẻ, tên cột ở menu Cột và tiêu đề cột khi xuất.',
+    },
+    {
+      name: 'width',
+      type: 'number',
+      default: '—',
+      description:
+        'Bề rộng px. Bỏ trống = cột co giãn, tối thiểu minWidth ?? 240. Khối rộng thì cột cố định được nới tới ×1,4.',
+    },
+    {
+      name: 'minWidth',
+      type: 'number',
+      default: '240',
+      description: 'Bề rộng tối thiểu của cột co giãn (cột không đặt width).',
+    },
+    {
+      name: 'align',
+      type: "'start' | 'center' | 'end'",
+      default: "'start'",
+      description: 'Căn chữ của tiêu đề và ô.',
+    },
+    {
+      name: 'required',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Không ẩn được: bỏ qua hiddenColumns, không bao giờ tự ẩn, ô của nó trong menu Cột bị khoá.',
+    },
+    {
+      name: 'defaultHidden',
+      type: 'boolean',
+      default: 'false',
+      description: 'Ẩn khi hiddenColumns là null (chưa ai chọn). Người dùng bật lại được.',
+    },
+    {
+      name: 'hidePriority',
+      type: 'number',
+      default: '—',
+      description:
+        'Có = được TỰ ẩn khi khối hẹp hơn tổng bề rộng; số lớn ẩn trước. Không có = không bao giờ tự ẩn (bảng cuộn ngang trong khung). Thẻ vẫn hiện cột tự ẩn.',
+    },
+    {
+      name: 'sortKey',
+      type: 'string',
+      default: '—',
+      description:
+        'Có = tiêu đề bấm để sắp (tăng → giảm → bỏ) và cột có trong menu Sắp xếp của toolbar. Server: giá trị gửi ra qua sort.key; client: sắp theo value().',
+    },
+    {
+      name: 'value',
+      type: '(row: T) => unknown',
+      default: 'row[key]',
+      description:
+        'Giá trị thô của ô: in mặc định, tìm, lọc, sắp, thẻ, xuất (khi không có exportValue).',
+    },
+    {
+      name: 'searchable',
+      type: 'boolean',
+      default: 'true',
+      description: 'Client: ô tìm có xét cột này không (kể cả khi cột đang ẩn).',
+    },
+    {
+      name: 'exportValue',
+      type: '(row: T) => string | number | boolean | null | undefined',
+      default: 'value()',
+      description: 'Giá trị khi xuất (vd ngày đã định dạng, tên thay vì mã).',
+    },
+    {
+      name: 'card',
+      type: "'title' | 'subtitle' | 'badge' | 'meta' | 'hide'",
+      default: "'meta'",
+      description:
+        "Vai trò trên thẻ: tiêu đề đậm, phụ đề, hàng huy hiệu, lưới “nhãn: giá trị”, hoặc không lên thẻ. Ô rỗng (null, '', '-', '–', '—') bị bỏ — trừ cột có template ô (template tự dựng nội dung) và cột title.",
+    },
+    {
+      name: 'headerClass',
+      type: 'string',
+      default: '—',
+      description: 'Lớp thêm cho ô tiêu đề <th>.',
+    },
+    {
+      name: 'cellClass',
+      type: 'string',
+      default: '—',
+      description: 'Lớp thêm cho ô dữ liệu <td> (không áp lên thẻ).',
+    },
+  ];
+
+  /** Trường của `DataTableMenuItem` (menu dòng, menu “⋯” của toolbar). */
+  readonly menuItemFields: DocApiProperty[] = [
+    {
+      name: 'id',
+      type: 'string',
+      description: 'Định danh mục — app phân biệt mục ở menuSelect / moreSelect.',
+    },
+    { name: 'label', type: 'string', description: 'Chữ hiển thị.' },
+    {
+      name: 'icon',
+      type: 'string',
+      default: '—',
+      description: 'Tên icon đã đăng ký (bộ lõi hoặc provideOlIcons).',
+    },
+    {
+      name: 'danger',
+      type: 'boolean',
+      default: 'false',
+      description: 'Màu token danger (xoá, khoá…).',
+    },
+    {
+      name: 'divider',
+      type: 'boolean',
+      default: 'false',
+      description: 'Vạch ngăn (role="separator") TRƯỚC mục này.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'aria-disabled="true", không phát chọn, vẫn focus được để đọc lý do.',
+    },
+    {
+      name: 'disabledReason',
+      type: 'string',
+      default: '—',
+      description: 'Lý do khoá: tooltip + aria-description khi disabled.',
+    },
+  ];
+
   readonly templateProperties: DocApiProperty[] = [
     {
       name: 'olDataTableCell="key"',
@@ -1254,13 +1395,13 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       name: 'olDataTableBulkActions',
       type: 'let-rows · let-keys="keys" · let-count="count" · let-size="buttonSize"',
       description:
-        "Nút riêng trong thanh hàng loạt, đứng trước “Bỏ chọn”. rows chỉ gồm dòng bảng đã từng thấy (trong rows hoặc qua “Chọn tất cả N”); keys là MỌI khoá đang chọn; count = số khoá (số ở “Đã chọn N”) — thao tác theo khoá (xoá, gọi API) dùng keys. buttonSize ('sm' | 'l', Extract<ButtonSize>) là 'l' (48px) khi khối hẹp, 'sm' khi rộng — đặt [size]=\"size\" để nút cao bằng nút của thanh. Khối hẹp: nút của app nằm một hàng riêng, nhiều nút thì cuộn ngang trong thanh.",
+        "Nút riêng trong thanh hàng loạt, đứng trước “Bỏ chọn”. rows chỉ gồm dòng bảng đã từng thấy (trong rows hoặc qua “Chọn tất cả N”); keys là MỌI khoá đang chọn; count = số khoá (số ở “Đã chọn N”) — thao tác theo khoá (xoá, gọi API) dùng keys. buttonSize ('sm' | 'l', Extract<ButtonSize>) là 'l' (48px) khi khối hẹp HOẶC thiết bị cảm ứng (pointer: coarse), 'sm' khi rộng có chuột — đặt [size]=\"size\" để nút cao bằng nút của thanh. Khối hẹp: nút của app nằm một hàng riêng, nhiều nút thì cuộn ngang trong thanh.",
     },
     {
       name: 'olDataTableCardActions',
       type: 'let-row · let-size="buttonSize"',
       description:
-        "Thao tác nhanh ở chân thẻ. Máy có chuột (@media (hover: hover)): hiện khi rê chuột lên thẻ hoặc tiêu điểm trong thẻ; màn cảm ứng: luôn hiện. Bấm trong vùng này không phát rowClick. buttonSize 'l' (48px) khi khối hẹp, 'sm' khi rộng.",
+        "Thao tác nhanh ở chân thẻ. Máy có chuột (@media (hover: hover)): hiện khi rê chuột lên thẻ hoặc tiêu điểm trong thẻ; màn cảm ứng: luôn hiện. Bấm trong vùng này không phát rowClick. buttonSize 'l' (48px) khi khối hẹp hoặc thiết bị cảm ứng (pointer: coarse), 'sm' khi rộng có chuột.",
     },
   ];
 }
