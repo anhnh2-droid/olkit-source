@@ -179,7 +179,6 @@ export class OlChart {
   }
 
   resetZoom() {
-    console.log('Reset Zoom');
     this.zoomScale.set(1);
     this.panX.set(0);
     this.panY.set(0);

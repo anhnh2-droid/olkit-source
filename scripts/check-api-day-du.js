@@ -22,7 +22,7 @@ const path = require('path');
 const { BANG_INTERFACE } = require('./ban-do-trang-docs');
 
 const GOC = path.join(__dirname, '..');
-const LIB = path.join(GOC, 'projects/olkit/src/lib');
+const LIB = path.join(GOC, 'projects/olkit');
 const DOCS = path.join(GOC, 'src/app/modules/docs');
 
 /**

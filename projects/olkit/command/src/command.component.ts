@@ -67,8 +67,10 @@ export const boDau = stripDiacritics;
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     provideOlIcons({
-      'lucide:search': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m21 21l-4.35-4.35"/></svg>',
-      'lucide:check': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"/></svg>',
+      'lucide:search':
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m21 21l-4.35-4.35"/></svg>',
+      'lucide:check':
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"/></svg>',
     }),
   ],
 })
@@ -116,23 +118,19 @@ export class OlCommand {
   /** Danh sách phẳng để phím mũi tên đi xuyên nhóm. Bỏ mục đã khoá. */
   readonly flatItems = computed<CommandItem[]>(() =>
     this.filteredGroups()
-      .map((g) => g.items).reduce((a, b) => a.concat(b), [])
+      .map((g) => g.items)
+      .reduce((a, b) => a.concat(b), [])
       .filter((it) => !it.disabled),
   );
 
   readonly activeId = computed(() => this.flatItems()[this.activeIndex()]?.id ?? null);
 
   constructor() {
-
-
     // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
-
 
     this.focusTrap = inject(OlFocusTrapService);
 
-
     this.overlayContainer = inject(OlOverlayContainer);
-
 
     this.destroyRef = inject(DestroyRef);
     /**

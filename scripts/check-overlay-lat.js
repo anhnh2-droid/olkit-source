@@ -19,7 +19,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const GOC = path.join(__dirname, '..', 'projects', 'olkit', 'src', 'lib');
+const GOC = path.join(__dirname, '..', 'projects', 'olkit');
+const { duongMoi } = require('./olkit-duong.cjs');
 
 /** Component dựng lớp nổi neo theo một phần tử — đều phải lật được. */
 const CAN_LAT = [
@@ -39,7 +40,10 @@ const CAN_LAT = [
 const THOAT_SOM = /if\s*\(\s*!\w+\s*\|\|\s*!raBody\s*\|\|\s*!\w+\s*\)|if\s*\(\s*!raBody/;
 
 function doc(rel) {
-  const p = path.join(GOC, rel);
+  // Danh sách viết theo cây cũ `src/lib/…`; tra sang đường sau tách entry.
+  const moi = duongMoi(rel);
+  if (!moi) return null;
+  const p = path.join(GOC, '..', '..', moi);
   if (!fs.existsSync(p)) return null;
   return fs.readFileSync(p, 'utf8');
 }

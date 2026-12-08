@@ -2,10 +2,16 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlButton } from '@edmicro/olkit/button'
+import { OlButton } from '@edmicro/olkit/button';
 import { OlStepper, OlStepItem } from '@edmicro/olkit/stepper';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
-import { lucide_check, lucide_chevron_left, lucide_chevron_right, lucide_clock, lucide_info } from '@edmicro/olkit-icons/lucide';
+import {
+  lucide_check,
+  lucide_chevron_left,
+  lucide_chevron_right,
+  lucide_clock,
+  lucide_info,
+} from '@edmicro/olkit-icons/lucide';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -35,7 +41,15 @@ import {
   ],
   templateUrl: './stepper-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ lucide_check, lucide_chevron_left, lucide_chevron_right, lucide_clock, lucide_info })]
+  providers: [
+    provideOlIcons({
+      lucide_check,
+      lucide_chevron_left,
+      lucide_chevron_right,
+      lucide_clock,
+      lucide_info,
+    }),
+  ],
 })
 export class StepperDocComponent {
   // ── Sự kiện đổi bước ─────────────────────────────────────────────

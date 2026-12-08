@@ -4,7 +4,12 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { OlButton, ButtonColor, ButtonSize, OlDownloadAppButton } from '@edmicro/olkit/button';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
-import { lucide_file_text, lucide_info, lucide_plus, lucide_shield_check } from '@edmicro/olkit-icons/lucide';
+import {
+  lucide_file_text,
+  lucide_info,
+  lucide_plus,
+  lucide_shield_check,
+} from '@edmicro/olkit-icons/lucide';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
@@ -34,7 +39,7 @@ import {
   ],
   templateUrl: './buttons-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ lucide_file_text, lucide_info, lucide_plus, lucide_shield_check })]
+  providers: [provideOlIcons({ lucide_file_text, lucide_info, lucide_plus, lucide_shield_check })],
 })
 export class ButtonsDocComponent {
   // ── Sự kiện bấm ──────────────────────────────────────────────────

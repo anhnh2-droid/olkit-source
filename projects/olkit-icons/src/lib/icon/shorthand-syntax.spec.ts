@@ -11,14 +11,14 @@ describe('Shorthand Syntax - Tree-shakeable imports', () => {
       imports: [OlIcon],
       providers: [
         // ✅ Cách mới: Shorthand - tên biến trùng tên icon
-        provideOlIcons({ solar_accessibility_outline })
+        provideOlIcons({ solar_accessibility_outline }),
       ],
-      template: `<ol-icon name="solar_accessibility_outline" />`
+      template: `<ol-icon name="solar_accessibility_outline" />`,
     })
     class TestComponent {}
 
     TestBed.configureTestingModule({
-      imports: [TestComponent]
+      imports: [TestComponent],
     });
 
     const fixture = TestBed.createComponent(TestComponent);
@@ -26,17 +26,17 @@ describe('Shorthand Syntax - Tree-shakeable imports', () => {
 
     const compiled = fixture.nativeElement as HTMLElement;
     const icon = compiled.querySelector('ol-icon');
-    
+
     expect(icon).toBeTruthy();
     expect(icon?.querySelector('svg')).toBeTruthy();
   });
 
   it('should auto-infer icon name from constant name', () => {
     const service = TestBed.inject(OlIconService);
-    
+
     // Đăng ký icon với shorthand
     service.register({ solar_accessibility_outline });
-    
+
     // Service tự động suy luận: solar_accessibility_outline → solar:accessibility-outline
     const svg = service.getIconSync('solar:accessibility-outline');
     expect(svg).toBeTruthy();
@@ -50,12 +50,12 @@ describe('Shorthand Syntax - Tree-shakeable imports', () => {
       template: `
         <ol-icon name="solar_accessibility_outline" />
         <ol-icon name="solar:accessibility-outline" />
-      `
+      `,
     })
     class TestComponent {}
 
     TestBed.configureTestingModule({
-      imports: [TestComponent]
+      imports: [TestComponent],
     });
 
     const fixture = TestBed.createComponent(TestComponent);

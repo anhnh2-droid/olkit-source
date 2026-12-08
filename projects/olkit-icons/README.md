@@ -151,15 +151,16 @@ import { olkit_onluyen_logo, olkit_widget, olkit_pdf } from '@edmicro/olkit-icon
 
 ## ⚙️ Bảng thuộc tính Props của `<ol-icon>`
 
-| Prop | Kiểu dữ liệu | Mặc định | Mô tả |
-| :--- | :--- | :--- | :--- |
-| `name` | `string` | *(bắt buộc)* | Tên icon: `solar_home_2_linear`, `solar:home-2-linear`, hoặc `widget` |
-| `size` | `'xs' \| 'sm' \| 'base' \| 'lg' \| 'xl' \| '2xl' \| '3xl' \| number` | `'base'` | Kích thước theo preset hoặc pixel số (ví dụ: `[size]="24"`) |
-| `color` | `'current' \| 'brand' \| 'primary' \| 'secondary' \| 'success' \| 'danger' \| 'warning' \| 'white' \| 'muted' \| string` | `'current'` | Màu sắc ngữ cảnh hoặc kế thừa CSS |
-| `variant` | `'linear' \| 'bold' \| 'line-duotone' \| 'bold-duotone' \| 'broken' \| 'outline'` | `'linear'` | Biến thể nét vẽ của Solar icon |
-| `strokeWidth`| `string \| number` | `null` | Độ dày đường nét (nếu muốn can thiệp trực tiếp) |
+| Prop          | Kiểu dữ liệu                                                                                                             | Mặc định     | Mô tả                                                                 |
+| :------------ | :----------------------------------------------------------------------------------------------------------------------- | :----------- | :-------------------------------------------------------------------- |
+| `name`        | `string`                                                                                                                 | _(bắt buộc)_ | Tên icon: `solar_home_2_linear`, `solar:home-2-linear`, hoặc `widget` |
+| `size`        | `'xs' \| 'sm' \| 'base' \| 'lg' \| 'xl' \| '2xl' \| '3xl' \| number`                                                     | `'base'`     | Kích thước theo preset hoặc pixel số (ví dụ: `[size]="24"`)           |
+| `color`       | `'current' \| 'brand' \| 'primary' \| 'secondary' \| 'success' \| 'danger' \| 'warning' \| 'white' \| 'muted' \| string` | `'current'`  | Màu sắc ngữ cảnh hoặc kế thừa CSS                                     |
+| `variant`     | `'linear' \| 'bold' \| 'line-duotone' \| 'bold-duotone' \| 'broken' \| 'outline'`                                        | `'linear'`   | Biến thể nét vẽ của Solar icon                                        |
+| `strokeWidth` | `string \| number`                                                                                                       | `null`       | Độ dày đường nét (nếu muốn can thiệp trực tiếp)                       |
 
 ### Kích thước Preset:
+
 - `xs`: 14px (`14 × 14px`)
 - `sm`: 16px (`16 × 16px`)
 - `base`: 20px (`20 × 20px`)
@@ -174,14 +175,18 @@ import { olkit_onluyen_logo, olkit_widget, olkit_pdf } from '@edmicro/olkit-icon
 ## 🏷️ Quy tắc đặt tên (Naming Convention)
 
 ### 1. Chuẩn mới: `snake_case` (Khuyên dùng)
+
 Tên biến hằng số và tên truyền vào template đồng nhất:
+
 ```typescript
 import { solar_bell_linear } from '@edmicro/olkit-icons/solar';
 // Template: <ol-icon name="solar_bell_linear" />
 ```
 
 ### 2. Chuẩn tương thích: `colon:kebab-case`
+
 Hỗ trợ chuyển đổi tự động cho các dự án cũ:
+
 ```html
 <ol-icon name="solar:bell-linear" />
 <ol-icon name="lucide:arrow-right" />
@@ -189,7 +194,9 @@ Hỗ trợ chuyển đổi tự động cho các dự án cũ:
 ```
 
 ### 3. Tên trần cho OLKit Collection:
+
 Đối với các icon thuộc bộ sưu tập nội bộ `olkit`, bạn có thể bỏ tiền tố `olkit_`:
+
 ```html
 <ol-icon name="user-circle" />
 <ol-icon name="widget" />
@@ -215,6 +222,7 @@ npm install @edmicro/olkit @edmicro/olkit-icons
 Dự án phát hành theo giấy phép **MIT License** — Copyright © 2026 EDMICRO.
 
 Các bộ icon bên thứ ba giữ nguyên bản quyền gốc:
+
 - **Solar Icons**: Creative Commons Attribution 4.0 International (CC BY 4.0) by 480 Design.
 - **Lucide Icons**: ISC License.
 - **MynaUI Icons**: MIT License.

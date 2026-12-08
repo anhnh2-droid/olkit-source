@@ -2,7 +2,7 @@
 /**
  * Script tự động sinh file barrel export cho từng collection
  * Mục đích: Export tất cả icons với tên snake_case để dev có thể dùng shorthand syntax
- * 
+ *
  * Ví dụ output:
  * export { SOLAR_ACCESSIBILITY_OUTLINE as solar_accessibility_outline } from './collections/solar/accessibility_outline';
  */
@@ -28,14 +28,21 @@ function normalizeToIdentifier(name) {
  */
 function generateCollectionExport(collection) {
   const collectionDir = path.join(COLLECTIONS_DIR, collection);
-  
+
   if (!fs.existsSync(collectionDir)) {
     console.warn(`⚠️  Collection directory not found: ${collectionDir}`);
     return;
   }
 
-  const files = fs.readdirSync(collectionDir)
-    .filter(f => f.endsWith('.ts') && !f.includes('.spec.') && !f.includes('.registry.') && f !== 'added.icons.ts');
+  const files = fs
+    .readdirSync(collectionDir)
+    .filter(
+      (f) =>
+        f.endsWith('.ts') &&
+        !f.includes('.spec.') &&
+        !f.includes('.registry.') &&
+        f !== 'added.icons.ts',
+    );
 
   if (files.length === 0) {
     console.warn(`⚠️  No icon files found in ${collection}`);
@@ -57,8 +64,10 @@ function generateCollectionExport(collection) {
     const normalizedBase = normalizeToIdentifier(baseName);
     const constantName = `${collection.toUpperCase()}_${normalizedBase.toUpperCase()}`;
     const snakeCaseName = `${collection}_${normalizedBase}`;
-    
-    lines.push(`export { ${constantName} as ${snakeCaseName} } from '../collections/${collection}/${baseName}';`);
+
+    lines.push(
+      `export { ${constantName} as ${snakeCaseName} } from '../collections/${collection}/${baseName}';`,
+    );
   }
 
   // Output vào folder secondary entry point
@@ -78,7 +87,7 @@ function main() {
   }
 
   console.log('\n✨ Done! Now you can import icons like:');
-  console.log('   import { solar_accessibility_outline } from \'@edmicro/olkit-icons/solar\';');
+  console.log("   import { solar_accessibility_outline } from '@edmicro/olkit-icons/solar';");
   console.log('   provideOlIcons({ solar_accessibility_outline })');
 }
 

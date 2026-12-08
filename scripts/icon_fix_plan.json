@@ -6,10 +6,7 @@
       "lucide": [],
       "solar": [],
       "mynaui": [],
-      "core": [
-        "info",
-        "layers"
-      ]
+      "core": ["info", "layers"]
     },
     "hasCustom": false,
     "imports": [],
@@ -22,11 +19,7 @@
       "lucide": [],
       "solar": [],
       "mynaui": [],
-      "core": [
-        "info",
-        "layers",
-        "star"
-      ]
+      "core": ["info", "layers", "star"]
     },
     "hasCustom": false,
     "imports": [],
@@ -37,16 +30,12 @@
     "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\app-header-doc",
     "classified": {
       "lucide": [],
-      "solar": [
-        "bell-bold-duotone"
-      ],
+      "solar": ["bell-bold-duotone"],
       "mynaui": [],
       "core": []
     },
     "hasCustom": true,
-    "imports": [
-      "import { solar_bell-bold-duotone } from '@edmicro/olkit-icons/solar';"
-    ],
+    "imports": ["import { solar_bell-bold-duotone } from '@edmicro/olkit-icons/solar';"],
     "providersObject": {
       "solar_bell-bold-duotone": "solar_bell-bold-duotone"
     }
@@ -58,10 +47,7 @@
       "lucide": [],
       "solar": [],
       "mynaui": [],
-      "core": [
-        "info",
-        "layers"
-      ]
+      "core": ["info", "layers"]
     },
     "hasCustom": false,
     "imports": [],
@@ -94,10 +80,7 @@
       "lucide": [],
       "solar": [],
       "mynaui": [],
-      "core": [
-        "info",
-        "layers"
-      ]
+      "core": ["info", "layers"]
     },
     "hasCustom": false,
     "imports": [],
@@ -110,11 +93,7 @@
       "lucide": [],
       "solar": [],
       "mynaui": [],
-      "core": [
-        "info",
-        "layers",
-        "notification-unread"
-      ]
+      "core": ["info", "layers", "notification-unread"]
     },
     "hasCustom": false,
     "imports": [],
@@ -272,13 +251,7 @@
       "lucide": [],
       "solar": [],
       "mynaui": [],
-      "core": [
-        "download",
-        "info",
-        "layers",
-        "user",
-        "widget"
-      ]
+      "core": ["download", "info", "layers", "user", "widget"]
     },
     "hasCustom": false,
     "imports": [],
@@ -291,11 +264,7 @@
       "lucide": [],
       "solar": [],
       "mynaui": [],
-      "core": [
-        "info",
-        "layers",
-        "photo"
-      ]
+      "core": ["info", "layers", "photo"]
     },
     "hasCustom": false,
     "imports": [],
@@ -308,11 +277,7 @@
       "lucide": [],
       "solar": [],
       "mynaui": [],
-      "core": [
-        "chart-bar",
-        "info",
-        "layers"
-      ]
+      "core": ["chart-bar", "info", "layers"]
     },
     "hasCustom": false,
     "imports": [],
@@ -325,12 +290,7 @@
       "lucide": [],
       "solar": [],
       "mynaui": [],
-      "core": [
-        "chat",
-        "info",
-        "layers",
-        "sparkles"
-      ]
+      "core": ["chat", "info", "layers", "sparkles"]
     },
     "hasCustom": false,
     "imports": [],
@@ -342,10 +302,7 @@
     "classified": {
       "lucide": [],
       "solar": [],
-      "mynaui": [
-        "box",
-        "store"
-      ],
+      "mynaui": ["box", "store"],
       "core": [
         "examLevel",
         "info",
@@ -364,9 +321,7 @@
       ]
     },
     "hasCustom": true,
-    "imports": [
-      "import { mynaui_box, mynaui_store } from '@edmicro/olkit-icons/mynaui';"
-    ],
+    "imports": ["import { mynaui_box, mynaui_store } from '@edmicro/olkit-icons/mynaui';"],
     "providersObject": {
       "mynaui_box": "mynaui_box",
       "mynaui_store": "mynaui_store"
@@ -379,10 +334,7 @@
       "lucide": [],
       "solar": [],
       "mynaui": [],
-      "core": [
-        "info",
-        "layers"
-      ]
+      "core": ["info", "layers"]
     },
     "hasCustom": false,
     "imports": [],
@@ -395,10 +347,7 @@
       "lucide": [],
       "solar": [],
       "mynaui": [],
-      "core": [
-        "info",
-        "layers"
-      ]
+      "core": ["info", "layers"]
     },
     "hasCustom": false,
     "imports": [],
@@ -411,9 +360,7 @@
       "lucide": [],
       "solar": [],
       "mynaui": [],
-      "core": [
-        "check"
-      ]
+      "core": ["check"]
     },
     "hasCustom": false,
     "imports": [],
@@ -426,11 +373,7 @@
       "lucide": [],
       "solar": [],
       "mynaui": [],
-      "core": [
-        "arrow-right",
-        "palette",
-        "tuning-4"
-      ]
+      "core": ["arrow-right", "palette", "tuning-4"]
     },
     "hasCustom": false,
     "imports": [],
@@ -443,10 +386,7 @@
       "lucide": [],
       "solar": [],
       "mynaui": [],
-      "core": [
-        "info",
-        "layers"
-      ]
+      "core": ["info", "layers"]
     },
     "hasCustom": false,
     "imports": [],
@@ -459,12 +399,7 @@
       "lucide": [],
       "solar": [],
       "mynaui": [],
-      "core": [
-        "info",
-        "layers",
-        "monitor",
-        "square-academic-cap"
-      ]
+      "core": ["info", "layers", "monitor", "square-academic-cap"]
     },
     "hasCustom": false,
     "imports": [],
@@ -477,10 +412,7 @@
       "lucide": [],
       "solar": [],
       "mynaui": [],
-      "core": [
-        "info",
-        "layers"
-      ]
+      "core": ["info", "layers"]
     },
     "hasCustom": false,
     "imports": [],
@@ -491,9 +423,7 @@
     "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\dropdown-doc",
     "classified": {
       "lucide": [],
-      "solar": [
-        "copy-linear"
-      ],
+      "solar": ["copy-linear"],
       "mynaui": [],
       "core": [
         "arrow-right",
@@ -540,9 +470,7 @@
       ]
     },
     "hasCustom": true,
-    "imports": [
-      "import { solar_copy-linear } from '@edmicro/olkit-icons/solar';"
-    ],
+    "imports": ["import { solar_copy-linear } from '@edmicro/olkit-icons/solar';"],
     "providersObject": {
       "solar_copy-linear": "solar_copy-linear"
     }
@@ -552,10 +480,7 @@
     "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\file-upload-doc",
     "classified": {
       "lucide": [],
-      "solar": [
-        "magic-stick-3-bold-duotone",
-        "play-linear"
-      ],
+      "solar": ["magic-stick-3-bold-duotone", "play-linear"],
       "mynaui": [],
       "core": []
     },
@@ -573,16 +498,12 @@
     "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\floating-label-doc",
     "classified": {
       "lucide": [],
-      "solar": [
-        "user-linear"
-      ],
+      "solar": ["user-linear"],
       "mynaui": [],
       "core": []
     },
     "hasCustom": true,
-    "imports": [
-      "import { solar_user-linear } from '@edmicro/olkit-icons/solar';"
-    ],
+    "imports": ["import { solar_user-linear } from '@edmicro/olkit-icons/solar';"],
     "providersObject": {
       "solar_user-linear": "solar_user-linear"
     }
@@ -594,10 +515,7 @@
       "lucide": [],
       "solar": [],
       "mynaui": [],
-      "core": [
-        "info",
-        "layers"
-      ]
+      "core": ["info", "layers"]
     },
     "hasCustom": false,
     "imports": [],
@@ -607,13 +525,9 @@
     "component": "forms-doc",
     "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\forms-doc",
     "classified": {
-      "lucide": [
-        "arrow-right"
-      ],
+      "lucide": ["arrow-right"],
       "solar": [],
-      "mynaui": [
-        "google"
-      ],
+      "mynaui": ["google"],
       "core": [
         "book",
         "chevron-down",
@@ -644,11 +558,7 @@
       "lucide": [],
       "solar": [],
       "mynaui": [],
-      "core": [
-        "info",
-        "layers",
-        "photo"
-      ]
+      "core": ["info", "layers", "photo"]
     },
     "hasCustom": false,
     "imports": [],
@@ -661,9 +571,7 @@
       "lucide": [],
       "solar": [],
       "mynaui": [],
-      "core": [
-        "check-circle"
-      ]
+      "core": ["check-circle"]
     },
     "hasCustom": false,
     "imports": [],
@@ -705,12 +613,7 @@
       "lucide": [],
       "solar": [],
       "mynaui": [],
-      "core": [
-        "info",
-        "layers",
-        "photo",
-        "star"
-      ]
+      "core": ["info", "layers", "photo", "star"]
     },
     "hasCustom": false,
     "imports": [],
@@ -723,10 +626,7 @@
       "lucide": [],
       "solar": [],
       "mynaui": [],
-      "core": [
-        "info",
-        "layers"
-      ]
+      "core": ["info", "layers"]
     },
     "hasCustom": false,
     "imports": [],
@@ -768,11 +668,7 @@
       "lucide": [],
       "solar": [],
       "mynaui": [],
-      "core": [
-        "info",
-        "layers",
-        "notebook"
-      ]
+      "core": ["info", "layers", "notebook"]
     },
     "hasCustom": false,
     "imports": [],
@@ -844,11 +740,7 @@
       "lucide": [],
       "solar": [],
       "mynaui": [],
-      "core": [
-        "info",
-        "layers",
-        "monitor"
-      ]
+      "core": ["info", "layers", "monitor"]
     },
     "hasCustom": false,
     "imports": [],
@@ -861,10 +753,7 @@
       "lucide": [],
       "solar": [],
       "mynaui": [],
-      "core": [
-        "info",
-        "layers"
-      ]
+      "core": ["info", "layers"]
     },
     "hasCustom": false,
     "imports": [],
@@ -877,11 +766,7 @@
       "lucide": [],
       "solar": [],
       "mynaui": [],
-      "core": [
-        "chart-bar",
-        "info",
-        "layers"
-      ]
+      "core": ["chart-bar", "info", "layers"]
     },
     "hasCustom": false,
     "imports": [],
@@ -891,20 +776,13 @@
     "component": "range-slider-doc",
     "componentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\range-slider-doc",
     "classified": {
-      "lucide": [
-        "type"
-      ],
+      "lucide": ["type"],
       "solar": [],
       "mynaui": [],
-      "core": [
-        "info",
-        "layers"
-      ]
+      "core": ["info", "layers"]
     },
     "hasCustom": true,
-    "imports": [
-      "import { lucide_type } from '@edmicro/olkit-icons/lucide';"
-    ],
+    "imports": ["import { lucide_type } from '@edmicro/olkit-icons/lucide';"],
     "providersObject": {
       "lucide_type": "lucide_type"
     }
@@ -916,11 +794,7 @@
       "lucide": [],
       "solar": [],
       "mynaui": [],
-      "core": [
-        "chatLuongBaiGiang",
-        "info",
-        "layers"
-      ]
+      "core": ["chatLuongBaiGiang", "info", "layers"]
     },
     "hasCustom": false,
     "imports": [],
@@ -976,10 +850,7 @@
       "lucide": [],
       "solar": [],
       "mynaui": [],
-      "core": [
-        "info",
-        "layers"
-      ]
+      "core": ["info", "layers"]
     },
     "hasCustom": false,
     "imports": [],
@@ -991,9 +862,7 @@
     "classified": {
       "lucide": [],
       "solar": [],
-      "mynaui": [
-        "share"
-      ],
+      "mynaui": ["share"],
       "core": [
         "bookmark",
         "document-text",
@@ -1006,9 +875,7 @@
       ]
     },
     "hasCustom": true,
-    "imports": [
-      "import { mynaui_share } from '@edmicro/olkit-icons/mynaui';"
-    ],
+    "imports": ["import { mynaui_share } from '@edmicro/olkit-icons/mynaui';"],
     "providersObject": {
       "mynaui_share": "mynaui_share"
     }
@@ -1020,10 +887,7 @@
       "lucide": [],
       "solar": [],
       "mynaui": [],
-      "core": [
-        "info",
-        "layers"
-      ]
+      "core": ["info", "layers"]
     },
     "hasCustom": false,
     "imports": [],
@@ -1111,11 +975,7 @@
       "lucide": [],
       "solar": [],
       "mynaui": [],
-      "core": [
-        "clock",
-        "info",
-        "layers"
-      ]
+      "core": ["clock", "info", "layers"]
     },
     "hasCustom": false,
     "imports": [],
@@ -1127,20 +987,11 @@
     "classified": {
       "lucide": [],
       "solar": [],
-      "mynaui": [
-        "chevron-up"
-      ],
-      "core": [
-        "arrow-right",
-        "chevron-down",
-        "info",
-        "layers"
-      ]
+      "mynaui": ["chevron-up"],
+      "core": ["arrow-right", "chevron-down", "info", "layers"]
     },
     "hasCustom": true,
-    "imports": [
-      "import { mynaui_chevron-up } from '@edmicro/olkit-icons/mynaui';"
-    ],
+    "imports": ["import { mynaui_chevron-up } from '@edmicro/olkit-icons/mynaui';"],
     "providersObject": {
       "mynaui_chevron-up": "mynaui_chevron-up"
     }
@@ -1152,12 +1003,7 @@
       "lucide": [],
       "solar": [],
       "mynaui": [],
-      "core": [
-        "danger-triangle",
-        "info",
-        "layers",
-        "user"
-      ]
+      "core": ["danger-triangle", "info", "layers", "user"]
     },
     "hasCustom": false,
     "imports": [],
@@ -1170,10 +1016,7 @@
       "lucide": [],
       "solar": [],
       "mynaui": [],
-      "core": [
-        "info",
-        "layers"
-      ]
+      "core": ["info", "layers"]
     },
     "hasCustom": false,
     "imports": [],
@@ -1186,11 +1029,7 @@
       "lucide": [],
       "solar": [],
       "mynaui": [],
-      "core": [
-        "info",
-        "layers",
-        "trash"
-      ]
+      "core": ["info", "layers", "trash"]
     },
     "hasCustom": false,
     "imports": [],
@@ -1203,14 +1042,7 @@
       "lucide": [],
       "solar": [],
       "mynaui": [],
-      "core": [
-        "check-circle",
-        "inbox",
-        "info",
-        "layers",
-        "pen",
-        "trash"
-      ]
+      "core": ["check-circle", "inbox", "info", "layers", "pen", "trash"]
     },
     "hasCustom": false,
     "imports": [],
@@ -1223,12 +1055,7 @@
       "lucide": [],
       "solar": [],
       "mynaui": [],
-      "core": [
-        "danger-triangle",
-        "inbox",
-        "info",
-        "layers"
-      ]
+      "core": ["danger-triangle", "inbox", "info", "layers"]
     },
     "hasCustom": false,
     "imports": [],

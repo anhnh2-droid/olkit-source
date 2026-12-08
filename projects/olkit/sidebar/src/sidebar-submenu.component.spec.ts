@@ -139,11 +139,11 @@ describe('OlSidebarSubmenu — class trạng thái của nút mở nhóm', () =>
               c,
             ),
           );
-          expect({ active, isOpen, variant, mauTho: rawColors }).toEqual({
+          expect({ active, isOpen, variant, rawColors }).toEqual({
             active,
             isOpen,
             variant,
-            mauTho: [],
+            rawColors: [],
           });
         }
       }

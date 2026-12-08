@@ -2,11 +2,19 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlBadge } from '@edmicro/olkit/badge'
-import { OlButton } from '@edmicro/olkit/button'
+import { OlBadge } from '@edmicro/olkit/badge';
+import { OlButton } from '@edmicro/olkit/button';
 import { OlButtonGroup } from '@edmicro/olkit/button-group';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
-import { lucide_chevron_down, lucide_chevron_left, lucide_chevron_right, lucide_info, lucide_mail, lucide_minus, lucide_plus } from '@edmicro/olkit-icons/lucide';
+import {
+  lucide_chevron_down,
+  lucide_chevron_left,
+  lucide_chevron_right,
+  lucide_info,
+  lucide_mail,
+  lucide_minus,
+  lucide_plus,
+} from '@edmicro/olkit-icons/lucide';
 import { solar_qr_code_linear } from '@edmicro/olkit-icons/solar';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
@@ -37,7 +45,18 @@ import {
   ],
   templateUrl: './button-group-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ lucide_chevron_down, lucide_chevron_left, lucide_chevron_right, lucide_info, lucide_mail, lucide_minus, lucide_plus, solar_qr_code_linear })]
+  providers: [
+    provideOlIcons({
+      lucide_chevron_down,
+      lucide_chevron_left,
+      lucide_chevron_right,
+      lucide_info,
+      lucide_mail,
+      lucide_minus,
+      lucide_plus,
+      solar_qr_code_linear,
+    }),
+  ],
 })
 export class ButtonGroupDocComponent {
   /**

@@ -6,8 +6,8 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlButton } from '@edmicro/olkit/button'
-import { OlJumbotron } from '@edmicro/olkit/jumbotron'
+import { OlButton } from '@edmicro/olkit/button';
+import { OlJumbotron } from '@edmicro/olkit/jumbotron';
 import { OlSkeleton } from '@edmicro/olkit/skeleton';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
@@ -34,7 +34,7 @@ import { DocExampleComponent } from '../../../common/doc-example/doc-example.com
   ],
   templateUrl: './jumbotron-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ lucide_info })]
+  providers: [provideOlIcons({ lucide_info })],
 })
 export class JumbotronDocComponent {
   // ── Icon trong huy hiệu ──────────────────────────────────────────

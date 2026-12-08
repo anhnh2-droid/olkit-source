@@ -21,8 +21,9 @@
  * nên guard chết ENOENT mà không ai thấy. Trong lúc đó `olkit/collections/moon.ts`
  * lệch JSON (bản tô đặc cũ, JSON và lõi đã là bản nét) — đúng lớp lỗi guard này chặn.
  *
- * Thư mục `src/lib/icon/collections/<bộ>/` (và `*_test/`) còn sót lại từ trước
- * khi tách, không ai đọc — script này KHÔNG coi chúng là nguồn.
+ * Thư mục `src/lib/icon/collections/<bộ>/` (và `*_test/`) sót lại từ trước khi
+ * tách đã xoá 2026-12-08: không import nào trỏ tới, nhưng `tsconfig.lib.json`
+ * (`include: src/**/*.ts`) vẫn kéo ~35 MB file .ts đó vào lượt biên dịch.
  */
 import { readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

@@ -1,5 +1,6 @@
 const fs = require('fs'),
   path = require('path');
+const { fileLib } = require('../olkit-duong.cjs');
 function walk(d, re, out = []) {
   for (const f of fs.readdirSync(d)) {
     const p = path.join(d, f);
@@ -10,7 +11,7 @@ function walk(d, re, out = []) {
   return out;
 }
 const comps = {};
-for (const f of walk('projects/olkit/src/lib', /\.component\.ts$/)) {
+for (const f of fileLib(/\.component\.ts$/)) {
   const ts = fs.readFileSync(f, 'utf8');
   const sel = (ts.match(/selector:\s*'([^']+)'/) || [])[1];
   if (!sel || !sel.startsWith('ol-')) continue;

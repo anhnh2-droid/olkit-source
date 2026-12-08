@@ -21,9 +21,7 @@ import { formatDate, parseDate } from './utils/date-utils';
   exportAs: 'olDatepicker',
 })
 export class OlDatepickerDirective implements OnDestroy {
-
   constructor() {
-
     // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
 
     this.el = inject(ElementRef<HTMLInputElement>);
@@ -31,7 +29,6 @@ export class OlDatepickerDirective implements OnDestroy {
     this.vcr = inject(ViewContainerRef);
 
     this.injector = inject(Injector);
-
   }
 
   private readonly el: ElementRef<HTMLInputElement>;
@@ -118,11 +115,11 @@ export class OlDatepickerDirective implements OnDestroy {
    */
   private closeAfterPick(): void {
     const input = this.el.nativeElement;
-    const doc = input.ownerDocument;
-    const active = doc?.activeElement ?? null;
+    const ownerDocument = input.ownerDocument;
+    const active = ownerDocument?.activeElement ?? null;
     const popupEl = this.popupRef?.location.nativeElement as HTMLElement | undefined;
     const focusLost =
-      !active || active === doc.body || (!!popupEl && popupEl.contains(active));
+      !active || active === ownerDocument.body || (!!popupEl && popupEl.contains(active));
 
     this.close();
 

@@ -9,9 +9,9 @@ import {
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { form, FormField } from '@angular/forms/signals';
-import { OlButton } from '@edmicro/olkit/button'
-import { stripDiacritics } from '@edmicro/olkit/core'
-import { OlSelect } from '@edmicro/olkit/select'
+import { OlButton } from '@edmicro/olkit/button';
+import { stripDiacritics } from '@edmicro/olkit/core';
+import { OlSelect } from '@edmicro/olkit/select';
 import { OlModal } from '@edmicro/olkit/modal';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
@@ -249,7 +249,10 @@ export class SelectDocComponent {
   onPgStateChange(next: Record<string, string | number | boolean>): void {
     const prev = this.pgState();
     this.pgState.set(next);
-    if (next['multiple'] !== prev['multiple'] || next['multipleToggle'] !== prev['multipleToggle']) {
+    if (
+      next['multiple'] !== prev['multiple'] ||
+      next['multipleToggle'] !== prev['multipleToggle']
+    ) {
       this.pgValue.update((v) =>
         reshapeForMultiple(v, {
           multiple: next['multiple'] === true,
@@ -534,20 +537,20 @@ export class SelectDocComponent {
   }
 
   // ── Mã mẫu ───────────────────────────────────────────────────────
-  readonly coBanHtml = `<ol-select
+  readonly basicHtml = `<ol-select
   label="Môn học"
   [options]="dsMon"
   [(value)]="monHoc"
   placeholder="Chọn môn..."
 />`;
 
-  readonly coBanTs = `readonly monHoc = signal<string>('toan');
+  readonly basicTs = `readonly monHoc = signal<string>('toan');
 readonly dsMon = [
   { label: 'Toán', value: 'toan' },
   { label: 'Ngữ văn', value: 'van' },
 ];`;
 
-  readonly nhieuHtml = `<!-- Chọn nhiều: giá trị là MẢNG, mỗi mục hiện thành một chip -->
+  readonly multipleHtml = `<!-- Chọn nhiều: giá trị là MẢNG, mỗi mục hiện thành một chip -->
 <ol-select
   label="Các môn đăng ký"
   [options]="dsMon"
@@ -557,7 +560,7 @@ readonly dsMon = [
   [hideSelected]="true"
 />`;
 
-  readonly nhomHtml = `<!-- groupBy nhận TÊN KHOÁ trong mỗi mục, không phải hàm -->
+  readonly groupHtml = `<!-- groupBy nhận TÊN KHOÁ trong mỗi mục, không phải hàm -->
 <ol-select
   label="Môn theo khối"
   [options]="dsTheoNhom"
@@ -565,7 +568,7 @@ readonly dsMon = [
   groupBy="nhom"
 />`;
 
-  readonly nhomTs = `readonly dsTheoNhom = [
+  readonly groupTs = `readonly dsTheoNhom = [
   { label: 'Toán 12', value: 'toan', nhom: 'Tự nhiên' },
   { label: 'Ngữ văn 12', value: 'van', nhom: 'Xã hội' },
 ];`;
@@ -766,7 +769,7 @@ export class SearchSelectDemoComponent {
   />
 </ol-modal>`;
 
-  readonly mauHtml = `<!-- #optionTemplate: tự vẽ từng dòng, nhận mục qua let-item -->
+  readonly optionTemplateHtml = `<!-- #optionTemplate: tự vẽ từng dòng, nhận mục qua let-item -->
 <ol-select
   label="Giáo viên phụ trách"
   [options]="dsGiaoVien"
@@ -796,7 +799,7 @@ export class SearchSelectDemoComponent {
   (selectionChange)="ghiNhatKy('selectionChange', $event)"
 />`;
 
-  readonly khoaHtml = `<!-- locked: chip không có nút gỡ, Backspace cũng không gỡ được -->
+  readonly lockedHtml = `<!-- locked: chip không có nút gỡ, Backspace cũng không gỡ được -->
 <ol-select
   label="Thành viên lớp"
   [options]="dsThanhVien"
@@ -804,14 +807,14 @@ export class SearchSelectDemoComponent {
   [multiple]="true"
 />`;
 
-  readonly khoaTs = `readonly dsThanhVien = [
+  readonly lockedTs = `readonly dsThanhVien = [
   // \`locked\` KHÁC \`disabled\`: disabled chặn CHỌN, locked cho chọn
   // nhưng không cho bỏ. Nút "xoá tất cả" cũng giữ lại mục khoá.
   { label: 'Ngô Hoàng Giang (chủ nhiệm)', value: 'giang', locked: true },
   { label: 'Trần Minh Nhật', value: 'nhat' },
 ];`;
 
-  readonly taoHtml = `<!-- allowCreate: gõ tên chưa có rồi Enter, hoặc bấm nút thêm -->
+  readonly allowCreateHtml = `<!-- allowCreate: gõ tên chưa có rồi Enter, hoặc bấm nút thêm -->
 <ol-select
   label="Thẻ từ khoá"
   [options]="dsTheGoiY"
@@ -822,7 +825,7 @@ export class SearchSelectDemoComponent {
   (added)="themVaoKho($event)"
 />`;
 
-  readonly taoTs = `themVaoKho(gt: string): void {
+  readonly allowCreateTs = `themVaoKho(gt: string): void {
   // Component KHÔNG tự ghi vào [options] — mảng đó thuộc về nơi gọi.
   // Nghe (added) rồi tự quyết có lưu vào kho thẻ hay không.
   if (!this.dsTheGoiY.some((t) => t.value === gt)) {
@@ -830,7 +833,7 @@ export class SearchSelectDemoComponent {
   }
 }`;
 
-  readonly nganHtml = `<!-- groupSeparator: kẻ đường ngăn GIỮA các nhóm, không kẻ trước nhóm đầu -->
+  readonly groupSeparatorHtml = `<!-- groupSeparator: kẻ đường ngăn GIỮA các nhóm, không kẻ trước nhóm đầu -->
 <ol-select
   label="Môn theo khối"
   [options]="dsTheoNhom"
@@ -839,11 +842,11 @@ export class SearchSelectDemoComponent {
   [groupSeparator]="true"
 />`;
 
-  readonly phanDauHtml = `<!-- icon: tên theo OlIconService; prefix: chữ bất kỳ -->
+  readonly prefixHtml = `<!-- icon: tên theo OlIconService; prefix: chữ bất kỳ -->
 <ol-select label="Môn học" [options]="dsCoIcon" [(value)]="mon" />
 <ol-select label="Lớp" [options]="dsLopCoMa" [(value)]="lop" [multiple]="true" />`;
 
-  readonly phanDauTs = `readonly dsCoIcon = [
+  readonly prefixTs = `readonly dsCoIcon = [
   // icon + màu riêng; prefixClass nhận CLASS, không nhận mã màu —
   // mã màu cứng không đổi theo theme và theo chế độ tối
   { label: 'Toán học', value: 'toan', icon: 'lucide:calculator', prefixClass: 'text-fg-brand' },
@@ -868,7 +871,7 @@ readonly dsLopCoMa = [
 <ol-select searchPosition="panel" searchIcon="lucide:list-filter" … />
 <ol-select searchPosition="panel" searchIcon="" searchPrefix="Lọc:" … />`;
 
-  readonly nhanCoDinhHtml = `<!-- triggerLabel: nhãn CỐ ĐỊNH, luôn hiện dù đã chọn hay chưa.
+  readonly triggerLabelHtml = `<!-- triggerLabel: nhãn CỐ ĐỊNH, luôn hiện dù đã chọn hay chưa.
      Chỉ phần giá trị bên phải mới đổi. -->
 <ol-select triggerLabel="Khối:" [options]="dsKhoi" [(value)]="khoi" />
 
@@ -881,7 +884,7 @@ readonly dsLopCoMa = [
   placeholder="Chọn ngày..."
 />`;
 
-  readonly nhanCoDinhTs = `readonly khoi = signal<string>('10');
+  readonly triggerLabelTs = `readonly khoi = signal<string>('10');
 readonly dsKhoi = [
   { label: 'Khối 10', value: '10' },
   { label: 'Khối 11', value: '11' },
@@ -892,7 +895,7 @@ readonly dsKhoi = [
 //   triggerIcon    -> đứng yên, không đổi
 // Khai cả hai thì triggerIcon thắng.`;
 
-  readonly nhanCoTimHtml = `<!-- Nhãn cố định GHÉP với ô tìm trong panel:
+  readonly triggerLabelSearchHtml = `<!-- Nhãn cố định GHÉP với ô tìm trong panel:
      ô đóng giữ "Khối: Khối 10", ô tìm nằm dưới với icon kính lúp riêng. -->
 <ol-select
   triggerLabel="Khối:"
@@ -927,7 +930,7 @@ readonly dsKhoi = [
 />
 <ol-button (btnClick)="taiDeThi()">Tải lại (giả lập 1,5s)</ol-button>`;
 
-  readonly nhieuTs = `import { Component, signal } from '@angular/core';
+  readonly multipleTs = `import { Component, signal } from '@angular/core';
 import { OlSelect } from '@edmicro/olkit/select';
 
 @Component({
@@ -989,7 +992,7 @@ export class ViDuComponent {
   }
 }`;
 
-  readonly batTatNhieuHtml = `<!-- Công tắc "Chọn nhiều" (không chữ) nằm TRONG ô, ngay trước nút ✕ / mũi tên ⌄ -->
+  readonly multipleToggleHtml = `<!-- Công tắc "Chọn nhiều" (không chữ) nằm TRONG ô, ngay trước nút ✕ / mũi tên ⌄ -->
 <ol-select
   label="Môn muốn luyện đề"
   [options]="dsMon"
@@ -1003,7 +1006,7 @@ export class ViDuComponent {
 <p>multiple: {{ chonNhieu() }}</p>
 <p>value: {{ monLuyenJson() }}</p>`;
 
-  readonly batTatNhieuTs = `import { Component, computed, signal } from '@angular/core';
+  readonly multipleToggleTs = `import { Component, computed, signal } from '@angular/core';
 import { OlSelect } from '@edmicro/olkit/select';
 
 @Component({
@@ -1248,13 +1251,14 @@ taiDeThi(): void {
       type: 'boolean',
       default: 'false',
       description:
-        'Hiện một công tắc nhỏ không chữ NGAY TRONG Ô — sau giá trị / placeholder / chip, trước nút ✕ / mũi tên ⌄ — để người dùng tự bật/tắt đa chọn. Bấm công tắc không mở hay đóng danh sách (đổi được cả khi danh sách đóng); Tab tới được, Space / Enter để bật/tắt. Có input này thì `value` / giá trị form LUÔN là MẢNG ở cả hai chế độ, nên form chỉ cần khai một kiểu mảng. Đơn chọn: tối đa một phần tử — chọn ghi `[v]` (cả mục "Tất cả" `value: null` → `[null]`), nút ✕ ghi `[]`. Bật công tắc: giữ nguyên mảng, danh sách giữ mở. Tắt: chỉ giữ mục ĐẦU (`[a, b]` → `[a]`), lần chọn kế tiếp đóng danh sách. Form ghi vào giá trị trần cũng được: rỗng → `[]`, `v` → `[v]`; đơn chọn mà ghi mảng thì cắt còn phần tử đầu. Riêng `[(value)]` không qua form nên phải tự khởi tạo bằng mảng (`[\'toan\']`, không phải `\'toan\'`). Dùng kèm `[(multiple)]` để biết chế độ hiện tại.',
+        "Hiện một công tắc nhỏ không chữ NGAY TRONG Ô — sau giá trị / placeholder / chip, trước nút ✕ / mũi tên ⌄ — để người dùng tự bật/tắt đa chọn. Bấm công tắc không mở hay đóng danh sách (đổi được cả khi danh sách đóng); Tab tới được, Space / Enter để bật/tắt. Có input này thì `value` / giá trị form LUÔN là MẢNG ở cả hai chế độ, nên form chỉ cần khai một kiểu mảng. Đơn chọn: tối đa một phần tử — chọn ghi `[v]` (cả mục \"Tất cả\" `value: null` → `[null]`), nút ✕ ghi `[]`. Bật công tắc: giữ nguyên mảng, danh sách giữ mở. Tắt: chỉ giữ mục ĐẦU (`[a, b]` → `[a]`), lần chọn kế tiếp đóng danh sách. Form ghi vào giá trị trần cũng được: rỗng → `[]`, `v` → `[v]`; đơn chọn mà ghi mảng thì cắt còn phần tử đầu. Riêng `[(value)]` không qua form nên phải tự khởi tạo bằng mảng (`['toan']`, không phải `'toan'`). Dùng kèm `[(multiple)]` để biết chế độ hiện tại.",
     },
     {
       name: 'multipleToggleText',
       type: 'string',
       default: "'Chọn nhiều'",
-      description: '`aria-label` của công tắc `multipleToggle` — không hiện thành chữ trên giao diện, chỉ để trình đọc màn hình đọc.',
+      description:
+        '`aria-label` của công tắc `multipleToggle` — không hiện thành chữ trên giao diện, chỉ để trình đọc màn hình đọc.',
     },
     {
       name: 'multipleToggleTooltip',

@@ -59,13 +59,9 @@ export class OlSpeedDial {
   private releaseEscape: (() => void) | null = null;
 
   constructor() {
-
-
     // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
 
-
     this.elementRef = inject(ElementRef);
-
 
     this.overlayContainer = inject(OlOverlayContainer);
     /**

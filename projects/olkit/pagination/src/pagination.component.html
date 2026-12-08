@@ -1,12 +1,10 @@
 <div class="flex items-center justify-between gap-4 flex-wrap max-w-full">
   @if (showText()) {
     <p class="text-xs font-normal text-body text-center whitespace-nowrap">
-      Hiển thị <span>{{ startRecord() }}</span> -
-      <span>{{ endRecord() }}</span> trong
+      Hiển thị <span>{{ startRecord() }}</span> - <span>{{ endRecord() }}</span> trong
       <span>{{ total() }}</span>
-      {{paginationUnit()}}
+      {{ paginationUnit() }}
     </p>
-
   }
   <div class="flex items-center gap-4">
     <!-- 1. Type = Default (Figma #1149:81851) -->
@@ -25,7 +23,7 @@
         >
           <ol-icon name="alt_arrow_left" size="xs"></ol-icon>
         </button>
-  
+
         <!-- Pages Array -->
         @for (page of visiblePages(); track trackPage($index, page)) {
           @if (page === 'ellipsis') {
@@ -52,7 +50,7 @@
             </button>
           }
         }
-  
+
         <!-- Next Button -->
         <button
           type="button"
@@ -65,7 +63,7 @@
         </button>
       </nav>
     }
-  
+
     <!-- 2. Type = Arrows (Figma #1149:81864) -->
     @if (layoutType() === 'arrows') {
       <nav
@@ -81,13 +79,13 @@
         >
           <ol-icon name="alt_arrow_left" size="xs"></ol-icon>
         </button>
-  
+
         <span
           class="relative inline-flex items-center justify-center px-4 h-9 text-sm font-medium text-body bg-neutral-primary border border-default select-none whitespace-nowrap shrink-0"
         >
           {{ effectivePageIndex() }} trên {{ calculatedTotalPages() }}
         </span>
-  
+
         <button
           type="button"
           (click)="next()"
@@ -99,7 +97,7 @@
         </button>
       </nav>
     }
-  
+
     <!-- 3. Type = Dropdown & buttons (Figma #1149:81868) -->
     @if (layoutType() === 'dropdown-buttons') {
       <div class="inline-flex items-center gap-3 select-none flex-wrap">
@@ -127,14 +125,14 @@
             class="pointer-events-none absolute right-2.5 text-body"
           />
         </div>
-  
+
         <!-- Helper info -->
         <span
           class="inline-flex items-center h-9 px-3.5 bg-neutral-tertiary/60 rounded-md text-sm font-medium text-fg-disabled select-none whitespace-nowrap"
         >
           của {{ calculatedTotalPages() }} trang
         </span>
-  
+
         <!-- Buttons -->
         <div class="inline-flex -space-x-px rounded-md shadow-xs isolate shrink-0">
           <button
@@ -158,7 +156,7 @@
         </div>
       </div>
     }
-  
+
     <!-- 4. Type = Text buttons (Figma #1149:81874) -->
     @if (layoutType() === 'text-buttons') {
       <nav
@@ -174,7 +172,7 @@
         >
           Trang trước
         </button>
-  
+
         <!-- Pages -->
         @for (page of visiblePages(); track trackPage($index, page)) {
           @if (page === 'ellipsis') {
@@ -201,7 +199,7 @@
             </button>
           }
         }
-  
+
         <!-- Trang sau -->
         <button
           type="button"
@@ -213,7 +211,7 @@
         </button>
       </nav>
     }
-  
+
     <!-- 5. Type = Two buttons (Figma #1149:81887) -->
     @if (layoutType() === 'two-buttons') {
       <div class="inline-flex items-center gap-3 select-none flex-wrap">
@@ -226,7 +224,7 @@
           <ol-icon name="arrow_left" size="xs" />
           <span>Trang trước</span>
         </button>
-  
+
         <button
           type="button"
           (click)="next()"
@@ -238,7 +236,7 @@
         </button>
       </div>
     }
-  
+
     <!-- 6. Type = Buttons & helper text (Figma #1149:80890) -->
     @if (layoutType() === 'buttons-helper') {
       <div class="flex flex-col items-center gap-3 select-none">
@@ -262,7 +260,7 @@
         </div>
       </div>
     }
-  
+
     <!-- 8. Type = With input (Figma #1149:81910) -->
     @if (layoutType() === 'with-input') {
       <div class="inline-flex items-center gap-4 select-none flex-wrap">
@@ -278,7 +276,7 @@
           >
             Trang trước
           </button>
-  
+
           @for (page of visiblePages(); track trackPage($index, page)) {
             @if (page === 'ellipsis') {
               <span
@@ -304,7 +302,7 @@
               </button>
             }
           }
-  
+
           <button
             type="button"
             (click)="next()"
@@ -314,7 +312,7 @@
             Trang sau
           </button>
         </nav>
-  
+
         <!-- Input Jump -->
         <div class="flex items-center gap-2 text-sm text-body whitespace-nowrap shrink-0">
           <span>Đi tới</span>
@@ -332,7 +330,7 @@
         </div>
       </div>
     }
-  
+
     <!-- 9. Type = Simple with input (Figma #1149:81928) -->
     @if (layoutType() === 'simple-input') {
       <div class="inline-flex items-center gap-3 select-none flex-wrap">

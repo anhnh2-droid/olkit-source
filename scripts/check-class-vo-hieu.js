@@ -25,7 +25,7 @@ const fs = require('fs');
 const path = require('path');
 
 const GOC = path.join(__dirname, '..');
-const QUET = [path.join(GOC, 'src'), path.join(GOC, 'projects/olkit/src/lib')];
+const QUET = [path.join(GOC, 'src'), path.join(GOC, 'projects/olkit')];
 const DIST = path.join(GOC, 'dist/olkit-source/browser');
 
 /**

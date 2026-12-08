@@ -6,9 +6,9 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlBadge } from '@edmicro/olkit/badge'
-import { OlButton } from '@edmicro/olkit/button'
-import { OlSkeleton } from '@edmicro/olkit/skeleton'
+import { OlBadge } from '@edmicro/olkit/badge';
+import { OlButton } from '@edmicro/olkit/button';
+import { OlSkeleton } from '@edmicro/olkit/skeleton';
 import { OlTimeline, OlTimelineItem } from '@edmicro/olkit/timeline';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_clock, lucide_info } from '@edmicro/olkit-icons/lucide';
@@ -45,7 +45,7 @@ export interface TimelineEvent {
   ],
   templateUrl: './timeline-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ lucide_clock, lucide_info })]
+  providers: [provideOlIcons({ lucide_clock, lucide_info })],
 })
 export class TimelineDocComponent {
   // Data mẫu cho vertical timeline (học tập theo ngày)

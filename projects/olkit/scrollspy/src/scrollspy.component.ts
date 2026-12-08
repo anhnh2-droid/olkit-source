@@ -119,13 +119,9 @@ export class OlScrollspy {
   private observer: IntersectionObserver | null = null;
 
   constructor() {
-
-
     // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
 
-
     this.elementRef = inject(ElementRef);
-
 
     this.destroyRef = inject(DestroyRef);
     effect(() => {

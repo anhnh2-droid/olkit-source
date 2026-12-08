@@ -17,7 +17,7 @@ const fs = require('fs');
 const path = require('path');
 
 const GOC = path.join(__dirname, '..');
-const CAY = [path.join(GOC, 'projects/olkit/src/lib'), path.join(GOC, 'src/app')];
+const CAY = [path.join(GOC, 'projects/olkit'), path.join(GOC, 'src/app')];
 
 /**
  * Quét thẻ mở NHIỀU DÒNG, có nhận biết chuỗi nháy.

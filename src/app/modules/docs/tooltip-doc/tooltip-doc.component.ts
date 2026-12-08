@@ -7,7 +7,7 @@ import {
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlButton } from '@edmicro/olkit/button'
+import { OlButton } from '@edmicro/olkit/button';
 import { OlTooltipDirective } from '@edmicro/olkit/tooltip';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_delete, lucide_info } from '@edmicro/olkit-icons/lucide';
@@ -34,7 +34,7 @@ import {
   ],
   templateUrl: './tooltip-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ lucide_delete, lucide_info })]
+  providers: [provideOlIcons({ lucide_delete, lucide_info })],
 })
 export class TooltipDocComponent {
   // Playground

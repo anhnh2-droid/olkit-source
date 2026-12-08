@@ -67,11 +67,16 @@ const RADIUS: Record<AlertRounded, string> = {
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     provideOlIcons({
-      'close': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg>',
-      'info-circle': '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/> <path d="M12 16V12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/> <circle cx="12" cy="8.5" r="1" fill="currentColor"/> </svg>',
-      'check-circle': '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/> <path d="M8.5 12.5L10.5 14.5L15.5 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>',
-      'danger-circle': '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/> <path d="M12 7V13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/> <circle cx="12" cy="16" r="1" fill="currentColor"/> </svg>',
-      'danger-triangle': '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12 2L2 20H22L12 2Z" stroke="currentColor" stroke-width="1.5"/> <path d="M12 9V13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/> <circle cx="12" cy="16" r="1" fill="currentColor"/> </svg>',
+      close:
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg>',
+      'info-circle':
+        '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/> <path d="M12 16V12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/> <circle cx="12" cy="8.5" r="1" fill="currentColor"/> </svg>',
+      'check-circle':
+        '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/> <path d="M8.5 12.5L10.5 14.5L15.5 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>',
+      'danger-circle':
+        '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/> <path d="M12 7V13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/> <circle cx="12" cy="16" r="1" fill="currentColor"/> </svg>',
+      'danger-triangle':
+        '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12 2L2 20H22L12 2Z" stroke="currentColor" stroke-width="1.5"/> <path d="M12 9V13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/> <circle cx="12" cy="16" r="1" fill="currentColor"/> </svg>',
     }),
   ],
 })

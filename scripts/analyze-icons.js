@@ -35,50 +35,50 @@ function classifyIcons(iconNames) {
     lucide: [...new Set(lucide)],
     solar: [...new Set(solar)],
     mynaui: [...new Set(mynaui)],
-    core: [...new Set(core)]
+    core: [...new Set(core)],
   };
 }
 
 // Tạo import statements
 function generateImports(classified) {
   const imports = [];
-  
+
   if (classified.lucide.length > 0) {
-    const iconList = classified.lucide.map(i => `lucide_${i}`).join(', ');
+    const iconList = classified.lucide.map((i) => `lucide_${i}`).join(', ');
     imports.push(`import { ${iconList} } from '@edmicro/olkit-icons/lucide';`);
   }
-  
+
   if (classified.solar.length > 0) {
-    const iconList = classified.solar.map(i => `solar_${i}`).join(', ');
+    const iconList = classified.solar.map((i) => `solar_${i}`).join(', ');
     imports.push(`import { ${iconList} } from '@edmicro/olkit-icons/solar';`);
   }
-  
+
   if (classified.mynaui.length > 0) {
-    const iconList = classified.mynaui.map(i => `mynaui_${i}`).join(', ');
+    const iconList = classified.mynaui.map((i) => `mynaui_${i}`).join(', ');
     imports.push(`import { ${iconList} } from '@edmicro/olkit-icons/mynaui';`);
   }
-  
+
   return imports;
 }
 
 // Tạo providers object
 function generateProvidersObject(classified) {
   const icons = {};
-  
+
   for (const icon of classified.lucide) {
     icons[`lucide_${icon}`] = `lucide_${icon}`;
   }
-  
+
   for (const icon of classified.solar) {
     icons[`solar_${icon}`] = `solar_${icon}`;
   }
-  
+
   for (const icon of classified.mynaui) {
     icons[`mynaui_${icon}`] = `mynaui_${icon}`;
   }
-  
+
   // KHÔNG add core icons vào providers (chúng tự động load)
-  
+
   return icons;
 }
 
@@ -86,19 +86,20 @@ function generateProvidersObject(classified) {
 const report = [];
 
 for (const comp of results) {
-  const iconNames = comp.Icons.split(', ').map(i => i.trim());
+  const iconNames = comp.Icons.split(', ').map((i) => i.trim());
   const classified = classifyIcons(iconNames);
-  
+
   // Bỏ qua nếu không có custom icons (chỉ có core icons)
-  const hasCustom = classified.lucide.length > 0 || classified.solar.length > 0 || classified.mynaui.length > 0;
-  
+  const hasCustom =
+    classified.lucide.length > 0 || classified.solar.length > 0 || classified.mynaui.length > 0;
+
   report.push({
     component: comp.Component,
     componentDir: comp.ComponentDir,
     classified: classified,
     hasCustom: hasCustom,
     imports: generateImports(classified),
-    providersObject: generateProvidersObject(classified)
+    providersObject: generateProvidersObject(classified),
   });
 }
 
@@ -114,21 +115,23 @@ for (const r of report) {
   const solarCount = r.classified.solar.length;
   const mynauiCount = r.classified.mynaui.length;
   const coreCount = r.classified.core.length;
-  
+
   if (!r.hasCustom) {
     coreOnlyCount++;
   } else {
     needsFixCount++;
   }
-  
+
   console.log(`\n${r.component}:`);
-  console.log(`  Lucide: ${lucideCount}, Solar: ${solarCount}, Mynaui: ${mynauiCount}, Core: ${coreCount}`);
-  
+  console.log(
+    `  Lucide: ${lucideCount}, Solar: ${solarCount}, Mynaui: ${mynauiCount}, Core: ${coreCount}`,
+  );
+
   if (r.imports.length > 0) {
     console.log(`  Imports:`);
-    r.imports.forEach(imp => console.log(`    ${imp}`));
+    r.imports.forEach((imp) => console.log(`    ${imp}`));
   }
-  
+
   if (Object.keys(r.providersObject).length > 0) {
     console.log(`  Providers: { ${Object.keys(r.providersObject).join(', ')} }`);
   }

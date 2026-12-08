@@ -136,7 +136,9 @@ interface BrowserIcon {
         <div class="flex items-center gap-4 py-2 text-heading" data-testid="icon-treeshake-demo">
           <ol-icon name="solar_star_bold" size="lg" />
           <ol-icon name="solar_home_2_linear" size="lg" />
-          <span class="text-xs text-body-subtle">Hai icon này được lazy-load khi component render.</span>
+          <span class="text-xs text-body-subtle"
+            >Hai icon này được lazy-load khi component render.</span
+          >
         </div>
       </app-doc-example>
 

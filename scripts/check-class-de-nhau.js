@@ -91,7 +91,7 @@ function quetChuoi(s, ten) {
 }
 
 // ── Quét thật ─────────────────────────────────────────────────────────
-const GOC = ['projects/olkit/src/lib', 'src/app'];
+const GOC = ['projects/olkit', 'src/app'];
 const ra = [];
 let soTep = 0;
 (function duyet(ds) {

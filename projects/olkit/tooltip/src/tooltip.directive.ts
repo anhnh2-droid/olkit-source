@@ -80,22 +80,15 @@ export class OlTooltipDirective implements OnDestroy {
   private touchCancelListeners: (() => void)[] = [];
 
   constructor() {
-
-
     // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
-
 
     this.elementRef = inject(ElementRef<HTMLElement>);
 
-
     this.renderer = inject(Renderer2);
-
 
     this.appRef = inject(ApplicationRef);
 
-
     this.injector = inject(EnvironmentInjector);
-
 
     this.positioningService = inject(OlPositioningService);
     this.overlayContainer = inject(OlOverlayContainer);

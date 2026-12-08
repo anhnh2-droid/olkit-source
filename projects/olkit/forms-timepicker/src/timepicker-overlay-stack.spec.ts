@@ -129,8 +129,8 @@ describe('OlTimepicker — lớp trong ngăn xếp OlOverlayContainer', () => {
 
   /** Panel giờ (div.z-dropdown có nút "Áp dụng") đang treo ở `.ol-overlay-container`. */
   const panelInContainer = (): HTMLElement | null =>
-    [...document.querySelectorAll<HTMLElement>('.ol-overlay-container div.z-dropdown')].find(
-      (p) => [...p.querySelectorAll('button')].some((b) => b.textContent?.trim() === 'Áp dụng'),
+    [...document.querySelectorAll<HTMLElement>('.ol-overlay-container div.z-dropdown')].find((p) =>
+      [...p.querySelectorAll('button')].some((b) => b.textContent?.trim() === 'Áp dụng'),
     ) ?? null;
 
   const panelButton = (fixture: ComponentFixture<unknown>, text: string) =>

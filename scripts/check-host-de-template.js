@@ -22,7 +22,7 @@ const fs = require('fs');
 const path = require('path');
 
 const GOC = path.join(__dirname, '..');
-const LIB = path.join(GOC, 'projects/olkit/src/lib');
+const LIB = path.join(GOC, 'projects/olkit');
 
 /** Lớp kích thước — trùng ở hai nguồn là đánh nhau thật. */
 const LOP_KICH_THUOC = /^(?:max-)?[wh]-[\w.[\]/-]+$/;

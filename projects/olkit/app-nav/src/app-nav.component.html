@@ -88,10 +88,7 @@
     của thanh kéo tràn ra ngoài mép, nhưng nội dung vẫn cần bị cắt theo bo góc
     24px — nhãn dài ở bề rộng 70px sẽ thò ra khỏi khung bo.
   -->
-    <div
-      class="flex flex-col gap-5 rounded-t-2xl"
-      [class]="collapsed() ? 'px-3.75' : 'px-4'"
-    >
+    <div class="flex flex-col gap-5 rounded-t-2xl" [class]="collapsed() ? 'px-3.75' : 'px-4'">
       <div class="flex items-center justify-center">
         @if (logoDef(); as logo) {
           <ng-container

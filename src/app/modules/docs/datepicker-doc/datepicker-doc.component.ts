@@ -732,6 +732,13 @@ export class ExampleComponent {
       description:
         "Đặt 'body' để đẩy khung lịch ra ngoài cây DOM của component. Cần khi component nằm trong modal / drawer / bảng có overflow:hidden — khung modal tạo stacking context nên z-index không thoát ra được, và overflow:hidden cắt luôn phần tràn. Cùng tên và ý nghĩa với appendTo của ng-select và PrimeNG.",
     },
+    {
+      name: 'yearAllowed',
+      type: 'input<number | null>',
+      default: 'null',
+      description:
+        'Chỉ cho chọn ngày trong một năm (VD 2026): ghép với minDate/maxDate, lấy khoảng hẹp hơn. null = không giới hạn.',
+    },
   ];
 
   readonly datepickerEvents: DocApiEvent[] = [
@@ -867,6 +874,34 @@ export class ExampleComponent {
       default: '"body"',
       description:
         "Đặt 'body' để đẩy khung lịch ra ngoài cây DOM của component. Cần khi component nằm trong modal / drawer / bảng có overflow:hidden — khung modal tạo stacking context nên z-index không thoát ra được, và overflow:hidden cắt luôn phần tràn. Cùng tên và ý nghĩa với appendTo của ng-select và PrimeNG.",
+    },
+    {
+      name: 'rangeDays',
+      type: 'input<number | null>',
+      default: 'null',
+      description:
+        'Giới hạn độ dài khoảng theo số ngày, tính từ ngày bắt đầu đã chọn. Khai cùng rangeMonths thì lấy mốc gần hơn.',
+    },
+    {
+      name: 'rangeMonths',
+      type: 'input<number | null>',
+      default: 'null',
+      description:
+        'Giới hạn độ dài khoảng theo số tháng (15/01 + 1 tháng = 15/02; ngày 31 rơi vào tháng ngắn thì kẹp về ngày cuối tháng).',
+    },
+    {
+      name: 'rangeInclusive',
+      type: 'input<boolean>',
+      default: 'false',
+      description:
+        'Tính cả ngày bắt đầu vào giới hạn: rangeDays=7 thì chọn tối đa 7 ngày (15→21) thay vì 15→22; rangeMonths=1 thì 15/07→14/08.',
+    },
+    {
+      name: 'yearAllowed',
+      type: 'input<number | null>',
+      default: 'null',
+      description:
+        'Chỉ cho chọn ngày trong một năm (VD 2026): ghép với minDate/maxDate, lấy khoảng hẹp hơn. null = không giới hạn.',
     },
   ];
 

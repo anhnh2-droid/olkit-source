@@ -141,4 +141,3 @@ export class OlFileDropzone {
     if (files.length) this.filesDropped.emit(files);
   }
 }
-

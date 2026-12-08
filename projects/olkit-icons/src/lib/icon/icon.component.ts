@@ -181,9 +181,7 @@ export class OlIcon {
       } catch {}
 
       const parentInj: any =
-        (currentInjector as any).parent ||
-        (currentInjector as any)._parent ||
-        null;
+        (currentInjector as any).parent || (currentInjector as any)._parent || null;
       if (!parentInj || parentInj === currentInjector) break;
       currentInjector = parentInj;
     }

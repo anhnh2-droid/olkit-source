@@ -103,13 +103,9 @@ export class OlNavDropdown {
   private readonly overlayContainer: OlOverlayContainer;
 
   constructor() {
-
-
     // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
 
-
     this.elementRef = inject(ElementRef);
-
 
     this.overlayContainer = inject(OlOverlayContainer);
     /**

@@ -575,15 +575,15 @@ export class OlDateRangePicker implements ControlValueAccessor {
    */
   private closeAfterPick(target: 'start' | 'end'): void {
     const host = this.hostEl.nativeElement as HTMLElement;
-    const doc = host.ownerDocument;
-    const active = doc?.activeElement ?? null;
+    const ownerDocument = host.ownerDocument;
+    const active = ownerDocument?.activeElement ?? null;
     const startEl = this.startInputEl()?.nativeElement;
     const endEl = this.endInputEl()?.nativeElement;
     const panelEl = this.panel()?.nativeElement;
     const onInput = !!active && (active === startEl || active === endEl);
     const focusLost =
       !active ||
-      active === doc.body ||
+      active === ownerDocument.body ||
       (!!panelEl && panelEl.contains(active)) ||
       // Trong host nhưng không phải ô nhập — gồm cả panel khi `appendTo=null`.
       (!onInput && host.contains(active));
