@@ -266,7 +266,7 @@
   <!-- Ví dụ 1b: thu gọn — icon ở giữa, nhóm dạng tiêu đề -->
   <app-doc-example
     title="1b. Thu gọn: icon căn giữa, badge ở góc, nhóm hiện phẳng"
-    description="Hành vi mặc định khi [collapsed] bật — không cần input nào thêm. Mục thành icon căn giữa; nhãn chuyển sang sr-only nên vẫn là tên trợ năng của liên kết, rê chuột thấy tooltip title là nhãn; badge neo vào góc icon. Submenu ẩn nút mở nhóm và hiện các mục con phẳng, bất kể isOpen. Mẫu này kèm thanh kéo railPlacement=&quot;inside&quot; (nằm trong mép, không chừa 16px) và bodyPadding=&quot;compact&quot; (p-2)."
+    description='Hành vi mặc định khi [collapsed] bật — không cần input nào thêm. Mục thành icon căn giữa; nhãn chuyển sang sr-only nên vẫn là tên trợ năng của liên kết, rê chuột thấy tooltip title là nhãn; badge neo vào góc icon. Submenu ẩn nút mở nhóm và hiện các mục con phẳng, bất kể isOpen. Mẫu này kèm thanh kéo railPlacement="inside" (nằm trong mép, không chừa 16px) và bodyPadding="compact" (p-2).'
     [htmlCode]="collapsedSidebarCode"
     [tsCode]="collapsedSidebarTs"
   >
@@ -315,11 +315,13 @@
 
   <!-- Ví dụ 1c: submenu variant="header" -->
   <app-doc-example
-    title="1c. Menu con dạng tiêu đề (variant=&quot;header&quot;)"
-    description="variant=&quot;header&quot; biến nút mở nhóm thành tiêu đề mục: chữ hoa 12px, màu nhạt, không bao giờ tô nền active — dùng khi nhóm luôn mở và chỉ để đặt tên cho các mục con. Với variant mặc định, nhóm đang MỞ không còn được tô nền; chỉ [active] (nhóm chứa trang hiện tại) mới tô. Mục con thụt vào ít hơn, có viền trái 1px."
+    title='1c. Menu con dạng tiêu đề (variant="header")'
+    description='variant="header" biến nút mở nhóm thành tiêu đề mục: chữ hoa 12px, màu nhạt, không bao giờ tô nền active — dùng khi nhóm luôn mở và chỉ để đặt tên cho các mục con. Với variant mặc định, nhóm đang MỞ không còn được tô nền; chỉ [active] (nhóm chứa trang hiện tại) mới tô. Mục con thụt vào ít hơn, có viền trái 1px.'
     [htmlCode]="submenuVariantCode"
   >
-    <div class="grid grid-cols-1 gap-4 rounded-lg border border-default bg-neutral-secondary p-6 md:grid-cols-3">
+    <div
+      class="grid grid-cols-1 gap-4 rounded-lg border border-default bg-neutral-secondary p-6 md:grid-cols-3"
+    >
       <div class="space-y-2 rounded-md border border-default bg-neutral-primary p-2">
         <p class="px-1 text-2xs font-semibold uppercase text-body-subtle">default · đang mở</p>
         <ol-sidebar-submenu label="Bài tập" icon="solar:notes-bold-duotone" [isOpen]="true">
@@ -863,6 +865,39 @@
             }
           </ng-template>
         </ol-app-nav>
+      </div>
+    </div>
+  </app-doc-example>
+
+  <app-doc-example
+    title="5c. Mở sẵn mọi nhánh và mục cha trên thanh đáy (ol-app-nav)"
+    description="[expandAll]: mọi mục cha mở sẵn, các nhánh mở/đóng độc lập (không còn luật accordion) — hợp menu ngắn, ít mục cha. [mobileParentTiles]: mục cha được lên thanh đáy mobile; chạm ô cha thì khay mở với đúng nhánh đó, chạm lần nữa thì đóng. Cả hai mặc định false."
+    [htmlCode]="appNavTreeCode"
+  >
+    <div
+      class="flex flex-wrap justify-center gap-4 rounded-lg border border-default bg-neutral-secondary p-6"
+    >
+      <div class="h-[520px]">
+        <ol-app-nav
+          class="h-full"
+          [config]="appNavTreeConfig"
+          [expandAll]="true"
+          activeId="lop-10a1"
+          (itemClick)="onAppNavItem($event)"
+        />
+      </div>
+      <div
+        class="relative h-[520px] w-[375px] max-w-full overflow-hidden rounded-lg border border-default bg-neutral-primary-soft [transform:translateZ(0)]"
+      >
+        <div class="p-4 text-sm text-body">Chạm ô "Lớp học" hoặc "Bài tập" ở thanh đáy.</div>
+        <ol-app-nav
+          layout="mobile"
+          [config]="appNavTreeConfig"
+          [mobileParentTiles]="true"
+          activeId="lop-10a1"
+          [(mobileMenuOpen)]="appNavTreeSheetOpen"
+          (itemClick)="onAppNavItem($event)"
+        />
       </div>
     </div>
   </app-doc-example>

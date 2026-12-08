@@ -26,8 +26,9 @@
 const fs = require('fs');
 const path = require('path');
 
-const LIB = 'projects/olkit/src/lib';
-const BANG_CHUAN = `${LIB}/forms/shared/field-tokens.ts`;
+const LIB = 'projects/olkit';
+const { duongMoi } = require('./olkit-duong.cjs');
+const BANG_CHUAN = `${LIB}/forms-shared/src/field-tokens.ts`;
 
 /**
  * Chín component họ form.
@@ -92,8 +93,9 @@ function docBangChuan() {
 function docNguon(duong) {
   const phan = [];
   for (const ext of ['.ts', '.html']) {
-    const p = path.join(LIB, duong + ext);
-    if (fs.existsSync(p)) phan.push(fs.readFileSync(p, 'utf8'));
+    // `duong` vẫn viết theo cây cũ `src/lib/…`; tra sang đường sau tách entry.
+    const p = duongMoi(duong + ext);
+    if (p && fs.existsSync(p)) phan.push(fs.readFileSync(p, 'utf8'));
   }
   return phan.join('\n');
 }

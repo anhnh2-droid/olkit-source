@@ -30,7 +30,7 @@ import {
   ],
   templateUrl: './rating-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ lucide_info })]
+  providers: [provideOlIcons({ lucide_info })],
 })
 export class RatingDocComponent {
   // Interactive rating values

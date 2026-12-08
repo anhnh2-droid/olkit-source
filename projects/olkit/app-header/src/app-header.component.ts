@@ -71,13 +71,14 @@ import type {
   host: { class: 'contents' },
   providers: [
     provideOlIcons({
-      'solar:arrow-left-linear': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 6l-6 6l6 6"/></svg>',
-      'solar:magnifier-linear': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="m20 20l-3-3"/></svg>',
+      'solar:arrow-left-linear':
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 6l-6 6l6 6"/></svg>',
+      'solar:magnifier-linear':
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="m20 20l-3-3"/></svg>',
     }),
   ],
 })
 export class OlAppHeader {
-
   constructor() {
     // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
     this.router = inject(Router, { optional: true });

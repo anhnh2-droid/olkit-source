@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { skipStudentOnboarding } from './onluyenv4-onboarding';
 
 /**
  * KIỂM THỬ TOÀN DIỆN: CÁC ỨNG DỤNG MẪU THỰC TẾ (DEMO APPS & USER FLOWS)
@@ -179,6 +180,8 @@ test.describe('2. Kiểm thử Màn hình Đăng nhập SSO (/onluyenv4/login)',
 
 test.describe('3. Kiểm thử Layout Ứng dụng Toàn diện (/onluyenv4)', () => {
   test.beforeEach(async ({ page }) => {
+    // Khối này kiểm KHUNG: tắt pop-up hướng dẫn tự mở ở trang chủ học sinh.
+    await skipStudentOnboarding(page);
     await page.goto('/onluyenv4', { waitUntil: 'networkidle' });
   });
 
@@ -214,8 +217,8 @@ test.describe('3. Kiểm thử Layout Ứng dụng Toàn diện (/onluyenv4)', (
     expect(expandedWidth).toBe('270px');
   });
 
-  test('chuông thông báo: mở dropdown, đánh dấu đã đọc từng mục và tất cả', async ({ page }) => {
-    const bellBtn = page.locator('header button[aria-label=\"Thông báo\"]').first();
+  test('chuông thông báo: mở dropdown, bấm một tin chưa đọc thì số đếm giảm', async ({ page }) => {
+    const bellBtn = page.locator('header button[aria-label="Thông báo"]').first();
     await expect(bellBtn).toBeVisible();
 
     // Huy hiệu số thông báo chưa đọc
@@ -224,54 +227,43 @@ test.describe('3. Kiểm thử Layout Ứng dụng Toàn diện (/onluyenv4)', (
     const initialCount = parseInt((await badge.textContent())?.trim() ?? '0', 10);
     expect(initialCount).toBeGreaterThan(0);
 
-    // 1. Mở danh sách thông báo
     await bellBtn.click();
-    await page.waitForTimeout(300);
 
-    // Neo vào NỘI DUNG panel, không neo vào tổ tiên.
-    //
-    // Hai điều làm selector cũ (`ol-dropdown .p-1` + `.first()`) hỏng:
-    //   · panel dùng `appendTo=\"body\"` nên nó nằm trong
-    //     `div.ol-overlay-container` ở `<body>`, KHÔNG còn trong `ol-dropdown`
-    //     lẫn `<header>` — mọi selector neo vào tổ tiên đều trượt;
-    //   · từ 2026-09-25 nút chuỗi ngày học là `ol-dropdown` đứng TRƯỚC chuông,
-    //     nên `.first()` trỏ nhầm sang nó.
-    const notificationDropdown = page
-      .locator('.ol-overlay-container .p-1')
-      .filter({ has: page.getByText('Thông báo', { exact: true }) });
-    await expect(notificationDropdown).toBeVisible();
+    // Neo vào NỘI DUNG panel, không neo vào tổ tiên: panel dùng
+    // `appendTo="body"` nên nằm trong `div.ol-overlay-container` ở `<body>`,
+    // không còn trong `<header>`. Từ 2026-09-25 nút chuỗi ngày học cũng là
+    // `ol-dropdown` đứng trước chuông, nên lọc theo tiêu đề "Thông báo".
+    const panel = page
+      .locator('.ol-overlay-container [role=menu]')
+      .filter({ has: page.getByRole('heading', { name: 'Thông báo', exact: true }) });
+    await expect(panel).toBeVisible();
 
-    // 2. Đánh dấu tất cả đã đọc
-    const markAllBtn = notificationDropdown.getByRole('button', { name: 'Đánh dấu đã đọc' });
-    if (await markAllBtn.isVisible()) {
-      await markAllBtn.click();
-      await page.waitForTimeout(300);
+    // Bản thiết kế mới (headerbar.html) bỏ nút "Đánh dấu tất cả": bấm từng tin
+    // là đánh dấu đã đọc tin đó. Tin chưa đọc có chấm tròn bên phải tiêu đề.
+    const unread = panel.locator('li button').filter({ has: page.locator('span.rounded-full') });
+    expect(await unread.count()).toBe(initialCount);
+    await unread.first().click();
 
-      // Badge đếm chưa đọc biến mất
-      await expect(badge).toBeHidden();
-    }
+    if (initialCount === 1) await expect(badge).toBeHidden();
+    else await expect(badge).toHaveText(String(initialCount - 1));
   });
 
-  test('nút chuyển đổi chế độ tối/sáng trong ứng dụng', async ({ page }) => {
-    const themeBtn = page.locator('header button[aria-label*=\"chế độ\"]').first();
-    await expect(themeBtn).toBeVisible();
+  test('giao diện Sáng / Tối trong menu tài khoản đổi lớp dark', async ({ page }) => {
+    // Nút sáng/tối ở thanh trên đã bỏ từ 2026-10-06 (5333e675): bộ chọn
+    // Sáng / Tối / Hệ thống nằm trong popup tài khoản ở cuối menu trái.
+    await page.locator('ol-app-nav button', { hasText: 'Nguyễn Nhật Linh' }).first().click();
+    const dark = page.getByRole('button', { name: 'Tối', exact: true });
+    const light = page.getByRole('button', { name: 'Sáng', exact: true });
+    await expect(dark).toBeVisible();
 
-    const isInitiallyDark = await page.evaluate(() =>
-      document.documentElement.classList.contains('dark'),
-    );
+    const isDark = () => page.evaluate(() => document.documentElement.classList.contains('dark'));
 
-    // Click đổi chế độ
-    await themeBtn.click();
-    await page.waitForTimeout(200);
+    await dark.click();
+    await expect.poll(isDark).toBe(true);
+    await expect(dark).toHaveAttribute('aria-pressed', 'true');
 
-    const isAfterClickDark = await page.evaluate(() =>
-      document.documentElement.classList.contains('dark'),
-    );
-    expect(isAfterClickDark).toBe(!isInitiallyDark);
-
-    // Hoàn nguyên lại
-    await themeBtn.click();
-    await page.waitForTimeout(200);
+    await light.click();
+    await expect.poll(isDark).toBe(false);
   });
 
   test('chọn mục trong menu bên trái cập nhật tiêu đề trang đang chọn', async ({ page }) => {

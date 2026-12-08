@@ -7,6 +7,14 @@ import { test, expect } from '@playwright/test';
  */
 const GAP_X = 12; // gap-x-3 giữa cột nhãn và ô
 
+/**
+ * Đo ở 1440px — cỡ thiết kế 100%. Từ 2026-12-01 `src/styles.css` thu font gốc
+ * về 85% dưới 1280px và tăng dần tới 16px ở 1440px; ở 1280 (viewport mặc định
+ * của project `Desktop Chrome`) `gap-x-3` chỉ còn 10,2px và ô lệch 2px so với
+ * số cố định ở trên dù bố cục vẫn đúng.
+ */
+test.use({ viewport: { width: 1440, height: 900 } });
+
 const measure = (page: import('@playwright/test').Page) =>
   page.locator('[data-testid="label-beside-demo"]').evaluate((root) => {
     const rootLeft = root.getBoundingClientRect().left;

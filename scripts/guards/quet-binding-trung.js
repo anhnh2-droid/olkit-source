@@ -1,6 +1,7 @@
 // Quét [class.X] trùng tên trong CÙNG một thẻ mở — Angular gộp, cái sau thắng.
 const fs = require('fs'),
   path = require('path');
+const { fileLib } = require('../olkit-duong.cjs');
 function walk(d, out = []) {
   for (const f of fs.readdirSync(d)) {
     const p = path.join(d, f);
@@ -10,7 +11,7 @@ function walk(d, out = []) {
   }
   return out;
 }
-const files = [...walk('projects/olkit/src/lib'), ...walk('src/app')];
+const files = [...fileLib(), ...walk('src/app')];
 let tong = 0;
 const ketqua = [];
 for (const f of files) {

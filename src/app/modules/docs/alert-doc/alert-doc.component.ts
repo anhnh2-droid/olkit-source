@@ -3,7 +3,7 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlAlert } from '@edmicro/olkit/alert'
+import { OlAlert } from '@edmicro/olkit/alert';
 import { OlButton } from '@edmicro/olkit/button';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
@@ -37,7 +37,7 @@ import {
   ],
   templateUrl: './alert-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ lucide_info })]
+  providers: [provideOlIcons({ lucide_info })],
 })
 export class AlertDocComponent {
   /**

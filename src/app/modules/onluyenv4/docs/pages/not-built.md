@@ -68,6 +68,9 @@ Cả bảng ở mục 1.
 `e2e/all-pages-health.spec.ts` mở mọi route cấp một đọc từ
 `onluyenv4.routes.ts`. Route con (`reports/students/:studentId`,
 `reports/assignments/:assignmentId/grading`) không nằm trong vòng quét.
+Trang có `app-placeholder-page` không bị đòi "nội dung > 100 ký tự" (placeholder
+chỉ ~43 ký tự): bộ rà đòi tên màn (`p` đầu của `ol-empty`) và câu "đang được
+xây dựng". Đổi câu mô tả ở mục 4 thì sửa luôn chuỗi trong bộ rà.
 
 `shared/components/placeholder-page/placeholder-page.spec.ts`: tên màn lấy
 từ `data.title`, thiếu thì về "Đang xây dựng".

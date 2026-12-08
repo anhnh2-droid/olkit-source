@@ -6,7 +6,7 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlAccordion, OlAccordionItem } from '@edmicro/olkit/accordion'
+import { OlAccordion, OlAccordionItem } from '@edmicro/olkit/accordion';
 import { OlButton } from '@edmicro/olkit/button';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
@@ -35,7 +35,7 @@ import {
   ],
   templateUrl: './accordion-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ lucide_info })]
+  providers: [provideOlIcons({ lucide_info })],
 })
 export class AccordionDocComponent {
   // ── Sự kiện bung/thu — tải nội dung lười ─────────────────────────

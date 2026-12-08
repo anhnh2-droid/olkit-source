@@ -31,12 +31,7 @@ import { clearOverlayContainer, queryAllOverlay } from '../../core/src/testing/o
   imports: [OlTimepicker],
   template: `
     <button type="button" id="ngoai">Ngoài</button>
-    <ol-timepicker
-      label="Giờ học"
-      [appendTo]="appendTo()"
-      [showPresets]="true"
-      [(value)]="val"
-    />
+    <ol-timepicker label="Giờ học" [appendTo]="appendTo()" [showPresets]="true" [(value)]="val" />
   `,
 })
 class Host {

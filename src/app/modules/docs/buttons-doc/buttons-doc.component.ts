@@ -4,7 +4,12 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { OlButton, ButtonColor, ButtonSize, OlDownloadAppButton } from '@edmicro/olkit/button';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
-import { lucide_file_text, lucide_info, lucide_plus, lucide_shield_check } from '@edmicro/olkit-icons/lucide';
+import {
+  lucide_file_text,
+  lucide_info,
+  lucide_plus,
+  lucide_shield_check,
+} from '@edmicro/olkit-icons/lucide';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
@@ -34,7 +39,7 @@ import {
   ],
   templateUrl: './buttons-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ lucide_file_text, lucide_info, lucide_plus, lucide_shield_check })]
+  providers: [provideOlIcons({ lucide_file_text, lucide_info, lucide_plus, lucide_shield_check })],
 })
 export class ButtonsDocComponent {
   // ── Sự kiện bấm ──────────────────────────────────────────────────
@@ -417,7 +422,7 @@ export class InteractiveButtonDemoComponent {
 
 <!-- Nút icon VUÔNG bo góc 12px: pill="false" + iconOnly="true" -->
 <ol-button [pill]="false" [iconOnly]="true" size="base" color="secondary" ariaLabel="Tìm kiếm">
-  <ol-icon name="magnifier" size="base" />
+  <ol-icon name="magnifer" size="base" />
 </ol-button>
 
 <!-- Các size khác: xs(32×32) sm(36×36) l(44×44) xl(48×48) -->
@@ -444,7 +449,7 @@ import { OlButton } from '@edmicro/olkit/button';
 
     <!-- Icon vuông bo góc 12px: pill="false" + iconOnly="true" -->
     <ol-button [pill]="false" [iconOnly]="true" size="base" color="secondary" ariaLabel="Tìm kiếm">
-      <ol-icon name="magnifier" size="base" />
+      <ol-icon name="magnifer" size="base" />
     </ol-button>
   \`,
 })

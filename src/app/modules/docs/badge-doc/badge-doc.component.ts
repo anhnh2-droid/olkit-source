@@ -33,7 +33,7 @@ import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/do
   ],
   templateUrl: './badge-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ lucide_info })]
+  providers: [provideOlIcons({ lucide_info })],
 })
 export class BadgeDocComponent {
   /**

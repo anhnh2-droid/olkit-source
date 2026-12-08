@@ -589,8 +589,7 @@ describe('OlAppNav — nhóm, menu con, khe đầu/chân', () => {
 
     describe('mobileParentTiles — mục cha lên thanh đáy, chạm thì mở khay ở nhánh đó', () => {
       const bar = () => el().querySelector('nav[aria-label="Điều hướng chính"]') as HTMLElement;
-      const tile = (label: string) =>
-        bar().querySelector<HTMLElement>(`[aria-label="${label}"]`)!;
+      const tile = (label: string) => bar().querySelector<HTMLElement>(`[aria-label="${label}"]`)!;
       const sheet = () => el().querySelector('[role="dialog"]') as HTMLElement | null;
 
       beforeEach(() => {
@@ -602,7 +601,12 @@ describe('OlAppNav — nhóm, menu con, khe đầu/chân', () => {
         const labels = [...bar().querySelectorAll('[aria-label]')].map((e) =>
           e.getAttribute('aria-label'),
         );
-        expect(labels).toEqual(['Quản lý tài khoản', 'Thời khoá biểu', 'Báo cáo', 'Quản lý kỳ thi']);
+        expect(labels).toEqual([
+          'Quản lý tài khoản',
+          'Thời khoá biểu',
+          'Báo cáo',
+          'Quản lý kỳ thi',
+        ]);
         expect(tile('Báo cáo').tagName).toBe('BUTTON');
         expect(tile('Thời khoá biểu').tagName).toBe('A');
       });

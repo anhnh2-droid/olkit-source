@@ -72,6 +72,10 @@ test.describe('1. Kiểm thử Thành phần Nút bấm (ol-button)', () => {
   test('kiểm tra thang kích thước chiều cao (xs: 28px, sm: 36px, base: 40px, l/lg: 48px, xl: 52px)', async ({
     page,
   }) => {
+    // Đo ở 1440px: từ 2026-12-01 `src/styles.css` thu font gốc về 85% (13,6px)
+    // dưới 1280px và tăng dần tới 16px ở 1440px. Viewport mặc định của project
+    // `Desktop Chrome` là 1280 nên `h-12` chỉ còn 40,8px — số Figma là ở 100%.
+    await page.setViewportSize({ width: 1440, height: 900 });
     const buttons = page.locator('ol-button button');
     const count = await buttons.count();
     expect(count).toBeGreaterThan(10);

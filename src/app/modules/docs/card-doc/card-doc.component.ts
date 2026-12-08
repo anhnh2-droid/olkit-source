@@ -3,10 +3,16 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlAvatar } from '@edmicro/olkit/avatar'
-import { OlBadge } from '@edmicro/olkit/badge'
-import { OlButton, OlDownloadAppButton } from '@edmicro/olkit/button'
-import { OlCard, type CardVariant, type CardPadding, type CardShadow, type CardRadius } from '@edmicro/olkit/card';
+import { OlAvatar } from '@edmicro/olkit/avatar';
+import { OlBadge } from '@edmicro/olkit/badge';
+import { OlButton, OlDownloadAppButton } from '@edmicro/olkit/button';
+import {
+  OlCard,
+  type CardVariant,
+  type CardPadding,
+  type CardShadow,
+  type CardRadius,
+} from '@edmicro/olkit/card';
 import { OlIcon, OlIconShape, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
@@ -42,7 +48,7 @@ import {
   ],
   templateUrl: './card-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ lucide_info })]
+  providers: [provideOlIcons({ lucide_info })],
 })
 export class CardDocComponent {
   /**

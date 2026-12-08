@@ -36,7 +36,7 @@ const fs = require('fs');
 const path = require('path');
 
 const GOC = path.join(__dirname, '..');
-const LIB = path.join(GOC, 'projects/olkit/src/lib');
+const LIB = path.join(GOC, 'projects/olkit');
 const DOCS = path.join(GOC, 'src/app/modules/docs');
 
 // ── đọc API thật của lib ─────────────────────────────────────────────

@@ -18,7 +18,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const GOC = path.join(__dirname, '..', 'projects', 'olkit', 'src', 'lib');
+const GOC = path.join(__dirname, '..', 'projects', 'olkit');
 
 /** Bậc số còn được phép, kèm lý do. Giảm được thì hạ xuống, đừng nâng lên. */
 const NGUONG = {
@@ -28,7 +28,6 @@ const NGUONG = {
   button: [8, 'nhánh outline của dark và light — chưa bind token trong Figma'],
   'speed-dial': [21, 'Figma không có trục màu cho component này'],
   banner: [2, 'warning/dark/gradient ngoài Figma'],
-  forms: [1, 'vòng focus + nền disabled của tag-input, ngoài Figma'],
   jumbotron: [3, 'gradient và biến thể light/dark ngoài Figma'],
   spinner: [2, 'bốn màu trạng thái; Figma chỉ có trục Size và Track'],
   carousel: [2, 'nút trắng mờ nằm trên ảnh; Figma vẽ nền xám đặc'],

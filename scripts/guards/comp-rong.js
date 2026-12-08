@@ -1,6 +1,7 @@
 // Component rỗng / chưa làm xong trong lib
 const fs = require('fs'),
   path = require('path');
+const { fileLib } = require('../olkit-duong.cjs');
 function walk(d, re, out = []) {
   for (const f of fs.readdirSync(d)) {
     const p = path.join(d, f);
@@ -11,7 +12,7 @@ function walk(d, re, out = []) {
   return out;
 }
 const nghi = [];
-for (const f of walk('projects/olkit/src/lib', /\.component\.ts$/)) {
+for (const f of fileLib(/\.component\.ts$/)) {
   const ts = fs.readFileSync(f, 'utf8');
   const sel = (ts.match(/selector:\s*'([^']+)'/) || [])[1];
   if (!sel) continue;
@@ -31,7 +32,7 @@ for (const f of walk('projects/olkit/src/lib', /\.component\.ts$/)) {
   if (todo || htmlNgan < 60 || (thanRong.length < 80 && soInput <= 1)) {
     nghi.push({
       sel,
-      file: f.replace('projects/olkit/src/lib/', ''),
+      file: f.replace('projects/olkit/', ''),
       soDongTs: soDong,
       htmlKyTu: htmlNgan,
       soInput,
@@ -43,7 +44,7 @@ console.log(
   'Component nghi chưa hoàn thiện:',
   nghi.length,
   '/ tổng',
-  walk('projects/olkit/src/lib', /\.component\.ts$/).length,
+  fileLib(/\.component\.ts$/).length,
 );
 console.log('\nselector\tfile\tdòng.ts\tký tự html\tsố input\tghi chú');
 for (const n of nghi.sort((a, b) => a.htmlKyTu - b.htmlKyTu))

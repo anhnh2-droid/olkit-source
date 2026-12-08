@@ -1,338 +1,338 @@
 [
-    {
-        "Component":  "accordion-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\accordion-doc",
-        "Icons":  "info, layers",
-        "IconCount":  2
-    },
-    {
-        "Component":  "alert-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\alert-doc",
-        "Icons":  "info, layers, star",
-        "IconCount":  3
-    },
-    {
-        "Component":  "app-header-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\app-header-doc",
-        "Icons":  "solar:bell-bold-duotone",
-        "IconCount":  1
-    },
-    {
-        "Component":  "autocomplete-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\autocomplete-doc",
-        "Icons":  "info, layers",
-        "IconCount":  2
-    },
-    {
-        "Component":  "avatar-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\avatar-doc",
-        "Icons":  "CÃ´ Bonnie Green, info, LÃª HoÃ ng Lan, layers, NgÃ´ HoÃ ng Giang, Tráº§n Minh Nháº­t",
-        "IconCount":  6
-    },
-    {
-        "Component":  "badge-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\badge-doc",
-        "Icons":  "info, layers",
-        "IconCount":  2
-    },
-    {
-        "Component":  "banner-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\banner-doc",
-        "Icons":  "info, layers, notification-unread",
-        "IconCount":  3
-    },
-    {
-        "Component":  "blocks-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\blocks-doc",
-        "Icons":  "arrow-up, chart-bar, check-circle, document-text, folder, menu-dots, photo, users-group-rounded",
-        "IconCount":  8
-    },
-    {
-        "Component":  "bottom-nav-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\bottom-nav-doc",
-        "Icons":  "add-circle, audio, book, bookmark, chart-bar, chat-line, chat-round, chevron-left, chevron-right, clock, cog, document, file, file-smile, forward, home, home-smile, info, info-circle, layers, list, maximize, microphone, notebook, phone, plus, refresh, shuffle, user, user-circle, users, video, wallet",
-        "IconCount":  33
-    },
-    {
-        "Component":  "breadcrumb-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\breadcrumb-doc",
-        "Icons":  "chevron-down, chevron-left, chevron-right, code-file, database, home, info, layers, monitor",
-        "IconCount":  9
-    },
-    {
-        "Component":  "button-group-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\button-group-doc",
-        "Icons":  "bookmark, chevron-down, chevron-left, chevron-right, download, file-text, info, layers, mail, menu-dots, minus, plus, qr-code",
-        "IconCount":  13
-    },
-    {
-        "Component":  "buttons-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\buttons-doc",
-        "Icons":  "arrow-down, arrow-left, arrow-right, close-circle, document-text, heart, info, layers, maximize, plus, refresh, shield-check",
-        "IconCount":  12
-    },
-    {
-        "Component":  "card-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\card-doc",
-        "Icons":  "download, info, layers, user, widget",
-        "IconCount":  5
-    },
-    {
-        "Component":  "carousel-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\carousel-doc",
-        "Icons":  "info, layers, photo",
-        "IconCount":  3
-    },
-    {
-        "Component":  "chart-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\chart-doc",
-        "Icons":  "chart-bar, info, layers",
-        "IconCount":  3
-    },
-    {
-        "Component":  "chat-bubble-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\chat-bubble-doc",
-        "Icons":  "chat, info, layers, sparkles",
-        "IconCount":  4
-    },
-    {
-        "Component":  "checkbox-radio-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\checkbox-radio-doc",
-        "Icons":  "examLevel, info, layers, mainSubject, mentorUser, mon-hoc, mynaui:box, mynaui:store, planPricing, radioSizeDemo, ruler, shipping, star, subject-card, teacher, userRole",
-        "IconCount":  16
-    },
-    {
-        "Component":  "clipboard-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\clipboard-doc",
-        "Icons":  "info, layers",
-        "IconCount":  2
-    },
-    {
-        "Component":  "collapse-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\collapse-doc",
-        "Icons":  "info, layers",
-        "IconCount":  2
-    },
-    {
-        "Component":  "colors-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\colors-doc",
-        "Icons":  "check",
-        "IconCount":  1
-    },
-    {
-        "Component":  "dashboard-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\dashboard-doc",
-        "Icons":  "arrow-right, palette, tuning-4",
-        "IconCount":  3
-    },
-    {
-        "Component":  "datepicker-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\datepicker-doc",
-        "Icons":  "info, layers",
-        "IconCount":  2
-    },
-    {
-        "Component":  "device-mockup-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\device-mockup-doc",
-        "Icons":  "info, layers, monitor, square-academic-cap",
-        "IconCount":  4
-    },
-    {
-        "Component":  "drawer-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\drawer-doc",
-        "Icons":  "info, layers",
-        "IconCount":  2
-    },
-    {
-        "Component":  "dropdown-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\dropdown-doc",
-        "Icons":  "arrow-right, bell, book-open, calendar, chart-pie, chat-square, check-circle, chevron-down, cog, credit-card, document-text, dots-vertical, download, export, eye, file-text, folder, globe, headphones, info, layers, letter, letter-bold, link, list, lock, logout, mail, menu-dots, moon, palette, pen, pencil, plus, question-circle, rocket, settings, solar:copy-linear, trash, user, users-group-rounded, x",
-        "IconCount":  42
-    },
-    {
-        "Component":  "file-upload-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\file-upload-doc",
-        "Icons":  "solar:magic-stick-3-bold-duotone, solar:play-linear",
-        "IconCount":  2
-    },
-    {
-        "Component":  "floating-matrix",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\floating-label-doc",
-        "Icons":  "solar:user-linear",
-        "IconCount":  1
-    },
-    {
-        "Component":  "footer-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\footer-doc",
-        "Icons":  "info, layers",
-        "IconCount":  2
-    },
-    {
-        "Component":  "forms-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\forms-doc",
-        "Icons":  "book, chevron-down, close-circle, document-text, info, layers, letter, lucide:arrow-right, magnifer, minus, mynaui:google, plus",
-        "IconCount":  12
-    },
-    {
-        "Component":  "gallery-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\gallery-doc",
-        "Icons":  "info, layers, photo",
-        "IconCount":  3
-    },
-    {
-        "Component":  "getting-started-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\getting-started-doc",
-        "Icons":  "check-circle",
-        "IconCount":  1
-    },
-    {
-        "Component":  "icon-shape-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\icon-shape-doc",
-        "Icons":  "{{ selectedIcon() }}, bell, bookmark, chart-bar, check, clock, document, download, folder, info, layers, play, shield-check, star, user, widget",
-        "IconCount":  16
-    },
-    {
-        "Component":  "jumbotron-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\jumbotron-doc",
-        "Icons":  "info, layers, photo, star",
-        "IconCount":  4
-    },
-    {
-        "Component":  "kbd-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\kbd-doc",
-        "Icons":  "info, layers",
-        "IconCount":  2
-    },
-    {
-        "Component":  "list-group-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\list-group-doc",
-        "Icons":  "alt-arrow-right, arrow-right, bell, book, chat, document, document-text, inbox, info, layers, lock, pencil, play, star, users-group-rounded",
-        "IconCount":  15
-    },
-    {
-        "Component":  "modal-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\modal-doc",
-        "Icons":  "info, layers, notebook",
-        "IconCount":  3
-    },
-    {
-        "Component":  "navbar-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\navbar-doc",
-        "Icons":  "bell, book, book-open, chevron-down, document-text, globe, home, inbox, info, layers, menu, monitor, moon, pencil, phone, search, solar:alt-arrow-down-linear, solar:bell-linear, solar:calendar-linear, solar:clipboard-check-linear, solar:home-2-linear, solar:lock-password-linear, solar:logout-2-linear, solar:question-circle-linear, solar:settings-linear, solar:user-circle-linear, solar:user-linear, sparkles, square-academic-cap, users",
-        "IconCount":  30
-    },
-    {
-        "Component":  "pagination-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\pagination-doc",
-        "Icons":  "info, layers, monitor",
-        "IconCount":  3
-    },
-    {
-        "Component":  "popover-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\popover-doc",
-        "Icons":  "info, layers",
-        "IconCount":  2
-    },
-    {
-        "Component":  "progress-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\progress-doc",
-        "Icons":  "chart-bar, info, layers",
-        "IconCount":  3
-    },
-    {
-        "Component":  "range-slider-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\range-slider-doc",
-        "Icons":  "info, layers, lucide:type",
-        "IconCount":  3
-    },
-    {
-        "Component":  "rating-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\rating-doc",
-        "Icons":  "chatLuongBaiGiang, info, layers",
-        "IconCount":  3
-    },
-    {
-        "Component":  "sidebar-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\sidebar-doc",
-        "Icons":  "alt-arrow-right, book, bookmark, calculator, chart-bar, chart-pie, check-circle, chevron-down, cog, database, folder, globe, headphones, home, home-smile, inbox, info, info-circle, layers, notebook, question-circle, search, shopping-bag, sort, store, user-circle, users-group, wallet, widget",
-        "IconCount":  29
-    },
-    {
-        "Component":  "skeleton-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\skeleton-doc",
-        "Icons":  "info, layers",
-        "IconCount":  2
-    },
-    {
-        "Component":  "speed-dial-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\speed-dial-doc",
-        "Icons":  "bookmark, document-text, download, info, layers, mynaui:share, plus, printer, screen-share",
-        "IconCount":  9
-    },
-    {
-        "Component":  "spinner-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\spinner-doc",
-        "Icons":  "info, layers",
-        "IconCount":  2
-    },
-    {
-        "Component":  "stepper-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\stepper-doc",
-        "Icons":  "check, check-circle, chevron-left, chevron-right, clock, credit-card, document-text, info, layers, lock, user, user-id",
-        "IconCount":  12
-    },
-    {
-        "Component":  "table-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\table-doc",
-        "Icons":  "calendar, chevron-down, document-text, edit, filter, info, layers, plus, search, trash",
-        "IconCount":  10
-    },
-    {
-        "Component":  "tabs-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\tabs-doc",
-        "Icons":  "book, check-circle, cog, document-text, download, headphones, home, info, layers, monitor, user-circle",
-        "IconCount":  11
-    },
-    {
-        "Component":  "timeline-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\timeline-doc",
-        "Icons":  "clock, info, layers",
-        "IconCount":  3
-    },
-    {
-        "Component":  "timepicker-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\timepicker-doc",
-        "Icons":  "arrow-right, chevron-down, info, layers, mynaui:chevron-up",
-        "IconCount":  5
-    },
-    {
-        "Component":  "toast-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\toast-doc",
-        "Icons":  "danger-triangle, info, layers, user",
-        "IconCount":  4
-    },
-    {
-        "Component":  "toggle-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\toggle-doc",
-        "Icons":  "info, layers",
-        "IconCount":  2
-    },
-    {
-        "Component":  "tooltip-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\tooltip-doc",
-        "Icons":  "info, layers, trash",
-        "IconCount":  3
-    },
-    {
-        "Component":  "tree-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\tree-doc",
-        "Icons":  "check-circle, inbox, info, layers, pen, trash",
-        "IconCount":  6
-    },
-    {
-        "Component":  "utilities-doc",
-        "ComponentDir":  "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\utilities-doc",
-        "Icons":  "danger-triangle, inbox, info, layers",
-        "IconCount":  4
-    }
+  {
+    "Component": "accordion-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\accordion-doc",
+    "Icons": "info, layers",
+    "IconCount": 2
+  },
+  {
+    "Component": "alert-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\alert-doc",
+    "Icons": "info, layers, star",
+    "IconCount": 3
+  },
+  {
+    "Component": "app-header-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\app-header-doc",
+    "Icons": "solar:bell-bold-duotone",
+    "IconCount": 1
+  },
+  {
+    "Component": "autocomplete-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\autocomplete-doc",
+    "Icons": "info, layers",
+    "IconCount": 2
+  },
+  {
+    "Component": "avatar-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\avatar-doc",
+    "Icons": "CÃ´ Bonnie Green, info, LÃª HoÃ ng Lan, layers, NgÃ´ HoÃ ng Giang, Tráº§n Minh Nháº­t",
+    "IconCount": 6
+  },
+  {
+    "Component": "badge-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\badge-doc",
+    "Icons": "info, layers",
+    "IconCount": 2
+  },
+  {
+    "Component": "banner-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\banner-doc",
+    "Icons": "info, layers, notification-unread",
+    "IconCount": 3
+  },
+  {
+    "Component": "blocks-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\blocks-doc",
+    "Icons": "arrow-up, chart-bar, check-circle, document-text, folder, menu-dots, photo, users-group-rounded",
+    "IconCount": 8
+  },
+  {
+    "Component": "bottom-nav-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\bottom-nav-doc",
+    "Icons": "add-circle, audio, book, bookmark, chart-bar, chat-line, chat-round, chevron-left, chevron-right, clock, cog, document, file, file-smile, forward, home, home-smile, info, info-circle, layers, list, maximize, microphone, notebook, phone, plus, refresh, shuffle, user, user-circle, users, video, wallet",
+    "IconCount": 33
+  },
+  {
+    "Component": "breadcrumb-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\breadcrumb-doc",
+    "Icons": "chevron-down, chevron-left, chevron-right, code-file, database, home, info, layers, monitor",
+    "IconCount": 9
+  },
+  {
+    "Component": "button-group-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\button-group-doc",
+    "Icons": "bookmark, chevron-down, chevron-left, chevron-right, download, file-text, info, layers, mail, menu-dots, minus, plus, qr-code",
+    "IconCount": 13
+  },
+  {
+    "Component": "buttons-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\buttons-doc",
+    "Icons": "arrow-down, arrow-left, arrow-right, close-circle, document-text, heart, info, layers, maximize, plus, refresh, shield-check",
+    "IconCount": 12
+  },
+  {
+    "Component": "card-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\card-doc",
+    "Icons": "download, info, layers, user, widget",
+    "IconCount": 5
+  },
+  {
+    "Component": "carousel-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\carousel-doc",
+    "Icons": "info, layers, photo",
+    "IconCount": 3
+  },
+  {
+    "Component": "chart-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\chart-doc",
+    "Icons": "chart-bar, info, layers",
+    "IconCount": 3
+  },
+  {
+    "Component": "chat-bubble-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\chat-bubble-doc",
+    "Icons": "chat, info, layers, sparkles",
+    "IconCount": 4
+  },
+  {
+    "Component": "checkbox-radio-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\checkbox-radio-doc",
+    "Icons": "examLevel, info, layers, mainSubject, mentorUser, mon-hoc, mynaui:box, mynaui:store, planPricing, radioSizeDemo, ruler, shipping, star, subject-card, teacher, userRole",
+    "IconCount": 16
+  },
+  {
+    "Component": "clipboard-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\clipboard-doc",
+    "Icons": "info, layers",
+    "IconCount": 2
+  },
+  {
+    "Component": "collapse-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\collapse-doc",
+    "Icons": "info, layers",
+    "IconCount": 2
+  },
+  {
+    "Component": "colors-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\colors-doc",
+    "Icons": "check",
+    "IconCount": 1
+  },
+  {
+    "Component": "dashboard-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\dashboard-doc",
+    "Icons": "arrow-right, palette, tuning-4",
+    "IconCount": 3
+  },
+  {
+    "Component": "datepicker-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\datepicker-doc",
+    "Icons": "info, layers",
+    "IconCount": 2
+  },
+  {
+    "Component": "device-mockup-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\device-mockup-doc",
+    "Icons": "info, layers, monitor, square-academic-cap",
+    "IconCount": 4
+  },
+  {
+    "Component": "drawer-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\drawer-doc",
+    "Icons": "info, layers",
+    "IconCount": 2
+  },
+  {
+    "Component": "dropdown-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\dropdown-doc",
+    "Icons": "arrow-right, bell, book-open, calendar, chart-pie, chat-square, check-circle, chevron-down, cog, credit-card, document-text, dots-vertical, download, export, eye, file-text, folder, globe, headphones, info, layers, letter, letter-bold, link, list, lock, logout, mail, menu-dots, moon, palette, pen, pencil, plus, question-circle, rocket, settings, solar:copy-linear, trash, user, users-group-rounded, x",
+    "IconCount": 42
+  },
+  {
+    "Component": "file-upload-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\file-upload-doc",
+    "Icons": "solar:magic-stick-3-bold-duotone, solar:play-linear",
+    "IconCount": 2
+  },
+  {
+    "Component": "floating-matrix",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\floating-label-doc",
+    "Icons": "solar:user-linear",
+    "IconCount": 1
+  },
+  {
+    "Component": "footer-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\footer-doc",
+    "Icons": "info, layers",
+    "IconCount": 2
+  },
+  {
+    "Component": "forms-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\forms-doc",
+    "Icons": "book, chevron-down, close-circle, document-text, info, layers, letter, lucide:arrow-right, magnifer, minus, mynaui:google, plus",
+    "IconCount": 12
+  },
+  {
+    "Component": "gallery-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\gallery-doc",
+    "Icons": "info, layers, photo",
+    "IconCount": 3
+  },
+  {
+    "Component": "getting-started-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\getting-started-doc",
+    "Icons": "check-circle",
+    "IconCount": 1
+  },
+  {
+    "Component": "icon-shape-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\icon-shape-doc",
+    "Icons": "{{ selectedIcon() }}, bell, bookmark, chart-bar, check, clock, document, download, folder, info, layers, play, shield-check, star, user, widget",
+    "IconCount": 16
+  },
+  {
+    "Component": "jumbotron-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\jumbotron-doc",
+    "Icons": "info, layers, photo, star",
+    "IconCount": 4
+  },
+  {
+    "Component": "kbd-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\kbd-doc",
+    "Icons": "info, layers",
+    "IconCount": 2
+  },
+  {
+    "Component": "list-group-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\list-group-doc",
+    "Icons": "alt-arrow-right, arrow-right, bell, book, chat, document, document-text, inbox, info, layers, lock, pencil, play, star, users-group-rounded",
+    "IconCount": 15
+  },
+  {
+    "Component": "modal-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\modal-doc",
+    "Icons": "info, layers, notebook",
+    "IconCount": 3
+  },
+  {
+    "Component": "navbar-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\navbar-doc",
+    "Icons": "bell, book, book-open, chevron-down, document-text, globe, home, inbox, info, layers, menu, monitor, moon, pencil, phone, search, solar:alt-arrow-down-linear, solar:bell-linear, solar:calendar-linear, solar:clipboard-check-linear, solar:home-2-linear, solar:lock-password-linear, solar:logout-2-linear, solar:question-circle-linear, solar:settings-linear, solar:user-circle-linear, solar:user-linear, sparkles, square-academic-cap, users",
+    "IconCount": 30
+  },
+  {
+    "Component": "pagination-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\pagination-doc",
+    "Icons": "info, layers, monitor",
+    "IconCount": 3
+  },
+  {
+    "Component": "popover-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\popover-doc",
+    "Icons": "info, layers",
+    "IconCount": 2
+  },
+  {
+    "Component": "progress-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\progress-doc",
+    "Icons": "chart-bar, info, layers",
+    "IconCount": 3
+  },
+  {
+    "Component": "range-slider-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\range-slider-doc",
+    "Icons": "info, layers, lucide:type",
+    "IconCount": 3
+  },
+  {
+    "Component": "rating-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\rating-doc",
+    "Icons": "chatLuongBaiGiang, info, layers",
+    "IconCount": 3
+  },
+  {
+    "Component": "sidebar-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\sidebar-doc",
+    "Icons": "alt-arrow-right, book, bookmark, calculator, chart-bar, chart-pie, check-circle, chevron-down, cog, database, folder, globe, headphones, home, home-smile, inbox, info, info-circle, layers, notebook, question-circle, search, shopping-bag, sort, store, user-circle, users-group, wallet, widget",
+    "IconCount": 29
+  },
+  {
+    "Component": "skeleton-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\skeleton-doc",
+    "Icons": "info, layers",
+    "IconCount": 2
+  },
+  {
+    "Component": "speed-dial-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\speed-dial-doc",
+    "Icons": "bookmark, document-text, download, info, layers, mynaui:share, plus, printer, screen-share",
+    "IconCount": 9
+  },
+  {
+    "Component": "spinner-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\spinner-doc",
+    "Icons": "info, layers",
+    "IconCount": 2
+  },
+  {
+    "Component": "stepper-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\stepper-doc",
+    "Icons": "check, check-circle, chevron-left, chevron-right, clock, credit-card, document-text, info, layers, lock, user, user-id",
+    "IconCount": 12
+  },
+  {
+    "Component": "table-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\table-doc",
+    "Icons": "calendar, chevron-down, document-text, edit, filter, info, layers, plus, search, trash",
+    "IconCount": 10
+  },
+  {
+    "Component": "tabs-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\tabs-doc",
+    "Icons": "book, check-circle, cog, document-text, download, headphones, home, info, layers, monitor, user-circle",
+    "IconCount": 11
+  },
+  {
+    "Component": "timeline-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\timeline-doc",
+    "Icons": "clock, info, layers",
+    "IconCount": 3
+  },
+  {
+    "Component": "timepicker-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\timepicker-doc",
+    "Icons": "arrow-right, chevron-down, info, layers, mynaui:chevron-up",
+    "IconCount": 5
+  },
+  {
+    "Component": "toast-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\toast-doc",
+    "Icons": "danger-triangle, info, layers, user",
+    "IconCount": 4
+  },
+  {
+    "Component": "toggle-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\toggle-doc",
+    "Icons": "info, layers",
+    "IconCount": 2
+  },
+  {
+    "Component": "tooltip-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\tooltip-doc",
+    "Icons": "info, layers, trash",
+    "IconCount": 3
+  },
+  {
+    "Component": "tree-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\tree-doc",
+    "Icons": "check-circle, inbox, info, layers, pen, trash",
+    "IconCount": 6
+  },
+  {
+    "Component": "utilities-doc",
+    "ComponentDir": "D:\\EDMICRO\\ONLUYEN-V4\\olkit-source\\src\\app\\modules\\docs\\utilities-doc",
+    "Icons": "danger-triangle, inbox, info, layers",
+    "IconCount": 4
+  }
 ]

@@ -49,7 +49,11 @@ const LMS: [number, string, number, boolean, boolean][] = [
   [1920, 'full', 5, true, true],
   [1640, 'medium', 5, true, false], // cỡ trong ảnh báo lỗi: trước đây thành icon, trống giữa
   [1440, 'text', 5, false, false],
-  [1247, 'compact', 0, true, false],
+  // Trước đây 1247. Từ 2026-12-01 `src/styles.css` thu font gốc về 85% dưới
+  // 1280px: sidebar, mục lục và chữ menu đều co, nên ở 1247 thanh rộng 857px
+  // và nấc `text` vừa thật (đo 2026-12-08: mục cuối hết ở x=884, nhóm nút bắt
+  // đầu ở x=950). Nấc compact bắt đầu dưới ~1190; 1160 → thanh 770px.
+  [1160, 'compact', 0, true, false],
 ];
 for (const [width, density, labels, icons, subtitle] of LMS) {
   test(`LMS màn ${width}px: nấc ${density}, không ☰, không tràn`, async ({ page }) => {

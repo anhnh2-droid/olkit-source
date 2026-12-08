@@ -15,29 +15,29 @@ const updatedComponents = [];
 // 1. Find all component files and extract icon names from HTML templates
 function walkDir(dir) {
   const files = fs.readdirSync(dir);
-  
-  files.forEach(file => {
+
+  files.forEach((file) => {
     const filePath = path.join(dir, file);
     const stat = fs.statSync(filePath);
-    
+
     if (stat.isDirectory()) {
       walkDir(filePath);
     } else if (file.endsWith('.component.ts') && !file.includes('.spec.')) {
       componentFiles.push(filePath);
-      
+
       // Look for corresponding HTML template
       const componentDir = path.dirname(filePath);
-      const htmlFiles = fs.readdirSync(componentDir).filter(f => f.endsWith('.html'));
-      
-      htmlFiles.forEach(htmlFile => {
+      const htmlFiles = fs.readdirSync(componentDir).filter((f) => f.endsWith('.html'));
+
+      htmlFiles.forEach((htmlFile) => {
         const htmlPath = path.join(componentDir, htmlFile);
         const htmlContent = fs.readFileSync(htmlPath, 'utf8');
-        
+
         // Extract icon names from name="..." and icon="..."
         const iconMatches = htmlContent.matchAll(/(?:name|icon)="([^"]+)"/g);
         for (const match of iconMatches) {
           const iconName = match[1];
-          
+
           // Categorize by collection
           if (iconName.startsWith('solar_') || iconName.startsWith('solar:')) {
             const normalized = iconName.replace(/:/g, '_').replace(/-/g, '_');
@@ -69,11 +69,13 @@ console.log('\nOLKIT icons:', Array.from(icons.olkit).sort().join(', '));
 
 console.log('\n=== COMPONENT FILES ===\n');
 console.log(`Total components: ${componentFiles.length}`);
-componentFiles.forEach(f => console.log(f));
+componentFiles.forEach((f) => console.log(f));
 
 console.log('\n=== ICON USAGE SUMMARY ===\n');
 console.log(`Solar: ${icons.solar.size}`);
 console.log(`Lucide: ${icons.lucide.size}`);
 console.log(`Mynaui: ${icons.mynaui.size}`);
 console.log(`Olkit: ${icons.olkit.size}`);
-console.log(`Total: ${icons.solar.size + icons.lucide.size + icons.mynaui.size + icons.olkit.size}`);
+console.log(
+  `Total: ${icons.solar.size + icons.lucide.size + icons.mynaui.size + icons.olkit.size}`,
+);

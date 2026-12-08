@@ -32,7 +32,10 @@ const prettier = require('prettier');
 const GOC = path.join(__dirname, '..');
 
 /** Cây mã người viết. `dist/`, `node_modules/` và file sinh đều ngoài vùng. */
-const VUNG_QUET = ['projects/olkit/src', 'src/app', 'scripts'];
+// Sau tách secondary entry (f8dbd35a) mã thư viện ở `projects/olkit/<entry>/`,
+// và gói icon ở `projects/olkit-icons/` — bản cũ chỉ quét `projects/olkit/src`
+// (nay chỉ còn public-api.ts và CSS) nên bỏ sót toàn bộ component.
+const VUNG_QUET = ['projects/olkit', 'projects/olkit-icons', 'src/app', 'scripts'];
 
 /**
  * File cấu hình ở gốc — quét riêng vì chúng không nằm trong thư mục nào.
@@ -63,8 +66,18 @@ const DUOI = new Set(['.ts', '.html', '.css', '.js', '.json', '.md']);
  * File SINH TỰ ĐỘNG — prettier đã chạy trong chính script sinh, quét lại chỉ
  * tốn thời gian. Khớp theo đường dẫn con để không phụ thuộc dấu phân cách.
  */
-// `olkit/icons/`: bản sao y hệt collections (scripts/sync-icon-entries.mjs).
-const BO_QUA = ['lib/icon/collections/', 'lib/icon/registries/', 'olkit/icons/', '.metadata.ts'];
+// `olkit-icons/<bộ>/`: entry sinh từ `collections/<bộ>.json` (scripts/sync-icon-entries.mjs);
+// `src/lib/icon/collections/`: JSON nguồn + thư mục SVG cũ (13.000+ file).
+const BO_QUA = [
+  'lib/icon/collections/',
+  'lib/icon/registries/',
+  'olkit/icons/',
+  '.metadata.ts',
+  'olkit-icons/olkit/',
+  'olkit-icons/solar/',
+  'olkit-icons/mynaui/',
+  'olkit-icons/lucide/',
+];
 
 function liet(dir, ra = []) {
   for (const t of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -109,10 +122,14 @@ async function mauThu() {
   }
 
   // Vùng bỏ qua phải thật sự loại được file sinh.
-  if (!trongVungBoQua(path.join(GOC, 'projects/olkit/src/lib/icon/registries/solar.metadata.ts'))) {
+  if (
+    !trongVungBoQua(
+      path.join(GOC, 'projects/olkit-icons/src/lib/icon/registries/solar.metadata.ts'),
+    )
+  ) {
     loi.push('file sinh KHÔNG bị loại khỏi vùng quét');
   }
-  if (trongVungBoQua(path.join(GOC, 'projects/olkit/src/lib/item/item.component.ts'))) {
+  if (trongVungBoQua(path.join(GOC, 'projects/olkit/item/src/item.component.ts'))) {
     loi.push('file mã thường BỊ loại oan khỏi vùng quét');
   }
 

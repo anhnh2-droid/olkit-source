@@ -15,19 +15,22 @@ const REGISTRIES_DIR = path.join(__dirname, '../projects/olkit/src/lib/icon/regi
  */
 function getIconFiles(collectionName) {
   const collectionDir = path.join(COLLECTIONS_DIR, collectionName);
-  const files = fs.readdirSync(collectionDir)
-    .filter(f => f.endsWith('.ts') && f !== 'index.ts' && !f.endsWith('.icons.ts'));
-  
-  return files.map(f => {
-    const name = f.replace('.ts', '');
-    // Đọc file để lấy constant name
-    const content = fs.readFileSync(path.join(collectionDir, f), 'utf-8');
-    // Regex phải bao gồm cả số: [A-Z0-9_]+ thay vì [A-Z_]+
-    const match = content.match(/export const ([A-Z0-9_]+) =/);
-    const constantName = match ? match[1] : null;
-    
-    return { name, constantName, fileName: f };
-  }).filter(icon => icon.constantName);
+  const files = fs
+    .readdirSync(collectionDir)
+    .filter((f) => f.endsWith('.ts') && f !== 'index.ts' && !f.endsWith('.icons.ts'));
+
+  return files
+    .map((f) => {
+      const name = f.replace('.ts', '');
+      // Đọc file để lấy constant name
+      const content = fs.readFileSync(path.join(collectionDir, f), 'utf-8');
+      // Regex phải bao gồm cả số: [A-Z0-9_]+ thay vì [A-Z_]+
+      const match = content.match(/export const ([A-Z0-9_]+) =/);
+      const constantName = match ? match[1] : null;
+
+      return { name, constantName, fileName: f };
+    })
+    .filter((icon) => icon.constantName);
 }
 
 /**
@@ -36,20 +39,20 @@ function getIconFiles(collectionName) {
 function generateRegistryContent(collectionName, icons) {
   const collectionUpper = collectionName.toUpperCase();
   const prefix = collectionName;
-  
+
   // Tạo mapping entries - sử dụng Set để tránh duplicate keys
   const keyMap = new Map();
-  
-  icons.forEach(icon => {
+
+  icons.forEach((icon) => {
     const importPath = `() => import('../collections/${collectionName}/${icon.name}').then(m => m.${icon.constantName})`;
-    
+
     // File name dùng underscore (a_arrow_down.ts)
     // Nhưng khi dùng icon thì dùng dấu gạch ngang (lucide:a-arrow-down)
     const keyUnderscore = icon.name;
     const keyDash = icon.name.replace(/_/g, '-');
     const keyWithPrefixUnderscore = `${prefix}:${keyUnderscore}`;
     const keyWithPrefixDash = `${prefix}:${keyDash}`;
-    
+
     // Chỉ thêm key nếu chưa tồn tại
     if (!keyMap.has(keyUnderscore)) keyMap.set(keyUnderscore, importPath);
     if (keyDash !== keyUnderscore && !keyMap.has(keyDash)) keyMap.set(keyDash, importPath);
@@ -58,11 +61,11 @@ function generateRegistryContent(collectionName, icons) {
       keyMap.set(keyWithPrefixDash, importPath);
     }
   });
-  
+
   const entries = Array.from(keyMap.entries())
     .map(([key, importPath]) => `  '${key}': ${importPath},`)
     .join('\n');
-  
+
   return `/**
  * ${collectionUpper} Icons Registry
  * Async lazy-loaded registry for optimal tree-shaking
@@ -83,16 +86,16 @@ ${entries}
  */
 function processCollection(collectionName) {
   console.log(`\n📦 Generating registry for: ${collectionName}`);
-  
+
   const icons = getIconFiles(collectionName);
   console.log(`  ✓ Found ${icons.length} icons`);
-  
+
   const registryContent = generateRegistryContent(collectionName, icons);
   const registryPath = path.join(REGISTRIES_DIR, `${collectionName}.registry.ts`);
-  
+
   fs.writeFileSync(registryPath, registryContent, 'utf-8');
   console.log(`  ✓ Generated ${collectionName}.registry.ts`);
-  
+
   return icons.length;
 }
 
@@ -102,9 +105,9 @@ function processCollection(collectionName) {
 function main() {
   console.log('🚀 Generating async registries...\n');
   console.log(`Collections: ${COLLECTIONS.join(', ')}`);
-  
+
   const stats = {};
-  
+
   for (const collection of COLLECTIONS) {
     try {
       const count = processCollection(collection);
@@ -115,7 +118,7 @@ function main() {
       stats[collection] = 0;
     }
   }
-  
+
   console.log('\n✅ Registry generation complete!');
   console.log('\nStatistics:');
   let total = 0;
@@ -124,7 +127,7 @@ function main() {
     total += count;
   }
   console.log(`  Total: ${total} icons`);
-  
+
   console.log('\n💡 Next step:');
   console.log('  Update icon.service.ts to support async registry loaders');
 }

@@ -32,9 +32,7 @@ export const OL_ICONS = new InjectionToken<ReadonlyArray<Record<string, string>>
  *
  * Bundler chỉ giữ đúng các hằng được import (~2-5 KB/icon).
  */
-export function provideOlIcons(
-  icons: Record<string, string> | (string | string[])[]
-): Provider[] {
+export function provideOlIcons(icons: Record<string, string> | (string | string[])[]): Provider[] {
   if (Array.isArray(icons)) {
     // Khi dùng build-time plugin (esbuild), mảng này sẽ được tự động suy luận ngược
     // và compile thành direct imports { 'solar:home-2-linear': SOLAR_HOME_2_LINEAR }.
@@ -68,7 +66,7 @@ export const appIconsProvider: Provider[] = [];
 
 /**
  * Service quản lý icons cho Ôn Luyện Design System.
- * 
+ *
  * Icons được đăng ký qua `provideOlIcons()` hoặc `provideOlIconsByName()` (với esbuild plugin).
  */
 @Injectable({ providedIn: 'root' })
@@ -135,7 +133,10 @@ export class OlIconService {
           if (!this.registered.has(bareKebab)) this.registered.set(bareKebab, svg);
 
           // Nếu có suffix variant như _linear, _bold, _broken, _outline, _bold_duotone, _line_duotone
-          const baseSnake = bareSnake.replace(/_(linear|bold|broken|outline|bold_duotone|line_duotone)$/, '');
+          const baseSnake = bareSnake.replace(
+            /_(linear|bold|broken|outline|bold_duotone|line_duotone)$/,
+            '',
+          );
           if (baseSnake !== bareSnake) {
             const baseKebab = baseSnake.replace(/_/g, '-');
             if (!this.registered.has(baseSnake)) this.registered.set(baseSnake, svg);
@@ -151,7 +152,10 @@ export class OlIconService {
         if (!this.registered.has(bareSnake)) this.registered.set(bareSnake, svg);
         if (!this.registered.has(bareKebab)) this.registered.set(bareKebab, svg);
 
-        const baseKebab = bareKebab.replace(/-(linear|bold|broken|outline|bold-duotone|line-duotone)$/, '');
+        const baseKebab = bareKebab.replace(
+          /-(linear|bold|broken|outline|bold-duotone|line-duotone)$/,
+          '',
+        );
         if (baseKebab !== bareKebab) {
           const baseSnake = baseKebab.replace(/-/g, '_');
           if (!this.registered.has(baseSnake)) this.registered.set(baseSnake, svg);
@@ -316,7 +320,10 @@ export class OlIconService {
   }
 
   private guessCollections(name: string): string[] {
-    let current = name.trim().toLowerCase().replace(/^([a-z0-9_-]+):(?:\1:)+/i, '$1:');
+    let current = name
+      .trim()
+      .toLowerCase()
+      .replace(/^([a-z0-9_-]+):(?:\1:)+/i, '$1:');
     const visited = new Set<string>();
 
     while (current && !visited.has(current)) {
@@ -338,12 +345,15 @@ export class OlIconService {
     return ['olkit', 'solar', 'lucide', 'mynaui'];
   }
 
-  private static registryLoader: ((collection: string) => Promise<Record<string, string> | null>) | null = null;
+  private static registryLoader:
+    ((collection: string) => Promise<Record<string, string> | null>) | null = null;
 
   /**
    * Cấu hình loader nạp registry cho các collection ngoại vi (dành cho Docs catalog hoặc module mở rộng).
    */
-  static setRegistryLoader(loader: ((collection: string) => Promise<Record<string, string> | null>) | null): void {
+  static setRegistryLoader(
+    loader: ((collection: string) => Promise<Record<string, string> | null>) | null,
+  ): void {
     OlIconService.registryLoader = loader;
   }
 
@@ -389,7 +399,9 @@ export class OlIconService {
     if (collection) {
       await this.loadCollectionRegistry(collection);
     } else {
-      await Promise.all(['olkit', 'solar', 'lucide', 'mynaui'].map((c) => this.loadCollectionRegistry(c)));
+      await Promise.all(
+        ['olkit', 'solar', 'lucide', 'mynaui'].map((c) => this.loadCollectionRegistry(c)),
+      );
     }
   }
 

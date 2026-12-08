@@ -8,8 +8,21 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { OlBottomNav, OlBottomNavItem } from '@edmicro/olkit/bottom-nav';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
-import { lucide_chevron_left, lucide_chevron_right, lucide_clock, lucide_list, lucide_plus, lucide_settings, lucide_users, lucide_wallet } from '@edmicro/olkit-icons/lucide';
-import { solar_microphone_linear, solar_phone_linear, solar_shuffle_linear } from '@edmicro/olkit-icons/solar';
+import {
+  lucide_chevron_left,
+  lucide_chevron_right,
+  lucide_clock,
+  lucide_list,
+  lucide_plus,
+  lucide_settings,
+  lucide_users,
+  lucide_wallet,
+} from '@edmicro/olkit-icons/lucide';
+import {
+  solar_microphone_linear,
+  solar_phone_linear,
+  solar_shuffle_linear,
+} from '@edmicro/olkit-icons/solar';
 
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
@@ -33,7 +46,21 @@ import {
   ],
   templateUrl: './bottom-nav-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ lucide_chevron_left, lucide_chevron_right, lucide_clock, lucide_list, lucide_plus, lucide_settings, lucide_users, lucide_wallet, solar_microphone_linear, solar_phone_linear, solar_shuffle_linear })]
+  providers: [
+    provideOlIcons({
+      lucide_chevron_left,
+      lucide_chevron_right,
+      lucide_clock,
+      lucide_list,
+      lucide_plus,
+      lucide_settings,
+      lucide_users,
+      lucide_wallet,
+      solar_microphone_linear,
+      solar_phone_linear,
+      solar_shuffle_linear,
+    }),
+  ],
 })
 export class BottomNavDocComponent {
   // ── Nút hành động giữa ───────────────────────────────────────────

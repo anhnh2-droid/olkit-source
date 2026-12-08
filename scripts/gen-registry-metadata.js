@@ -44,7 +44,9 @@ for (const collection of COLLECTIONS) {
   const metadata = keys.map((key) => {
     const name = key.replace(/_/g, '-');
     const keywords = kwOf[name];
-    return keywords ? { name: `${collection}:${name}`, keywords } : { name: `${collection}:${name}` };
+    return keywords
+      ? { name: `${collection}:${name}`, keywords }
+      : { name: `${collection}:${name}` };
   });
 
   // Write metadata file

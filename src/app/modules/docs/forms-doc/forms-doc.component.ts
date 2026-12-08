@@ -11,25 +11,31 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { form, FormField } from '@angular/forms/signals';
-import { OlAvatar } from '@edmicro/olkit/avatar'
-import { OlButton } from '@edmicro/olkit/button'
-import { OlCheckbox } from '@edmicro/olkit/checkbox'
-import { OlRadio } from '@edmicro/olkit/radio'
-import { OlSelect } from '@edmicro/olkit/select'
-import { OlFileInput } from '@edmicro/olkit/forms-file-input'
-import { OlHelper, type HelperRule } from '@edmicro/olkit/forms-helper'
-import { OlInput } from '@edmicro/olkit/input'
-import { OlInputCounter } from '@edmicro/olkit/forms-input-counter'
-import { OlLabel } from '@edmicro/olkit/forms-label'
-import { OlOtpInput } from '@edmicro/olkit/forms-otp-input'
-import { OlRichTextEditor } from '@edmicro/olkit/forms-rich-text-editor'
-import { OlSegmented, type SegmentedOption } from '@edmicro/olkit/forms-segmented'
-import { OlTagInput } from '@edmicro/olkit/forms-tag-input'
-import { OlTextarea } from '@edmicro/olkit/forms-textarea'
-import { OlToggleGroup } from '@edmicro/olkit/forms-toggle-group'
+import { OlAvatar } from '@edmicro/olkit/avatar';
+import { OlButton } from '@edmicro/olkit/button';
+import { OlCheckbox } from '@edmicro/olkit/checkbox';
+import { OlRadio } from '@edmicro/olkit/radio';
+import { OlSelect } from '@edmicro/olkit/select';
+import { OlFileInput } from '@edmicro/olkit/forms-file-input';
+import { OlHelper, type HelperRule } from '@edmicro/olkit/forms-helper';
+import { OlInput } from '@edmicro/olkit/input';
+import { OlInputCounter } from '@edmicro/olkit/forms-input-counter';
+import { OlLabel } from '@edmicro/olkit/forms-label';
+import { OlOtpInput } from '@edmicro/olkit/forms-otp-input';
+import { OlRichTextEditor } from '@edmicro/olkit/forms-rich-text-editor';
+import { OlSegmented, type SegmentedOption } from '@edmicro/olkit/forms-segmented';
+import { OlTagInput } from '@edmicro/olkit/forms-tag-input';
+import { OlTextarea } from '@edmicro/olkit/forms-textarea';
+import { OlToggleGroup } from '@edmicro/olkit/forms-toggle-group';
 import { OlToggleInput } from '@edmicro/olkit/forms-toggle-input';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
-import { lucide_arrow_right, lucide_chevron_down, lucide_info, lucide_minus, lucide_plus } from '@edmicro/olkit-icons/lucide';
+import {
+  lucide_arrow_right,
+  lucide_chevron_down,
+  lucide_info,
+  lucide_minus,
+  lucide_plus,
+} from '@edmicro/olkit-icons/lucide';
 import { mynaui_google } from '@edmicro/olkit-icons/mynaui';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
@@ -76,7 +82,16 @@ import {
   ],
   templateUrl: './forms-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ lucide_arrow_right, lucide_chevron_down, lucide_info, lucide_minus, lucide_plus, mynaui_google })]
+  providers: [
+    provideOlIcons({
+      lucide_arrow_right,
+      lucide_chevron_down,
+      lucide_info,
+      lucide_minus,
+      lucide_plus,
+      mynaui_google,
+    }),
+  ],
 })
 export class FormsDocComponent {
   // ── 17. Nút xoá, hành động phụ, khe cắm ──────────────────────────
@@ -1596,4 +1611,3 @@ export class ViDuComponent {
     },
   ];
 }
-

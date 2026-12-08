@@ -12,7 +12,7 @@ This Angular workspace contains the documentation application in `src/` and the 
 - `npm run build:lib` packages the reusable library in `dist/olkit/`.
 - `npm test -- --watch=false` runs the Angular/Vitest test target once.
 - `npm run build:css` produces the minified library stylesheet.
-- Icon guards: `npm run check:icons` (ghost icon names), `check:icon-core` (every icon a library component draws resolves from `CORE_ICONS` or a local `provideOlIcons`), `check:icon-entries` (`projects/olkit-icons/<set>/` entries match `projects/olkit-icons/src/lib/icon/collections/<set>.json`, the source of truth). All three share the lookup in `scripts/icon-tra-cuu.cjs`, which mirrors `OlIconService` and the docs `registryLoader` — change it when either changes. Many other `check:*` scripts still read the pre-split path `projects/olkit/src/lib` and die with ENOENT.
+- Icon guards: `npm run check:icons` (ghost icon names), `check:icon-core` (every icon a library component draws resolves from `CORE_ICONS` or a local `provideOlIcons`), `check:icon-entries` (`projects/olkit-icons/<set>/` entries match `projects/olkit-icons/src/lib/icon/collections/<set>.json`, the source of truth). All three share the lookup in `scripts/icon-tra-cuu.cjs`, which mirrors `OlIconService` and the docs `registryLoader` — change it when either changes. Guards that read library source use `scripts/olkit-duong.cjs`: `fileLib()` walks `projects/olkit/` and `projects/olkit-icons/src/lib/`, `duongMoi()` maps an old `src/lib/…` path to its post-split location, `fileCongKhai()` lists files exported from each entry's `src/index.ts`. Never hard-code `projects/olkit/src/lib` again — that path is gone since the secondary-entry split (f8dbd35a). `check:goi` needs `npm run build:lib` first.
 
 Run the relevant build before opening a pull request. Do not commit generated `dist/` or `.angular/` cache changes.
 
@@ -23,6 +23,8 @@ Use TypeScript with two-space indentation, single quotes, and Angular standalone
 ## Testing Guidelines
 
 Place focused tests beside library code as `*.spec.ts`; the configured test target discovers files under `projects/olkit/src/`. Test public behavior, state changes, and failure paths rather than implementation details. For documentation UI changes, also verify the affected route in the local app and check the browser console.
+
+E2E gotchas (`npx playwright test`, 516 tests): the `Desktop Chrome` project overrides the config's 1440×900 viewport, so every case runs at 1280×720 — where `src/styles.css` scales the root font to 85%, so rem sizes shrink (`h-12` = 40.8px). Cases that assert design pixel values set 1440×900 themselves. Cases that open `/onluyenv4` call `skipStudentOnboarding()` (`e2e/onluyenv4-onboarding.ts`), otherwise the student onboarding modal blocks clicks and traps Tab. Docs pages must use icon names that `CORE_ICONS` resolves (`magnifer`, not `magnifier`): any other name pulls the whole 30 MB Solar chunk and renders late.
 
 ## Commit & Pull Request Guidelines
 

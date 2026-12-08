@@ -2,9 +2,9 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlAvatar } from '@edmicro/olkit/avatar'
-import { OlBadge } from '@edmicro/olkit/badge'
-import { OlButton } from '@edmicro/olkit/button'
+import { OlAvatar } from '@edmicro/olkit/avatar';
+import { OlBadge } from '@edmicro/olkit/badge';
+import { OlButton } from '@edmicro/olkit/button';
 import { OlChatBubble, OlChatContainer } from '@edmicro/olkit/chat-bubble';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info, lucide_message_circle, lucide_sparkles } from '@edmicro/olkit-icons/lucide';
@@ -50,7 +50,7 @@ export interface Message {
   ],
   templateUrl: './chat-bubble-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ lucide_info, lucide_message_circle, lucide_sparkles })]
+  providers: [provideOlIcons({ lucide_info, lucide_message_circle, lucide_sparkles })],
 })
 export class ChatBubbleDocComponent {
   readonly playgroundControls: PlaygroundControl[] = [

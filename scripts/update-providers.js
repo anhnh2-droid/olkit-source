@@ -9,12 +9,46 @@ const updatedList = [];
 
 // Icon data
 const validOlkitNames = [
-  'bell', 'book', 'bookmark', 'calculator', 'calendar', 'code', 'document', 'download',
-  'export', 'eye', 'folder', 'heart', 'home', 'image', 'inbox', 'info', 'layers',
-  'letter', 'lock', 'logout', 'moon', 'notebook', 'palette', 'pen', 'ruler', 
-  'settings', 'star', 'user', 'video', 'widget', 'smile', 'check_circle_filled',
-  'close_circle_filled', 'refresh_cw', 'more_vert', 'arrow_left', 'arrow_right',
-  'search', 'sun', 'magnifier'
+  'bell',
+  'book',
+  'bookmark',
+  'calculator',
+  'calendar',
+  'code',
+  'document',
+  'download',
+  'export',
+  'eye',
+  'folder',
+  'heart',
+  'home',
+  'image',
+  'inbox',
+  'info',
+  'layers',
+  'letter',
+  'lock',
+  'logout',
+  'moon',
+  'notebook',
+  'palette',
+  'pen',
+  'ruler',
+  'settings',
+  'star',
+  'user',
+  'video',
+  'widget',
+  'smile',
+  'check_circle_filled',
+  'close_circle_filled',
+  'refresh_cw',
+  'more_vert',
+  'arrow_left',
+  'arrow_right',
+  'search',
+  'sun',
+  'magnifier',
 ];
 
 const nameIconRegex = /name="([^"]+)"/g;
@@ -24,9 +58,9 @@ function categorizeIcon(iconName) {
   if (iconName.includes('{{') || iconName.includes('{') || iconName.includes('}')) {
     return null;
   }
-  
+
   const normalized = iconName.replace(/-/g, '_').replace(/:/g, '_');
-  
+
   if (normalized.startsWith('solar_')) {
     return { collection: 'solar', name: normalized };
   } else if (normalized.startsWith('lucide_')) {
@@ -47,16 +81,16 @@ function extractIconsFromComponent(tsFilePath) {
     mynaui: new Set(),
     olkit: new Set(),
   };
-  
+
   try {
-    const htmlFiles = fs.readdirSync(componentDir).filter(f => f.endsWith('.html'));
-    
-    htmlFiles.forEach(htmlFile => {
+    const htmlFiles = fs.readdirSync(componentDir).filter((f) => f.endsWith('.html'));
+
+    htmlFiles.forEach((htmlFile) => {
       const htmlPath = path.join(componentDir, htmlFile);
       const htmlContent = fs.readFileSync(htmlPath, 'utf8');
-      
+
       let match;
-      
+
       while ((match = nameIconRegex.exec(htmlContent)) !== null) {
         const iconName = match[1];
         const categorized = categorizeIcon(iconName);
@@ -64,10 +98,10 @@ function extractIconsFromComponent(tsFilePath) {
           icons[categorized.collection].add(categorized.name);
         }
       }
-      
+
       // Reset regex state
       nameIconRegex.lastIndex = 0;
-      
+
       while ((match = propIconRegex.exec(htmlContent)) !== null) {
         const iconName = match[1];
         const categorized = categorizeIcon(iconName);
@@ -75,13 +109,13 @@ function extractIconsFromComponent(tsFilePath) {
           icons[categorized.collection].add(categorized.name);
         }
       }
-      
+
       propIconRegex.lastIndex = 0;
     });
   } catch (e) {
     // Ignore errors reading HTML files
   }
-  
+
   return icons;
 }
 
@@ -91,27 +125,27 @@ function hasProviders(componentContent) {
 
 function generateImports(icons) {
   let imports = [];
-  
+
   if (icons.solar.size > 0) {
     const names = Array.from(icons.solar).sort().join(', ');
     imports.push(`import { ${names} } from '@edmicro/olkit-icons/solar';`);
   }
-  
+
   if (icons.lucide.size > 0) {
     const names = Array.from(icons.lucide).sort().join(', ');
     imports.push(`import { ${names} } from '@edmicro/olkit-icons/lucide';`);
   }
-  
+
   if (icons.mynaui.size > 0) {
     const names = Array.from(icons.mynaui).sort().join(', ');
     imports.push(`import { ${names} } from '@edmicro/olkit-icons/mynaui';`);
   }
-  
+
   if (icons.olkit.size > 0) {
     const names = Array.from(icons.olkit).sort().join(', ');
     imports.push(`import { ${names} } from '@edmicro/olkit-icons/olkit';`);
   }
-  
+
   return imports;
 }
 
@@ -122,27 +156,27 @@ function generateProvidersList(icons) {
     ...Array.from(icons.mynaui),
     ...Array.from(icons.olkit),
   ].sort();
-  
+
   const iconNames = allIcons.join(', ');
   return `{ ${iconNames} }`;
 }
 
 function updateComponentFile(tsFilePath, icons) {
   let content = fs.readFileSync(tsFilePath, 'utf8');
-  
+
   // Check if already has providers
   if (hasProviders(content)) {
     return { success: false, reason: 'already has providers' };
   }
-  
+
   // Generate imports
   const importStatements = generateImports(icons);
   if (importStatements.length === 0) {
     return { success: false, reason: 'no icons found' };
   }
-  
+
   const provideImport = `import { provideOlIcons } from '@edmicro/olkit-icons';`;
-  
+
   // Add imports after last import
   const lastImportRegex = /import\s+(?:{[^}]*}|[^{}\s]*)\s+from\s+['"][^'"]+['"];/g;
   let lastImportEnd = 0;
@@ -150,24 +184,24 @@ function updateComponentFile(tsFilePath, icons) {
   while ((match = lastImportRegex.exec(content)) !== null) {
     lastImportEnd = match.index + match[0].length;
   }
-  
+
   if (lastImportEnd === 0) {
     return { success: false, reason: 'no imports found' };
   }
-  
+
   // Insert new imports
   const newImports = '\n' + provideImport + '\n' + importStatements.join('\n');
   content = content.slice(0, lastImportEnd) + newImports + content.slice(lastImportEnd);
-  
+
   // Find @Component decorator
   const componentRegex = /@Component\s*\(\s*{/;
   const componentMatch = componentRegex.exec(content);
   if (!componentMatch) {
     return { success: false, reason: 'no @Component decorator found' };
   }
-  
+
   const decoratorStart = componentMatch.index + componentMatch[0].length;
-  
+
   // Find matching closing brace
   let braceCount = 1;
   let decoratorEnd = decoratorStart;
@@ -182,22 +216,23 @@ function updateComponentFile(tsFilePath, icons) {
       }
     }
   }
-  
+
   if (braceCount !== 0) {
     return { success: false, reason: 'could not find decorator end' };
   }
-  
+
   // Generate provider list
   const providersList = generateProvidersList(icons);
   const providersLine = `providers: [provideOlIcons(${providersList})]`;
-  
+
   // Insert before closing brace with proper indentation
   const beforeClosing = content.slice(0, decoratorEnd);
   const lastNewline = beforeClosing.lastIndexOf('\n');
   const indent = lastNewline >= 0 ? beforeClosing.slice(lastNewline + 1).match(/^\s*/)[0] : '  ';
-  
-  content = content.slice(0, decoratorEnd) + `,\n${indent}${providersLine}` + content.slice(decoratorEnd);
-  
+
+  content =
+    content.slice(0, decoratorEnd) + `,\n${indent}${providersLine}` + content.slice(decoratorEnd);
+
   // Write back
   try {
     fs.writeFileSync(tsFilePath, content, 'utf8');
@@ -209,17 +244,18 @@ function updateComponentFile(tsFilePath, icons) {
 
 function walkDir(dir) {
   const files = fs.readdirSync(dir);
-  
-  files.forEach(file => {
+
+  files.forEach((file) => {
     const filePath = path.join(dir, file);
     const stat = fs.statSync(filePath);
-    
+
     if (stat.isDirectory()) {
       walkDir(filePath);
     } else if (file.endsWith('.component.ts') && !file.includes('.spec.')) {
       const icons = extractIconsFromComponent(filePath);
-      const totalIcons = icons.solar.size + icons.lucide.size + icons.mynaui.size + icons.olkit.size;
-      
+      const totalIcons =
+        icons.solar.size + icons.lucide.size + icons.mynaui.size + icons.olkit.size;
+
       if (totalIcons > 0) {
         const result = updateComponentFile(filePath, icons);
         if (result.success) {
@@ -252,9 +288,11 @@ console.log(`Components failed: ${componentsFailed}`);
 
 if (updatedList.length > 0) {
   console.log(`\nUpdated components:`);
-  updatedList.slice(0, 10).forEach(item => {
+  updatedList.slice(0, 10).forEach((item) => {
     console.log(`  ${item.file.replace(/\\/g, '/')}`);
-    console.log(`    Icons: ${item.icons} (Solar: ${item.solar}, Lucide: ${item.lucide}, Mynaui: ${item.mynaui}, Olkit: ${item.olkit})`);
+    console.log(
+      `    Icons: ${item.icons} (Solar: ${item.solar}, Lucide: ${item.lucide}, Mynaui: ${item.mynaui}, Olkit: ${item.olkit})`,
+    );
   });
   if (updatedList.length > 10) {
     console.log(`  ... and ${updatedList.length - 10} more components`);

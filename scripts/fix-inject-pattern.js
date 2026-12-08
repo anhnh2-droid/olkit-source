@@ -1,6 +1,6 @@
 /**
  * Script tự động fix pattern inject() ở field initializers
- * 
+ *
  * Chuyển đổi:
  *   private readonly service = inject(Service);
  * Thành:
@@ -8,7 +8,7 @@
  *   constructor() {
  *     this.service = inject(Service);
  *   }
- * 
+ *
  * Fix lỗi NG0203 trong Angular 22 production build
  */
 
@@ -52,7 +52,7 @@ const filesToFix = [
 
 function fixFile(filePath) {
   const fullPath = path.join(process.cwd(), filePath);
-  
+
   if (!fs.existsSync(fullPath)) {
     console.log(`⚠️  Bỏ qua: ${filePath} (không tồn tại)`);
     return false;
@@ -62,11 +62,12 @@ function fixFile(filePath) {
   const originalContent = content;
 
   // Regex để tìm các field inject()
-  const injectPattern = /^(\s+)(private|protected|public)(\s+readonly)?\s+(\w+)\s*=\s*inject\(([^)]+)\);?$/gm;
-  
+  const injectPattern =
+    /^(\s+)(private|protected|public)(\s+readonly)?\s+(\w+)\s*=\s*inject\(([^)]+)\);?$/gm;
+
   const matches = [];
   let match;
-  
+
   // Thu thập tất cả các match
   while ((match = injectPattern.exec(content)) !== null) {
     matches.push({
@@ -85,7 +86,7 @@ function fixFile(filePath) {
   }
 
   // Thay thế các field declarations thành type declarations
-  matches.forEach(m => {
+  matches.forEach((m) => {
     const typeDeclaration = `${m.indent}${m.visibility}${m.readonly} ${m.fieldName}: ${m.injectArgs.split(',')[0].trim()};`;
     content = content.replace(m.fullMatch, typeDeclaration);
   });
@@ -103,28 +104,25 @@ function fixFile(filePath) {
     }
 
     const indent = matches[0].indent;
-    const injections = matches.map(m => 
-      `${indent}  this.${m.fieldName} = inject(${m.injectArgs});`
-    ).join('\n');
+    const injections = matches
+      .map((m) => `${indent}  this.${m.fieldName} = inject(${m.injectArgs});`)
+      .join('\n');
 
     const newConstructor = `\n${indent}constructor() {\n${indent}  // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build\n${injections}\n${indent}}\n`;
-    
-    content = content.replace(
-      classMatch[0],
-      classMatch[0] + newConstructor
-    );
+
+    content = content.replace(classMatch[0], classMatch[0] + newConstructor);
   } else {
     // Đã có constructor - thêm vào đầu constructor body
     const indent = constructorMatch[1];
-    const injections = matches.map(m => 
-      `${indent}  this.${m.fieldName} = inject(${m.injectArgs});`
-    ).join('\n');
+    const injections = matches
+      .map((m) => `${indent}  this.${m.fieldName} = inject(${m.injectArgs});`)
+      .join('\n');
 
     const comment = `${indent}  // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build\n`;
-    
+
     content = content.replace(
       constructorMatch[0],
-      constructorMatch[0] + '\n' + comment + injections
+      constructorMatch[0] + '\n' + comment + injections,
     );
   }
 
@@ -143,7 +141,7 @@ let fixedCount = 0;
 let skippedCount = 0;
 let errorCount = 0;
 
-filesToFix.forEach(file => {
+filesToFix.forEach((file) => {
   try {
     if (fixFile(file)) {
       fixedCount++;

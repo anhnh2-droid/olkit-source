@@ -3,11 +3,11 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlAvatar } from '@edmicro/olkit/avatar'
-import { OlBadge } from '@edmicro/olkit/badge'
-import { OlCheckbox } from '@edmicro/olkit/checkbox'
-import { OlCheckboxRadioForm } from '@edmicro/olkit/forms-checkbox-radio-form'
-import { OlCheckboxRadioGroup } from '@edmicro/olkit/forms-checkbox-radio-group'
+import { OlAvatar } from '@edmicro/olkit/avatar';
+import { OlBadge } from '@edmicro/olkit/badge';
+import { OlCheckbox } from '@edmicro/olkit/checkbox';
+import { OlCheckboxRadioForm } from '@edmicro/olkit/forms-checkbox-radio-form';
+import { OlCheckboxRadioGroup } from '@edmicro/olkit/forms-checkbox-radio-group';
 import { OlRadio } from '@edmicro/olkit/radio';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { mynaui_box, mynaui_store } from '@edmicro/olkit-icons/mynaui';
@@ -44,7 +44,7 @@ import {
   ],
   templateUrl: './checkbox-radio-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ mynaui_box, mynaui_store })]
+  providers: [provideOlIcons({ mynaui_box, mynaui_store })],
 })
 export class CheckboxRadioDocComponent {
   // ── Khe [lead] và cờ standalone ──────────────────────────────────

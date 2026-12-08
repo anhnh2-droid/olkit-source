@@ -7,15 +7,21 @@ import {
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlAvatar } from '@edmicro/olkit/avatar'
-import { OlBadge } from '@edmicro/olkit/badge'
-import { OlButton } from '@edmicro/olkit/button'
-import { OlCheckbox } from '@edmicro/olkit/checkbox'
-import { OlItem } from '@edmicro/olkit/item'
-import { OlListGroup, OlListGroupItem } from '@edmicro/olkit/list-group'
+import { OlAvatar } from '@edmicro/olkit/avatar';
+import { OlBadge } from '@edmicro/olkit/badge';
+import { OlButton } from '@edmicro/olkit/button';
+import { OlCheckbox } from '@edmicro/olkit/checkbox';
+import { OlItem } from '@edmicro/olkit/item';
+import { OlListGroup, OlListGroupItem } from '@edmicro/olkit/list-group';
 import { OlRating } from '@edmicro/olkit/rating';
 import { OlIcon, OlIconShape, provideOlIcons } from '@edmicro/olkit-icons';
-import { lucide_file_text, lucide_info, lucide_message_circle, lucide_pen, lucide_play } from '@edmicro/olkit-icons/lucide';
+import {
+  lucide_file_text,
+  lucide_info,
+  lucide_message_circle,
+  lucide_pen,
+  lucide_play,
+} from '@edmicro/olkit-icons/lucide';
 import {
   DocApiProperty,
   DocApiTableComponent,
@@ -73,7 +79,15 @@ interface MenuItem {
   ],
   templateUrl: './list-group-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ lucide_file_text, lucide_info, lucide_message_circle, lucide_pen, lucide_play })]
+  providers: [
+    provideOlIcons({
+      lucide_file_text,
+      lucide_info,
+      lucide_message_circle,
+      lucide_pen,
+      lucide_play,
+    }),
+  ],
 })
 export class ListGroupDocComponent {
   // ── ol-item ──────────────────────────────────────────────────────

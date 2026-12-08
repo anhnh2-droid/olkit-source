@@ -102,13 +102,18 @@
   [htmlCode]="basicCode"
   [tsCode]="basicTs"
 >
-  <div class="py-12 flex justify-center">
+  <div class="py-12 flex flex-col items-center gap-3">
     <ol-speed-dial
       direction="top"
       type="default"
       [actions]="standardActions"
       (actionClick)="handleAction('Đã chọn: ' + $event.label)"
+      (onOpen)="lastAction.set('Mở danh sách (onOpen)')"
+      (onClose)="lastAction.set('Đóng danh sách (onClose)')"
     ></ol-speed-dial>
+    <p class="text-xs text-body">
+      Sự kiện gần nhất: <span class="font-mono text-fg-brand">{{ lastAction() }}</span>
+    </p>
   </div>
 </app-doc-example>
 

@@ -376,7 +376,9 @@ describe('OlSelect — công tắc "Chọn nhiều" trong ô', () => {
    */
   describe('đa chọn: mục null "Tất cả" loại trừ mục khác', () => {
     const pickByLabel = (label: string) => {
-      options().find((o) => o.textContent!.includes(label))!.click();
+      options()
+        .find((o) => o.textContent!.includes(label))!
+        .click();
       f.detectChanges();
     };
 
@@ -511,7 +513,11 @@ describe('OlSelect — công tắc "Chọn nhiều" trong ô', () => {
       expect(combobox().textContent).toContain('Toán');
     });
 
-    for (const [name, empty] of [['null', null], ['undefined', undefined], ["''", '']] as const) {
+    for (const [name, empty] of [
+      ['null', null],
+      ['undefined', undefined],
+      ["''", ''],
+    ] as const) {
       it(`${name} thành []`, () => {
         host.ctrl.setValue(empty);
         f.detectChanges();

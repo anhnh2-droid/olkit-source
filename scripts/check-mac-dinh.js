@@ -29,6 +29,7 @@
  * không phải tài liệu API.
  */
 const fs = require('fs');
+const { fileLib } = require('./olkit-duong.cjs');
 const path = require('path');
 const { KEO_THEM, TRANG_GOP, BANG_INTERFACE } = require('./ban-do-trang-docs');
 
@@ -52,7 +53,7 @@ function duyet(thuMuc, re, ra = []) {
 /** selector -> { thuMuc, macDinh: Map<tên, giá trị đã chuẩn hoá> } */
 function traLib() {
   const bang = new Map();
-  for (const f of duyet('projects/olkit/src/lib', /\.ts$/)) {
+  for (const f of fileLib(/\.ts$/)) {
     const ts = fs.readFileSync(f, 'utf8');
     const m =
       ts.match(/selector:\s*'(ol-[a-z-]+)'/) ??

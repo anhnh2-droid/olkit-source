@@ -24,7 +24,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const LIB = 'projects/olkit/src/lib';
+const LIB = 'projects/olkit';
 const DOCS = 'src/app/modules/docs';
 
 /**

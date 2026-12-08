@@ -1,12 +1,12 @@
 /*
  * Public API Surface of @edmicro/olkit
  * Ôn Luyện Design System for Angular
- * 
+ *
  * ⚠️ DEPRECATED: Import từ entry point chính này sẽ bundle toàn bộ library.
  * Khuyến nghị: Dùng secondary entry points để tối ưu bundle size:
  *   import { OlButton } from '@edmicro/olkit/button';
  *   import { OlCard } from '@edmicro/olkit/card';
- * 
+ *
  * Entry point chính này giữ để backward compatibility.
  */
 
