@@ -7,9 +7,20 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ---
 
-## Chưa phát hành
+## 2.2.0 — 2026-12-08
+
+Gộp mọi thay đổi từ sau 2.1.27 (các bản 2.1.28–2.1.34 đã lên npm nhưng chưa
+ghi riêng ở đây) cùng `ol-data-table` mới. Cần `@edmicro/olkit-icons` ≥ 1.0.28
+(bản 1.0.27 dựng trước khi tách entry `@edmicro/olkit-icons/<bộ>`).
 
 ### Thêm mới
+
+**`@edmicro/olkit/data-table` — `ol-data-table`**: bảng dữ liệu cho màn quản
+trị. Hai chế độ: server (app tự gọi API khi đổi trang/sắp/lọc) và client (bảng
+tự tìm không dấu, lọc nhiều giá trị, sắp xếp tiếng Việt). Chọn nhiều + thanh
+thao tác hàng loạt, menu dòng, xuất theo phạm vi, ẩn/hiện cột, bốn kiểu xem
+Bảng/Gọn/Thẻ/Lưới (tự sang thẻ khi khối hẹp hoặc màn cảm ứng), lưu tuỳ chọn
+người dùng theo `storageKey`. Ví dụ và bảng API ở trang `/data-table`.
 
 **`ol-app-nav` — `expandAll`** (mặc định `false`, không đổi hành vi cũ). Bật
 thì mọi mục cha (mọi cấp, cả menu dọc lẫn khay mobile) mở sẵn và bỏ luật
