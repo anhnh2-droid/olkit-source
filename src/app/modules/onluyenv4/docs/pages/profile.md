@@ -146,3 +146,15 @@ khai `header.hideTitle` nên khối tiêu đề (dòng vai + tiêu đề) ẩn h
 vẽ `h1`/dòng vai khi khác rỗng). Nút mũi tên carousel: hàm thuần
 `packageArrowState` (đầu/cuối/vừa khung + ngưỡng 2px) + test component
 giả lập kích thước track (jsdom không đo `scrollWidth` thật).
+
+## Ghi chú 2026-12-08 — token và bo góc
+
+Guard `check:tokens:docs` / `check:radius:docs` bắt trang này: màu viết cứng
+(`#e5e7eb`, `#f3f4f6`, `#eef4ff`, `#93b4f5`, `#ec003f`, `#ecfdf5`, `#15803d`,
+`#22c55e`, `#2b4182`, `bg-white`, `brand-300/700`) đổi sang token ngữ nghĩa
+(`border-default`, `bg-neutral-tertiary`, `bg-brand-softer`,
+`border-brand-light`, `bg-danger`, `bg-success-soft`, `text-success`,
+`bg-success`, `text-fg-brand`, `bg-neutral-primary`); bo 24px
+(`rounded-xl`/`rounded-2xl`) đổi về `rounded-lg` (16px) vì thiết kế không có
+bo 24px. `profile-page.css` dùng `var(--bg-primary)` · `var(--text-brand)` ·
+`var(--bg-tertiary)`. Màu sáng gần như giữ nguyên; chế độ tối nay đổi theo token.

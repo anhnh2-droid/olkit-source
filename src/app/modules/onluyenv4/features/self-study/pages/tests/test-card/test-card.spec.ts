@@ -48,10 +48,10 @@ describe('TestCard', () => {
   });
 
   it.each([
-    [45, 'bg-emerald-500'],
-    [60, 'bg-orange-500'],
-    [90, 'bg-purple-500'],
-    [120, 'bg-pink-500'],
+    [45, 'bg-success'],
+    [60, 'bg-orange'],
+    [90, 'bg-purple'],
+    [120, 'bg-pink'],
   ])('thời lượng %s phút → nhãn màu %s, cùng bậc 500', (duration, cls) => {
     expect(badge(render(TestStatus.Todo, duration)).className).toContain(cls);
   });
@@ -67,7 +67,7 @@ describe('TestCard', () => {
   });
 
   it('thời lượng ngoài 4 giá trị của dữ liệu rơi về gray-500', () => {
-    expect(badge(render(TestStatus.Todo, 30)).className).toContain('bg-gray-500');
+    expect(badge(render(TestStatus.Todo, 30)).className).toContain('bg-dark');
   });
 
   it('bấm nút phát chính đề đó', () => {

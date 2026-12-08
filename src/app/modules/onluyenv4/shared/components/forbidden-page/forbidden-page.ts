@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { OlButton } from '@edmicro/olkit/button'
+import { OlButton } from '@edmicro/olkit/button';
 import { OlEmpty } from '@edmicro/olkit/empty';
 
 /**

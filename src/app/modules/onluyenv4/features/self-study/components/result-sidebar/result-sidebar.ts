@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { OlButton, type ButtonColor } from '@edmicro/olkit/button'
+import { OlButton, type ButtonColor } from '@edmicro/olkit/button';
 import type { ReviewCellStatus } from '../../../../shared/models/test.types';
 
 /** Thống kê một phần thi. */

@@ -27,8 +27,7 @@ describe('OnboardingGuide', () => {
 
   const storageKey = () => onboardingGuideStorageKey(component.userEmail());
 
-  const labels = () =>
-    [...el.querySelectorAll('.og-lbl')].map((n) => (n.textContent ?? '').trim());
+  const labels = () => [...el.querySelectorAll('.og-lbl')].map((n) => (n.textContent ?? '').trim());
 
   const video = () => el.querySelector('video') as HTMLVideoElement | null;
 
@@ -38,14 +37,13 @@ describe('OnboardingGuide', () => {
     ) as HTMLButtonElement;
 
   const backButton = () =>
-    [...el.querySelectorAll('button')].find(
-      (b) => (b.textContent ?? '').includes('Quay lại'),
+    [...el.querySelectorAll('button')].find((b) =>
+      (b.textContent ?? '').includes('Quay lại'),
     ) as HTMLButtonElement;
 
   const ctaButton = () =>
     [...el.querySelectorAll('.og-sec')].find((b) => b instanceof HTMLButtonElement) as
-      | HTMLButtonElement
-      | undefined;
+      HTMLButtonElement | undefined;
 
   beforeEach(async () => {
     localStorage.clear();

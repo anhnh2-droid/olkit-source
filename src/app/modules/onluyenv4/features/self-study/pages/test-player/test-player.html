@@ -65,7 +65,11 @@
 </div>
 
 <app-report-question-modal [(isOpen)]="reportOpen" (send)="sendReport($event)" />
-<app-submit-confirm-modal [(isOpen)]="submitOpen" [summary]="summary()" (confirm)="confirmSubmit()" />
+<app-submit-confirm-modal
+  [(isOpen)]="submitOpen"
+  [summary]="summary()"
+  (confirm)="confirmSubmit()"
+/>
 <app-exam-confirm-modal
   [(isOpen)]="leaveOpen"
   title="Rời khỏi bài làm?"

@@ -1,4 +1,10 @@
-<ol-card padding="lg" rounded="lg" shadow="none" [class]="scrollMt()" [attr.id]="'question-' + question().stepId">
+<ol-card
+  padding="lg"
+  rounded="lg"
+  shadow="none"
+  [class]="scrollMt()"
+  [attr.id]="'question-' + question().stepId"
+>
   <div class="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-default pb-3">
     @if (isReview()) {
       <ol-icon [name]="statusIcon()" size="base" [class]="statusIconClass()" aria-hidden="true" />
@@ -110,10 +116,7 @@
             [disabled]="isReview()"
             (changed)="choose.emit(option.id)"
           >
-            <span
-              lead
-              class="shrink-0 text-base font-semibold"
-              [class]="optionTextClass(option.id)"
+            <span lead class="shrink-0 text-base font-semibold" [class]="optionTextClass(option.id)"
               >{{ letters[i] }}.</span
             >
             <span

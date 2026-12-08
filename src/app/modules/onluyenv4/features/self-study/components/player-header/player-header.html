@@ -30,14 +30,14 @@
           student.code
         }}</span>
         <span
-          class="hidden max-w-[10rem] truncate rounded-full border border-brand-200/20 bg-brand-800 px-2.5 py-1 text-xs font-medium text-brand-100 lg:inline"
+          class="hidden max-w-[10rem] truncate rounded-full border border-brand-subtle/20 bg-brand-strong px-2.5 py-1 text-xs font-medium text-fg-brand-soft lg:inline"
           [attr.title]="student.email"
         >
           {{ student.email }}
         </span>
       </div>
 
-      <p class="hidden min-w-0 items-center gap-1 pl-12 text-xs text-brand-100 sm:flex">
+      <p class="hidden min-w-0 items-center gap-1 pl-12 text-xs text-fg-brand-soft sm:flex">
         <span class="shrink-0 font-semibold">{{ subjectName() }}</span>
         @if (title()) {
           <span class="shrink-0" aria-hidden="true">|</span>

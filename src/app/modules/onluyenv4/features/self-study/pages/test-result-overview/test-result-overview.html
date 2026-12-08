@@ -78,23 +78,14 @@
             result-mascot-low.svg (0-5.svg, cú mặt buồn), ≥5 →
             result-mascot-high.svg (9-10.svg, cú reo hò + confetti).
             Ảnh tĩnh + bob CSS nhẹ; reduced-motion → tĩnh. -->
-          <img
-            class="mascot-img"
-            [src]="mascotSrc()"
-            alt=""
-            aria-hidden="true"
-          />
+          <img class="mascot-img" [src]="mascotSrc()" alt="" aria-hidden="true" />
         </div>
         <p class="cheer">{{ cheer() }}</p>
       </div>
 
       <!-- Hàng điểm: cúp + "Điểm của bạn" trái, điểm lớn phải (màu theo mốc
         qua --tone), kẻ mỏng dưới hàng. -->
-      <section
-        class="score-row"
-        aria-label="Điểm của bạn"
-        [style.--tone]="scoreColor()"
-      >
+      <section class="score-row" aria-label="Điểm của bạn" [style.--tone]="scoreColor()">
         <div class="score-lbl">
           <span class="ic">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -108,7 +99,8 @@
           Điểm của bạn
         </div>
         <div class="score num">
-          <b>{{ fmtNum(animScore()) }}</b><span>/ 10</span>
+          <b>{{ fmtNum(animScore()) }}</b
+          ><span>/ 10</span>
         </div>
       </section>
 

@@ -1,9 +1,10 @@
 # Spec — Màn kết quả v2 (layout theo ảnh image-8.png)
 
 Nhánh: `QLSP`, trên commit `296eb9d5` (KHÔNG push riêng commit đó — đợt này xong
-+ QE pass rồi đẩy chung). Không merge `master`. Phạm vi: chỉ
-`src/app/modules/onluyenv4/`. Ảnh mẫu: `~/workspace/user/media_library/image/image-8.png`.
-Review SC01–SC06: `docs/pages/exam-review-sc01-sc06.md`.
+
+- QE pass rồi đẩy chung). Không merge `master`. Phạm vi: chỉ
+  `src/app/modules/onluyenv4/`. Ảnh mẫu: `~/workspace/user/media_library/image/image-8.png`.
+  Review SC01–SC06: `docs/pages/exam-review-sc01-sc06.md`.
 
 > Số liệu trong ảnh mẫu KHÔNG nhất quán (sidebar "8.0/10" nhưng thống kê "Điểm số 6.0",
 > "1 câu đúng / 29 câu sai / 30 câu") — đó là số minh họa. Mọi số trong v2 phải
@@ -12,13 +13,14 @@ Review SC01–SC06: `docs/pages/exam-review-sc01-sc06.md`.
 ## 1. Layout mới (thay layout v1)
 
 Màn `tests/:testId/result` bỏ layout v1 (header navy + card tóm tắt + câu xếp dọc
-+ footer vòng tròn + watermark) và dùng layout ảnh mẫu. Player (màn làm bài) giữ
-nguyên theo ảnh image-7 (header navy, watermark).
 
-- **Top bar sáng** (không navy): trái nút "‹ Quay lại" (về danh sách đề), giữa là
+- footer vòng tròn + watermark) và dùng layout ảnh mẫu. Player (màn làm bài) giữ
+  nguyên theo ảnh image-7 (header navy, watermark).
+
+* **Top bar sáng** (không navy): trái nút "‹ Quay lại" (về danh sách đề), giữa là
   tên bài kiểm tra lấy từ `TestInfo.title` (không hard-code "Bài kiểm tra số 01" —
   đó là text mẫu trong ảnh).
-- **Sidebar trái** (desktop ~200–240px, sticky; mobile 390: xếp trên nội dung,
+* **Sidebar trái** (desktop ~200–240px, sticky; mobile 390: xếp trên nội dung,
   gọn lại — Dev quyết theo DS, verify bằng mắt):
   - Điểm lớn: `X.X / 10` (điểm đạt / tổng điểm × 10, 1 chữ số thập phân).
   - "ĐIỂM THEO PHẦN": mỗi phần 1 dòng — tên phần + `x/y` + thanh progress nhỏ màu cam
@@ -34,11 +36,11 @@ nguyên theo ảnh image-7 (header navy, watermark).
     theo layout. Hành vi đợt này: bấm → toast "Chưa hỗ trợ in trong bản xem trước".
     Tính năng in đầy đủ (print stylesheet theo từng loại) là hạng mục riêng,
     KHÔNG làm trong đợt này — ghi rõ trong báo cáo.
-- **Cột chi tiết**: từng câu là 1 card:
+* **Cột chi tiết**: từng câu là 1 card:
   - Dòng đầu: icon trạng thái (✓ xanh / ✗ đỏ / ○ xám) + `Câu N | #<numberQuestion>`
-    + `(Điểm số: x/y)` — điểm đạt được / điểm tối đa của câu (MỚI: v1 chỉ có điểm tối đa);
-    màu theo trạng thái điểm: đủ điểm xanh (`text-fg-success`), 0 điểm đỏ
-    (`text-fg-danger`), đúng một phần chữ thường (`text-heading`).
+    - `(Điểm số: x/y)` — điểm đạt được / điểm tối đa của câu (MỚI: v1 chỉ có điểm tối đa);
+      màu theo trạng thái điểm: đủ điểm xanh (`text-fg-success`), 0 điểm đỏ
+      (`text-fg-danger`), đúng một phần chữ thường (`text-heading`).
   - Nhãn dạng câu (vd "Hãy chọn đáp án đúng" / "Trong mỗi ý ở câu dưới đây, hãy
     chọn đúng hoặc sai.") — suy từ `typeAnswer`, thêm label vào model hoặc map trong component.
   - Nội dung câu hỏi (HTML như hiện tại).
@@ -51,9 +53,9 @@ nguyên theo ảnh image-7 (header navy, watermark).
     (Ảnh mẫu chỉ có ✓/✗ mà không tô rõ đáp án đúng của ý sai — v2 tô thêm để học lại được.)
   - "✦ Giải đáp" + lời giải (như hiện tại). Câu không có lời giải → không hiện block
     (để có trường hợp "không có giải thích" theo doc SC06).
-- **Footer vòng tròn dính đáy của v1: BỎ** ở màn kết quả (đã thay bằng lưới trong sidebar).
-- **Watermark: KHÔNG dùng** ở màn kết quả v2 (ảnh mẫu không có; player vẫn giữ).
-- **Chưa có kết quả** (vào thẳng khi chưa nộp): giữ empty state hiện tại.
+* **Footer vòng tròn dính đáy của v1: BỎ** ở màn kết quả (đã thay bằng lưới trong sidebar).
+* **Watermark: KHÔNG dùng** ở màn kết quả v2 (ảnh mẫu không có; player vẫn giữ).
+* **Chưa có kết quả** (vào thẳng khi chưa nộp): giữ empty state hiện tại.
 
 ## 2. Dữ liệu (mock)
 

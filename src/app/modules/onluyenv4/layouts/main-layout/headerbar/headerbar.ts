@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { Location, NgTemplateOutlet } from '@angular/common';
 import { Router } from '@angular/router';
-import { OlAppHeader, OL_APP_HEADER_TEMPLATES } from '@edmicro/olkit/app-header'
+import { OlAppHeader, OL_APP_HEADER_TEMPLATES } from '@edmicro/olkit/app-header';
 import { OlButton } from '@edmicro/olkit/button';
 import { OlDropdown, OlDropdownItem } from '@edmicro/olkit/dropdown';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
@@ -46,7 +46,7 @@ import { StreakMenu } from './streak-menu/streak-menu';
   ],
   templateUrl: './headerbar.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ solar_bell_bold_duotone, solar_fire_bold_duotone })]
+  providers: [provideOlIcons({ solar_bell_bold_duotone, solar_fire_bold_duotone })],
 })
 export class Headerbar {
   private readonly router = inject(Router);
@@ -89,9 +89,7 @@ export class Headerbar {
    */
   readonly showTitleBlock = computed(() => !this.config().hideTitle);
   readonly displayTitle = computed(() => (this.showTitleBlock() ? this.title() : ''));
-  readonly displaySubtitle = computed(() =>
-    this.showTitleBlock() ? this.subtitle() : '',
-  );
+  readonly displaySubtitle = computed(() => (this.showTitleBlock() ? this.subtitle() : ''));
 
   /** Cấu hình header của màn đang mở (route `data.header`). */
   readonly config = input<HeaderConfig>({});

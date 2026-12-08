@@ -126,7 +126,7 @@ export function assignCoverImages<T extends { thumbnailUrl: string }>(
   templateUrl: './trending-tests.html',
   styleUrl: './trending-tests.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ mynaui_chevron_down, mynaui_fire, solar_clock_circle_bold })]
+  providers: [provideOlIcons({ mynaui_chevron_down, mynaui_fire, solar_clock_circle_bold })],
 })
 export class TrendingTests {
   /** Danh sách bài kiểm tra, đã sắp theo độ thịnh hành. */

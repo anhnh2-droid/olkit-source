@@ -65,23 +65,63 @@ describe('TrendingTests', () => {
     },
   ];
 
-
   /**
    * Sáu bài KHÔNG ảnh bìa, năm môn (Toán ×2) — mirror dữ liệu thật trong
    * `home.json` (6 bài, tất cả `"thumbnail": ""`). Dùng để khoá phép gán ảnh
    * mẫu, cả ở danh sách đầy đủ lẫn sau khi lọc môn.
    */
   const NO_THUMB_TESTS: TrendingTest[] = [
-    { id: 'n1', title: 'Toán 12 — Hàm số', durationMinutes: 60, thumbnailUrl: '', subject: 'Toán', route: '/a' },
-    { id: 'n2', title: 'Tiếng Anh — Reading', durationMinutes: 60, thumbnailUrl: '', subject: 'Tiếng Anh', route: '/b' },
-    { id: 'n3', title: 'Vật lí — Dao động', durationMinutes: 45, thumbnailUrl: '', subject: 'Vật lí', route: '/c' },
-    { id: 'n4', title: 'Toán 12 — Tích phân', durationMinutes: 90, thumbnailUrl: '', subject: 'Toán', route: '/d' },
-    { id: 'n5', title: 'Hoá học — Este', durationMinutes: 45, thumbnailUrl: '', subject: 'Hoá học', route: '/e' },
-    { id: 'n6', title: 'Sinh học — Di truyền', durationMinutes: 30, thumbnailUrl: '', subject: 'Sinh học', route: '/f' },
+    {
+      id: 'n1',
+      title: 'Toán 12 — Hàm số',
+      durationMinutes: 60,
+      thumbnailUrl: '',
+      subject: 'Toán',
+      route: '/a',
+    },
+    {
+      id: 'n2',
+      title: 'Tiếng Anh — Reading',
+      durationMinutes: 60,
+      thumbnailUrl: '',
+      subject: 'Tiếng Anh',
+      route: '/b',
+    },
+    {
+      id: 'n3',
+      title: 'Vật lí — Dao động',
+      durationMinutes: 45,
+      thumbnailUrl: '',
+      subject: 'Vật lí',
+      route: '/c',
+    },
+    {
+      id: 'n4',
+      title: 'Toán 12 — Tích phân',
+      durationMinutes: 90,
+      thumbnailUrl: '',
+      subject: 'Toán',
+      route: '/d',
+    },
+    {
+      id: 'n5',
+      title: 'Hoá học — Este',
+      durationMinutes: 45,
+      thumbnailUrl: '',
+      subject: 'Hoá học',
+      route: '/e',
+    },
+    {
+      id: 'n6',
+      title: 'Sinh học — Di truyền',
+      durationMinutes: 30,
+      thumbnailUrl: '',
+      subject: 'Sinh học',
+      route: '/f',
+    },
   ];
 
-  const imgSrcs = () =>
-    [...el.querySelectorAll('li img')].map((i) => i.getAttribute('src') ?? '');
+  const imgSrcs = () => [...el.querySelectorAll('li img')].map((i) => i.getAttribute('src') ?? '');
 
   const mo = () => (el.querySelector('[aria-haspopup="listbox"]') as HTMLButtonElement).click();
 
@@ -209,7 +249,6 @@ describe('TrendingTests', () => {
     expect(el.querySelectorAll('.animate-pulse').length).toBeGreaterThan(0);
   });
 
-
   describe('ảnh bìa mẫu — gán ngẫu nhiên, không kề trùng', () => {
     it('pool đủ 9 ảnh mẫu, khác nhau từng đôi một, đều là WebP trong trending/', () => {
       expect(TRENDING_COVERS).toHaveLength(9);
@@ -217,15 +256,9 @@ describe('TrendingTests', () => {
       for (const c of TRENDING_COVERS) {
         expect(c).toMatch(/^assets\/images\/onluyenv4\/trending\/trending-[a-z-]+\.webp$/);
       }
-      expect(TRENDING_COVERS).toContain(
-        'assets/images/onluyenv4/trending/trending-book-open.webp',
-      );
-      expect(TRENDING_COVERS).toContain(
-        'assets/images/onluyenv4/trending/trending-blocks.webp',
-      );
-      expect(TRENDING_COVERS).toContain(
-        'assets/images/onluyenv4/trending/trending-trophy.webp',
-      );
+      expect(TRENDING_COVERS).toContain('assets/images/onluyenv4/trending/trending-book-open.webp');
+      expect(TRENDING_COVERS).toContain('assets/images/onluyenv4/trending/trending-blocks.webp');
+      expect(TRENDING_COVERS).toContain('assets/images/onluyenv4/trending/trending-trophy.webp');
     });
 
     it('6 bài chưa có ảnh đều được gán ảnh mẫu, không 2 ảnh kề nhau trùng', () => {
