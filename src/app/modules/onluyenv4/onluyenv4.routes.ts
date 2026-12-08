@@ -388,6 +388,12 @@ export const ONLUYENV4_ROUTES: Routes = [
               ),
           },
           {
+            path: 'lms-report',
+            canMatch: [roleGuard(['school-admin'])],
+            loadChildren: () =>
+              import('./features/lms-report/lms-report.routes').then((m) => m.LMS_REPORT_ROUTES),
+          },
+          {
             path: 'course-report',
             canMatch: [roleGuard(['school-admin'])],
             component: PlaceholderPage,
