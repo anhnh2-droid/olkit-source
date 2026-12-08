@@ -243,6 +243,12 @@
               như nút × của thẻ; Enter/Space để nút tự kích hoạt (`onKeyDown`
               bỏ qua). `stopPropagation` để không mở/đóng panel; `mousedown`
               chặn mặc định để focus ở lại ô tìm khi panel đang mở.
+
+              Hình là một icon `text-brand` đổi theo trạng thái (tắt:
+              `select_multiple` viền; bật: `select_multiple_solid` đặc), cỡ
+              `size-4` như nút ×. Vẫn giữ `role="switch"` + `aria-checked`: nút
+              này bật/tắt một chế độ, và trình đọc màn hình cần nghe được trạng
+              thái bật/tắt mà hình icon không nói ra.
             -->
             @if (multipleToggle()) {
               <button
@@ -255,14 +261,12 @@
                 [disabled]="disabled() || readonly()"
                 (mousedown)="$event.preventDefault()"
                 (click)="toggleMultiple(); $event.stopPropagation()"
-                class="relative inline-flex h-4 w-7 shrink-0 cursor-pointer items-center rounded-full transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-subtle disabled:cursor-not-allowed disabled:opacity-50"
-                [class.bg-brand]="multiple()"
-                [class.bg-neutral-quaternary]="!multiple()"
+                class="inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-full text-brand transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-subtle disabled:cursor-not-allowed disabled:opacity-50"
               >
-                <span
-                  class="ms-0.5 size-3 rounded-full bg-white shadow-xs transition-transform"
-                  [class.translate-x-3]="multiple()"
-                ></span>
+                <ol-icon
+                  [name]="multiple() ? 'mynaui_select_multiple_solid' : 'mynaui_select_multiple'"
+                  size="sm"
+                />
               </button>
             }
             @if (loading()) {

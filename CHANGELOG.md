@@ -44,6 +44,20 @@ theo `size` chừa chỗ cho công tắc + một icon ở mép phải ô.
 
 ### Thay đổi
 
+**`ol-select` — công tắc `multipleToggle` giờ là nút icon** thay cho công tắc
+viên thuốc (rãnh + núm trượt): tắt là icon viền `mynaui_select_multiple`, bật
+là icon đặc `mynaui_select_multiple_solid`, cả hai màu brand; cỡ 16px như nút
+✕. Vẫn là `role="switch"` với `aria-checked`, tooltip, phím và
+hành vi giữ nguyên. `FIELD_SWITCH_ICON_RESERVE_END` thu theo cỡ nút mới:
+58 / 60 / 62 / 64px (`pe-14.5` · `pe-15` · `pe-15.5` · `pe-16`, trước là
+70–76px).
+
+**`ol-cascade-select` — công tắc `multipleToggle` giờ là nút icon** thay cho
+công tắc viên thuốc (rãnh + núm trượt), luôn màu brand: tắt là icon viền
+`mynaui_select_multiple`, bật là icon đặc `mynaui_select_multiple_solid`; cỡ
+16px như nút ✕. Vẫn là `role="switch"` với `aria-checked`, tooltip, phím và
+hành vi giữ nguyên.
+
 **`ol-select`, `ol-cascade-select` — `multiple` giờ là `model()`**, dùng được
 `[(multiple)]` và có sự kiện `multipleChange`. `[multiple]="x"` vẫn chạy như cũ.
 Không có `multipleToggle` thì nơi gọi tự đổi `[multiple]` bằng mã phải tự ghi

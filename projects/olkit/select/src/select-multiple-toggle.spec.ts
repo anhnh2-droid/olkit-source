@@ -3,6 +3,7 @@ import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { OlIcon } from '@edmicro/olkit-icons';
 import { OlSelect, SelectOption } from './select.component';
 import {
   clearOverlayContainer,
@@ -128,12 +129,14 @@ describe('OlSelect — công tắc "Chọn nhiều" trong ô', () => {
       expect(sw()!.nextElementSibling?.tagName.toLowerCase()).toBe('ol-icon');
     });
 
+    // base: lề 12 + nút icon 16 + gap 8 + chevron 16 + 8 = 60px = pe-15.
     it('khung chừa thêm chỗ cuối cho công tắc', () => {
-      expect(combobox().classList).toContain('pe-18');
+      expect(combobox().classList).toContain('pe-15');
+      expect(combobox().classList).not.toContain('pe-18'); // cỡ cũ của rãnh 28px
       host.toggleOn.set(false);
       f.detectChanges();
       expect(combobox().classList).toContain('pe-9');
-      expect(combobox().classList).not.toContain('pe-18');
+      expect(combobox().classList).not.toContain('pe-15');
     });
 
     it('lật chế độ không dựng lại nút công tắc', () => {
@@ -142,6 +145,74 @@ describe('OlSelect — công tắc "Chọn nhiều" trong ô', () => {
       expect(sw()).toBe(before);
       clickToggle();
       expect(sw()).toBe(before);
+    });
+  });
+
+  /**
+   * Hình công tắc là một icon `text-brand` ở CẢ hai trạng thái, cỡ như nút ×;
+   * chỉ hình icon đổi:
+   *   · tắt: `mynaui_select_multiple` (viền)
+   *   · bật: `mynaui_select_multiple_solid` (đặc)
+   */
+  describe('hình công tắc: icon đổi theo trạng thái', () => {
+    const icon = () =>
+      f.debugElement
+        .query(By.css('[data-ol-multiple-toggle]'))
+        .query(By.directive(OlIcon)).componentInstance as OlIcon;
+    const svg = () => sw()!.querySelector('ol-icon svg');
+    const expectBrandOnly = () => {
+      expect(sw()!.classList).toContain('text-brand');
+      expect(sw()!.classList).not.toContain('text-body-subtle');
+      expect(sw()!.classList).not.toContain('hover:text-heading');
+    };
+
+    it('tắt: icon viền select_multiple, màu brand', () => {
+      expect(icon().name).toBe('mynaui_select_multiple');
+      // SVG thật đã đăng ký: bản viền vẽ bằng nét (`stroke`), không tô.
+      expect(svg()).toBeTruthy();
+      expect(svg()!.querySelector('[stroke="currentColor"]')).toBeTruthy();
+      expectBrandOnly();
+    });
+
+    it('bật: icon đặc select_multiple_solid, màu brand', () => {
+      clickToggle();
+      expect(icon().name).toBe('mynaui_select_multiple_solid');
+      // Bản đặc tô kín (`fill`), không còn nét.
+      expect(svg()!.querySelector('path[fill="currentColor"]')).toBeTruthy();
+      expect(svg()!.querySelector('[stroke="currentColor"]')).toBeNull();
+      expectBrandOnly();
+    });
+
+    it('tắt lại thì về icon viền, vẫn màu brand', () => {
+      clickToggle();
+      clickToggle();
+      expect(icon().name).toBe('mynaui_select_multiple');
+      expectBrandOnly();
+    });
+
+    it('cỡ như nút ×: size-4, căn giữa icon; không còn rãnh/nút gạt kiểu pill', () => {
+      for (const c of ['inline-flex', 'size-4', 'shrink-0', 'items-center', 'justify-center']) {
+        expect(sw()!.classList).toContain(c);
+      }
+      for (const c of ['h-4', 'w-7', 'bg-brand', 'bg-neutral-quaternary']) {
+        expect(sw()!.classList).not.toContain(c);
+      }
+      clickToggle();
+      expect(sw()!.classList).not.toContain('bg-brand');
+      expect(sw()!.querySelector('.translate-x-3')).toBeNull();
+      expect(sw()!.children.length).toBe(1);
+      expect(sw()!.firstElementChild!.tagName.toLowerCase()).toBe('ol-icon');
+    });
+
+    it('giữ vòng focus-visible và kiểu disabled', () => {
+      for (const c of [
+        'focus-visible:ring-2',
+        'focus-visible:ring-brand-subtle',
+        'disabled:cursor-not-allowed',
+        'disabled:opacity-50',
+      ]) {
+        expect(sw()!.classList).toContain(c);
+      }
     });
   });
 
