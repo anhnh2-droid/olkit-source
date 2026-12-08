@@ -1,4 +1,4 @@
-import { queryOverlay, queryAllOverlay } from '../../shared/testing/overlay-query';
+import { queryOverlay, queryAllOverlay } from '../../core/src/testing/overlay-query';
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';

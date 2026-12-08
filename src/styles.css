@@ -37,3 +37,35 @@
 body {
   font-family: var(--font-sans);
 }
+
+/* Responsive scaling cho màn hình desktop.
+   
+   Scaling strategy:
+   - < 1024px: 16px (100% - không scale, để responsive tự nhiên)
+   - 1024-1280px: 13.6px (85% - CỐ ĐỊNH)
+   - 1280-1440px: 13.6px → 16px (85% → 100% - LINEAR)
+   - ≥ 1440px: 16px (100% - thiết kế chuẩn)
+   
+   Lợi ích:
+   - Desktop 1024-1280px: Scale đúng 85% theo yêu cầu
+   - Desktop 1280-1440px: Transition mượt về 100%
+   - Container queries vẫn hoạt động đúng
+   - Không cần sửa breakpoints trong components
+   - Zero maintenance khi thêm component mới
+   
+   Áp dụng: 2026-12-01 */
+
+/* Desktop nhỏ: Scale cố định 85% */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  :root {
+    font-size: 13.6px; /* 85% của 16px */
+  }
+}
+
+/* Desktop trung bình: Scale linear từ 85% lên 100% */
+@media (min-width: 1280px) and (max-width: 1440px) {
+  :root {
+    /* Linear scale: 13.6px @ 1280px → 16px @ 1440px */
+    font-size: calc(13.6px + 2.4 * (100vw - 1280px) / 160);
+  }
+}

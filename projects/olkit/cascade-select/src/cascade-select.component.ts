@@ -16,7 +16,9 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { mynaui_select_multiple, mynaui_select_multiple_solid } from '@edmicro/olkit-icons/mynaui';
 import { OlOverlayContainer, stripDiacritics, trackOverlayPosition } from '@edmicro/olkit/core';
+import { OlTooltipDirective } from '@edmicro/olkit/tooltip';
 import {
   FIELD_MIN_HEIGHT,
   FIELD_PADDING_END,
@@ -74,7 +76,7 @@ function isEmpty(v: unknown): boolean {
 @Component({
   selector: 'ol-cascade-select',
   standalone: true,
-  imports: [OlIcon, OlFieldLabel, OlFieldFrame],
+  imports: [OlIcon, OlFieldLabel, OlFieldFrame, OlTooltipDirective],
   templateUrl: './cascade-select.component.html',
   host: {
     class: 'block w-full',
@@ -96,6 +98,8 @@ function isEmpty(v: unknown): boolean {
       // vẫn ra icon như ở `ol-select`.
       'magnifier': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="m20 20l-3-3"/></svg>',
       'check': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"/></svg>',
+      mynaui_select_multiple,
+      mynaui_select_multiple_solid,
     }),
   ],
 })
@@ -113,18 +117,36 @@ export class OlCascadeSelect implements ControlValueAccessor {
   /** Giá trị cha. Hai chiều qua `[(parentValue)]`; KHÔNG đi qua form. */
   readonly parentValue = model<any>(null);
   /**
-   * Giá trị con — đây là giá trị form (CVA) báo lên. Bật `multiple` thì là
-   * MẢNG giá trị con (`[]` khi chưa chọn gì).
+   * Giá trị con — đây là giá trị form (CVA) báo lên. Là MẢNG giá trị con
+   * (`[]` khi chưa chọn gì) khi bật `multiple` HOẶC `multipleToggle` — xem
+   * `arrayValue`.
    */
   readonly value = model<any>(null);
   /**
    * Chọn NHIỀU mục con. Chỉ áp cho bên CON: danh sách con được lọc theo MỘT
    * cha, nên cho chọn nhiều cha thì danh sách con không biết lọc theo ai.
    *
-   * Bật thì `value` / giá trị form là mảng, bấm một mục là bật/tắt nó và panel
-   * GIỮ MỞ để chọn tiếp — cùng lối đa chọn của `ol-select`.
+   * Bật thì `value` / giá trị form là mảng, mỗi lựa chọn là một chip, bấm một
+   * mục là bật/tắt nó và panel GIỮ MỞ để chọn tiếp — cùng lối đa chọn của
+   * `ol-select`.
+   *
+   * Hai chiều qua `[(multiple)]`: công tắc `multipleToggle` trong trigger con
+   * đổi được nó. Có `multipleToggle` thì giá trị LUÔN là mảng ở cả hai chế độ,
+   * lật `multiple` không đổi kiểu giá trị. Không có công tắc mà tự đổi
+   * `[multiple]` bằng mã thì phải tự ghi giá trị đúng kiểu.
    */
-  readonly multiple = input<boolean>(false);
+  readonly multiple = model<boolean>(false);
+  /**
+   * Hiện công tắc "Chọn nhiều" trong trigger CON, ngay trước ô ✕ / ⌄.
+   *
+   * Bật thì giá trị con / giá trị form LUÔN là mảng, kể cả khi đang đơn chọn —
+   * kiểu giá trị không đổi khi người dùng lật công tắc. Đơn chọn: mảng tối đa
+   * MỘT phần tử — chọn ghi `[v]`, xoá hay đổi cha ghi `[]`.
+   */
+  readonly multipleToggle = input<boolean>(false);
+  /** Tên đọc (`aria-label`) của công tắc — công tắc không có nhãn chữ. */
+  readonly multipleToggleText = input<string>('Chọn nhiều');
+  readonly multipleToggleTooltip = input<string>('Bật để chọn nhiều mục cùng lúc');
 
   // ── Khung ô ──────────────────────────────────────────────────────
   readonly label = input<string>('');
@@ -229,20 +251,20 @@ export class OlCascadeSelect implements ControlValueAccessor {
   );
   /** Trigger cha sát mép TRÁI của khung: lề trái theo cỡ, lề phải là khe tới vạch ngăn. */
   protected readonly parentPadClass = computed(() => `${FIELD_PADDING_START[this.size()]} pe-2`);
+  /** Trigger con sát mép PHẢI: khe tới vạch ngăn bên trái, lề phải theo cỡ. */
+  protected readonly childPadClass = computed(() => `ps-2 ${FIELD_PADDING_END[this.size()]}`);
   /**
-   * Trigger con sát mép PHẢI: khe tới vạch ngăn bên trái, lề phải theo cỡ.
+   * Đệm dọc của HỘP CHIP (đa chọn) — `multiValuePadY`: mặc định `py-1` đối
+   * xứng; chỉ khi ĐANG CÓ CHIP dưới nhãn nổi Bordered mới thêm khoảng tránh
+   * nhãn, theo cỡ (sm/base lệch `pt-2.5 pb-1`).
    *
-   * Đa chọn thêm đệm dọc của khung chip (`multiValuePadY`): mặc định `py-1`
-   * đối xứng — chưa có chip thì placeholder (chỗ nhãn nổi đo vị trí nằm yên)
-   * đúng tâm như đơn chọn. Chỉ khi ĐANG CÓ CHIP dưới nhãn nổi Bordered mới
-   * thêm khoảng tránh nhãn, theo cỡ. Đơn chọn giữ nguyên chuỗi cũ.
+   * Đặt ở hộp chip chứ KHÔNG ở trigger: đệm lệch trên trigger đẩy cả cụm
+   * công tắc / ✕ / ⌄ xuống theo chip (lệch ~3px ở sm/base). `ol-select` cũng
+   * chỉ dời chip, cụm cuối luôn đúng tâm cả khung.
    */
-  protected readonly childPadClass = computed(() => {
-    const size = this.size();
-    const base = `ps-2 ${FIELD_PADDING_END[size]}`;
-    if (!this.multiple()) return base;
-    return `${base} ${multiValuePadY(this.chipsUnderLabel(), size)}`;
-  });
+  protected readonly chipRowPadClass = computed(() =>
+    multiValuePadY(this.chipsUnderLabel(), this.size()),
+  );
   /** Chỉ chip mới cần tránh nhãn nổi — đa chọn thì `hasChild` là có chip. */
   private readonly chipsUnderLabel = computed(
     () => this.floatingLabel() && this.floatingVariant() === 'outlined' && this.hasChild(),
@@ -332,9 +354,13 @@ export class OlCascadeSelect implements ControlValueAccessor {
      * thể lẫn id đã bị xoá khỏi `options`. Mục thuộc cha khác vẫn nằm trong
      * mảng và vẫn hiện chip (tra trên TOÀN BỘ `options`); KHÔNG tỉa chúng ở
      * đây, vì tỉa là `onChange` phát ra từ trong `effect`.
+     *
+     * BỎ QUA giá trị rỗng (`[null]`): mỗi cha có thể có mục "Tất cả" mang
+     * `value: null` riêng, nên giá trị rỗng không chỉ ra cha nào — tra nó sẽ
+     * khớp mục "Tất cả" ĐẦU TIÊN và kéo cha về khối khác. Giữ cha hiện tại.
      */
     effect(() => {
-      const values = this.selectedValues();
+      const values = this.selectedValues().filter((v) => !isEmpty(v));
       const all = this.options();
       if (!values.length) return;
       untracked(() => {
@@ -407,32 +433,52 @@ export class OlCascadeSelect implements ControlValueAccessor {
   );
 
   /**
+   * `value` có dạng MẢNG không. Đây là câu hỏi về KIỂU giá trị, tách khỏi
+   * `multiple()` (câu hỏi về HÀNH VI: chip, giữ panel mở, ô tìm nào): có
+   * `multipleToggle` thì đơn chọn cũng là mảng tối đa một phần tử.
+   */
+  readonly arrayValue = computed(() => this.multiple() || this.multipleToggle());
+
+  /**
+   * Giá trị con của ĐƠN CHỌN — đơn chọn dạng mảng thì bóc phần tử đầu, kể cả
+   * rỗng (`[null]` → `null`, khớp mục "Tất cả"). `[]` → `null`: cư xử như đơn
+   * chọn không công tắc đang `null` (mục `value: null` được đánh dấu, trigger
+   * vẫn hiện placeholder vì `hasChild` là false).
+   */
+  private readonly singleValue = computed(() => {
+    if (!this.arrayValue() || this.multiple()) return this.value();
+    const values = this.selectedValues();
+    return values.length ? values[0] : null;
+  });
+
+  /**
    * Tra trong TOÀN BỘ `options`, không chỉ `childOptions`: giá trị con ghi vào
    * trước khi cha kịp điền vẫn phải hiện đúng nhãn, không nháy "Chọn...".
    */
   readonly selectedChild = computed(
     () =>
-      (this.options() || []).find((o) => this.sameValue(this.getItemValue(o), this.value())) ??
-      null,
+      (this.options() || []).find((o) =>
+        this.sameValue(this.getItemValue(o), this.singleValue()),
+      ) ?? null,
   );
 
   /**
    * Giá trị con đang chọn, LUÔN là mảng — cùng lối `selectedValues` của
    * `ol-select`, để `isSelected`, chip và effect điền cha chỉ có một đường đọc.
    *
-   * Đa chọn mà `value` không phải mảng (form chưa ghi gì, còn `null` mặc định)
-   * thì coi như `[]`. Đơn chọn: rỗng theo `isEmpty` thì `[]`, không thì `[v]`.
+   * `arrayValue` mà `value` không phải mảng (form chưa ghi gì, còn `null` mặc
+   * định) thì coi như `[]`. Không thì: rỗng theo `isEmpty` là `[]`, còn lại `[v]`.
    */
   readonly selectedValues = computed<any[]>(() => {
     const v = this.value();
-    if (this.multiple()) return Array.isArray(v) ? v : [];
+    if (this.arrayValue()) return Array.isArray(v) ? v : [];
     return isEmpty(v) ? [] : [v];
   });
 
   readonly hasParent = computed(() => !isEmpty(this.parentValue()));
   /** Mảng rỗng là CHƯA CHỌN — không thì `[]` làm nhãn nổi nổi và nút ✕ hiện vô cớ. */
   readonly hasChild = computed(() =>
-    this.multiple() ? this.selectedValues().length > 0 : !isEmpty(this.value()),
+    this.arrayValue() ? this.selectedValues().length > 0 : !isEmpty(this.value()),
   );
 
   /**
@@ -470,7 +516,10 @@ export class OlCascadeSelect implements ControlValueAccessor {
 
   readonly childDisplay = computed(() => {
     const item = this.selectedChild();
-    return item ? this.getItemLabel(item) : this.hasChild() ? `${this.value()}` : '';
+    if (item) return this.getItemLabel(item);
+    // `[null]` mà không có mục `value: null` thì để trống, không in chữ "null".
+    const v = this.singleValue();
+    return this.hasChild() && !isEmpty(v) ? `${v}` : '';
   });
 
   private isSearchable(side: CascadeSide): boolean {
@@ -496,10 +545,11 @@ export class OlCascadeSelect implements ControlValueAccessor {
   isSelected(item: CascadeOption): boolean {
     const val = this.getItemValue(item);
     if (this.activeSide() === 'parent') return this.sameValue(val, this.parentValue());
-    // Đơn chọn so THẲNG với `value()`, không qua `selectedValues()`: mục
-    // "Tất cả" mang `value: null` phải được đánh dấu khi ô đang `null`, mà
-    // `selectedValues()` coi `null` là rỗng (`[]`) nên sẽ không bao giờ khớp.
-    if (!this.multiple()) return this.sameValue(val, this.value());
+    // Đơn chọn so THẲNG với giá trị đơn, không qua `selectedValues()`: mục
+    // "Tất cả" mang `value: null` phải được đánh dấu khi ô đang `null` (hay
+    // `[]` khi `arrayValue`), mà `selectedValues()` khi đó là `[]` nên sẽ
+    // không bao giờ khớp.
+    if (!this.multiple()) return this.sameValue(val, this.singleValue());
     return this.selectedValues().some((v) => this.sameValue(val, v));
   }
 
@@ -552,16 +602,20 @@ export class OlCascadeSelect implements ControlValueAccessor {
     // chọn cha, focus đang ở đâu đó ngoài ô.
     setTimeout(() => {
       if (this.activeSide() !== side) return;
-      const search =
-        this.searchPosition() === 'panel'
-          ? this.panelSearch()
-          : side === 'parent'
-            ? this.parentSearch()
-            : this.childSearch();
-      (search?.nativeElement ?? this.triggerEl(side))?.focus();
+      this.focusSearchOrTrigger(side);
       const i = this.activeIndex();
       if (i >= 0) this.scrollToOption(i);
     });
+  }
+
+  private focusSearchOrTrigger(side: CascadeSide): void {
+    const search =
+      this.searchPosition() === 'panel'
+        ? this.panelSearch()
+        : side === 'parent'
+          ? this.parentSearch()
+          : this.childSearch();
+    (search?.nativeElement ?? this.triggerEl(side))?.focus();
   }
 
   close(): void {
@@ -588,8 +642,8 @@ export class OlCascadeSelect implements ControlValueAccessor {
       if (!this.sameValue(val, this.parentValue())) {
         this.parentValue.set(val);
         this.parentChange.emit(val);
-        // Đa chọn xoá về `[]`, không về `null` — form luôn nhận mảng.
-        if (this.multiple()) {
+        // Dạng mảng xoá về `[]`, không về `null` — form luôn nhận mảng.
+        if (this.arrayValue()) {
           if (this.hasChild()) this.setValue([]);
         } else if (!isEmpty(this.value())) this.setValue(null);
       }
@@ -602,15 +656,31 @@ export class OlCascadeSelect implements ControlValueAccessor {
       // Bật/tắt rồi GIỮ panel mở, focus và mục đánh dấu ở nguyên chỗ để chọn
       // tiếp. Khác `ol-select`: KHÔNG xoá ô tìm — xoá thì `items()` lọc lại và
       // `activeIndex` trỏ sang một dòng khác hẳn.
+      //
+      // Mục giá trị rỗng ("Tất cả" `value: null`) LOẠI TRỪ mọi mục khác: chọn
+      // nó thì bỏ hết phần còn lại; chọn mục thường thì bỏ nó đi — giao diện
+      // không bao giờ tự sinh `[null, 102]`. Không dính mục rỗng thì bật/tắt
+      // như thường.
       const current = this.selectedValues();
-      const next = current.some((v) => this.sameValue(v, val))
-        ? current.filter((v) => !this.sameValue(v, val))
-        : [...current, val];
-      this.setValue(next);
+      const has = (list: any[]) => list.some((v) => this.sameValue(v, val));
+      const pickedEmpty = isEmpty(val);
+      if (current.some((v) => isEmpty(v) !== pickedEmpty)) {
+        // Đang có mục KHÁC LOẠI (rỗng ↔ thường): bỏ loại kia và THÊM / giữ mục
+        // vừa chọn — bước này không bao giờ bỏ chọn, kể cả khi mục đã có sẵn:
+        // `[null, 102]` + 102 → `[102]`, `[null, 102]` + null → `[null]`.
+        const base = current.filter((v) => isEmpty(v) === pickedEmpty);
+        this.setValue(has(base) ? base : [...base, val]);
+      } else {
+        this.setValue(
+          has(current) ? current.filter((v) => !this.sameValue(v, val)) : [...current, val],
+        );
+      }
       return;
     }
 
-    this.setValue(val);
+    // Đơn chọn dạng mảng ghi ĐÚNG mục đã chọn, kể cả "Tất cả" (`value: null`)
+    // → `[null]`. `[]` chỉ có nghĩa "chưa chọn gì".
+    this.setValue(this.arrayValue() ? [val] : val);
     this.closeAndFocus('child');
   }
 
@@ -626,8 +696,48 @@ export class OlCascadeSelect implements ControlValueAccessor {
     // Chặn nổi bọt — không thì cú bấm tới trigger con và mở danh sách.
     e.stopPropagation();
     if (this.disabled()) return;
-    this.setValue(this.multiple() ? [] : null);
+    this.setValue(this.arrayValue() ? [] : null);
     this.searchQuery.set('');
+  }
+
+  /**
+   * Công tắc "Chọn nhiều" trong trigger con. Chuẩn hoá giá trị NGAY TẠI ĐÂY,
+   * trong thao tác của người dùng — không làm trong `effect`, vì như thế là
+   * `onChange` phát ra từ `effect`.
+   *
+   * Có `multipleToggle` thì giá trị luôn là mảng, lật chỉ đổi SỐ phần tử: bật
+   * giữ nguyên mảng, tắt giữ phần tử ĐẦU (`slice(0, 1)`, `[]` vẫn là `[]`).
+   * Vẫn ghi lại cả khi bật, để form đang giữ giá trị trần (ghi qua
+   * `writeValue`) nhận về đúng dạng mảng.
+   *
+   * Panel giữ nguyên trạng thái (mở vẫn mở, đóng vẫn đóng); về đơn chọn thì
+   * lần chọn kế tiếp mới đóng (`selectItem` rẽ nhánh theo `multiple()`).
+   */
+  toggleMultiple(): void {
+    if (this.disabled()) return;
+    const next = !this.multiple();
+    // Đọc TRƯỚC khi lật: `selectedValues()` phụ thuộc `multiple()`.
+    const v = this.value();
+    const values = this.selectedValues();
+    this.multiple.set(next);
+    if (this.multipleToggle()) this.setValue(next ? values : values.slice(0, 1));
+    // Gọi bằng mã khi không có công tắc: đổi kiểu như cũ. Đã là mảng (nơi gọi
+    // đổi `[multiple]` mà không ghi lại giá trị) thì giữ, không bọc lồng mảng.
+    else if (next) this.setValue(Array.isArray(v) ? v : isEmpty(v) ? [] : [v]);
+    else this.setValue(values[0] ?? null);
+
+    // Ô tìm inline của bên con nằm ở hai nhánh `@if (multiple())` khác nhau:
+    // lật chế độ là dựng LẠI ô đó, nếu nó đang giữ focus thì focus rơi về
+    // `<body>`. Chỉ trả focus khi nó THẬT SỰ rơi: bấm/gõ chính công tắc thì
+    // focus đang ở công tắc và phải ở yên đó. (Safari không focus nút khi bấm
+    // chuột — focus rời ô tìm về `<body>`, nhánh này đưa nó lại ô tìm.)
+    if (this.activeSide() === 'child') {
+      setTimeout(() => {
+        const active = document.activeElement;
+        const lost = !active || active === document.body || !active.isConnected;
+        if (lost && this.activeSide() === 'child') this.focusSearchOrTrigger('child');
+      });
+    }
   }
 
   private setValue(v: any): void {
@@ -648,6 +758,11 @@ export class OlCascadeSelect implements ControlValueAccessor {
   // ── Bàn phím ─────────────────────────────────────────────────────
   onKeyDown(e: KeyboardEvent, side: CascadeSide): void {
     if (this.disabled()) return;
+    // Phím gõ trên NÚT nằm trong trigger (công tắc, × của chip, ✕ xoá) là của
+    // nút đó: Space/Enter để trình duyệt kích `click` của nút — `preventDefault`
+    // ở đây sẽ nuốt mất cú kích ấy. Chỉ Tab (đóng panel lơ lửng khi rời ô) và
+    // Escape (đường lui) vẫn đi tiếp.
+    if (e.target instanceof HTMLButtonElement && e.key !== 'Tab' && e.key !== 'Escape') return;
     const isOpen = this.activeSide() === side;
 
     switch (e.key) {
@@ -750,9 +865,22 @@ export class OlCascadeSelect implements ControlValueAccessor {
   }
 
   // ── ControlValueAccessor ─────────────────────────────────────────
-  /** Đa chọn: form ghi `null`/`undefined` (hay thứ không phải mảng) thì về `[]`. */
+  /**
+   * Dạng mảng: form ghi rỗng (`null`/`undefined`/`''`) thì về `[]`. Có
+   * `multipleToggle` thì nhận cả giá trị trần, bọc thành `[v]`; `multiple` không
+   * công tắc giữ luật cũ — thứ không phải mảng là `[]`. Đơn chọn có công tắc
+   * mà form ghi mảng: giữ tối đa MỘT phần tử ĐẦU, kể cả rỗng (`[null]` là đã
+   * chọn mục "Tất cả").
+   *
+   * Chỉ đổi giá trị TRONG ô, không gọi `onChange` — form vẫn giữ giá trị gốc
+   * cho tới thao tác kế tiếp của người dùng.
+   */
   writeValue(val: any): void {
-    this.value.set(this.multiple() && !Array.isArray(val) ? [] : val);
+    if (!this.arrayValue()) this.value.set(val);
+    else if (!Array.isArray(val)) {
+      this.value.set(this.multipleToggle() && !isEmpty(val) ? [val] : []);
+    } else if (this.multiple()) this.value.set(val);
+    else this.value.set(val.slice(0, 1));
   }
 
   registerOnChange(fn: (val: any) => void): void {

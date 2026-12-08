@@ -167,7 +167,15 @@
           [class.focus-visible:bg-neutral-tertiary-medium]="!disabled()"
         >
           @if (multiple()) {
-            <div class="flex min-w-0 flex-1 flex-wrap items-center gap-1">
+            <!--
+              Đệm dọc (`chipRowPadClass`) nằm Ở ĐÂY, không ở trigger: cụm công tắc
+              / ✕ / ⌄ đứng ngoài hộp này nên luôn đúng tâm chiều cao khung, kể cả
+              khi chip tránh nhãn nổi hay xuống nhiều dòng — như `ol-select`.
+            -->
+            <div
+              class="flex min-w-0 flex-1 flex-wrap items-center gap-1"
+              [class]="chipRowPadClass()"
+            >
               <!-- `h-6` cố định và bảng màu brand — chép chip của `ol-select`. -->
               @for (val of selectedValues(); track val) {
                 <span
@@ -237,6 +245,36 @@
                 >{{ placeholder() }}</span
               >
             }
+          }
+          <!--
+            CÔNG TẮC "CHỌN NHIỀU" (`multipleToggle`) — chỉ bên CON, vì đa chọn chỉ
+            áp cho bên con. Đứng NGOÀI `@if (multiple())`: lật chế độ không dựng
+            lại nó, focus ở yên trên công tắc. Nút `<button>` thường, Tab tới được
+            như nút × của chip; `click` chặn nổi bọt để không mở/đóng danh sách,
+            phím trên nó `onKeyDown` bỏ qua (xem đó).
+
+            Trông như nút icon màu brand (tắt: icon viền; bật: icon đặc)
+            nhưng vẫn giữ `role="switch"` + `aria-checked`: nó là trạng thái
+            bật/tắt chứ không phải lệnh, trình đọc màn hình phải đọc được
+            "đang bật / đang tắt" — chỉ đổi icon thì chỉ người nhìn thấy mới biết.
+          -->
+          @if (multipleToggle()) {
+            <button
+              type="button"
+              role="switch"
+              [attr.aria-checked]="multiple()"
+              [attr.aria-label]="multipleToggleText()"
+              [olTooltip]="multipleToggleTooltip()"
+              [disabled]="disabled()"
+              (click)="toggleMultiple(); $event.stopPropagation()"
+              class="inline-flex size-4 shrink-0 items-center justify-center rounded-full text-brand transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-subtle disabled:cursor-not-allowed disabled:opacity-50"
+              [class.cursor-pointer]="!disabled()"
+            >
+              <ol-icon
+                [name]="multiple() ? 'mynaui_select_multiple_solid' : 'mynaui_select_multiple'"
+                size="sm"
+              />
+            </button>
           }
           <!-- MỘT ô điều khiển đổi vai xoá / chevron, không xếp cạnh nhau — cùng lối `ol-select`. -->
           @if (clearable() && hasChild() && !disabled()) {

@@ -8,7 +8,8 @@
     MỘT khung ô chứa HAI danh sách nối nhau, ngăn bằng một vạch:
     <code class="text-sm">Khối 10 ⌄ | 10A2 ⌄</code>. Chọn bên trái (Khối) thì bên phải (Lớp) chỉ còn
     các lớp của khối đó. Giá trị form là giá trị CON (là MẢNG khi bật
-    <code class="text-sm">[multiple]="true"</code>); giá trị cha đi qua
+    <code class="text-sm">[multiple]="true"</code> hoặc
+    <code class="text-sm">[multipleToggle]="true"</code>); giá trị cha đi qua
     <code class="text-sm">[(parentValue)]</code> và tự được điền khi form chỉ lưu mã lớp.
   </p>
 </header>
@@ -18,8 +19,9 @@
   title="Thử nhanh ol-cascade-select"
   description='Đổi thuộc tính bên phải để xem thay đổi tức thì. Mặc định dựng đúng thiết kế: nhãn nổi viền "Lớp *", Khối 10 / 10A2. Đổi parentValue thì lớp đi kèm đổi theo.'
   tag="ol-cascade-select"
+  #pg
   [controls]="playgroundControls"
-  (stateChange)="pgState.set($event)"
+  (stateChange)="onPgStateChange($event)"
 >
   <div class="w-full max-w-sm">
     <ol-cascade-select
@@ -35,6 +37,10 @@
       [required]="$any(pgState()['required'])"
       [autoOpenChild]="$any(pgState()['autoOpenChild'])"
       [multiple]="$any(pgState()['multiple'])"
+      (multipleChange)="onPgMultipleChange($event, pg)"
+      [multipleToggle]="$any(pgState()['multipleToggle'])"
+      [multipleToggleText]="$any(pgState()['multipleToggleText'])"
+      [multipleToggleTooltip]="$any(pgState()['multipleToggleTooltip'])"
       [parentValue]="$any(pgState()['parentValue'])"
       [helperText]="$any(pgState()['helperText'])"
       [parentAriaLabel]="$any(pgState()['parentAriaLabel'])"
@@ -50,7 +56,7 @@
       [searchPosition]="$any(pgState()['searchPosition'])"
       [searchIcon]="$any(pgState()['searchIcon'])"
       [searchPrefix]="$any(pgState()['searchPrefix'])"
-      [value]="pgClassValue()"
+      [(value)]="pgClassValue"
     />
   </div>
 </app-doc-playground>
@@ -394,6 +400,63 @@
   </div>
 </app-doc-example>
 
+<!-- 10. Chọn nhiều bật/tắt -->
+<app-doc-example
+  title="10. Chọn nhiều bật/tắt"
+  description='[multipleToggle]="true" thêm một công tắc nhỏ không chữ NGAY TRONG ô Lớp, nằm sau giá trị / chip, trước nút ✕ / mũi tên ⌄ — ô Khối không có công tắc này. Bấm công tắc không mở hay đóng danh sách, nên đổi được cả khi danh sách đang đóng; dùng bàn phím thì Tab tới công tắc rồi bấm Space / Enter. Rê chuột lên công tắc để xem tooltip (multipleToggleTooltip); multipleToggleText là nhãn đọc cho trình đọc màn hình. Có công tắc thì giá trị form LUÔN là MẢNG mã lớp, ở cả hai chế độ — FormControl chỉ cần khai number[]. Đang chọn một: mảng tối đa một lớp ([102]), bấm một lớp là danh sách đóng; nút ✕ hay chọn Khối khác thì về []. Bật công tắc: giữ nguyên mảng, danh sách giữ mở, chọn tiếp thì thêm chip. Tắt công tắc: chỉ giữ lớp ĐẦU TIÊN ([102, 103] → [102]), lần chọn kế tiếp đóng danh sách. Bind [(multiple)] để biết chế độ hiện tại. Form ghi 102 trần cũng được — ô bọc thành [102].'
+  [htmlCode]="switchHtml"
+  [tsCode]="switchTs"
+>
+  <div class="w-full max-w-sm space-y-3 py-2">
+    <ol-cascade-select
+      label="Giao bài luyện tập cho lớp"
+      parentAriaLabel="Khối"
+      placeholder="Chọn lớp"
+      [multipleToggle]="true"
+      [(multiple)]="switchMultiple"
+      [parentOptions]="gradeOptions"
+      [options]="classOptions"
+      [formControl]="switchControl"
+      [(parentValue)]="switchGrade"
+    />
+    <dl class="grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
+      <dt class="text-body">multiple</dt>
+      <dd class="font-mono font-semibold text-heading">{{ switchMultiple() }}</dd>
+      <dt class="text-body">Giá trị form</dt>
+      <dd class="font-mono font-semibold text-heading">{{ switchValueJson() }}</dd>
+      <dt class="text-body">Khối</dt>
+      <dd class="font-mono font-semibold text-heading">{{ switchGrade() ?? 'null' }}</dd>
+    </dl>
+  </div>
+</app-doc-example>
+
+<!-- 11. Mục "Tất cả lớp" loại trừ -->
+<app-doc-example
+  title='11. Mục "Tất cả lớp" loại trừ các lớp khác'
+  description='Khi chọn nhiều (có hay không có công tắc), mục con mang giá trị rỗng — "Tất cả lớp" với value: null — LOẠI TRỪ mọi lớp khác. Đang [null] ("Tất cả lớp") mà chọn 12A1 thì "Tất cả" bị bỏ, giá trị thành [121]; chọn lại "Tất cả lớp" thì mọi lớp khác bị bỏ, về [null]; bấm "Tất cả lớp" lần nữa khi đang [null] thì về [] (chưa chọn gì). Có multipleToggle mà đang chọn một thì "Tất cả lớp" ghi [null] như mọi lớp khác. Chỉ dựng MỘT mục "Tất cả lớp" cho khối đang chọn — nhiều mục cùng value: null thì ô tự điền Khối theo mục đầu tiên tra ra được.'
+  [htmlCode]="allHtml"
+  [tsCode]="allTs"
+>
+  <div class="w-full max-w-sm space-y-3 py-2">
+    <ol-cascade-select
+      label="Xem bảng điểm thi thử"
+      parentAriaLabel="Khối"
+      placeholder="Chọn lớp"
+      [multiple]="true"
+      [parentOptions]="gradeOptions"
+      [options]="allClassOptions()"
+      [(parentValue)]="allGrade"
+      [(value)]="allClasses"
+    />
+    <dl class="grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
+      <dt class="text-body">value</dt>
+      <dd class="font-mono font-semibold text-heading">{{ allClassesJson() }}</dd>
+      <dt class="text-body">Khối</dt>
+      <dd class="font-mono font-semibold text-heading">{{ allGrade() ?? 'null' }}</dd>
+    </dl>
+  </div>
+</app-doc-example>
+
 <!-- Bàn phím -->
 <section class="mb-8 mt-12">
   <h2 class="text-xl font-bold text-heading mb-4">Bàn phím</h2>
@@ -448,6 +511,13 @@
             Lọc danh sách. Với searchPosition="inline" chữ gõ thay chỗ nhãn trên trigger; với
             searchPosition="panel" focus nằm ở ô tìm đầu panel, ↑ / ↓ / Enter / Escape vẫn chạy từ
             đó.
+          </td>
+        </tr>
+        <tr class="border-t border-default">
+          <td class="px-4 py-2 font-mono">Space / Enter trên công tắc</td>
+          <td class="px-4 py-2" colspan="2">
+            Có multipleToggle: Tab từ ô Lớp tới công tắc "Chọn nhiều", Space / Enter bật/tắt đa chọn,
+            không mở hay đóng danh sách
           </td>
         </tr>
         <tr class="border-t border-default">

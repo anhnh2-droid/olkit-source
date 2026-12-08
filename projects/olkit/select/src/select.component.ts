@@ -19,14 +19,17 @@ import {
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { mynaui_select_multiple, mynaui_select_multiple_solid } from '@edmicro/olkit-icons/mynaui';
 import { stripDiacritics } from '@edmicro/olkit/core';
 import { OlDropdownState } from '@edmicro/olkit/dropdown';
 import { OlSpinner } from '@edmicro/olkit/spinner';
+import { OlTooltipDirective } from '@edmicro/olkit/tooltip';
 import {
   OlFieldFrame,
   OlFieldLabel,
   FIELD_ICON_RESERVE_START,
   FIELD_ICON_RESERVE_END,
+  FIELD_SWITCH_ICON_RESERVE_END,
   FIELD_PADDING_START,
   FIELD_PADDING_END,
   multiValuePadY,
@@ -108,6 +111,11 @@ interface FlatRow {
 
 let nextSelectId = 0;
 
+/** `0`/`false` là giá trị hợp lệ; chỉ `null`/`undefined`/`''` là chưa chọn (xem `selectedValues`). */
+function isEmptyValue(v: unknown): boolean {
+  return v === null || v === undefined || v === '';
+}
+
 /**
  * `ol-select` — ô chọn có TÌM KIẾM, ĐA CHỌN, GOM NHÓM và CUỘN ẢO.
  *
@@ -142,6 +150,7 @@ let nextSelectId = 0;
     OlFieldFrame,
     OlFieldLabel,
     OlDropdownState,
+    OlTooltipDirective,
   ],
   templateUrl: './select.component.html',
   host: {
@@ -160,6 +169,8 @@ let nextSelectId = 0;
       'close': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg>',
       'chevron-down': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m6 9l6 6l6-6"/></svg>',
       'magnifier': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="m20 20l-3-3"/></svg>',
+      mynaui_select_multiple,
+      mynaui_select_multiple_solid,
     }),
   ],
 })
@@ -211,7 +222,23 @@ export class OlSelect implements ControlValueAccessor {
   /** Kiểu nhãn nổi — Figma Bordered / With background / Default. */
   readonly floatingVariant = input<FloatingVariant>('outlined');
   readonly placeholder = input<string>('Chọn...');
-  readonly multiple = input<boolean>(false);
+  /**
+   * `model()` để công tắc "Chọn nhiều" trong ô (`multipleToggle`) ghi
+   * ngược ra được: `[(multiple)]`. `[multiple]="x"` vẫn chạy như cũ.
+   */
+  readonly multiple = model<boolean>(false);
+  /**
+   * Hiện công tắc "Chọn nhiều" trong ô, ngay trước nút xoá / chevron, để người
+   * dùng tự bật/tắt đa chọn.
+   *
+   * Bật input này thì giá trị LUÔN là mảng, ở cả hai chế độ — lật công tắc
+   * không đổi kiểu giá trị của form. Chế độ đơn: mảng tối đa một phần tử
+   * (`[v]`, trống là `[]`, không bao giờ `null`).
+   */
+  readonly multipleToggle = input<boolean>(false);
+  /** `aria-label` của công tắc — công tắc không có nhãn chữ hiển thị. */
+  readonly multipleToggleText = input<string>('Chọn nhiều');
+  readonly multipleToggleTooltip = input<string>('Bật để chọn nhiều mục cùng lúc');
   readonly searchable = input<boolean>(true);
   readonly clearable = input<boolean>(true);
   readonly loading = input<boolean>(false);
@@ -455,7 +482,10 @@ export class OlSelect implements ControlValueAccessor {
     const size = this.resolvedSize();
     const start = this.leftIcon() ? FIELD_ICON_RESERVE_START[size] : FIELD_PADDING_START[size];
     const padY = this.multiple() ? ` ${multiValuePadY(this.chipsUnderLabel(), size)}` : '';
-    return `${start} ${FIELD_ICON_RESERVE_END[size]}${padY}`;
+    const end = this.multipleToggle()
+      ? FIELD_SWITCH_ICON_RESERVE_END[size]
+      : FIELD_ICON_RESERVE_END[size];
+    return `${start} ${end}${padY}`;
   });
   /** Chỉ chip mới cần tránh nhãn nổi — chưa có chip thì placeholder phải đúng tâm như đơn chọn. */
   private readonly chipsUnderLabel = computed(
@@ -616,6 +646,14 @@ export class OlSelect implements ControlValueAccessor {
   }
 
   /**
+   * Giá trị lưu dạng MẢNG hay dạng đơn. Tách khỏi `multiple()`: với
+   * `multipleToggle` thì chế độ đơn cũng lưu mảng. Chỗ nào đọc/ghi KIỂU giá
+   * trị dùng cái này; chỗ nào là HÀNH VI đa chọn (chip, giữ panel mở, ẩn mục
+   * đã chọn) vẫn dùng `multiple()`.
+   */
+  readonly arrayValue = computed(() => this.multiple() || this.multipleToggle());
+
+  /**
    * Giá trị đang chọn, LUÔN trả mảng — template chỉ có một đường đọc.
    *
    * CHUỖI RỖNG là CHƯA CHỌN, không phải "đã chọn giá trị rỗng".
@@ -632,8 +670,8 @@ export class OlSelect implements ControlValueAccessor {
    */
   readonly selectedValues = computed<any[]>(() => {
     const v = this.value();
-    if (this.multiple()) return Array.isArray(v) ? v : [];
-    return v === null || v === undefined || v === '' ? [] : [v];
+    if (this.arrayValue()) return Array.isArray(v) ? v : [];
+    return isEmptyValue(v) ? [] : [v];
   });
 
   isSelected(item: any): boolean {
@@ -748,14 +786,14 @@ export class OlSelect implements ControlValueAccessor {
     const val = (this.searchQuery() ?? '').trim();
 
     if (this.multiple()) {
-      const current = [...this.selectedValues()];
-      if (current.some((v) => this.sameValue(v, val))) return;
+      if (this.selectedValues().some((v) => this.sameValue(v, val))) return;
+      const { kept, dropped } = this.makeRoomFor(val);
       const limit = this.safeMaxSelected();
-      if (limit > 0 && current.length >= limit) return;
-      current.push(val);
-      this.setValue(current);
+      if (limit > 0 && kept.length >= limit) return;
+      this.setValue([...kept, val]);
+      dropped.forEach((v) => this.removed.emit(v));
     } else {
-      this.setValue(val);
+      this.setValue(this.arrayValue() ? [val] : val);
     }
     this.added.emit(val);
     this.searchQuery.set('');
@@ -1025,8 +1063,11 @@ export class OlSelect implements ControlValueAccessor {
     if (this.multiple()) {
       const current = [...this.selectedValues()];
       const idx = current.findIndex((v) => this.sameValue(v, val));
+      // Giá trị đang trộn mục rỗng với mục thường (so với `val`) → luật loại
+      // trừ thắng, lượt bấm này KHÔNG bỏ chọn: `[null, 'a']` + 'a' → `['a']`.
+      const exclusive = current.some((v) => isEmptyValue(v) !== isEmptyValue(val));
 
-      if (idx >= 0) {
+      if (idx >= 0 && !exclusive) {
         // Bấm lại mục ĐÃ chọn là bỏ chọn — nhưng mục khoá thì không. Thiếu
         // nhánh này thì `locked` chỉ chặn được chip, người dùng vẫn bấm vào
         // dòng trong danh sách để gỡ.
@@ -1035,21 +1076,43 @@ export class OlSelect implements ControlValueAccessor {
         this.setValue(current);
         this.removed.emit(val);
       } else {
+        const { kept, dropped } = this.makeRoomFor(val);
+        const adding = idx < 0;
         // Chạm trần thì KHÔNG thêm và cũng không phát sự kiện — nơi gọi không
-        // phải tự kiểm lại.
+        // phải tự kiểm lại. Chỉ xét khi thêm: không thêm thì mảng chỉ ngắn đi.
         const limit = this.safeMaxSelected();
-        if (limit > 0 && current.length >= limit) return;
-        current.push(val);
-        this.setValue(current);
-        this.added.emit(val);
+        if (adding && limit > 0 && kept.length >= limit) return;
+        this.setValue(adding ? [...kept, val] : kept);
+        dropped.forEach((v) => this.removed.emit(v));
+        if (adding) this.added.emit(val);
       }
     } else {
-      this.setValue(val);
+      this.setValue(this.arrayValue() ? [val] : val);
       this.added.emit(val);
     }
 
     if (this.shouldClose()) this.closeAfterPick();
     else this.searchQuery.set('');
+  }
+
+  /**
+   * Đa chọn: mục giá trị rỗng (thường là "Tất cả") LOẠI TRỪ các mục khác, để
+   * giao diện không bao giờ sinh ra `[null, 102]`. Chọn mục rỗng → bỏ mọi mục
+   * khác; chọn mục thường → bỏ mục rỗng. Thắng cả `locked`: giữ mục khoá thì
+   * lại ra giá trị trộn `['a', null]`.
+   *
+   * Chỉ áp cho lượt chọn của người dùng — `writeValue` vẫn nhận nguyên giá trị
+   * form ghi vào.
+   */
+  private makeRoomFor(val: any): { kept: any[]; dropped: any[] } {
+    const kept: any[] = [];
+    const dropped: any[] = [];
+    const emptyPick = isEmptyValue(val);
+    for (const v of this.selectedValues()) {
+      const clashes = emptyPick ? !this.sameValue(v, val) : isEmptyValue(v);
+      (clashes ? dropped : kept).push(v);
+    }
+    return { kept, dropped };
   }
 
   /**
@@ -1103,7 +1166,7 @@ export class OlSelect implements ControlValueAccessor {
     if (this.disabled() || this.readonly()) return;
     if (this.isLocked(val)) return;
     const con = this.selectedValues().filter((v) => !this.sameValue(v, val));
-    this.setValue(this.multiple() ? con : null);
+    this.setValue(this.arrayValue() ? con : null);
     this.removed.emit(val);
   }
 
@@ -1113,9 +1176,33 @@ export class OlSelect implements ControlValueAccessor {
     // GIỮ LẠI mục khoá — nút "xoá tất cả" mà gỡ được chúng thì `locked` vô
     // nghĩa, người dùng chỉ cần bấm một nút là lách qua.
     const keep = this.multiple() ? this.selectedValues().filter((v) => this.isLocked(v)) : [];
-    this.setValue(this.multiple() ? keep : null);
+    this.setValue(this.arrayValue() ? keep : null);
     this.searchQuery.set('');
     this.cleared.emit();
+  }
+
+  /**
+   * Công tắc "Chọn nhiều" trong ô: lật `multiple`. Giá trị vẫn là MẢNG ở cả
+   * hai chiều (`multipleToggle` bật thì chế độ đơn cũng lưu mảng) — bật: giữ
+   * nguyên mảng; tắt: chỉ giữ mục ĐẦU (`[a, b]` → `[a]`, `[]` → `[]`).
+   *
+   * Chỉ chạy từ cú bấm của người dùng, không đặt trong `effect`: chuẩn hoá ở
+   * effect là phát `onChange` mỗi khi nơi gọi đổi `[multiple]` từ code.
+   *
+   * KHÔNG đóng panel ở cả hai chiều — người dùng cần thấy chế độ đã đổi. Ở chế
+   * độ đơn, lần chọn kế tiếp tự đóng vì `shouldClose()` theo `multiple()`.
+   */
+  toggleMultiple(): void {
+    if (this.disabled() || this.readonly()) return;
+    const next = !this.multiple();
+    // Đọc TRƯỚC khi lật: `selectedValues()` diễn giải `value` theo `arrayValue()`.
+    const current = this.selectedValues();
+    this.multiple.set(next);
+    if (this.multipleToggle()) {
+      this.setValue(next ? [...current] : current.slice(0, 1));
+    } else {
+      this.setValue(next ? [...current] : (current[0] ?? null));
+    }
   }
 
   private setValue(v: any): void {
@@ -1128,6 +1215,9 @@ export class OlSelect implements ControlValueAccessor {
   // ── Bàn phím ─────────────────────────────────────────────────────
   onKeyDown(e: KeyboardEvent): void {
     if (this.disabled() || this.readonly()) return;
+    // Enter/Space trên công tắc là để nút tự kích hoạt (→ `click` → lật chế độ).
+    // Không chặn ở đây thì nhánh Enter/Space dưới `preventDefault` + mở panel.
+    if ((e.key === 'Enter' || e.key === ' ') && this.isMultipleSwitch(e.target)) return;
     const ds = this.selectableItems();
 
     switch (e.key) {
@@ -1178,6 +1268,10 @@ export class OlSelect implements ControlValueAccessor {
         }
         break;
     }
+  }
+
+  private isMultipleSwitch(target: EventTarget | null): boolean {
+    return target instanceof Element && target.hasAttribute('data-ol-multiple-toggle');
   }
 
   private moveActive(step: 1 | -1, total: number): void {
@@ -1236,7 +1330,18 @@ export class OlSelect implements ControlValueAccessor {
   });
 
   // ── ControlValueAccessor ─────────────────────────────────────────
+  /**
+   * Có `multipleToggle` thì giá trị luôn là mảng — nhận cả giá trị trần cho
+   * dễ dùng: `'a'` → `['a']`, `null`/`undefined`/`''` → `[]`. Mảng thì giữ
+   * nguyên từng mục (kể cả `null` — mục "Tất cả" chọn được), chế độ đơn chỉ
+   * cắt còn tối đa một (`[null, 'a']` → `[null]`). Chỉ áp khi có công tắc:
+   * `multiple` thường giữ đúng hành vi cũ.
+   */
   writeValue(val: any): void {
+    if (this.multipleToggle()) {
+      if (!Array.isArray(val)) val = isEmptyValue(val) ? [] : [val];
+      else if (!this.multiple()) val = val.slice(0, 1);
+    }
     this.value.set(val);
   }
 

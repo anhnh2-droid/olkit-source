@@ -8,7 +8,10 @@ import { OlCascadeSelect, type CascadeOption } from './cascade-select.component'
  * tránh nhãn cho CHIP) kể cả khi chưa có chip → placeholder và nhãn nằm yên
  * (đo từ placeholder) thấp 3px ở mọi cỡ. Cùng lỗi đã sửa ở `ol-select`.
  *
- * jsdom không có layout nên khoá bằng class đệm dọc của trigger con.
+ * jsdom không có layout nên khoá bằng class đệm dọc. Đệm nằm ở HỘP CHIP, không
+ * ở trigger con: đệm lệch trên trigger từng đẩy cả cụm công tắc / ✕ / ⌄ xuống
+ * ~3px theo chip (sm/base có nhãn nổi). Đo trên Chrome sau khi sửa: cụm cuối
+ * lệch tâm khung 0px ở mọi cỡ, có/không công tắc, 0/1/nhiều dòng chip.
  */
 const GRADES: CascadeOption[] = [{ label: 'Khối 10', value: 10 }];
 const CLASSES: CascadeOption[] = [
@@ -25,15 +28,17 @@ describe('OlCascadeSelect — nhãn nổi đa chọn thẳng hàng với đơn c
 
   const childTrigger = () => el.querySelectorAll('[role=combobox]')[1] as HTMLElement;
   const chips = () => childTrigger().querySelectorAll('span.h-6');
+  const chipRow = () => childTrigger().querySelector('.flex-wrap') as HTMLElement;
+  const verticalPad = (e: Element) => [...e.classList].filter((c) => /^p[ytb]-/.test(c));
 
   const setInputs = (props: Record<string, unknown>) => {
     for (const [k, v] of Object.entries(props)) fixture.componentRef.setInput(k, v);
     fixture.detectChanges();
   };
 
-  /** Đệm dọc (px) đọc từ class của trigger con. */
+  /** Đệm dọc (px) đọc từ class của hộp chip. */
   const padY = () => {
-    const cls = [...childTrigger().classList];
+    const cls = [...chipRow().classList];
     const y = cls.find((c) => /^py-/.test(c));
     const t = cls.find((c) => /^pt-/.test(c)) ?? y;
     const b = cls.find((c) => /^pb-/.test(c)) ?? y;
@@ -72,6 +77,19 @@ describe('OlCascadeSelect — nhãn nổi đa chọn thẳng hàng với đơn c
       setInputs({ value: [101, 102] });
       expect(chips().length).toBe(2);
       expect(padY()).toEqual(CLEARANCE[size]);
+    });
+
+    it(`cỡ ${size}: trigger con KHÔNG có đệm dọc — cụm công tắc / ✕ đứng ngoài hộp chip, căn giữa cả khung`, () => {
+      setInputs({ size, multipleToggle: true, value: [101, 102] });
+      const trigger = childTrigger();
+      expect(verticalPad(trigger)).toEqual([]);
+      expect(trigger.classList).toContain('items-center');
+      const clear = trigger.querySelector('button[aria-label="Xoá lựa chọn"]')!;
+      const sw = trigger.querySelector('[role=switch]')!;
+      // Con TRỰC TIẾP của trigger (anh em của hộp chip), không nằm trong hộp có đệm lệch.
+      expect(clear.parentElement).toBe(trigger);
+      expect(sw.parentElement).toBe(trigger);
+      expect(chipRow().contains(clear)).toBe(false);
     });
   }
 
