@@ -26,7 +26,7 @@
   "peerDependencies": {
     "@angular/common": "^22.1.0",
     "@angular/core": "^22.1.0",
-    "@edmicro/olkit-icons": "^1.0.28",
+    "@edmicro/olkit-icons": "^1.0.0",
     "@angular/forms": "^22.1.0",
     "@angular/platform-browser": "^22.1.0",
     "@angular/router": "^22.1.0",
