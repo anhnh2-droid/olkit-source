@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Báo cáo Trục LMS Hà Nội</title>
+    <style>
+      /* Token màu lấy từ projects/olkit/src/styles/theme.css */
+      :root {
+        --brand: #2b4182;
+        --brand-strong: #203165;
+        --brand-soft: #e3eaff;
+        --brand-softer: #f5f8ff;
+        --brand-subtle: #d2dcfa;
+        --fg-brand: #2b4182;
+        --fg-brand-strong: #152147;
+        --success-soft: #ecfdf5;
+        --success-subtle: #a4f4cf;
+        --fg-success-strong: #004f3b;
+        --warning-soft: #fffbeb;
+        --warning-subtle: #ffe79a;
+        --fg-warning: #8f5f00;
+        --danger-soft: #fef0f2;
+        --danger-subtle: #ffccd3;
+        --fg-danger-strong: #8b0836;
+        --neutral-primary: #ffffff;
+        --neutral-secondary: #f9fafb;
+        --border-default: #e5e7eb;
+        --heading: #101828;
+        --body: #4a5565;
+        --body-subtle: #6b7280;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        padding: 24px 16px 48px;
+        background: var(--neutral-primary);
+        color: var(--body);
+        font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+        font-size: 14px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .page { max-width: 1120px; margin: 0 auto; }
+
+      /* Đầu màn — app-page-header */
+      .page-header { margin-bottom: 20px; }
+      .page-header h1 {
+        margin: 0 0 4px;
+        font-size: 24px;
+        line-height: 1.3;
+        font-weight: 700;
+        color: var(--heading);
+      }
+      .page-header p { margin: 0; font-size: 14px; color: var(--body-subtle); }
+
+      /* Dải cập nhật — ngay trên bảng */
+      .snapshot-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 12px;
+        margin-bottom: 16px;
+        padding: 12px 16px;
+        border: 1px solid var(--border-default);
+        border-radius: 6px;
+        background: var(--neutral-secondary);
+      }
+      .snapshot-bar .school { font-size: 14px; font-weight: 700; color: var(--heading); }
+      .snapshot-bar .updated {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--fg-brand);
+      }
+      .snapshot-bar .updated svg { width: 16px; height: 16px; flex: none; }
+      @media (min-width: 640px) { .snapshot-bar .updated { margin-left: auto; } }
+
+      /* Bảng chỉ số */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--neutral-primary);
+        border: 1px solid var(--border-default);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      /* Ba bậc nổi: đầu bảng › tiêu đề nhóm › hàng dữ liệu */
+      thead tr {
+        background: var(--brand-strong);
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      thead th { padding: 12px 16px; text-align: left; }
+      thead th.c-desc { padding-left: 12px; padding-right: 12px; }
+      thead th.c-data { padding-left: 12px; padding-right: 12px; text-align: right; }
+
+      tr.group-row { background: var(--brand-soft); }
+      tr.group-row th {
+        padding: 10px 16px;
+        text-align: left;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        color: var(--fg-brand-strong);
+        border-top: 1px solid var(--brand-subtle);
+        border-bottom: 1px solid var(--brand-subtle);
+      }
+
+      tbody td {
+        padding: 12px 16px;
+        vertical-align: top;
+        border-bottom: 1px solid var(--border-default);
+      }
+      tbody tr:last-child td { border-bottom: 0; }
+
+      td.c-name .name { display: block; font-size: 14px; font-weight: 600; color: var(--heading); }
+      td.c-name .stacked { display: none; font-size: 12px; color: var(--body-subtle); }
+      td.c-name .stacked.desc { margin-top: 2px; }
+      td.c-name .stacked.note { margin-top: 4px; font-style: italic; }
+
+      td.c-desc { padding-left: 12px; padding-right: 12px; font-size: 14px; color: var(--body); }
+      td.c-data {
+        padding-left: 12px;
+        padding-right: 12px;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      td.c-note { font-size: 12px; color: var(--body-subtle); }
+
+      /* ol-badge size="sm" — mọi ô cột Dữ liệu đều là badge */
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        min-height: 20px;
+        padding: 2px 6px;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 16px;
+        font-variant-numeric: inherit;
+      }
+      .badge--gray { background: var(--neutral-secondary); border-color: var(--border-default); color: var(--heading); }
+      .badge--brand { background: var(--brand-softer); border-color: var(--brand-subtle); color: var(--fg-brand-strong); }
+      .badge--success { background: var(--success-soft); border-color: var(--success-subtle); color: var(--fg-success-strong); }
+      .badge--warning { background: var(--warning-soft); border-color: var(--warning-subtle); color: var(--fg-warning); }
+      .badge--danger { background: var(--danger-soft); border-color: var(--danger-subtle); color: var(--fg-danger-strong); }
+
+      /* Dưới 680px bảng rút về HAI cột — đúng ngưỡng @[680px] của màn gốc */
+      @media (max-width: 679px) {
+        .c-desc, .c-note { display: none; }
+        td.c-name .stacked { display: block; }
+      }
+
+      .footnote { margin-top: 16px; font-size: 12px; color: var(--body-subtle); }
+      .footnote code { font-size: 12px; }
+
+      @media print {
+        body { padding: 0; }
+        thead tr, tr.group-row, .badge, .snapshot-bar {
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        table { page-break-inside: auto; }
+        tr { page-break-inside: avoid; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="page-header">
+        <h1>Báo cáo Trục LMS Hà Nội</h1>
+        <p>Số liệu trường đẩy lên Trục LMS của Sở Giáo dục và Đào tạo Hà Nội.</p>
+      </header>
+
+      <div class="snapshot-bar" aria-label="Thông tin cập nhật">
+        <span class="school">THPT Chu Văn An</span>
+        <span class="updated">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <path d="M21 3v5h-5" />
+          </svg>
+          Cập nhật 13:59 · 12/11/2026
+        </span>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Tên chỉ số</th>
+            <th scope="col" class="c-desc">Diễn giải</th>
+            <th scope="col" class="c-data">Dữ liệu</th>
+            <th scope="col" class="c-note">Ghi chú</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="group-row">
+            <th scope="colgroup" colspan="4">Kết nối Trục</th>
+          </tr>
+          <tr>
+            <td class="c-name">
+              <span class="name">Trường đang vận hành LMS</span>
+              <span class="stacked desc">Trường có hệ thống LMS đang chạy và kết nối Trục hay không</span>
+            </td>
+            <td class="c-desc">Trường có hệ thống LMS đang chạy và kết nối Trục hay không</td>
+            <td class="c-data" aria-label="Có"><span class="badge badge--success">Có</span></td>
+            <td class="c-note"></td>
+          </tr>
+          <tr>
+            <td class="c-name">
+              <span class="name">Cam kết chia sẻ học liệu</span>
+              <span class="stacked desc">Trường đã ký cam kết chia sẻ học liệu lên Trục hay chưa</span>
+            </td>
+            <td class="c-desc">Trường đã ký cam kết chia sẻ học liệu lên Trục hay chưa</td>
+            <td class="c-data" aria-label="Có"><span class="badge badge--success">Có</span></td>
+            <td class="c-note"></td>
+          </tr>
+          <tr class="group-row">
+            <th scope="colgroup" colspan="4">Tài khoản</th>
+          </tr>
+          <tr>
+            <td class="c-name">
+              <span class="name">Tổng tài khoản GV</span>
+              <span class="stacked desc">Số tài khoản GV của trường đã tạo trên hệ thống</span>
+            </td>
+            <td class="c-desc">Số tài khoản GV của trường đã tạo trên hệ thống</td>
+            <td class="c-data" aria-label="128 tài khoản"><span class="badge badge--gray">128</span></td>
+            <td class="c-note"></td>
+          </tr>
+          <tr>
+            <td class="c-name">
+              <span class="name">Tổng tài khoản HS</span>
+              <span class="stacked desc">Số tài khoản HS của trường đã tạo trên hệ thống</span>
+            </td>
+            <td class="c-desc">Số tài khoản HS của trường đã tạo trên hệ thống</td>
+            <td class="c-data" aria-label="2.450 tài khoản"><span class="badge badge--gray">2.450</span></td>
+            <td class="c-note"></td>
+          </tr>
+          <tr>
+            <td class="c-name">
+              <span class="name">GV đã kích hoạt</span>
+              <span class="stacked desc">Số tài khoản GV của trường đã đăng nhập lần đầu</span>
+            </td>
+            <td class="c-desc">Số tài khoản GV của trường đã đăng nhập lần đầu</td>
+            <td class="c-data" aria-label="120 / 128 (94%)"><span class="badge badge--gray">120</span></td>
+            <td class="c-note"></td>
+          </tr>
+          <tr>
+            <td class="c-name">
+              <span class="name">HS đã kích hoạt</span>
+              <span class="stacked desc">Số tài khoản HS của trường đã đăng nhập lần đầu</span>
+            </td>
+            <td class="c-desc">Số tài khoản HS của trường đã đăng nhập lần đầu</td>
+            <td class="c-data" aria-label="2.187 / 2.450 (89%)"><span class="badge badge--gray">2.187</span></td>
+            <td class="c-note"></td>
+          </tr>
+          <tr class="group-row">
+            <th scope="colgroup" colspan="4">Hoạt động trong ngày</th>
+          </tr>
+          <tr>
+            <td class="c-name">
+              <span class="name">GV hoạt động trong ngày</span>
+              <span class="stacked desc">Số GV thao tác trên hệ thống trong ngày</span>
+            </td>
+            <td class="c-desc">Số GV thao tác trên hệ thống trong ngày</td>
+            <td class="c-data" aria-label="86 GV"><span class="badge badge--gray">86</span></td>
+            <td class="c-note"></td>
+          </tr>
+          <tr>
+            <td class="c-name">
+              <span class="name">HS hoạt động trong ngày</span>
+              <span class="stacked desc">Số HS thao tác trên hệ thống trong ngày</span>
+            </td>
+            <td class="c-desc">Số HS thao tác trên hệ thống trong ngày</td>
+            <td class="c-data" aria-label="1.642 HS"><span class="badge badge--gray">1.642</span></td>
+            <td class="c-note"></td>
+          </tr>
+          <tr>
+            <td class="c-name">
+              <span class="name">HS trực tuyến theo giờ</span>
+              <span class="stacked desc">Số HS trực tuyến ở khung giờ hiện tại</span>
+            </td>
+            <td class="c-desc">Số HS trực tuyến ở khung giờ hiện tại</td>
+            <td class="c-data" aria-label="412 HS · lúc 20:00"><span class="badge badge--gray">412</span></td>
+            <td class="c-note"></td>
+          </tr>
+          <tr class="group-row">
+            <th scope="colgroup" colspan="4">Dạy – học trực tuyến</th>
+          </tr>
+          <tr>
+            <td class="c-name">
+              <span class="name">Số tiết học trực tuyến</span>
+              <span class="stacked desc">Số tiết dạy trực tuyến đã diễn ra</span>
+            </td>
+            <td class="c-desc">Số tiết dạy trực tuyến đã diễn ra</td>
+            <td class="c-data" aria-label="303 tiết"><span class="badge badge--gray">303</span></td>
+            <td class="c-note"></td>
+          </tr>
+          <tr>
+            <td class="c-name">
+              <span class="name">Tỷ lệ hoàn thành bài</span>
+              <span class="stacked desc">Số bài tập HS đã nộp trên tổng số bài được giao</span>
+            </td>
+            <td class="c-desc">Số bài tập HS đã nộp trên tổng số bài được giao</td>
+            <td class="c-data" aria-label="76%"><span class="badge badge--brand">76%</span></td>
+            <td class="c-note"></td>
+          </tr>
+          <tr>
+            <td class="c-name">
+              <span class="name">Tỷ lệ tham gia học online</span>
+              <span class="stacked desc">Số HS vào lớp trực tuyến trên tổng số HS được xếp lớp</span>
+            </td>
+            <td class="c-desc">Số HS vào lớp trực tuyến trên tổng số HS được xếp lớp</td>
+            <td class="c-data" aria-label="69%"><span class="badge badge--brand">69%</span></td>
+            <td class="c-note"></td>
+          </tr>
+          <tr>
+            <td class="c-name">
+              <span class="name">Số lần tổ chức kiểm tra</span>
+              <span class="stacked desc">Số lượt tổ chức kiểm tra / thi trên hệ thống</span>
+            </td>
+            <td class="c-desc">Số lượt tổ chức kiểm tra / thi trên hệ thống</td>
+            <td class="c-data" aria-label="16 lần"><span class="badge badge--gray">16</span></td>
+            <td class="c-note"></td>
+          </tr>
+          <tr class="group-row">
+            <th scope="colgroup" colspan="4">Học liệu chia sẻ</th>
+          </tr>
+          <tr>
+            <td class="c-name">
+              <span class="name">Số học liệu chia sẻ lên Trục</span>
+              <span class="stacked desc">Số học liệu trường đã đẩy lên Trục LMS Hà Nội</span>
+            </td>
+            <td class="c-desc">Số học liệu trường đã đẩy lên Trục LMS Hà Nội</td>
+            <td class="c-data" aria-label="96 học liệu"><span class="badge badge--gray">96</span></td>
+            <td class="c-note"></td>
+          </tr>
+          <tr>
+            <td class="c-name">
+              <span class="name">Số GV chia sẻ học liệu</span>
+              <span class="stacked desc">Số GV có học liệu chia sẻ lên Trục</span>
+            </td>
+            <td class="c-desc">Số GV có học liệu chia sẻ lên Trục</td>
+            <td class="c-data" aria-label="12 GV"><span class="badge badge--gray">12</span></td>
+            <td class="c-note"></td>
+          </tr>
+          <tr>
+            <td class="c-name">
+              <span class="name">Câu hỏi đóng góp ngân hàng</span>
+              <span class="stacked desc">Số câu hỏi GV đóng góp vào ngân hàng câu hỏi dùng chung</span>
+            </td>
+            <td class="c-desc">Số câu hỏi GV đóng góp vào ngân hàng câu hỏi dùng chung</td>
+            <td class="c-data" aria-label="247 câu hỏi"><span class="badge badge--gray">247</span></td>
+            <td class="c-note"></td>
+          </tr>
+          <tr>
+            <td class="c-name">
+              <span class="name">Học liệu GV chia sẻ lên Sở</span>
+              <span class="stacked desc">Số học liệu được duyệt và chuyển tiếp lên kho của Sở</span>
+            </td>
+            <td class="c-desc">Số học liệu được duyệt và chuyển tiếp lên kho của Sở</td>
+            <td class="c-data" aria-label="26 học liệu"><span class="badge badge--gray">26</span></td>
+            <td class="c-note"></td>
+          </tr>
+          <tr class="group-row">
+            <th scope="colgroup" colspan="4">Giáo viên biên soạn</th>
+          </tr>
+          <tr>
+            <td class="c-name">
+              <span class="name">Số học liệu GV biên soạn</span>
+              <span class="stacked desc">Số học liệu GV tự biên soạn trên hệ thống</span>
+            </td>
+            <td class="c-desc">Số học liệu GV tự biên soạn trên hệ thống</td>
+            <td class="c-data" aria-label="156 học liệu"><span class="badge badge--gray">156</span></td>
+            <td class="c-note"></td>
+          </tr>
+          <tr>
+            <td class="c-name">
+              <span class="name">Số bài kiểm tra GV đã tạo</span>
+              <span class="stacked desc">Số đề kiểm tra GV tạo trong kỳ (gồm cả đề chưa giao)</span>
+            </td>
+            <td class="c-desc">Số đề kiểm tra GV tạo trong kỳ (gồm cả đề chưa giao)</td>
+            <td class="c-data" aria-label="68 bài"><span class="badge badge--gray">68</span></td>
+            <td class="c-note"></td>
+          </tr>
+          <tr>
+            <td class="c-name">
+              <span class="name">Số bài tập GV đã giao</span>
+              <span class="stacked desc">Số bài tập GV đã giao cho lớp</span>
+            </td>
+            <td class="c-desc">Số bài tập GV đã giao cho lớp</td>
+            <td class="c-data" aria-label="194 bài"><span class="badge badge--gray">194</span></td>
+            <td class="c-note"></td>
+          </tr>
+          <tr>
+            <td class="c-name">
+              <span class="name">Thời lượng GV hoạt động</span>
+              <span class="stacked desc">Tổng thời gian các GV thao tác trên hệ thống</span>
+            </td>
+            <td class="c-desc">Tổng thời gian các GV thao tác trên hệ thống</td>
+            <td class="c-data" aria-label="44.232 phút"><span class="badge badge--gray">44.232 phút</span></td>
+            <td class="c-note"></td>
+          </tr>
+          <tr class="group-row">
+            <th scope="colgroup" colspan="4">Học sinh</th>
+          </tr>
+          <tr>
+            <td class="c-name">
+              <span class="name">Số bài tập / bài thi đã nộp</span>
+              <span class="stacked desc">Số lượt HS nộp bài tập hoặc bài thi</span>
+            </td>
+            <td class="c-desc">Số lượt HS nộp bài tập hoặc bài thi</td>
+            <td class="c-data" aria-label="9.282 lượt nộp"><span class="badge badge--gray">9.282</span></td>
+            <td class="c-note"></td>
+          </tr>
+          <tr>
+            <td class="c-name">
+              <span class="name">Thời lượng HS học trực tuyến</span>
+              <span class="stacked desc">Tổng thời gian các HS học trực tuyến</span>
+            </td>
+            <td class="c-desc">Tổng thời gian các HS học trực tuyến</td>
+            <td class="c-data" aria-label="189.696 phút"><span class="badge badge--gray">189.696 phút</span></td>
+            <td class="c-note"></td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+  </body>
+</html>
