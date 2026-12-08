@@ -1723,10 +1723,16 @@ export class OlDataTable<T = any> implements OnInit {
         if (from) this.focusSibling(from, event.shiftKey ? -1 : 1, this.menuPanel());
         break;
       }
-      default:
-        // Bấm ngoài: tiêu điểm đã đi theo cú bấm. Cuộn / đổi cỡ khi tiêu
-        // điểm đang trong menu: trả về, đừng để rơi xuống `<body>`.
-        this.closeMenuAndRestoreFocus(state, focusInMenu && event.reason !== 'outside');
+      case 'outside':
+        // Bấm ngoài: tiêu điểm đã đi theo cú bấm, không kéo về.
+        this.closeMenuAndRestoreFocus(state, false);
+        break;
+      case 'scroll':
+      case 'resize':
+        // Cuộn / đổi cỡ khi tiêu điểm đang trong menu: trả về, đừng để rơi
+        // xuống `<body>`.
+        this.closeMenuAndRestoreFocus(state, focusInMenu);
+        break;
     }
   }
 

@@ -236,7 +236,7 @@ describe('OlStepper — icon trên nền NHẠT không được ép trắng', ()
     f.detectChanges();
     const iconColors = f.debugElement
       .queryAll(By.css('ol-icon'))
-      .map((d) => (d.componentInstance as { color: () => string }).color());
+      .map((d) => (d.componentInstance as { color: string }).color);
     // ĐỐI CHỨNG DƯƠNG: phải có icon để đo
     expect(iconColors.length).toBeGreaterThan(0);
     expect(iconColors.filter((c) => c === 'white')).toEqual([]);
@@ -263,7 +263,7 @@ describe('OlStepper — icon trên nền NHẠT không được ép trắng', ()
     f.detectChanges();
     const iconColors = f.debugElement
       .queryAll(By.css('ol-icon'))
-      .map((d) => (d.componentInstance as { color: () => string }).color());
+      .map((d) => (d.componentInstance as { color: string }).color);
     expect(iconColors.length).toBeGreaterThan(0);
     expect(iconColors).toContain('white');
   });

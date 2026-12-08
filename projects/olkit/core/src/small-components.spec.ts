@@ -3,14 +3,14 @@ import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 
 import { OlBackdrop } from './overlay/backdrop.component';
-import { OlCarouselSlide } from '../carousel/carousel-slide.component';
-import { OlChatContainer } from '../chat-bubble/chat-container.component';
-import { OlDrawerFooter } from '../drawer/drawer-footer.component';
-import { OlDropdownHeader } from '../dropdown/dropdown-header.component';
-import { OlModalFooter } from '../modal/modal-footer.component';
-import { OlSidebarGroup } from '../sidebar/sidebar-group.component';
-import { OlSpeedDialItem } from '../speed-dial/speed-dial-item.component';
-import { OlToastContainer } from '../toast/toast-container.component';
+import { OlCarouselSlide } from '@edmicro/olkit/carousel';
+import { OlChatContainer } from '@edmicro/olkit/chat-bubble';
+import { OlDrawerFooter } from '@edmicro/olkit/drawer';
+import { OlDropdownHeader } from '@edmicro/olkit/dropdown';
+import { OlModalFooter } from '@edmicro/olkit/modal';
+import { OlSidebarGroup } from '@edmicro/olkit/sidebar';
+import { OlSpeedDialItem } from '@edmicro/olkit/speed-dial';
+import { OlToastContainer } from '@edmicro/olkit/toast';
 
 /**
  * Chín component nhỏ mà trước đây KHÔNG spec nào chạm tới. Tám trong chín nằm

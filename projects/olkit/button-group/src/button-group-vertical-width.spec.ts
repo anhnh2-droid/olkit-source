@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OlButtonGroup } from './button-group.component';
-import { OlButton } from '../button/button.component';
+import { OlButton } from '@edmicro/olkit/button';
 
 /**
  * Nhóm nút DỌC có bề rộng các nút KHÔNG bằng nhau, viền hai bên so le.

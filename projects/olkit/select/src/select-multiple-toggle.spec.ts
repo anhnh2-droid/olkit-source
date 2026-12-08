@@ -156,9 +156,8 @@ describe('OlSelect — công tắc "Chọn nhiều" trong ô', () => {
    */
   describe('hình công tắc: icon đổi theo trạng thái', () => {
     const icon = () =>
-      f.debugElement
-        .query(By.css('[data-ol-multiple-toggle]'))
-        .query(By.directive(OlIcon)).componentInstance as OlIcon;
+      f.debugElement.query(By.css('[data-ol-multiple-toggle]')).query(By.directive(OlIcon))
+        .componentInstance as OlIcon;
     const svg = () => sw()!.querySelector('ol-icon svg');
     const expectBrandOnly = () => {
       expect(sw()!.classList).toContain('text-brand');

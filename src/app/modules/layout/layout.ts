@@ -184,17 +184,17 @@ export class LayoutComponent {
     { id: 'badge', name: 'Badges (Huy hiệu)', path: '/badge', icon: 'lucide:badge-check' },
     { id: 'table', name: 'Bảng (Tables)', path: '/table', icon: 'lucide:table' },
     {
+      id: 'carousel',
+      name: 'Băng chuyền (Carousel)',
+      path: '/carousel',
+      icon: 'lucide:gallery-horizontal',
+    },
+    {
       id: 'data-table',
       name: 'Bảng dữ liệu (Data table)',
       path: '/data-table',
       badge: 'New',
       icon: 'lucide:table',
-    },
-    {
-      id: 'carousel',
-      name: 'Băng chuyền (Carousel)',
-      path: '/carousel',
-      icon: 'lucide:gallery-horizontal',
     },
     { id: 'banner', name: 'Banner (Dải thông báo)', path: '/banner', icon: 'letter' },
     { id: 'chart', name: 'Biểu đồ (Charts)', path: '/chart', icon: 'lucide:chart-column' },

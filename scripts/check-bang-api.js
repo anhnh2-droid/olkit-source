@@ -290,11 +290,15 @@ if (mauSuKien.get('xEvents')?.join(',') !== 'e')
   if (mau.has('dApi')) hong.push('chiều C: suy selector từ nhãn không nêu selector');
 }
 
+// Selector nội bộ (không export, không thuộc API công bố) — xem ban-do-trang-docs.js.
+const { SELECTOR_NOI_BO } = require('./ban-do-trang-docs');
+
 /** Gom tên của cả họ (mọi selector cùng thư mục) — chính vòng lặp dùng ở dưới. */
 function hoCua(selChinh) {
   const thuMuc = bang.get(selChinh)?.thuMuc;
   const ra = new Set();
-  for (const [, v] of bang) if (v.thuMuc === thuMuc) for (const x of v.ten) ra.add(x);
+  for (const [sel, v] of bang)
+    if (v.thuMuc === thuMuc && !SELECTOR_NOI_BO.has(sel)) for (const x of v.ten) ra.add(x);
   return ra;
 }
 // Gác chính vòng gom họ: `title` chỉ có ở `ol-chat-container` và `subtitle`

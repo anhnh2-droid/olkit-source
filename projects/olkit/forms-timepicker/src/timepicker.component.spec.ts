@@ -196,7 +196,7 @@ describe('OlTimepicker — addonIcon đổi được icon', () => {
   const iconNamesOf = (f: ComponentFixture<OlTimepicker>) =>
     f.debugElement
       .queryAll(By.css('ol-icon'))
-      .map((d) => (d.componentInstance as { name: () => string }).name());
+      .map((d) => (d.componentInstance as { name: string }).name);
 
   const build = (inputs: Record<string, unknown>) => {
     const f = TestBed.createComponent(OlTimepicker);

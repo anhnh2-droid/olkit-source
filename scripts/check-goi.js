@@ -19,6 +19,7 @@
 const fs = require('fs');
 const { fileLib } = require('./olkit-duong.cjs');
 const path = require('path');
+const { SELECTOR_NOI_BO } = require('./ban-do-trang-docs');
 
 const GOI = path.join(__dirname, '..', 'dist', 'olkit');
 
@@ -89,6 +90,7 @@ if (fs.existsSync(THU_MUC_TYPES)) {
     const s2 = fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
     const sel = s2.match(/selector:\s*'(ol-[\w-]+)'/);
     if (!sel) continue;
+    if (SELECTOR_NOI_BO.has(sel[1])) continue; // component con nội bộ, xem ban-do-trang-docs.js
     for (const c of s2.matchAll(/export class (Ol\w+)\b/g)) {
       soComponent++;
       if (!xuat.has(c[1])) {

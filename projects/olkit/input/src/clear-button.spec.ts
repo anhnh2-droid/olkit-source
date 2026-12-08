@@ -93,7 +93,7 @@ describe('OlInput — nút xoá', () => {
     const button = clearButton();
     expect(button, 'nút xoá phải còn').toBeTruthy();
 
-    const errorIcon = el().querySelector('ol-icon[name="info-circle"]');
+    const errorIcon = el().querySelector('ol-icon[name="info_circle"]');
     expect(errorIcon, 'icon lỗi phải có — đối chứng').toBeTruthy();
 
     // `compareDocumentPosition` trả cờ FOLLOWING khi phần tử kia đứng SAU

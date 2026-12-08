@@ -101,7 +101,7 @@
           "builder": "@angular/build:unit-test",
           "options": {
             "tsConfig": "projects/olkit/tsconfig.spec.json",
-            "include": ["**/*.spec.ts"]
+            "include": ["../*/src/**/*.spec.ts"]
           }
         }
       }

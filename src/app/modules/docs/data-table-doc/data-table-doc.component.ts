@@ -1228,7 +1228,7 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
   ];
 
   /** Trường của `DataTableColumn<T>` — đối chiếu `data-table.types.ts`. */
-  readonly columnFields: DocApiProperty[] = [
+  readonly dataTableColumnFields: DocApiProperty[] = [
     {
       name: 'key',
       type: 'string',
@@ -1317,7 +1317,7 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       name: 'headerClass',
       type: 'string',
       default: '—',
-      description: 'Lớp thêm cho ô tiêu đề <th>.',
+      description: 'Lớp thêm cho ô tiêu đề cột (thẻ th trong thead).',
     },
     {
       name: 'cellClass',
@@ -1328,7 +1328,7 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
   ];
 
   /** Trường của `DataTableMenuItem` (menu dòng, menu “⋯” của toolbar). */
-  readonly menuItemFields: DocApiProperty[] = [
+  readonly dataTableMenuItemFields: DocApiProperty[] = [
     {
       name: 'id',
       type: 'string',
@@ -1367,7 +1367,7 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
     },
   ];
 
-  readonly templateProperties: DocApiProperty[] = [
+  readonly dataTableTemplateProperties: DocApiProperty[] = [
     {
       name: 'olDataTableCell="key"',
       type: 'let-row · let-value="value" · let-index="index" · let-column="column"',

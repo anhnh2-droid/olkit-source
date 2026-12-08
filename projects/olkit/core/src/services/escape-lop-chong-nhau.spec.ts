@@ -1,10 +1,10 @@
 import { Component, signal, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { OlDatepicker } from '../../datepicker/datepicker.component';
-import { OlDropdown } from '../../dropdown/dropdown.component';
-import { OlModal } from '../../modal/modal.component';
-import { OlSelect } from '../../forms/select/select.component';
+import { OlDatepicker } from '@edmicro/olkit/datepicker';
+import { OlDropdown } from '@edmicro/olkit/dropdown';
+import { OlModal } from '@edmicro/olkit/modal';
+import { OlSelect } from '@edmicro/olkit/select';
 
 /**
  * Lớp nổi CHỒNG NHAU: Escape chỉ đóng lớp trên cùng.

@@ -68,7 +68,16 @@ function traLib() {
       /(?:readonly\s+)?([a-zA-Z0-9_]+)\s*=\s*(?:input|model)\s*<[^>]*>\s*\(\s*('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`|[^,)]*?)\s*(?:,|\))/g,
     )) {
       if (/^[({[]/.test(x[2])) continue; // sai dương (3)
-      macDinh.set(x[1], chuan(x[2]));
+      // Hằng khai ở đầu cùng file (`const DEFAULT_VIEW: DataTableView = 'table'`)
+      // — tra ra literal, không so tên hằng với cột default của bảng.
+      const hang = /^[A-Z][A-Z0-9_]*$/.test(x[2])
+        ? ts.match(
+            new RegExp(
+              `\\bconst\\s+${x[2]}\\s*(?::[^=]+)?=\\s*('[^']*'|"[^"]*"|-?\\d[\\d.]*|true|false)\\s*;`,
+            ),
+          )
+        : null;
+      macDinh.set(x[1], chuan(hang ? hang[1] : x[2]));
     }
     bang.set(m[1], { thuMuc: path.dirname(f), macDinh });
   }

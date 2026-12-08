@@ -99,6 +99,22 @@ const BANG_INTERFACE = new Set([
   'menubarItemProperties',
   // `SegmentedOption` — phần tử của `[options]` trong `ol-segmented`.
   'segmentedOptionProperties',
+  // `ol-data-table`: trường của `DataTableColumn` (mảng `[columns]`),
+  // `DataTableMenuItem` (menu dòng / "⋯") và các `ng-template[olDataTable…]`.
+  'dataTableColumnFields',
+  'dataTableMenuItemFields',
+  'dataTableTemplateProperties',
 ]);
 
-module.exports = { KEO_THEM, TRANG_GOP, BANG_INTERFACE };
+/**
+ * Selector NỘI BỘ: component con chỉ do component chính tự dựng, entry không
+ * export, app không viết thẻ đó bao giờ — input của chúng không thuộc API
+ * công bố (check-bang-api) và lớp của chúng không cần xuất từ gói
+ * (check-goi). Thêm vào đây phải đúng là KHÔNG export ở `index.ts` của entry.
+ */
+const SELECTOR_NOI_BO = new Set([
+  'ol-data-table-row-menu', // menu dòng do ol-data-table mở (chuột phải, nút ⋯)
+  'ol-data-table-header-filter', // ô lọc ở đầu cột do ol-data-table dựng
+]);
+
+module.exports = { KEO_THEM, TRANG_GOP, BANG_INTERFACE, SELECTOR_NOI_BO };

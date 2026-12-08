@@ -639,13 +639,13 @@ describe('OlSelect — combobox', () => {
     it('chưa chọn thì là chevron, có giá trị thì đổi thành nút xoá', () => {
       const iconNames = () =>
         [...el.querySelectorAll('[class*="inset-e-0"] ol-icon')].map((i) => i.getAttribute('name'));
-      expect(iconNames()).toEqual(['chevron-down']);
+      expect(iconNames()).toEqual(['chevron_down']);
       cmp.selectItem(h().opts()[0]);
       on();
       expect(iconNames()).toEqual(['close']);
       cmp.clear(new MouseEvent('click'));
       on();
-      expect(iconNames()).toEqual(['chevron-down']);
+      expect(iconNames()).toEqual(['chevron_down']);
     });
 
     /**

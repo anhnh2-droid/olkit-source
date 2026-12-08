@@ -2,15 +2,15 @@ import { queryAllOverlay } from './testing/overlay-query';
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 
-import { OlAlert } from '../alert/alert.component';
-import { OlChart } from '../chart/chart.component';
-import { OlDrawerHeader } from '../drawer/drawer-header.component';
-import { OlJumbotron } from '../jumbotron/jumbotron.component';
-import { OlModal } from '../modal/modal.component';
-import { OlModalHeader } from '../modal/modal-header.component';
-import { OlPopover } from '../popover/popover.component';
-import { OlPopoverContent } from '../popover/popover-content.component';
-import { OlTimelineItem } from '../timeline/timeline-item.component';
+import { OlAlert } from '@edmicro/olkit/alert';
+import { OlChart } from '@edmicro/olkit/chart';
+import { OlDrawerHeader } from '@edmicro/olkit/drawer';
+import { OlJumbotron } from '@edmicro/olkit/jumbotron';
+import { OlModal } from '@edmicro/olkit/modal';
+import { OlModalHeader } from '@edmicro/olkit/modal';
+import { OlPopover } from '@edmicro/olkit/popover';
+import { OlPopoverContent } from '@edmicro/olkit/popover';
+import { OlTimelineItem } from '@edmicro/olkit/timeline';
 
 /**
  * Tiêu đề của component KHÔNG được khoá cứng ở `<h4>`.
@@ -66,7 +66,7 @@ describe('bậc tiêu đề đặt được từ nơi gọi', () => {
  */
 describe('ol-button đặt được tên đọc được', () => {
   it('ariaLabel phát ra aria-label, rỗng thì không phát thuộc tính', async () => {
-    const { OlButton } = await import('../button/button.component');
+    const { OlButton } = await import('@edmicro/olkit/button');
     const f = TestBed.createComponent(OlButton);
     f.detectChanges();
     const buttonEl = (): HTMLElement => f.nativeElement.querySelector('button');
