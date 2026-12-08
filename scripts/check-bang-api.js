@@ -290,15 +290,8 @@ if (mauSuKien.get('xEvents')?.join(',') !== 'e')
   if (mau.has('dApi')) hong.push('chiều C: suy selector từ nhãn không nêu selector');
 }
 
-/**
- * Selector NỘI BỘ: component con chỉ do component chính tự dựng, entry không
- * export, app không viết thẻ đó bao giờ — input của chúng không thuộc API
- * công bố. Thêm vào đây phải đúng là KHÔNG export ở `index.ts` của entry.
- */
-const SELECTOR_NOI_BO = new Set([
-  'ol-data-table-row-menu', // menu dòng do ol-data-table mở (chuột phải, nút ⋯)
-  'ol-data-table-header-filter', // ô lọc ở đầu cột do ol-data-table dựng
-]);
+// Selector nội bộ (không export, không thuộc API công bố) — xem ban-do-trang-docs.js.
+const { SELECTOR_NOI_BO } = require('./ban-do-trang-docs');
 
 /** Gom tên của cả họ (mọi selector cùng thư mục) — chính vòng lặp dùng ở dưới. */
 function hoCua(selChinh) {
