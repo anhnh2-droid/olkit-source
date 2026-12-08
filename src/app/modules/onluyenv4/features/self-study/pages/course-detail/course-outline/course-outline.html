@@ -1,0 +1,361 @@
+<!--
+  Mục lục khoá học — một thẻ: đầu thẻ (bìa · tên khoá · tiến độ) + vùng danh
+  sách cuộn bên dưới. Khung thẻ do `host` vẽ (xem chú thích lớp).
+
+  `@container` vì cột này hẹp đi/rộng ra theo khung chứ không theo cửa sổ (ở
+  1024px nó là cột phải 352px, ở 375px nó chiếm cả màn).
+
+  `min-h-0` BẮT BUỘC trên cả `<nav>` lẫn vùng danh sách: flex item mặc định
+  không co nhỏ hơn nội dung, thiếu nó thì `max-h` của thẻ bị nội dung đẩy
+  phình ra và không có gì cuộn cả.
+-->
+<nav class="@container flex min-h-0 flex-1 flex-col" aria-label="Mục lục khoá học">
+  <!--
+    ĐẦU THẺ. `sticky` chỉ ăn ở bố cục một cột (xem chú thích lớp);
+    `rounded-t-lg` vì thẻ không cắt tràn nên góc trên phải tự bo.
+  -->
+  <header
+    class="sticky top-[var(--outline-top,0px)] z-10 shrink-0 overflow-hidden rounded-t-lg border-b border-default bg-gradient-to-br from-warning-surface via-warning-strong to-warning-strongest p-3"
+  >
+    <!--
+      Hoạ tiết nền — CÙNG LỐI với đầu trang "Bài giảng" (`app-lessons-hero`:
+      vài vòng tròn trắng mờ tràn mép), nên hai màn đi liền nhau trông cùng
+      một bộ.
+
+      KHÔNG dùng `ol-pattern` được: 20 hoạ tiết của kit là hình cỡ TRANG
+      (~1512×776) phủ bằng `mask-size: cover`, nên trong một khối 400×104 chỉ
+      thấy một mẩu cắt ra — đã dựng thử cả `cover` lẫn `repeat`, cả hai đều
+      ra một mảng phẳng không nhận ra hoa văn. Component không có input cỡ
+      hoạ tiết. Ghi vào mục "Còn nợ" của tài liệu màn.
+
+      Trắng ở độ mờ 0,10–0,18: trên nền vàng nó ra một lớp vàng SÁNG hơn chứ
+      không ra vệt trắng. `preserveAspectRatio="none"` cho khối co giãn theo
+      bề ngang mà vòng tròn vẫn phủ kín góc — méo tròn thành bầu dục ở đây là
+      CHỦ Ý, giống hệt `app-lessons-hero`.
+
+      `overflow-hidden` ở `<header>` để hoạ tiết bị cắt theo hai góc bo trên;
+      nó KHÔNG ảnh hưởng `sticky` (chỉ `overflow` của phần tử CHA mới giết
+      sticky, của chính nó thì không).
+    -->
+    <svg
+      class="pointer-events-none absolute inset-0 h-full w-full"
+      viewBox="0 0 400 104"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <circle cx="372" cy="4" r="56" fill="#fff" opacity=".18" />
+      <circle cx="330" cy="108" r="36" fill="#fff" opacity=".12" />
+      <circle cx="196" cy="-14" r="28" fill="#fff" opacity=".10" />
+    </svg>
+    <!--
+      HAI CỘT, căn giữa theo chiều dọc: bìa sách bên trái, mọi thứ còn lại xếp
+      dọc bên phải.
+
+      Bản trước xếp BA TẦNG (bìa + tên ở trên, rồi số liệu, rồi thanh, rồi
+      dòng động viên) nên cạnh bìa cao 80px chỉ có tên khoá hai dòng — phần
+      dưới bìa là một mảng vàng trống, và đầu thẻ cao 157px. Dồn sang cột phải
+      thì chính khoảng trống đó thành chỗ cho thanh tiến độ, đầu thẻ còn ~105px
+      mà không bỏ thông tin nào.
+
+      `relative` để nội dung nằm TRÊN lớp hoạ tiết: hoạ tiết là `absolute`,
+      thiếu lớp xếp chồng ở đây thì chữ chui xuống dưới nó.
+    -->
+    <div class="relative flex items-center gap-3">
+      <!--
+        Bìa sách: viền trắng mỏng + bóng để tách khỏi nền vàng, thay vì thả
+        thẳng một hình chữ nhật lên nền cùng tông. 56×76 để cao gần bằng cột
+        phải — bìa cao hơn thì lại hở đúng khoảng trống vừa dọn đi.
+      -->
+      <div
+        class="h-19 w-14 shrink-0 overflow-hidden rounded-md bg-neutral-primary shadow-md ring-2 ring-neutral-primary"
+      >
+        @if (detail().coverUrl; as cover) {
+          <img class="h-full w-full object-cover" [src]="cover" alt="" decoding="async" />
+        } @else {
+          <!-- Ô dự phòng: khoá mới chưa có ảnh bìa. Tên khoá ngay bên cạnh đã
+               nói đủ nên icon chỉ để trang trí. -->
+          <div class="flex h-full w-full items-center justify-center" aria-hidden="true">
+            <ol-icon [name]="subjectIcon()" size="lg" />
+          </div>
+        }
+      </div>
+
+      <div class="flex min-w-0 flex-1 flex-col gap-1.5">
+        <!--
+          Lớp bọc block quanh `<h2>` KHÔNG được bỏ: `line-clamp` chạy bằng
+          `display: -webkit-box`, mà flex item bị blockify nên đặt thẳng lên
+          `<h2>` (một flex item của cột này) thì việc cắt dòng im lặng mất tác
+          dụng — cùng cái bẫy đã ghi ở `course-card.html`.
+        -->
+        <!--
+          Chữ trên nền vàng dùng `text-fg-black` (`--text-black` = gray-900 ở
+          CẢ hai chế độ), KHÔNG dùng `text-heading` hay `text-fg-warning-strong`.
+
+          Nền vàng ở đây là một mặt SÁNG CỐ ĐỊNH (yellow-400→600 ở chế độ
+          sáng, yellow-500→700 ở chế độ tối) nên chữ phải tối ở cả hai. Hai
+          token kia lật màu theo chế độ: đo 2026-12-02 ở chế độ tối ra tương
+          phản 1,83:1 cho tiêu đề và 1,50:1 cho dòng số liệu — dưới xa ngưỡng
+          4,5:1, tức là gần như không đọc được. Cùng lý do với chip khối lớp
+          của `app-lessons-hero`.
+        -->
+        <div>
+          <h2 class="line-clamp-2 text-base font-bold leading-5.5 text-fg-black">
+            {{ detail().title }}
+          </h2>
+        </div>
+
+        <!--
+          BA TẦNG, thứ tự chốt 2026-12-08 (người dùng): tên khoá → số mục đã
+          học → thanh tiến độ.
+        -->
+        <!--
+          Dòng số liệu CHỈ còn "12/31 mục đã học". Vế động viên ("· còn 19 mục
+          nữa", "· bắt đầu thôi!") đã gỡ: nó suy ra được từ chính con số bên
+          trái, mà lại là phần dài nhất của dòng nên hay bị xuống hàng ở cột
+          352px.
+        -->
+        <p class="flex items-center gap-1.5 text-xs font-semibold text-fg-black">
+          <ol-icon name="solar_medal_ribbon_star_bold_duotone" size="sm" class="shrink-0" />
+          <span class="min-w-0 tabular-nums">{{ progressLabel() }}</span>
+        </p>
+
+        <!--
+          Thanh tiến độ đứng cuối, CHIẾM TRỌN bề ngang. Con số phần trăm ở mép
+          phải đã gỡ (người dùng 2026-12-08) — "12/31 mục đã học" ngay trên nó
+          đã là cùng một phép tính, nói thêm "39%" là nói hai lần.
+
+          Phần trăm vẫn còn trong `aria-label`: trình đọc màn hình không "thấy"
+          được chiều dài thanh, bỏ luôn thì thanh này thành một vệt câm.
+        -->
+        <div class="flex items-center gap-2">
+          <ol-progress
+            class="min-w-0 flex-1"
+            [progress]="percent()"
+            color="success"
+            size="sm"
+            [attr.aria-label]="'Tiến độ khoá học: ' + percent() + '%'"
+          />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!--
+    VÙNG DANH SÁCH. Cuộn ở ĐÂY chứ không ở thẻ: cuộn cả thẻ thì đầu thẻ trôi
+    mất. Thanh cuộn ẩn hẳn — xem chú thích lớp về `!`.
+  -->
+  <div
+    class="min-h-0 flex-1 overflow-y-auto p-2.5 [scrollbar-width:none]! [&::-webkit-scrollbar]:hidden!"
+  >
+    <ol class="flex flex-col gap-2.5">
+      @for (chapter of detail().chapters; track chapter.id) {
+        <!--
+          MỖI CHƯƠNG LÀ MỘT KHỐI có viền: dải đầu xanh nhạt (số chương, tên,
+          số mục, mũi tên) + ruột trắng chứa các bài.
+
+          Bản trước là một danh sách phẳng, chương chỉ khác bài ở chỗ có viên
+          thuốc xanh — cuộn giữa chừng thì không biết mình đang ở trong chương
+          nào. Khối có viền cho ranh giới thấy được mà không cần đường kẻ dọc
+          (đã bỏ: nó mảnh 1px, trên nền trắng gần như không thấy, và nay thừa).
+
+          `overflow-hidden` để dải đầu bị cắt theo góc bo của khối.
+        -->
+        <li class="overflow-hidden rounded-lg border border-default">
+          <!--
+            Cả dải đầu là MỘT nút gập/mở. Số chương giữ vòng tròn đặc để vẫn
+            đếm được chương khi tất cả đã gập.
+          -->
+          <h3>
+            <button
+              type="button"
+              class="flex w-full cursor-pointer items-center gap-2.5 bg-brand-softer p-2.5 text-left transition-colors hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand"
+              [attr.aria-expanded]="isOpen(chapter)"
+              [attr.aria-controls]="chapter.id + '-units'"
+              (click)="toggleChapter(chapter)"
+            >
+              <span
+                class="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-white shadow-sm"
+                aria-hidden="true"
+                >{{ chapter.order }}</span
+              >
+
+              <!--
+                CHỈ còn tên chương. Dòng "3/10 mục" đã gỡ (người dùng
+                2026-12-08).
+
+                HỆ QUẢ phải biết: gập chương lại thì KHÔNG còn biết chương đó
+                đã học bao nhiêu — tiến độ nay chỉ đọc được ở đầu thẻ, cho cả
+                khoá. Đổi ý thì trả `chapterMeta()` lại vào đây.
+              -->
+              <span class="min-w-0 flex-1">
+                <span class="block text-sm font-bold leading-5 text-fg-brand-strong">{{
+                  chapter.title
+                }}</span>
+                <!--
+                  Chương gập lại mà mục đang học nằm trong đó thì hàng tô nền
+                  biến mất; thiếu nhãn này người học tưởng vừa tắt mất bài
+                  đang xem.
+                -->
+                @if (!isOpen(chapter) && hasActiveLesson(chapter)) {
+                  <span
+                    class="mt-1 inline-flex items-center rounded-full bg-brand px-2 py-0.5 text-xs font-bold text-white"
+                    >Đang học</span
+                  >
+                }
+              </span>
+
+              <ol-icon
+                name="solar_alt_arrow_down_linear"
+                size="sm"
+                class="shrink-0 text-fg-brand-strong transition-transform duration-200"
+                [class]="chevronClass(chapter)"
+              />
+            </button>
+          </h3>
+
+          @if (isOpen(chapter)) {
+            <!--
+              Ruột trắng. KHÔNG thụt `pl-12` như bản trước: khối có viền đã nói
+              rõ "những bài này thuộc chương trên", mà 48px thụt lề ở cột 352px
+              là một phần bảy bề ngang — chính nó đẩy tên mục xuống ba dòng.
+            -->
+            <div [id]="chapter.id + '-units'" class="bg-neutral-primary px-1.5 pb-2">
+              @for (unit of chapter.units; track unit.id) {
+                <section>
+                  <!--
+                    TÊN BÀI — tầng giữa, phải nhìn ra ngay là một cái đầu mục
+                    chứ không phải một mục học nữa (người dùng 2026-12-08).
+
+                    Bản trước là chữ 12px xám nhạt (`text-body-subtle`) kèm
+                    một gạch đứng 2px: cạnh những hàng mục 14px chữ đậm hơn
+                    nó, đầu mục lại là dòng MỜ NHẤT khối — đúng ngược vai trò.
+                    Nay: chữ đậm màu chữ chính + huy hiệu icon nền xanh nhạt,
+                    và `pt-3` tách hẳn khỏi bài phía trên.
+
+                    Huy hiệu rộng 20px, lề trái 6px → tâm nằm ở 16px, đúng mốc
+                    đường dọc của danh sách bên dưới mọc ra. Sửa một trong hai
+                    con số thì phải sửa cả hai, nếu không đường dọc lệch khỏi
+                    icon đầu mục.
+                  -->
+                  <!--
+                    `items-start`, KHÔNG `items-center`: tên bài dài hai dòng
+                    ("Bài 2. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số" ở
+                    cột 352px) thì căn giữa sẽ thả huy hiệu xuống giữa hai
+                    dòng, rời khỏi mốc của đường dọc bên dưới.
+                  -->
+                  <h4
+                    class="flex items-start gap-2 px-1.5 pb-1.5 pt-3 text-[13px] font-bold leading-4.5 text-heading"
+                  >
+                    <span
+                      class="flex size-5 shrink-0 items-center justify-center rounded-md bg-brand-soft text-fg-brand-strong"
+                      aria-hidden="true"
+                    >
+                      <ol-icon name="solar_notebook_bookmark_bold_duotone" [size]="13" />
+                    </span>
+                    <span class="min-w-0">{{ unit.title }}</span>
+                  </h4>
+
+                  <!--
+                    CÁC MỤC CÙNG MỘT BÀI — nối với nhau bằng một đường dọc, mỗi
+                    mục có một gạch ngang ngắn đâm vào (người dùng 2026-12-08).
+
+                    Vì sao cần: một chương mở ra có tới 11 mục của 3 bài khác
+                    nhau xếp liền một mạch; không có gì vẽ ranh giới thì cuộn
+                    tới giữa không biết mục đang đọc thuộc bài nào, mà tên bài
+                    thì đã trôi lên trên.
+
+                    `ms-4` đặt đường dọc ngay dưới tâm huy hiệu của tên bài —
+                    đường mọc ra TỪ đầu mục chứ không phải một vạch rời. `ps-2`
+                    là phần thụt vào của các hàng mục: cộng với `pl-2.5` của
+                    nút, icon mục thẳng hàng với chữ tên bài.
+
+                    Gạch ngang vẽ bằng `before:` của `<li>` chứ không thêm một
+                    `<span>` nữa: nó thuần trang trí, thêm phần tử thật thì
+                    trình đọc màn hình phải bước qua 36 thẻ rỗng.
+                    `before:top-5` = nửa chiều cao một hàng (6px đệm + 28px
+                    vòng tròn icon), nên gạch luôn đâm vào GIỮA icon kể cả khi
+                    tên mục dài xuống hai dòng.
+                  -->
+                  <ul class="flex flex-col gap-0.5 border-s border-brand-medium ms-4 ps-2">
+                    @for (lesson of unit.lessons; track lesson.id) {
+                      <li
+                        class="relative before:absolute before:-start-2 before:top-5 before:h-px before:w-2 before:bg-brand-medium"
+                      >
+                        <!--
+                          Cả hàng là một nút: vùng bấm bằng cả hàng, và Tab đi
+                          qua đúng một điểm dừng cho mỗi mục.
+                        -->
+                        <button
+                          type="button"
+                          class="relative flex w-full cursor-pointer items-center gap-2 rounded-lg py-1.5 pl-2.5 pr-1.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand"
+                          [class]="rowClass(lesson)"
+                          [attr.aria-current]="lesson.id === activeLessonId() ? 'true' : null"
+                          (click)="selectLesson.emit(lesson.id)"
+                        >
+                          <!--
+                            Vạch dọc đánh dấu mục ĐANG HỌC. Nền xanh nhạt một
+                            mình thì giữa một cột 31 hàng vẫn phải dò; vạch đặc
+                            bám mép trái bắt mắt ngay cả khi liếc qua.
+                          -->
+                          @if (lesson.id === activeLessonId()) {
+                            <span
+                              class="absolute inset-y-1.5 left-0 w-1 rounded-full bg-brand"
+                              aria-hidden="true"
+                            ></span>
+                          }
+
+                          <!--
+                            Icon loại mục trong vòng tròn, dấu tích đã học chồng
+                            lên góc. Vòng tròn còn ĐỔI MÀU theo trạng thái (xanh
+                            lá = đã học) để quét mắt một lượt là thấy mình học
+                            tới đâu; dấu tích vẫn giữ vì màu không được là tín
+                            hiệu duy nhất.
+                          -->
+                          <span
+                            class="relative flex size-7 shrink-0 items-center justify-center rounded-full transition-colors"
+                            [class]="iconWrapClass(lesson)"
+                          >
+                            <ol-icon [name]="lessonIcon(lesson)" size="sm" />
+                            @if (lesson.completed) {
+                              <ol-icon
+                                name="solar_check_circle_bold"
+                                [size]="13"
+                                class="absolute -bottom-0.5 -right-0.5 rounded-full bg-neutral-primary text-fg-success"
+                                aria-label="Đã học"
+                              />
+                            }
+                          </span>
+
+                          <!--
+                          Hàng chỉ còn icon + tên mục. Hai chip ở mép phải đã
+                          gỡ hết (người dùng 2026-12-02): thời lượng trước,
+                          rồi tới "Tự luyện". Tên mục nhờ vậy dùng trọn bề
+                          ngang — ở cột 352px nhiều hàng rút từ ba dòng xuống
+                          hai.
+
+                          HỆ QUẢ phải biết: loại mục (video / tự luyện) nay
+                          CHỈ còn icon nói. Thời lượng vẫn hiện trên đồng hồ
+                          của trình phát.
+                        -->
+                          <!--
+                            Loại mục nói bằng CHỮ cho trình đọc màn hình: icon
+                            là dấu hiệu duy nhất cho mắt, mà SVG của registry
+                            không đọc ra được. Đặt TRƯỚC tên mục để tên mục vẫn
+                            là phần tử cuối hàng (xem ca thử "không còn chip
+                            nào ở mép phải").
+                          -->
+                          <span class="sr-only">{{ lessonKindLabel(lesson) }}.</span>
+                          <span class="min-w-0 flex-1 text-sm leading-5">{{ lesson.title }}</span>
+                        </button>
+                      </li>
+                    }
+                  </ul>
+                </section>
+              }
+            </div>
+          }
+        </li>
+      }
+    </ol>
+  </div>
+</nav>

@@ -1,0 +1,51 @@
+<app-page-header
+  title="Báo cáo học liệu số"
+  description="Thống kê học liệu số giáo viên trong trường đã biên soạn và mức duyệt dùng chung."
+/>
+
+<!-- Thẻ bộ lọc: Môn học · Khối · Tìm kiếm · Xuất excel -->
+<section
+  class="@container rounded-lg border border-default-medium bg-neutral-primary px-4 py-4 @[640px]:px-5"
+>
+  <div class="flex flex-col gap-4 @[900px]:flex-row @[900px]:items-end">
+    <div class="grid grid-cols-1 gap-4 @[520px]:grid-cols-2 @[900px]:flex @[900px]:items-end">
+      <div class="@[900px]:w-52">
+        <ol-select
+          label="Môn học"
+          placeholder="Chọn môn học"
+          [options]="subjectOptions"
+          [value]="draftSubject()"
+          (valueChange)="draftSubject.set($event)"
+        />
+      </div>
+      <div class="@[900px]:w-40">
+        <ol-select
+          label="Khối"
+          placeholder="Chọn khối"
+          [options]="gradeOptions"
+          [value]="draftGrade()"
+          [searchable]="false"
+          (valueChange)="draftGrade.set($event)"
+        />
+      </div>
+    </div>
+
+    <!--
+      Hai nút bám đáy hàng lọc (ô chọn có nhãn phía trên nên cao hơn).
+      "Tìm kiếm" sáng lên khi hai ô khác bộ lọc đang áp dụng — không có dấu hiệu
+      đó thì người dùng chọn xong, quên bấm, rồi đọc nhầm bảng cũ là kết quả mới.
+    -->
+    <div class="flex flex-wrap gap-3 @[900px]:ml-auto">
+      <ol-button [color]="dirty() ? 'primary' : 'secondary'" (btnClick)="search()">
+        <ol-icon leftIcon name="solar:magnifier-linear" size="sm" />
+        Tìm kiếm
+      </ol-button>
+      <ol-button color="secondary" (btnClick)="exportExcel()">
+        <ol-icon leftIcon name="solar:download-minimalistic-linear" size="sm" />
+        Xuất excel
+      </ol-button>
+    </div>
+  </div>
+</section>
+
+<app-teacher-table class="mt-4" [rows]="rows()" (exportTeacher)="exportTeacher($event)" />

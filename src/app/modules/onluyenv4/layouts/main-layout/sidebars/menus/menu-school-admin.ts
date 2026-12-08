@@ -260,6 +260,13 @@ export const SCHOOL_ADMIN_MENU: AppNavConfig = {
       label: 'Báo cáo học liệu số',
       items: [
         {
+          id: 'lms-report',
+          label: 'Thống kê học liệu theo giáo viên',
+          shortLabel: 'TK theo GV',
+          icon: 'solar:users-group-rounded-bold-duotone',
+          route: '/onluyenv4/lms-report',
+        },
+        {
           id: 'course-report',
           label: 'Báo cáo chi tiết bài giảng số',
           shortLabel: 'BC bài giảng',
