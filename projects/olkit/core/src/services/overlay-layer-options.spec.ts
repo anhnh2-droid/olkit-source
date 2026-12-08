@@ -17,18 +17,20 @@ import { OlOverlayContainer } from './overlay-container.service';
  */
 describe('OlOverlayContainer — tuỳ chọn escape/clickOutside', () => {
   let service: OlOverlayContainer;
-  let doc: Document;
+  let isolatedDocument: Document;
   const releases: (() => void)[] = [];
 
   const pressEscape = () => {
     const ev = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
-    doc.body.dispatchEvent(ev);
+    isolatedDocument.body.dispatchEvent(ev);
     return ev;
   };
 
   beforeEach(() => {
-    doc = document.implementation.createHTMLDocument('isolated');
-    TestBed.configureTestingModule({ providers: [{ provide: DOCUMENT, useValue: doc }] });
+    isolatedDocument = document.implementation.createHTMLDocument('isolated');
+    TestBed.configureTestingModule({
+      providers: [{ provide: DOCUMENT, useValue: isolatedDocument }],
+    });
     service = TestBed.inject(OlOverlayContainer);
   });
 
@@ -39,12 +41,12 @@ describe('OlOverlayContainer — tuỳ chọn escape/clickOutside', () => {
   it('lớp duy nhất không nhận Escape: phím đi tiếp, không preventDefault, không close()', () => {
     let closed = 0;
     let heard = 0;
-    const onDoc = () => heard++;
-    doc.addEventListener('keydown', onDoc);
+    const onDocumentKeydown = () => heard++;
+    isolatedDocument.addEventListener('keydown', onDocumentKeydown);
     releases.push(service.register(() => closed++, undefined, { escape: () => false }));
 
     const ev = pressEscape();
-    doc.removeEventListener('keydown', onDoc);
+    isolatedDocument.removeEventListener('keydown', onDocumentKeydown);
 
     expect(ev.defaultPrevented).toBe(false);
     expect(heard).toBe(1);
@@ -85,7 +87,7 @@ describe('OlOverlayContainer — tuỳ chọn escape/clickOutside', () => {
       ),
     );
 
-    doc.body.click();
+    isolatedDocument.body.click();
     expect(closed).toBe(0);
   });
 });

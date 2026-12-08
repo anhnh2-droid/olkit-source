@@ -10,6 +10,6 @@ export * from './data-table-layout';
 export { compareVietnamese, normalizeSearchText } from './data-table-client';
 export * from './data-table-templates';
 export * from './data-table-export';
-export * from './data-table-row-menu.component';
-export * from './data-table-header-filter.component';
+// `ol-data-table-row-menu`, `ol-data-table-header-filter` là chi tiết bên trong
+// `ol-data-table` (bảng tự dựng), không export: app không dùng riêng chúng.
 export * from './data-table.component';

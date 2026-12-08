@@ -290,11 +290,22 @@ if (mauSuKien.get('xEvents')?.join(',') !== 'e')
   if (mau.has('dApi')) hong.push('chiều C: suy selector từ nhãn không nêu selector');
 }
 
+/**
+ * Selector NỘI BỘ: component con chỉ do component chính tự dựng, entry không
+ * export, app không viết thẻ đó bao giờ — input của chúng không thuộc API
+ * công bố. Thêm vào đây phải đúng là KHÔNG export ở `index.ts` của entry.
+ */
+const SELECTOR_NOI_BO = new Set([
+  'ol-data-table-row-menu', // menu dòng do ol-data-table mở (chuột phải, nút ⋯)
+  'ol-data-table-header-filter', // ô lọc ở đầu cột do ol-data-table dựng
+]);
+
 /** Gom tên của cả họ (mọi selector cùng thư mục) — chính vòng lặp dùng ở dưới. */
 function hoCua(selChinh) {
   const thuMuc = bang.get(selChinh)?.thuMuc;
   const ra = new Set();
-  for (const [, v] of bang) if (v.thuMuc === thuMuc) for (const x of v.ten) ra.add(x);
+  for (const [sel, v] of bang)
+    if (v.thuMuc === thuMuc && !SELECTOR_NOI_BO.has(sel)) for (const x of v.ten) ra.add(x);
   return ra;
 }
 // Gác chính vòng gom họ: `title` chỉ có ở `ol-chat-container` và `subtitle`

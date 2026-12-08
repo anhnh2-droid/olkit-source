@@ -99,6 +99,11 @@ const BANG_INTERFACE = new Set([
   'menubarItemProperties',
   // `SegmentedOption` — phần tử của `[options]` trong `ol-segmented`.
   'segmentedOptionProperties',
+  // `ol-data-table`: trường của `DataTableColumn` (mảng `[columns]`),
+  // `DataTableMenuItem` (menu dòng / "⋯") và các `ng-template[olDataTable…]`.
+  'dataTableColumnFields',
+  'dataTableMenuItemFields',
+  'dataTableTemplateProperties',
 ]);
 
 module.exports = { KEO_THEM, TRANG_GOP, BANG_INTERFACE };

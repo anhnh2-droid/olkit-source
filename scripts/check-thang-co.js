@@ -32,6 +32,10 @@ const RE = /export type (\w*Size)\s*=\s*([^;]+);/g;
  */
 const KHONG_CO_BASE = {
   BadgeSize: 'Figma ol-badge trục Size = sm | lg | xs (xs vẽ thêm 2026-09-15)',
+  // Không phải thang cỡ người dùng chọn: cỡ nút ol-data-table TỰ chọn rồi đưa
+  // vào context template thao tác hàng loạt / thẻ — `sm` khi có chuột, `l` khi
+  // khối hẹp hoặc cảm ứng (vùng chạm ≥ 44px). Tập con của ButtonSize.
+  DataTableBulkButtonSize: "Extract<ButtonSize, 'sm' | 'l'> — cỡ bảng tự chọn theo chuột/cảm ứng",
 };
 
 function duyet(thuMuc, ra = []) {
