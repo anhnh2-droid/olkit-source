@@ -2,8 +2,8 @@ import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { OlDropdown } from '../dropdown/dropdown.component';
-import type { LogoTone } from '../logo/logo.component';
+import { OlDropdown } from '@edmicro/olkit/dropdown';
+import type { LogoTone } from '@edmicro/olkit/logo';
 import { OlAppNav } from './app-nav.component';
 import { OL_APP_NAV_TEMPLATES } from './app-nav-templates';
 import {

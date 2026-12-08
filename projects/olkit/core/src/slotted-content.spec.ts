@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { OlChatBubble, type ChatSender } from '../chat-bubble/chat-bubble.component';
-import { OlSidebarItem } from '../sidebar/sidebar-item.component';
-import { OlTabs } from '../tabs/tabs.component';
+import { OlChatBubble, type ChatSender } from '@edmicro/olkit/chat-bubble';
+import { OlSidebarItem } from '@edmicro/olkit/sidebar';
+import { OlTabs } from '@edmicro/olkit/tabs';
 
 /**
  * Một component chỉ được có MỘT `<ng-content>` không `select`. Khai nhiều cái —

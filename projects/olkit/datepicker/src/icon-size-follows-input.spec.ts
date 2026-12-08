@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { OlDatepicker } from './datepicker.component';
 import { OlDateRangePicker } from './date-range-picker.component';
-import { FIELD_TEXT } from '../forms/shared/field-tokens';
+import { FIELD_TEXT } from '@edmicro/olkit/forms-shared';
 
 /**
  * Ô nhập của datepicker co giãn theo `size` qua `inputSizeClasses()`, nhưng

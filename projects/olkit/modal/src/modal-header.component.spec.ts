@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OlModalHeader } from './modal-header.component';
-import { OlDrawerHeader } from '../drawer/drawer-header.component';
+import { OlDrawerHeader } from '@edmicro/olkit/drawer';
 import { OlModal } from './modal.component';
 
 /**
