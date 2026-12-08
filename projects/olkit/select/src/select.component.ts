@@ -19,6 +19,7 @@ import {
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { mynaui_select_multiple, mynaui_select_multiple_solid } from '@edmicro/olkit-icons/mynaui';
 import { stripDiacritics } from '@edmicro/olkit/core';
 import { OlDropdownState } from '@edmicro/olkit/dropdown';
 import { OlSpinner } from '@edmicro/olkit/spinner';
@@ -171,6 +172,8 @@ function isEmptyValue(v: unknown): boolean {
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m6 9l6 6l6-6"/></svg>',
       magnifier:
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="m20 20l-3-3"/></svg>',
+      mynaui_select_multiple,
+      mynaui_select_multiple_solid,
     }),
   ],
 })

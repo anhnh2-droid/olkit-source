@@ -158,6 +158,49 @@ describe('OlCascadeSelect — công tắc Chọn nhiều trong trigger con', () 
       expect(removeBtn('10A1')!.closest('.flex-wrap')!.contains(sw)).toBe(false);
     });
 
+    it('giao diện: nút icon cỡ nút ✕, luôn màu brand — tắt là icon viền, bật là icon đặc', () => {
+      const sw = toggleSwitch()!;
+      // Không còn rãnh + núm trượt của công tắc kiểu viên thuốc.
+      expect(sw.children.length).toBe(1);
+      expect(sw.firstElementChild!.tagName.toLowerCase()).toBe('ol-icon');
+      for (const c of [
+        'size-4',
+        'inline-flex',
+        'items-center',
+        'justify-center',
+        'shrink-0',
+        'text-brand',
+      ]) {
+        expect(sw.classList, c).toContain(c);
+      }
+      for (const c of [
+        'w-7',
+        'bg-brand',
+        'bg-neutral-quaternary',
+        'text-body-subtle',
+        'hover:text-heading',
+      ]) {
+        expect(sw.classList, c).not.toContain(c);
+      }
+      const svg = () => sw.querySelector('ol-icon svg')!;
+
+      // Tắt: icon `mynaui_select_multiple` (nét viền).
+      expect(svg()).toBeTruthy();
+      expect(svg().querySelector('g[stroke="currentColor"]')).toBeTruthy();
+      expect(svg().querySelector('path[fill="currentColor"]')).toBeNull();
+
+      // Bật: icon `mynaui_select_multiple_solid` (đặc); màu không đổi.
+      clickToggle();
+      expect(svg().querySelector('path[fill="currentColor"]')).toBeTruthy();
+      expect(svg().querySelector('g[stroke="currentColor"]')).toBeNull();
+      expect(sw.classList).toContain('text-brand');
+
+      // Tắt lại thì về icon viền, vẫn màu brand.
+      clickToggle();
+      expect(svg().querySelector('g[stroke="currentColor"]')).toBeTruthy();
+      expect(sw.classList).toContain('text-brand');
+    });
+
     it('đối chứng âm: tắt multipleToggle thì không có công tắc ở đâu cả', () => {
       h().multipleToggle.set(false);
       h().grade.set(10);

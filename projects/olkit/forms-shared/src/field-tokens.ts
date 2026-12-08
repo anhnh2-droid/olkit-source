@@ -156,14 +156,15 @@ export const FIELD_CLEAR_RESERVE_END: Record<FieldSize, string> = {
 };
 
 /**
- * Như `FIELD_ICON_RESERVE_END` nhưng cụm cuối ô có thêm công tắc 28px (`w-7`)
- * đứng trước icon 16px: lề cỡ + 28 + 8 + 16 + 8 = 70 / 72 / 74 / 76.
+ * Như `FIELD_ICON_RESERVE_END` nhưng cụm cuối ô có thêm nút icon công tắc
+ * 16px (`size-4`) đứng trước icon 16px: lề cỡ + 16 + 8 + 16 + 8 = 58 / 60 /
+ * 62 / 64.
  */
 export const FIELD_SWITCH_ICON_RESERVE_END: Record<FieldSize, string> = {
-  sm: 'pe-17.5',
-  base: 'pe-18',
-  lg: 'pe-18.5',
-  xl: 'pe-19',
+  sm: 'pe-14.5',
+  base: 'pe-15',
+  lg: 'pe-15.5',
+  xl: 'pe-16',
 };
 
 /**
