@@ -512,3 +512,121 @@ for (const width of [375, 390] as const) {
     expect(consoleErrors, 'không lỗi console').toEqual([]);
   });
 }
+
+/**
+ * Gói 2c — ví dụ "Dữ liệu phía máy (client)" (`dt-client`, 300 học sinh tất
+ * định). Số trông đợi tính từ bộ sinh dữ liệu của trang docs:
+ *   · họ "Nguyễn" là `i % 18 === 0` → 17 dòng
+ *   · lớp "Lớp 6A1" là `(i * 3) % 7 === 0` → `i % 7 === 0` → 43 dòng
+ * Ảnh: `${SHOT_DIR}/dt2c-<rộng>-<light|dark>.png`.
+ */
+for (const width of WIDTHS_2B) {
+  for (const theme of THEMES) {
+    test(`Bảng dữ liệu 2c — client ${width}px ${theme}: tìm không dấu, lọc tiêu đề, sắp xếp`, async ({
+      page,
+    }) => {
+      const consoleErrors: string[] = [];
+      page.on('console', (msg) => {
+        if (msg.type() === 'error') consoleErrors.push(msg.text());
+      });
+      page.on('pageerror', (err) => consoleErrors.push(err.message));
+      await openDocs(page, width, theme);
+
+      const table = page.locator('[data-testid="dt-client"]');
+      const range = page.locator('[data-testid="dt-client-range"]');
+      const rows = table.locator('tbody ol-table-row');
+      const search = page.locator('[data-testid="dt-client-search"] input');
+      await table.scrollIntoViewIfNeeded();
+      await expect(rows).toHaveCount(20);
+      await expect(range).toHaveText('1–20 / 300');
+
+      // 1. Tìm không dấu: "nguyen" ra đúng 17 dòng "Nguyễn …" (debounce 300ms).
+      await search.fill('nguyen');
+      await expect(range).toHaveText('1–17 / 17');
+      await expect(rows).toHaveCount(17);
+      const names = await table.locator('tbody ol-table-row td:nth-child(2)').allTextContents();
+      expect(names.every((n) => n.trim().startsWith('Nguyễn'))).toBe(true);
+      await search.fill('');
+      await expect(range).toHaveText('1–20 / 300');
+
+      // 2. Chọn một dòng → thanh hàng loạt; Esc trong popover lọc không đụng tới nó.
+      await rows.nth(0).locator('[data-ol-data-table-select-row] label').click();
+      const bar = table.locator('[data-ol-data-table-bulk]');
+      await expect(bar).toBeVisible();
+
+      // 3. Nút phễu "Lớp": bàn phím mở popover, Space chọn ô đầu ("Lớp 6A1").
+      const filterButton = table.getByRole('button', { name: 'Lọc cột Lớp' });
+      await expect(filterButton).toHaveAttribute('aria-pressed', 'false');
+      const buttonBox = (await filterButton.boundingBox())!;
+      if (width < 768) {
+        expect(buttonBox.width, 'phễu rộng ≥ 44').toBeGreaterThanOrEqual(44);
+        expect(buttonBox.height, 'phễu cao ≥ 44').toBeGreaterThanOrEqual(44);
+      } else {
+        expect(buttonBox.width).toBeGreaterThanOrEqual(32);
+      }
+      await filterButton.focus();
+      await page.keyboard.press('Enter');
+      const panel = page.locator('.ol-overlay-container [role="dialog"]', {
+        has: page.locator('[data-testid="dt-client-class-options"]'),
+      });
+      await expect(panel).toBeVisible();
+      await expect(filterButton).toHaveAttribute('aria-expanded', 'true');
+      const panelBox = (await panel.boundingBox())!;
+      expect(panelBox.x).toBeGreaterThanOrEqual(0);
+      expect(panelBox.x + panelBox.width).toBeLessThanOrEqual(width + 0.5);
+      const options = panel.locator('[data-testid="dt-client-class-options"] label');
+      await expect(options.first()).toHaveText(/Lớp 6A1/);
+      await expect(options.nth(2)).toHaveText(/Lớp 9A1/);
+      await expect(options.nth(3)).toHaveText(/Lớp 10A1/);
+      await page.keyboard.press('Tab');
+      await page.keyboard.press('Space');
+      await expect(range).toHaveText('1–20 / 43');
+      await expect(filterButton).toHaveAttribute('aria-pressed', 'true');
+      await expect(
+        table.locator('[data-ol-data-table-filter="className"] [data-ol-data-table-filter-dot]'),
+      ).toBeVisible();
+      await expect(page.getByRole('button', { name: /Xoá bộ lọc \(1 cột\)/ })).toBeVisible();
+
+      await page.keyboard.press('Escape');
+      await expect(panel).toHaveCount(0);
+      await expect(filterButton).toBeFocused();
+      await expect(bar, 'Esc không đóng thanh hàng loạt').toBeVisible();
+      await expect(bar.locator('[data-ol-data-table-bulk-count]')).toHaveText(/Đã chọn 1/);
+      await expect(range).toHaveText('1–20 / 43');
+
+      // "Chọn tất cả" = 43 dòng sau lọc.
+      await bar.locator('[data-ol-data-table-select-all] button').click();
+      await expect(bar.locator('[data-ol-data-table-bulk-count]')).toHaveText(/Đã chọn 43/);
+      await expectNoHorizontalOverflow(page);
+
+      // 4. Sắp xếp "Lớp" trên client (Collator vi numeric): bỏ lọc trước.
+      await page.getByRole('button', { name: /Xoá bộ lọc/ }).click();
+      await expect(range).toHaveText('1–20 / 300');
+      const sortButton = table.locator('thead button', { hasText: 'Lớp' }).first();
+      await sortButton.click();
+      await expect(table.locator('thead th[aria-sort="ascending"]')).toHaveCount(1);
+      const classCell = table.locator('tbody ol-table-row').first().locator('td').nth(2);
+      await expect(classCell).toHaveText('Lớp 6A1');
+      await sortButton.click();
+      await expect(classCell).toHaveText('Lớp 12A2');
+      // Trang 2 vẫn theo thứ tự đã sắp; khoảng "x–y / N" đúng.
+      await table
+        .locator('[data-ol-data-table-footer]')
+        .getByRole('button', { name: 'Trang sau' })
+        .click();
+      await expect(range).toHaveText('21–40 / 300');
+      await expectNoHorizontalOverflow(page);
+
+      const shotDir = process.env['SHOT_DIR'];
+      if (shotDir) {
+        await page.evaluate(() => {
+          const el = document.querySelector('[data-testid="dt-client"]')!;
+          window.scrollBy(0, el.getBoundingClientRect().top - 200);
+        });
+        await page.waitForTimeout(100);
+        await page.screenshot({ path: `${shotDir}/dt2c-${width}-${theme}.png` });
+      }
+      expect(consoleErrors, 'không lỗi console').toEqual([]);
+    });
+  }
+}

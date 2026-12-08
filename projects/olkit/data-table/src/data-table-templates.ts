@@ -49,6 +49,25 @@ export interface DataTableBulkActionsContext<T = any> {
   buttonSize: DataTableBulkButtonSize;
 }
 
+export interface DataTableFilterContext<T = any> {
+  /** Giá trị đang lọc của cột (`filters()[key] ?? []`). */
+  $implicit: readonly unknown[];
+  column: DataTableColumn<T>;
+  /**
+   * Mode `client`: các giá trị KHÁC NHAU của cột trên TOÀN BỘ `rows` (không
+   * phải dòng sau lọc — lọc theo một giá trị không được làm mất các lựa chọn
+   * còn lại), bỏ ô trống, đã sắp như `sortRows` (Collator `vi`, số so số).
+   * Mode `server`: `[]` — app tự có danh sách.
+   */
+  options: readonly unknown[];
+  /** Ghi giá trị lọc của cột vào `filters` (mảng rỗng = bỏ lọc cột). */
+  setValues: (values: readonly unknown[]) => void;
+  /** Bỏ lọc cột này. */
+  clear: () => void;
+  /** Đóng bảng nổi lọc (tiêu điểm về nút phễu). */
+  close: () => void;
+}
+
 export interface DataTableCardActionsContext<T = any> {
   $implicit: T;
 }
@@ -86,14 +105,24 @@ export class OlDataTableHeader {
   }
 }
 
-/** `<ng-template olDataTableFilter="key">` — nội dung ô lọc trong tiêu đề (gói sau). */
+/**
+ * `<ng-template olDataTableFilter="key" let-values let-options="options" let-setValues="setValues" let-clear="clear">`
+ * — nội dung bảng nổi lọc của cột, mở từ nút phễu trong tiêu đề.
+ */
 @Directive({ selector: 'ng-template[olDataTableFilter]', standalone: true })
 export class OlDataTableFilter {
   readonly key = input.required<string>({ alias: 'olDataTableFilter' });
-  readonly template: TemplateRef<unknown>;
+  readonly template: TemplateRef<DataTableFilterContext>;
 
   constructor() {
     this.template = inject(TemplateRef);
+  }
+
+  static ngTemplateContextGuard(
+    _dir: OlDataTableFilter,
+    ctx: unknown,
+  ): ctx is DataTableFilterContext {
+    return true;
   }
 }
 

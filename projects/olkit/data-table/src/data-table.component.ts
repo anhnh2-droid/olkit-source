@@ -3,6 +3,7 @@ import {
   Component,
   DestroyRef,
   ElementRef,
+  Injector,
   afterNextRender,
   computed,
   contentChild,
@@ -16,6 +17,7 @@ import {
   signal,
   untracked,
   viewChild,
+  type OnInit,
   type OutputRefSubscription,
   type TemplateRef,
 } from '@angular/core';
@@ -28,7 +30,14 @@ import { OlPagination, type PaginationType } from '@edmicro/olkit/pagination';
 import { OlSkeleton } from '@edmicro/olkit/skeleton';
 import { OlTableRow } from '@edmicro/olkit/table';
 
+import {
+  applyClientQuery,
+  columnValue,
+  distinctColumnValues,
+  pageCountOf,
+} from './data-table-client';
 import { buildExportTable } from './data-table-export';
+import { OlDataTableHeaderFilter } from './data-table-header-filter.component';
 import {
   DATA_TABLE_INDEX_WIDTH,
   DATA_TABLE_MENU_WIDTH,
@@ -42,10 +51,12 @@ import {
   OlDataTableCell,
   OlDataTableEmpty,
   OlDataTableError,
+  OlDataTableFilter,
   OlDataTableHeader,
   type DataTableBulkActionsContext,
   type DataTableBulkButtonSize,
   type DataTableCellContext,
+  type DataTableFilterContext,
   type DataTableHeaderContext,
 } from './data-table-templates';
 import type {
@@ -53,6 +64,7 @@ import type {
   DataTableDensity,
   DataTableExportEvent,
   DataTableExportScope,
+  DataTableFilters,
   DataTableMenuAnchor,
   DataTableMenuItem,
   DataTableMenuSelectEvent,
@@ -150,6 +162,9 @@ const TABBABLE_SELECTOR =
 
 const formatCount = (value: number) => value.toLocaleString('vi-VN');
 
+/** Một mảng rỗng dùng chung: `filterValues` không đổi tham chiếu mỗi lượt tính. */
+const EMPTY_VALUES: readonly unknown[] = Object.freeze([]);
+
 interface RowMenuState<T> {
   row: T;
   /** `String(key)` của dòng, `null` khi mở cho dòng không nằm trong trang. */
@@ -174,6 +189,12 @@ interface HeaderCellView<T> {
   icon: string;
   iconClass: string;
   template: TemplateRef<DataTableHeaderContext> | null;
+  /** Template `olDataTableFilter` của cột — có thì tiêu đề có nút phễu. */
+  filterTemplate: TemplateRef<DataTableFilterContext> | null;
+  /** `filters()[key] ?? []`. */
+  filterValues: readonly unknown[];
+  /** Mode client: giá trị khác nhau của cột; server: `[]`. */
+  filterOptions: readonly unknown[];
 }
 
 interface BodyCellView<T> {
@@ -213,9 +234,12 @@ interface RowView<T> {
  * cuộn ngang làm `thead` dính theo khung chứ không theo trang. Ở đây khung chỉ
  * bật cuộn ngang khi bảng thật sự rộng hơn khối (xem `scrollerClass`).
  *
- * Gói 2a: chỉ chạy nhánh `mode="server"` (bảng không tự lọc/sắp/cắt trang).
+ * Gói 2a: nhánh `mode="server"` (bảng không tự lọc/sắp/cắt trang).
  * Gói 2b: chọn nhiều giữ qua trang + thanh hàng loạt, menu dòng dùng chung
  * (`ol-data-table-row-menu`), xuất theo phạm vi (`requestExport`).
+ * Gói 2c: `mode="client"` (tìm không dấu, lọc nhiều giá trị, sắp Collator
+ * `vi`, cắt trang — `data-table-client.ts`) và lọc trong tiêu đề
+ * (`olDataTableFilter` → nút phễu mở `ol-popover`).
  */
 @Component({
   selector: 'ol-data-table',
@@ -225,6 +249,7 @@ interface RowView<T> {
     OlIcon,
     OlButton,
     OlCheckbox,
+    OlDataTableHeaderFilter,
     OlDataTableRowMenu,
     OlEmpty,
     OlPagination,
@@ -245,21 +270,31 @@ interface RowView<T> {
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
       data_table_sort_desc:
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><path d="M12 5v14m0 0 6-6m-6 6-6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      data_table_filter:
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><path d="M4 5h16l-6 7.5V18l-4 2v-7.5L4 5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+      data_table_hide:
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A9.7 9.7 0 0 1 12 5c5 0 8.5 4.5 9.5 7-.4 1-1.2 2.3-2.3 3.5M6.6 6.6C4.6 8 3.1 10 2.5 12c1 2.5 4.5 7 9.5 7 1.8 0 3.4-.6 4.8-1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
       data_table_more:
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.75"/><circle cx="12" cy="12" r="1.75"/><circle cx="19" cy="12" r="1.75"/></svg>',
     }),
   ],
 })
-export class OlDataTable<T = any> {
+export class OlDataTable<T = any> implements OnInit {
   private readonly destroyRef: DestroyRef;
+  private readonly injector: Injector;
 
   // ---- Dữ liệu ----
   readonly columns = input.required<DataTableColumn<T>[]>();
   readonly rows = input<T[]>([]);
   readonly rowKey = input<string | ((row: T) => DataTableRowKey)>('id');
-  /** Gói 2a chỉ chạy `server`: dòng truyền vào là đúng một trang. */
+  /**
+   * `server` (mặc định): `rows` là ĐÚNG một trang; bảng không tự tìm/lọc/sắp
+   * — `search`, `filters`, `sort` chỉ là trạng thái để app gọi API.
+   * `client`: `rows` là TOÀN BỘ dữ liệu; bảng tự tìm (không dấu), lọc, sắp
+   * (Collator `vi`) và cắt trang.
+   */
   readonly mode = input<DataTableMode>('server');
-  /** Tổng bản ghi phía máy chủ; `null` = số dòng đang có. */
+  /** Server: tổng bản ghi; `null` = số dòng đang có. Client: bỏ qua (tự đếm sau lọc). */
   readonly total = input<number | null>(null);
 
   // ---- Phân trang ----
@@ -275,6 +310,18 @@ export class OlDataTable<T = any> {
   readonly sort = model<DataTableSort | null>(null);
   /** `null` = theo `defaultHidden`. Cột `required` không bao giờ ẩn. */
   readonly hiddenColumns = model<string[] | null>(null);
+  /**
+   * Từ khoá tìm. Client: giữ dòng có MỘT cột `searchable !== false` (kể cả
+   * cột đang ẩn) chứa từ khoá, so không dấu + không phân biệt hoa thường
+   * ("nguyen" khớp "Nguyễn"). Server: bảng không tự lọc. Đổi → về trang 1.
+   */
+  readonly search = model<string>('');
+  /**
+   * Lọc nhiều giá trị theo cột (khoá = `column.key`). Client: dòng giữ lại
+   * khi giá trị của cột nằm trong mảng (giá trị mảng: có phần tử chung); mảng
+   * rỗng = không lọc. Server: chỉ hiện dấu "đang lọc". Đổi → về trang 1.
+   */
+  readonly filters = model<DataTableFilters>({});
 
   // ---- Trạng thái ----
   readonly loading = input<boolean>(false);
@@ -309,9 +356,11 @@ export class OlDataTable<T = any> {
   /** Cột ô chọn đầu dòng + thanh thao tác hàng loạt. */
   readonly selectable = input<boolean>(false);
   /**
-   * Khoá các dòng đã chọn — giữ qua trang. Bảng nhớ cả DÒNG ứng với khoá (lúc
-   * dòng còn nằm trong `rows`), nên `selectedRows()` / `selectionChange` vẫn
-   * có dòng của trang khác ở mode `server`.
+   * Khoá các dòng đã chọn — giữ qua trang VÀ qua tìm/lọc: dòng đã chọn mà bị
+   * lọc mất vẫn nằm trong lựa chọn (thanh vẫn đếm, `selectedRows()`, xuất
+   * `'selected'` vẫn có) — lọc là để xem, không phải bỏ chọn. Bảng nhớ cả
+   * DÒNG ứng với khoá (lúc dòng còn nằm trong `rows`), nên `selectedRows()` /
+   * `selectionChange` vẫn có dòng của trang khác ở mode `server`.
    */
   readonly selectedKeys = model<DataTableRowKey[]>([]);
   /**
@@ -353,6 +402,7 @@ export class OlDataTable<T = any> {
   // ---- Template tuỳ biến ----
   private readonly cellTemplates = contentChildren(OlDataTableCell);
   private readonly headerTemplates = contentChildren(OlDataTableHeader);
+  private readonly filterTemplates = contentChildren(OlDataTableFilter);
   protected readonly emptyTemplate = contentChild(OlDataTableEmpty);
   protected readonly errorTemplate = contentChild(OlDataTableError);
   protected readonly bulkActionsTemplate = contentChild(OlDataTableBulkActions);
@@ -373,6 +423,7 @@ export class OlDataTable<T = any> {
 
   constructor() {
     this.destroyRef = inject(DestroyRef);
+    this.injector = inject(Injector);
     this.destroyRef.onDestroy(() => (this.destroyed = true));
 
     // `output()` không cho biết có ai nghe; bọc `subscribe` (API công khai
@@ -428,9 +479,33 @@ export class OlDataTable<T = any> {
       );
     });
 
-    // Đổi trang / tải lại: nút "⋯" đang neo có thể đã bị gỡ khỏi DOM.
+    // Đổi từ khoá / bộ lọc (cả hai mode): về trang 1, và mọi "Chọn tất cả N"
+    // đang chờ (kết quả theo điều kiện CŨ) bị bỏ qua nhờ tăng thế hệ chọn.
+    // Lần chạy đầu chỉ ghi nhận — trang app truyền vào lúc dựng được giữ.
+    let previousQuery: { search: string; filters: DataTableFilters } | null = null;
+    effect(() => {
+      const query = { search: this.search() ?? '', filters: this.filters() ?? {} };
+      untracked(() => {
+        const before = previousQuery;
+        previousQuery = query;
+        if (!before) return;
+        if (before.search === query.search && before.filters === query.filters) return;
+        this.selectionGeneration++;
+        if (this.pageIndex() !== 1) this.changePage(1, this.pageSize());
+      });
+    });
+
+    // Đổi trang / tải lại / tìm / lọc / sắp: nút "⋯" đang neo có thể đã bị gỡ
+    // khỏi DOM. KHÔNG đọc `displayRows()` ở đây: nó cần `columns` (input bắt
+    // buộc) mà effect tạo trong constructor có thể chạy trước khi input về
+    // (NG0950, gặp ở trang docs).
     effect(() => {
       this.rows();
+      this.pageIndex();
+      this.pageSize();
+      this.search();
+      this.filters();
+      this.sort();
       untracked(() => {
         if (this.menuState()) this.menuState.set(null);
       });
@@ -449,6 +524,39 @@ export class OlDataTable<T = any> {
       observer.observe(element);
       this.destroyRef.onDestroy(() => observer.disconnect());
     });
+  }
+
+  /**
+   * Input bắt buộc (`columns`) đã có. App đọc `totalCount()` / `filterCount()`
+   * qua template ref ở chỗ ĐỨNG TRƯỚC thẻ bảng (ô tìm, "1–20 / 300" phía trên
+   * bảng) thì Angular tính binding đó TRƯỚC khi gán input cho bảng — đọc
+   * `columns()` lúc ấy ném NG0950 (đo ở trang docs, ví dụ client). Trước khi
+   * sẵn sàng, phần tính phía máy coi như chưa có (`totalCount` = `rows.length`).
+   */
+  private readonly inputsReady = signal(false);
+
+  /**
+   * Effect kẹp trang tạo ở đây chứ không trong constructor: nó đọc kết quả lọc
+   * (cần `columns`, input bắt buộc) — trong constructor nó có thể chạy trước
+   * khi input về và ném NG0950.
+   */
+  ngOnInit(): void {
+    this.inputsReady.set(true);
+    // Client: trang vượt số trang sau lọc (xoá dòng, đổi cỡ trang, app đặt
+    // pageIndex lớn) → kẹp về trang cuối hợp lệ và báo ra model. Bỏ qua khi
+    // đang tải: dữ liệu chưa về, kẹp lúc đó làm mất trang app khôi phục từ URL.
+    effect(
+      () => {
+        if (this.mode() !== 'client' || !this.paginated() || this.loading()) return;
+        const pageIndex = this.pageIndex();
+        const pageCount = this.clientPageCount();
+        if (pageIndex <= pageCount && pageIndex >= 1) return;
+        untracked(() =>
+          this.changePage(Math.min(Math.max(1, pageIndex), pageCount), this.pageSize()),
+        );
+      },
+      { injector: this.injector },
+    );
   }
 
   // ---- Cột ----
@@ -485,7 +593,62 @@ export class OlDataTable<T = any> {
       (this.rowMenu() ? 1 : 0),
   );
 
-  readonly totalCount = computed(() => this.total() ?? this.rows().length);
+  // ---- Client: tìm / lọc / sắp / cắt trang ----
+
+  /**
+   * Kết quả truy vấn phía máy. Mode `server` không tính gì (`null`). Cắt
+   * trang theo `pageIndex` đã kẹp — trang hiện đúng ngay lượt vẽ này, effect
+   * kẹp chỉ báo số mới ra model.
+   */
+  private readonly clientQuery = computed(() => {
+    if (this.mode() !== 'client' || !this.inputsReady()) return null;
+    return applyClientQuery({
+      rows: this.rows() ?? [],
+      columns: this.columns(),
+      search: this.search() ?? '',
+      filters: this.filters() ?? {},
+      sort: this.sort(),
+      pageIndex: this.pageIndex(),
+      pageSize: this.pageSize(),
+      paginated: this.paginated(),
+    });
+  });
+
+  /** Client: dòng sau tìm + lọc (thứ tự gốc). Server: `rows`. */
+  readonly clientFilteredRows = computed<T[]>(
+    () => this.clientQuery()?.filtered ?? this.rows() ?? [],
+  );
+  /** Client: dòng sau tìm + lọc + sắp. Server: `rows`. */
+  readonly clientSortedRows = computed<T[]>(() => this.clientQuery()?.sorted ?? this.rows() ?? []);
+
+  private readonly clientPageCount = computed(() => {
+    const query = this.clientQuery();
+    return query ? query.pageCount : pageCountOf(this.totalCount(), this.pageSize());
+  });
+
+  /** Dòng đang vẽ: client = trang sau lọc + sắp (hoặc hết nếu `paginated=false`); server = `rows`. */
+  protected readonly displayRows = computed<T[]>(
+    () => this.clientQuery()?.page ?? this.rows() ?? [],
+  );
+
+  /** `pageIndex` đang dùng để vẽ (client: đã kẹp vào số trang sau lọc). */
+  private readonly effectivePageIndex = computed(
+    () => this.clientQuery()?.pageIndex ?? Math.max(1, this.pageIndex()),
+  );
+
+  /** Server: `total ?? rows.length`. Client: số dòng sau tìm + lọc. */
+  readonly totalCount = computed(() => {
+    const query = this.clientQuery();
+    return query ? query.total : (this.total() ?? this.rows().length);
+  });
+
+  /**
+   * Số cột đang lọc (mảng không rỗng). KHÔNG tính `search` — từ khoá có ô
+   * riêng, con số này là huy hiệu của nút "Lọc".
+   */
+  readonly filterCount = computed(
+    () => Object.values(this.filters() ?? {}).filter((values) => values?.length > 0).length,
+  );
 
   protected readonly indexWidth = DATA_TABLE_INDEX_WIDTH;
   protected readonly selectWidth = DATA_TABLE_SELECT_WIDTH;
@@ -499,6 +662,9 @@ export class OlDataTable<T = any> {
     const sort = this.sort();
     const widths = this.layout().widths;
     const templates = new Map(this.headerTemplates().map((t) => [t.key(), t.template]));
+    const filterTemplates = new Map(this.filterTemplates().map((t) => [t.key(), t.template]));
+    const filters = this.filters() ?? {};
+    const options = this.filterOptions();
     const headerPadding = this.density() === 'compact' ? 'py-2' : 'py-3';
 
     return this.visibleColumns().map((column) => {
@@ -544,9 +710,57 @@ export class OlDataTable<T = any> {
               : 'data_table_sort',
         iconClass: direction ? 'text-fg-brand' : 'text-fg-disabled',
         template: templates.get(column.key) ?? null,
+        filterTemplate: filterTemplates.get(column.key) ?? null,
+        filterValues: filters[column.key] ?? EMPTY_VALUES,
+        filterOptions: options.get(column.key) ?? EMPTY_VALUES,
       };
     });
   });
+
+  /** Hàng [nhãn][phễu] trong `th`: nhãn co lại (cắt chữ), nút phễu giữ nguyên cỡ. */
+  protected headerFilterRowClass(cell: HeaderCellView<T>): string {
+    return `flex min-w-0 items-center gap-0.5 ${ALIGN_FLEX[cell.column.align ?? 'start']}`;
+  }
+
+  /**
+   * Client: giá trị khác nhau của từng cột CÓ template lọc, tính trên TOÀN BỘ
+   * `rows` (không phải dòng sau lọc — chọn "10A1" không được làm mất "10A2"
+   * khỏi danh sách). Server: rỗng.
+   */
+  private readonly filterOptions = computed(() => {
+    const map = new Map<string, readonly unknown[]>();
+    if (this.mode() !== 'client') return map;
+    const keys = new Set(this.filterTemplates().map((t) => t.key()));
+    if (!keys.size) return map;
+    const rows = this.rows() ?? [];
+    for (const column of this.columns()) {
+      if (keys.has(column.key)) map.set(column.key, distinctColumnValues(rows, column));
+    }
+    return map;
+  });
+
+  /** Ghi giá trị lọc của MỘT cột (mảng rỗng = xoá khoá). */
+  setFilterValues(key: string, values: readonly unknown[]): void {
+    const next: DataTableFilters = { ...(this.filters() ?? {}) };
+    if (values.length) next[key] = [...values];
+    else delete next[key];
+    this.filters.set(next);
+  }
+
+  /** "Ẩn cột" trong bảng nổi lọc: tiêu đề vừa bấm biến mất — tiêu điểm về tiêu đề đầu bảng. */
+  protected hideColumnFromHeader(key: string): void {
+    this.toggleColumn(key);
+    afterNextRender(
+      () => {
+        this.box()
+          ?.nativeElement.querySelector<HTMLElement>(
+            'thead button, thead [tabindex]:not([tabindex="-1"])',
+          )
+          ?.focus();
+      },
+      { injector: this.injector },
+    );
+  }
 
   /**
    * `top` của ô tiêu đề dính. Có `height`: dính đầu khung cuộn (0). Không
@@ -605,10 +819,14 @@ export class OlDataTable<T = any> {
   // ---- Dòng ----
 
   protected readonly rowViews = computed<RowView<T>[]>(() => {
-    const rows = this.rows() ?? [];
+    const rows = this.displayRows();
     const keyOf = this.keyResolver();
     const active = this.activeKey();
-    const offset = this.indexOffset() ?? (Math.max(1, this.pageIndex()) - 1) * this.pageSize();
+    const offset =
+      this.indexOffset() ??
+      (this.paginated() || this.mode() !== 'client'
+        ? (this.effectivePageIndex() - 1) * this.pageSize()
+        : 0);
     const columns = this.visibleColumns();
     const labelColumn = this.userColumns()[0] ?? null;
     const rowMenu = this.rowMenu();
@@ -616,9 +834,9 @@ export class OlDataTable<T = any> {
       const own = keyOf(row);
       const key = own ?? `__index_${index}`;
       const values: Record<string, unknown> = {};
-      for (const column of columns) values[column.key] = this.cellValue(row, column);
+      for (const column of columns) values[column.key] = columnValue(row, column);
       const number = offset + index + 1;
-      const labelValue = labelColumn ? this.cellValue(row, labelColumn) : null;
+      const labelValue = labelColumn ? columnValue(row, labelColumn) : null;
       return {
         row,
         key,
@@ -740,12 +958,23 @@ export class OlDataTable<T = any> {
     return count === views.length ? 'all' : 'some';
   });
 
-  /** "Chọn tất cả N": còn dòng chưa chọn và có cách lấy hết. */
-  protected readonly canSelectAllMatching = computed(
-    () =>
-      this.selectedCount() < this.totalCount() &&
-      (this.mode() === 'client' || this.fetchAll() != null),
-  );
+  /**
+   * "Chọn tất cả N": còn dòng khớp điều kiện chưa chọn và có cách lấy hết.
+   * Client không `fetchAll`: xét đúng dòng sau lọc — lựa chọn giữ qua lọc nên
+   * so số đã chọn với N là sai (chọn 3 dòng rồi lọc còn 2 thì 3 ≥ 2 nhưng
+   * vẫn có thể còn dòng chưa chọn).
+   */
+  protected readonly canSelectAllMatching = computed(() => {
+    if (this.mode() === 'client' && this.fetchAll() == null) {
+      const keyOf = this.keyResolver();
+      const selected = this.selectedKeySet();
+      return this.clientSortedRows().some((row) => {
+        const key = keyOf(row);
+        return key !== null && !selected.has(String(key));
+      });
+    }
+    return this.selectedCount() < this.totalCount() && this.fetchAll() != null;
+  });
 
   protected readonly selectedCountLabel = computed(() => formatCount(this.selectedCount()));
   protected readonly totalCountLabel = computed(() => formatCount(this.totalCount()));
@@ -809,13 +1038,15 @@ export class OlDataTable<T = any> {
 
   /**
    * Chọn MỌI dòng khớp điều kiện (không chỉ trang này): `fetchAll()` nếu có,
-   * mode `client` thì dòng đang có. Lỗi: giữ nguyên lựa chọn, báo qua vùng
-   * live và trả Promise bị từ chối để app hiện thông báo riêng.
+   * mode `client` thì dòng sau tìm + lọc. Lựa chọn MỚI thay lựa chọn cũ (kể
+   * cả dòng đã chọn mà nay bị lọc mất) — "Đã chọn N" khớp đúng số N vừa bấm.
+   * Lỗi: giữ nguyên lựa chọn, báo qua vùng live và trả Promise bị từ chối để
+   * app hiện thông báo riêng.
    *
    * Đang chạy mà gọi lại → trả chính Promise đang chạy (không gọi `fetchAll`
-   * lần hai). Trong lúc chờ mà lựa chọn đổi, `rows` / `fetchAll` đổi (sang
-   * trang, đổi bộ lọc) hoặc bảng bị huỷ → bỏ kết quả: không đổi chọn, không
-   * phát. Dòng không lấy được khoá từ `rowKey` bị bỏ qua.
+   * lần hai). Trong lúc chờ mà lựa chọn đổi, `rows` / `fetchAll` / `search` /
+   * `filters` đổi hoặc bảng bị huỷ → bỏ kết quả: không đổi chọn, không phát.
+   * Dòng không lấy được khoá từ `rowKey` bị bỏ qua.
    */
   selectAllMatching(): Promise<void> {
     if (this.pendingSelectAll) return this.pendingSelectAll;
@@ -832,6 +1063,8 @@ export class OlDataTable<T = any> {
     const generation = this.selectionGeneration;
     const rowsBefore = this.rows();
     const fetchAllBefore = this.fetchAll();
+    const searchBefore = this.search();
+    const filtersBefore = this.filters();
     let rows: T[];
     try {
       rows = await this.loadAllRows();
@@ -843,7 +1076,9 @@ export class OlDataTable<T = any> {
       this.destroyed ||
       generation !== this.selectionGeneration ||
       rowsBefore !== this.rows() ||
-      fetchAllBefore !== this.fetchAll()
+      fetchAllBefore !== this.fetchAll() ||
+      searchBefore !== this.search() ||
+      filtersBefore !== this.filters()
     ) {
       return;
     }
@@ -897,12 +1132,11 @@ export class OlDataTable<T = any> {
   }
 
   /**
-   * Dòng khớp tìm kiếm + bộ lọc ở mode `client`.
-   * TODO(2c): thay bằng kết quả lọc phía máy (`data-table-client.ts`) — gói
-   * 2b chưa có tìm/lọc nên tạm là toàn bộ `rows()`.
+   * Dòng khớp tìm kiếm + bộ lọc ở mode `client`, đã sắp, KHÔNG cắt trang —
+   * cho "Chọn tất cả N" và xuất `'all'`.
    */
   private clientMatchingRows(): T[] {
-    return [...(this.rows() ?? [])];
+    return [...this.clientSortedRows()];
   }
 
   // ---- Xuất ----
@@ -1222,7 +1456,7 @@ export class OlDataTable<T = any> {
 
   /** Dòng xương: giữ số dòng đang có (khỏi giật khi chuyển trang), tối đa 10. */
   protected readonly skeletonRows = computed(() => {
-    const count = this.rows()?.length || this.pageSize();
+    const count = this.displayRows().length || this.pageSize();
     const safe = Math.min(Math.max(1, Math.floor(Number(count)) || 1), MAX_SKELETON_ROWS);
     return Array.from({ length: safe }, (_, i) => i);
   });
@@ -1230,7 +1464,7 @@ export class OlDataTable<T = any> {
   protected readonly state = computed<'loading' | 'error' | 'empty' | 'data'>(() => {
     if (this.loading()) return 'loading';
     if (this.error() != null) return 'error';
-    if (!this.rows()?.length) return 'empty';
+    if (!this.displayRows().length) return 'empty';
     return 'data';
   });
 
@@ -1286,11 +1520,6 @@ export class OlDataTable<T = any> {
   });
 
   // ---- Ô ----
-
-  protected cellValue(row: T, column: DataTableColumn<T>): unknown {
-    if (column.value) return column.value(row);
-    return (row as Record<string, unknown> | null)?.[column.key];
-  }
 
   protected isBlank(value: unknown): boolean {
     return value == null || value === '';

@@ -46,39 +46,22 @@
               [style.top]="stickyTop()"
               [attr.aria-sort]="cell.ariaSort"
             >
-              @if (cell.sortable) {
-                <button
-                  type="button"
-                  [class]="cell.buttonClass"
-                  [attr.aria-describedby]="sortHintId"
-                  (click)="toggleSort(cell.column)"
-                >
-                  <span class="min-w-0 truncate">
-                    @if (cell.template) {
-                      <ng-container
-                        *ngTemplateOutlet="cell.template; context: { $implicit: cell.column }"
-                      />
-                    } @else {
-                      {{ cell.column.label }}
-                    }
-                  </span>
-                  <ol-icon
-                    [name]="cell.icon"
-                    size="xs"
-                    [class]="cell.iconClass"
-                    aria-hidden="true"
+              @if (cell.filterTemplate) {
+                <div [class]="headerFilterRowClass(cell)">
+                  <ng-container *ngTemplateOutlet="headerLabel; context: { $implicit: cell }" />
+                  <ol-data-table-header-filter
+                    [column]="cell.column"
+                    [template]="cell.filterTemplate"
+                    [values]="cell.filterValues"
+                    [options]="cell.filterOptions"
+                    [hideable]="!cell.column.required"
+                    [touch]="touchTargets()"
+                    (valuesChange)="setFilterValues(cell.column.key, $event)"
+                    (hide)="hideColumnFromHeader(cell.column.key)"
                   />
-                </button>
+                </div>
               } @else {
-                <span class="block truncate">
-                  @if (cell.template) {
-                    <ng-container
-                      *ngTemplateOutlet="cell.template; context: { $implicit: cell.column }"
-                    />
-                  } @else {
-                    {{ cell.column.label }}
-                  }
-                </span>
+                <ng-container *ngTemplateOutlet="headerLabel; context: { $implicit: cell }" />
               }
             </th>
           }
@@ -341,3 +324,32 @@
     </div>
   }
 </div>
+
+<!-- Nhãn tiêu đề (nút sắp xếp hoặc chữ) — dùng chung cho tiêu đề có và không có nút lọc. -->
+<ng-template #headerLabel let-cell>
+  @if (cell.sortable) {
+    <button
+      type="button"
+      [class]="cell.buttonClass"
+      [attr.aria-describedby]="sortHintId"
+      (click)="toggleSort(cell.column)"
+    >
+      <span class="min-w-0 truncate">
+        @if (cell.template) {
+          <ng-container *ngTemplateOutlet="cell.template; context: { $implicit: cell.column }" />
+        } @else {
+          {{ cell.column.label }}
+        }
+      </span>
+      <ol-icon [name]="cell.icon" size="xs" [class]="cell.iconClass" aria-hidden="true" />
+    </button>
+  } @else {
+    <span class="block min-w-0 truncate">
+      @if (cell.template) {
+        <ng-container *ngTemplateOutlet="cell.template; context: { $implicit: cell.column }" />
+      } @else {
+        {{ cell.column.label }}
+      }
+    </span>
+  }
+</ng-template>

@@ -8,12 +8,15 @@ import {
 } from '@angular/core';
 import { OlBadge, type BadgeColor } from '@edmicro/olkit/badge';
 import { OlButton } from '@edmicro/olkit/button';
+import { OlCheckbox } from '@edmicro/olkit/checkbox';
+import { OlInput } from '@edmicro/olkit/input';
 import {
   OL_DATA_TABLE_TEMPLATES,
   OlDataTable,
   type DataTableColumn,
   type DataTableDensity,
   type DataTableExportEvent,
+  type DataTableFilters,
   type DataTableMenuItem,
   type DataTableMenuSelectEvent,
   type DataTablePageEvent,
@@ -102,6 +105,102 @@ const STATUS_COLOR: Record<StudentStatus, BadgeColor> = {
 
 type DemoState = 'data' | 'loading' | 'empty' | 'error';
 
+export interface PupilRecord {
+  id: number;
+  name: string;
+  className: string;
+  gender: 'Nam' | 'Nữ';
+  province: string;
+  score: number | null;
+}
+
+const PUPIL_FAMILY = [
+  'Nguyễn',
+  'Trần',
+  'Lê',
+  'Phạm',
+  'Hoàng',
+  'Huỳnh',
+  'Vũ',
+  'Võ',
+  'Đặng',
+  'Bùi',
+  'Đỗ',
+  'Hồ',
+  'Ngô',
+  'Dương',
+  'Lý',
+  'Đinh',
+  'Đoàn',
+  'Âu',
+];
+const PUPIL_MIDDLE = ['Văn', 'Thị', 'Minh', 'Ngọc', 'Hữu', 'Thu', 'Đức', 'Gia', 'Bảo', 'Khánh'];
+const PUPIL_GIVEN = [
+  'An',
+  'Anh',
+  'Ánh',
+  'Bình',
+  'Châu',
+  'Cường',
+  'Đạt',
+  'Dũng',
+  'Giang',
+  'Hà',
+  'Hải',
+  'Hương',
+  'Khoa',
+  'Lâm',
+  'Linh',
+  'Long',
+  'My',
+  'Nam',
+  'Ngân',
+  'Nhung',
+  'Phúc',
+  'Quân',
+  'Sơn',
+  'Thảo',
+  'Tú',
+  'Uyên',
+  'Việt',
+  'Yến',
+];
+/** "Lớp 6A1" … "Lớp 12A2": Collator numeric xếp lớp 6 trước lớp 10 (so chữ thì ngược). */
+const PUPIL_CLASSES = [
+  'Lớp 6A1',
+  'Lớp 7A2',
+  'Lớp 9A1',
+  'Lớp 10A1',
+  'Lớp 10A2',
+  'Lớp 11A3',
+  'Lớp 12A2',
+];
+const PUPIL_PROVINCES = [
+  'Hà Nội',
+  'Hải Phòng',
+  'Đà Nẵng',
+  'TP. Hồ Chí Minh',
+  'Cần Thơ',
+  'Thừa Thiên Huế',
+  'Đắk Lắk',
+  'Bắc Ninh',
+  'Quảng Ninh',
+  'Nghệ An',
+];
+
+/** 300 học sinh sinh TẤT ĐỊNH — e2e đếm được, ảnh không đổi giữa các lần chạy. */
+function buildPupils(count: number): PupilRecord[] {
+  return Array.from({ length: count }, (_, i) => ({
+    id: i + 1,
+    name: `${PUPIL_FAMILY[i % PUPIL_FAMILY.length]} ${PUPIL_MIDDLE[(i * 7) % PUPIL_MIDDLE.length]} ${PUPIL_GIVEN[(i * 11) % PUPIL_GIVEN.length]}`,
+    className: PUPIL_CLASSES[(i * 3) % PUPIL_CLASSES.length],
+    gender: i % 3 === 1 ? 'Nam' : 'Nữ',
+    province: PUPIL_PROVINCES[(i * 7) % PUPIL_PROVINCES.length],
+    // Vài ô trống: luôn xuống cuối khi sắp xếp, ở cả hai chiều.
+    score: i % 23 === 5 ? null : Math.round((4 + ((i * 37) % 61) / 10) * 10) / 10,
+  }));
+}
+
 @Component({
   selector: 'app-data-table-doc',
   standalone: true,
@@ -110,6 +209,8 @@ type DemoState = 'data' | 'loading' | 'empty' | 'error';
     ...OL_DATA_TABLE_TEMPLATES,
     OlBadge,
     OlButton,
+    OlCheckbox,
+    OlInput,
     OlSegmented,
     DocApiTableComponent,
     DocExampleComponent,
@@ -130,6 +231,7 @@ export class DataTableDocComponent {
     this.destroyRef = inject(DestroyRef);
     this.destroyRef.onDestroy(() => {
       if (this.loadTimer) clearTimeout(this.loadTimer);
+      if (this.searchTimer) clearTimeout(this.searchTimer);
       for (const timer of this.fetchTimers) clearTimeout(timer);
     });
   }
@@ -410,7 +512,108 @@ export class DataTableDocComponent {
     table.requestExport('all').catch(() => this.exportSummary.set('Không xuất được dữ liệu.'));
   }
 
+  // ---- 9. Dữ liệu phía máy (client) ----
+  readonly pupils = buildPupils(300);
+  readonly pupilColumns: DataTableColumn<PupilRecord>[] = [
+    { key: 'name', label: 'Họ tên', required: true, sortKey: 'name' },
+    { key: 'className', label: 'Lớp', width: 120, sortKey: 'class_name' },
+    { key: 'gender', label: 'Giới tính', width: 120, hidePriority: 2 },
+    { key: 'province', label: 'Tỉnh/thành', width: 170, sortKey: 'province', hidePriority: 3 },
+    {
+      key: 'score',
+      label: 'Điểm TB',
+      width: 110,
+      align: 'end',
+      hidePriority: 1,
+      searchable: false,
+    },
+  ];
+  /** Chữ trong ô tìm (hiện ngay); `clientSearch` chỉ đổi sau 300ms gõ xong. */
+  readonly searchText = signal('');
+  readonly clientSearch = signal('');
+  readonly clientFilters = signal<DataTableFilters>({});
+  readonly clientSort = signal<DataTableSort | null>(null);
+  readonly clientPageIndex = signal(1);
+  readonly clientPageSize = signal(20);
+  readonly clientSelectedKeys = signal<DataTableRowKey[]>([]);
+  readonly clientExportSummary = signal('Chưa xuất.');
+  private searchTimer: ReturnType<typeof setTimeout> | null = null;
+
+  /** Debounce tạm trong demo — toolbar của bảng (gói sau) sẽ tự làm. */
+  onSearchInput(value: string): void {
+    this.searchText.set(value);
+    if (this.searchTimer) clearTimeout(this.searchTimer);
+    this.searchTimer = setTimeout(() => {
+      this.searchTimer = null;
+      this.clientSearch.set(value);
+    }, 300);
+  }
+
+  clearClientQuery(): void {
+    if (this.searchTimer) clearTimeout(this.searchTimer);
+    this.searchText.set('');
+    this.clientSearch.set('');
+    this.clientFilters.set({});
+  }
+
+  /** "21–40 / 213": khoảng dòng đang hiện trên tổng sau lọc. */
+  rangeLabel(total: number): string {
+    if (!total) return '0 / 0';
+    const start = (this.clientPageIndex() - 1) * this.clientPageSize() + 1;
+    const end = Math.min(total, start + this.clientPageSize() - 1);
+    const format = (n: number) => n.toLocaleString('vi-VN');
+    return `${format(start)}–${format(end)} / ${format(total)}`;
+  }
+
+  /** Bật/tắt một giá trị trong danh sách đang lọc của cột. */
+  toggleValue(values: readonly unknown[], value: unknown, checked: boolean): unknown[] {
+    const rest = values.filter((v) => v !== value);
+    return checked ? [...rest, value] : rest;
+  }
+
+  onClientExport(event: DataTableExportEvent<PupilRecord>): void {
+    this.clientExportSummary.set(
+      `Xuất ${event.scope}: ${event.rows.length.toLocaleString('vi-VN')} dòng — ${event.rows
+        .slice(0, 3)
+        .map((r) => r.name)
+        .join(', ')}${event.rows.length > 3 ? '…' : ''}`,
+    );
+  }
+
+  exportClient(table: OlDataTable<PupilRecord>, scope: 'page' | 'selected' | 'all'): void {
+    table.requestExport(scope).catch(() => this.clientExportSummary.set('Không xuất được.'));
+  }
+
   // ---- Mã mẫu ----
+  readonly clientHtml = `<ol-input ariaLabel="Tìm học sinh" placeholder="Tìm tên, lớp, tỉnh (không dấu cũng được)"
+  [value]="searchText()" (valueChange)="onSearchInput($event)" />
+
+<ol-data-table #table mode="client" [columns]="columns" [rows]="pupils"
+  [(search)]="search" [(filters)]="filters" [(sort)]="sort"
+  [(pageIndex)]="pageIndex" [selectable]="true" [(selectedKeys)]="selectedKeys"
+  (exportRequest)="download($event)">
+  <!-- Nút phễu trong tiêu đề cột "Lớp" mở bảng nổi chứa template này -->
+  <ng-template olDataTableFilter="className" let-values let-options="options" let-setValues="setValues" let-clear="clear">
+    @for (option of options; track option) {
+      <ol-checkbox [label]="option" [checked]="values.includes(option)"
+        (checkedChange)="setValues(toggleValue(values, option, $event))" />
+    }
+    <ol-button color="alternative" size="sm" (btnClick)="clear()">Bỏ lọc</ol-button>
+  </ng-template>
+</ol-data-table>
+<p>Đang lọc {{ table.filterCount() }} cột · {{ table.totalCount() }} dòng khớp</p>`;
+
+  readonly clientTs = `// mode="client": rows là TOÀN BỘ dữ liệu; bảng tự tìm không dấu ("nguyen" khớp
+// "Nguyễn", "dang" khớp "Đặng"), lọc nhiều giá trị, sắp Collator 'vi' (numeric:
+// "Lớp 6A1" trước "Lớp 10A1"; ô trống luôn cuối) và cắt trang.
+search = signal('');
+filters = signal<DataTableFilters>({});
+
+toggleValue(values: readonly unknown[], value: unknown, checked: boolean) {
+  const rest = values.filter((v) => v !== value);
+  return checked ? [...rest, value] : rest;
+}`;
+
   readonly selectionHtml = `<ol-data-table
   [columns]="columns"
   [rows]="pageRows()"
@@ -571,19 +774,34 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       type: "'server' | 'client'",
       default: "'server'",
       description:
-        "Gói hiện tại chỉ chạy server: bảng không tự lọc, sắp, cắt trang. Mode client hiện chỉ ảnh hưởng “Chọn tất cả N” / xuất 'all' khi không có fetchAll (dùng mọi dòng).",
+        "server: rows là một trang, bảng không tự tìm/lọc/sắp (search, filters, sort chỉ là trạng thái để app gọi API). client: rows là toàn bộ dữ liệu, bảng tự tìm không dấu, lọc, sắp (Intl.Collator 'vi', numeric; ô trống luôn cuối) và cắt trang; totalCount = số dòng sau lọc; “Chọn tất cả N” và xuất 'all' dùng dòng sau lọc + sắp (không fetchAll).",
+    },
+    {
+      name: 'search',
+      type: 'model<string>',
+      default: "''",
+      description:
+        'Từ khoá. Client: giữ dòng có một cột searchable !== false (kể cả cột đang ẩn) chứa từ khoá, so không dấu (đ → d) và không phân biệt hoa thường. Server: bảng không tự lọc. Đổi (cả hai mode) → về trang 1, bỏ kết quả “Chọn tất cả N” đang chờ.',
+    },
+    {
+      name: 'filters',
+      type: 'model<Record<string, readonly unknown[]>>',
+      default: '{}',
+      description:
+        'Lọc nhiều giá trị theo column.key. Client: giữ dòng khi value() của cột nằm trong mảng (giá trị là mảng: có phần tử chung; số và chuỗi so theo String); mảng rỗng = không lọc; nhiều cột = VÀ. Server: chỉ hiện dấu “đang lọc” trên nút phễu. Đổi → về trang 1. Lựa chọn (selectedKeys) giữ qua lọc.',
     },
     {
       name: 'total',
       type: 'number | null',
       default: 'null',
-      description: 'Tổng bản ghi phía máy chủ; null = số dòng đang có.',
+      description: 'Tổng bản ghi phía máy chủ; null = số dòng đang có. Mode client bỏ qua.',
     },
     {
       name: 'pageIndex',
       type: 'model<number>',
       default: '1',
-      description: 'Trang hiện tại, bắt đầu từ 1. Hai chiều: [(pageIndex)].',
+      description:
+        'Trang hiện tại, bắt đầu từ 1. Hai chiều: [(pageIndex)]. Client: vượt số trang sau lọc thì tự kẹp về trang cuối hợp lệ (không kẹp khi loading).',
     },
     {
       name: 'pageSize',
@@ -608,7 +826,7 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       type: 'model<DataTableSort | null>',
       default: 'null',
       description:
-        'Bấm tiêu đề cột có sortKey: tăng → giảm → bỏ. Server: chỉ đổi giá trị, không tự sắp.',
+        'Bấm tiêu đề cột có sortKey: tăng → giảm → bỏ. Server: chỉ đổi giá trị, không tự sắp. Client: sắp theo cột có column.sortKey === sort.key.',
     },
     {
       name: 'hiddenColumns',
@@ -778,7 +996,28 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       returnType: 'Signal<DataTableColumn<T>[]>',
       description: 'Cột bị tự ẩn vì khối hẹp.',
     },
-    { name: 'totalCount', returnType: 'Signal<number>', description: 'total ?? rows.length.' },
+    {
+      name: 'totalCount',
+      returnType: 'Signal<number>',
+      description: 'Server: total ?? rows.length. Client: số dòng sau tìm + lọc.',
+    },
+    {
+      name: 'filterCount',
+      returnType: 'Signal<number>',
+      description:
+        'Số cột đang lọc (mảng không rỗng trong filters). KHÔNG tính search — từ khoá có ô riêng.',
+    },
+    {
+      name: 'clientSortedRows',
+      returnType: 'Signal<T[]>',
+      description: 'Client: mọi dòng sau tìm + lọc + sắp (chưa cắt trang). Server: rows.',
+    },
+    {
+      name: 'setFilterValues',
+      parameters: 'key: string, values: readonly unknown[]',
+      returnType: 'void',
+      description: 'Ghi giá trị lọc của một cột vào filters (mảng rỗng = xoá khoá).',
+    },
     {
       name: 'toggleSort',
       parameters: 'column: DataTableColumn<T>',
@@ -842,6 +1081,12 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       name: 'olDataTableHeader="key"',
       type: 'let-column',
       description: 'Nội dung tiêu đề tuỳ biến (vẫn nằm trong nút sắp xếp nếu cột có sortKey).',
+    },
+    {
+      name: 'olDataTableFilter="key"',
+      type: 'let-values · let-options="options" · let-setValues="setValues" · let-clear="clear" · let-close="close" · let-column="column"',
+      description:
+        'Nội dung bảng nổi lọc của cột: tiêu đề có nút phễu 32px (44px khi khối < 768px) aria-label “Lọc cột {label}”, aria-pressed + chấm brand khi cột đang lọc. values = filters()[key] ?? []; options (client) = giá trị khác nhau của cột trên TOÀN BỘ rows, bỏ ô trống, đã sắp như sortRows — server: []; setValues(values) ghi filters; clear() bỏ lọc cột; close() đóng và trả tiêu điểm về nút phễu. Cột không required có thêm nút “Ẩn cột” cuối bảng nổi. Esc chỉ đóng bảng nổi (ngăn xếp lớp nổi).',
     },
     { name: 'olDataTableEmpty', type: '—', description: 'Thay khối ol-empty mặc định.' },
     {
