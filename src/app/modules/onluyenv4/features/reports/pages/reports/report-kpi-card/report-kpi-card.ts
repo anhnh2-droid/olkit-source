@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon } from '@edmicro/olkit-icons';
 import { TONE_TEXT } from '../../../../../shared/utils/report-format';
 import type { ReportTone } from '../../../../../shared/models/report.types';
 

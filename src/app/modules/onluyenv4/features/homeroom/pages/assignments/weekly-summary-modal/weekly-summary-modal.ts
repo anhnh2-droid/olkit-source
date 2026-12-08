@@ -7,7 +7,7 @@ import {
   model,
   signal,
 } from '@angular/core';
-import { OlEmpty } from '@edmicro/olkit/empty'
+import { OlEmpty } from '@edmicro/olkit/empty';
 import { OlModal, OlModalHeader } from '@edmicro/olkit/modal';
 import {
   homeroomAssignments,

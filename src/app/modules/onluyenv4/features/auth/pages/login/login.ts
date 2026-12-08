@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { OlAlert } from '@edmicro/olkit/alert'
-import { OlButton } from '@edmicro/olkit/button'
-import { OlCheckbox } from '@edmicro/olkit/checkbox'
-import { OlInput } from '@edmicro/olkit/input'
+import { OlAlert } from '@edmicro/olkit/alert';
+import { OlButton } from '@edmicro/olkit/button';
+import { OlCheckbox } from '@edmicro/olkit/checkbox';
+import { OlInput } from '@edmicro/olkit/input';
 import { OlSelect, type SelectOption } from '@edmicro/olkit/select';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon } from '@edmicro/olkit-icons';
 
 /** Trạng thái của form, để dev xem đủ ba ca mà không cần API. */
 export type LoginState = 'idle' | 'loading' | 'error';

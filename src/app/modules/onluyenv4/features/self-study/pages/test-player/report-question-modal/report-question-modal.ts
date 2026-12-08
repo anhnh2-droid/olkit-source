@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, model, output, signal } from '@angular/core';
-import { OlButton } from '@edmicro/olkit/button'
+import { OlButton } from '@edmicro/olkit/button';
 import { OlCheckbox } from '@edmicro/olkit/checkbox';
-import { OlSelect, type SelectOption } from '@edmicro/olkit/select'
-import { OlTextarea } from '@edmicro/olkit/forms-textarea'
+import { OlSelect, type SelectOption } from '@edmicro/olkit/select';
+import { OlTextarea } from '@edmicro/olkit/forms-textarea';
 import { OlModal, OlModalHeader } from '@edmicro/olkit/modal';
 import type { ReportQuestionBody } from '../../../../../shared/models/test.types';
 

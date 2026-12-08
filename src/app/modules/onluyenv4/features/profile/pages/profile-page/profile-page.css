@@ -39,14 +39,14 @@
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  background: #fff;
-  color: #2b4182;
+  background: var(--bg-primary);
+  color: var(--text-brand);
   box-shadow: 0 4px 12px rgba(16, 24, 40, 0.25);
   cursor: pointer;
 }
 
 .profile-arrow:hover {
-  background: #f3f4f6;
+  background: var(--bg-tertiary);
 }
 
 /**

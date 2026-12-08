@@ -9,7 +9,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { OlButton, type ButtonColor } from '@edmicro/olkit/button'
+import { OlButton, type ButtonColor } from '@edmicro/olkit/button';
 import { OlIcon } from '@edmicro/olkit-icons';
 import {
   type ReviewCell,
@@ -119,14 +119,12 @@ export class QuestionNavigator {
         const isCurrent = cell.stepId === current;
         const state =
           cell.status === 'correct' ? 'đúng' : cell.status === 'wrong' ? 'sai' : 'chưa làm';
-        const extra = [
-          isCurrent ? 'đang chọn' : '',
-          cell.saved ? 'đã lưu' : '',
-        ].filter(Boolean);
+        const extra = [isCurrent ? 'đang chọn' : '', cell.saved ? 'đã lưu' : ''].filter(Boolean);
         return {
           stepId: cell.stepId,
           number: index + 1,
-          color: cell.status === 'correct' ? 'success' : cell.status === 'wrong' ? 'danger' : 'light',
+          color:
+            cell.status === 'correct' ? 'success' : cell.status === 'wrong' ? 'danger' : 'light',
           outline: false,
           label: `Câu ${index + 1}, ${[state, ...extra].join(', ')}`,
           sectionId: cell.sectionId,

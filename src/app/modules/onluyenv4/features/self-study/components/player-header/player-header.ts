@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { OlButton } from '@edmicro/olkit/button'
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlButton } from '@edmicro/olkit/button';
+import { OlIcon } from '@edmicro/olkit-icons';
 import { EXAM_STUDENT } from '../../../../shared/models/exam-student';
 
 /** Hai trạng thái của header thi: đang làm bài / xem kết quả. */

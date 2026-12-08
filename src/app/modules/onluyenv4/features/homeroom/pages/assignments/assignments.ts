@@ -8,11 +8,11 @@ import {
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { OlButton } from '@edmicro/olkit/button'
-import { OlCard } from '@edmicro/olkit/card'
-import { OlInput } from '@edmicro/olkit/input'
+import { OlButton } from '@edmicro/olkit/button';
+import { OlCard } from '@edmicro/olkit/card';
+import { OlInput } from '@edmicro/olkit/input';
 import { OlPagination } from '@edmicro/olkit/pagination';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon } from '@edmicro/olkit-icons';
 import { PageState } from '../../../../shared/components/page-state/page-state';
 import {
   HOMEROOM_CLASSES,

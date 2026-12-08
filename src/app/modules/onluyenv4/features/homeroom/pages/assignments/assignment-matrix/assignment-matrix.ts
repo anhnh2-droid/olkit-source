@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink, type Params } from '@angular/router';
 import { OlBadge } from '@edmicro/olkit/badge';
-import { OlIcon } from '@edmicro/olkit-icons';;
+import { OlIcon } from '@edmicro/olkit-icons';
 import { isComplete } from '../../../../../shared/utils/homeroom-stats';
 import type {
   StudentProgressRow,

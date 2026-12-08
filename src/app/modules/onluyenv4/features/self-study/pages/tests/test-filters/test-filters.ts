@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
-import { OlDropdown, OlDropdownItem } from '@edmicro/olkit/dropdown'
-import { OlCheckboxRadioForm } from '@edmicro/olkit/forms-checkbox-radio-form'
-import { OlCheckboxRadioGroup } from '@edmicro/olkit/forms-checkbox-radio-group'
-import { OlCheckbox } from '@edmicro/olkit/checkbox'
-import { OlRadio } from '@edmicro/olkit/radio'
-import { OlInput } from '@edmicro/olkit/input'
+import { OlDropdown, OlDropdownItem } from '@edmicro/olkit/dropdown';
+import { OlCheckboxRadioForm } from '@edmicro/olkit/forms-checkbox-radio-form';
+import { OlCheckboxRadioGroup } from '@edmicro/olkit/forms-checkbox-radio-group';
+import { OlCheckbox } from '@edmicro/olkit/checkbox';
+import { OlRadio } from '@edmicro/olkit/radio';
+import { OlInput } from '@edmicro/olkit/input';
 import { OlSegmented, type SegmentedOption } from '@edmicro/olkit/forms-segmented';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { solar_refresh_linear } from '@edmicro/olkit-icons/solar';
@@ -78,7 +78,6 @@ export class TestFilters {
     { value: '', label: 'Tất cả' },
     ...this.groups().map((g) => ({ value: g.code, label: g.name })),
   ]);
-
 
   /** Chữ đang gõ — chỉ phát khi Enter. `null` = chưa gõ gì, hiện giá trị của bộ lọc. */
   private readonly typed = signal<string | null>(null);

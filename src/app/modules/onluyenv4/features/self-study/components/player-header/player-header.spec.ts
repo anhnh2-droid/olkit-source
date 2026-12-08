@@ -12,12 +12,14 @@ describe('PlayerHeader', () => {
     });
   });
 
-  function render(opts: {
-    mode?: 'attempt' | 'result';
-    title?: string;
-    clock?: string;
-    scoreLabel?: string;
-  } = {}) {
+  function render(
+    opts: {
+      mode?: 'attempt' | 'result';
+      title?: string;
+      clock?: string;
+      scoreLabel?: string;
+    } = {},
+  ) {
     const fixture = TestBed.createComponent(PlayerHeader);
     if (opts.mode !== undefined) fixture.componentRef.setInput('mode', opts.mode);
     fixture.componentRef.setInput(
@@ -77,7 +79,7 @@ describe('PlayerHeader', () => {
     const el = render().nativeElement as HTMLElement;
     const timer = el.querySelector('[role="timer"]') as HTMLElement;
     // Đồng hồ chỉ là text thường: không nền box, không bo pill.
-    expect(timer.className).not.toContain('bg-brand-800');
+    expect(timer.className).not.toContain('bg-brand-strong');
     expect(timer.className).not.toContain('rounded-md');
     const fullscreenBtn = el.querySelector(
       'button[aria-label="Toàn màn hình"]',
@@ -115,13 +117,13 @@ describe('PlayerHeader', () => {
     expect(low.classList).not.toContain('text-fg-danger');
   });
 
-  it('chip email kiểu Stitch: nền brand-800, chữ brand-100', () => {
+  it('chip email kiểu Stitch: nền bg-brand-strong (brand-800), chữ text-fg-brand-soft (brand-100)', () => {
     const el = render().nativeElement as HTMLElement;
     const chip = [...el.querySelectorAll('span')].find((s) =>
       s.textContent?.includes('hs177@onluyen.edu.vn'),
     ) as HTMLElement;
-    expect(chip.className).toContain('bg-brand-800');
-    expect(chip.className).toContain('text-brand-100');
+    expect(chip.className).toContain('bg-brand-strong');
+    expect(chip.className).toContain('text-fg-brand-soft');
   });
 
   it('← Thoát phát exit; nút toàn màn hình phát toggleFullscreen', () => {
@@ -134,9 +136,7 @@ describe('PlayerHeader', () => {
       fixture.nativeElement.querySelector('button[aria-label="Thoát bài làm"]') as HTMLButtonElement
     ).click();
     (
-      fixture.nativeElement.querySelector(
-        'button[aria-label="Toàn màn hình"]',
-      ) as HTMLButtonElement
+      fixture.nativeElement.querySelector('button[aria-label="Toàn màn hình"]') as HTMLButtonElement
     ).click();
     expect(exits).toBe(1);
     expect(fullscreen).toBe(1);
@@ -152,9 +152,7 @@ describe('PlayerHeader', () => {
     expect(submitButton(el)).toBeUndefined();
     let exits = 0;
     fixture.componentInstance.exit.subscribe(() => exits++);
-    (
-      el.querySelector('button[aria-label="Về danh sách đề"]') as HTMLButtonElement
-    ).click();
+    (el.querySelector('button[aria-label="Về danh sách đề"]') as HTMLButtonElement).click();
     expect(exits).toBe(1);
   });
 

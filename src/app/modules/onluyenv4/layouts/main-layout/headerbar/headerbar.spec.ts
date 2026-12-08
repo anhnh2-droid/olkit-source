@@ -80,9 +80,9 @@ describe('Headerbar', () => {
     fixture.componentRef.setInput('config', { hideTitle: true });
     fixture.detectChanges();
     expect(header.querySelector('h1')).toBeNull();
-    expect(
-      [...header.querySelectorAll('p')].some((p) => p.textContent?.includes('Học sinh')),
-    ).toBe(false);
+    expect([...header.querySelectorAll('p')].some((p) => p.textContent?.includes('Học sinh'))).toBe(
+      false,
+    );
   });
 
   it('không khai hideTitle: tiêu đề + dòng vai vẫn hiện (đối chứng)', () => {
@@ -403,7 +403,9 @@ describe('Headerbar', () => {
 
     it('tin có dòng chi tiết, hạn nộp, thời gian và 3 chấm chưa đọc', () => {
       const el = panel()!;
-      expect(el.textContent).toContain('Lớp: 11-CP - TIẾNG ANH Bài tập: Test rive 2 Kết quả: 0 điểm');
+      expect(el.textContent).toContain(
+        'Lớp: 11-CP - TIẾNG ANH Bài tập: Test rive 2 Kết quả: 0 điểm',
+      );
       expect(el.textContent).toContain('Hạn nộp: 04/09/2026 16:15');
       expect(el.textContent).toContain('Vecto và hệ trục tọa độ trong không gian');
       // Chấm xanh (#3444E3) chỉ ở tin chưa đọc — tin đã đọc chỉ có khoảng

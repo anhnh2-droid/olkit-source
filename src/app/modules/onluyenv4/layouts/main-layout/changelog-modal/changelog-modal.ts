@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, effect, model, signal } from '@angular/core';
-import { OlAccordion, OlAccordionItem } from '@edmicro/olkit/accordion'
-import { OlBadge } from '@edmicro/olkit/badge'
+import { OlAccordion, OlAccordionItem } from '@edmicro/olkit/accordion';
+import { OlBadge } from '@edmicro/olkit/badge';
 import { OlModal, OlModalHeader } from '@edmicro/olkit/modal';
 import { loadReleases } from '../../../core/data/changelog-data';
 import { APP_VERSION } from '../../../shared/models/app-version';

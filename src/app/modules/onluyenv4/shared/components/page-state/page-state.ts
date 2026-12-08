@@ -1,8 +1,11 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { OlButton } from '@edmicro/olkit/button'
+import { OlButton } from '@edmicro/olkit/button';
 import { OlEmpty } from '@edmicro/olkit/empty';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
-import { solar_danger_triangle_bold_duotone, solar_refresh_bold_duotone } from '@edmicro/olkit-icons/solar';
+import {
+  solar_danger_triangle_bold_duotone,
+  solar_refresh_bold_duotone,
+} from '@edmicro/olkit-icons/solar';
 
 /** Trạng thái một vùng dữ liệu. */
 export type PageStateKind = 'loading' | 'error' | 'empty' | 'ready';
@@ -43,7 +46,7 @@ export type PageStateKind = 'loading' | 'error' | 'empty' | 'ready';
   imports: [OlEmpty, OlButton, OlIcon],
   templateUrl: './page-state.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ solar_danger_triangle_bold_duotone, solar_refresh_bold_duotone })]
+  providers: [provideOlIcons({ solar_danger_triangle_bold_duotone, solar_refresh_bold_duotone })],
 })
 export class PageState {
   readonly state = input.required<PageStateKind>();

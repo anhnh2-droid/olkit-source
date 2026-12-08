@@ -207,12 +207,12 @@ describe('ResultSidebar', () => {
     const tokens = (h: HTMLElement) => h.className.split(/\s+/).filter(Boolean);
     const currentTokens = tokens(hosts[1]);
     expect(currentTokens).toContain('[&>button]:ring-2');
-    expect(currentTokens).toContain('[&>button]:ring-brand-700');
+    expect(currentTokens).toContain('[&>button]:ring-brand');
     expect(currentTokens).toContain('[&>button]:ring-offset-2');
     for (const h of hosts) {
       const t = tokens(h);
       expect(t).not.toContain('ring-2');
-      expect(t).not.toContain('ring-brand-700');
+      expect(t).not.toContain('ring-brand');
       expect(t).not.toContain('ring-offset-2');
     }
     // Nút trong bo tròn thật (rounded-full) để ring theo hình tròn.
@@ -256,5 +256,4 @@ describe('ResultSidebar', () => {
     (buttons[1] as HTMLElement).click();
     expect(selected).toBe('t~1');
   });
-
 });

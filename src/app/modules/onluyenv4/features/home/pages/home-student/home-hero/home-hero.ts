@@ -51,7 +51,7 @@ export interface HeroStat {
   templateUrl: './home-hero.html',
   styleUrl: './home-hero.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ solar_lightbulb_bold })]
+  providers: [provideOlIcons({ solar_lightbulb_bold })],
 })
 export class HomeHero {
   /** Tên hiển thị của học sinh. */

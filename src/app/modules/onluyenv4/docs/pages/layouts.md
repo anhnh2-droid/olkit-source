@@ -44,14 +44,14 @@ src/assets/images/onluyenv4/pattern-tile.svg   hoạ tiết nền
 
 ## 3. Dữ liệu mẫu — `core/data/layout.json`
 
-| khoá                   | nội dung                                                 | ghi chú                                                  |
-| ---------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
+| khoá                   | nội dung                                                  | ghi chú                                                                                                                                                     |
+| ---------------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `notifications[]`      | 5 thông báo bài tập (3 chưa đọc), nhóm HÔM NAY / TRƯỚC ĐÓ | `minutesAgo` → `time` (epoch giây) lúc đọc; `group`/`deadline`/`timeLabel` ghi sẵn theo ảnh thiết kế; màu xanh #3444E3 đo từ ảnh (khác token brand #2b4182) |
-| `streak.currentStreak` | 1                                                        | khớp Figma "Chuỗi 1 ngày"                                |
-| `streak.recent`        | 7 ngày gần nhất (cũ trước): học 4 · nghỉ 2 · học hôm nay |                                                          |
-| `streak.longBreak`     | nghỉ từ 62 tới 75 ngày trước                             | để kỷ lục > chuỗi hiện tại, "30 ngày gần" ≠ "30 ngày xa" |
-| `streak.restWeekday`   | 0 = nghỉ Chủ nhật                                        | ô trống rải đều làm lộ lỗi căn lịch                      |
-| `streak.historyDays`   | 90                                                       |                                                          |
+| `streak.currentStreak` | 1                                                         | khớp Figma "Chuỗi 1 ngày"                                                                                                                                   |
+| `streak.recent`        | 7 ngày gần nhất (cũ trước): học 4 · nghỉ 2 · học hôm nay  |                                                                                                                                                             |
+| `streak.longBreak`     | nghỉ từ 62 tới 75 ngày trước                              | để kỷ lục > chuỗi hiện tại, "30 ngày gần" ≠ "30 ngày xa"                                                                                                    |
+| `streak.restWeekday`   | 0 = nghỉ Chủ nhật                                         | ô trống rải đều làm lộ lỗi căn lịch                                                                                                                         |
+| `streak.historyDays`   | 90                                                        |                                                                                                                                                             |
 
 Menu sáu vai là **mã** (`sidebars/menus/nav-menus.ts`), không phải dữ liệu mẫu.
 
@@ -117,7 +117,7 @@ của vai hiện tại; không khớp thì tiêu đề là "Trang chủ".
 | file                                                                                | gác gì                                                                                                                                                          |
 | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `layouts/main-layout/main-layout.spec.ts`                                           | ba vùng + ba phần tử đặt một lần, router-outlet, `[(collapsed)]`/`[(menuOpen)]` hai chiều, đóng tấm khi sang desktop, khe cột, bề rộng menu, đổi vai → đổi menu |
-| `layouts/main-layout/headerbar/headerbar.spec.ts`                                   | header theo bề ngang, ô ID ẩn dưới `lg` + điều hướng, sáng/tối, đếm thông báo chưa đọc, tiêu đề + vai, panel thông báo nhóm HÔM NAY / TRƯỚC ĐÓ + nút Xem tất cả                                                           |
+| `layouts/main-layout/headerbar/headerbar.spec.ts`                                   | header theo bề ngang, ô ID ẩn dưới `lg` + điều hướng, sáng/tối, đếm thông báo chưa đọc, tiêu đề + vai, panel thông báo nhóm HÔM NAY / TRƯỚC ĐÓ + nút Xem tất cả |
 | `layouts/main-layout/sidebars/sidebars.spec.ts` · `sidebar-nav/sidebar-nav.spec.ts` | nút thu gọn ngoài menu, rê chuột KHÔNG mở rộng menu; bộ chọn Quản trị/Giảng dạy, ô niên khoá, menu tài khoản + xem thử 6 vai                                    |
 | `layouts/main-layout/headerbar/streak-menu/streak-menu.spec.ts`                     | bảy ô, câu nhắc theo số ngày                                                                                                                                    |
 | `core/services/*.spec.ts`                                                           | hộp xác nhận, lớp phủ, chuỗi ngày học (đồng bộ, luật sinh lịch)                                                                                                 |

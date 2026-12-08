@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { OlCard } from '@edmicro/olkit/card'
-import { OlEmpty } from '@edmicro/olkit/empty'
-import { OlCheckboxRadioForm } from '@edmicro/olkit/forms-checkbox-radio-form'
+import { OlCard } from '@edmicro/olkit/card';
+import { OlEmpty } from '@edmicro/olkit/empty';
+import { OlCheckboxRadioForm } from '@edmicro/olkit/forms-checkbox-radio-form';
 import { OlCheckboxRadioGroup } from '@edmicro/olkit/forms-checkbox-radio-group';
 import { OlSegmented, type SegmentedOption } from '@edmicro/olkit/forms-segmented';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
@@ -71,14 +71,7 @@ const TYPE_LABELS: Partial<Record<AnswerType, string>> = {
 @Component({
   selector: 'app-question-view',
   standalone: true,
-  imports: [
-    OlCard,
-    OlIcon,
-    OlEmpty,
-    OlCheckboxRadioGroup,
-    OlCheckboxRadioForm,
-    OlSegmented,
-  ],
+  imports: [OlCard, OlIcon, OlEmpty, OlCheckboxRadioGroup, OlCheckboxRadioForm, OlSegmented],
   providers: [
     // Icon dùng trong thẻ câu — provide tường minh (không dựa vào lazy-load
     // của OlIconService, chỉ là fallback cho localhost dev & docs).
@@ -242,8 +235,8 @@ export class QuestionView {
   }
 
   /** Số ý chưa chọn — dòng nhắc "Còn N ý chưa chọn" (Stitch SC02 Q6). */
-  protected readonly unansweredTfCount = computed(() =>
-    (this.question().statements ?? []).filter((s) => s.userAnswer === null).length,
+  protected readonly unansweredTfCount = computed(
+    () => (this.question().statements ?? []).filter((s) => s.userAnswer === null).length,
   );
 
   /**

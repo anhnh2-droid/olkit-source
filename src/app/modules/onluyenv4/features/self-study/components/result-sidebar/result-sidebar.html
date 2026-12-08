@@ -9,7 +9,9 @@
   (đã bỏ 2026-11-25, user đổi ý) — ô bị lọc ra mờ 40%.
   Đề 1 phần (2026-11-26, user chốt): ẩn hàng tiêu đề nhóm.
 -->
-<aside class="flex flex-col gap-4 rounded-md border border-default bg-neutral-primary p-5 shadow-xs">
+<aside
+  class="flex flex-col gap-4 rounded-md border border-default bg-neutral-primary p-5 shadow-xs"
+>
   <div class="border-b border-default pb-4 text-center">
     <span class="mb-1 block text-xs text-body-subtle">Điểm tổng</span>
     <span class="text-5xl font-bold tabular-nums text-fg-brand">{{ model().score10 }}</span>
@@ -53,7 +55,11 @@
                 [pill]="true"
                 size="sm"
                 class="shrink-0 [&>button]:h-8! [&>button]:w-8 [&>button]:px-0 [&>button]:text-xs"
-                [class]="cell.current ? '[&>button]:ring-2 [&>button]:ring-brand-700 [&>button]:ring-offset-2' : ''"
+                [class]="
+                  cell.current
+                    ? '[&>button]:ring-2 [&>button]:ring-brand [&>button]:ring-offset-2'
+                    : ''
+                "
                 [color]="cell.color"
                 [ariaLabel]="cell.label"
                 (btnClick)="select.emit(cell.stepId)"
@@ -72,5 +78,4 @@
       </section>
     }
   </div>
-
 </aside>

@@ -1,6 +1,6 @@
 import { inject, provideEnvironmentInitializer } from '@angular/core';
 import { Routes } from '@angular/router';
-import { OlIconService } from '@edmicro/olkit-icons';;
+import { OlIconService } from '@edmicro/olkit-icons';
 import { PlaceholderPage } from '../../shared/components/placeholder-page/placeholder-page';
 import { leavePlayerGuard } from '../../core/guards/leave-player.guard';
 import { SUBJECT_ICONS } from '../../shared/models/subject.icons';

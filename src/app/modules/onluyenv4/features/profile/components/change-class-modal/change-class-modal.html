@@ -2,14 +2,10 @@
   <div class="flex flex-col gap-4">
     <div class="flex items-center gap-3">
       @if (user().avatarUrl) {
-        <img
-          [src]="user().avatarUrl"
-          alt=""
-          class="h-10 w-10 shrink-0 rounded-full object-cover"
-        />
+        <img [src]="user().avatarUrl" alt="" class="h-10 w-10 shrink-0 rounded-full object-cover" />
       } @else {
         <span
-          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#f3f4f6] text-lg font-bold text-heading"
+          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-neutral-tertiary text-lg font-bold text-heading"
           >{{ initials() }}</span
         >
       }
@@ -20,15 +16,23 @@
         type="button"
         (click)="close()"
         aria-label="Đóng"
-        class="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-heading transition-colors hover:bg-[#f3f4f6]"
+        class="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-heading transition-colors hover:bg-neutral-tertiary"
       >
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+        >
           <path d="M18 6 6 18M6 6l12 12" />
         </svg>
       </button>
     </div>
 
-    <div class="border-t border-[#e5e7eb]"></div>
+    <div class="border-t border-default"></div>
 
     <h3 class="text-base font-bold text-heading">Học Lớp</h3>
 
@@ -40,8 +44,8 @@
           [attr.aria-pressed]="selected() === option"
           [class]="
             selected() === option
-              ? 'rounded-xl border border-[#93b4f5] bg-[#eef4ff] px-2 py-2.5 text-sm font-semibold text-brand-700'
-              : 'cursor-pointer rounded-xl border border-[#e5e7eb] bg-white px-2 py-2.5 text-sm font-medium text-heading transition-colors hover:border-brand-300'
+              ? 'rounded-lg border border-brand-light bg-brand-softer px-2 py-2.5 text-sm font-semibold text-fg-brand'
+              : 'cursor-pointer rounded-lg border border-default bg-neutral-primary px-2 py-2.5 text-sm font-medium text-heading transition-colors hover:border-brand-light'
           "
         >
           {{ option }}

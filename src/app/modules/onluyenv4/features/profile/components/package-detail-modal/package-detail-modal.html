@@ -7,25 +7,37 @@
           type="button"
           (click)="close()"
           aria-label="Đóng"
-          class="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-heading transition-colors hover:bg-[#f3f4f6]"
+          class="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-heading transition-colors hover:bg-neutral-tertiary"
         >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          >
             <path d="M18 6 6 18M6 6l12 12" />
           </svg>
         </button>
       </div>
 
-      <div class="border-t border-[#e5e7eb]"></div>
+      <div class="border-t border-default"></div>
 
-      <dl class="flex flex-col overflow-hidden rounded-xl border border-[#e5e7eb]">
-        <div class="flex border-b border-[#e5e7eb]">
-          <dt class="w-[140px] shrink-0 bg-[#f9fafb] px-4 py-3 text-sm text-body-subtle sm:w-[180px]">
+      <dl class="flex flex-col overflow-hidden rounded-lg border border-default">
+        <div class="flex border-b border-default">
+          <dt
+            class="w-[140px] shrink-0 bg-neutral-secondary px-4 py-3 text-sm text-body-subtle sm:w-[180px]"
+          >
             Tên gói
           </dt>
           <dd class="flex-1 px-4 py-3 text-sm font-medium text-heading">{{ pkg.name }}</dd>
         </div>
-        <div class="flex border-b border-[#e5e7eb]">
-          <dt class="w-[140px] shrink-0 bg-[#f9fafb] px-4 py-3 text-sm text-body-subtle sm:w-[180px]">
+        <div class="flex border-b border-default">
+          <dt
+            class="w-[140px] shrink-0 bg-neutral-secondary px-4 py-3 text-sm text-body-subtle sm:w-[180px]"
+          >
             Mô tả
           </dt>
           <dd class="flex-1 px-4 py-3 text-sm text-heading">
@@ -38,7 +50,9 @@
           </dd>
         </div>
         <div class="flex">
-          <dt class="w-[140px] shrink-0 bg-[#f9fafb] px-4 py-3 text-sm text-body-subtle sm:w-[180px]">
+          <dt
+            class="w-[140px] shrink-0 bg-neutral-secondary px-4 py-3 text-sm text-body-subtle sm:w-[180px]"
+          >
             Dạng gói
           </dt>
           <dd class="flex-1 px-4 py-3 text-sm text-heading">{{ pkg.kind || '—' }}</dd>

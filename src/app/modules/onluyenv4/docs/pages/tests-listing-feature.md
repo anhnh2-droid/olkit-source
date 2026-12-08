@@ -1,11 +1,11 @@
 # PRD: Trang danh sách đề kiểm tra (Kiểm tra — Tự học)
 
-| | |
-| --- | --- |
-| **Tính năng** | Trang danh sách đề kiểm tra — học sinh tìm đề, lọc đề, mở đề để làm / làm tiếp / xem kết quả |
-| **Route** | `/onluyenv4/self-study/tests` · `/onluyenv4/self-study/tests/:subjectId` |
-| **Vai trò** | Học sinh (`student`, `roleGuard`) |
-| **Trạng thái** | Đã xây dựng (theo ảnh production `ol-kit.onluyen.vip/onluyenv4/self-study/tests` user gửi 2026-11-25). Doc này là PRD mô tả lại tính năng để dev code/bảo trì |
+|                   |                                                                                                                                                                                    |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Tính năng**     | Trang danh sách đề kiểm tra — học sinh tìm đề, lọc đề, mở đề để làm / làm tiếp / xem kết quả                                                                                       |
+| **Route**         | `/onluyenv4/self-study/tests` · `/onluyenv4/self-study/tests/:subjectId`                                                                                                           |
+| **Vai trò**       | Học sinh (`student`, `roleGuard`)                                                                                                                                                  |
+| **Trạng thái**    | Đã xây dựng (theo ảnh production `ol-kit.onluyen.vip/onluyenv4/self-study/tests` user gửi 2026-11-25). Doc này là PRD mô tả lại tính năng để dev code/bảo trì                      |
 | **Doc liên quan** | Bản mobile: `tests-listing-mobile.md` · Màn làm bài + kết quả: `exam-stitch-spec.md`, `exam-overview-spec.md`, `exam-result-v2-spec.md` · Tài liệu kỹ thuật: `self-study-tests.md` |
 
 ## 1. Bối cảnh & vấn đề
@@ -47,10 +47,10 @@ theo §6.3.
 
 ## 3. Đối tượng người dùng
 
-| Người dùng | Nhu cầu chính |
-| --- | --- |
-| Học sinh THPT (người dùng chính) | Tìm đề theo môn/tỉnh/nhóm, làm đề, làm tiếp đề dở, xem lại kết quả |
-| (Gián tiếp) Giáo viên | Không dùng trang này — đề của giáo viên nằm ở route riêng `/assessments` |
+| Người dùng                       | Nhu cầu chính                                                            |
+| -------------------------------- | ------------------------------------------------------------------------ |
+| Học sinh THPT (người dùng chính) | Tìm đề theo môn/tỉnh/nhóm, làm đề, làm tiếp đề dở, xem lại kết quả       |
+| (Gián tiếp) Giáo viên            | Không dùng trang này — đề của giáo viên nằm ở route riêng `/assessments` |
 
 **Lối vào trang:**
 
@@ -98,7 +98,7 @@ theo §6.3.
   đã cắt bỏ lớp chữ/thẻ trong symbol `Watermarks` để chữ không hiện hai
   lần); dark mode `dark:bg-brand-soft`. Eyebrow `KIỂM TRA`, tiêu đề
   `Đề thi sát cấu trúc`, dòng phụ `Hơn 8.000 đề kiểm tra từ các trường và
-  Sở GD&ĐT.`
+Sở GD&ĐT.`
 - FR-02.2. Có đề đang làm dở → hiện thẻ "Đề đang làm" ở phải hero (≥720px
   bề ngang khối: 2 cột, thẻ rộng 320px; hẹp hơn: thẻ xuống dưới, rộng hết).
   Không có → mascot `test-hero-mascot.svg` thay chỗ card, cùng slot 320px
@@ -160,9 +160,12 @@ theo §6.3.
   640px thì lưới vẫn hiện.
 - FR-06.2. Thẻ đề (`ol-card`, đệm md, bo lg, không bóng, cao hết ô):
   - Nhãn thời lượng: pill bo tròn, cao **21px**, đệm ngang 6px, gap 6px,
-    icon đồng hồ 14px, chữ 14px, chữ trắng. Màu **theo thời lượng, cùng
-    bậc 500**: 45′ **emerald-500** · 60′ **orange-500** · 90′ **purple-500**
-    · 120′ **pink-500**; thời lượng ngoài 4 giá trị này → gray-500.
+    icon đồng hồ 14px, chữ 14px, chữ trắng. Màu **theo thời lượng, bằng token
+    nền ngữ nghĩa**: 45′ `bg-success` · 60′ `bg-orange` · 90′ `bg-purple`
+    · 120′ `bg-pink`; thời lượng ngoài 4 giá trị này → `bg-dark`. (Trước
+    2026-12-08 là bậc 500 emerald/orange/purple/pink/gray — guard
+    `check:tokens:docs` không cho bậc số; token không cùng bậc nên 45′ đậm
+    hơn, 60′ nhạt hơn bản cũ.)
     Nhãn có `aria-label` "Thời gian làm bài X phút".
   - Tiêu đề: tối đa **3 dòng** (`line-clamp-3`) + chiều cao tối thiểu 3
     dòng (4.5rem) để thẻ cùng hàng cao bằng nhau và nút thẳng hàng.
@@ -174,11 +177,11 @@ theo §6.3.
 
 Backend có 8 trạng thái (`enumTestLogStatus`); giao diện gộp về **3 nhãn**:
 
-| Trạng thái (giao diện) | Gồm các giá trị backend | Nút trên thẻ | Màu nút | Bấm thì |
-| --- | --- | --- | --- | --- |
-| **Chưa làm** | `Todo` (0), `BackStart` (3), `NotYetStart` (5) | `Làm ngay →` | secondary | Mở **modal hướng dẫn**; bấm "Bắt đầu" trong modal mới vào làm bài |
-| **Đang làm** | `Doing` (1) | `Tiếp tục →` | warning, viền (outline) | Vào thẳng màn làm bài (tiếp tục từ câu đang dở) |
-| **Đã làm** | `Finish` (2), `CheckPoint` (4), `RetryCheckPoint` (6), `CheckpointAi` (7, đang chấm) | `Xem kết quả` + icon mắt | secondary | Vào màn kết quả (đề đang chấm thì màn kết quả tự báo "đang chấm") |
+| Trạng thái (giao diện) | Gồm các giá trị backend                                                              | Nút trên thẻ             | Màu nút                 | Bấm thì                                                           |
+| ---------------------- | ------------------------------------------------------------------------------------ | ------------------------ | ----------------------- | ----------------------------------------------------------------- |
+| **Chưa làm**           | `Todo` (0), `BackStart` (3), `NotYetStart` (5)                                       | `Làm ngay →`             | secondary               | Mở **modal hướng dẫn**; bấm "Bắt đầu" trong modal mới vào làm bài |
+| **Đang làm**           | `Doing` (1)                                                                          | `Tiếp tục →`             | warning, viền (outline) | Vào thẳng màn làm bài (tiếp tục từ câu đang dở)                   |
+| **Đã làm**             | `Finish` (2), `CheckPoint` (4), `RetryCheckPoint` (6), `CheckpointAi` (7, đang chấm) | `Xem kết quả` + icon mắt | secondary               | Vào màn kết quả (đề đang chấm thì màn kết quả tự báo "đang chấm") |
 
 - FR-07.1. Đề **đã nộp** trong phiên thì danh sách đổi sang "Đã làm" ngay
   (phiên trong bộ nhớ, xem §7.2).
@@ -192,9 +195,9 @@ Backend có 8 trạng thái (`enumTestLogStatus`); giao diện gộp về **3 nh
   ngang.
 - FR-08.2. Cột: Tên đề thi (semibold) · Nhóm đề (tên rút gọn: bỏ chữ "Đề"
   đầu, viết hoa chữ đầu; không rõ nhóm thì "—") · Thời gian (icon đồng hồ
-  + `45′`) · Trạng thái (badge: Chưa làm gray · Đang làm warning · Đã làm
-  success) · nút icon mũi tên phải (ghost, chỉ icon, `aria-label` = "nhãn
-  hành động: tên đề").
+  - `45′`) · Trạng thái (badge: Chưa làm gray · Đang làm warning · Đã làm
+    success) · nút icon mũi tên phải (ghost, chỉ icon, `aria-label` = "nhãn
+    hành động: tên đề").
 - FR-08.3. Tiêu đề cột là nút ghost (có icon sắp xếp) — bấm để sắp xếp,
   bấm lại cùng cột thì **đảo chiều**; có `aria-sort` (`ascending` /
   `descending` / `none`). **Sắp xếp chỉ trong trang hiện tại** (không sắp
@@ -213,11 +216,11 @@ Backend có 8 trạng thái (`enumTestLogStatus`); giao diện gộp về **3 nh
 
 ### 5.10. Trạng thái rỗng (FR-10)
 
-| Trường hợp | Hiện gì |
-| --- | --- |
-| Bộ lọc không ra đề | `ol-empty` "Không tìm thấy đề phù hợp" + "Thử bỏ bớt bộ lọc hoặc đổi từ khoá." + nút `Xoá bộ lọc` |
-| Môn chưa có đề | `ol-empty` "Chưa có đề kiểm tra" + "Môn này chưa có đề nào. Chọn môn khác ở danh sách môn học." |
-| Đề không tồn tại (vào thẳng attempt/result) | "Không tìm thấy bài kiểm tra" (màn làm bài / kết quả) |
+| Trường hợp                                  | Hiện gì                                                                                           |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Bộ lọc không ra đề                          | `ol-empty` "Không tìm thấy đề phù hợp" + "Thử bỏ bớt bộ lọc hoặc đổi từ khoá." + nút `Xoá bộ lọc` |
+| Môn chưa có đề                              | `ol-empty` "Chưa có đề kiểm tra" + "Môn này chưa có đề nào. Chọn môn khác ở danh sách môn học."   |
+| Đề không tồn tại (vào thẳng attempt/result) | "Không tìm thấy bài kiểm tra" (màn làm bài / kết quả)                                             |
 
 ### 5.11. Trạng thái trên đường dẫn — link chia sẻ được (FR-11)
 
@@ -228,14 +231,14 @@ Backend có 8 trạng thái (`enumTestLogStatus`); giao diện gộp về **3 nh
 - FR-11.2. Chỉ ghi giá trị **khác mặc định** để link gọn; giá trị lạ (link
   sửa tay, link cũ) về mặc định chứ không ném lỗi — trang vẫn mở được.
 
-| Tham số | Ý nghĩa | Mặc định (không ghi lên link) |
-| --- | --- | --- |
-| `province` | `cityId` tỉnh | rỗng = mọi tỉnh |
-| `group` | mã nhóm đề (`CUOI_HK1`…) | rỗng = mọi nhóm |
-| `status` | 0 chưa làm · 1 đang làm · 2 đã làm | rỗng = mọi trạng thái |
-| `q` | từ khoá, so khớp không dấu | rỗng |
-| `page` · `size` | trang · số đề mỗi trang (20 / 50) | 1 · 20 |
-| `view` | `table` = bảng | lưới |
+| Tham số         | Ý nghĩa                            | Mặc định (không ghi lên link) |
+| --------------- | ---------------------------------- | ----------------------------- |
+| `province`      | `cityId` tỉnh                      | rỗng = mọi tỉnh               |
+| `group`         | mã nhóm đề (`CUOI_HK1`…)           | rỗng = mọi nhóm               |
+| `status`        | 0 chưa làm · 1 đang làm · 2 đã làm | rỗng = mọi trạng thái         |
+| `q`             | từ khoá, so khớp không dấu         | rỗng                          |
+| `page` · `size` | trang · số đề mỗi trang (20 / 50)  | 1 · 20                        |
+| `view`          | `table` = bảng                     | lưới                          |
 
 ## 6. Trải nghiệm người dùng (UX)
 
@@ -277,13 +280,13 @@ trên xuống:
 Bề ngang cột nội dung ≠ cửa sổ: menu trái của khung hiện từ 768px ăn
 ~334px; khung tối đa 1024px.
 
-| Ngưỡng khối | Thay đổi |
-| --- | --- |
-| < 700px | Lưới 2 cột |
-| ≥ 640px | Hiện hàng "Số lượng xem · Lưới/Bảng", bảng dùng được, phân trang đầy đủ |
-| ≥ 700px | Lưới 3 cột |
-| ≥ 720px (hero) | Hero 2 cột, thẻ "Đề đang làm" 320px bên phải |
-| ≥ 900px | Cột môn học 240px bên trái (dưới ngưỡng: ô chọn môn) |
+| Ngưỡng khối    | Thay đổi                                                                |
+| -------------- | ----------------------------------------------------------------------- |
+| < 700px        | Lưới 2 cột                                                              |
+| ≥ 640px        | Hiện hàng "Số lượng xem · Lưới/Bảng", bảng dùng được, phân trang đầy đủ |
+| ≥ 700px        | Lưới 3 cột                                                              |
+| ≥ 720px (hero) | Hero 2 cột, thẻ "Đề đang làm" 320px bên phải                            |
+| ≥ 900px        | Cột môn học 240px bên trái (dưới ngưỡng: ô chọn môn)                    |
 
 Theo cửa sổ (đo 2026-09-30): cột môn hiện từ **1280px** (ở 1024px cột nội
 dung chỉ ~690px). Bản mobile chi tiết (số đo thật 390/360): xem
@@ -311,33 +314,44 @@ dung chỉ ~690px). Bản mobile chi tiết (số đo thật 390/360): xem
 
 ```ts
 // shared/models/test.types.ts
-enum TestStatus { Todo=0, Doing=1, Finish=2, BackStart=3, CheckPoint=4,
-                  NotYetStart=5, RetryCheckPoint=6, CheckpointAi=7 }
+enum TestStatus {
+  Todo = 0,
+  Doing = 1,
+  Finish = 2,
+  BackStart = 3,
+  CheckPoint = 4,
+  NotYetStart = 5,
+  RetryCheckPoint = 6,
+  CheckpointAi = 7,
+}
 
 interface TestItem {
   testId: string;
   title: string;
   subjectId: string;
-  duration: number;          // PHÚT: 45 / 60 / 90 / 120
+  duration: number; // PHÚT: 45 / 60 / 90 / 120
   status: TestStatus;
-  hashtags: string[];        // "tinh:<cityId>" · "nhom:<code>" — để lọc
+  hashtags: string[]; // "tinh:<cityId>" · "nhom:<code>" — để lọc
   isAccess: boolean;
 }
 
 interface ResumeTest {
-  testId: string; title: string; subjectName: string;
-  answered: number; total: number;
-  remainingMinutes: number;  // số phút còn lại
+  testId: string;
+  title: string;
+  subjectName: string;
+  answered: number;
+  total: number;
+  remainingMinutes: number; // số phút còn lại
 }
 
 interface TestFilterValues {
-  province: string;          // "" = mọi tỉnh (lưu cityId dạng chuỗi)
-  group: string;             // "" = mọi nhóm (mã nhóm, vd "CUOI_HK1")
+  province: string; // "" = mọi tỉnh (lưu cityId dạng chuỗi)
+  group: string; // "" = mọi nhóm (mã nhóm, vd "CUOI_HK1")
   status: TestStatus | null; // null = mọi trạng thái (0/1/2)
-  q: string;                 // từ khoá, so khớp không dấu
-  page: number;              // mặc định 1
-  pageSize: number;          // 20 / 50, mặc định 20
-  view: 'grid' | 'table';    // mặc định 'grid'
+  q: string; // từ khoá, so khớp không dấu
+  page: number; // mặc định 1
+  pageSize: number; // 20 / 50, mặc định 20
+  view: 'grid' | 'table'; // mặc định 'grid'
 }
 ```
 
@@ -375,36 +389,36 @@ interface TestFilterValues {
 ## 9. Tiêu chí nghiệm thu (dev + QE kiểm theo checklist này)
 
 - [ ] Route `self-study/tests` và `self-study/tests/:subjectId` mở đúng môn;
-  vai trò khác học sinh bị chặn.
+      vai trò khác học sinh bị chặn.
 - [ ] Hero: nền `#DBEAFE` + hoạ tiết; tiêu đề + dòng phụ đúng chữ; có đề dở
-  thì hiện thẻ "Đề đang làm" (đúng tên đề, `13/24 câu`, `còn 42 phút`, nút
-  `Làm tiếp` vào thẳng màn làm bài); không có đề dở thì hiện mascot.
+      thì hiện thẻ "Đề đang làm" (đúng tên đề, `13/24 câu`, `còn 42 phút`, nút
+      `Làm tiếp` vào thẳng màn làm bài); không có đề dở thì hiện mascot.
 - [ ] Cột môn: đủ 12 môn, icon đúng từng môn, môn đang xem active; tên dài
-  cắt 1 dòng + `title` đầy đủ; màn hẹp thành ô chọn môn.
+      cắt 1 dòng + `title` đầy đủ; màn hẹp thành ô chọn môn.
 - [ ] Tìm kiếm: Enter mới lọc; xoá trắng ô bỏ lọc ngay; tìm không dấu ra đề.
 - [ ] Lọc tỉnh / nhóm / trạng thái lọc đúng danh sách; đổi lọc về trang 1;
-  `Xóa bộ lọc` chỉ hiện khi có lọc đang dùng và xoá hết (kể cả chữ đang gõ).
+      `Xóa bộ lọc` chỉ hiện khi có lọc đang dùng và xoá hết (kể cả chữ đang gõ).
 - [ ] Lưới: 2 cột < 700px, 3 cột ≥ 700px (bề ngang khối);
-  thẻ cùng hàng cao bằng nhau, nút thẳng hàng.
+      thẻ cùng hàng cao bằng nhau, nút thẳng hàng.
 - [ ] Thẻ đề: pill thời lượng đúng màu theo thời lượng (45 emerald · 60
-  orange · 90 purple · 120 pink), cao 21px; tiêu đề tối đa 3 dòng; nút đúng
-  theo trạng thái (Chưa làm `Làm ngay` secondary · Đang làm `Tiếp tục`
-  warning outline · Đã làm `Xem kết quả` + icon mắt).
+      orange · 90 purple · 120 pink), cao 21px; tiêu đề tối đa 3 dòng; nút đúng
+      theo trạng thái (Chưa làm `Làm ngay` secondary · Đang làm `Tiếp tục`
+      warning outline · Đã làm `Xem kết quả` + icon mắt).
 - [ ] Bảng: chỉ hiện khi chọn "Bảng" và khối ≥ 640px; đủ 4 cột + nút mũi
-  tên; bấm tiêu đề cột sắp xếp trong trang, bấm lại đảo chiều, có
-  `aria-sort`; bảng rộng thì cuộn ngang trong khối, trang không cuộn ngang.
+      tên; bấm tiêu đề cột sắp xếp trong trang, bấm lại đảo chiều, có
+      `aria-sort`; bảng rộng thì cuộn ngang trong khối, trang không cuộn ngang.
 - [ ] Phân trang: "Số lượng xem" 20/50 đổi đúng số đề mỗi trang; dòng
-  `1–20 trong 412` đúng số; màn hẹp phân trang chỉ còn mũi tên.
+      `1–20 trong 412` đúng số; màn hẹp phân trang chỉ còn mũi tên.
 - [ ] Trạng thái rỗng: lọc không ra đề → "Không tìm thấy đề phù hợp" +
-  nút `Xoá bộ lọc`; môn không có đề → "Chưa có đề kiểm tra".
+      nút `Xoá bộ lọc`; môn không có đề → "Chưa có đề kiểm tra".
 - [ ] Đường dẫn: tải lại trang / Back / gửi link giữ đúng môn + bộ lọc +
-  trang; giá trị lạ về mặc định, trang vẫn mở được; chỉ ghi giá trị khác
-  mặc định lên link.
+      trang; giá trị lạ về mặc định, trang vẫn mở được; chỉ ghi giá trị khác
+      mặc định lên link.
 - [ ] Modal hướng dẫn: chỉ mở khi bấm đề "Chưa làm"; "Bắt đầu" vào màn làm
-  bài; đề đang làm / đã làm không mở modal.
+      bài; đề đang làm / đã làm không mở modal.
 - [ ] Responsive 7 mốc (320 · 375 · 768 · 1024 · 1280 · 1440 · 1920px):
-  **0px tràn ngang**, 0 nút ra ngoài khung, 0 lỗi console; cột môn hiện
-  từ 1280px.
+      **0px tràn ngang**, 0 nút ra ngoài khung, 0 lỗi console; cột môn hiện
+      từ 1280px.
 - [ ] Tràn ngang 0px ở cả 2 kiểu xem (lưới + bảng).
 
 ## 10. Rủi ro & lệch đã biết

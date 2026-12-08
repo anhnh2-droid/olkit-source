@@ -10,7 +10,13 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const TEST_ID = 'TOANTHPT-1';
 const ONE_SECTION_TEST_ID = 'TOANTHPT-2';
 
-describe('TestResult', () => {
+/**
+ * Hạn 15 s cho cả file (mặc định 5 s): mỗi ca dựng nguyên màn chi tiết 24 câu
+ * (HTML đề + lời giải). Đo 2026-12-08: chạy riêng trên Mac ca chậm nhất 1,37 s
+ * (hàng lọc), nhưng trên edmicro2 khi máy đang chạy job khác 3 ca vượt 5 s
+ * (job ee46, cf15) dù kết quả đúng — chập chờn theo tải, không phải lỗi.
+ */
+describe('TestResult', { timeout: 15_000 }, () => {
   let fixture: ComponentFixture<TestResult>;
   let el: HTMLElement;
   let router: Router;

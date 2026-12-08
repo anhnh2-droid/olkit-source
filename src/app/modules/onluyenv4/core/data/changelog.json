@@ -1,6 +1,57 @@
 {
   "releases": [
     {
+      "version": "0.12.3",
+      "date": "2026-12-08",
+      "olkit": "2.1.33",
+      "summary": "Module onluyenv4 sạch 3 guard còn đỏ: màu thô và mã hex → token ngữ nghĩa, bo 24px → 16px ở trang Hồ sơ, prettier toàn module.",
+      "changes": [
+        {
+          "type": "fixed",
+          "text": "check:tokens:docs và check:radius:docs xanh cho onluyenv4",
+          "details": [
+            "15 lượt màu bậc số (brand-100/200/300/700/800, emerald/orange/purple/pink/gray-500) đổi sang token: text-fg-brand, border-brand-subtle, bg-brand-strong, text-fg-brand-soft, ring-brand, hover:border-brand-light; nhãn thời lượng thẻ đề bg-success/orange/purple/pink, dự phòng bg-dark.",
+            "Trang Hồ sơ (3 file html + css): bỏ mọi mã hex viết cứng sang token (border-default, bg-neutral-tertiary/secondary/primary, bg-brand-softer, bg-danger, bg-success-soft, text-success, text-fg-brand); rounded-xl/2xl (24px) → rounded-lg (16px).",
+            "Giữ hover:bg-white/15 ở thanh đầu màn làm bài (lớp phủ trắng trên nền tối có chủ đích).",
+            "Nhãn thời lượng: token không cùng bậc với bản cũ — 45′ đậm hơn (emerald-700), 60′ nhạt hơn (orange-400), 120′ pink-600; tài liệu tests-listing-feature.md, self-study-tests.md cập nhật.",
+            "Spec player-header (chip email bg-brand-strong + text-fg-brand-soft, đồng hồ không bg-brand-strong) và result-sidebar ([&>button]:ring-brand) cập nhật theo token; trả chip về bg-brand-800 thì spec đỏ."
+          ],
+          "files": [
+            "features/profile/pages/profile-page/profile-page.html",
+            "features/profile/pages/profile-page/profile-page.css",
+            "features/profile/components/change-class-modal/change-class-modal.html",
+            "features/profile/components/package-detail-modal/package-detail-modal.html",
+            "features/profile/components/profile-detail-modal/profile-detail-modal.html",
+            "features/self-study/components/player-header/player-header.html",
+            "features/self-study/components/result-sidebar/result-sidebar.html",
+            "features/self-study/pages/tests/test-card/test-card.ts",
+            "features/self-study/pages/tests/test-card/test-card.spec.ts",
+            "docs/pages/profile.md",
+            "docs/pages/tests-listing-feature.md",
+            "docs/pages/self-study-tests.md",
+            "features/self-study/components/player-header/player-header.spec.ts",
+            "features/self-study/components/result-sidebar/result-sidebar.spec.ts"
+          ]
+        },
+        {
+          "type": "changed",
+          "text": "Prettier toàn module — check:format chỉ còn 1 file của demo-v4 (không thuộc module)",
+          "details": [
+            "Chỉ đổi định dạng, không đổi logic; demo-v4/layouts/layout.ts là code người khác nên không sửa."
+          ],
+          "files": ["(toàn module)"]
+        },
+        {
+          "type": "fixed",
+          "text": "test-result.spec chập chờn theo tải máy — hạn chờ 15 s cho cả file",
+          "details": [
+            "Mỗi ca dựng nguyên màn chi tiết 24 câu; chạy riêng trên Mac ca chậm nhất 1,37 s, trên edmicro2 khi máy bận 3 ca vượt 5 s (job ee46, cf15) dù kết quả đúng. Không đổi code màn."
+          ],
+          "files": ["features/self-study/pages/test-result/test-result.spec.ts"]
+        }
+      ]
+    },
+    {
       "version": "0.12.2",
       "date": "2026-12-08",
       "olkit": "2.1.33",

@@ -109,9 +109,9 @@ Thanh điều hướng đáy khung
   lưới vẫn hiện (lưới chỉ ẩn từ 640px). Nút "Bảng" là nút chết trên mobile.
 - Hướng sửa (dev chọn, chưa quyết):
   a. Sửa `OlSegmented` cho nhận class ngoài (gộp `hostClasses()` với class
-     cha truyền vào) — sửa thư viện, ảnh hưởng mọi chỗ dùng segmented.
+  cha truyền vào) — sửa thư viện, ảnh hưởng mọi chỗ dùng segmented.
   b. Bọc `<ol-segmented>` trong một `<div class="hidden @[640px]:block">`
-     ở `test-filters.html` — chỉ sửa module, không động thư viện.
+  ở `test-filters.html` — chỉ sửa module, không động thư viện.
   c. Giữ nguyên như hiện tại (chấp nhận nút Bảng chết trên mobile).
 - **Chưa quyết — chờ user.**
 
@@ -135,20 +135,20 @@ Thanh điều hướng đáy khung
 
 ## 10. Số liệu đã đo (2026-11-25, Playwright chromium, dev server debian)
 
-| Chỉ số | 390×844 | 360×844 |
-| --- | --- | --- |
-| Tràn ngang | 0px | 0px |
-| Lỗi console / pageerror | 0 / 0 | 0 / 0 |
-| Số cột lưới | 1 | 1 |
-| Số thẻ/trang | 20 | 20 |
-| Ô chọn môn hiển thị | có | có |
-| Lưới/Bảng hiển thị | có (lệch §8.1) | có (lệch §8.1) |
-| Bảng hiển thị | không | không |
-| Phân trang mũi tên / đầy đủ | có / không | có / không |
-| Hero cao | 382px | 382px |
-| Thẻ Đề đang làm rộng | 318px | 288px |
-| Ô chọn môn dính ở | 64px | 64px |
-| Thanh lọc dính ở | 116px | 116px |
+| Chỉ số                      | 390×844        | 360×844        |
+| --------------------------- | -------------- | -------------- |
+| Tràn ngang                  | 0px            | 0px            |
+| Lỗi console / pageerror     | 0 / 0          | 0 / 0          |
+| Số cột lưới                 | 1              | 1              |
+| Số thẻ/trang                | 20             | 20             |
+| Ô chọn môn hiển thị         | có             | có             |
+| Lưới/Bảng hiển thị          | có (lệch §8.1) | có (lệch §8.1) |
+| Bảng hiển thị               | không          | không          |
+| Phân trang mũi tên / đầy đủ | có / không     | có / không     |
+| Hero cao                    | 382px          | 382px          |
+| Thẻ Đề đang làm rộng        | 318px          | 288px          |
+| Ô chọn môn dính ở           | 64px           | 64px           |
+| Thanh lọc dính ở            | 116px          | 116px          |
 
 Ảnh chụp: `mobile-listing-390-top.png`, `mobile-listing-390-scrolled.png`,
 `mobile-listing-360-top.png` (trong `~/workspace/`).
@@ -157,17 +157,17 @@ Thanh điều hướng đáy khung
 
 - [ ] 390px và 360px: tràn ngang 0px, 0 lỗi console, 0 pageerror.
 - [ ] Hero xếp dọc; thẻ Đề đang làm rộng hết (318px @390, 288px @360);
-  không có đề dở thì mascot căn giữa.
+      không có đề dở thì mascot căn giữa.
 - [ ] Ô chọn môn dính ở 64px, thanh lọc dính ở 116px khi cuộn; nền phủ
-  kín, nội dung không lộ dưới hai thanh dính.
+      kín, nội dung không lộ dưới hai thanh dính.
 - [ ] Lưới 2 cột, 20 thẻ/trang; thẻ cùng chiều rộng, nút thẳng hàng.
 - [ ] Bảng không hiện; phân trang chỉ còn mũi tên; "Số lượng xem" + dòng
-  "1–20 trong 412" vẫn hiện.
+      "1–20 trong 412" vẫn hiện.
 - [ ] Hàng lọc cuộn ngang được; nút "Trạng thái" tới được bằng cách cuộn.
 - [ ] Ô tìm: Enter lọc, xoá trắng bỏ lọc ngay.
 - [ ] Modal hướng dẫn mở được từ thẻ "Chưa làm", dialog 358px @390.
 - [ ] Quyết 8.1 rồi kiểm lại: nếu ẩn segmented thì ô tìm rộng hết và
-  không còn nút Bảng trên mobile; nếu giữ thì ghi rõ vào doc chung.
+      không còn nút Bảng trên mobile; nếu giữ thì ghi rõ vào doc chung.
 
 ## 12. Tham chiếu
 
