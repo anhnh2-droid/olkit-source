@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { OlCollapse } from './collapse.component';
-import { OlButton } from '../button/button.component';
+import { OlButton } from '@edmicro/olkit/button';
 
 /**
  * Trợ năng cho `ol-collapse` và nút điều khiển nó.

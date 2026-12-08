@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { OlStepper } from './stepper.component';
 import { OlStepItem } from './step-item.component';
-import { OlClipboard } from '../clipboard/clipboard.component';
+import { OlClipboard } from '@edmicro/olkit/clipboard';
 
 /**
  * Nút chỉ-icon phải có tên đọc được (BUG-013 mục 1).

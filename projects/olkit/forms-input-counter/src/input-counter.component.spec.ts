@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OlInputCounter, type InputCounterSize } from './input-counter.component';
-import { FIELD_TEXT } from '../shared/field-tokens';
+import { FIELD_TEXT } from '@edmicro/olkit/forms-shared';
 
 /**
  * Spec khoá hành vi đếm của `ol-input-counter`.

@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { OlDatepicker } from './datepicker.component';
 import { OlDateRangePicker } from './date-range-picker.component';
-import { FIELD_TEXT } from '../forms/shared/field-tokens';
+import { FIELD_TEXT } from '@edmicro/olkit/forms-shared';
 
 /**
  * Ô nhập của datepicker co giãn theo `size` qua `inputSizeClasses()`, nhưng
@@ -32,8 +32,8 @@ describe('Datepicker — icon lịch co theo size của ô', () => {
     f.componentRef.setInput('size', size);
     f.detectChanges();
     return (f.debugElement.queryAll(By.css('ol-icon')) as { componentInstance: unknown }[])
-      .filter((d) => (d.componentInstance as { name: () => string }).name() === 'calendar')
-      .map((d) => (d.componentInstance as { size: () => string }).size());
+      .filter((d) => (d.componentInstance as { name: string }).name === 'calendar')
+      .map((d) => (d.componentInstance as { size: string }).size);
   };
 
   const singleIconSizes = (size: string) =>

@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { OlAutocomplete } from './autocomplete.component';
-import { FIELD_PADDING_X, FIELD_TEXT } from '../shared/field-tokens';
+import { FIELD_PADDING_X, FIELD_TEXT } from '@edmicro/olkit/forms-shared';
 import { OlIconService } from '@edmicro/olkit-icons';
 
 /**
