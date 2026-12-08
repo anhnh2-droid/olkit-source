@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { skipStudentOnboarding } from './onluyenv4-onboarding';
 
 /**
  * KIỂM THỬ CHUYÊN SÂU: TRỢ NĂNG (A11Y), ĐỘ TƯƠNG PHẢN & LỚP CÁCH LY (ISOLATION)
@@ -136,6 +137,7 @@ test.describe('2. Kiểm thử Điều hướng Bàn phím & Bẫy tiêu điểm
    * tiêu điểm lặng lẽ không chạy.
    */
   test('Tab từ nút trigger đi vào panel dropdown, không nhảy qua trang', async ({ page }) => {
+    await skipStudentOnboarding(page); // pop-up hướng dẫn bẫy Tab, che header
     await page.goto('/onluyenv4', { waitUntil: 'networkidle' });
     await page.waitForTimeout(1200);
 
@@ -166,6 +168,7 @@ test.describe('2. Kiểm thử Điều hướng Bàn phím & Bẫy tiêu điểm
    * bẫy vòng tròn chỉ đúng cho hộp thoại (xem ca modal ở trên).
    */
   test('Tab hết panel thì thoát ra trang, không bẫy vòng tròn', async ({ page }) => {
+    await skipStudentOnboarding(page); // pop-up hướng dẫn bẫy Tab, che header
     await page.goto('/onluyenv4', { waitUntil: 'networkidle' });
     await page.waitForTimeout(1200);
 
@@ -208,6 +211,7 @@ test.describe('2. Kiểm thử Điều hướng Bàn phím & Bẫy tiêu điểm
    * việc trả tiêu điểm sau Escape, vốn đã có từ trước mà không ai phát hiện.
    */
   test('Escape đóng dropdown và trả tiêu điểm về nút trigger dạng slot', async ({ page }) => {
+    await skipStudentOnboarding(page); // pop-up hướng dẫn bẫy Tab, che header
     await page.goto('/onluyenv4', { waitUntil: 'networkidle' });
     await page.waitForTimeout(1200);
 

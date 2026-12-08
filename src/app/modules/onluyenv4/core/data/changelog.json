@@ -1,6 +1,27 @@
 {
   "releases": [
     {
+      "version": "0.12.2",
+      "date": "2026-12-08",
+      "olkit": "2.1.33",
+      "summary": "Bộ e2e Playwright xanh lại: 57 ca đỏ có sẵn trên master đều là test lạc hậu so với giao diện (màn chưa dựng, pop-up hướng dẫn, thanh trên, font co 85% dưới 1440px) — không đổi code màn.",
+      "changes": [
+        {
+          "type": "fixed",
+          "text": "Sửa các ca e2e của khu onluyenv4 đỏ sẵn trên master theo giao diện hiện tại",
+          "details": [
+            "all-pages-health (43 ca): màn chưa dựng dùng PlaceholderPage chỉ có ~43 ký tự nên ngưỡng 'nội dung > 100 ký tự' đỏ. Theo quyết định ở docs/pages/not-built.md mục 5 (placeholder để người xem phân biệt 'chưa làm' với 'vỡ', không sửa placeholder), bộ rà nhận diện app-placeholder-page và đòi tên màn + câu 'đang được xây dựng' thay cho ngưỡng độ dài. Tiêm lỗi xoá câu báo: ca đỏ; hoàn nguyên: xanh.",
+            "Pop-up 'Khám phá 4 bước tự học' (561f70c5, 01/12) tự mở ở trang chủ học sinh, backdrop chặn bấm và bẫy phím Tab — 3 ca khung ở onluyenv4-flows và 3 ca Tab/Escape dropdown ở accessibility-and-isolation đỏ vì nó. Thêm e2e/onluyenv4-onboarding.ts ghi sẵn khoá onboarding_v1:hocsinh.demo@onluyen.vn = done trước khi trang chạy.",
+            "Ca nút sáng/tối ở thanh trên viết lại theo bộ chọn Sáng / Tối / Hệ thống trong menu tài khoản (đã dời từ 5333e675, 06/10): bấm Tối thì html có lớp dark và nút aria-pressed, bấm Sáng thì bỏ.",
+            "Ca chuông thông báo: panel mới không còn nút 'Đánh dấu tất cả' — kiểm bấm một tin chưa đọc thì số trên chuông giảm 1. Tiêm lỗi bỏ markRead: ca đỏ (Expected 2, Received 3); hoàn nguyên: xanh.",
+            "onluyenv4-homeroom (2 ca): thanh trên cũng in tên học sinh trong một h1 nên getByRole('heading') khớp 2 phần tử — neo vào main.",
+            "onluyenv4-self-study-tests (chọn môn): project Desktop Chrome chạy ở 1280×720, nơi src/styles.css (từ 01/12) thu font gốc về 85% nên khối max-w-5xl chỉ ~870px < 900px và cột môn bị ẩn, thay bằng ô chọn — ca đặt viewport 1440 vì nó kiểm cột."
+          ],
+          "files": ["docs/pages/not-built.md"]
+        }
+      ]
+    },
+    {
       "version": "0.12.1",
       "date": "2026-12-07",
       "olkit": "2.1.33",

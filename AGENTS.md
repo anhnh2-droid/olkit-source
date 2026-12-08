@@ -24,6 +24,8 @@ Use TypeScript with two-space indentation, single quotes, and Angular standalone
 
 Place focused tests beside library code as `*.spec.ts`; the configured test target discovers files under `projects/olkit/src/`. Test public behavior, state changes, and failure paths rather than implementation details. For documentation UI changes, also verify the affected route in the local app and check the browser console.
 
+E2E gotchas (`npx playwright test`, 516 tests): the `Desktop Chrome` project overrides the config's 1440×900 viewport, so every case runs at 1280×720 — where `src/styles.css` scales the root font to 85%, so rem sizes shrink (`h-12` = 40.8px). Cases that assert design pixel values set 1440×900 themselves. Cases that open `/onluyenv4` call `skipStudentOnboarding()` (`e2e/onluyenv4-onboarding.ts`), otherwise the student onboarding modal blocks clicks and traps Tab. Docs pages must use icon names that `CORE_ICONS` resolves (`magnifer`, not `magnifier`): any other name pulls the whole 30 MB Solar chunk and renders late.
+
 ## Commit & Pull Request Guidelines
 
 History mainly uses short subjects such as `fix: thêm nhóm Phản hồi`. Prefer an imperative Conventional Commit subject, for example `feat: add icon collection filter`, and keep each commit focused. Pull requests should describe the resulting behavior, list validation commands, and link the related issue. Include screenshots for visible UI changes and call out new assets or compatibility concerns.

@@ -417,7 +417,7 @@ export class InteractiveButtonDemoComponent {
 
 <!-- Nút icon VUÔNG bo góc 12px: pill="false" + iconOnly="true" -->
 <ol-button [pill]="false" [iconOnly]="true" size="base" color="secondary" ariaLabel="Tìm kiếm">
-  <ol-icon name="magnifier" size="base" />
+  <ol-icon name="magnifer" size="base" />
 </ol-button>
 
 <!-- Các size khác: xs(32×32) sm(36×36) l(44×44) xl(48×48) -->
@@ -444,7 +444,7 @@ import { OlButton } from '@edmicro/olkit/button';
 
     <!-- Icon vuông bo góc 12px: pill="false" + iconOnly="true" -->
     <ol-button [pill]="false" [iconOnly]="true" size="base" color="secondary" ariaLabel="Tìm kiếm">
-      <ol-icon name="magnifier" size="base" />
+      <ol-icon name="magnifer" size="base" />
     </ol-button>
   \`,
 })
