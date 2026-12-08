@@ -352,6 +352,17 @@ describe('OlDataTable — mode client', () => {
     expect(host.pages).toEqual([{ pageIndex: 1, pageSize: 10 }]);
   });
 
+  it('app đặt search + pageIndex CÙNG lượt: giữ trang app đặt, không phát pageChange(1)', async () => {
+    host.pages = [];
+    // "hoc sinh" khớp cả 45 dòng → 5 trang, trang 3 hợp lệ.
+    host.search.set('hoc sinh');
+    host.pageIndex.set(3);
+    await render();
+    expect(host.pageIndex()).toBe(3);
+    expect(rowKeys()[0]).toBe(21);
+    expect(host.pages).toEqual([]);
+  });
+
   it('"Chọn tất cả N" đang chờ bị bỏ khi từ khoá đổi rồi đổi lại như cũ', async () => {
     const pending = table().selectAllMatching();
     // A → B → A: so giá trị trước/sau thì bằng nhau, chỉ thế hệ chọn bắt được.
@@ -369,21 +380,24 @@ describe('OlDataTable — mode client', () => {
       expect(filterButton('className')?.getAttribute('aria-label')).toBe('Lọc cột Lớp');
       expect(filterButton('name')?.getAttribute('aria-label')).toBe('Lọc cột Họ tên');
       expect(filterButton('gender')).toBeNull();
-      expect(filterButton('className')?.getAttribute('aria-pressed')).toBe('false');
+      // Nút mở bảng nổi: có aria-expanded, KHÔNG aria-pressed; chưa lọc → không mô tả.
+      expect(filterButton('className')?.getAttribute('aria-expanded')).toBe('false');
+      expect(filterButton('className')?.hasAttribute('aria-pressed')).toBe(false);
+      expect(filterButton('className')?.hasAttribute('aria-description')).toBe(false);
       expect(el.querySelector('[data-ol-data-table-filter-dot]')).toBeNull();
     });
 
-    it('đang lọc: aria-pressed=true + chấm brand; filterCount', async () => {
+    it('đang lọc: aria-description + chấm brand, không aria-pressed; filterCount', async () => {
       host.filters.set({ className: ['Lớp 2'], gender: [] });
       await render();
       const button = filterButton('className')!;
-      expect(button.getAttribute('aria-pressed')).toBe('true');
+      expect(button.hasAttribute('aria-pressed')).toBe(false);
       expect(button.getAttribute('aria-description')).toBe('Đang lọc 1 giá trị');
       const dot = el.querySelector(
         '[data-ol-data-table-filter="className"] [data-ol-data-table-filter-dot]',
       );
       expect(dot?.className).toContain('bg-brand');
-      expect(filterButton('name')!.getAttribute('aria-pressed')).toBe('false');
+      expect(filterButton('name')!.hasAttribute('aria-description')).toBe(false);
       // Mảng rỗng không tính là đang lọc.
       expect(table().filterCount()).toBe(1);
     });
@@ -470,7 +484,9 @@ describe('OlDataTable — mode client', () => {
       expect(rowKeys()).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
       expect(table().totalCount()).toBe(10);
       expect(table().filterCount()).toBe(1);
-      expect(filterButton('className')!.getAttribute('aria-pressed')).toBe('true');
+      expect(filterButton('className')!.getAttribute('aria-description')).toBe(
+        'Đang lọc 1 giá trị',
+      );
       filterButton('className')!.click();
       await render();
       expect(document.querySelectorAll('.class-option')).toHaveLength(0);
@@ -482,6 +498,21 @@ describe('OlDataTable — mode client', () => {
       host.search.set('x');
       await render();
       expect(host.pageIndex()).toBe(1);
+    });
+
+    it('app đặt search + pageIndex CÙNG lượt (khôi phục URL): giữ trang, không phát pageChange', async () => {
+      host.pages = [];
+      host.search.set('nguyen');
+      host.filters.set({ className: ['Lớp 2'] });
+      host.pageIndex.set(3);
+      await render();
+      expect(host.pageIndex()).toBe(3);
+      expect(host.pages).toEqual([]);
+      // Lượt sau chỉ đổi từ khoá → vẫn về trang 1.
+      host.search.set('tran');
+      await render();
+      expect(host.pageIndex()).toBe(1);
+      expect(host.pages).toEqual([{ pageIndex: 1, pageSize: 10 }]);
     });
   });
 });
@@ -511,5 +542,105 @@ describe('OlDataTable — mode client, đọc signal trước khi input về', (
       `${expected} / 0`,
     );
     fixture.destroy();
+  });
+});
+
+/** Đếm số lần bảng đọc giá trị ô của cột (qua `value()`). */
+let tagReads = 0;
+let rankReads = 0;
+
+@Component({
+  standalone: true,
+  imports: [OlDataTable],
+  template: `
+    <ol-data-table
+      mode="client"
+      [columns]="columns"
+      [rows]="rows"
+      [hiddenColumns]="hidden"
+      [(pageIndex)]="pageIndex"
+      [pageSize]="10"
+      [(search)]="search"
+      [filters]="filters()"
+      [sort]="sort"
+    />
+  `,
+})
+class CountingHost {
+  readonly rows = makeStudents();
+  // Hai cột ĐẾM bị ẩn: ô đang vẽ không đọc chúng, mọi lần đọc là của tìm/lọc/sắp.
+  readonly hidden = ['tag', 'rank'];
+  readonly columns: DataTableColumn<Student>[] = [
+    ...COLUMNS,
+    {
+      key: 'tag',
+      label: 'Nhãn',
+      value: (s) => {
+        tagReads++;
+        return `${s.gender} ${s.className}`;
+      },
+    },
+    {
+      key: 'rank',
+      label: 'Hạng',
+      searchable: false,
+      sortKey: 'rank',
+      value: (s) => {
+        rankReads++;
+        return s.id % 4;
+      },
+    },
+  ];
+  readonly pageIndex = signal(1);
+  readonly search = signal('hoc sinh');
+  readonly filters = signal<DataTableFilters>({ rank: [0, 1, 2] });
+  readonly sort: DataTableSort = { key: 'rank', direction: 'desc' };
+}
+
+describe('OlDataTable — mode client, tính lại theo tầng', () => {
+  let fixture: ComponentFixture<CountingHost>;
+  const table = (): OlDataTable<Student> =>
+    fixture.debugElement.children[0].componentInstance as OlDataTable<Student>;
+  const render = async () => {
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+  };
+
+  beforeEach(async () => {
+    TestBed.configureTestingModule({ imports: [CountingHost] });
+    fixture = TestBed.createComponent(CountingHost);
+    await render();
+  });
+
+  afterEach(() => fixture.destroy());
+
+  it('chỉ đổi trang: KHÔNG tìm/lọc/sắp lại (0 lần đọc ô)', async () => {
+    // rank ∈ {0,1,2} → 34 / 45 dòng, 4 trang.
+    expect(table().totalCount()).toBe(34);
+    tagReads = 0;
+    rankReads = 0;
+    fixture.componentInstance.pageIndex.set(2);
+    await render();
+    fixture.componentInstance.pageIndex.set(4);
+    await render();
+    expect(fixture.componentInstance.pageIndex()).toBe(4);
+    expect(tagReads).toBe(0);
+    expect(rankReads).toBe(0);
+  });
+
+  it('gõ thêm từ khoá: chuỗi tìm của dòng lấy từ cache (0 lần đọc cột tìm được)', async () => {
+    tagReads = 0;
+    fixture.componentInstance.search.set('hoc sinh 1');
+    await render();
+    expect(table().totalCount()).toBeGreaterThan(0);
+    expect(tagReads).toBe(0);
+  });
+
+  it('matchingRows: mọi dòng sau tìm + lọc + sắp, chưa cắt trang', () => {
+    const rows = table().matchingRows();
+    expect(rows).toHaveLength(34);
+    expect(rows.every((s) => s.id % 4 !== 3)).toBe(true);
+    expect(rows.map((s) => s.id % 4)).toEqual([...rows.map((s) => s.id % 4)].sort((a, b) => b - a));
   });
 });

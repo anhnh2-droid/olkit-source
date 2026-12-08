@@ -31,10 +31,12 @@ import { OlSkeleton } from '@edmicro/olkit/skeleton';
 import { OlTableRow } from '@edmicro/olkit/table';
 
 import {
-  applyClientQuery,
   columnValue,
   distinctColumnValues,
+  filterRows,
   pageCountOf,
+  paginate,
+  sortBy,
 } from './data-table-client';
 import { buildExportTable } from './data-table-export';
 import { OlDataTableHeaderFilter } from './data-table-header-filter.component';
@@ -482,16 +484,25 @@ export class OlDataTable<T = any> implements OnInit {
     // Đổi từ khoá / bộ lọc (cả hai mode): về trang 1, và mọi "Chọn tất cả N"
     // đang chờ (kết quả theo điều kiện CŨ) bị bỏ qua nhờ tăng thế hệ chọn.
     // Lần chạy đầu chỉ ghi nhận — trang app truyền vào lúc dựng được giữ.
-    let previousQuery: { search: string; filters: DataTableFilters } | null = null;
+    // App đặt `pageIndex` CÙNG đợt với từ khoá/bộ lọc (khôi phục từ URL
+    // `?q=an&page=3`) thì giữ trang app đặt: effect nhớ `pageIndex` của lần
+    // chạy trước nên phân biệt được trang đổi cùng lượt với trang cũ còn đó.
+    let previousQuery: { search: string; filters: DataTableFilters; pageIndex: number } | null =
+      null;
     effect(() => {
-      const query = { search: this.search() ?? '', filters: this.filters() ?? {} };
+      const query = {
+        search: this.search() ?? '',
+        filters: this.filters() ?? {},
+        pageIndex: this.pageIndex(),
+      };
       untracked(() => {
         const before = previousQuery;
         previousQuery = query;
         if (!before) return;
         if (before.search === query.search && before.filters === query.filters) return;
         this.selectionGeneration++;
-        if (this.pageIndex() !== 1) this.changePage(1, this.pageSize());
+        if (query.pageIndex !== before.pageIndex) return;
+        if (query.pageIndex !== 1) this.changePage(1, this.pageSize());
       });
     });
 
@@ -595,51 +606,80 @@ export class OlDataTable<T = any> implements OnInit {
 
   // ---- Client: tìm / lọc / sắp / cắt trang ----
 
+  // Ba tầng computed để đổi trang KHÔNG tính lại tìm/lọc/sắp. Đo 5.000 dòng
+  // × 4 cột (node, Mac, 08/12/2026): gộp một computed thì mỗi lần bấm trang
+  // ~10–12 ms; tách tầng thì đổi trang chỉ cắt mảng (~0 ms), gõ thêm ký tự
+  // ~1,8–2 ms nhờ cache, lần tìm đầu (cache trống) ~15–17 ms.
+  // Mode `server` không tính gì (`null`).
+
   /**
-   * Kết quả truy vấn phía máy. Mode `server` không tính gì (`null`). Cắt
-   * trang theo `pageIndex` đã kẹp — trang hiện đúng ngay lượt vẽ này, effect
-   * kẹp chỉ báo số mới ra model.
+   * Chuỗi tìm đã chuẩn hoá của từng dòng (khoá theo object dòng): gõ thêm một
+   * ký tự không chuẩn hoá lại 5.000 dòng. Bỏ cache khi `columns` đổi (cột
+   * tìm được khác) và khi `rows` đổi tham chiếu — app sửa thẳng object rồi
+   * `set([...rows])` vẫn ra chữ mới.
    */
-  private readonly clientQuery = computed(() => {
+  private readonly clientSearchCache = computed(() => {
+    this.rows();
+    this.columns();
+    return new WeakMap<object, string>();
+  });
+
+  /** Client: dòng sau tìm + lọc (thứ tự gốc). */
+  private readonly clientFiltered = computed<T[] | null>(() => {
     if (this.mode() !== 'client' || !this.inputsReady()) return null;
-    return applyClientQuery({
-      rows: this.rows() ?? [],
-      columns: this.columns(),
-      search: this.search() ?? '',
-      filters: this.filters() ?? {},
-      sort: this.sort(),
-      pageIndex: this.pageIndex(),
-      pageSize: this.pageSize(),
-      paginated: this.paginated(),
-    });
+    return filterRows(
+      this.rows() ?? [],
+      this.columns(),
+      this.search() ?? '',
+      this.filters() ?? {},
+      this.clientSearchCache(),
+    );
   });
 
-  /** Client: dòng sau tìm + lọc (thứ tự gốc). Server: `rows`. */
-  readonly clientFilteredRows = computed<T[]>(
-    () => this.clientQuery()?.filtered ?? this.rows() ?? [],
+  /** Client: `clientFiltered` đã sắp. */
+  private readonly clientSorted = computed<T[] | null>(() => {
+    const filtered = this.clientFiltered();
+    return filtered && sortBy(filtered, this.columns(), this.sort());
+  });
+
+  /**
+   * Client: trang đang vẽ, cắt theo `pageIndex` đã kẹp — trang hiện đúng
+   * ngay lượt vẽ này, effect kẹp chỉ báo số mới ra model.
+   */
+  private readonly clientPage = computed(() => {
+    const sorted = this.clientSorted();
+    if (!sorted) return null;
+    if (!this.paginated()) return { rows: sorted, pageCount: 1, pageIndex: 1 };
+    const pageSize = this.pageSize();
+    const pageCount = pageCountOf(sorted.length, pageSize);
+    const pageIndex = Math.min(Math.max(1, Math.floor(this.pageIndex()) || 1), pageCount);
+    return { rows: paginate(sorted, pageIndex, pageSize), pageCount, pageIndex };
+  });
+
+  /**
+   * Mọi dòng khớp điều kiện, chưa cắt trang. Client: sau tìm + lọc + sắp.
+   * Server: `rows` (bảng không tự lọc).
+   */
+  readonly matchingRows = computed<T[]>(() => this.clientSorted() ?? this.rows() ?? []);
+
+  private readonly clientPageCount = computed(
+    () => this.clientPage()?.pageCount ?? pageCountOf(this.totalCount(), this.pageSize()),
   );
-  /** Client: dòng sau tìm + lọc + sắp. Server: `rows`. */
-  readonly clientSortedRows = computed<T[]>(() => this.clientQuery()?.sorted ?? this.rows() ?? []);
-
-  private readonly clientPageCount = computed(() => {
-    const query = this.clientQuery();
-    return query ? query.pageCount : pageCountOf(this.totalCount(), this.pageSize());
-  });
 
   /** Dòng đang vẽ: client = trang sau lọc + sắp (hoặc hết nếu `paginated=false`); server = `rows`. */
   protected readonly displayRows = computed<T[]>(
-    () => this.clientQuery()?.page ?? this.rows() ?? [],
+    () => this.clientPage()?.rows ?? this.rows() ?? [],
   );
 
   /** `pageIndex` đang dùng để vẽ (client: đã kẹp vào số trang sau lọc). */
   private readonly effectivePageIndex = computed(
-    () => this.clientQuery()?.pageIndex ?? Math.max(1, this.pageIndex()),
+    () => this.clientPage()?.pageIndex ?? Math.max(1, this.pageIndex()),
   );
 
   /** Server: `total ?? rows.length`. Client: số dòng sau tìm + lọc. */
   readonly totalCount = computed(() => {
-    const query = this.clientQuery();
-    return query ? query.total : (this.total() ?? this.rows().length);
+    const sorted = this.clientSorted();
+    return sorted ? sorted.length : (this.total() ?? this.rows().length);
   });
 
   /**
@@ -968,7 +1008,7 @@ export class OlDataTable<T = any> implements OnInit {
     if (this.mode() === 'client' && this.fetchAll() == null) {
       const keyOf = this.keyResolver();
       const selected = this.selectedKeySet();
-      return this.clientSortedRows().some((row) => {
+      return this.matchingRows().some((row) => {
         const key = keyOf(row);
         return key !== null && !selected.has(String(key));
       });
@@ -1063,8 +1103,6 @@ export class OlDataTable<T = any> implements OnInit {
     const generation = this.selectionGeneration;
     const rowsBefore = this.rows();
     const fetchAllBefore = this.fetchAll();
-    const searchBefore = this.search();
-    const filtersBefore = this.filters();
     let rows: T[];
     try {
       rows = await this.loadAllRows();
@@ -1076,9 +1114,7 @@ export class OlDataTable<T = any> implements OnInit {
       this.destroyed ||
       generation !== this.selectionGeneration ||
       rowsBefore !== this.rows() ||
-      fetchAllBefore !== this.fetchAll() ||
-      searchBefore !== this.search() ||
-      filtersBefore !== this.filters()
+      fetchAllBefore !== this.fetchAll()
     ) {
       return;
     }
@@ -1127,16 +1163,8 @@ export class OlDataTable<T = any> implements OnInit {
   private async loadAllRows(): Promise<T[]> {
     const fetchAll = this.fetchAll();
     if (fetchAll) return [...((await fetchAll()) ?? [])];
-    if (this.mode() === 'client') return this.clientMatchingRows();
+    if (this.mode() === 'client') return [...this.matchingRows()];
     throw new Error('ol-data-table: mode "server" cần `fetchAll` để lấy toàn bộ dòng.');
-  }
-
-  /**
-   * Dòng khớp tìm kiếm + bộ lọc ở mode `client`, đã sắp, KHÔNG cắt trang —
-   * cho "Chọn tất cả N" và xuất `'all'`.
-   */
-  private clientMatchingRows(): T[] {
-    return [...this.clientSortedRows()];
   }
 
   // ---- Xuất ----

@@ -188,30 +188,40 @@ describe('OlDrawer — biểu mẫu có lớp nổi treo ra body', () => {
   // ── a. Bẫy focus không chặn bàn phím trong bảng chọn ────────────────
 
   describe('a. bẫy focus', () => {
-    it('a1: select nhiều giá trị — ↓/Enter chọn hai mục, focus ở lại select, không bị giật về ngăn kéo', async () => {
-      await setup();
-      await openSelectByKeyboard();
-      // Panel thật sự nằm ngoài cây DOM của ngăn kéo — đúng ca rủi ro.
-      expect(inOverlayContainer(option('Toán'))).toBe(true);
-      expect(drawerPanel().contains(option('Toán'))).toBe(false);
+    // Hạn riêng 15 s: ca này chỉ chờ `setTimeout(0)` + `whenStable` (không có
+    // chờ thời gian thật để bỏ hay giả lập). Chạy riêng 200–355 ms, chậm nhất
+    // file (ca khác 60–190 ms; đo 08/12/2026, Mac) — nghi vì là ca ĐẦU, gánh
+    // lần dựng đầu của drawer + select + datepicker + dropdown; cả bộ song
+    // song trên máy test thì vượt 5.000 ms mặc định (job lx-1208-103449-85c2).
+    // Đã thử dựng nóng trong `beforeAll`: không giảm rõ (a1 200–340 ms) nên bỏ.
+    it(
+      'a1: select nhiều giá trị — ↓/Enter chọn hai mục, focus ở lại select, không bị giật về ngăn kéo',
+      { timeout: 15_000 },
+      async () => {
+        await setup();
+        await openSelectByKeyboard();
+        // Panel thật sự nằm ngoài cây DOM của ngăn kéo — đúng ca rủi ro.
+        expect(inOverlayContainer(option('Toán'))).toBe(true);
+        expect(drawerPanel().contains(option('Toán'))).toBe(false);
 
-      // Chưa chọn gì thì mở ra KHÔNG tô sẵn mục nào — ↓ lần đầu mới tới "Toán".
-      press('ArrowDown');
-      await settle();
-      press('Enter');
-      await settle();
-      press('ArrowDown');
-      await settle();
-      const enter = press('Enter');
-      await settle();
+        // Chưa chọn gì thì mở ra KHÔNG tô sẵn mục nào — ↓ lần đầu mới tới "Toán".
+        press('ArrowDown');
+        await settle();
+        press('Enter');
+        await settle();
+        press('ArrowDown');
+        await settle();
+        const enter = press('Enter');
+        await settle();
 
-      expect(enter.defaultPrevented).toBe(true);
-      expect(host.subjects()).toEqual(['toan', 'li']);
-      expect(select().isOpen()).toBe(true);
-      expect(drawer().isOpen()).toBe(true);
-      // Focus vẫn ở select (combobox hoặc ô tìm bên trong), không về nút đầu ngăn kéo.
-      expect(root().querySelector('ol-select')!.contains(document.activeElement)).toBe(true);
-    });
+        expect(enter.defaultPrevented).toBe(true);
+        expect(host.subjects()).toEqual(['toan', 'li']);
+        expect(select().isOpen()).toBe(true);
+        expect(drawer().isOpen()).toBe(true);
+        // Focus vẫn ở select (combobox hoặc ô tìm bên trong), không về nút đầu ngăn kéo.
+        expect(root().querySelector('ol-select')!.contains(document.activeElement)).toBe(true);
+      },
+    );
 
     it('a2: Tab giữa các ô ngày của datepicker (panel ở body) — bẫy không chặn, không kéo focus', async () => {
       await setup();

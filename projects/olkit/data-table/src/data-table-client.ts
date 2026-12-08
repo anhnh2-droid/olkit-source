@@ -1,3 +1,5 @@
+import { stripDiacritics } from '@edmicro/olkit/core';
+
 import type {
   DataTableColumn,
   DataTableFilters,
@@ -20,22 +22,14 @@ const VI_COLLATOR = new Intl.Collator('vi', { numeric: true, sensitivity: 'base'
 /** So sánh chuỗi theo tiếng Việt (cùng bộ so sánh mà `sortRows` dùng). */
 export const compareVietnamese = (a: string, b: string): number => VI_COLLATOR.compare(a, b);
 
-/** Dấu thanh / dấu mũ sau khi tách NFD (U+0300–U+036F). */
-const COMBINING_MARKS = /[̀-ͯ]/g;
-
 /**
- * Chuẩn hoá để tìm không dấu, không phân biệt hoa thường: tách NFD rồi bỏ
- * dấu, `đ/Đ → d` (chữ đ KHÔNG tách được bằng NFD — nó là chữ riêng, không
- * phải d + dấu), chữ thường, bỏ khoảng trắng đầu/cuối và gộp khoảng trắng.
+ * Chuẩn hoá để tìm không dấu, không phân biệt hoa thường: `stripDiacritics`
+ * của `core` (chữ thường, bỏ dấu, `đ → d`), thêm `ð → d` (chữ Eth U+00F0 —
+ * `Ð` U+00D0 trông y hệt `Đ` U+0110 và hay lọt vào dữ liệu gõ bằng bảng mã
+ * cũ; `stripDiacritics` chưa xử lý), bỏ khoảng trắng đầu/cuối, gộp khoảng trắng.
  */
 export function normalizeSearchText(text: string): string {
-  return text
-    .normalize('NFD')
-    .replace(COMBINING_MARKS, '')
-    .replace(/[đĐ]/g, 'd')
-    .toLowerCase()
-    .trim()
-    .replace(/\s+/g, ' ');
+  return stripDiacritics(text).replace(/ð/g, 'd').trim().replace(/\s+/g, ' ');
 }
 
 /** Giá trị thô của ô: `column.value(row)` nếu có, không thì `row[column.key]`. */
@@ -58,6 +52,36 @@ function searchableText(value: unknown): string {
 }
 
 /**
+ * Ngăn cách chữ của hai cột trong chuỗi tìm của dòng: `normalizeSearchText`
+ * đổi mọi khoảng trắng (kể cả xuống dòng) của từ khoá thành dấu cách, nên từ
+ * khoá không bao giờ chứa `\n` — không khớp "nối" qua hai cột.
+ */
+const COLUMN_SEPARATOR = '\n';
+
+/**
+ * Chuỗi đã chuẩn hoá của MỌI cột tìm được (`searchable !== false`) của dòng.
+ * `cache` (khoá theo object dòng) giữ kết quả giữa các lần gõ từ khoá — nơi
+ * gọi phải bỏ cache khi `columns` (hoặc dữ liệu của dòng) đổi.
+ */
+export function rowSearchText<T>(
+  row: T,
+  columns: readonly DataTableColumn<T>[],
+  cache?: WeakMap<object, string>,
+): string {
+  const cacheable = cache != null && typeof row === 'object' && row !== null;
+  if (cacheable) {
+    const hit = cache.get(row as object);
+    if (hit !== undefined) return hit;
+  }
+  const text = columns
+    .filter((column) => column.searchable !== false)
+    .map((column) => normalizeSearchText(searchableText(columnValue(row, column))))
+    .join(COLUMN_SEPARATOR);
+  if (cacheable) cache.set(row as object, text);
+  return text;
+}
+
+/**
  * Dòng có chứa `query` ở MỘT cột tìm được (`searchable !== false`) không.
  * So sau khi chuẩn hoá cả hai phía (`normalizeSearchText`) — "nguyen" khớp
  * "Nguyễn", "duong" khớp "Đường". `query` rỗng/toàn khoảng trắng → luôn khớp.
@@ -66,24 +90,35 @@ export function matchesSearch<T>(
   row: T,
   columns: readonly DataTableColumn<T>[],
   query: string,
+  cache?: WeakMap<object, string>,
 ): boolean {
   const needle = normalizeSearchText(query ?? '');
   if (!needle) return true;
-  return columns.some(
-    (column) =>
-      column.searchable !== false &&
-      normalizeSearchText(searchableText(columnValue(row, column))).includes(needle),
-  );
+  return rowSearchText(row, columns, cache).includes(needle);
 }
 
 /**
- * Hai giá trị lọc có bằng nhau không: `Object.is`, hoặc cùng là chuỗi/số mà
- * `String()` bằng nhau (bộ lọc từ URL thường là "10" trong khi dữ liệu là 10).
+ * Danh tính của một giá trị lọc — hai giá trị cùng danh tính là "bằng nhau":
+ * - chuỗi / số / boolean so theo `String()` (bộ lọc khôi phục từ URL là "10",
+ *   "true" trong khi dữ liệu là 10, `true`);
+ * - `Date` so `getTime()` (hai object khác nhau cùng thời điểm là một);
+ *   `Date` hỏng coi như rỗng (`null`);
+ * - còn lại so theo tham chiếu (`Object.is`).
  */
+function filterIdentity(value: unknown): unknown {
+  if (value instanceof Date) {
+    const time = value.getTime();
+    return Number.isNaN(time) ? null : `d:${time}`;
+  }
+  if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {
+    return `p:${String(value)}`;
+  }
+  return value;
+}
+
+/** Hai giá trị lọc có bằng nhau không (theo `filterIdentity`). */
 function sameFilterValue(a: unknown, b: unknown): boolean {
-  if (Object.is(a, b)) return true;
-  const primitive = (v: unknown) => typeof v === 'string' || typeof v === 'number';
-  return primitive(a) && primitive(b) && String(a) === String(b);
+  return Object.is(filterIdentity(a), filterIdentity(b));
 }
 
 /**
@@ -173,31 +208,6 @@ export function paginate<T>(rows: readonly T[], pageIndex: number, pageSize: num
   return rows.slice(start, start + size);
 }
 
-export interface ClientQuery<T> {
-  rows: readonly T[];
-  columns: readonly DataTableColumn<T>[];
-  search?: string;
-  filters?: DataTableFilters | null;
-  sort?: DataTableSort | null;
-  pageIndex?: number;
-  pageSize?: number;
-  /** `false` = không cắt trang (`page` = toàn bộ `sorted`). Mặc định `true`. */
-  paginated?: boolean;
-}
-
-export interface ClientQueryResult<T> {
-  /** Dòng sau tìm + lọc, CÙNG thứ tự gốc. */
-  filtered: T[];
-  /** `filtered` đã sắp xếp — "Chọn tất cả N" và xuất `'all'` dùng mảng này. */
-  sorted: T[];
-  /** Dòng của trang (đã kẹp `pageIndex`). */
-  page: T[];
-  total: number;
-  pageCount: number;
-  /** `pageIndex` sau khi kẹp vào `[1, pageCount]`. */
-  pageIndex: number;
-}
-
 /** Cột dùng để sắp theo `sort.key`: cột có `sortKey` bằng khoá đó. */
 export function findSortColumn<T>(
   columns: readonly DataTableColumn<T>[],
@@ -207,27 +217,27 @@ export function findSortColumn<T>(
   return columns.find((c) => c.sortKey === sort.key) ?? null;
 }
 
-/** Tìm → lọc → sắp → cắt trang trong một lần gọi. */
-export function applyClientQuery<T>(query: ClientQuery<T>): ClientQueryResult<T> {
-  const { rows, columns } = query;
-  const search = query.search ?? '';
-  const filtered = rows.filter(
-    (row) => matchesSearch(row, columns, search) && matchesFilters(row, columns, query.filters),
+/** Dòng khớp từ khoá VÀ mọi bộ lọc, giữ thứ tự gốc. */
+export function filterRows<T>(
+  rows: readonly T[],
+  columns: readonly DataTableColumn<T>[],
+  search: string,
+  filters: DataTableFilters | null | undefined,
+  cache?: WeakMap<object, string>,
+): T[] {
+  return rows.filter(
+    (row) => matchesSearch(row, columns, search, cache) && matchesFilters(row, columns, filters),
   );
-  const column = findSortColumn(columns, query.sort);
-  const sorted = column && query.sort ? sortRows(filtered, column, query.sort.direction) : filtered;
-  const pageSize = query.pageSize ?? 20;
-  const paginated = query.paginated ?? true;
-  const pageCount = paginated ? pageCountOf(sorted.length, pageSize) : 1;
-  const pageIndex = Math.min(Math.max(1, Math.floor(query.pageIndex ?? 1) || 1), pageCount);
-  return {
-    filtered,
-    sorted,
-    page: paginated ? paginate(sorted, pageIndex, pageSize) : sorted,
-    total: sorted.length,
-    pageCount,
-    pageIndex,
-  };
+}
+
+/** Sắp theo `sort` (không có cột ứng với `sort.key` → giữ nguyên thứ tự). */
+export function sortBy<T>(
+  rows: readonly T[],
+  columns: readonly DataTableColumn<T>[],
+  sort: DataTableSort | null | undefined,
+): T[] {
+  const column = findSortColumn(columns, sort);
+  return column && sort ? sortRows(rows, column, sort.direction) : [...rows];
 }
 
 /**
@@ -236,17 +246,16 @@ export function applyClientQuery<T>(query: ClientQuery<T>): ClientQueryResult<T>
  */
 export function distinctColumnValues<T>(rows: readonly T[], column: DataTableColumn<T>): unknown[] {
   const seen = new Set<unknown>();
-  const strings = new Set<string>();
   const result: unknown[] = [];
   for (const row of rows) {
     const value = columnValue(row, column);
     for (const v of Array.isArray(value) ? value : [value]) {
       if (isBlankSortValue(v)) continue;
-      // Số 10 và chuỗi "10" là một (cùng quy ước với `matchesFilters`).
-      const id = typeof v === 'string' || typeof v === 'number' ? `p:${String(v)}` : null;
-      if (id ? strings.has(id) : seen.has(v)) continue;
-      if (id) strings.add(id);
-      else seen.add(v);
+      // Cùng quy ước với `matchesFilters`: 10 và "10" là một, hai `Date`
+      // cùng thời điểm là một — không thì người dùng thấy hai ô giống hệt.
+      const id = filterIdentity(v);
+      if (seen.has(id)) continue;
+      seen.add(id);
       result.push(v);
     }
   }

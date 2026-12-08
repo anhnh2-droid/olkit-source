@@ -556,7 +556,9 @@ for (const width of WIDTHS_2B) {
 
       // 3. Nút phễu "Lớp": bàn phím mở popover, Space chọn ô đầu ("Lớp 6A1").
       const filterButton = table.getByRole('button', { name: 'Lọc cột Lớp' });
-      await expect(filterButton).toHaveAttribute('aria-pressed', 'false');
+      // Nút mở bảng nổi: aria-expanded, KHÔNG aria-pressed; chưa lọc → không mô tả.
+      await expect(filterButton).not.toHaveAttribute('aria-pressed');
+      await expect(filterButton).not.toHaveAttribute('aria-description');
       const buttonBox = (await filterButton.boundingBox())!;
       if (width < 768) {
         expect(buttonBox.width, 'phễu rộng ≥ 44').toBeGreaterThanOrEqual(44);
@@ -581,7 +583,8 @@ for (const width of WIDTHS_2B) {
       await page.keyboard.press('Tab');
       await page.keyboard.press('Space');
       await expect(range).toHaveText('1–20 / 43');
-      await expect(filterButton).toHaveAttribute('aria-pressed', 'true');
+      await expect(filterButton).toHaveAttribute('aria-description', 'Đang lọc 1 giá trị');
+      await expect(filterButton).not.toHaveAttribute('aria-pressed');
       await expect(
         table.locator('[data-ol-data-table-filter="className"] [data-ol-data-table-filter-dot]'),
       ).toBeVisible();

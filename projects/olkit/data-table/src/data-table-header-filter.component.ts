@@ -104,9 +104,11 @@ export class OlDataTableHeaderFilter {
   constructor() {
     this.host = inject(ElementRef);
 
-    // `ol-popover` tự vẽ nút trigger, không nhận `aria-label`/`aria-pressed`
-    // từ ngoài: ghi thẳng lên nút đó sau mỗi lượt vẽ. Popover chỉ gắn
-    // `aria-expanded` + `aria-haspopup` nên không ghi đè lẫn nhau.
+    // `ol-popover` tự vẽ nút trigger, không nhận `aria-label` từ ngoài: ghi
+    // thẳng lên nút đó sau mỗi lượt vẽ. Popover gắn `aria-expanded` +
+    // `aria-haspopup` — nút mở bảng nổi đã có `aria-expanded` thì KHÔNG thêm
+    // `aria-pressed` (hai trạng thái chồng nhau, vai trò nút thành mơ hồ:
+    // bật/tắt hay mở bảng nổi). "Đang lọc" đi qua `aria-description`.
     afterRenderEffect({
       write: () => {
         const button = this.triggerButton();
@@ -114,7 +116,6 @@ export class OlDataTableHeaderFilter {
         const active = this.active();
         const count = this.values().length;
         button.setAttribute('aria-label', `Lọc cột ${this.column().label}`);
-        button.setAttribute('aria-pressed', String(active));
         if (active) button.setAttribute('aria-description', `Đang lọc ${count} giá trị`);
         else button.removeAttribute('aria-description');
       },

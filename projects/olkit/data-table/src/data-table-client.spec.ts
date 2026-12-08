@@ -1,12 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import {
-  applyClientQuery,
   distinctColumnValues,
+  filterRows,
   matchesFilters,
   matchesSearch,
   normalizeSearchText,
   pageCountOf,
   paginate,
+  rowSearchText,
+  sortBy,
   sortRows,
 } from './data-table-client';
 import type { DataTableColumn } from './data-table.types';
@@ -46,6 +48,12 @@ describe('normalizeSearchText', () => {
     expect(normalizeSearchText('Đường')).toBe('duong');
     expect(normalizeSearchText('đặng thị Ánh')).toBe('dang thi anh');
     expect(normalizeSearchText('Hoà\tBình\nĐông')).toBe('hoa binh dong');
+  });
+
+  it('Ð/ð (Eth, U+00D0/U+00F0 — trông như Đ) cũng thành d', () => {
+    expect(normalizeSearchText('\u00D0ức')).toBe('duc');
+    expect(normalizeSearchText('\u00F0ường')).toBe('duong');
+    expect(matchesSearch(person(1, '\u00D0ức'), [NAME], 'duc')).toBe(true);
   });
 
   it('chuỗi đã dựng sẵn (NFC) và tách sẵn (NFD) cho cùng kết quả', () => {
@@ -116,16 +124,33 @@ describe('matchesFilters', () => {
     expect(matchesFilters(person(2, 'B', { tags: [] }), columns, { tags: ['Toán'] })).toBe(false);
   });
 
-  it('số và chuỗi so theo String; Object.is cho phần còn lại', () => {
+  it('số / chuỗi / boolean so theo String; Object.is cho phần còn lại', () => {
     const row = person(1, 'A', { score: 10 });
     expect(matchesFilters(row, columns, { score: ['10'] })).toBe(true);
     expect(matchesFilters(row, columns, { score: [1] })).toBe(false);
     expect(matchesFilters(person(2, 'B'), columns, { className: [null] })).toBe(true);
     const flag: DataTableColumn<Person> = { key: 'active', label: 'Đang học' };
-    expect(matchesFilters(person(3, 'C', { active: true }), [flag], { active: ['true'] })).toBe(
-      false,
-    );
-    expect(matchesFilters(person(3, 'C', { active: true }), [flag], { active: [true] })).toBe(true);
+    // Bộ lọc khôi phục từ URL là chuỗi "true"/"false".
+    const on = person(3, 'C', { active: true });
+    const off = person(4, 'D', { active: false });
+    expect(matchesFilters(on, [flag], { active: ['true'] })).toBe(true);
+    expect(matchesFilters(off, [flag], { active: ['true'] })).toBe(false);
+    expect(matchesFilters(off, [flag], { active: ['false'] })).toBe(true);
+    expect(matchesFilters(on, [flag], { active: [true] })).toBe(true);
+    const tag = { id: 1 };
+    const objects: DataTableColumn<Person> = { key: 'obj', label: 'O', value: () => tag };
+    expect(matchesFilters(on, [objects], { obj: [tag] })).toBe(true);
+    expect(matchesFilters(on, [objects], { obj: [{ id: 1 }] })).toBe(false);
+  });
+
+  it('Date so getTime (object khác nhau cùng thời điểm vẫn khớp); Date hỏng như ô trống', () => {
+    const row = person(1, 'A', { born: new Date('2010-05-01T00:00:00Z') });
+    expect(matchesFilters(row, [BORN], { born: [new Date('2010-05-01T00:00:00Z')] })).toBe(true);
+    expect(matchesFilters(row, [BORN], { born: [new Date('2010-05-02T00:00:00Z')] })).toBe(false);
+    const broken = person(2, 'B', { born: new Date('hỏng') });
+    expect(matchesFilters(broken, [BORN], { born: [null] })).toBe(true);
+    expect(matchesFilters(broken, [BORN], { born: [new Date('cũng hỏng')] })).toBe(true);
+    expect(matchesFilters(row, [BORN], { born: [new Date('hỏng')] })).toBe(false);
   });
 
   it('dùng value() của cột', () => {
@@ -242,7 +267,7 @@ describe('paginate / pageCountOf', () => {
   });
 });
 
-describe('applyClientQuery', () => {
+describe('filterRows / sortBy', () => {
   const rows = [
     person(1, 'Nguyễn An', { className: '10A1', score: 7 }),
     person(2, 'Trần Bình', { className: '10A2', score: 9 }),
@@ -252,38 +277,49 @@ describe('applyClientQuery', () => {
   ];
   const columns = [NAME, CLASS, SCORE];
 
-  it('tìm + lọc + sắp + cắt trang + kẹp trang', () => {
-    const result = applyClientQuery({
-      rows,
-      columns,
-      search: 'nguyen',
-      filters: { className: ['10A1', '10A2'] },
-      sort: { key: 'score', direction: 'desc' },
-      pageIndex: 9,
-      pageSize: 1,
-    });
-    expect(result.filtered.map((r) => r.id)).toEqual([1, 3]);
-    expect(result.sorted.map((r) => r.id)).toEqual([3, 1]);
-    expect(result.total).toBe(2);
-    expect(result.pageCount).toBe(2);
-    expect(result.pageIndex).toBe(2);
-    expect(result.page.map((r) => r.id)).toEqual([1]);
+  it('tìm + lọc giữ thứ tự gốc, rồi sắp', () => {
+    const filtered = filterRows(rows, columns, 'nguyen', { className: ['10A1', '10A2'] });
+    expect(filtered.map((r) => r.id)).toEqual([1, 3]);
+    const sorted = sortBy(filtered, columns, { key: 'score', direction: 'desc' });
+    expect(sorted.map((r) => r.id)).toEqual([3, 1]);
+    expect(filtered.map((r) => r.id)).toEqual([1, 3]);
   });
 
   it('sort.key không khớp sortKey của cột nào → giữ thứ tự gốc', () => {
-    const result = applyClientQuery({ rows, columns, sort: { key: 'nope', direction: 'asc' } });
-    expect(result.sorted.map((r) => r.id)).toEqual([1, 2, 3, 4, 5]);
+    expect(sortBy(rows, columns, { key: 'nope', direction: 'asc' }).map((r) => r.id)).toEqual([
+      1, 2, 3, 4, 5,
+    ]);
+    expect(sortBy(rows, columns, null).map((r) => r.id)).toEqual([1, 2, 3, 4, 5]);
   });
 
-  it('paginated: false → page là toàn bộ', () => {
-    const result = applyClientQuery({ rows, columns, pageSize: 2, pageIndex: 3, paginated: false });
-    expect(result.page).toHaveLength(5);
-    expect(result.pageIndex).toBe(1);
+  it('không còn dòng nào → rỗng', () => {
+    expect(filterRows(rows, columns, 'zzz', null)).toEqual([]);
   });
 
-  it('không còn dòng nào → 1 trang rỗng', () => {
-    const result = applyClientQuery({ rows, columns, search: 'zzz', pageIndex: 4 });
-    expect(result).toMatchObject({ total: 0, pageCount: 1, pageIndex: 1, page: [] });
+  it('cache: lần tìm thứ hai không đọc lại giá trị ô', () => {
+    let reads = 0;
+    const counted: DataTableColumn<Person> = {
+      key: 'name',
+      label: 'Họ tên',
+      value: (row) => {
+        reads++;
+        return row.name;
+      },
+    };
+    const cache = new WeakMap<object, string>();
+    expect(filterRows(rows, [counted], 'nguyen', null, cache).map((r) => r.id)).toEqual([1, 3, 5]);
+    expect(reads).toBe(5);
+    expect(filterRows(rows, [counted], 'nguyen c', null, cache).map((r) => r.id)).toEqual([3]);
+    expect(reads).toBe(5);
+    // Không truyền cache → đọc lại.
+    filterRows(rows, [counted], 'an', null);
+    expect(reads).toBe(10);
+  });
+
+  it('chuỗi tìm của dòng: chỉ cột searchable, từ khoá không khớp nối qua hai cột', () => {
+    const row = person(1, 'Nguyễn An', { className: 'Bình', email: 'x@y.vn' });
+    expect(rowSearchText(row, [NAME, CLASS, EMAIL])).toBe('nguyen an\nbinh');
+    expect(matchesSearch(row, [NAME, CLASS], 'an binh')).toBe(false);
   });
 });
 
@@ -300,6 +336,29 @@ describe('distinctColumnValues', () => {
     expect(distinctColumnValues(rows, TAGS)).toEqual(
       ['Toán', 'Lý', 'Ánh sáng'].sort(oracle.compare),
     );
+  });
+
+  it('hai Date cùng thời điểm là một; Date hỏng bỏ như ô trống', () => {
+    const rows = [
+      person(1, 'x', { born: new Date('2010-05-01T00:00:00Z') }),
+      person(2, 'x', { born: new Date('2010-05-01T00:00:00Z') }),
+      person(3, 'x', { born: new Date('2009-01-01T00:00:00Z') }),
+      person(4, 'x', { born: new Date('hỏng') }),
+    ];
+    const values = distinctColumnValues(rows, BORN) as Date[];
+    expect(values.map((d) => d.getTime())).toEqual([
+      Date.parse('2009-01-01T00:00:00Z'),
+      Date.parse('2010-05-01T00:00:00Z'),
+    ]);
+    // Ô chọn lấy từ danh sách này lọc ra CẢ hai dòng cùng ngày (không phải 0 dòng).
+    expect(
+      rows.filter((r) => matchesFilters(r, [BORN], { born: [values[1]] })).map((r) => r.id),
+    ).toEqual([1, 2]);
+  });
+
+  it('true và "true" là một giá trị', () => {
+    const rows = [person(1, 'x', { active: true }), { ...person(2, 'x'), active: 'true' as never }];
+    expect(distinctColumnValues(rows, ACTIVE)).toEqual([true]);
   });
 
   it('số 10 và chuỗi "10" là một giá trị', () => {

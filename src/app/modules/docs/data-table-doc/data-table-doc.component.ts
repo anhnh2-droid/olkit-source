@@ -781,14 +781,14 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       type: 'model<string>',
       default: "''",
       description:
-        'Từ khoá. Client: giữ dòng có một cột searchable !== false (kể cả cột đang ẩn) chứa từ khoá, so không dấu (đ → d) và không phân biệt hoa thường. Server: bảng không tự lọc. Đổi (cả hai mode) → về trang 1, bỏ kết quả “Chọn tất cả N” đang chờ.',
+        'Từ khoá. Client: giữ dòng có một cột searchable !== false (kể cả cột đang ẩn) chứa từ khoá, so không dấu (đ → d) và không phân biệt hoa thường. Tìm theo giá trị THÔ của cột (value(row) nếu có, không thì row[key]), không theo chữ đang hiện trong template ô: điểm 1234 vẽ thành “1.234” thì gõ “1.234” không khớp — muốn khớp chữ hiển thị thì cho value() trả đúng chuỗi đó. Server: bảng không tự lọc. Đổi (cả hai mode) → về trang 1 (trừ khi app đặt pageIndex cùng lượt, vd khôi phục ?q=…&page=3 từ URL: giữ trang app đặt), bỏ kết quả “Chọn tất cả N” đang chờ.',
     },
     {
       name: 'filters',
       type: 'model<Record<string, readonly unknown[]>>',
       default: '{}',
       description:
-        'Lọc nhiều giá trị theo column.key. Client: giữ dòng khi value() của cột nằm trong mảng (giá trị là mảng: có phần tử chung; số và chuỗi so theo String); mảng rỗng = không lọc; nhiều cột = VÀ. Server: chỉ hiện dấu “đang lọc” trên nút phễu. Đổi → về trang 1. Lựa chọn (selectedKeys) giữ qua lọc.',
+        'Lọc nhiều giá trị theo column.key. Client: giữ dòng khi value() của cột nằm trong mảng (giá trị là mảng: có phần tử chung; số, chuỗi, boolean so theo String — “true” từ URL khớp true; Date so getTime, Date hỏng coi như ô trống); mảng rỗng = không lọc; nhiều cột = VÀ. Server: chỉ hiện dấu “đang lọc” trên nút phễu. Đổi → về trang 1 (cùng ngoại lệ với search). Lựa chọn (selectedKeys) giữ qua lọc.',
     },
     {
       name: 'total',
@@ -1008,9 +1008,10 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
         'Số cột đang lọc (mảng không rỗng trong filters). KHÔNG tính search — từ khoá có ô riêng.',
     },
     {
-      name: 'clientSortedRows',
+      name: 'matchingRows',
       returnType: 'Signal<T[]>',
-      description: 'Client: mọi dòng sau tìm + lọc + sắp (chưa cắt trang). Server: rows.',
+      description:
+        'Mọi dòng khớp điều kiện, chưa cắt trang. Client: sau tìm + lọc + sắp (đổi trang không tính lại). Server: rows (bảng không tự lọc).',
     },
     {
       name: 'setFilterValues',
@@ -1086,7 +1087,7 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       name: 'olDataTableFilter="key"',
       type: 'let-values · let-options="options" · let-setValues="setValues" · let-clear="clear" · let-close="close" · let-column="column"',
       description:
-        'Nội dung bảng nổi lọc của cột: tiêu đề có nút phễu 32px (44px khi khối < 768px) aria-label “Lọc cột {label}”, aria-pressed + chấm brand khi cột đang lọc. values = filters()[key] ?? []; options (client) = giá trị khác nhau của cột trên TOÀN BỘ rows, bỏ ô trống, đã sắp như sortRows — server: []; setValues(values) ghi filters; clear() bỏ lọc cột; close() đóng và trả tiêu điểm về nút phễu. Cột không required có thêm nút “Ẩn cột” cuối bảng nổi. Esc chỉ đóng bảng nổi (ngăn xếp lớp nổi).',
+        'Nội dung bảng nổi lọc của cột: tiêu đề có nút phễu 32px (44px khi khối < 768px) aria-label “Lọc cột {label}”, aria-expanded theo bảng nổi; cột đang lọc có chấm brand và aria-description “Đang lọc N giá trị” (không dùng aria-pressed: nút đã có aria-expanded). values = filters()[key] ?? []; options (client) = giá trị khác nhau của cột trên TOÀN BỘ rows, bỏ ô trống, gộp giá trị trùng (10 và “10”, hai Date cùng thời điểm), sắp như khi sắp cột (Collator “vi”, numeric) — server: []; setValues(values) ghi filters; clear() bỏ lọc cột; close() đóng và trả tiêu điểm về nút phễu. Cột không required có thêm nút “Ẩn cột” cuối bảng nổi. Esc chỉ đóng bảng nổi (ngăn xếp lớp nổi).',
     },
     { name: 'olDataTableEmpty', type: '—', description: 'Thay khối ol-empty mặc định.' },
     {
