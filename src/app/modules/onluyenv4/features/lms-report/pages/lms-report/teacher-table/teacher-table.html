@@ -1,0 +1,162 @@
+<section
+  class="@container overflow-hidden rounded-lg border border-default-medium bg-neutral-primary"
+>
+  @if (rows().length) {
+    <!--
+      Khối rộng: bảng sáu cột như ảnh thiết kế. Đầu cột nền tím nhạt, chữ hoa
+      nhỏ; ba cột số canh giữa và bấm được để đổi thứ tự.
+    -->
+    <div
+      class="hidden @[860px]:block"
+      role="table"
+      aria-label="Thống kê học liệu số theo giáo viên"
+    >
+      <div
+        class="grid grid-cols-[4rem_minmax(0,1fr)_repeat(3,11.5rem)_6rem] items-center border-b border-default bg-brand-softer text-xs font-semibold uppercase text-body"
+        role="row"
+      >
+        <span class="px-4 py-3.5 text-center" role="columnheader">STT</span>
+        <span class="px-4 py-3.5" role="columnheader">Danh sách giáo viên</span>
+        @for (c of columns; track c.key) {
+          <span class="flex justify-center" role="columnheader" [attr.aria-sort]="ariaSort(c.key)">
+            <ol-button
+              class="[&>button]:h-auto [&>button]:gap-1.5 [&>button]:bg-transparent [&>button]:px-2 [&>button]:py-3.5 [&>button]:text-xs [&>button]:font-semibold [&>button]:uppercase [&>button]:text-body"
+              color="ghost"
+              size="sm"
+              (btnClick)="sortBy(c.key)"
+            >
+              <ol-icon leftIcon [name]="c.icon" size="sm" />
+              {{ c.label }}
+              <ol-icon rightIcon name="report:sort-up" [size]="12" [class]="arrowClass(c.key)" />
+            </ol-button>
+          </span>
+        }
+        <span class="flex items-center justify-center gap-1.5 px-2 py-3.5" role="columnheader">
+          <ol-icon name="solar:tag-linear" size="sm" />
+          Tác vụ
+        </span>
+      </div>
+
+      @for (v of view(); track v.row.teacher.id) {
+        <div
+          class="grid min-h-17 grid-cols-[4rem_minmax(0,1fr)_repeat(3,11.5rem)_6rem] items-center border-b border-default last:border-b-0"
+          role="row"
+        >
+          <span class="px-4 text-center text-sm text-body tabular-nums" role="cell">{{
+            v.index
+          }}</span>
+          <div class="flex min-w-0 items-center gap-3 px-4 py-2.5" role="cell">
+            <ol-avatar size="sm" [initials]="v.row.teacher.initials" [alt]="v.row.teacher.name" />
+            <a
+              class="truncate text-sm font-bold text-heading hover:underline"
+              [routerLink]="['/onluyenv4/lms-report', v.row.teacher.id]"
+              [title]="v.row.teacher.name"
+              >{{ v.row.teacher.name }}</a
+            >
+          </div>
+          @for (c of columns; track c.key) {
+            <!--
+              Số 0 để màu nhạt hơn: cả bảng toàn 0 thì mắt vẫn bắt được vài ô có
+              số, thay vì phải đọc từng dòng.
+            -->
+            <span
+              class="px-2 text-center text-sm tabular-nums"
+              role="cell"
+              [class]="v.row[c.key] ? 'font-semibold text-heading' : 'text-fg-disabled'"
+              >{{ v.row[c.key] }}</span
+            >
+          }
+          <div class="flex justify-center px-2" role="cell">
+            <ng-container *ngTemplateOutlet="actions; context: { $implicit: v.row }" />
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Khối hẹp: mỗi giáo viên một thẻ — bảng 6 cột không vuốt ngang được tử tế -->
+    <ul
+      class="flex flex-col gap-3 p-4 @[860px]:hidden"
+      aria-label="Thống kê học liệu số theo giáo viên"
+    >
+      @for (v of view(); track v.row.teacher.id) {
+        <li class="rounded-lg border border-default p-3">
+          <div class="flex items-center gap-3">
+            <span class="w-6 shrink-0 text-sm text-body tabular-nums">{{ v.index }}</span>
+            <ol-avatar size="sm" [initials]="v.row.teacher.initials" [alt]="v.row.teacher.name" />
+            <a
+              class="min-w-0 flex-1 truncate text-sm font-bold text-heading"
+              [routerLink]="['/onluyenv4/lms-report', v.row.teacher.id]"
+              >{{ v.row.teacher.name }}</a
+            >
+            <ng-container *ngTemplateOutlet="actions; context: { $implicit: v.row }" />
+          </div>
+          <dl class="mt-3 grid grid-cols-3 gap-2 text-center">
+            @for (c of columns; track c.key) {
+              <div class="rounded-md bg-neutral-secondary px-2 py-2">
+                <dt class="text-xs text-body-subtle">{{ c.label }}</dt>
+                <dd
+                  class="mt-0.5 text-base tabular-nums"
+                  [class]="v.row[c.key] ? 'font-bold text-heading' : 'text-fg-disabled'"
+                >
+                  {{ v.row[c.key] }}
+                </dd>
+              </div>
+            }
+          </dl>
+        </li>
+      }
+    </ul>
+
+    <!-- Chân bảng: tổng ba cột của MỌI dòng đang lọc + phân trang -->
+    <div
+      class="flex flex-col gap-3 border-t border-default bg-neutral-secondary-medium p-4 @[720px]:grid @[720px]:grid-cols-[1fr_auto] @[720px]:items-center @[720px]:p-5"
+    >
+      <p class="text-sm text-body">
+        {{ info() }} ·
+        <span class="font-semibold text-heading tabular-nums">{{ total().created }}</span> học liệu
+        · <span class="font-semibold text-heading tabular-nums">{{ total().school }}</span> cấp
+        trường ·
+        <span class="font-semibold text-heading tabular-nums">{{ total().department }}</span> cấp sở
+      </p>
+      <ol-pagination
+        [total]="rows().length"
+        [pageSize]="pageSize"
+        [showText]="false"
+        [pageIndex]="page()"
+        [currentPage]="page()"
+        (pageChange)="page.set($event)"
+      />
+    </div>
+  } @else {
+    <div class="px-5 py-10 text-center">
+      <p class="text-sm font-medium text-heading">Không có giáo viên nào</p>
+      <p class="mt-1 text-sm text-body-subtle">
+        Không có giáo viên nào khớp bộ lọc đang chọn. Thử bỏ bớt một tiêu chí.
+      </p>
+    </div>
+  }
+</section>
+
+<ng-template #actions let-row>
+  <ol-dropdown placement="bottom-end" menuClass="w-56">
+    <ol-button
+      trigger
+      color="secondary"
+      size="sm"
+      [iconOnly]="true"
+      [ariaLabel]="'Tác vụ với giáo viên ' + row.teacher.name"
+    >
+      <ol-icon name="solar:menu-dots-bold" size="sm" />
+    </ol-button>
+    <ol-dropdown-item
+      icon="solar:eye-linear"
+      label="Xem học liệu đã tạo"
+      [routerLink]="['/onluyenv4/lms-report', row.teacher.id]"
+    />
+    <ol-dropdown-item
+      icon="solar:download-minimalistic-linear"
+      label="Xuất báo cáo giáo viên"
+      (itemClick)="exportTeacher.emit(row)"
+    />
+  </ol-dropdown>
+</ng-template>

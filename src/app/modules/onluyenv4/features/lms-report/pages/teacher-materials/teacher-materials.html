@@ -1,0 +1,204 @@
+@let gv = teacher();
+
+@if (!gv) {
+  <app-page-state
+    state="empty"
+    emptyIcon="solar:users-group-rounded-bold-duotone"
+    emptyTitle="Không tìm thấy giáo viên"
+    emptyDescription="Mã giáo viên trên đường dẫn không có trong danh sách của trường."
+  />
+  <div class="mt-4 flex justify-center">
+    <ol-button color="secondary" routerLink="/onluyenv4/lms-report">
+      Về Báo cáo học liệu số
+    </ol-button>
+  </div>
+} @else {
+  <!--
+    Đầu màn theo ảnh thiết kế: một dòng "Danh sách … của giáo viên: <ai>".
+    Thiết kế chỉ ghi email; thêm TÊN phía trước vì email không đọc ra được là
+    thầy cô nào, mà đây là màn người quản trị mở từ một hàng tên trong bảng.
+  -->
+  <h2 class="text-base font-bold text-heading">
+    Danh sách học liệu số của giáo viên:
+    <span class="text-fg-brand">{{ gv.name }}</span>
+    <span class="ml-1 font-medium text-body-subtle">· {{ gv.email }}</span>
+  </h2>
+
+  <section
+    class="@container mt-3 overflow-hidden rounded-lg border border-default-medium bg-neutral-primary"
+  >
+    @if (materials().length) {
+      <!-- Khối rộng: bảng sáu cột như bản thiết kế -->
+      <div
+        class="hidden @[800px]:block"
+        role="table"
+        [attr.aria-label]="'Học liệu số của ' + gv.name"
+      >
+        <div
+          class="grid grid-cols-[4rem_minmax(0,1fr)_9rem_9rem_7rem_11rem] items-center border-b border-default bg-brand-softer text-xs font-semibold uppercase text-body"
+          role="row"
+        >
+          <span class="px-4 py-3.5 text-center" role="columnheader">STT</span>
+          <span class="px-4 py-3.5" role="columnheader">Học liệu số</span>
+          <span class="flex items-center justify-center gap-1.5 px-2 py-3.5" role="columnheader">
+            <ol-icon name="solar:diploma-linear" size="sm" />
+            Đã nộp sở
+          </span>
+          <span class="flex items-center justify-center gap-1.5 px-2 py-3.5" role="columnheader">
+            <ol-icon name="solar:verified-check-linear" size="sm" />
+            Nộp trường
+          </span>
+          <span class="flex items-center justify-center gap-1.5 px-2 py-3.5" role="columnheader">
+            <ol-icon name="solar:clock-circle-linear" size="sm" />
+            Số tiết
+          </span>
+          <span class="flex items-center justify-center gap-1.5 px-2 py-3.5" role="columnheader">
+            <ol-icon name="solar:tag-linear" size="sm" />
+            Tác vụ
+          </span>
+        </div>
+
+        @for (v of view(); track v.material.id) {
+          <div
+            class="grid min-h-13 grid-cols-[4rem_minmax(0,1fr)_9rem_9rem_7rem_11rem] items-center border-b border-default last:border-b-0"
+            role="row"
+          >
+            <span class="px-4 text-center text-sm text-body tabular-nums" role="cell">{{
+              v.index
+            }}</span>
+            <span
+              class="truncate px-4 py-2 text-sm font-bold text-heading"
+              role="cell"
+              [title]="v.material.title"
+              >{{ v.material.title }}</span
+            >
+            <span class="flex justify-center px-2" role="cell">
+              <ng-container
+                *ngTemplateOutlet="mark; context: { $implicit: v.material.department }"
+              />
+            </span>
+            <span class="flex justify-center px-2" role="cell">
+              <ng-container *ngTemplateOutlet="mark; context: { $implicit: v.material.school }" />
+            </span>
+            <span class="px-2 text-center text-sm text-heading tabular-nums" role="cell">{{
+              v.material.periods
+            }}</span>
+            <span class="flex justify-center px-2" role="cell">
+              <ol-button
+                color="ghost"
+                size="sm"
+                [routerLink]="['/onluyenv4/lms-report', gv.id, v.material.id]"
+                [ariaLabel]="'Xem học liệu ' + v.material.title"
+              >
+                <ol-icon leftIcon name="solar:eye-linear" size="sm" />
+                Xem học liệu
+              </ol-button>
+            </span>
+          </div>
+        }
+      </div>
+
+      <!-- Khối hẹp: mỗi học liệu một thẻ -->
+      <ul
+        class="flex flex-col gap-3 p-4 @[800px]:hidden"
+        [attr.aria-label]="'Học liệu số của ' + gv.name"
+      >
+        @for (v of view(); track v.material.id) {
+          <li class="rounded-lg border border-default p-3">
+            <div class="flex items-start gap-3">
+              <span class="w-6 shrink-0 text-sm text-body tabular-nums">{{ v.index }}</span>
+              <p class="min-w-0 flex-1 text-sm font-bold text-heading">{{ v.material.title }}</p>
+            </div>
+            <dl class="mt-2.5 grid grid-cols-3 gap-2 text-center">
+              <div class="rounded-md bg-neutral-secondary px-2 py-2">
+                <dt class="text-xs text-body-subtle">Đã nộp sở</dt>
+                <dd class="mt-0.5 flex justify-center">
+                  <ng-container
+                    *ngTemplateOutlet="mark; context: { $implicit: v.material.department }"
+                  />
+                </dd>
+              </div>
+              <div class="rounded-md bg-neutral-secondary px-2 py-2">
+                <dt class="text-xs text-body-subtle">Nộp trường</dt>
+                <dd class="mt-0.5 flex justify-center">
+                  <ng-container
+                    *ngTemplateOutlet="mark; context: { $implicit: v.material.school }"
+                  />
+                </dd>
+              </div>
+              <div class="rounded-md bg-neutral-secondary px-2 py-2">
+                <dt class="text-xs text-body-subtle">Số tiết</dt>
+                <dd class="mt-0.5 text-base font-bold text-heading tabular-nums">
+                  {{ v.material.periods }}
+                </dd>
+              </div>
+            </dl>
+            <ol-button
+              class="mt-2 block"
+              color="ghost"
+              size="sm"
+              [routerLink]="['/onluyenv4/lms-report', gv.id, v.material.id]"
+            >
+              <ol-icon leftIcon name="solar:eye-linear" size="sm" />
+              Xem học liệu
+            </ol-button>
+          </li>
+        }
+      </ul>
+
+      <!-- Chân bảng theo thiết kế: Số lượng xem · phân trang · "1–10 trong 11" -->
+      <div
+        class="flex flex-col gap-3 border-t border-default bg-neutral-secondary-medium p-4 @[720px]:flex-row @[720px]:items-center @[720px]:justify-between @[720px]:p-5"
+      >
+        <div class="flex items-center gap-2">
+          <span id="lms-page-size" class="shrink-0 text-sm text-body">Số lượng xem</span>
+          <ol-select
+            class="w-24"
+            ariaLabel="Số học liệu mỗi trang"
+            [options]="pageSizes"
+            [value]="pageSize()"
+            [searchable]="false"
+            [clearable]="false"
+            (valueChange)="setPageSize($event)"
+          />
+        </div>
+        <ol-pagination
+          [total]="materials().length"
+          [pageSize]="pageSize()"
+          [showText]="false"
+          [pageIndex]="page()"
+          [currentPage]="page()"
+          (pageChange)="page.set($event)"
+        />
+        <p class="whitespace-nowrap text-sm text-body tabular-nums @[720px]:text-right">
+          {{ info() }}
+        </p>
+      </div>
+    } @else {
+      <div class="px-5 py-10 text-center">
+        <p class="text-sm font-medium text-heading">Chưa có học liệu số nào</p>
+        <p class="mt-1 text-sm text-body-subtle">
+          {{ gv.name }} chưa biên soạn học liệu số nào trong niên khoá này.
+        </p>
+      </div>
+    }
+  </section>
+}
+
+<!--
+  Ô "Đã nộp sở" / "Nộp trường". Bản thiết kế để TRỐNG khi chưa nộp; ở đây dùng
+  dấu "—" thay vì bỏ trắng: ô trắng không phân biệt được "chưa nộp" với "thiếu
+  dữ liệu", mà hai thứ đó dẫn tới hai hành động khác hẳn nhau.
+-->
+<ng-template #mark let-on>
+  @if (on) {
+    <ol-icon
+      name="solar:check-circle-bold"
+      size="base"
+      class="text-fg-success-strong"
+      aria-label="Đã nộp"
+    />
+  } @else {
+    <span class="text-sm text-fg-disabled" aria-label="Chưa nộp">—</span>
+  }
+</ng-template>

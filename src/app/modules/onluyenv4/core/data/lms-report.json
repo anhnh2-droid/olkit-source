@@ -1,0 +1,4729 @@
+{
+  "school": {
+    "id": "THPT-NTT",
+    "name": "THPT Nguyễn Tất Thành"
+  },
+  "schoolYear": "2026 - 2027",
+  "grades": [
+    {
+      "id": "10",
+      "name": "Khối 10"
+    },
+    {
+      "id": "11",
+      "name": "Khối 11"
+    },
+    {
+      "id": "12",
+      "name": "Khối 12"
+    }
+  ],
+  "teachers": [
+    {
+      "id": "GV001",
+      "name": "Bùi Anh Tuấn",
+      "initials": "BT",
+      "email": "buianhtuan1@onluyen.vn"
+    },
+    {
+      "id": "GV002",
+      "name": "Chu Hoàng Long",
+      "initials": "CL",
+      "email": "chuhoanglong2@onluyen.vn"
+    },
+    {
+      "id": "GV003",
+      "name": "Chu Hồng Nhung",
+      "initials": "CN",
+      "email": "chuhongnhung3@onluyen.vn"
+    },
+    {
+      "id": "GV004",
+      "name": "Đặng Thuỳ Linh",
+      "initials": "ĐL",
+      "email": "dangthuylinh4@onluyen.vn"
+    },
+    {
+      "id": "GV005",
+      "name": "Đinh Quang Huy",
+      "initials": "ĐH",
+      "email": "dinhquanghuy5@onluyen.vn"
+    },
+    {
+      "id": "GV006",
+      "name": "Đỗ Minh Châu",
+      "initials": "ĐC",
+      "email": "dominhchau6@onluyen.vn"
+    },
+    {
+      "id": "GV007",
+      "name": "Hà Thu Trang",
+      "initials": "HT",
+      "email": "hathutrang7@onluyen.vn"
+    },
+    {
+      "id": "GV008",
+      "name": "Hoàng Văn Nam",
+      "initials": "HN",
+      "email": "hoangvannam8@onluyen.vn"
+    },
+    {
+      "id": "GV009",
+      "name": "Lê Bảo Anh",
+      "initials": "LA",
+      "email": "lebaoanh9@onluyen.vn"
+    },
+    {
+      "id": "GV010",
+      "name": "Lê Thị Ngọc Hà",
+      "initials": "LH",
+      "email": "lethingocha10@onluyen.vn"
+    },
+    {
+      "id": "GV011",
+      "name": "Lưu Đức Thắng",
+      "initials": "LT",
+      "email": "luuducthang11@onluyen.vn"
+    },
+    {
+      "id": "GV012",
+      "name": "Mai Phương Thảo",
+      "initials": "MT",
+      "email": "maiphuongthao12@onluyen.vn"
+    },
+    {
+      "id": "GV013",
+      "name": "Ngô Gia Bảo",
+      "initials": "NB",
+      "email": "ngogiabao13@onluyen.vn"
+    },
+    {
+      "id": "GV014",
+      "name": "Nguyễn Anh Sơn",
+      "initials": "NS",
+      "email": "nguyenanhson14@onluyen.vn"
+    },
+    {
+      "id": "GV015",
+      "name": "Nguyễn Thị Vân Anh",
+      "initials": "NA",
+      "email": "nguyenthivananh15@onluyen.vn"
+    },
+    {
+      "id": "GV016",
+      "name": "Phạm Hải Yến",
+      "initials": "PY",
+      "email": "phamhaiyen16@onluyen.vn"
+    },
+    {
+      "id": "GV017",
+      "name": "Phạm Quốc Khánh",
+      "initials": "PK",
+      "email": "phamquockhanh17@onluyen.vn"
+    },
+    {
+      "id": "GV018",
+      "name": "Phan Diễm Quỳnh",
+      "initials": "PQ",
+      "email": "phandiemquynh18@onluyen.vn"
+    },
+    {
+      "id": "GV019",
+      "name": "Trần Khánh Linh",
+      "initials": "TL",
+      "email": "trankhanhlinh19@onluyen.vn"
+    },
+    {
+      "id": "GV020",
+      "name": "Trần Nhật Minh",
+      "initials": "TM",
+      "email": "trannhatminh20@onluyen.vn"
+    },
+    {
+      "id": "GV021",
+      "name": "Trịnh Thu Hà",
+      "initials": "TH",
+      "email": "trinhthuha21@onluyen.vn"
+    },
+    {
+      "id": "GV022",
+      "name": "Vũ Đình Hiếu",
+      "initials": "VH",
+      "email": "vudinhhieu22@onluyen.vn"
+    },
+    {
+      "id": "GV023",
+      "name": "Vũ Ngọc Mai",
+      "initials": "VM",
+      "email": "vungocmai23@onluyen.vn"
+    },
+    {
+      "id": "GV024",
+      "name": "Vương Tuấn Kiệt",
+      "initials": "VK",
+      "email": "vuongtuankiet24@onluyen.vn"
+    }
+  ],
+  "materials": [
+    {
+      "id": "HL0001",
+      "teacherId": "GV001",
+      "subjectId": "TOANTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Mệnh đề và tập hợp (Lớp 12)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0002",
+      "teacherId": "GV001",
+      "subjectId": "TOANTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Mệnh đề và tập hợp (Lớp 12)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0003",
+      "teacherId": "GV002",
+      "subjectId": "VANTHPT",
+      "gradeId": "10",
+      "title": "Bài giảng điện tử: Truyện ngắn hiện đại (Lớp 10)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0004",
+      "teacherId": "GV002",
+      "subjectId": "VANTHPT",
+      "gradeId": "10",
+      "title": "Phiếu học tập: Truyện ngắn hiện đại (Lớp 10)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0005",
+      "teacherId": "GV002",
+      "subjectId": "VANTHPT",
+      "gradeId": "10",
+      "title": "Video bài giảng: Truyện ngắn hiện đại (Lớp 10)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0006",
+      "teacherId": "GV002",
+      "subjectId": "VANTHPT",
+      "gradeId": "10",
+      "title": "Đề luyện tập: Truyện ngắn hiện đại (Lớp 10)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0007",
+      "teacherId": "GV002",
+      "subjectId": "VANTHPT",
+      "gradeId": "10",
+      "title": "Bài giảng điện tử: Thơ Mới (Lớp 10)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0008",
+      "teacherId": "GV002",
+      "subjectId": "VANTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Truyện ngắn hiện đại (Lớp 11)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0009",
+      "teacherId": "GV002",
+      "subjectId": "VANTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Truyện ngắn hiện đại (Lớp 11)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0010",
+      "teacherId": "GV002",
+      "subjectId": "VANTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Truyện ngắn hiện đại (Lớp 11)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0011",
+      "teacherId": "GV002",
+      "subjectId": "VANTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Truyện ngắn hiện đại (Lớp 12)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0012",
+      "teacherId": "GV002",
+      "subjectId": "VANTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Truyện ngắn hiện đại (Lớp 12)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0013",
+      "teacherId": "GV002",
+      "subjectId": "VANTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Truyện ngắn hiện đại (Lớp 12)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0014",
+      "teacherId": "GV002",
+      "subjectId": "VANTHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Truyện ngắn hiện đại (Lớp 12)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0015",
+      "teacherId": "GV002",
+      "subjectId": "VANTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Thơ Mới (Lớp 12)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0016",
+      "teacherId": "GV002",
+      "subjectId": "VANTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Thơ Mới (Lớp 12)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0017",
+      "teacherId": "GV002",
+      "subjectId": "VANTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Thơ Mới (Lớp 12)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0018",
+      "teacherId": "GV003",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Tenses Review (Lớp 12)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0019",
+      "teacherId": "GV003",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Tenses Review (Lớp 12)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0020",
+      "teacherId": "GV003",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Tenses Review (Lớp 12)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0021",
+      "teacherId": "GV003",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Tenses Review (Lớp 12)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0022",
+      "teacherId": "GV003",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Passive Voice (Lớp 12)",
+      "periods": 2,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0023",
+      "teacherId": "GV003",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Passive Voice (Lớp 12)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0024",
+      "teacherId": "GV003",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Passive Voice (Lớp 12)",
+      "periods": 2,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0025",
+      "teacherId": "GV003",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Passive Voice (Lớp 12)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0026",
+      "teacherId": "GV003",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Reported Speech (Lớp 12)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0027",
+      "teacherId": "GV003",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Reported Speech (Lớp 12)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0028",
+      "teacherId": "GV003",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Reported Speech (Lớp 12)",
+      "periods": 2,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0029",
+      "teacherId": "GV003",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Reported Speech (Lớp 12)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0030",
+      "teacherId": "GV003",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Conditional Sentences (Lớp 12)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0031",
+      "teacherId": "GV003",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Conditional Sentences (Lớp 12)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0032",
+      "teacherId": "GV003",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Conditional Sentences (Lớp 12)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0033",
+      "teacherId": "GV003",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Conditional Sentences (Lớp 12)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0034",
+      "teacherId": "GV003",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Relative Clauses (Lớp 12)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0035",
+      "teacherId": "GV003",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Relative Clauses (Lớp 12)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0036",
+      "teacherId": "GV003",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Relative Clauses (Lớp 12)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0037",
+      "teacherId": "GV003",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Relative Clauses (Lớp 12)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0038",
+      "teacherId": "GV003",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Reading Skills (Lớp 12)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0039",
+      "teacherId": "GV003",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Reading Skills (Lớp 12)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0040",
+      "teacherId": "GV003",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Reading Skills (Lớp 12)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0041",
+      "teacherId": "GV003",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Reading Skills (Lớp 12)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0042",
+      "teacherId": "GV004",
+      "subjectId": "LYTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Động học chất điểm (Lớp 11)",
+      "periods": 1,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0043",
+      "teacherId": "GV004",
+      "subjectId": "LYTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Động học chất điểm (Lớp 11)",
+      "periods": 1,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0044",
+      "teacherId": "GV004",
+      "subjectId": "LYTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Động học chất điểm (Lớp 11)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0045",
+      "teacherId": "GV004",
+      "subjectId": "LYTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Động học chất điểm (Lớp 11)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0046",
+      "teacherId": "GV004",
+      "subjectId": "LYTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Định luật Newton (Lớp 11)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0047",
+      "teacherId": "GV004",
+      "subjectId": "LYTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Định luật Newton (Lớp 11)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0048",
+      "teacherId": "GV004",
+      "subjectId": "LYTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Định luật Newton (Lớp 11)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0049",
+      "teacherId": "GV004",
+      "subjectId": "LYTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Định luật Newton (Lớp 11)",
+      "periods": 2,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0050",
+      "teacherId": "GV004",
+      "subjectId": "LYTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Công và năng lượng (Lớp 11)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0051",
+      "teacherId": "GV004",
+      "subjectId": "LYTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Công và năng lượng (Lớp 11)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0052",
+      "teacherId": "GV004",
+      "subjectId": "LYTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Công và năng lượng (Lớp 11)",
+      "periods": 2,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0053",
+      "teacherId": "GV004",
+      "subjectId": "LYTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Công và năng lượng (Lớp 11)",
+      "periods": 2,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0054",
+      "teacherId": "GV004",
+      "subjectId": "LYTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Chất khí (Lớp 11)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0055",
+      "teacherId": "GV004",
+      "subjectId": "LYTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Chất khí (Lớp 11)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0056",
+      "teacherId": "GV004",
+      "subjectId": "LYTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Chất khí (Lớp 11)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0057",
+      "teacherId": "GV004",
+      "subjectId": "LYTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Chất khí (Lớp 11)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0058",
+      "teacherId": "GV004",
+      "subjectId": "LYTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Dao động cơ (Lớp 11)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0059",
+      "teacherId": "GV004",
+      "subjectId": "LYTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Dao động cơ (Lớp 11)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0060",
+      "teacherId": "GV004",
+      "subjectId": "LYTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Dao động cơ (Lớp 11)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0061",
+      "teacherId": "GV004",
+      "subjectId": "LYTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Dao động cơ (Lớp 11)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0062",
+      "teacherId": "GV005",
+      "subjectId": "HOATHPT",
+      "gradeId": "10",
+      "title": "Bài giảng điện tử: Cấu tạo nguyên tử (Lớp 10)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0063",
+      "teacherId": "GV005",
+      "subjectId": "HOATHPT",
+      "gradeId": "10",
+      "title": "Phiếu học tập: Cấu tạo nguyên tử (Lớp 10)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0064",
+      "teacherId": "GV005",
+      "subjectId": "HOATHPT",
+      "gradeId": "10",
+      "title": "Video bài giảng: Cấu tạo nguyên tử (Lớp 10)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0065",
+      "teacherId": "GV005",
+      "subjectId": "HOATHPT",
+      "gradeId": "10",
+      "title": "Đề luyện tập: Cấu tạo nguyên tử (Lớp 10)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0066",
+      "teacherId": "GV005",
+      "subjectId": "HOATHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Cấu tạo nguyên tử (Lớp 11)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0067",
+      "teacherId": "GV005",
+      "subjectId": "HOATHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Cấu tạo nguyên tử (Lớp 11)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0068",
+      "teacherId": "GV005",
+      "subjectId": "HOATHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Cấu tạo nguyên tử (Lớp 12)",
+      "periods": 1,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0069",
+      "teacherId": "GV005",
+      "subjectId": "HOATHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Cấu tạo nguyên tử (Lớp 12)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0070",
+      "teacherId": "GV005",
+      "subjectId": "HOATHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Cấu tạo nguyên tử (Lớp 12)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0071",
+      "teacherId": "GV005",
+      "subjectId": "HOATHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Cấu tạo nguyên tử (Lớp 12)",
+      "periods": 1,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0072",
+      "teacherId": "GV005",
+      "subjectId": "HOATHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Bảng tuần hoàn (Lớp 12)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0073",
+      "teacherId": "GV005",
+      "subjectId": "HOATHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Bảng tuần hoàn (Lớp 12)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0074",
+      "teacherId": "GV005",
+      "subjectId": "HOATHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Bảng tuần hoàn (Lớp 12)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0075",
+      "teacherId": "GV005",
+      "subjectId": "HOATHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Bảng tuần hoàn (Lớp 12)",
+      "periods": 1,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0076",
+      "teacherId": "GV005",
+      "subjectId": "HOATHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Liên kết hoá học (Lớp 12)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0077",
+      "teacherId": "GV005",
+      "subjectId": "HOATHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Liên kết hoá học (Lớp 12)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0078",
+      "teacherId": "GV005",
+      "subjectId": "HOATHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Liên kết hoá học (Lớp 12)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0079",
+      "teacherId": "GV005",
+      "subjectId": "HOATHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Liên kết hoá học (Lớp 12)",
+      "periods": 2,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0080",
+      "teacherId": "GV005",
+      "subjectId": "HOATHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Phản ứng oxi hoá – khử (Lớp 12)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0081",
+      "teacherId": "GV006",
+      "subjectId": "SINHTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Thành phần hoá học của tế bào (Lớp 11)",
+      "periods": 1,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0082",
+      "teacherId": "GV006",
+      "subjectId": "SINHTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Thành phần hoá học của tế bào (Lớp 11)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0083",
+      "teacherId": "GV006",
+      "subjectId": "SINHTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Thành phần hoá học của tế bào (Lớp 11)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0084",
+      "teacherId": "GV006",
+      "subjectId": "SINHTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Thành phần hoá học của tế bào (Lớp 11)",
+      "periods": 2,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0085",
+      "teacherId": "GV006",
+      "subjectId": "SINHTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Cấu trúc tế bào (Lớp 11)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0086",
+      "teacherId": "GV006",
+      "subjectId": "SINHTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Cấu trúc tế bào (Lớp 11)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0087",
+      "teacherId": "GV006",
+      "subjectId": "SINHTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Thành phần hoá học của tế bào (Lớp 12)",
+      "periods": 1,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0088",
+      "teacherId": "GV006",
+      "subjectId": "SINHTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Thành phần hoá học của tế bào (Lớp 12)",
+      "periods": 2,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0089",
+      "teacherId": "GV006",
+      "subjectId": "SINHTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Thành phần hoá học của tế bào (Lớp 12)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0090",
+      "teacherId": "GV006",
+      "subjectId": "SINHTHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Thành phần hoá học của tế bào (Lớp 12)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0091",
+      "teacherId": "GV006",
+      "subjectId": "SINHTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Cấu trúc tế bào (Lớp 12)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0092",
+      "teacherId": "GV006",
+      "subjectId": "SINHTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Cấu trúc tế bào (Lớp 12)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0093",
+      "teacherId": "GV006",
+      "subjectId": "SINHTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Cấu trúc tế bào (Lớp 12)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0094",
+      "teacherId": "GV006",
+      "subjectId": "SINHTHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Cấu trúc tế bào (Lớp 12)",
+      "periods": 2,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0095",
+      "teacherId": "GV006",
+      "subjectId": "SINHTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Chuyển hoá vật chất (Lớp 12)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0096",
+      "teacherId": "GV006",
+      "subjectId": "SINHTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Chuyển hoá vật chất (Lớp 12)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0097",
+      "teacherId": "GV006",
+      "subjectId": "SINHTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Chuyển hoá vật chất (Lớp 12)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0098",
+      "teacherId": "GV006",
+      "subjectId": "SINHTHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Chuyển hoá vật chất (Lớp 12)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0099",
+      "teacherId": "GV006",
+      "subjectId": "SINHTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Phân bào (Lớp 12)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0100",
+      "teacherId": "GV006",
+      "subjectId": "SINHTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Phân bào (Lớp 12)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0101",
+      "teacherId": "GV006",
+      "subjectId": "SINHTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Phân bào (Lớp 12)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0102",
+      "teacherId": "GV006",
+      "subjectId": "SINHTHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Phân bào (Lớp 12)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0103",
+      "teacherId": "GV006",
+      "subjectId": "SINHTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Di truyền Menđen (Lớp 12)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0104",
+      "teacherId": "GV006",
+      "subjectId": "SINHTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Di truyền Menđen (Lớp 12)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0105",
+      "teacherId": "GV006",
+      "subjectId": "SINHTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Di truyền Menđen (Lớp 12)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0106",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Văn minh cổ đại (Lớp 11)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0107",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Văn minh cổ đại (Lớp 11)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0108",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Văn minh cổ đại (Lớp 11)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0109",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Văn minh cổ đại (Lớp 11)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0110",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Cách mạng tư sản (Lớp 11)",
+      "periods": 1,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0111",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Cách mạng tư sản (Lớp 11)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0112",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Cách mạng tư sản (Lớp 11)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0113",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Cách mạng tư sản (Lớp 11)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0114",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Chiến tranh thế giới thứ nhất (Lớp 11)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0115",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Chiến tranh thế giới thứ nhất (Lớp 11)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0116",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Chiến tranh thế giới thứ nhất (Lớp 11)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0117",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Chiến tranh thế giới thứ nhất (Lớp 11)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0118",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Chiến tranh thế giới thứ hai (Lớp 11)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0119",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Chiến tranh thế giới thứ hai (Lớp 11)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0120",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Chiến tranh thế giới thứ hai (Lớp 11)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0121",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Chiến tranh thế giới thứ hai (Lớp 11)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0122",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Phong trào yêu nước đầu thế kỉ XX (Lớp 11)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0123",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Phong trào yêu nước đầu thế kỉ XX (Lớp 11)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0124",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Phong trào yêu nước đầu thế kỉ XX (Lớp 11)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0125",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Phong trào yêu nước đầu thế kỉ XX (Lớp 11)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0126",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Cách mạng tháng Tám (Lớp 11)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0127",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Cách mạng tháng Tám (Lớp 11)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0128",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Cách mạng tháng Tám (Lớp 11)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0129",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Cách mạng tháng Tám (Lớp 11)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0130",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Kháng chiến chống Pháp (Lớp 11)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0131",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Văn minh cổ đại (Lớp 12)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0132",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Văn minh cổ đại (Lớp 12)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0133",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Văn minh cổ đại (Lớp 12)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0134",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Văn minh cổ đại (Lớp 12)",
+      "periods": 1,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0135",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Cách mạng tư sản (Lớp 12)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0136",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Cách mạng tư sản (Lớp 12)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0137",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Cách mạng tư sản (Lớp 12)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0138",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Cách mạng tư sản (Lớp 12)",
+      "periods": 1,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0139",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Chiến tranh thế giới thứ nhất (Lớp 12)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0140",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Chiến tranh thế giới thứ nhất (Lớp 12)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0141",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Chiến tranh thế giới thứ nhất (Lớp 12)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0142",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Chiến tranh thế giới thứ nhất (Lớp 12)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0143",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Chiến tranh thế giới thứ hai (Lớp 12)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0144",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Chiến tranh thế giới thứ hai (Lớp 12)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0145",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Chiến tranh thế giới thứ hai (Lớp 12)",
+      "periods": 2,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0146",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Chiến tranh thế giới thứ hai (Lớp 12)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0147",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Phong trào yêu nước đầu thế kỉ XX (Lớp 12)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0148",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Phong trào yêu nước đầu thế kỉ XX (Lớp 12)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0149",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Phong trào yêu nước đầu thế kỉ XX (Lớp 12)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0150",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Phong trào yêu nước đầu thế kỉ XX (Lớp 12)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0151",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Cách mạng tháng Tám (Lớp 12)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0152",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Cách mạng tháng Tám (Lớp 12)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0153",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Cách mạng tháng Tám (Lớp 12)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0154",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Cách mạng tháng Tám (Lớp 12)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0155",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Kháng chiến chống Pháp (Lớp 12)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0156",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Kháng chiến chống Pháp (Lớp 12)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0157",
+      "teacherId": "GV007",
+      "subjectId": "SUTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Kháng chiến chống Pháp (Lớp 12)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0158",
+      "teacherId": "GV008",
+      "subjectId": "DIATHPT",
+      "gradeId": "10",
+      "title": "Bài giảng điện tử: Bản đồ và GIS (Lớp 10)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0159",
+      "teacherId": "GV008",
+      "subjectId": "DIATHPT",
+      "gradeId": "10",
+      "title": "Phiếu học tập: Bản đồ và GIS (Lớp 10)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0160",
+      "teacherId": "GV008",
+      "subjectId": "DIATHPT",
+      "gradeId": "10",
+      "title": "Video bài giảng: Bản đồ và GIS (Lớp 10)",
+      "periods": 1,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0161",
+      "teacherId": "GV008",
+      "subjectId": "DIATHPT",
+      "gradeId": "10",
+      "title": "Đề luyện tập: Bản đồ và GIS (Lớp 10)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0162",
+      "teacherId": "GV008",
+      "subjectId": "DIATHPT",
+      "gradeId": "10",
+      "title": "Bài giảng điện tử: Khí quyển (Lớp 10)",
+      "periods": 2,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0163",
+      "teacherId": "GV008",
+      "subjectId": "DIATHPT",
+      "gradeId": "10",
+      "title": "Phiếu học tập: Khí quyển (Lớp 10)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0164",
+      "teacherId": "GV008",
+      "subjectId": "DIATHPT",
+      "gradeId": "10",
+      "title": "Video bài giảng: Khí quyển (Lớp 10)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0165",
+      "teacherId": "GV008",
+      "subjectId": "DIATHPT",
+      "gradeId": "10",
+      "title": "Đề luyện tập: Khí quyển (Lớp 10)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0166",
+      "teacherId": "GV008",
+      "subjectId": "DIATHPT",
+      "gradeId": "10",
+      "title": "Bài giảng điện tử: Thuỷ quyển (Lớp 10)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0167",
+      "teacherId": "GV008",
+      "subjectId": "DIATHPT",
+      "gradeId": "10",
+      "title": "Phiếu học tập: Thuỷ quyển (Lớp 10)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0168",
+      "teacherId": "GV009",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Nền kinh tế và chủ thể kinh tế (Lớp 11)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0169",
+      "teacherId": "GV009",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Nền kinh tế và chủ thể kinh tế (Lớp 11)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0170",
+      "teacherId": "GV009",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Nền kinh tế và chủ thể kinh tế (Lớp 11)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0171",
+      "teacherId": "GV009",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Nền kinh tế và chủ thể kinh tế (Lớp 11)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0172",
+      "teacherId": "GV009",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Thị trường và giá cả (Lớp 11)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0173",
+      "teacherId": "GV009",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Thị trường và giá cả (Lớp 11)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0174",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "10",
+      "title": "Bài giảng điện tử: Lịch sử truyền thống quân đội (Lớp 10)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0175",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "10",
+      "title": "Phiếu học tập: Lịch sử truyền thống quân đội (Lớp 10)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0176",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "10",
+      "title": "Video bài giảng: Lịch sử truyền thống quân đội (Lớp 10)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0177",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "10",
+      "title": "Đề luyện tập: Lịch sử truyền thống quân đội (Lớp 10)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0178",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "10",
+      "title": "Bài giảng điện tử: Luật Nghĩa vụ quân sự (Lớp 10)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0179",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "10",
+      "title": "Phiếu học tập: Luật Nghĩa vụ quân sự (Lớp 10)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0180",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "10",
+      "title": "Video bài giảng: Luật Nghĩa vụ quân sự (Lớp 10)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0181",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "10",
+      "title": "Đề luyện tập: Luật Nghĩa vụ quân sự (Lớp 10)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0182",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "10",
+      "title": "Bài giảng điện tử: Phòng chống thiên tai (Lớp 10)",
+      "periods": 2,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0183",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "10",
+      "title": "Phiếu học tập: Phòng chống thiên tai (Lớp 10)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0184",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "10",
+      "title": "Video bài giảng: Phòng chống thiên tai (Lớp 10)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0185",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "10",
+      "title": "Đề luyện tập: Phòng chống thiên tai (Lớp 10)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0186",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "10",
+      "title": "Bài giảng điện tử: Kỹ năng băng bó cứu thương (Lớp 10)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0187",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "10",
+      "title": "Phiếu học tập: Kỹ năng băng bó cứu thương (Lớp 10)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0188",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "10",
+      "title": "Video bài giảng: Kỹ năng băng bó cứu thương (Lớp 10)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0189",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "10",
+      "title": "Đề luyện tập: Kỹ năng băng bó cứu thương (Lớp 10)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0190",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Lịch sử truyền thống quân đội (Lớp 11)",
+      "periods": 2,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0191",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Lịch sử truyền thống quân đội (Lớp 11)",
+      "periods": 2,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0192",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Lịch sử truyền thống quân đội (Lớp 11)",
+      "periods": 2,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0193",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Lịch sử truyền thống quân đội (Lớp 11)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0194",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Luật Nghĩa vụ quân sự (Lớp 11)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0195",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Luật Nghĩa vụ quân sự (Lớp 11)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0196",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Luật Nghĩa vụ quân sự (Lớp 11)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0197",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Luật Nghĩa vụ quân sự (Lớp 11)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0198",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Phòng chống thiên tai (Lớp 11)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0199",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Phòng chống thiên tai (Lớp 11)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0200",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Phòng chống thiên tai (Lớp 11)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0201",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Lịch sử truyền thống quân đội (Lớp 12)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0202",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Lịch sử truyền thống quân đội (Lớp 12)",
+      "periods": 1,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0203",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Lịch sử truyền thống quân đội (Lớp 12)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0204",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Lịch sử truyền thống quân đội (Lớp 12)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0205",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Luật Nghĩa vụ quân sự (Lớp 12)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0206",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Luật Nghĩa vụ quân sự (Lớp 12)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0207",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Luật Nghĩa vụ quân sự (Lớp 12)",
+      "periods": 2,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0208",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Luật Nghĩa vụ quân sự (Lớp 12)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0209",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Phòng chống thiên tai (Lớp 12)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0210",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Phòng chống thiên tai (Lớp 12)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0211",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Phòng chống thiên tai (Lớp 12)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0212",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Phòng chống thiên tai (Lớp 12)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0213",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Kỹ năng băng bó cứu thương (Lớp 12)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0214",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Kỹ năng băng bó cứu thương (Lớp 12)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0215",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Kỹ năng băng bó cứu thương (Lớp 12)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0216",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Kỹ năng băng bó cứu thương (Lớp 12)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0217",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Đội ngũ từng người (Lớp 12)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0218",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Đội ngũ từng người (Lớp 12)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0219",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Đội ngũ từng người (Lớp 12)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0220",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Đội ngũ từng người (Lớp 12)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0221",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Điều lệnh đội ngũ (Lớp 12)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0222",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Điều lệnh đội ngũ (Lớp 12)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0223",
+      "teacherId": "GV010",
+      "subjectId": "QPANTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Điều lệnh đội ngũ (Lớp 12)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0224",
+      "teacherId": "GV011",
+      "subjectId": "CNTHPT",
+      "gradeId": "10",
+      "title": "Bài giảng điện tử: Vẽ kỹ thuật (Lớp 10)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0225",
+      "teacherId": "GV011",
+      "subjectId": "CNTHPT",
+      "gradeId": "10",
+      "title": "Phiếu học tập: Vẽ kỹ thuật (Lớp 10)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0226",
+      "teacherId": "GV011",
+      "subjectId": "CNTHPT",
+      "gradeId": "10",
+      "title": "Video bài giảng: Vẽ kỹ thuật (Lớp 10)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0227",
+      "teacherId": "GV011",
+      "subjectId": "CNTHPT",
+      "gradeId": "10",
+      "title": "Đề luyện tập: Vẽ kỹ thuật (Lớp 10)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0228",
+      "teacherId": "GV011",
+      "subjectId": "CNTHPT",
+      "gradeId": "10",
+      "title": "Bài giảng điện tử: Cơ khí chế tạo (Lớp 10)",
+      "periods": 2,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0229",
+      "teacherId": "GV011",
+      "subjectId": "CNTHPT",
+      "gradeId": "10",
+      "title": "Phiếu học tập: Cơ khí chế tạo (Lớp 10)",
+      "periods": 2,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0230",
+      "teacherId": "GV011",
+      "subjectId": "CNTHPT",
+      "gradeId": "10",
+      "title": "Video bài giảng: Cơ khí chế tạo (Lớp 10)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0231",
+      "teacherId": "GV011",
+      "subjectId": "CNTHPT",
+      "gradeId": "10",
+      "title": "Đề luyện tập: Cơ khí chế tạo (Lớp 10)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0232",
+      "teacherId": "GV011",
+      "subjectId": "CNTHPT",
+      "gradeId": "10",
+      "title": "Bài giảng điện tử: Động cơ đốt trong (Lớp 10)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0233",
+      "teacherId": "GV011",
+      "subjectId": "CNTHPT",
+      "gradeId": "10",
+      "title": "Phiếu học tập: Động cơ đốt trong (Lớp 10)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0234",
+      "teacherId": "GV011",
+      "subjectId": "CNTHPT",
+      "gradeId": "10",
+      "title": "Video bài giảng: Động cơ đốt trong (Lớp 10)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0235",
+      "teacherId": "GV011",
+      "subjectId": "CNTHPT",
+      "gradeId": "10",
+      "title": "Đề luyện tập: Động cơ đốt trong (Lớp 10)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0236",
+      "teacherId": "GV011",
+      "subjectId": "CNTHPT",
+      "gradeId": "10",
+      "title": "Bài giảng điện tử: Kỹ thuật điện (Lớp 10)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0237",
+      "teacherId": "GV011",
+      "subjectId": "CNTHPT",
+      "gradeId": "10",
+      "title": "Phiếu học tập: Kỹ thuật điện (Lớp 10)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0238",
+      "teacherId": "GV011",
+      "subjectId": "CNTHPT",
+      "gradeId": "10",
+      "title": "Video bài giảng: Kỹ thuật điện (Lớp 10)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0239",
+      "teacherId": "GV011",
+      "subjectId": "CNTHPT",
+      "gradeId": "10",
+      "title": "Đề luyện tập: Kỹ thuật điện (Lớp 10)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0240",
+      "teacherId": "GV011",
+      "subjectId": "CNTHPT",
+      "gradeId": "10",
+      "title": "Bài giảng điện tử: Điện tử cơ bản (Lớp 10)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0241",
+      "teacherId": "GV011",
+      "subjectId": "CNTHPT",
+      "gradeId": "10",
+      "title": "Phiếu học tập: Điện tử cơ bản (Lớp 10)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0242",
+      "teacherId": "GV011",
+      "subjectId": "CNTHPT",
+      "gradeId": "10",
+      "title": "Video bài giảng: Điện tử cơ bản (Lớp 10)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0243",
+      "teacherId": "GV011",
+      "subjectId": "CNTHPT",
+      "gradeId": "10",
+      "title": "Đề luyện tập: Điện tử cơ bản (Lớp 10)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0244",
+      "teacherId": "GV011",
+      "subjectId": "CNTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Vẽ kỹ thuật (Lớp 12)",
+      "periods": 1,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0245",
+      "teacherId": "GV011",
+      "subjectId": "CNTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Vẽ kỹ thuật (Lớp 12)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0246",
+      "teacherId": "GV011",
+      "subjectId": "CNTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Vẽ kỹ thuật (Lớp 12)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0247",
+      "teacherId": "GV011",
+      "subjectId": "CNTHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Vẽ kỹ thuật (Lớp 12)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0248",
+      "teacherId": "GV012",
+      "subjectId": "TINTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Máy tính và xã hội tri thức (Lớp 11)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0249",
+      "teacherId": "GV013",
+      "subjectId": "TOANTHPT",
+      "gradeId": "10",
+      "title": "Bài giảng điện tử: Mệnh đề và tập hợp (Lớp 10)",
+      "periods": 1,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0250",
+      "teacherId": "GV013",
+      "subjectId": "TOANTHPT",
+      "gradeId": "10",
+      "title": "Phiếu học tập: Mệnh đề và tập hợp (Lớp 10)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0251",
+      "teacherId": "GV013",
+      "subjectId": "TOANTHPT",
+      "gradeId": "10",
+      "title": "Video bài giảng: Mệnh đề và tập hợp (Lớp 10)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0252",
+      "teacherId": "GV013",
+      "subjectId": "TOANTHPT",
+      "gradeId": "10",
+      "title": "Đề luyện tập: Mệnh đề và tập hợp (Lớp 10)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0253",
+      "teacherId": "GV013",
+      "subjectId": "TOANTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Mệnh đề và tập hợp (Lớp 12)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0254",
+      "teacherId": "GV014",
+      "subjectId": "VANTHPT",
+      "gradeId": "10",
+      "title": "Bài giảng điện tử: Truyện ngắn hiện đại (Lớp 10)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0255",
+      "teacherId": "GV014",
+      "subjectId": "VANTHPT",
+      "gradeId": "10",
+      "title": "Phiếu học tập: Truyện ngắn hiện đại (Lớp 10)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0256",
+      "teacherId": "GV014",
+      "subjectId": "VANTHPT",
+      "gradeId": "10",
+      "title": "Video bài giảng: Truyện ngắn hiện đại (Lớp 10)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0257",
+      "teacherId": "GV014",
+      "subjectId": "VANTHPT",
+      "gradeId": "10",
+      "title": "Đề luyện tập: Truyện ngắn hiện đại (Lớp 10)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0258",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Tenses Review (Lớp 11)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0259",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Tenses Review (Lớp 11)",
+      "periods": 2,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0260",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Tenses Review (Lớp 11)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0261",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Tenses Review (Lớp 11)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0262",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Passive Voice (Lớp 11)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0263",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Passive Voice (Lớp 11)",
+      "periods": 2,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0264",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Passive Voice (Lớp 11)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0265",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Passive Voice (Lớp 11)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0266",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Reported Speech (Lớp 11)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0267",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Reported Speech (Lớp 11)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0268",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Reported Speech (Lớp 11)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0269",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Reported Speech (Lớp 11)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0270",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Conditional Sentences (Lớp 11)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0271",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Conditional Sentences (Lớp 11)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0272",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Conditional Sentences (Lớp 11)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0273",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Conditional Sentences (Lớp 11)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0274",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Relative Clauses (Lớp 11)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0275",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Relative Clauses (Lớp 11)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0276",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Relative Clauses (Lớp 11)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0277",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Relative Clauses (Lớp 11)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0278",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Reading Skills (Lớp 11)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0279",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Reading Skills (Lớp 11)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0280",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Tenses Review (Lớp 12)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0281",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Tenses Review (Lớp 12)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0282",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Tenses Review (Lớp 12)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0283",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Tenses Review (Lớp 12)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0284",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Passive Voice (Lớp 12)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0285",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Passive Voice (Lớp 12)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0286",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Passive Voice (Lớp 12)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0287",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Passive Voice (Lớp 12)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0288",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Reported Speech (Lớp 12)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0289",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Reported Speech (Lớp 12)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0290",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Reported Speech (Lớp 12)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0291",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Reported Speech (Lớp 12)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0292",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Conditional Sentences (Lớp 12)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0293",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Conditional Sentences (Lớp 12)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0294",
+      "teacherId": "GV015",
+      "subjectId": "ANHTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Conditional Sentences (Lớp 12)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0295",
+      "teacherId": "GV016",
+      "subjectId": "LYTHPT",
+      "gradeId": "10",
+      "title": "Bài giảng điện tử: Động học chất điểm (Lớp 10)",
+      "periods": 1,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0296",
+      "teacherId": "GV016",
+      "subjectId": "LYTHPT",
+      "gradeId": "10",
+      "title": "Phiếu học tập: Động học chất điểm (Lớp 10)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0297",
+      "teacherId": "GV016",
+      "subjectId": "LYTHPT",
+      "gradeId": "10",
+      "title": "Video bài giảng: Động học chất điểm (Lớp 10)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0298",
+      "teacherId": "GV016",
+      "subjectId": "LYTHPT",
+      "gradeId": "10",
+      "title": "Đề luyện tập: Động học chất điểm (Lớp 10)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0299",
+      "teacherId": "GV016",
+      "subjectId": "LYTHPT",
+      "gradeId": "10",
+      "title": "Bài giảng điện tử: Định luật Newton (Lớp 10)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0300",
+      "teacherId": "GV016",
+      "subjectId": "LYTHPT",
+      "gradeId": "10",
+      "title": "Phiếu học tập: Định luật Newton (Lớp 10)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0301",
+      "teacherId": "GV016",
+      "subjectId": "LYTHPT",
+      "gradeId": "10",
+      "title": "Video bài giảng: Định luật Newton (Lớp 10)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0302",
+      "teacherId": "GV017",
+      "subjectId": "HOATHPT",
+      "gradeId": "10",
+      "title": "Bài giảng điện tử: Cấu tạo nguyên tử (Lớp 10)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0303",
+      "teacherId": "GV017",
+      "subjectId": "HOATHPT",
+      "gradeId": "10",
+      "title": "Phiếu học tập: Cấu tạo nguyên tử (Lớp 10)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0304",
+      "teacherId": "GV017",
+      "subjectId": "HOATHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Cấu tạo nguyên tử (Lớp 12)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0305",
+      "teacherId": "GV017",
+      "subjectId": "HOATHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Cấu tạo nguyên tử (Lớp 12)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0306",
+      "teacherId": "GV017",
+      "subjectId": "HOATHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Cấu tạo nguyên tử (Lớp 12)",
+      "periods": 2,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0307",
+      "teacherId": "GV018",
+      "subjectId": "SINHTHPT",
+      "gradeId": "10",
+      "title": "Bài giảng điện tử: Thành phần hoá học của tế bào (Lớp 10)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0308",
+      "teacherId": "GV018",
+      "subjectId": "SINHTHPT",
+      "gradeId": "10",
+      "title": "Phiếu học tập: Thành phần hoá học của tế bào (Lớp 10)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0309",
+      "teacherId": "GV018",
+      "subjectId": "SINHTHPT",
+      "gradeId": "10",
+      "title": "Video bài giảng: Thành phần hoá học của tế bào (Lớp 10)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0310",
+      "teacherId": "GV018",
+      "subjectId": "SINHTHPT",
+      "gradeId": "10",
+      "title": "Đề luyện tập: Thành phần hoá học của tế bào (Lớp 10)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0311",
+      "teacherId": "GV018",
+      "subjectId": "SINHTHPT",
+      "gradeId": "10",
+      "title": "Bài giảng điện tử: Cấu trúc tế bào (Lớp 10)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0312",
+      "teacherId": "GV018",
+      "subjectId": "SINHTHPT",
+      "gradeId": "10",
+      "title": "Phiếu học tập: Cấu trúc tế bào (Lớp 10)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0313",
+      "teacherId": "GV018",
+      "subjectId": "SINHTHPT",
+      "gradeId": "10",
+      "title": "Video bài giảng: Cấu trúc tế bào (Lớp 10)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0314",
+      "teacherId": "GV018",
+      "subjectId": "SINHTHPT",
+      "gradeId": "10",
+      "title": "Đề luyện tập: Cấu trúc tế bào (Lớp 10)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0315",
+      "teacherId": "GV018",
+      "subjectId": "SINHTHPT",
+      "gradeId": "10",
+      "title": "Bài giảng điện tử: Chuyển hoá vật chất (Lớp 10)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0316",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "10",
+      "title": "Bài giảng điện tử: Văn minh cổ đại (Lớp 10)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0317",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "10",
+      "title": "Phiếu học tập: Văn minh cổ đại (Lớp 10)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0318",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "10",
+      "title": "Video bài giảng: Văn minh cổ đại (Lớp 10)",
+      "periods": 1,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0319",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "10",
+      "title": "Đề luyện tập: Văn minh cổ đại (Lớp 10)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0320",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "10",
+      "title": "Bài giảng điện tử: Cách mạng tư sản (Lớp 10)",
+      "periods": 2,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0321",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "10",
+      "title": "Phiếu học tập: Cách mạng tư sản (Lớp 10)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0322",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "10",
+      "title": "Video bài giảng: Cách mạng tư sản (Lớp 10)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0323",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "10",
+      "title": "Đề luyện tập: Cách mạng tư sản (Lớp 10)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0324",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "10",
+      "title": "Bài giảng điện tử: Chiến tranh thế giới thứ nhất (Lớp 10)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0325",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "10",
+      "title": "Phiếu học tập: Chiến tranh thế giới thứ nhất (Lớp 10)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0326",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "10",
+      "title": "Video bài giảng: Chiến tranh thế giới thứ nhất (Lớp 10)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0327",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "10",
+      "title": "Đề luyện tập: Chiến tranh thế giới thứ nhất (Lớp 10)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0328",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "10",
+      "title": "Bài giảng điện tử: Chiến tranh thế giới thứ hai (Lớp 10)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0329",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "10",
+      "title": "Phiếu học tập: Chiến tranh thế giới thứ hai (Lớp 10)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0330",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "10",
+      "title": "Video bài giảng: Chiến tranh thế giới thứ hai (Lớp 10)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0331",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "10",
+      "title": "Đề luyện tập: Chiến tranh thế giới thứ hai (Lớp 10)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0332",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Văn minh cổ đại (Lớp 11)",
+      "periods": 1,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0333",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Văn minh cổ đại (Lớp 11)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0334",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Văn minh cổ đại (Lớp 11)",
+      "periods": 1,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0335",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Văn minh cổ đại (Lớp 11)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0336",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Cách mạng tư sản (Lớp 11)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0337",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Cách mạng tư sản (Lớp 11)",
+      "periods": 2,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0338",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Cách mạng tư sản (Lớp 11)",
+      "periods": 2,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0339",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Cách mạng tư sản (Lớp 11)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0340",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Chiến tranh thế giới thứ nhất (Lớp 11)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0341",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Chiến tranh thế giới thứ nhất (Lớp 11)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0342",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Chiến tranh thế giới thứ nhất (Lớp 11)",
+      "periods": 2,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0343",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Chiến tranh thế giới thứ nhất (Lớp 11)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0344",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Chiến tranh thế giới thứ hai (Lớp 11)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0345",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Chiến tranh thế giới thứ hai (Lớp 11)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0346",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Chiến tranh thế giới thứ hai (Lớp 11)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0347",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Chiến tranh thế giới thứ hai (Lớp 11)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0348",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Phong trào yêu nước đầu thế kỉ XX (Lớp 11)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0349",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Văn minh cổ đại (Lớp 12)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0350",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Văn minh cổ đại (Lớp 12)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0351",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Văn minh cổ đại (Lớp 12)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0352",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Văn minh cổ đại (Lớp 12)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0353",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Cách mạng tư sản (Lớp 12)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0354",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Cách mạng tư sản (Lớp 12)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0355",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Cách mạng tư sản (Lớp 12)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0356",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Cách mạng tư sản (Lớp 12)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0357",
+      "teacherId": "GV019",
+      "subjectId": "SUTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Chiến tranh thế giới thứ nhất (Lớp 12)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0358",
+      "teacherId": "GV020",
+      "subjectId": "DIATHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Bản đồ và GIS (Lớp 12)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0359",
+      "teacherId": "GV020",
+      "subjectId": "DIATHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Bản đồ và GIS (Lớp 12)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0360",
+      "teacherId": "GV021",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Nền kinh tế và chủ thể kinh tế (Lớp 11)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0361",
+      "teacherId": "GV021",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Nền kinh tế và chủ thể kinh tế (Lớp 11)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0362",
+      "teacherId": "GV021",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Nền kinh tế và chủ thể kinh tế (Lớp 11)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0363",
+      "teacherId": "GV021",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Nền kinh tế và chủ thể kinh tế (Lớp 11)",
+      "periods": 1,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0364",
+      "teacherId": "GV021",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Thị trường và giá cả (Lớp 11)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0365",
+      "teacherId": "GV021",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Thị trường và giá cả (Lớp 11)",
+      "periods": 1,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0366",
+      "teacherId": "GV021",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Thị trường và giá cả (Lớp 11)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0367",
+      "teacherId": "GV021",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Thị trường và giá cả (Lớp 11)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0368",
+      "teacherId": "GV021",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Ngân sách nhà nước (Lớp 11)",
+      "periods": 1,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0369",
+      "teacherId": "GV021",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Ngân sách nhà nước (Lớp 11)",
+      "periods": 1,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0370",
+      "teacherId": "GV021",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Ngân sách nhà nước (Lớp 11)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0371",
+      "teacherId": "GV021",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Ngân sách nhà nước (Lớp 11)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0372",
+      "teacherId": "GV021",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Tín dụng và ngân hàng (Lớp 11)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0373",
+      "teacherId": "GV021",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Tín dụng và ngân hàng (Lớp 11)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0374",
+      "teacherId": "GV021",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Tín dụng và ngân hàng (Lớp 11)",
+      "periods": 2,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0375",
+      "teacherId": "GV021",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Tín dụng và ngân hàng (Lớp 11)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0376",
+      "teacherId": "GV021",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Lập kế hoạch tài chính (Lớp 11)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0377",
+      "teacherId": "GV021",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Lập kế hoạch tài chính (Lớp 11)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0378",
+      "teacherId": "GV021",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Lập kế hoạch tài chính (Lớp 11)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0379",
+      "teacherId": "GV021",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Lập kế hoạch tài chính (Lớp 11)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0380",
+      "teacherId": "GV021",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Sản xuất kinh doanh (Lớp 11)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0381",
+      "teacherId": "GV021",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Sản xuất kinh doanh (Lớp 11)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0382",
+      "teacherId": "GV021",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Sản xuất kinh doanh (Lớp 11)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0383",
+      "teacherId": "GV021",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Sản xuất kinh doanh (Lớp 11)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0384",
+      "teacherId": "GV021",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Hiến pháp (Lớp 11)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0385",
+      "teacherId": "GV021",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Nền kinh tế và chủ thể kinh tế (Lớp 12)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0386",
+      "teacherId": "GV021",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Nền kinh tế và chủ thể kinh tế (Lớp 12)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0387",
+      "teacherId": "GV021",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Nền kinh tế và chủ thể kinh tế (Lớp 12)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0388",
+      "teacherId": "GV021",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Nền kinh tế và chủ thể kinh tế (Lớp 12)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0389",
+      "teacherId": "GV021",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Thị trường và giá cả (Lớp 12)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0390",
+      "teacherId": "GV021",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Thị trường và giá cả (Lớp 12)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0391",
+      "teacherId": "GV021",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Thị trường và giá cả (Lớp 12)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0392",
+      "teacherId": "GV021",
+      "subjectId": "KTPLTHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Thị trường và giá cả (Lớp 12)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0393",
+      "teacherId": "GV022",
+      "subjectId": "QPANTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Lịch sử truyền thống quân đội (Lớp 11)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0394",
+      "teacherId": "GV022",
+      "subjectId": "QPANTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Lịch sử truyền thống quân đội (Lớp 11)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0395",
+      "teacherId": "GV022",
+      "subjectId": "QPANTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Lịch sử truyền thống quân đội (Lớp 11)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0396",
+      "teacherId": "GV022",
+      "subjectId": "QPANTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Lịch sử truyền thống quân đội (Lớp 11)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0397",
+      "teacherId": "GV022",
+      "subjectId": "QPANTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Luật Nghĩa vụ quân sự (Lớp 11)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0398",
+      "teacherId": "GV022",
+      "subjectId": "QPANTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Luật Nghĩa vụ quân sự (Lớp 11)",
+      "periods": 1,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0399",
+      "teacherId": "GV022",
+      "subjectId": "QPANTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Luật Nghĩa vụ quân sự (Lớp 11)",
+      "periods": 1,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0400",
+      "teacherId": "GV022",
+      "subjectId": "QPANTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Luật Nghĩa vụ quân sự (Lớp 11)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0401",
+      "teacherId": "GV022",
+      "subjectId": "QPANTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Phòng chống thiên tai (Lớp 11)",
+      "periods": 2,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0402",
+      "teacherId": "GV022",
+      "subjectId": "QPANTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Phòng chống thiên tai (Lớp 11)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0403",
+      "teacherId": "GV022",
+      "subjectId": "QPANTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Phòng chống thiên tai (Lớp 11)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0404",
+      "teacherId": "GV022",
+      "subjectId": "QPANTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Phòng chống thiên tai (Lớp 11)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0405",
+      "teacherId": "GV022",
+      "subjectId": "QPANTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Kỹ năng băng bó cứu thương (Lớp 11)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0406",
+      "teacherId": "GV022",
+      "subjectId": "QPANTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Kỹ năng băng bó cứu thương (Lớp 11)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0407",
+      "teacherId": "GV022",
+      "subjectId": "QPANTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Kỹ năng băng bó cứu thương (Lớp 11)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0408",
+      "teacherId": "GV022",
+      "subjectId": "QPANTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Kỹ năng băng bó cứu thương (Lớp 11)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0409",
+      "teacherId": "GV022",
+      "subjectId": "QPANTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Đội ngũ từng người (Lớp 11)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0410",
+      "teacherId": "GV022",
+      "subjectId": "QPANTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Lịch sử truyền thống quân đội (Lớp 12)",
+      "periods": 2,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0411",
+      "teacherId": "GV022",
+      "subjectId": "QPANTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Lịch sử truyền thống quân đội (Lớp 12)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0412",
+      "teacherId": "GV022",
+      "subjectId": "QPANTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Lịch sử truyền thống quân đội (Lớp 12)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0413",
+      "teacherId": "GV022",
+      "subjectId": "QPANTHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Lịch sử truyền thống quân đội (Lớp 12)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0414",
+      "teacherId": "GV022",
+      "subjectId": "QPANTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Luật Nghĩa vụ quân sự (Lớp 12)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0415",
+      "teacherId": "GV022",
+      "subjectId": "QPANTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Luật Nghĩa vụ quân sự (Lớp 12)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0416",
+      "teacherId": "GV022",
+      "subjectId": "QPANTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Luật Nghĩa vụ quân sự (Lớp 12)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0417",
+      "teacherId": "GV022",
+      "subjectId": "QPANTHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Luật Nghĩa vụ quân sự (Lớp 12)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0418",
+      "teacherId": "GV022",
+      "subjectId": "QPANTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Phòng chống thiên tai (Lớp 12)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0419",
+      "teacherId": "GV022",
+      "subjectId": "QPANTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Phòng chống thiên tai (Lớp 12)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0420",
+      "teacherId": "GV022",
+      "subjectId": "QPANTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Phòng chống thiên tai (Lớp 12)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0421",
+      "teacherId": "GV023",
+      "subjectId": "CNTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Vẽ kỹ thuật (Lớp 12)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0422",
+      "teacherId": "GV023",
+      "subjectId": "CNTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Vẽ kỹ thuật (Lớp 12)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0423",
+      "teacherId": "GV023",
+      "subjectId": "CNTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Vẽ kỹ thuật (Lớp 12)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0424",
+      "teacherId": "GV023",
+      "subjectId": "CNTHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Vẽ kỹ thuật (Lớp 12)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0425",
+      "teacherId": "GV023",
+      "subjectId": "CNTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Cơ khí chế tạo (Lớp 12)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0426",
+      "teacherId": "GV023",
+      "subjectId": "CNTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Cơ khí chế tạo (Lớp 12)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0427",
+      "teacherId": "GV023",
+      "subjectId": "CNTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Cơ khí chế tạo (Lớp 12)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0428",
+      "teacherId": "GV023",
+      "subjectId": "CNTHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Cơ khí chế tạo (Lớp 12)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0429",
+      "teacherId": "GV023",
+      "subjectId": "CNTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Động cơ đốt trong (Lớp 12)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0430",
+      "teacherId": "GV023",
+      "subjectId": "CNTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Động cơ đốt trong (Lớp 12)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0431",
+      "teacherId": "GV023",
+      "subjectId": "CNTHPT",
+      "gradeId": "12",
+      "title": "Video bài giảng: Động cơ đốt trong (Lớp 12)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0432",
+      "teacherId": "GV023",
+      "subjectId": "CNTHPT",
+      "gradeId": "12",
+      "title": "Đề luyện tập: Động cơ đốt trong (Lớp 12)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0433",
+      "teacherId": "GV023",
+      "subjectId": "CNTHPT",
+      "gradeId": "12",
+      "title": "Bài giảng điện tử: Kỹ thuật điện (Lớp 12)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0434",
+      "teacherId": "GV023",
+      "subjectId": "CNTHPT",
+      "gradeId": "12",
+      "title": "Phiếu học tập: Kỹ thuật điện (Lớp 12)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0435",
+      "teacherId": "GV024",
+      "subjectId": "TINTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Máy tính và xã hội tri thức (Lớp 11)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0436",
+      "teacherId": "GV024",
+      "subjectId": "TINTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Máy tính và xã hội tri thức (Lớp 11)",
+      "periods": 1,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0437",
+      "teacherId": "GV024",
+      "subjectId": "TINTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Máy tính và xã hội tri thức (Lớp 11)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0438",
+      "teacherId": "GV024",
+      "subjectId": "TINTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Máy tính và xã hội tri thức (Lớp 11)",
+      "periods": 3,
+      "school": true,
+      "department": true
+    },
+    {
+      "id": "HL0439",
+      "teacherId": "GV024",
+      "subjectId": "TINTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Mạng máy tính (Lớp 11)",
+      "periods": 3,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0440",
+      "teacherId": "GV024",
+      "subjectId": "TINTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Mạng máy tính (Lớp 11)",
+      "periods": 1,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0441",
+      "teacherId": "GV024",
+      "subjectId": "TINTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Mạng máy tính (Lớp 11)",
+      "periods": 2,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0442",
+      "teacherId": "GV024",
+      "subjectId": "TINTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Mạng máy tính (Lớp 11)",
+      "periods": 2,
+      "school": true,
+      "department": false
+    },
+    {
+      "id": "HL0443",
+      "teacherId": "GV024",
+      "subjectId": "TINTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Hệ điều hành (Lớp 11)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0444",
+      "teacherId": "GV024",
+      "subjectId": "TINTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Hệ điều hành (Lớp 11)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0445",
+      "teacherId": "GV024",
+      "subjectId": "TINTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Hệ điều hành (Lớp 11)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0446",
+      "teacherId": "GV024",
+      "subjectId": "TINTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Hệ điều hành (Lớp 11)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0447",
+      "teacherId": "GV024",
+      "subjectId": "TINTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Soạn thảo văn bản (Lớp 11)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0448",
+      "teacherId": "GV024",
+      "subjectId": "TINTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Soạn thảo văn bản (Lớp 11)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0449",
+      "teacherId": "GV024",
+      "subjectId": "TINTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Soạn thảo văn bản (Lớp 11)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0450",
+      "teacherId": "GV024",
+      "subjectId": "TINTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Soạn thảo văn bản (Lớp 11)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0451",
+      "teacherId": "GV024",
+      "subjectId": "TINTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Bảng tính điện tử (Lớp 11)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0452",
+      "teacherId": "GV024",
+      "subjectId": "TINTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Bảng tính điện tử (Lớp 11)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0453",
+      "teacherId": "GV024",
+      "subjectId": "TINTHPT",
+      "gradeId": "11",
+      "title": "Video bài giảng: Bảng tính điện tử (Lớp 11)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0454",
+      "teacherId": "GV024",
+      "subjectId": "TINTHPT",
+      "gradeId": "11",
+      "title": "Đề luyện tập: Bảng tính điện tử (Lớp 11)",
+      "periods": 2,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0455",
+      "teacherId": "GV024",
+      "subjectId": "TINTHPT",
+      "gradeId": "11",
+      "title": "Bài giảng điện tử: Thuật toán và lập trình (Lớp 11)",
+      "periods": 1,
+      "school": false,
+      "department": false
+    },
+    {
+      "id": "HL0456",
+      "teacherId": "GV024",
+      "subjectId": "TINTHPT",
+      "gradeId": "11",
+      "title": "Phiếu học tập: Thuật toán và lập trình (Lớp 11)",
+      "periods": 3,
+      "school": false,
+      "department": false
+    }
+  ]
+}

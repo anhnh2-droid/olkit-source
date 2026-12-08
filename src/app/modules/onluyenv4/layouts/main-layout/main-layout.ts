@@ -162,8 +162,11 @@ export class MainLayout {
    */
   readonly headerConfig = signal<HeaderConfig>({});
 
-  /** Màn thi: ẩn menu trái + navbar đáy, trang tự vẽ header/footer. */
-  readonly isExamChrome = computed(() => this.headerConfig().chrome === 'exam');
+  /**
+   * Màn toàn màn hình (thi `exam` · học bài giảng `player`): ẩn menu trái +
+   * navbar đáy, trang tự vẽ header/footer. Xem `header.types.ts`.
+   */
+  readonly isFullscreenChrome = computed(() => this.headerConfig().chrome !== undefined);
 
   /** `data.title` của route sâu nhất (trang chờ, tab con…) — một mục đường dẫn. */
   private readonly routeTitle = signal<string>('');
@@ -277,8 +280,41 @@ export class MainLayout {
    * Màn thi: **0** cả desktop — menu trái đã ẩn, không còn gì để chừa lề.
    */
   readonly columnOffset = computed(() =>
-    this.isExamChrome() || this.isNarrow() ? '0px' : 'calc(var(--sidebar-width) + 3rem)',
+    this.isFullscreenChrome() || this.isNarrow() ? '0px' : 'calc(var(--sidebar-width) + 3rem)',
   );
+
+  /**
+   * Lề của cột nội dung — RỖNG ở màn HỌC (`chrome: 'player'`, gỡ 2026-12-08
+   * theo yêu cầu người dùng). Màn học chiếm trọn cửa sổ: thanh trên của nó là
+   * thanh của một trình phát, phải chạy sát mép chứ không nổi giữa khung 16px.
+   *
+   * ## Vì sao màn THI (`chrome: 'exam'`) vẫn giữ lề
+   *
+   * Ba màn thi (làm bài · tổng quan kết quả · chi tiết) có component tự
+   * TRÀN RA khỏi lề bằng `-mx-4 -mt-4` (`player-header`, `test-result`,
+   * `test-result-overview`) — chúng được dựng quanh con số 16px đó. Bỏ lề ở
+   * đây thì ba chỗ kia tràn 16px ra NGOÀI cửa sổ: đo 2026-12-08, màn làm bài
+   * tràn ngang đúng 16px ở mọi bề ngang và mép trái header bị cắt mất.
+   * Muốn bỏ lề cả màn thi thì phải gỡ `-mx-4 -mt-4` ở ba component ấy trước.
+   *
+   * Các màn còn lại GIỮ nguyên cả hai phần, và cả hai đều có việc:
+   *
+   *   `p-4` · `md:ps-0`  lề 16px khớp lề menu trái; `ps-0` từ `md` vì lề trái
+   *                      khi đó do `columnOffset()` lo, cộng cả hai là lệch
+   *   `pb-24` · `md:pb-4`  chỗ cho navbar đáy — navbar `fixed` không chiếm chỗ
+   *                        trong dòng chảy, thiếu đệm này thì nó đè lên phần
+   *                        cuối nội dung và trang dài không cuộn tới mục cuối
+   *
+   * Trả MỘT chuỗi thay vì bốn `[class.x]`: bốn lớp này luôn bật/tắt cùng
+   * nhau, tách ra thì bốn dòng nói cùng một điều kiện.
+   */
+  readonly columnPadding = computed(() => {
+    if (this.headerConfig().chrome === 'player') return '';
+    // Màn thi: giữ lề, bỏ `pb-24` — khung thi không có navbar đáy nên không
+    // còn gì để chừa chỗ (hành vi có sẵn từ trước, chỉ đổi cách viết).
+    if (this.isFullscreenChrome()) return 'p-4 md:pb-4 md:ps-0';
+    return 'p-4 pb-24 md:pb-4 md:ps-0';
+  });
 
   // ── Hộp xác nhận dùng chung ────────────────────────────────────────
 

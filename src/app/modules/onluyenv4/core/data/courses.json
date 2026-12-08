@@ -1,0 +1,74 @@
+[
+  {
+    "id": "math",
+    "subjectId": "TOANTHPT",
+    "name": "Toán 12",
+    "thumbnailUrl": "assets/images/courses/math.svg"
+  },
+  {
+    "id": "literature",
+    "subjectId": "VANTHPT",
+    "name": "Ngữ văn 12",
+    "thumbnailUrl": "assets/images/courses/literature.svg"
+  },
+  {
+    "id": "english",
+    "subjectId": "ANHTHPT",
+    "name": "Tiếng Anh 12",
+    "thumbnailUrl": "assets/images/courses/english.svg"
+  },
+  {
+    "id": "physics",
+    "subjectId": "LYTHPT",
+    "name": "Vật lí 12",
+    "thumbnailUrl": "assets/images/courses/physics.svg"
+  },
+  {
+    "id": "chemistry",
+    "subjectId": "HOATHPT",
+    "name": "Hoá học 12",
+    "thumbnailUrl": "assets/images/courses/chemistry.svg"
+  },
+  {
+    "id": "biology",
+    "subjectId": "SINHTHPT",
+    "name": "Sinh học 12",
+    "thumbnailUrl": "assets/images/courses/biology.svg"
+  },
+  {
+    "id": "history",
+    "subjectId": "SUTHPT",
+    "name": "Lịch sử 12",
+    "thumbnailUrl": "assets/images/courses/history.svg"
+  },
+  {
+    "id": "geography",
+    "subjectId": "DIATHPT",
+    "name": "Địa lí 12",
+    "thumbnailUrl": "assets/images/courses/geography.svg"
+  },
+  {
+    "id": "civics",
+    "subjectId": "KTPLTHPT",
+    "name": "Giáo dục kinh tế và Pháp luật 12",
+    "thumbnailUrl": "assets/images/courses/civics.svg"
+  },
+  {
+    "id": "defense",
+    "subjectId": "QPANTHPT",
+    "name": "Giáo dục quốc phòng và an ninh 12",
+    "thumbnailUrl": "assets/images/courses/defense.svg"
+  },
+  {
+    "id": "technology",
+    "subjectId": "CNTHPT",
+    "name": "Công nghệ 12",
+    "thumbnailUrl": "assets/images/courses/technology.svg"
+  },
+  {
+    "id": "informatics",
+    "subjectId": "TINTHPT",
+    "name": "Tin học 12",
+    "thumbnailUrl": "assets/images/courses/informatics.svg"
+  }
+]

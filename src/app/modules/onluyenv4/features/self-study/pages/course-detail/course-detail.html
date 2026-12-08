@@ -1,0 +1,69 @@
+<!--
+  Màn học khoá MẪU. Khung app đã nhường trọn bề ngang (`chrome: 'player'`),
+  nên trang tự lo thanh trên và hai cột bên dưới.
+
+  KHÔNG còn nhánh "không tìm thấy khoá học": đường dẫn không mang mã khoá nên
+  không có mã sai để xử lý, và khoá mẫu là hằng tĩnh — xem chú thích lớp.
+-->
+<div class="flex min-h-screen flex-col bg-neutral-primary">
+  <app-course-player-bar
+    #playerBar
+    [lessonTitle]="active()?.lesson?.title ?? detail.title"
+    [(outlineOpen)]="outlineOpen"
+    (exit)="exit()"
+  />
+
+  <!--
+    Hai cột chỉ tách ra từ 1024px (`@[1024px]`, đo theo BỀ NGANG KHỐI chứ
+    không theo cửa sổ). Dưới mốc đó mục lục xuống dưới khung video: ép hai
+    cột ở 768px thì video còn ~380px, chữ trên slide bài giảng không đọc nổi.
+
+    Mục lục tự cuộn riêng (`overflow-y-auto` + `max-h`) ở bố cục hai cột để
+    khung video đứng yên khi cuộn mục lục; ở một cột thì cả trang cuộn
+    chung, lồng thêm một vùng cuộn nữa là bẫy cuộn kinh điển trên điện thoại.
+  -->
+  <div class="@container flex-1 p-3 sm:p-4">
+    <div class="flex flex-col gap-4 @[1024px]:flex-row @[1024px]:items-start">
+      <!--
+        Bề ngang khung phát bị CHẶN TRÊN: 16:9 trên cột rộng 1460px (màn
+        1920) cho ra khung cao 820px — cao hơn vùng nhìn thấy, người học
+        phải cuộn mới tới thanh điều khiển. Tắt mục lục thì nới trần ra, nếu
+        không thì công tắc chẳng đổi gì ở màn rộng. Xem `videoWidthClass`.
+      -->
+      <div class="mx-auto w-full min-w-0 flex-1" [class]="videoWidthClass()">
+        <app-course-video
+          [title]="active()?.lesson?.title ?? ''"
+          [kind]="active()?.lesson?.kind ?? 'video'"
+          [posterUrl]="detail.coverUrl"
+          [durationSeconds]="active()?.lesson?.durationSeconds ?? 0"
+        />
+      </div>
+
+      @if (outlineOpen()) {
+        <!--
+          Mục lục là MỘT thẻ (khung thẻ do `host` của `CourseOutline` vẽ).
+          Hai thứ phụ thuộc bố cục nên phải đặt từ đây — component không tự
+          suy ra được, vì cột một-cột lại RỘNG hơn cột hai-cột (xem chú
+          thích lớp `CourseOutline`):
+
+          1. `max-h` + `overflow-hidden` CHỈ ở hai cột: thẻ cao cố định và
+             danh sách cuộn BÊN TRONG, nhờ đó đầu thẻ luôn nằm nguyên chỗ.
+             Một cột thì không chặn chiều cao — thẻ dài ra, cả trang cuộn,
+             không lồng thêm vùng cuộn (bẫy cuộn kinh điển trên điện thoại).
+
+          2. `--outline-top`: mốc dính của đầu thẻ. Hai cột: 0 (đầu thẻ đã
+             đứng yên sẵn). Một cột: đúng bằng chiều cao ĐO ĐƯỢC của thanh
+             trên — thanh dính ở đỉnh (z-30), mốc 0 là đầu thẻ chui xuống
+             dưới nó và mất hút.
+        -->
+        <app-course-outline
+          class="w-full shrink-0 [--outline-top:var(--player-bar-height,3.75rem)] @[1024px]:max-h-[calc(100vh-7rem)] @[1024px]:w-[22rem] @[1024px]:overflow-hidden @[1024px]:[--outline-top:0px] @[1280px]:w-[25rem]"
+          [style.--player-bar-height]="playerBarHeight() + 'px'"
+          [detail]="detail"
+          [activeLessonId]="active()?.lesson?.id ?? ''"
+          (selectLesson)="selectLesson($event)"
+        />
+      }
+    </div>
+  </div>
+</div>
