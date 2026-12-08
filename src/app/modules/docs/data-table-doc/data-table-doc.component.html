@@ -128,7 +128,7 @@
 
 <app-doc-example
   title="4. Tự ẩn cột theo bề rộng khối"
-  description="Cột có hidePriority tự ẩn khi KHỐI chứa bảng hẹp (đo bằng ResizeObserver, không theo viewport) — số lớn ẩn trước: Email (4) → Ngày sinh (3) → Điện thoại (2) → Điểm TB (1). Hết cột ẩn được thì khung bảng cuộn ngang, trang không tràn. Thừa chỗ thì cột cố định giãn tối đa 1,4 lần."
+  description='Cột có hidePriority tự ẩn khi KHỐI chứa bảng hẹp (đo bằng ResizeObserver, không theo viewport) — số lớn ẩn trước: Email (4) → Ngày sinh (3) → Điện thoại (2) → Điểm TB (1). Hết cột ẩn được thì khung bảng cuộn ngang, trang không tràn. Thừa chỗ thì cột cố định giãn tối đa 1,4 lần. Ví dụ này đặt [cardBreakpoint]="0" để luôn là bảng (mặc định khối < 768px chuyển sang thẻ — xem ví dụ 10).'
   [htmlCode]="autoHideHtml"
   [enableViewport]="false"
 >
@@ -149,6 +149,7 @@
         [rows]="autoHideRows"
         [paginated]="false"
         [showIndex]="true"
+        [cardBreakpoint]="0"
         ariaLabel="Bảng tự ẩn cột"
         data-testid="dt-autohide"
       >
@@ -178,7 +179,7 @@
 
 <app-doc-example
   title="6. Chọn nhiều, thanh hàng loạt, “Chọn tất cả N”"
-  description="[selectable]: cột ô chọn đầu dòng, ô đầu cột chọn/bỏ cả trang (gạch ngang khi chọn một phần). Lựa chọn GIỮ QUA TRANG — sang trang 2 rồi quay lại vẫn còn. Đang có dòng chọn thì bấm dòng là chọn/bỏ dòng đó. Thanh hàng loạt dính đáy khung bảng; “Chọn tất cả 120” gọi fetchAll (giả trễ 800ms). Nội dung thanh tuỳ biến bằng olDataTableBulkActions."
+  description='[selectable]: cột ô chọn đầu dòng, ô đầu cột chọn/bỏ cả trang (gạch ngang khi chọn một phần). Lựa chọn GIỮ QUA TRANG — sang trang 2 rồi quay lại vẫn còn. Đang có dòng chọn thì bấm dòng là chọn/bỏ dòng đó. Thanh hàng loạt dính đáy khung bảng; “Chọn tất cả 120” gọi fetchAll (giả trễ 800ms). Nội dung thanh tuỳ biến bằng olDataTableBulkActions. Thẻ không có chọn nhiều nên ví dụ này đặt [cardBreakpoint]="0" — vẫn là bảng (ô chọn 44px) trên điện thoại.'
   [htmlCode]="selectionHtml"
   [tsCode]="selectionTs"
 >
@@ -196,6 +197,7 @@
       [(selectedKeys)]="selectedKeys"
       [fetchAll]="fetchAllStudents"
       [rowMenu]="rowMenu"
+      [cardBreakpoint]="0"
       ariaLabel="Chọn nhiều học sinh"
       data-testid="dt-select"
       (selectionChange)="onSelectionChange($event)"
@@ -300,7 +302,7 @@
 
 <app-doc-example
   title="9. Dữ liệu phía máy (client): tìm không dấu, lọc trong tiêu đề, sắp xếp tiếng Việt"
-  description='mode="client": rows là toàn bộ 300 học sinh; bảng tự tìm, lọc, sắp, cắt trang. Gõ “nguyen” (không dấu) vẫn ra “Nguyễn”, “dang” ra “Đặng”. Cột Lớp và Giới tính có nút phễu trong tiêu đề (olDataTableFilter) — danh sách ô chọn dựng từ options. Sắp xếp theo Collator tiếng Việt: lớp 6 trước lớp 10, ô điểm trống luôn cuối. “Chọn tất cả N” và Xuất toàn bộ dùng đúng số dòng sau lọc; dòng đã chọn bị lọc mất vẫn được giữ.'
+  description='mode="client": rows là toàn bộ 300 học sinh; bảng tự tìm, lọc, sắp, cắt trang. Gõ “nguyen” (không dấu) vẫn ra “Nguyễn”, “dang” ra “Đặng”. Cột Lớp và Giới tính có nút phễu trong tiêu đề (olDataTableFilter) — danh sách ô chọn dựng từ options. Sắp xếp theo Collator tiếng Việt: lớp 6 trước lớp 10, ô điểm trống luôn cuối. “Chọn tất cả N” và Xuất toàn bộ dùng đúng số dòng sau lọc; dòng đã chọn bị lọc mất vẫn được giữ. Lọc nằm trong tiêu đề nên ví dụ này đặt [cardBreakpoint]="0" (luôn là bảng) cho tới khi có thanh công cụ.'
   [htmlCode]="clientHtml"
   [tsCode]="clientTs"
 >
@@ -360,6 +362,7 @@
       [(pageSize)]="clientPageSize"
       [selectable]="true"
       [(selectedKeys)]="clientSelectedKeys"
+      [cardBreakpoint]="0"
       emptyTitle="Không có học sinh khớp"
       emptyDescription="Thử từ khoá khác hoặc bỏ bớt bộ lọc."
       ariaLabel="Học sinh (dữ liệu phía máy)"
@@ -418,6 +421,88 @@
           [size]="size"
           (btnClick)="exportClient(clientTable, 'selected')"
           >Xuất đã chọn</ol-button
+        >
+      </ng-template>
+    </ol-data-table>
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="10. Chế độ xem & thẻ trên điện thoại"
+  description="Bảng / Gọn / Thẻ / Lưới qua [(view)] (allowedViews có 'grid'). Khối chứa bảng hẹp hơn cardBreakpoint (768px, đo khối chứ không theo viewport) thì luôn vẽ thẻ — không còn cuộn ngang trên điện thoại. Thẻ sinh từ cột theo column.card: Họ tên là tiêu đề, Mã HS phụ đề, Trạng thái huy hiệu (dùng template ô của cột), còn lại là lưới nhãn–giá trị, ô trống tự ẩn. “⋯” 44px và chuột phải mở cùng menu dòng; olDataTableCardActions là thao tác nhanh (máy có chuột: hiện khi rê/focus). storageKey=&quot;docs-demo&quot; nhớ chế độ, mật độ và cột đã ẩn qua lần tải lại; “Khôi phục” gọi resetPrefs()."
+  [htmlCode]="viewsHtml"
+  [tsCode]="viewsTs"
+>
+  <div class="flex w-full min-w-0 flex-col gap-3">
+    <div class="flex flex-wrap items-center gap-3">
+      <ol-segmented
+        size="sm"
+        ariaLabel="Chế độ xem"
+        [options]="viewOptions"
+        [value]="viewMode()"
+        (valueChange)="onViewModeChange($event)"
+        data-testid="dt-view-mode"
+      />
+      <ol-segmented
+        size="sm"
+        ariaLabel="Mật độ hàng (ví dụ 10)"
+        [options]="densityOptions"
+        [value]="viewDensity()"
+        (valueChange)="onViewDensityChange($event)"
+      />
+      <ol-button
+        color="alternative"
+        size="sm"
+        (btnClick)="viewTable.resetPrefs()"
+        data-testid="dt-view-reset"
+        >Khôi phục</ol-button
+      >
+    </div>
+    <fieldset class="flex flex-wrap items-center gap-x-4 gap-y-1" data-testid="dt-view-columns">
+      <legend class="sr-only">Cột hiển thị</legend>
+      @for (column of toggleableColumns; track column.key) {
+        <ol-checkbox
+          [label]="column.label"
+          [disabled]="!!column.required"
+          [checked]="isViewColumnShown(column)"
+          (checkedChange)="viewTable.toggleColumn(column.key)"
+        />
+      }
+    </fieldset>
+    <p class="text-sm text-body-subtle" aria-live="polite" data-testid="dt-view-status">
+      Đang hiện:
+      <span data-testid="dt-view-effective">{{ viewLabels[viewTable.effectiveView()] }}</span> ·
+      {{ viewStatus() }}
+    </p>
+    <ol-data-table
+      #viewTable
+      mode="client"
+      [columns]="columns"
+      [rows]="allStudents"
+      [pageSize]="12"
+      [pageSizeOptions]="[12, 24, 48]"
+      [(view)]="viewMode"
+      [(density)]="viewDensity"
+      [(hiddenColumns)]="viewHidden"
+      [allowedViews]="allViews"
+      storageKey="docs-demo"
+      [rowMenu]="rowMenu"
+      [activeKey]="viewActiveKey()"
+      [showIndex]="true"
+      ariaLabel="Học sinh (chế độ xem)"
+      data-testid="dt-view"
+      (rowClick)="onViewRowClick($event)"
+      (menuSelect)="onViewMenuSelect($event)"
+    >
+      <ng-template olDataTableCell="status" let-row let-value="value">
+        <ol-badge [color]="colorOf(row)" [dot]="true">{{ value }}</ol-badge>
+      </ng-template>
+      <ng-template olDataTableCardActions let-row let-size="buttonSize">
+        <ol-button color="alternative" [size]="size" (btnClick)="onQuickAction('Gọi điện', row)"
+          >Gọi điện</ol-button
+        >
+        <ol-button color="alternative" [size]="size" (btnClick)="onQuickAction('Nhắn tin', row)"
+          >Nhắn tin</ol-button
         >
       </ng-template>
     </ol-data-table>

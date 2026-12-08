@@ -53,10 +53,12 @@ const menuFor = (row: Student): DataTableMenuItem[] =>
   imports: [OlDataTable, ...OL_DATA_TABLE_TEMPLATES],
   template: `
     <button type="button" class="before">Trước bảng</button>
+    <!-- cardBreakpoint 0: các ca ở đây đo HÀNH VI BẢNG trên khối hẹp (tự ẩn cột, vùng chạm 44px); dạng thẻ có spec riêng. -->
     <ol-data-table
       [columns]="columns"
       [rows]="rows()"
       [rowMenu]="rowMenu()"
+      [cardBreakpoint]="0"
       (menuSelect)="selects.push($event)"
       (rowClick)="clicks.push($event)"
     >

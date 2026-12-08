@@ -41,8 +41,10 @@ const COLUMNS: DataTableColumn<Student>[] = [
   standalone: true,
   imports: [OlDataTable, ...OL_DATA_TABLE_TEMPLATES],
   template: `
+    <!-- cardBreakpoint 0: các ca ở đây đo HÀNH VI BẢNG trên khối hẹp (tự ẩn cột, vùng chạm 44px); dạng thẻ có spec riêng. -->
     <ol-data-table
       [columns]="columns()"
+      [cardBreakpoint]="0"
       [rows]="rows()"
       [total]="total()"
       [(pageIndex)]="pageIndex"

@@ -23,6 +23,7 @@ import {
   type DataTableRowClickEvent,
   type DataTableRowKey,
   type DataTableSort,
+  type DataTableView,
 } from '@edmicro/olkit/data-table';
 import { OlSegmented, type SegmentedOption } from '@edmicro/olkit/forms-segmented';
 import {
@@ -238,18 +239,29 @@ export class DataTableDocComponent {
 
   private readonly fetchTimers = new Set<ReturnType<typeof setTimeout>>();
 
-  private readonly allStudents = buildStudents(120);
+  protected readonly allStudents = buildStudents(120);
 
+  /**
+   * `card`: vai trò của cột khi dòng hiện dạng thẻ (khối < 768px, view Thẻ /
+   * Lưới) — Họ tên là tiêu đề, Mã HS phụ đề, Trạng thái huy hiệu, còn lại là
+   * lưới nhãn–giá trị (ô trống tự ẩn), Ghi chú không lên thẻ.
+   */
   readonly columns: DataTableColumn<StudentRecord>[] = [
-    { key: 'name', label: 'Họ tên', required: true, sortKey: 'name' },
-    { key: 'code', label: 'Mã HS', width: 110 },
+    { key: 'name', label: 'Họ tên', required: true, sortKey: 'name', card: 'title' },
+    { key: 'code', label: 'Mã HS', width: 110, card: 'subtitle' },
     { key: 'className', label: 'Lớp', width: 90, sortKey: 'class_name' },
     { key: 'birthday', label: 'Ngày sinh', width: 120, hidePriority: 3 },
     { key: 'email', label: 'Email', width: 230, hidePriority: 4 },
     { key: 'phone', label: 'Điện thoại', width: 130, hidePriority: 2 },
     { key: 'score', label: 'Điểm TB', width: 120, align: 'end', sortKey: 'score', hidePriority: 1 },
-    { key: 'status', label: 'Trạng thái', width: 150, value: (r) => STATUS_LABEL[r.status] },
-    { key: 'note', label: 'Ghi chú', width: 160, defaultHidden: true },
+    {
+      key: 'status',
+      label: 'Trạng thái',
+      width: 150,
+      value: (r) => STATUS_LABEL[r.status],
+      card: 'badge',
+    },
+    { key: 'note', label: 'Ghi chú', width: 160, defaultHidden: true, card: 'hide' },
   ];
 
   /** Template ô nhận `row` kiểu `any` nên ép về bản ghi ở đây, không index thẳng trong HTML. */
@@ -469,6 +481,104 @@ export class DataTableDocComponent {
   onMenuRowClick(event: DataTableRowClickEvent<StudentRecord>): void {
     this.menuStatus.set(`Mở chi tiết: ${event.row.name}`);
   }
+
+  // ---- 10. Chế độ xem & thẻ ----
+  readonly viewMode = signal<DataTableView>('table');
+  readonly viewDensity = signal<DataTableDensity>('default');
+  readonly viewHidden = signal<string[] | null>(null);
+  readonly viewActiveKey = signal<DataTableRowKey | null>(null);
+  readonly viewStatus = signal('Bấm thẻ/dòng để mở; trên thẻ có “⋯” và hai nút nhanh.');
+  readonly allViews: DataTableView[] = ['table', 'compact', 'card', 'grid'];
+  readonly viewOptions: SegmentedOption[] = [
+    { value: 'table', label: 'Bảng' },
+    { value: 'compact', label: 'Gọn' },
+    { value: 'card', label: 'Thẻ' },
+    { value: 'grid', label: 'Lưới' },
+  ];
+  readonly viewLabels: Record<DataTableView, string> = {
+    table: 'Bảng',
+    compact: 'Gọn',
+    card: 'Thẻ',
+    grid: 'Lưới',
+  };
+  /** Cột cho hộp bật/tắt: cột `required` khoá (luôn hiện). */
+  readonly toggleableColumns = this.columns;
+
+  onViewModeChange(value: string | number | null): void {
+    if (value === 'table' || value === 'compact' || value === 'card' || value === 'grid')
+      this.viewMode.set(value);
+  }
+
+  onViewDensityChange(value: string | number | null): void {
+    if (value === 'comfortable' || value === 'default' || value === 'compact')
+      this.viewDensity.set(value);
+  }
+
+  /** Cột đang bật theo `hiddenColumns` (null = theo defaultHidden), như bảng tính. */
+  isViewColumnShown(column: DataTableColumn<StudentRecord>): boolean {
+    if (column.required) return true;
+    const hidden = this.viewHidden();
+    return hidden ? !hidden.includes(column.key) : !column.defaultHidden;
+  }
+
+  onViewRowClick(event: DataTableRowClickEvent<StudentRecord>): void {
+    this.viewActiveKey.set(event.row.id);
+    this.viewStatus.set(`Mở chi tiết: ${event.row.name} (${event.row.code})`);
+  }
+
+  onViewMenuSelect(event: DataTableMenuSelectEvent<StudentRecord>): void {
+    this.viewStatus.set(`${event.item.label}: ${event.row.name} (${event.row.code})`);
+  }
+
+  onQuickAction(action: string, row: StudentRecord): void {
+    this.viewStatus.set(`${action}: ${row.name} (${row.code})`);
+  }
+
+  readonly viewsHtml = `<ol-segmented ariaLabel="Chế độ xem" [options]="viewOptions"
+  [value]="view()" (valueChange)="view.set($any($event))" />
+@for (column of columns; track column.key) {
+  <ol-checkbox [label]="column.label" [disabled]="!!column.required"
+    [checked]="isShown(column)" (checkedChange)="table.toggleColumn(column.key)" />
+}
+<ol-button color="alternative" size="sm" (btnClick)="table.resetPrefs()">Khôi phục</ol-button>
+
+<ol-data-table
+  #table
+  mode="client"
+  [columns]="columns"
+  [rows]="students"
+  [(view)]="view"
+  [(density)]="density"
+  [(hiddenColumns)]="hiddenColumns"
+  [allowedViews]="['table', 'compact', 'card', 'grid']"
+  storageKey="docs-demo"
+  [rowMenu]="rowMenu"
+  (rowClick)="open($event.row)"
+>
+  <ng-template olDataTableCell="status" let-row let-value="value">
+    <ol-badge [color]="colorOf(row)" [dot]="true">{{ value }}</ol-badge>
+  </ng-template>
+  <!-- Thao tác nhanh: hiện khi rê chuột / focus ở máy có chuột, luôn hiện trên cảm ứng. -->
+  <ng-template olDataTableCardActions let-row let-size="buttonSize">
+    <ol-button color="alternative" [size]="size" (btnClick)="call(row)">Gọi điện</ol-button>
+    <ol-button color="alternative" [size]="size" (btnClick)="message(row)">Nhắn tin</ol-button>
+  </ng-template>
+</ol-data-table>`;
+
+  readonly viewsTs = `// Vai trò cột trên thẻ (mặc định 'meta' — lưới nhãn–giá trị, ô trống tự ẩn).
+columns: DataTableColumn<Student>[] = [
+  { key: 'name', label: 'Họ tên', required: true, card: 'title' },
+  { key: 'code', label: 'Mã HS', width: 110, card: 'subtitle' },
+  { key: 'status', label: 'Trạng thái', width: 150, card: 'badge' },
+  { key: 'email', label: 'Email', width: 230 },            // meta
+  { key: 'note', label: 'Ghi chú', width: 160, card: 'hide' },
+];
+
+// storageKey: { hiddenColumns, view, density } lưu ở localStorage['ol-data-table:docs-demo'],
+// đọc một lần khi khởi tạo (thắng giá trị app truyền), ghi mỗi lần đổi; resetPrefs() xoá.
+view = signal<DataTableView>('table');
+density = signal<DataTableDensity>('default');
+hiddenColumns = signal<string[] | null>(null);`;
 
   // ---- 8. Xuất ----
   readonly exportPageIndex = signal(1);
@@ -755,7 +865,7 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       name: 'columns',
       type: 'DataTableColumn<T>[]',
       description:
-        'Khai báo cột (bắt buộc): key, label, width, minWidth, align, required, defaultHidden, hidePriority, sortKey, value, headerClass, cellClass.',
+        "Khai báo cột (bắt buộc): key, label, width, minWidth, align, required, defaultHidden, hidePriority, sortKey, value, headerClass, cellClass, card ('title' | 'subtitle' | 'badge' | 'meta' | 'hide' — vai trò trên thẻ, mặc định 'meta').",
     },
     {
       name: 'rows',
@@ -880,6 +990,34 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       description: 'Chiều cao hàng 56 / 48 / 40px (đệm py-4.5 / py-3.5 / py-2.5 + dòng chữ 20px).',
     },
     {
+      name: 'view',
+      type: "model<'table' | 'compact' | 'card' | 'grid'>",
+      default: "'table'",
+      description:
+        'Bảng / Gọn (bảng mật độ gọn, không đổi model density) / Thẻ (danh sách thẻ 1 cột) / Lưới (thẻ chia cột tự động, mỗi cột ≥ 260px). Thứ thật sự vẽ là effectiveView().',
+    },
+    {
+      name: 'allowedViews',
+      type: 'DataTableView[]',
+      default: "['table', 'compact', 'card']",
+      description:
+        "Chế độ được phép. view (hoặc view đã lưu) ngoài danh sách vẽ như 'table'. Muốn Lưới thì thêm 'grid'.",
+    },
+    {
+      name: 'cardBreakpoint',
+      type: 'number',
+      default: '768',
+      description:
+        'Khối chứa bảng (đo bằng ResizeObserver, KHÔNG theo viewport) hẹp hơn mức này → luôn vẽ thẻ: hết cuộn ngang trên điện thoại. Thẻ không có chọn nhiều (lựa chọn giữ trong model, thanh hàng loạt ẩn). 0 = không tự chuyển — cho bảng cần ô chọn / lọc tiêu đề trên điện thoại.',
+    },
+    {
+      name: 'storageKey',
+      type: 'string | null',
+      default: 'null',
+      description:
+        "Có = nhớ { hiddenColumns, view, density } ở localStorage['ol-data-table:' + key]. Đọc một lần khi khởi tạo (thắng giá trị app truyền, báo ra model): JSON hỏng thì bỏ, khoá cột không còn trong columns bị lọc, view ngoài allowedViews → 'table'. Ghi mỗi lần đổi về sau (không ghi lần dựng đầu). Không có localStorage (SSR, bị chặn) → bỏ qua im lặng.",
+    },
+    {
       name: 'emptyTitle',
       type: 'string',
       default: "'Không có dữ liệu'",
@@ -927,7 +1065,7 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       name: 'rowClick',
       type: 'DataTableRowClickEvent<T>',
       description:
-        'Bấm dòng, hoặc Enter/Space khi dòng đang focus. Không phát khi bấm phần tử tương tác trong ô (nút, liên kết, ô nhập, combobox như ol-select, checkbox/switch/radio, tab, option, contenteditable, phần tử có tabindex ≥ 0 hoặc data-ol-no-row-click), và khi người dùng đang bôi chọn chữ trong dòng. Có người nghe thì dòng mới nhận focus.',
+        'Bấm dòng, hoặc Enter/Space khi dòng đang focus. Không phát khi bấm phần tử tương tác trong ô (nút, liên kết, ô nhập, combobox như ol-select, checkbox/switch/radio, tab, option, contenteditable, phần tử có tabindex ≥ 0 hoặc data-ol-no-row-click), và khi người dùng đang bôi chọn chữ trong dòng. Có người nghe thì dòng mới nhận focus. Dạng thẻ: bấm thẻ / Enter trên thẻ, cùng luật bỏ qua; thẻ không chọn nhiều nên luôn phát.',
     },
     {
       name: 'pageChange',
@@ -959,6 +1097,11 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       type: "'comfortable' | 'default' | 'compact'",
       description: 'Phát từ model density (dùng [(density)]).',
     },
+    {
+      name: 'viewChange',
+      type: "'table' | 'compact' | 'card' | 'grid'",
+      description: 'Phát từ model view (dùng [(view)]), kể cả khi tuỳ chọn đã lưu được nạp.',
+    },
     { name: 'retry', type: 'void', description: 'Bấm "Thử lại" ở khối lỗi.' },
     {
       name: 'selectionChange',
@@ -986,6 +1129,18 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
   ];
 
   readonly apiMethods: DocApiMethod[] = [
+    {
+      name: 'effectiveView',
+      returnType: "Signal<'table' | 'compact' | 'card' | 'grid'>",
+      description:
+        "Chế độ đang vẽ: khối < cardBreakpoint → 'card'; view ngoài allowedViews → 'table'; còn lại = view. Host có data-view bằng giá trị này.",
+    },
+    {
+      name: 'resetPrefs',
+      returnType: 'void',
+      description:
+        "Xoá tuỳ chọn đã lưu (storageKey) và về mặc định: hiddenColumns null (theo defaultHidden), view 'table', density 'default'.",
+    },
     {
       name: 'visibleColumns',
       returnType: 'Signal<DataTableColumn<T>[]>',
@@ -1100,6 +1255,12 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       type: 'let-rows · let-keys="keys" · let-count="count" · let-size="buttonSize"',
       description:
         "Nút riêng trong thanh hàng loạt, đứng trước “Bỏ chọn”. rows chỉ gồm dòng bảng đã từng thấy (trong rows hoặc qua “Chọn tất cả N”); keys là MỌI khoá đang chọn; count = số khoá (số ở “Đã chọn N”) — thao tác theo khoá (xoá, gọi API) dùng keys. buttonSize ('sm' | 'l', Extract<ButtonSize>) là 'l' (48px) khi khối hẹp, 'sm' khi rộng — đặt [size]=\"size\" để nút cao bằng nút của thanh. Khối hẹp: nút của app nằm một hàng riêng, nhiều nút thì cuộn ngang trong thanh.",
+    },
+    {
+      name: 'olDataTableCardActions',
+      type: 'let-row · let-size="buttonSize"',
+      description:
+        "Thao tác nhanh ở chân thẻ. Máy có chuột (@media (hover: hover)): hiện khi rê chuột lên thẻ hoặc tiêu điểm trong thẻ; màn cảm ứng: luôn hiện. Bấm trong vùng này không phát rowClick. buttonSize 'l' (48px) khi khối hẹp, 'sm' khi rộng.",
     },
   ];
 }

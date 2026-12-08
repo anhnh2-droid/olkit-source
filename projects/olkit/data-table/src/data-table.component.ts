@@ -23,7 +23,9 @@ import {
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { OlBadge } from '@edmicro/olkit/badge';
 import { OlButton } from '@edmicro/olkit/button';
+import { OlCard } from '@edmicro/olkit/card';
 import { OlCheckbox } from '@edmicro/olkit/checkbox';
 import { OlEmpty } from '@edmicro/olkit/empty';
 import { OlPagination, type PaginationType } from '@edmicro/olkit/pagination';
@@ -47,9 +49,17 @@ import {
   computeColumnLayout,
   resolveUserColumns,
 } from './data-table-layout';
+import {
+  clearPrefs,
+  readPrefs,
+  resolvePrefsStorage,
+  writePrefs,
+  type DataTableStoredPrefs,
+} from './data-table-prefs';
 import { OlDataTableRowMenu } from './data-table-row-menu.component';
 import {
   OlDataTableBulkActions,
+  OlDataTableCardActions,
   OlDataTableCell,
   OlDataTableEmpty,
   OlDataTableError,
@@ -57,11 +67,13 @@ import {
   OlDataTableHeader,
   type DataTableBulkActionsContext,
   type DataTableBulkButtonSize,
+  type DataTableCardActionsContext,
   type DataTableCellContext,
   type DataTableFilterContext,
   type DataTableHeaderContext,
 } from './data-table-templates';
 import type {
+  DataTableCardRole,
   DataTableColumn,
   DataTableDensity,
   DataTableExportEvent,
@@ -77,6 +89,7 @@ import type {
   DataTableRowMenuCloseEvent,
   DataTableSort,
   DataTableSortDirection,
+  DataTableView,
 } from './data-table.types';
 
 /**
@@ -154,6 +167,21 @@ const TOUCH_TARGET_BELOW = 768;
  */
 const BULK_SHORT_LABEL_BELOW = 480;
 
+/** Số thẻ xương khi đang tải ở chế độ thẻ/lưới: đủ lấp màn điện thoại, không dựng cả trang. */
+const MIN_SKELETON_CARDS = 3;
+const MAX_SKELETON_CARDS = 5;
+
+/** Mặc định của các tuỳ chọn người dùng — `resetPrefs()` trả về đây. */
+const DEFAULT_VIEW: DataTableView = 'table';
+const DEFAULT_DENSITY: DataTableDensity = 'default';
+
+/**
+ * Ô "rỗng" trên thẻ: ẩn hẳn cả nhãn lẫn giá trị. Bảng in "–" cho ô rỗng để
+ * giữ cột thẳng hàng; thẻ không có cột nên một dòng "Email: –" chỉ là nhiễu
+ * (dữ liệu thật hay trả `'-'`, `'—'` sẵn từ API).
+ */
+const CARD_BLANK_TEXT = new Set(['', '-', '–', '—']);
+
 /** Chuột phải lên các phần tử này giữ menu trình duyệt (mở liên kết tab mới, dán…). */
 const NATIVE_CONTEXT_MENU_SELECTOR =
   'a[href], input, textarea, select, [contenteditable]:not([contenteditable="false"])';
@@ -205,6 +233,24 @@ interface BodyCellView<T> {
   template: TemplateRef<DataTableCellContext> | null;
 }
 
+interface CardCellView<T> {
+  column: DataTableColumn<T>;
+  value: unknown;
+  template: TemplateRef<DataTableCellContext> | null;
+}
+
+/** Một dòng ở dạng thẻ: các ô đã chia theo `column.card` và bỏ ô rỗng. */
+interface CardView<T> {
+  view: RowView<T>;
+  /** Cột `title`, kể cả khi rỗng (thẻ luôn có dòng tiêu đề). */
+  title: CardCellView<T>[];
+  subtitle: CardCellView<T>[];
+  badges: CardCellView<T>[];
+  meta: CardCellView<T>[];
+  /** Ngữ cảnh `olDataTableCardActions`, tính sẵn — không dựng object mới mỗi lượt CD. */
+  actions: DataTableCardActionsContext<T>;
+}
+
 interface RowView<T> {
   row: T;
   key: DataTableRowKey;
@@ -242,6 +288,9 @@ interface RowView<T> {
  * Gói 2c: `mode="client"` (tìm không dấu, lọc nhiều giá trị, sắp Collator
  * `vi`, cắt trang — `data-table-client.ts`) và lọc trong tiêu đề
  * (`olDataTableFilter` → nút phễu mở `ol-popover`).
+ * Gói 2d: chế độ xem Bảng/Gọn/Thẻ/Lưới (`view`, `effectiveView`), khối hẹp
+ * hơn `cardBreakpoint` luôn vẽ thẻ (`ol-card`, vai trò ô theo `column.card`),
+ * lưu tuỳ chọn theo `storageKey` (`data-table-prefs.ts`).
  */
 @Component({
   selector: 'ol-data-table',
@@ -249,7 +298,9 @@ interface RowView<T> {
   imports: [
     NgTemplateOutlet,
     OlIcon,
+    OlBadge,
     OlButton,
+    OlCard,
     OlCheckbox,
     OlDataTableHeaderFilter,
     OlDataTableRowMenu,
@@ -263,6 +314,7 @@ interface RowView<T> {
   host: {
     class: 'block w-full min-w-0',
     '[attr.data-mode]': 'mode()',
+    '[attr.data-view]': 'effectiveView()',
   },
   providers: [
     provideOlIcons({
@@ -349,7 +401,26 @@ export class OlDataTable<T = any> implements OnInit {
    * `ol-data-table { --ol-data-table-sticky-top: 64px; }`.
    */
   readonly height = input<number | null>(null);
-  readonly density = model<DataTableDensity>('default');
+  /** Mật độ hàng. View `'compact'` luôn vẽ mật độ gọn mà KHÔNG đổi model này. */
+  readonly density = model<DataTableDensity>(DEFAULT_DENSITY);
+  /**
+   * Bảng / Gọn / Thẻ / Lưới người dùng chọn. Thứ thật sự vẽ là
+   * `effectiveView()`: khối hẹp hơn `cardBreakpoint` luôn là thẻ.
+   */
+  readonly view = model<DataTableView>(DEFAULT_VIEW);
+  /** Chế độ được phép; `view` ngoài danh sách này vẽ như `'table'`. */
+  readonly allowedViews = input<DataTableView[]>(['table', 'compact', 'card']);
+  /**
+   * Khối (bề rộng khung bảng, KHÔNG phải viewport) hẹp hơn mức này → luôn vẽ
+   * thẻ. `0` = không bao giờ tự chuyển (vd bảng cần chọn nhiều trên điện thoại).
+   */
+  readonly cardBreakpoint = input<number>(768);
+  /**
+   * Có = nhớ `{ hiddenColumns, view, density }` người dùng chọn ở
+   * `localStorage['ol-data-table:' + storageKey]`. Đọc MỘT lần khi khởi tạo
+   * (tuỳ chọn đã lưu thắng giá trị app truyền vào), ghi mỗi lần đổi về sau.
+   */
+  readonly storageKey = input<string | null>(null);
   readonly emptyTitle = input<string>('Không có dữ liệu');
   readonly emptyDescription = input<string>('');
   readonly ariaLabel = input<string>('Bảng dữ liệu');
@@ -408,6 +479,7 @@ export class OlDataTable<T = any> implements OnInit {
   protected readonly emptyTemplate = contentChild(OlDataTableEmpty);
   protected readonly errorTemplate = contentChild(OlDataTableError);
   protected readonly bulkActionsTemplate = contentChild(OlDataTableBulkActions);
+  protected readonly cardActionsTemplate = contentChild(OlDataTableCardActions);
 
   private readonly box = viewChild<ElementRef<HTMLElement>>('box');
   private readonly rowMenuComponent = viewChild(OlDataTableRowMenu);
@@ -517,6 +589,8 @@ export class OlDataTable<T = any> implements OnInit {
       this.search();
       this.filters();
       this.sort();
+      // Đổi bảng ↔ thẻ: nút "⋯" neo menu bị gỡ cùng dòng/thẻ cũ.
+      this.effectiveView();
       untracked(() => {
         if (this.menuState()) this.menuState.set(null);
       });
@@ -553,6 +627,7 @@ export class OlDataTable<T = any> implements OnInit {
    */
   ngOnInit(): void {
     this.inputsReady.set(true);
+    this.initPrefs();
     // Client: trang vượt số trang sau lọc (xoá dòng, đổi cỡ trang, app đặt
     // pageIndex lớn) → kẹp về trang cuối hợp lệ và báo ra model. Bỏ qua khi
     // đang tải: dữ liệu chưa về, kẹp lúc đó làm mất trang app khôi phục từ URL.
@@ -568,6 +643,94 @@ export class OlDataTable<T = any> implements OnInit {
       },
       { injector: this.injector },
     );
+  }
+
+  // ---- Chế độ xem ----
+
+  /**
+   * Thứ đang vẽ: khối đã đo và hẹp hơn `cardBreakpoint` → `'card'` (bảng
+   * nhiều cột không đọc được trên điện thoại, kể cả khi đã tự ẩn cột); ngoài
+   * ra là `view`, nhưng `view` không thuộc `allowedViews` → `'table'`. Chưa
+   * đo được (SSR, jsdom) thì theo `view`.
+   */
+  readonly effectiveView = computed<DataTableView>(() => {
+    const width = this.containerWidth();
+    if (width > 0 && width < this.cardBreakpoint()) return 'card';
+    const view = this.view();
+    return (this.allowedViews() ?? []).includes(view) ? view : DEFAULT_VIEW;
+  });
+
+  /** Đang vẽ thẻ (`card` / `grid`): không `<table>`, không chọn nhiều. */
+  protected readonly isCardView = computed(() => {
+    const view = this.effectiveView();
+    return view === 'card' || view === 'grid';
+  });
+
+  /** View `'compact'` = bảng mật độ gọn, model `density` giữ nguyên. */
+  private readonly effectiveDensity = computed<DataTableDensity>(() =>
+    this.effectiveView() === 'compact' ? 'compact' : (this.density() ?? DEFAULT_DENSITY),
+  );
+
+  // ---- Tuỳ chọn đã lưu (storageKey) ----
+
+  private prefsStorage: Storage | null = null;
+  /**
+   * Chuỗi JSON của bộ tuỳ chọn ĐÃ khớp với bộ nhớ (vừa đọc, vừa ghi hoặc vừa
+   * khôi phục). Effect ghi bỏ qua khi giá trị hiện tại trùng nó — nhờ vậy lần
+   * chạy đầu (giá trị app truyền vào / vừa đọc ra) và `resetPrefs()` không ghi
+   * lại khoá vừa xoá.
+   */
+  private prefsBaseline: string | null = null;
+
+  private currentPrefs(): DataTableStoredPrefs {
+    const hiddenColumns = this.hiddenColumns();
+    return {
+      ...(hiddenColumns ? { hiddenColumns: [...hiddenColumns] } : {}),
+      view: this.view(),
+      density: this.density(),
+    };
+  }
+
+  /** Đọc tuỳ chọn đã lưu (một lần, khi `columns` đã có) rồi theo dõi để ghi. */
+  private initPrefs(): void {
+    const storageKey = this.storageKey();
+    if (!storageKey) return;
+    this.prefsStorage = resolvePrefsStorage();
+    const stored = readPrefs(this.prefsStorage, storageKey, {
+      columnKeys: (this.columns() ?? []).map((c) => c.key),
+      allowedViews: this.allowedViews() ?? [],
+    });
+    if (stored?.hiddenColumns) this.hiddenColumns.set(stored.hiddenColumns);
+    if (stored?.view) this.view.set(stored.view);
+    if (stored?.density) this.density.set(stored.density);
+    this.prefsBaseline = JSON.stringify(this.currentPrefs());
+
+    effect(
+      () => {
+        const key = this.storageKey();
+        const prefs = this.currentPrefs();
+        untracked(() => {
+          const text = JSON.stringify(prefs);
+          if (!key || text === this.prefsBaseline) return;
+          this.prefsBaseline = text;
+          writePrefs(this.prefsStorage, key, prefs);
+        });
+      },
+      { injector: this.injector },
+    );
+  }
+
+  /**
+   * Xoá tuỳ chọn đã lưu và về mặc định: cột theo `defaultHidden`
+   * (`hiddenColumns = null`), view `'table'`, mật độ `'default'`.
+   */
+  resetPrefs(): void {
+    const storageKey = this.storageKey();
+    if (storageKey) clearPrefs(this.prefsStorage ?? resolvePrefsStorage(), storageKey);
+    this.prefsBaseline = JSON.stringify({ view: DEFAULT_VIEW, density: DEFAULT_DENSITY });
+    this.hiddenColumns.set(null);
+    this.view.set(DEFAULT_VIEW);
+    this.density.set(DEFAULT_DENSITY);
   }
 
   // ---- Cột ----
@@ -695,7 +858,7 @@ export class OlDataTable<T = any> implements OnInit {
   protected readonly menuWidth = DATA_TABLE_MENU_WIDTH;
 
   protected readonly cellPadding = computed(
-    () => CELL_PADDING[this.density()] ?? CELL_PADDING.default,
+    () => CELL_PADDING[this.effectiveDensity()] ?? CELL_PADDING.default,
   );
 
   protected readonly headerCells = computed<HeaderCellView<T>[]>(() => {
@@ -705,7 +868,7 @@ export class OlDataTable<T = any> implements OnInit {
     const filterTemplates = new Map(this.filterTemplates().map((t) => [t.key(), t.template]));
     const filters = this.filters() ?? {};
     const options = this.filterOptions();
-    const headerPadding = this.density() === 'compact' ? 'py-2' : 'py-3';
+    const headerPadding = this.effectiveDensity() === 'compact' ? 'py-2' : 'py-3';
 
     return this.visibleColumns().map((column) => {
       const align = column.align ?? 'start';
@@ -832,7 +995,7 @@ export class OlDataTable<T = any> implements OnInit {
       'sticky z-raised bg-brand-softer px-2 text-center align-middle',
       'text-xs font-semibold uppercase tracking-wide text-body',
       'shadow-[inset_0_-1px_0_var(--color-default)]',
-      this.density() === 'compact' ? 'py-2' : 'py-3',
+      this.effectiveDensity() === 'compact' ? 'py-2' : 'py-3',
     ].join(' '),
   );
 
@@ -867,8 +1030,11 @@ export class OlDataTable<T = any> implements OnInit {
       (this.paginated() || this.mode() !== 'client'
         ? (this.effectivePageIndex() - 1) * this.pageSize()
         : 0);
-    const columns = this.visibleColumns();
-    const labelColumn = this.userColumns()[0] ?? null;
+    // Giá trị của MỌI cột người dùng bật (không chỉ cột đang vẽ): thẻ hiện cả
+    // cột bị tự ẩn vì khối hẹp. Theo `userColumns` nên đổi bề rộng khối không
+    // tính lại dòng.
+    const columns = this.userColumns();
+    const labelColumn = columns[0] ?? null;
     const rowMenu = this.rowMenu();
     return rows.map((row, index) => {
       const own = keyOf(row);
@@ -927,6 +1093,123 @@ export class OlDataTable<T = any> implements OnInit {
     return view.active || selected ? `${base} bg-brand-softer!`.trim() : base;
   }
 
+  // ---- Thẻ ----
+
+  /**
+   * Cột người dùng bật, chia theo `column.card` (mặc định `'meta'`, `'hide'`
+   * bỏ). Theo `userColumns` chứ không `visibleColumns`: tự ẩn cột là chuyện bề
+   * rộng CỘT của bảng, thẻ không có cột nên vẫn hiện đủ.
+   */
+  private readonly cardColumns = computed(() => {
+    const templates = new Map(this.cellTemplates().map((t) => [t.key(), t.template]));
+    const groups: Record<Exclude<DataTableCardRole, 'hide'>, BodyCellView<T>[]> = {
+      title: [],
+      subtitle: [],
+      badge: [],
+      meta: [],
+    };
+    for (const column of this.userColumns()) {
+      const role = column.card ?? 'meta';
+      if (role === 'hide') continue;
+      (groups[role] ?? groups.meta).push({
+        column,
+        tdClass: '',
+        template: templates.get(column.key) ?? null,
+      });
+    }
+    return groups;
+  });
+
+  /** Dòng ở dạng thẻ — chỉ tính khi đang vẽ thẻ. Ô rỗng (trừ tiêu đề) bị bỏ. */
+  protected readonly cardViews = computed<CardView<T>[]>(() => {
+    if (!this.isCardView()) return [];
+    const groups = this.cardColumns();
+    const buttonSize = this.bulkButtonSize();
+    return this.rowViews().map((view) => {
+      const cells = (list: BodyCellView<T>[], keepBlank = false) =>
+        list
+          .map((cell) => ({
+            column: cell.column,
+            template: cell.template,
+            value: view.values[cell.column.key],
+          }))
+          .filter((cell) => keepBlank || !this.isCardBlank(cell.value));
+      return {
+        view,
+        title: cells(groups.title, true),
+        subtitle: cells(groups.subtitle),
+        badges: cells(groups.badge),
+        meta: cells(groups.meta),
+        actions: { $implicit: view.row, buttonSize },
+      };
+    });
+  });
+
+  /** Ô rỗng trên thẻ: null/undefined, chuỗi chỉ có khoảng trắng hoặc gạch "-", "–", "—". */
+  protected isCardBlank(value: unknown): boolean {
+    if (value == null) return true;
+    return typeof value === 'string' && CARD_BLANK_TEXT.has(value.trim());
+  }
+
+  /** Danh sách thẻ: 1 cột (`card`) hoặc lưới tự chia cột ≥ 260px (`grid`). */
+  protected readonly cardListClass = computed(() =>
+    [
+      'gap-3 bg-neutral-secondary-soft p-3',
+      this.effectiveView() === 'grid'
+        ? 'grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))]'
+        : 'flex flex-col',
+    ].join(' '),
+  );
+
+  /**
+   * Vỏ `ol-card`: khối (thẻ tuỳ biến là `inline` mặc định), `group` để thao
+   * tác nhanh hiện khi rê chuột/focus, vòng focus cùng kiểu dòng bảng.
+   */
+  protected readonly cardClass = computed(() =>
+    [
+      // `h-full` + khung trong `h-full`: thẻ trong một hàng lưới cao bằng nhau.
+      'group block h-full min-w-0 rounded-md [&>div]:h-full',
+      this.rowsInteractive()
+        ? 'cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand'
+        : '',
+    ].join(' '),
+  );
+
+  /** "⋯" trên thẻ: luôn 44×44 (thẻ là dạng của màn cảm ứng). */
+  protected readonly cardMenuButtonClass = [
+    '-me-2 -mt-2 inline-flex size-11 shrink-0 items-center justify-center rounded-base',
+    'text-body-subtle transition-colors hover:bg-neutral-tertiary-medium hover:text-heading',
+    'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand',
+    'aria-expanded:bg-neutral-tertiary-medium aria-expanded:text-heading',
+  ].join(' ');
+
+  /**
+   * Thao tác nhanh. Màn cảm ứng (`hover: none`): luôn hiện, nằm cuối thẻ.
+   * Máy có chuột: nổi ở góc dưới thẻ, chỉ hiện khi rê chuột lên thẻ hoặc
+   * tiêu điểm nằm trong thẻ — KHÔNG giữ chỗ trong thẻ (chụp 375px trên máy có
+   * chuột: chỗ trống ~60px cuối mỗi thẻ) và không bấm trúng lúc đang ẩn.
+   */
+  protected readonly cardActionsClass = [
+    'flex flex-wrap items-center gap-2 transition-opacity',
+    '[@media(hover:hover)]:pointer-events-none [@media(hover:hover)]:absolute',
+    '[@media(hover:hover)]:end-3 [@media(hover:hover)]:bottom-3 [@media(hover:hover)]:z-raised',
+    '[@media(hover:hover)]:max-w-[calc(100%-1.5rem)] [@media(hover:hover)]:justify-end',
+    '[@media(hover:hover)]:rounded-base [@media(hover:hover)]:bg-neutral-primary',
+    '[@media(hover:hover)]:p-1 [@media(hover:hover)]:shadow-md [@media(hover:hover)]:opacity-0',
+    'group-hover:pointer-events-auto group-hover:opacity-100',
+    'group-focus-within:pointer-events-auto group-focus-within:opacity-100',
+  ].join(' ');
+
+  /** Thẻ xương: giữ số thẻ đang có, trong khoảng 3–5. */
+  protected readonly skeletonCards = computed(() => {
+    const count = this.displayRows().length || this.pageSize();
+    const safe = Math.min(
+      Math.max(MIN_SKELETON_CARDS, Math.floor(Number(count)) || MIN_SKELETON_CARDS),
+      MAX_SKELETON_CARDS,
+    );
+    return Array.from({ length: safe }, (_, i) => i);
+  });
+
   // ---- Chọn nhiều ----
 
   /** Dòng của khoá đã chọn, ghi lúc dòng còn trong `rows` (xem effect trong constructor). */
@@ -963,7 +1246,12 @@ export class OlDataTable<T = any> implements OnInit {
 
   /** Đang có dòng chọn: bấm dòng = chọn/bỏ dòng đó, không mở dòng. */
   protected readonly selectionActive = computed(
-    () => this.selectable() && this.selectedCount() > 0,
+    () => this.selectable() && this.selectedCount() > 0 && !this.isCardView(),
+  );
+
+  /** Thanh hàng loạt: chỉ ở dạng bảng (thẻ/lưới không chọn nhiều; lựa chọn vẫn giữ trong model). */
+  protected readonly showBulkBar = computed(
+    () => this.selectable() && this.selectedCount() > 0 && !this.isCardView(),
   );
 
   /** Dòng bấm được (có focus, con trỏ tay): có người nghe `rowClick` hoặc đang chọn. */
@@ -1515,6 +1803,9 @@ export class OlDataTable<T = any> implements OnInit {
    */
   protected readonly scrollerClass = computed(() => {
     if (this.height() != null) return 'relative min-h-0 flex-1 overflow-auto';
+    // Thẻ không bao giờ rộng hơn khối: không cần khung cuộn ngang (trước gói
+    // 2d, bảng trên điện thoại hết cột tự ẩn được thì cuộn ngang).
+    if (this.isCardView()) return 'relative overflow-x-clip';
     return this.needsHorizontalScroll() ? 'relative overflow-x-auto' : 'relative overflow-x-clip';
   });
 

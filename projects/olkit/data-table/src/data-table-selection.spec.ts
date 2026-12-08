@@ -43,10 +43,12 @@ function deferred<T>() {
   standalone: true,
   imports: [OlDataTable, ...OL_DATA_TABLE_TEMPLATES],
   template: `
+    <!-- cardBreakpoint 0: các ca ở đây đo HÀNH VI BẢNG trên khối hẹp (tự ẩn cột, vùng chạm 44px); dạng thẻ có spec riêng. -->
     <ol-data-table
       [columns]="columns"
       [rows]="rows()"
       [total]="total()"
+      [cardBreakpoint]="0"
       [mode]="mode()"
       [selectable]="selectable()"
       [(selectedKeys)]="selectedKeys"

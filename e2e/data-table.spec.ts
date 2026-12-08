@@ -26,6 +26,19 @@ async function expectNoHorizontalOverflow(page: Page): Promise<void> {
 const headerCount = (page: Page, testId: string) =>
   page.locator(`[data-testid="${testId}"] thead th`).count();
 
+/** Dòng (bảng) hoặc thẻ của một ví dụ — gói 2d: khối < 768px vẽ thẻ. */
+const itemsOf = (page: Page, testId: string) =>
+  page.locator(
+    `[data-testid="${testId}"] tbody ol-table-row, [data-testid="${testId}"] [data-ol-data-table-card]`,
+  );
+
+/** Bề rộng nội dung khung bảng — đúng số ResizeObserver đo (khung có viền 1px, không đệm). */
+const boxWidthOf = (page: Page, testId: string) =>
+  page
+    .locator(`[data-testid="${testId}"] > div`)
+    .first()
+    .evaluate((el) => Math.floor(el.clientWidth));
+
 for (const width of WIDTHS) {
   for (const theme of THEMES) {
     test.describe(`Bảng dữ liệu — ${width}px ${theme}`, () => {
@@ -46,7 +59,7 @@ for (const width of WIDTHS) {
         await page.evaluate((dark) => {
           document.documentElement.classList.toggle('dark', dark);
         }, theme === 'dark');
-        await expect(page.locator('[data-testid="dt-server"] tbody ol-table-row')).toHaveCount(20);
+        await expect(itemsOf(page, 'dt-server')).toHaveCount(20);
       });
 
       test.afterEach(() => {
@@ -66,28 +79,37 @@ for (const width of WIDTHS) {
           expect(box!.x + box!.width, `${id}: mép phải`).toBeLessThanOrEqual(width + 0.5);
         }
 
-        // Tự ẩn: 9 cột khai báo, 1 defaultHidden → tối đa 8 cột + STT = 9 th.
-        const serverHeads = await headerCount(page, 'dt-server');
-        if (width <= 768) {
-          expect(serverHeads, 'khối hẹp phải tự ẩn bớt cột').toBeLessThan(9);
-        }
+        // Khối < 768px (gói 2d): thẻ thay bảng. Khối ≥ 768: bảng, tự ẩn cột
+        // (9 cột khai báo, 1 defaultHidden → tối đa 8 cột + STT = 9 th).
+        const serverBox = await boxWidthOf(page, 'dt-server');
+        const serverView = await page.getAttribute('[data-testid="dt-server"]', 'data-view');
+        expect(serverView, `dt-server khối ${serverBox}px`).toBe(
+          serverBox < 768 ? 'card' : 'table',
+        );
         if (width >= 1920) {
-          expect(serverHeads, 'khối rộng hiện đủ cột').toBe(9);
+          expect(await headerCount(page, 'dt-server'), 'khối rộng hiện đủ cột').toBe(9);
         }
 
-        // Khung `height`: cuộn thân bảng, tiêu đề vẫn ở đầu khung.
+        // Khung `height`: cuộn thân, tiêu đề (bảng) vẫn ở đầu khung.
         const scroller = page.locator('[data-testid="dt-height"] [data-ol-data-table-scroller]');
         await scroller.scrollIntoViewIfNeeded();
         await scroller.evaluate((el) => (el.scrollTop = 240));
         await page.waitForTimeout(50);
         const scrollTop = await scroller.evaluate((el) => el.scrollTop);
-        expect(scrollTop, 'thân bảng cuộn được').toBeGreaterThan(0);
+        expect(scrollTop, 'thân cuộn được').toBeGreaterThan(0);
         const scrollerBox = (await scroller.boundingBox())!;
-        const thBox = (await page
-          .locator('[data-testid="dt-height"] thead th')
-          .first()
-          .boundingBox())!;
-        expect(Math.abs(thBox.y - scrollerBox.y), 'thead dính đầu khung').toBeLessThanOrEqual(1.5);
+        if ((await page.getAttribute('[data-testid="dt-height"]', 'data-view')) === 'table') {
+          const thBox = (await page
+            .locator('[data-testid="dt-height"] thead th')
+            .first()
+            .boundingBox())!;
+          expect(Math.abs(thBox.y - scrollerBox.y), 'thead dính đầu khung').toBeLessThanOrEqual(
+            1.5,
+          );
+        } else {
+          const overflowX = await scroller.evaluate((el) => el.scrollWidth - el.clientWidth);
+          expect(overflowX, 'thẻ: khung không cuộn ngang').toBeLessThanOrEqual(0);
+        }
         // Chân phân trang dính đáy, ngoài vùng cuộn.
         const footer = (await page
           .locator('[data-testid="dt-height"] [data-ol-data-table-footer]')
@@ -245,7 +267,8 @@ for (const width of WIDTHS_2B) {
         const table = page.locator('[data-testid="dt-menu"]');
         const scroller = table.locator('[data-ol-data-table-scroller]');
         await scroller.evaluate((el) => (el.scrollTop = el.scrollHeight));
-        const lastRow = table.locator('tbody ol-table-row').last();
+        // Khối < 768px: thẻ (gói 2d) — "⋯" ở góc thẻ cuối.
+        const lastRow = itemsOf(page, 'dt-menu').last();
         // Đưa hàng cuối sát đáy cửa sổ: chỗ trống bên dưới không đủ → phải lật.
         await lastRow.evaluate((el) => el.scrollIntoView({ block: 'end' }));
         await page.waitForTimeout(100);
@@ -283,7 +306,13 @@ for (const width of WIDTHS_2B) {
 
       test('chuột phải mở menu tại con trỏ; Escape đóng', async ({ page }) => {
         const table = page.locator('[data-testid="dt-menu"]');
-        const cell = table.locator('tbody ol-table-row').nth(1).locator('td').nth(1);
+        const isCard = (await table.getAttribute('data-view')) === 'card';
+        const cell = isCard
+          ? table
+              .locator('[data-ol-data-table-card]')
+              .nth(1)
+              .locator('[data-ol-data-table-card-meta]')
+          : table.locator('tbody ol-table-row').nth(1).locator('td').nth(1);
         await cell.scrollIntoViewIfNeeded();
         const box = (await cell.boundingBox())!;
         const x = Math.round(box.x + Math.min(30, box.width / 2));
@@ -306,8 +335,7 @@ for (const width of WIDTHS_2B) {
       test('bàn phím: Enter/↓/Shift+F10 vào menu, ↓↓ Enter chọn đúng mục, Esc trả focus', async ({
         page,
       }) => {
-        const table = page.locator('[data-testid="dt-menu"]');
-        const rows = table.locator('tbody ol-table-row');
+        const rows = itemsOf(page, 'dt-menu');
         const firstButton = rows.nth(0).locator('[data-ol-data-table-menu-button]');
         const active = () =>
           page.evaluate(() => {
@@ -633,3 +661,229 @@ for (const width of WIDTHS_2B) {
     });
   }
 }
+
+/**
+ * Gói 2d — chế độ xem + thẻ. Khối (không phải viewport) < 768px → thẻ: hết
+ * cuộn ngang trong khung trên điện thoại. Ví dụ cần bảng trên điện thoại
+ * (chọn nhiều `dt-select`, lọc tiêu đề `dt-client`, tự ẩn cột `dt-autohide`)
+ * đặt `[cardBreakpoint]="0"` nên không nằm trong danh sách dưới.
+ *
+ * Ảnh: `${SHOT_DIR}/dt2d-<rộng>-<light|dark>.png` (ví dụ 10 `dt-view`).
+ */
+const WIDTHS_2D = [320, 375, 390, 768, 1024, 1440, 1920] as const;
+const CARD_TABLES = ['dt-server', 'dt-states', 'dt-height', 'dt-menu', 'dt-export', 'dt-view'];
+const PREFS_KEY = 'ol-data-table:docs-demo';
+
+function collectConsoleErrors(page: Page): string[] {
+  const errors: string[] = [];
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') errors.push(msg.text());
+  });
+  page.on('pageerror', (err) => errors.push(err.message));
+  return errors;
+}
+
+for (const width of WIDTHS_2D) {
+  for (const theme of THEMES) {
+    test(`Bảng dữ liệu 2d — ${width}px ${theme}: thẻ dưới 768px khối, bảng từ 768px`, async ({
+      page,
+    }) => {
+      const consoleErrors = collectConsoleErrors(page);
+      await openDocs(page, width, theme);
+      await expect(itemsOf(page, 'dt-view')).toHaveCount(12);
+
+      const measures: string[] = [];
+      for (const id of CARD_TABLES) {
+        const box = await boxWidthOf(page, id);
+        const view = await page.getAttribute(`[data-testid="${id}"]`, 'data-view');
+        measures.push(`${id}=${box}px:${view}`);
+        expect(view, `${id} khối ${box}px`).toBe(box < 768 ? 'card' : 'table');
+        const scroller = page.locator(`[data-testid="${id}"] [data-ol-data-table-scroller]`);
+        if (view === 'card') {
+          await expect(page.locator(`[data-testid="${id}"] table`)).toHaveCount(0);
+          const overflowX = await scroller.evaluate((el) => el.scrollWidth - el.clientWidth);
+          expect(overflowX, `${id}: thẻ không cuộn ngang trong khung`).toBeLessThanOrEqual(0);
+        }
+      }
+      console.log(`[2d] ${width}px ${theme}: ${measures.join(' ')}`);
+      await expectNoHorizontalOverflow(page);
+
+      const view = page.locator('[data-testid="dt-view"]');
+      const narrow = (await view.getAttribute('data-view')) === 'card';
+      await expect(page.getByTestId('dt-view-effective')).toHaveText(narrow ? 'Thẻ' : 'Bảng');
+
+      if (narrow) {
+        const cards = view.locator('[data-ol-data-table-card]');
+        // Thẻ: role listitem trong list mang nhãn của bảng.
+        await expect(view.getByRole('list', { name: 'Học sinh (chế độ xem)' })).toBeVisible();
+        await expect(cards.first()).toHaveAttribute('role', 'listitem');
+        // Không ô chọn, có "⋯" ≥ 44×44.
+        await expect(view.locator('[data-ol-data-table-card] ol-checkbox')).toHaveCount(0);
+        const more = cards.nth(0).locator('[data-ol-data-table-menu-button]');
+        await more.scrollIntoViewIfNeeded();
+        // 44px = 2.75rem; docs thu cả giao diện còn 85% ở 1024–1279px (gốc
+        // 13,6px, `src/styles.css`) — máy để bàn dùng chuột, nên ngưỡng theo rem.
+        const rem = await page.evaluate(() =>
+          parseFloat(getComputedStyle(document.documentElement).fontSize),
+        );
+        const minTouch = 2.75 * rem - 0.5;
+        const moreBox = (await more.boundingBox())!;
+        expect(moreBox.width, '"⋯" rộng ≥ 44 (2.75rem)').toBeGreaterThanOrEqual(minTouch);
+        expect(moreBox.height, '"⋯" cao ≥ 44 (2.75rem)').toBeGreaterThanOrEqual(minTouch);
+        if (width < 768)
+          expect(moreBox.width, '"⋯" điện thoại đúng 44px').toBeGreaterThanOrEqual(44);
+        // Thẻ nằm trong khung, không chữ nào tràn khỏi thẻ.
+        const cardOverflow = await cards.evaluateAll((els) =>
+          els.map((el) => {
+            const inner = el.firstElementChild as HTMLElement;
+            return inner.scrollWidth - inner.clientWidth;
+          }),
+        );
+        expect(Math.max(...cardOverflow), 'nội dung thẻ không tràn ngang').toBeLessThanOrEqual(0);
+        // Nút nhanh trên thẻ cao ≥ 44 (buttonSize 'l' khi khối hẹp).
+        const quick = cards.nth(0).locator('[data-ol-data-table-card-actions] button').first();
+        expect((await quick.boundingBox())!.height, 'nút nhanh ≥ 44').toBeGreaterThanOrEqual(
+          width < 768 ? 44 : minTouch,
+        );
+
+        // Enter trên thẻ phát rowClick → app đánh dấu thẻ đang xem.
+        const second = cards.nth(1);
+        await second.focus();
+        await expect(second).toBeFocused();
+        await page.keyboard.press('Enter');
+        await expect(second).toHaveAttribute('aria-current', 'true');
+        await expect(page.getByTestId('dt-view-status')).toContainText('Mở chi tiết:');
+
+        // Enter trên thẻ ví dụ 1 cũng vậy.
+        const serverCard = itemsOf(page, 'dt-server').nth(2);
+        await serverCard.focus();
+        await page.keyboard.press('Enter');
+        await expect(serverCard).toHaveAttribute('aria-current', 'true');
+      }
+      await expectNoHorizontalOverflow(page);
+
+      const shotDir = process.env['SHOT_DIR'];
+      if (shotDir) {
+        await page.evaluate(() => {
+          const el = document.querySelector('[data-testid="dt-view"]')!;
+          window.scrollBy(0, el.getBoundingClientRect().top - 140);
+        });
+        await page.waitForTimeout(150);
+        await page.screenshot({ path: `${shotDir}/dt2d-${width}-${theme}.png` });
+      }
+      expect(consoleErrors, 'không lỗi console').toEqual([]);
+    });
+  }
+}
+
+test.describe('Bảng dữ liệu 2d — chế độ xem, lưu tuỳ chọn', () => {
+  test('1440: Lưới nhiều cột; thao tác nhanh hiện khi rê chuột; tải lại vẫn nhớ; Khôi phục về mặc định', async ({
+    page,
+  }) => {
+    const consoleErrors = collectConsoleErrors(page);
+    await openDocs(page, 1440, 'light');
+    const view = page.locator('[data-testid="dt-view"]');
+    const mode = page.getByRole('radiogroup', { name: 'Chế độ xem', exact: true });
+    await view.scrollIntoViewIfNeeded();
+    expect(await page.evaluate((k) => localStorage.getItem(k), PREFS_KEY)).toBeNull();
+
+    // Lưới: thẻ hàng đầu cùng đỉnh → đếm số cột.
+    await mode.getByRole('radio', { name: 'Lưới' }).click();
+    await expect(view).toHaveAttribute('data-view', 'grid');
+    const cards = view.locator('[data-ol-data-table-card]');
+    await expect(cards).toHaveCount(12);
+    const tops = await cards.evaluateAll((els) =>
+      els.map((el) => Math.round(el.getBoundingClientRect().top)),
+    );
+    const columns = tops.filter((t) => t === tops[0]).length;
+    console.log(`[2d] 1440 lưới: ${columns} cột, khối ${await boxWidthOf(page, 'dt-view')}px`);
+    expect(columns, 'lưới ≥ 3 cột ở 1440').toBeGreaterThanOrEqual(3);
+    const cardWidth = (await cards.first().boundingBox())!.width;
+    expect(cardWidth, 'thẻ lưới ≥ 260px').toBeGreaterThanOrEqual(260);
+    await expectNoHorizontalOverflow(page);
+
+    // Thao tác nhanh: ẩn (máy có chuột) → rê chuột lên thẻ thì hiện.
+    const actions = cards.nth(0).locator('[data-ol-data-table-card-actions]');
+    await page.mouse.move(0, 0);
+    await expect(actions).toHaveCSS('opacity', '0');
+    await cards.nth(0).hover();
+    await expect(actions).toHaveCSS('opacity', '1');
+    const shotDir = process.env['SHOT_DIR'];
+    if (shotDir) {
+      await page.waitForTimeout(200);
+      await page.screenshot({ path: `${shotDir}/dt2d-1440-grid-light.png` });
+    }
+    await actions.getByRole('button', { name: 'Nhắn tin' }).click();
+    await expect(page.getByTestId('dt-view-status')).toContainText('Nhắn tin:');
+    // Bấm nút nhanh KHÔNG mở thẻ.
+    await expect(cards.nth(0)).not.toHaveAttribute('aria-current', 'true');
+
+    // Ẩn cột Email + mật độ Gọn, rồi tải lại.
+    await page
+      .getByTestId('dt-view-columns')
+      .locator('ol-checkbox', { hasText: 'Email' })
+      .locator('label')
+      .click();
+    await page
+      .getByRole('radiogroup', { name: 'Mật độ hàng (ví dụ 10)' })
+      .getByRole('radio', { name: 'Gọn' })
+      .click();
+    await expect
+      .poll(() => page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? 'null'), PREFS_KEY))
+      .toEqual({ hiddenColumns: ['note', 'email'], view: 'grid', density: 'compact' });
+
+    await page.reload({ waitUntil: 'networkidle' });
+    await expect(view).toHaveAttribute('data-view', 'grid');
+    await expect(mode.getByRole('radio', { name: 'Lưới' })).toHaveAttribute('aria-checked', 'true');
+    await expect(
+      view.locator('[data-ol-data-table-card-meta] dt', { hasText: 'Email' }),
+    ).toHaveCount(0);
+
+    // Khôi phục: xoá khoá, về Bảng + Vừa + cột mặc định.
+    await page.getByTestId('dt-view-reset').click();
+    await expect(view).toHaveAttribute('data-view', 'table');
+    await expect(mode.getByRole('radio', { name: 'Bảng' })).toHaveAttribute('aria-checked', 'true');
+    // Email bật lại (ở khối 1004px nó vẫn có thể bị TỰ ẩn theo bề rộng — xem ô chọn).
+    await expect(
+      page
+        .getByTestId('dt-view-columns')
+        .locator('ol-checkbox', { hasText: 'Email' })
+        .locator('input'),
+    ).toBeChecked();
+    expect(await page.evaluate((k) => localStorage.getItem(k), PREFS_KEY)).toBeNull();
+    await page.reload({ waitUntil: 'networkidle' });
+    await expect(view).toHaveAttribute('data-view', 'table');
+
+    // Gọn: bảng mật độ gọn (đệm py-2.5 thay py-3.5 → hàng thấp hơn 8px), không đổi mật độ đã chọn.
+    const rowHeight = async () =>
+      (await view.locator('tbody ol-table-row').first().boundingBox())!.height;
+    const tableRow = await rowHeight();
+    await mode.getByRole('radio', { name: 'Gọn' }).click();
+    await expect(view).toHaveAttribute('data-view', 'compact');
+    const compactRow = await rowHeight();
+    console.log(`[2d] 1440 hàng Bảng ${tableRow}px → Gọn ${compactRow}px`);
+    expect(tableRow - compactRow, 'Gọn thấp hơn Bảng ~8px').toBeGreaterThanOrEqual(7);
+    await expect(
+      page
+        .getByRole('radiogroup', { name: 'Mật độ hàng (ví dụ 10)' })
+        .getByRole('radio', { name: 'Vừa' }),
+    ).toHaveAttribute('aria-checked', 'true');
+    await expectNoHorizontalOverflow(page);
+    expect(consoleErrors, 'không lỗi console').toEqual([]);
+  });
+});
+
+test.describe('Bảng dữ liệu 2d — màn cảm ứng', () => {
+  test.use({ hasTouch: true, isMobile: true });
+
+  test('375 cảm ứng: thao tác nhanh trên thẻ luôn hiện', async ({ page }) => {
+    const consoleErrors = collectConsoleErrors(page);
+    await openDocs(page, 375, 'light');
+    const card = itemsOf(page, 'dt-view').first();
+    await card.scrollIntoViewIfNeeded();
+    await expect(page.locator('[data-testid="dt-view"]')).toHaveAttribute('data-view', 'card');
+    await expect(card.locator('[data-ol-data-table-card-actions]')).toHaveCSS('opacity', '1');
+    await expectNoHorizontalOverflow(page);
+    expect(consoleErrors, 'không lỗi console').toEqual([]);
+  });
+});

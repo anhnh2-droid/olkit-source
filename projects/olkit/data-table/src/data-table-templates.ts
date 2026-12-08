@@ -70,6 +70,11 @@ export interface DataTableFilterContext<T = any> {
 
 export interface DataTableCardActionsContext<T = any> {
   $implicit: T;
+  /**
+   * Cỡ `ol-button` nên dùng: `'l'` (48px, ≥ 44px vùng chạm) khi khối hẹp
+   * (màn cảm ứng), `'sm'` khi rộng — như thanh hàng loạt.
+   */
+  buttonSize: DataTableBulkButtonSize;
 }
 
 /** `<ng-template olDataTableCell="key" let-row let-value="value" let-index="index">` */
@@ -170,7 +175,12 @@ export class OlDataTableBulkActions {
   }
 }
 
-/** `<ng-template olDataTableCardActions let-row>` (gói sau). */
+/**
+ * `<ng-template olDataTableCardActions let-row let-size="buttonSize">` — thao tác nhanh ở chân thẻ
+ * (view `card` / `grid`, và mọi bảng khi khối hẹp). Máy có chuột: hiện khi rê
+ * chuột lên thẻ hoặc tiêu điểm trong thẻ; màn cảm ứng: luôn hiện. Bấm trong
+ * vùng này không phát `rowClick`.
+ */
 @Directive({ selector: 'ng-template[olDataTableCardActions]', standalone: true })
 export class OlDataTableCardActions {
   readonly template: TemplateRef<DataTableCardActionsContext>;
