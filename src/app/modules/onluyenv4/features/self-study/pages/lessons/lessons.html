@@ -1,0 +1,38 @@
+<!--
+  Khung rộng tối đa 1024px, căn giữa — giống màn Danh sách đề để hai màn cùng
+  nhóm Tự học không lệch mép nhau khi chuyển qua lại.
+
+  Ngưỡng lưới theo bề ngang KHỐI (`@container`), không theo cửa sổ: ở 768px
+  menu trái của khung vừa hiện nên cột nội dung hẹp đi mà cửa sổ thì không —
+  đo theo cửa sổ sẽ ra 4 cột trong một khoảng rộng 700px.
+
+  Khoảng dưới đầu trang do `app-lessons-hero` tự chừa (`mb-5`), nên khối ngoài
+  KHÔNG dùng `gap`: dùng cả hai thì khoảng đó dày gấp đôi.
+-->
+<div class="@container mx-auto flex w-full max-w-5xl flex-col">
+  <app-lessons-hero [gradeLabel]="gradeLabel()" />
+
+  @if (courses.length === 0) {
+    <ol-empty
+      icon="solar:book-bookmark-bold-duotone"
+      title="Chưa có khoá học nào"
+      description="Khối lớp này chưa có bài giảng. Hãy quay lại sau."
+      size="sm"
+    />
+  } @else {
+    <!--
+      Màn bé cũng 2 cột (cùng quy ước với lưới thẻ đề): ảnh bìa 16:9 ở 1 cột
+      thì cao gần nửa màn hình và mỗi lần cuộn chỉ thấy một khoá.
+    -->
+    <ul
+      class="grid grid-cols-2 gap-3 @[700px]:grid-cols-3 @[940px]:grid-cols-4"
+      aria-label="Khoá học theo môn"
+    >
+      @for (course of courses; track course.id) {
+        <li>
+          <app-course-card class="block h-full" [course]="course" />
+        </li>
+      }
+    </ul>
+  }
+</div>

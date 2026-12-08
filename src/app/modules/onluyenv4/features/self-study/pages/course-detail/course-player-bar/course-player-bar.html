@@ -1,0 +1,51 @@
+<!--
+  Thanh trên màn học: Thoát · tên mục đang học · công tắc mục lục.
+  Nền trắng + viền dưới để tách khỏi khung video phía dưới (thiết kế không có
+  bóng đổ ở đây).
+-->
+<header
+  class="@container flex items-center gap-2 border-b border-default bg-neutral-primary px-3 py-2.5 sm:gap-4 sm:px-5"
+>
+  <ol-button color="ghost" size="sm" (btnClick)="exit.emit()">
+    <ol-icon name="solar_close_circle_linear" size="base" />
+    Thoát
+  </ol-button>
+
+  <!--
+    Viên thuốc tên mục. `min-w-0` BẮT BUỘC trên cả khối này: flex item mặc định
+    không co nhỏ hơn nội dung, thiếu nó thì `truncate` không bao giờ chạy và
+    tên dài đẩy công tắc ra khỏi thanh.
+  -->
+  <p
+    class="hidden min-w-0 flex-1 truncate rounded-lg border border-brand-soft bg-brand-softer px-4 py-2 text-center text-sm font-bold text-fg-brand-strong @[640px]:block"
+    [attr.title]="lessonTitle()"
+  >
+    {{ lessonTitle() }}
+  </p>
+
+  <!--
+    `ml-auto` giữ cụm mục lục sát mép phải cả khi viên thuốc bị ẩn ở màn hẹp —
+    không có nó thì ở 375px cụm này dính luôn vào nút Thoát.
+  -->
+  <div class="ml-auto flex shrink-0 items-center gap-2">
+    <span
+      class="hidden items-center gap-1.5 text-sm font-semibold leading-5 text-heading @[520px]:flex"
+    >
+      <ol-icon name="solar_clipboard_list_bold_duotone" size="base" class="text-fg-brand" />
+      Xem mục lục
+    </span>
+    <!--
+      `flex items-center` trên host là BẮT BUỘC: `ol-toggle` không đặt display
+      nên mặc định là `inline`; nhãn `inline-flex` bên trong nằm trên một line
+      box và phần đệm chân dòng (descender) cộng thêm vài px DƯỚI thanh gạt 20px.
+      Hộp host vì thế cao hơn thanh gạt, `items-center` của khối cha căn giữa cả
+      phần dư đó và đẩy công tắc lên cao hơn tâm chữ.
+    -->
+    <ol-toggle
+      color="green"
+      ariaLabel="Xem mục lục"
+      class="flex items-center"
+      [(checked)]="outlineOpen"
+    />
+  </div>
+</header>

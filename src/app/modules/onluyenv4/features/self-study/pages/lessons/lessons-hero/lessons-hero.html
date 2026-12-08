@@ -1,0 +1,43 @@
+<section
+  class="@container relative mb-5 overflow-hidden rounded-xl bg-gradient-to-br from-brand-800 to-brand-600 dark:from-brand-900 dark:to-brand-700"
+>
+  <!--
+    Hoạ tiết: trang trí thuần tuý nên `aria-hidden` + `pointer-events-none`.
+    `preserveAspectRatio="none"` cho khối co giãn theo bề ngang mà hình tròn
+    vẫn phủ kín hai góc; méo tròn thành bầu dục ở đây là CHỦ Ý, không phải lỗi.
+  -->
+  <svg
+    class="pointer-events-none absolute inset-0 h-full w-full"
+    viewBox="0 0 800 200"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+    <circle cx="690" cy="20" r="130" fill="#fff" opacity=".10" />
+    <circle cx="760" cy="180" r="80" fill="#fff" opacity=".07" />
+    <circle cx="90" cy="195" r="60" fill="#fff" opacity=".06" />
+  </svg>
+
+  <!--
+    `relative` để nội dung nằm TRÊN lớp hoạ tiết: hoạ tiết là `absolute`, thiếu
+    lớp xếp chồng ở đây thì chữ chui xuống dưới nó.
+  -->
+  <div
+    class="relative flex flex-col gap-4 p-5 @[560px]:flex-row @[560px]:items-center @[560px]:justify-between @[560px]:p-7"
+  >
+    <div class="min-w-0">
+      <p class="text-xs font-bold uppercase tracking-widest text-brand-300">Tự học</p>
+      <h1 class="mt-1.5 text-2xl font-bold text-white @[560px]:text-3xl">Bài giảng</h1>
+    </div>
+
+    <!--
+      Chip khối lớp — nền trắng, chữ `brand-700` GHIM CỨNG. Xem chú thích lớp:
+      dùng `ol-badge` thì ở chế độ tối chip thành tối-trên-tối.
+    -->
+    <span
+      class="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-white px-3.5 py-2 text-sm font-bold text-brand-700 shadow-sm @[560px]:self-auto"
+    >
+      <ol-icon name="solar:square-academic-cap-2-bold-duotone" size="base" />
+      {{ gradeLabel() }}
+    </span>
+  </div>
+</section>

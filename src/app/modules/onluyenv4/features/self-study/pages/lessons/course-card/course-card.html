@@ -1,0 +1,58 @@
+<!--
+  Cả thẻ là MỘT liên kết: vùng bấm bằng cả thẻ chứ không chỉ dòng tên, và
+  Tab/chuột giữa dùng được như mọi liên kết khác. `ol-card` không tự dựng thẻ
+  <a> (input `href` của nó chỉ đổi con trỏ chuột) nên liên kết nằm ngoài.
+-->
+<a
+  [routerLink]="link"
+  class="group block h-full rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+  [attr.aria-label]="'Khoá học ' + course().name"
+>
+  <ol-card class="block h-full" padding="none" rounded="lg" shadow="none" [interactive]="true">
+    <!--
+      `rounded-t-lg overflow-hidden` phải đặt ở ĐÂY chứ không ở thẻ: khối bo góc
+      của `ol-card` nằm bên trong host và không cắt nội dung, nên ảnh vuông góc
+      sẽ thò ra hai góc trên.
+    -->
+    <div class="overflow-hidden rounded-t-lg bg-neutral-secondary">
+      <ol-aspect-ratio [ratio]="16 / 9">
+        @if (thumbnail(); as src) {
+          <img
+            class="transition-transform duration-200 group-hover:scale-105"
+            [src]="src"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            (error)="onImageError()"
+          />
+        } @else {
+          <!-- Ô dự phòng: nền chuyển màu + icon môn. `alt=""` ở trên và
+               `aria-hidden` ở đây vì tên khoá ngay dưới đã nói đủ. -->
+          <div
+            class="flex items-center justify-center bg-gradient-to-br from-brand-softer to-neutral-secondary"
+            aria-hidden="true"
+          >
+            <ol-icon [name]="subjectIcon()" size="xl" />
+          </div>
+        }
+      </ol-aspect-ratio>
+    </div>
+
+    <!--
+      Lớp bọc KHÔNG được bỏ dù trông thừa. Khối nội dung của `ol-card` là
+      `flex flex-col`, mà flex item bị blockify: `line-clamp-2` đặt thẳng lên
+      <h3> thì `display: -webkit-box` của nó bị đổi thành `flow-root` và việc
+      cắt dòng im lặng mất tác dụng — đo ở 375px: tên dài tràn xuống dòng thứ
+      ba rồi bị `overflow: hidden` xén ngang chữ. Bọc một lớp block thì <h3>
+      không còn là flex item nữa.
+    -->
+    <div class="px-3 py-3">
+      <h3
+        class="line-clamp-2 min-h-11 text-sm font-semibold leading-5.5 text-heading group-hover:text-brand"
+        [attr.title]="course().name"
+      >
+        {{ course().name }}
+      </h3>
+    </div>
+  </ol-card>
+</a>
