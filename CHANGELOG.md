@@ -10,8 +10,14 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 ## 2.2.0 — 2026-12-08
 
 Gộp mọi thay đổi từ sau 2.1.27 (các bản 2.1.28–2.1.34 đã lên npm nhưng chưa
-ghi riêng ở đây) cùng `ol-data-table` mới. Cần `@edmicro/olkit-icons` ≥ 1.0.28
-(bản 1.0.27 dựng trước khi tách entry `@edmicro/olkit-icons/<bộ>`).
+ghi riêng ở đây) cùng `ol-data-table` mới. Chạy với `@edmicro/olkit-icons`
+1.0.27 trở lên (phụ thuộc peer giữ `^1.0.0`), không bắt nâng icons.
+
+Không đổi API cũ, không đổi giá trị mặc định. Thay đổi hành vi nhỏ người dùng
+có thể thấy: `ol-drawer` cỡ `lg`/`xl` không còn rộng quá khung nhìn trên màn
+hẹp; bẫy focus của ngăn kéo/hộp thoại không vòng đầu–cuối khi lớp con đã tự xử
+lý Tab; thanh zoom của `ol-chart` dùng token nền (khác màu nhẹ ở chế độ tối);
+mũi tên tooltip của `ol-range` dùng token `dark`.
 
 ### Thêm mới
 
