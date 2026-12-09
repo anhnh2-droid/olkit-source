@@ -193,8 +193,17 @@ Những thứ trông như lỗi nhưng là chủ ý:
   bài chỉ 3–10 mục, gập thêm một tầng là mỗi lần tìm một mục phải mở hai lần.
 - **Trạng thái gập KHÔNG lên URL** (khác mục đang học): nó là cách NHÌN mục
   lục, không phải nội dung đang học.
-- **Chương gập mà chứa mục đang học thì đeo nhãn "Đang học"**: hàng tô nền
+- **Chương gập mà chứa mục đang học thì đeo dấu "Đang học"**: hàng tô nền
   biến mất, không có dấu gì thì người học tưởng vừa tắt mất bài đang xem.
+- **Dấu đó là một CHẤM xanh lá ở góc vòng tròn số chương**, không phải viên
+  thuốc chữ (người dùng 2026-12-08). Viên thuốc cũ nằm dưới tên chương là một
+  DÒNG THẬT, nên gập/mở chương làm hàng cao lên rồi thấp đi ~22px và cả cột
+  mục lục xô lệch; chấm `absolute` thì không chiếm ô nào của bố cục. Đặt chấm
+  thành một ô của hàng (cạnh mũi tên) cũng không được: ô đó ăn ~70px bề ngang,
+  tên chương ở cột 352px lại xuống hai dòng — vẫn xô lệch, chỉ đổi chiều.
+  **HỆ QUẢ cố ý**: dấu cho MẮT nay chỉ còn chấm; chữ "Đang học" ở lại dạng
+  `sr-only` cho trình đọc màn hình. Lưu ý xanh lá ở đây KHÁC nghĩa xanh lá
+  trong danh sách mục (ở đó là _đã học_) — hai chỗ không bao giờ hiện cùng lúc.
 - **Dải đầu chương CHỈ còn tên chương** — dòng "12/18 mục" đã gỡ (người dùng
   2026-12-08). **HỆ QUẢ cố ý**: gập chương lại thì không còn biết chương đó
   học tới đâu; tiến độ chỉ đọc ở đầu thẻ, cho cả khoá. Đổi ý thì trả
@@ -272,8 +281,37 @@ Những thứ trông như lỗi nhưng là chủ ý:
   khỏi lề bằng `-mx-4 -mt-4`, bỏ lề ở đó thì chúng tràn ra ngoài cửa sổ.
 - **`chrome` thêm giá trị `'player'`** thay vì dùng lại `'exam'`: khung giống
   hệt nhau nhưng ý định khác, và khung đọc được ý định đó khi hai loại màn cần
-  lệch nhau (màn thi hỏi trước khi rời trang, màn học thì không).
-  `isExamChrome` của `MainLayout` đổi tên thành `isFullscreenChrome`.
+  lệch nhau. `isExamChrome` của `MainLayout` đổi tên thành `isFullscreenChrome`.
+- **Chuyển mục / Thoát khoá hỏi lại KHI VÀ CHỈ KHI mục hiện tại đang xem dở**
+  (người dùng 2026-12-08).
+  - **Dở** = đồng hồ đã chạy được một phần và chưa tới cuối. Chưa bấm phát ·
+    đã xem hết · mục không có trình phát (Tự luyện, Tài liệu…) đều đi thẳng,
+    không hỏi. **Tạm dừng VẪN tính là dở**: chỗ đang xem cũng mất y như đang
+    phát. Hỏi mọi lần bấm thì mục lục 36 mục thành 36 cái bẫy, mà duyệt mục
+    lục là thao tác thường xuyên nhất của màn này.
+  - Điều kiện do CHÍNH trình phát trả lời (`CourseVideo.inProgress`, công khai
+    trong khi `elapsed`/`playing` vẫn `protected`). Trang cha đọc qua
+    `viewChild` chứ không nhận output bơm lên mỗi giây — bơm lên thì mỗi nhịp
+    đồng hồ là một lần dựng lại cả mục lục.
+  - Bấm lại CHÍNH mục đang mở thì không hỏi và không điều hướng.
+  - Câu mô tả mang TÊN MỤC đang mở — người học mở 36 mục một buổi, hộp nào
+    cũng giống hộp nào thì đọc xong vẫn không biết mình sắp bỏ cái gì.
+- **Kiểu hộp: dùng lại `app-exam-confirm-modal`, KHÔNG dùng `DialogService`**
+  (người dùng chốt 2026-12-08, kèm ảnh mẫu hộp "Rời khỏi bài làm?" của màn
+  thi). Thẻ trắng · tiêu đề đậm · nút X ở góc · mô tả xám · hai nút dồn phải
+  (phụ viền + chính nền xanh đậm).
+  - Bản đầu đi qua `DialogService.confirm()` → `ol-alert-dialog`: hộp CẢNH BÁO
+    có vòng icon màu theo `tone` và nút chính đổi màu theo đó. Đúng cho hành
+    động phá huỷ, nhưng khác hẳn mẫu. `ExamConfirmModal` vốn đã đúng hình đó
+    và đã dùng ở `test-player` + `test-result-overview`, nên dựng thêm một hộp
+    nữa chỉ để giống nó là nhân bản. Component nay là hộp xác nhận dùng chung
+    của cả khu `self-study`; tên mang chữ "exam" vì gốc của nó — giữ nguyên,
+    đổi tên phải sửa 3 màn + spec mà người học không thấy khác gì.
+  - **Đổi lại**: hộp nằm trong template màn này chứ không ở `MainLayout`, nên
+    trang tự giữ `leaveOpen` + `pendingLeave`. Mọi đường ĐÓNG (nút "Ở lại",
+    nút X, Esc, bấm nền) đều đi qua `onLeaveOpenChange` để bỏ việc đang chờ —
+    thiếu nhánh đó thì bấm Thoát ở lần sau lại chạy việc chuyển mục của lần
+    trước. Có ca thử riêng gác chỗ này.
 
 **Số đo responsive thật** (đo 2026-12-02, Chromium, `e2e/onluyenv4-self-study-course-detail.spec.ts`):
 tràn ngang = **0px** ở cả 320 · 375 · 768 · 1024 · 1280 · 1440 · 1920px;
@@ -299,22 +337,32 @@ tràn ngang = **0px** ở cả 320 · 375 · 768 · 1024 · 1280 · 1440 · 1920
 - **Chưa có API**: `core/data/course-detail-data.ts` là nguồn duy nhất cần thay.
 - **Chưa có tiến độ xem thật**: `completed` là dữ liệu mẫu, bấm xem hết video
   không đánh dấu đã học.
+- **Hộp xác nhận KHÔNG chặn nút Back của trình duyệt, gõ đường dẫn khác hay
+  đóng tab** — chỉ chặn hai lối ra do màn tự vẽ (hàng mục lục và nút Thoát).
+  Hai lối kia cần hai cơ chế khác hẳn và đều có bẫy: `CanDeactivate` cho Back
+  (mặc định KHÔNG chạy khi chỉ đổi tham số truy vấn, nên phải tự phân biệt
+  "đổi mục" với "rời màn") và `beforeunload` cho đóng tab (trình duyệt chỉ
+  hiện câu chữ của chính nó, không hiện được hộp này). Dựng khi trình phát lưu
+  tiến độ thật — lúc này chỗ đang xem vốn chưa được lưu ở đâu cả.
+- **Đồng hồ vẫn chạy sau lưng hộp xác nhận**: hộp mở mà video không tự tạm
+  dừng. Chọn "Ở lại" là xem tiếp đúng chỗ nên không sai, nhưng với video thật
+  thì nên tạm dừng khi mở hộp.
 - **Cả 12 môn dùng CHUNG một đường dẫn và một khoá mẫu** — bấm thẻ nào cũng
   ra "Toán - Lớp 12 - KNTT". Chờ nội dung thật theo từng môn thì trả
   `:courseId` lại cho đường dẫn.
 
 ## 7. Test
 
-| file                                             | gác gì                                                                                                                                                                                                                                                                                                                                                                                     |
-| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `shared/utils/course-outline.spec.ts`            | duỗi cây qua ranh giới bài/chương, mục đang mở rơi về mục đầu, % làm tròn xuống, đồng hồ                                                                                                                                                                                                                                                                                                   |
-| `core/data/course-detail-data.spec.ts`           | 3 chương · 7 bài · 36 mục, **đủ BẢY loại mục**, mã DUY NHẤT và không mang tiền tố mã khoá, chỉ loại có trình phát mới có thời lượng, phủ đủ trạng thái đã học                                                                                                                                                                                                                              |
-| `pages/course-detail/course-detail.spec.ts`      | đọc `?lesson=` (qua `RouterTestingHarness`), luôn mở khoá mẫu, chọn mục ghi vào URL, toàn màn hình phóng đúng khung                                                                                                                                                                                                                                                                        |
-| `pages/course-detail/course-player-bar.spec.ts`  | Thoát phát sự kiện, công tắc hai chiều, tên mục có `title`, công tắc có tên trợ năng                                                                                                                                                                                                                                                                                                       |
-| `pages/course-detail/course-video.spec.ts`       | đồng hồ chạy/dừng, không vượt thời lượng, đổi mục reset về 0, **sáu loại không có trình phát đều gọi đúng tên loại của mình**                                                                                                                                                                                                                                                              |
-| `pages/course-detail/course-outline.spec.ts`     | gập/mở từng chương (`aria-expanded` · `aria-controls` · nhãn "Đang học"), bài không bấm được, `aria-current`, dấu tích, **thứ tự ba tầng của đầu thẻ**, dòng số liệu chỉ còn một con số, phần trăm chỉ còn trong `aria-label`, **tên bài nổi hơn hàng mục + đường dọc nối các mục cùng bài**, nhãn `sr-only` loại mục, lớp bọc giữ `line-clamp`, ô dự phòng ảnh bìa, KHÔNG còn `ol-select` |
-| `layouts/main-layout/main-layout.spec.ts`        | `chrome: 'player'` cũng ẩn khung như `'exam'`                                                                                                                                                                                                                                                                                                                                              |
-| `e2e/onluyenv4-self-study-course-detail.spec.ts` | khung nhường trọn bề ngang, **danh sách cuộn trong thẻ ≥1024px và KHÔNG hiện thanh cuộn**, đầu thẻ đứng yên ở cả hai bố cục (một cột: dính sát dưới thanh trên, không hở), gập chương, F5 giữ mục, tràn ngang 7 mốc                                                                                                                                                                        |
+| file                                             | gác gì                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `shared/utils/course-outline.spec.ts`            | duỗi cây qua ranh giới bài/chương, mục đang mở rơi về mục đầu, % làm tròn xuống, đồng hồ                                                                                                                                                                                                                                                                                                                                                                                     |
+| `core/data/course-detail-data.spec.ts`           | 3 chương · 7 bài · 36 mục, **đủ BẢY loại mục**, mã DUY NHẤT và không mang tiền tố mã khoá, chỉ loại có trình phát mới có thời lượng, phủ đủ trạng thái đã học                                                                                                                                                                                                                                                                                                                |
+| `pages/course-detail/course-detail.spec.ts`      | đọc `?lesson=` (qua `RouterTestingHarness`), luôn mở khoá mẫu, chọn mục ghi vào URL, toàn màn hình phóng đúng khung, **hộp xác nhận khi rời mục đang xem dở — cả chiều CÓ hỏi lẫn chiều KHÔNG hỏi** (chưa xem gì · xem hết · mục không có trình phát · bấm lại chính mục đang mở), bấm nút THẬT trong hộp (`app-exam-confirm-modal`, không giả lập service), Ở lại thì không điều hướng, câu hỏi mang tên mục, **đóng bằng X rồi mở lối khác không chạy việc của lần trước** |
+| `pages/course-detail/course-player-bar.spec.ts`  | Thoát phát sự kiện, công tắc hai chiều, tên mục có `title`, công tắc có tên trợ năng                                                                                                                                                                                                                                                                                                                                                                                         |
+| `pages/course-detail/course-video.spec.ts`       | đồng hồ chạy/dừng, không vượt thời lượng, đổi mục reset về 0, **sáu loại không có trình phát đều gọi đúng tên loại của mình**                                                                                                                                                                                                                                                                                                                                                |
+| `pages/course-detail/course-outline.spec.ts`     | gập/mở từng chương (`aria-expanded` · `aria-controls` · **chấm "Đang học" + nhãn `sr-only` kèm theo**), bài không bấm được, `aria-current`, dấu tích, **thứ tự ba tầng của đầu thẻ**, dòng số liệu chỉ còn một con số, phần trăm chỉ còn trong `aria-label`, **tên bài nổi hơn hàng mục + đường dọc nối các mục cùng bài**, nhãn `sr-only` loại mục, lớp bọc giữ `line-clamp`, ô dự phòng ảnh bìa, KHÔNG còn `ol-select`                                                     |
+| `layouts/main-layout/main-layout.spec.ts`        | `chrome: 'player'` cũng ẩn khung như `'exam'`                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `e2e/onluyenv4-self-study-course-detail.spec.ts` | khung nhường trọn bề ngang, **danh sách cuộn trong thẻ ≥1024px và KHÔNG hiện thanh cuộn**, đầu thẻ đứng yên ở cả hai bố cục (một cột: dính sát dưới thanh trên, không hở), gập chương, F5 giữ mục, tràn ngang 7 mốc                                                                                                                                                                                                                                                          |
 
 ## 8. Luật khi sửa trang này
 
@@ -325,8 +373,19 @@ tràn ngang = **0px** ở cả 320 · 375 · 768 · 1024 · 1280 · 1440 · 1920
 - BÀI trong mục lục KHÔNG được dựng thành nút — nó chỉ gom nhóm. CHƯƠNG thì
   là nút gập/mở, và phải giữ `aria-expanded` + `aria-controls`.
 - Gập tới tầng CHƯƠNG là hết; đừng gập thêm tầng bài.
-- Chương gập mà chứa mục đang học thì phải còn nhãn "Đang học" — bỏ nhãn là
-  người học mất dấu bài đang xem.
+- Chương gập mà chứa mục đang học thì phải còn dấu "Đang học" — bỏ dấu là
+  người học mất dấu bài đang xem. Dấu đó phải KHÔNG chiếm chỗ trong bố cục
+  (nay là chấm `absolute`): dựng lại thành một dòng hay một ô của hàng là
+  mục lục xô lệch mỗi lần gập/mở. Giữ nhãn `sr-only` đi kèm — chấm không đọc
+  ra được.
+- Hộp xác nhận rời mục chỉ bật khi `CourseVideo.inProgress()` đúng. Đừng đổi
+  thành hỏi mọi lần: duyệt mục lục là thao tác thường xuyên nhất của màn này.
+  Và đừng suy lại điều kiện "đang xem dở" ở trang cha — đồng hồ nằm trong
+  trình phát, suy hai nơi là hai nơi lệch nhau.
+- Hộp đó là `app-exam-confirm-modal`. Đừng chuyển sang `DialogService`: kiểu
+  hộp do người dùng chốt theo ảnh mẫu, mà `DialogService` mở `ol-alert-dialog`
+  với vòng icon màu — khác hẳn. Thêm lối ra mới thì phải nối qua
+  `askBeforeLeave`, và MỌI đường đóng phải bỏ `pendingLeave`.
 - Khung thẻ của mục lục nằm ở `host` của `CourseOutline`; chặn chiều cao và
   `overflow-hidden` do trang cha đặt theo bố cục. Đừng bật `overflow-hidden`
   ở host: nó giết `sticky` của đầu thẻ ở bố cục một cột.

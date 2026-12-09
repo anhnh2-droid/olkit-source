@@ -3,72 +3,96 @@
     "id": "math",
     "subjectId": "TOANTHPT",
     "name": "Toán 12",
-    "thumbnailUrl": "assets/images/courses/math.svg"
+    "thumbnailUrl": "assets/images/courses/math.svg",
+    "rating": 5,
+    "lessonCount": 36
   },
   {
     "id": "literature",
     "subjectId": "VANTHPT",
     "name": "Ngữ văn 12",
-    "thumbnailUrl": "assets/images/courses/literature.svg"
+    "thumbnailUrl": "assets/images/courses/literature.svg",
+    "rating": 5,
+    "lessonCount": 32
   },
   {
     "id": "english",
     "subjectId": "ANHTHPT",
     "name": "Tiếng Anh 12",
-    "thumbnailUrl": "assets/images/courses/english.svg"
+    "thumbnailUrl": "assets/images/courses/english.svg",
+    "rating": 5,
+    "lessonCount": 40
   },
   {
     "id": "physics",
     "subjectId": "LYTHPT",
     "name": "Vật lí 12",
-    "thumbnailUrl": "assets/images/courses/physics.svg"
+    "thumbnailUrl": "assets/images/courses/physics.svg",
+    "rating": 5,
+    "lessonCount": 30
   },
   {
     "id": "chemistry",
     "subjectId": "HOATHPT",
     "name": "Hoá học 12",
-    "thumbnailUrl": "assets/images/courses/chemistry.svg"
+    "thumbnailUrl": "assets/images/courses/chemistry.svg",
+    "rating": 5,
+    "lessonCount": 28
   },
   {
     "id": "biology",
     "subjectId": "SINHTHPT",
     "name": "Sinh học 12",
-    "thumbnailUrl": "assets/images/courses/biology.svg"
+    "thumbnailUrl": "assets/images/courses/biology.svg",
+    "rating": 5,
+    "lessonCount": 26
   },
   {
     "id": "history",
     "subjectId": "SUTHPT",
     "name": "Lịch sử 12",
-    "thumbnailUrl": "assets/images/courses/history.svg"
+    "thumbnailUrl": "assets/images/courses/history.svg",
+    "rating": 5,
+    "lessonCount": 24
   },
   {
     "id": "geography",
     "subjectId": "DIATHPT",
     "name": "Địa lí 12",
-    "thumbnailUrl": "assets/images/courses/geography.svg"
+    "thumbnailUrl": "assets/images/courses/geography.svg",
+    "rating": 5,
+    "lessonCount": 22
   },
   {
     "id": "civics",
     "subjectId": "KTPLTHPT",
     "name": "Giáo dục kinh tế và Pháp luật 12",
-    "thumbnailUrl": "assets/images/courses/civics.svg"
+    "thumbnailUrl": "assets/images/courses/civics.svg",
+    "rating": 5,
+    "lessonCount": 20
   },
   {
     "id": "defense",
     "subjectId": "QPANTHPT",
     "name": "Giáo dục quốc phòng và an ninh 12",
-    "thumbnailUrl": "assets/images/courses/defense.svg"
+    "thumbnailUrl": "assets/images/courses/defense.svg",
+    "rating": 5,
+    "lessonCount": 18
   },
   {
     "id": "technology",
     "subjectId": "CNTHPT",
     "name": "Công nghệ 12",
-    "thumbnailUrl": "assets/images/courses/technology.svg"
+    "thumbnailUrl": "assets/images/courses/technology.svg",
+    "rating": 5,
+    "lessonCount": 21
   },
   {
     "id": "informatics",
     "subjectId": "TINTHPT",
     "name": "Tin học 12",
-    "thumbnailUrl": "assets/images/courses/informatics.svg"
+    "thumbnailUrl": "assets/images/courses/informatics.svg",
+    "rating": 5,
+    "lessonCount": 25
   }
 ]

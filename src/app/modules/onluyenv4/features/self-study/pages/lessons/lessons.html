@@ -23,11 +23,13 @@
     <!--
       Màn bé cũng 2 cột (cùng quy ước với lưới thẻ đề): ảnh bìa 16:9 ở 1 cột
       thì cao gần nửa màn hình và mỗi lần cuộn chỉ thấy một khoá.
+
+      TRẦN 3 CỘT (quyết 2026-12-08, người dùng). Bậc `@[940px]:grid-cols-4` đã
+      BỎ: thẻ nay mang thêm dãy sao đánh giá và nút "Vào học" dưới tên khoá; ở
+      4 cột mỗi thẻ chỉ còn ~235px, cụm 5 sao + điểm (~126px) và chữ nút phải
+      chen nhau trong phần nội dung rộng ~210px. Ba cột giữ thẻ ~320px.
     -->
-    <ul
-      class="grid grid-cols-2 gap-3 @[700px]:grid-cols-3 @[940px]:grid-cols-4"
-      aria-label="Khoá học theo môn"
-    >
+    <ul class="grid grid-cols-2 gap-3 @[700px]:grid-cols-3" aria-label="Khoá học theo môn">
       @for (course of courses; track course.id) {
         <li>
           <app-course-card class="block h-full" [course]="course" />

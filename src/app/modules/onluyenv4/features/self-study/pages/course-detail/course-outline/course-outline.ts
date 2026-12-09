@@ -148,8 +148,12 @@ export class CourseOutline {
    * Chương này có chứa mục đang học không.
    *
    * Gập chương chứa mục đang học thì hàng đang tô nền biến mất — không có dấu
-   * gì thì người học tưởng mình vừa tắt mất bài đang xem. Hàng chương vì vậy
-   * đeo nhãn "Đang học" khi gập.
+   * gì thì người học tưởng mình vừa tắt mất bài đang xem. Vòng tròn số chương
+   * vì vậy đeo một CHẤM ở góc khi gập (kèm chữ "Đang học" dạng `sr-only`).
+   *
+   * Chấm chứ không phải viên thuốc chữ như bản trước (người dùng 2026-12-08):
+   * viên thuốc là một dòng thật nên gập/mở chương làm hàng cao lên thấp xuống
+   * ~22px, cả cột mục lục xô lệch. Chấm `absolute` thì không chiếm ô nào.
    */
   protected hasActiveLesson(chapter: CourseChapter): boolean {
     const active = this.activeLessonId();

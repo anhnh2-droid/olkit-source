@@ -6,7 +6,7 @@
 <a
   [routerLink]="link"
   class="group block h-full rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-  [attr.aria-label]="'Khoá học ' + course().name"
+  [attr.aria-label]="ariaLabel()"
 >
   <ol-card class="block h-full" padding="none" rounded="lg" shadow="none" [interactive]="true">
     <!--
@@ -44,15 +44,91 @@
       <h3> thì `display: -webkit-box` của nó bị đổi thành `flow-root` và việc
       cắt dòng im lặng mất tác dụng — đo ở 375px: tên dài tràn xuống dòng thứ
       ba rồi bị `overflow: hidden` xén ngang chữ. Bọc một lớp block thì <h3>
-      không còn là flex item nữa.
+      không còn là flex item nữa — và vì thế lớp bọc này phải giữ nguyên là
+      BLOCK khi thêm dòng số bài học bên dưới, không được đổi sang `flex`.
     -->
     <div class="px-3 py-3">
       <h3
-        class="line-clamp-2 min-h-11 text-sm font-semibold leading-5.5 text-heading group-hover:text-brand"
+        class="line-clamp-2 min-h-12 text-base font-semibold leading-6 text-heading group-hover:text-brand"
         [attr.title]="course().name"
       >
         {{ course().name }}
       </h3>
+
+      <!--
+        Số bài học. `min-h-12` của tên khoá ở trên đã ghìm hai dòng, nên dòng
+        này luôn bắt đầu ở cùng một độ cao trên mọi thẻ.
+
+        Icon `aria-hidden` còn chữ thì không: `aria-label` của liên kết bao
+        ngoài che hết chữ bên trong, nên số bài cũng phải ghép vào nhãn đó —
+        xem `ariaLabel()`.
+      -->
+      @if (lessonCountLabel(); as label) {
+        <p class="mt-1 flex items-center gap-1 text-xs text-body">
+          <ol-icon name="solar:book-2-linear" [size]="14" class="shrink-0" aria-hidden="true" />
+          {{ label }}
+        </p>
+      }
+
+      <!--
+        Sao và nút ĐỨNG CÙNG HÀNG (quyết 2026-12-08, người dùng).
+
+        `flex-wrap` là phần không bỏ được: đo trên Chrome, cụm sao rộng 80px và
+        nút "Vào học" rộng 93px, cộng `gap-2` là 181px — vừa khung nội dung của
+        thẻ từ 211px trở lên (tức tới tận màn 480px), nhưng KHÔNG vừa thẻ 2 cột
+        ở màn điện thoại 390px (147px). Thiếu `flex-wrap` thì ở đó nút bị ép hẹp
+        và chữ "Vào học" bị xén; có nó thì hàng tự tách làm hai dòng.
+
+        Sao đi liền nhau (`gap-0`) chứ không `gap-0.5`: 2px ấy đúng bằng phần
+        thiếu ở màn 768px (cần 185px, có 189px) — bỏ đi thì khổ máy tính bảng
+        giữ được một dòng. Icon sao vốn đã chừa ~1,3px mỗi bên trong khung 16px
+        nên hai sao vẫn không chạm nhau.
+      -->
+      <div class="mt-2 flex flex-wrap items-center justify-between gap-2">
+        <!--
+          Dãy sao dựng TẠI ĐÂY, không dùng `ol-rating` của thư viện: component
+          đó vẽ sao bằng `<ol-icon name="star" variant="bold">`, mà `variant`
+          KHÔNG tham gia việc tra icon (xem `OlIconService.getIconSync`: danh
+          sách ứng viên chỉ dựng từ `name`), nên nó luôn ra `CORE_ICONS['star']`
+          — ngôi sao VIỀN RỖNG. Muốn sao đặc thì phải gọi thẳng tên có hậu tố
+          bộ như dưới đây.
+
+          `aria-hidden` vì `aria-label` của liên kết bao ngoài đã che hết chữ
+          bên trong thẻ; điểm số được ghép vào chính nhãn đó.
+        -->
+        @if (ratingScore()) {
+          <div class="flex shrink-0 items-center gap-0" aria-hidden="true">
+            @for (i of starSlots; track i) {
+              <span [class]="i < ratingStars() ? 'text-fg-yellow' : 'text-fg-disabled'">
+                <ol-icon name="solar:star-bold" [size]="16" />
+              </span>
+            }
+          </div>
+        }
+
+        <!--
+          CTA là <span>, KHÔNG phải `ol-button`. `ol-button` dựng ra thẻ <button>,
+          mà <button> lồng trong <a> là HTML sai: trình duyệt tự gỡ nó ra khỏi
+          liên kết khi dựng cây DOM, nên chính chỗ người ta bấm nhiều nhất lại là
+          chỗ DUY NHẤT trên thẻ không dẫn đi đâu.
+
+          Dãy lớp chép từ `ol-button` cỡ `xs` màu `brand` (h-7 · px-3 · text-xs ·
+          icon 14px — xem `buttonClasses()` và `iconPx()` trong
+          `button.component.ts`) để nút trông đúng như nút thật; `hover:` đổi
+          thành `group-hover:` vì vùng rê chuột là cả thẻ.
+
+          `shrink-0` chứ KHÔNG `grow` (quyết 2026-12-08, người dùng): cho nút nở
+          hết chỗ trống thì ở thẻ 3 cột nó rộng 211px — gấp 2,4 lần cụm sao 88px
+          bên cạnh, nhìn nặng một bên. Rộng tự nhiên (~87px) thì nút nép về mép
+          phải nhờ `justify-between` của hàng.
+        -->
+        <span
+          class="flex h-7 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-transparent bg-brand px-3 text-xs font-medium leading-none text-white shadow-xs transition-colors select-none group-hover:bg-brand-strong"
+        >
+          Vào học
+          <ol-icon name="solar:arrow-right-linear" [size]="14" />
+        </span>
+      </div>
     </div>
   </ol-card>
 </a>
