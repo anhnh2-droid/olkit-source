@@ -73,6 +73,7 @@ export class OlDropdown {
   private readonly cursorAnchorRef = viewChild<ElementRef<HTMLElement>>('cursorAnchor');
 
   private hideTimeoutId: ReturnType<typeof setTimeout> | null = null;
+  private skipNextCloseEffectCleanup = false;
   private readonly overlayContainer: OlOverlayContainer;
   private cleanupAutoUpdate: (() => void) | null = null;
   /** Hàm trả menu về chỗ cũ khi đóng. */
@@ -142,7 +143,11 @@ export class OlDropdown {
         // Đóng lớp nổi lồng bên trong TRƯỚC khi rời ngăn xếp — xem
         // `closeNestedOverlays()`. Phủ cả đường đóng không qua `hide()`:
         // `isOpen.set(false)`, `[(isOpen)]` từ cha.
-        this.closeNestedOverlays();
+        if (this.skipNextCloseEffectCleanup) {
+          this.skipNextCloseEffectCleanup = false;
+        } else {
+          this.closeNestedOverlays();
+        }
         // Rời ngăn xếp Escape khi đóng.
         this.releaseEscape?.();
         this.releaseEscape = null;
@@ -538,6 +543,7 @@ export class OlDropdown {
        * `closeNestedOverlays()`.
        */
       this.closeNestedOverlays();
+      this.skipNextCloseEffectCleanup = true;
       this.isOpen.set(false);
       this.closed.emit();
     }
