@@ -28,4 +28,24 @@ export interface CourseItem {
    * trắng hay vỡ ảnh.
    */
   thumbnailUrl: string | null;
+  /**
+   * Điểm đánh giá trung bình trên thang 5 sao, ví dụ `4.8`.
+   *
+   * `null` là trạng thái HỢP LỆ như `thumbnailUrl`: khoá mới mở chưa ai chấm.
+   * Thẻ BỎ TRỐNG dòng sao thay vì vẽ 0 sao — 0 sao trông như "khoá bị chê",
+   * còn sự thật là "chưa có ai đánh giá".
+   */
+  rating: number | null;
+  /**
+   * Số mục học của khoá — con số dưới tên thẻ ("36 bài học").
+   *
+   * Đếm MỤC HỌC (`CourseLesson`, tầng nhỏ nhất) chứ không đếm BÀI
+   * (`CourseUnit`): mục lục mẫu có 7 bài nhưng 36 mục, mà "7 bài học" thì
+   * người học tưởng khoá chỉ dài bảy buổi. Người học gọi tầng nhỏ nhất là
+   * "bài học" dù mô hình đặt tên là "mục học".
+   *
+   * `0` là trạng thái HỢP LỆ: khoá vừa tạo, chưa soạn mục nào. Thẻ giấu hẳn
+   * dòng này thay vì ghi "0 bài học".
+   */
+  lessonCount: number;
 }

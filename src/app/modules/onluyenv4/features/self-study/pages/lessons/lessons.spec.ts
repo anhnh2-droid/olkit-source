@@ -58,6 +58,13 @@ describe('Lessons', () => {
     expect(render().nativeElement.querySelector('app-page-header')).toBeNull();
   });
 
+  it('lưới tối đa 3 cột — thẻ 4 cột quá hẹp cho cụm sao và nút Vào học', () => {
+    const grid = render().nativeElement.querySelector('ul') as HTMLElement;
+    expect(grid.className).toContain('grid-cols-2');
+    expect(grid.className).toContain('grid-cols-3');
+    expect(grid.className).not.toContain('grid-cols-4');
+  });
+
   it('mọi khoá đều có ảnh bìa riêng, không khoá nào dùng chung ảnh', () => {
     const thumbs = COURSE_ITEMS.map((c) => c.thumbnailUrl);
     expect(thumbs.every((t) => !!t)).toBe(true);
