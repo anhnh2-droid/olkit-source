@@ -81,6 +81,31 @@ export class CourseVideo implements OnDestroy {
     return total > 0 ? Math.min(100, Math.floor((this.elapsed() / total) * 100)) : 0;
   });
 
+  /**
+   * Mục này đang xem DỞ hay không — trang cha đọc để quyết có hỏi "bạn chắc
+   * chứ?" trước khi chuyển mục / thoát khoá (xem `CourseDetail.askBeforeLeave`).
+   *
+   * CÔNG KHAI trong khi `playing`/`elapsed` vẫn `protected`: trang cha chỉ cần
+   * biết MỘT câu trả lời có/không, không cần (và không nên) đọc đồng hồ của
+   * trình phát. Mở hai signal kia ra là mời người sau tự suy lại điều kiện ở
+   * chỗ khác, rồi hai nơi lệch nhau.
+   *
+   * Dở = đã chạy được một phần VÀ chưa tới cuối. Ba nhánh KHÔNG tính là dở:
+   *
+   *   chưa bấm phát  `elapsed` còn 0 — chưa có gì để mất
+   *   đã xem hết     `stop()` ghim `elapsed` bằng thời lượng ở cuối video
+   *   mục không có trình phát (Tự luyện, Tài liệu...) — `hasPlayer` sai, đồng
+   *                  hồ không bao giờ chạy nên `elapsed` luôn 0; vẫn kiểm cho
+   *                  rõ ý, và để `durationSeconds` rác trong dữ liệu không
+   *                  biến một tấm "đang xây dựng" thành mục đang học dở.
+   *
+   * TẠM DỪNG VẪN TÍNH LÀ DỞ (người dùng chốt 2026-12-08): bấm tạm dừng rồi
+   * chuyển mục thì chỗ đang xem cũng mất y như đang phát.
+   */
+  readonly inProgress = computed(
+    () => this.hasPlayer() && this.elapsed() > 0 && this.elapsed() < this.durationSeconds(),
+  );
+
   private timer: ReturnType<typeof setInterval> | null = null;
 
   constructor() {

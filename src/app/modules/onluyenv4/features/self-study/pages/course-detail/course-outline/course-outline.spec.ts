@@ -382,14 +382,31 @@ describe('CourseOutline', () => {
       expect(chapterButtons(fixture)[0].textContent).not.toContain('mục');
     });
 
-    it('gập chương đang chứa mục đang học thì hàng chương đeo nhãn "Đang học"', () => {
+    it('gập chương đang chứa mục đang học thì hàng chương đeo chấm "Đang học"', () => {
+      const fixture = render(course(), 'l1');
+      const dots = () => el(fixture).querySelectorAll('[data-testid="chapter-active-dot"]');
+      expect(dots().length).toBe(0);
+
+      chapterButtons(fixture)[0].click();
+      fixture.detectChanges();
+      expect(dots().length).toBe(1);
+      expect(chapterButtons(fixture)[0].contains(dots()[0])).toBe(true);
+      expect(chapterButtons(fixture)[1].textContent).not.toContain('Đang học');
+    });
+
+    /**
+     * Chấm là dấu cho MẮT; trình đọc màn hình không "thấy" được nó nên chữ
+     * "Đang học" phải ở lại dưới dạng `sr-only` — `sr-only` không chiếm chỗ
+     * nên vẫn không xô lệch bố cục.
+     */
+    it('dấu "Đang học" vẫn đọc được bằng chữ cho trình đọc màn hình', () => {
       const fixture = render(course(), 'l1');
       expect(chapterButtons(fixture)[0].textContent).not.toContain('Đang học');
 
       chapterButtons(fixture)[0].click();
       fixture.detectChanges();
-      expect(chapterButtons(fixture)[0].textContent).toContain('Đang học');
-      expect(chapterButtons(fixture)[1].textContent).not.toContain('Đang học');
+      const label = chapterButtons(fixture)[0].querySelector('.sr-only');
+      expect(label?.textContent?.trim()).toBe('Đang học');
     });
 
     it('nút gập trỏ đúng khối nội dung nó điều khiển (`aria-controls`)', () => {

@@ -168,16 +168,58 @@
           <h3>
             <button
               type="button"
-              class="flex w-full cursor-pointer items-center gap-2.5 bg-brand-softer p-2.5 text-left transition-colors hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand"
+              class="group flex w-full cursor-pointer items-center gap-2.5 bg-brand-softer p-2.5 text-left transition-colors hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand"
               [attr.aria-expanded]="isOpen(chapter)"
               [attr.aria-controls]="chapter.id + '-units'"
               (click)="toggleChapter(chapter)"
             >
+              <!--
+                DẤU "ĐANG HỌC" — một chấm xanh lá đậu ở góc vòng tròn số
+                chương (người dùng 2026-12-08).
+
+                Bản trước là viên thuốc chữ "Đang học" nằm DƯỚI tên chương: nó
+                là một DÒNG THẬT, nên mỗi lần gập/mở chương hàng đó cao thêm
+                rồi thấp đi ~22px — cả cột mục lục giật, các chương bên dưới
+                trôi khỏi chỗ con trỏ vừa bấm.
+
+                Chấm này `absolute` nên KHÔNG chiếm ô nào của bố cục: hàng
+                chương cao đúng như cũ ở cả hai trạng thái. Cũng KHÔNG đặt dấu
+                thành một ô của hàng (cạnh mũi tên) được: ô đó ăn ~70px bề
+                ngang, tên chương ở cột 352px lại xuống hai dòng — vẫn xô
+                lệch, chỉ đổi chiều.
+
+                Màu xanh lá do người dùng chốt (2026-12-08). Lưu ý khi đọc
+                màn: xanh lá ở DANH SÁCH MỤC mang nghĩa ĐÃ HỌC (vòng tròn
+                icon, dấu tích) — chấm này thì KHÔNG, nó nói "chương đang
+                chứa mục đang xem". Hai chỗ không bao giờ đứng cạnh nhau
+                (chấm chỉ hiện khi chương GẬP, lúc đó danh sách mục đã ẩn)
+                nên không đọc nhầm được, nhưng đổi màu hai bên thì phải nhớ
+                chúng khác nghĩa.
+
+                `success-surface` (emerald-700 sáng / 600 tối) chứ KHÔNG
+                `success-medium`: `*-medium` là nền nhạt dành cho ô có icon
+                đặt lên, một chấm 10px màu đó trên nền xanh brand gần như
+                biến mất.
+
+                `ring` cùng màu nền dải đầu để chấm được khoét khỏi vòng tròn
+                số chứ không dính vào nó — đổi theo `group-hover` vì dải đầu
+                sáng lên khi rê chuột.
+
+                HỆ QUẢ phải biết: dấu cho MẮT nay chỉ còn một chấm, không còn
+                chữ. Chữ "Đang học" ở lại cho trình đọc màn hình (`sr-only`
+                bên dưới) — `sr-only` cũng `absolute` nên không đẩy bố cục.
+              -->
               <span
-                class="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-white shadow-sm"
+                class="relative flex size-8 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-white shadow-sm"
                 aria-hidden="true"
-                >{{ chapter.order }}</span
-              >
+                >{{ chapter.order }}
+                @if (!isOpen(chapter) && hasActiveLesson(chapter)) {
+                  <span
+                    data-testid="chapter-active-dot"
+                    class="absolute -right-0.5 -top-0.5 size-2.5 rounded-full bg-success-surface ring-2 ring-brand-softer transition-colors group-hover:ring-brand-soft motion-safe:animate-pulse"
+                  ></span>
+                }
+              </span>
 
               <!--
                 CHỈ còn tên chương. Dòng "3/10 mục" đã gỡ (người dùng
@@ -193,14 +235,12 @@
                 }}</span>
                 <!--
                   Chương gập lại mà mục đang học nằm trong đó thì hàng tô nền
-                  biến mất; thiếu nhãn này người học tưởng vừa tắt mất bài
-                  đang xem.
+                  biến mất; thiếu dấu này người học tưởng vừa tắt mất bài đang
+                  xem. Phần THẤY được là chấm ở vòng tròn số chương phía trên;
+                  đây là vế ĐỌC được cho trình đọc màn hình.
                 -->
                 @if (!isOpen(chapter) && hasActiveLesson(chapter)) {
-                  <span
-                    class="mt-1 inline-flex items-center rounded-full bg-brand px-2 py-0.5 text-xs font-bold text-white"
-                    >Đang học</span
-                  >
+                  <span class="sr-only">Đang học</span>
                 }
               </span>
 
