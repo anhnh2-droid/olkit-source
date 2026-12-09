@@ -28,7 +28,7 @@ const fs = require('fs');
 const path = require('path');
 
 const GOC = path.join(__dirname, '..');
-const LIB = path.join(GOC, 'projects/olkit/src/lib');
+const LIB = path.join(GOC, 'projects/olkit');
 const DOCS = path.join(GOC, 'src/app/modules/docs');
 
 /**
@@ -134,12 +134,15 @@ for (const f of [
     // `[class]` vì `\w` không ăn dấu chấm — lượt đầu báo 46 dương tính giả,
     // đo DOM `ol-progress` mới lộ (class tĩnh `w-full` vẫn còn nguyên).
     const dem = {};
-    for (const m of the.matchAll(/\[([\w.-]+)\]\s*=/g)) {
+    // Đếm trên thẻ đã XOÁ GIÁ TRỊ thuộc tính: `label="Ngày thi ([appendTo]=&quot;null&quot;)"`
+    // ở modal-doc là CHỮ trong nhãn, bản trước đếm nó thành binding thứ hai (đo 2026-12-07).
+    const khung = boGiaTri(the);
+    for (const m of khung.matchAll(/\[([\w.-]+)\]\s*=/g)) {
       const k = m[1];
       if (k.includes('.') || k === 'class' || k === 'style') continue;
       dem[k] = (dem[k] || 0) + 1;
     }
-    const tinh = new Set([...the.matchAll(/(?:^|\s)([\w-]+)\s*=/g)].map((m) => m[1]));
+    const tinh = new Set([...khung.matchAll(/(?:^|\s)([\w-]+)\s*=/g)].map((m) => m[1]));
     const ten = the.match(/^<([\w-]+)/)[1];
     for (const [k, n] of Object.entries(dem)) {
       if (n > 1) loiC.push(`${path.relative(GOC, f)} <${ten}> [${k}] xuất hiện ${n} lần`);
@@ -199,6 +202,11 @@ for (const d of fs.existsSync(DOCS) ? fs.readdirSync(DOCS) : []) {
   }
 }
 
+/** Thẻ mở với mọi giá trị thuộc tính `="…"`/`='…'` đã xoá rỗng. */
+function boGiaTri(the) {
+  return the.replace(/=\s*"[^"]*"/g, '=""').replace(/=\s*'[^']*'/g, "=''");
+}
+
 // ───────── ĐỐI CHỨNG trong chính script ─────────
 // Mẫu hỏng và cây mã sạch trông giống hệt nhau khi lệnh quét hỏng.
 const MAU_A_XAU = `export class X { readonly abc = input<string>(''); }`;
@@ -211,10 +219,11 @@ const doA = (ma, than) =>
   ].filter((m) => !new RegExp(`\\b${m[1]}\\s*\\(`).test(than)).length > 0;
 
 const MAU_C_XAU = `<ol-x [a]="1" [b]="2" [a]="3">`;
+const MAU_C_NHAN = `<ol-x label="Ngày ([a]=&quot;null&quot;)" [a]="null">`;
 const MAU_C_TOT = `<ol-x [a]="p > 1" [b]="2">`;
 const doC = (t) => {
   const d = {};
-  for (const m of theMo(t)[0].matchAll(/\[(\w+)\]\s*=/g)) d[m[1]] = (d[m[1]] || 0) + 1;
+  for (const m of boGiaTri(theMo(t)[0]).matchAll(/\[(\w+)\]\s*=/g)) d[m[1]] = (d[m[1]] || 0) + 1;
   return Object.values(d).some((n) => n > 1);
 };
 
@@ -223,6 +232,7 @@ if (!doA(MAU_A_XAU, MAU_A_XAU)) hong.push('A: không bắt được input chết
 if (doA(MAU_A_TOT, MAU_A_TOT)) hong.push('A: báo nhầm input đang dùng');
 if (!doC(MAU_C_XAU)) hong.push('C: không bắt được thẻ trùng mẫu');
 if (doC(MAU_C_TOT)) hong.push('C: báo nhầm thẻ sạch (dấu > trong chuỗi)');
+if (doC(MAU_C_NHAN)) hong.push('C: đếm cả chữ `[a]=` nằm trong giá trị thuộc tính');
 if (soComponent < 90) hong.push(`A: chỉ quét ${soComponent} component (phải > 90)`);
 if (soTrang < 30) hong.push(`B: chỉ quét ${soTrang} trang playground (phải > 30)`);
 if (soThe < 2000) hong.push(`C: chỉ quét ${soThe} thẻ (phải > 2000)`);

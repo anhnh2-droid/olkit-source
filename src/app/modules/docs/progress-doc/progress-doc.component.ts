@@ -2,9 +2,9 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlBadge } from '@edmicro/olkit/badge'
-import { OlButton } from '@edmicro/olkit/button'
-import { OlProgress } from '@edmicro/olkit/progress'
+import { OlBadge } from '@edmicro/olkit/badge';
+import { OlButton } from '@edmicro/olkit/button';
+import { OlProgress } from '@edmicro/olkit/progress';
 import { OlSkeleton } from '@edmicro/olkit/skeleton';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_chart_bar, lucide_info } from '@edmicro/olkit-icons/lucide';
@@ -41,7 +41,7 @@ import {
   ],
   templateUrl: './progress-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ lucide_chart_bar, lucide_info })]
+  providers: [provideOlIcons({ lucide_chart_bar, lucide_info })],
 })
 export class ProgressDocComponent {
   /** Thanh tiến trình mép trên + lớp phủ chặn thao tác (BUG-019 mục 4). */

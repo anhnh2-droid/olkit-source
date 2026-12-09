@@ -1,7 +1,16 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
-import { OlButton } from '@edmicro/olkit/button'
-import { OlFileInput } from '@edmicro/olkit/forms-file-input'
-import { OlFileUpload, OlFileDropzone, OlFileItem, type FileKind, type FileRejection, type OlUploadFile, FILE_KIND_META, formatFileSize } from '@edmicro/olkit/forms-file-upload'
+import { OlButton } from '@edmicro/olkit/button';
+import { OlFileInput } from '@edmicro/olkit/forms-file-input';
+import {
+  OlFileUpload,
+  OlFileDropzone,
+  OlFileItem,
+  type FileKind,
+  type FileRejection,
+  type OlUploadFile,
+  FILE_KIND_META,
+  formatFileSize,
+} from '@edmicro/olkit/forms-file-upload';
 import { OlImagePreview, type OlPreviewImage } from '@edmicro/olkit/image-preview';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { solar_magic_stick_3_bold_duotone, solar_play_linear } from '@edmicro/olkit-icons/solar';
@@ -47,7 +56,7 @@ const KIND_SAMPLES: Record<FileKind, [string, number]> = {
   ],
   templateUrl: './file-upload-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ solar_magic_stick_3_bold_duotone, solar_play_linear })]
+  providers: [provideOlIcons({ solar_magic_stick_3_bold_duotone, solar_play_linear })],
 })
 export class FileUploadDocComponent {
   private readonly destroyRef = inject(DestroyRef);

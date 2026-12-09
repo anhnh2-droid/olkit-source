@@ -344,8 +344,7 @@ export class TestResult implements AfterViewInit, OnDestroy {
       return { id: el.id.replace('question-', ''), top: r.top, bottom: r.bottom };
     });
     const atBottom =
-      window.innerHeight + window.scrollY >=
-      document.documentElement.scrollHeight - 4;
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
     // 130 phải khớp rootMargin '-130px ...' bên dưới: top bar 64px + dải
     // chip lọc dính ~52px = mép dưới dải lọc ở 116px; band 130 nằm trong
     // khe 16px giữa các thẻ câu (đáy thẻ trước 128px, đỉnh thẻ đích 144px

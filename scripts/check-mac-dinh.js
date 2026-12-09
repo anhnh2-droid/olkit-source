@@ -29,6 +29,7 @@
  * không phải tài liệu API.
  */
 const fs = require('fs');
+const { fileLib } = require('./olkit-duong.cjs');
 const path = require('path');
 const { KEO_THEM, TRANG_GOP, BANG_INTERFACE } = require('./ban-do-trang-docs');
 
@@ -52,7 +53,7 @@ function duyet(thuMuc, re, ra = []) {
 /** selector -> { thuMuc, macDinh: Map<tên, giá trị đã chuẩn hoá> } */
 function traLib() {
   const bang = new Map();
-  for (const f of duyet('projects/olkit/src/lib', /\.ts$/)) {
+  for (const f of fileLib(/\.ts$/)) {
     const ts = fs.readFileSync(f, 'utf8');
     const m =
       ts.match(/selector:\s*'(ol-[a-z-]+)'/) ??
@@ -67,7 +68,16 @@ function traLib() {
       /(?:readonly\s+)?([a-zA-Z0-9_]+)\s*=\s*(?:input|model)\s*<[^>]*>\s*\(\s*('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`|[^,)]*?)\s*(?:,|\))/g,
     )) {
       if (/^[({[]/.test(x[2])) continue; // sai dương (3)
-      macDinh.set(x[1], chuan(x[2]));
+      // Hằng khai ở đầu cùng file (`const DEFAULT_VIEW: DataTableView = 'table'`)
+      // — tra ra literal, không so tên hằng với cột default của bảng.
+      const hang = /^[A-Z][A-Z0-9_]*$/.test(x[2])
+        ? ts.match(
+            new RegExp(
+              `\\bconst\\s+${x[2]}\\s*(?::[^=]+)?=\\s*('[^']*'|"[^"]*"|-?\\d[\\d.]*|true|false)\\s*;`,
+            ),
+          )
+        : null;
+      macDinh.set(x[1], chuan(hang ? hang[1] : x[2]));
     }
     bang.set(m[1], { thuMuc: path.dirname(f), macDinh });
   }

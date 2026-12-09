@@ -79,8 +79,8 @@ Route: `tests/:testId/result` — hiện là `PlaceholderPage` trong
 - **Dữ liệu — bắt buộc**: mock hiện KHÔNG có đáp án đúng/lời giải.
   `QuestionDetail` (`shared/models/test.types.ts`) chỉ có
   `{stepId, stepNextId, stepIndex, totalStep, numberQuestion, question,
-  typeAnswer, options[{id, content}], userOptionId, startTimeByTest,
-  endTimeByTest, serverTime}`.
+typeAnswer, options[{id, content}], userOptionId, startTimeByTest,
+endTimeByTest, serverTime}`.
   - Thêm `correctOptionId?: string` + `explanation?: string` (hoặc field tương đương).
   - Tự tạo đáp án đúng + lời giải mẫu cho mọi câu của đề mẫu (lời giải toán
     thật, khớp nội dung từng câu — không viết chung chung).
@@ -138,7 +138,7 @@ review SC01–SC06: `docs/pages/exam-review-sc01-sc06.md`.
 
 - **Header làm bài thêm tên đề**: `player-header` thêm input `title`
   (`TestInfo.title`); hàng 2 thành `{title} · {subjectName} | Ngày thi:
-  {examDate}`, 1 dòng, truncate.
+{examDate}`, 1 dòng, truncate.
 - **Footer liệt kê 1 hàng theo phần** (không dùng tab): `question-navigator`
   nhóm ô theo phần, mỗi phần gồm nhãn ("Phần 1", …) + vòng tròn câu nối tiếp,
   1 hàng flex `overflow-x-auto`; bấm nhãn phần → cuộn tới câu đầu phần đó;
@@ -180,7 +180,7 @@ viện, giữ nguyên logic thật phía dưới (timer, scoring, flags~~, khóa
 
 - **SC01** (`test-guide-modal`): quy tắc 14px, badge số tròn 24px
   `bg-brand-soft`, mascot lên trước trên mobile (`order-first`, `w-28
-  md:w-52`). KHÔNG thêm thẻ thông tin đề (Q4); mascot giữ
+md:w-52`). KHÔNG thêm thẻ thông tin đề (Q4); mascot giữ
   `guide-mascot.svg` (file user gửi 04/11, KHÔNG dùng file SVG trong Stitch).
 - **SC02** (`test-player`, `player-header`, `question-view`,
   `question-navigator`, `exam-watermark`): header chip email/clock

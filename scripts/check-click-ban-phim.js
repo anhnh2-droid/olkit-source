@@ -20,12 +20,16 @@
  *     động của người dùng.
  *   · thẻ đã có `tabindex` / `(keydown` / `(keyup` / `role=` — đã tự lo.
  *   · thẻ tuỳ biến (`<ol-*>`) — component con tự chịu trách nhiệm.
+ *   · `data-ol-hit-area` — vùng bấm MỞ RỘNG của một control bàn phím đã tới
+ *     được nằm ngay bên trong (ô chọn dòng `<td>` bọc `ol-checkbox` của
+ *     `ol-data-table`). Thêm tabindex ở đây sinh điểm dừng tab thừa. Chỉ gắn
+ *     khi bên trong THẬT có control đó.
  */
 const fs = require('fs');
 const path = require('path');
 
 const GOC = path.join(__dirname, '..');
-const LIB = path.join(GOC, 'projects/olkit/src/lib');
+const LIB = path.join(GOC, 'projects/olkit');
 
 /** Thẻ vốn đã bấm được bằng bàn phím. */
 const BAM_DUOC = new Set(['button', 'a', 'input', 'select', 'textarea', 'summary', 'label']);
@@ -53,6 +57,7 @@ function quet(s) {
     if (!/\(click\)\s*=/.test(t)) continue;
     if (the.includes('-') || BAM_DUOC.has(the)) continue;
     if (/tabindex|\(keydown|\(keyup|role=/.test(t)) continue;
+    if (/\bdata-ol-hit-area\b/.test(t)) continue;
     if (/\(click\)="\$event\.stopPropagation\(\)"/.test(t)) continue;
     if (RE_BACKDROP.test(t)) continue;
     ra.push({ the, viTri: m.index });
@@ -72,6 +77,10 @@ function quet(s) {
   if (n('<div (click)="f()" tabindex="0" (keydown.enter)="f()">x</div>') !== 0)
     hong.push('báo nhầm div đã có tabindex+keydown');
   if (n('<div (click)="f()" role="button">x</div>') !== 0) hong.push('báo nhầm div có role');
+  if (n('<td (click)="f()" data-ol-hit-area><ol-checkbox /></td>') !== 0)
+    hong.push('báo nhầm vùng bấm mở rộng data-ol-hit-area');
+  if (n('<td (click)="f()" data-ol-hit-areas>x</td>') !== 1)
+    hong.push('khớp lỏng data-ol-hit-area');
   if (n('<div (click)="$event.stopPropagation()">x</div>') !== 0)
     hong.push('báo nhầm stopPropagation');
   if (n('<div class="fixed inset-0 bg-black/50" (click)="dong()"></div>') !== 0)
@@ -121,7 +130,7 @@ if (soClick < 50) {
 // được chỗ nào thì hạ ngưỡng xuống, đừng bao giờ nâng lên.
 const NGUONG = 10;
 
-console.log(`Quét ${soClick} lượt (click) trong lib · mẫu thử 9/9 · còn ${loi.length}/${NGUONG}`);
+console.log(`Quét ${soClick} lượt (click) trong lib · mẫu thử 11/11 · còn ${loi.length}/${NGUONG}`);
 if (loi.length > NGUONG) {
   console.error(`\nKHÔNG ĐẠT: ${loi.length} thẻ (click) không dùng được bằng bàn phím\n`);
   for (const l of loi) console.error(`  <${l.the}>  ${l.f}:${l.dong}`);

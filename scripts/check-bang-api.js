@@ -31,6 +31,7 @@
  * Quét theo tên biến báo oan đúng hai ca này.
  */
 const fs = require('fs');
+const { fileLib } = require('./olkit-duong.cjs');
 const path = require('path');
 
 function duyet(thuMuc, re, ra = []) {
@@ -53,7 +54,7 @@ const ngam = new Set();
 
 function traLib() {
   const bang = new Map();
-  for (const f of duyet('projects/olkit/src/lib', /\.ts$/)) {
+  for (const f of fileLib(/\.ts$/)) {
     const ts = fs.readFileSync(f, 'utf8');
     // Nhận cả DIRECTIVE attribute selector `[olTooltip]` — `ol-tooltip` không
     // phải component nào, nên chỉ khớp `selector: 'ol-…'` là bỏ trọn trang
@@ -146,9 +147,14 @@ function bangApiCua(src) {
         if (!d) break;
       }
     }
+    // Tên viết HOA đầu là KIỂU TypeScript (`CascadeOption`, `CascadeSide`) —
+    // bảng "Kiểu xuất ra" của cascade-select-doc, không phải input/output.
+    // Input/output của Angular luôn camelCase (đo 2026-12-07: 4 dòng báo oan).
     ra.set(
       m[1],
-      [...src.slice(i, j).matchAll(/name:\s*'([^']+)'/g)].map((x) => x[1]),
+      [...src.slice(i, j).matchAll(/name:\s*'([^']+)'/g)]
+        .map((x) => x[1])
+        .filter((ten) => !/^[A-Z]/.test(ten)),
     );
   }
   return ra;
@@ -241,7 +247,7 @@ if (!ngam.has('actions') || !ngam.has('viewportElement')) {
 // thể. Đếm trên lib phải khớp số tên thu được — lệch là regex trượt.
 {
   const tenCC = new Set();
-  for (const f of duyet('projects/olkit/src/lib', /\.ts$/)) {
+  for (const f of fileLib(/\.ts$/)) {
     for (const x of fs.readFileSync(f, 'utf8').matchAll(/@ContentChild\(\s*'([a-zA-Z0-9_-]+)'/g))
       tenCC.add(x[1]);
   }
@@ -284,11 +290,15 @@ if (mauSuKien.get('xEvents')?.join(',') !== 'e')
   if (mau.has('dApi')) hong.push('chiều C: suy selector từ nhãn không nêu selector');
 }
 
+// Selector nội bộ (không export, không thuộc API công bố) — xem ban-do-trang-docs.js.
+const { SELECTOR_NOI_BO } = require('./ban-do-trang-docs');
+
 /** Gom tên của cả họ (mọi selector cùng thư mục) — chính vòng lặp dùng ở dưới. */
 function hoCua(selChinh) {
   const thuMuc = bang.get(selChinh)?.thuMuc;
   const ra = new Set();
-  for (const [, v] of bang) if (v.thuMuc === thuMuc) for (const x of v.ten) ra.add(x);
+  for (const [sel, v] of bang)
+    if (v.thuMuc === thuMuc && !SELECTOR_NOI_BO.has(sel)) for (const x of v.ten) ra.add(x);
   return ra;
 }
 // Gác chính vòng gom họ: `title` chỉ có ở `ol-chat-container` và `subtitle`

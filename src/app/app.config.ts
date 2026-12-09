@@ -12,24 +12,20 @@ OlIconService.setRegistryLoader(async (collection: string) => {
   let rawMap: Record<string, string> | null = null;
   switch (collection) {
     case 'solar':
-      rawMap = (
-        await import('../../projects/olkit-icons/src/lib/icon/collections/solar.json')
-      ).default as unknown as Record<string, string>;
+      rawMap = (await import('../../projects/olkit-icons/src/lib/icon/collections/solar.json'))
+        .default as unknown as Record<string, string>;
       break;
     case 'lucide':
-      rawMap = (
-        await import('../../projects/olkit-icons/src/lib/icon/collections/lucide.json')
-      ).default as unknown as Record<string, string>;
+      rawMap = (await import('../../projects/olkit-icons/src/lib/icon/collections/lucide.json'))
+        .default as unknown as Record<string, string>;
       break;
     case 'mynaui':
-      rawMap = (
-        await import('../../projects/olkit-icons/src/lib/icon/collections/mynaui.json')
-      ).default as unknown as Record<string, string>;
+      rawMap = (await import('../../projects/olkit-icons/src/lib/icon/collections/mynaui.json'))
+        .default as unknown as Record<string, string>;
       break;
     case 'olkit':
-      rawMap = (
-        await import('../../projects/olkit-icons/src/lib/icon/collections/olkit.json')
-      ).default as unknown as Record<string, string>;
+      rawMap = (await import('../../projects/olkit-icons/src/lib/icon/collections/olkit.json'))
+        .default as unknown as Record<string, string>;
       break;
     default:
       return null;
@@ -50,7 +46,10 @@ OlIconService.setRegistryLoader(async (collection: string) => {
     if (!result[kebab] || collection === 'olkit') {
       result[kebab] = svg;
     }
-    const baseKey = cleanKey.replace(/_(linear|bold|broken|outline|bold_duotone|line_duotone)$/, '');
+    const baseKey = cleanKey.replace(
+      /_(linear|bold|broken|outline|bold_duotone|line_duotone)$/,
+      '',
+    );
     if (baseKey !== cleanKey) {
       if (!result[baseKey] || collection === 'olkit') result[baseKey] = svg;
       const baseKebab = baseKey.replace(/_/g, '-');

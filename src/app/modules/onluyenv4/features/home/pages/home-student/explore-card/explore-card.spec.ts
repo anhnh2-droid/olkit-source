@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
-import { OlIconService } from '@edmicro/olkit-icons';;
+import { OlIconService } from '@edmicro/olkit-icons';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { ExploreCard, type ExploreItem } from './explore-card';
 import { EXPLORE_TONES } from '../../../../../shared/models/explore-tones';

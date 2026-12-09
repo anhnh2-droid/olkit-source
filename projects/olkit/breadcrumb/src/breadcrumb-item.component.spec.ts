@@ -268,16 +268,16 @@ describe('OlBreadcrumbItem', () => {
         .map((d) => d.componentInstance as { name: string; size: string })
         .find((i) => i.name === name)?.size;
 
-    const branches: { nhanh: string; props: HostProps; tag: string }[] = [
-      { nhanh: 'routerLink', props: { routerLink: '/a' }, tag: 'A' },
+    const branches: { branch: string; props: HostProps; tag: string }[] = [
+      { branch: 'routerLink', props: { routerLink: '/a' }, tag: 'A' },
       {
-        nhanh: 'routerLink + clickable=false',
+        branch: 'routerLink + clickable=false',
         props: { routerLink: '/a', clickable: false },
         tag: 'A',
       },
-      { nhanh: 'href', props: { href: '/a' }, tag: 'A' },
-      { nhanh: 'current', props: { routerLink: '/a', current: true }, tag: 'SPAN' },
-      { nhanh: 'disabled', props: { routerLink: '/a', disabled: true }, tag: 'SPAN' },
+      { branch: 'href', props: { href: '/a' }, tag: 'A' },
+      { branch: 'current', props: { routerLink: '/a', current: true }, tag: 'SPAN' },
+      { branch: 'disabled', props: { routerLink: '/a', disabled: true }, tag: 'SPAN' },
     ];
 
     it('mặc định base — nhãn giữ đúng class cũ', () => {
@@ -290,8 +290,8 @@ describe('OlBreadcrumbItem', () => {
       expect([...li.classList].sort()).toEqual(['gap-1.5', 'inline-flex', 'items-center']);
     });
 
-    for (const { nhanh, props, tag } of branches) {
-      it(`mục theo size của cha — nhánh ${nhanh}`, () => {
+    for (const { branch, props, tag } of branches) {
+      it(`mục theo size của cha — nhánh ${branch}`, () => {
         const { li, label } = labelOf(render({ parentSize: 'xs', ...props }));
         expect(label.tagName).toBe(tag);
         expect(sizeClassesOf(label).sort()).toEqual(['gap-1', 'text-2xs']);

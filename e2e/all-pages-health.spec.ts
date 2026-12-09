@@ -156,7 +156,23 @@ test.describe('Rà sức khoẻ toàn bộ trang docs', () => {
           .slice(0, 5)
           .map((i) => i.getAttribute('name') ?? '(khong co name)');
 
+        /**
+         * Màn chưa dựng dùng chung `app-placeholder-page` (`ol-empty` tên màn +
+         * "đang được xây dựng", xem `onluyenv4/docs/pages/not-built.md`). Nội
+         * dung ~43 ký tự là CỐ Ý, không phải trang vỡ — đo riêng: phải có tên
+         * màn và câu báo, thay cho ngưỡng 100 ký tự.
+         */
+        const placeholder = content.querySelector('app-placeholder-page');
+        const empty = placeholder?.querySelector('ol-empty');
+
         return {
+          placeholder: placeholder
+            ? {
+                // Tiêu đề `ol-empty` = `data.title` của route (thiếu → "Đang xây dựng").
+                tieuDe: (empty?.querySelector('p')?.textContent ?? '').trim(),
+                noiDung: (placeholder.textContent ?? '').trim(),
+              }
+            : null,
           soIcon: icons.length,
           iconRong: emptyIcons,
           anhHong: brokenImages,
@@ -167,8 +183,16 @@ test.describe('Rà sức khoẻ toàn bộ trang docs', () => {
         };
       });
 
-      // Trang phải có nội dung thật — dựng hỏng thì `main` rỗng.
-      expect(health.doDaiNoiDung, 'trang không được trống').toBeGreaterThan(100);
+      if (health.placeholder) {
+        // Màn chưa dựng: phải hiện tên màn và câu báo, không được trắng.
+        expect(health.placeholder.noiDung, 'placeholder phải báo đang xây dựng').toContain(
+          'đang được xây dựng',
+        );
+        expect(health.placeholder.tieuDe.length, 'placeholder phải có tên màn').toBeGreaterThan(0);
+      } else {
+        // Trang phải có nội dung thật — dựng hỏng thì `main` rỗng.
+        expect(health.doDaiNoiDung, 'trang không được trống').toBeGreaterThan(100);
+      }
 
       expect(errors.console, 'lỗi console').toEqual([]);
       expect(errors.network, 'lỗi mạng 4xx/5xx').toEqual([]);

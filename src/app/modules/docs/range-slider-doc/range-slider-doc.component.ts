@@ -32,7 +32,7 @@ import {
   ],
   templateUrl: './range-slider-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ lucide_type })]
+  providers: [provideOlIcons({ lucide_type })],
 })
 export class RangeSliderDocComponent {
   // ── Hai khe hai đầu thanh ────────────────────────────────────────
@@ -255,4 +255,3 @@ export class MyRangeComponent {
     },
   ];
 }
-

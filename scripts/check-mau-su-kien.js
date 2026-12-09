@@ -24,9 +24,8 @@ const path = require('path');
 const { TRANG_GOP, KEO_THEM } = require('./ban-do-trang-docs');
 
 const GOC = path.join(__dirname, '..');
-const LIB = path.join(GOC, 'projects/olkit/src/lib');
+const { fileCongKhai, fileLib } = require('./olkit-duong.cjs');
 const DOCS = path.join(GOC, 'src/app/modules/docs');
-const API = fs.readFileSync(path.join(GOC, 'projects/olkit/src/public-api.ts'), 'utf8');
 
 /** Cờ tầm thường — không đổi hình dạng đáng kể, không cần mẫu riêng. */
 const CO_TAM_THUONG = new Set([
@@ -50,22 +49,30 @@ const BO_QUA = {
   // của tree bắt cả ba output này rồi phát lại thành `(nodeSelect)`/`(nodeCheck)`
   // — đó mới là API người dùng chạm tới, và cả hai đã có mẫu.
   'ol-tree-node': '*',
+  // Từ đợt tách secondary entry (f8dbd35a) mỗi entry export cả mảnh ghép nội
+  // bộ để entry khác dùng lại — "có export" không còn nghĩa là API người dùng.
+  // Các mảnh dưới đây chỉ được component cha dựng; người dùng chạm qua cha.
+  'ol-backdrop': '*', // lớp phủ của ol-modal / ol-drawer
+  'ol-day-view': '*', // lưới ngày bên trong ol-datepicker-popup
+  'ol-datepicker-popup': '*', // khung lịch của ol-datepicker / ol-date-range-picker
+  'ol-datepicker-footer': '*', // chân lịch; cha phát lại thành sự kiện của mình
+  'ol-field-frame': '*', // khung chung của họ ô nhập (forms-shared)
+  'ol-field-label': '*', // nhãn chung của họ ô nhập (forms-shared)
+  'ol-tooltip-internal': '*', // bong bóng do directive [olTooltip] dựng
+  // `(dismiss)` do ol-toast-container bắt để gỡ toast; người dùng gọi
+  // OlToastService chứ không đặt <ol-toast> tay.
+  'ol-toast.dismiss': true,
 };
 
 /** Component công khai: selector -> { outs, slots, bools }. */
 function docThuVien() {
   const ra = {};
-  const congKhai = (file) =>
-    API.includes("'./" + file.replace(/^.*projects\/olkit\/src\//, '').replace(/\.ts$/, '') + "'");
-
-  const duyet = (thuMuc) => {
-    for (const m of fs.readdirSync(thuMuc, { withFileTypes: true })) {
-      const p = path.join(thuMuc, m.name);
-      if (m.isDirectory()) {
-        duyet(p);
-        continue;
-      }
-      if (!m.name.endsWith('.component.ts') || m.name.endsWith('.spec.ts')) continue;
+  // Công khai = có đường export từ `src/index.ts` của entry (sau tách
+  // secondary entry, f8dbd35a) — xem scripts/olkit-duong.cjs.
+  const congKhai = (file) => fileCongKhai().has(file);
+  for (const p of fileLib(/\.component\.ts$/)) {
+    {
+      if (p.endsWith('.spec.ts')) continue;
 
       const s = fs.readFileSync(p, 'utf8');
       const sel = s.match(/selector:\s*'(ol-[\w-]+)'/);
@@ -88,8 +95,7 @@ function docThuVien() {
 
       if (outs.length || slots.length || bools.length) ra[sel[1]] = { outs, slots, bools };
     }
-  };
-  duyet(LIB);
+  }
   return ra;
 }
 
@@ -153,6 +159,9 @@ for (const [sel, { outs, slots, bools }] of Object.entries(thuVien)) {
 
   for (const o of outs) {
     soOut++;
+    // Khoá `<selector>.<tên>` trong BO_QUA — chú thích bảng hứa từ đầu mà
+    // vòng quét chưa từng đọc (thêm 2026-12-07).
+    if (BO_QUA[`${sel}.${o}`]) continue;
     // Phải là BINDING thật `(x)="..."`, không phải chữ `(x)` trong mô tả.
     // Đo được: xoá binding `(pageChange)` khỏi mẫu mà guard vẫn ĐẠT, vì chữ
     // "(pageChange)" còn nằm trong `description` của khối — guard đếm nhầm

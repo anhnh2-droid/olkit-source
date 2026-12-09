@@ -20,7 +20,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const CAY = ['projects/olkit/src/lib', 'src/app'];
+const CAY = ['projects/olkit', 'src/app'];
 
 function duyet(thuMuc, ra = []) {
   for (const e of fs.readdirSync(thuMuc, { withFileTypes: true })) {

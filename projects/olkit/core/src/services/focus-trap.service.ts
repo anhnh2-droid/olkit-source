@@ -260,9 +260,40 @@ export class OlFocusTrapService {
    * chính (phần tử đang focus bị gỡ); `<body>` lại là TỔ TIÊN của bẫy nên phải
    * loại riêng — `isWithin()` hỏi chiều ngược lại nên không bắt nhầm, nhưng
    * ghi rõ để không ai "tối ưu" bằng phép so sánh khác.
+   *
+   * ## Phím Tab đã có người xử lý (`defaultPrevented`) thì đứng ngoài
+   *
+   * Trình nghe này ở `document`, nên chạy SAU trình nghe của lớp nổi con. Lớp
+   * con tự lo Tab — `ol-dropdown` Tab ở mục cuối menu thì đóng menu, tự đưa
+   * focus tới phần tử ngay sau nút trigger rồi `preventDefault()`. Nếu phần
+   * tử đó lại là phần tử CUỐI của bẫy (nút "Lưu" ở chân ngăn kéo), bẫy thấy
+   * `activeElement === lastElement` và "vòng về đầu" lần nữa: một phím Tab đi
+   * hai bước, focus nhảy lên nút ✕ ở đầu ngăn kéo. Đo bằng spec
+   * `drawer-overlays.spec.ts` (a3): trước khi sửa focus về nút "Đóng".
+   *
+   * `preventDefault()` nghĩa là trình duyệt sẽ không dời focus, tức bước Tab
+   * này đã xong — bẫy BỎ bước vòng đầu–cuối.
+   *
+   * Nhưng vẫn giữ lưới chặn "focus đã ra ngoài bẫy". `nextFocusableAfter()`
+   * của `ol-dropdown`/`ol-popover` quét CẢ `document.body`: trigger là phần
+   * tử cuối của ngăn kéo/modal mà trang còn phần tử focus được nằm sau
+   * `<ol-drawer>` trong DOM, thì Tab ở mục cuối menu đưa focus RA NGOÀI bẫy.
+   * Lớp con dời focus đồng bộ trong handler của nó, trước khi sự kiện nổi tới
+   * `document`, nên lúc này `activeElement` đã là phần tử mới — ở ngoài thì
+   * kéo về đầu (Tab) hoặc cuối (Shift+Tab). Spec: `focus-trap-child-tab.spec.ts`, `drawer-overlays.spec.ts` (a5),
+   * `modal-dropdown-tab.spec.ts`.
    */
   private handleKeyDown = (event: KeyboardEvent): void => {
     if (event.key !== 'Tab' || !this.trapElement) return;
+    if (event.defaultPrevented) {
+      if (this.isLogicallyInside(document.activeElement)) return;
+      this.updateFocusableElements();
+      const target = event.shiftKey
+        ? this.focusableElements[this.focusableElements.length - 1]
+        : this.focusableElements[0];
+      target?.focus();
+      return;
+    }
 
     this.updateFocusableElements();
 

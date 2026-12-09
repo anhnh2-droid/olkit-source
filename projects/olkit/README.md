@@ -105,6 +105,7 @@ export class DashboardComponent {
 Tất cả components đều có secondary entry point riêng theo pattern `@edmicro/olkit/{component-name}`:
 
 **Layout & Navigation:**
+
 - `@edmicro/olkit/accordion` - Accordion, AccordionItem
 - `@edmicro/olkit/app-header` - AppHeader
 - `@edmicro/olkit/app-nav` - AppNav (sidebar navigation)
@@ -120,6 +121,7 @@ Tất cả components đều có secondary entry point riêng theo pattern `@edm
 - `@edmicro/olkit/stepper` - Stepper, StepItem
 
 **Forms & Input:**
+
 - `@edmicro/olkit/input` - Input
 - `@edmicro/olkit/select` - Select
 - `@edmicro/olkit/cascade-select` - CascadeSelect
@@ -147,10 +149,12 @@ Tất cả components đều có secondary entry point riêng theo pattern `@edm
 - `@edmicro/olkit/datepicker` - Datepicker, DateRangePicker
 
 **Buttons & Actions:**
+
 - `@edmicro/olkit/button` - Button, DownloadAppButton
 - `@edmicro/olkit/button-group` - ButtonGroup
 
 **Feedback & Overlays:**
+
 - `@edmicro/olkit/alert` - Alert
 - `@edmicro/olkit/alert-dialog` - AlertDialog
 - `@edmicro/olkit/modal` - Modal, ModalHeader, ModalFooter
@@ -162,6 +166,7 @@ Tất cả components đều có secondary entry point riêng theo pattern `@edm
 - `@edmicro/olkit/spinner` - Spinner
 
 **Data Display:**
+
 - `@edmicro/olkit/avatar` - Avatar, AvatarGroup
 - `@edmicro/olkit/badge` - Badge
 - `@edmicro/olkit/card` - Card
@@ -179,6 +184,7 @@ Tất cả components đều có secondary entry point riêng theo pattern `@edm
 - `@edmicro/olkit/tree` - Tree
 
 **Utilities:**
+
 - `@edmicro/olkit/aspect-ratio` - AspectRatio
 - `@edmicro/olkit/clipboard` - Clipboard
 - `@edmicro/olkit/collapse` - Collapse
@@ -196,19 +202,14 @@ Tất cả components đều có secondary entry point riêng theo pattern `@edm
 - `@edmicro/olkit/separator` - Separator
 
 **Core:**
+
 - `@edmicro/olkit/core` - Core utilities, services, overlays
 
 ### ⚠️ Phương pháp cũ: Import từ main entry point (không khuyến nghị)
 
 ```typescript
 // ❌ KHÔNG khuyến nghị - bundle toàn bộ library (~1.9MB)
-import {
-  OlButton,
-  OlAlert,
-  OlModal,
-  OlTabs,
-  OlTabItem,
-} from '@edmicro/olkit';
+import { OlButton, OlAlert, OlModal, OlTabs, OlTabItem } from '@edmicro/olkit';
 ```
 
 Main entry point (`@edmicro/olkit`) vẫn hoạt động để tương thích ngược, nhưng sẽ bundle toàn bộ library vào production build.
@@ -267,9 +268,7 @@ Thông báo phản hồi ngữ cảnh: `info`, `danger` (red), `success` (green)
 </ol-alert>
 
 <!-- Thông báo dạng Border Accent -->
-<ol-alert color="danger" [border]="true">
-  Lỗi bảo mật: Phiên làm việc đã hết hạn.
-</ol-alert>
+<ol-alert color="danger" [border]="true"> Lỗi bảo mật: Phiên làm việc đã hết hạn. </ol-alert>
 ```
 
 ---
@@ -348,13 +347,11 @@ import { lucide_search } from '@edmicro/olkit-icons/lucide';
 @Component({
   standalone: true,
   imports: [OlIcon],
-  providers: [
-    provideOlIcons({ solar_home_2_linear, lucide_search })
-  ],
+  providers: [provideOlIcons({ solar_home_2_linear, lucide_search })],
   template: `
     <ol-icon name="solar_home_2_linear" size="base" class="text-brand" />
     <ol-icon name="lucide_search" [size]="20" />
-  `
+  `,
 })
 export class MyComponent {}
 ```

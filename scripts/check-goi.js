@@ -17,7 +17,9 @@
  *   npm run build:lib && node scripts/check-goi.js
  */
 const fs = require('fs');
+const { fileLib } = require('./olkit-duong.cjs');
 const path = require('path');
+const { SELECTOR_NOI_BO } = require('./ban-do-trang-docs');
 
 const GOI = path.join(__dirname, '..', 'dist', 'olkit');
 
@@ -69,34 +71,39 @@ if (fs.existsSync(GETTING_STARTED)) {
 }
 
 // 6. Mọi component có selector `ol-*` phải XUẤT ĐƯỢC từ gói.
-//    Đọc `.d.ts` của bản build, KHÔNG đọc `public-api.ts`: file đó dùng
-//    `export *` từ 97 barrel nên quét tên class ở đó ra 105 "thiếu" — toàn
-//    dương tính giả. Chỉ bản build mới nói đúng người dùng nhận được gì.
-const DTS = path.join(GOI, 'types', 'edmicro-olkit.d.ts');
-if (fs.existsSync(DTS)) {
-  const xuat = new Set(
-    [...fs.readFileSync(DTS, 'utf8').matchAll(/\bdeclare class (\w+)\b/g)].map((m) => m[1]),
-  );
-  const LIB = path.join(__dirname, '..', 'projects/olkit/src/lib');
-  const duyet = (thuMuc) => {
-    for (const m of fs.readdirSync(thuMuc, { withFileTypes: true })) {
-      const p2 = path.join(thuMuc, m.name);
-      if (m.isDirectory()) {
-        duyet(p2);
-        continue;
-      }
-      if (!m.name.endsWith('.component.ts') || m.name.endsWith('.spec.ts')) continue;
-      const s2 = fs.readFileSync(p2, 'utf8');
-      const sel = s2.match(/selector:\s*'(ol-[\w-]+)'/);
-      if (!sel) continue;
-      for (const c of s2.matchAll(/export class (\w+Component)\b/g)) {
-        if (!xuat.has(c[1])) {
-          loi.push(`  ${c[1]} (${sel[1]}) không xuất được từ gói — người dùng không import được`);
-        }
+//    Đọc `.d.ts` của bản build, KHÔNG đọc `public-api.ts`: chỉ bản build mới
+//    nói đúng người dùng nhận được gì. Sau tách secondary entry (f8dbd35a) mỗi
+//    entry có `types/edmicro-olkit-<entry>.d.ts` riêng, và lớp tên `OlButton`
+//    (không còn hậu tố `Component`) — bản cũ chỉ đọc `edmicro-olkit.d.ts` và
+//    chỉ bắt `\w+Component`, nên mục này thành phép kiểm rỗng.
+const THU_MUC_TYPES = path.join(GOI, 'types');
+if (fs.existsSync(THU_MUC_TYPES)) {
+  const xuat = new Set();
+  for (const f of fs.readdirSync(THU_MUC_TYPES)) {
+    if (!f.endsWith('.d.ts')) continue;
+    const dts = fs.readFileSync(path.join(THU_MUC_TYPES, f), 'utf8');
+    for (const m of dts.matchAll(/\bdeclare class (\w+)\b/g)) xuat.add(m[1]);
+  }
+  let soComponent = 0;
+  for (const f of fileLib(/\.component\.ts$/)) {
+    if (!f.startsWith('projects/olkit/') || f.endsWith('.spec.ts')) continue;
+    const s2 = fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
+    const sel = s2.match(/selector:\s*'(ol-[\w-]+)'/);
+    if (!sel) continue;
+    if (SELECTOR_NOI_BO.has(sel[1])) continue; // component con nội bộ, xem ban-do-trang-docs.js
+    for (const c of s2.matchAll(/export class (Ol\w+)\b/g)) {
+      soComponent++;
+      if (!xuat.has(c[1])) {
+        loi.push(`  ${c[1]} (${sel[1]}) không xuất được từ gói — người dùng không import được`);
       }
     }
-  };
-  duyet(LIB);
+  }
+  if (soComponent < 90 || !xuat.has('OlButton')) {
+    console.error(
+      `SCRIPT HỎNG — mục 6 đọc ${soComponent} component, ${xuat.size} lớp trong types/.`,
+    );
+    process.exit(2);
+  }
 }
 
 // ĐỐI CHỨNG trong chính script: phép kiểm hỏng và gói đủ trông giống hệt nhau.

@@ -46,15 +46,33 @@ describe('TestResultOverview', () => {
     fixture.detectChanges();
   }
 
-  afterEach(() => fixture?.destroy());
+  afterEach(() => {
+    fixture?.destroy();
+    vi.unstubAllGlobals();
+  });
+
+  /**
+   * Bật `prefers-reduced-motion` để số đếm (`animateNumber`) gán thẳng giá trị
+   * cuối thay vì chạy rAF theo thời gian thật. Lý do (đo 2026-12-07): 3 ca chờ
+   * hiệu ứng đếm vượt hạn 5000ms khi máy bận (bộ đủ 166 file trên edmicro2, 2
+   * worker), chạy riêng thì xanh — test chập chờn theo tải, không phải sai số.
+   */
+  const skipCountUp = () =>
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn((query: string) => ({
+        matches: query.includes('prefers-reduced-motion'),
+        media: query,
+        addEventListener: () => undefined,
+        removeEventListener: () => undefined,
+      })),
+    );
 
   /** `cheer`/`scoreColor`/`stars` là computed protected — đọc qua cast. */
   const cheer = () => (cmp as unknown as { cheer: () => string }).cheer();
-  const scoreColor = () =>
-    (cmp as unknown as { scoreColor: () => string }).scoreColor();
+  const scoreColor = () => (cmp as unknown as { scoreColor: () => string }).scoreColor();
   const stars = () => (cmp as unknown as { stars: () => number }).stars();
-  const fmtNum = (v: number) =>
-    (cmp as unknown as { fmtNum: (v: number) => string }).fmtNum(v);
+  const fmtNum = (v: number) => (cmp as unknown as { fmtNum: (v: number) => string }).fmtNum(v);
 
   /** Result giả đầy đủ trường để template render được sau `detectChanges`
     (multiSection/counts/sectionStats đọc `sections` + `questions`). */
@@ -72,6 +90,7 @@ describe('TestResultOverview', () => {
     }) as never;
 
   it('đề 2 phần: hàng điểm + 4 box + bảng 3 cột, số liệu tính từ data thật', async () => {
+    skipCountUp();
     setup(true);
     // Tên đề đã chuyển lên header (2026-11-25) — h1 chứa tên đề.
     expect(el.querySelector('header h1')?.textContent).toContain('Đề kiểm tra cuối học kì 1');
@@ -146,6 +165,7 @@ describe('TestResultOverview', () => {
   });
 
   it('4 box thống kê pastel (file index.html 2026-11-26): nhãn + màu + 2 cột ở mobile', async () => {
+    skipCountUp();
     setup(true);
     const stats = el.querySelector('[aria-label="Thống kê bài làm"]') as HTMLElement;
     expect(stats).not.toBeNull();
@@ -170,9 +190,7 @@ describe('TestResultOverview', () => {
     // Số liệu thật (đếm tăng 700ms sau 650ms) — chờ animation xong.
     await vi.waitFor(
       () => {
-        const values = [...stats.querySelectorAll('.st-b b')].map((n) =>
-          n.textContent?.trim(),
-        );
+        const values = [...stats.querySelectorAll('.st-b b')].map((n) => n.textContent?.trim());
         expect(values).toEqual(['1', '1', '22', '0 phút']);
       },
       { timeout: 5000, interval: 50 },
@@ -180,6 +198,7 @@ describe('TestResultOverview', () => {
   });
 
   it('đề 1 phần: không có bảng kết quả theo phần, mascot low (<5)', async () => {
+    skipCountUp();
     setup(true, ONE_SECTION_TEST_ID);
     // Tên đề đã chuyển lên header (2026-11-25) — h1 chứa tên đề thật.
     const h1 = el.querySelector('header h1');
@@ -328,8 +347,8 @@ describe('TestResultOverview', () => {
     expect(cmp.redoOpen()).toBe(false);
     expect(cmp.guideOpen()).toBe(true);
     expect(el.textContent).toContain('Bắt đầu');
-    const start = [...el.querySelectorAll('button')].find((b) =>
-      b.textContent?.trim() === 'Bắt đầu',
+    const start = [...el.querySelectorAll('button')].find(
+      (b) => b.textContent?.trim() === 'Bắt đầu',
     ) as HTMLButtonElement;
     start.click();
     expect(router.navigate).toHaveBeenCalledWith([

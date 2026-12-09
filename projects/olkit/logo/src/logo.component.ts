@@ -54,13 +54,10 @@ let nextId = 0;
   },
 })
 export class OlLogo {
-
   constructor() {
-
     // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
 
     this.sanitizer = inject(DomSanitizer);
-
   }
 
   private readonly sanitizer: DomSanitizer;

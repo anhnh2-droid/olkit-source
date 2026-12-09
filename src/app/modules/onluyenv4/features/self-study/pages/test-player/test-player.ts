@@ -180,13 +180,8 @@ export class TestPlayer implements AfterViewInit, OnDestroy {
     return new Map(
       this.details().map((d) => {
         const answered =
-          d.userOptionId.length > 0 ||
-          (d.statements ?? []).some((s) => s.userAnswer !== null);
-        const state: SaveState = !answered
-          ? 'none'
-          : saving.has(d.stepId)
-            ? 'saving'
-            : 'saved';
+          d.userOptionId.length > 0 || (d.statements ?? []).some((s) => s.userAnswer !== null);
+        const state: SaveState = !answered ? 'none' : saving.has(d.stepId) ? 'saving' : 'saved';
         return [d.stepId, state] as const;
       }),
     );
@@ -434,8 +429,7 @@ export class TestPlayer implements AfterViewInit, OnDestroy {
       return { id: el.id.replace('question-', ''), top: r.top, bottom: r.bottom };
     });
     const atBottom =
-      window.innerHeight + window.scrollY >=
-      document.documentElement.scrollHeight - 4;
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
     // 110 phải khớp rootMargin '-110px ...' bên dưới; band dưới = 40% viewport.
     const id = pickVisibleQuestion(rects, 110, window.innerHeight * 0.4, atBottom);
     if (id) this.currentStepId.set(id);

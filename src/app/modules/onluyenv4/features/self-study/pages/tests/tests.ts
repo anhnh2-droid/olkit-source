@@ -2,9 +2,9 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { map } from 'rxjs';
-import { OlButton } from '@edmicro/olkit/button'
-import { OlEmpty } from '@edmicro/olkit/empty'
-import { OlSelect, type SelectOption } from '@edmicro/olkit/select'
+import { OlButton } from '@edmicro/olkit/button';
+import { OlEmpty } from '@edmicro/olkit/empty';
+import { OlSelect, type SelectOption } from '@edmicro/olkit/select';
 import { OlPagination } from '@edmicro/olkit/pagination';
 import TESTS from '../../../../core/data/tests.json';
 import type {

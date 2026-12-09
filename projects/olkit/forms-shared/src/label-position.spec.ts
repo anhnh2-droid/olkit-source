@@ -1,14 +1,14 @@
 import { provideZonelessChangeDetection, Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
-import { OlInput } from '../input/input.component';
-import { OlTextarea } from '../textarea/textarea.component';
-import { OlTagInput } from '../tag-input/tag-input.component';
-import { OlSelect } from '../select/select.component';
-import { OlAutocomplete } from '../autocomplete/autocomplete.component';
-import { OlTimepicker } from '../timepicker/timepicker.component';
-import { OlDatepicker } from '../../datepicker/datepicker.component';
-import { OlDateRangePicker } from '../../datepicker/date-range-picker.component';
+import { OlInput } from '@edmicro/olkit/input';
+import { OlTextarea } from '@edmicro/olkit/forms-textarea';
+import { OlTagInput } from '@edmicro/olkit/forms-tag-input';
+import { OlSelect } from '@edmicro/olkit/select';
+import { OlAutocomplete } from '@edmicro/olkit/forms-autocomplete';
+import { OlTimepicker } from '@edmicro/olkit/forms-timepicker';
+import { OlDatepicker } from '@edmicro/olkit/datepicker';
+import { OlDateRangePicker } from '@edmicro/olkit/datepicker';
 import { FIELD_LABEL_BESIDE, fieldLabelLayout } from './field-tokens';
 
 /**

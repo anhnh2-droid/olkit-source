@@ -146,12 +146,14 @@ test.describe('Trình xem ảnh — phóng to / thu nhỏ', () => {
     await expect(dialog).toContainText('225%');
   });
 
-  test('iPhone: chụm hai ngón phóng to; kéo một ngón; chạm lại về gốc', async ({ browser }) => {
+  test('iPhone: chụm hai ngón phóng to; kéo một ngón; chạm lại về gốc', async ({
+    browser,
+    baseURL,
+  }) => {
     const { devices } = await import('@playwright/test');
-    const context = await browser.newContext({
-      ...devices['iPhone 13'],
-      baseURL: 'http://localhost:4201',
-    });
+    // `baseURL` lấy từ cấu hình, không viết cứng cổng: context tự tạo không
+    // thừa hưởng `use.baseURL`, mà cổng 4201 có thể bị server khác chiếm.
+    const context = await browser.newContext({ ...devices['iPhone 13'], baseURL });
     const page = await context.newPage();
     await page.goto('/file-upload', { waitUntil: 'networkidle' });
     await page.getByRole('button', { name: 'Xem Ảnh minh hoạ 2' }).tap();
@@ -187,6 +189,13 @@ test.describe('Trình xem ảnh — phóng to / thu nhỏ', () => {
     await expect.poll(async () => (await state(page)).transform).not.toBe(zoomed);
 
     // Kéo cảm ứng không có click theo sau — lần chạm kế phải về gốc, không bị nuốt.
+    //
+    // Chờ quá khung double-tap (~300ms) của Chromium trước khi chạm. Chạm ngay
+    // sau lần kéo (48–69ms, đo trên edmicro2 2026-12-08, Playwright 1.65) thì
+    // trình duyệt gộp vào chuỗi cử chỉ trước và KHÔNG phát `click` — 2/3 lần,
+    // 10/10 khi chạy cả ca — nên ca đỏ vì nhịp máy chứ không vì cờ
+    // `suppressClick` treo. Người dùng thật không chạm lại nhanh như vậy.
+    await page.waitForTimeout(400);
     await page.locator('[role=dialog] img').first().tap();
     await expect(dialog).toContainText('100%');
     await context.close();

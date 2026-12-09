@@ -16,7 +16,7 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const LIB = path.join(ROOT, 'projects/olkit');
 const STYLES = path.join(LIB, 'src/styles');
-const src = fs.readFileSync(path.join(LIB, 'src/lib/pattern/pattern.component.ts'), 'utf8');
+const src = fs.readFileSync(path.join(LIB, 'pattern/src/pattern.component.ts'), 'utf8');
 const list = src.match(/OL_PATTERN_TYPES = \[([\s\S]*?)\] as const/);
 if (!list) {
   console.error('KHÔNG ĐẠT: không đọc được OL_PATTERN_TYPES');

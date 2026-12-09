@@ -164,7 +164,7 @@ describe('OlAutocomplete — cụm điều khiển một ô', () => {
     const c = controlSlot();
     expect(c).toBeTruthy();
     expect(c!.children.length).toBe(1);
-    expect(c!.querySelector('ol-icon')?.getAttribute('name')).toBe('chevron-down');
+    expect(c!.querySelector('ol-icon')?.getAttribute('name')).toBe('chevron_down');
     expect(c!.querySelector('button')).toBeNull();
   });
 

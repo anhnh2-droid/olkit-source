@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, model, output } from '@angular/core';
-import { OlButton } from '@edmicro/olkit/button'
+import { OlButton } from '@edmicro/olkit/button';
 import { OlModal } from '@edmicro/olkit/modal';
 
 /**

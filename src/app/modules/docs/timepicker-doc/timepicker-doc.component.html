@@ -128,7 +128,11 @@
         [(value)]="time24"
         [showPresets]="true"
         helperText="Định dạng 24 giờ tiêu chuẩn"
+        (cancelPicker)="cancelCount.set(cancelCount() + 1)"
       />
+      <p class="mt-1 text-xs text-body">
+        Bấm Hủy (<code>cancelPicker</code>): <span class="font-mono">{{ cancelCount() }}</span> lần
+      </p>
     </div>
 
     <div>
@@ -512,4 +516,3 @@
     />
   </div>
 </div>
-

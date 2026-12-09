@@ -1,20 +1,20 @@
 /**
  * Tree-shaking verification test
- * 
+ *
  * Để verify tree-shaking hoạt động, tạo một test project và so sánh bundle size:
- * 
+ *
  * Test 1: Import từ main entry point (OLD WAY - no tree-shaking)
  * ```typescript
  * import { OlButton } from '@edmicro/olkit';
  * ```
  * Expected: Bundle toàn bộ library (~1.9MB)
- * 
+ *
  * Test 2: Import từ secondary entry point (NEW WAY - with tree-shaking)
  * ```typescript
  * import { OlButton } from '@edmicro/olkit/button';
  * ```
  * Expected: Bundle chỉ button + tooltip + core (~50-100KB)
- * 
+ *
  * Commands:
  * 1. npm run build:lib
  * 2. Tạo test Angular app: ng new tree-shaking-test --minimal

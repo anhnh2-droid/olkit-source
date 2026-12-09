@@ -161,16 +161,11 @@ export class OlModal {
   readonly closed = output<void>();
 
   constructor() {
-
-
     // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
-
 
     this.focusTrap = inject(OlFocusTrapService);
 
-
     this.destroyRef = inject(DestroyRef);
-
 
     this.overlayContainer = inject(OlOverlayContainer);
     // Giữ focus trong modal khi mở, trả focus về nơi cũ khi đóng.

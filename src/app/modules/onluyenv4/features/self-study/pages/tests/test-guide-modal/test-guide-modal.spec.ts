@@ -10,9 +10,7 @@ import { TestGuideModal } from './test-guide-modal';
 @Component({
   standalone: true,
   imports: [TestGuideModal],
-  template: `
-    <app-test-guide-modal [(isOpen)]="open" (start)="starts = starts + 1" />
-  `,
+  template: ` <app-test-guide-modal [(isOpen)]="open" (start)="starts = starts + 1" /> `,
 })
 class Host {
   readonly open = signal(false);

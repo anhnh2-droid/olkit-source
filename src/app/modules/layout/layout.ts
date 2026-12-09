@@ -14,11 +14,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_menu, lucide_rocket } from '@edmicro/olkit-icons/lucide';
-import {
-  OlCommand,
-  type CommandGroup,
-  type CommandItem,
-} from '@edmicro/olkit/command';
+import { OlCommand, type CommandGroup, type CommandItem } from '@edmicro/olkit/command';
 
 export interface ComponentMenuItem {
   id: string;
@@ -192,6 +188,13 @@ export class LayoutComponent {
       name: 'Băng chuyền (Carousel)',
       path: '/carousel',
       icon: 'lucide:gallery-horizontal',
+    },
+    {
+      id: 'data-table',
+      name: 'Bảng dữ liệu (Data table)',
+      path: '/data-table',
+      badge: 'New',
+      icon: 'lucide:table',
     },
     { id: 'banner', name: 'Banner (Dải thông báo)', path: '/banner', icon: 'letter' },
     { id: 'chart', name: 'Biểu đồ (Charts)', path: '/chart', icon: 'lucide:chart-column' },

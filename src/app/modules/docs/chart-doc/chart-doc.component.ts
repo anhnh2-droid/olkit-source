@@ -2,16 +2,16 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlButton } from '@edmicro/olkit/button'
-import { 
+import { OlButton } from '@edmicro/olkit/button';
+import {
   OlChart,
   type ChartSeries,
   type ChartDataPoint,
   type RadarIndicator,
   type ScatterSeries,
   type HeatmapData,
-  type BoxplotDataPoint
-} from '@edmicro/olkit/chart'
+  type BoxplotDataPoint,
+} from '@edmicro/olkit/chart';
 import { OlSkeleton } from '@edmicro/olkit/skeleton';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_chart_bar, lucide_info } from '@edmicro/olkit-icons/lucide';
@@ -42,7 +42,7 @@ import {
   ],
   templateUrl: './chart-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ lucide_chart_bar, lucide_info })]
+  providers: [provideOlIcons({ lucide_chart_bar, lucide_info })],
 })
 export class ChartDocComponent {
   // ── Tắt chú giải và lưới ─────────────────────────────────────────

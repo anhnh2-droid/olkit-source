@@ -156,9 +156,8 @@ describe('OlSelect — công tắc "Chọn nhiều" trong ô', () => {
    */
   describe('hình công tắc: icon đổi theo trạng thái', () => {
     const icon = () =>
-      f.debugElement
-        .query(By.css('[data-ol-multiple-toggle]'))
-        .query(By.directive(OlIcon)).componentInstance as OlIcon;
+      f.debugElement.query(By.css('[data-ol-multiple-toggle]')).query(By.directive(OlIcon))
+        .componentInstance as OlIcon;
     const svg = () => sw()!.querySelector('ol-icon svg');
     const expectBrandOnly = () => {
       expect(sw()!.classList).toContain('text-brand');
@@ -447,7 +446,9 @@ describe('OlSelect — công tắc "Chọn nhiều" trong ô', () => {
    */
   describe('đa chọn: mục null "Tất cả" loại trừ mục khác', () => {
     const pickByLabel = (label: string) => {
-      options().find((o) => o.textContent!.includes(label))!.click();
+      options()
+        .find((o) => o.textContent!.includes(label))!
+        .click();
       f.detectChanges();
     };
 
@@ -582,7 +583,11 @@ describe('OlSelect — công tắc "Chọn nhiều" trong ô', () => {
       expect(combobox().textContent).toContain('Toán');
     });
 
-    for (const [name, empty] of [['null', null], ['undefined', undefined], ["''", '']] as const) {
+    for (const [name, empty] of [
+      ['null', null],
+      ['undefined', undefined],
+      ["''", ''],
+    ] as const) {
       it(`${name} thành []`, () => {
         host.ctrl.setValue(empty);
         f.detectChanges();

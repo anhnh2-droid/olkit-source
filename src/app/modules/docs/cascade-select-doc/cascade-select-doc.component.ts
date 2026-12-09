@@ -882,7 +882,10 @@ export class ScoreFilterComponent {
   }
 
   private pgShape(state: Record<string, string | number | boolean>): MultipleShape {
-    return { multiple: state['multiple'] === true, multipleToggle: state['multipleToggle'] === true };
+    return {
+      multiple: state['multiple'] === true,
+      multipleToggle: state['multipleToggle'] === true,
+    };
   }
 
   /** Hai chiều với ô xem trước — giữ lựa chọn của người dùng khi đổi control khác. */
@@ -980,7 +983,8 @@ export class ScoreFilterComponent {
       name: 'multipleToggleText',
       type: 'string',
       default: "'Chọn nhiều'",
-      description: '`aria-label` của công tắc `multipleToggle` — không hiện thành chữ trên giao diện, chỉ để trình đọc màn hình đọc.',
+      description:
+        '`aria-label` của công tắc `multipleToggle` — không hiện thành chữ trên giao diện, chỉ để trình đọc màn hình đọc.',
     },
     {
       name: 'multipleToggleTooltip',

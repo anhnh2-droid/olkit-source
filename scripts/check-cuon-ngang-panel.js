@@ -19,7 +19,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const GOC = path.join(__dirname, '..', 'projects', 'olkit', 'src', 'lib');
+const GOC = path.join(__dirname, '..', 'projects', 'olkit');
+const { duongMoi } = require('./olkit-duong.cjs');
 
 /**
  * Panel chọn bề rộng cố định — nội dung phải vừa bề ngang.
@@ -74,7 +75,8 @@ let soFile = 0;
 let soDongCoOverflowY = 0;
 
 for (const [rel, moTa] of PHAI_CHAN) {
-  const p = path.join(GOC, rel);
+  // Danh sách viết theo cây cũ `src/lib/…`; tra sang đường sau tách entry.
+  const p = path.join(GOC, '..', '..', duongMoi(rel) ?? rel);
   if (!fs.existsSync(p)) {
     loi.push(`${rel}: KHÔNG TỒN TẠI — danh sách guard đã lạc hậu`);
     continue;

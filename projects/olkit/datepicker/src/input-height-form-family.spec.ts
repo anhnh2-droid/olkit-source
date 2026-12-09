@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { OlDatepicker } from './datepicker.component';
 import { OlDateRangePicker } from './date-range-picker.component';
-import { OlInput } from '../forms/input/input.component';
+import { OlInput } from '@edmicro/olkit/input';
 
 /**
  * Chiều cao ô nhập phải nằm trên CÙNG MỘT THANG với họ form.

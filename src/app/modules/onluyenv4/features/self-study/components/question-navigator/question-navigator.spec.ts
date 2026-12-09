@@ -139,7 +139,11 @@ describe('QuestionNavigator', () => {
   });
 
   it('nhiều phần: liệt kê 1 hàng — nhãn phần + vòng tròn của phần đó', () => {
-    const multi = [q(0, StepStatus.Todo), q(1, StepStatus.Doing), q(2, StepStatus.Todo, 's2', 'Phần 2')];
+    const multi = [
+      q(0, StepStatus.Todo),
+      q(1, StepStatus.Doing),
+      q(2, StepStatus.Todo, 's2', 'Phần 2'),
+    ];
     const el: HTMLElement = render(multi).nativeElement;
     expect(sectionLabels(el)).toEqual(['Phần 1', 'Phần 2']);
     const labels = [...el.querySelectorAll('[role="listitem"] button')].map((b) =>
@@ -149,7 +153,11 @@ describe('QuestionNavigator', () => {
   });
 
   it('nhãn phần xanh nhạt giống nhãn phần trong nội dung (fidelity 2026-11-23)', () => {
-    const multi = [q(0, StepStatus.Todo), q(1, StepStatus.Doing), q(2, StepStatus.Todo, 's2', 'Phần 2')];
+    const multi = [
+      q(0, StepStatus.Todo),
+      q(1, StepStatus.Doing),
+      q(2, StepStatus.Todo, 's2', 'Phần 2'),
+    ];
     const fixture = render(multi);
     const el = fixture.nativeElement as HTMLElement;
     // Dải thu gọn: nhãn phần là button "Tới Phần N".
@@ -193,7 +201,11 @@ describe('QuestionNavigator', () => {
   });
 
   it('bấm nhãn phần thì tới câu đầu phần đó', () => {
-    const multi = [q(0, StepStatus.Todo), q(1, StepStatus.Doing), q(2, StepStatus.Todo, 's2', 'Phần 2')];
+    const multi = [
+      q(0, StepStatus.Todo),
+      q(1, StepStatus.Doing),
+      q(2, StepStatus.Todo, 's2', 'Phần 2'),
+    ];
     const fixture = render(multi);
     let picked = '';
     fixture.componentInstance.select.subscribe((id) => (picked = id));
@@ -249,12 +261,8 @@ describe('QuestionNavigator', () => {
   it('nút cuộn hai đầu + nút "Mở rộng" mở sheet lưới theo phần (Stitch Q5d)', () => {
     const fixture = render(questions);
     const el = fixture.nativeElement as HTMLElement;
-    expect(
-      el.querySelector('button[aria-label="Cuộn danh sách câu sang trái"]'),
-    ).toBeTruthy();
-    expect(
-      el.querySelector('button[aria-label="Cuộn danh sách câu sang phải"]'),
-    ).toBeTruthy();
+    expect(el.querySelector('button[aria-label="Cuộn danh sách câu sang trái"]')).toBeTruthy();
+    expect(el.querySelector('button[aria-label="Cuộn danh sách câu sang phải"]')).toBeTruthy();
     const expand = [...el.querySelectorAll('button')].find((b) =>
       b.textContent?.includes('Mở rộng'),
     ) as HTMLButtonElement;
@@ -264,9 +272,7 @@ describe('QuestionNavigator', () => {
     expand.click();
     fixture.detectChanges();
     expect(el.textContent).toContain('Thu gọn');
-    const sheet = el.querySelector(
-      '[aria-label="Danh sách câu hỏi theo phần"]',
-    ) as HTMLElement;
+    const sheet = el.querySelector('[aria-label="Danh sách câu hỏi theo phần"]') as HTMLElement;
     expect(sheet).toBeTruthy();
     expect(sheet.className).toContain('max-h-[368px]');
     // Sheet chỉ có 1 hàng (1 phần), đủ 4 ô; dải thu gọn đã ẩn.

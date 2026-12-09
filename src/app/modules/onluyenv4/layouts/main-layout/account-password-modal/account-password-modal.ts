@@ -7,8 +7,8 @@ import {
   model,
   signal,
 } from '@angular/core';
-import { OlButton } from '@edmicro/olkit/button'
-import { OlInput } from '@edmicro/olkit/input'
+import { OlButton } from '@edmicro/olkit/button';
+import { OlInput } from '@edmicro/olkit/input';
 import { OlModal, OlModalHeader } from '@edmicro/olkit/modal';
 import { OlIcon } from '@edmicro/olkit-icons';
 import { NotifyService } from '../../../core/services/notify.service';

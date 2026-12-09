@@ -156,9 +156,7 @@ export class TestResultOverview implements AfterViewInit, OnDestroy {
    * Câu band 9–10 đã chọn cho lượt xem này — random 1 lần ở khởi tạo,
    * ổn định trong 1 lượt xem (không random lại khi re-render).
    */
-  private readonly topCheer = signal(
-    CHEER_TOP[Math.floor(Math.random() * CHEER_TOP.length)],
-  );
+  private readonly topCheer = signal(CHEER_TOP[Math.floor(Math.random() * CHEER_TOP.length)]);
 
   /** Câu động viên theo điểm: <5 / 5–<7 / 7–<9 / 9–10 (random 1 trong 2). */
   protected readonly cheer = computed(() => {
@@ -209,9 +207,7 @@ export class TestResultOverview implements AfterViewInit, OnDestroy {
     const r = this.result();
     if (!r) return { correct: 0, wrong: 0, unanswered: 0 };
     const correct = r.correct;
-    const unanswered = r.questions.filter(
-      (q) => this.reviewStatus(q) === 'unanswered',
-    ).length;
+    const unanswered = r.questions.filter((q) => this.reviewStatus(q) === 'unanswered').length;
     return { correct, wrong: r.total - correct - unanswered, unanswered };
   });
 
@@ -286,12 +282,7 @@ export class TestResultOverview implements AfterViewInit, OnDestroy {
 
   /** Xem chi tiết: sang màn xem chi tiết từng câu. */
   viewDetail(): void {
-    void this.router.navigate([
-      '/onluyenv4/self-study/tests',
-      this.testId,
-      'result',
-      'detail',
-    ]);
+    void this.router.navigate(['/onluyenv4/self-study/tests', this.testId, 'result', 'detail']);
   }
 
   /** Làm lại: mở pop-up xác nhận trước (Stitch SC05, Q11). */
@@ -385,9 +376,7 @@ export class TestResultOverview implements AfterViewInit, OnDestroy {
     };
     resize();
     window.addEventListener('resize', resize);
-    this.timers.push(
-      setTimeout(() => window.removeEventListener('resize', resize), 8000),
-    );
+    this.timers.push(setTimeout(() => window.removeEventListener('resize', resize), 8000));
     const box = this.stage?.nativeElement.getBoundingClientRect();
     const originX = box ? box.left + box.width / 2 : window.innerWidth / 2;
     const originY = box ? box.top + 80 : 200;
@@ -421,9 +410,7 @@ export class TestResultOverview implements AfterViewInit, OnDestroy {
         ctx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2);
         ctx.restore();
       });
-      this.confettiParts = this.confettiParts.filter(
-        (p) => p.life > 0 && p.y < canvas.height + 20,
-      );
+      this.confettiParts = this.confettiParts.filter((p) => p.life > 0 && p.y < canvas.height + 20);
       if (this.confettiParts.length) {
         this.confettiRaf = requestAnimationFrame(loop);
       } else {

@@ -11,6 +11,7 @@ import {
 import { FormsModule } from '@angular/forms';
 import { OlIcon, OlIconService, provideOlIcons } from '@edmicro/olkit-icons';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { OLKIT_CLASS_MODULE } from './olkit-entries';
 import {
   lucide_refresh_cw,
   lucide_check_line,
@@ -65,7 +66,15 @@ export interface PlaygroundControl {
   selector: 'app-doc-playground',
   standalone: true,
   imports: [FormsModule, OlIcon],
-  providers: [provideOlIcons({ lucide_refresh_cw, lucide_check_line, lucide_ellipsis_vertical, lucide_x, lucide_copy })],
+  providers: [
+    provideOlIcons({
+      lucide_refresh_cw,
+      lucide_check_line,
+      lucide_ellipsis_vertical,
+      lucide_x,
+      lucide_copy,
+    }),
+  ],
   templateUrl: './doc-playground.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -256,11 +265,11 @@ export class DocPlaygroundComponent {
     const usesIcon = iconAttrs.length > 0;
     if (usesIcon) names.push('OlIcon');
     for (const x of this.extraImports()) if (!names.includes(x)) names.push(x);
-    
+
     // Loại bỏ duplicate names
     const uniqueNames = Array.from(new Set(names));
     const list = uniqueNames.join(', ');
-    
+
     // Thu thập tất cả icon names để sinh provideOlIconsByName
     const iconNames = new Set<string>();
     for (const { value } of iconAttrs) {
@@ -268,25 +277,36 @@ export class DocPlaygroundComponent {
         iconNames.add(value.trim());
       }
     }
-    
+
     // Sinh providers cho icons nếu có
-    const iconProviders = iconNames.size > 0
-      ? `
+    const iconProviders =
+      iconNames.size > 0
+        ? `
   providers: [
     provideOlIconsByName([
-${Array.from(iconNames).map(name => `      '${name}',`).join('\n')}
+${Array.from(iconNames)
+  .map((name) => `      '${name}',`)
+  .join('\n')}
     ]),
   ],`
-      : '';
+        : '';
 
-    // Component file với providers ngay trong component
-    const iconImport = iconNames.size > 0 
-      ? `\nimport { provideOlIconsByName } from '@edmicro/olkit-icons';`
-      : '';
-    
+    // Mỗi lớp import từ đường của nó (`@edmicro/olkit/button`,
+    // `@edmicro/olkit-icons`…): entry gốc `@edmicro/olkit` đã deprecated, kéo
+    // cả thư viện vào bundle. Lớp không có trong bảng → lùi về entry gốc
+    // (vẫn chạy, chỉ nặng hơn).
+    const byModule = new Map<string, string[]>();
+    const add = (mod: string, name: string) =>
+      byModule.set(mod, [...(byModule.get(mod) ?? []), name]);
+    for (const name of uniqueNames) add(OLKIT_CLASS_MODULE[name] ?? '@edmicro/olkit', name);
+    if (iconNames.size > 0) add('@edmicro/olkit-icons', 'provideOlIconsByName');
+    const importLines = [...byModule]
+      .map(([mod, ns]) => `import { ${ns.join(', ')} } from '${mod}';`)
+      .join('\n');
+
     return `// vi-du.component.ts
 import { Component } from '@angular/core';
-import { ${list} } from '@edmicro/olkit';${iconImport}
+${importLines}
 
 @Component({
   selector: 'app-vi-du',

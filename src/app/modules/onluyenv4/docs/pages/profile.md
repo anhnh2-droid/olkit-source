@@ -10,8 +10,8 @@ Figma node 840-10173 (file Onluyen-v4_học-sinh, khung "Hồ sơ"). Bản rende
 
 ## Route
 
-| URL | Màn |
-| --- | --- |
+| URL                  | Màn                               |
+| -------------------- | --------------------------------- |
 | `/onluyenv4/profile` | Màn chính "Hồ sơ" (`ProfilePage`) |
 
 Route cấp một khai ở `onluyenv4.routes.ts` (`loadChildren` →
@@ -31,7 +31,7 @@ còn route riêng `/profile/detail` (xóa 2026-11-30).
   đường dẫn ẩn theo chuẩn chung của mọi trang, không riêng trang Hồ sơ.
 - **Banner** (nền file SVG user gửi `Background_pro5.svg`, đã cắt về khung
   thẻ `profile-banner-bg.svg`: gradient xanh nhạt `#DDEAFC → #C3DAF9 →
-  #B6D0F6`, vòng tròn trắng mờ góc phải trên, 2 dải sóng xanh ở đáy; ảnh
+#B6D0F6`, vòng tròn trắng mờ góc phải trên, 2 dải sóng xanh ở đáy; ảnh
   phủ kín banner bằng `<img>` stretch, bo tròn + `overflow: hidden`,
   shadow xanh của file vẽ bằng CSS): avatar tròn trắng chữ "N" + huy hiệu
   bút chì đỏ `#ec003f` góc dưới phải (bấm avatar/huy hiệu → mở pop-up Hồ
@@ -88,7 +88,7 @@ lớp hiện tại; xác nhận → đổi pill lớp trên banner + toast "Đã
 Tên gói / Mô tả / Dạng gói; nút "Đóng". Mô tả của "Free School" lấy nguyên
 văn từ Figma ("Dùng thử 60 ngày đầy đủ tính năng:" + 4 gạch đầu dòng);
 mô tả 3 gói còn lại là **dữ liệu mẫu** viết theo tên gói (xem
-`shared/models/profile-data.ts`). "Dạng gói" Figma để trống → hiển thị "—".
+`core/data/profile.json`). "Dạng gói" Figma để trống → hiển thị "—".
 
 ## Modal "Đổi mật khẩu" (restyle)
 
@@ -103,8 +103,11 @@ cả ba ô còn trống). **Giữ nguyên luật kiểm** (`shared/utils/passwor
 
 ## Dữ liệu mẫu
 
-`shared/models/profile-data.ts` (`PROFILE_USER`, `STUDY_PACKAGES`,
-`CLASS_OPTIONS`) + `core/services/profile.store.ts` (signal `user`, giữ
+`core/data/profile.json` đọc qua `core/data/profile-data.ts` (`PROFILE_USER`,
+`STUDY_PACKAGES`); kiểu + hằng (`CLASS_OPTIONS`, `PACKAGE_STATUS_LABEL`,
+`MAX_AVATAR_BYTES`) ở `shared/models/profile.types.ts`; `profileInitials` ở
+`shared/utils/profile-format.ts` (tách 2026-12-07 cho đúng luật xếp file) +
+`core/services/profile.store.ts` (signal `user`, giữ
 trong bộ nhớ — tải lại trang thì về lại mẫu Figma).
 
 - Học sinh mẫu Figma: **Nguyễn Minh Anh**, Lớp 12, 0912 345 678, 15/03/2008.
@@ -143,3 +146,15 @@ khai `header.hideTitle` nên khối tiêu đề (dòng vai + tiêu đề) ẩn h
 vẽ `h1`/dòng vai khi khác rỗng). Nút mũi tên carousel: hàm thuần
 `packageArrowState` (đầu/cuối/vừa khung + ngưỡng 2px) + test component
 giả lập kích thước track (jsdom không đo `scrollWidth` thật).
+
+## Ghi chú 2026-12-08 — token và bo góc
+
+Guard `check:tokens:docs` / `check:radius:docs` bắt trang này: màu viết cứng
+(`#e5e7eb`, `#f3f4f6`, `#eef4ff`, `#93b4f5`, `#ec003f`, `#ecfdf5`, `#15803d`,
+`#22c55e`, `#2b4182`, `bg-white`, `brand-300/700`) đổi sang token ngữ nghĩa
+(`border-default`, `bg-neutral-tertiary`, `bg-brand-softer`,
+`border-brand-light`, `bg-danger`, `bg-success-soft`, `text-success`,
+`bg-success`, `text-fg-brand`, `bg-neutral-primary`); bo 24px
+(`rounded-xl`/`rounded-2xl`) đổi về `rounded-lg` (16px) vì thiết kế không có
+bo 24px. `profile-page.css` dùng `var(--bg-primary)` · `var(--text-brand)` ·
+`var(--bg-tertiary)`. Màu sáng gần như giữ nguyên; chế độ tối nay đổi theo token.

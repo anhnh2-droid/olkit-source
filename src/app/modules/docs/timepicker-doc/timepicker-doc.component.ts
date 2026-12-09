@@ -39,7 +39,7 @@ import {
   ],
   templateUrl: './timepicker-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ mynaui_chevron_up })]
+  providers: [provideOlIcons({ mynaui_chevron_up })],
 })
 export class TimepickerDocComponent {
   readonly floatingTimepickerHtml = `<ol-timepicker label="Giờ bắt đầu" [floatingLabel]="true" />
@@ -142,6 +142,8 @@ export class TimepickerDocComponent {
 readonly modalTime = signal('');`;
 
   readonly time24 = signal<string>('08:30');
+  /** Số lần bấm Hủy trong bảng chọn giờ — ví dụ 1 hiển thị để thấy `cancelPicker`. */
+  readonly cancelCount = signal(0);
   readonly time12 = signal<string>('02:45 PM');
   readonly timePreset = signal<string>('09:00');
   readonly timeStep5 = signal<string>('14:15');
@@ -210,7 +212,11 @@ export class MyTimeComponent {
 }`;
 
   readonly basicHtml = `<!-- Timepicker định dạng 24h & 12h AM/PM -->
-<ol-timepicker label="Giờ bắt đầu thi (24h)" [(value)]="time24" />
+<ol-timepicker
+  label="Giờ bắt đầu thi (24h)"
+  [(value)]="time24"
+  (cancelPicker)="cancelCount.set(cancelCount() + 1)"
+/>
 <ol-timepicker label="Khung giờ tư vấn (12h)" format="12h" [(value)]="time12" />
 <ol-timepicker label="Chọn mốc giờ nhanh" [showPresets]="true" [(value)]="timePreset" />`;
 
@@ -468,6 +474,11 @@ export class MyTimeComponent {
       name: 'timeObjectChange',
       type: 'TimeObject | null',
       description: 'Sự kiện phát ra đối tượng chi tiết: { hour, minute, period, formatted }.',
+    },
+    {
+      name: 'cancelPicker',
+      type: 'void',
+      description: 'Phát ra khi người dùng bấm Huỷ trong bảng chọn giờ.',
     },
   ];
 }

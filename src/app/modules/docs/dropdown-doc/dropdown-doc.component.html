@@ -64,6 +64,7 @@
     [offset]="$any(pgState()['offset'])"
     [trigger]="$any(pgState()['trigger'])"
     [disabled]="$any(pgState()['disabled'])"
+    [displayMode]="$any(pgState()['displayMode'])"
     [appendTo]="$any(pgState()['appendTo']) || null"
   >
     <ol-dropdown-item icon="user" label="Hồ sơ cá nhân" />
@@ -1544,30 +1545,33 @@
         Color Palette
       </span>
       <ol-dropdown label="Chọn màu" displayMode="horizontal" menuClass="w-96">
-        <ol-dropdown-item customClass="bg-red-500 text-white hover:bg-red-600" label="Đỏ" />
+        <ol-dropdown-item customClass="bg-danger text-white hover:bg-danger-strong" label="Đỏ" />
         <ol-dropdown-item
-          customClass="bg-blue-500 text-white hover:bg-blue-600"
+          customClass="bg-brand text-white hover:bg-brand-strong"
           label="Xanh dương"
         />
         <ol-dropdown-item
-          customClass="bg-green-500 text-white hover:bg-green-600"
+          customClass="bg-success text-white hover:bg-success-strong"
           label="Xanh lá"
         />
-        <ol-dropdown-item customClass="bg-yellow-500 text-white hover:bg-yellow-600" label="Vàng" />
-        <ol-dropdown-item customClass="bg-purple-500 text-white hover:bg-purple-600" label="Tím" />
-        <ol-dropdown-item customClass="bg-pink-500 text-white hover:bg-pink-600" label="Hồng" />
-        <ol-dropdown-item customClass="bg-orange-500 text-white hover:bg-orange-600" label="Cam" />
-        <ol-dropdown-item customClass="bg-gray-500 text-white hover:bg-gray-600" label="Xám" />
+        <ol-dropdown-item
+          customClass="bg-warning text-white hover:bg-warning-strong"
+          label="Vàng"
+        />
+        <ol-dropdown-item customClass="bg-purple text-white hover:bg-purple/85" label="Tím" />
+        <ol-dropdown-item customClass="bg-pink text-white hover:bg-pink/85" label="Hồng" />
+        <ol-dropdown-item customClass="bg-orange text-white hover:bg-orange/85" label="Cam" />
+        <ol-dropdown-item customClass="bg-dark text-white hover:bg-dark-strong" label="Xám" />
       </ol-dropdown>
     </div>
 
     <!-- Info Box -->
-    <div class="p-4 bg-blue-50 border border-blue-200 rounded-md">
+    <div class="p-4 bg-brand-softer border border-brand-subtle rounded-md">
       <div class="flex items-center gap-2 mb-2">
-        <ol-icon name="info" size="xs" class="text-blue-600" />
-        <span class="text-sm font-semibold text-blue-900">Khác biệt với vertical mode</span>
+        <ol-icon name="info" size="xs" class="text-fg-brand" />
+        <span class="text-sm font-semibold text-fg-brand-strong">Khác biệt với vertical mode</span>
       </div>
-      <ul class="text-xs text-blue-800 space-y-1">
+      <ul class="text-xs text-fg-brand-strong space-y-1">
         <li>
           <strong>Vertical (mặc định):</strong> Items xếp dọc, mỗi item chiếm full width menu
           (w-full), spacing: space-y-1.5

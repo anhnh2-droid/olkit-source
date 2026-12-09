@@ -63,11 +63,43 @@ export interface OverlayLayer {
    * hoặc chỉ đóng bằng Escape và nút đóng.
    */
   contains?: (target: EventTarget | null) => boolean;
+
+  /** Xem `OverlayLayerOptions.escape`. */
+  escape?: () => boolean;
+
+  /** Xem `OverlayLayerOptions.clickOutside`. */
+  clickOutside?: () => boolean;
+}
+
+/**
+ * Tuỳ chọn khi `register()` một lớp. Cả hai là HÀM, hỏi lại mỗi lần có phím/
+ * cú bấm — không phải giá trị chụp lúc đăng ký.
+ *
+ * Vì sao hàm: component muốn đổi cờ khi lớp đang mở mà chụp giá trị thì phải
+ * gỡ rồi `register()` lại, và lớp vừa đăng ký lại sẽ nằm TRÊN các lớp con mở
+ * sau nó — Escape đầu tiên đóng nhầm lớp cha. Hỏi qua hàm thì vị trí trong
+ * ngăn xếp giữ nguyên.
+ */
+export interface OverlayLayerOptions {
+  /**
+   * Lớp có nhận phím Escape không. Mặc định (không khai) là có.
+   *
+   * Trả `false` thì trình nghe Escape BỎ QUA lớp này khi tìm lớp trên cùng:
+   * lớp nhận Escape gần nhất bên dưới sẽ đóng; không còn lớp nào nhận thì
+   * sự kiện đi tiếp nguyên vẹn (không `preventDefault`, không
+   * `stopPropagation`) tới handler của trang.
+   */
+  escape?: () => boolean;
+
+  /**
+   * Lớp có tham gia click-ngoài không. Mặc định (không khai) là có, miễn là
+   * có khai `contains`. Trả `false` thì coi như lớp không khai `contains`.
+   */
+  clickOutside?: () => boolean;
 }
 
 @Injectable({ providedIn: 'root' })
 export class OlOverlayContainer {
-
   constructor() {
     // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
     this.doc = inject(DOCUMENT);
@@ -301,8 +333,17 @@ export class OlOverlayContainer {
    * Hàm gỡ **an toàn khi gọi nhiều lần** — `close()` thường chạy cả từ phím
    * Escape lẫn từ nút đóng, và cả hai đường đều gọi nó.
    */
-  register(close: () => void, contains?: (target: EventTarget | null) => boolean): () => void {
-    const layer: OverlayLayer = { close, contains };
+  register(
+    close: () => void,
+    contains?: (target: EventTarget | null) => boolean,
+    options: OverlayLayerOptions = {},
+  ): () => void {
+    const layer: OverlayLayer = {
+      close,
+      contains,
+      escape: options.escape,
+      clickOutside: options.clickOutside,
+    };
     this.openLayers.push(layer);
     this.ensureEscapeListener();
     if (contains) this.ensureClickListener();
@@ -407,7 +448,21 @@ export class OlOverlayContainer {
     this.escapeListener = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
 
-      const top = this.openLayers[this.openLayers.length - 1];
+      /**
+       * Lớp trên cùng NHẬN Escape. Lớp khai `escape() === false` bị bỏ qua
+       * thay vì nuốt phím: trước đây `ol-drawer` `closeOnClickOutside=true`
+       * + `closeOnEscape=false` vẫn ở ngăn xếp (vì click-ngoài), listener
+       * này `preventDefault` + `stopPropagation` rồi gọi `close()` của nó —
+       * `close()` không làm gì, nhưng phím đã mất: `(keydown.escape)` của ô
+       * nhập trong ngăn kéo và listener `document` của trang không nhận được.
+       */
+      let top: OverlayLayer | undefined;
+      for (let i = this.openLayers.length - 1; i >= 0; i--) {
+        const layer = this.openLayers[i];
+        if (layer.escape && !layer.escape()) continue;
+        top = layer;
+        break;
+      }
       if (!top) return;
 
       // CHỈ lớp trên cùng đóng. Lớp dưới chờ lần nhấn sau.
@@ -452,6 +507,7 @@ export class OlOverlayContainer {
       for (let i = this.openLayers.length - 1; i >= 0; i--) {
         const layer = this.openLayers[i];
         if (!layer.contains) continue;
+        if (layer.clickOutside && !layer.clickOutside()) continue;
 
         // Bấm TRONG lớp trên cùng: không đóng gì cả.
         if (layer.contains(event.target)) return;

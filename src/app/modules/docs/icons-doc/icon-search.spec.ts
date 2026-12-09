@@ -20,13 +20,14 @@ const names = (list: SearchableIcon[]) => list.map((i) => i.name);
 
 /**
  * Dữ liệu thật — bảng đồng nghĩa phải khớp TÊN thật, không phải tên đoán.
- * Metadata sau khi tách `olkit-icons` (f8dbd35a) chỉ còn `{ name: 'solar:star-bold' }`
- * — không còn `prefix`/`category`/`keywords` — nên tách tiền tố khỏi tên ở đây.
+ * Metadata dạng `{ name: 'solar:star-bold', keywords? }`: sinh từ
+ * `collections/<bộ>.json` + `registries/keywords.json` (bí danh Iconify, từ khoá
+ * olkit) bởi `scripts/gen-registry-metadata.js` — tách tiền tố khỏi tên ở đây.
  */
 const fromMetadata = (list: typeof SOLAR_METADATA) =>
-  list.map(({ name }) => {
+  list.map(({ name, keywords }) => {
     const [prefix, bare] = name.split(':');
-    return icon(bare, prefix);
+    return { ...icon(bare, prefix), keywords };
   });
 const SOLAR = fromMetadata(SOLAR_METADATA);
 const OLKIT = fromMetadata(OLKIT_METADATA);

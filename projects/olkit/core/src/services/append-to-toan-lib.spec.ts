@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
-import { OlSelect } from '../../forms/select/select.component';
-import { OlAutocomplete } from '../../forms/autocomplete/autocomplete.component';
-import { OlDatepicker } from '../../datepicker/datepicker.component';
-import { OlDateRangePicker } from '../../datepicker/date-range-picker.component';
-import { OlDropdown } from '../../dropdown/dropdown.component';
-import { OlPopover } from '../../popover/popover.component';
-import { OlTimepicker } from '../../forms/timepicker/timepicker.component';
-import { OlTooltipDirective } from '../../tooltip/tooltip.directive';
+import { OlSelect } from '@edmicro/olkit/select';
+import { OlAutocomplete } from '@edmicro/olkit/forms-autocomplete';
+import { OlDatepicker } from '@edmicro/olkit/datepicker';
+import { OlDateRangePicker } from '@edmicro/olkit/datepicker';
+import { OlDropdown } from '@edmicro/olkit/dropdown';
+import { OlPopover } from '@edmicro/olkit/popover';
+import { OlTimepicker } from '@edmicro/olkit/forms-timepicker';
+import { OlTooltipDirective } from '@edmicro/olkit/tooltip';
 
 /**
  * MỌI component có lớp nổi đều phải nhận `appendTo` — thiếu một cái là chỗ đó

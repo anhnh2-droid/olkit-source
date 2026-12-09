@@ -1,0 +1,541 @@
+<div #box [class]="boxClass()" [style.height.px]="height()">
+  <div [class]="scrollerClass()" data-ol-data-table-scroller>
+    @if (isCardView()) {
+      <ng-container *ngTemplateOutlet="cardList" />
+    } @else {
+      <table
+        class="w-full table-fixed border-collapse text-left text-sm text-body-subtle rtl:text-right [&>tbody>*:last-child]:border-b-0"
+        [style.min-width.px]="layout().minWidth"
+        [attr.aria-label]="ariaLabel()"
+        [attr.aria-busy]="state() === 'loading' ? true : null"
+      >
+        <colgroup>
+          @if (selectable()) {
+            <col [style.width.px]="selectWidth" />
+          }
+          @if (showIndex()) {
+            <col [style.width.px]="indexWidth" />
+          }
+          @for (cell of headerCells(); track cell.column.key) {
+            <col [style.width.px]="cell.width" />
+          }
+          @if (rowMenu()) {
+            <col [style.width.px]="menuWidth" />
+          }
+        </colgroup>
+
+        <thead>
+          <tr>
+            @if (selectable()) {
+              <th scope="col" [class]="systemHeaderClass()" [style.top]="stickyTop()">
+                <ol-checkbox
+                  ariaLabel="Chọn cả trang"
+                  [class]="checkboxClass()"
+                  [checked]="pageSelection() === 'all'"
+                  [indeterminate]="pageSelection() === 'some'"
+                  [disabled]="state() !== 'data'"
+                  (checkedChange)="setPageSelected($event)"
+                  data-ol-data-table-select-page
+                />
+              </th>
+            }
+            @if (showIndex()) {
+              <th scope="col" [class]="indexHeaderClass()" [style.top]="stickyTop()">STT</th>
+            }
+            @for (cell of headerCells(); track cell.column.key) {
+              <th
+                scope="col"
+                [class]="cell.thClass"
+                [style.top]="stickyTop()"
+                [attr.aria-sort]="cell.ariaSort"
+              >
+                @if (cell.filterTemplate) {
+                  <div [class]="headerFilterRowClass(cell)">
+                    <ng-container *ngTemplateOutlet="headerLabel; context: { $implicit: cell }" />
+                    <ol-data-table-header-filter
+                      [column]="cell.column"
+                      [template]="cell.filterTemplate"
+                      [values]="cell.filterValues"
+                      [options]="cell.filterOptions"
+                      [hideable]="!cell.column.required"
+                      [touch]="touchTargets()"
+                      (valuesChange)="setFilterValues(cell.column.key, $event)"
+                      (hide)="hideColumnFromHeader(cell.column.key)"
+                    />
+                  </div>
+                } @else {
+                  <ng-container *ngTemplateOutlet="headerLabel; context: { $implicit: cell }" />
+                }
+              </th>
+            }
+            @if (rowMenu()) {
+              <th scope="col" [class]="systemHeaderClass()" [style.top]="stickyTop()">
+                <span class="sr-only">Thao tác</span>
+              </th>
+            }
+          </tr>
+        </thead>
+
+        @switch (state()) {
+          @case ('loading') {
+            <tbody>
+              @for (i of skeletonRows(); track i) {
+                <ol-table-row role="row" [hoverable]="false">
+                  @if (selectable()) {
+                    <td [class]="selectCellClass"></td>
+                  }
+                  @if (showIndex()) {
+                    <td [class]="indexCellClass()"><ol-skeleton type="text" height="12px" /></td>
+                  }
+                  @for (cell of bodyCells(); track cell.column.key) {
+                    <td [class]="cell.tdClass"><ol-skeleton type="text" height="12px" /></td>
+                  }
+                  @if (rowMenu()) {
+                    <td [class]="menuCellClass"></td>
+                  }
+                </ol-table-row>
+              }
+            </tbody>
+          }
+          @case ('data') {
+            <tbody>
+              @for (view of rowViews(); track view.key) {
+                @let selected = isSelected(view);
+                <ol-table-row
+                  role="row"
+                  [hoverable]="rowsInteractive() && !view.active && !selected"
+                  [class]="rowClassOf(view, selected)"
+                  [attr.tabindex]="rowsInteractive() ? 0 : null"
+                  [attr.aria-current]="view.active ? 'true' : null"
+                  [attr.data-row-key]="view.key"
+                  [attr.data-selected]="selected ? '' : null"
+                  (click)="onRowClick($event, view)"
+                  (keydown)="onRowKeydown($event, view)"
+                  (contextmenu)="onRowContextMenu($event, view)"
+                >
+                  @if (selectable()) {
+                    <td
+                      [class]="selectCellClass"
+                      data-ol-no-row-click
+                      data-ol-hit-area
+                      (click)="onSelectCellClick($event, view)"
+                    >
+                      <ol-checkbox
+                        [ariaLabel]="'Chọn dòng ' + view.label"
+                        [class]="checkboxClass()"
+                        [checked]="selected"
+                        [disabled]="view.missingKey"
+                        (checkedChange)="setRowSelected(view, $event)"
+                        data-ol-data-table-select-row
+                      />
+                    </td>
+                  }
+                  @if (showIndex()) {
+                    <td [class]="indexCellClass()">{{ view.number }}</td>
+                  }
+                  @for (cell of bodyCells(); track cell.column.key) {
+                    <td [class]="cell.tdClass">
+                      @if (cell.template) {
+                        <ng-container
+                          *ngTemplateOutlet="
+                            cell.template;
+                            context: {
+                              $implicit: view.row,
+                              value: view.values[cell.column.key],
+                              index: view.index,
+                              column: cell.column,
+                            }
+                          "
+                        />
+                      } @else {
+                        @let value = view.values[cell.column.key];
+                        @if (isBlank(value)) {
+                          <span class="text-fg-disabled" aria-hidden="true">–</span
+                          ><span class="sr-only">Trống</span>
+                        } @else {
+                          {{ value }}
+                        }
+                      }
+                    </td>
+                  }
+                  @if (rowMenu()) {
+                    <td [class]="menuCellClass" data-ol-no-row-click>
+                      @if (view.hasMenu) {
+                        <button
+                          type="button"
+                          [class]="menuButtonClass()"
+                          aria-haspopup="menu"
+                          [attr.aria-expanded]="menuOpenKey() === view.keyString"
+                          [attr.aria-controls]="
+                            menuOpenKey() === view.keyString ? menuPanelId() : null
+                          "
+                          [attr.aria-label]="'Thao tác cho ' + view.label"
+                          data-ol-data-table-menu-button
+                          (click)="onMenuButtonClick($event, view)"
+                          (keydown)="onMenuButtonKeydown($event, view)"
+                        >
+                          <ol-icon name="data_table_more" size="sm" aria-hidden="true" />
+                        </button>
+                      }
+                    </td>
+                  }
+                </ol-table-row>
+              }
+            </tbody>
+          }
+        }
+      </table>
+    }
+
+    <!-- Vùng live luôn có trong DOM, chỉ đổi chữ: chèn cả vùng lẫn chữ cùng lúc
+         thì trình đọc màn hình không kịp đăng ký nên không đọc. -->
+    <span class="sr-only" role="status" aria-live="polite" data-ol-data-table-live>{{
+      liveMessage()
+    }}</span>
+    @if (hasSortable()) {
+      <span class="sr-only" [id]="sortHintId">Bấm để đổi thứ tự sắp xếp</span>
+    }
+
+    @if (state() === 'empty') {
+      <!-- Ngoài <table>: khối rộng bằng khung nhìn, không bằng bảng (bảng có thể
+           rộng hơn khung khi cuộn ngang), nên nội dung luôn ở giữa phần đang thấy. -->
+      <div class="sticky left-0 w-full" data-ol-data-table-empty>
+        @if (emptyTemplate(); as tpl) {
+          <ng-container *ngTemplateOutlet="tpl.template" />
+        } @else {
+          <ol-empty
+            icon="document_text"
+            [title]="emptyTitle()"
+            [description]="emptyDescription()"
+          />
+        }
+      </div>
+    }
+
+    @if (state() === 'error') {
+      <div class="sticky left-0 w-full" data-ol-data-table-error>
+        @if (errorTemplate(); as tpl) {
+          <ng-container *ngTemplateOutlet="tpl.template; context: { $implicit: error() ?? '' }" />
+        } @else {
+          <div role="alert" class="flex flex-col items-center gap-2 px-6 py-12 text-center">
+            <ol-icon name="danger_circle" size="lg" class="text-fg-danger" aria-hidden="true" />
+            <p class="text-base font-semibold text-heading">Không tải được dữ liệu</p>
+            @if (error()) {
+              <p class="max-w-sm text-sm text-body-subtle">{{ error() }}</p>
+            }
+            <div class="mt-2">
+              <ol-button color="alternative" size="sm" (btnClick)="retry.emit()">Thử lại</ol-button>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  @if (selectionActive()) {
+    <!-- Khối rộng: [Đã chọn N][Chọn tất cả N] ……… [nút app][Bỏ chọn].
+         Khối hẹp (cảm ứng), tối đa 2 hàng: hàng 1 [Đã chọn N][Chọn tất cả N]
+         …… [✕ 44px]; hàng 2 [nút app] cuộn ngang trong thanh nếu nhiều. -->
+    <div
+      role="region"
+      aria-label="Thao tác hàng loạt"
+      [class]="bulkBarClass()"
+      data-ol-data-table-bulk
+    >
+      <div [class]="bulkSummaryClass()">
+        <span class="text-sm font-semibold text-heading tabular-nums" data-ol-data-table-bulk-count
+          >Đã chọn {{ selectedCountLabel() }}</span
+        >
+        @if (canSelectAllMatching()) {
+          <ng-container *ngTemplateOutlet="selectAllButton" />
+        }
+        @if (touchTargets()) {
+          <ol-button
+            class="ms-auto"
+            color="ghost"
+            size="l"
+            [iconOnly]="true"
+            ariaLabel="Bỏ chọn"
+            (btnClick)="clearSelection()"
+            data-ol-data-table-clear-selection
+            ><ol-icon leftIcon name="close" aria-hidden="true"
+          /></ol-button>
+        }
+      </div>
+      @if (bulkActionsTemplate() || !touchTargets()) {
+        <div [class]="bulkActionsClass()" data-ol-data-table-bulk-actions>
+          @if (bulkActionsTemplate(); as tpl) {
+            <ng-container *ngTemplateOutlet="tpl.template; context: bulkContext()" />
+          }
+          @if (!touchTargets()) {
+            <ol-button
+              color="alternative"
+              size="sm"
+              (btnClick)="clearSelection()"
+              data-ol-data-table-clear-selection
+              >Bỏ chọn</ol-button
+            >
+          }
+        </div>
+      }
+    </div>
+    <ng-template #selectAllButton>
+      <ol-button
+        color="alternative"
+        [size]="bulkButtonSize()"
+        [loading]="selectingAll()"
+        (btnClick)="onSelectAllClick()"
+        data-ol-data-table-select-all
+      >
+        @if (bulkShortLabel()) {
+          Chọn tất cả<span class="sr-only"> {{ totalCountLabel() }}</span>
+        } @else {
+          Chọn tất cả {{ totalCountLabel() }}
+        }
+      </ol-button>
+    </ng-template>
+  }
+
+  @if (rowMenu()) {
+    <ol-data-table-row-menu
+      [items]="menuState()?.items ?? []"
+      [anchor]="menuState()?.anchor ?? null"
+      [opener]="menuState()?.opener ?? null"
+      [autoFocus]="menuState()?.autoFocus ?? false"
+      [touch]="touchTargets()"
+      [ariaLabel]="menuAriaLabel()"
+      (itemSelect)="onMenuItemSelect($event)"
+      (closeRequest)="onMenuCloseRequest($event)"
+    />
+  }
+
+  @if (showFooter()) {
+    <div
+      class="flex shrink-0 items-center border-t border-default bg-neutral-primary px-4 py-3 [&_ol-pagination_div]:flex-wrap"
+      data-ol-data-table-footer
+    >
+      <ol-pagination
+        [type]="paginationType()"
+        [withDropdown]="true"
+        [showText]="showPaginationText()"
+        paginationUnit="bản ghi"
+        [total]="totalCount()"
+        [pageIndex]="pageIndex()"
+        [pageSize]="pageSize()"
+        [pageSizeOptions]="pageSizeOptions()"
+        (pageChange)="onPageIndexChange($event)"
+        (pageSizeChange)="onPageSizeChange($event)"
+      />
+    </div>
+  }
+</div>
+
+<!-- Nhãn tiêu đề (nút sắp xếp hoặc chữ) — dùng chung cho tiêu đề có và không có nút lọc. -->
+<ng-template #headerLabel let-cell>
+  @if (cell.sortable) {
+    <button
+      type="button"
+      [class]="cell.buttonClass"
+      [attr.aria-describedby]="sortHintId"
+      (click)="toggleSort(cell.column)"
+    >
+      <span class="min-w-0 truncate">
+        @if (cell.template) {
+          <ng-container *ngTemplateOutlet="cell.template; context: { $implicit: cell.column }" />
+        } @else {
+          {{ cell.column.label }}
+        }
+      </span>
+      <ol-icon [name]="cell.icon" size="xs" [class]="cell.iconClass" aria-hidden="true" />
+    </button>
+  } @else {
+    <span class="block min-w-0 truncate">
+      @if (cell.template) {
+        <ng-container *ngTemplateOutlet="cell.template; context: { $implicit: cell.column }" />
+      } @else {
+        {{ cell.column.label }}
+      }
+    </span>
+  }
+</ng-template>
+
+<!-- Dạng thẻ (view `card` / `grid`, hoặc khối hẹp hơn `cardBreakpoint`).
+     Thẻ dùng lại `ol-card`; bấm thẻ / Enter / chuột phải / Shift+F10 đi cùng
+     đường với dòng bảng (onRowClick, onRowKeydown, onRowContextMenu). Không
+     có ô chọn: thẻ không chọn nhiều. -->
+<ng-template #cardList>
+  @switch (state()) {
+    @case ('loading') {
+      <div
+        role="list"
+        [attr.aria-label]="ariaLabel()"
+        aria-busy="true"
+        [class]="cardListClass()"
+        data-ol-data-table-cards
+      >
+        @for (i of skeletonCards(); track i) {
+          <ol-card
+            role="listitem"
+            class="block"
+            padding="none"
+            shadow="none"
+            data-ol-data-table-card-skeleton
+          >
+            <div class="flex flex-col gap-3 p-4">
+              <ol-skeleton type="text" height="16px" width="60%" />
+              <ol-skeleton type="text" height="12px" width="35%" />
+              <div class="grid grid-cols-2 gap-3 border-t border-default pt-3">
+                <ol-skeleton type="text" height="12px" width="80%" />
+                <ol-skeleton type="text" height="12px" width="70%" />
+                <ol-skeleton type="text" height="12px" width="75%" />
+                <ol-skeleton type="text" height="12px" width="60%" />
+              </div>
+            </div>
+          </ol-card>
+        }
+      </div>
+    }
+    @case ('data') {
+      <div
+        role="list"
+        [attr.aria-label]="ariaLabel()"
+        [class]="cardListClass()"
+        data-ol-data-table-cards
+      >
+        @for (card of cardViews(); track card.view.key) {
+          @let view = card.view;
+          <ol-card
+            role="listitem"
+            padding="none"
+            shadow="none"
+            [interactive]="rowsInteractive()"
+            [selected]="view.active"
+            [class]="cardClass()"
+            [attr.tabindex]="rowsInteractive() ? 0 : null"
+            [attr.aria-current]="view.active ? 'true' : null"
+            [attr.data-row-key]="view.key"
+            data-ol-data-table-card
+            (click)="onRowClick($event, view)"
+            (keydown)="onRowKeydown($event, view)"
+            (contextmenu)="onRowContextMenu($event, view)"
+          >
+            <!-- @container: lưới nhãn–giá trị chia cột theo bề rộng THẺ, không theo viewport. -->
+            <div class="@container flex min-w-0 flex-col gap-3 p-4">
+              <div class="flex min-w-0 items-start gap-2">
+                <div class="min-w-0 flex-1">
+                  <div class="flex min-w-0 items-baseline gap-2">
+                    @if (showIndex()) {
+                      <span
+                        class="shrink-0 text-xs tabular-nums text-body-subtle"
+                        data-ol-data-table-card-index
+                        ><span class="sr-only">Số thứ tự </span>#{{ view.number }}</span
+                      >
+                    }
+                    <div
+                      class="min-w-0 flex-1 break-words text-sm font-semibold leading-snug text-heading"
+                      data-ol-data-table-card-title
+                    >
+                      @for (cell of card.title; track cell.column.key) {
+                        <ng-container
+                          *ngTemplateOutlet="cardCell; context: { $implicit: cell, view: view }"
+                        />
+                        @if (!$last) {
+                          <span aria-hidden="true"> · </span>
+                        }
+                      } @empty {
+                        {{ view.label }}
+                      }
+                    </div>
+                  </div>
+                  @for (cell of card.subtitle; track cell.column.key) {
+                    <div
+                      class="mt-0.5 break-words text-xs text-body-subtle"
+                      data-ol-data-table-card-subtitle
+                    >
+                      <ng-container
+                        *ngTemplateOutlet="cardCell; context: { $implicit: cell, view: view }"
+                      />
+                    </div>
+                  }
+                </div>
+                @if (rowMenu() && view.hasMenu) {
+                  <button
+                    type="button"
+                    [class]="cardMenuButtonClass"
+                    aria-haspopup="menu"
+                    [attr.aria-expanded]="menuOpenKey() === view.keyString"
+                    [attr.aria-controls]="menuOpenKey() === view.keyString ? menuPanelId() : null"
+                    [attr.aria-label]="'Thao tác cho ' + view.label"
+                    data-ol-data-table-menu-button
+                    (click)="onMenuButtonClick($event, view)"
+                    (keydown)="onMenuButtonKeydown($event, view)"
+                  >
+                    <ol-icon name="data_table_more" size="sm" aria-hidden="true" />
+                  </button>
+                }
+              </div>
+
+              @if (card.badges.length) {
+                <div class="flex flex-wrap items-center gap-1.5" data-ol-data-table-card-badges>
+                  @for (cell of card.badges; track cell.column.key) {
+                    @if (cell.template) {
+                      <ng-container
+                        *ngTemplateOutlet="cardCell; context: { $implicit: cell, view: view }"
+                      />
+                    } @else {
+                      <ol-badge>{{ cell.value }}</ol-badge>
+                    }
+                  }
+                </div>
+              }
+
+              @if (card.meta.length) {
+                <dl
+                  class="grid grid-cols-2 gap-x-4 gap-y-2.5 border-t border-default pt-3 @2xl:grid-cols-4"
+                  data-ol-data-table-card-meta
+                >
+                  @for (cell of card.meta; track cell.column.key) {
+                    <div class="min-w-0" [attr.data-key]="cell.column.key">
+                      <dt class="text-xs text-body-subtle">{{ cell.column.label }}</dt>
+                      <dd class="mt-0.5 break-words text-sm font-medium text-body">
+                        <ng-container
+                          *ngTemplateOutlet="cardCell; context: { $implicit: cell, view: view }"
+                        />
+                      </dd>
+                    </div>
+                  }
+                </dl>
+              }
+
+              @if (cardActionsTemplate(); as tpl) {
+                <div
+                  [class]="cardActionsClass"
+                  data-ol-no-row-click
+                  data-ol-data-table-card-actions
+                >
+                  <ng-container *ngTemplateOutlet="tpl.template; context: card.actions" />
+                </div>
+              }
+            </div>
+          </ol-card>
+        }
+      </div>
+    }
+  }
+</ng-template>
+
+<!-- Một ô trên thẻ: template ô của cột nếu có, không thì giá trị (tiêu đề rỗng → "–"). -->
+<ng-template #cardCell let-cell let-view="view">
+  @if (cell.template) {
+    <ng-container
+      *ngTemplateOutlet="
+        cell.template;
+        context: { $implicit: view.row, value: cell.value, index: view.index, column: cell.column }
+      "
+    />
+  } @else if (isBlank(cell.value)) {
+    <span class="text-fg-disabled" aria-hidden="true">–</span><span class="sr-only">Trống</span>
+  } @else {
+    {{ cell.value }}
+  }
+</ng-template>

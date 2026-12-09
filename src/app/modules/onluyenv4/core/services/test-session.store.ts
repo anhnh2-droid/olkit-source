@@ -1,12 +1,7 @@
 import { Injectable, signal } from '@angular/core';
 import TESTS from '../data/tests.json';
 import { TEST_SUBJECTS } from '../data/subjects-data';
-import {
-  ONE_SECTION_TEST_ID,
-  RESUME_TEST_ID,
-  buildTestPage,
-  findTest,
-} from '../data/test-builder';
+import { ONE_SECTION_TEST_ID, RESUME_TEST_ID, buildTestPage, findTest } from '../data/test-builder';
 import {
   AnswerType,
   type QuestionDetail,
@@ -320,9 +315,7 @@ export class TestSessionStore {
       submittedAt: now(),
       correct,
       total: questions.length,
-      flaggedStepIds: [...session.flags].sort(
-        (a, b) => indexOfStep(a) - indexOfStep(b),
-      ),
+      flaggedStepIds: [...session.flags].sort((a, b) => indexOfStep(a) - indexOfStep(b)),
       earnedPoints,
       totalPoints: questions.reduce((sum, q) => sum + q.points, 0),
     };
@@ -412,10 +405,7 @@ export class TestSessionStore {
   }
 
   /** Phần thi chứa một câu trong đề — đề 1 phần thì mọi câu đều Phần 1. */
-  private sectionOf(
-    testId: string,
-    source: SourceQuestion,
-  ): { id: string; name: string } {
+  private sectionOf(testId: string, source: SourceQuestion): { id: string; name: string } {
     return (
       sectionsOf(testId).find((s) => s.id === (source.section ?? 's1')) ?? sectionsOf(testId)[0]
     );

@@ -28,12 +28,25 @@ const detail = (over: Partial<QuestionDetail> = {}): QuestionDetail => ({
   ...over,
 });
 
-const tfStatements = (
-  answers: (boolean | null)[],
-): TrueFalseStatement[] => [
-  { id: 'a', content: 'Hàm số đồng biến trên (1; +∞).', correct: true, userAnswer: answers[0] ?? null },
-  { id: 'b', content: 'Hàm số đạt cực đại tại x = 1.', correct: false, userAnswer: answers[1] ?? null },
-  { id: 'c', content: 'Đồ thị có đúng 2 điểm chung với trục hoành.', correct: true, userAnswer: answers[2] ?? null },
+const tfStatements = (answers: (boolean | null)[]): TrueFalseStatement[] => [
+  {
+    id: 'a',
+    content: 'Hàm số đồng biến trên (1; +∞).',
+    correct: true,
+    userAnswer: answers[0] ?? null,
+  },
+  {
+    id: 'b',
+    content: 'Hàm số đạt cực đại tại x = 1.',
+    correct: false,
+    userAnswer: answers[1] ?? null,
+  },
+  {
+    id: 'c',
+    content: 'Đồ thị có đúng 2 điểm chung với trục hoành.',
+    correct: true,
+    userAnswer: answers[2] ?? null,
+  },
   { id: 'd', content: 'Giá trị cực tiểu bằng 0.', correct: true, userAnswer: answers[3] ?? null },
 ];
 
@@ -129,12 +142,14 @@ describe('QuestionView', () => {
   });
 
   it('làm bài: trạng thái lưu "Đã lưu" / "Đang lưu…" / không hiện (Stitch Q7)', () => {
-    const saved: HTMLElement = render(detail(), '2', 'answer', { saveState: 'saved' })
-      .nativeElement;
+    const saved: HTMLElement = render(detail(), '2', 'answer', {
+      saveState: 'saved',
+    }).nativeElement;
     expect(saved.textContent).toContain('Đã lưu');
     expect(saved.textContent).not.toContain('Đang lưu');
-    const saving: HTMLElement = render(detail(), '2', 'answer', { saveState: 'saving' })
-      .nativeElement;
+    const saving: HTMLElement = render(detail(), '2', 'answer', {
+      saveState: 'saving',
+    }).nativeElement;
     expect(saving.textContent).toContain('Đang lưu…');
     const none: HTMLElement = render(detail(), '', 'answer', { saveState: 'none' }).nativeElement;
     expect(none.textContent).not.toContain('Đã lưu');
@@ -316,9 +331,7 @@ describe('QuestionView', () => {
     expect(el.textContent).toContain('(Điểm số: 2/2)');
     expect(el.textContent).toContain('Trong mỗi ý ở câu dưới đây, hãy chọn đúng hoặc sai.');
     expect(el.textContent).toContain('Giải đáp');
-    const pills = [...el.querySelectorAll('span.rounded-full')].map((s) =>
-      s.textContent?.trim(),
-    );
+    const pills = [...el.querySelectorAll('span.rounded-full')].map((s) => s.textContent?.trim());
     expect(pills.filter((t) => t === 'Đúng')).toHaveLength(4);
     expect(pills.filter((t) => t === 'Sai')).toHaveLength(4);
   });

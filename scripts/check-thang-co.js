@@ -24,7 +24,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const GOC = 'projects/olkit/src/lib';
+const GOC = 'projects/olkit';
 const RE = /export type (\w*Size)\s*=\s*([^;]+);/g;
 
 /**
@@ -32,6 +32,10 @@ const RE = /export type (\w*Size)\s*=\s*([^;]+);/g;
  */
 const KHONG_CO_BASE = {
   BadgeSize: 'Figma ol-badge trục Size = sm | lg | xs (xs vẽ thêm 2026-09-15)',
+  // Không phải thang cỡ người dùng chọn: cỡ nút ol-data-table TỰ chọn rồi đưa
+  // vào context template thao tác hàng loạt / thẻ — `sm` khi có chuột, `l` khi
+  // khối hẹp hoặc cảm ứng (vùng chạm ≥ 44px). Tập con của ButtonSize.
+  DataTableBulkButtonSize: "Extract<ButtonSize, 'sm' | 'l'> — cỡ bảng tự chọn theo chuột/cảm ứng",
 };
 
 function duyet(thuMuc, ra = []) {
@@ -46,7 +50,7 @@ function duyet(thuMuc, ra = []) {
 function docUnion(src) {
   const ra = [];
   for (const m of src.matchAll(new RegExp(RE.source, 'g'))) {
-    ra.push({ ten: m[1], gt: [...m[2].matchAll(/'([^']+)'/g)].map((x) => x[1]) });
+    ra.push({ ten: m[1], than: m[2], gt: [...m[2].matchAll(/'([^']+)'/g)].map((x) => x[1]) });
   }
   return ra;
 }
@@ -63,7 +67,27 @@ const hong = [];
   const u = docUnion(`export type ZSize =\n  | 'sm'\n  | 'base'\n  | 'lg';`);
   if (u[0]?.gt.join() !== 'sm,base,lg') hong.push('bỏ sót union viết nhiều dòng');
 }
-const tatCa = duyet(GOC).flatMap((f) => docUnion(fs.readFileSync(f, 'utf8')));
+{
+  const u = giaiBiDanh(docUnion(`export type ASize = 'sm' | 'base';\nexport type BSize = ASize;`));
+  if (u.find((x) => x.ten === 'BSize')?.gt.join() !== 'sm,base')
+    hong.push('không tra bí danh kiểu');
+}
+/**
+ * Bí danh kiểu (`export type CascadeSelectSize = FieldSize;`) không có chuỗi
+ * nào để đọc — bản trước báo nó "không có base" (đo 2026-12-07). Tra theo tên
+ * union gốc; bí danh tới kiểu không phải `*Size` của thư viện thì bỏ qua.
+ */
+function giaiBiDanh(ds) {
+  const theoTen = new Map(ds.map((u) => [u.ten, u]));
+  return ds
+    .map((u) => {
+      const goc =
+        !u.gt.length && /^\s*(\w+Size)\s*$/.test(u.than) ? theoTen.get(u.than.trim()) : null;
+      return goc ? { ...u, gt: goc.gt } : u;
+    })
+    .filter((u) => u.gt.length);
+}
+const tatCa = giaiBiDanh(duyet(GOC).flatMap((f) => docUnion(fs.readFileSync(f, 'utf8'))));
 if (tatCa.length < 20) hong.push('đọc được quá ít union: ' + tatCa.length);
 if (hong.length) {
   console.error('SCRIPT HỎNG — mẫu thử nhúng không đạt:');

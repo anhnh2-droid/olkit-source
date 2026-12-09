@@ -9,6 +9,7 @@
 
 export interface IconMetadata {
   name: string;
+  keywords?: string[];
 }
 
 export const SOLAR_METADATA: IconMetadata[] = [
@@ -19,10 +20,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:4k-broken"
   },
   {
-    "name": "solar:4k-linear"
+    "name": "solar:4k-line-duotone"
   },
   {
-    "name": "solar:4k-line-duotone"
+    "name": "solar:4k-linear"
   },
   {
     "name": "solar:accessibility-bold"
@@ -34,10 +35,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:accessibility-broken"
   },
   {
-    "name": "solar:accessibility-linear"
+    "name": "solar:accessibility-line-duotone"
   },
   {
-    "name": "solar:accessibility-line-duotone"
+    "name": "solar:accessibility-linear"
   },
   {
     "name": "solar:accessibility-outline"
@@ -67,10 +68,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:add-circle-broken"
   },
   {
-    "name": "solar:add-circle-linear"
+    "name": "solar:add-circle-line-duotone"
   },
   {
-    "name": "solar:add-circle-line-duotone"
+    "name": "solar:add-circle-linear"
   },
   {
     "name": "solar:add-circle-outline"
@@ -85,19 +86,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:add-folder-broken"
   },
   {
-    "name": "solar:add-folder-linear"
+    "name": "solar:add-folder-line-duotone"
   },
   {
-    "name": "solar:add-folder-line-duotone"
+    "name": "solar:add-folder-linear"
   },
   {
     "name": "solar:add-folder-outline"
   },
   {
-    "name": "solar:add-linear"
+    "name": "solar:add-line-duotone"
   },
   {
-    "name": "solar:add-line-duotone"
+    "name": "solar:add-linear"
   },
   {
     "name": "solar:add-outline"
@@ -112,13 +113,16 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:add-square-broken"
   },
   {
-    "name": "solar:add-square-linear"
-  },
-  {
     "name": "solar:add-square-line-duotone"
   },
   {
+    "name": "solar:add-square-linear"
+  },
+  {
     "name": "solar:add-square-outline"
+  },
+  {
+    "name": "solar:added.icons"
   },
   {
     "name": "solar:adhesive-plaster-2-bold"
@@ -130,10 +134,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:adhesive-plaster-2-broken"
   },
   {
-    "name": "solar:adhesive-plaster-2-linear"
+    "name": "solar:adhesive-plaster-2-line-duotone"
   },
   {
-    "name": "solar:adhesive-plaster-2-line-duotone"
+    "name": "solar:adhesive-plaster-2-linear"
   },
   {
     "name": "solar:adhesive-plaster-2-outline"
@@ -148,10 +152,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:adhesive-plaster-broken"
   },
   {
-    "name": "solar:adhesive-plaster-linear"
+    "name": "solar:adhesive-plaster-line-duotone"
   },
   {
-    "name": "solar:adhesive-plaster-line-duotone"
+    "name": "solar:adhesive-plaster-linear"
   },
   {
     "name": "solar:adhesive-plaster-outline"
@@ -184,19 +188,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:airbuds-case-charge-broken"
   },
   {
-    "name": "solar:airbuds-case-charge-linear"
+    "name": "solar:airbuds-case-charge-line-duotone"
   },
   {
-    "name": "solar:airbuds-case-charge-line-duotone"
+    "name": "solar:airbuds-case-charge-linear"
   },
   {
     "name": "solar:airbuds-case-charge-outline"
   },
   {
-    "name": "solar:airbuds-case-linear"
+    "name": "solar:airbuds-case-line-duotone"
   },
   {
-    "name": "solar:airbuds-case-line-duotone"
+    "name": "solar:airbuds-case-linear"
   },
   {
     "name": "solar:airbuds-case-minimalistic-bold"
@@ -208,10 +212,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:airbuds-case-minimalistic-broken"
   },
   {
-    "name": "solar:airbuds-case-minimalistic-linear"
+    "name": "solar:airbuds-case-minimalistic-line-duotone"
   },
   {
-    "name": "solar:airbuds-case-minimalistic-line-duotone"
+    "name": "solar:airbuds-case-minimalistic-linear"
   },
   {
     "name": "solar:airbuds-case-minimalistic-outline"
@@ -226,10 +230,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:airbuds-case-open-broken"
   },
   {
-    "name": "solar:airbuds-case-open-linear"
+    "name": "solar:airbuds-case-open-line-duotone"
   },
   {
-    "name": "solar:airbuds-case-open-line-duotone"
+    "name": "solar:airbuds-case-open-linear"
   },
   {
     "name": "solar:airbuds-case-open-outline"
@@ -247,10 +251,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:airbuds-charge-broken"
   },
   {
-    "name": "solar:airbuds-charge-linear"
+    "name": "solar:airbuds-charge-line-duotone"
   },
   {
-    "name": "solar:airbuds-charge-line-duotone"
+    "name": "solar:airbuds-charge-linear"
   },
   {
     "name": "solar:airbuds-charge-outline"
@@ -265,10 +269,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:airbuds-check-broken"
   },
   {
-    "name": "solar:airbuds-check-linear"
+    "name": "solar:airbuds-check-line-duotone"
   },
   {
-    "name": "solar:airbuds-check-line-duotone"
+    "name": "solar:airbuds-check-linear"
   },
   {
     "name": "solar:airbuds-check-outline"
@@ -283,19 +287,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:airbuds-left-broken"
   },
   {
-    "name": "solar:airbuds-left-linear"
+    "name": "solar:airbuds-left-line-duotone"
   },
   {
-    "name": "solar:airbuds-left-line-duotone"
+    "name": "solar:airbuds-left-linear"
   },
   {
     "name": "solar:airbuds-left-outline"
   },
   {
-    "name": "solar:airbuds-linear"
+    "name": "solar:airbuds-line-duotone"
   },
   {
-    "name": "solar:airbuds-line-duotone"
+    "name": "solar:airbuds-linear"
   },
   {
     "name": "solar:airbuds-outline"
@@ -310,10 +314,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:airbuds-remove-broken"
   },
   {
-    "name": "solar:airbuds-remove-linear"
+    "name": "solar:airbuds-remove-line-duotone"
   },
   {
-    "name": "solar:airbuds-remove-line-duotone"
+    "name": "solar:airbuds-remove-linear"
   },
   {
     "name": "solar:airbuds-remove-outline"
@@ -328,10 +332,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:airbuds-right-broken"
   },
   {
-    "name": "solar:airbuds-right-linear"
+    "name": "solar:airbuds-right-line-duotone"
   },
   {
-    "name": "solar:airbuds-right-line-duotone"
+    "name": "solar:airbuds-right-linear"
   },
   {
     "name": "solar:airbuds-right-outline"
@@ -346,10 +350,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:alarm-add-broken"
   },
   {
-    "name": "solar:alarm-add-linear"
+    "name": "solar:alarm-add-line-duotone"
   },
   {
-    "name": "solar:alarm-add-line-duotone"
+    "name": "solar:alarm-add-linear"
   },
   {
     "name": "solar:alarm-add-outline"
@@ -364,10 +368,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:alarm-broken"
   },
   {
-    "name": "solar:alarm-linear"
+    "name": "solar:alarm-line-duotone"
   },
   {
-    "name": "solar:alarm-line-duotone"
+    "name": "solar:alarm-linear"
   },
   {
     "name": "solar:alarm-outline"
@@ -382,10 +386,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:alarm-pause-broken"
   },
   {
-    "name": "solar:alarm-pause-linear"
+    "name": "solar:alarm-pause-line-duotone"
   },
   {
-    "name": "solar:alarm-pause-line-duotone"
+    "name": "solar:alarm-pause-linear"
   },
   {
     "name": "solar:alarm-pause-outline"
@@ -400,10 +404,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:alarm-play-broken"
   },
   {
-    "name": "solar:alarm-play-linear"
+    "name": "solar:alarm-play-line-duotone"
   },
   {
-    "name": "solar:alarm-play-line-duotone"
+    "name": "solar:alarm-play-linear"
   },
   {
     "name": "solar:alarm-play-outline"
@@ -418,10 +422,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:alarm-remove-broken"
   },
   {
-    "name": "solar:alarm-remove-linear"
+    "name": "solar:alarm-remove-line-duotone"
   },
   {
-    "name": "solar:alarm-remove-line-duotone"
+    "name": "solar:alarm-remove-linear"
   },
   {
     "name": "solar:alarm-remove-outline"
@@ -436,10 +440,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:alarm-sleep-broken"
   },
   {
-    "name": "solar:alarm-sleep-linear"
+    "name": "solar:alarm-sleep-line-duotone"
   },
   {
-    "name": "solar:alarm-sleep-line-duotone"
+    "name": "solar:alarm-sleep-linear"
   },
   {
     "name": "solar:alarm-sleep-outline"
@@ -454,10 +458,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:alarm-turn-off-broken"
   },
   {
-    "name": "solar:alarm-turn-off-linear"
+    "name": "solar:alarm-turn-off-line-duotone"
   },
   {
-    "name": "solar:alarm-turn-off-line-duotone"
+    "name": "solar:alarm-turn-off-linear"
   },
   {
     "name": "solar:alarm-turn-off-outline"
@@ -472,10 +476,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:album-broken"
   },
   {
-    "name": "solar:album-linear"
+    "name": "solar:album-line-duotone"
   },
   {
-    "name": "solar:album-line-duotone"
+    "name": "solar:album-linear"
   },
   {
     "name": "solar:album-outline"
@@ -490,13 +494,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:align-bottom-broken"
   },
   {
-    "name": "solar:align-bottom-linear"
-  },
-  {
     "name": "solar:align-bottom-line-duotone"
   },
   {
+    "name": "solar:align-bottom-linear"
+  },
+  {
     "name": "solar:align-bottom-outline"
+  },
+  {
+    "name": "solar:align-horizonta-spacing-bold"
+  },
+  {
+    "name": "solar:align-horizonta-spacing-bold-duotone"
   },
   {
     "name": "solar:align-horizontal-center-bold"
@@ -508,10 +518,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:align-horizontal-center-broken"
   },
   {
-    "name": "solar:align-horizontal-center-linear"
+    "name": "solar:align-horizontal-center-line-duotone"
   },
   {
-    "name": "solar:align-horizontal-center-line-duotone"
+    "name": "solar:align-horizontal-center-linear"
   },
   {
     "name": "solar:align-horizontal-center-outline"
@@ -523,22 +533,28 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:align-horizontal-spacing-bold-duotone"
   },
   {
-    "name": "solar:align-horizontal-spacing-broken"
+    "name": "solar:align-horizontal-spacing-broken",
+    "keywords": [
+      "align-horizonta-spacing-broken"
+    ]
   },
   {
-    "name": "solar:align-horizontal-spacing-linear"
+    "name": "solar:align-horizontal-spacing-line-duotone",
+    "keywords": [
+      "align-horizonta-spacing-line-duotone"
+    ]
   },
   {
-    "name": "solar:align-horizontal-spacing-line-duotone"
+    "name": "solar:align-horizontal-spacing-linear",
+    "keywords": [
+      "align-horizonta-spacing-linear"
+    ]
   },
   {
-    "name": "solar:align-horizontal-spacing-outline"
-  },
-  {
-    "name": "solar:align-horizonta-spacing-bold"
-  },
-  {
-    "name": "solar:align-horizonta-spacing-bold-duotone"
+    "name": "solar:align-horizontal-spacing-outline",
+    "keywords": [
+      "align-horizonta-spacing-outline"
+    ]
   },
   {
     "name": "solar:align-left-bold"
@@ -550,10 +566,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:align-left-broken"
   },
   {
-    "name": "solar:align-left-linear"
+    "name": "solar:align-left-line-duotone"
   },
   {
-    "name": "solar:align-left-line-duotone"
+    "name": "solar:align-left-linear"
   },
   {
     "name": "solar:align-left-outline"
@@ -568,10 +584,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:align-right-broken"
   },
   {
-    "name": "solar:align-right-linear"
+    "name": "solar:align-right-line-duotone"
   },
   {
-    "name": "solar:align-right-line-duotone"
+    "name": "solar:align-right-linear"
   },
   {
     "name": "solar:align-right-outline"
@@ -586,10 +602,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:align-top-broken"
   },
   {
-    "name": "solar:align-top-linear"
+    "name": "solar:align-top-line-duotone"
   },
   {
-    "name": "solar:align-top-line-duotone"
+    "name": "solar:align-top-linear"
   },
   {
     "name": "solar:align-top-outline"
@@ -604,10 +620,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:align-vertical-center-broken"
   },
   {
-    "name": "solar:align-vertical-center-linear"
+    "name": "solar:align-vertical-center-line-duotone"
   },
   {
-    "name": "solar:align-vertical-center-line-duotone"
+    "name": "solar:align-vertical-center-linear"
   },
   {
     "name": "solar:align-vertical-center-outline"
@@ -622,10 +638,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:align-vertical-spacing-broken"
   },
   {
-    "name": "solar:align-vertical-spacing-linear"
+    "name": "solar:align-vertical-spacing-line-duotone"
   },
   {
-    "name": "solar:align-vertical-spacing-line-duotone"
+    "name": "solar:align-vertical-spacing-linear"
   },
   {
     "name": "solar:align-vertical-spacing-outline"
@@ -640,10 +656,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:alt-arrow-down-broken"
   },
   {
-    "name": "solar:alt-arrow-down-linear"
+    "name": "solar:alt-arrow-down-line-duotone"
   },
   {
-    "name": "solar:alt-arrow-down-line-duotone"
+    "name": "solar:alt-arrow-down-linear"
   },
   {
     "name": "solar:alt-arrow-down-outline"
@@ -658,10 +674,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:alt-arrow-left-broken"
   },
   {
-    "name": "solar:alt-arrow-left-linear"
+    "name": "solar:alt-arrow-left-line-duotone"
   },
   {
-    "name": "solar:alt-arrow-left-line-duotone"
+    "name": "solar:alt-arrow-left-linear"
   },
   {
     "name": "solar:alt-arrow-left-outline"
@@ -676,10 +692,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:alt-arrow-right-broken"
   },
   {
-    "name": "solar:alt-arrow-right-linear"
+    "name": "solar:alt-arrow-right-line-duotone"
   },
   {
-    "name": "solar:alt-arrow-right-line-duotone"
+    "name": "solar:alt-arrow-right-linear"
   },
   {
     "name": "solar:alt-arrow-right-outline"
@@ -694,10 +710,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:alt-arrow-up-broken"
   },
   {
-    "name": "solar:alt-arrow-up-linear"
+    "name": "solar:alt-arrow-up-line-duotone"
   },
   {
-    "name": "solar:alt-arrow-up-line-duotone"
+    "name": "solar:alt-arrow-up-linear"
   },
   {
     "name": "solar:alt-arrow-up-outline"
@@ -721,10 +737,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:archive-check-broken"
   },
   {
-    "name": "solar:archive-check-linear"
+    "name": "solar:archive-check-line-duotone"
   },
   {
-    "name": "solar:archive-check-line-duotone"
+    "name": "solar:archive-check-linear"
   },
   {
     "name": "solar:archive-check-outline"
@@ -739,10 +755,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:archive-close-broken"
   },
   {
-    "name": "solar:archive-close-linear"
+    "name": "solar:archive-close-line-duotone"
   },
   {
-    "name": "solar:archive-close-line-duotone"
+    "name": "solar:archive-close-linear"
   },
   {
     "name": "solar:archive-close-outline"
@@ -757,10 +773,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:archive-down-broken"
   },
   {
-    "name": "solar:archive-down-linear"
+    "name": "solar:archive-down-line-duotone"
   },
   {
-    "name": "solar:archive-down-line-duotone"
+    "name": "solar:archive-down-linear"
   },
   {
     "name": "solar:archive-down-minimalistic-bold"
@@ -772,10 +788,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:archive-down-minimalistic-broken"
   },
   {
-    "name": "solar:archive-down-minimalistic-linear"
+    "name": "solar:archive-down-minimalistic-line-duotone"
   },
   {
-    "name": "solar:archive-down-minimalistic-line-duotone"
+    "name": "solar:archive-down-minimalistic-linear"
   },
   {
     "name": "solar:archive-down-minimalistic-outline"
@@ -790,10 +806,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:archive-down-minimlistic-broken"
   },
   {
-    "name": "solar:archive-down-minimlistic-linear"
+    "name": "solar:archive-down-minimlistic-line-duotone"
   },
   {
-    "name": "solar:archive-down-minimlistic-line-duotone"
+    "name": "solar:archive-down-minimlistic-linear"
   },
   {
     "name": "solar:archive-down-minimlistic-outline"
@@ -802,10 +818,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:archive-down-outline"
   },
   {
-    "name": "solar:archive-linear"
+    "name": "solar:archive-line-duotone"
   },
   {
-    "name": "solar:archive-line-duotone"
+    "name": "solar:archive-linear"
   },
   {
     "name": "solar:archive-minimalistic-bold"
@@ -826,19 +842,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:archive-minimalistic-close-broken"
   },
   {
-    "name": "solar:archive-minimalistic-close-linear"
+    "name": "solar:archive-minimalistic-close-line-duotone"
   },
   {
-    "name": "solar:archive-minimalistic-close-line-duotone"
+    "name": "solar:archive-minimalistic-close-linear"
   },
   {
     "name": "solar:archive-minimalistic-close-outline"
   },
   {
-    "name": "solar:archive-minimalistic-linear"
+    "name": "solar:archive-minimalistic-line-duotone"
   },
   {
-    "name": "solar:archive-minimalistic-line-duotone"
+    "name": "solar:archive-minimalistic-linear"
   },
   {
     "name": "solar:archive-minimalistic-outline"
@@ -856,10 +872,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:archive-up-broken"
   },
   {
-    "name": "solar:archive-up-linear"
+    "name": "solar:archive-up-line-duotone"
   },
   {
-    "name": "solar:archive-up-line-duotone"
+    "name": "solar:archive-up-linear"
   },
   {
     "name": "solar:archive-up-minimalistic-bold"
@@ -871,10 +887,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:archive-up-minimalistic-broken"
   },
   {
-    "name": "solar:archive-up-minimalistic-linear"
+    "name": "solar:archive-up-minimalistic-line-duotone"
   },
   {
-    "name": "solar:archive-up-minimalistic-line-duotone"
+    "name": "solar:archive-up-minimalistic-linear"
   },
   {
     "name": "solar:archive-up-minimalistic-outline"
@@ -889,10 +905,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:archive-up-minimlistic-broken"
   },
   {
-    "name": "solar:archive-up-minimlistic-linear"
+    "name": "solar:archive-up-minimlistic-line-duotone"
   },
   {
-    "name": "solar:archive-up-minimlistic-line-duotone"
+    "name": "solar:archive-up-minimlistic-linear"
   },
   {
     "name": "solar:archive-up-minimlistic-outline"
@@ -910,10 +926,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:armchair-2-broken"
   },
   {
-    "name": "solar:armchair-2-linear"
+    "name": "solar:armchair-2-line-duotone"
   },
   {
-    "name": "solar:armchair-2-line-duotone"
+    "name": "solar:armchair-2-linear"
   },
   {
     "name": "solar:armchair-2-outline"
@@ -928,10 +944,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:armchair-broken"
   },
   {
-    "name": "solar:armchair-linear"
+    "name": "solar:armchair-line-duotone"
   },
   {
-    "name": "solar:armchair-line-duotone"
+    "name": "solar:armchair-linear"
   },
   {
     "name": "solar:armchair-outline"
@@ -955,19 +971,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:arrow-down-from-line-broken"
   },
   {
-    "name": "solar:arrow-down-from-line-linear"
+    "name": "solar:arrow-down-from-line-line-duotone"
   },
   {
-    "name": "solar:arrow-down-from-line-line-duotone"
+    "name": "solar:arrow-down-from-line-linear"
   },
   {
     "name": "solar:arrow-down-from-line-outline"
   },
   {
-    "name": "solar:arrow-down-linear"
+    "name": "solar:arrow-down-line-duotone"
   },
   {
-    "name": "solar:arrow-down-line-duotone"
+    "name": "solar:arrow-down-linear"
   },
   {
     "name": "solar:arrow-down-outline"
@@ -982,10 +998,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:arrow-down-to-line-broken"
   },
   {
-    "name": "solar:arrow-down-to-line-linear"
+    "name": "solar:arrow-down-to-line-line-duotone"
   },
   {
-    "name": "solar:arrow-down-to-line-line-duotone"
+    "name": "solar:arrow-down-to-line-linear"
   },
   {
     "name": "solar:arrow-down-to-line-outline"
@@ -1009,10 +1025,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:arrow-left-down-broken"
   },
   {
-    "name": "solar:arrow-left-down-linear"
+    "name": "solar:arrow-left-down-line-duotone"
   },
   {
-    "name": "solar:arrow-left-down-line-duotone"
+    "name": "solar:arrow-left-down-linear"
   },
   {
     "name": "solar:arrow-left-down-outline"
@@ -1027,19 +1043,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:arrow-left-from-line-broken"
   },
   {
-    "name": "solar:arrow-left-from-line-linear"
+    "name": "solar:arrow-left-from-line-line-duotone"
   },
   {
-    "name": "solar:arrow-left-from-line-line-duotone"
+    "name": "solar:arrow-left-from-line-linear"
   },
   {
     "name": "solar:arrow-left-from-line-outline"
   },
   {
-    "name": "solar:arrow-left-linear"
+    "name": "solar:arrow-left-line-duotone"
   },
   {
-    "name": "solar:arrow-left-line-duotone"
+    "name": "solar:arrow-left-linear"
   },
   {
     "name": "solar:arrow-left-outline"
@@ -1054,10 +1070,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:arrow-left-to-line-broken"
   },
   {
-    "name": "solar:arrow-left-to-line-linear"
+    "name": "solar:arrow-left-to-line-line-duotone"
   },
   {
-    "name": "solar:arrow-left-to-line-line-duotone"
+    "name": "solar:arrow-left-to-line-linear"
   },
   {
     "name": "solar:arrow-left-to-line-outline"
@@ -1072,10 +1088,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:arrow-left-up-broken"
   },
   {
-    "name": "solar:arrow-left-up-linear"
+    "name": "solar:arrow-left-up-line-duotone"
   },
   {
-    "name": "solar:arrow-left-up-line-duotone"
+    "name": "solar:arrow-left-up-linear"
   },
   {
     "name": "solar:arrow-left-up-outline"
@@ -1099,10 +1115,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:arrow-right-down-broken"
   },
   {
-    "name": "solar:arrow-right-down-linear"
+    "name": "solar:arrow-right-down-line-duotone"
   },
   {
-    "name": "solar:arrow-right-down-line-duotone"
+    "name": "solar:arrow-right-down-linear"
   },
   {
     "name": "solar:arrow-right-down-outline"
@@ -1117,19 +1133,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:arrow-right-from-line-broken"
   },
   {
-    "name": "solar:arrow-right-from-line-linear"
+    "name": "solar:arrow-right-from-line-line-duotone"
   },
   {
-    "name": "solar:arrow-right-from-line-line-duotone"
+    "name": "solar:arrow-right-from-line-linear"
   },
   {
     "name": "solar:arrow-right-from-line-outline"
   },
   {
-    "name": "solar:arrow-right-linear"
+    "name": "solar:arrow-right-line-duotone"
   },
   {
-    "name": "solar:arrow-right-line-duotone"
+    "name": "solar:arrow-right-linear"
   },
   {
     "name": "solar:arrow-right-outline"
@@ -1144,10 +1160,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:arrow-right-to-line-broken"
   },
   {
-    "name": "solar:arrow-right-to-line-linear"
+    "name": "solar:arrow-right-to-line-line-duotone"
   },
   {
-    "name": "solar:arrow-right-to-line-line-duotone"
+    "name": "solar:arrow-right-to-line-linear"
   },
   {
     "name": "solar:arrow-right-to-line-outline"
@@ -1162,10 +1178,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:arrow-right-up-broken"
   },
   {
-    "name": "solar:arrow-right-up-linear"
+    "name": "solar:arrow-right-up-line-duotone"
   },
   {
-    "name": "solar:arrow-right-up-line-duotone"
+    "name": "solar:arrow-right-up-linear"
   },
   {
     "name": "solar:arrow-right-up-outline"
@@ -1180,10 +1196,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:arrow-to-down-left-broken"
   },
   {
-    "name": "solar:arrow-to-down-left-linear"
+    "name": "solar:arrow-to-down-left-line-duotone"
   },
   {
-    "name": "solar:arrow-to-down-left-line-duotone"
+    "name": "solar:arrow-to-down-left-linear"
   },
   {
     "name": "solar:arrow-to-down-left-outline"
@@ -1198,10 +1214,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:arrow-to-down-right-broken"
   },
   {
-    "name": "solar:arrow-to-down-right-linear"
+    "name": "solar:arrow-to-down-right-line-duotone"
   },
   {
-    "name": "solar:arrow-to-down-right-line-duotone"
+    "name": "solar:arrow-to-down-right-linear"
   },
   {
     "name": "solar:arrow-to-down-right-outline"
@@ -1216,10 +1232,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:arrow-to-top-left-broken"
   },
   {
-    "name": "solar:arrow-to-top-left-linear"
+    "name": "solar:arrow-to-top-left-line-duotone"
   },
   {
-    "name": "solar:arrow-to-top-left-line-duotone"
+    "name": "solar:arrow-to-top-left-linear"
   },
   {
     "name": "solar:arrow-to-top-left-outline"
@@ -1234,10 +1250,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:arrow-to-top-right-broken"
   },
   {
-    "name": "solar:arrow-to-top-right-linear"
+    "name": "solar:arrow-to-top-right-line-duotone"
   },
   {
-    "name": "solar:arrow-to-top-right-line-duotone"
+    "name": "solar:arrow-to-top-right-linear"
   },
   {
     "name": "solar:arrow-to-top-right-outline"
@@ -1261,19 +1277,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:arrow-up-from-line-broken"
   },
   {
-    "name": "solar:arrow-up-from-line-linear"
+    "name": "solar:arrow-up-from-line-line-duotone"
   },
   {
-    "name": "solar:arrow-up-from-line-line-duotone"
+    "name": "solar:arrow-up-from-line-linear"
   },
   {
     "name": "solar:arrow-up-from-line-outline"
   },
   {
-    "name": "solar:arrow-up-linear"
+    "name": "solar:arrow-up-line-duotone"
   },
   {
-    "name": "solar:arrow-up-line-duotone"
+    "name": "solar:arrow-up-linear"
   },
   {
     "name": "solar:arrow-up-outline"
@@ -1288,13 +1304,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:arrow-up-to-line-broken"
   },
   {
-    "name": "solar:arrow-up-to-line-linear"
-  },
-  {
     "name": "solar:arrow-up-to-line-line-duotone"
   },
   {
+    "name": "solar:arrow-up-to-line-linear"
+  },
+  {
     "name": "solar:arrow-up-to-line-outline"
+  },
+  {
+    "name": "solar:arrows-action.icons"
+  },
+  {
+    "name": "solar:arrows.icons"
   },
   {
     "name": "solar:asteroid-bold"
@@ -1306,10 +1328,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:asteroid-broken"
   },
   {
-    "name": "solar:asteroid-linear"
+    "name": "solar:asteroid-line-duotone"
   },
   {
-    "name": "solar:asteroid-line-duotone"
+    "name": "solar:asteroid-linear"
   },
   {
     "name": "solar:asteroid-outline"
@@ -1324,10 +1346,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:atom-broken"
   },
   {
-    "name": "solar:atom-linear"
+    "name": "solar:atom-line-duotone"
   },
   {
-    "name": "solar:atom-line-duotone"
+    "name": "solar:atom-linear"
   },
   {
     "name": "solar:atom-outline"
@@ -1342,10 +1364,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:augmented-reality-broken"
   },
   {
-    "name": "solar:augmented-reality-linear"
+    "name": "solar:augmented-reality-line-duotone"
   },
   {
-    "name": "solar:augmented-reality-line-duotone"
+    "name": "solar:augmented-reality-linear"
   },
   {
     "name": "solar:augmented-reality-outline"
@@ -1360,10 +1382,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:backpack-broken"
   },
   {
-    "name": "solar:backpack-linear"
+    "name": "solar:backpack-line-duotone"
   },
   {
-    "name": "solar:backpack-line-duotone"
+    "name": "solar:backpack-linear"
   },
   {
     "name": "solar:backpack-outline"
@@ -1378,10 +1400,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:backspace-broken"
   },
   {
-    "name": "solar:backspace-linear"
+    "name": "solar:backspace-line-duotone"
   },
   {
-    "name": "solar:backspace-line-duotone"
+    "name": "solar:backspace-linear"
   },
   {
     "name": "solar:backspace-outline"
@@ -1396,10 +1418,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bacteria-broken"
   },
   {
-    "name": "solar:bacteria-linear"
+    "name": "solar:bacteria-line-duotone"
   },
   {
-    "name": "solar:bacteria-line-duotone"
+    "name": "solar:bacteria-linear"
   },
   {
     "name": "solar:bacteria-outline"
@@ -1414,10 +1436,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bag-2-broken"
   },
   {
-    "name": "solar:bag-2-linear"
+    "name": "solar:bag-2-line-duotone"
   },
   {
-    "name": "solar:bag-2-line-duotone"
+    "name": "solar:bag-2-linear"
   },
   {
     "name": "solar:bag-2-outline"
@@ -1432,10 +1454,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bag-3-broken"
   },
   {
-    "name": "solar:bag-3-linear"
+    "name": "solar:bag-3-line-duotone"
   },
   {
-    "name": "solar:bag-3-line-duotone"
+    "name": "solar:bag-3-linear"
   },
   {
     "name": "solar:bag-3-outline"
@@ -1450,10 +1472,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bag-4-broken"
   },
   {
-    "name": "solar:bag-4-linear"
+    "name": "solar:bag-4-line-duotone"
   },
   {
-    "name": "solar:bag-4-line-duotone"
+    "name": "solar:bag-4-linear"
   },
   {
     "name": "solar:bag-4-outline"
@@ -1468,10 +1490,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bag-5-broken"
   },
   {
-    "name": "solar:bag-5-linear"
+    "name": "solar:bag-5-line-duotone"
   },
   {
-    "name": "solar:bag-5-line-duotone"
+    "name": "solar:bag-5-linear"
   },
   {
     "name": "solar:bag-5-outline"
@@ -1495,10 +1517,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bag-check-broken"
   },
   {
-    "name": "solar:bag-check-linear"
+    "name": "solar:bag-check-line-duotone"
   },
   {
-    "name": "solar:bag-check-line-duotone"
+    "name": "solar:bag-check-linear"
   },
   {
     "name": "solar:bag-check-outline"
@@ -1513,10 +1535,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bag-cross-broken"
   },
   {
-    "name": "solar:bag-cross-linear"
+    "name": "solar:bag-cross-line-duotone"
   },
   {
-    "name": "solar:bag-cross-line-duotone"
+    "name": "solar:bag-cross-linear"
   },
   {
     "name": "solar:bag-cross-outline"
@@ -1531,19 +1553,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bag-heart-broken"
   },
   {
-    "name": "solar:bag-heart-linear"
+    "name": "solar:bag-heart-line-duotone"
   },
   {
-    "name": "solar:bag-heart-line-duotone"
+    "name": "solar:bag-heart-linear"
   },
   {
     "name": "solar:bag-heart-outline"
   },
   {
-    "name": "solar:bag-linear"
+    "name": "solar:bag-line-duotone"
   },
   {
-    "name": "solar:bag-line-duotone"
+    "name": "solar:bag-linear"
   },
   {
     "name": "solar:bag-music-2-bold"
@@ -1555,10 +1577,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bag-music-2-broken"
   },
   {
-    "name": "solar:bag-music-2-linear"
+    "name": "solar:bag-music-2-line-duotone"
   },
   {
-    "name": "solar:bag-music-2-line-duotone"
+    "name": "solar:bag-music-2-linear"
   },
   {
     "name": "solar:bag-music-2-outline"
@@ -1573,10 +1595,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bag-music-broken"
   },
   {
-    "name": "solar:bag-music-linear"
+    "name": "solar:bag-music-line-duotone"
   },
   {
-    "name": "solar:bag-music-line-duotone"
+    "name": "solar:bag-music-linear"
   },
   {
     "name": "solar:bag-music-outline"
@@ -1594,10 +1616,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bag-smile-broken"
   },
   {
-    "name": "solar:bag-smile-linear"
+    "name": "solar:bag-smile-line-duotone"
   },
   {
-    "name": "solar:bag-smile-line-duotone"
+    "name": "solar:bag-smile-linear"
   },
   {
     "name": "solar:bag-smile-outline"
@@ -1612,10 +1634,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:balloon-broken"
   },
   {
-    "name": "solar:balloon-linear"
+    "name": "solar:balloon-line-duotone"
   },
   {
-    "name": "solar:balloon-line-duotone"
+    "name": "solar:balloon-linear"
   },
   {
     "name": "solar:balloon-outline"
@@ -1630,10 +1652,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:balls-broken"
   },
   {
-    "name": "solar:balls-linear"
+    "name": "solar:balls-line-duotone"
   },
   {
-    "name": "solar:balls-line-duotone"
+    "name": "solar:balls-linear"
   },
   {
     "name": "solar:balls-outline"
@@ -1648,10 +1670,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:banknote-2-broken"
   },
   {
-    "name": "solar:banknote-2-linear"
+    "name": "solar:banknote-2-line-duotone"
   },
   {
-    "name": "solar:banknote-2-line-duotone"
+    "name": "solar:banknote-2-linear"
   },
   {
     "name": "solar:banknote-2-outline"
@@ -1666,13 +1688,31 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:banknote-broken"
   },
   {
-    "name": "solar:banknote-linear"
-  },
-  {
     "name": "solar:banknote-line-duotone"
   },
   {
+    "name": "solar:banknote-linear"
+  },
+  {
     "name": "solar:banknote-outline"
+  },
+  {
+    "name": "solar:bar-chair-bold"
+  },
+  {
+    "name": "solar:bar-chair-bold-duotone"
+  },
+  {
+    "name": "solar:bar-chair-broken"
+  },
+  {
+    "name": "solar:bar-chair-line-duotone"
+  },
+  {
+    "name": "solar:bar-chair-linear"
+  },
+  {
+    "name": "solar:bar-chair-outline"
   },
   {
     "name": "solar:barcode-bold"
@@ -1684,10 +1724,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:barcode-broken"
   },
   {
-    "name": "solar:barcode-linear"
+    "name": "solar:barcode-line-duotone"
   },
   {
-    "name": "solar:barcode-line-duotone"
+    "name": "solar:barcode-linear"
   },
   {
     "name": "solar:barcode-outline"
@@ -1702,31 +1742,13 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:barcode-scan-broken"
   },
   {
-    "name": "solar:barcode-scan-linear"
-  },
-  {
     "name": "solar:barcode-scan-line-duotone"
   },
   {
+    "name": "solar:barcode-scan-linear"
+  },
+  {
     "name": "solar:barcode-scan-outline"
-  },
-  {
-    "name": "solar:bar-chair-bold"
-  },
-  {
-    "name": "solar:bar-chair-bold-duotone"
-  },
-  {
-    "name": "solar:bar-chair-broken"
-  },
-  {
-    "name": "solar:bar-chair-linear"
-  },
-  {
-    "name": "solar:bar-chair-line-duotone"
-  },
-  {
-    "name": "solar:bar-chair-outline"
   },
   {
     "name": "solar:basketball-bold"
@@ -1738,10 +1760,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:basketball-broken"
   },
   {
-    "name": "solar:basketball-linear"
+    "name": "solar:basketball-line-duotone"
   },
   {
-    "name": "solar:basketball-line-duotone"
+    "name": "solar:basketball-linear"
   },
   {
     "name": "solar:basketball-outline"
@@ -1756,10 +1778,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bath-broken"
   },
   {
-    "name": "solar:bath-linear"
+    "name": "solar:bath-line-duotone"
   },
   {
-    "name": "solar:bath-line-duotone"
+    "name": "solar:bath-linear"
   },
   {
     "name": "solar:bath-outline"
@@ -1774,10 +1796,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:battery-charge-broken"
   },
   {
-    "name": "solar:battery-charge-linear"
+    "name": "solar:battery-charge-line-duotone"
   },
   {
-    "name": "solar:battery-charge-line-duotone"
+    "name": "solar:battery-charge-linear"
   },
   {
     "name": "solar:battery-charge-minimalistic-bold"
@@ -1789,10 +1811,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:battery-charge-minimalistic-broken"
   },
   {
-    "name": "solar:battery-charge-minimalistic-linear"
+    "name": "solar:battery-charge-minimalistic-line-duotone"
   },
   {
-    "name": "solar:battery-charge-minimalistic-line-duotone"
+    "name": "solar:battery-charge-minimalistic-linear"
   },
   {
     "name": "solar:battery-charge-minimalistic-outline"
@@ -1810,10 +1832,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:battery-full-broken"
   },
   {
-    "name": "solar:battery-full-linear"
+    "name": "solar:battery-full-line-duotone"
   },
   {
-    "name": "solar:battery-full-line-duotone"
+    "name": "solar:battery-full-linear"
   },
   {
     "name": "solar:battery-full-minimalistic-bold"
@@ -1825,10 +1847,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:battery-full-minimalistic-broken"
   },
   {
-    "name": "solar:battery-full-minimalistic-linear"
+    "name": "solar:battery-full-minimalistic-line-duotone"
   },
   {
-    "name": "solar:battery-full-minimalistic-line-duotone"
+    "name": "solar:battery-full-minimalistic-linear"
   },
   {
     "name": "solar:battery-full-minimalistic-outline"
@@ -1846,10 +1868,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:battery-half-broken"
   },
   {
-    "name": "solar:battery-half-linear"
+    "name": "solar:battery-half-line-duotone"
   },
   {
-    "name": "solar:battery-half-line-duotone"
+    "name": "solar:battery-half-linear"
   },
   {
     "name": "solar:battery-half-minimalistic-bold"
@@ -1861,10 +1883,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:battery-half-minimalistic-broken"
   },
   {
-    "name": "solar:battery-half-minimalistic-linear"
+    "name": "solar:battery-half-minimalistic-line-duotone"
   },
   {
-    "name": "solar:battery-half-minimalistic-line-duotone"
+    "name": "solar:battery-half-minimalistic-linear"
   },
   {
     "name": "solar:battery-half-minimalistic-outline"
@@ -1882,10 +1904,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:battery-low-broken"
   },
   {
-    "name": "solar:battery-low-linear"
+    "name": "solar:battery-low-line-duotone"
   },
   {
-    "name": "solar:battery-low-line-duotone"
+    "name": "solar:battery-low-linear"
   },
   {
     "name": "solar:battery-low-minimalistic-bold"
@@ -1897,16 +1919,34 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:battery-low-minimalistic-broken"
   },
   {
-    "name": "solar:battery-low-minimalistic-linear"
+    "name": "solar:battery-low-minimalistic-line-duotone"
   },
   {
-    "name": "solar:battery-low-minimalistic-line-duotone"
+    "name": "solar:battery-low-minimalistic-linear"
   },
   {
     "name": "solar:battery-low-minimalistic-outline"
   },
   {
     "name": "solar:battery-low-outline"
+  },
+  {
+    "name": "solar:bed-bold"
+  },
+  {
+    "name": "solar:bed-bold-duotone"
+  },
+  {
+    "name": "solar:bed-broken"
+  },
+  {
+    "name": "solar:bed-line-duotone"
+  },
+  {
+    "name": "solar:bed-linear"
+  },
+  {
+    "name": "solar:bed-outline"
   },
   {
     "name": "solar:bedside-table-2-bold"
@@ -1918,10 +1958,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bedside-table-2-broken"
   },
   {
-    "name": "solar:bedside-table-2-linear"
+    "name": "solar:bedside-table-2-line-duotone"
   },
   {
-    "name": "solar:bedside-table-2-line-duotone"
+    "name": "solar:bedside-table-2-linear"
   },
   {
     "name": "solar:bedside-table-2-outline"
@@ -1936,10 +1976,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bedside-table-3-broken"
   },
   {
-    "name": "solar:bedside-table-3-linear"
+    "name": "solar:bedside-table-3-line-duotone"
   },
   {
-    "name": "solar:bedside-table-3-line-duotone"
+    "name": "solar:bedside-table-3-linear"
   },
   {
     "name": "solar:bedside-table-3-outline"
@@ -1954,10 +1994,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bedside-table-4-broken"
   },
   {
-    "name": "solar:bedside-table-4-linear"
+    "name": "solar:bedside-table-4-line-duotone"
   },
   {
-    "name": "solar:bedside-table-4-line-duotone"
+    "name": "solar:bedside-table-4-linear"
   },
   {
     "name": "solar:bedside-table-4-outline"
@@ -1972,31 +2012,13 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bedside-table-broken"
   },
   {
-    "name": "solar:bedside-table-linear"
-  },
-  {
     "name": "solar:bedside-table-line-duotone"
   },
   {
+    "name": "solar:bedside-table-linear"
+  },
+  {
     "name": "solar:bedside-table-outline"
-  },
-  {
-    "name": "solar:bed-bold"
-  },
-  {
-    "name": "solar:bed-bold-duotone"
-  },
-  {
-    "name": "solar:bed-broken"
-  },
-  {
-    "name": "solar:bed-linear"
-  },
-  {
-    "name": "solar:bed-line-duotone"
-  },
-  {
-    "name": "solar:bed-outline"
   },
   {
     "name": "solar:bell-bing-bold"
@@ -2017,10 +2039,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bell-broken"
   },
   {
-    "name": "solar:bell-linear"
+    "name": "solar:bell-line-duotone"
   },
   {
-    "name": "solar:bell-line-duotone"
+    "name": "solar:bell-linear"
   },
   {
     "name": "solar:bell-off-bold"
@@ -2032,10 +2054,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bell-off-broken"
   },
   {
-    "name": "solar:bell-off-linear"
+    "name": "solar:bell-off-line-duotone"
   },
   {
-    "name": "solar:bell-off-line-duotone"
+    "name": "solar:bell-off-linear"
   },
   {
     "name": "solar:bell-off-outline"
@@ -2050,13 +2072,22 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bell-ring-bold-duotone"
   },
   {
-    "name": "solar:bell-ring-broken"
+    "name": "solar:bell-ring-broken",
+    "keywords": [
+      "bell-bing-broken"
+    ]
   },
   {
-    "name": "solar:bell-ring-linear"
+    "name": "solar:bell-ring-line-duotone",
+    "keywords": [
+      "bell-bing-line-duotone"
+    ]
   },
   {
-    "name": "solar:bell-ring-line-duotone"
+    "name": "solar:bell-ring-linear",
+    "keywords": [
+      "bell-bing-linear"
+    ]
   },
   {
     "name": "solar:bell-ring-outline"
@@ -2071,10 +2102,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:benzene-ring-broken"
   },
   {
-    "name": "solar:benzene-ring-linear"
+    "name": "solar:benzene-ring-line-duotone"
   },
   {
-    "name": "solar:benzene-ring-line-duotone"
+    "name": "solar:benzene-ring-linear"
   },
   {
     "name": "solar:benzene-ring-outline"
@@ -2089,10 +2120,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bicycling-broken"
   },
   {
-    "name": "solar:bicycling-linear"
+    "name": "solar:bicycling-line-duotone"
   },
   {
-    "name": "solar:bicycling-line-duotone"
+    "name": "solar:bicycling-linear"
   },
   {
     "name": "solar:bicycling-outline"
@@ -2107,10 +2138,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bicycling-round-broken"
   },
   {
-    "name": "solar:bicycling-round-linear"
+    "name": "solar:bicycling-round-line-duotone"
   },
   {
-    "name": "solar:bicycling-round-line-duotone"
+    "name": "solar:bicycling-round-linear"
   },
   {
     "name": "solar:bicycling-round-outline"
@@ -2125,10 +2156,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bill-2-broken"
   },
   {
-    "name": "solar:bill-2-linear"
+    "name": "solar:bill-2-line-duotone"
   },
   {
-    "name": "solar:bill-2-line-duotone"
+    "name": "solar:bill-2-linear"
   },
   {
     "name": "solar:bill-2-outline"
@@ -2152,10 +2183,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bill-check-broken"
   },
   {
-    "name": "solar:bill-check-linear"
+    "name": "solar:bill-check-line-duotone"
   },
   {
-    "name": "solar:bill-check-line-duotone"
+    "name": "solar:bill-check-linear"
   },
   {
     "name": "solar:bill-check-outline"
@@ -2170,19 +2201,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bill-cross-broken"
   },
   {
-    "name": "solar:bill-cross-linear"
+    "name": "solar:bill-cross-line-duotone"
   },
   {
-    "name": "solar:bill-cross-line-duotone"
+    "name": "solar:bill-cross-linear"
   },
   {
     "name": "solar:bill-cross-outline"
   },
   {
-    "name": "solar:bill-linear"
+    "name": "solar:bill-line-duotone"
   },
   {
-    "name": "solar:bill-line-duotone"
+    "name": "solar:bill-linear"
   },
   {
     "name": "solar:bill-list-bold"
@@ -2194,10 +2225,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bill-list-broken"
   },
   {
-    "name": "solar:bill-list-linear"
+    "name": "solar:bill-list-line-duotone"
   },
   {
-    "name": "solar:bill-list-line-duotone"
+    "name": "solar:bill-list-linear"
   },
   {
     "name": "solar:bill-list-outline"
@@ -2215,10 +2246,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:binoculars-broken"
   },
   {
-    "name": "solar:binoculars-linear"
+    "name": "solar:binoculars-line-duotone"
   },
   {
-    "name": "solar:binoculars-line-duotone"
+    "name": "solar:binoculars-linear"
   },
   {
     "name": "solar:binoculars-outline"
@@ -2233,10 +2264,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:black-hole-2-broken"
   },
   {
-    "name": "solar:black-hole-2-linear"
+    "name": "solar:black-hole-2-line-duotone"
   },
   {
-    "name": "solar:black-hole-2-line-duotone"
+    "name": "solar:black-hole-2-linear"
   },
   {
     "name": "solar:black-hole-2-outline"
@@ -2251,10 +2282,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:black-hole-3-broken"
   },
   {
-    "name": "solar:black-hole-3-linear"
+    "name": "solar:black-hole-3-line-duotone"
   },
   {
-    "name": "solar:black-hole-3-line-duotone"
+    "name": "solar:black-hole-3-linear"
   },
   {
     "name": "solar:black-hole-3-outline"
@@ -2269,10 +2300,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:black-hole-broken"
   },
   {
-    "name": "solar:black-hole-linear"
+    "name": "solar:black-hole-line-duotone"
   },
   {
-    "name": "solar:black-hole-line-duotone"
+    "name": "solar:black-hole-linear"
   },
   {
     "name": "solar:black-hole-outline"
@@ -2287,10 +2318,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:blocks-broken"
   },
   {
-    "name": "solar:blocks-linear"
+    "name": "solar:blocks-line-duotone"
   },
   {
-    "name": "solar:blocks-line-duotone"
+    "name": "solar:blocks-linear"
   },
   {
     "name": "solar:blocks-outline"
@@ -2314,19 +2345,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bluetooth-circle-broken"
   },
   {
-    "name": "solar:bluetooth-circle-linear"
+    "name": "solar:bluetooth-circle-line-duotone"
   },
   {
-    "name": "solar:bluetooth-circle-line-duotone"
+    "name": "solar:bluetooth-circle-linear"
   },
   {
     "name": "solar:bluetooth-circle-outline"
   },
   {
-    "name": "solar:bluetooth-linear"
+    "name": "solar:bluetooth-line-duotone"
   },
   {
-    "name": "solar:bluetooth-line-duotone"
+    "name": "solar:bluetooth-linear"
   },
   {
     "name": "solar:bluetooth-outline"
@@ -2341,10 +2372,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bluetooth-square-broken"
   },
   {
-    "name": "solar:bluetooth-square-linear"
+    "name": "solar:bluetooth-square-line-duotone"
   },
   {
-    "name": "solar:bluetooth-square-line-duotone"
+    "name": "solar:bluetooth-square-linear"
   },
   {
     "name": "solar:bluetooth-square-outline"
@@ -2359,10 +2390,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bluetooth-wave-broken"
   },
   {
-    "name": "solar:bluetooth-wave-linear"
+    "name": "solar:bluetooth-wave-line-duotone"
   },
   {
-    "name": "solar:bluetooth-wave-line-duotone"
+    "name": "solar:bluetooth-wave-linear"
   },
   {
     "name": "solar:bluetooth-wave-outline"
@@ -2377,10 +2408,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:body-broken"
   },
   {
-    "name": "solar:body-linear"
+    "name": "solar:body-line-duotone"
   },
   {
-    "name": "solar:body-line-duotone"
+    "name": "solar:body-linear"
   },
   {
     "name": "solar:body-outline"
@@ -2395,10 +2426,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:body-shape-broken"
   },
   {
-    "name": "solar:body-shape-linear"
+    "name": "solar:body-shape-line-duotone"
   },
   {
-    "name": "solar:body-shape-line-duotone"
+    "name": "solar:body-shape-linear"
   },
   {
     "name": "solar:body-shape-minimalistic-bold"
@@ -2410,10 +2441,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:body-shape-minimalistic-broken"
   },
   {
-    "name": "solar:body-shape-minimalistic-linear"
+    "name": "solar:body-shape-minimalistic-line-duotone"
   },
   {
-    "name": "solar:body-shape-minimalistic-line-duotone"
+    "name": "solar:body-shape-minimalistic-linear"
   },
   {
     "name": "solar:body-shape-minimalistic-outline"
@@ -2440,19 +2471,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bolt-circle-broken"
   },
   {
-    "name": "solar:bolt-circle-linear"
+    "name": "solar:bolt-circle-line-duotone"
   },
   {
-    "name": "solar:bolt-circle-line-duotone"
+    "name": "solar:bolt-circle-linear"
   },
   {
     "name": "solar:bolt-circle-outline"
   },
   {
-    "name": "solar:bolt-linear"
+    "name": "solar:bolt-line-duotone"
   },
   {
-    "name": "solar:bolt-line-duotone"
+    "name": "solar:bolt-linear"
   },
   {
     "name": "solar:bolt-outline"
@@ -2476,19 +2507,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bomb-emoji-broken"
   },
   {
-    "name": "solar:bomb-emoji-linear"
+    "name": "solar:bomb-emoji-line-duotone"
   },
   {
-    "name": "solar:bomb-emoji-line-duotone"
+    "name": "solar:bomb-emoji-linear"
   },
   {
     "name": "solar:bomb-emoji-outline"
   },
   {
-    "name": "solar:bomb-linear"
+    "name": "solar:bomb-line-duotone"
   },
   {
-    "name": "solar:bomb-line-duotone"
+    "name": "solar:bomb-linear"
   },
   {
     "name": "solar:bomb-minimalistic-bold"
@@ -2500,34 +2531,16 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bomb-minimalistic-broken"
   },
   {
-    "name": "solar:bomb-minimalistic-linear"
+    "name": "solar:bomb-minimalistic-line-duotone"
   },
   {
-    "name": "solar:bomb-minimalistic-line-duotone"
+    "name": "solar:bomb-minimalistic-linear"
   },
   {
     "name": "solar:bomb-minimalistic-outline"
   },
   {
     "name": "solar:bomb-outline"
-  },
-  {
-    "name": "solar:bones-bold"
-  },
-  {
-    "name": "solar:bones-bold-duotone"
-  },
-  {
-    "name": "solar:bones-broken"
-  },
-  {
-    "name": "solar:bones-linear"
-  },
-  {
-    "name": "solar:bones-line-duotone"
-  },
-  {
-    "name": "solar:bones-outline"
   },
   {
     "name": "solar:bone-bold"
@@ -2554,40 +2567,70 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bone-crack-broken"
   },
   {
-    "name": "solar:bone-crack-linear"
+    "name": "solar:bone-crack-line-duotone"
   },
   {
-    "name": "solar:bone-crack-line-duotone"
+    "name": "solar:bone-crack-linear"
   },
   {
     "name": "solar:bone-crack-outline"
   },
   {
-    "name": "solar:bone-fracture-bold"
+    "name": "solar:bone-fracture-bold",
+    "keywords": [
+      "bone-broken-bold"
+    ]
   },
   {
     "name": "solar:bone-fracture-bold-duotone"
   },
   {
-    "name": "solar:bone-fracture-broken"
+    "name": "solar:bone-fracture-broken",
+    "keywords": [
+      "bone-broken-broken"
+    ]
   },
   {
-    "name": "solar:bone-fracture-linear"
+    "name": "solar:bone-fracture-line-duotone",
+    "keywords": [
+      "bone-broken-line-duotone"
+    ]
   },
   {
-    "name": "solar:bone-fracture-line-duotone"
+    "name": "solar:bone-fracture-linear",
+    "keywords": [
+      "bone-broken-linear"
+    ]
   },
   {
     "name": "solar:bone-fracture-outline"
   },
   {
-    "name": "solar:bone-linear"
-  },
-  {
     "name": "solar:bone-line-duotone"
   },
   {
+    "name": "solar:bone-linear"
+  },
+  {
     "name": "solar:bone-outline"
+  },
+  {
+    "name": "solar:bones-bold"
+  },
+  {
+    "name": "solar:bones-bold-duotone"
+  },
+  {
+    "name": "solar:bones-broken"
+  },
+  {
+    "name": "solar:bones-line-duotone"
+  },
+  {
+    "name": "solar:bones-linear"
+  },
+  {
+    "name": "solar:bones-outline"
   },
   {
     "name": "solar:bonfire-bold"
@@ -2599,193 +2642,13 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bonfire-broken"
   },
   {
-    "name": "solar:bonfire-linear"
-  },
-  {
     "name": "solar:bonfire-line-duotone"
   },
   {
+    "name": "solar:bonfire-linear"
+  },
+  {
     "name": "solar:bonfire-outline"
-  },
-  {
-    "name": "solar:bookmark-bold"
-  },
-  {
-    "name": "solar:bookmark-bold-duotone"
-  },
-  {
-    "name": "solar:bookmark-broken"
-  },
-  {
-    "name": "solar:bookmark-check-bold"
-  },
-  {
-    "name": "solar:bookmark-check-bold-duotone"
-  },
-  {
-    "name": "solar:bookmark-check-broken"
-  },
-  {
-    "name": "solar:bookmark-check-linear"
-  },
-  {
-    "name": "solar:bookmark-check-line-duotone"
-  },
-  {
-    "name": "solar:bookmark-check-outline"
-  },
-  {
-    "name": "solar:bookmark-circle-bold"
-  },
-  {
-    "name": "solar:bookmark-circle-bold-duotone"
-  },
-  {
-    "name": "solar:bookmark-circle-broken"
-  },
-  {
-    "name": "solar:bookmark-circle-linear"
-  },
-  {
-    "name": "solar:bookmark-circle-line-duotone"
-  },
-  {
-    "name": "solar:bookmark-circle-outline"
-  },
-  {
-    "name": "solar:bookmark-linear"
-  },
-  {
-    "name": "solar:bookmark-line-duotone"
-  },
-  {
-    "name": "solar:bookmark-minus-bold"
-  },
-  {
-    "name": "solar:bookmark-minus-bold-duotone"
-  },
-  {
-    "name": "solar:bookmark-minus-broken"
-  },
-  {
-    "name": "solar:bookmark-minus-linear"
-  },
-  {
-    "name": "solar:bookmark-minus-line-duotone"
-  },
-  {
-    "name": "solar:bookmark-minus-outline"
-  },
-  {
-    "name": "solar:bookmark-off-bold"
-  },
-  {
-    "name": "solar:bookmark-off-bold-duotone"
-  },
-  {
-    "name": "solar:bookmark-off-broken"
-  },
-  {
-    "name": "solar:bookmark-off-linear"
-  },
-  {
-    "name": "solar:bookmark-off-line-duotone"
-  },
-  {
-    "name": "solar:bookmark-off-outline"
-  },
-  {
-    "name": "solar:bookmark-opened-bold"
-  },
-  {
-    "name": "solar:bookmark-opened-bold-duotone"
-  },
-  {
-    "name": "solar:bookmark-opened-broken"
-  },
-  {
-    "name": "solar:bookmark-opened-linear"
-  },
-  {
-    "name": "solar:bookmark-opened-line-duotone"
-  },
-  {
-    "name": "solar:bookmark-opened-outline"
-  },
-  {
-    "name": "solar:bookmark-outline"
-  },
-  {
-    "name": "solar:bookmark-plus-bold"
-  },
-  {
-    "name": "solar:bookmark-plus-bold-duotone"
-  },
-  {
-    "name": "solar:bookmark-plus-broken"
-  },
-  {
-    "name": "solar:bookmark-plus-linear"
-  },
-  {
-    "name": "solar:bookmark-plus-line-duotone"
-  },
-  {
-    "name": "solar:bookmark-plus-outline"
-  },
-  {
-    "name": "solar:bookmark-square-bold"
-  },
-  {
-    "name": "solar:bookmark-square-bold-duotone"
-  },
-  {
-    "name": "solar:bookmark-square-broken"
-  },
-  {
-    "name": "solar:bookmark-square-linear"
-  },
-  {
-    "name": "solar:bookmark-square-line-duotone"
-  },
-  {
-    "name": "solar:bookmark-square-minimalistic-bold"
-  },
-  {
-    "name": "solar:bookmark-square-minimalistic-bold-duotone"
-  },
-  {
-    "name": "solar:bookmark-square-minimalistic-broken"
-  },
-  {
-    "name": "solar:bookmark-square-minimalistic-linear"
-  },
-  {
-    "name": "solar:bookmark-square-minimalistic-line-duotone"
-  },
-  {
-    "name": "solar:bookmark-square-minimalistic-outline"
-  },
-  {
-    "name": "solar:bookmark-square-outline"
-  },
-  {
-    "name": "solar:bookmark-x-bold"
-  },
-  {
-    "name": "solar:bookmark-x-bold-duotone"
-  },
-  {
-    "name": "solar:bookmark-x-broken"
-  },
-  {
-    "name": "solar:bookmark-x-linear"
-  },
-  {
-    "name": "solar:bookmark-x-line-duotone"
-  },
-  {
-    "name": "solar:bookmark-x-outline"
   },
   {
     "name": "solar:book-2-bold"
@@ -2797,10 +2660,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:book-2-broken"
   },
   {
-    "name": "solar:book-2-linear"
+    "name": "solar:book-2-line-duotone"
   },
   {
-    "name": "solar:book-2-line-duotone"
+    "name": "solar:book-2-linear"
   },
   {
     "name": "solar:book-2-outline"
@@ -2821,10 +2684,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:book-bookmark-broken"
   },
   {
-    "name": "solar:book-bookmark-linear"
+    "name": "solar:book-bookmark-line-duotone"
   },
   {
-    "name": "solar:book-bookmark-line-duotone"
+    "name": "solar:book-bookmark-linear"
   },
   {
     "name": "solar:book-bookmark-minimalistic-bold"
@@ -2836,10 +2699,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:book-bookmark-minimalistic-broken"
   },
   {
-    "name": "solar:book-bookmark-minimalistic-linear"
+    "name": "solar:book-bookmark-minimalistic-line-duotone"
   },
   {
-    "name": "solar:book-bookmark-minimalistic-line-duotone"
+    "name": "solar:book-bookmark-minimalistic-linear"
   },
   {
     "name": "solar:book-bookmark-minimalistic-outline"
@@ -2851,10 +2714,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:book-broken"
   },
   {
-    "name": "solar:book-linear"
+    "name": "solar:book-line-duotone"
   },
   {
-    "name": "solar:book-line-duotone"
+    "name": "solar:book-linear"
   },
   {
     "name": "solar:book-minimalistic-bold"
@@ -2866,16 +2729,196 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:book-minimalistic-broken"
   },
   {
-    "name": "solar:book-minimalistic-linear"
+    "name": "solar:book-minimalistic-line-duotone"
   },
   {
-    "name": "solar:book-minimalistic-line-duotone"
+    "name": "solar:book-minimalistic-linear"
   },
   {
     "name": "solar:book-minimalistic-outline"
   },
   {
     "name": "solar:book-outline"
+  },
+  {
+    "name": "solar:bookmark-bold"
+  },
+  {
+    "name": "solar:bookmark-bold-duotone"
+  },
+  {
+    "name": "solar:bookmark-broken"
+  },
+  {
+    "name": "solar:bookmark-check-bold"
+  },
+  {
+    "name": "solar:bookmark-check-bold-duotone"
+  },
+  {
+    "name": "solar:bookmark-check-broken"
+  },
+  {
+    "name": "solar:bookmark-check-line-duotone"
+  },
+  {
+    "name": "solar:bookmark-check-linear"
+  },
+  {
+    "name": "solar:bookmark-check-outline"
+  },
+  {
+    "name": "solar:bookmark-circle-bold"
+  },
+  {
+    "name": "solar:bookmark-circle-bold-duotone"
+  },
+  {
+    "name": "solar:bookmark-circle-broken"
+  },
+  {
+    "name": "solar:bookmark-circle-line-duotone"
+  },
+  {
+    "name": "solar:bookmark-circle-linear"
+  },
+  {
+    "name": "solar:bookmark-circle-outline"
+  },
+  {
+    "name": "solar:bookmark-line-duotone"
+  },
+  {
+    "name": "solar:bookmark-linear"
+  },
+  {
+    "name": "solar:bookmark-minus-bold"
+  },
+  {
+    "name": "solar:bookmark-minus-bold-duotone"
+  },
+  {
+    "name": "solar:bookmark-minus-broken"
+  },
+  {
+    "name": "solar:bookmark-minus-line-duotone"
+  },
+  {
+    "name": "solar:bookmark-minus-linear"
+  },
+  {
+    "name": "solar:bookmark-minus-outline"
+  },
+  {
+    "name": "solar:bookmark-off-bold"
+  },
+  {
+    "name": "solar:bookmark-off-bold-duotone"
+  },
+  {
+    "name": "solar:bookmark-off-broken"
+  },
+  {
+    "name": "solar:bookmark-off-line-duotone"
+  },
+  {
+    "name": "solar:bookmark-off-linear"
+  },
+  {
+    "name": "solar:bookmark-off-outline"
+  },
+  {
+    "name": "solar:bookmark-opened-bold"
+  },
+  {
+    "name": "solar:bookmark-opened-bold-duotone"
+  },
+  {
+    "name": "solar:bookmark-opened-broken"
+  },
+  {
+    "name": "solar:bookmark-opened-line-duotone"
+  },
+  {
+    "name": "solar:bookmark-opened-linear"
+  },
+  {
+    "name": "solar:bookmark-opened-outline"
+  },
+  {
+    "name": "solar:bookmark-outline"
+  },
+  {
+    "name": "solar:bookmark-plus-bold"
+  },
+  {
+    "name": "solar:bookmark-plus-bold-duotone"
+  },
+  {
+    "name": "solar:bookmark-plus-broken"
+  },
+  {
+    "name": "solar:bookmark-plus-line-duotone"
+  },
+  {
+    "name": "solar:bookmark-plus-linear"
+  },
+  {
+    "name": "solar:bookmark-plus-outline"
+  },
+  {
+    "name": "solar:bookmark-square-bold"
+  },
+  {
+    "name": "solar:bookmark-square-bold-duotone"
+  },
+  {
+    "name": "solar:bookmark-square-broken"
+  },
+  {
+    "name": "solar:bookmark-square-line-duotone"
+  },
+  {
+    "name": "solar:bookmark-square-linear"
+  },
+  {
+    "name": "solar:bookmark-square-minimalistic-bold"
+  },
+  {
+    "name": "solar:bookmark-square-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:bookmark-square-minimalistic-broken"
+  },
+  {
+    "name": "solar:bookmark-square-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:bookmark-square-minimalistic-linear"
+  },
+  {
+    "name": "solar:bookmark-square-minimalistic-outline"
+  },
+  {
+    "name": "solar:bookmark-square-outline"
+  },
+  {
+    "name": "solar:bookmark-x-bold"
+  },
+  {
+    "name": "solar:bookmark-x-bold-duotone"
+  },
+  {
+    "name": "solar:bookmark-x-broken"
+  },
+  {
+    "name": "solar:bookmark-x-line-duotone"
+  },
+  {
+    "name": "solar:bookmark-x-linear"
+  },
+  {
+    "name": "solar:bookmark-x-outline"
   },
   {
     "name": "solar:boombox-bold"
@@ -2887,31 +2930,13 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:boombox-broken"
   },
   {
-    "name": "solar:boombox-linear"
-  },
-  {
     "name": "solar:boombox-line-duotone"
   },
   {
+    "name": "solar:boombox-linear"
+  },
+  {
     "name": "solar:boombox-outline"
-  },
-  {
-    "name": "solar:bottle-bold"
-  },
-  {
-    "name": "solar:bottle-bold-duotone"
-  },
-  {
-    "name": "solar:bottle-broken"
-  },
-  {
-    "name": "solar:bottle-linear"
-  },
-  {
-    "name": "solar:bottle-line-duotone"
-  },
-  {
-    "name": "solar:bottle-outline"
   },
   {
     "name": "solar:bot-bold"
@@ -2923,13 +2948,31 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bot-broken"
   },
   {
-    "name": "solar:bot-linear"
-  },
-  {
     "name": "solar:bot-line-duotone"
   },
   {
+    "name": "solar:bot-linear"
+  },
+  {
     "name": "solar:bot-outline"
+  },
+  {
+    "name": "solar:bottle-bold"
+  },
+  {
+    "name": "solar:bottle-bold-duotone"
+  },
+  {
+    "name": "solar:bottle-broken"
+  },
+  {
+    "name": "solar:bottle-line-duotone"
+  },
+  {
+    "name": "solar:bottle-linear"
+  },
+  {
+    "name": "solar:bottle-outline"
   },
   {
     "name": "solar:bowling-bold"
@@ -2941,10 +2984,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bowling-broken"
   },
   {
-    "name": "solar:bowling-linear"
+    "name": "solar:bowling-line-duotone"
   },
   {
-    "name": "solar:bowling-line-duotone"
+    "name": "solar:bowling-linear"
   },
   {
     "name": "solar:bowling-outline"
@@ -2959,10 +3002,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:box-broken"
   },
   {
-    "name": "solar:box-linear"
+    "name": "solar:box-line-duotone"
   },
   {
-    "name": "solar:box-line-duotone"
+    "name": "solar:box-linear"
   },
   {
     "name": "solar:box-minimalistic-bold"
@@ -2974,10 +3017,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:box-minimalistic-broken"
   },
   {
-    "name": "solar:box-minimalistic-linear"
+    "name": "solar:box-minimalistic-line-duotone"
   },
   {
-    "name": "solar:box-minimalistic-line-duotone"
+    "name": "solar:box-minimalistic-linear"
   },
   {
     "name": "solar:box-minimalistic-outline"
@@ -2995,10 +3038,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:braces-broken"
   },
   {
-    "name": "solar:braces-linear"
+    "name": "solar:braces-line-duotone"
   },
   {
-    "name": "solar:braces-line-duotone"
+    "name": "solar:braces-linear"
   },
   {
     "name": "solar:braces-outline"
@@ -3013,10 +3056,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:brackets-broken"
   },
   {
-    "name": "solar:brackets-linear"
+    "name": "solar:brackets-line-duotone"
   },
   {
-    "name": "solar:brackets-line-duotone"
+    "name": "solar:brackets-linear"
   },
   {
     "name": "solar:brackets-outline"
@@ -3031,10 +3074,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:brain-broken"
   },
   {
-    "name": "solar:brain-linear"
+    "name": "solar:brain-line-duotone"
   },
   {
-    "name": "solar:brain-line-duotone"
+    "name": "solar:brain-linear"
   },
   {
     "name": "solar:brain-outline"
@@ -3049,10 +3092,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:branching-paths-down-broken"
   },
   {
-    "name": "solar:branching-paths-down-linear"
+    "name": "solar:branching-paths-down-line-duotone"
   },
   {
-    "name": "solar:branching-paths-down-line-duotone"
+    "name": "solar:branching-paths-down-linear"
   },
   {
     "name": "solar:branching-paths-down-outline"
@@ -3067,10 +3110,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:branching-paths-up-broken"
   },
   {
-    "name": "solar:branching-paths-up-linear"
+    "name": "solar:branching-paths-up-line-duotone"
   },
   {
-    "name": "solar:branching-paths-up-line-duotone"
+    "name": "solar:branching-paths-up-linear"
   },
   {
     "name": "solar:branching-paths-up-outline"
@@ -3085,10 +3128,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:broom-broken"
   },
   {
-    "name": "solar:broom-linear"
+    "name": "solar:broom-line-duotone"
   },
   {
-    "name": "solar:broom-line-duotone"
+    "name": "solar:broom-linear"
   },
   {
     "name": "solar:broom-outline"
@@ -3103,10 +3146,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bug-broken"
   },
   {
-    "name": "solar:bug-linear"
+    "name": "solar:bug-line-duotone"
   },
   {
-    "name": "solar:bug-line-duotone"
+    "name": "solar:bug-linear"
   },
   {
     "name": "solar:bug-minimalistic-bold"
@@ -3118,10 +3161,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bug-minimalistic-broken"
   },
   {
-    "name": "solar:bug-minimalistic-linear"
+    "name": "solar:bug-minimalistic-line-duotone"
   },
   {
-    "name": "solar:bug-minimalistic-line-duotone"
+    "name": "solar:bug-minimalistic-linear"
   },
   {
     "name": "solar:bug-minimalistic-outline"
@@ -3139,10 +3182,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:buildings-2-broken"
   },
   {
-    "name": "solar:buildings-2-linear"
+    "name": "solar:buildings-2-line-duotone"
   },
   {
-    "name": "solar:buildings-2-line-duotone"
+    "name": "solar:buildings-2-linear"
   },
   {
     "name": "solar:buildings-2-outline"
@@ -3157,10 +3200,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:buildings-3-broken"
   },
   {
-    "name": "solar:buildings-3-linear"
+    "name": "solar:buildings-3-line-duotone"
   },
   {
-    "name": "solar:buildings-3-line-duotone"
+    "name": "solar:buildings-3-linear"
   },
   {
     "name": "solar:buildings-3-outline"
@@ -3175,10 +3218,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:buildings-broken"
   },
   {
-    "name": "solar:buildings-linear"
+    "name": "solar:buildings-line-duotone"
   },
   {
-    "name": "solar:buildings-line-duotone"
+    "name": "solar:buildings-linear"
   },
   {
     "name": "solar:buildings-outline"
@@ -3193,10 +3236,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:bus-broken"
   },
   {
-    "name": "solar:bus-linear"
+    "name": "solar:bus-line-duotone"
   },
   {
-    "name": "solar:bus-line-duotone"
+    "name": "solar:bus-linear"
   },
   {
     "name": "solar:bus-outline"
@@ -3211,10 +3254,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:calculator-broken"
   },
   {
-    "name": "solar:calculator-linear"
+    "name": "solar:calculator-line-duotone"
   },
   {
-    "name": "solar:calculator-line-duotone"
+    "name": "solar:calculator-linear"
   },
   {
     "name": "solar:calculator-minimalistic-bold"
@@ -3226,10 +3269,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:calculator-minimalistic-broken"
   },
   {
-    "name": "solar:calculator-minimalistic-linear"
+    "name": "solar:calculator-minimalistic-line-duotone"
   },
   {
-    "name": "solar:calculator-minimalistic-line-duotone"
+    "name": "solar:calculator-minimalistic-linear"
   },
   {
     "name": "solar:calculator-minimalistic-outline"
@@ -3247,10 +3290,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:calendar-add-broken"
   },
   {
-    "name": "solar:calendar-add-linear"
+    "name": "solar:calendar-add-line-duotone"
   },
   {
-    "name": "solar:calendar-add-line-duotone"
+    "name": "solar:calendar-add-linear"
   },
   {
     "name": "solar:calendar-add-outline"
@@ -3274,19 +3317,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:calendar-date-broken"
   },
   {
-    "name": "solar:calendar-date-linear"
+    "name": "solar:calendar-date-line-duotone"
   },
   {
-    "name": "solar:calendar-date-line-duotone"
+    "name": "solar:calendar-date-linear"
   },
   {
     "name": "solar:calendar-date-outline"
   },
   {
-    "name": "solar:calendar-linear"
+    "name": "solar:calendar-line-duotone"
   },
   {
-    "name": "solar:calendar-line-duotone"
+    "name": "solar:calendar-linear"
   },
   {
     "name": "solar:calendar-mark-bold"
@@ -3298,10 +3341,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:calendar-mark-broken"
   },
   {
-    "name": "solar:calendar-mark-linear"
+    "name": "solar:calendar-mark-line-duotone"
   },
   {
-    "name": "solar:calendar-mark-line-duotone"
+    "name": "solar:calendar-mark-linear"
   },
   {
     "name": "solar:calendar-mark-outline"
@@ -3316,10 +3359,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:calendar-minimalistic-broken"
   },
   {
-    "name": "solar:calendar-minimalistic-linear"
+    "name": "solar:calendar-minimalistic-line-duotone"
   },
   {
-    "name": "solar:calendar-minimalistic-line-duotone"
+    "name": "solar:calendar-minimalistic-linear"
   },
   {
     "name": "solar:calendar-minimalistic-outline"
@@ -3337,10 +3380,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:calendar-search-broken"
   },
   {
-    "name": "solar:calendar-search-linear"
+    "name": "solar:calendar-search-line-duotone"
   },
   {
-    "name": "solar:calendar-search-line-duotone"
+    "name": "solar:calendar-search-linear"
   },
   {
     "name": "solar:calendar-search-outline"
@@ -3355,10 +3398,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:call-cancel-broken"
   },
   {
-    "name": "solar:call-cancel-linear"
+    "name": "solar:call-cancel-line-duotone"
   },
   {
-    "name": "solar:call-cancel-line-duotone"
+    "name": "solar:call-cancel-linear"
   },
   {
     "name": "solar:call-cancel-outline"
@@ -3373,10 +3416,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:call-cancel-rounded-broken"
   },
   {
-    "name": "solar:call-cancel-rounded-linear"
+    "name": "solar:call-cancel-rounded-line-duotone"
   },
   {
-    "name": "solar:call-cancel-rounded-line-duotone"
+    "name": "solar:call-cancel-rounded-linear"
   },
   {
     "name": "solar:call-cancel-rounded-outline"
@@ -3391,10 +3434,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:call-chat-broken"
   },
   {
-    "name": "solar:call-chat-linear"
+    "name": "solar:call-chat-line-duotone"
   },
   {
-    "name": "solar:call-chat-line-duotone"
+    "name": "solar:call-chat-linear"
   },
   {
     "name": "solar:call-chat-outline"
@@ -3409,10 +3452,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:call-chat-rounded-broken"
   },
   {
-    "name": "solar:call-chat-rounded-linear"
+    "name": "solar:call-chat-rounded-line-duotone"
   },
   {
-    "name": "solar:call-chat-rounded-line-duotone"
+    "name": "solar:call-chat-rounded-linear"
   },
   {
     "name": "solar:call-chat-rounded-outline"
@@ -3427,10 +3470,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:call-dropped-broken"
   },
   {
-    "name": "solar:call-dropped-linear"
+    "name": "solar:call-dropped-line-duotone"
   },
   {
-    "name": "solar:call-dropped-line-duotone"
+    "name": "solar:call-dropped-linear"
   },
   {
     "name": "solar:call-dropped-outline"
@@ -3445,10 +3488,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:call-dropped-rounded-broken"
   },
   {
-    "name": "solar:call-dropped-rounded-linear"
+    "name": "solar:call-dropped-rounded-line-duotone"
   },
   {
-    "name": "solar:call-dropped-rounded-line-duotone"
+    "name": "solar:call-dropped-rounded-linear"
   },
   {
     "name": "solar:call-dropped-rounded-outline"
@@ -3463,10 +3506,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:call-medicine-broken"
   },
   {
-    "name": "solar:call-medicine-linear"
+    "name": "solar:call-medicine-line-duotone"
   },
   {
-    "name": "solar:call-medicine-line-duotone"
+    "name": "solar:call-medicine-linear"
   },
   {
     "name": "solar:call-medicine-outline"
@@ -3481,10 +3524,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:call-medicine-rounded-broken"
   },
   {
-    "name": "solar:call-medicine-rounded-linear"
+    "name": "solar:call-medicine-rounded-line-duotone"
   },
   {
-    "name": "solar:call-medicine-rounded-line-duotone"
+    "name": "solar:call-medicine-rounded-linear"
   },
   {
     "name": "solar:call-medicine-rounded-outline"
@@ -3499,10 +3542,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:camera-add-broken"
   },
   {
-    "name": "solar:camera-add-linear"
+    "name": "solar:camera-add-line-duotone"
   },
   {
-    "name": "solar:camera-add-line-duotone"
+    "name": "solar:camera-add-linear"
   },
   {
     "name": "solar:camera-add-outline"
@@ -3517,10 +3560,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:camera-broken"
   },
   {
-    "name": "solar:camera-linear"
+    "name": "solar:camera-line-duotone"
   },
   {
-    "name": "solar:camera-line-duotone"
+    "name": "solar:camera-linear"
   },
   {
     "name": "solar:camera-minimalistic-bold"
@@ -3532,10 +3575,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:camera-minimalistic-broken"
   },
   {
-    "name": "solar:camera-minimalistic-linear"
+    "name": "solar:camera-minimalistic-line-duotone"
   },
   {
-    "name": "solar:camera-minimalistic-line-duotone"
+    "name": "solar:camera-minimalistic-linear"
   },
   {
     "name": "solar:camera-minimalistic-outline"
@@ -3550,10 +3593,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:camera-off-broken"
   },
   {
-    "name": "solar:camera-off-linear"
+    "name": "solar:camera-off-line-duotone"
   },
   {
-    "name": "solar:camera-off-line-duotone"
+    "name": "solar:camera-off-linear"
   },
   {
     "name": "solar:camera-off-outline"
@@ -3571,10 +3614,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:camera-rotate-broken"
   },
   {
-    "name": "solar:camera-rotate-linear"
+    "name": "solar:camera-rotate-line-duotone"
   },
   {
-    "name": "solar:camera-rotate-line-duotone"
+    "name": "solar:camera-rotate-linear"
   },
   {
     "name": "solar:camera-rotate-outline"
@@ -3589,31 +3632,61 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:camera-square-broken"
   },
   {
-    "name": "solar:camera-square-linear"
+    "name": "solar:camera-square-line-duotone"
   },
   {
-    "name": "solar:camera-square-line-duotone"
+    "name": "solar:camera-square-linear"
   },
   {
     "name": "solar:camera-square-outline"
   },
   {
-    "name": "solar:cardholder-bold"
+    "name": "solar:car-battery-bold"
   },
   {
-    "name": "solar:cardholder-bold-duotone"
+    "name": "solar:car-battery-bold-duotone"
   },
   {
-    "name": "solar:cardholder-broken"
+    "name": "solar:car-battery-broken",
+    "keywords": [
+      "accumulator-broken"
+    ]
   },
   {
-    "name": "solar:cardholder-linear"
+    "name": "solar:car-battery-line-duotone",
+    "keywords": [
+      "accumulator-line-duotone"
+    ]
   },
   {
-    "name": "solar:cardholder-line-duotone"
+    "name": "solar:car-battery-linear",
+    "keywords": [
+      "accumulator-linear"
+    ]
   },
   {
-    "name": "solar:cardholder-outline"
+    "name": "solar:car-battery-outline",
+    "keywords": [
+      "accumulator-outline"
+    ]
+  },
+  {
+    "name": "solar:car-bold"
+  },
+  {
+    "name": "solar:car-bold-duotone"
+  },
+  {
+    "name": "solar:car-broken"
+  },
+  {
+    "name": "solar:car-line-duotone"
+  },
+  {
+    "name": "solar:car-linear"
+  },
+  {
+    "name": "solar:car-outline"
   },
   {
     "name": "solar:card-2-bold"
@@ -3625,10 +3698,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:card-2-broken"
   },
   {
-    "name": "solar:card-2-linear"
+    "name": "solar:card-2-line-duotone"
   },
   {
-    "name": "solar:card-2-line-duotone"
+    "name": "solar:card-2-linear"
   },
   {
     "name": "solar:card-2-outline"
@@ -3643,10 +3716,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:card-broken"
   },
   {
-    "name": "solar:card-linear"
+    "name": "solar:card-line-duotone"
   },
   {
-    "name": "solar:card-line-duotone"
+    "name": "solar:card-linear"
   },
   {
     "name": "solar:card-outline"
@@ -3661,13 +3734,16 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:card-receive-broken"
   },
   {
-    "name": "solar:card-receive-linear"
-  },
-  {
     "name": "solar:card-receive-line-duotone"
   },
   {
-    "name": "solar:card-receive-outline"
+    "name": "solar:card-receive-linear"
+  },
+  {
+    "name": "solar:card-receive-outline",
+    "keywords": [
+      "card-recive-outline"
+    ]
   },
   {
     "name": "solar:card-recive-bold"
@@ -3679,10 +3755,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:card-recive-broken"
   },
   {
-    "name": "solar:card-recive-linear"
+    "name": "solar:card-recive-line-duotone"
   },
   {
-    "name": "solar:card-recive-line-duotone"
+    "name": "solar:card-recive-linear"
   },
   {
     "name": "solar:card-search-bold"
@@ -3694,10 +3770,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:card-search-broken"
   },
   {
-    "name": "solar:card-search-linear"
+    "name": "solar:card-search-line-duotone"
   },
   {
-    "name": "solar:card-search-line-duotone"
+    "name": "solar:card-search-linear"
   },
   {
     "name": "solar:card-search-outline"
@@ -3712,10 +3788,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:card-send-broken"
   },
   {
-    "name": "solar:card-send-linear"
+    "name": "solar:card-send-line-duotone"
   },
   {
-    "name": "solar:card-send-line-duotone"
+    "name": "solar:card-send-linear"
   },
   {
     "name": "solar:card-send-outline"
@@ -3730,13 +3806,31 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:card-transfer-broken"
   },
   {
-    "name": "solar:card-transfer-linear"
-  },
-  {
     "name": "solar:card-transfer-line-duotone"
   },
   {
+    "name": "solar:card-transfer-linear"
+  },
+  {
     "name": "solar:card-transfer-outline"
+  },
+  {
+    "name": "solar:cardholder-bold"
+  },
+  {
+    "name": "solar:cardholder-bold-duotone"
+  },
+  {
+    "name": "solar:cardholder-broken"
+  },
+  {
+    "name": "solar:cardholder-line-duotone"
+  },
+  {
+    "name": "solar:cardholder-linear"
+  },
+  {
+    "name": "solar:cardholder-outline"
   },
   {
     "name": "solar:cart-2-bold"
@@ -3748,10 +3842,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cart-2-broken"
   },
   {
-    "name": "solar:cart-2-linear"
+    "name": "solar:cart-2-line-duotone"
   },
   {
-    "name": "solar:cart-2-line-duotone"
+    "name": "solar:cart-2-linear"
   },
   {
     "name": "solar:cart-2-outline"
@@ -3766,10 +3860,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cart-3-broken"
   },
   {
-    "name": "solar:cart-3-linear"
+    "name": "solar:cart-3-line-duotone"
   },
   {
-    "name": "solar:cart-3-line-duotone"
+    "name": "solar:cart-3-linear"
   },
   {
     "name": "solar:cart-3-outline"
@@ -3784,10 +3878,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cart-4-broken"
   },
   {
-    "name": "solar:cart-4-linear"
+    "name": "solar:cart-4-line-duotone"
   },
   {
-    "name": "solar:cart-4-line-duotone"
+    "name": "solar:cart-4-linear"
   },
   {
     "name": "solar:cart-4-outline"
@@ -3802,10 +3896,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cart-5-broken"
   },
   {
-    "name": "solar:cart-5-linear"
+    "name": "solar:cart-5-line-duotone"
   },
   {
-    "name": "solar:cart-5-line-duotone"
+    "name": "solar:cart-5-linear"
   },
   {
     "name": "solar:cart-5-outline"
@@ -3829,10 +3923,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cart-check-broken"
   },
   {
-    "name": "solar:cart-check-linear"
+    "name": "solar:cart-check-line-duotone"
   },
   {
-    "name": "solar:cart-check-line-duotone"
+    "name": "solar:cart-check-linear"
   },
   {
     "name": "solar:cart-check-outline"
@@ -3847,10 +3941,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cart-cross-broken"
   },
   {
-    "name": "solar:cart-cross-linear"
+    "name": "solar:cart-cross-line-duotone"
   },
   {
-    "name": "solar:cart-cross-line-duotone"
+    "name": "solar:cart-cross-linear"
   },
   {
     "name": "solar:cart-cross-outline"
@@ -3865,10 +3959,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cart-large-2-broken"
   },
   {
-    "name": "solar:cart-large-2-linear"
+    "name": "solar:cart-large-2-line-duotone"
   },
   {
-    "name": "solar:cart-large-2-line-duotone"
+    "name": "solar:cart-large-2-linear"
   },
   {
     "name": "solar:cart-large-2-outline"
@@ -3883,10 +3977,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cart-large-3-broken"
   },
   {
-    "name": "solar:cart-large-3-linear"
+    "name": "solar:cart-large-3-line-duotone"
   },
   {
-    "name": "solar:cart-large-3-line-duotone"
+    "name": "solar:cart-large-3-linear"
   },
   {
     "name": "solar:cart-large-3-outline"
@@ -3901,10 +3995,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cart-large-4-broken"
   },
   {
-    "name": "solar:cart-large-4-linear"
+    "name": "solar:cart-large-4-line-duotone"
   },
   {
-    "name": "solar:cart-large-4-line-duotone"
+    "name": "solar:cart-large-4-linear"
   },
   {
     "name": "solar:cart-large-4-outline"
@@ -3919,10 +4013,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cart-large-broken"
   },
   {
-    "name": "solar:cart-large-linear"
+    "name": "solar:cart-large-line-duotone"
   },
   {
-    "name": "solar:cart-large-line-duotone"
+    "name": "solar:cart-large-linear"
   },
   {
     "name": "solar:cart-large-minimalistic-bold"
@@ -3934,10 +4028,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cart-large-minimalistic-broken"
   },
   {
-    "name": "solar:cart-large-minimalistic-linear"
+    "name": "solar:cart-large-minimalistic-line-duotone"
   },
   {
-    "name": "solar:cart-large-minimalistic-line-duotone"
+    "name": "solar:cart-large-minimalistic-linear"
   },
   {
     "name": "solar:cart-large-minimalistic-outline"
@@ -3946,10 +4040,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cart-large-outline"
   },
   {
-    "name": "solar:cart-linear"
+    "name": "solar:cart-line-duotone"
   },
   {
-    "name": "solar:cart-line-duotone"
+    "name": "solar:cart-linear"
   },
   {
     "name": "solar:cart-outline"
@@ -3964,49 +4058,13 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cart-plus-broken"
   },
   {
-    "name": "solar:cart-plus-linear"
-  },
-  {
     "name": "solar:cart-plus-line-duotone"
   },
   {
+    "name": "solar:cart-plus-linear"
+  },
+  {
     "name": "solar:cart-plus-outline"
-  },
-  {
-    "name": "solar:car-battery-bold"
-  },
-  {
-    "name": "solar:car-battery-bold-duotone"
-  },
-  {
-    "name": "solar:car-battery-broken"
-  },
-  {
-    "name": "solar:car-battery-linear"
-  },
-  {
-    "name": "solar:car-battery-line-duotone"
-  },
-  {
-    "name": "solar:car-battery-outline"
-  },
-  {
-    "name": "solar:car-bold"
-  },
-  {
-    "name": "solar:car-bold-duotone"
-  },
-  {
-    "name": "solar:car-broken"
-  },
-  {
-    "name": "solar:car-linear"
-  },
-  {
-    "name": "solar:car-line-duotone"
-  },
-  {
-    "name": "solar:car-outline"
   },
   {
     "name": "solar:case-bold"
@@ -4018,10 +4076,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:case-broken"
   },
   {
-    "name": "solar:case-linear"
+    "name": "solar:case-line-duotone"
   },
   {
-    "name": "solar:case-line-duotone"
+    "name": "solar:case-linear"
   },
   {
     "name": "solar:case-minimalistic-bold"
@@ -4033,10 +4091,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:case-minimalistic-broken"
   },
   {
-    "name": "solar:case-minimalistic-linear"
+    "name": "solar:case-minimalistic-line-duotone"
   },
   {
-    "name": "solar:case-minimalistic-line-duotone"
+    "name": "solar:case-minimalistic-linear"
   },
   {
     "name": "solar:case-minimalistic-outline"
@@ -4054,10 +4112,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:case-round-broken"
   },
   {
-    "name": "solar:case-round-linear"
+    "name": "solar:case-round-line-duotone"
   },
   {
-    "name": "solar:case-round-line-duotone"
+    "name": "solar:case-round-linear"
   },
   {
     "name": "solar:case-round-minimalistic-bold"
@@ -4069,10 +4127,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:case-round-minimalistic-broken"
   },
   {
-    "name": "solar:case-round-minimalistic-linear"
+    "name": "solar:case-round-minimalistic-line-duotone"
   },
   {
-    "name": "solar:case-round-minimalistic-line-duotone"
+    "name": "solar:case-round-minimalistic-linear"
   },
   {
     "name": "solar:case-round-minimalistic-outline"
@@ -4090,10 +4148,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cash-out-broken"
   },
   {
-    "name": "solar:cash-out-linear"
+    "name": "solar:cash-out-line-duotone"
   },
   {
-    "name": "solar:cash-out-line-duotone"
+    "name": "solar:cash-out-linear"
   },
   {
     "name": "solar:cash-out-outline"
@@ -4108,10 +4166,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cassette-2-broken"
   },
   {
-    "name": "solar:cassette-2-linear"
+    "name": "solar:cassette-2-line-duotone"
   },
   {
-    "name": "solar:cassette-2-line-duotone"
+    "name": "solar:cassette-2-linear"
   },
   {
     "name": "solar:cassette-2-outline"
@@ -4126,10 +4184,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cassette-broken"
   },
   {
-    "name": "solar:cassette-linear"
+    "name": "solar:cassette-line-duotone"
   },
   {
-    "name": "solar:cassette-line-duotone"
+    "name": "solar:cassette-linear"
   },
   {
     "name": "solar:cassette-outline"
@@ -4144,10 +4202,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cat-broken"
   },
   {
-    "name": "solar:cat-linear"
+    "name": "solar:cat-line-duotone"
   },
   {
-    "name": "solar:cat-line-duotone"
+    "name": "solar:cat-linear"
   },
   {
     "name": "solar:cat-outline"
@@ -4162,10 +4220,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chair-2-broken"
   },
   {
-    "name": "solar:chair-2-linear"
+    "name": "solar:chair-2-line-duotone"
   },
   {
-    "name": "solar:chair-2-line-duotone"
+    "name": "solar:chair-2-linear"
   },
   {
     "name": "solar:chair-2-outline"
@@ -4180,10 +4238,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chair-broken"
   },
   {
-    "name": "solar:chair-linear"
+    "name": "solar:chair-line-duotone"
   },
   {
-    "name": "solar:chair-line-duotone"
+    "name": "solar:chair-linear"
   },
   {
     "name": "solar:chair-outline"
@@ -4198,10 +4256,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chandelier-broken"
   },
   {
-    "name": "solar:chandelier-linear"
+    "name": "solar:chandelier-line-duotone"
   },
   {
-    "name": "solar:chandelier-line-duotone"
+    "name": "solar:chandelier-linear"
   },
   {
     "name": "solar:chandelier-outline"
@@ -4216,10 +4274,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chart-2-broken"
   },
   {
-    "name": "solar:chart-2-linear"
+    "name": "solar:chart-2-line-duotone"
   },
   {
-    "name": "solar:chart-2-line-duotone"
+    "name": "solar:chart-2-linear"
   },
   {
     "name": "solar:chart-2-outline"
@@ -4234,10 +4292,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chart-broken"
   },
   {
-    "name": "solar:chart-linear"
+    "name": "solar:chart-line-duotone"
   },
   {
-    "name": "solar:chart-line-duotone"
+    "name": "solar:chart-linear"
   },
   {
     "name": "solar:chart-outline"
@@ -4252,10 +4310,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chart-square-2-broken"
   },
   {
-    "name": "solar:chart-square-2-linear"
+    "name": "solar:chart-square-2-line-duotone"
   },
   {
-    "name": "solar:chart-square-2-line-duotone"
+    "name": "solar:chart-square-2-linear"
   },
   {
     "name": "solar:chart-square-2-outline"
@@ -4270,10 +4328,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chart-square-broken"
   },
   {
-    "name": "solar:chart-square-linear"
+    "name": "solar:chart-square-line-duotone"
   },
   {
-    "name": "solar:chart-square-line-duotone"
+    "name": "solar:chart-square-linear"
   },
   {
     "name": "solar:chart-square-outline"
@@ -4288,10 +4346,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chat-dots-broken"
   },
   {
-    "name": "solar:chat-dots-linear"
+    "name": "solar:chat-dots-line-duotone"
   },
   {
-    "name": "solar:chat-dots-line-duotone"
+    "name": "solar:chat-dots-linear"
   },
   {
     "name": "solar:chat-dots-outline"
@@ -4306,10 +4364,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chat-line-broken"
   },
   {
-    "name": "solar:chat-line-linear"
+    "name": "solar:chat-line-line-duotone"
   },
   {
-    "name": "solar:chat-line-line-duotone"
+    "name": "solar:chat-line-linear"
   },
   {
     "name": "solar:chat-line-outline"
@@ -4324,10 +4382,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chat-round-add-broken"
   },
   {
-    "name": "solar:chat-round-add-linear"
+    "name": "solar:chat-round-add-line-duotone"
   },
   {
-    "name": "solar:chat-round-add-line-duotone"
+    "name": "solar:chat-round-add-linear"
   },
   {
     "name": "solar:chat-round-add-outline"
@@ -4351,10 +4409,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chat-round-call-broken"
   },
   {
-    "name": "solar:chat-round-call-linear"
+    "name": "solar:chat-round-call-line-duotone"
   },
   {
-    "name": "solar:chat-round-call-line-duotone"
+    "name": "solar:chat-round-call-linear"
   },
   {
     "name": "solar:chat-round-call-outline"
@@ -4369,10 +4427,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chat-round-check-broken"
   },
   {
-    "name": "solar:chat-round-check-linear"
+    "name": "solar:chat-round-check-line-duotone"
   },
   {
-    "name": "solar:chat-round-check-line-duotone"
+    "name": "solar:chat-round-check-linear"
   },
   {
     "name": "solar:chat-round-check-outline"
@@ -4387,10 +4445,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chat-round-close-broken"
   },
   {
-    "name": "solar:chat-round-close-linear"
+    "name": "solar:chat-round-close-line-duotone"
   },
   {
-    "name": "solar:chat-round-close-line-duotone"
+    "name": "solar:chat-round-close-linear"
   },
   {
     "name": "solar:chat-round-close-outline"
@@ -4405,10 +4463,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chat-round-code-broken"
   },
   {
-    "name": "solar:chat-round-code-linear"
+    "name": "solar:chat-round-code-line-duotone"
   },
   {
-    "name": "solar:chat-round-code-line-duotone"
+    "name": "solar:chat-round-code-linear"
   },
   {
     "name": "solar:chat-round-code-outline"
@@ -4423,10 +4481,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chat-round-dots-broken"
   },
   {
-    "name": "solar:chat-round-dots-linear"
+    "name": "solar:chat-round-dots-line-duotone"
   },
   {
-    "name": "solar:chat-round-dots-line-duotone"
+    "name": "solar:chat-round-dots-linear"
   },
   {
     "name": "solar:chat-round-dots-outline"
@@ -4441,16 +4499,13 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chat-round-like-broken"
   },
   {
-    "name": "solar:chat-round-like-linear"
-  },
-  {
     "name": "solar:chat-round-like-line-duotone"
   },
   {
-    "name": "solar:chat-round-like-outline"
+    "name": "solar:chat-round-like-linear"
   },
   {
-    "name": "solar:chat-round-linear"
+    "name": "solar:chat-round-like-outline"
   },
   {
     "name": "solar:chat-round-line-bold"
@@ -4465,13 +4520,16 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chat-round-line-duotone"
   },
   {
-    "name": "solar:chat-round-line-linear"
-  },
-  {
     "name": "solar:chat-round-line-line-duotone"
   },
   {
+    "name": "solar:chat-round-line-linear"
+  },
+  {
     "name": "solar:chat-round-line-outline"
+  },
+  {
+    "name": "solar:chat-round-linear"
   },
   {
     "name": "solar:chat-round-money-bold"
@@ -4483,10 +4541,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chat-round-money-broken"
   },
   {
-    "name": "solar:chat-round-money-linear"
+    "name": "solar:chat-round-money-line-duotone"
   },
   {
-    "name": "solar:chat-round-money-line-duotone"
+    "name": "solar:chat-round-money-linear"
   },
   {
     "name": "solar:chat-round-money-outline"
@@ -4501,10 +4559,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chat-round-off-broken"
   },
   {
-    "name": "solar:chat-round-off-linear"
+    "name": "solar:chat-round-off-line-duotone"
   },
   {
-    "name": "solar:chat-round-off-line-duotone"
+    "name": "solar:chat-round-off-linear"
   },
   {
     "name": "solar:chat-round-off-outline"
@@ -4522,10 +4580,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chat-round-question-mark-broken"
   },
   {
-    "name": "solar:chat-round-question-mark-linear"
+    "name": "solar:chat-round-question-mark-line-duotone"
   },
   {
-    "name": "solar:chat-round-question-mark-line-duotone"
+    "name": "solar:chat-round-question-mark-linear"
   },
   {
     "name": "solar:chat-round-question-mark-outline"
@@ -4540,10 +4598,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chat-round-quote-broken"
   },
   {
-    "name": "solar:chat-round-quote-linear"
+    "name": "solar:chat-round-quote-line-duotone"
   },
   {
-    "name": "solar:chat-round-quote-line-duotone"
+    "name": "solar:chat-round-quote-linear"
   },
   {
     "name": "solar:chat-round-quote-outline"
@@ -4558,10 +4616,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chat-round-replay-broken"
   },
   {
-    "name": "solar:chat-round-replay-linear"
+    "name": "solar:chat-round-replay-line-duotone"
   },
   {
-    "name": "solar:chat-round-replay-line-duotone"
+    "name": "solar:chat-round-replay-linear"
   },
   {
     "name": "solar:chat-round-replay-outline"
@@ -4576,10 +4634,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chat-round-unread-broken"
   },
   {
-    "name": "solar:chat-round-unread-linear"
+    "name": "solar:chat-round-unread-line-duotone"
   },
   {
-    "name": "solar:chat-round-unread-line-duotone"
+    "name": "solar:chat-round-unread-linear"
   },
   {
     "name": "solar:chat-round-unread-outline"
@@ -4594,10 +4652,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chat-round-video-broken"
   },
   {
-    "name": "solar:chat-round-video-linear"
+    "name": "solar:chat-round-video-line-duotone"
   },
   {
-    "name": "solar:chat-round-video-line-duotone"
+    "name": "solar:chat-round-video-linear"
   },
   {
     "name": "solar:chat-round-video-outline"
@@ -4612,10 +4670,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chat-round-warning-broken"
   },
   {
-    "name": "solar:chat-round-warning-linear"
+    "name": "solar:chat-round-warning-line-duotone"
   },
   {
-    "name": "solar:chat-round-warning-line-duotone"
+    "name": "solar:chat-round-warning-linear"
   },
   {
     "name": "solar:chat-round-warning-outline"
@@ -4630,10 +4688,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chat-square-2-broken"
   },
   {
-    "name": "solar:chat-square-2-linear"
+    "name": "solar:chat-square-2-line-duotone"
   },
   {
-    "name": "solar:chat-square-2-line-duotone"
+    "name": "solar:chat-square-2-linear"
   },
   {
     "name": "solar:chat-square-2-outline"
@@ -4648,10 +4706,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chat-square-add-broken"
   },
   {
-    "name": "solar:chat-square-add-linear"
+    "name": "solar:chat-square-add-line-duotone"
   },
   {
-    "name": "solar:chat-square-add-line-duotone"
+    "name": "solar:chat-square-add-linear"
   },
   {
     "name": "solar:chat-square-add-outline"
@@ -4666,10 +4724,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chat-square-arrow-broken"
   },
   {
-    "name": "solar:chat-square-arrow-linear"
+    "name": "solar:chat-square-arrow-line-duotone"
   },
   {
-    "name": "solar:chat-square-arrow-line-duotone"
+    "name": "solar:chat-square-arrow-linear"
   },
   {
     "name": "solar:chat-square-arrow-outline"
@@ -4693,10 +4751,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chat-square-call-broken"
   },
   {
-    "name": "solar:chat-square-call-linear"
+    "name": "solar:chat-square-call-line-duotone"
   },
   {
-    "name": "solar:chat-square-call-line-duotone"
+    "name": "solar:chat-square-call-linear"
   },
   {
     "name": "solar:chat-square-call-outline"
@@ -4711,10 +4769,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chat-square-check-broken"
   },
   {
-    "name": "solar:chat-square-check-linear"
+    "name": "solar:chat-square-check-line-duotone"
   },
   {
-    "name": "solar:chat-square-check-line-duotone"
+    "name": "solar:chat-square-check-linear"
   },
   {
     "name": "solar:chat-square-check-outline"
@@ -4729,10 +4787,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chat-square-close-broken"
   },
   {
-    "name": "solar:chat-square-close-linear"
+    "name": "solar:chat-square-close-line-duotone"
   },
   {
-    "name": "solar:chat-square-close-line-duotone"
+    "name": "solar:chat-square-close-linear"
   },
   {
     "name": "solar:chat-square-close-outline"
@@ -4747,10 +4805,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chat-square-code-broken"
   },
   {
-    "name": "solar:chat-square-code-linear"
+    "name": "solar:chat-square-code-line-duotone"
   },
   {
-    "name": "solar:chat-square-code-line-duotone"
+    "name": "solar:chat-square-code-linear"
   },
   {
     "name": "solar:chat-square-code-outline"
@@ -4765,10 +4823,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chat-square-dots-broken"
   },
   {
-    "name": "solar:chat-square-dots-linear"
+    "name": "solar:chat-square-dots-line-duotone"
   },
   {
-    "name": "solar:chat-square-dots-line-duotone"
+    "name": "solar:chat-square-dots-linear"
   },
   {
     "name": "solar:chat-square-dots-outline"
@@ -4783,16 +4841,13 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chat-square-like-broken"
   },
   {
-    "name": "solar:chat-square-like-linear"
-  },
-  {
     "name": "solar:chat-square-like-line-duotone"
   },
   {
-    "name": "solar:chat-square-like-outline"
+    "name": "solar:chat-square-like-linear"
   },
   {
-    "name": "solar:chat-square-linear"
+    "name": "solar:chat-square-like-outline"
   },
   {
     "name": "solar:chat-square-line-bold"
@@ -4807,13 +4862,16 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chat-square-line-duotone"
   },
   {
-    "name": "solar:chat-square-line-linear"
-  },
-  {
     "name": "solar:chat-square-line-line-duotone"
   },
   {
+    "name": "solar:chat-square-line-linear"
+  },
+  {
     "name": "solar:chat-square-line-outline"
+  },
+  {
+    "name": "solar:chat-square-linear"
   },
   {
     "name": "solar:chat-square-off-bold"
@@ -4825,10 +4883,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chat-square-off-broken"
   },
   {
-    "name": "solar:chat-square-off-linear"
+    "name": "solar:chat-square-off-line-duotone"
   },
   {
-    "name": "solar:chat-square-off-line-duotone"
+    "name": "solar:chat-square-off-linear"
   },
   {
     "name": "solar:chat-square-off-outline"
@@ -4846,10 +4904,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chat-square-question-mark-broken"
   },
   {
-    "name": "solar:chat-square-question-mark-linear"
+    "name": "solar:chat-square-question-mark-line-duotone"
   },
   {
-    "name": "solar:chat-square-question-mark-line-duotone"
+    "name": "solar:chat-square-question-mark-linear"
   },
   {
     "name": "solar:chat-square-question-mark-outline"
@@ -4864,10 +4922,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chat-square-quote-broken"
   },
   {
-    "name": "solar:chat-square-quote-linear"
+    "name": "solar:chat-square-quote-line-duotone"
   },
   {
-    "name": "solar:chat-square-quote-line-duotone"
+    "name": "solar:chat-square-quote-linear"
   },
   {
     "name": "solar:chat-square-quote-outline"
@@ -4882,10 +4940,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chat-square-replay-broken"
   },
   {
-    "name": "solar:chat-square-replay-linear"
+    "name": "solar:chat-square-replay-line-duotone"
   },
   {
-    "name": "solar:chat-square-replay-line-duotone"
+    "name": "solar:chat-square-replay-linear"
   },
   {
     "name": "solar:chat-square-replay-outline"
@@ -4900,10 +4958,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chat-square-unread-broken"
   },
   {
-    "name": "solar:chat-square-unread-linear"
+    "name": "solar:chat-square-unread-line-duotone"
   },
   {
-    "name": "solar:chat-square-unread-line-duotone"
+    "name": "solar:chat-square-unread-linear"
   },
   {
     "name": "solar:chat-square-unread-outline"
@@ -4918,10 +4976,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chat-square-warning-broken"
   },
   {
-    "name": "solar:chat-square-warning-linear"
+    "name": "solar:chat-square-warning-line-duotone"
   },
   {
-    "name": "solar:chat-square-warning-line-duotone"
+    "name": "solar:chat-square-warning-linear"
   },
   {
     "name": "solar:chat-square-warning-outline"
@@ -4936,49 +4994,13 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chat-unread-broken"
   },
   {
-    "name": "solar:chat-unread-linear"
-  },
-  {
     "name": "solar:chat-unread-line-duotone"
   },
   {
+    "name": "solar:chat-unread-linear"
+  },
+  {
     "name": "solar:chat-unread-outline"
-  },
-  {
-    "name": "solar:checklist-bold"
-  },
-  {
-    "name": "solar:checklist-bold-duotone"
-  },
-  {
-    "name": "solar:checklist-broken"
-  },
-  {
-    "name": "solar:checklist-linear"
-  },
-  {
-    "name": "solar:checklist-line-duotone"
-  },
-  {
-    "name": "solar:checklist-minimalistic-bold"
-  },
-  {
-    "name": "solar:checklist-minimalistic-bold-duotone"
-  },
-  {
-    "name": "solar:checklist-minimalistic-broken"
-  },
-  {
-    "name": "solar:checklist-minimalistic-linear"
-  },
-  {
-    "name": "solar:checklist-minimalistic-line-duotone"
-  },
-  {
-    "name": "solar:checklist-minimalistic-outline"
-  },
-  {
-    "name": "solar:checklist-outline"
   },
   {
     "name": "solar:check-bold"
@@ -4999,19 +5021,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:check-circle-broken"
   },
   {
-    "name": "solar:check-circle-linear"
+    "name": "solar:check-circle-line-duotone"
   },
   {
-    "name": "solar:check-circle-line-duotone"
+    "name": "solar:check-circle-linear"
   },
   {
     "name": "solar:check-circle-outline"
   },
   {
-    "name": "solar:check-linear"
+    "name": "solar:check-line-duotone"
   },
   {
-    "name": "solar:check-line-duotone"
+    "name": "solar:check-linear"
   },
   {
     "name": "solar:check-outline"
@@ -5026,10 +5048,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:check-read-broken"
   },
   {
-    "name": "solar:check-read-linear"
+    "name": "solar:check-read-line-duotone"
   },
   {
-    "name": "solar:check-read-line-duotone"
+    "name": "solar:check-read-linear"
   },
   {
     "name": "solar:check-read-outline"
@@ -5044,13 +5066,49 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:check-square-broken"
   },
   {
-    "name": "solar:check-square-linear"
-  },
-  {
     "name": "solar:check-square-line-duotone"
   },
   {
+    "name": "solar:check-square-linear"
+  },
+  {
     "name": "solar:check-square-outline"
+  },
+  {
+    "name": "solar:checklist-bold"
+  },
+  {
+    "name": "solar:checklist-bold-duotone"
+  },
+  {
+    "name": "solar:checklist-broken"
+  },
+  {
+    "name": "solar:checklist-line-duotone"
+  },
+  {
+    "name": "solar:checklist-linear"
+  },
+  {
+    "name": "solar:checklist-minimalistic-bold"
+  },
+  {
+    "name": "solar:checklist-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:checklist-minimalistic-broken"
+  },
+  {
+    "name": "solar:checklist-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:checklist-minimalistic-linear"
+  },
+  {
+    "name": "solar:checklist-minimalistic-outline"
+  },
+  {
+    "name": "solar:checklist-outline"
   },
   {
     "name": "solar:chef-hat-bold"
@@ -5071,19 +5129,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chef-hat-heart-broken"
   },
   {
-    "name": "solar:chef-hat-heart-linear"
+    "name": "solar:chef-hat-heart-line-duotone"
   },
   {
-    "name": "solar:chef-hat-heart-line-duotone"
+    "name": "solar:chef-hat-heart-linear"
   },
   {
     "name": "solar:chef-hat-heart-outline"
   },
   {
-    "name": "solar:chef-hat-linear"
+    "name": "solar:chef-hat-line-duotone"
   },
   {
-    "name": "solar:chef-hat-line-duotone"
+    "name": "solar:chef-hat-linear"
   },
   {
     "name": "solar:chef-hat-minimalistic-bold"
@@ -5095,16 +5153,52 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chef-hat-minimalistic-broken"
   },
   {
-    "name": "solar:chef-hat-minimalistic-linear"
+    "name": "solar:chef-hat-minimalistic-line-duotone"
   },
   {
-    "name": "solar:chef-hat-minimalistic-line-duotone"
+    "name": "solar:chef-hat-minimalistic-linear"
   },
   {
     "name": "solar:chef-hat-minimalistic-outline"
   },
   {
     "name": "solar:chef-hat-outline"
+  },
+  {
+    "name": "solar:chevron-first-bold"
+  },
+  {
+    "name": "solar:chevron-first-bold-duotone"
+  },
+  {
+    "name": "solar:chevron-first-broken"
+  },
+  {
+    "name": "solar:chevron-first-line-duotone"
+  },
+  {
+    "name": "solar:chevron-first-linear"
+  },
+  {
+    "name": "solar:chevron-first-outline"
+  },
+  {
+    "name": "solar:chevron-last-bold"
+  },
+  {
+    "name": "solar:chevron-last-bold-duotone"
+  },
+  {
+    "name": "solar:chevron-last-broken"
+  },
+  {
+    "name": "solar:chevron-last-line-duotone"
+  },
+  {
+    "name": "solar:chevron-last-linear"
+  },
+  {
+    "name": "solar:chevron-last-outline"
   },
   {
     "name": "solar:chevrons-down-up-bold"
@@ -5116,10 +5210,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chevrons-down-up-broken"
   },
   {
-    "name": "solar:chevrons-down-up-linear"
+    "name": "solar:chevrons-down-up-line-duotone"
   },
   {
-    "name": "solar:chevrons-down-up-line-duotone"
+    "name": "solar:chevrons-down-up-linear"
   },
   {
     "name": "solar:chevrons-down-up-outline"
@@ -5143,19 +5237,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chevrons-left-right-ellipsis-broken"
   },
   {
-    "name": "solar:chevrons-left-right-ellipsis-linear"
+    "name": "solar:chevrons-left-right-ellipsis-line-duotone"
   },
   {
-    "name": "solar:chevrons-left-right-ellipsis-line-duotone"
+    "name": "solar:chevrons-left-right-ellipsis-linear"
   },
   {
     "name": "solar:chevrons-left-right-ellipsis-outline"
   },
   {
-    "name": "solar:chevrons-left-right-linear"
+    "name": "solar:chevrons-left-right-line-duotone"
   },
   {
-    "name": "solar:chevrons-left-right-line-duotone"
+    "name": "solar:chevrons-left-right-linear"
   },
   {
     "name": "solar:chevrons-left-right-outline"
@@ -5170,10 +5264,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chevrons-right-left-broken"
   },
   {
-    "name": "solar:chevrons-right-left-linear"
+    "name": "solar:chevrons-right-left-line-duotone"
   },
   {
-    "name": "solar:chevrons-right-left-line-duotone"
+    "name": "solar:chevrons-right-left-linear"
   },
   {
     "name": "solar:chevrons-right-left-outline"
@@ -5188,49 +5282,13 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:chevrons-up-down-broken"
   },
   {
-    "name": "solar:chevrons-up-down-linear"
-  },
-  {
     "name": "solar:chevrons-up-down-line-duotone"
   },
   {
+    "name": "solar:chevrons-up-down-linear"
+  },
+  {
     "name": "solar:chevrons-up-down-outline"
-  },
-  {
-    "name": "solar:chevron-first-bold"
-  },
-  {
-    "name": "solar:chevron-first-bold-duotone"
-  },
-  {
-    "name": "solar:chevron-first-broken"
-  },
-  {
-    "name": "solar:chevron-first-linear"
-  },
-  {
-    "name": "solar:chevron-first-line-duotone"
-  },
-  {
-    "name": "solar:chevron-first-outline"
-  },
-  {
-    "name": "solar:chevron-last-bold"
-  },
-  {
-    "name": "solar:chevron-last-bold-duotone"
-  },
-  {
-    "name": "solar:chevron-last-broken"
-  },
-  {
-    "name": "solar:chevron-last-linear"
-  },
-  {
-    "name": "solar:chevron-last-line-duotone"
-  },
-  {
-    "name": "solar:chevron-last-outline"
   },
   {
     "name": "solar:circle-bottom-down-bold"
@@ -5242,10 +5300,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:circle-bottom-down-broken"
   },
   {
-    "name": "solar:circle-bottom-down-linear"
+    "name": "solar:circle-bottom-down-line-duotone"
   },
   {
-    "name": "solar:circle-bottom-down-line-duotone"
+    "name": "solar:circle-bottom-down-linear"
   },
   {
     "name": "solar:circle-bottom-down-outline"
@@ -5260,10 +5318,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:circle-bottom-up-broken"
   },
   {
-    "name": "solar:circle-bottom-up-linear"
+    "name": "solar:circle-bottom-up-line-duotone"
   },
   {
-    "name": "solar:circle-bottom-up-line-duotone"
+    "name": "solar:circle-bottom-up-linear"
   },
   {
     "name": "solar:circle-bottom-up-outline"
@@ -5278,10 +5336,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:circle-dashed-broken"
   },
   {
-    "name": "solar:circle-dashed-linear"
+    "name": "solar:circle-dashed-line-duotone"
   },
   {
-    "name": "solar:circle-dashed-line-duotone"
+    "name": "solar:circle-dashed-linear"
   },
   {
     "name": "solar:circle-dashed-outline"
@@ -5305,19 +5363,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:circle-dot-dashed-broken"
   },
   {
-    "name": "solar:circle-dot-dashed-linear"
+    "name": "solar:circle-dot-dashed-line-duotone"
   },
   {
-    "name": "solar:circle-dot-dashed-line-duotone"
+    "name": "solar:circle-dot-dashed-linear"
   },
   {
     "name": "solar:circle-dot-dashed-outline"
   },
   {
-    "name": "solar:circle-dot-linear"
+    "name": "solar:circle-dot-line-duotone"
   },
   {
-    "name": "solar:circle-dot-line-duotone"
+    "name": "solar:circle-dot-linear"
   },
   {
     "name": "solar:circle-dot-outline"
@@ -5332,10 +5390,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:circle-top-down-broken"
   },
   {
-    "name": "solar:circle-top-down-linear"
+    "name": "solar:circle-top-down-line-duotone"
   },
   {
-    "name": "solar:circle-top-down-line-duotone"
+    "name": "solar:circle-top-down-linear"
   },
   {
     "name": "solar:circle-top-down-outline"
@@ -5350,10 +5408,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:circle-top-up-broken"
   },
   {
-    "name": "solar:circle-top-up-linear"
+    "name": "solar:circle-top-up-line-duotone"
   },
   {
-    "name": "solar:circle-top-up-line-duotone"
+    "name": "solar:circle-top-up-linear"
   },
   {
     "name": "solar:circle-top-up-outline"
@@ -5368,10 +5426,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:city-broken"
   },
   {
-    "name": "solar:city-linear"
+    "name": "solar:city-line-duotone"
   },
   {
-    "name": "solar:city-line-duotone"
+    "name": "solar:city-linear"
   },
   {
     "name": "solar:city-outline"
@@ -5395,19 +5453,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:clapperboard-edit-broken"
   },
   {
-    "name": "solar:clapperboard-edit-linear"
+    "name": "solar:clapperboard-edit-line-duotone"
   },
   {
-    "name": "solar:clapperboard-edit-line-duotone"
+    "name": "solar:clapperboard-edit-linear"
   },
   {
     "name": "solar:clapperboard-edit-outline"
   },
   {
-    "name": "solar:clapperboard-linear"
+    "name": "solar:clapperboard-line-duotone"
   },
   {
-    "name": "solar:clapperboard-line-duotone"
+    "name": "solar:clapperboard-linear"
   },
   {
     "name": "solar:clapperboard-open-bold"
@@ -5419,10 +5477,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:clapperboard-open-broken"
   },
   {
-    "name": "solar:clapperboard-open-linear"
+    "name": "solar:clapperboard-open-line-duotone"
   },
   {
-    "name": "solar:clapperboard-open-line-duotone"
+    "name": "solar:clapperboard-open-linear"
   },
   {
     "name": "solar:clapperboard-open-outline"
@@ -5437,10 +5495,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:clapperboard-open-play-broken"
   },
   {
-    "name": "solar:clapperboard-open-play-linear"
+    "name": "solar:clapperboard-open-play-line-duotone"
   },
   {
-    "name": "solar:clapperboard-open-play-line-duotone"
+    "name": "solar:clapperboard-open-play-linear"
   },
   {
     "name": "solar:clapperboard-open-play-outline"
@@ -5458,10 +5516,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:clapperboard-play-broken"
   },
   {
-    "name": "solar:clapperboard-play-linear"
+    "name": "solar:clapperboard-play-line-duotone"
   },
   {
-    "name": "solar:clapperboard-play-line-duotone"
+    "name": "solar:clapperboard-play-linear"
   },
   {
     "name": "solar:clapperboard-play-outline"
@@ -5476,10 +5534,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:clapperboard-text-broken"
   },
   {
-    "name": "solar:clapperboard-text-linear"
+    "name": "solar:clapperboard-text-line-duotone"
   },
   {
-    "name": "solar:clapperboard-text-line-duotone"
+    "name": "solar:clapperboard-text-linear"
   },
   {
     "name": "solar:clapperboard-text-outline"
@@ -5494,10 +5552,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:clipboard-add-broken"
   },
   {
-    "name": "solar:clipboard-add-linear"
+    "name": "solar:clipboard-add-line-duotone"
   },
   {
-    "name": "solar:clipboard-add-line-duotone"
+    "name": "solar:clipboard-add-linear"
   },
   {
     "name": "solar:clipboard-add-outline"
@@ -5521,10 +5579,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:clipboard-check-broken"
   },
   {
-    "name": "solar:clipboard-check-linear"
+    "name": "solar:clipboard-check-line-duotone"
   },
   {
-    "name": "solar:clipboard-check-line-duotone"
+    "name": "solar:clipboard-check-linear"
   },
   {
     "name": "solar:clipboard-check-outline"
@@ -5539,10 +5597,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:clipboard-clock-broken"
   },
   {
-    "name": "solar:clipboard-clock-linear"
+    "name": "solar:clipboard-clock-line-duotone"
   },
   {
-    "name": "solar:clipboard-clock-line-duotone"
+    "name": "solar:clipboard-clock-linear"
   },
   {
     "name": "solar:clipboard-clock-outline"
@@ -5557,10 +5615,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:clipboard-copy-broken"
   },
   {
-    "name": "solar:clipboard-copy-linear"
+    "name": "solar:clipboard-copy-line-duotone"
   },
   {
-    "name": "solar:clipboard-copy-line-duotone"
+    "name": "solar:clipboard-copy-linear"
   },
   {
     "name": "solar:clipboard-copy-outline"
@@ -5575,19 +5633,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:clipboard-heart-broken"
   },
   {
-    "name": "solar:clipboard-heart-linear"
+    "name": "solar:clipboard-heart-line-duotone"
   },
   {
-    "name": "solar:clipboard-heart-line-duotone"
+    "name": "solar:clipboard-heart-linear"
   },
   {
     "name": "solar:clipboard-heart-outline"
   },
   {
-    "name": "solar:clipboard-linear"
+    "name": "solar:clipboard-line-duotone"
   },
   {
-    "name": "solar:clipboard-line-duotone"
+    "name": "solar:clipboard-linear"
   },
   {
     "name": "solar:clipboard-list-bold"
@@ -5599,10 +5657,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:clipboard-list-broken"
   },
   {
-    "name": "solar:clipboard-list-linear"
+    "name": "solar:clipboard-list-line-duotone"
   },
   {
-    "name": "solar:clipboard-list-line-duotone"
+    "name": "solar:clipboard-list-linear"
   },
   {
     "name": "solar:clipboard-list-outline"
@@ -5617,10 +5675,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:clipboard-minus-broken"
   },
   {
-    "name": "solar:clipboard-minus-linear"
+    "name": "solar:clipboard-minus-line-duotone"
   },
   {
-    "name": "solar:clipboard-minus-line-duotone"
+    "name": "solar:clipboard-minus-linear"
   },
   {
     "name": "solar:clipboard-minus-outline"
@@ -5638,10 +5696,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:clipboard-paste-broken"
   },
   {
-    "name": "solar:clipboard-paste-linear"
+    "name": "solar:clipboard-paste-line-duotone"
   },
   {
-    "name": "solar:clipboard-paste-line-duotone"
+    "name": "solar:clipboard-paste-linear"
   },
   {
     "name": "solar:clipboard-paste-outline"
@@ -5656,10 +5714,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:clipboard-remove-broken"
   },
   {
-    "name": "solar:clipboard-remove-linear"
+    "name": "solar:clipboard-remove-line-duotone"
   },
   {
-    "name": "solar:clipboard-remove-line-duotone"
+    "name": "solar:clipboard-remove-linear"
   },
   {
     "name": "solar:clipboard-remove-outline"
@@ -5674,10 +5732,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:clipboard-text-broken"
   },
   {
-    "name": "solar:clipboard-text-linear"
+    "name": "solar:clipboard-text-line-duotone"
   },
   {
-    "name": "solar:clipboard-text-line-duotone"
+    "name": "solar:clipboard-text-linear"
   },
   {
     "name": "solar:clipboard-text-outline"
@@ -5692,10 +5750,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:clipboard-type-broken"
   },
   {
-    "name": "solar:clipboard-type-linear"
+    "name": "solar:clipboard-type-line-duotone"
   },
   {
-    "name": "solar:clipboard-type-line-duotone"
+    "name": "solar:clipboard-type-linear"
   },
   {
     "name": "solar:clipboard-type-outline"
@@ -5710,10 +5768,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:clock-circle-broken"
   },
   {
-    "name": "solar:clock-circle-linear"
+    "name": "solar:clock-circle-line-duotone"
   },
   {
-    "name": "solar:clock-circle-line-duotone"
+    "name": "solar:clock-circle-linear"
   },
   {
     "name": "solar:clock-circle-outline"
@@ -5728,49 +5786,13 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:clock-square-broken"
   },
   {
-    "name": "solar:clock-square-linear"
-  },
-  {
     "name": "solar:clock-square-line-duotone"
   },
   {
+    "name": "solar:clock-square-linear"
+  },
+  {
     "name": "solar:clock-square-outline"
-  },
-  {
-    "name": "solar:closet-2-bold"
-  },
-  {
-    "name": "solar:closet-2-bold-duotone"
-  },
-  {
-    "name": "solar:closet-2-broken"
-  },
-  {
-    "name": "solar:closet-2-linear"
-  },
-  {
-    "name": "solar:closet-2-line-duotone"
-  },
-  {
-    "name": "solar:closet-2-outline"
-  },
-  {
-    "name": "solar:closet-bold"
-  },
-  {
-    "name": "solar:closet-bold-duotone"
-  },
-  {
-    "name": "solar:closet-broken"
-  },
-  {
-    "name": "solar:closet-linear"
-  },
-  {
-    "name": "solar:closet-line-duotone"
-  },
-  {
-    "name": "solar:closet-outline"
   },
   {
     "name": "solar:close-bold"
@@ -5791,19 +5813,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:close-circle-broken"
   },
   {
-    "name": "solar:close-circle-linear"
+    "name": "solar:close-circle-line-duotone"
   },
   {
-    "name": "solar:close-circle-line-duotone"
+    "name": "solar:close-circle-linear"
   },
   {
     "name": "solar:close-circle-outline"
   },
   {
-    "name": "solar:close-linear"
+    "name": "solar:close-line-duotone"
   },
   {
-    "name": "solar:close-line-duotone"
+    "name": "solar:close-linear"
   },
   {
     "name": "solar:close-outline"
@@ -5818,49 +5840,49 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:close-square-broken"
   },
   {
-    "name": "solar:close-square-linear"
+    "name": "solar:close-square-line-duotone"
   },
   {
-    "name": "solar:close-square-line-duotone"
+    "name": "solar:close-square-linear"
   },
   {
     "name": "solar:close-square-outline"
   },
   {
-    "name": "solar:clouds-bold"
+    "name": "solar:closet-2-bold"
   },
   {
-    "name": "solar:clouds-bold-duotone"
+    "name": "solar:closet-2-bold-duotone"
   },
   {
-    "name": "solar:clouds-broken"
+    "name": "solar:closet-2-broken"
   },
   {
-    "name": "solar:clouds-linear"
+    "name": "solar:closet-2-line-duotone"
   },
   {
-    "name": "solar:clouds-line-duotone"
+    "name": "solar:closet-2-linear"
   },
   {
-    "name": "solar:clouds-outline"
+    "name": "solar:closet-2-outline"
   },
   {
-    "name": "solar:cloudy-moon-bold"
+    "name": "solar:closet-bold"
   },
   {
-    "name": "solar:cloudy-moon-bold-duotone"
+    "name": "solar:closet-bold-duotone"
   },
   {
-    "name": "solar:cloudy-moon-broken"
+    "name": "solar:closet-broken"
   },
   {
-    "name": "solar:cloudy-moon-linear"
+    "name": "solar:closet-line-duotone"
   },
   {
-    "name": "solar:cloudy-moon-line-duotone"
+    "name": "solar:closet-linear"
   },
   {
-    "name": "solar:cloudy-moon-outline"
+    "name": "solar:closet-outline"
   },
   {
     "name": "solar:cloud-bold"
@@ -5878,10 +5900,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cloud-bolt-broken"
   },
   {
-    "name": "solar:cloud-bolt-linear"
+    "name": "solar:cloud-bolt-line-duotone"
   },
   {
-    "name": "solar:cloud-bolt-line-duotone"
+    "name": "solar:cloud-bolt-linear"
   },
   {
     "name": "solar:cloud-bolt-minimalistic-bold"
@@ -5893,10 +5915,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cloud-bolt-minimalistic-broken"
   },
   {
-    "name": "solar:cloud-bolt-minimalistic-linear"
+    "name": "solar:cloud-bolt-minimalistic-line-duotone"
   },
   {
-    "name": "solar:cloud-bolt-minimalistic-line-duotone"
+    "name": "solar:cloud-bolt-minimalistic-linear"
   },
   {
     "name": "solar:cloud-bolt-minimalistic-outline"
@@ -5917,31 +5939,49 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cloud-check-broken"
   },
   {
-    "name": "solar:cloud-check-linear"
+    "name": "solar:cloud-check-line-duotone"
   },
   {
-    "name": "solar:cloud-check-line-duotone"
+    "name": "solar:cloud-check-linear"
   },
   {
     "name": "solar:cloud-check-outline"
   },
   {
-    "name": "solar:cloud-cross-bold"
+    "name": "solar:cloud-cross-bold",
+    "keywords": [
+      "clound-cross-bold"
+    ]
   },
   {
-    "name": "solar:cloud-cross-bold-duotone"
+    "name": "solar:cloud-cross-bold-duotone",
+    "keywords": [
+      "clound-cross-bold-duotone"
+    ]
   },
   {
-    "name": "solar:cloud-cross-broken"
+    "name": "solar:cloud-cross-broken",
+    "keywords": [
+      "clound-cross-broken"
+    ]
   },
   {
-    "name": "solar:cloud-cross-linear"
+    "name": "solar:cloud-cross-line-duotone",
+    "keywords": [
+      "clound-cross-line-duotone"
+    ]
   },
   {
-    "name": "solar:cloud-cross-line-duotone"
+    "name": "solar:cloud-cross-linear",
+    "keywords": [
+      "clound-cross-linear"
+    ]
   },
   {
-    "name": "solar:cloud-cross-outline"
+    "name": "solar:cloud-cross-outline",
+    "keywords": [
+      "clound-cross-outline"
+    ]
   },
   {
     "name": "solar:cloud-download-bold"
@@ -5953,10 +5993,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cloud-download-broken"
   },
   {
-    "name": "solar:cloud-download-linear"
+    "name": "solar:cloud-download-line-duotone"
   },
   {
-    "name": "solar:cloud-download-line-duotone"
+    "name": "solar:cloud-download-linear"
   },
   {
     "name": "solar:cloud-download-outline"
@@ -5971,19 +6011,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cloud-file-broken"
   },
   {
-    "name": "solar:cloud-file-linear"
+    "name": "solar:cloud-file-line-duotone"
   },
   {
-    "name": "solar:cloud-file-line-duotone"
+    "name": "solar:cloud-file-linear"
   },
   {
     "name": "solar:cloud-file-outline"
   },
   {
-    "name": "solar:cloud-linear"
+    "name": "solar:cloud-line-duotone"
   },
   {
-    "name": "solar:cloud-line-duotone"
+    "name": "solar:cloud-linear"
   },
   {
     "name": "solar:cloud-minus-bold"
@@ -5995,10 +6035,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cloud-minus-broken"
   },
   {
-    "name": "solar:cloud-minus-linear"
+    "name": "solar:cloud-minus-line-duotone"
   },
   {
-    "name": "solar:cloud-minus-line-duotone"
+    "name": "solar:cloud-minus-linear"
   },
   {
     "name": "solar:cloud-minus-outline"
@@ -6016,10 +6056,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cloud-plus-broken"
   },
   {
-    "name": "solar:cloud-plus-linear"
+    "name": "solar:cloud-plus-line-duotone"
   },
   {
-    "name": "solar:cloud-plus-line-duotone"
+    "name": "solar:cloud-plus-linear"
   },
   {
     "name": "solar:cloud-plus-outline"
@@ -6034,10 +6074,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cloud-rain-broken"
   },
   {
-    "name": "solar:cloud-rain-linear"
+    "name": "solar:cloud-rain-line-duotone"
   },
   {
-    "name": "solar:cloud-rain-line-duotone"
+    "name": "solar:cloud-rain-linear"
   },
   {
     "name": "solar:cloud-rain-outline"
@@ -6052,10 +6092,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cloud-snowfall-broken"
   },
   {
-    "name": "solar:cloud-snowfall-linear"
+    "name": "solar:cloud-snowfall-line-duotone"
   },
   {
-    "name": "solar:cloud-snowfall-line-duotone"
+    "name": "solar:cloud-snowfall-linear"
   },
   {
     "name": "solar:cloud-snowfall-minimalistic-bold"
@@ -6067,10 +6107,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cloud-snowfall-minimalistic-broken"
   },
   {
-    "name": "solar:cloud-snowfall-minimalistic-linear"
+    "name": "solar:cloud-snowfall-minimalistic-line-duotone"
   },
   {
-    "name": "solar:cloud-snowfall-minimalistic-line-duotone"
+    "name": "solar:cloud-snowfall-minimalistic-linear"
   },
   {
     "name": "solar:cloud-snowfall-minimalistic-outline"
@@ -6088,10 +6128,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cloud-storage-broken"
   },
   {
-    "name": "solar:cloud-storage-linear"
+    "name": "solar:cloud-storage-line-duotone"
   },
   {
-    "name": "solar:cloud-storage-line-duotone"
+    "name": "solar:cloud-storage-linear"
   },
   {
     "name": "solar:cloud-storage-outline"
@@ -6106,10 +6146,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cloud-storm-broken"
   },
   {
-    "name": "solar:cloud-storm-linear"
+    "name": "solar:cloud-storm-line-duotone"
   },
   {
-    "name": "solar:cloud-storm-line-duotone"
+    "name": "solar:cloud-storm-linear"
   },
   {
     "name": "solar:cloud-storm-outline"
@@ -6124,10 +6164,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cloud-sun-2-broken"
   },
   {
-    "name": "solar:cloud-sun-2-linear"
+    "name": "solar:cloud-sun-2-line-duotone"
   },
   {
-    "name": "solar:cloud-sun-2-line-duotone"
+    "name": "solar:cloud-sun-2-linear"
   },
   {
     "name": "solar:cloud-sun-2-outline"
@@ -6142,10 +6182,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cloud-sun-broken"
   },
   {
-    "name": "solar:cloud-sun-linear"
+    "name": "solar:cloud-sun-line-duotone"
   },
   {
-    "name": "solar:cloud-sun-line-duotone"
+    "name": "solar:cloud-sun-linear"
   },
   {
     "name": "solar:cloud-sun-outline"
@@ -6160,31 +6200,13 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cloud-upload-broken"
   },
   {
-    "name": "solar:cloud-upload-linear"
-  },
-  {
     "name": "solar:cloud-upload-line-duotone"
   },
   {
+    "name": "solar:cloud-upload-linear"
+  },
+  {
     "name": "solar:cloud-upload-outline"
-  },
-  {
-    "name": "solar:cloud-waterdrops-bold"
-  },
-  {
-    "name": "solar:cloud-waterdrops-bold-duotone"
-  },
-  {
-    "name": "solar:cloud-waterdrops-broken"
-  },
-  {
-    "name": "solar:cloud-waterdrops-linear"
-  },
-  {
-    "name": "solar:cloud-waterdrops-line-duotone"
-  },
-  {
-    "name": "solar:cloud-waterdrops-outline"
   },
   {
     "name": "solar:cloud-waterdrop-bold"
@@ -6196,13 +6218,67 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cloud-waterdrop-broken"
   },
   {
-    "name": "solar:cloud-waterdrop-linear"
-  },
-  {
     "name": "solar:cloud-waterdrop-line-duotone"
   },
   {
+    "name": "solar:cloud-waterdrop-linear"
+  },
+  {
     "name": "solar:cloud-waterdrop-outline"
+  },
+  {
+    "name": "solar:cloud-waterdrops-bold"
+  },
+  {
+    "name": "solar:cloud-waterdrops-bold-duotone"
+  },
+  {
+    "name": "solar:cloud-waterdrops-broken"
+  },
+  {
+    "name": "solar:cloud-waterdrops-line-duotone"
+  },
+  {
+    "name": "solar:cloud-waterdrops-linear"
+  },
+  {
+    "name": "solar:cloud-waterdrops-outline"
+  },
+  {
+    "name": "solar:clouds-bold"
+  },
+  {
+    "name": "solar:clouds-bold-duotone"
+  },
+  {
+    "name": "solar:clouds-broken"
+  },
+  {
+    "name": "solar:clouds-line-duotone"
+  },
+  {
+    "name": "solar:clouds-linear"
+  },
+  {
+    "name": "solar:clouds-outline"
+  },
+  {
+    "name": "solar:cloudy-moon-bold"
+  },
+  {
+    "name": "solar:cloudy-moon-bold-duotone"
+  },
+  {
+    "name": "solar:cloudy-moon-broken"
+  },
+  {
+    "name": "solar:cloudy-moon-line-duotone"
+  },
+  {
+    "name": "solar:cloudy-moon-linear"
+  },
+  {
+    "name": "solar:cloudy-moon-outline"
   },
   {
     "name": "solar:code-2-bold"
@@ -6214,10 +6290,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:code-2-broken"
   },
   {
-    "name": "solar:code-2-linear"
+    "name": "solar:code-2-line-duotone"
   },
   {
-    "name": "solar:code-2-line-duotone"
+    "name": "solar:code-2-linear"
   },
   {
     "name": "solar:code-2-outline"
@@ -6241,10 +6317,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:code-circle-broken"
   },
   {
-    "name": "solar:code-circle-linear"
+    "name": "solar:code-circle-line-duotone"
   },
   {
-    "name": "solar:code-circle-line-duotone"
+    "name": "solar:code-circle-linear"
   },
   {
     "name": "solar:code-circle-outline"
@@ -6259,19 +6335,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:code-file-broken"
   },
   {
-    "name": "solar:code-file-linear"
+    "name": "solar:code-file-line-duotone"
   },
   {
-    "name": "solar:code-file-line-duotone"
+    "name": "solar:code-file-linear"
   },
   {
     "name": "solar:code-file-outline"
   },
   {
-    "name": "solar:code-linear"
+    "name": "solar:code-line-duotone"
   },
   {
-    "name": "solar:code-line-duotone"
+    "name": "solar:code-linear"
   },
   {
     "name": "solar:code-outline"
@@ -6286,10 +6362,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:code-scan-broken"
   },
   {
-    "name": "solar:code-scan-linear"
+    "name": "solar:code-scan-line-duotone"
   },
   {
-    "name": "solar:code-scan-line-duotone"
+    "name": "solar:code-scan-linear"
   },
   {
     "name": "solar:code-scan-outline"
@@ -6304,10 +6380,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:code-square-broken"
   },
   {
-    "name": "solar:code-square-linear"
+    "name": "solar:code-square-line-duotone"
   },
   {
-    "name": "solar:code-square-line-duotone"
+    "name": "solar:code-square-linear"
   },
   {
     "name": "solar:code-square-outline"
@@ -6316,22 +6392,37 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:colour-tuneing-bold-duotone"
   },
   {
-    "name": "solar:colour-tuning-bold"
+    "name": "solar:colour-tuning-bold",
+    "keywords": [
+      "colour-tuneing-bold"
+    ]
   },
   {
     "name": "solar:colour-tuning-bold-duotone"
   },
   {
-    "name": "solar:colour-tuning-broken"
+    "name": "solar:colour-tuning-broken",
+    "keywords": [
+      "colour-tuneing-broken"
+    ]
   },
   {
-    "name": "solar:colour-tuning-linear"
+    "name": "solar:colour-tuning-line-duotone",
+    "keywords": [
+      "colour-tuneing-line-duotone"
+    ]
   },
   {
-    "name": "solar:colour-tuning-line-duotone"
+    "name": "solar:colour-tuning-linear",
+    "keywords": [
+      "colour-tuneing-linear"
+    ]
   },
   {
-    "name": "solar:colour-tuning-outline"
+    "name": "solar:colour-tuning-outline",
+    "keywords": [
+      "colour-tuneing-outline"
+    ]
   },
   {
     "name": "solar:columns-2-bold"
@@ -6343,10 +6434,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:columns-2-broken"
   },
   {
-    "name": "solar:columns-2-linear"
+    "name": "solar:columns-2-line-duotone"
   },
   {
-    "name": "solar:columns-2-line-duotone"
+    "name": "solar:columns-2-linear"
   },
   {
     "name": "solar:columns-2-outline"
@@ -6370,19 +6461,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:columns-3-cog-broken"
   },
   {
-    "name": "solar:columns-3-cog-linear"
+    "name": "solar:columns-3-cog-line-duotone"
   },
   {
-    "name": "solar:columns-3-cog-line-duotone"
+    "name": "solar:columns-3-cog-linear"
   },
   {
     "name": "solar:columns-3-cog-outline"
   },
   {
-    "name": "solar:columns-3-linear"
+    "name": "solar:columns-3-line-duotone"
   },
   {
-    "name": "solar:columns-3-line-duotone"
+    "name": "solar:columns-3-linear"
   },
   {
     "name": "solar:columns-3-outline"
@@ -6397,10 +6488,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:columns-4-broken"
   },
   {
-    "name": "solar:columns-4-linear"
+    "name": "solar:columns-4-line-duotone"
   },
   {
-    "name": "solar:columns-4-line-duotone"
+    "name": "solar:columns-4-linear"
   },
   {
     "name": "solar:columns-4-outline"
@@ -6415,10 +6506,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:command-broken"
   },
   {
-    "name": "solar:command-linear"
+    "name": "solar:command-line-duotone"
   },
   {
-    "name": "solar:command-line-duotone"
+    "name": "solar:command-linear"
   },
   {
     "name": "solar:command-outline"
@@ -6433,10 +6524,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:compass-big-broken"
   },
   {
-    "name": "solar:compass-big-linear"
+    "name": "solar:compass-big-line-duotone"
   },
   {
-    "name": "solar:compass-big-line-duotone"
+    "name": "solar:compass-big-linear"
   },
   {
     "name": "solar:compass-big-outline"
@@ -6451,10 +6542,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:compass-broken"
   },
   {
-    "name": "solar:compass-linear"
+    "name": "solar:compass-line-duotone"
   },
   {
-    "name": "solar:compass-line-duotone"
+    "name": "solar:compass-linear"
   },
   {
     "name": "solar:compass-outline"
@@ -6469,10 +6560,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:compass-square-broken"
   },
   {
-    "name": "solar:compass-square-linear"
+    "name": "solar:compass-square-line-duotone"
   },
   {
-    "name": "solar:compass-square-line-duotone"
+    "name": "solar:compass-square-linear"
   },
   {
     "name": "solar:compass-square-outline"
@@ -6499,16 +6590,28 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:conditioner-2-bold-duotone"
   },
   {
-    "name": "solar:conditioner-2-broken"
+    "name": "solar:conditioner-2-broken",
+    "keywords": [
+      "condicioner-2-broken"
+    ]
   },
   {
-    "name": "solar:conditioner-2-linear"
+    "name": "solar:conditioner-2-line-duotone",
+    "keywords": [
+      "condicioner-2-line-duotone"
+    ]
   },
   {
-    "name": "solar:conditioner-2-line-duotone"
+    "name": "solar:conditioner-2-linear",
+    "keywords": [
+      "condicioner-2-linear"
+    ]
   },
   {
-    "name": "solar:conditioner-2-outline"
+    "name": "solar:conditioner-2-outline",
+    "keywords": [
+      "condicioner-2-outline"
+    ]
   },
   {
     "name": "solar:conditioner-bold"
@@ -6517,13 +6620,22 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:conditioner-bold-duotone"
   },
   {
-    "name": "solar:conditioner-broken"
+    "name": "solar:conditioner-broken",
+    "keywords": [
+      "condicioner-broken"
+    ]
   },
   {
-    "name": "solar:conditioner-linear"
+    "name": "solar:conditioner-line-duotone",
+    "keywords": [
+      "condicioner-line-duotone"
+    ]
   },
   {
-    "name": "solar:conditioner-line-duotone"
+    "name": "solar:conditioner-linear",
+    "keywords": [
+      "condicioner-linear"
+    ]
   },
   {
     "name": "solar:conditioner-outline"
@@ -6538,10 +6650,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:confetti-broken"
   },
   {
-    "name": "solar:confetti-linear"
+    "name": "solar:confetti-line-duotone"
   },
   {
-    "name": "solar:confetti-line-duotone"
+    "name": "solar:confetti-linear"
   },
   {
     "name": "solar:confetti-minimalistic-bold"
@@ -6553,10 +6665,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:confetti-minimalistic-broken"
   },
   {
-    "name": "solar:confetti-minimalistic-linear"
+    "name": "solar:confetti-minimalistic-line-duotone"
   },
   {
-    "name": "solar:confetti-minimalistic-line-duotone"
+    "name": "solar:confetti-minimalistic-linear"
   },
   {
     "name": "solar:confetti-minimalistic-outline"
@@ -6574,10 +6686,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:confounded-circle-broken"
   },
   {
-    "name": "solar:confounded-circle-linear"
+    "name": "solar:confounded-circle-line-duotone"
   },
   {
-    "name": "solar:confounded-circle-line-duotone"
+    "name": "solar:confounded-circle-linear"
   },
   {
     "name": "solar:confounded-circle-outline"
@@ -6592,10 +6704,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:confounded-square-broken"
   },
   {
-    "name": "solar:confounded-square-linear"
+    "name": "solar:confounded-square-line-duotone"
   },
   {
-    "name": "solar:confounded-square-line-duotone"
+    "name": "solar:confounded-square-linear"
   },
   {
     "name": "solar:confounded-square-outline"
@@ -6610,31 +6722,13 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:container-broken"
   },
   {
-    "name": "solar:container-linear"
-  },
-  {
     "name": "solar:container-line-duotone"
   },
   {
+    "name": "solar:container-linear"
+  },
+  {
     "name": "solar:container-outline"
-  },
-  {
-    "name": "solar:copyright-bold"
-  },
-  {
-    "name": "solar:copyright-bold-duotone"
-  },
-  {
-    "name": "solar:copyright-broken"
-  },
-  {
-    "name": "solar:copyright-linear"
-  },
-  {
-    "name": "solar:copyright-line-duotone"
-  },
-  {
-    "name": "solar:copyright-outline"
   },
   {
     "name": "solar:copy-add-bold"
@@ -6646,10 +6740,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:copy-add-broken"
   },
   {
-    "name": "solar:copy-add-linear"
+    "name": "solar:copy-add-line-duotone"
   },
   {
-    "name": "solar:copy-add-line-duotone"
+    "name": "solar:copy-add-linear"
   },
   {
     "name": "solar:copy-add-outline"
@@ -6673,10 +6767,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:copy-check-broken"
   },
   {
-    "name": "solar:copy-check-linear"
+    "name": "solar:copy-check-line-duotone"
   },
   {
-    "name": "solar:copy-check-line-duotone"
+    "name": "solar:copy-check-linear"
   },
   {
     "name": "solar:copy-check-outline"
@@ -6691,19 +6785,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:copy-close-broken"
   },
   {
-    "name": "solar:copy-close-linear"
+    "name": "solar:copy-close-line-duotone"
   },
   {
-    "name": "solar:copy-close-line-duotone"
+    "name": "solar:copy-close-linear"
   },
   {
     "name": "solar:copy-close-outline"
   },
   {
-    "name": "solar:copy-linear"
+    "name": "solar:copy-line-duotone"
   },
   {
-    "name": "solar:copy-line-duotone"
+    "name": "solar:copy-linear"
   },
   {
     "name": "solar:copy-minus-bold"
@@ -6715,16 +6809,34 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:copy-minus-broken"
   },
   {
-    "name": "solar:copy-minus-linear"
+    "name": "solar:copy-minus-line-duotone"
   },
   {
-    "name": "solar:copy-minus-line-duotone"
+    "name": "solar:copy-minus-linear"
   },
   {
     "name": "solar:copy-minus-outline"
   },
   {
     "name": "solar:copy-outline"
+  },
+  {
+    "name": "solar:copyright-bold"
+  },
+  {
+    "name": "solar:copyright-bold-duotone"
+  },
+  {
+    "name": "solar:copyright-broken"
+  },
+  {
+    "name": "solar:copyright-line-duotone"
+  },
+  {
+    "name": "solar:copyright-linear"
+  },
+  {
+    "name": "solar:copyright-outline"
   },
   {
     "name": "solar:corkscrew-bold"
@@ -6736,10 +6848,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:corkscrew-broken"
   },
   {
-    "name": "solar:corkscrew-linear"
+    "name": "solar:corkscrew-line-duotone"
   },
   {
-    "name": "solar:corkscrew-line-duotone"
+    "name": "solar:corkscrew-linear"
   },
   {
     "name": "solar:corkscrew-outline"
@@ -6754,10 +6866,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cosmetic-broken"
   },
   {
-    "name": "solar:cosmetic-linear"
+    "name": "solar:cosmetic-line-duotone"
   },
   {
-    "name": "solar:cosmetic-line-duotone"
+    "name": "solar:cosmetic-linear"
   },
   {
     "name": "solar:cosmetic-outline"
@@ -6772,10 +6884,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:course-down-broken"
   },
   {
-    "name": "solar:course-down-linear"
+    "name": "solar:course-down-line-duotone"
   },
   {
-    "name": "solar:course-down-line-duotone"
+    "name": "solar:course-down-linear"
   },
   {
     "name": "solar:course-down-outline"
@@ -6790,10 +6902,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:course-up-broken"
   },
   {
-    "name": "solar:course-up-linear"
+    "name": "solar:course-up-line-duotone"
   },
   {
-    "name": "solar:course-up-line-duotone"
+    "name": "solar:course-up-linear"
   },
   {
     "name": "solar:course-up-outline"
@@ -6814,10 +6926,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cpu-bolt-broken"
   },
   {
-    "name": "solar:cpu-bolt-linear"
+    "name": "solar:cpu-bolt-line-duotone"
   },
   {
-    "name": "solar:cpu-bolt-line-duotone"
+    "name": "solar:cpu-bolt-linear"
   },
   {
     "name": "solar:cpu-bolt-outline"
@@ -6826,10 +6938,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cpu-broken"
   },
   {
-    "name": "solar:cpu-linear"
+    "name": "solar:cpu-line-duotone"
   },
   {
-    "name": "solar:cpu-line-duotone"
+    "name": "solar:cpu-linear"
   },
   {
     "name": "solar:cpu-outline"
@@ -6844,10 +6956,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:creative-commons-broken"
   },
   {
-    "name": "solar:creative-commons-linear"
+    "name": "solar:creative-commons-line-duotone"
   },
   {
-    "name": "solar:creative-commons-line-duotone"
+    "name": "solar:creative-commons-linear"
   },
   {
     "name": "solar:creative-commons-outline"
@@ -6862,10 +6974,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:crop-broken"
   },
   {
-    "name": "solar:crop-linear"
+    "name": "solar:crop-line-duotone"
   },
   {
-    "name": "solar:crop-line-duotone"
+    "name": "solar:crop-linear"
   },
   {
     "name": "solar:crop-minimalistic-bold"
@@ -6877,10 +6989,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:crop-minimalistic-broken"
   },
   {
-    "name": "solar:crop-minimalistic-linear"
+    "name": "solar:crop-minimalistic-line-duotone"
   },
   {
-    "name": "solar:crop-minimalistic-line-duotone"
+    "name": "solar:crop-minimalistic-linear"
   },
   {
     "name": "solar:crop-minimalistic-outline"
@@ -6898,9 +7010,6 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:crown-broken"
   },
   {
-    "name": "solar:crown-linear"
-  },
-  {
     "name": "solar:crown-line-bold"
   },
   {
@@ -6913,13 +7022,16 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:crown-line-duotone"
   },
   {
-    "name": "solar:crown-line-linear"
-  },
-  {
     "name": "solar:crown-line-line-duotone"
   },
   {
+    "name": "solar:crown-line-linear"
+  },
+  {
     "name": "solar:crown-line-outline"
+  },
+  {
+    "name": "solar:crown-linear"
   },
   {
     "name": "solar:crown-minimalistic-bold"
@@ -6931,10 +7043,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:crown-minimalistic-broken"
   },
   {
-    "name": "solar:crown-minimalistic-linear"
+    "name": "solar:crown-minimalistic-line-duotone"
   },
   {
-    "name": "solar:crown-minimalistic-line-duotone"
+    "name": "solar:crown-minimalistic-linear"
   },
   {
     "name": "solar:crown-minimalistic-outline"
@@ -6952,10 +7064,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:crown-star-broken"
   },
   {
-    "name": "solar:crown-star-linear"
+    "name": "solar:crown-star-line-duotone"
   },
   {
-    "name": "solar:crown-star-line-duotone"
+    "name": "solar:crown-star-linear"
   },
   {
     "name": "solar:crown-star-outline"
@@ -6979,10 +7091,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cup-first-broken"
   },
   {
-    "name": "solar:cup-first-linear"
+    "name": "solar:cup-first-line-duotone"
   },
   {
-    "name": "solar:cup-first-line-duotone"
+    "name": "solar:cup-first-linear"
   },
   {
     "name": "solar:cup-first-outline"
@@ -6997,19 +7109,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cup-hot-broken"
   },
   {
-    "name": "solar:cup-hot-linear"
+    "name": "solar:cup-hot-line-duotone"
   },
   {
-    "name": "solar:cup-hot-line-duotone"
+    "name": "solar:cup-hot-linear"
   },
   {
     "name": "solar:cup-hot-outline"
   },
   {
-    "name": "solar:cup-linear"
+    "name": "solar:cup-line-duotone"
   },
   {
-    "name": "solar:cup-line-duotone"
+    "name": "solar:cup-linear"
   },
   {
     "name": "solar:cup-music-bold"
@@ -7021,10 +7133,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cup-music-broken"
   },
   {
-    "name": "solar:cup-music-linear"
+    "name": "solar:cup-music-line-duotone"
   },
   {
-    "name": "solar:cup-music-line-duotone"
+    "name": "solar:cup-music-linear"
   },
   {
     "name": "solar:cup-music-outline"
@@ -7042,10 +7154,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cup-paper-broken"
   },
   {
-    "name": "solar:cup-paper-linear"
+    "name": "solar:cup-paper-line-duotone"
   },
   {
-    "name": "solar:cup-paper-line-duotone"
+    "name": "solar:cup-paper-linear"
   },
   {
     "name": "solar:cup-paper-outline"
@@ -7060,10 +7172,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cup-star-broken"
   },
   {
-    "name": "solar:cup-star-linear"
+    "name": "solar:cup-star-line-duotone"
   },
   {
-    "name": "solar:cup-star-line-duotone"
+    "name": "solar:cup-star-linear"
   },
   {
     "name": "solar:cup-star-outline"
@@ -7078,10 +7190,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cursor-broken"
   },
   {
-    "name": "solar:cursor-linear"
+    "name": "solar:cursor-line-duotone"
   },
   {
-    "name": "solar:cursor-line-duotone"
+    "name": "solar:cursor-linear"
   },
   {
     "name": "solar:cursor-outline"
@@ -7096,10 +7208,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:cursor-square-broken"
   },
   {
-    "name": "solar:cursor-square-linear"
+    "name": "solar:cursor-square-line-duotone"
   },
   {
-    "name": "solar:cursor-square-line-duotone"
+    "name": "solar:cursor-square-linear"
   },
   {
     "name": "solar:cursor-square-outline"
@@ -7123,19 +7235,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:danger-circle-broken"
   },
   {
-    "name": "solar:danger-circle-linear"
+    "name": "solar:danger-circle-line-duotone"
   },
   {
-    "name": "solar:danger-circle-line-duotone"
+    "name": "solar:danger-circle-linear"
   },
   {
     "name": "solar:danger-circle-outline"
   },
   {
-    "name": "solar:danger-linear"
+    "name": "solar:danger-line-duotone"
   },
   {
-    "name": "solar:danger-line-duotone"
+    "name": "solar:danger-linear"
   },
   {
     "name": "solar:danger-outline"
@@ -7150,10 +7262,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:danger-square-broken"
   },
   {
-    "name": "solar:danger-square-linear"
+    "name": "solar:danger-square-line-duotone"
   },
   {
-    "name": "solar:danger-square-line-duotone"
+    "name": "solar:danger-square-linear"
   },
   {
     "name": "solar:danger-square-outline"
@@ -7168,10 +7280,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:danger-triangle-broken"
   },
   {
-    "name": "solar:danger-triangle-linear"
+    "name": "solar:danger-triangle-line-duotone"
   },
   {
-    "name": "solar:danger-triangle-line-duotone"
+    "name": "solar:danger-triangle-linear"
   },
   {
     "name": "solar:danger-triangle-outline"
@@ -7186,10 +7298,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:database-broken"
   },
   {
-    "name": "solar:database-linear"
+    "name": "solar:database-line-duotone"
   },
   {
-    "name": "solar:database-line-duotone"
+    "name": "solar:database-linear"
   },
   {
     "name": "solar:database-outline"
@@ -7204,10 +7316,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:delivery-broken"
   },
   {
-    "name": "solar:delivery-linear"
+    "name": "solar:delivery-line-duotone"
   },
   {
-    "name": "solar:delivery-line-duotone"
+    "name": "solar:delivery-linear"
   },
   {
     "name": "solar:delivery-outline"
@@ -7222,10 +7334,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:devices-broken"
   },
   {
-    "name": "solar:devices-linear"
+    "name": "solar:devices-line-duotone"
   },
   {
-    "name": "solar:devices-line-duotone"
+    "name": "solar:devices-linear"
   },
   {
     "name": "solar:devices-outline"
@@ -7240,10 +7352,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:diagram-down-broken"
   },
   {
-    "name": "solar:diagram-down-linear"
+    "name": "solar:diagram-down-line-duotone"
   },
   {
-    "name": "solar:diagram-down-line-duotone"
+    "name": "solar:diagram-down-linear"
   },
   {
     "name": "solar:diagram-down-outline"
@@ -7258,10 +7370,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:diagram-up-broken"
   },
   {
-    "name": "solar:diagram-up-linear"
+    "name": "solar:diagram-up-line-duotone"
   },
   {
-    "name": "solar:diagram-up-line-duotone"
+    "name": "solar:diagram-up-linear"
   },
   {
     "name": "solar:diagram-up-outline"
@@ -7276,10 +7388,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:dialog-2-broken"
   },
   {
-    "name": "solar:dialog-2-linear"
+    "name": "solar:dialog-2-line-duotone"
   },
   {
-    "name": "solar:dialog-2-line-duotone"
+    "name": "solar:dialog-2-linear"
   },
   {
     "name": "solar:dialog-2-outline"
@@ -7294,10 +7406,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:dialog-broken"
   },
   {
-    "name": "solar:dialog-linear"
+    "name": "solar:dialog-line-duotone"
   },
   {
-    "name": "solar:dialog-line-duotone"
+    "name": "solar:dialog-linear"
   },
   {
     "name": "solar:dialog-outline"
@@ -7312,10 +7424,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:diploma-broken"
   },
   {
-    "name": "solar:diploma-linear"
+    "name": "solar:diploma-line-duotone"
   },
   {
-    "name": "solar:diploma-line-duotone"
+    "name": "solar:diploma-linear"
   },
   {
     "name": "solar:diploma-outline"
@@ -7330,10 +7442,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:diploma-verified-broken"
   },
   {
-    "name": "solar:diploma-verified-linear"
+    "name": "solar:diploma-verified-line-duotone"
   },
   {
-    "name": "solar:diploma-verified-line-duotone"
+    "name": "solar:diploma-verified-linear"
   },
   {
     "name": "solar:diploma-verified-outline"
@@ -7348,10 +7460,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:diskette-broken"
   },
   {
-    "name": "solar:diskette-linear"
+    "name": "solar:diskette-line-duotone"
   },
   {
-    "name": "solar:diskette-line-duotone"
+    "name": "solar:diskette-linear"
   },
   {
     "name": "solar:diskette-outline"
@@ -7366,10 +7478,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:dislike-broken"
   },
   {
-    "name": "solar:dislike-linear"
+    "name": "solar:dislike-line-duotone"
   },
   {
-    "name": "solar:dislike-line-duotone"
+    "name": "solar:dislike-linear"
   },
   {
     "name": "solar:dislike-outline"
@@ -7384,10 +7496,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:display-broken"
   },
   {
-    "name": "solar:display-linear"
+    "name": "solar:display-line-duotone"
   },
   {
-    "name": "solar:display-line-duotone"
+    "name": "solar:display-linear"
   },
   {
     "name": "solar:display-outline"
@@ -7402,49 +7514,13 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:dna-broken"
   },
   {
-    "name": "solar:dna-linear"
-  },
-  {
     "name": "solar:dna-line-duotone"
   },
   {
+    "name": "solar:dna-linear"
+  },
+  {
     "name": "solar:dna-outline"
-  },
-  {
-    "name": "solar:documents-bold"
-  },
-  {
-    "name": "solar:documents-bold-duotone"
-  },
-  {
-    "name": "solar:documents-broken"
-  },
-  {
-    "name": "solar:documents-linear"
-  },
-  {
-    "name": "solar:documents-line-duotone"
-  },
-  {
-    "name": "solar:documents-minimalistic-bold"
-  },
-  {
-    "name": "solar:documents-minimalistic-bold-duotone"
-  },
-  {
-    "name": "solar:documents-minimalistic-broken"
-  },
-  {
-    "name": "solar:documents-minimalistic-linear"
-  },
-  {
-    "name": "solar:documents-minimalistic-line-duotone"
-  },
-  {
-    "name": "solar:documents-minimalistic-outline"
-  },
-  {
-    "name": "solar:documents-outline"
   },
   {
     "name": "solar:document-2-bold"
@@ -7456,10 +7532,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:document-2-broken"
   },
   {
-    "name": "solar:document-2-linear"
+    "name": "solar:document-2-line-duotone"
   },
   {
-    "name": "solar:document-2-line-duotone"
+    "name": "solar:document-2-linear"
   },
   {
     "name": "solar:document-2-outline"
@@ -7474,10 +7550,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:document-add-broken"
   },
   {
-    "name": "solar:document-add-linear"
+    "name": "solar:document-add-line-duotone"
   },
   {
-    "name": "solar:document-add-line-duotone"
+    "name": "solar:document-add-linear"
   },
   {
     "name": "solar:document-add-outline"
@@ -7492,10 +7568,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:document-broken"
   },
   {
-    "name": "solar:document-linear"
+    "name": "solar:document-line-duotone"
   },
   {
-    "name": "solar:document-line-duotone"
+    "name": "solar:document-linear"
   },
   {
     "name": "solar:document-medicine-bold"
@@ -7507,10 +7583,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:document-medicine-broken"
   },
   {
-    "name": "solar:document-medicine-linear"
+    "name": "solar:document-medicine-line-duotone"
   },
   {
-    "name": "solar:document-medicine-line-duotone"
+    "name": "solar:document-medicine-linear"
   },
   {
     "name": "solar:document-medicine-outline"
@@ -7528,13 +7604,49 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:document-text-broken"
   },
   {
-    "name": "solar:document-text-linear"
-  },
-  {
     "name": "solar:document-text-line-duotone"
   },
   {
+    "name": "solar:document-text-linear"
+  },
+  {
     "name": "solar:document-text-outline"
+  },
+  {
+    "name": "solar:documents-bold"
+  },
+  {
+    "name": "solar:documents-bold-duotone"
+  },
+  {
+    "name": "solar:documents-broken"
+  },
+  {
+    "name": "solar:documents-line-duotone"
+  },
+  {
+    "name": "solar:documents-linear"
+  },
+  {
+    "name": "solar:documents-minimalistic-bold"
+  },
+  {
+    "name": "solar:documents-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:documents-minimalistic-broken"
+  },
+  {
+    "name": "solar:documents-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:documents-minimalistic-linear"
+  },
+  {
+    "name": "solar:documents-minimalistic-outline"
+  },
+  {
+    "name": "solar:documents-outline"
   },
   {
     "name": "solar:dollar-bold"
@@ -7546,10 +7658,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:dollar-broken"
   },
   {
-    "name": "solar:dollar-linear"
+    "name": "solar:dollar-line-duotone"
   },
   {
-    "name": "solar:dollar-line-duotone"
+    "name": "solar:dollar-linear"
   },
   {
     "name": "solar:dollar-minimalistic-bold"
@@ -7561,10 +7673,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:dollar-minimalistic-broken"
   },
   {
-    "name": "solar:dollar-minimalistic-linear"
+    "name": "solar:dollar-minimalistic-line-duotone"
   },
   {
-    "name": "solar:dollar-minimalistic-line-duotone"
+    "name": "solar:dollar-minimalistic-linear"
   },
   {
     "name": "solar:dollar-minimalistic-outline"
@@ -7582,10 +7694,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:donut-bitten-broken"
   },
   {
-    "name": "solar:donut-bitten-linear"
+    "name": "solar:donut-bitten-line-duotone"
   },
   {
-    "name": "solar:donut-bitten-line-duotone"
+    "name": "solar:donut-bitten-linear"
   },
   {
     "name": "solar:donut-bitten-outline"
@@ -7600,10 +7712,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:donut-broken"
   },
   {
-    "name": "solar:donut-linear"
+    "name": "solar:donut-line-duotone"
   },
   {
-    "name": "solar:donut-line-duotone"
+    "name": "solar:donut-linear"
   },
   {
     "name": "solar:donut-outline"
@@ -7618,10 +7730,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:double-alt-arrow-down-broken"
   },
   {
-    "name": "solar:double-alt-arrow-down-linear"
+    "name": "solar:double-alt-arrow-down-line-duotone"
   },
   {
-    "name": "solar:double-alt-arrow-down-line-duotone"
+    "name": "solar:double-alt-arrow-down-linear"
   },
   {
     "name": "solar:double-alt-arrow-down-outline"
@@ -7636,10 +7748,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:double-alt-arrow-left-broken"
   },
   {
-    "name": "solar:double-alt-arrow-left-linear"
+    "name": "solar:double-alt-arrow-left-line-duotone"
   },
   {
-    "name": "solar:double-alt-arrow-left-line-duotone"
+    "name": "solar:double-alt-arrow-left-linear"
   },
   {
     "name": "solar:double-alt-arrow-left-outline"
@@ -7654,10 +7766,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:double-alt-arrow-right-broken"
   },
   {
-    "name": "solar:double-alt-arrow-right-linear"
+    "name": "solar:double-alt-arrow-right-line-duotone"
   },
   {
-    "name": "solar:double-alt-arrow-right-line-duotone"
+    "name": "solar:double-alt-arrow-right-linear"
   },
   {
     "name": "solar:double-alt-arrow-right-outline"
@@ -7672,10 +7784,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:double-alt-arrow-up-broken"
   },
   {
-    "name": "solar:double-alt-arrow-up-linear"
+    "name": "solar:double-alt-arrow-up-line-duotone"
   },
   {
-    "name": "solar:double-alt-arrow-up-line-duotone"
+    "name": "solar:double-alt-arrow-up-linear"
   },
   {
     "name": "solar:double-alt-arrow-up-outline"
@@ -7690,10 +7802,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:download-broken"
   },
   {
-    "name": "solar:download-linear"
+    "name": "solar:download-line-duotone"
   },
   {
-    "name": "solar:download-line-duotone"
+    "name": "solar:download-linear"
   },
   {
     "name": "solar:download-minimalistic-bold"
@@ -7705,10 +7817,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:download-minimalistic-broken"
   },
   {
-    "name": "solar:download-minimalistic-linear"
+    "name": "solar:download-minimalistic-line-duotone"
   },
   {
-    "name": "solar:download-minimalistic-line-duotone"
+    "name": "solar:download-minimalistic-linear"
   },
   {
     "name": "solar:download-minimalistic-outline"
@@ -7726,10 +7838,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:download-square-broken"
   },
   {
-    "name": "solar:download-square-linear"
+    "name": "solar:download-square-line-duotone"
   },
   {
-    "name": "solar:download-square-line-duotone"
+    "name": "solar:download-square-linear"
   },
   {
     "name": "solar:download-square-outline"
@@ -7744,10 +7856,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:download-twice-square-broken"
   },
   {
-    "name": "solar:download-twice-square-linear"
+    "name": "solar:download-twice-square-line-duotone"
   },
   {
-    "name": "solar:download-twice-square-line-duotone"
+    "name": "solar:download-twice-square-linear"
   },
   {
     "name": "solar:download-twice-square-outline"
@@ -7762,10 +7874,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:dropper-2-broken"
   },
   {
-    "name": "solar:dropper-2-linear"
+    "name": "solar:dropper-2-line-duotone"
   },
   {
-    "name": "solar:dropper-2-line-duotone"
+    "name": "solar:dropper-2-linear"
   },
   {
     "name": "solar:dropper-2-outline"
@@ -7780,10 +7892,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:dropper-3-broken"
   },
   {
-    "name": "solar:dropper-3-linear"
+    "name": "solar:dropper-3-line-duotone"
   },
   {
-    "name": "solar:dropper-3-line-duotone"
+    "name": "solar:dropper-3-linear"
   },
   {
     "name": "solar:dropper-3-outline"
@@ -7798,10 +7910,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:dropper-broken"
   },
   {
-    "name": "solar:dropper-linear"
+    "name": "solar:dropper-line-duotone"
   },
   {
-    "name": "solar:dropper-line-duotone"
+    "name": "solar:dropper-linear"
   },
   {
     "name": "solar:dropper-minimalistic-2-bold"
@@ -7813,10 +7925,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:dropper-minimalistic-2-broken"
   },
   {
-    "name": "solar:dropper-minimalistic-2-linear"
+    "name": "solar:dropper-minimalistic-2-line-duotone"
   },
   {
-    "name": "solar:dropper-minimalistic-2-line-duotone"
+    "name": "solar:dropper-minimalistic-2-linear"
   },
   {
     "name": "solar:dropper-minimalistic-2-outline"
@@ -7831,52 +7943,16 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:dropper-minimalistic-broken"
   },
   {
-    "name": "solar:dropper-minimalistic-linear"
+    "name": "solar:dropper-minimalistic-line-duotone"
   },
   {
-    "name": "solar:dropper-minimalistic-line-duotone"
+    "name": "solar:dropper-minimalistic-linear"
   },
   {
     "name": "solar:dropper-minimalistic-outline"
   },
   {
     "name": "solar:dropper-outline"
-  },
-  {
-    "name": "solar:dumbbells-2-bold"
-  },
-  {
-    "name": "solar:dumbbells-2-bold-duotone"
-  },
-  {
-    "name": "solar:dumbbells-2-broken"
-  },
-  {
-    "name": "solar:dumbbells-2-linear"
-  },
-  {
-    "name": "solar:dumbbells-2-line-duotone"
-  },
-  {
-    "name": "solar:dumbbells-2-outline"
-  },
-  {
-    "name": "solar:dumbbells-bold"
-  },
-  {
-    "name": "solar:dumbbells-bold-duotone"
-  },
-  {
-    "name": "solar:dumbbells-broken"
-  },
-  {
-    "name": "solar:dumbbells-linear"
-  },
-  {
-    "name": "solar:dumbbells-line-duotone"
-  },
-  {
-    "name": "solar:dumbbells-outline"
   },
   {
     "name": "solar:dumbbell-bold"
@@ -7897,10 +7973,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:dumbbell-large-broken"
   },
   {
-    "name": "solar:dumbbell-large-linear"
+    "name": "solar:dumbbell-large-line-duotone"
   },
   {
-    "name": "solar:dumbbell-large-line-duotone"
+    "name": "solar:dumbbell-large-linear"
   },
   {
     "name": "solar:dumbbell-large-minimalistic-bold"
@@ -7912,10 +7988,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:dumbbell-large-minimalistic-broken"
   },
   {
-    "name": "solar:dumbbell-large-minimalistic-linear"
+    "name": "solar:dumbbell-large-minimalistic-line-duotone"
   },
   {
-    "name": "solar:dumbbell-large-minimalistic-line-duotone"
+    "name": "solar:dumbbell-large-minimalistic-linear"
   },
   {
     "name": "solar:dumbbell-large-minimalistic-outline"
@@ -7924,10 +8000,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:dumbbell-large-outline"
   },
   {
-    "name": "solar:dumbbell-linear"
+    "name": "solar:dumbbell-line-duotone"
   },
   {
-    "name": "solar:dumbbell-line-duotone"
+    "name": "solar:dumbbell-linear"
   },
   {
     "name": "solar:dumbbell-outline"
@@ -7942,13 +8018,49 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:dumbbell-small-broken"
   },
   {
-    "name": "solar:dumbbell-small-linear"
-  },
-  {
     "name": "solar:dumbbell-small-line-duotone"
   },
   {
+    "name": "solar:dumbbell-small-linear"
+  },
+  {
     "name": "solar:dumbbell-small-outline"
+  },
+  {
+    "name": "solar:dumbbells-2-bold"
+  },
+  {
+    "name": "solar:dumbbells-2-bold-duotone"
+  },
+  {
+    "name": "solar:dumbbells-2-broken"
+  },
+  {
+    "name": "solar:dumbbells-2-line-duotone"
+  },
+  {
+    "name": "solar:dumbbells-2-linear"
+  },
+  {
+    "name": "solar:dumbbells-2-outline"
+  },
+  {
+    "name": "solar:dumbbells-bold"
+  },
+  {
+    "name": "solar:dumbbells-bold-duotone"
+  },
+  {
+    "name": "solar:dumbbells-broken"
+  },
+  {
+    "name": "solar:dumbbells-line-duotone"
+  },
+  {
+    "name": "solar:dumbbells-linear"
+  },
+  {
+    "name": "solar:dumbbells-outline"
   },
   {
     "name": "solar:earth-bold"
@@ -7960,10 +8072,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:earth-broken"
   },
   {
-    "name": "solar:earth-linear"
+    "name": "solar:earth-line-duotone"
   },
   {
-    "name": "solar:earth-line-duotone"
+    "name": "solar:earth-linear"
   },
   {
     "name": "solar:earth-outline"
@@ -7978,10 +8090,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:electric-refueling-broken"
   },
   {
-    "name": "solar:electric-refueling-linear"
+    "name": "solar:electric-refueling-line-duotone"
   },
   {
-    "name": "solar:electric-refueling-line-duotone"
+    "name": "solar:electric-refueling-linear"
   },
   {
     "name": "solar:electric-refueling-outline"
@@ -7996,10 +8108,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:emoji-funny-circle-broken"
   },
   {
-    "name": "solar:emoji-funny-circle-linear"
+    "name": "solar:emoji-funny-circle-line-duotone"
   },
   {
-    "name": "solar:emoji-funny-circle-line-duotone"
+    "name": "solar:emoji-funny-circle-linear"
   },
   {
     "name": "solar:emoji-funny-circle-outline"
@@ -8014,10 +8126,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:emoji-funny-square-broken"
   },
   {
-    "name": "solar:emoji-funny-square-linear"
+    "name": "solar:emoji-funny-square-line-duotone"
   },
   {
-    "name": "solar:emoji-funny-square-line-duotone"
+    "name": "solar:emoji-funny-square-linear"
   },
   {
     "name": "solar:emoji-funny-square-outline"
@@ -8032,10 +8144,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:end-call-broken"
   },
   {
-    "name": "solar:end-call-linear"
+    "name": "solar:end-call-line-duotone"
   },
   {
-    "name": "solar:end-call-line-duotone"
+    "name": "solar:end-call-linear"
   },
   {
     "name": "solar:end-call-outline"
@@ -8050,10 +8162,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:end-call-rounded-broken"
   },
   {
-    "name": "solar:end-call-rounded-linear"
+    "name": "solar:end-call-rounded-line-duotone"
   },
   {
-    "name": "solar:end-call-rounded-line-duotone"
+    "name": "solar:end-call-rounded-linear"
   },
   {
     "name": "solar:end-call-rounded-outline"
@@ -8077,19 +8189,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:eraser-circle-broken"
   },
   {
-    "name": "solar:eraser-circle-linear"
+    "name": "solar:eraser-circle-line-duotone"
   },
   {
-    "name": "solar:eraser-circle-line-duotone"
+    "name": "solar:eraser-circle-linear"
   },
   {
     "name": "solar:eraser-circle-outline"
   },
   {
-    "name": "solar:eraser-linear"
+    "name": "solar:eraser-line-duotone"
   },
   {
-    "name": "solar:eraser-line-duotone"
+    "name": "solar:eraser-linear"
   },
   {
     "name": "solar:eraser-outline"
@@ -8104,10 +8216,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:eraser-square-broken"
   },
   {
-    "name": "solar:eraser-square-linear"
+    "name": "solar:eraser-square-line-duotone"
   },
   {
-    "name": "solar:eraser-square-line-duotone"
+    "name": "solar:eraser-square-linear"
   },
   {
     "name": "solar:eraser-square-outline"
@@ -8122,10 +8234,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:euro-broken"
   },
   {
-    "name": "solar:euro-linear"
+    "name": "solar:euro-line-duotone"
   },
   {
-    "name": "solar:euro-line-duotone"
+    "name": "solar:euro-linear"
   },
   {
     "name": "solar:euro-outline"
@@ -8140,10 +8252,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:exclamation-mark-broken"
   },
   {
-    "name": "solar:exclamation-mark-linear"
+    "name": "solar:exclamation-mark-line-duotone"
   },
   {
-    "name": "solar:exclamation-mark-line-duotone"
+    "name": "solar:exclamation-mark-linear"
   },
   {
     "name": "solar:exclamation-mark-outline"
@@ -8158,10 +8270,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:exit-broken"
   },
   {
-    "name": "solar:exit-linear"
+    "name": "solar:exit-line-duotone"
   },
   {
-    "name": "solar:exit-line-duotone"
+    "name": "solar:exit-linear"
   },
   {
     "name": "solar:exit-outline"
@@ -8176,10 +8288,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:explicit-broken"
   },
   {
-    "name": "solar:explicit-linear"
+    "name": "solar:explicit-line-duotone"
   },
   {
-    "name": "solar:explicit-line-duotone"
+    "name": "solar:explicit-linear"
   },
   {
     "name": "solar:explicit-outline"
@@ -8194,10 +8306,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:export-broken"
   },
   {
-    "name": "solar:export-linear"
+    "name": "solar:export-line-duotone"
   },
   {
-    "name": "solar:export-line-duotone"
+    "name": "solar:export-linear"
   },
   {
     "name": "solar:export-outline"
@@ -8212,10 +8324,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:expressionless-circle-broken"
   },
   {
-    "name": "solar:expressionless-circle-linear"
+    "name": "solar:expressionless-circle-line-duotone"
   },
   {
-    "name": "solar:expressionless-circle-line-duotone"
+    "name": "solar:expressionless-circle-linear"
   },
   {
     "name": "solar:expressionless-circle-outline"
@@ -8230,10 +8342,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:expressionless-square-broken"
   },
   {
-    "name": "solar:expressionless-square-linear"
+    "name": "solar:expressionless-square-line-duotone"
   },
   {
-    "name": "solar:expressionless-square-line-duotone"
+    "name": "solar:expressionless-square-linear"
   },
   {
     "name": "solar:expressionless-square-outline"
@@ -8257,19 +8369,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:eye-closed-broken"
   },
   {
-    "name": "solar:eye-closed-linear"
+    "name": "solar:eye-closed-line-duotone"
   },
   {
-    "name": "solar:eye-closed-line-duotone"
+    "name": "solar:eye-closed-linear"
   },
   {
     "name": "solar:eye-closed-outline"
   },
   {
-    "name": "solar:eye-linear"
+    "name": "solar:eye-line-duotone"
   },
   {
-    "name": "solar:eye-line-duotone"
+    "name": "solar:eye-linear"
   },
   {
     "name": "solar:eye-outline"
@@ -8284,49 +8396,13 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:eye-scan-broken"
   },
   {
-    "name": "solar:eye-scan-linear"
-  },
-  {
     "name": "solar:eye-scan-line-duotone"
   },
   {
+    "name": "solar:eye-scan-linear"
+  },
+  {
     "name": "solar:eye-scan-outline"
-  },
-  {
-    "name": "solar:facemask-circle-bold"
-  },
-  {
-    "name": "solar:facemask-circle-bold-duotone"
-  },
-  {
-    "name": "solar:facemask-circle-broken"
-  },
-  {
-    "name": "solar:facemask-circle-linear"
-  },
-  {
-    "name": "solar:facemask-circle-line-duotone"
-  },
-  {
-    "name": "solar:facemask-circle-outline"
-  },
-  {
-    "name": "solar:facemask-square-bold"
-  },
-  {
-    "name": "solar:facemask-square-bold-duotone"
-  },
-  {
-    "name": "solar:facemask-square-broken"
-  },
-  {
-    "name": "solar:facemask-square-linear"
-  },
-  {
-    "name": "solar:facemask-square-line-duotone"
-  },
-  {
-    "name": "solar:facemask-square-outline"
   },
   {
     "name": "solar:face-scan-circle-bold"
@@ -8338,10 +8414,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:face-scan-circle-broken"
   },
   {
-    "name": "solar:face-scan-circle-linear"
+    "name": "solar:face-scan-circle-line-duotone"
   },
   {
-    "name": "solar:face-scan-circle-line-duotone"
+    "name": "solar:face-scan-circle-linear"
   },
   {
     "name": "solar:face-scan-circle-outline"
@@ -8356,13 +8432,49 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:face-scan-square-broken"
   },
   {
-    "name": "solar:face-scan-square-linear"
-  },
-  {
     "name": "solar:face-scan-square-line-duotone"
   },
   {
+    "name": "solar:face-scan-square-linear"
+  },
+  {
     "name": "solar:face-scan-square-outline"
+  },
+  {
+    "name": "solar:facemask-circle-bold"
+  },
+  {
+    "name": "solar:facemask-circle-bold-duotone"
+  },
+  {
+    "name": "solar:facemask-circle-broken"
+  },
+  {
+    "name": "solar:facemask-circle-line-duotone"
+  },
+  {
+    "name": "solar:facemask-circle-linear"
+  },
+  {
+    "name": "solar:facemask-circle-outline"
+  },
+  {
+    "name": "solar:facemask-square-bold"
+  },
+  {
+    "name": "solar:facemask-square-bold-duotone"
+  },
+  {
+    "name": "solar:facemask-square-broken"
+  },
+  {
+    "name": "solar:facemask-square-line-duotone"
+  },
+  {
+    "name": "solar:facemask-square-linear"
+  },
+  {
+    "name": "solar:facemask-square-outline"
   },
   {
     "name": "solar:feed-bold"
@@ -8374,10 +8486,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:feed-broken"
   },
   {
-    "name": "solar:feed-linear"
+    "name": "solar:feed-line-duotone"
   },
   {
-    "name": "solar:feed-line-duotone"
+    "name": "solar:feed-linear"
   },
   {
     "name": "solar:feed-outline"
@@ -8392,10 +8504,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:ferris-wheel-broken"
   },
   {
-    "name": "solar:ferris-wheel-linear"
+    "name": "solar:ferris-wheel-line-duotone"
   },
   {
-    "name": "solar:ferris-wheel-line-duotone"
+    "name": "solar:ferris-wheel-linear"
   },
   {
     "name": "solar:ferris-wheel-outline"
@@ -8419,19 +8531,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:figma-file-broken"
   },
   {
-    "name": "solar:figma-file-linear"
+    "name": "solar:figma-file-line-duotone"
   },
   {
-    "name": "solar:figma-file-line-duotone"
+    "name": "solar:figma-file-linear"
   },
   {
     "name": "solar:figma-file-outline"
   },
   {
-    "name": "solar:figma-linear"
+    "name": "solar:figma-line-duotone"
   },
   {
-    "name": "solar:figma-line-duotone"
+    "name": "solar:figma-linear"
   },
   {
     "name": "solar:figma-outline"
@@ -8446,10 +8558,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-add-broken"
   },
   {
-    "name": "solar:file-add-linear"
+    "name": "solar:file-add-line-duotone"
   },
   {
-    "name": "solar:file-add-line-duotone"
+    "name": "solar:file-add-linear"
   },
   {
     "name": "solar:file-add-outline"
@@ -8464,10 +8576,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-audio-broken"
   },
   {
-    "name": "solar:file-audio-linear"
+    "name": "solar:file-audio-line-duotone"
   },
   {
-    "name": "solar:file-audio-line-duotone"
+    "name": "solar:file-audio-linear"
   },
   {
     "name": "solar:file-audio-outline"
@@ -8482,10 +8594,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-badge-broken"
   },
   {
-    "name": "solar:file-badge-linear"
+    "name": "solar:file-badge-line-duotone"
   },
   {
-    "name": "solar:file-badge-line-duotone"
+    "name": "solar:file-badge-linear"
   },
   {
     "name": "solar:file-badge-outline"
@@ -8506,10 +8618,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-braces-broken"
   },
   {
-    "name": "solar:file-braces-linear"
+    "name": "solar:file-braces-line-duotone"
   },
   {
-    "name": "solar:file-braces-line-duotone"
+    "name": "solar:file-braces-linear"
   },
   {
     "name": "solar:file-braces-outline"
@@ -8527,10 +8639,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-chart-2-broken"
   },
   {
-    "name": "solar:file-chart-2-linear"
+    "name": "solar:file-chart-2-line-duotone"
   },
   {
-    "name": "solar:file-chart-2-line-duotone"
+    "name": "solar:file-chart-2-linear"
   },
   {
     "name": "solar:file-chart-2-outline"
@@ -8545,10 +8657,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-chart-broken"
   },
   {
-    "name": "solar:file-chart-linear"
+    "name": "solar:file-chart-line-duotone"
   },
   {
-    "name": "solar:file-chart-line-duotone"
+    "name": "solar:file-chart-linear"
   },
   {
     "name": "solar:file-chart-outline"
@@ -8563,10 +8675,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-check-broken"
   },
   {
-    "name": "solar:file-check-linear"
+    "name": "solar:file-check-line-duotone"
   },
   {
-    "name": "solar:file-check-line-duotone"
+    "name": "solar:file-check-linear"
   },
   {
     "name": "solar:file-check-outline"
@@ -8581,10 +8693,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-cloud-broken"
   },
   {
-    "name": "solar:file-cloud-linear"
+    "name": "solar:file-cloud-line-duotone"
   },
   {
-    "name": "solar:file-cloud-line-duotone"
+    "name": "solar:file-cloud-linear"
   },
   {
     "name": "solar:file-cloud-outline"
@@ -8599,10 +8711,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-code-broken"
   },
   {
-    "name": "solar:file-code-linear"
+    "name": "solar:file-code-line-duotone"
   },
   {
-    "name": "solar:file-code-line-duotone"
+    "name": "solar:file-code-linear"
   },
   {
     "name": "solar:file-code-outline"
@@ -8617,10 +8729,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-cog-broken"
   },
   {
-    "name": "solar:file-cog-linear"
+    "name": "solar:file-cog-line-duotone"
   },
   {
-    "name": "solar:file-cog-line-duotone"
+    "name": "solar:file-cog-linear"
   },
   {
     "name": "solar:file-cog-outline"
@@ -8635,10 +8747,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-corrupted-broken"
   },
   {
-    "name": "solar:file-corrupted-linear"
+    "name": "solar:file-corrupted-line-duotone"
   },
   {
-    "name": "solar:file-corrupted-line-duotone"
+    "name": "solar:file-corrupted-linear"
   },
   {
     "name": "solar:file-corrupted-outline"
@@ -8653,10 +8765,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-download-broken"
   },
   {
-    "name": "solar:file-download-linear"
+    "name": "solar:file-download-line-duotone"
   },
   {
-    "name": "solar:file-download-line-duotone"
+    "name": "solar:file-download-linear"
   },
   {
     "name": "solar:file-download-outline"
@@ -8671,13 +8783,16 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-favorite-broken"
   },
   {
-    "name": "solar:file-favorite-linear"
-  },
-  {
     "name": "solar:file-favorite-line-duotone"
   },
   {
-    "name": "solar:file-favorite-outline"
+    "name": "solar:file-favorite-linear"
+  },
+  {
+    "name": "solar:file-favorite-outline",
+    "keywords": [
+      "file-favourite-outline"
+    ]
   },
   {
     "name": "solar:file-favourite-bold"
@@ -8689,10 +8804,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-favourite-broken"
   },
   {
-    "name": "solar:file-favourite-linear"
+    "name": "solar:file-favourite-line-duotone"
   },
   {
-    "name": "solar:file-favourite-line-duotone"
+    "name": "solar:file-favourite-linear"
   },
   {
     "name": "solar:file-figma-bold"
@@ -8704,10 +8819,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-figma-broken"
   },
   {
-    "name": "solar:file-figma-linear"
+    "name": "solar:file-figma-line-duotone"
   },
   {
-    "name": "solar:file-figma-line-duotone"
+    "name": "solar:file-figma-linear"
   },
   {
     "name": "solar:file-figma-outline"
@@ -8722,10 +8837,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-image-broken"
   },
   {
-    "name": "solar:file-image-linear"
+    "name": "solar:file-image-line-duotone"
   },
   {
-    "name": "solar:file-image-line-duotone"
+    "name": "solar:file-image-linear"
   },
   {
     "name": "solar:file-image-outline"
@@ -8740,19 +8855,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-left-broken"
   },
   {
-    "name": "solar:file-left-linear"
+    "name": "solar:file-left-line-duotone"
   },
   {
-    "name": "solar:file-left-line-duotone"
+    "name": "solar:file-left-linear"
   },
   {
     "name": "solar:file-left-outline"
   },
   {
-    "name": "solar:file-linear"
+    "name": "solar:file-line-duotone"
   },
   {
-    "name": "solar:file-line-duotone"
+    "name": "solar:file-linear"
   },
   {
     "name": "solar:file-lock-bold"
@@ -8764,10 +8879,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-lock-broken"
   },
   {
-    "name": "solar:file-lock-linear"
+    "name": "solar:file-lock-line-duotone"
   },
   {
-    "name": "solar:file-lock-line-duotone"
+    "name": "solar:file-lock-linear"
   },
   {
     "name": "solar:file-lock-outline"
@@ -8782,10 +8897,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-minus-broken"
   },
   {
-    "name": "solar:file-minus-linear"
+    "name": "solar:file-minus-line-duotone"
   },
   {
-    "name": "solar:file-minus-line-duotone"
+    "name": "solar:file-minus-linear"
   },
   {
     "name": "solar:file-minus-outline"
@@ -8803,10 +8918,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-pen-broken"
   },
   {
-    "name": "solar:file-pen-linear"
+    "name": "solar:file-pen-line-duotone"
   },
   {
-    "name": "solar:file-pen-line-duotone"
+    "name": "solar:file-pen-linear"
   },
   {
     "name": "solar:file-pen-outline"
@@ -8821,10 +8936,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-play-broken"
   },
   {
-    "name": "solar:file-play-linear"
+    "name": "solar:file-play-line-duotone"
   },
   {
-    "name": "solar:file-play-line-duotone"
+    "name": "solar:file-play-linear"
   },
   {
     "name": "solar:file-play-outline"
@@ -8839,10 +8954,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-question-mark-broken"
   },
   {
-    "name": "solar:file-question-mark-linear"
+    "name": "solar:file-question-mark-line-duotone"
   },
   {
-    "name": "solar:file-question-mark-line-duotone"
+    "name": "solar:file-question-mark-linear"
   },
   {
     "name": "solar:file-question-mark-outline"
@@ -8857,10 +8972,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-remove-broken"
   },
   {
-    "name": "solar:file-remove-linear"
+    "name": "solar:file-remove-line-duotone"
   },
   {
-    "name": "solar:file-remove-line-duotone"
+    "name": "solar:file-remove-linear"
   },
   {
     "name": "solar:file-remove-outline"
@@ -8875,10 +8990,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-right-broken"
   },
   {
-    "name": "solar:file-right-linear"
+    "name": "solar:file-right-line-duotone"
   },
   {
-    "name": "solar:file-right-line-duotone"
+    "name": "solar:file-right-linear"
   },
   {
     "name": "solar:file-right-outline"
@@ -8893,10 +9008,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-search-broken"
   },
   {
-    "name": "solar:file-search-linear"
+    "name": "solar:file-search-line-duotone"
   },
   {
-    "name": "solar:file-search-line-duotone"
+    "name": "solar:file-search-linear"
   },
   {
     "name": "solar:file-search-outline"
@@ -8911,10 +9026,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-send-broken"
   },
   {
-    "name": "solar:file-send-linear"
+    "name": "solar:file-send-line-duotone"
   },
   {
-    "name": "solar:file-send-line-duotone"
+    "name": "solar:file-send-linear"
   },
   {
     "name": "solar:file-send-outline"
@@ -8929,10 +9044,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-signal-broken"
   },
   {
-    "name": "solar:file-signal-linear"
+    "name": "solar:file-signal-line-duotone"
   },
   {
-    "name": "solar:file-signal-line-duotone"
+    "name": "solar:file-signal-linear"
   },
   {
     "name": "solar:file-signal-outline"
@@ -8947,10 +9062,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-sliders-broken"
   },
   {
-    "name": "solar:file-sliders-linear"
+    "name": "solar:file-sliders-line-duotone"
   },
   {
-    "name": "solar:file-sliders-line-duotone"
+    "name": "solar:file-sliders-linear"
   },
   {
     "name": "solar:file-sliders-outline"
@@ -8965,10 +9080,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-smile-broken"
   },
   {
-    "name": "solar:file-smile-linear"
+    "name": "solar:file-smile-line-duotone"
   },
   {
-    "name": "solar:file-smile-line-duotone"
+    "name": "solar:file-smile-linear"
   },
   {
     "name": "solar:file-smile-outline"
@@ -8983,10 +9098,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-spreadsheet-broken"
   },
   {
-    "name": "solar:file-spreadsheet-linear"
+    "name": "solar:file-spreadsheet-line-duotone"
   },
   {
-    "name": "solar:file-spreadsheet-line-duotone"
+    "name": "solar:file-spreadsheet-linear"
   },
   {
     "name": "solar:file-spreadsheet-outline"
@@ -9001,10 +9116,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-stack-broken"
   },
   {
-    "name": "solar:file-stack-linear"
+    "name": "solar:file-stack-line-duotone"
   },
   {
-    "name": "solar:file-stack-line-duotone"
+    "name": "solar:file-stack-linear"
   },
   {
     "name": "solar:file-stack-outline"
@@ -9019,10 +9134,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-terminal-broken"
   },
   {
-    "name": "solar:file-terminal-linear"
+    "name": "solar:file-terminal-line-duotone"
   },
   {
-    "name": "solar:file-terminal-line-duotone"
+    "name": "solar:file-terminal-linear"
   },
   {
     "name": "solar:file-terminal-outline"
@@ -9037,10 +9152,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-text-broken"
   },
   {
-    "name": "solar:file-text-linear"
+    "name": "solar:file-text-line-duotone"
   },
   {
-    "name": "solar:file-text-line-duotone"
+    "name": "solar:file-text-linear"
   },
   {
     "name": "solar:file-text-outline"
@@ -9055,10 +9170,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-type-broken"
   },
   {
-    "name": "solar:file-type-linear"
+    "name": "solar:file-type-line-duotone"
   },
   {
-    "name": "solar:file-type-line-duotone"
+    "name": "solar:file-type-linear"
   },
   {
     "name": "solar:file-type-outline"
@@ -9073,10 +9188,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-user-broken"
   },
   {
-    "name": "solar:file-user-linear"
+    "name": "solar:file-user-line-duotone"
   },
   {
-    "name": "solar:file-user-line-duotone"
+    "name": "solar:file-user-linear"
   },
   {
     "name": "solar:file-user-outline"
@@ -9091,10 +9206,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-video-camera-broken"
   },
   {
-    "name": "solar:file-video-camera-linear"
+    "name": "solar:file-video-camera-line-duotone"
   },
   {
-    "name": "solar:file-video-camera-line-duotone"
+    "name": "solar:file-video-camera-linear"
   },
   {
     "name": "solar:file-video-camera-outline"
@@ -9109,10 +9224,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-warning-broken"
   },
   {
-    "name": "solar:file-warning-linear"
+    "name": "solar:file-warning-line-duotone"
   },
   {
-    "name": "solar:file-warning-line-duotone"
+    "name": "solar:file-warning-linear"
   },
   {
     "name": "solar:file-warning-outline"
@@ -9127,31 +9242,16 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:file-zip-broken"
   },
   {
-    "name": "solar:file-zip-linear"
+    "name": "solar:file-zip-line-duotone"
   },
   {
-    "name": "solar:file-zip-line-duotone"
+    "name": "solar:file-zip-linear"
   },
   {
     "name": "solar:file-zip-outline"
   },
   {
-    "name": "solar:filters-bold"
-  },
-  {
-    "name": "solar:filters-bold-duotone"
-  },
-  {
-    "name": "solar:filters-broken"
-  },
-  {
-    "name": "solar:filters-linear"
-  },
-  {
-    "name": "solar:filters-line-duotone"
-  },
-  {
-    "name": "solar:filters-outline"
+    "name": "solar:files.icons"
   },
   {
     "name": "solar:filter-bold"
@@ -9172,22 +9272,40 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:filter-close-broken"
   },
   {
-    "name": "solar:filter-close-linear"
+    "name": "solar:filter-close-line-duotone"
   },
   {
-    "name": "solar:filter-close-line-duotone"
+    "name": "solar:filter-close-linear"
   },
   {
     "name": "solar:filter-close-outline"
   },
   {
-    "name": "solar:filter-linear"
-  },
-  {
     "name": "solar:filter-line-duotone"
   },
   {
+    "name": "solar:filter-linear"
+  },
+  {
     "name": "solar:filter-outline"
+  },
+  {
+    "name": "solar:filters-bold"
+  },
+  {
+    "name": "solar:filters-bold-duotone"
+  },
+  {
+    "name": "solar:filters-broken"
+  },
+  {
+    "name": "solar:filters-line-duotone"
+  },
+  {
+    "name": "solar:filters-linear"
+  },
+  {
+    "name": "solar:filters-outline"
   },
   {
     "name": "solar:fire-bold"
@@ -9199,10 +9317,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:fire-broken"
   },
   {
-    "name": "solar:fire-linear"
+    "name": "solar:fire-line-duotone"
   },
   {
-    "name": "solar:fire-line-duotone"
+    "name": "solar:fire-linear"
   },
   {
     "name": "solar:fire-minimalistic-bold"
@@ -9214,10 +9332,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:fire-minimalistic-broken"
   },
   {
-    "name": "solar:fire-minimalistic-linear"
+    "name": "solar:fire-minimalistic-line-duotone"
   },
   {
-    "name": "solar:fire-minimalistic-line-duotone"
+    "name": "solar:fire-minimalistic-linear"
   },
   {
     "name": "solar:fire-minimalistic-outline"
@@ -9235,10 +9353,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:fire-square-broken"
   },
   {
-    "name": "solar:fire-square-linear"
+    "name": "solar:fire-square-line-duotone"
   },
   {
-    "name": "solar:fire-square-line-duotone"
+    "name": "solar:fire-square-linear"
   },
   {
     "name": "solar:fire-square-outline"
@@ -9253,10 +9371,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:flag-2-broken"
   },
   {
-    "name": "solar:flag-2-linear"
+    "name": "solar:flag-2-line-duotone"
   },
   {
-    "name": "solar:flag-2-line-duotone"
+    "name": "solar:flag-2-linear"
   },
   {
     "name": "solar:flag-2-outline"
@@ -9271,10 +9389,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:flag-broken"
   },
   {
-    "name": "solar:flag-linear"
+    "name": "solar:flag-line-duotone"
   },
   {
-    "name": "solar:flag-line-duotone"
+    "name": "solar:flag-linear"
   },
   {
     "name": "solar:flag-outline"
@@ -9289,49 +9407,13 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:flame-broken"
   },
   {
-    "name": "solar:flame-linear"
-  },
-  {
     "name": "solar:flame-line-duotone"
   },
   {
+    "name": "solar:flame-linear"
+  },
+  {
     "name": "solar:flame-outline"
-  },
-  {
-    "name": "solar:flashlight-bold"
-  },
-  {
-    "name": "solar:flashlight-bold-duotone"
-  },
-  {
-    "name": "solar:flashlight-broken"
-  },
-  {
-    "name": "solar:flashlight-linear"
-  },
-  {
-    "name": "solar:flashlight-line-duotone"
-  },
-  {
-    "name": "solar:flashlight-on-bold"
-  },
-  {
-    "name": "solar:flashlight-on-bold-duotone"
-  },
-  {
-    "name": "solar:flashlight-on-broken"
-  },
-  {
-    "name": "solar:flashlight-on-linear"
-  },
-  {
-    "name": "solar:flashlight-on-line-duotone"
-  },
-  {
-    "name": "solar:flashlight-on-outline"
-  },
-  {
-    "name": "solar:flashlight-outline"
   },
   {
     "name": "solar:flash-drive-bold"
@@ -9343,13 +9425,49 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:flash-drive-broken"
   },
   {
-    "name": "solar:flash-drive-linear"
-  },
-  {
     "name": "solar:flash-drive-line-duotone"
   },
   {
+    "name": "solar:flash-drive-linear"
+  },
+  {
     "name": "solar:flash-drive-outline"
+  },
+  {
+    "name": "solar:flashlight-bold"
+  },
+  {
+    "name": "solar:flashlight-bold-duotone"
+  },
+  {
+    "name": "solar:flashlight-broken"
+  },
+  {
+    "name": "solar:flashlight-line-duotone"
+  },
+  {
+    "name": "solar:flashlight-linear"
+  },
+  {
+    "name": "solar:flashlight-on-bold"
+  },
+  {
+    "name": "solar:flashlight-on-bold-duotone"
+  },
+  {
+    "name": "solar:flashlight-on-broken"
+  },
+  {
+    "name": "solar:flashlight-on-line-duotone"
+  },
+  {
+    "name": "solar:flashlight-on-linear"
+  },
+  {
+    "name": "solar:flashlight-on-outline"
+  },
+  {
+    "name": "solar:flashlight-outline"
   },
   {
     "name": "solar:flip-horizontal-bold"
@@ -9361,10 +9479,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:flip-horizontal-broken"
   },
   {
-    "name": "solar:flip-horizontal-linear"
+    "name": "solar:flip-horizontal-line-duotone"
   },
   {
-    "name": "solar:flip-horizontal-line-duotone"
+    "name": "solar:flip-horizontal-linear"
   },
   {
     "name": "solar:flip-horizontal-outline"
@@ -9379,10 +9497,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:flip-vertical-broken"
   },
   {
-    "name": "solar:flip-vertical-linear"
+    "name": "solar:flip-vertical-line-duotone"
   },
   {
-    "name": "solar:flip-vertical-line-duotone"
+    "name": "solar:flip-vertical-linear"
   },
   {
     "name": "solar:flip-vertical-outline"
@@ -9397,10 +9515,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:floor-lamp-broken"
   },
   {
-    "name": "solar:floor-lamp-linear"
+    "name": "solar:floor-lamp-line-duotone"
   },
   {
-    "name": "solar:floor-lamp-line-duotone"
+    "name": "solar:floor-lamp-linear"
   },
   {
     "name": "solar:floor-lamp-minimalistic-bold"
@@ -9412,10 +9530,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:floor-lamp-minimalistic-broken"
   },
   {
-    "name": "solar:floor-lamp-minimalistic-linear"
+    "name": "solar:floor-lamp-minimalistic-line-duotone"
   },
   {
-    "name": "solar:floor-lamp-minimalistic-line-duotone"
+    "name": "solar:floor-lamp-minimalistic-linear"
   },
   {
     "name": "solar:floor-lamp-minimalistic-outline"
@@ -9433,31 +9551,13 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:fog-broken"
   },
   {
-    "name": "solar:fog-linear"
-  },
-  {
     "name": "solar:fog-line-duotone"
   },
   {
+    "name": "solar:fog-linear"
+  },
+  {
     "name": "solar:fog-outline"
-  },
-  {
-    "name": "solar:folders-bold"
-  },
-  {
-    "name": "solar:folders-bold-duotone"
-  },
-  {
-    "name": "solar:folders-broken"
-  },
-  {
-    "name": "solar:folders-linear"
-  },
-  {
-    "name": "solar:folders-line-duotone"
-  },
-  {
-    "name": "solar:folders-outline"
   },
   {
     "name": "solar:folder-2-bold"
@@ -9469,10 +9569,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:folder-2-broken"
   },
   {
-    "name": "solar:folder-2-linear"
+    "name": "solar:folder-2-line-duotone"
   },
   {
-    "name": "solar:folder-2-line-duotone"
+    "name": "solar:folder-2-linear"
   },
   {
     "name": "solar:folder-2-outline"
@@ -9496,10 +9596,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:folder-check-broken"
   },
   {
-    "name": "solar:folder-check-linear"
+    "name": "solar:folder-check-line-duotone"
   },
   {
-    "name": "solar:folder-check-line-duotone"
+    "name": "solar:folder-check-linear"
   },
   {
     "name": "solar:folder-check-outline"
@@ -9514,10 +9614,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:folder-clock-broken"
   },
   {
-    "name": "solar:folder-clock-linear"
+    "name": "solar:folder-clock-line-duotone"
   },
   {
-    "name": "solar:folder-clock-line-duotone"
+    "name": "solar:folder-clock-linear"
   },
   {
     "name": "solar:folder-clock-outline"
@@ -9532,10 +9632,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:folder-cloud-broken"
   },
   {
-    "name": "solar:folder-cloud-linear"
+    "name": "solar:folder-cloud-line-duotone"
   },
   {
-    "name": "solar:folder-cloud-line-duotone"
+    "name": "solar:folder-cloud-linear"
   },
   {
     "name": "solar:folder-cloud-outline"
@@ -9550,10 +9650,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:folder-code-broken"
   },
   {
-    "name": "solar:folder-code-linear"
+    "name": "solar:folder-code-line-duotone"
   },
   {
-    "name": "solar:folder-code-line-duotone"
+    "name": "solar:folder-code-linear"
   },
   {
     "name": "solar:folder-code-outline"
@@ -9568,10 +9668,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:folder-cog-broken"
   },
   {
-    "name": "solar:folder-cog-linear"
+    "name": "solar:folder-cog-line-duotone"
   },
   {
-    "name": "solar:folder-cog-line-duotone"
+    "name": "solar:folder-cog-linear"
   },
   {
     "name": "solar:folder-cog-outline"
@@ -9586,10 +9686,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:folder-dot-broken"
   },
   {
-    "name": "solar:folder-dot-linear"
+    "name": "solar:folder-dot-line-duotone"
   },
   {
-    "name": "solar:folder-dot-line-duotone"
+    "name": "solar:folder-dot-linear"
   },
   {
     "name": "solar:folder-dot-open-bold"
@@ -9601,10 +9701,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:folder-dot-open-broken"
   },
   {
-    "name": "solar:folder-dot-open-linear"
+    "name": "solar:folder-dot-open-line-duotone"
   },
   {
-    "name": "solar:folder-dot-open-line-duotone"
+    "name": "solar:folder-dot-open-linear"
   },
   {
     "name": "solar:folder-dot-open-outline"
@@ -9622,10 +9722,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:folder-down-broken"
   },
   {
-    "name": "solar:folder-down-linear"
+    "name": "solar:folder-down-line-duotone"
   },
   {
-    "name": "solar:folder-down-line-duotone"
+    "name": "solar:folder-down-linear"
   },
   {
     "name": "solar:folder-down-outline"
@@ -9640,10 +9740,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:folder-error-broken"
   },
   {
-    "name": "solar:folder-error-linear"
+    "name": "solar:folder-error-line-duotone"
   },
   {
-    "name": "solar:folder-error-line-duotone"
+    "name": "solar:folder-error-linear"
   },
   {
     "name": "solar:folder-error-outline"
@@ -9655,34 +9755,61 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:folder-favorite-bookmark-bold-duotone"
   },
   {
-    "name": "solar:folder-favorite-bookmark-broken"
+    "name": "solar:folder-favorite-bookmark-broken",
+    "keywords": [
+      "folder-favourite-bookmark-broken"
+    ]
   },
   {
-    "name": "solar:folder-favorite-bookmark-linear"
+    "name": "solar:folder-favorite-bookmark-line-duotone",
+    "keywords": [
+      "folder-favourite-bookmark-line-duotone"
+    ]
   },
   {
-    "name": "solar:folder-favorite-bookmark-line-duotone"
+    "name": "solar:folder-favorite-bookmark-linear",
+    "keywords": [
+      "folder-favourite-bookmark-linear"
+    ]
   },
   {
-    "name": "solar:folder-favorite-bookmark-outline"
+    "name": "solar:folder-favorite-bookmark-outline",
+    "keywords": [
+      "folder-favourite-bookmark-outline"
+    ]
   },
   {
-    "name": "solar:folder-favorite-star-bold"
+    "name": "solar:folder-favorite-star-bold",
+    "keywords": [
+      "folder-favourite-star-bold"
+    ]
   },
   {
     "name": "solar:folder-favorite-star-bold-duotone"
   },
   {
-    "name": "solar:folder-favorite-star-broken"
+    "name": "solar:folder-favorite-star-broken",
+    "keywords": [
+      "folder-favourite-star-broken"
+    ]
   },
   {
-    "name": "solar:folder-favorite-star-linear"
+    "name": "solar:folder-favorite-star-line-duotone",
+    "keywords": [
+      "folder-favourite-star-line-duotone"
+    ]
   },
   {
-    "name": "solar:folder-favorite-star-line-duotone"
+    "name": "solar:folder-favorite-star-linear",
+    "keywords": [
+      "folder-favourite-star-linear"
+    ]
   },
   {
-    "name": "solar:folder-favorite-star-outline"
+    "name": "solar:folder-favorite-star-outline",
+    "keywords": [
+      "folder-favourite-star-outline"
+    ]
   },
   {
     "name": "solar:folder-favourite-bookmark-bold"
@@ -9703,10 +9830,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:folder-git-broken"
   },
   {
-    "name": "solar:folder-git-linear"
+    "name": "solar:folder-git-line-duotone"
   },
   {
-    "name": "solar:folder-git-line-duotone"
+    "name": "solar:folder-git-linear"
   },
   {
     "name": "solar:folder-git-outline"
@@ -9721,19 +9848,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:folder-kanban-broken"
   },
   {
-    "name": "solar:folder-kanban-linear"
+    "name": "solar:folder-kanban-line-duotone"
   },
   {
-    "name": "solar:folder-kanban-line-duotone"
+    "name": "solar:folder-kanban-linear"
   },
   {
     "name": "solar:folder-kanban-outline"
   },
   {
-    "name": "solar:folder-linear"
+    "name": "solar:folder-line-duotone"
   },
   {
-    "name": "solar:folder-line-duotone"
+    "name": "solar:folder-linear"
   },
   {
     "name": "solar:folder-lock-bold"
@@ -9745,10 +9872,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:folder-lock-broken"
   },
   {
-    "name": "solar:folder-lock-linear"
+    "name": "solar:folder-lock-line-duotone"
   },
   {
-    "name": "solar:folder-lock-line-duotone"
+    "name": "solar:folder-lock-linear"
   },
   {
     "name": "solar:folder-lock-outline"
@@ -9763,10 +9890,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:folder-open-broken"
   },
   {
-    "name": "solar:folder-open-linear"
+    "name": "solar:folder-open-line-duotone"
   },
   {
-    "name": "solar:folder-open-line-duotone"
+    "name": "solar:folder-open-linear"
   },
   {
     "name": "solar:folder-open-outline"
@@ -9784,10 +9911,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:folder-output-broken"
   },
   {
-    "name": "solar:folder-output-linear"
+    "name": "solar:folder-output-line-duotone"
   },
   {
-    "name": "solar:folder-output-line-duotone"
+    "name": "solar:folder-output-linear"
   },
   {
     "name": "solar:folder-output-outline"
@@ -9802,10 +9929,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:folder-path-connect-broken"
   },
   {
-    "name": "solar:folder-path-connect-linear"
+    "name": "solar:folder-path-connect-line-duotone"
   },
   {
-    "name": "solar:folder-path-connect-line-duotone"
+    "name": "solar:folder-path-connect-linear"
   },
   {
     "name": "solar:folder-path-connect-outline"
@@ -9820,10 +9947,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:folder-pen-broken"
   },
   {
-    "name": "solar:folder-pen-linear"
+    "name": "solar:folder-pen-line-duotone"
   },
   {
-    "name": "solar:folder-pen-line-duotone"
+    "name": "solar:folder-pen-linear"
   },
   {
     "name": "solar:folder-pen-outline"
@@ -9838,10 +9965,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:folder-search-broken"
   },
   {
-    "name": "solar:folder-search-linear"
+    "name": "solar:folder-search-line-duotone"
   },
   {
-    "name": "solar:folder-search-line-duotone"
+    "name": "solar:folder-search-linear"
   },
   {
     "name": "solar:folder-search-outline"
@@ -9856,10 +9983,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:folder-security-broken"
   },
   {
-    "name": "solar:folder-security-linear"
+    "name": "solar:folder-security-line-duotone"
   },
   {
-    "name": "solar:folder-security-line-duotone"
+    "name": "solar:folder-security-linear"
   },
   {
     "name": "solar:folder-security-outline"
@@ -9874,10 +10001,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:folder-symlink-broken"
   },
   {
-    "name": "solar:folder-symlink-linear"
+    "name": "solar:folder-symlink-line-duotone"
   },
   {
-    "name": "solar:folder-symlink-line-duotone"
+    "name": "solar:folder-symlink-linear"
   },
   {
     "name": "solar:folder-symlink-outline"
@@ -9892,10 +10019,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:folder-sync-broken"
   },
   {
-    "name": "solar:folder-sync-linear"
+    "name": "solar:folder-sync-line-duotone"
   },
   {
-    "name": "solar:folder-sync-line-duotone"
+    "name": "solar:folder-sync-linear"
   },
   {
     "name": "solar:folder-sync-outline"
@@ -9910,10 +10037,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:folder-tree-broken"
   },
   {
-    "name": "solar:folder-tree-linear"
+    "name": "solar:folder-tree-line-duotone"
   },
   {
-    "name": "solar:folder-tree-line-duotone"
+    "name": "solar:folder-tree-linear"
   },
   {
     "name": "solar:folder-tree-outline"
@@ -9928,10 +10055,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:folder-up-broken"
   },
   {
-    "name": "solar:folder-up-linear"
+    "name": "solar:folder-up-line-duotone"
   },
   {
-    "name": "solar:folder-up-line-duotone"
+    "name": "solar:folder-up-linear"
   },
   {
     "name": "solar:folder-up-outline"
@@ -9946,10 +10073,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:folder-with-files-broken"
   },
   {
-    "name": "solar:folder-with-files-linear"
+    "name": "solar:folder-with-files-line-duotone"
   },
   {
-    "name": "solar:folder-with-files-line-duotone"
+    "name": "solar:folder-with-files-linear"
   },
   {
     "name": "solar:folder-with-files-outline"
@@ -9964,13 +10091,34 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:folder-zip-broken"
   },
   {
-    "name": "solar:folder-zip-linear"
-  },
-  {
     "name": "solar:folder-zip-line-duotone"
   },
   {
+    "name": "solar:folder-zip-linear"
+  },
+  {
     "name": "solar:folder-zip-outline"
+  },
+  {
+    "name": "solar:folders.icons"
+  },
+  {
+    "name": "solar:folders-bold"
+  },
+  {
+    "name": "solar:folders-bold-duotone"
+  },
+  {
+    "name": "solar:folders-broken"
+  },
+  {
+    "name": "solar:folders-line-duotone"
+  },
+  {
+    "name": "solar:folders-linear"
+  },
+  {
+    "name": "solar:folders-outline"
   },
   {
     "name": "solar:football-bold"
@@ -9982,10 +10130,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:football-broken"
   },
   {
-    "name": "solar:football-linear"
+    "name": "solar:football-line-duotone"
   },
   {
-    "name": "solar:football-line-duotone"
+    "name": "solar:football-linear"
   },
   {
     "name": "solar:football-outline"
@@ -10009,19 +10157,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:forbidden-circle-broken"
   },
   {
-    "name": "solar:forbidden-circle-linear"
+    "name": "solar:forbidden-circle-line-duotone"
   },
   {
-    "name": "solar:forbidden-circle-line-duotone"
+    "name": "solar:forbidden-circle-linear"
   },
   {
     "name": "solar:forbidden-circle-outline"
   },
   {
-    "name": "solar:forbidden-linear"
+    "name": "solar:forbidden-line-duotone"
   },
   {
-    "name": "solar:forbidden-line-duotone"
+    "name": "solar:forbidden-linear"
   },
   {
     "name": "solar:forbidden-outline"
@@ -10036,10 +10184,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:forward-2-broken"
   },
   {
-    "name": "solar:forward-2-linear"
+    "name": "solar:forward-2-line-duotone"
   },
   {
-    "name": "solar:forward-2-line-duotone"
+    "name": "solar:forward-2-linear"
   },
   {
     "name": "solar:forward-2-outline"
@@ -10054,10 +10202,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:forward-broken"
   },
   {
-    "name": "solar:forward-linear"
+    "name": "solar:forward-line-duotone"
   },
   {
-    "name": "solar:forward-line-duotone"
+    "name": "solar:forward-linear"
   },
   {
     "name": "solar:forward-outline"
@@ -10072,16 +10220,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:forward-right-broken"
   },
   {
-    "name": "solar:forward-right-linear"
+    "name": "solar:forward-right-line-duotone"
   },
   {
-    "name": "solar:forward-right-line-duotone"
+    "name": "solar:forward-right-linear"
   },
   {
     "name": "solar:forward-right-outline"
   },
   {
-    "name": "solar:four-k-bold"
+    "name": "solar:four-k-bold",
+    "keywords": [
+      "4k-bold"
+    ]
   },
   {
     "name": "solar:four-k-bold-duotone"
@@ -10090,13 +10241,16 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:four-k-broken"
   },
   {
-    "name": "solar:four-k-linear"
-  },
-  {
     "name": "solar:four-k-line-duotone"
   },
   {
-    "name": "solar:four-k-outline"
+    "name": "solar:four-k-linear"
+  },
+  {
+    "name": "solar:four-k-outline",
+    "keywords": [
+      "4k-outline"
+    ]
   },
   {
     "name": "solar:frame-bold"
@@ -10108,10 +10262,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:frame-broken"
   },
   {
-    "name": "solar:frame-linear"
+    "name": "solar:frame-line-duotone"
   },
   {
-    "name": "solar:frame-line-duotone"
+    "name": "solar:frame-linear"
   },
   {
     "name": "solar:frame-outline"
@@ -10126,10 +10280,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:fridge-broken"
   },
   {
-    "name": "solar:fridge-linear"
+    "name": "solar:fridge-line-duotone"
   },
   {
-    "name": "solar:fridge-line-duotone"
+    "name": "solar:fridge-linear"
   },
   {
     "name": "solar:fridge-outline"
@@ -10144,10 +10298,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:fuel-broken"
   },
   {
-    "name": "solar:fuel-linear"
+    "name": "solar:fuel-line-duotone"
   },
   {
-    "name": "solar:fuel-line-duotone"
+    "name": "solar:fuel-linear"
   },
   {
     "name": "solar:fuel-outline"
@@ -10171,19 +10325,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:full-screen-circle-broken"
   },
   {
-    "name": "solar:full-screen-circle-linear"
+    "name": "solar:full-screen-circle-line-duotone"
   },
   {
-    "name": "solar:full-screen-circle-line-duotone"
+    "name": "solar:full-screen-circle-linear"
   },
   {
     "name": "solar:full-screen-circle-outline"
   },
   {
-    "name": "solar:full-screen-linear"
+    "name": "solar:full-screen-line-duotone"
   },
   {
-    "name": "solar:full-screen-line-duotone"
+    "name": "solar:full-screen-linear"
   },
   {
     "name": "solar:full-screen-outline"
@@ -10198,10 +10352,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:full-screen-square-broken"
   },
   {
-    "name": "solar:full-screen-square-linear"
+    "name": "solar:full-screen-square-line-duotone"
   },
   {
-    "name": "solar:full-screen-square-line-duotone"
+    "name": "solar:full-screen-square-linear"
   },
   {
     "name": "solar:full-screen-square-outline"
@@ -10216,10 +10370,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:gallery-add-broken"
   },
   {
-    "name": "solar:gallery-add-linear"
+    "name": "solar:gallery-add-line-duotone"
   },
   {
-    "name": "solar:gallery-add-line-duotone"
+    "name": "solar:gallery-add-linear"
   },
   {
     "name": "solar:gallery-add-outline"
@@ -10243,10 +10397,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:gallery-check-broken"
   },
   {
-    "name": "solar:gallery-check-linear"
+    "name": "solar:gallery-check-line-duotone"
   },
   {
-    "name": "solar:gallery-check-line-duotone"
+    "name": "solar:gallery-check-linear"
   },
   {
     "name": "solar:gallery-check-outline"
@@ -10261,10 +10415,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:gallery-circle-broken"
   },
   {
-    "name": "solar:gallery-circle-linear"
+    "name": "solar:gallery-circle-line-duotone"
   },
   {
-    "name": "solar:gallery-circle-line-duotone"
+    "name": "solar:gallery-circle-linear"
   },
   {
     "name": "solar:gallery-circle-outline"
@@ -10279,10 +10433,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:gallery-download-broken"
   },
   {
-    "name": "solar:gallery-download-linear"
+    "name": "solar:gallery-download-line-duotone"
   },
   {
-    "name": "solar:gallery-download-line-duotone"
+    "name": "solar:gallery-download-linear"
   },
   {
     "name": "solar:gallery-download-outline"
@@ -10297,10 +10451,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:gallery-edit-broken"
   },
   {
-    "name": "solar:gallery-edit-linear"
+    "name": "solar:gallery-edit-line-duotone"
   },
   {
-    "name": "solar:gallery-edit-line-duotone"
+    "name": "solar:gallery-edit-linear"
   },
   {
     "name": "solar:gallery-edit-outline"
@@ -10315,13 +10469,16 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:gallery-favorite-broken"
   },
   {
-    "name": "solar:gallery-favorite-linear"
-  },
-  {
     "name": "solar:gallery-favorite-line-duotone"
   },
   {
-    "name": "solar:gallery-favorite-outline"
+    "name": "solar:gallery-favorite-linear"
+  },
+  {
+    "name": "solar:gallery-favorite-outline",
+    "keywords": [
+      "gallery-favourite-outline"
+    ]
   },
   {
     "name": "solar:gallery-favourite-bold"
@@ -10333,16 +10490,16 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:gallery-favourite-broken"
   },
   {
-    "name": "solar:gallery-favourite-linear"
-  },
-  {
     "name": "solar:gallery-favourite-line-duotone"
   },
   {
-    "name": "solar:gallery-linear"
+    "name": "solar:gallery-favourite-linear"
   },
   {
     "name": "solar:gallery-line-duotone"
+  },
+  {
+    "name": "solar:gallery-linear"
   },
   {
     "name": "solar:gallery-minimalistic-bold"
@@ -10354,10 +10511,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:gallery-minimalistic-broken"
   },
   {
-    "name": "solar:gallery-minimalistic-linear"
+    "name": "solar:gallery-minimalistic-line-duotone"
   },
   {
-    "name": "solar:gallery-minimalistic-line-duotone"
+    "name": "solar:gallery-minimalistic-linear"
   },
   {
     "name": "solar:gallery-minimalistic-outline"
@@ -10375,10 +10532,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:gallery-remove-broken"
   },
   {
-    "name": "solar:gallery-remove-linear"
+    "name": "solar:gallery-remove-line-duotone"
   },
   {
-    "name": "solar:gallery-remove-line-duotone"
+    "name": "solar:gallery-remove-linear"
   },
   {
     "name": "solar:gallery-remove-outline"
@@ -10393,10 +10550,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:gallery-round-broken"
   },
   {
-    "name": "solar:gallery-round-linear"
+    "name": "solar:gallery-round-line-duotone"
   },
   {
-    "name": "solar:gallery-round-line-duotone"
+    "name": "solar:gallery-round-linear"
   },
   {
     "name": "solar:gallery-round-outline"
@@ -10411,10 +10568,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:gallery-send-broken"
   },
   {
-    "name": "solar:gallery-send-linear"
+    "name": "solar:gallery-send-line-duotone"
   },
   {
-    "name": "solar:gallery-send-line-duotone"
+    "name": "solar:gallery-send-linear"
   },
   {
     "name": "solar:gallery-send-outline"
@@ -10429,10 +10586,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:gallery-wide-broken"
   },
   {
-    "name": "solar:gallery-wide-linear"
+    "name": "solar:gallery-wide-line-duotone"
   },
   {
-    "name": "solar:gallery-wide-line-duotone"
+    "name": "solar:gallery-wide-linear"
   },
   {
     "name": "solar:gallery-wide-outline"
@@ -10447,10 +10604,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:gameboy-broken"
   },
   {
-    "name": "solar:gameboy-linear"
+    "name": "solar:gameboy-line-duotone"
   },
   {
-    "name": "solar:gameboy-line-duotone"
+    "name": "solar:gameboy-linear"
   },
   {
     "name": "solar:gameboy-outline"
@@ -10474,19 +10631,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:gamepad-charge-broken"
   },
   {
-    "name": "solar:gamepad-charge-linear"
+    "name": "solar:gamepad-charge-line-duotone"
   },
   {
-    "name": "solar:gamepad-charge-line-duotone"
+    "name": "solar:gamepad-charge-linear"
   },
   {
     "name": "solar:gamepad-charge-outline"
   },
   {
-    "name": "solar:gamepad-linear"
+    "name": "solar:gamepad-line-duotone"
   },
   {
-    "name": "solar:gamepad-line-duotone"
+    "name": "solar:gamepad-linear"
   },
   {
     "name": "solar:gamepad-minimalistic-bold"
@@ -10498,10 +10655,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:gamepad-minimalistic-broken"
   },
   {
-    "name": "solar:gamepad-minimalistic-linear"
+    "name": "solar:gamepad-minimalistic-line-duotone"
   },
   {
-    "name": "solar:gamepad-minimalistic-line-duotone"
+    "name": "solar:gamepad-minimalistic-linear"
   },
   {
     "name": "solar:gamepad-minimalistic-outline"
@@ -10516,10 +10673,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:gamepad-no-charge-broken"
   },
   {
-    "name": "solar:gamepad-no-charge-linear"
+    "name": "solar:gamepad-no-charge-line-duotone"
   },
   {
-    "name": "solar:gamepad-no-charge-line-duotone"
+    "name": "solar:gamepad-no-charge-linear"
   },
   {
     "name": "solar:gamepad-no-charge-outline"
@@ -10534,10 +10691,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:gamepad-old-broken"
   },
   {
-    "name": "solar:gamepad-old-linear"
+    "name": "solar:gamepad-old-line-duotone"
   },
   {
-    "name": "solar:gamepad-old-line-duotone"
+    "name": "solar:gamepad-old-linear"
   },
   {
     "name": "solar:gamepad-old-outline"
@@ -10555,10 +10712,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:garage-broken"
   },
   {
-    "name": "solar:garage-linear"
+    "name": "solar:garage-line-duotone"
   },
   {
-    "name": "solar:garage-line-duotone"
+    "name": "solar:garage-linear"
   },
   {
     "name": "solar:garage-outline"
@@ -10573,10 +10730,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:gas-station-broken"
   },
   {
-    "name": "solar:gas-station-linear"
+    "name": "solar:gas-station-line-duotone"
   },
   {
-    "name": "solar:gas-station-line-duotone"
+    "name": "solar:gas-station-linear"
   },
   {
     "name": "solar:gas-station-outline"
@@ -10591,10 +10748,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:ghost-broken"
   },
   {
-    "name": "solar:ghost-linear"
+    "name": "solar:ghost-line-duotone"
   },
   {
-    "name": "solar:ghost-line-duotone"
+    "name": "solar:ghost-linear"
   },
   {
     "name": "solar:ghost-outline"
@@ -10609,10 +10766,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:ghost-smile-broken"
   },
   {
-    "name": "solar:ghost-smile-linear"
+    "name": "solar:ghost-smile-line-duotone"
   },
   {
-    "name": "solar:ghost-smile-line-duotone"
+    "name": "solar:ghost-smile-linear"
   },
   {
     "name": "solar:ghost-smile-outline"
@@ -10627,10 +10784,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:gift-broken"
   },
   {
-    "name": "solar:gift-linear"
+    "name": "solar:gift-line-duotone"
   },
   {
-    "name": "solar:gift-line-duotone"
+    "name": "solar:gift-linear"
   },
   {
     "name": "solar:gift-outline"
@@ -10645,10 +10802,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:git-branch-broken"
   },
   {
-    "name": "solar:git-branch-linear"
+    "name": "solar:git-branch-line-duotone"
   },
   {
-    "name": "solar:git-branch-line-duotone"
+    "name": "solar:git-branch-linear"
   },
   {
     "name": "solar:git-branch-outline"
@@ -10663,10 +10820,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:git-commit-broken"
   },
   {
-    "name": "solar:git-commit-linear"
+    "name": "solar:git-commit-line-duotone"
   },
   {
-    "name": "solar:git-commit-line-duotone"
+    "name": "solar:git-commit-linear"
   },
   {
     "name": "solar:git-commit-outline"
@@ -10681,10 +10838,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:git-diff-broken"
   },
   {
-    "name": "solar:git-diff-linear"
+    "name": "solar:git-diff-line-duotone"
   },
   {
-    "name": "solar:git-diff-line-duotone"
+    "name": "solar:git-diff-linear"
   },
   {
     "name": "solar:git-diff-outline"
@@ -10699,10 +10856,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:git-fork-broken"
   },
   {
-    "name": "solar:git-fork-linear"
+    "name": "solar:git-fork-line-duotone"
   },
   {
-    "name": "solar:git-fork-line-duotone"
+    "name": "solar:git-fork-linear"
   },
   {
     "name": "solar:git-fork-outline"
@@ -10717,10 +10874,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:git-graph-broken"
   },
   {
-    "name": "solar:git-graph-linear"
+    "name": "solar:git-graph-line-duotone"
   },
   {
-    "name": "solar:git-graph-line-duotone"
+    "name": "solar:git-graph-linear"
   },
   {
     "name": "solar:git-graph-outline"
@@ -10735,10 +10892,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:git-pull-request-broken"
   },
   {
-    "name": "solar:git-pull-request-linear"
+    "name": "solar:git-pull-request-line-duotone"
   },
   {
-    "name": "solar:git-pull-request-line-duotone"
+    "name": "solar:git-pull-request-linear"
   },
   {
     "name": "solar:git-pull-request-outline"
@@ -10753,10 +10910,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:glasses-broken"
   },
   {
-    "name": "solar:glasses-linear"
+    "name": "solar:glasses-line-duotone"
   },
   {
-    "name": "solar:glasses-line-duotone"
+    "name": "solar:glasses-linear"
   },
   {
     "name": "solar:glasses-outline"
@@ -10771,10 +10928,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:global-broken"
   },
   {
-    "name": "solar:global-linear"
+    "name": "solar:global-line-duotone"
   },
   {
-    "name": "solar:global-line-duotone"
+    "name": "solar:global-linear"
   },
   {
     "name": "solar:global-outline"
@@ -10786,16 +10943,28 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:globe-bold-duotone"
   },
   {
-    "name": "solar:globe-broken"
+    "name": "solar:globe-broken",
+    "keywords": [
+      "globus-broken"
+    ]
   },
   {
-    "name": "solar:globe-linear"
+    "name": "solar:globe-line-duotone",
+    "keywords": [
+      "globus-line-duotone"
+    ]
   },
   {
-    "name": "solar:globe-line-duotone"
+    "name": "solar:globe-linear",
+    "keywords": [
+      "globus-linear"
+    ]
   },
   {
-    "name": "solar:globe-outline"
+    "name": "solar:globe-outline",
+    "keywords": [
+      "globus-outline"
+    ]
   },
   {
     "name": "solar:globus-bold"
@@ -10813,10 +10982,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:golf-broken"
   },
   {
-    "name": "solar:golf-linear"
+    "name": "solar:golf-line-duotone"
   },
   {
-    "name": "solar:golf-line-duotone"
+    "name": "solar:golf-linear"
   },
   {
     "name": "solar:golf-outline"
@@ -10831,10 +11000,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:gps-broken"
   },
   {
-    "name": "solar:gps-linear"
+    "name": "solar:gps-line-duotone"
   },
   {
-    "name": "solar:gps-line-duotone"
+    "name": "solar:gps-linear"
   },
   {
     "name": "solar:gps-outline"
@@ -10858,10 +11027,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:graph-down-broken"
   },
   {
-    "name": "solar:graph-down-linear"
+    "name": "solar:graph-down-line-duotone"
   },
   {
-    "name": "solar:graph-down-line-duotone"
+    "name": "solar:graph-down-linear"
   },
   {
     "name": "solar:graph-down-new-bold"
@@ -10873,10 +11042,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:graph-down-new-broken"
   },
   {
-    "name": "solar:graph-down-new-linear"
+    "name": "solar:graph-down-new-line-duotone"
   },
   {
-    "name": "solar:graph-down-new-line-duotone"
+    "name": "solar:graph-down-new-linear"
   },
   {
     "name": "solar:graph-down-new-outline"
@@ -10885,10 +11054,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:graph-down-outline"
   },
   {
-    "name": "solar:graph-linear"
+    "name": "solar:graph-line-duotone"
   },
   {
-    "name": "solar:graph-line-duotone"
+    "name": "solar:graph-linear"
   },
   {
     "name": "solar:graph-new-bold"
@@ -10900,10 +11069,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:graph-new-broken"
   },
   {
-    "name": "solar:graph-new-linear"
+    "name": "solar:graph-new-line-duotone"
   },
   {
-    "name": "solar:graph-new-line-duotone"
+    "name": "solar:graph-new-linear"
   },
   {
     "name": "solar:graph-new-outline"
@@ -10918,10 +11087,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:graph-new-up-broken"
   },
   {
-    "name": "solar:graph-new-up-linear"
+    "name": "solar:graph-new-up-line-duotone"
   },
   {
-    "name": "solar:graph-new-up-line-duotone"
+    "name": "solar:graph-new-up-linear"
   },
   {
     "name": "solar:graph-new-up-outline"
@@ -10939,10 +11108,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:graph-up-broken"
   },
   {
-    "name": "solar:graph-up-linear"
+    "name": "solar:graph-up-line-duotone"
   },
   {
-    "name": "solar:graph-up-line-duotone"
+    "name": "solar:graph-up-linear"
   },
   {
     "name": "solar:graph-up-outline"
@@ -10957,10 +11126,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:grid-2x2-add-broken"
   },
   {
-    "name": "solar:grid-2x2-add-linear"
+    "name": "solar:grid-2x2-add-line-duotone"
   },
   {
-    "name": "solar:grid-2x2-add-line-duotone"
+    "name": "solar:grid-2x2-add-linear"
   },
   {
     "name": "solar:grid-2x2-add-outline"
@@ -10984,10 +11153,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:grid-2x2-check-broken"
   },
   {
-    "name": "solar:grid-2x2-check-linear"
+    "name": "solar:grid-2x2-check-line-duotone"
   },
   {
-    "name": "solar:grid-2x2-check-line-duotone"
+    "name": "solar:grid-2x2-check-linear"
   },
   {
     "name": "solar:grid-2x2-check-outline"
@@ -11002,19 +11171,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:grid-2x2-close-broken"
   },
   {
-    "name": "solar:grid-2x2-close-linear"
+    "name": "solar:grid-2x2-close-line-duotone"
   },
   {
-    "name": "solar:grid-2x2-close-line-duotone"
+    "name": "solar:grid-2x2-close-linear"
   },
   {
     "name": "solar:grid-2x2-close-outline"
   },
   {
-    "name": "solar:grid-2x2-linear"
+    "name": "solar:grid-2x2-line-duotone"
   },
   {
-    "name": "solar:grid-2x2-line-duotone"
+    "name": "solar:grid-2x2-linear"
   },
   {
     "name": "solar:grid-2x2-outline"
@@ -11029,10 +11198,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:grid-3x2-broken"
   },
   {
-    "name": "solar:grid-3x2-linear"
+    "name": "solar:grid-3x2-line-duotone"
   },
   {
-    "name": "solar:grid-3x2-line-duotone"
+    "name": "solar:grid-3x2-linear"
   },
   {
     "name": "solar:grid-3x2-outline"
@@ -11047,10 +11216,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:grid-3x3-broken"
   },
   {
-    "name": "solar:grid-3x3-linear"
+    "name": "solar:grid-3x3-line-duotone"
   },
   {
-    "name": "solar:grid-3x3-line-duotone"
+    "name": "solar:grid-3x3-linear"
   },
   {
     "name": "solar:grid-3x3-outline"
@@ -11074,19 +11243,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:grip-horizontal-broken"
   },
   {
-    "name": "solar:grip-horizontal-linear"
+    "name": "solar:grip-horizontal-line-duotone"
   },
   {
-    "name": "solar:grip-horizontal-line-duotone"
+    "name": "solar:grip-horizontal-linear"
   },
   {
     "name": "solar:grip-horizontal-outline"
   },
   {
-    "name": "solar:grip-linear"
+    "name": "solar:grip-line-duotone"
   },
   {
-    "name": "solar:grip-line-duotone"
+    "name": "solar:grip-linear"
   },
   {
     "name": "solar:grip-outline"
@@ -11101,10 +11270,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:grip-vertical-broken"
   },
   {
-    "name": "solar:grip-vertical-linear"
+    "name": "solar:grip-vertical-line-duotone"
   },
   {
-    "name": "solar:grip-vertical-line-duotone"
+    "name": "solar:grip-vertical-linear"
   },
   {
     "name": "solar:grip-vertical-outline"
@@ -11119,10 +11288,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:hamburger-menu-broken"
   },
   {
-    "name": "solar:hamburger-menu-linear"
+    "name": "solar:hamburger-menu-line-duotone"
   },
   {
-    "name": "solar:hamburger-menu-line-duotone"
+    "name": "solar:hamburger-menu-linear"
   },
   {
     "name": "solar:hamburger-menu-outline"
@@ -11137,10 +11306,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:hand-heart-broken"
   },
   {
-    "name": "solar:hand-heart-linear"
+    "name": "solar:hand-heart-line-duotone"
   },
   {
-    "name": "solar:hand-heart-line-duotone"
+    "name": "solar:hand-heart-linear"
   },
   {
     "name": "solar:hand-heart-outline"
@@ -11155,10 +11324,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:hand-money-broken"
   },
   {
-    "name": "solar:hand-money-linear"
+    "name": "solar:hand-money-line-duotone"
   },
   {
-    "name": "solar:hand-money-line-duotone"
+    "name": "solar:hand-money-linear"
   },
   {
     "name": "solar:hand-money-outline"
@@ -11173,10 +11342,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:hand-pills-broken"
   },
   {
-    "name": "solar:hand-pills-linear"
+    "name": "solar:hand-pills-line-duotone"
   },
   {
-    "name": "solar:hand-pills-line-duotone"
+    "name": "solar:hand-pills-linear"
   },
   {
     "name": "solar:hand-pills-outline"
@@ -11191,10 +11360,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:hand-shake-broken"
   },
   {
-    "name": "solar:hand-shake-linear"
+    "name": "solar:hand-shake-line-duotone"
   },
   {
-    "name": "solar:hand-shake-line-duotone"
+    "name": "solar:hand-shake-linear"
   },
   {
     "name": "solar:hand-shake-outline"
@@ -11209,10 +11378,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:hand-stars-broken"
   },
   {
-    "name": "solar:hand-stars-linear"
+    "name": "solar:hand-stars-line-duotone"
   },
   {
-    "name": "solar:hand-stars-line-duotone"
+    "name": "solar:hand-stars-linear"
   },
   {
     "name": "solar:hand-stars-outline"
@@ -11227,10 +11396,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:hanger-2-broken"
   },
   {
-    "name": "solar:hanger-2-linear"
+    "name": "solar:hanger-2-line-duotone"
   },
   {
-    "name": "solar:hanger-2-line-duotone"
+    "name": "solar:hanger-2-linear"
   },
   {
     "name": "solar:hanger-2-outline"
@@ -11245,10 +11414,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:hanger-broken"
   },
   {
-    "name": "solar:hanger-linear"
+    "name": "solar:hanger-line-duotone"
   },
   {
-    "name": "solar:hanger-line-duotone"
+    "name": "solar:hanger-linear"
   },
   {
     "name": "solar:hanger-outline"
@@ -11272,10 +11441,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:hashtag-chat-broken"
   },
   {
-    "name": "solar:hashtag-chat-linear"
+    "name": "solar:hashtag-chat-line-duotone"
   },
   {
-    "name": "solar:hashtag-chat-line-duotone"
+    "name": "solar:hashtag-chat-linear"
   },
   {
     "name": "solar:hashtag-chat-outline"
@@ -11290,19 +11459,19 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:hashtag-circle-broken"
   },
   {
-    "name": "solar:hashtag-circle-linear"
+    "name": "solar:hashtag-circle-line-duotone"
   },
   {
-    "name": "solar:hashtag-circle-line-duotone"
+    "name": "solar:hashtag-circle-linear"
   },
   {
     "name": "solar:hashtag-circle-outline"
   },
   {
-    "name": "solar:hashtag-linear"
+    "name": "solar:hashtag-line-duotone"
   },
   {
-    "name": "solar:hashtag-line-duotone"
+    "name": "solar:hashtag-linear"
   },
   {
     "name": "solar:hashtag-outline"
@@ -11317,10 +11486,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:hashtag-square-broken"
   },
   {
-    "name": "solar:hashtag-square-linear"
+    "name": "solar:hashtag-square-line-duotone"
   },
   {
-    "name": "solar:hashtag-square-line-duotone"
+    "name": "solar:hashtag-square-linear"
   },
   {
     "name": "solar:hashtag-square-outline"
@@ -11335,10 +11504,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:headphones-round-broken"
   },
   {
-    "name": "solar:headphones-round-linear"
+    "name": "solar:headphones-round-line-duotone"
   },
   {
-    "name": "solar:headphones-round-line-duotone"
+    "name": "solar:headphones-round-linear"
   },
   {
     "name": "solar:headphones-round-outline"
@@ -11353,10 +11522,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:headphones-round-sound-broken"
   },
   {
-    "name": "solar:headphones-round-sound-linear"
+    "name": "solar:headphones-round-sound-line-duotone"
   },
   {
-    "name": "solar:headphones-round-sound-line-duotone"
+    "name": "solar:headphones-round-sound-linear"
   },
   {
     "name": "solar:headphones-round-sound-outline"
@@ -11371,10 +11540,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:headphones-square-broken"
   },
   {
-    "name": "solar:headphones-square-linear"
+    "name": "solar:headphones-square-line-duotone"
   },
   {
-    "name": "solar:headphones-square-line-duotone"
+    "name": "solar:headphones-square-linear"
   },
   {
     "name": "solar:headphones-square-outline"
@@ -11389,10 +11558,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:headphones-square-sound-broken"
   },
   {
-    "name": "solar:headphones-square-sound-linear"
+    "name": "solar:headphones-square-sound-line-duotone"
   },
   {
-    "name": "solar:headphones-square-sound-line-duotone"
+    "name": "solar:headphones-square-sound-linear"
   },
   {
     "name": "solar:headphones-square-sound-outline"
@@ -11407,31 +11576,13 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:health-broken"
   },
   {
-    "name": "solar:health-linear"
-  },
-  {
     "name": "solar:health-line-duotone"
   },
   {
+    "name": "solar:health-linear"
+  },
+  {
     "name": "solar:health-outline"
-  },
-  {
-    "name": "solar:hearts-bold"
-  },
-  {
-    "name": "solar:hearts-bold-duotone"
-  },
-  {
-    "name": "solar:hearts-broken"
-  },
-  {
-    "name": "solar:hearts-linear"
-  },
-  {
-    "name": "solar:hearts-line-duotone"
-  },
-  {
-    "name": "solar:hearts-outline"
   },
   {
     "name": "solar:heart-angle-bold"
@@ -11443,10 +11594,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:heart-angle-broken"
   },
   {
-    "name": "solar:heart-angle-linear"
+    "name": "solar:heart-angle-line-duotone"
   },
   {
-    "name": "solar:heart-angle-line-duotone"
+    "name": "solar:heart-angle-linear"
   },
   {
     "name": "solar:heart-angle-outline"
@@ -11479,19 +11630,28 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:heart-crack-broken"
   },
   {
-    "name": "solar:heart-crack-linear"
+    "name": "solar:heart-crack-line-duotone",
+    "keywords": [
+      "heart-broken-line-duotone"
+    ]
   },
   {
-    "name": "solar:heart-crack-line-duotone"
+    "name": "solar:heart-crack-linear",
+    "keywords": [
+      "heart-broken-linear"
+    ]
   },
   {
-    "name": "solar:heart-crack-outline"
-  },
-  {
-    "name": "solar:heart-linear"
+    "name": "solar:heart-crack-outline",
+    "keywords": [
+      "heart-broken-outline"
+    ]
   },
   {
     "name": "solar:heart-line-duotone"
+  },
+  {
+    "name": "solar:heart-linear"
   },
   {
     "name": "solar:heart-lock-bold"
@@ -11503,10 +11663,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:heart-lock-broken"
   },
   {
-    "name": "solar:heart-lock-linear"
+    "name": "solar:heart-lock-line-duotone"
   },
   {
-    "name": "solar:heart-lock-line-duotone"
+    "name": "solar:heart-lock-linear"
   },
   {
     "name": "solar:heart-lock-outline"
@@ -11524,10 +11684,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:heart-pulse-2-broken"
   },
   {
-    "name": "solar:heart-pulse-2-linear"
+    "name": "solar:heart-pulse-2-line-duotone"
   },
   {
-    "name": "solar:heart-pulse-2-line-duotone"
+    "name": "solar:heart-pulse-2-linear"
   },
   {
     "name": "solar:heart-pulse-2-outline"
@@ -11542,10 +11702,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:heart-pulse-broken"
   },
   {
-    "name": "solar:heart-pulse-linear"
+    "name": "solar:heart-pulse-line-duotone"
   },
   {
-    "name": "solar:heart-pulse-line-duotone"
+    "name": "solar:heart-pulse-linear"
   },
   {
     "name": "solar:heart-pulse-outline"
@@ -11560,10 +11720,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:heart-shine-broken"
   },
   {
-    "name": "solar:heart-shine-linear"
+    "name": "solar:heart-shine-line-duotone"
   },
   {
-    "name": "solar:heart-shine-line-duotone"
+    "name": "solar:heart-shine-linear"
   },
   {
     "name": "solar:heart-shine-outline"
@@ -11578,13 +11738,31 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:heart-unlock-broken"
   },
   {
-    "name": "solar:heart-unlock-linear"
-  },
-  {
     "name": "solar:heart-unlock-line-duotone"
   },
   {
+    "name": "solar:heart-unlock-linear"
+  },
+  {
     "name": "solar:heart-unlock-outline"
+  },
+  {
+    "name": "solar:hearts-bold"
+  },
+  {
+    "name": "solar:hearts-bold-duotone"
+  },
+  {
+    "name": "solar:hearts-broken"
+  },
+  {
+    "name": "solar:hearts-line-duotone"
+  },
+  {
+    "name": "solar:hearts-linear"
+  },
+  {
+    "name": "solar:hearts-outline"
   },
   {
     "name": "solar:help-bold"
@@ -11596,10 +11774,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:help-broken"
   },
   {
-    "name": "solar:help-linear"
+    "name": "solar:help-line-duotone"
   },
   {
-    "name": "solar:help-line-duotone"
+    "name": "solar:help-linear"
   },
   {
     "name": "solar:help-outline"
@@ -11614,10 +11792,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:high-definition-broken"
   },
   {
-    "name": "solar:high-definition-linear"
+    "name": "solar:high-definition-line-duotone"
   },
   {
-    "name": "solar:high-definition-line-duotone"
+    "name": "solar:high-definition-linear"
   },
   {
     "name": "solar:high-definition-outline"
@@ -11632,10 +11810,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:high-quality-broken"
   },
   {
-    "name": "solar:high-quality-linear"
+    "name": "solar:high-quality-line-duotone"
   },
   {
-    "name": "solar:high-quality-line-duotone"
+    "name": "solar:high-quality-linear"
   },
   {
     "name": "solar:high-quality-outline"
@@ -11650,10 +11828,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:hiking-broken"
   },
   {
-    "name": "solar:hiking-linear"
+    "name": "solar:hiking-line-duotone"
   },
   {
-    "name": "solar:hiking-line-duotone"
+    "name": "solar:hiking-linear"
   },
   {
     "name": "solar:hiking-minimalistic-bold"
@@ -11665,10 +11843,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:hiking-minimalistic-broken"
   },
   {
-    "name": "solar:hiking-minimalistic-linear"
+    "name": "solar:hiking-minimalistic-line-duotone"
   },
   {
-    "name": "solar:hiking-minimalistic-line-duotone"
+    "name": "solar:hiking-minimalistic-linear"
   },
   {
     "name": "solar:hiking-minimalistic-outline"
@@ -11686,10 +11864,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:hiking-round-broken"
   },
   {
-    "name": "solar:hiking-round-linear"
+    "name": "solar:hiking-round-line-duotone"
   },
   {
-    "name": "solar:hiking-round-line-duotone"
+    "name": "solar:hiking-round-linear"
   },
   {
     "name": "solar:hiking-round-outline"
@@ -11704,10 +11882,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:history-2-broken"
   },
   {
-    "name": "solar:history-2-linear"
+    "name": "solar:history-2-line-duotone"
   },
   {
-    "name": "solar:history-2-line-duotone"
+    "name": "solar:history-2-linear"
   },
   {
     "name": "solar:history-2-outline"
@@ -11722,10 +11900,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:history-3-broken"
   },
   {
-    "name": "solar:history-3-linear"
+    "name": "solar:history-3-line-duotone"
   },
   {
-    "name": "solar:history-3-line-duotone"
+    "name": "solar:history-3-linear"
   },
   {
     "name": "solar:history-3-outline"
@@ -11740,10 +11918,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:history-broken"
   },
   {
-    "name": "solar:history-linear"
+    "name": "solar:history-line-duotone"
   },
   {
-    "name": "solar:history-line-duotone"
+    "name": "solar:history-linear"
   },
   {
     "name": "solar:history-outline"
@@ -11758,10 +11936,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:home-2-broken"
   },
   {
-    "name": "solar:home-2-linear"
+    "name": "solar:home-2-line-duotone"
   },
   {
-    "name": "solar:home-2-line-duotone"
+    "name": "solar:home-2-linear"
   },
   {
     "name": "solar:home-2-outline"
@@ -11776,10 +11954,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:home-add-angle-broken"
   },
   {
-    "name": "solar:home-add-angle-linear"
+    "name": "solar:home-add-angle-line-duotone"
   },
   {
-    "name": "solar:home-add-angle-line-duotone"
+    "name": "solar:home-add-angle-linear"
   },
   {
     "name": "solar:home-add-angle-outline"
@@ -11794,10 +11972,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:home-add-broken"
   },
   {
-    "name": "solar:home-add-linear"
+    "name": "solar:home-add-line-duotone"
   },
   {
-    "name": "solar:home-add-line-duotone"
+    "name": "solar:home-add-linear"
   },
   {
     "name": "solar:home-add-outline"
@@ -11812,10 +11990,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:home-angle-2-broken"
   },
   {
-    "name": "solar:home-angle-2-linear"
+    "name": "solar:home-angle-2-line-duotone"
   },
   {
-    "name": "solar:home-angle-2-line-duotone"
+    "name": "solar:home-angle-2-linear"
   },
   {
     "name": "solar:home-angle-2-outline"
@@ -11830,10 +12008,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:home-angle-broken"
   },
   {
-    "name": "solar:home-angle-linear"
+    "name": "solar:home-angle-line-duotone"
   },
   {
-    "name": "solar:home-angle-line-duotone"
+    "name": "solar:home-angle-linear"
   },
   {
     "name": "solar:home-angle-outline"
@@ -11848,10 +12026,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:home-broken"
   },
   {
-    "name": "solar:home-linear"
+    "name": "solar:home-line-duotone"
   },
   {
-    "name": "solar:home-line-duotone"
+    "name": "solar:home-linear"
   },
   {
     "name": "solar:home-outline"
@@ -11866,10 +12044,10 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:home-smile-angle-broken"
   },
   {
-    "name": "solar:home-smile-angle-linear"
+    "name": "solar:home-smile-angle-line-duotone"
   },
   {
-    "name": "solar:home-smile-angle-line-duotone"
+    "name": "solar:home-smile-angle-linear"
   },
   {
     "name": "solar:home-smile-angle-outline"
@@ -11884,21 +12062,15368 @@ export const SOLAR_METADATA: IconMetadata[] = [
     "name": "solar:home-smile-broken"
   },
   {
-    "name": "solar:home-smile-linear"
+    "name": "solar:home-smile-line-duotone"
   },
   {
-    "name": "solar:home-smile-line-duotone"
+    "name": "solar:home-smile-linear"
   },
   {
     "name": "solar:home-smile-outline"
   },
   {
-    "name": "solar:home-wi-fi-angle-bold"
+    "name": "solar:home-wi-fi-angle-bold",
+    "keywords": [
+      "home-wifi-angle-bold"
+    ]
   },
   {
     "name": "solar:home-wi-fi-angle-bold-duotone"
   },
   {
-    "name": "solar:home-wi-fi-angle-broken"
+    "name": "solar:home-wi-fi-angle-broken",
+    "keywords": [
+      "home-wifi-angle-broken"
+    ]
+  },
+  {
+    "name": "solar:home-wi-fi-angle-line-duotone",
+    "keywords": [
+      "home-wifi-angle-line-duotone"
+    ]
+  },
+  {
+    "name": "solar:home-wi-fi-angle-linear",
+    "keywords": [
+      "home-wifi-angle-linear"
+    ]
+  },
+  {
+    "name": "solar:home-wi-fi-angle-outline"
+  },
+  {
+    "name": "solar:home-wi-fi-bold",
+    "keywords": [
+      "home-wifi-bold"
+    ]
+  },
+  {
+    "name": "solar:home-wi-fi-bold-duotone"
+  },
+  {
+    "name": "solar:home-wi-fi-broken",
+    "keywords": [
+      "home-wifi-broken"
+    ]
+  },
+  {
+    "name": "solar:home-wi-fi-line-duotone",
+    "keywords": [
+      "home-wifi-line-duotone"
+    ]
+  },
+  {
+    "name": "solar:home-wi-fi-linear",
+    "keywords": [
+      "home-wifi-linear"
+    ]
+  },
+  {
+    "name": "solar:home-wi-fi-outline"
+  },
+  {
+    "name": "solar:home-wifi-angle-bold-duotone"
+  },
+  {
+    "name": "solar:home-wifi-angle-outline"
+  },
+  {
+    "name": "solar:home-wifi-bold-duotone"
+  },
+  {
+    "name": "solar:home-wifi-outline"
+  },
+  {
+    "name": "solar:hospital-bold"
+  },
+  {
+    "name": "solar:hospital-bold-duotone"
+  },
+  {
+    "name": "solar:hospital-broken"
+  },
+  {
+    "name": "solar:hospital-line-duotone"
+  },
+  {
+    "name": "solar:hospital-linear"
+  },
+  {
+    "name": "solar:hospital-outline"
+  },
+  {
+    "name": "solar:hourglass-bold"
+  },
+  {
+    "name": "solar:hourglass-bold-duotone"
+  },
+  {
+    "name": "solar:hourglass-broken"
+  },
+  {
+    "name": "solar:hourglass-line-bold"
+  },
+  {
+    "name": "solar:hourglass-line-bold-duotone"
+  },
+  {
+    "name": "solar:hourglass-line-broken"
+  },
+  {
+    "name": "solar:hourglass-line-duotone"
+  },
+  {
+    "name": "solar:hourglass-line-line-duotone"
+  },
+  {
+    "name": "solar:hourglass-line-linear"
+  },
+  {
+    "name": "solar:hourglass-line-outline"
+  },
+  {
+    "name": "solar:hourglass-linear"
+  },
+  {
+    "name": "solar:hourglass-outline"
+  },
+  {
+    "name": "solar:house-bold"
+  },
+  {
+    "name": "solar:house-bold-duotone"
+  },
+  {
+    "name": "solar:house-broken"
+  },
+  {
+    "name": "solar:house-line-duotone"
+  },
+  {
+    "name": "solar:house-linear"
+  },
+  {
+    "name": "solar:house-outline"
+  },
+  {
+    "name": "solar:i-phone-bold",
+    "keywords": [
+      "iphone-bold"
+    ]
+  },
+  {
+    "name": "solar:i-phone-bold-duotone"
+  },
+  {
+    "name": "solar:i-phone-broken",
+    "keywords": [
+      "iphone-broken"
+    ]
+  },
+  {
+    "name": "solar:i-phone-line-duotone",
+    "keywords": [
+      "iphone-line-duotone"
+    ]
+  },
+  {
+    "name": "solar:i-phone-linear",
+    "keywords": [
+      "iphone-linear"
+    ]
+  },
+  {
+    "name": "solar:i-phone-outline",
+    "keywords": [
+      "iphone-outline"
+    ]
+  },
+  {
+    "name": "solar:import-bold"
+  },
+  {
+    "name": "solar:import-bold-duotone"
+  },
+  {
+    "name": "solar:import-broken"
+  },
+  {
+    "name": "solar:import-line-duotone"
+  },
+  {
+    "name": "solar:import-linear"
+  },
+  {
+    "name": "solar:import-outline"
+  },
+  {
+    "name": "solar:inbox-archive-bold"
+  },
+  {
+    "name": "solar:inbox-archive-bold-duotone"
+  },
+  {
+    "name": "solar:inbox-archive-broken"
+  },
+  {
+    "name": "solar:inbox-archive-line-duotone"
+  },
+  {
+    "name": "solar:inbox-archive-linear"
+  },
+  {
+    "name": "solar:inbox-archive-outline"
+  },
+  {
+    "name": "solar:inbox-bold"
+  },
+  {
+    "name": "solar:inbox-bold-duotone"
+  },
+  {
+    "name": "solar:inbox-broken"
+  },
+  {
+    "name": "solar:inbox-in-bold"
+  },
+  {
+    "name": "solar:inbox-in-bold-duotone"
+  },
+  {
+    "name": "solar:inbox-in-broken"
+  },
+  {
+    "name": "solar:inbox-in-line-duotone"
+  },
+  {
+    "name": "solar:inbox-in-linear"
+  },
+  {
+    "name": "solar:inbox-in-outline"
+  },
+  {
+    "name": "solar:inbox-line-bold"
+  },
+  {
+    "name": "solar:inbox-line-bold-duotone"
+  },
+  {
+    "name": "solar:inbox-line-broken"
+  },
+  {
+    "name": "solar:inbox-line-duotone"
+  },
+  {
+    "name": "solar:inbox-line-line-duotone"
+  },
+  {
+    "name": "solar:inbox-line-linear"
+  },
+  {
+    "name": "solar:inbox-line-outline"
+  },
+  {
+    "name": "solar:inbox-linear"
+  },
+  {
+    "name": "solar:inbox-out-bold"
+  },
+  {
+    "name": "solar:inbox-out-bold-duotone"
+  },
+  {
+    "name": "solar:inbox-out-broken"
+  },
+  {
+    "name": "solar:inbox-out-line-duotone"
+  },
+  {
+    "name": "solar:inbox-out-linear"
+  },
+  {
+    "name": "solar:inbox-out-outline"
+  },
+  {
+    "name": "solar:inbox-outline"
+  },
+  {
+    "name": "solar:inbox-unread-bold"
+  },
+  {
+    "name": "solar:inbox-unread-bold-duotone"
+  },
+  {
+    "name": "solar:inbox-unread-broken"
+  },
+  {
+    "name": "solar:inbox-unread-line-duotone"
+  },
+  {
+    "name": "solar:inbox-unread-linear"
+  },
+  {
+    "name": "solar:inbox-unread-outline"
+  },
+  {
+    "name": "solar:incognito-bold"
+  },
+  {
+    "name": "solar:incognito-bold-duotone"
+  },
+  {
+    "name": "solar:incognito-broken"
+  },
+  {
+    "name": "solar:incognito-line-duotone"
+  },
+  {
+    "name": "solar:incognito-linear"
+  },
+  {
+    "name": "solar:incognito-outline"
+  },
+  {
+    "name": "solar:incoming-call-bold"
+  },
+  {
+    "name": "solar:incoming-call-bold-duotone"
+  },
+  {
+    "name": "solar:incoming-call-broken"
+  },
+  {
+    "name": "solar:incoming-call-line-duotone"
+  },
+  {
+    "name": "solar:incoming-call-linear"
+  },
+  {
+    "name": "solar:incoming-call-outline"
+  },
+  {
+    "name": "solar:incoming-call-rounded-bold"
+  },
+  {
+    "name": "solar:incoming-call-rounded-bold-duotone"
+  },
+  {
+    "name": "solar:incoming-call-rounded-broken"
+  },
+  {
+    "name": "solar:incoming-call-rounded-line-duotone"
+  },
+  {
+    "name": "solar:incoming-call-rounded-linear"
+  },
+  {
+    "name": "solar:incoming-call-rounded-outline"
+  },
+  {
+    "name": "solar:infinite-bold",
+    "keywords": [
+      "infinity-bold",
+      "infinity-outline"
+    ]
+  },
+  {
+    "name": "solar:infinite-bold-duotone"
+  },
+  {
+    "name": "solar:infinite-broken",
+    "keywords": [
+      "infinity-broken"
+    ]
+  },
+  {
+    "name": "solar:infinite-line-duotone",
+    "keywords": [
+      "infinity-line-duotone",
+      "infinity-linear"
+    ]
+  },
+  {
+    "name": "solar:infinite-linear"
+  },
+  {
+    "name": "solar:infinite-outline"
+  },
+  {
+    "name": "solar:infinity-bold-duotone"
+  },
+  {
+    "name": "solar:info-circle-bold"
+  },
+  {
+    "name": "solar:info-circle-bold-duotone"
+  },
+  {
+    "name": "solar:info-circle-broken"
+  },
+  {
+    "name": "solar:info-circle-line-duotone"
+  },
+  {
+    "name": "solar:info-circle-linear"
+  },
+  {
+    "name": "solar:info-circle-outline"
+  },
+  {
+    "name": "solar:info-square-bold"
+  },
+  {
+    "name": "solar:info-square-bold-duotone"
+  },
+  {
+    "name": "solar:info-square-broken"
+  },
+  {
+    "name": "solar:info-square-line-duotone"
+  },
+  {
+    "name": "solar:info-square-linear"
+  },
+  {
+    "name": "solar:info-square-outline"
+  },
+  {
+    "name": "solar:iphone-bold-duotone"
+  },
+  {
+    "name": "solar:jar-of-pills-2-bold"
+  },
+  {
+    "name": "solar:jar-of-pills-2-bold-duotone"
+  },
+  {
+    "name": "solar:jar-of-pills-2-broken"
+  },
+  {
+    "name": "solar:jar-of-pills-2-line-duotone"
+  },
+  {
+    "name": "solar:jar-of-pills-2-linear"
+  },
+  {
+    "name": "solar:jar-of-pills-2-outline"
+  },
+  {
+    "name": "solar:jar-of-pills-bold"
+  },
+  {
+    "name": "solar:jar-of-pills-bold-duotone"
+  },
+  {
+    "name": "solar:jar-of-pills-broken"
+  },
+  {
+    "name": "solar:jar-of-pills-line-duotone"
+  },
+  {
+    "name": "solar:jar-of-pills-linear"
+  },
+  {
+    "name": "solar:jar-of-pills-outline"
+  },
+  {
+    "name": "solar:kanban-bold"
+  },
+  {
+    "name": "solar:kanban-bold-duotone"
+  },
+  {
+    "name": "solar:kanban-broken"
+  },
+  {
+    "name": "solar:kanban-line-duotone"
+  },
+  {
+    "name": "solar:kanban-linear"
+  },
+  {
+    "name": "solar:kanban-outline"
+  },
+  {
+    "name": "solar:kanban-square-bold"
+  },
+  {
+    "name": "solar:kanban-square-bold-duotone"
+  },
+  {
+    "name": "solar:kanban-square-broken"
+  },
+  {
+    "name": "solar:kanban-square-line-duotone"
+  },
+  {
+    "name": "solar:kanban-square-linear"
+  },
+  {
+    "name": "solar:kanban-square-outline"
+  },
+  {
+    "name": "solar:key-bold"
+  },
+  {
+    "name": "solar:key-bold-duotone"
+  },
+  {
+    "name": "solar:key-broken"
+  },
+  {
+    "name": "solar:key-line-duotone"
+  },
+  {
+    "name": "solar:key-linear"
+  },
+  {
+    "name": "solar:key-minimalistic-2-bold"
+  },
+  {
+    "name": "solar:key-minimalistic-2-bold-duotone"
+  },
+  {
+    "name": "solar:key-minimalistic-2-broken"
+  },
+  {
+    "name": "solar:key-minimalistic-2-line-duotone"
+  },
+  {
+    "name": "solar:key-minimalistic-2-linear"
+  },
+  {
+    "name": "solar:key-minimalistic-2-outline"
+  },
+  {
+    "name": "solar:key-minimalistic-bold"
+  },
+  {
+    "name": "solar:key-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:key-minimalistic-broken"
+  },
+  {
+    "name": "solar:key-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:key-minimalistic-linear"
+  },
+  {
+    "name": "solar:key-minimalistic-outline"
+  },
+  {
+    "name": "solar:key-minimalistic-square-2-bold"
+  },
+  {
+    "name": "solar:key-minimalistic-square-2-bold-duotone"
+  },
+  {
+    "name": "solar:key-minimalistic-square-2-broken"
+  },
+  {
+    "name": "solar:key-minimalistic-square-2-line-duotone"
+  },
+  {
+    "name": "solar:key-minimalistic-square-2-linear"
+  },
+  {
+    "name": "solar:key-minimalistic-square-2-outline"
+  },
+  {
+    "name": "solar:key-minimalistic-square-3-bold"
+  },
+  {
+    "name": "solar:key-minimalistic-square-3-bold-duotone"
+  },
+  {
+    "name": "solar:key-minimalistic-square-3-broken"
+  },
+  {
+    "name": "solar:key-minimalistic-square-3-line-duotone"
+  },
+  {
+    "name": "solar:key-minimalistic-square-3-linear"
+  },
+  {
+    "name": "solar:key-minimalistic-square-3-outline"
+  },
+  {
+    "name": "solar:key-minimalistic-square-bold"
+  },
+  {
+    "name": "solar:key-minimalistic-square-bold-duotone"
+  },
+  {
+    "name": "solar:key-minimalistic-square-broken"
+  },
+  {
+    "name": "solar:key-minimalistic-square-line-duotone"
+  },
+  {
+    "name": "solar:key-minimalistic-square-linear"
+  },
+  {
+    "name": "solar:key-minimalistic-square-outline"
+  },
+  {
+    "name": "solar:key-outline"
+  },
+  {
+    "name": "solar:key-square-2-bold"
+  },
+  {
+    "name": "solar:key-square-2-bold-duotone"
+  },
+  {
+    "name": "solar:key-square-2-broken"
+  },
+  {
+    "name": "solar:key-square-2-line-duotone"
+  },
+  {
+    "name": "solar:key-square-2-linear"
+  },
+  {
+    "name": "solar:key-square-2-outline"
+  },
+  {
+    "name": "solar:key-square-bold"
+  },
+  {
+    "name": "solar:key-square-bold-duotone"
+  },
+  {
+    "name": "solar:key-square-broken"
+  },
+  {
+    "name": "solar:key-square-line-duotone"
+  },
+  {
+    "name": "solar:key-square-linear"
+  },
+  {
+    "name": "solar:key-square-outline"
+  },
+  {
+    "name": "solar:keyboard-bold"
+  },
+  {
+    "name": "solar:keyboard-bold-duotone"
+  },
+  {
+    "name": "solar:keyboard-broken"
+  },
+  {
+    "name": "solar:keyboard-line-duotone"
+  },
+  {
+    "name": "solar:keyboard-linear"
+  },
+  {
+    "name": "solar:keyboard-outline"
+  },
+  {
+    "name": "solar:kick-scooter-bold"
+  },
+  {
+    "name": "solar:kick-scooter-bold-duotone"
+  },
+  {
+    "name": "solar:kick-scooter-broken"
+  },
+  {
+    "name": "solar:kick-scooter-line-duotone"
+  },
+  {
+    "name": "solar:kick-scooter-linear"
+  },
+  {
+    "name": "solar:kick-scooter-outline"
+  },
+  {
+    "name": "solar:ladle-bold"
+  },
+  {
+    "name": "solar:ladle-bold-duotone"
+  },
+  {
+    "name": "solar:ladle-broken"
+  },
+  {
+    "name": "solar:ladle-line-duotone"
+  },
+  {
+    "name": "solar:ladle-linear"
+  },
+  {
+    "name": "solar:ladle-outline"
+  },
+  {
+    "name": "solar:lamp-bold"
+  },
+  {
+    "name": "solar:lamp-bold-duotone"
+  },
+  {
+    "name": "solar:lamp-broken"
+  },
+  {
+    "name": "solar:lamp-line-duotone"
+  },
+  {
+    "name": "solar:lamp-linear"
+  },
+  {
+    "name": "solar:lamp-outline"
+  },
+  {
+    "name": "solar:laptop-2-bold"
+  },
+  {
+    "name": "solar:laptop-2-bold-duotone"
+  },
+  {
+    "name": "solar:laptop-2-broken"
+  },
+  {
+    "name": "solar:laptop-2-line-duotone"
+  },
+  {
+    "name": "solar:laptop-2-linear"
+  },
+  {
+    "name": "solar:laptop-2-outline"
+  },
+  {
+    "name": "solar:laptop-3-bold"
+  },
+  {
+    "name": "solar:laptop-3-bold-duotone"
+  },
+  {
+    "name": "solar:laptop-3-broken"
+  },
+  {
+    "name": "solar:laptop-3-line-duotone"
+  },
+  {
+    "name": "solar:laptop-3-linear"
+  },
+  {
+    "name": "solar:laptop-3-outline"
+  },
+  {
+    "name": "solar:laptop-bold"
+  },
+  {
+    "name": "solar:laptop-bold-duotone"
+  },
+  {
+    "name": "solar:laptop-broken"
+  },
+  {
+    "name": "solar:laptop-line-duotone"
+  },
+  {
+    "name": "solar:laptop-linear"
+  },
+  {
+    "name": "solar:laptop-minimalistic-bold"
+  },
+  {
+    "name": "solar:laptop-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:laptop-minimalistic-broken"
+  },
+  {
+    "name": "solar:laptop-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:laptop-minimalistic-linear"
+  },
+  {
+    "name": "solar:laptop-minimalistic-outline"
+  },
+  {
+    "name": "solar:laptop-outline"
+  },
+  {
+    "name": "solar:layers-bold"
+  },
+  {
+    "name": "solar:layers-bold-duotone"
+  },
+  {
+    "name": "solar:layers-broken"
+  },
+  {
+    "name": "solar:layers-line-duotone"
+  },
+  {
+    "name": "solar:layers-linear"
+  },
+  {
+    "name": "solar:layers-minimalistic-bold"
+  },
+  {
+    "name": "solar:layers-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:layers-minimalistic-broken"
+  },
+  {
+    "name": "solar:layers-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:layers-minimalistic-linear"
+  },
+  {
+    "name": "solar:layers-minimalistic-outline"
+  },
+  {
+    "name": "solar:layers-outline"
+  },
+  {
+    "name": "solar:layout-freeform-bold"
+  },
+  {
+    "name": "solar:layout-freeform-bold-duotone"
+  },
+  {
+    "name": "solar:layout-freeform-broken"
+  },
+  {
+    "name": "solar:layout-freeform-line-duotone"
+  },
+  {
+    "name": "solar:layout-freeform-linear"
+  },
+  {
+    "name": "solar:layout-freeform-outline"
+  },
+  {
+    "name": "solar:layout-list-bold"
+  },
+  {
+    "name": "solar:layout-list-bold-duotone"
+  },
+  {
+    "name": "solar:layout-list-broken"
+  },
+  {
+    "name": "solar:layout-list-line-duotone"
+  },
+  {
+    "name": "solar:layout-list-linear"
+  },
+  {
+    "name": "solar:layout-list-outline"
+  },
+  {
+    "name": "solar:leaf-bold"
+  },
+  {
+    "name": "solar:leaf-bold-duotone"
+  },
+  {
+    "name": "solar:leaf-broken"
+  },
+  {
+    "name": "solar:leaf-line-duotone"
+  },
+  {
+    "name": "solar:leaf-linear"
+  },
+  {
+    "name": "solar:leaf-outline"
+  },
+  {
+    "name": "solar:letter-bold"
+  },
+  {
+    "name": "solar:letter-bold-duotone"
+  },
+  {
+    "name": "solar:letter-broken"
+  },
+  {
+    "name": "solar:letter-line-duotone"
+  },
+  {
+    "name": "solar:letter-linear"
+  },
+  {
+    "name": "solar:letter-opened-bold"
+  },
+  {
+    "name": "solar:letter-opened-bold-duotone"
+  },
+  {
+    "name": "solar:letter-opened-broken"
+  },
+  {
+    "name": "solar:letter-opened-line-duotone"
+  },
+  {
+    "name": "solar:letter-opened-linear"
+  },
+  {
+    "name": "solar:letter-opened-outline"
+  },
+  {
+    "name": "solar:letter-outline"
+  },
+  {
+    "name": "solar:letter-unread-bold"
+  },
+  {
+    "name": "solar:letter-unread-bold-duotone"
+  },
+  {
+    "name": "solar:letter-unread-broken"
+  },
+  {
+    "name": "solar:letter-unread-line-duotone"
+  },
+  {
+    "name": "solar:letter-unread-linear"
+  },
+  {
+    "name": "solar:letter-unread-outline"
+  },
+  {
+    "name": "solar:library-bold"
+  },
+  {
+    "name": "solar:library-bold-duotone"
+  },
+  {
+    "name": "solar:library-broken"
+  },
+  {
+    "name": "solar:library-line-duotone"
+  },
+  {
+    "name": "solar:library-linear"
+  },
+  {
+    "name": "solar:library-outline"
+  },
+  {
+    "name": "solar:lightbulb-bold"
+  },
+  {
+    "name": "solar:lightbulb-bold-duotone"
+  },
+  {
+    "name": "solar:lightbulb-bolt-bold"
+  },
+  {
+    "name": "solar:lightbulb-bolt-bold-duotone"
+  },
+  {
+    "name": "solar:lightbulb-bolt-broken"
+  },
+  {
+    "name": "solar:lightbulb-bolt-line-duotone"
+  },
+  {
+    "name": "solar:lightbulb-bolt-linear"
+  },
+  {
+    "name": "solar:lightbulb-bolt-outline"
+  },
+  {
+    "name": "solar:lightbulb-broken"
+  },
+  {
+    "name": "solar:lightbulb-line-duotone"
+  },
+  {
+    "name": "solar:lightbulb-linear"
+  },
+  {
+    "name": "solar:lightbulb-minimalistic-bold"
+  },
+  {
+    "name": "solar:lightbulb-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:lightbulb-minimalistic-broken"
+  },
+  {
+    "name": "solar:lightbulb-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:lightbulb-minimalistic-linear"
+  },
+  {
+    "name": "solar:lightbulb-minimalistic-outline"
+  },
+  {
+    "name": "solar:lightbulb-outline"
+  },
+  {
+    "name": "solar:lightning-bold"
+  },
+  {
+    "name": "solar:lightning-bold-duotone"
+  },
+  {
+    "name": "solar:lightning-broken"
+  },
+  {
+    "name": "solar:lightning-line-duotone"
+  },
+  {
+    "name": "solar:lightning-linear"
+  },
+  {
+    "name": "solar:lightning-outline"
+  },
+  {
+    "name": "solar:like.icons"
+  },
+  {
+    "name": "solar:like-bold"
+  },
+  {
+    "name": "solar:like-bold-duotone"
+  },
+  {
+    "name": "solar:like-broken"
+  },
+  {
+    "name": "solar:like-line-duotone"
+  },
+  {
+    "name": "solar:like-linear"
+  },
+  {
+    "name": "solar:like-outline"
+  },
+  {
+    "name": "solar:link-bold"
+  },
+  {
+    "name": "solar:link-bold-duotone"
+  },
+  {
+    "name": "solar:link-broken"
+  },
+  {
+    "name": "solar:link-broken-bold-duotone"
+  },
+  {
+    "name": "solar:link-broken-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:link-circle-bold"
+  },
+  {
+    "name": "solar:link-circle-bold-duotone"
+  },
+  {
+    "name": "solar:link-circle-broken"
+  },
+  {
+    "name": "solar:link-circle-line-duotone"
+  },
+  {
+    "name": "solar:link-circle-linear"
+  },
+  {
+    "name": "solar:link-circle-outline"
+  },
+  {
+    "name": "solar:link-line-duotone"
+  },
+  {
+    "name": "solar:link-linear"
+  },
+  {
+    "name": "solar:link-minimalistic-2-bold"
+  },
+  {
+    "name": "solar:link-minimalistic-2-bold-duotone"
+  },
+  {
+    "name": "solar:link-minimalistic-2-broken"
+  },
+  {
+    "name": "solar:link-minimalistic-2-line-duotone"
+  },
+  {
+    "name": "solar:link-minimalistic-2-linear"
+  },
+  {
+    "name": "solar:link-minimalistic-2-outline"
+  },
+  {
+    "name": "solar:link-minimalistic-bold"
+  },
+  {
+    "name": "solar:link-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:link-minimalistic-broken"
+  },
+  {
+    "name": "solar:link-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:link-minimalistic-linear"
+  },
+  {
+    "name": "solar:link-minimalistic-outline"
+  },
+  {
+    "name": "solar:link-outline"
+  },
+  {
+    "name": "solar:link-round-angle-bold"
+  },
+  {
+    "name": "solar:link-round-angle-bold-duotone"
+  },
+  {
+    "name": "solar:link-round-angle-broken"
+  },
+  {
+    "name": "solar:link-round-angle-line-duotone"
+  },
+  {
+    "name": "solar:link-round-angle-linear"
+  },
+  {
+    "name": "solar:link-round-angle-outline"
+  },
+  {
+    "name": "solar:link-round-bold"
+  },
+  {
+    "name": "solar:link-round-bold-duotone"
+  },
+  {
+    "name": "solar:link-round-broken"
+  },
+  {
+    "name": "solar:link-round-line-duotone"
+  },
+  {
+    "name": "solar:link-round-linear"
+  },
+  {
+    "name": "solar:link-round-outline"
+  },
+  {
+    "name": "solar:link-square-bold"
+  },
+  {
+    "name": "solar:link-square-bold-duotone"
+  },
+  {
+    "name": "solar:link-square-broken"
+  },
+  {
+    "name": "solar:link-square-line-duotone"
+  },
+  {
+    "name": "solar:link-square-linear"
+  },
+  {
+    "name": "solar:link-square-outline"
+  },
+  {
+    "name": "solar:list-arrow-down-bold"
+  },
+  {
+    "name": "solar:list-arrow-down-bold-duotone"
+  },
+  {
+    "name": "solar:list-arrow-down-broken"
+  },
+  {
+    "name": "solar:list-arrow-down-line-duotone"
+  },
+  {
+    "name": "solar:list-arrow-down-linear"
+  },
+  {
+    "name": "solar:list-arrow-down-minimalistic-bold"
+  },
+  {
+    "name": "solar:list-arrow-down-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:list-arrow-down-minimalistic-broken"
+  },
+  {
+    "name": "solar:list-arrow-down-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:list-arrow-down-minimalistic-linear"
+  },
+  {
+    "name": "solar:list-arrow-down-minimalistic-outline"
+  },
+  {
+    "name": "solar:list-arrow-down-outline"
+  },
+  {
+    "name": "solar:list-arrow-up-bold"
+  },
+  {
+    "name": "solar:list-arrow-up-bold-duotone"
+  },
+  {
+    "name": "solar:list-arrow-up-broken"
+  },
+  {
+    "name": "solar:list-arrow-up-line-duotone"
+  },
+  {
+    "name": "solar:list-arrow-up-linear"
+  },
+  {
+    "name": "solar:list-arrow-up-minimalistic-bold"
+  },
+  {
+    "name": "solar:list-arrow-up-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:list-arrow-up-minimalistic-broken"
+  },
+  {
+    "name": "solar:list-arrow-up-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:list-arrow-up-minimalistic-linear"
+  },
+  {
+    "name": "solar:list-arrow-up-minimalistic-outline"
+  },
+  {
+    "name": "solar:list-arrow-up-outline"
+  },
+  {
+    "name": "solar:list-bold"
+  },
+  {
+    "name": "solar:list-bold-duotone"
+  },
+  {
+    "name": "solar:list-broken"
+  },
+  {
+    "name": "solar:list-check-bold"
+  },
+  {
+    "name": "solar:list-check-bold-duotone"
+  },
+  {
+    "name": "solar:list-check-broken"
+  },
+  {
+    "name": "solar:list-check-line-duotone"
+  },
+  {
+    "name": "solar:list-check-linear"
+  },
+  {
+    "name": "solar:list-check-minimalistic-bold"
+  },
+  {
+    "name": "solar:list-check-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:list-check-minimalistic-broken"
+  },
+  {
+    "name": "solar:list-check-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:list-check-minimalistic-linear"
+  },
+  {
+    "name": "solar:list-check-minimalistic-outline"
+  },
+  {
+    "name": "solar:list-check-outline"
+  },
+  {
+    "name": "solar:list-collapse-bold"
+  },
+  {
+    "name": "solar:list-collapse-bold-duotone"
+  },
+  {
+    "name": "solar:list-collapse-broken"
+  },
+  {
+    "name": "solar:list-collapse-line-duotone"
+  },
+  {
+    "name": "solar:list-collapse-linear"
+  },
+  {
+    "name": "solar:list-collapse-minimalistic-bold"
+  },
+  {
+    "name": "solar:list-collapse-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:list-collapse-minimalistic-broken"
+  },
+  {
+    "name": "solar:list-collapse-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:list-collapse-minimalistic-linear"
+  },
+  {
+    "name": "solar:list-collapse-minimalistic-outline"
+  },
+  {
+    "name": "solar:list-collapse-outline"
+  },
+  {
+    "name": "solar:list-cross-bold"
+  },
+  {
+    "name": "solar:list-cross-bold-duotone"
+  },
+  {
+    "name": "solar:list-cross-broken"
+  },
+  {
+    "name": "solar:list-cross-line-duotone"
+  },
+  {
+    "name": "solar:list-cross-linear"
+  },
+  {
+    "name": "solar:list-cross-minimalistic-bold"
+  },
+  {
+    "name": "solar:list-cross-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:list-cross-minimalistic-broken"
+  },
+  {
+    "name": "solar:list-cross-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:list-cross-minimalistic-linear"
+  },
+  {
+    "name": "solar:list-cross-minimalistic-outline"
+  },
+  {
+    "name": "solar:list-cross-outline"
+  },
+  {
+    "name": "solar:list-down-bold"
+  },
+  {
+    "name": "solar:list-down-bold-duotone"
+  },
+  {
+    "name": "solar:list-down-broken"
+  },
+  {
+    "name": "solar:list-down-line-duotone"
+  },
+  {
+    "name": "solar:list-down-linear"
+  },
+  {
+    "name": "solar:list-down-minimalistic-bold"
+  },
+  {
+    "name": "solar:list-down-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:list-down-minimalistic-broken"
+  },
+  {
+    "name": "solar:list-down-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:list-down-minimalistic-linear"
+  },
+  {
+    "name": "solar:list-down-minimalistic-outline"
+  },
+  {
+    "name": "solar:list-down-outline"
+  },
+  {
+    "name": "solar:list-heart-bold"
+  },
+  {
+    "name": "solar:list-heart-bold-duotone"
+  },
+  {
+    "name": "solar:list-heart-broken"
+  },
+  {
+    "name": "solar:list-heart-line-duotone"
+  },
+  {
+    "name": "solar:list-heart-linear"
+  },
+  {
+    "name": "solar:list-heart-minimalistic-bold"
+  },
+  {
+    "name": "solar:list-heart-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:list-heart-minimalistic-broken"
+  },
+  {
+    "name": "solar:list-heart-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:list-heart-minimalistic-linear"
+  },
+  {
+    "name": "solar:list-heart-minimalistic-outline"
+  },
+  {
+    "name": "solar:list-heart-outline"
+  },
+  {
+    "name": "solar:list-line-duotone"
+  },
+  {
+    "name": "solar:list-linear"
+  },
+  {
+    "name": "solar:list-minus-bold"
+  },
+  {
+    "name": "solar:list-minus-bold-duotone"
+  },
+  {
+    "name": "solar:list-minus-broken"
+  },
+  {
+    "name": "solar:list-minus-line-duotone"
+  },
+  {
+    "name": "solar:list-minus-linear"
+  },
+  {
+    "name": "solar:list-minus-minimalistic-bold"
+  },
+  {
+    "name": "solar:list-minus-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:list-minus-minimalistic-broken"
+  },
+  {
+    "name": "solar:list-minus-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:list-minus-minimalistic-linear"
+  },
+  {
+    "name": "solar:list-minus-minimalistic-outline"
+  },
+  {
+    "name": "solar:list-minus-outline"
+  },
+  {
+    "name": "solar:list-ordered-bold"
+  },
+  {
+    "name": "solar:list-ordered-bold-duotone"
+  },
+  {
+    "name": "solar:list-ordered-broken"
+  },
+  {
+    "name": "solar:list-ordered-line-duotone"
+  },
+  {
+    "name": "solar:list-ordered-linear"
+  },
+  {
+    "name": "solar:list-ordered-minimalistic-bold"
+  },
+  {
+    "name": "solar:list-ordered-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:list-ordered-minimalistic-broken"
+  },
+  {
+    "name": "solar:list-ordered-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:list-ordered-minimalistic-linear"
+  },
+  {
+    "name": "solar:list-ordered-minimalistic-outline"
+  },
+  {
+    "name": "solar:list-ordered-outline"
+  },
+  {
+    "name": "solar:list-outline"
+  },
+  {
+    "name": "solar:list-plus-bold"
+  },
+  {
+    "name": "solar:list-plus-bold-duotone"
+  },
+  {
+    "name": "solar:list-plus-broken"
+  },
+  {
+    "name": "solar:list-plus-line-duotone"
+  },
+  {
+    "name": "solar:list-plus-linear"
+  },
+  {
+    "name": "solar:list-plus-minimalistic-bold"
+  },
+  {
+    "name": "solar:list-plus-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:list-plus-minimalistic-broken"
+  },
+  {
+    "name": "solar:list-plus-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:list-plus-minimalistic-linear"
+  },
+  {
+    "name": "solar:list-plus-minimalistic-outline"
+  },
+  {
+    "name": "solar:list-plus-outline"
+  },
+  {
+    "name": "solar:list-up-bold"
+  },
+  {
+    "name": "solar:list-up-bold-duotone"
+  },
+  {
+    "name": "solar:list-up-broken"
+  },
+  {
+    "name": "solar:list-up-line-duotone"
+  },
+  {
+    "name": "solar:list-up-linear"
+  },
+  {
+    "name": "solar:list-up-minimalistic-bold"
+  },
+  {
+    "name": "solar:list-up-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:list-up-minimalistic-broken"
+  },
+  {
+    "name": "solar:list-up-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:list-up-minimalistic-linear"
+  },
+  {
+    "name": "solar:list-up-minimalistic-outline"
+  },
+  {
+    "name": "solar:list-up-outline"
+  },
+  {
+    "name": "solar:list-vertical-bold"
+  },
+  {
+    "name": "solar:list-vertical-bold-duotone"
+  },
+  {
+    "name": "solar:list-vertical-broken"
+  },
+  {
+    "name": "solar:list-vertical-line-duotone"
+  },
+  {
+    "name": "solar:list-vertical-linear"
+  },
+  {
+    "name": "solar:list-vertical-outline"
+  },
+  {
+    "name": "solar:loader-bold"
+  },
+  {
+    "name": "solar:loader-bold-duotone"
+  },
+  {
+    "name": "solar:loader-broken"
+  },
+  {
+    "name": "solar:loader-line-duotone"
+  },
+  {
+    "name": "solar:loader-linear"
+  },
+  {
+    "name": "solar:loader-outline"
+  },
+  {
+    "name": "solar:lock-bold"
+  },
+  {
+    "name": "solar:lock-bold-duotone"
+  },
+  {
+    "name": "solar:lock-broken"
+  },
+  {
+    "name": "solar:lock-keyhole-bold"
+  },
+  {
+    "name": "solar:lock-keyhole-bold-duotone"
+  },
+  {
+    "name": "solar:lock-keyhole-broken"
+  },
+  {
+    "name": "solar:lock-keyhole-line-duotone"
+  },
+  {
+    "name": "solar:lock-keyhole-linear"
+  },
+  {
+    "name": "solar:lock-keyhole-minimalistic-bold"
+  },
+  {
+    "name": "solar:lock-keyhole-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:lock-keyhole-minimalistic-broken"
+  },
+  {
+    "name": "solar:lock-keyhole-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:lock-keyhole-minimalistic-linear"
+  },
+  {
+    "name": "solar:lock-keyhole-minimalistic-outline"
+  },
+  {
+    "name": "solar:lock-keyhole-minimalistic-unlocked-bold"
+  },
+  {
+    "name": "solar:lock-keyhole-minimalistic-unlocked-bold-duotone"
+  },
+  {
+    "name": "solar:lock-keyhole-minimalistic-unlocked-broken"
+  },
+  {
+    "name": "solar:lock-keyhole-minimalistic-unlocked-line-duotone"
+  },
+  {
+    "name": "solar:lock-keyhole-minimalistic-unlocked-linear"
+  },
+  {
+    "name": "solar:lock-keyhole-minimalistic-unlocked-outline"
+  },
+  {
+    "name": "solar:lock-keyhole-outline"
+  },
+  {
+    "name": "solar:lock-keyhole-unlocked-bold"
+  },
+  {
+    "name": "solar:lock-keyhole-unlocked-bold-duotone"
+  },
+  {
+    "name": "solar:lock-keyhole-unlocked-broken"
+  },
+  {
+    "name": "solar:lock-keyhole-unlocked-line-duotone"
+  },
+  {
+    "name": "solar:lock-keyhole-unlocked-linear"
+  },
+  {
+    "name": "solar:lock-keyhole-unlocked-outline"
+  },
+  {
+    "name": "solar:lock-line-duotone"
+  },
+  {
+    "name": "solar:lock-linear"
+  },
+  {
+    "name": "solar:lock-outline"
+  },
+  {
+    "name": "solar:lock-password-bold"
+  },
+  {
+    "name": "solar:lock-password-bold-duotone"
+  },
+  {
+    "name": "solar:lock-password-broken"
+  },
+  {
+    "name": "solar:lock-password-line-duotone"
+  },
+  {
+    "name": "solar:lock-password-linear"
+  },
+  {
+    "name": "solar:lock-password-outline"
+  },
+  {
+    "name": "solar:lock-password-unlocked-bold"
+  },
+  {
+    "name": "solar:lock-password-unlocked-bold-duotone"
+  },
+  {
+    "name": "solar:lock-password-unlocked-broken"
+  },
+  {
+    "name": "solar:lock-password-unlocked-line-duotone"
+  },
+  {
+    "name": "solar:lock-password-unlocked-linear"
+  },
+  {
+    "name": "solar:lock-password-unlocked-outline"
+  },
+  {
+    "name": "solar:lock-unlocked-bold"
+  },
+  {
+    "name": "solar:lock-unlocked-bold-duotone"
+  },
+  {
+    "name": "solar:lock-unlocked-broken"
+  },
+  {
+    "name": "solar:lock-unlocked-line-duotone"
+  },
+  {
+    "name": "solar:lock-unlocked-linear"
+  },
+  {
+    "name": "solar:lock-unlocked-outline"
+  },
+  {
+    "name": "solar:login-2-bold"
+  },
+  {
+    "name": "solar:login-2-bold-duotone"
+  },
+  {
+    "name": "solar:login-2-broken"
+  },
+  {
+    "name": "solar:login-2-line-duotone"
+  },
+  {
+    "name": "solar:login-2-linear"
+  },
+  {
+    "name": "solar:login-2-outline"
+  },
+  {
+    "name": "solar:login-3-bold"
+  },
+  {
+    "name": "solar:login-3-bold-duotone"
+  },
+  {
+    "name": "solar:login-3-broken"
+  },
+  {
+    "name": "solar:login-3-line-duotone"
+  },
+  {
+    "name": "solar:login-3-linear"
+  },
+  {
+    "name": "solar:login-3-outline"
+  },
+  {
+    "name": "solar:login-bold"
+  },
+  {
+    "name": "solar:login-bold-duotone"
+  },
+  {
+    "name": "solar:login-broken"
+  },
+  {
+    "name": "solar:login-line-duotone"
+  },
+  {
+    "name": "solar:login-linear"
+  },
+  {
+    "name": "solar:login-outline"
+  },
+  {
+    "name": "solar:logout-2-bold"
+  },
+  {
+    "name": "solar:logout-2-bold-duotone"
+  },
+  {
+    "name": "solar:logout-2-broken"
+  },
+  {
+    "name": "solar:logout-2-line-duotone"
+  },
+  {
+    "name": "solar:logout-2-linear"
+  },
+  {
+    "name": "solar:logout-2-outline"
+  },
+  {
+    "name": "solar:logout-3-bold"
+  },
+  {
+    "name": "solar:logout-3-bold-duotone"
+  },
+  {
+    "name": "solar:logout-3-broken"
+  },
+  {
+    "name": "solar:logout-3-line-duotone"
+  },
+  {
+    "name": "solar:logout-3-linear"
+  },
+  {
+    "name": "solar:logout-3-outline"
+  },
+  {
+    "name": "solar:logout-bold"
+  },
+  {
+    "name": "solar:logout-bold-duotone"
+  },
+  {
+    "name": "solar:logout-broken"
+  },
+  {
+    "name": "solar:logout-line-duotone"
+  },
+  {
+    "name": "solar:logout-linear"
+  },
+  {
+    "name": "solar:logout-outline"
+  },
+  {
+    "name": "solar:magic-stick-2-bold-duotone"
+  },
+  {
+    "name": "solar:magic-stick-2-broken"
+  },
+  {
+    "name": "solar:magic-stick-2-line-duotone"
+  },
+  {
+    "name": "solar:magic-stick-2-linear"
+  },
+  {
+    "name": "solar:magic-stick-3-bold-duotone"
+  },
+  {
+    "name": "solar:magic-stick-bold-duotone"
+  },
+  {
+    "name": "solar:magic-stick-broken"
+  },
+  {
+    "name": "solar:magic-stick-line-duotone"
+  },
+  {
+    "name": "solar:magic-stick-linear"
+  },
+  {
+    "name": "solar:magic-wand-2-bold",
+    "keywords": [
+      "magic-stick-2-bold"
+    ]
+  },
+  {
+    "name": "solar:magic-wand-2-bold-duotone"
+  },
+  {
+    "name": "solar:magic-wand-2-broken"
+  },
+  {
+    "name": "solar:magic-wand-2-line-duotone"
+  },
+  {
+    "name": "solar:magic-wand-2-linear"
+  },
+  {
+    "name": "solar:magic-wand-2-outline",
+    "keywords": [
+      "magic-stick-2-outline"
+    ]
+  },
+  {
+    "name": "solar:magic-wand-3-bold",
+    "keywords": [
+      "magic-stick-3-bold"
+    ]
+  },
+  {
+    "name": "solar:magic-wand-3-bold-duotone"
+  },
+  {
+    "name": "solar:magic-wand-3-broken",
+    "keywords": [
+      "magic-stick-3-broken"
+    ]
+  },
+  {
+    "name": "solar:magic-wand-3-line-duotone",
+    "keywords": [
+      "magic-stick-3-line-duotone"
+    ]
+  },
+  {
+    "name": "solar:magic-wand-3-linear",
+    "keywords": [
+      "magic-stick-3-linear"
+    ]
+  },
+  {
+    "name": "solar:magic-wand-3-outline",
+    "keywords": [
+      "magic-stick-3-outline"
+    ]
+  },
+  {
+    "name": "solar:magic-wand-bold",
+    "keywords": [
+      "magic-stick-bold"
+    ]
+  },
+  {
+    "name": "solar:magic-wand-bold-duotone"
+  },
+  {
+    "name": "solar:magic-wand-broken"
+  },
+  {
+    "name": "solar:magic-wand-line-duotone"
+  },
+  {
+    "name": "solar:magic-wand-linear"
+  },
+  {
+    "name": "solar:magic-wand-outline",
+    "keywords": [
+      "magic-stick-outline"
+    ]
+  },
+  {
+    "name": "solar:magnet-bold"
+  },
+  {
+    "name": "solar:magnet-bold-duotone"
+  },
+  {
+    "name": "solar:magnet-broken"
+  },
+  {
+    "name": "solar:magnet-line-duotone"
+  },
+  {
+    "name": "solar:magnet-linear"
+  },
+  {
+    "name": "solar:magnet-outline"
+  },
+  {
+    "name": "solar:magnet-wave-bold"
+  },
+  {
+    "name": "solar:magnet-wave-bold-duotone"
+  },
+  {
+    "name": "solar:magnet-wave-broken"
+  },
+  {
+    "name": "solar:magnet-wave-line-duotone"
+  },
+  {
+    "name": "solar:magnet-wave-linear"
+  },
+  {
+    "name": "solar:magnet-wave-outline"
+  },
+  {
+    "name": "solar:magnifer-bold-duotone"
+  },
+  {
+    "name": "solar:magnifer-bug-bold-duotone"
+  },
+  {
+    "name": "solar:magnifer-bug-line-duotone"
+  },
+  {
+    "name": "solar:magnifer-line-duotone"
+  },
+  {
+    "name": "solar:magnifer-zoom-in-bold-duotone"
+  },
+  {
+    "name": "solar:magnifer-zoom-in-line-duotone"
+  },
+  {
+    "name": "solar:magnifer-zoom-out-bold-duotone"
+  },
+  {
+    "name": "solar:magnifer-zoom-out-line-duotone"
+  },
+  {
+    "name": "solar:magnifier-bold",
+    "keywords": [
+      "magnifer-bold"
+    ]
+  },
+  {
+    "name": "solar:magnifier-bold-duotone"
+  },
+  {
+    "name": "solar:magnifier-broken",
+    "keywords": [
+      "magnifer-broken"
+    ]
+  },
+  {
+    "name": "solar:magnifier-bug-bold",
+    "keywords": [
+      "magnifer-bug-bold"
+    ]
+  },
+  {
+    "name": "solar:magnifier-bug-bold-duotone"
+  },
+  {
+    "name": "solar:magnifier-bug-broken",
+    "keywords": [
+      "magnifer-bug-broken"
+    ]
+  },
+  {
+    "name": "solar:magnifier-bug-line-duotone"
+  },
+  {
+    "name": "solar:magnifier-bug-linear",
+    "keywords": [
+      "magnifer-bug-linear"
+    ]
+  },
+  {
+    "name": "solar:magnifier-bug-outline",
+    "keywords": [
+      "magnifer-bug-outline"
+    ]
+  },
+  {
+    "name": "solar:magnifier-check-bold"
+  },
+  {
+    "name": "solar:magnifier-check-bold-duotone"
+  },
+  {
+    "name": "solar:magnifier-check-broken"
+  },
+  {
+    "name": "solar:magnifier-check-line-duotone"
+  },
+  {
+    "name": "solar:magnifier-check-linear"
+  },
+  {
+    "name": "solar:magnifier-check-outline"
+  },
+  {
+    "name": "solar:magnifier-close-bold"
+  },
+  {
+    "name": "solar:magnifier-close-bold-duotone"
+  },
+  {
+    "name": "solar:magnifier-close-broken"
+  },
+  {
+    "name": "solar:magnifier-close-line-duotone"
+  },
+  {
+    "name": "solar:magnifier-close-linear"
+  },
+  {
+    "name": "solar:magnifier-close-outline"
+  },
+  {
+    "name": "solar:magnifier-line-duotone"
+  },
+  {
+    "name": "solar:magnifier-linear",
+    "keywords": [
+      "magnifer-linear"
+    ]
+  },
+  {
+    "name": "solar:magnifier-outline",
+    "keywords": [
+      "magnifer-outline"
+    ]
+  },
+  {
+    "name": "solar:magnifier-slash-bold"
+  },
+  {
+    "name": "solar:magnifier-slash-bold-duotone"
+  },
+  {
+    "name": "solar:magnifier-slash-broken"
+  },
+  {
+    "name": "solar:magnifier-slash-line-duotone"
+  },
+  {
+    "name": "solar:magnifier-slash-linear"
+  },
+  {
+    "name": "solar:magnifier-slash-outline"
+  },
+  {
+    "name": "solar:magnifier-zoom-in-bold",
+    "keywords": [
+      "magnifer-zoom-in-bold"
+    ]
+  },
+  {
+    "name": "solar:magnifier-zoom-in-bold-duotone"
+  },
+  {
+    "name": "solar:magnifier-zoom-in-broken",
+    "keywords": [
+      "magnifer-zoom-in-broken"
+    ]
+  },
+  {
+    "name": "solar:magnifier-zoom-in-line-duotone"
+  },
+  {
+    "name": "solar:magnifier-zoom-in-linear",
+    "keywords": [
+      "magnifer-zoom-in-linear"
+    ]
+  },
+  {
+    "name": "solar:magnifier-zoom-in-outline",
+    "keywords": [
+      "magnifer-zoom-in-outline"
+    ]
+  },
+  {
+    "name": "solar:magnifier-zoom-out-bold",
+    "keywords": [
+      "magnifer-zoom-out-bold"
+    ]
+  },
+  {
+    "name": "solar:magnifier-zoom-out-bold-duotone"
+  },
+  {
+    "name": "solar:magnifier-zoom-out-broken",
+    "keywords": [
+      "magnifer-zoom-out-broken"
+    ]
+  },
+  {
+    "name": "solar:magnifier-zoom-out-line-duotone"
+  },
+  {
+    "name": "solar:magnifier-zoom-out-linear",
+    "keywords": [
+      "magnifer-zoom-out-linear"
+    ]
+  },
+  {
+    "name": "solar:magnifier-zoom-out-outline",
+    "keywords": [
+      "magnifer-zoom-out-outline"
+    ]
+  },
+  {
+    "name": "solar:mailbox-bold"
+  },
+  {
+    "name": "solar:mailbox-bold-duotone"
+  },
+  {
+    "name": "solar:mailbox-broken"
+  },
+  {
+    "name": "solar:mailbox-line-duotone"
+  },
+  {
+    "name": "solar:mailbox-linear"
+  },
+  {
+    "name": "solar:mailbox-outline"
+  },
+  {
+    "name": "solar:map-arrow-down-bold"
+  },
+  {
+    "name": "solar:map-arrow-down-bold-duotone"
+  },
+  {
+    "name": "solar:map-arrow-down-broken"
+  },
+  {
+    "name": "solar:map-arrow-down-line-duotone"
+  },
+  {
+    "name": "solar:map-arrow-down-linear"
+  },
+  {
+    "name": "solar:map-arrow-down-outline"
+  },
+  {
+    "name": "solar:map-arrow-left-bold"
+  },
+  {
+    "name": "solar:map-arrow-left-bold-duotone"
+  },
+  {
+    "name": "solar:map-arrow-left-broken"
+  },
+  {
+    "name": "solar:map-arrow-left-line-duotone"
+  },
+  {
+    "name": "solar:map-arrow-left-linear"
+  },
+  {
+    "name": "solar:map-arrow-left-outline"
+  },
+  {
+    "name": "solar:map-arrow-right-bold"
+  },
+  {
+    "name": "solar:map-arrow-right-bold-duotone"
+  },
+  {
+    "name": "solar:map-arrow-right-broken"
+  },
+  {
+    "name": "solar:map-arrow-right-line-duotone"
+  },
+  {
+    "name": "solar:map-arrow-right-linear"
+  },
+  {
+    "name": "solar:map-arrow-right-outline"
+  },
+  {
+    "name": "solar:map-arrow-square-bold"
+  },
+  {
+    "name": "solar:map-arrow-square-bold-duotone"
+  },
+  {
+    "name": "solar:map-arrow-square-broken"
+  },
+  {
+    "name": "solar:map-arrow-square-line-duotone"
+  },
+  {
+    "name": "solar:map-arrow-square-linear"
+  },
+  {
+    "name": "solar:map-arrow-square-outline"
+  },
+  {
+    "name": "solar:map-arrow-up-bold"
+  },
+  {
+    "name": "solar:map-arrow-up-bold-duotone"
+  },
+  {
+    "name": "solar:map-arrow-up-broken"
+  },
+  {
+    "name": "solar:map-arrow-up-line-duotone"
+  },
+  {
+    "name": "solar:map-arrow-up-linear"
+  },
+  {
+    "name": "solar:map-arrow-up-outline"
+  },
+  {
+    "name": "solar:map-bold"
+  },
+  {
+    "name": "solar:map-bold-duotone"
+  },
+  {
+    "name": "solar:map-broken"
+  },
+  {
+    "name": "solar:map-line-duotone"
+  },
+  {
+    "name": "solar:map-linear"
+  },
+  {
+    "name": "solar:map-outline"
+  },
+  {
+    "name": "solar:map-point-add-bold"
+  },
+  {
+    "name": "solar:map-point-add-bold-duotone"
+  },
+  {
+    "name": "solar:map-point-add-broken"
+  },
+  {
+    "name": "solar:map-point-add-line-duotone"
+  },
+  {
+    "name": "solar:map-point-add-linear"
+  },
+  {
+    "name": "solar:map-point-add-outline"
+  },
+  {
+    "name": "solar:map-point-bold"
+  },
+  {
+    "name": "solar:map-point-bold-duotone"
+  },
+  {
+    "name": "solar:map-point-broken"
+  },
+  {
+    "name": "solar:map-point-favorite-bold",
+    "keywords": [
+      "map-point-favourite-bold"
+    ]
+  },
+  {
+    "name": "solar:map-point-favorite-bold-duotone"
+  },
+  {
+    "name": "solar:map-point-favorite-broken"
+  },
+  {
+    "name": "solar:map-point-favorite-line-duotone"
+  },
+  {
+    "name": "solar:map-point-favorite-linear"
+  },
+  {
+    "name": "solar:map-point-favorite-outline",
+    "keywords": [
+      "map-point-favourite-outline"
+    ]
+  },
+  {
+    "name": "solar:map-point-favourite-bold-duotone"
+  },
+  {
+    "name": "solar:map-point-favourite-broken"
+  },
+  {
+    "name": "solar:map-point-favourite-line-duotone"
+  },
+  {
+    "name": "solar:map-point-favourite-linear"
+  },
+  {
+    "name": "solar:map-point-hospital-bold"
+  },
+  {
+    "name": "solar:map-point-hospital-bold-duotone"
+  },
+  {
+    "name": "solar:map-point-hospital-broken"
+  },
+  {
+    "name": "solar:map-point-hospital-line-duotone"
+  },
+  {
+    "name": "solar:map-point-hospital-linear"
+  },
+  {
+    "name": "solar:map-point-hospital-outline"
+  },
+  {
+    "name": "solar:map-point-line-duotone"
+  },
+  {
+    "name": "solar:map-point-linear"
+  },
+  {
+    "name": "solar:map-point-outline"
+  },
+  {
+    "name": "solar:map-point-remove-bold"
+  },
+  {
+    "name": "solar:map-point-remove-bold-duotone"
+  },
+  {
+    "name": "solar:map-point-remove-broken"
+  },
+  {
+    "name": "solar:map-point-remove-line-duotone"
+  },
+  {
+    "name": "solar:map-point-remove-linear"
+  },
+  {
+    "name": "solar:map-point-remove-outline"
+  },
+  {
+    "name": "solar:map-point-rotate-bold"
+  },
+  {
+    "name": "solar:map-point-rotate-bold-duotone"
+  },
+  {
+    "name": "solar:map-point-rotate-broken"
+  },
+  {
+    "name": "solar:map-point-rotate-line-duotone"
+  },
+  {
+    "name": "solar:map-point-rotate-linear"
+  },
+  {
+    "name": "solar:map-point-rotate-outline"
+  },
+  {
+    "name": "solar:map-point-school-bold"
+  },
+  {
+    "name": "solar:map-point-school-bold-duotone"
+  },
+  {
+    "name": "solar:map-point-school-broken"
+  },
+  {
+    "name": "solar:map-point-school-line-duotone"
+  },
+  {
+    "name": "solar:map-point-school-linear"
+  },
+  {
+    "name": "solar:map-point-school-outline"
+  },
+  {
+    "name": "solar:map-point-search-bold"
+  },
+  {
+    "name": "solar:map-point-search-bold-duotone"
+  },
+  {
+    "name": "solar:map-point-search-broken"
+  },
+  {
+    "name": "solar:map-point-search-line-duotone"
+  },
+  {
+    "name": "solar:map-point-search-linear"
+  },
+  {
+    "name": "solar:map-point-search-outline"
+  },
+  {
+    "name": "solar:map-point-wave-bold"
+  },
+  {
+    "name": "solar:map-point-wave-bold-duotone"
+  },
+  {
+    "name": "solar:map-point-wave-broken"
+  },
+  {
+    "name": "solar:map-point-wave-line-duotone"
+  },
+  {
+    "name": "solar:map-point-wave-linear"
+  },
+  {
+    "name": "solar:map-point-wave-outline"
+  },
+  {
+    "name": "solar:mask-happly-bold-duotone"
+  },
+  {
+    "name": "solar:mask-happly-outline"
+  },
+  {
+    "name": "solar:mask-happy-bold",
+    "keywords": [
+      "mask-happly-bold"
+    ]
+  },
+  {
+    "name": "solar:mask-happy-bold-duotone"
+  },
+  {
+    "name": "solar:mask-happy-broken",
+    "keywords": [
+      "mask-happly-broken"
+    ]
+  },
+  {
+    "name": "solar:mask-happy-line-duotone",
+    "keywords": [
+      "mask-happly-line-duotone"
+    ]
+  },
+  {
+    "name": "solar:mask-happy-linear",
+    "keywords": [
+      "mask-happly-linear"
+    ]
+  },
+  {
+    "name": "solar:mask-happy-outline"
+  },
+  {
+    "name": "solar:mask-sad-bold"
+  },
+  {
+    "name": "solar:mask-sad-bold-duotone"
+  },
+  {
+    "name": "solar:mask-sad-broken"
+  },
+  {
+    "name": "solar:mask-sad-line-duotone"
+  },
+  {
+    "name": "solar:mask-sad-linear"
+  },
+  {
+    "name": "solar:mask-sad-outline"
+  },
+  {
+    "name": "solar:masks-bold"
+  },
+  {
+    "name": "solar:masks-bold-duotone"
+  },
+  {
+    "name": "solar:masks-broken"
+  },
+  {
+    "name": "solar:masks-line-duotone"
+  },
+  {
+    "name": "solar:masks-linear"
+  },
+  {
+    "name": "solar:masks-outline"
+  },
+  {
+    "name": "solar:maximize-bold"
+  },
+  {
+    "name": "solar:maximize-bold-duotone"
+  },
+  {
+    "name": "solar:maximize-broken"
+  },
+  {
+    "name": "solar:maximize-line-duotone"
+  },
+  {
+    "name": "solar:maximize-linear"
+  },
+  {
+    "name": "solar:maximize-outline"
+  },
+  {
+    "name": "solar:maximize-square-2-bold"
+  },
+  {
+    "name": "solar:maximize-square-2-bold-duotone"
+  },
+  {
+    "name": "solar:maximize-square-2-broken"
+  },
+  {
+    "name": "solar:maximize-square-2-line-duotone"
+  },
+  {
+    "name": "solar:maximize-square-2-linear"
+  },
+  {
+    "name": "solar:maximize-square-2-outline"
+  },
+  {
+    "name": "solar:maximize-square-3-bold"
+  },
+  {
+    "name": "solar:maximize-square-3-bold-duotone"
+  },
+  {
+    "name": "solar:maximize-square-3-broken"
+  },
+  {
+    "name": "solar:maximize-square-3-line-duotone"
+  },
+  {
+    "name": "solar:maximize-square-3-linear"
+  },
+  {
+    "name": "solar:maximize-square-3-outline"
+  },
+  {
+    "name": "solar:maximize-square-bold"
+  },
+  {
+    "name": "solar:maximize-square-bold-duotone"
+  },
+  {
+    "name": "solar:maximize-square-broken"
+  },
+  {
+    "name": "solar:maximize-square-line-duotone"
+  },
+  {
+    "name": "solar:maximize-square-linear"
+  },
+  {
+    "name": "solar:maximize-square-minimalistic-bold"
+  },
+  {
+    "name": "solar:maximize-square-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:maximize-square-minimalistic-broken"
+  },
+  {
+    "name": "solar:maximize-square-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:maximize-square-minimalistic-linear"
+  },
+  {
+    "name": "solar:maximize-square-minimalistic-outline"
+  },
+  {
+    "name": "solar:maximize-square-outline"
+  },
+  {
+    "name": "solar:medal-ribbon-bold"
+  },
+  {
+    "name": "solar:medal-ribbon-bold-duotone"
+  },
+  {
+    "name": "solar:medal-ribbon-broken"
+  },
+  {
+    "name": "solar:medal-ribbon-line-duotone"
+  },
+  {
+    "name": "solar:medal-ribbon-linear"
+  },
+  {
+    "name": "solar:medal-ribbon-outline"
+  },
+  {
+    "name": "solar:medal-ribbon-star-bold"
+  },
+  {
+    "name": "solar:medal-ribbon-star-bold-duotone"
+  },
+  {
+    "name": "solar:medal-ribbon-star-broken"
+  },
+  {
+    "name": "solar:medal-ribbon-star-line-duotone"
+  },
+  {
+    "name": "solar:medal-ribbon-star-linear"
+  },
+  {
+    "name": "solar:medal-ribbon-star-outline"
+  },
+  {
+    "name": "solar:medal-ribbons-star-bold"
+  },
+  {
+    "name": "solar:medal-ribbons-star-bold-duotone"
+  },
+  {
+    "name": "solar:medal-ribbons-star-broken"
+  },
+  {
+    "name": "solar:medal-ribbons-star-line-duotone"
+  },
+  {
+    "name": "solar:medal-ribbons-star-linear"
+  },
+  {
+    "name": "solar:medal-ribbons-star-outline"
+  },
+  {
+    "name": "solar:medal-star-bold"
+  },
+  {
+    "name": "solar:medal-star-bold-duotone"
+  },
+  {
+    "name": "solar:medal-star-broken"
+  },
+  {
+    "name": "solar:medal-star-circle-bold"
+  },
+  {
+    "name": "solar:medal-star-circle-bold-duotone"
+  },
+  {
+    "name": "solar:medal-star-circle-broken"
+  },
+  {
+    "name": "solar:medal-star-circle-line-duotone"
+  },
+  {
+    "name": "solar:medal-star-circle-linear"
+  },
+  {
+    "name": "solar:medal-star-circle-outline"
+  },
+  {
+    "name": "solar:medal-star-line-duotone"
+  },
+  {
+    "name": "solar:medal-star-linear"
+  },
+  {
+    "name": "solar:medal-star-outline"
+  },
+  {
+    "name": "solar:medal-star-square-bold"
+  },
+  {
+    "name": "solar:medal-star-square-bold-duotone"
+  },
+  {
+    "name": "solar:medal-star-square-broken"
+  },
+  {
+    "name": "solar:medal-star-square-line-duotone"
+  },
+  {
+    "name": "solar:medal-star-square-linear"
+  },
+  {
+    "name": "solar:medal-star-square-outline"
+  },
+  {
+    "name": "solar:medical-kit-bold"
+  },
+  {
+    "name": "solar:medical-kit-bold-duotone"
+  },
+  {
+    "name": "solar:medical-kit-broken"
+  },
+  {
+    "name": "solar:medical-kit-line-duotone"
+  },
+  {
+    "name": "solar:medical-kit-linear"
+  },
+  {
+    "name": "solar:medical-kit-outline"
+  },
+  {
+    "name": "solar:meditation-bold"
+  },
+  {
+    "name": "solar:meditation-bold-duotone"
+  },
+  {
+    "name": "solar:meditation-broken"
+  },
+  {
+    "name": "solar:meditation-line-duotone"
+  },
+  {
+    "name": "solar:meditation-linear"
+  },
+  {
+    "name": "solar:meditation-outline"
+  },
+  {
+    "name": "solar:meditation-round-bold"
+  },
+  {
+    "name": "solar:meditation-round-bold-duotone"
+  },
+  {
+    "name": "solar:meditation-round-broken"
+  },
+  {
+    "name": "solar:meditation-round-line-duotone"
+  },
+  {
+    "name": "solar:meditation-round-linear"
+  },
+  {
+    "name": "solar:meditation-round-outline"
+  },
+  {
+    "name": "solar:men-bold"
+  },
+  {
+    "name": "solar:men-bold-duotone"
+  },
+  {
+    "name": "solar:men-broken"
+  },
+  {
+    "name": "solar:men-line-duotone"
+  },
+  {
+    "name": "solar:men-linear"
+  },
+  {
+    "name": "solar:men-outline"
+  },
+  {
+    "name": "solar:mention-circle-bold"
+  },
+  {
+    "name": "solar:mention-circle-bold-duotone"
+  },
+  {
+    "name": "solar:mention-circle-broken"
+  },
+  {
+    "name": "solar:mention-circle-line-duotone"
+  },
+  {
+    "name": "solar:mention-circle-linear"
+  },
+  {
+    "name": "solar:mention-circle-outline"
+  },
+  {
+    "name": "solar:mention-square-bold"
+  },
+  {
+    "name": "solar:mention-square-bold-duotone"
+  },
+  {
+    "name": "solar:mention-square-broken"
+  },
+  {
+    "name": "solar:mention-square-line-duotone"
+  },
+  {
+    "name": "solar:mention-square-linear"
+  },
+  {
+    "name": "solar:mention-square-outline"
+  },
+  {
+    "name": "solar:menu-dots-bold"
+  },
+  {
+    "name": "solar:menu-dots-bold-duotone"
+  },
+  {
+    "name": "solar:menu-dots-broken"
+  },
+  {
+    "name": "solar:menu-dots-circle-bold"
+  },
+  {
+    "name": "solar:menu-dots-circle-bold-duotone"
+  },
+  {
+    "name": "solar:menu-dots-circle-broken"
+  },
+  {
+    "name": "solar:menu-dots-circle-line-duotone"
+  },
+  {
+    "name": "solar:menu-dots-circle-linear"
+  },
+  {
+    "name": "solar:menu-dots-circle-outline"
+  },
+  {
+    "name": "solar:menu-dots-line-duotone"
+  },
+  {
+    "name": "solar:menu-dots-linear"
+  },
+  {
+    "name": "solar:menu-dots-outline"
+  },
+  {
+    "name": "solar:menu-dots-square-bold"
+  },
+  {
+    "name": "solar:menu-dots-square-bold-duotone"
+  },
+  {
+    "name": "solar:menu-dots-square-broken"
+  },
+  {
+    "name": "solar:menu-dots-square-line-duotone"
+  },
+  {
+    "name": "solar:menu-dots-square-linear"
+  },
+  {
+    "name": "solar:menu-dots-square-outline"
+  },
+  {
+    "name": "solar:menu-dots-vertical-bold"
+  },
+  {
+    "name": "solar:menu-dots-vertical-bold-duotone"
+  },
+  {
+    "name": "solar:menu-dots-vertical-broken"
+  },
+  {
+    "name": "solar:menu-dots-vertical-line-duotone"
+  },
+  {
+    "name": "solar:menu-dots-vertical-linear"
+  },
+  {
+    "name": "solar:menu-dots-vertical-outline"
+  },
+  {
+    "name": "solar:microphone-2-bold"
+  },
+  {
+    "name": "solar:microphone-2-bold-duotone"
+  },
+  {
+    "name": "solar:microphone-2-broken"
+  },
+  {
+    "name": "solar:microphone-2-line-duotone"
+  },
+  {
+    "name": "solar:microphone-2-linear"
+  },
+  {
+    "name": "solar:microphone-2-outline"
+  },
+  {
+    "name": "solar:microphone-3-bold"
+  },
+  {
+    "name": "solar:microphone-3-bold-duotone"
+  },
+  {
+    "name": "solar:microphone-3-broken"
+  },
+  {
+    "name": "solar:microphone-3-line-duotone"
+  },
+  {
+    "name": "solar:microphone-3-linear"
+  },
+  {
+    "name": "solar:microphone-3-outline"
+  },
+  {
+    "name": "solar:microphone-bold"
+  },
+  {
+    "name": "solar:microphone-bold-duotone"
+  },
+  {
+    "name": "solar:microphone-broken"
+  },
+  {
+    "name": "solar:microphone-large-bold"
+  },
+  {
+    "name": "solar:microphone-large-bold-duotone"
+  },
+  {
+    "name": "solar:microphone-large-broken"
+  },
+  {
+    "name": "solar:microphone-large-line-duotone"
+  },
+  {
+    "name": "solar:microphone-large-linear"
+  },
+  {
+    "name": "solar:microphone-large-outline"
+  },
+  {
+    "name": "solar:microphone-line-duotone"
+  },
+  {
+    "name": "solar:microphone-linear"
+  },
+  {
+    "name": "solar:microphone-outline"
+  },
+  {
+    "name": "solar:minimalistic-magnifer-bold"
+  },
+  {
+    "name": "solar:minimalistic-magnifer-bold-duotone"
+  },
+  {
+    "name": "solar:minimalistic-magnifer-bug-bold-duotone"
+  },
+  {
+    "name": "solar:minimalistic-magnifer-bug-line-duotone"
+  },
+  {
+    "name": "solar:minimalistic-magnifer-line-duotone"
+  },
+  {
+    "name": "solar:minimalistic-magnifer-zoom-in-bold"
+  },
+  {
+    "name": "solar:minimalistic-magnifer-zoom-in-bold-duotone"
+  },
+  {
+    "name": "solar:minimalistic-magnifer-zoom-in-line-duotone"
+  },
+  {
+    "name": "solar:minimalistic-magnifer-zoom-out-bold"
+  },
+  {
+    "name": "solar:minimalistic-magnifer-zoom-out-bold-duotone"
+  },
+  {
+    "name": "solar:minimalistic-magnifer-zoom-out-line-duotone"
+  },
+  {
+    "name": "solar:minimalistic-magnifier-bold"
+  },
+  {
+    "name": "solar:minimalistic-magnifier-bold-duotone"
+  },
+  {
+    "name": "solar:minimalistic-magnifier-broken",
+    "keywords": [
+      "minimalistic-magnifer-broken"
+    ]
+  },
+  {
+    "name": "solar:minimalistic-magnifier-bug-bold",
+    "keywords": [
+      "minimalistic-magnifer-bug-bold"
+    ]
+  },
+  {
+    "name": "solar:minimalistic-magnifier-bug-bold-duotone"
+  },
+  {
+    "name": "solar:minimalistic-magnifier-bug-broken",
+    "keywords": [
+      "minimalistic-magnifer-bug-broken"
+    ]
+  },
+  {
+    "name": "solar:minimalistic-magnifier-bug-line-duotone"
+  },
+  {
+    "name": "solar:minimalistic-magnifier-bug-linear",
+    "keywords": [
+      "minimalistic-magnifer-bug-linear"
+    ]
+  },
+  {
+    "name": "solar:minimalistic-magnifier-bug-outline",
+    "keywords": [
+      "minimalistic-magnifer-bug-outline"
+    ]
+  },
+  {
+    "name": "solar:minimalistic-magnifier-check-bold"
+  },
+  {
+    "name": "solar:minimalistic-magnifier-check-bold-duotone"
+  },
+  {
+    "name": "solar:minimalistic-magnifier-check-broken"
+  },
+  {
+    "name": "solar:minimalistic-magnifier-check-line-duotone"
+  },
+  {
+    "name": "solar:minimalistic-magnifier-check-linear"
+  },
+  {
+    "name": "solar:minimalistic-magnifier-check-outline"
+  },
+  {
+    "name": "solar:minimalistic-magnifier-close-bold"
+  },
+  {
+    "name": "solar:minimalistic-magnifier-close-bold-duotone"
+  },
+  {
+    "name": "solar:minimalistic-magnifier-close-broken"
+  },
+  {
+    "name": "solar:minimalistic-magnifier-close-line-duotone"
+  },
+  {
+    "name": "solar:minimalistic-magnifier-close-linear"
+  },
+  {
+    "name": "solar:minimalistic-magnifier-close-outline"
+  },
+  {
+    "name": "solar:minimalistic-magnifier-line-duotone"
+  },
+  {
+    "name": "solar:minimalistic-magnifier-linear",
+    "keywords": [
+      "minimalistic-magnifer-linear"
+    ]
+  },
+  {
+    "name": "solar:minimalistic-magnifier-outline",
+    "keywords": [
+      "minimalistic-magnifer-outline"
+    ]
+  },
+  {
+    "name": "solar:minimalistic-magnifier-slash-bold"
+  },
+  {
+    "name": "solar:minimalistic-magnifier-slash-bold-duotone"
+  },
+  {
+    "name": "solar:minimalistic-magnifier-slash-broken"
+  },
+  {
+    "name": "solar:minimalistic-magnifier-slash-line-duotone"
+  },
+  {
+    "name": "solar:minimalistic-magnifier-slash-linear"
+  },
+  {
+    "name": "solar:minimalistic-magnifier-slash-outline"
+  },
+  {
+    "name": "solar:minimalistic-magnifier-zoom-in-bold"
+  },
+  {
+    "name": "solar:minimalistic-magnifier-zoom-in-bold-duotone"
+  },
+  {
+    "name": "solar:minimalistic-magnifier-zoom-in-broken",
+    "keywords": [
+      "minimalistic-magnifer-zoom-in-broken"
+    ]
+  },
+  {
+    "name": "solar:minimalistic-magnifier-zoom-in-line-duotone"
+  },
+  {
+    "name": "solar:minimalistic-magnifier-zoom-in-linear",
+    "keywords": [
+      "minimalistic-magnifer-zoom-in-linear"
+    ]
+  },
+  {
+    "name": "solar:minimalistic-magnifier-zoom-in-outline"
+  },
+  {
+    "name": "solar:minimalistic-magnifier-zoom-out-bold"
+  },
+  {
+    "name": "solar:minimalistic-magnifier-zoom-out-bold-duotone"
+  },
+  {
+    "name": "solar:minimalistic-magnifier-zoom-out-broken"
+  },
+  {
+    "name": "solar:minimalistic-magnifier-zoom-out-line-duotone"
+  },
+  {
+    "name": "solar:minimalistic-magnifier-zoom-out-linear"
+  },
+  {
+    "name": "solar:minimalistic-magnifier-zoom-out-outline"
+  },
+  {
+    "name": "solar:minimize-bold"
+  },
+  {
+    "name": "solar:minimize-bold-duotone"
+  },
+  {
+    "name": "solar:minimize-broken"
+  },
+  {
+    "name": "solar:minimize-line-duotone"
+  },
+  {
+    "name": "solar:minimize-linear"
+  },
+  {
+    "name": "solar:minimize-outline"
+  },
+  {
+    "name": "solar:minimize-square-2-bold"
+  },
+  {
+    "name": "solar:minimize-square-2-bold-duotone"
+  },
+  {
+    "name": "solar:minimize-square-2-broken"
+  },
+  {
+    "name": "solar:minimize-square-2-line-duotone"
+  },
+  {
+    "name": "solar:minimize-square-2-linear"
+  },
+  {
+    "name": "solar:minimize-square-2-outline"
+  },
+  {
+    "name": "solar:minimize-square-3-bold"
+  },
+  {
+    "name": "solar:minimize-square-3-bold-duotone"
+  },
+  {
+    "name": "solar:minimize-square-3-broken"
+  },
+  {
+    "name": "solar:minimize-square-3-line-duotone"
+  },
+  {
+    "name": "solar:minimize-square-3-linear"
+  },
+  {
+    "name": "solar:minimize-square-3-outline"
+  },
+  {
+    "name": "solar:minimize-square-bold"
+  },
+  {
+    "name": "solar:minimize-square-bold-duotone"
+  },
+  {
+    "name": "solar:minimize-square-broken"
+  },
+  {
+    "name": "solar:minimize-square-line-duotone"
+  },
+  {
+    "name": "solar:minimize-square-linear"
+  },
+  {
+    "name": "solar:minimize-square-minimalistic-bold"
+  },
+  {
+    "name": "solar:minimize-square-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:minimize-square-minimalistic-broken"
+  },
+  {
+    "name": "solar:minimize-square-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:minimize-square-minimalistic-linear"
+  },
+  {
+    "name": "solar:minimize-square-minimalistic-outline"
+  },
+  {
+    "name": "solar:minimize-square-outline"
+  },
+  {
+    "name": "solar:minus-bold"
+  },
+  {
+    "name": "solar:minus-bold-duotone"
+  },
+  {
+    "name": "solar:minus-broken"
+  },
+  {
+    "name": "solar:minus-circle-bold"
+  },
+  {
+    "name": "solar:minus-circle-bold-duotone"
+  },
+  {
+    "name": "solar:minus-circle-broken"
+  },
+  {
+    "name": "solar:minus-circle-line-duotone"
+  },
+  {
+    "name": "solar:minus-circle-linear"
+  },
+  {
+    "name": "solar:minus-circle-outline"
+  },
+  {
+    "name": "solar:minus-line-duotone"
+  },
+  {
+    "name": "solar:minus-linear"
+  },
+  {
+    "name": "solar:minus-outline"
+  },
+  {
+    "name": "solar:minus-square-bold"
+  },
+  {
+    "name": "solar:minus-square-bold-duotone"
+  },
+  {
+    "name": "solar:minus-square-broken"
+  },
+  {
+    "name": "solar:minus-square-line-duotone"
+  },
+  {
+    "name": "solar:minus-square-linear"
+  },
+  {
+    "name": "solar:minus-square-outline"
+  },
+  {
+    "name": "solar:mirror-2-bold"
+  },
+  {
+    "name": "solar:mirror-2-bold-duotone"
+  },
+  {
+    "name": "solar:mirror-2-broken"
+  },
+  {
+    "name": "solar:mirror-2-line-duotone"
+  },
+  {
+    "name": "solar:mirror-2-linear"
+  },
+  {
+    "name": "solar:mirror-2-outline"
+  },
+  {
+    "name": "solar:mirror-bold"
+  },
+  {
+    "name": "solar:mirror-bold-duotone"
+  },
+  {
+    "name": "solar:mirror-broken"
+  },
+  {
+    "name": "solar:mirror-left-bold"
+  },
+  {
+    "name": "solar:mirror-left-bold-duotone"
+  },
+  {
+    "name": "solar:mirror-left-broken"
+  },
+  {
+    "name": "solar:mirror-left-line-duotone"
+  },
+  {
+    "name": "solar:mirror-left-linear"
+  },
+  {
+    "name": "solar:mirror-left-outline"
+  },
+  {
+    "name": "solar:mirror-line-duotone"
+  },
+  {
+    "name": "solar:mirror-linear"
+  },
+  {
+    "name": "solar:mirror-outline"
+  },
+  {
+    "name": "solar:mirror-right-bold"
+  },
+  {
+    "name": "solar:mirror-right-bold-duotone"
+  },
+  {
+    "name": "solar:mirror-right-broken"
+  },
+  {
+    "name": "solar:mirror-right-line-duotone"
+  },
+  {
+    "name": "solar:mirror-right-linear"
+  },
+  {
+    "name": "solar:mirror-right-outline"
+  },
+  {
+    "name": "solar:misc.icons"
+  },
+  {
+    "name": "solar:money-bag-bold"
+  },
+  {
+    "name": "solar:money-bag-bold-duotone"
+  },
+  {
+    "name": "solar:money-bag-broken"
+  },
+  {
+    "name": "solar:money-bag-line-duotone"
+  },
+  {
+    "name": "solar:money-bag-linear"
+  },
+  {
+    "name": "solar:money-bag-outline"
+  },
+  {
+    "name": "solar:money-roll-bold",
+    "keywords": [
+      "wad-of-money-bold"
+    ]
+  },
+  {
+    "name": "solar:money-roll-bold-duotone"
+  },
+  {
+    "name": "solar:money-roll-broken",
+    "keywords": [
+      "wad-of-money-broken"
+    ]
+  },
+  {
+    "name": "solar:money-roll-line-duotone",
+    "keywords": [
+      "wad-of-money-line-duotone"
+    ]
+  },
+  {
+    "name": "solar:money-roll-linear",
+    "keywords": [
+      "wad-of-money-linear"
+    ]
+  },
+  {
+    "name": "solar:money-roll-outline",
+    "keywords": [
+      "wad-of-money-outline"
+    ]
+  },
+  {
+    "name": "solar:monitor-bold"
+  },
+  {
+    "name": "solar:monitor-bold-duotone"
+  },
+  {
+    "name": "solar:monitor-broken"
+  },
+  {
+    "name": "solar:monitor-camera-bold"
+  },
+  {
+    "name": "solar:monitor-camera-bold-duotone"
+  },
+  {
+    "name": "solar:monitor-camera-broken"
+  },
+  {
+    "name": "solar:monitor-camera-line-duotone"
+  },
+  {
+    "name": "solar:monitor-camera-linear"
+  },
+  {
+    "name": "solar:monitor-camera-outline"
+  },
+  {
+    "name": "solar:monitor-line-duotone"
+  },
+  {
+    "name": "solar:monitor-linear"
+  },
+  {
+    "name": "solar:monitor-outline"
+  },
+  {
+    "name": "solar:monitor-smartphone-bold"
+  },
+  {
+    "name": "solar:monitor-smartphone-bold-duotone"
+  },
+  {
+    "name": "solar:monitor-smartphone-broken"
+  },
+  {
+    "name": "solar:monitor-smartphone-line-duotone"
+  },
+  {
+    "name": "solar:monitor-smartphone-linear"
+  },
+  {
+    "name": "solar:monitor-smartphone-outline"
+  },
+  {
+    "name": "solar:moon-bold"
+  },
+  {
+    "name": "solar:moon-bold-duotone"
+  },
+  {
+    "name": "solar:moon-broken"
+  },
+  {
+    "name": "solar:moon-fog-bold"
+  },
+  {
+    "name": "solar:moon-fog-bold-duotone"
+  },
+  {
+    "name": "solar:moon-fog-broken"
+  },
+  {
+    "name": "solar:moon-fog-line-duotone"
+  },
+  {
+    "name": "solar:moon-fog-linear"
+  },
+  {
+    "name": "solar:moon-fog-outline"
+  },
+  {
+    "name": "solar:moon-line-duotone"
+  },
+  {
+    "name": "solar:moon-linear"
+  },
+  {
+    "name": "solar:moon-outline"
+  },
+  {
+    "name": "solar:moon-sleep-bold"
+  },
+  {
+    "name": "solar:moon-sleep-bold-duotone"
+  },
+  {
+    "name": "solar:moon-sleep-broken"
+  },
+  {
+    "name": "solar:moon-sleep-line-duotone"
+  },
+  {
+    "name": "solar:moon-sleep-linear"
+  },
+  {
+    "name": "solar:moon-sleep-outline"
+  },
+  {
+    "name": "solar:moon-stars-bold"
+  },
+  {
+    "name": "solar:moon-stars-bold-duotone"
+  },
+  {
+    "name": "solar:moon-stars-broken"
+  },
+  {
+    "name": "solar:moon-stars-line-duotone"
+  },
+  {
+    "name": "solar:moon-stars-linear"
+  },
+  {
+    "name": "solar:moon-stars-outline"
+  },
+  {
+    "name": "solar:mouse-bold"
+  },
+  {
+    "name": "solar:mouse-bold-duotone"
+  },
+  {
+    "name": "solar:mouse-broken"
+  },
+  {
+    "name": "solar:mouse-circle-bold"
+  },
+  {
+    "name": "solar:mouse-circle-bold-duotone"
+  },
+  {
+    "name": "solar:mouse-circle-broken"
+  },
+  {
+    "name": "solar:mouse-circle-line-duotone"
+  },
+  {
+    "name": "solar:mouse-circle-linear"
+  },
+  {
+    "name": "solar:mouse-circle-outline"
+  },
+  {
+    "name": "solar:mouse-line-duotone"
+  },
+  {
+    "name": "solar:mouse-linear"
+  },
+  {
+    "name": "solar:mouse-minimalistic-bold"
+  },
+  {
+    "name": "solar:mouse-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:mouse-minimalistic-broken"
+  },
+  {
+    "name": "solar:mouse-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:mouse-minimalistic-linear"
+  },
+  {
+    "name": "solar:mouse-minimalistic-outline"
+  },
+  {
+    "name": "solar:mouse-outline"
+  },
+  {
+    "name": "solar:move-3d-bold"
+  },
+  {
+    "name": "solar:move-3d-bold-duotone"
+  },
+  {
+    "name": "solar:move-3d-broken"
+  },
+  {
+    "name": "solar:move-3d-line-duotone"
+  },
+  {
+    "name": "solar:move-3d-linear"
+  },
+  {
+    "name": "solar:move-3d-outline"
+  },
+  {
+    "name": "solar:move-bold"
+  },
+  {
+    "name": "solar:move-bold-duotone"
+  },
+  {
+    "name": "solar:move-broken"
+  },
+  {
+    "name": "solar:move-circle-bold"
+  },
+  {
+    "name": "solar:move-circle-bold-duotone"
+  },
+  {
+    "name": "solar:move-circle-broken"
+  },
+  {
+    "name": "solar:move-circle-line-duotone"
+  },
+  {
+    "name": "solar:move-circle-linear"
+  },
+  {
+    "name": "solar:move-circle-outline"
+  },
+  {
+    "name": "solar:move-horizontal-bold"
+  },
+  {
+    "name": "solar:move-horizontal-bold-duotone"
+  },
+  {
+    "name": "solar:move-horizontal-broken"
+  },
+  {
+    "name": "solar:move-horizontal-line-duotone"
+  },
+  {
+    "name": "solar:move-horizontal-linear"
+  },
+  {
+    "name": "solar:move-horizontal-outline"
+  },
+  {
+    "name": "solar:move-line-duotone"
+  },
+  {
+    "name": "solar:move-linear"
+  },
+  {
+    "name": "solar:move-outline"
+  },
+  {
+    "name": "solar:move-square-bold"
+  },
+  {
+    "name": "solar:move-square-bold-duotone"
+  },
+  {
+    "name": "solar:move-square-broken"
+  },
+  {
+    "name": "solar:move-square-line-duotone"
+  },
+  {
+    "name": "solar:move-square-linear"
+  },
+  {
+    "name": "solar:move-square-outline"
+  },
+  {
+    "name": "solar:move-to-folder-bold"
+  },
+  {
+    "name": "solar:move-to-folder-bold-duotone"
+  },
+  {
+    "name": "solar:move-to-folder-broken"
+  },
+  {
+    "name": "solar:move-to-folder-line-duotone"
+  },
+  {
+    "name": "solar:move-to-folder-linear"
+  },
+  {
+    "name": "solar:move-to-folder-outline"
+  },
+  {
+    "name": "solar:move-vertical-bold"
+  },
+  {
+    "name": "solar:move-vertical-bold-duotone"
+  },
+  {
+    "name": "solar:move-vertical-broken"
+  },
+  {
+    "name": "solar:move-vertical-line-duotone"
+  },
+  {
+    "name": "solar:move-vertical-linear"
+  },
+  {
+    "name": "solar:move-vertical-outline"
+  },
+  {
+    "name": "solar:mug-bold"
+  },
+  {
+    "name": "solar:mug-bold-duotone"
+  },
+  {
+    "name": "solar:mug-broken"
+  },
+  {
+    "name": "solar:mug-line-duotone"
+  },
+  {
+    "name": "solar:mug-linear"
+  },
+  {
+    "name": "solar:mug-outline"
+  },
+  {
+    "name": "solar:multiple-forward-left-bold"
+  },
+  {
+    "name": "solar:multiple-forward-left-bold-duotone"
+  },
+  {
+    "name": "solar:multiple-forward-left-broken"
+  },
+  {
+    "name": "solar:multiple-forward-left-line-duotone"
+  },
+  {
+    "name": "solar:multiple-forward-left-linear"
+  },
+  {
+    "name": "solar:multiple-forward-left-outline"
+  },
+  {
+    "name": "solar:multiple-forward-right-bold"
+  },
+  {
+    "name": "solar:multiple-forward-right-bold-duotone"
+  },
+  {
+    "name": "solar:multiple-forward-right-broken"
+  },
+  {
+    "name": "solar:multiple-forward-right-line-duotone"
+  },
+  {
+    "name": "solar:multiple-forward-right-linear"
+  },
+  {
+    "name": "solar:multiple-forward-right-outline"
+  },
+  {
+    "name": "solar:music-library-2-bold"
+  },
+  {
+    "name": "solar:music-library-2-bold-duotone"
+  },
+  {
+    "name": "solar:music-library-2-broken"
+  },
+  {
+    "name": "solar:music-library-2-line-duotone"
+  },
+  {
+    "name": "solar:music-library-2-linear"
+  },
+  {
+    "name": "solar:music-library-2-outline"
+  },
+  {
+    "name": "solar:music-library-bold"
+  },
+  {
+    "name": "solar:music-library-bold-duotone"
+  },
+  {
+    "name": "solar:music-library-broken"
+  },
+  {
+    "name": "solar:music-library-line-duotone"
+  },
+  {
+    "name": "solar:music-library-linear"
+  },
+  {
+    "name": "solar:music-library-outline"
+  },
+  {
+    "name": "solar:music-note-2-bold"
+  },
+  {
+    "name": "solar:music-note-2-bold-duotone"
+  },
+  {
+    "name": "solar:music-note-2-broken"
+  },
+  {
+    "name": "solar:music-note-2-line-duotone"
+  },
+  {
+    "name": "solar:music-note-2-linear"
+  },
+  {
+    "name": "solar:music-note-2-outline"
+  },
+  {
+    "name": "solar:music-note-3-bold"
+  },
+  {
+    "name": "solar:music-note-3-bold-duotone"
+  },
+  {
+    "name": "solar:music-note-3-broken"
+  },
+  {
+    "name": "solar:music-note-3-line-duotone"
+  },
+  {
+    "name": "solar:music-note-3-linear"
+  },
+  {
+    "name": "solar:music-note-3-outline"
+  },
+  {
+    "name": "solar:music-note-4-bold"
+  },
+  {
+    "name": "solar:music-note-4-bold-duotone"
+  },
+  {
+    "name": "solar:music-note-4-broken"
+  },
+  {
+    "name": "solar:music-note-4-line-duotone"
+  },
+  {
+    "name": "solar:music-note-4-linear"
+  },
+  {
+    "name": "solar:music-note-4-outline"
+  },
+  {
+    "name": "solar:music-note-bold"
+  },
+  {
+    "name": "solar:music-note-bold-duotone"
+  },
+  {
+    "name": "solar:music-note-broken"
+  },
+  {
+    "name": "solar:music-note-line-duotone"
+  },
+  {
+    "name": "solar:music-note-linear"
+  },
+  {
+    "name": "solar:music-note-outline"
+  },
+  {
+    "name": "solar:music-note-slider-2-bold"
+  },
+  {
+    "name": "solar:music-note-slider-2-bold-duotone"
+  },
+  {
+    "name": "solar:music-note-slider-2-broken"
+  },
+  {
+    "name": "solar:music-note-slider-2-line-duotone"
+  },
+  {
+    "name": "solar:music-note-slider-2-linear"
+  },
+  {
+    "name": "solar:music-note-slider-2-outline"
+  },
+  {
+    "name": "solar:music-note-slider-bold"
+  },
+  {
+    "name": "solar:music-note-slider-bold-duotone"
+  },
+  {
+    "name": "solar:music-note-slider-broken"
+  },
+  {
+    "name": "solar:music-note-slider-line-duotone"
+  },
+  {
+    "name": "solar:music-note-slider-linear"
+  },
+  {
+    "name": "solar:music-note-slider-outline"
+  },
+  {
+    "name": "solar:music-notes-bold"
+  },
+  {
+    "name": "solar:music-notes-bold-duotone"
+  },
+  {
+    "name": "solar:music-notes-broken"
+  },
+  {
+    "name": "solar:music-notes-line-duotone"
+  },
+  {
+    "name": "solar:music-notes-linear"
+  },
+  {
+    "name": "solar:music-notes-outline"
+  },
+  {
+    "name": "solar:muted-bold"
+  },
+  {
+    "name": "solar:muted-bold-duotone"
+  },
+  {
+    "name": "solar:muted-broken"
+  },
+  {
+    "name": "solar:muted-line-duotone"
+  },
+  {
+    "name": "solar:muted-linear"
+  },
+  {
+    "name": "solar:muted-outline"
+  },
+  {
+    "name": "solar:notebook-2-bold"
+  },
+  {
+    "name": "solar:notebook-2-bold-duotone"
+  },
+  {
+    "name": "solar:notebook-2-broken"
+  },
+  {
+    "name": "solar:notebook-2-line-duotone"
+  },
+  {
+    "name": "solar:notebook-2-linear"
+  },
+  {
+    "name": "solar:notebook-2-outline"
+  },
+  {
+    "name": "solar:notebook-bold"
+  },
+  {
+    "name": "solar:notebook-bold-duotone"
+  },
+  {
+    "name": "solar:notebook-bookmark-bold"
+  },
+  {
+    "name": "solar:notebook-bookmark-bold-duotone"
+  },
+  {
+    "name": "solar:notebook-bookmark-broken"
+  },
+  {
+    "name": "solar:notebook-bookmark-line-duotone"
+  },
+  {
+    "name": "solar:notebook-bookmark-linear"
+  },
+  {
+    "name": "solar:notebook-bookmark-outline"
+  },
+  {
+    "name": "solar:notebook-broken"
+  },
+  {
+    "name": "solar:notebook-line-duotone"
+  },
+  {
+    "name": "solar:notebook-linear"
+  },
+  {
+    "name": "solar:notebook-minimalistic-bold"
+  },
+  {
+    "name": "solar:notebook-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:notebook-minimalistic-broken"
+  },
+  {
+    "name": "solar:notebook-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:notebook-minimalistic-linear"
+  },
+  {
+    "name": "solar:notebook-minimalistic-outline"
+  },
+  {
+    "name": "solar:notebook-outline"
+  },
+  {
+    "name": "solar:notebook-square-bold"
+  },
+  {
+    "name": "solar:notebook-square-bold-duotone"
+  },
+  {
+    "name": "solar:notebook-square-broken"
+  },
+  {
+    "name": "solar:notebook-square-line-duotone"
+  },
+  {
+    "name": "solar:notebook-square-linear"
+  },
+  {
+    "name": "solar:notebook-square-outline"
+  },
+  {
+    "name": "solar:notes-bold"
+  },
+  {
+    "name": "solar:notes-bold-duotone"
+  },
+  {
+    "name": "solar:notes-broken"
+  },
+  {
+    "name": "solar:notes-line-duotone"
+  },
+  {
+    "name": "solar:notes-linear"
+  },
+  {
+    "name": "solar:notes-minimalistic-bold"
+  },
+  {
+    "name": "solar:notes-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:notes-minimalistic-broken"
+  },
+  {
+    "name": "solar:notes-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:notes-minimalistic-linear"
+  },
+  {
+    "name": "solar:notes-minimalistic-outline"
+  },
+  {
+    "name": "solar:notes-outline"
+  },
+  {
+    "name": "solar:notification-lines-remove-bold"
+  },
+  {
+    "name": "solar:notification-lines-remove-bold-duotone"
+  },
+  {
+    "name": "solar:notification-lines-remove-broken"
+  },
+  {
+    "name": "solar:notification-lines-remove-line-duotone"
+  },
+  {
+    "name": "solar:notification-lines-remove-linear"
+  },
+  {
+    "name": "solar:notification-lines-remove-outline"
+  },
+  {
+    "name": "solar:notification-remove-bold"
+  },
+  {
+    "name": "solar:notification-remove-bold-duotone"
+  },
+  {
+    "name": "solar:notification-remove-broken"
+  },
+  {
+    "name": "solar:notification-remove-line-duotone"
+  },
+  {
+    "name": "solar:notification-remove-linear"
+  },
+  {
+    "name": "solar:notification-remove-outline"
+  },
+  {
+    "name": "solar:notification-unread-bold"
+  },
+  {
+    "name": "solar:notification-unread-bold-duotone"
+  },
+  {
+    "name": "solar:notification-unread-broken"
+  },
+  {
+    "name": "solar:notification-unread-line-duotone"
+  },
+  {
+    "name": "solar:notification-unread-linear"
+  },
+  {
+    "name": "solar:notification-unread-lines-bold"
+  },
+  {
+    "name": "solar:notification-unread-lines-bold-duotone"
+  },
+  {
+    "name": "solar:notification-unread-lines-broken"
+  },
+  {
+    "name": "solar:notification-unread-lines-line-duotone"
+  },
+  {
+    "name": "solar:notification-unread-lines-linear"
+  },
+  {
+    "name": "solar:notification-unread-lines-outline"
+  },
+  {
+    "name": "solar:notification-unread-outline"
+  },
+  {
+    "name": "solar:notifications.icons"
+  },
+  {
+    "name": "solar:object-scan-bold"
+  },
+  {
+    "name": "solar:object-scan-bold-duotone"
+  },
+  {
+    "name": "solar:object-scan-broken"
+  },
+  {
+    "name": "solar:object-scan-line-duotone"
+  },
+  {
+    "name": "solar:object-scan-linear"
+  },
+  {
+    "name": "solar:object-scan-outline"
+  },
+  {
+    "name": "solar:outgoing-call-bold"
+  },
+  {
+    "name": "solar:outgoing-call-bold-duotone"
+  },
+  {
+    "name": "solar:outgoing-call-broken"
+  },
+  {
+    "name": "solar:outgoing-call-line-duotone"
+  },
+  {
+    "name": "solar:outgoing-call-linear"
+  },
+  {
+    "name": "solar:outgoing-call-outline"
+  },
+  {
+    "name": "solar:outgoing-call-rounded-bold"
+  },
+  {
+    "name": "solar:outgoing-call-rounded-bold-duotone"
+  },
+  {
+    "name": "solar:outgoing-call-rounded-broken"
+  },
+  {
+    "name": "solar:outgoing-call-rounded-line-duotone"
+  },
+  {
+    "name": "solar:outgoing-call-rounded-linear"
+  },
+  {
+    "name": "solar:outgoing-call-rounded-outline"
+  },
+  {
+    "name": "solar:oven-mitts-bold"
+  },
+  {
+    "name": "solar:oven-mitts-bold-duotone"
+  },
+  {
+    "name": "solar:oven-mitts-broken"
+  },
+  {
+    "name": "solar:oven-mitts-line-duotone"
+  },
+  {
+    "name": "solar:oven-mitts-linear"
+  },
+  {
+    "name": "solar:oven-mitts-minimalistic-bold"
+  },
+  {
+    "name": "solar:oven-mitts-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:oven-mitts-minimalistic-broken"
+  },
+  {
+    "name": "solar:oven-mitts-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:oven-mitts-minimalistic-linear"
+  },
+  {
+    "name": "solar:oven-mitts-minimalistic-outline"
+  },
+  {
+    "name": "solar:oven-mitts-outline"
+  },
+  {
+    "name": "solar:paint-brush-bold"
+  },
+  {
+    "name": "solar:paint-brush-bold-duotone"
+  },
+  {
+    "name": "solar:paint-brush-broken"
+  },
+  {
+    "name": "solar:paint-brush-line-duotone"
+  },
+  {
+    "name": "solar:paint-brush-linear"
+  },
+  {
+    "name": "solar:paint-brush-outline"
+  },
+  {
+    "name": "solar:paint-roller-bold"
+  },
+  {
+    "name": "solar:paint-roller-bold-duotone"
+  },
+  {
+    "name": "solar:paint-roller-broken"
+  },
+  {
+    "name": "solar:paint-roller-line-duotone"
+  },
+  {
+    "name": "solar:paint-roller-linear"
+  },
+  {
+    "name": "solar:paint-roller-outline"
+  },
+  {
+    "name": "solar:palette-2-bold",
+    "keywords": [
+      "pallete-2-bold"
+    ]
+  },
+  {
+    "name": "solar:palette-2-bold-duotone"
+  },
+  {
+    "name": "solar:palette-2-broken",
+    "keywords": [
+      "pallete-2-broken"
+    ]
+  },
+  {
+    "name": "solar:palette-2-line-duotone",
+    "keywords": [
+      "pallete-2-line-duotone"
+    ]
+  },
+  {
+    "name": "solar:palette-2-linear"
+  },
+  {
+    "name": "solar:palette-2-outline",
+    "keywords": [
+      "pallete-2-outline"
+    ]
+  },
+  {
+    "name": "solar:palette-bold"
+  },
+  {
+    "name": "solar:palette-bold-duotone"
+  },
+  {
+    "name": "solar:palette-broken"
+  },
+  {
+    "name": "solar:palette-line-duotone"
+  },
+  {
+    "name": "solar:palette-linear"
+  },
+  {
+    "name": "solar:palette-outline"
+  },
+  {
+    "name": "solar:palette-round-bold"
+  },
+  {
+    "name": "solar:palette-round-bold-duotone"
+  },
+  {
+    "name": "solar:palette-round-broken"
+  },
+  {
+    "name": "solar:palette-round-line-duotone"
+  },
+  {
+    "name": "solar:palette-round-linear"
+  },
+  {
+    "name": "solar:palette-round-outline"
+  },
+  {
+    "name": "solar:pallete-2-bold-duotone"
+  },
+  {
+    "name": "solar:pallete-2-linear"
+  },
+  {
+    "name": "solar:panel-bottom-bold"
+  },
+  {
+    "name": "solar:panel-bottom-bold-duotone"
+  },
+  {
+    "name": "solar:panel-bottom-broken"
+  },
+  {
+    "name": "solar:panel-bottom-close-bold"
+  },
+  {
+    "name": "solar:panel-bottom-close-bold-duotone"
+  },
+  {
+    "name": "solar:panel-bottom-close-broken"
+  },
+  {
+    "name": "solar:panel-bottom-close-line-duotone"
+  },
+  {
+    "name": "solar:panel-bottom-close-linear"
+  },
+  {
+    "name": "solar:panel-bottom-close-outline"
+  },
+  {
+    "name": "solar:panel-bottom-line-duotone"
+  },
+  {
+    "name": "solar:panel-bottom-linear"
+  },
+  {
+    "name": "solar:panel-bottom-open-bold"
+  },
+  {
+    "name": "solar:panel-bottom-open-bold-duotone"
+  },
+  {
+    "name": "solar:panel-bottom-open-broken"
+  },
+  {
+    "name": "solar:panel-bottom-open-line-duotone"
+  },
+  {
+    "name": "solar:panel-bottom-open-linear"
+  },
+  {
+    "name": "solar:panel-bottom-open-outline"
+  },
+  {
+    "name": "solar:panel-bottom-outline"
+  },
+  {
+    "name": "solar:panel-left-bold"
+  },
+  {
+    "name": "solar:panel-left-bold-duotone"
+  },
+  {
+    "name": "solar:panel-left-broken"
+  },
+  {
+    "name": "solar:panel-left-close-bold"
+  },
+  {
+    "name": "solar:panel-left-close-bold-duotone"
+  },
+  {
+    "name": "solar:panel-left-close-broken"
+  },
+  {
+    "name": "solar:panel-left-close-line-duotone"
+  },
+  {
+    "name": "solar:panel-left-close-linear"
+  },
+  {
+    "name": "solar:panel-left-close-outline"
+  },
+  {
+    "name": "solar:panel-left-line-duotone"
+  },
+  {
+    "name": "solar:panel-left-linear"
+  },
+  {
+    "name": "solar:panel-left-open-bold"
+  },
+  {
+    "name": "solar:panel-left-open-bold-duotone"
+  },
+  {
+    "name": "solar:panel-left-open-broken"
+  },
+  {
+    "name": "solar:panel-left-open-line-duotone"
+  },
+  {
+    "name": "solar:panel-left-open-linear"
+  },
+  {
+    "name": "solar:panel-left-open-outline"
+  },
+  {
+    "name": "solar:panel-left-outline"
+  },
+  {
+    "name": "solar:panel-right-bold"
+  },
+  {
+    "name": "solar:panel-right-bold-duotone"
+  },
+  {
+    "name": "solar:panel-right-broken"
+  },
+  {
+    "name": "solar:panel-right-close-bold",
+    "keywords": [
+      "sidebar-close-bold"
+    ]
+  },
+  {
+    "name": "solar:panel-right-close-bold-duotone",
+    "keywords": [
+      "sidebar-close-bold-duotone"
+    ]
+  },
+  {
+    "name": "solar:panel-right-close-broken",
+    "keywords": [
+      "sidebar-close-broken"
+    ]
+  },
+  {
+    "name": "solar:panel-right-close-line-duotone",
+    "keywords": [
+      "sidebar-close-line-duotone"
+    ]
+  },
+  {
+    "name": "solar:panel-right-close-linear",
+    "keywords": [
+      "sidebar-close-linear"
+    ]
+  },
+  {
+    "name": "solar:panel-right-close-outline",
+    "keywords": [
+      "sidebar-close-outline"
+    ]
+  },
+  {
+    "name": "solar:panel-right-line-duotone"
+  },
+  {
+    "name": "solar:panel-right-linear"
+  },
+  {
+    "name": "solar:panel-right-open-bold",
+    "keywords": [
+      "sidebar-open-bold"
+    ]
+  },
+  {
+    "name": "solar:panel-right-open-bold-duotone",
+    "keywords": [
+      "sidebar-open-bold-duotone"
+    ]
+  },
+  {
+    "name": "solar:panel-right-open-broken",
+    "keywords": [
+      "sidebar-open-broken"
+    ]
+  },
+  {
+    "name": "solar:panel-right-open-line-duotone",
+    "keywords": [
+      "sidebar-open-line-duotone"
+    ]
+  },
+  {
+    "name": "solar:panel-right-open-linear",
+    "keywords": [
+      "sidebar-open-linear"
+    ]
+  },
+  {
+    "name": "solar:panel-right-open-outline",
+    "keywords": [
+      "sidebar-open-outline"
+    ]
+  },
+  {
+    "name": "solar:panel-right-outline"
+  },
+  {
+    "name": "solar:panel-text-right-bold"
+  },
+  {
+    "name": "solar:panel-text-right-bold-duotone"
+  },
+  {
+    "name": "solar:panel-text-right-broken",
+    "keywords": [
+      "siderbar-broken"
+    ]
+  },
+  {
+    "name": "solar:panel-text-right-line-duotone",
+    "keywords": [
+      "siderbar-line-duotone"
+    ]
+  },
+  {
+    "name": "solar:panel-text-right-linear",
+    "keywords": [
+      "siderbar-linear"
+    ]
+  },
+  {
+    "name": "solar:panel-text-right-outline"
+  },
+  {
+    "name": "solar:panel-top-bold"
+  },
+  {
+    "name": "solar:panel-top-bold-duotone"
+  },
+  {
+    "name": "solar:panel-top-broken"
+  },
+  {
+    "name": "solar:panel-top-close-bold"
+  },
+  {
+    "name": "solar:panel-top-close-bold-duotone"
+  },
+  {
+    "name": "solar:panel-top-close-broken"
+  },
+  {
+    "name": "solar:panel-top-close-line-duotone"
+  },
+  {
+    "name": "solar:panel-top-close-linear"
+  },
+  {
+    "name": "solar:panel-top-close-outline"
+  },
+  {
+    "name": "solar:panel-top-line-duotone"
+  },
+  {
+    "name": "solar:panel-top-linear"
+  },
+  {
+    "name": "solar:panel-top-open-bold"
+  },
+  {
+    "name": "solar:panel-top-open-bold-duotone"
+  },
+  {
+    "name": "solar:panel-top-open-broken"
+  },
+  {
+    "name": "solar:panel-top-open-line-duotone"
+  },
+  {
+    "name": "solar:panel-top-open-linear"
+  },
+  {
+    "name": "solar:panel-top-open-outline"
+  },
+  {
+    "name": "solar:panel-top-outline"
+  },
+  {
+    "name": "solar:panels-bottom-left-bold"
+  },
+  {
+    "name": "solar:panels-bottom-left-bold-duotone"
+  },
+  {
+    "name": "solar:panels-bottom-left-broken"
+  },
+  {
+    "name": "solar:panels-bottom-left-line-duotone"
+  },
+  {
+    "name": "solar:panels-bottom-left-linear"
+  },
+  {
+    "name": "solar:panels-bottom-left-outline"
+  },
+  {
+    "name": "solar:panels-bottom-right-bold"
+  },
+  {
+    "name": "solar:panels-bottom-right-bold-duotone"
+  },
+  {
+    "name": "solar:panels-bottom-right-broken"
+  },
+  {
+    "name": "solar:panels-bottom-right-line-duotone"
+  },
+  {
+    "name": "solar:panels-bottom-right-linear"
+  },
+  {
+    "name": "solar:panels-bottom-right-outline"
+  },
+  {
+    "name": "solar:panels-top-left-bold"
+  },
+  {
+    "name": "solar:panels-top-left-bold-duotone"
+  },
+  {
+    "name": "solar:panels-top-left-broken"
+  },
+  {
+    "name": "solar:panels-top-left-line-duotone"
+  },
+  {
+    "name": "solar:panels-top-left-linear"
+  },
+  {
+    "name": "solar:panels-top-left-outline"
+  },
+  {
+    "name": "solar:panels-top-right-bold"
+  },
+  {
+    "name": "solar:panels-top-right-bold-duotone"
+  },
+  {
+    "name": "solar:panels-top-right-broken"
+  },
+  {
+    "name": "solar:panels-top-right-line-duotone"
+  },
+  {
+    "name": "solar:panels-top-right-linear"
+  },
+  {
+    "name": "solar:panels-top-right-outline"
+  },
+  {
+    "name": "solar:panorama-bold"
+  },
+  {
+    "name": "solar:panorama-bold-duotone"
+  },
+  {
+    "name": "solar:panorama-broken"
+  },
+  {
+    "name": "solar:panorama-line-duotone"
+  },
+  {
+    "name": "solar:panorama-linear"
+  },
+  {
+    "name": "solar:panorama-outline"
+  },
+  {
+    "name": "solar:paper-bin-bold"
+  },
+  {
+    "name": "solar:paper-bin-bold-duotone"
+  },
+  {
+    "name": "solar:paper-bin-broken"
+  },
+  {
+    "name": "solar:paper-bin-line-duotone"
+  },
+  {
+    "name": "solar:paper-bin-linear"
+  },
+  {
+    "name": "solar:paper-bin-outline"
+  },
+  {
+    "name": "solar:paperclip-2-bold"
+  },
+  {
+    "name": "solar:paperclip-2-bold-duotone"
+  },
+  {
+    "name": "solar:paperclip-2-broken"
+  },
+  {
+    "name": "solar:paperclip-2-line-duotone"
+  },
+  {
+    "name": "solar:paperclip-2-linear"
+  },
+  {
+    "name": "solar:paperclip-2-outline"
+  },
+  {
+    "name": "solar:paperclip-bold"
+  },
+  {
+    "name": "solar:paperclip-bold-duotone"
+  },
+  {
+    "name": "solar:paperclip-broken"
+  },
+  {
+    "name": "solar:paperclip-line-duotone"
+  },
+  {
+    "name": "solar:paperclip-linear"
+  },
+  {
+    "name": "solar:paperclip-outline"
+  },
+  {
+    "name": "solar:paperclip-rounded-2-bold"
+  },
+  {
+    "name": "solar:paperclip-rounded-2-bold-duotone"
+  },
+  {
+    "name": "solar:paperclip-rounded-2-broken"
+  },
+  {
+    "name": "solar:paperclip-rounded-2-line-duotone"
+  },
+  {
+    "name": "solar:paperclip-rounded-2-linear"
+  },
+  {
+    "name": "solar:paperclip-rounded-2-outline"
+  },
+  {
+    "name": "solar:paperclip-rounded-bold"
+  },
+  {
+    "name": "solar:paperclip-rounded-bold-duotone"
+  },
+  {
+    "name": "solar:paperclip-rounded-broken"
+  },
+  {
+    "name": "solar:paperclip-rounded-line-duotone"
+  },
+  {
+    "name": "solar:paperclip-rounded-linear"
+  },
+  {
+    "name": "solar:paperclip-rounded-outline"
+  },
+  {
+    "name": "solar:paragraph-spacing-bold"
+  },
+  {
+    "name": "solar:paragraph-spacing-bold-duotone"
+  },
+  {
+    "name": "solar:paragraph-spacing-broken"
+  },
+  {
+    "name": "solar:paragraph-spacing-line-duotone"
+  },
+  {
+    "name": "solar:paragraph-spacing-linear"
+  },
+  {
+    "name": "solar:paragraph-spacing-outline"
+  },
+  {
+    "name": "solar:parentheses-bold"
+  },
+  {
+    "name": "solar:parentheses-bold-duotone"
+  },
+  {
+    "name": "solar:parentheses-broken"
+  },
+  {
+    "name": "solar:parentheses-line-duotone"
+  },
+  {
+    "name": "solar:parentheses-linear"
+  },
+  {
+    "name": "solar:parentheses-outline"
+  },
+  {
+    "name": "solar:passport-bold"
+  },
+  {
+    "name": "solar:passport-bold-duotone"
+  },
+  {
+    "name": "solar:passport-broken"
+  },
+  {
+    "name": "solar:passport-line-duotone"
+  },
+  {
+    "name": "solar:passport-linear"
+  },
+  {
+    "name": "solar:passport-minimalistic-bold"
+  },
+  {
+    "name": "solar:passport-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:passport-minimalistic-broken"
+  },
+  {
+    "name": "solar:passport-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:passport-minimalistic-linear"
+  },
+  {
+    "name": "solar:passport-minimalistic-outline"
+  },
+  {
+    "name": "solar:passport-outline"
+  },
+  {
+    "name": "solar:password-bold"
+  },
+  {
+    "name": "solar:password-bold-duotone"
+  },
+  {
+    "name": "solar:password-broken"
+  },
+  {
+    "name": "solar:password-line-duotone"
+  },
+  {
+    "name": "solar:password-linear"
+  },
+  {
+    "name": "solar:password-minimalistic-bold"
+  },
+  {
+    "name": "solar:password-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:password-minimalistic-broken"
+  },
+  {
+    "name": "solar:password-minimalistic-input-bold"
+  },
+  {
+    "name": "solar:password-minimalistic-input-bold-duotone"
+  },
+  {
+    "name": "solar:password-minimalistic-input-broken"
+  },
+  {
+    "name": "solar:password-minimalistic-input-line-duotone"
+  },
+  {
+    "name": "solar:password-minimalistic-input-linear"
+  },
+  {
+    "name": "solar:password-minimalistic-input-outline"
+  },
+  {
+    "name": "solar:password-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:password-minimalistic-linear"
+  },
+  {
+    "name": "solar:password-minimalistic-outline"
+  },
+  {
+    "name": "solar:password-outline"
+  },
+  {
+    "name": "solar:pause-bold"
+  },
+  {
+    "name": "solar:pause-bold-duotone"
+  },
+  {
+    "name": "solar:pause-broken"
+  },
+  {
+    "name": "solar:pause-circle-bold"
+  },
+  {
+    "name": "solar:pause-circle-bold-duotone"
+  },
+  {
+    "name": "solar:pause-circle-broken"
+  },
+  {
+    "name": "solar:pause-circle-line-duotone"
+  },
+  {
+    "name": "solar:pause-circle-linear"
+  },
+  {
+    "name": "solar:pause-circle-outline"
+  },
+  {
+    "name": "solar:pause-line-duotone"
+  },
+  {
+    "name": "solar:pause-linear"
+  },
+  {
+    "name": "solar:pause-outline"
+  },
+  {
+    "name": "solar:paw-bold"
+  },
+  {
+    "name": "solar:paw-bold-duotone"
+  },
+  {
+    "name": "solar:paw-broken"
+  },
+  {
+    "name": "solar:paw-line-duotone"
+  },
+  {
+    "name": "solar:paw-linear"
+  },
+  {
+    "name": "solar:paw-outline"
+  },
+  {
+    "name": "solar:pen-2-bold"
+  },
+  {
+    "name": "solar:pen-2-bold-duotone"
+  },
+  {
+    "name": "solar:pen-2-broken"
+  },
+  {
+    "name": "solar:pen-2-line-duotone"
+  },
+  {
+    "name": "solar:pen-2-linear"
+  },
+  {
+    "name": "solar:pen-2-outline"
+  },
+  {
+    "name": "solar:pen-bold"
+  },
+  {
+    "name": "solar:pen-bold-duotone"
+  },
+  {
+    "name": "solar:pen-broken"
+  },
+  {
+    "name": "solar:pen-line-duotone"
+  },
+  {
+    "name": "solar:pen-linear"
+  },
+  {
+    "name": "solar:pen-new-round-bold"
+  },
+  {
+    "name": "solar:pen-new-round-bold-duotone"
+  },
+  {
+    "name": "solar:pen-new-round-broken"
+  },
+  {
+    "name": "solar:pen-new-round-line-duotone"
+  },
+  {
+    "name": "solar:pen-new-round-linear"
+  },
+  {
+    "name": "solar:pen-new-round-outline"
+  },
+  {
+    "name": "solar:pen-new-square-bold"
+  },
+  {
+    "name": "solar:pen-new-square-bold-duotone"
+  },
+  {
+    "name": "solar:pen-new-square-broken"
+  },
+  {
+    "name": "solar:pen-new-square-line-duotone"
+  },
+  {
+    "name": "solar:pen-new-square-linear"
+  },
+  {
+    "name": "solar:pen-new-square-outline"
+  },
+  {
+    "name": "solar:pen-outline"
+  },
+  {
+    "name": "solar:people-nearby-bold"
+  },
+  {
+    "name": "solar:people-nearby-bold-duotone"
+  },
+  {
+    "name": "solar:people-nearby-broken"
+  },
+  {
+    "name": "solar:people-nearby-line-duotone"
+  },
+  {
+    "name": "solar:people-nearby-linear"
+  },
+  {
+    "name": "solar:people-nearby-outline"
+  },
+  {
+    "name": "solar:perfume-bold"
+  },
+  {
+    "name": "solar:perfume-bold-duotone"
+  },
+  {
+    "name": "solar:perfume-broken"
+  },
+  {
+    "name": "solar:perfume-line-duotone"
+  },
+  {
+    "name": "solar:perfume-linear"
+  },
+  {
+    "name": "solar:perfume-outline"
+  },
+  {
+    "name": "solar:phone-bold"
+  },
+  {
+    "name": "solar:phone-bold-duotone"
+  },
+  {
+    "name": "solar:phone-broken"
+  },
+  {
+    "name": "solar:phone-calling-bold"
+  },
+  {
+    "name": "solar:phone-calling-bold-duotone"
+  },
+  {
+    "name": "solar:phone-calling-broken"
+  },
+  {
+    "name": "solar:phone-calling-line-duotone"
+  },
+  {
+    "name": "solar:phone-calling-linear"
+  },
+  {
+    "name": "solar:phone-calling-outline"
+  },
+  {
+    "name": "solar:phone-calling-rounded-bold"
+  },
+  {
+    "name": "solar:phone-calling-rounded-bold-duotone"
+  },
+  {
+    "name": "solar:phone-calling-rounded-broken"
+  },
+  {
+    "name": "solar:phone-calling-rounded-line-duotone"
+  },
+  {
+    "name": "solar:phone-calling-rounded-linear"
+  },
+  {
+    "name": "solar:phone-calling-rounded-outline"
+  },
+  {
+    "name": "solar:phone-line-duotone"
+  },
+  {
+    "name": "solar:phone-linear"
+  },
+  {
+    "name": "solar:phone-outline"
+  },
+  {
+    "name": "solar:phone-rounded-bold"
+  },
+  {
+    "name": "solar:phone-rounded-bold-duotone"
+  },
+  {
+    "name": "solar:phone-rounded-broken"
+  },
+  {
+    "name": "solar:phone-rounded-line-duotone"
+  },
+  {
+    "name": "solar:phone-rounded-linear"
+  },
+  {
+    "name": "solar:phone-rounded-outline"
+  },
+  {
+    "name": "solar:pie-chart-2-bold"
+  },
+  {
+    "name": "solar:pie-chart-2-bold-duotone"
+  },
+  {
+    "name": "solar:pie-chart-2-broken"
+  },
+  {
+    "name": "solar:pie-chart-2-line-duotone"
+  },
+  {
+    "name": "solar:pie-chart-2-linear"
+  },
+  {
+    "name": "solar:pie-chart-2-outline"
+  },
+  {
+    "name": "solar:pie-chart-3-bold"
+  },
+  {
+    "name": "solar:pie-chart-3-bold-duotone"
+  },
+  {
+    "name": "solar:pie-chart-3-broken"
+  },
+  {
+    "name": "solar:pie-chart-3-line-duotone"
+  },
+  {
+    "name": "solar:pie-chart-3-linear"
+  },
+  {
+    "name": "solar:pie-chart-3-outline"
+  },
+  {
+    "name": "solar:pie-chart-bold"
+  },
+  {
+    "name": "solar:pie-chart-bold-duotone"
+  },
+  {
+    "name": "solar:pie-chart-broken"
+  },
+  {
+    "name": "solar:pie-chart-line-duotone"
+  },
+  {
+    "name": "solar:pie-chart-linear"
+  },
+  {
+    "name": "solar:pie-chart-outline"
+  },
+  {
+    "name": "solar:pill-bold"
+  },
+  {
+    "name": "solar:pill-bold-duotone"
+  },
+  {
+    "name": "solar:pill-broken"
+  },
+  {
+    "name": "solar:pill-line-duotone"
+  },
+  {
+    "name": "solar:pill-linear"
+  },
+  {
+    "name": "solar:pill-outline"
+  },
+  {
+    "name": "solar:pills-2-bold"
+  },
+  {
+    "name": "solar:pills-2-bold-duotone"
+  },
+  {
+    "name": "solar:pills-2-broken"
+  },
+  {
+    "name": "solar:pills-2-line-duotone"
+  },
+  {
+    "name": "solar:pills-2-linear"
+  },
+  {
+    "name": "solar:pills-2-outline"
+  },
+  {
+    "name": "solar:pills-3-bold"
+  },
+  {
+    "name": "solar:pills-3-bold-duotone"
+  },
+  {
+    "name": "solar:pills-3-broken"
+  },
+  {
+    "name": "solar:pills-3-line-duotone"
+  },
+  {
+    "name": "solar:pills-3-linear"
+  },
+  {
+    "name": "solar:pills-3-outline"
+  },
+  {
+    "name": "solar:pills-bold"
+  },
+  {
+    "name": "solar:pills-bold-duotone"
+  },
+  {
+    "name": "solar:pills-broken"
+  },
+  {
+    "name": "solar:pills-line-duotone"
+  },
+  {
+    "name": "solar:pills-linear"
+  },
+  {
+    "name": "solar:pills-outline"
+  },
+  {
+    "name": "solar:pin-bold"
+  },
+  {
+    "name": "solar:pin-bold-duotone"
+  },
+  {
+    "name": "solar:pin-broken"
+  },
+  {
+    "name": "solar:pin-circle-bold"
+  },
+  {
+    "name": "solar:pin-circle-bold-duotone"
+  },
+  {
+    "name": "solar:pin-circle-broken"
+  },
+  {
+    "name": "solar:pin-circle-line-duotone"
+  },
+  {
+    "name": "solar:pin-circle-linear"
+  },
+  {
+    "name": "solar:pin-circle-outline"
+  },
+  {
+    "name": "solar:pin-line-duotone"
+  },
+  {
+    "name": "solar:pin-linear"
+  },
+  {
+    "name": "solar:pin-list-bold"
+  },
+  {
+    "name": "solar:pin-list-bold-duotone"
+  },
+  {
+    "name": "solar:pin-list-broken"
+  },
+  {
+    "name": "solar:pin-list-line-duotone"
+  },
+  {
+    "name": "solar:pin-list-linear"
+  },
+  {
+    "name": "solar:pin-list-outline"
+  },
+  {
+    "name": "solar:pin-outline"
+  },
+  {
+    "name": "solar:pip-2-bold"
+  },
+  {
+    "name": "solar:pip-2-bold-duotone"
+  },
+  {
+    "name": "solar:pip-2-broken"
+  },
+  {
+    "name": "solar:pip-2-line-duotone"
+  },
+  {
+    "name": "solar:pip-2-linear"
+  },
+  {
+    "name": "solar:pip-2-outline"
+  },
+  {
+    "name": "solar:pip-bold"
+  },
+  {
+    "name": "solar:pip-bold-duotone"
+  },
+  {
+    "name": "solar:pip-broken"
+  },
+  {
+    "name": "solar:pip-line-duotone"
+  },
+  {
+    "name": "solar:pip-linear"
+  },
+  {
+    "name": "solar:pip-outline"
+  },
+  {
+    "name": "solar:pipette-bold"
+  },
+  {
+    "name": "solar:pipette-bold-duotone"
+  },
+  {
+    "name": "solar:pipette-broken"
+  },
+  {
+    "name": "solar:pipette-line-duotone"
+  },
+  {
+    "name": "solar:pipette-linear"
+  },
+  {
+    "name": "solar:pipette-outline"
+  },
+  {
+    "name": "solar:plaaylist-minimalistic-bold"
+  },
+  {
+    "name": "solar:plaaylist-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:plain-2-bold-duotone"
+  },
+  {
+    "name": "solar:plain-3-bold-duotone"
+  },
+  {
+    "name": "solar:plain-bold-duotone"
+  },
+  {
+    "name": "solar:plain-broken"
+  },
+  {
+    "name": "solar:plain-line-duotone"
+  },
+  {
+    "name": "solar:plain-linear"
+  },
+  {
+    "name": "solar:plane-2-bold",
+    "keywords": [
+      "plain-2-bold"
+    ]
+  },
+  {
+    "name": "solar:plane-2-bold-duotone"
+  },
+  {
+    "name": "solar:plane-2-broken",
+    "keywords": [
+      "plain-2-broken"
+    ]
+  },
+  {
+    "name": "solar:plane-2-line-duotone",
+    "keywords": [
+      "plain-2-line-duotone"
+    ]
+  },
+  {
+    "name": "solar:plane-2-linear",
+    "keywords": [
+      "plain-2-linear"
+    ]
+  },
+  {
+    "name": "solar:plane-2-outline",
+    "keywords": [
+      "plain-2-outline"
+    ]
+  },
+  {
+    "name": "solar:plane-3-bold",
+    "keywords": [
+      "plain-3-bold"
+    ]
+  },
+  {
+    "name": "solar:plane-3-bold-duotone"
+  },
+  {
+    "name": "solar:plane-3-broken",
+    "keywords": [
+      "plain-3-broken"
+    ]
+  },
+  {
+    "name": "solar:plane-3-line-duotone",
+    "keywords": [
+      "plain-3-line-duotone"
+    ]
+  },
+  {
+    "name": "solar:plane-3-linear",
+    "keywords": [
+      "plain-3-linear"
+    ]
+  },
+  {
+    "name": "solar:plane-3-outline",
+    "keywords": [
+      "plain-3-outline"
+    ]
+  },
+  {
+    "name": "solar:plane-bold",
+    "keywords": [
+      "plain-bold"
+    ]
+  },
+  {
+    "name": "solar:plane-bold-duotone"
+  },
+  {
+    "name": "solar:plane-broken"
+  },
+  {
+    "name": "solar:plane-line-duotone"
+  },
+  {
+    "name": "solar:plane-linear"
+  },
+  {
+    "name": "solar:plane-outline",
+    "keywords": [
+      "plain-outline"
+    ]
+  },
+  {
+    "name": "solar:planet-2-bold"
+  },
+  {
+    "name": "solar:planet-2-bold-duotone"
+  },
+  {
+    "name": "solar:planet-2-broken"
+  },
+  {
+    "name": "solar:planet-2-line-duotone"
+  },
+  {
+    "name": "solar:planet-2-linear"
+  },
+  {
+    "name": "solar:planet-2-outline"
+  },
+  {
+    "name": "solar:planet-3-bold"
+  },
+  {
+    "name": "solar:planet-3-bold-duotone"
+  },
+  {
+    "name": "solar:planet-3-broken"
+  },
+  {
+    "name": "solar:planet-3-line-duotone"
+  },
+  {
+    "name": "solar:planet-3-linear"
+  },
+  {
+    "name": "solar:planet-3-outline"
+  },
+  {
+    "name": "solar:planet-4-bold"
+  },
+  {
+    "name": "solar:planet-4-bold-duotone"
+  },
+  {
+    "name": "solar:planet-4-broken"
+  },
+  {
+    "name": "solar:planet-4-line-duotone"
+  },
+  {
+    "name": "solar:planet-4-linear"
+  },
+  {
+    "name": "solar:planet-4-outline"
+  },
+  {
+    "name": "solar:planet-bold"
+  },
+  {
+    "name": "solar:planet-bold-duotone"
+  },
+  {
+    "name": "solar:planet-broken"
+  },
+  {
+    "name": "solar:planet-line-duotone"
+  },
+  {
+    "name": "solar:planet-linear"
+  },
+  {
+    "name": "solar:planet-outline"
+  },
+  {
+    "name": "solar:plate-bold"
+  },
+  {
+    "name": "solar:plate-bold-duotone"
+  },
+  {
+    "name": "solar:plate-broken"
+  },
+  {
+    "name": "solar:plate-line-duotone"
+  },
+  {
+    "name": "solar:plate-linear"
+  },
+  {
+    "name": "solar:plate-outline"
+  },
+  {
+    "name": "solar:play-bold"
+  },
+  {
+    "name": "solar:play-bold-duotone"
+  },
+  {
+    "name": "solar:play-broken"
+  },
+  {
+    "name": "solar:play-circle-bold"
+  },
+  {
+    "name": "solar:play-circle-bold-duotone"
+  },
+  {
+    "name": "solar:play-circle-broken"
+  },
+  {
+    "name": "solar:play-circle-line-duotone"
+  },
+  {
+    "name": "solar:play-circle-linear"
+  },
+  {
+    "name": "solar:play-circle-outline"
+  },
+  {
+    "name": "solar:play-line-duotone"
+  },
+  {
+    "name": "solar:play-linear"
+  },
+  {
+    "name": "solar:play-outline"
+  },
+  {
+    "name": "solar:play-stream-bold"
+  },
+  {
+    "name": "solar:play-stream-bold-duotone"
+  },
+  {
+    "name": "solar:play-stream-broken"
+  },
+  {
+    "name": "solar:play-stream-line-duotone"
+  },
+  {
+    "name": "solar:play-stream-linear"
+  },
+  {
+    "name": "solar:play-stream-outline"
+  },
+  {
+    "name": "solar:playback-speed-bold"
+  },
+  {
+    "name": "solar:playback-speed-bold-duotone"
+  },
+  {
+    "name": "solar:playback-speed-broken"
+  },
+  {
+    "name": "solar:playback-speed-line-duotone"
+  },
+  {
+    "name": "solar:playback-speed-linear"
+  },
+  {
+    "name": "solar:playback-speed-outline"
+  },
+  {
+    "name": "solar:playlist-2-bold"
+  },
+  {
+    "name": "solar:playlist-2-bold-duotone"
+  },
+  {
+    "name": "solar:playlist-2-broken"
+  },
+  {
+    "name": "solar:playlist-2-line-duotone"
+  },
+  {
+    "name": "solar:playlist-2-linear"
+  },
+  {
+    "name": "solar:playlist-2-outline"
+  },
+  {
+    "name": "solar:playlist-bold"
+  },
+  {
+    "name": "solar:playlist-bold-duotone"
+  },
+  {
+    "name": "solar:playlist-broken"
+  },
+  {
+    "name": "solar:playlist-line-duotone"
+  },
+  {
+    "name": "solar:playlist-linear"
+  },
+  {
+    "name": "solar:playlist-minimalistic-2-bold"
+  },
+  {
+    "name": "solar:playlist-minimalistic-2-bold-duotone"
+  },
+  {
+    "name": "solar:playlist-minimalistic-2-broken"
+  },
+  {
+    "name": "solar:playlist-minimalistic-2-line-duotone"
+  },
+  {
+    "name": "solar:playlist-minimalistic-2-linear"
+  },
+  {
+    "name": "solar:playlist-minimalistic-2-outline"
+  },
+  {
+    "name": "solar:playlist-minimalistic-3-bold"
+  },
+  {
+    "name": "solar:playlist-minimalistic-3-bold-duotone"
+  },
+  {
+    "name": "solar:playlist-minimalistic-3-broken"
+  },
+  {
+    "name": "solar:playlist-minimalistic-3-line-duotone"
+  },
+  {
+    "name": "solar:playlist-minimalistic-3-linear"
+  },
+  {
+    "name": "solar:playlist-minimalistic-3-outline"
+  },
+  {
+    "name": "solar:playlist-minimalistic-bold"
+  },
+  {
+    "name": "solar:playlist-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:playlist-minimalistic-broken",
+    "keywords": [
+      "plaaylist-minimalistic-broken"
+    ]
+  },
+  {
+    "name": "solar:playlist-minimalistic-line-duotone",
+    "keywords": [
+      "plaaylist-minimalistic-line-duotone"
+    ]
+  },
+  {
+    "name": "solar:playlist-minimalistic-linear",
+    "keywords": [
+      "plaaylist-minimalistic-linear"
+    ]
+  },
+  {
+    "name": "solar:playlist-minimalistic-outline",
+    "keywords": [
+      "plaaylist-minimalistic-outline"
+    ]
+  },
+  {
+    "name": "solar:playlist-outline"
+  },
+  {
+    "name": "solar:plug-circle-bold"
+  },
+  {
+    "name": "solar:plug-circle-bold-duotone"
+  },
+  {
+    "name": "solar:plug-circle-broken"
+  },
+  {
+    "name": "solar:plug-circle-line-duotone"
+  },
+  {
+    "name": "solar:plug-circle-linear"
+  },
+  {
+    "name": "solar:plug-circle-outline"
+  },
+  {
+    "name": "solar:plus-minus-bold"
+  },
+  {
+    "name": "solar:plus-minus-bold-duotone"
+  },
+  {
+    "name": "solar:plus-minus-broken"
+  },
+  {
+    "name": "solar:plus-minus-line-duotone"
+  },
+  {
+    "name": "solar:plus-minus-linear"
+  },
+  {
+    "name": "solar:plus-minus-outline"
+  },
+  {
+    "name": "solar:podcast-bold"
+  },
+  {
+    "name": "solar:podcast-bold-duotone"
+  },
+  {
+    "name": "solar:podcast-broken"
+  },
+  {
+    "name": "solar:podcast-line-duotone"
+  },
+  {
+    "name": "solar:podcast-linear"
+  },
+  {
+    "name": "solar:podcast-outline"
+  },
+  {
+    "name": "solar:point-on-map-bold"
+  },
+  {
+    "name": "solar:point-on-map-bold-duotone"
+  },
+  {
+    "name": "solar:point-on-map-broken"
+  },
+  {
+    "name": "solar:point-on-map-line-duotone"
+  },
+  {
+    "name": "solar:point-on-map-linear"
+  },
+  {
+    "name": "solar:point-on-map-outline"
+  },
+  {
+    "name": "solar:point-on-map-perspective-bold"
+  },
+  {
+    "name": "solar:point-on-map-perspective-bold-duotone"
+  },
+  {
+    "name": "solar:point-on-map-perspective-broken"
+  },
+  {
+    "name": "solar:point-on-map-perspective-line-duotone"
+  },
+  {
+    "name": "solar:point-on-map-perspective-linear"
+  },
+  {
+    "name": "solar:point-on-map-perspective-outline"
+  },
+  {
+    "name": "solar:posts-carousel-horizontal-bold"
+  },
+  {
+    "name": "solar:posts-carousel-horizontal-bold-duotone"
+  },
+  {
+    "name": "solar:posts-carousel-horizontal-broken"
+  },
+  {
+    "name": "solar:posts-carousel-horizontal-line-duotone"
+  },
+  {
+    "name": "solar:posts-carousel-horizontal-linear"
+  },
+  {
+    "name": "solar:posts-carousel-horizontal-outline"
+  },
+  {
+    "name": "solar:posts-carousel-vertical-bold"
+  },
+  {
+    "name": "solar:posts-carousel-vertical-bold-duotone"
+  },
+  {
+    "name": "solar:posts-carousel-vertical-broken"
+  },
+  {
+    "name": "solar:posts-carousel-vertical-line-duotone"
+  },
+  {
+    "name": "solar:posts-carousel-vertical-linear"
+  },
+  {
+    "name": "solar:posts-carousel-vertical-outline"
+  },
+  {
+    "name": "solar:power-bold"
+  },
+  {
+    "name": "solar:power-bold-duotone"
+  },
+  {
+    "name": "solar:power-broken"
+  },
+  {
+    "name": "solar:power-line-duotone"
+  },
+  {
+    "name": "solar:power-linear"
+  },
+  {
+    "name": "solar:power-outline"
+  },
+  {
+    "name": "solar:presentation-graph-bold"
+  },
+  {
+    "name": "solar:presentation-graph-bold-duotone"
+  },
+  {
+    "name": "solar:presentation-graph-broken"
+  },
+  {
+    "name": "solar:presentation-graph-line-duotone"
+  },
+  {
+    "name": "solar:presentation-graph-linear"
+  },
+  {
+    "name": "solar:presentation-graph-outline"
+  },
+  {
+    "name": "solar:printer-2-bold"
+  },
+  {
+    "name": "solar:printer-2-bold-duotone"
+  },
+  {
+    "name": "solar:printer-2-broken"
+  },
+  {
+    "name": "solar:printer-2-line-duotone"
+  },
+  {
+    "name": "solar:printer-2-linear"
+  },
+  {
+    "name": "solar:printer-2-outline"
+  },
+  {
+    "name": "solar:printer-bold"
+  },
+  {
+    "name": "solar:printer-bold-duotone"
+  },
+  {
+    "name": "solar:printer-broken"
+  },
+  {
+    "name": "solar:printer-line-duotone"
+  },
+  {
+    "name": "solar:printer-linear"
+  },
+  {
+    "name": "solar:printer-minimalistic-bold"
+  },
+  {
+    "name": "solar:printer-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:printer-minimalistic-broken"
+  },
+  {
+    "name": "solar:printer-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:printer-minimalistic-linear"
+  },
+  {
+    "name": "solar:printer-minimalistic-outline"
+  },
+  {
+    "name": "solar:printer-outline"
+  },
+  {
+    "name": "solar:programming-bold"
+  },
+  {
+    "name": "solar:programming-bold-duotone"
+  },
+  {
+    "name": "solar:programming-broken"
+  },
+  {
+    "name": "solar:programming-line-duotone"
+  },
+  {
+    "name": "solar:programming-linear"
+  },
+  {
+    "name": "solar:programming-outline"
+  },
+  {
+    "name": "solar:projector-bold"
+  },
+  {
+    "name": "solar:projector-bold-duotone"
+  },
+  {
+    "name": "solar:projector-broken"
+  },
+  {
+    "name": "solar:projector-line-duotone"
+  },
+  {
+    "name": "solar:projector-linear"
+  },
+  {
+    "name": "solar:projector-outline"
+  },
+  {
+    "name": "solar:pulse-2-bold"
+  },
+  {
+    "name": "solar:pulse-2-bold-duotone"
+  },
+  {
+    "name": "solar:pulse-2-broken"
+  },
+  {
+    "name": "solar:pulse-2-line-duotone"
+  },
+  {
+    "name": "solar:pulse-2-linear"
+  },
+  {
+    "name": "solar:pulse-2-outline"
+  },
+  {
+    "name": "solar:pulse-bold"
+  },
+  {
+    "name": "solar:pulse-bold-duotone"
+  },
+  {
+    "name": "solar:pulse-broken"
+  },
+  {
+    "name": "solar:pulse-line-duotone"
+  },
+  {
+    "name": "solar:pulse-linear"
+  },
+  {
+    "name": "solar:pulse-outline"
+  },
+  {
+    "name": "solar:qr-code-bold"
+  },
+  {
+    "name": "solar:qr-code-bold-duotone"
+  },
+  {
+    "name": "solar:qr-code-broken"
+  },
+  {
+    "name": "solar:qr-code-line-duotone"
+  },
+  {
+    "name": "solar:qr-code-linear"
+  },
+  {
+    "name": "solar:qr-code-outline"
+  },
+  {
+    "name": "solar:question-circle-bold"
+  },
+  {
+    "name": "solar:question-circle-bold-duotone"
+  },
+  {
+    "name": "solar:question-circle-broken"
+  },
+  {
+    "name": "solar:question-circle-line-duotone"
+  },
+  {
+    "name": "solar:question-circle-linear"
+  },
+  {
+    "name": "solar:question-circle-outline"
+  },
+  {
+    "name": "solar:question-mark-bold"
+  },
+  {
+    "name": "solar:question-mark-bold-duotone"
+  },
+  {
+    "name": "solar:question-mark-broken"
+  },
+  {
+    "name": "solar:question-mark-line-duotone"
+  },
+  {
+    "name": "solar:question-mark-linear"
+  },
+  {
+    "name": "solar:question-mark-outline"
+  },
+  {
+    "name": "solar:question-square-bold"
+  },
+  {
+    "name": "solar:question-square-bold-duotone"
+  },
+  {
+    "name": "solar:question-square-broken"
+  },
+  {
+    "name": "solar:question-square-line-duotone"
+  },
+  {
+    "name": "solar:question-square-linear"
+  },
+  {
+    "name": "solar:question-square-outline"
+  },
+  {
+    "name": "solar:quit-full-screen-bold"
+  },
+  {
+    "name": "solar:quit-full-screen-bold-duotone"
+  },
+  {
+    "name": "solar:quit-full-screen-broken"
+  },
+  {
+    "name": "solar:quit-full-screen-circle-bold"
+  },
+  {
+    "name": "solar:quit-full-screen-circle-bold-duotone"
+  },
+  {
+    "name": "solar:quit-full-screen-circle-broken"
+  },
+  {
+    "name": "solar:quit-full-screen-circle-line-duotone"
+  },
+  {
+    "name": "solar:quit-full-screen-circle-linear"
+  },
+  {
+    "name": "solar:quit-full-screen-circle-outline"
+  },
+  {
+    "name": "solar:quit-full-screen-line-duotone"
+  },
+  {
+    "name": "solar:quit-full-screen-linear"
+  },
+  {
+    "name": "solar:quit-full-screen-outline"
+  },
+  {
+    "name": "solar:quit-full-screen-square-bold"
+  },
+  {
+    "name": "solar:quit-full-screen-square-bold-duotone"
+  },
+  {
+    "name": "solar:quit-full-screen-square-broken"
+  },
+  {
+    "name": "solar:quit-full-screen-square-line-duotone"
+  },
+  {
+    "name": "solar:quit-full-screen-square-linear"
+  },
+  {
+    "name": "solar:quit-full-screen-square-outline"
+  },
+  {
+    "name": "solar:quit-pip-bold"
+  },
+  {
+    "name": "solar:quit-pip-bold-duotone"
+  },
+  {
+    "name": "solar:quit-pip-broken"
+  },
+  {
+    "name": "solar:quit-pip-line-duotone"
+  },
+  {
+    "name": "solar:quit-pip-linear"
+  },
+  {
+    "name": "solar:quit-pip-outline"
+  },
+  {
+    "name": "solar:quote-bold"
+  },
+  {
+    "name": "solar:quote-bold-duotone"
+  },
+  {
+    "name": "solar:quote-broken"
+  },
+  {
+    "name": "solar:quote-circle-bold"
+  },
+  {
+    "name": "solar:quote-circle-bold-duotone"
+  },
+  {
+    "name": "solar:quote-circle-broken"
+  },
+  {
+    "name": "solar:quote-circle-line-duotone"
+  },
+  {
+    "name": "solar:quote-circle-linear"
+  },
+  {
+    "name": "solar:quote-circle-outline"
+  },
+  {
+    "name": "solar:quote-line-duotone"
+  },
+  {
+    "name": "solar:quote-linear"
+  },
+  {
+    "name": "solar:quote-outline"
+  },
+  {
+    "name": "solar:quote-square-bold"
+  },
+  {
+    "name": "solar:quote-square-bold-duotone"
+  },
+  {
+    "name": "solar:quote-square-broken"
+  },
+  {
+    "name": "solar:quote-square-line-duotone"
+  },
+  {
+    "name": "solar:quote-square-linear"
+  },
+  {
+    "name": "solar:quote-square-outline"
+  },
+  {
+    "name": "solar:radar-2-bold"
+  },
+  {
+    "name": "solar:radar-2-bold-duotone"
+  },
+  {
+    "name": "solar:radar-2-broken"
+  },
+  {
+    "name": "solar:radar-2-line-duotone"
+  },
+  {
+    "name": "solar:radar-2-linear"
+  },
+  {
+    "name": "solar:radar-2-outline"
+  },
+  {
+    "name": "solar:radar-bold"
+  },
+  {
+    "name": "solar:radar-bold-duotone"
+  },
+  {
+    "name": "solar:radar-broken"
+  },
+  {
+    "name": "solar:radar-line-duotone"
+  },
+  {
+    "name": "solar:radar-linear"
+  },
+  {
+    "name": "solar:radar-outline"
+  },
+  {
+    "name": "solar:radial-blur-bold"
+  },
+  {
+    "name": "solar:radial-blur-bold-duotone"
+  },
+  {
+    "name": "solar:radial-blur-broken"
+  },
+  {
+    "name": "solar:radial-blur-line-duotone"
+  },
+  {
+    "name": "solar:radial-blur-linear"
+  },
+  {
+    "name": "solar:radial-blur-outline"
+  },
+  {
+    "name": "solar:radio-bold"
+  },
+  {
+    "name": "solar:radio-bold-duotone"
+  },
+  {
+    "name": "solar:radio-broken"
+  },
+  {
+    "name": "solar:radio-line-duotone"
+  },
+  {
+    "name": "solar:radio-linear"
+  },
+  {
+    "name": "solar:radio-minimalistic-bold"
+  },
+  {
+    "name": "solar:radio-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:radio-minimalistic-broken"
+  },
+  {
+    "name": "solar:radio-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:radio-minimalistic-linear"
+  },
+  {
+    "name": "solar:radio-minimalistic-outline"
+  },
+  {
+    "name": "solar:radio-outline"
+  },
+  {
+    "name": "solar:ranking-bold"
+  },
+  {
+    "name": "solar:ranking-bold-duotone"
+  },
+  {
+    "name": "solar:ranking-broken"
+  },
+  {
+    "name": "solar:ranking-line-duotone"
+  },
+  {
+    "name": "solar:ranking-linear"
+  },
+  {
+    "name": "solar:ranking-outline"
+  },
+  {
+    "name": "solar:receive-square-bold",
+    "keywords": [
+      "recive-square-bold"
+    ]
+  },
+  {
+    "name": "solar:receive-square-bold-duotone"
+  },
+  {
+    "name": "solar:receive-square-broken"
+  },
+  {
+    "name": "solar:receive-square-line-duotone"
+  },
+  {
+    "name": "solar:receive-square-linear"
+  },
+  {
+    "name": "solar:receive-square-outline"
+  },
+  {
+    "name": "solar:receive-twice-square-bold",
+    "keywords": [
+      "recive-twice-square-bold"
+    ]
+  },
+  {
+    "name": "solar:receive-twice-square-bold-duotone"
+  },
+  {
+    "name": "solar:receive-twice-square-broken"
+  },
+  {
+    "name": "solar:receive-twice-square-line-duotone"
+  },
+  {
+    "name": "solar:receive-twice-square-linear"
+  },
+  {
+    "name": "solar:receive-twice-square-outline"
+  },
+  {
+    "name": "solar:recive-square-bold-duotone"
+  },
+  {
+    "name": "solar:recive-square-broken"
+  },
+  {
+    "name": "solar:recive-square-line-duotone"
+  },
+  {
+    "name": "solar:recive-square-linear"
+  },
+  {
+    "name": "solar:recive-square-outline"
+  },
+  {
+    "name": "solar:recive-twice-square-bold-duotone"
+  },
+  {
+    "name": "solar:recive-twice-square-broken"
+  },
+  {
+    "name": "solar:recive-twice-square-line-duotone"
+  },
+  {
+    "name": "solar:recive-twice-square-linear"
+  },
+  {
+    "name": "solar:recive-twice-square-outline"
+  },
+  {
+    "name": "solar:record-audio-circle-bold"
+  },
+  {
+    "name": "solar:record-audio-circle-bold-duotone"
+  },
+  {
+    "name": "solar:record-audio-circle-broken"
+  },
+  {
+    "name": "solar:record-audio-circle-line-duotone"
+  },
+  {
+    "name": "solar:record-audio-circle-linear"
+  },
+  {
+    "name": "solar:record-audio-circle-outline"
+  },
+  {
+    "name": "solar:record-bold"
+  },
+  {
+    "name": "solar:record-bold-duotone"
+  },
+  {
+    "name": "solar:record-broken"
+  },
+  {
+    "name": "solar:record-circle-bold"
+  },
+  {
+    "name": "solar:record-circle-bold-duotone"
+  },
+  {
+    "name": "solar:record-circle-broken"
+  },
+  {
+    "name": "solar:record-circle-line-duotone"
+  },
+  {
+    "name": "solar:record-circle-linear"
+  },
+  {
+    "name": "solar:record-circle-outline"
+  },
+  {
+    "name": "solar:record-line-duotone"
+  },
+  {
+    "name": "solar:record-linear"
+  },
+  {
+    "name": "solar:record-minimalistic-bold"
+  },
+  {
+    "name": "solar:record-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:record-minimalistic-broken"
+  },
+  {
+    "name": "solar:record-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:record-minimalistic-linear"
+  },
+  {
+    "name": "solar:record-minimalistic-outline"
+  },
+  {
+    "name": "solar:record-outline"
+  },
+  {
+    "name": "solar:record-square-bold"
+  },
+  {
+    "name": "solar:record-square-bold-duotone"
+  },
+  {
+    "name": "solar:record-square-broken"
+  },
+  {
+    "name": "solar:record-square-line-duotone"
+  },
+  {
+    "name": "solar:record-square-linear"
+  },
+  {
+    "name": "solar:record-square-outline"
+  },
+  {
+    "name": "solar:reel-2-bold"
+  },
+  {
+    "name": "solar:reel-2-bold-duotone"
+  },
+  {
+    "name": "solar:reel-2-broken"
+  },
+  {
+    "name": "solar:reel-2-line-duotone"
+  },
+  {
+    "name": "solar:reel-2-linear"
+  },
+  {
+    "name": "solar:reel-2-outline"
+  },
+  {
+    "name": "solar:reel-bold"
+  },
+  {
+    "name": "solar:reel-bold-duotone"
+  },
+  {
+    "name": "solar:reel-broken"
+  },
+  {
+    "name": "solar:reel-line-duotone"
+  },
+  {
+    "name": "solar:reel-linear"
+  },
+  {
+    "name": "solar:reel-outline"
+  },
+  {
+    "name": "solar:refresh-bold"
+  },
+  {
+    "name": "solar:refresh-bold-duotone"
+  },
+  {
+    "name": "solar:refresh-broken"
+  },
+  {
+    "name": "solar:refresh-circle-bold"
+  },
+  {
+    "name": "solar:refresh-circle-bold-duotone"
+  },
+  {
+    "name": "solar:refresh-circle-broken"
+  },
+  {
+    "name": "solar:refresh-circle-line-duotone"
+  },
+  {
+    "name": "solar:refresh-circle-linear"
+  },
+  {
+    "name": "solar:refresh-circle-outline"
+  },
+  {
+    "name": "solar:refresh-line-duotone"
+  },
+  {
+    "name": "solar:refresh-linear"
+  },
+  {
+    "name": "solar:refresh-outline"
+  },
+  {
+    "name": "solar:refresh-square-bold"
+  },
+  {
+    "name": "solar:refresh-square-bold-duotone"
+  },
+  {
+    "name": "solar:refresh-square-broken"
+  },
+  {
+    "name": "solar:refresh-square-line-duotone"
+  },
+  {
+    "name": "solar:refresh-square-linear"
+  },
+  {
+    "name": "solar:refresh-square-outline"
+  },
+  {
+    "name": "solar:remote-controller-2-bold"
+  },
+  {
+    "name": "solar:remote-controller-2-bold-duotone"
+  },
+  {
+    "name": "solar:remote-controller-2-broken"
+  },
+  {
+    "name": "solar:remote-controller-2-line-duotone"
+  },
+  {
+    "name": "solar:remote-controller-2-linear"
+  },
+  {
+    "name": "solar:remote-controller-2-outline"
+  },
+  {
+    "name": "solar:remote-controller-bold"
+  },
+  {
+    "name": "solar:remote-controller-bold-duotone"
+  },
+  {
+    "name": "solar:remote-controller-broken"
+  },
+  {
+    "name": "solar:remote-controller-line-duotone"
+  },
+  {
+    "name": "solar:remote-controller-linear"
+  },
+  {
+    "name": "solar:remote-controller-minimalistic-bold"
+  },
+  {
+    "name": "solar:remote-controller-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:remote-controller-minimalistic-broken"
+  },
+  {
+    "name": "solar:remote-controller-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:remote-controller-minimalistic-linear"
+  },
+  {
+    "name": "solar:remote-controller-minimalistic-outline"
+  },
+  {
+    "name": "solar:remote-controller-outline"
+  },
+  {
+    "name": "solar:remove-folder-bold"
+  },
+  {
+    "name": "solar:remove-folder-bold-duotone"
+  },
+  {
+    "name": "solar:remove-folder-broken"
+  },
+  {
+    "name": "solar:remove-folder-line-duotone"
+  },
+  {
+    "name": "solar:remove-folder-linear"
+  },
+  {
+    "name": "solar:remove-folder-outline"
+  },
+  {
+    "name": "solar:reorder-2-bold"
+  },
+  {
+    "name": "solar:reorder-2-bold-duotone"
+  },
+  {
+    "name": "solar:reorder-2-broken"
+  },
+  {
+    "name": "solar:reorder-2-line-duotone"
+  },
+  {
+    "name": "solar:reorder-2-linear"
+  },
+  {
+    "name": "solar:reorder-2-outline"
+  },
+  {
+    "name": "solar:reorder-bold"
+  },
+  {
+    "name": "solar:reorder-bold-duotone"
+  },
+  {
+    "name": "solar:reorder-broken"
+  },
+  {
+    "name": "solar:reorder-line-duotone"
+  },
+  {
+    "name": "solar:reorder-linear"
+  },
+  {
+    "name": "solar:reorder-outline"
+  },
+  {
+    "name": "solar:repeat-bold"
+  },
+  {
+    "name": "solar:repeat-bold-duotone"
+  },
+  {
+    "name": "solar:repeat-broken"
+  },
+  {
+    "name": "solar:repeat-line-duotone"
+  },
+  {
+    "name": "solar:repeat-linear"
+  },
+  {
+    "name": "solar:repeat-one-bold"
+  },
+  {
+    "name": "solar:repeat-one-bold-duotone"
+  },
+  {
+    "name": "solar:repeat-one-broken"
+  },
+  {
+    "name": "solar:repeat-one-line-duotone"
+  },
+  {
+    "name": "solar:repeat-one-linear"
+  },
+  {
+    "name": "solar:repeat-one-minimalistic-bold"
+  },
+  {
+    "name": "solar:repeat-one-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:repeat-one-minimalistic-broken"
+  },
+  {
+    "name": "solar:repeat-one-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:repeat-one-minimalistic-linear"
+  },
+  {
+    "name": "solar:repeat-one-minimalistic-outline"
+  },
+  {
+    "name": "solar:repeat-one-outline"
+  },
+  {
+    "name": "solar:repeat-outline"
+  },
+  {
+    "name": "solar:reply-2-bold"
+  },
+  {
+    "name": "solar:reply-2-bold-duotone"
+  },
+  {
+    "name": "solar:reply-2-broken"
+  },
+  {
+    "name": "solar:reply-2-line-duotone"
+  },
+  {
+    "name": "solar:reply-2-linear"
+  },
+  {
+    "name": "solar:reply-2-outline"
+  },
+  {
+    "name": "solar:reply-bold"
+  },
+  {
+    "name": "solar:reply-bold-duotone"
+  },
+  {
+    "name": "solar:reply-broken"
+  },
+  {
+    "name": "solar:reply-line-duotone"
+  },
+  {
+    "name": "solar:reply-linear"
+  },
+  {
+    "name": "solar:reply-outline"
+  },
+  {
+    "name": "solar:restart-bold"
+  },
+  {
+    "name": "solar:restart-bold-duotone"
+  },
+  {
+    "name": "solar:restart-broken"
+  },
+  {
+    "name": "solar:restart-circle-bold"
+  },
+  {
+    "name": "solar:restart-circle-bold-duotone"
+  },
+  {
+    "name": "solar:restart-circle-broken"
+  },
+  {
+    "name": "solar:restart-circle-line-duotone"
+  },
+  {
+    "name": "solar:restart-circle-linear"
+  },
+  {
+    "name": "solar:restart-circle-outline"
+  },
+  {
+    "name": "solar:restart-line-duotone"
+  },
+  {
+    "name": "solar:restart-linear"
+  },
+  {
+    "name": "solar:restart-outline"
+  },
+  {
+    "name": "solar:restart-square-bold"
+  },
+  {
+    "name": "solar:restart-square-bold-duotone"
+  },
+  {
+    "name": "solar:restart-square-broken"
+  },
+  {
+    "name": "solar:restart-square-line-duotone"
+  },
+  {
+    "name": "solar:restart-square-linear"
+  },
+  {
+    "name": "solar:restart-square-outline"
+  },
+  {
+    "name": "solar:revote-bold"
+  },
+  {
+    "name": "solar:revote-bold-duotone"
+  },
+  {
+    "name": "solar:revote-broken"
+  },
+  {
+    "name": "solar:revote-line-duotone"
+  },
+  {
+    "name": "solar:revote-linear"
+  },
+  {
+    "name": "solar:revote-outline"
+  },
+  {
+    "name": "solar:rewind-10-seconds-back-bold"
+  },
+  {
+    "name": "solar:rewind-10-seconds-back-bold-duotone"
+  },
+  {
+    "name": "solar:rewind-10-seconds-back-broken"
+  },
+  {
+    "name": "solar:rewind-10-seconds-back-line-duotone"
+  },
+  {
+    "name": "solar:rewind-10-seconds-back-linear"
+  },
+  {
+    "name": "solar:rewind-10-seconds-back-outline"
+  },
+  {
+    "name": "solar:rewind-10-seconds-forward-bold"
+  },
+  {
+    "name": "solar:rewind-10-seconds-forward-bold-duotone"
+  },
+  {
+    "name": "solar:rewind-10-seconds-forward-broken"
+  },
+  {
+    "name": "solar:rewind-10-seconds-forward-line-duotone"
+  },
+  {
+    "name": "solar:rewind-10-seconds-forward-linear"
+  },
+  {
+    "name": "solar:rewind-10-seconds-forward-outline"
+  },
+  {
+    "name": "solar:rewind-15-seconds-back-bold"
+  },
+  {
+    "name": "solar:rewind-15-seconds-back-bold-duotone"
+  },
+  {
+    "name": "solar:rewind-15-seconds-back-broken"
+  },
+  {
+    "name": "solar:rewind-15-seconds-back-line-duotone"
+  },
+  {
+    "name": "solar:rewind-15-seconds-back-linear"
+  },
+  {
+    "name": "solar:rewind-15-seconds-back-outline"
+  },
+  {
+    "name": "solar:rewind-15-seconds-forward-bold"
+  },
+  {
+    "name": "solar:rewind-15-seconds-forward-bold-duotone"
+  },
+  {
+    "name": "solar:rewind-15-seconds-forward-broken"
+  },
+  {
+    "name": "solar:rewind-15-seconds-forward-line-duotone"
+  },
+  {
+    "name": "solar:rewind-15-seconds-forward-linear"
+  },
+  {
+    "name": "solar:rewind-15-seconds-forward-outline"
+  },
+  {
+    "name": "solar:rewind-5-seconds-back-bold"
+  },
+  {
+    "name": "solar:rewind-5-seconds-back-bold-duotone"
+  },
+  {
+    "name": "solar:rewind-5-seconds-back-broken"
+  },
+  {
+    "name": "solar:rewind-5-seconds-back-line-duotone"
+  },
+  {
+    "name": "solar:rewind-5-seconds-back-linear"
+  },
+  {
+    "name": "solar:rewind-5-seconds-back-outline"
+  },
+  {
+    "name": "solar:rewind-5-seconds-forward-bold"
+  },
+  {
+    "name": "solar:rewind-5-seconds-forward-bold-duotone"
+  },
+  {
+    "name": "solar:rewind-5-seconds-forward-broken"
+  },
+  {
+    "name": "solar:rewind-5-seconds-forward-line-duotone"
+  },
+  {
+    "name": "solar:rewind-5-seconds-forward-linear"
+  },
+  {
+    "name": "solar:rewind-5-seconds-forward-outline"
+  },
+  {
+    "name": "solar:rewind-back-bold"
+  },
+  {
+    "name": "solar:rewind-back-bold-duotone"
+  },
+  {
+    "name": "solar:rewind-back-broken"
+  },
+  {
+    "name": "solar:rewind-back-circle-bold"
+  },
+  {
+    "name": "solar:rewind-back-circle-bold-duotone"
+  },
+  {
+    "name": "solar:rewind-back-circle-broken"
+  },
+  {
+    "name": "solar:rewind-back-circle-line-duotone"
+  },
+  {
+    "name": "solar:rewind-back-circle-linear"
+  },
+  {
+    "name": "solar:rewind-back-circle-outline"
+  },
+  {
+    "name": "solar:rewind-back-line-duotone"
+  },
+  {
+    "name": "solar:rewind-back-linear"
+  },
+  {
+    "name": "solar:rewind-back-outline"
+  },
+  {
+    "name": "solar:rewind-forward-bold"
+  },
+  {
+    "name": "solar:rewind-forward-bold-duotone"
+  },
+  {
+    "name": "solar:rewind-forward-broken"
+  },
+  {
+    "name": "solar:rewind-forward-circle-bold"
+  },
+  {
+    "name": "solar:rewind-forward-circle-bold-duotone"
+  },
+  {
+    "name": "solar:rewind-forward-circle-broken"
+  },
+  {
+    "name": "solar:rewind-forward-circle-line-duotone"
+  },
+  {
+    "name": "solar:rewind-forward-circle-linear"
+  },
+  {
+    "name": "solar:rewind-forward-circle-outline"
+  },
+  {
+    "name": "solar:rewind-forward-line-duotone"
+  },
+  {
+    "name": "solar:rewind-forward-linear"
+  },
+  {
+    "name": "solar:rewind-forward-outline"
+  },
+  {
+    "name": "solar:rocket-2-bold"
+  },
+  {
+    "name": "solar:rocket-2-bold-duotone"
+  },
+  {
+    "name": "solar:rocket-2-broken"
+  },
+  {
+    "name": "solar:rocket-2-line-duotone"
+  },
+  {
+    "name": "solar:rocket-2-linear"
+  },
+  {
+    "name": "solar:rocket-2-outline"
+  },
+  {
+    "name": "solar:rocket-bold"
+  },
+  {
+    "name": "solar:rocket-bold-duotone"
+  },
+  {
+    "name": "solar:rocket-broken"
+  },
+  {
+    "name": "solar:rocket-line-duotone"
+  },
+  {
+    "name": "solar:rocket-linear"
+  },
+  {
+    "name": "solar:rocket-outline"
+  },
+  {
+    "name": "solar:rolling-pin-bold"
+  },
+  {
+    "name": "solar:rolling-pin-bold-duotone"
+  },
+  {
+    "name": "solar:rolling-pin-broken"
+  },
+  {
+    "name": "solar:rolling-pin-line-duotone"
+  },
+  {
+    "name": "solar:rolling-pin-linear"
+  },
+  {
+    "name": "solar:rolling-pin-outline"
+  },
+  {
+    "name": "solar:round-alt-arrow-down-bold"
+  },
+  {
+    "name": "solar:round-alt-arrow-down-bold-duotone"
+  },
+  {
+    "name": "solar:round-alt-arrow-down-broken"
+  },
+  {
+    "name": "solar:round-alt-arrow-down-line-duotone"
+  },
+  {
+    "name": "solar:round-alt-arrow-down-linear"
+  },
+  {
+    "name": "solar:round-alt-arrow-down-outline"
+  },
+  {
+    "name": "solar:round-alt-arrow-left-bold"
+  },
+  {
+    "name": "solar:round-alt-arrow-left-bold-duotone"
+  },
+  {
+    "name": "solar:round-alt-arrow-left-broken"
+  },
+  {
+    "name": "solar:round-alt-arrow-left-line-duotone"
+  },
+  {
+    "name": "solar:round-alt-arrow-left-linear"
+  },
+  {
+    "name": "solar:round-alt-arrow-left-outline"
+  },
+  {
+    "name": "solar:round-alt-arrow-right-bold"
+  },
+  {
+    "name": "solar:round-alt-arrow-right-bold-duotone"
+  },
+  {
+    "name": "solar:round-alt-arrow-right-broken"
+  },
+  {
+    "name": "solar:round-alt-arrow-right-line-duotone"
+  },
+  {
+    "name": "solar:round-alt-arrow-right-linear"
+  },
+  {
+    "name": "solar:round-alt-arrow-right-outline"
+  },
+  {
+    "name": "solar:round-alt-arrow-up-bold"
+  },
+  {
+    "name": "solar:round-alt-arrow-up-bold-duotone"
+  },
+  {
+    "name": "solar:round-alt-arrow-up-broken"
+  },
+  {
+    "name": "solar:round-alt-arrow-up-line-duotone"
+  },
+  {
+    "name": "solar:round-alt-arrow-up-linear"
+  },
+  {
+    "name": "solar:round-alt-arrow-up-outline"
+  },
+  {
+    "name": "solar:round-arrow-down-bold"
+  },
+  {
+    "name": "solar:round-arrow-down-bold-duotone"
+  },
+  {
+    "name": "solar:round-arrow-down-broken"
+  },
+  {
+    "name": "solar:round-arrow-down-line-duotone"
+  },
+  {
+    "name": "solar:round-arrow-down-linear"
+  },
+  {
+    "name": "solar:round-arrow-down-outline"
+  },
+  {
+    "name": "solar:round-arrow-left-bold"
+  },
+  {
+    "name": "solar:round-arrow-left-bold-duotone"
+  },
+  {
+    "name": "solar:round-arrow-left-broken"
+  },
+  {
+    "name": "solar:round-arrow-left-down-bold"
+  },
+  {
+    "name": "solar:round-arrow-left-down-bold-duotone"
+  },
+  {
+    "name": "solar:round-arrow-left-down-broken"
+  },
+  {
+    "name": "solar:round-arrow-left-down-line-duotone"
+  },
+  {
+    "name": "solar:round-arrow-left-down-linear"
+  },
+  {
+    "name": "solar:round-arrow-left-down-outline"
+  },
+  {
+    "name": "solar:round-arrow-left-line-duotone"
+  },
+  {
+    "name": "solar:round-arrow-left-linear"
+  },
+  {
+    "name": "solar:round-arrow-left-outline"
+  },
+  {
+    "name": "solar:round-arrow-left-up-bold"
+  },
+  {
+    "name": "solar:round-arrow-left-up-bold-duotone"
+  },
+  {
+    "name": "solar:round-arrow-left-up-broken"
+  },
+  {
+    "name": "solar:round-arrow-left-up-line-duotone"
+  },
+  {
+    "name": "solar:round-arrow-left-up-linear"
+  },
+  {
+    "name": "solar:round-arrow-left-up-outline"
+  },
+  {
+    "name": "solar:round-arrow-right-bold"
+  },
+  {
+    "name": "solar:round-arrow-right-bold-duotone"
+  },
+  {
+    "name": "solar:round-arrow-right-broken"
+  },
+  {
+    "name": "solar:round-arrow-right-down-bold"
+  },
+  {
+    "name": "solar:round-arrow-right-down-bold-duotone"
+  },
+  {
+    "name": "solar:round-arrow-right-down-broken"
+  },
+  {
+    "name": "solar:round-arrow-right-down-line-duotone"
+  },
+  {
+    "name": "solar:round-arrow-right-down-linear"
+  },
+  {
+    "name": "solar:round-arrow-right-down-outline"
+  },
+  {
+    "name": "solar:round-arrow-right-line-duotone"
+  },
+  {
+    "name": "solar:round-arrow-right-linear"
+  },
+  {
+    "name": "solar:round-arrow-right-outline"
+  },
+  {
+    "name": "solar:round-arrow-right-up-bold"
+  },
+  {
+    "name": "solar:round-arrow-right-up-bold-duotone"
+  },
+  {
+    "name": "solar:round-arrow-right-up-broken"
+  },
+  {
+    "name": "solar:round-arrow-right-up-line-duotone"
+  },
+  {
+    "name": "solar:round-arrow-right-up-linear"
+  },
+  {
+    "name": "solar:round-arrow-right-up-outline"
+  },
+  {
+    "name": "solar:round-arrow-up-bold"
+  },
+  {
+    "name": "solar:round-arrow-up-bold-duotone"
+  },
+  {
+    "name": "solar:round-arrow-up-broken"
+  },
+  {
+    "name": "solar:round-arrow-up-line-duotone"
+  },
+  {
+    "name": "solar:round-arrow-up-linear"
+  },
+  {
+    "name": "solar:round-arrow-up-outline"
+  },
+  {
+    "name": "solar:round-double-alt-arrow-down-bold"
+  },
+  {
+    "name": "solar:round-double-alt-arrow-down-bold-duotone"
+  },
+  {
+    "name": "solar:round-double-alt-arrow-down-broken"
+  },
+  {
+    "name": "solar:round-double-alt-arrow-down-line-duotone"
+  },
+  {
+    "name": "solar:round-double-alt-arrow-down-linear"
+  },
+  {
+    "name": "solar:round-double-alt-arrow-down-outline"
+  },
+  {
+    "name": "solar:round-double-alt-arrow-left-bold"
+  },
+  {
+    "name": "solar:round-double-alt-arrow-left-bold-duotone"
+  },
+  {
+    "name": "solar:round-double-alt-arrow-left-broken"
+  },
+  {
+    "name": "solar:round-double-alt-arrow-left-line-duotone"
+  },
+  {
+    "name": "solar:round-double-alt-arrow-left-linear"
+  },
+  {
+    "name": "solar:round-double-alt-arrow-left-outline"
+  },
+  {
+    "name": "solar:round-double-alt-arrow-right-bold"
+  },
+  {
+    "name": "solar:round-double-alt-arrow-right-bold-duotone"
+  },
+  {
+    "name": "solar:round-double-alt-arrow-right-broken"
+  },
+  {
+    "name": "solar:round-double-alt-arrow-right-line-duotone"
+  },
+  {
+    "name": "solar:round-double-alt-arrow-right-linear"
+  },
+  {
+    "name": "solar:round-double-alt-arrow-right-outline"
+  },
+  {
+    "name": "solar:round-double-alt-arrow-up-bold"
+  },
+  {
+    "name": "solar:round-double-alt-arrow-up-bold-duotone"
+  },
+  {
+    "name": "solar:round-double-alt-arrow-up-broken"
+  },
+  {
+    "name": "solar:round-double-alt-arrow-up-line-duotone"
+  },
+  {
+    "name": "solar:round-double-alt-arrow-up-linear"
+  },
+  {
+    "name": "solar:round-double-alt-arrow-up-outline"
+  },
+  {
+    "name": "solar:round-graph-bold"
+  },
+  {
+    "name": "solar:round-graph-bold-duotone"
+  },
+  {
+    "name": "solar:round-graph-broken"
+  },
+  {
+    "name": "solar:round-graph-line-duotone"
+  },
+  {
+    "name": "solar:round-graph-linear"
+  },
+  {
+    "name": "solar:round-graph-outline"
+  },
+  {
+    "name": "solar:round-sort-horizontal-bold"
+  },
+  {
+    "name": "solar:round-sort-horizontal-bold-duotone"
+  },
+  {
+    "name": "solar:round-sort-horizontal-broken"
+  },
+  {
+    "name": "solar:round-sort-horizontal-line-duotone"
+  },
+  {
+    "name": "solar:round-sort-horizontal-linear"
+  },
+  {
+    "name": "solar:round-sort-horizontal-outline"
+  },
+  {
+    "name": "solar:round-sort-vertical-bold"
+  },
+  {
+    "name": "solar:round-sort-vertical-bold-duotone"
+  },
+  {
+    "name": "solar:round-sort-vertical-broken"
+  },
+  {
+    "name": "solar:round-sort-vertical-line-duotone"
+  },
+  {
+    "name": "solar:round-sort-vertical-linear"
+  },
+  {
+    "name": "solar:round-sort-vertical-outline"
+  },
+  {
+    "name": "solar:round-transfer-diagonal-bold"
+  },
+  {
+    "name": "solar:round-transfer-diagonal-bold-duotone"
+  },
+  {
+    "name": "solar:round-transfer-diagonal-broken"
+  },
+  {
+    "name": "solar:round-transfer-diagonal-line-duotone"
+  },
+  {
+    "name": "solar:round-transfer-diagonal-linear"
+  },
+  {
+    "name": "solar:round-transfer-diagonal-outline"
+  },
+  {
+    "name": "solar:round-transfer-horizontal-bold"
+  },
+  {
+    "name": "solar:round-transfer-horizontal-bold-duotone"
+  },
+  {
+    "name": "solar:round-transfer-horizontal-broken"
+  },
+  {
+    "name": "solar:round-transfer-horizontal-line-duotone"
+  },
+  {
+    "name": "solar:round-transfer-horizontal-linear"
+  },
+  {
+    "name": "solar:round-transfer-horizontal-outline"
+  },
+  {
+    "name": "solar:round-transfer-vertical-bold"
+  },
+  {
+    "name": "solar:round-transfer-vertical-bold-duotone"
+  },
+  {
+    "name": "solar:round-transfer-vertical-broken"
+  },
+  {
+    "name": "solar:round-transfer-vertical-line-duotone"
+  },
+  {
+    "name": "solar:round-transfer-vertical-linear"
+  },
+  {
+    "name": "solar:round-transfer-vertical-outline"
+  },
+  {
+    "name": "solar:rounded-magnifer-bold"
+  },
+  {
+    "name": "solar:rounded-magnifer-bold-duotone"
+  },
+  {
+    "name": "solar:rounded-magnifer-bug-bold"
+  },
+  {
+    "name": "solar:rounded-magnifer-bug-bold-duotone"
+  },
+  {
+    "name": "solar:rounded-magnifer-bug-line-duotone"
+  },
+  {
+    "name": "solar:rounded-magnifer-line-duotone"
+  },
+  {
+    "name": "solar:rounded-magnifer-zoom-in-bold"
+  },
+  {
+    "name": "solar:rounded-magnifer-zoom-in-bold-duotone"
+  },
+  {
+    "name": "solar:rounded-magnifer-zoom-in-line-duotone"
+  },
+  {
+    "name": "solar:rounded-magnifer-zoom-out-bold"
+  },
+  {
+    "name": "solar:rounded-magnifer-zoom-out-bold-duotone"
+  },
+  {
+    "name": "solar:rounded-magnifer-zoom-out-line-duotone"
+  },
+  {
+    "name": "solar:rounded-magnifier-bold"
+  },
+  {
+    "name": "solar:rounded-magnifier-bold-duotone"
+  },
+  {
+    "name": "solar:rounded-magnifier-broken",
+    "keywords": [
+      "rounded-magnifer-broken"
+    ]
+  },
+  {
+    "name": "solar:rounded-magnifier-bug-bold"
+  },
+  {
+    "name": "solar:rounded-magnifier-bug-bold-duotone"
+  },
+  {
+    "name": "solar:rounded-magnifier-bug-broken",
+    "keywords": [
+      "rounded-magnifer-bug-broken"
+    ]
+  },
+  {
+    "name": "solar:rounded-magnifier-bug-line-duotone"
+  },
+  {
+    "name": "solar:rounded-magnifier-bug-linear",
+    "keywords": [
+      "rounded-magnifer-bug-linear"
+    ]
+  },
+  {
+    "name": "solar:rounded-magnifier-bug-outline",
+    "keywords": [
+      "rounded-magnifer-bug-outline"
+    ]
+  },
+  {
+    "name": "solar:rounded-magnifier-check-bold"
+  },
+  {
+    "name": "solar:rounded-magnifier-check-bold-duotone"
+  },
+  {
+    "name": "solar:rounded-magnifier-check-broken"
+  },
+  {
+    "name": "solar:rounded-magnifier-check-line-duotone"
+  },
+  {
+    "name": "solar:rounded-magnifier-check-linear"
+  },
+  {
+    "name": "solar:rounded-magnifier-check-outline"
+  },
+  {
+    "name": "solar:rounded-magnifier-close-bold"
+  },
+  {
+    "name": "solar:rounded-magnifier-close-bold-duotone"
+  },
+  {
+    "name": "solar:rounded-magnifier-close-broken"
+  },
+  {
+    "name": "solar:rounded-magnifier-close-line-duotone"
+  },
+  {
+    "name": "solar:rounded-magnifier-close-linear"
+  },
+  {
+    "name": "solar:rounded-magnifier-close-outline"
+  },
+  {
+    "name": "solar:rounded-magnifier-line-duotone"
+  },
+  {
+    "name": "solar:rounded-magnifier-linear",
+    "keywords": [
+      "rounded-magnifer-linear"
+    ]
+  },
+  {
+    "name": "solar:rounded-magnifier-outline",
+    "keywords": [
+      "rounded-magnifer-outline"
+    ]
+  },
+  {
+    "name": "solar:rounded-magnifier-slash-bold"
+  },
+  {
+    "name": "solar:rounded-magnifier-slash-bold-duotone"
+  },
+  {
+    "name": "solar:rounded-magnifier-slash-broken"
+  },
+  {
+    "name": "solar:rounded-magnifier-slash-line-duotone"
+  },
+  {
+    "name": "solar:rounded-magnifier-slash-linear"
+  },
+  {
+    "name": "solar:rounded-magnifier-slash-outline"
+  },
+  {
+    "name": "solar:rounded-magnifier-zoom-in-bold"
+  },
+  {
+    "name": "solar:rounded-magnifier-zoom-in-bold-duotone"
+  },
+  {
+    "name": "solar:rounded-magnifier-zoom-in-broken",
+    "keywords": [
+      "rounded-magnifer-zoom-in-broken"
+    ]
+  },
+  {
+    "name": "solar:rounded-magnifier-zoom-in-line-duotone"
+  },
+  {
+    "name": "solar:rounded-magnifier-zoom-in-linear",
+    "keywords": [
+      "rounded-magnifer-zoom-in-linear"
+    ]
+  },
+  {
+    "name": "solar:rounded-magnifier-zoom-in-outline",
+    "keywords": [
+      "rounded-magnifer-zoom-in-outline"
+    ]
+  },
+  {
+    "name": "solar:rounded-magnifier-zoom-out-bold"
+  },
+  {
+    "name": "solar:rounded-magnifier-zoom-out-bold-duotone"
+  },
+  {
+    "name": "solar:rounded-magnifier-zoom-out-broken",
+    "keywords": [
+      "rounded-magnifer-zoom-out-broken"
+    ]
+  },
+  {
+    "name": "solar:rounded-magnifier-zoom-out-line-duotone"
+  },
+  {
+    "name": "solar:rounded-magnifier-zoom-out-linear",
+    "keywords": [
+      "rounded-magnifer-zoom-out-linear"
+    ]
+  },
+  {
+    "name": "solar:rounded-magnifier-zoom-out-outline",
+    "keywords": [
+      "rounded-magnifer-zoom-out-outline"
+    ]
+  },
+  {
+    "name": "solar:route-bold"
+  },
+  {
+    "name": "solar:route-bold-duotone"
+  },
+  {
+    "name": "solar:route-broken"
+  },
+  {
+    "name": "solar:route-line-duotone"
+  },
+  {
+    "name": "solar:route-linear"
+  },
+  {
+    "name": "solar:route-outline"
+  },
+  {
+    "name": "solar:routing-2-bold"
+  },
+  {
+    "name": "solar:routing-2-bold-duotone"
+  },
+  {
+    "name": "solar:routing-2-broken"
+  },
+  {
+    "name": "solar:routing-2-line-duotone"
+  },
+  {
+    "name": "solar:routing-2-linear"
+  },
+  {
+    "name": "solar:routing-2-outline"
+  },
+  {
+    "name": "solar:routing-3-bold"
+  },
+  {
+    "name": "solar:routing-3-bold-duotone"
+  },
+  {
+    "name": "solar:routing-3-broken"
+  },
+  {
+    "name": "solar:routing-3-line-duotone"
+  },
+  {
+    "name": "solar:routing-3-linear"
+  },
+  {
+    "name": "solar:routing-3-outline"
+  },
+  {
+    "name": "solar:routing-bold"
+  },
+  {
+    "name": "solar:routing-bold-duotone"
+  },
+  {
+    "name": "solar:routing-broken"
+  },
+  {
+    "name": "solar:routing-line-duotone"
+  },
+  {
+    "name": "solar:routing-linear"
+  },
+  {
+    "name": "solar:routing-outline"
+  },
+  {
+    "name": "solar:rows-2-bold"
+  },
+  {
+    "name": "solar:rows-2-bold-duotone"
+  },
+  {
+    "name": "solar:rows-2-broken"
+  },
+  {
+    "name": "solar:rows-2-line-duotone"
+  },
+  {
+    "name": "solar:rows-2-linear"
+  },
+  {
+    "name": "solar:rows-2-outline"
+  },
+  {
+    "name": "solar:rows-3-bold"
+  },
+  {
+    "name": "solar:rows-3-bold-duotone"
+  },
+  {
+    "name": "solar:rows-3-broken"
+  },
+  {
+    "name": "solar:rows-3-line-duotone"
+  },
+  {
+    "name": "solar:rows-3-linear"
+  },
+  {
+    "name": "solar:rows-3-outline"
+  },
+  {
+    "name": "solar:rows-4-bold"
+  },
+  {
+    "name": "solar:rows-4-bold-duotone"
+  },
+  {
+    "name": "solar:rows-4-broken"
+  },
+  {
+    "name": "solar:rows-4-line-duotone"
+  },
+  {
+    "name": "solar:rows-4-linear"
+  },
+  {
+    "name": "solar:rows-4-outline"
+  },
+  {
+    "name": "solar:ruble-bold"
+  },
+  {
+    "name": "solar:ruble-bold-duotone"
+  },
+  {
+    "name": "solar:ruble-broken"
+  },
+  {
+    "name": "solar:ruble-line-duotone"
+  },
+  {
+    "name": "solar:ruble-linear"
+  },
+  {
+    "name": "solar:ruble-outline"
+  },
+  {
+    "name": "solar:rugby-bold"
+  },
+  {
+    "name": "solar:rugby-bold-duotone"
+  },
+  {
+    "name": "solar:rugby-broken"
+  },
+  {
+    "name": "solar:rugby-line-duotone"
+  },
+  {
+    "name": "solar:rugby-linear"
+  },
+  {
+    "name": "solar:rugby-outline"
+  },
+  {
+    "name": "solar:ruler-angular-bold"
+  },
+  {
+    "name": "solar:ruler-angular-bold-duotone"
+  },
+  {
+    "name": "solar:ruler-angular-broken"
+  },
+  {
+    "name": "solar:ruler-angular-line-duotone"
+  },
+  {
+    "name": "solar:ruler-angular-linear"
+  },
+  {
+    "name": "solar:ruler-angular-outline"
+  },
+  {
+    "name": "solar:ruler-bold"
+  },
+  {
+    "name": "solar:ruler-bold-duotone"
+  },
+  {
+    "name": "solar:ruler-broken"
+  },
+  {
+    "name": "solar:ruler-cross-pen-bold"
+  },
+  {
+    "name": "solar:ruler-cross-pen-bold-duotone"
+  },
+  {
+    "name": "solar:ruler-cross-pen-broken"
+  },
+  {
+    "name": "solar:ruler-cross-pen-line-duotone"
+  },
+  {
+    "name": "solar:ruler-cross-pen-linear"
+  },
+  {
+    "name": "solar:ruler-cross-pen-outline"
+  },
+  {
+    "name": "solar:ruler-line-duotone"
+  },
+  {
+    "name": "solar:ruler-linear"
+  },
+  {
+    "name": "solar:ruler-outline"
+  },
+  {
+    "name": "solar:ruler-pen-bold"
+  },
+  {
+    "name": "solar:ruler-pen-bold-duotone"
+  },
+  {
+    "name": "solar:ruler-pen-broken"
+  },
+  {
+    "name": "solar:ruler-pen-line-duotone"
+  },
+  {
+    "name": "solar:ruler-pen-linear"
+  },
+  {
+    "name": "solar:ruler-pen-outline"
+  },
+  {
+    "name": "solar:running-2-bold"
+  },
+  {
+    "name": "solar:running-2-bold-duotone"
+  },
+  {
+    "name": "solar:running-2-broken"
+  },
+  {
+    "name": "solar:running-2-line-duotone"
+  },
+  {
+    "name": "solar:running-2-linear"
+  },
+  {
+    "name": "solar:running-2-outline"
+  },
+  {
+    "name": "solar:running-bold"
+  },
+  {
+    "name": "solar:running-bold-duotone"
+  },
+  {
+    "name": "solar:running-broken"
+  },
+  {
+    "name": "solar:running-line-duotone"
+  },
+  {
+    "name": "solar:running-linear"
+  },
+  {
+    "name": "solar:running-outline"
+  },
+  {
+    "name": "solar:running-round-bold"
+  },
+  {
+    "name": "solar:running-round-bold-duotone"
+  },
+  {
+    "name": "solar:running-round-broken"
+  },
+  {
+    "name": "solar:running-round-line-duotone"
+  },
+  {
+    "name": "solar:running-round-linear"
+  },
+  {
+    "name": "solar:running-round-outline"
+  },
+  {
+    "name": "solar:sad-circle-bold"
+  },
+  {
+    "name": "solar:sad-circle-bold-duotone"
+  },
+  {
+    "name": "solar:sad-circle-broken"
+  },
+  {
+    "name": "solar:sad-circle-line-duotone"
+  },
+  {
+    "name": "solar:sad-circle-linear"
+  },
+  {
+    "name": "solar:sad-circle-outline"
+  },
+  {
+    "name": "solar:sad-square-bold"
+  },
+  {
+    "name": "solar:sad-square-bold-duotone"
+  },
+  {
+    "name": "solar:sad-square-broken"
+  },
+  {
+    "name": "solar:sad-square-line-duotone"
+  },
+  {
+    "name": "solar:sad-square-linear"
+  },
+  {
+    "name": "solar:sad-square-outline"
+  },
+  {
+    "name": "solar:safe-2-bold"
+  },
+  {
+    "name": "solar:safe-2-bold-duotone"
+  },
+  {
+    "name": "solar:safe-2-broken"
+  },
+  {
+    "name": "solar:safe-2-line-duotone"
+  },
+  {
+    "name": "solar:safe-2-linear"
+  },
+  {
+    "name": "solar:safe-2-outline"
+  },
+  {
+    "name": "solar:safe-circle-bold"
+  },
+  {
+    "name": "solar:safe-circle-bold-duotone"
+  },
+  {
+    "name": "solar:safe-circle-broken"
+  },
+  {
+    "name": "solar:safe-circle-line-duotone"
+  },
+  {
+    "name": "solar:safe-circle-linear"
+  },
+  {
+    "name": "solar:safe-circle-outline"
+  },
+  {
+    "name": "solar:safe-square-bold"
+  },
+  {
+    "name": "solar:safe-square-bold-duotone"
+  },
+  {
+    "name": "solar:safe-square-broken"
+  },
+  {
+    "name": "solar:safe-square-line-duotone"
+  },
+  {
+    "name": "solar:safe-square-linear"
+  },
+  {
+    "name": "solar:safe-square-outline"
+  },
+  {
+    "name": "solar:sale-bold"
+  },
+  {
+    "name": "solar:sale-bold-duotone"
+  },
+  {
+    "name": "solar:sale-broken"
+  },
+  {
+    "name": "solar:sale-line-duotone"
+  },
+  {
+    "name": "solar:sale-linear"
+  },
+  {
+    "name": "solar:sale-outline"
+  },
+  {
+    "name": "solar:sale-square-bold"
+  },
+  {
+    "name": "solar:sale-square-bold-duotone"
+  },
+  {
+    "name": "solar:sale-square-broken"
+  },
+  {
+    "name": "solar:sale-square-line-duotone"
+  },
+  {
+    "name": "solar:sale-square-linear"
+  },
+  {
+    "name": "solar:sale-square-outline"
+  },
+  {
+    "name": "solar:satellite-bold"
+  },
+  {
+    "name": "solar:satellite-bold-duotone"
+  },
+  {
+    "name": "solar:satellite-broken"
+  },
+  {
+    "name": "solar:satellite-line-duotone"
+  },
+  {
+    "name": "solar:satellite-linear"
+  },
+  {
+    "name": "solar:satellite-outline"
+  },
+  {
+    "name": "solar:scale-bold",
+    "keywords": [
+      "weigher-bold"
+    ]
+  },
+  {
+    "name": "solar:scale-bold-duotone"
+  },
+  {
+    "name": "solar:scale-broken",
+    "keywords": [
+      "weigher-broken"
+    ]
+  },
+  {
+    "name": "solar:scale-line-duotone",
+    "keywords": [
+      "weigher-line-duotone"
+    ]
+  },
+  {
+    "name": "solar:scale-linear",
+    "keywords": [
+      "weigher-linear"
+    ]
+  },
+  {
+    "name": "solar:scale-outline",
+    "keywords": [
+      "weigher-outline"
+    ]
+  },
+  {
+    "name": "solar:scaling-bold"
+  },
+  {
+    "name": "solar:scaling-bold-duotone"
+  },
+  {
+    "name": "solar:scaling-broken"
+  },
+  {
+    "name": "solar:scaling-line-duotone"
+  },
+  {
+    "name": "solar:scaling-linear"
+  },
+  {
+    "name": "solar:scaling-outline"
+  },
+  {
+    "name": "solar:scanner-2-bold"
+  },
+  {
+    "name": "solar:scanner-2-bold-duotone"
+  },
+  {
+    "name": "solar:scanner-2-broken"
+  },
+  {
+    "name": "solar:scanner-2-line-duotone"
+  },
+  {
+    "name": "solar:scanner-2-linear"
+  },
+  {
+    "name": "solar:scanner-2-outline"
+  },
+  {
+    "name": "solar:scanner-bold"
+  },
+  {
+    "name": "solar:scanner-bold-duotone"
+  },
+  {
+    "name": "solar:scanner-broken"
+  },
+  {
+    "name": "solar:scanner-line-duotone"
+  },
+  {
+    "name": "solar:scanner-linear"
+  },
+  {
+    "name": "solar:scanner-outline"
+  },
+  {
+    "name": "solar:school.icons"
+  },
+  {
+    "name": "solar:scissors-bold"
+  },
+  {
+    "name": "solar:scissors-bold-duotone"
+  },
+  {
+    "name": "solar:scissors-broken"
+  },
+  {
+    "name": "solar:scissors-line-duotone"
+  },
+  {
+    "name": "solar:scissors-linear"
+  },
+  {
+    "name": "solar:scissors-outline"
+  },
+  {
+    "name": "solar:scissors-square-bold"
+  },
+  {
+    "name": "solar:scissors-square-bold-duotone"
+  },
+  {
+    "name": "solar:scissors-square-broken"
+  },
+  {
+    "name": "solar:scissors-square-line-duotone"
+  },
+  {
+    "name": "solar:scissors-square-linear"
+  },
+  {
+    "name": "solar:scissors-square-outline"
+  },
+  {
+    "name": "solar:scooter-bold"
+  },
+  {
+    "name": "solar:scooter-bold-duotone"
+  },
+  {
+    "name": "solar:scooter-broken"
+  },
+  {
+    "name": "solar:scooter-line-duotone"
+  },
+  {
+    "name": "solar:scooter-linear"
+  },
+  {
+    "name": "solar:scooter-outline"
+  },
+  {
+    "name": "solar:screen-share-bold"
+  },
+  {
+    "name": "solar:screen-share-bold-duotone"
+  },
+  {
+    "name": "solar:screen-share-broken"
+  },
+  {
+    "name": "solar:screen-share-line-duotone"
+  },
+  {
+    "name": "solar:screen-share-linear"
+  },
+  {
+    "name": "solar:screen-share-outline"
+  },
+  {
+    "name": "solar:screencast-2-bold"
+  },
+  {
+    "name": "solar:screencast-2-bold-duotone"
+  },
+  {
+    "name": "solar:screencast-2-broken"
+  },
+  {
+    "name": "solar:screencast-2-line-duotone"
+  },
+  {
+    "name": "solar:screencast-2-linear"
+  },
+  {
+    "name": "solar:screencast-2-outline"
+  },
+  {
+    "name": "solar:screencast-bold"
+  },
+  {
+    "name": "solar:screencast-bold-duotone"
+  },
+  {
+    "name": "solar:screencast-broken"
+  },
+  {
+    "name": "solar:screencast-line-duotone"
+  },
+  {
+    "name": "solar:screencast-linear"
+  },
+  {
+    "name": "solar:screencast-outline"
+  },
+  {
+    "name": "solar:sd-card-bold"
+  },
+  {
+    "name": "solar:sd-card-bold-duotone"
+  },
+  {
+    "name": "solar:sd-card-broken"
+  },
+  {
+    "name": "solar:sd-card-line-duotone"
+  },
+  {
+    "name": "solar:sd-card-linear"
+  },
+  {
+    "name": "solar:sd-card-outline"
+  },
+  {
+    "name": "solar:search.icons"
+  },
+  {
+    "name": "solar:security.icons"
+  },
+  {
+    "name": "solar:send-square-bold"
+  },
+  {
+    "name": "solar:send-square-bold-duotone"
+  },
+  {
+    "name": "solar:send-square-broken"
+  },
+  {
+    "name": "solar:send-square-line-duotone"
+  },
+  {
+    "name": "solar:send-square-linear"
+  },
+  {
+    "name": "solar:send-square-outline"
+  },
+  {
+    "name": "solar:send-twice-square-bold"
+  },
+  {
+    "name": "solar:send-twice-square-bold-duotone"
+  },
+  {
+    "name": "solar:send-twice-square-broken"
+  },
+  {
+    "name": "solar:send-twice-square-line-duotone"
+  },
+  {
+    "name": "solar:send-twice-square-linear"
+  },
+  {
+    "name": "solar:send-twice-square-outline"
+  },
+  {
+    "name": "solar:separator-horizontal-bold"
+  },
+  {
+    "name": "solar:separator-horizontal-bold-duotone"
+  },
+  {
+    "name": "solar:separator-horizontal-broken"
+  },
+  {
+    "name": "solar:separator-horizontal-line-duotone"
+  },
+  {
+    "name": "solar:separator-horizontal-linear"
+  },
+  {
+    "name": "solar:separator-horizontal-outline"
+  },
+  {
+    "name": "solar:separator-vertical-bold"
+  },
+  {
+    "name": "solar:separator-vertical-bold-duotone"
+  },
+  {
+    "name": "solar:separator-vertical-broken"
+  },
+  {
+    "name": "solar:separator-vertical-line-duotone"
+  },
+  {
+    "name": "solar:separator-vertical-linear"
+  },
+  {
+    "name": "solar:separator-vertical-outline"
+  },
+  {
+    "name": "solar:server-2-bold"
+  },
+  {
+    "name": "solar:server-2-bold-duotone"
+  },
+  {
+    "name": "solar:server-2-broken"
+  },
+  {
+    "name": "solar:server-2-line-duotone"
+  },
+  {
+    "name": "solar:server-2-linear"
+  },
+  {
+    "name": "solar:server-2-outline"
+  },
+  {
+    "name": "solar:server-bold"
+  },
+  {
+    "name": "solar:server-bold-duotone"
+  },
+  {
+    "name": "solar:server-broken"
+  },
+  {
+    "name": "solar:server-line-duotone"
+  },
+  {
+    "name": "solar:server-linear"
+  },
+  {
+    "name": "solar:server-minimalistic-bold"
+  },
+  {
+    "name": "solar:server-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:server-minimalistic-broken"
+  },
+  {
+    "name": "solar:server-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:server-minimalistic-linear"
+  },
+  {
+    "name": "solar:server-minimalistic-outline"
+  },
+  {
+    "name": "solar:server-outline"
+  },
+  {
+    "name": "solar:server-path-bold"
+  },
+  {
+    "name": "solar:server-path-bold-duotone"
+  },
+  {
+    "name": "solar:server-path-broken"
+  },
+  {
+    "name": "solar:server-path-line-duotone"
+  },
+  {
+    "name": "solar:server-path-linear"
+  },
+  {
+    "name": "solar:server-path-outline"
+  },
+  {
+    "name": "solar:server-square-bold"
+  },
+  {
+    "name": "solar:server-square-bold-duotone"
+  },
+  {
+    "name": "solar:server-square-broken"
+  },
+  {
+    "name": "solar:server-square-cloud-bold"
+  },
+  {
+    "name": "solar:server-square-cloud-bold-duotone"
+  },
+  {
+    "name": "solar:server-square-cloud-broken"
+  },
+  {
+    "name": "solar:server-square-cloud-line-duotone"
+  },
+  {
+    "name": "solar:server-square-cloud-linear"
+  },
+  {
+    "name": "solar:server-square-cloud-outline"
+  },
+  {
+    "name": "solar:server-square-line-duotone"
+  },
+  {
+    "name": "solar:server-square-linear"
+  },
+  {
+    "name": "solar:server-square-outline"
+  },
+  {
+    "name": "solar:server-square-update-bold"
+  },
+  {
+    "name": "solar:server-square-update-bold-duotone"
+  },
+  {
+    "name": "solar:server-square-update-broken"
+  },
+  {
+    "name": "solar:server-square-update-line-duotone"
+  },
+  {
+    "name": "solar:server-square-update-linear"
+  },
+  {
+    "name": "solar:server-square-update-outline"
+  },
+  {
+    "name": "solar:settings-bold"
+  },
+  {
+    "name": "solar:settings-bold-duotone"
+  },
+  {
+    "name": "solar:settings-broken"
+  },
+  {
+    "name": "solar:settings-line-duotone"
+  },
+  {
+    "name": "solar:settings-linear"
+  },
+  {
+    "name": "solar:settings-minimalistic-bold"
+  },
+  {
+    "name": "solar:settings-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:settings-minimalistic-broken"
+  },
+  {
+    "name": "solar:settings-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:settings-minimalistic-linear"
+  },
+  {
+    "name": "solar:settings-minimalistic-outline"
+  },
+  {
+    "name": "solar:settings-outline"
+  },
+  {
+    "name": "solar:share-bold"
+  },
+  {
+    "name": "solar:share-bold-duotone"
+  },
+  {
+    "name": "solar:share-broken"
+  },
+  {
+    "name": "solar:share-circle-bold"
+  },
+  {
+    "name": "solar:share-circle-bold-duotone"
+  },
+  {
+    "name": "solar:share-circle-broken"
+  },
+  {
+    "name": "solar:share-circle-line-duotone"
+  },
+  {
+    "name": "solar:share-circle-linear"
+  },
+  {
+    "name": "solar:share-circle-outline"
+  },
+  {
+    "name": "solar:share-line-duotone"
+  },
+  {
+    "name": "solar:share-linear"
+  },
+  {
+    "name": "solar:share-outline"
+  },
+  {
+    "name": "solar:sheet-bold"
+  },
+  {
+    "name": "solar:sheet-bold-duotone"
+  },
+  {
+    "name": "solar:sheet-broken"
+  },
+  {
+    "name": "solar:sheet-line-duotone"
+  },
+  {
+    "name": "solar:sheet-linear"
+  },
+  {
+    "name": "solar:sheet-outline"
+  },
+  {
+    "name": "solar:shield-bold"
+  },
+  {
+    "name": "solar:shield-bold-duotone"
+  },
+  {
+    "name": "solar:shield-broken"
+  },
+  {
+    "name": "solar:shield-check-bold"
+  },
+  {
+    "name": "solar:shield-check-bold-duotone"
+  },
+  {
+    "name": "solar:shield-check-broken"
+  },
+  {
+    "name": "solar:shield-check-line-duotone"
+  },
+  {
+    "name": "solar:shield-check-linear"
+  },
+  {
+    "name": "solar:shield-check-outline"
+  },
+  {
+    "name": "solar:shield-cross-bold"
+  },
+  {
+    "name": "solar:shield-cross-bold-duotone"
+  },
+  {
+    "name": "solar:shield-cross-broken"
+  },
+  {
+    "name": "solar:shield-cross-line-duotone"
+  },
+  {
+    "name": "solar:shield-cross-linear"
+  },
+  {
+    "name": "solar:shield-cross-outline"
+  },
+  {
+    "name": "solar:shield-keyhole-bold"
+  },
+  {
+    "name": "solar:shield-keyhole-bold-duotone"
+  },
+  {
+    "name": "solar:shield-keyhole-broken"
+  },
+  {
+    "name": "solar:shield-keyhole-line-duotone"
+  },
+  {
+    "name": "solar:shield-keyhole-linear"
+  },
+  {
+    "name": "solar:shield-keyhole-minimalistic-bold"
+  },
+  {
+    "name": "solar:shield-keyhole-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:shield-keyhole-minimalistic-broken"
+  },
+  {
+    "name": "solar:shield-keyhole-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:shield-keyhole-minimalistic-linear"
+  },
+  {
+    "name": "solar:shield-keyhole-minimalistic-outline"
+  },
+  {
+    "name": "solar:shield-keyhole-outline"
+  },
+  {
+    "name": "solar:shield-line-duotone"
+  },
+  {
+    "name": "solar:shield-linear"
+  },
+  {
+    "name": "solar:shield-minimalistic-bold"
+  },
+  {
+    "name": "solar:shield-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:shield-minimalistic-broken"
+  },
+  {
+    "name": "solar:shield-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:shield-minimalistic-linear"
+  },
+  {
+    "name": "solar:shield-minimalistic-outline"
+  },
+  {
+    "name": "solar:shield-minus-bold"
+  },
+  {
+    "name": "solar:shield-minus-bold-duotone"
+  },
+  {
+    "name": "solar:shield-minus-broken"
+  },
+  {
+    "name": "solar:shield-minus-line-duotone"
+  },
+  {
+    "name": "solar:shield-minus-linear"
+  },
+  {
+    "name": "solar:shield-minus-outline"
+  },
+  {
+    "name": "solar:shield-network-bold"
+  },
+  {
+    "name": "solar:shield-network-bold-duotone"
+  },
+  {
+    "name": "solar:shield-network-broken"
+  },
+  {
+    "name": "solar:shield-network-line-duotone"
+  },
+  {
+    "name": "solar:shield-network-linear"
+  },
+  {
+    "name": "solar:shield-network-outline"
+  },
+  {
+    "name": "solar:shield-outline"
+  },
+  {
+    "name": "solar:shield-plus-bold"
+  },
+  {
+    "name": "solar:shield-plus-bold-duotone"
+  },
+  {
+    "name": "solar:shield-plus-broken"
+  },
+  {
+    "name": "solar:shield-plus-line-duotone"
+  },
+  {
+    "name": "solar:shield-plus-linear"
+  },
+  {
+    "name": "solar:shield-plus-outline"
+  },
+  {
+    "name": "solar:shield-star-bold"
+  },
+  {
+    "name": "solar:shield-star-bold-duotone"
+  },
+  {
+    "name": "solar:shield-star-broken"
+  },
+  {
+    "name": "solar:shield-star-line-duotone"
+  },
+  {
+    "name": "solar:shield-star-linear"
+  },
+  {
+    "name": "solar:shield-star-outline"
+  },
+  {
+    "name": "solar:shield-up-bold"
+  },
+  {
+    "name": "solar:shield-up-bold-duotone"
+  },
+  {
+    "name": "solar:shield-up-broken"
+  },
+  {
+    "name": "solar:shield-up-line-duotone"
+  },
+  {
+    "name": "solar:shield-up-linear"
+  },
+  {
+    "name": "solar:shield-up-outline"
+  },
+  {
+    "name": "solar:shield-user-bold"
+  },
+  {
+    "name": "solar:shield-user-bold-duotone"
+  },
+  {
+    "name": "solar:shield-user-broken"
+  },
+  {
+    "name": "solar:shield-user-line-duotone"
+  },
+  {
+    "name": "solar:shield-user-linear"
+  },
+  {
+    "name": "solar:shield-user-outline"
+  },
+  {
+    "name": "solar:shield-warning-bold"
+  },
+  {
+    "name": "solar:shield-warning-bold-duotone"
+  },
+  {
+    "name": "solar:shield-warning-broken"
+  },
+  {
+    "name": "solar:shield-warning-line-duotone"
+  },
+  {
+    "name": "solar:shield-warning-linear"
+  },
+  {
+    "name": "solar:shield-warning-outline"
+  },
+  {
+    "name": "solar:shock-absorber-bold"
+  },
+  {
+    "name": "solar:shock-absorber-bold-duotone"
+  },
+  {
+    "name": "solar:shock-absorber-broken"
+  },
+  {
+    "name": "solar:shock-absorber-line-duotone"
+  },
+  {
+    "name": "solar:shock-absorber-linear"
+  },
+  {
+    "name": "solar:shock-absorber-outline"
+  },
+  {
+    "name": "solar:shop-2-bold"
+  },
+  {
+    "name": "solar:shop-2-bold-duotone"
+  },
+  {
+    "name": "solar:shop-2-broken"
+  },
+  {
+    "name": "solar:shop-2-line-duotone"
+  },
+  {
+    "name": "solar:shop-2-linear"
+  },
+  {
+    "name": "solar:shop-2-outline"
+  },
+  {
+    "name": "solar:shop-bold"
+  },
+  {
+    "name": "solar:shop-bold-duotone"
+  },
+  {
+    "name": "solar:shop-broken"
+  },
+  {
+    "name": "solar:shop-line-duotone"
+  },
+  {
+    "name": "solar:shop-linear"
+  },
+  {
+    "name": "solar:shop-minimalistic-bold"
+  },
+  {
+    "name": "solar:shop-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:shop-minimalistic-broken"
+  },
+  {
+    "name": "solar:shop-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:shop-minimalistic-linear"
+  },
+  {
+    "name": "solar:shop-minimalistic-outline"
+  },
+  {
+    "name": "solar:shop-outline"
+  },
+  {
+    "name": "solar:shuffle-bold"
+  },
+  {
+    "name": "solar:shuffle-bold-duotone"
+  },
+  {
+    "name": "solar:shuffle-broken"
+  },
+  {
+    "name": "solar:shuffle-line-duotone"
+  },
+  {
+    "name": "solar:shuffle-linear"
+  },
+  {
+    "name": "solar:shuffle-outline"
+  },
+  {
+    "name": "solar:sidebar-bold"
+  },
+  {
+    "name": "solar:sidebar-bold-duotone"
+  },
+  {
+    "name": "solar:sidebar-broken"
+  },
+  {
+    "name": "solar:sidebar-code-bold"
+  },
+  {
+    "name": "solar:sidebar-code-bold-duotone"
+  },
+  {
+    "name": "solar:sidebar-code-broken"
+  },
+  {
+    "name": "solar:sidebar-code-line-duotone"
+  },
+  {
+    "name": "solar:sidebar-code-linear"
+  },
+  {
+    "name": "solar:sidebar-code-outline"
+  },
+  {
+    "name": "solar:sidebar-line-duotone"
+  },
+  {
+    "name": "solar:sidebar-linear"
+  },
+  {
+    "name": "solar:sidebar-minimalistic-bold"
+  },
+  {
+    "name": "solar:sidebar-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:sidebar-minimalistic-broken"
+  },
+  {
+    "name": "solar:sidebar-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:sidebar-minimalistic-linear"
+  },
+  {
+    "name": "solar:sidebar-minimalistic-outline"
+  },
+  {
+    "name": "solar:sidebar-outline"
+  },
+  {
+    "name": "solar:siderbar-bold"
+  },
+  {
+    "name": "solar:siderbar-bold-duotone"
+  },
+  {
+    "name": "solar:siderbar-outline"
+  },
+  {
+    "name": "solar:signpost-2-bold"
+  },
+  {
+    "name": "solar:signpost-2-bold-duotone"
+  },
+  {
+    "name": "solar:signpost-2-broken"
+  },
+  {
+    "name": "solar:signpost-2-line-duotone"
+  },
+  {
+    "name": "solar:signpost-2-linear"
+  },
+  {
+    "name": "solar:signpost-2-outline"
+  },
+  {
+    "name": "solar:signpost-bold"
+  },
+  {
+    "name": "solar:signpost-bold-duotone"
+  },
+  {
+    "name": "solar:signpost-broken"
+  },
+  {
+    "name": "solar:signpost-line-duotone"
+  },
+  {
+    "name": "solar:signpost-linear"
+  },
+  {
+    "name": "solar:signpost-outline"
+  },
+  {
+    "name": "solar:sim-card-bold"
+  },
+  {
+    "name": "solar:sim-card-bold-duotone"
+  },
+  {
+    "name": "solar:sim-card-broken"
+  },
+  {
+    "name": "solar:sim-card-line-duotone"
+  },
+  {
+    "name": "solar:sim-card-linear"
+  },
+  {
+    "name": "solar:sim-card-minimalistic-bold"
+  },
+  {
+    "name": "solar:sim-card-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:sim-card-minimalistic-broken"
+  },
+  {
+    "name": "solar:sim-card-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:sim-card-minimalistic-linear"
+  },
+  {
+    "name": "solar:sim-card-minimalistic-outline"
+  },
+  {
+    "name": "solar:sim-card-outline"
+  },
+  {
+    "name": "solar:sim-cards-bold"
+  },
+  {
+    "name": "solar:sim-cards-bold-duotone"
+  },
+  {
+    "name": "solar:sim-cards-broken"
+  },
+  {
+    "name": "solar:sim-cards-line-duotone"
+  },
+  {
+    "name": "solar:sim-cards-linear"
+  },
+  {
+    "name": "solar:sim-cards-outline"
+  },
+  {
+    "name": "solar:siren-bold"
+  },
+  {
+    "name": "solar:siren-bold-duotone"
+  },
+  {
+    "name": "solar:siren-broken"
+  },
+  {
+    "name": "solar:siren-line-duotone"
+  },
+  {
+    "name": "solar:siren-linear"
+  },
+  {
+    "name": "solar:siren-outline"
+  },
+  {
+    "name": "solar:siren-rounded-bold"
+  },
+  {
+    "name": "solar:siren-rounded-bold-duotone"
+  },
+  {
+    "name": "solar:siren-rounded-broken"
+  },
+  {
+    "name": "solar:siren-rounded-line-duotone"
+  },
+  {
+    "name": "solar:siren-rounded-linear"
+  },
+  {
+    "name": "solar:siren-rounded-outline"
+  },
+  {
+    "name": "solar:skateboard-bold"
+  },
+  {
+    "name": "solar:skateboard-bold-duotone"
+  },
+  {
+    "name": "solar:skateboard-broken"
+  },
+  {
+    "name": "solar:skateboard-line-duotone"
+  },
+  {
+    "name": "solar:skateboard-linear"
+  },
+  {
+    "name": "solar:skateboard-outline"
+  },
+  {
+    "name": "solar:skateboarding-bold"
+  },
+  {
+    "name": "solar:skateboarding-bold-duotone"
+  },
+  {
+    "name": "solar:skateboarding-broken"
+  },
+  {
+    "name": "solar:skateboarding-line-duotone"
+  },
+  {
+    "name": "solar:skateboarding-linear"
+  },
+  {
+    "name": "solar:skateboarding-outline"
+  },
+  {
+    "name": "solar:skateboarding-round-bold"
+  },
+  {
+    "name": "solar:skateboarding-round-bold-duotone"
+  },
+  {
+    "name": "solar:skateboarding-round-broken"
+  },
+  {
+    "name": "solar:skateboarding-round-line-duotone"
+  },
+  {
+    "name": "solar:skateboarding-round-linear"
+  },
+  {
+    "name": "solar:skateboarding-round-outline"
+  },
+  {
+    "name": "solar:skip-next-bold"
+  },
+  {
+    "name": "solar:skip-next-bold-duotone"
+  },
+  {
+    "name": "solar:skip-next-broken"
+  },
+  {
+    "name": "solar:skip-next-line-duotone"
+  },
+  {
+    "name": "solar:skip-next-linear"
+  },
+  {
+    "name": "solar:skip-next-outline"
+  },
+  {
+    "name": "solar:skip-previous-bold"
+  },
+  {
+    "name": "solar:skip-previous-bold-duotone"
+  },
+  {
+    "name": "solar:skip-previous-broken"
+  },
+  {
+    "name": "solar:skip-previous-line-duotone"
+  },
+  {
+    "name": "solar:skip-previous-linear"
+  },
+  {
+    "name": "solar:skip-previous-outline"
+  },
+  {
+    "name": "solar:skirt-bold"
+  },
+  {
+    "name": "solar:skirt-bold-duotone"
+  },
+  {
+    "name": "solar:skirt-broken"
+  },
+  {
+    "name": "solar:skirt-line-duotone"
+  },
+  {
+    "name": "solar:skirt-linear"
+  },
+  {
+    "name": "solar:skirt-outline"
+  },
+  {
+    "name": "solar:slash-circle-bold"
+  },
+  {
+    "name": "solar:slash-circle-bold-duotone"
+  },
+  {
+    "name": "solar:slash-circle-broken"
+  },
+  {
+    "name": "solar:slash-circle-line-duotone"
+  },
+  {
+    "name": "solar:slash-circle-linear"
+  },
+  {
+    "name": "solar:slash-circle-outline"
+  },
+  {
+    "name": "solar:slash-square-bold"
+  },
+  {
+    "name": "solar:slash-square-bold-duotone"
+  },
+  {
+    "name": "solar:slash-square-broken"
+  },
+  {
+    "name": "solar:slash-square-line-duotone"
+  },
+  {
+    "name": "solar:slash-square-linear"
+  },
+  {
+    "name": "solar:slash-square-outline"
+  },
+  {
+    "name": "solar:sledgehammer-bold"
+  },
+  {
+    "name": "solar:sledgehammer-bold-duotone"
+  },
+  {
+    "name": "solar:sledgehammer-broken"
+  },
+  {
+    "name": "solar:sledgehammer-line-duotone"
+  },
+  {
+    "name": "solar:sledgehammer-linear"
+  },
+  {
+    "name": "solar:sledgehammer-outline"
+  },
+  {
+    "name": "solar:sleeping-bold"
+  },
+  {
+    "name": "solar:sleeping-bold-duotone"
+  },
+  {
+    "name": "solar:sleeping-broken"
+  },
+  {
+    "name": "solar:sleeping-circle-bold"
+  },
+  {
+    "name": "solar:sleeping-circle-bold-duotone"
+  },
+  {
+    "name": "solar:sleeping-circle-broken"
+  },
+  {
+    "name": "solar:sleeping-circle-line-duotone"
+  },
+  {
+    "name": "solar:sleeping-circle-linear"
+  },
+  {
+    "name": "solar:sleeping-circle-outline"
+  },
+  {
+    "name": "solar:sleeping-line-duotone"
+  },
+  {
+    "name": "solar:sleeping-linear"
+  },
+  {
+    "name": "solar:sleeping-outline"
+  },
+  {
+    "name": "solar:sleeping-square-bold"
+  },
+  {
+    "name": "solar:sleeping-square-bold-duotone"
+  },
+  {
+    "name": "solar:sleeping-square-broken"
+  },
+  {
+    "name": "solar:sleeping-square-line-duotone"
+  },
+  {
+    "name": "solar:sleeping-square-linear"
+  },
+  {
+    "name": "solar:sleeping-square-outline"
+  },
+  {
+    "name": "solar:slider-horizontal-bold"
+  },
+  {
+    "name": "solar:slider-horizontal-bold-duotone"
+  },
+  {
+    "name": "solar:slider-horizontal-broken"
+  },
+  {
+    "name": "solar:slider-horizontal-line-duotone"
+  },
+  {
+    "name": "solar:slider-horizontal-linear"
+  },
+  {
+    "name": "solar:slider-horizontal-outline"
+  },
+  {
+    "name": "solar:slider-minimalistic-horizontal-bold"
+  },
+  {
+    "name": "solar:slider-minimalistic-horizontal-bold-duotone"
+  },
+  {
+    "name": "solar:slider-minimalistic-horizontal-broken"
+  },
+  {
+    "name": "solar:slider-minimalistic-horizontal-line-duotone"
+  },
+  {
+    "name": "solar:slider-minimalistic-horizontal-linear"
+  },
+  {
+    "name": "solar:slider-minimalistic-horizontal-outline"
+  },
+  {
+    "name": "solar:slider-vertical-bold"
+  },
+  {
+    "name": "solar:slider-vertical-bold-duotone"
+  },
+  {
+    "name": "solar:slider-vertical-broken"
+  },
+  {
+    "name": "solar:slider-vertical-line-duotone"
+  },
+  {
+    "name": "solar:slider-vertical-linear"
+  },
+  {
+    "name": "solar:slider-vertical-minimalistic-bold"
+  },
+  {
+    "name": "solar:slider-vertical-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:slider-vertical-minimalistic-broken"
+  },
+  {
+    "name": "solar:slider-vertical-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:slider-vertical-minimalistic-linear"
+  },
+  {
+    "name": "solar:slider-vertical-minimalistic-outline"
+  },
+  {
+    "name": "solar:slider-vertical-outline"
+  },
+  {
+    "name": "solar:smart-home-angle-bold"
+  },
+  {
+    "name": "solar:smart-home-angle-bold-duotone"
+  },
+  {
+    "name": "solar:smart-home-angle-broken"
+  },
+  {
+    "name": "solar:smart-home-angle-line-duotone"
+  },
+  {
+    "name": "solar:smart-home-angle-linear"
+  },
+  {
+    "name": "solar:smart-home-angle-outline"
+  },
+  {
+    "name": "solar:smart-home-bold"
+  },
+  {
+    "name": "solar:smart-home-bold-duotone"
+  },
+  {
+    "name": "solar:smart-home-broken"
+  },
+  {
+    "name": "solar:smart-home-line-duotone"
+  },
+  {
+    "name": "solar:smart-home-linear"
+  },
+  {
+    "name": "solar:smart-home-outline"
+  },
+  {
+    "name": "solar:smart-speaker-2-bold"
+  },
+  {
+    "name": "solar:smart-speaker-2-bold-duotone"
+  },
+  {
+    "name": "solar:smart-speaker-2-broken"
+  },
+  {
+    "name": "solar:smart-speaker-2-line-duotone"
+  },
+  {
+    "name": "solar:smart-speaker-2-linear"
+  },
+  {
+    "name": "solar:smart-speaker-2-outline"
+  },
+  {
+    "name": "solar:smart-speaker-bold"
+  },
+  {
+    "name": "solar:smart-speaker-bold-duotone"
+  },
+  {
+    "name": "solar:smart-speaker-broken"
+  },
+  {
+    "name": "solar:smart-speaker-line-duotone"
+  },
+  {
+    "name": "solar:smart-speaker-linear"
+  },
+  {
+    "name": "solar:smart-speaker-minimalistic-bold"
+  },
+  {
+    "name": "solar:smart-speaker-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:smart-speaker-minimalistic-broken"
+  },
+  {
+    "name": "solar:smart-speaker-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:smart-speaker-minimalistic-linear"
+  },
+  {
+    "name": "solar:smart-speaker-minimalistic-outline"
+  },
+  {
+    "name": "solar:smart-speaker-outline"
+  },
+  {
+    "name": "solar:smart-vacuum-cleaner-2-bold"
+  },
+  {
+    "name": "solar:smart-vacuum-cleaner-2-bold-duotone"
+  },
+  {
+    "name": "solar:smart-vacuum-cleaner-2-broken"
+  },
+  {
+    "name": "solar:smart-vacuum-cleaner-2-line-duotone"
+  },
+  {
+    "name": "solar:smart-vacuum-cleaner-2-linear"
+  },
+  {
+    "name": "solar:smart-vacuum-cleaner-2-outline"
+  },
+  {
+    "name": "solar:smart-vacuum-cleaner-bold"
+  },
+  {
+    "name": "solar:smart-vacuum-cleaner-bold-duotone"
+  },
+  {
+    "name": "solar:smart-vacuum-cleaner-broken"
+  },
+  {
+    "name": "solar:smart-vacuum-cleaner-line-duotone"
+  },
+  {
+    "name": "solar:smart-vacuum-cleaner-linear"
+  },
+  {
+    "name": "solar:smart-vacuum-cleaner-outline"
+  },
+  {
+    "name": "solar:smartphone-2-bold"
+  },
+  {
+    "name": "solar:smartphone-2-bold-duotone"
+  },
+  {
+    "name": "solar:smartphone-2-broken"
+  },
+  {
+    "name": "solar:smartphone-2-line-duotone"
+  },
+  {
+    "name": "solar:smartphone-2-linear"
+  },
+  {
+    "name": "solar:smartphone-2-outline"
+  },
+  {
+    "name": "solar:smartphone-bold"
+  },
+  {
+    "name": "solar:smartphone-bold-duotone"
+  },
+  {
+    "name": "solar:smartphone-broken"
+  },
+  {
+    "name": "solar:smartphone-line-duotone"
+  },
+  {
+    "name": "solar:smartphone-linear"
+  },
+  {
+    "name": "solar:smartphone-outline"
+  },
+  {
+    "name": "solar:smartphone-rotate-2-bold"
+  },
+  {
+    "name": "solar:smartphone-rotate-2-bold-duotone"
+  },
+  {
+    "name": "solar:smartphone-rotate-2-broken"
+  },
+  {
+    "name": "solar:smartphone-rotate-2-line-duotone"
+  },
+  {
+    "name": "solar:smartphone-rotate-2-linear"
+  },
+  {
+    "name": "solar:smartphone-rotate-2-outline"
+  },
+  {
+    "name": "solar:smartphone-rotate-angle-bold"
+  },
+  {
+    "name": "solar:smartphone-rotate-angle-bold-duotone"
+  },
+  {
+    "name": "solar:smartphone-rotate-angle-broken"
+  },
+  {
+    "name": "solar:smartphone-rotate-angle-line-duotone"
+  },
+  {
+    "name": "solar:smartphone-rotate-angle-linear"
+  },
+  {
+    "name": "solar:smartphone-rotate-angle-outline"
+  },
+  {
+    "name": "solar:smartphone-rotate-orientation-bold"
+  },
+  {
+    "name": "solar:smartphone-rotate-orientation-bold-duotone"
+  },
+  {
+    "name": "solar:smartphone-rotate-orientation-broken"
+  },
+  {
+    "name": "solar:smartphone-rotate-orientation-line-duotone"
+  },
+  {
+    "name": "solar:smartphone-rotate-orientation-linear"
+  },
+  {
+    "name": "solar:smartphone-rotate-orientation-outline"
+  },
+  {
+    "name": "solar:smartphone-update-bold"
+  },
+  {
+    "name": "solar:smartphone-update-bold-duotone"
+  },
+  {
+    "name": "solar:smartphone-update-broken"
+  },
+  {
+    "name": "solar:smartphone-update-line-duotone"
+  },
+  {
+    "name": "solar:smartphone-update-linear"
+  },
+  {
+    "name": "solar:smartphone-update-outline"
+  },
+  {
+    "name": "solar:smartphone-vibration-bold"
+  },
+  {
+    "name": "solar:smartphone-vibration-bold-duotone"
+  },
+  {
+    "name": "solar:smartphone-vibration-broken"
+  },
+  {
+    "name": "solar:smartphone-vibration-line-duotone"
+  },
+  {
+    "name": "solar:smartphone-vibration-linear"
+  },
+  {
+    "name": "solar:smartphone-vibration-outline"
+  },
+  {
+    "name": "solar:smile-circle-bold"
+  },
+  {
+    "name": "solar:smile-circle-bold-duotone"
+  },
+  {
+    "name": "solar:smile-circle-broken"
+  },
+  {
+    "name": "solar:smile-circle-line-duotone"
+  },
+  {
+    "name": "solar:smile-circle-linear"
+  },
+  {
+    "name": "solar:smile-circle-outline"
+  },
+  {
+    "name": "solar:smile-square-bold"
+  },
+  {
+    "name": "solar:smile-square-bold-duotone"
+  },
+  {
+    "name": "solar:smile-square-broken"
+  },
+  {
+    "name": "solar:smile-square-line-duotone"
+  },
+  {
+    "name": "solar:smile-square-linear"
+  },
+  {
+    "name": "solar:smile-square-outline"
+  },
+  {
+    "name": "solar:snowflake-bold"
+  },
+  {
+    "name": "solar:snowflake-bold-duotone"
+  },
+  {
+    "name": "solar:snowflake-broken"
+  },
+  {
+    "name": "solar:snowflake-line-duotone"
+  },
+  {
+    "name": "solar:snowflake-linear"
+  },
+  {
+    "name": "solar:snowflake-outline"
+  },
+  {
+    "name": "solar:socket-bold"
+  },
+  {
+    "name": "solar:socket-bold-duotone"
+  },
+  {
+    "name": "solar:socket-broken"
+  },
+  {
+    "name": "solar:socket-line-duotone"
+  },
+  {
+    "name": "solar:socket-linear"
+  },
+  {
+    "name": "solar:socket-outline"
+  },
+  {
+    "name": "solar:sofa-2-bold"
+  },
+  {
+    "name": "solar:sofa-2-bold-duotone"
+  },
+  {
+    "name": "solar:sofa-2-broken"
+  },
+  {
+    "name": "solar:sofa-2-line-duotone"
+  },
+  {
+    "name": "solar:sofa-2-linear"
+  },
+  {
+    "name": "solar:sofa-2-outline"
+  },
+  {
+    "name": "solar:sofa-3-bold"
+  },
+  {
+    "name": "solar:sofa-3-bold-duotone"
+  },
+  {
+    "name": "solar:sofa-3-broken"
+  },
+  {
+    "name": "solar:sofa-3-line-duotone"
+  },
+  {
+    "name": "solar:sofa-3-linear"
+  },
+  {
+    "name": "solar:sofa-3-outline"
+  },
+  {
+    "name": "solar:sofa-bold"
+  },
+  {
+    "name": "solar:sofa-bold-duotone"
+  },
+  {
+    "name": "solar:sofa-broken"
+  },
+  {
+    "name": "solar:sofa-line-duotone"
+  },
+  {
+    "name": "solar:sofa-linear"
+  },
+  {
+    "name": "solar:sofa-outline"
+  },
+  {
+    "name": "solar:sort-alphabetically-bold",
+    "keywords": [
+      "sort-by-alphabet-bold",
+      "sort-by-alphabet-outline"
+    ]
+  },
+  {
+    "name": "solar:sort-alphabetically-bold-duotone"
+  },
+  {
+    "name": "solar:sort-alphabetically-broken"
+  },
+  {
+    "name": "solar:sort-alphabetically-line-duotone"
+  },
+  {
+    "name": "solar:sort-alphabetically-linear"
+  },
+  {
+    "name": "solar:sort-alphabetically-outline"
+  },
+  {
+    "name": "solar:sort-bold"
+  },
+  {
+    "name": "solar:sort-bold-duotone"
+  },
+  {
+    "name": "solar:sort-broken"
+  },
+  {
+    "name": "solar:sort-by-alphabet-bold-duotone"
+  },
+  {
+    "name": "solar:sort-by-alphabet-broken"
+  },
+  {
+    "name": "solar:sort-by-alphabet-line-duotone"
+  },
+  {
+    "name": "solar:sort-by-time-bold"
+  },
+  {
+    "name": "solar:sort-by-time-bold-duotone"
+  },
+  {
+    "name": "solar:sort-by-time-broken"
+  },
+  {
+    "name": "solar:sort-by-time-line-duotone"
+  },
+  {
+    "name": "solar:sort-by-time-linear"
+  },
+  {
+    "name": "solar:sort-by-time-outline"
+  },
+  {
+    "name": "solar:sort-from-bottom-to-top-bold"
+  },
+  {
+    "name": "solar:sort-from-bottom-to-top-bold-duotone"
+  },
+  {
+    "name": "solar:sort-from-bottom-to-top-broken"
+  },
+  {
+    "name": "solar:sort-from-bottom-to-top-line-duotone"
+  },
+  {
+    "name": "solar:sort-from-bottom-to-top-linear"
+  },
+  {
+    "name": "solar:sort-from-bottom-to-top-outline"
+  },
+  {
+    "name": "solar:sort-from-top-to-bottom-bold"
+  },
+  {
+    "name": "solar:sort-from-top-to-bottom-bold-duotone"
+  },
+  {
+    "name": "solar:sort-from-top-to-bottom-broken"
+  },
+  {
+    "name": "solar:sort-from-top-to-bottom-line-duotone"
+  },
+  {
+    "name": "solar:sort-from-top-to-bottom-linear"
+  },
+  {
+    "name": "solar:sort-from-top-to-bottom-outline"
+  },
+  {
+    "name": "solar:sort-horizontal-bold"
+  },
+  {
+    "name": "solar:sort-horizontal-bold-duotone"
+  },
+  {
+    "name": "solar:sort-horizontal-broken"
+  },
+  {
+    "name": "solar:sort-horizontal-line-duotone"
+  },
+  {
+    "name": "solar:sort-horizontal-linear"
+  },
+  {
+    "name": "solar:sort-horizontal-outline"
+  },
+  {
+    "name": "solar:sort-line-duotone"
+  },
+  {
+    "name": "solar:sort-linear"
+  },
+  {
+    "name": "solar:sort-outline"
+  },
+  {
+    "name": "solar:sort-vertical-bold"
+  },
+  {
+    "name": "solar:sort-vertical-bold-duotone"
+  },
+  {
+    "name": "solar:sort-vertical-broken"
+  },
+  {
+    "name": "solar:sort-vertical-line-duotone"
+  },
+  {
+    "name": "solar:sort-vertical-linear"
+  },
+  {
+    "name": "solar:sort-vertical-outline"
+  },
+  {
+    "name": "solar:soundwave-bold"
+  },
+  {
+    "name": "solar:soundwave-bold-duotone"
+  },
+  {
+    "name": "solar:soundwave-broken"
+  },
+  {
+    "name": "solar:soundwave-circle-bold"
+  },
+  {
+    "name": "solar:soundwave-circle-bold-duotone"
+  },
+  {
+    "name": "solar:soundwave-circle-broken"
+  },
+  {
+    "name": "solar:soundwave-circle-line-duotone"
+  },
+  {
+    "name": "solar:soundwave-circle-linear"
+  },
+  {
+    "name": "solar:soundwave-circle-outline"
+  },
+  {
+    "name": "solar:soundwave-line-duotone"
+  },
+  {
+    "name": "solar:soundwave-linear"
+  },
+  {
+    "name": "solar:soundwave-outline"
+  },
+  {
+    "name": "solar:soundwave-square-bold"
+  },
+  {
+    "name": "solar:soundwave-square-bold-duotone"
+  },
+  {
+    "name": "solar:soundwave-square-broken"
+  },
+  {
+    "name": "solar:soundwave-square-line-duotone"
+  },
+  {
+    "name": "solar:soundwave-square-linear"
+  },
+  {
+    "name": "solar:soundwave-square-outline"
+  },
+  {
+    "name": "solar:speaker-bold"
+  },
+  {
+    "name": "solar:speaker-bold-duotone"
+  },
+  {
+    "name": "solar:speaker-broken"
+  },
+  {
+    "name": "solar:speaker-line-duotone"
+  },
+  {
+    "name": "solar:speaker-linear"
+  },
+  {
+    "name": "solar:speaker-minimalistic-bold"
+  },
+  {
+    "name": "solar:speaker-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:speaker-minimalistic-broken"
+  },
+  {
+    "name": "solar:speaker-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:speaker-minimalistic-linear"
+  },
+  {
+    "name": "solar:speaker-minimalistic-outline"
+  },
+  {
+    "name": "solar:speaker-outline"
+  },
+  {
+    "name": "solar:special-effects-bold"
+  },
+  {
+    "name": "solar:special-effects-bold-duotone"
+  },
+  {
+    "name": "solar:special-effects-broken"
+  },
+  {
+    "name": "solar:special-effects-line-duotone"
+  },
+  {
+    "name": "solar:special-effects-linear"
+  },
+  {
+    "name": "solar:special-effects-outline"
+  },
+  {
+    "name": "solar:spedometer-low-bold-duotone"
+  },
+  {
+    "name": "solar:spedometer-max-bold-duotone"
+  },
+  {
+    "name": "solar:spedometer-middle-bold-duotone"
+  },
+  {
+    "name": "solar:speedometer-low-bold",
+    "keywords": [
+      "spedometer-low-bold"
+    ]
+  },
+  {
+    "name": "solar:speedometer-low-bold-duotone"
+  },
+  {
+    "name": "solar:speedometer-low-broken",
+    "keywords": [
+      "spedometer-low-broken"
+    ]
+  },
+  {
+    "name": "solar:speedometer-low-line-duotone",
+    "keywords": [
+      "spedometer-low-line-duotone"
+    ]
+  },
+  {
+    "name": "solar:speedometer-low-linear",
+    "keywords": [
+      "spedometer-low-linear"
+    ]
+  },
+  {
+    "name": "solar:speedometer-low-outline",
+    "keywords": [
+      "spedometer-low-outline"
+    ]
+  },
+  {
+    "name": "solar:speedometer-max-bold",
+    "keywords": [
+      "spedometer-max-bold"
+    ]
+  },
+  {
+    "name": "solar:speedometer-max-bold-duotone"
+  },
+  {
+    "name": "solar:speedometer-max-broken",
+    "keywords": [
+      "spedometer-max-broken"
+    ]
+  },
+  {
+    "name": "solar:speedometer-max-line-duotone",
+    "keywords": [
+      "spedometer-max-line-duotone"
+    ]
+  },
+  {
+    "name": "solar:speedometer-max-linear",
+    "keywords": [
+      "spedometer-max-linear"
+    ]
+  },
+  {
+    "name": "solar:speedometer-max-outline",
+    "keywords": [
+      "spedometer-max-outline"
+    ]
+  },
+  {
+    "name": "solar:speedometer-middle-bold",
+    "keywords": [
+      "spedometer-middle-bold"
+    ]
+  },
+  {
+    "name": "solar:speedometer-middle-bold-duotone"
+  },
+  {
+    "name": "solar:speedometer-middle-broken",
+    "keywords": [
+      "spedometer-middle-broken"
+    ]
+  },
+  {
+    "name": "solar:speedometer-middle-line-duotone",
+    "keywords": [
+      "spedometer-middle-line-duotone"
+    ]
+  },
+  {
+    "name": "solar:speedometer-middle-linear",
+    "keywords": [
+      "spedometer-middle-linear"
+    ]
+  },
+  {
+    "name": "solar:speedometer-middle-outline",
+    "keywords": [
+      "spedometer-middle-outline"
+    ]
+  },
+  {
+    "name": "solar:square-academic-cap-2-bold"
+  },
+  {
+    "name": "solar:square-academic-cap-2-bold-duotone"
+  },
+  {
+    "name": "solar:square-academic-cap-2-broken"
+  },
+  {
+    "name": "solar:square-academic-cap-2-line-duotone"
+  },
+  {
+    "name": "solar:square-academic-cap-2-linear"
+  },
+  {
+    "name": "solar:square-academic-cap-2-outline"
+  },
+  {
+    "name": "solar:square-academic-cap-bold"
+  },
+  {
+    "name": "solar:square-academic-cap-bold-duotone"
+  },
+  {
+    "name": "solar:square-academic-cap-broken"
+  },
+  {
+    "name": "solar:square-academic-cap-line-duotone"
+  },
+  {
+    "name": "solar:square-academic-cap-linear"
+  },
+  {
+    "name": "solar:square-academic-cap-outline"
+  },
+  {
+    "name": "solar:square-alt-arrow-down-bold"
+  },
+  {
+    "name": "solar:square-alt-arrow-down-bold-duotone"
+  },
+  {
+    "name": "solar:square-alt-arrow-down-broken"
+  },
+  {
+    "name": "solar:square-alt-arrow-down-line-duotone"
+  },
+  {
+    "name": "solar:square-alt-arrow-down-linear"
+  },
+  {
+    "name": "solar:square-alt-arrow-down-outline"
+  },
+  {
+    "name": "solar:square-alt-arrow-left-bold"
+  },
+  {
+    "name": "solar:square-alt-arrow-left-bold-duotone"
+  },
+  {
+    "name": "solar:square-alt-arrow-left-broken"
+  },
+  {
+    "name": "solar:square-alt-arrow-left-line-duotone"
+  },
+  {
+    "name": "solar:square-alt-arrow-left-linear"
+  },
+  {
+    "name": "solar:square-alt-arrow-left-outline"
+  },
+  {
+    "name": "solar:square-alt-arrow-right-bold"
+  },
+  {
+    "name": "solar:square-alt-arrow-right-bold-duotone"
+  },
+  {
+    "name": "solar:square-alt-arrow-right-broken"
+  },
+  {
+    "name": "solar:square-alt-arrow-right-line-duotone"
+  },
+  {
+    "name": "solar:square-alt-arrow-right-linear"
+  },
+  {
+    "name": "solar:square-alt-arrow-right-outline"
+  },
+  {
+    "name": "solar:square-alt-arrow-up-bold"
+  },
+  {
+    "name": "solar:square-alt-arrow-up-bold-duotone"
+  },
+  {
+    "name": "solar:square-alt-arrow-up-broken"
+  },
+  {
+    "name": "solar:square-alt-arrow-up-line-duotone"
+  },
+  {
+    "name": "solar:square-alt-arrow-up-linear"
+  },
+  {
+    "name": "solar:square-alt-arrow-up-outline"
+  },
+  {
+    "name": "solar:square-arrow-down-bold"
+  },
+  {
+    "name": "solar:square-arrow-down-bold-duotone"
+  },
+  {
+    "name": "solar:square-arrow-down-broken"
+  },
+  {
+    "name": "solar:square-arrow-down-line-duotone"
+  },
+  {
+    "name": "solar:square-arrow-down-linear"
+  },
+  {
+    "name": "solar:square-arrow-down-outline"
+  },
+  {
+    "name": "solar:square-arrow-left-bold"
+  },
+  {
+    "name": "solar:square-arrow-left-bold-duotone"
+  },
+  {
+    "name": "solar:square-arrow-left-broken"
+  },
+  {
+    "name": "solar:square-arrow-left-down-bold"
+  },
+  {
+    "name": "solar:square-arrow-left-down-bold-duotone"
+  },
+  {
+    "name": "solar:square-arrow-left-down-broken"
+  },
+  {
+    "name": "solar:square-arrow-left-down-line-duotone"
+  },
+  {
+    "name": "solar:square-arrow-left-down-linear"
+  },
+  {
+    "name": "solar:square-arrow-left-down-outline"
+  },
+  {
+    "name": "solar:square-arrow-left-line-duotone"
+  },
+  {
+    "name": "solar:square-arrow-left-linear"
+  },
+  {
+    "name": "solar:square-arrow-left-outline"
+  },
+  {
+    "name": "solar:square-arrow-left-up-bold"
+  },
+  {
+    "name": "solar:square-arrow-left-up-bold-duotone"
+  },
+  {
+    "name": "solar:square-arrow-left-up-broken"
+  },
+  {
+    "name": "solar:square-arrow-left-up-line-duotone"
+  },
+  {
+    "name": "solar:square-arrow-left-up-linear"
+  },
+  {
+    "name": "solar:square-arrow-left-up-outline"
+  },
+  {
+    "name": "solar:square-arrow-right-bold"
+  },
+  {
+    "name": "solar:square-arrow-right-bold-duotone"
+  },
+  {
+    "name": "solar:square-arrow-right-broken"
+  },
+  {
+    "name": "solar:square-arrow-right-down-bold"
+  },
+  {
+    "name": "solar:square-arrow-right-down-bold-duotone"
+  },
+  {
+    "name": "solar:square-arrow-right-down-broken"
+  },
+  {
+    "name": "solar:square-arrow-right-down-line-duotone"
+  },
+  {
+    "name": "solar:square-arrow-right-down-linear"
+  },
+  {
+    "name": "solar:square-arrow-right-down-outline"
+  },
+  {
+    "name": "solar:square-arrow-right-line-duotone"
+  },
+  {
+    "name": "solar:square-arrow-right-linear"
+  },
+  {
+    "name": "solar:square-arrow-right-outline"
+  },
+  {
+    "name": "solar:square-arrow-right-up-bold"
+  },
+  {
+    "name": "solar:square-arrow-right-up-bold-duotone"
+  },
+  {
+    "name": "solar:square-arrow-right-up-broken"
+  },
+  {
+    "name": "solar:square-arrow-right-up-line-duotone"
+  },
+  {
+    "name": "solar:square-arrow-right-up-linear"
+  },
+  {
+    "name": "solar:square-arrow-right-up-outline"
+  },
+  {
+    "name": "solar:square-arrow-up-bold"
+  },
+  {
+    "name": "solar:square-arrow-up-bold-duotone"
+  },
+  {
+    "name": "solar:square-arrow-up-broken"
+  },
+  {
+    "name": "solar:square-arrow-up-line-duotone"
+  },
+  {
+    "name": "solar:square-arrow-up-linear"
+  },
+  {
+    "name": "solar:square-arrow-up-outline"
+  },
+  {
+    "name": "solar:square-bottom-down-bold"
+  },
+  {
+    "name": "solar:square-bottom-down-bold-duotone"
+  },
+  {
+    "name": "solar:square-bottom-down-broken"
+  },
+  {
+    "name": "solar:square-bottom-down-line-duotone"
+  },
+  {
+    "name": "solar:square-bottom-down-linear"
+  },
+  {
+    "name": "solar:square-bottom-down-outline"
+  },
+  {
+    "name": "solar:square-bottom-up-bold"
+  },
+  {
+    "name": "solar:square-bottom-up-bold-duotone"
+  },
+  {
+    "name": "solar:square-bottom-up-broken"
+  },
+  {
+    "name": "solar:square-bottom-up-line-duotone"
+  },
+  {
+    "name": "solar:square-bottom-up-linear"
+  },
+  {
+    "name": "solar:square-bottom-up-outline"
+  },
+  {
+    "name": "solar:square-dashed-bold"
+  },
+  {
+    "name": "solar:square-dashed-bold-duotone"
+  },
+  {
+    "name": "solar:square-dashed-broken"
+  },
+  {
+    "name": "solar:square-dashed-line-duotone"
+  },
+  {
+    "name": "solar:square-dashed-linear"
+  },
+  {
+    "name": "solar:square-dashed-outline"
+  },
+  {
+    "name": "solar:square-dot-bold"
+  },
+  {
+    "name": "solar:square-dot-bold-duotone"
+  },
+  {
+    "name": "solar:square-dot-broken"
+  },
+  {
+    "name": "solar:square-dot-dashed-bold"
+  },
+  {
+    "name": "solar:square-dot-dashed-bold-duotone"
+  },
+  {
+    "name": "solar:square-dot-dashed-broken"
+  },
+  {
+    "name": "solar:square-dot-dashed-line-duotone"
+  },
+  {
+    "name": "solar:square-dot-dashed-linear"
+  },
+  {
+    "name": "solar:square-dot-dashed-outline"
+  },
+  {
+    "name": "solar:square-dot-line-duotone"
+  },
+  {
+    "name": "solar:square-dot-linear"
+  },
+  {
+    "name": "solar:square-dot-outline"
+  },
+  {
+    "name": "solar:square-double-alt-arrow-down-bold"
+  },
+  {
+    "name": "solar:square-double-alt-arrow-down-bold-duotone"
+  },
+  {
+    "name": "solar:square-double-alt-arrow-down-broken"
+  },
+  {
+    "name": "solar:square-double-alt-arrow-down-line-duotone"
+  },
+  {
+    "name": "solar:square-double-alt-arrow-down-linear"
+  },
+  {
+    "name": "solar:square-double-alt-arrow-down-outline"
+  },
+  {
+    "name": "solar:square-double-alt-arrow-left-bold"
+  },
+  {
+    "name": "solar:square-double-alt-arrow-left-bold-duotone"
+  },
+  {
+    "name": "solar:square-double-alt-arrow-left-broken"
+  },
+  {
+    "name": "solar:square-double-alt-arrow-left-line-duotone"
+  },
+  {
+    "name": "solar:square-double-alt-arrow-left-linear"
+  },
+  {
+    "name": "solar:square-double-alt-arrow-left-outline"
+  },
+  {
+    "name": "solar:square-double-alt-arrow-right-bold"
+  },
+  {
+    "name": "solar:square-double-alt-arrow-right-bold-duotone"
+  },
+  {
+    "name": "solar:square-double-alt-arrow-right-broken"
+  },
+  {
+    "name": "solar:square-double-alt-arrow-right-line-duotone"
+  },
+  {
+    "name": "solar:square-double-alt-arrow-right-linear"
+  },
+  {
+    "name": "solar:square-double-alt-arrow-right-outline"
+  },
+  {
+    "name": "solar:square-double-alt-arrow-up-bold"
+  },
+  {
+    "name": "solar:square-double-alt-arrow-up-bold-duotone"
+  },
+  {
+    "name": "solar:square-double-alt-arrow-up-broken"
+  },
+  {
+    "name": "solar:square-double-alt-arrow-up-line-duotone"
+  },
+  {
+    "name": "solar:square-double-alt-arrow-up-linear"
+  },
+  {
+    "name": "solar:square-double-alt-arrow-up-outline"
+  },
+  {
+    "name": "solar:square-forward-bold"
+  },
+  {
+    "name": "solar:square-forward-bold-duotone"
+  },
+  {
+    "name": "solar:square-forward-broken"
+  },
+  {
+    "name": "solar:square-forward-line-duotone"
+  },
+  {
+    "name": "solar:square-forward-linear"
+  },
+  {
+    "name": "solar:square-forward-outline"
+  },
+  {
+    "name": "solar:square-share-line-bold"
+  },
+  {
+    "name": "solar:square-share-line-bold-duotone"
+  },
+  {
+    "name": "solar:square-share-line-broken"
+  },
+  {
+    "name": "solar:square-share-line-line-duotone"
+  },
+  {
+    "name": "solar:square-share-line-linear"
+  },
+  {
+    "name": "solar:square-share-line-outline"
+  },
+  {
+    "name": "solar:square-sort-horizontal-bold"
+  },
+  {
+    "name": "solar:square-sort-horizontal-bold-duotone"
+  },
+  {
+    "name": "solar:square-sort-horizontal-broken"
+  },
+  {
+    "name": "solar:square-sort-horizontal-line-duotone"
+  },
+  {
+    "name": "solar:square-sort-horizontal-linear"
+  },
+  {
+    "name": "solar:square-sort-horizontal-outline"
+  },
+  {
+    "name": "solar:square-sort-vertical-bold"
+  },
+  {
+    "name": "solar:square-sort-vertical-bold-duotone"
+  },
+  {
+    "name": "solar:square-sort-vertical-broken"
+  },
+  {
+    "name": "solar:square-sort-vertical-line-duotone"
+  },
+  {
+    "name": "solar:square-sort-vertical-linear"
+  },
+  {
+    "name": "solar:square-sort-vertical-outline"
+  },
+  {
+    "name": "solar:square-top-down-bold"
+  },
+  {
+    "name": "solar:square-top-down-bold-duotone"
+  },
+  {
+    "name": "solar:square-top-down-broken"
+  },
+  {
+    "name": "solar:square-top-down-line-duotone"
+  },
+  {
+    "name": "solar:square-top-down-linear"
+  },
+  {
+    "name": "solar:square-top-down-outline"
+  },
+  {
+    "name": "solar:square-top-up-bold"
+  },
+  {
+    "name": "solar:square-top-up-bold-duotone"
+  },
+  {
+    "name": "solar:square-top-up-broken"
+  },
+  {
+    "name": "solar:square-top-up-line-duotone"
+  },
+  {
+    "name": "solar:square-top-up-linear"
+  },
+  {
+    "name": "solar:square-top-up-outline"
+  },
+  {
+    "name": "solar:square-transfer-horizontal-bold"
+  },
+  {
+    "name": "solar:square-transfer-horizontal-bold-duotone"
+  },
+  {
+    "name": "solar:square-transfer-horizontal-broken"
+  },
+  {
+    "name": "solar:square-transfer-horizontal-line-duotone"
+  },
+  {
+    "name": "solar:square-transfer-horizontal-linear"
+  },
+  {
+    "name": "solar:square-transfer-horizontal-outline"
+  },
+  {
+    "name": "solar:square-transfer-vertical-bold"
+  },
+  {
+    "name": "solar:square-transfer-vertical-bold-duotone"
+  },
+  {
+    "name": "solar:square-transfer-vertical-broken"
+  },
+  {
+    "name": "solar:square-transfer-vertical-line-duotone"
+  },
+  {
+    "name": "solar:square-transfer-vertical-linear"
+  },
+  {
+    "name": "solar:square-transfer-vertical-outline"
+  },
+  {
+    "name": "solar:ssd-round-bold"
+  },
+  {
+    "name": "solar:ssd-round-bold-duotone"
+  },
+  {
+    "name": "solar:ssd-round-broken"
+  },
+  {
+    "name": "solar:ssd-round-line-duotone"
+  },
+  {
+    "name": "solar:ssd-round-linear"
+  },
+  {
+    "name": "solar:ssd-round-outline"
+  },
+  {
+    "name": "solar:ssd-square-bold"
+  },
+  {
+    "name": "solar:ssd-square-bold-duotone"
+  },
+  {
+    "name": "solar:ssd-square-broken"
+  },
+  {
+    "name": "solar:ssd-square-line-duotone"
+  },
+  {
+    "name": "solar:ssd-square-linear"
+  },
+  {
+    "name": "solar:ssd-square-outline"
+  },
+  {
+    "name": "solar:star-2-bold"
+  },
+  {
+    "name": "solar:star-2-bold-duotone"
+  },
+  {
+    "name": "solar:star-2-broken"
+  },
+  {
+    "name": "solar:star-2-line-duotone"
+  },
+  {
+    "name": "solar:star-2-linear"
+  },
+  {
+    "name": "solar:star-2-outline"
+  },
+  {
+    "name": "solar:star-angle-bold"
+  },
+  {
+    "name": "solar:star-angle-bold-duotone"
+  },
+  {
+    "name": "solar:star-angle-broken"
+  },
+  {
+    "name": "solar:star-angle-line-duotone"
+  },
+  {
+    "name": "solar:star-angle-linear"
+  },
+  {
+    "name": "solar:star-angle-outline"
+  },
+  {
+    "name": "solar:star-bold"
+  },
+  {
+    "name": "solar:star-bold-duotone"
+  },
+  {
+    "name": "solar:star-broken"
+  },
+  {
+    "name": "solar:star-circle-bold"
+  },
+  {
+    "name": "solar:star-circle-bold-duotone"
+  },
+  {
+    "name": "solar:star-circle-broken"
+  },
+  {
+    "name": "solar:star-circle-line-duotone"
+  },
+  {
+    "name": "solar:star-circle-linear"
+  },
+  {
+    "name": "solar:star-circle-outline"
+  },
+  {
+    "name": "solar:star-fall-2-bold"
+  },
+  {
+    "name": "solar:star-fall-2-bold-duotone"
+  },
+  {
+    "name": "solar:star-fall-2-broken"
+  },
+  {
+    "name": "solar:star-fall-2-line-duotone"
+  },
+  {
+    "name": "solar:star-fall-2-linear"
+  },
+  {
+    "name": "solar:star-fall-2-outline"
+  },
+  {
+    "name": "solar:star-fall-bold"
+  },
+  {
+    "name": "solar:star-fall-bold-duotone"
+  },
+  {
+    "name": "solar:star-fall-broken"
+  },
+  {
+    "name": "solar:star-fall-line-duotone"
+  },
+  {
+    "name": "solar:star-fall-linear"
+  },
+  {
+    "name": "solar:star-fall-minimalistic-2-bold"
+  },
+  {
+    "name": "solar:star-fall-minimalistic-2-bold-duotone"
+  },
+  {
+    "name": "solar:star-fall-minimalistic-2-broken"
+  },
+  {
+    "name": "solar:star-fall-minimalistic-2-line-duotone"
+  },
+  {
+    "name": "solar:star-fall-minimalistic-2-linear"
+  },
+  {
+    "name": "solar:star-fall-minimalistic-2-outline"
+  },
+  {
+    "name": "solar:star-fall-minimalistic-bold"
+  },
+  {
+    "name": "solar:star-fall-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:star-fall-minimalistic-broken"
+  },
+  {
+    "name": "solar:star-fall-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:star-fall-minimalistic-linear"
+  },
+  {
+    "name": "solar:star-fall-minimalistic-outline"
+  },
+  {
+    "name": "solar:star-fall-outline"
+  },
+  {
+    "name": "solar:star-line-duotone"
+  },
+  {
+    "name": "solar:star-linear"
+  },
+  {
+    "name": "solar:star-off-bold"
+  },
+  {
+    "name": "solar:star-off-bold-duotone"
+  },
+  {
+    "name": "solar:star-off-broken"
+  },
+  {
+    "name": "solar:star-off-line-duotone"
+  },
+  {
+    "name": "solar:star-off-linear"
+  },
+  {
+    "name": "solar:star-off-outline"
+  },
+  {
+    "name": "solar:star-outline"
+  },
+  {
+    "name": "solar:star-rainbow-bold"
+  },
+  {
+    "name": "solar:star-rainbow-bold-duotone"
+  },
+  {
+    "name": "solar:star-rainbow-broken"
+  },
+  {
+    "name": "solar:star-rainbow-line-duotone"
+  },
+  {
+    "name": "solar:star-rainbow-linear"
+  },
+  {
+    "name": "solar:star-rainbow-outline"
+  },
+  {
+    "name": "solar:star-ring-bold"
+  },
+  {
+    "name": "solar:star-ring-bold-duotone"
+  },
+  {
+    "name": "solar:star-ring-broken"
+  },
+  {
+    "name": "solar:star-ring-line-duotone"
+  },
+  {
+    "name": "solar:star-ring-linear"
+  },
+  {
+    "name": "solar:star-ring-outline"
+  },
+  {
+    "name": "solar:star-rings-bold"
+  },
+  {
+    "name": "solar:star-rings-bold-duotone"
+  },
+  {
+    "name": "solar:star-rings-broken"
+  },
+  {
+    "name": "solar:star-rings-line-duotone"
+  },
+  {
+    "name": "solar:star-rings-linear"
+  },
+  {
+    "name": "solar:star-rings-outline"
+  },
+  {
+    "name": "solar:star-shine-bold"
+  },
+  {
+    "name": "solar:star-shine-bold-duotone"
+  },
+  {
+    "name": "solar:star-shine-broken"
+  },
+  {
+    "name": "solar:star-shine-line-duotone"
+  },
+  {
+    "name": "solar:star-shine-linear"
+  },
+  {
+    "name": "solar:star-shine-outline"
+  },
+  {
+    "name": "solar:stars-2-bold"
+  },
+  {
+    "name": "solar:stars-2-bold-duotone"
+  },
+  {
+    "name": "solar:stars-2-broken"
+  },
+  {
+    "name": "solar:stars-2-line-duotone"
+  },
+  {
+    "name": "solar:stars-2-linear"
+  },
+  {
+    "name": "solar:stars-2-outline"
+  },
+  {
+    "name": "solar:stars-bold"
+  },
+  {
+    "name": "solar:stars-bold-duotone"
+  },
+  {
+    "name": "solar:stars-broken"
+  },
+  {
+    "name": "solar:stars-line-bold"
+  },
+  {
+    "name": "solar:stars-line-bold-duotone"
+  },
+  {
+    "name": "solar:stars-line-broken"
+  },
+  {
+    "name": "solar:stars-line-duotone"
+  },
+  {
+    "name": "solar:stars-line-line-duotone"
+  },
+  {
+    "name": "solar:stars-line-linear"
+  },
+  {
+    "name": "solar:stars-line-outline"
+  },
+  {
+    "name": "solar:stars-linear"
+  },
+  {
+    "name": "solar:stars-minimalistic-bold"
+  },
+  {
+    "name": "solar:stars-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:stars-minimalistic-broken"
+  },
+  {
+    "name": "solar:stars-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:stars-minimalistic-linear"
+  },
+  {
+    "name": "solar:stars-minimalistic-outline"
+  },
+  {
+    "name": "solar:stars-outline"
+  },
+  {
+    "name": "solar:station-bold"
+  },
+  {
+    "name": "solar:station-bold-duotone"
+  },
+  {
+    "name": "solar:station-broken"
+  },
+  {
+    "name": "solar:station-line-duotone"
+  },
+  {
+    "name": "solar:station-linear"
+  },
+  {
+    "name": "solar:station-minimalistic-bold"
+  },
+  {
+    "name": "solar:station-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:station-minimalistic-broken"
+  },
+  {
+    "name": "solar:station-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:station-minimalistic-linear"
+  },
+  {
+    "name": "solar:station-minimalistic-outline"
+  },
+  {
+    "name": "solar:station-outline"
+  },
+  {
+    "name": "solar:stethoscope-bold"
+  },
+  {
+    "name": "solar:stethoscope-bold-duotone"
+  },
+  {
+    "name": "solar:stethoscope-broken"
+  },
+  {
+    "name": "solar:stethoscope-line-duotone"
+  },
+  {
+    "name": "solar:stethoscope-linear"
+  },
+  {
+    "name": "solar:stethoscope-outline"
+  },
+  {
+    "name": "solar:sticker-circle-bold"
+  },
+  {
+    "name": "solar:sticker-circle-bold-duotone"
+  },
+  {
+    "name": "solar:sticker-circle-broken"
+  },
+  {
+    "name": "solar:sticker-circle-line-duotone"
+  },
+  {
+    "name": "solar:sticker-circle-linear"
+  },
+  {
+    "name": "solar:sticker-circle-outline"
+  },
+  {
+    "name": "solar:sticker-smile-circle-2-bold"
+  },
+  {
+    "name": "solar:sticker-smile-circle-2-bold-duotone"
+  },
+  {
+    "name": "solar:sticker-smile-circle-2-broken"
+  },
+  {
+    "name": "solar:sticker-smile-circle-2-line-duotone"
+  },
+  {
+    "name": "solar:sticker-smile-circle-2-linear"
+  },
+  {
+    "name": "solar:sticker-smile-circle-2-outline"
+  },
+  {
+    "name": "solar:sticker-smile-circle-bold"
+  },
+  {
+    "name": "solar:sticker-smile-circle-bold-duotone"
+  },
+  {
+    "name": "solar:sticker-smile-circle-broken"
+  },
+  {
+    "name": "solar:sticker-smile-circle-line-duotone"
+  },
+  {
+    "name": "solar:sticker-smile-circle-linear"
+  },
+  {
+    "name": "solar:sticker-smile-circle-outline"
+  },
+  {
+    "name": "solar:sticker-smile-square-bold"
+  },
+  {
+    "name": "solar:sticker-smile-square-bold-duotone"
+  },
+  {
+    "name": "solar:sticker-smile-square-broken"
+  },
+  {
+    "name": "solar:sticker-smile-square-line-duotone"
+  },
+  {
+    "name": "solar:sticker-smile-square-linear"
+  },
+  {
+    "name": "solar:sticker-smile-square-outline"
+  },
+  {
+    "name": "solar:sticker-square-bold"
+  },
+  {
+    "name": "solar:sticker-square-bold-duotone"
+  },
+  {
+    "name": "solar:sticker-square-broken"
+  },
+  {
+    "name": "solar:sticker-square-line-duotone"
+  },
+  {
+    "name": "solar:sticker-square-linear"
+  },
+  {
+    "name": "solar:sticker-square-outline"
+  },
+  {
+    "name": "solar:stop-bold"
+  },
+  {
+    "name": "solar:stop-bold-duotone"
+  },
+  {
+    "name": "solar:stop-broken"
+  },
+  {
+    "name": "solar:stop-circle-bold"
+  },
+  {
+    "name": "solar:stop-circle-bold-duotone"
+  },
+  {
+    "name": "solar:stop-circle-broken"
+  },
+  {
+    "name": "solar:stop-circle-line-duotone"
+  },
+  {
+    "name": "solar:stop-circle-linear"
+  },
+  {
+    "name": "solar:stop-circle-outline"
+  },
+  {
+    "name": "solar:stop-line-duotone"
+  },
+  {
+    "name": "solar:stop-linear"
+  },
+  {
+    "name": "solar:stop-outline"
+  },
+  {
+    "name": "solar:stopwatch-bold"
+  },
+  {
+    "name": "solar:stopwatch-bold-duotone"
+  },
+  {
+    "name": "solar:stopwatch-broken"
+  },
+  {
+    "name": "solar:stopwatch-line-duotone"
+  },
+  {
+    "name": "solar:stopwatch-linear"
+  },
+  {
+    "name": "solar:stopwatch-outline"
+  },
+  {
+    "name": "solar:stopwatch-pause-bold"
+  },
+  {
+    "name": "solar:stopwatch-pause-bold-duotone"
+  },
+  {
+    "name": "solar:stopwatch-pause-broken"
+  },
+  {
+    "name": "solar:stopwatch-pause-line-duotone"
+  },
+  {
+    "name": "solar:stopwatch-pause-linear"
+  },
+  {
+    "name": "solar:stopwatch-pause-outline"
+  },
+  {
+    "name": "solar:stopwatch-play-bold"
+  },
+  {
+    "name": "solar:stopwatch-play-bold-duotone"
+  },
+  {
+    "name": "solar:stopwatch-play-broken"
+  },
+  {
+    "name": "solar:stopwatch-play-line-duotone"
+  },
+  {
+    "name": "solar:stopwatch-play-linear"
+  },
+  {
+    "name": "solar:stopwatch-play-outline"
+  },
+  {
+    "name": "solar:stream-bold"
+  },
+  {
+    "name": "solar:stream-bold-duotone"
+  },
+  {
+    "name": "solar:stream-broken"
+  },
+  {
+    "name": "solar:stream-line-duotone"
+  },
+  {
+    "name": "solar:stream-linear"
+  },
+  {
+    "name": "solar:stream-outline"
+  },
+  {
+    "name": "solar:streets-bold"
+  },
+  {
+    "name": "solar:streets-bold-duotone"
+  },
+  {
+    "name": "solar:streets-broken"
+  },
+  {
+    "name": "solar:streets-line-duotone"
+  },
+  {
+    "name": "solar:streets-linear"
+  },
+  {
+    "name": "solar:streets-map-point-bold"
+  },
+  {
+    "name": "solar:streets-map-point-bold-duotone"
+  },
+  {
+    "name": "solar:streets-map-point-broken"
+  },
+  {
+    "name": "solar:streets-map-point-line-duotone"
+  },
+  {
+    "name": "solar:streets-map-point-linear"
+  },
+  {
+    "name": "solar:streets-map-point-outline"
+  },
+  {
+    "name": "solar:streets-navigation-bold"
+  },
+  {
+    "name": "solar:streets-navigation-bold-duotone"
+  },
+  {
+    "name": "solar:streets-navigation-broken"
+  },
+  {
+    "name": "solar:streets-navigation-line-duotone"
+  },
+  {
+    "name": "solar:streets-navigation-linear"
+  },
+  {
+    "name": "solar:streets-navigation-outline"
+  },
+  {
+    "name": "solar:streets-outline"
+  },
+  {
+    "name": "solar:stretching-bold"
+  },
+  {
+    "name": "solar:stretching-bold-duotone"
+  },
+  {
+    "name": "solar:stretching-broken"
+  },
+  {
+    "name": "solar:stretching-line-duotone"
+  },
+  {
+    "name": "solar:stretching-linear"
+  },
+  {
+    "name": "solar:stretching-outline"
+  },
+  {
+    "name": "solar:stretching-round-bold"
+  },
+  {
+    "name": "solar:stretching-round-bold-duotone"
+  },
+  {
+    "name": "solar:stretching-round-broken"
+  },
+  {
+    "name": "solar:stretching-round-line-duotone"
+  },
+  {
+    "name": "solar:stretching-round-linear"
+  },
+  {
+    "name": "solar:stretching-round-outline"
+  },
+  {
+    "name": "solar:structure-bold"
+  },
+  {
+    "name": "solar:structure-bold-duotone"
+  },
+  {
+    "name": "solar:structure-broken"
+  },
+  {
+    "name": "solar:structure-line-duotone"
+  },
+  {
+    "name": "solar:structure-linear"
+  },
+  {
+    "name": "solar:structure-outline"
+  },
+  {
+    "name": "solar:subtitles-bold"
+  },
+  {
+    "name": "solar:subtitles-bold-duotone"
+  },
+  {
+    "name": "solar:subtitles-broken"
+  },
+  {
+    "name": "solar:subtitles-line-duotone"
+  },
+  {
+    "name": "solar:subtitles-linear"
+  },
+  {
+    "name": "solar:subtitles-outline"
+  },
+  {
+    "name": "solar:suitcase-bold"
+  },
+  {
+    "name": "solar:suitcase-bold-duotone"
+  },
+  {
+    "name": "solar:suitcase-broken"
+  },
+  {
+    "name": "solar:suitcase-line-duotone"
+  },
+  {
+    "name": "solar:suitcase-linear"
+  },
+  {
+    "name": "solar:suitcase-lines-bold"
+  },
+  {
+    "name": "solar:suitcase-lines-bold-duotone"
+  },
+  {
+    "name": "solar:suitcase-lines-broken"
+  },
+  {
+    "name": "solar:suitcase-lines-line-duotone"
+  },
+  {
+    "name": "solar:suitcase-lines-linear"
+  },
+  {
+    "name": "solar:suitcase-lines-outline"
+  },
+  {
+    "name": "solar:suitcase-outline"
+  },
+  {
+    "name": "solar:suitcase-tag-bold"
+  },
+  {
+    "name": "solar:suitcase-tag-bold-duotone"
+  },
+  {
+    "name": "solar:suitcase-tag-broken"
+  },
+  {
+    "name": "solar:suitcase-tag-line-duotone"
+  },
+  {
+    "name": "solar:suitcase-tag-linear"
+  },
+  {
+    "name": "solar:suitcase-tag-outline"
+  },
+  {
+    "name": "solar:sun-2-bold"
+  },
+  {
+    "name": "solar:sun-2-bold-duotone"
+  },
+  {
+    "name": "solar:sun-2-broken"
+  },
+  {
+    "name": "solar:sun-2-line-duotone"
+  },
+  {
+    "name": "solar:sun-2-linear"
+  },
+  {
+    "name": "solar:sun-2-outline"
+  },
+  {
+    "name": "solar:sun-bold"
+  },
+  {
+    "name": "solar:sun-bold-duotone"
+  },
+  {
+    "name": "solar:sun-broken"
+  },
+  {
+    "name": "solar:sun-fog-bold"
+  },
+  {
+    "name": "solar:sun-fog-bold-duotone"
+  },
+  {
+    "name": "solar:sun-fog-broken"
+  },
+  {
+    "name": "solar:sun-fog-line-duotone"
+  },
+  {
+    "name": "solar:sun-fog-linear"
+  },
+  {
+    "name": "solar:sun-fog-outline"
+  },
+  {
+    "name": "solar:sun-line-duotone"
+  },
+  {
+    "name": "solar:sun-linear"
+  },
+  {
+    "name": "solar:sun-outline"
+  },
+  {
+    "name": "solar:sunrise-bold"
+  },
+  {
+    "name": "solar:sunrise-bold-duotone"
+  },
+  {
+    "name": "solar:sunrise-broken"
+  },
+  {
+    "name": "solar:sunrise-line-duotone"
+  },
+  {
+    "name": "solar:sunrise-linear"
+  },
+  {
+    "name": "solar:sunrise-outline"
+  },
+  {
+    "name": "solar:sunset-bold"
+  },
+  {
+    "name": "solar:sunset-bold-duotone"
+  },
+  {
+    "name": "solar:sunset-broken"
+  },
+  {
+    "name": "solar:sunset-line-duotone"
+  },
+  {
+    "name": "solar:sunset-linear"
+  },
+  {
+    "name": "solar:sunset-outline"
+  },
+  {
+    "name": "solar:suspension-bold"
+  },
+  {
+    "name": "solar:suspension-bold-duotone"
+  },
+  {
+    "name": "solar:suspension-bolt-bold"
+  },
+  {
+    "name": "solar:suspension-bolt-bold-duotone"
+  },
+  {
+    "name": "solar:suspension-bolt-broken"
+  },
+  {
+    "name": "solar:suspension-bolt-line-duotone"
+  },
+  {
+    "name": "solar:suspension-bolt-linear"
+  },
+  {
+    "name": "solar:suspension-bolt-outline"
+  },
+  {
+    "name": "solar:suspension-broken"
+  },
+  {
+    "name": "solar:suspension-cross-bold"
+  },
+  {
+    "name": "solar:suspension-cross-bold-duotone"
+  },
+  {
+    "name": "solar:suspension-cross-broken"
+  },
+  {
+    "name": "solar:suspension-cross-line-duotone"
+  },
+  {
+    "name": "solar:suspension-cross-linear"
+  },
+  {
+    "name": "solar:suspension-cross-outline"
+  },
+  {
+    "name": "solar:suspension-line-duotone"
+  },
+  {
+    "name": "solar:suspension-linear"
+  },
+  {
+    "name": "solar:suspension-outline"
+  },
+  {
+    "name": "solar:swimming-bold"
+  },
+  {
+    "name": "solar:swimming-bold-duotone"
+  },
+  {
+    "name": "solar:swimming-broken"
+  },
+  {
+    "name": "solar:swimming-line-duotone"
+  },
+  {
+    "name": "solar:swimming-linear"
+  },
+  {
+    "name": "solar:swimming-outline"
+  },
+  {
+    "name": "solar:syringe-bold"
+  },
+  {
+    "name": "solar:syringe-bold-duotone"
+  },
+  {
+    "name": "solar:syringe-broken"
+  },
+  {
+    "name": "solar:syringe-line-duotone"
+  },
+  {
+    "name": "solar:syringe-linear"
+  },
+  {
+    "name": "solar:syringe-outline"
+  },
+  {
+    "name": "solar:t-shirt-bold"
+  },
+  {
+    "name": "solar:t-shirt-bold-duotone"
+  },
+  {
+    "name": "solar:t-shirt-broken"
+  },
+  {
+    "name": "solar:t-shirt-line-duotone"
+  },
+  {
+    "name": "solar:t-shirt-linear"
+  },
+  {
+    "name": "solar:t-shirt-outline"
+  },
+  {
+    "name": "solar:table-bold"
+  },
+  {
+    "name": "solar:table-bold-duotone"
+  },
+  {
+    "name": "solar:table-broken"
+  },
+  {
+    "name": "solar:table-cells-merge-bold"
+  },
+  {
+    "name": "solar:table-cells-merge-bold-duotone"
+  },
+  {
+    "name": "solar:table-cells-merge-broken"
+  },
+  {
+    "name": "solar:table-cells-merge-line-duotone"
+  },
+  {
+    "name": "solar:table-cells-merge-linear"
+  },
+  {
+    "name": "solar:table-cells-merge-outline"
+  },
+  {
+    "name": "solar:table-cells-split-bold"
+  },
+  {
+    "name": "solar:table-cells-split-bold-duotone"
+  },
+  {
+    "name": "solar:table-cells-split-broken"
+  },
+  {
+    "name": "solar:table-cells-split-line-duotone"
+  },
+  {
+    "name": "solar:table-cells-split-linear"
+  },
+  {
+    "name": "solar:table-cells-split-outline"
+  },
+  {
+    "name": "solar:table-columns-split-bold"
+  },
+  {
+    "name": "solar:table-columns-split-bold-duotone"
+  },
+  {
+    "name": "solar:table-columns-split-broken"
+  },
+  {
+    "name": "solar:table-columns-split-line-duotone"
+  },
+  {
+    "name": "solar:table-columns-split-linear"
+  },
+  {
+    "name": "solar:table-columns-split-outline"
+  },
+  {
+    "name": "solar:table-line-duotone"
+  },
+  {
+    "name": "solar:table-linear"
+  },
+  {
+    "name": "solar:table-minimalistic-bold"
+  },
+  {
+    "name": "solar:table-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:table-minimalistic-broken"
+  },
+  {
+    "name": "solar:table-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:table-minimalistic-linear"
+  },
+  {
+    "name": "solar:table-minimalistic-outline"
+  },
+  {
+    "name": "solar:table-outline"
+  },
+  {
+    "name": "solar:table-properties-bold"
+  },
+  {
+    "name": "solar:table-properties-bold-duotone"
+  },
+  {
+    "name": "solar:table-properties-broken"
+  },
+  {
+    "name": "solar:table-properties-line-duotone"
+  },
+  {
+    "name": "solar:table-properties-linear"
+  },
+  {
+    "name": "solar:table-properties-outline"
+  },
+  {
+    "name": "solar:table-rows-split-bold"
+  },
+  {
+    "name": "solar:table-rows-split-bold-duotone"
+  },
+  {
+    "name": "solar:table-rows-split-broken"
+  },
+  {
+    "name": "solar:table-rows-split-line-duotone"
+  },
+  {
+    "name": "solar:table-rows-split-linear"
+  },
+  {
+    "name": "solar:table-rows-split-outline"
+  },
+  {
+    "name": "solar:tablet-bold"
+  },
+  {
+    "name": "solar:tablet-bold-duotone"
+  },
+  {
+    "name": "solar:tablet-broken"
+  },
+  {
+    "name": "solar:tablet-line-duotone"
+  },
+  {
+    "name": "solar:tablet-linear"
+  },
+  {
+    "name": "solar:tablet-outline"
+  },
+  {
+    "name": "solar:tag-bold"
+  },
+  {
+    "name": "solar:tag-bold-duotone"
+  },
+  {
+    "name": "solar:tag-broken"
+  },
+  {
+    "name": "solar:tag-horizontal-bold"
+  },
+  {
+    "name": "solar:tag-horizontal-bold-duotone"
+  },
+  {
+    "name": "solar:tag-horizontal-broken"
+  },
+  {
+    "name": "solar:tag-horizontal-line-duotone"
+  },
+  {
+    "name": "solar:tag-horizontal-linear"
+  },
+  {
+    "name": "solar:tag-horizontal-outline"
+  },
+  {
+    "name": "solar:tag-line-duotone"
+  },
+  {
+    "name": "solar:tag-linear"
+  },
+  {
+    "name": "solar:tag-outline"
+  },
+  {
+    "name": "solar:tag-price-bold"
+  },
+  {
+    "name": "solar:tag-price-bold-duotone"
+  },
+  {
+    "name": "solar:tag-price-broken"
+  },
+  {
+    "name": "solar:tag-price-line-duotone"
+  },
+  {
+    "name": "solar:tag-price-linear"
+  },
+  {
+    "name": "solar:tag-price-outline"
+  },
+  {
+    "name": "solar:target-bold"
+  },
+  {
+    "name": "solar:target-bold-duotone"
+  },
+  {
+    "name": "solar:target-broken"
+  },
+  {
+    "name": "solar:target-line-duotone"
+  },
+  {
+    "name": "solar:target-linear"
+  },
+  {
+    "name": "solar:target-outline"
+  },
+  {
+    "name": "solar:tea-cup-bold"
+  },
+  {
+    "name": "solar:tea-cup-bold-duotone"
+  },
+  {
+    "name": "solar:tea-cup-broken"
+  },
+  {
+    "name": "solar:tea-cup-line-duotone"
+  },
+  {
+    "name": "solar:tea-cup-linear"
+  },
+  {
+    "name": "solar:tea-cup-outline"
+  },
+  {
+    "name": "solar:telescope-bold"
+  },
+  {
+    "name": "solar:telescope-bold-duotone"
+  },
+  {
+    "name": "solar:telescope-broken"
+  },
+  {
+    "name": "solar:telescope-line-duotone"
+  },
+  {
+    "name": "solar:telescope-linear"
+  },
+  {
+    "name": "solar:telescope-outline"
+  },
+  {
+    "name": "solar:temperature-bold"
+  },
+  {
+    "name": "solar:temperature-bold-duotone"
+  },
+  {
+    "name": "solar:temperature-broken"
+  },
+  {
+    "name": "solar:temperature-line-duotone"
+  },
+  {
+    "name": "solar:temperature-linear"
+  },
+  {
+    "name": "solar:temperature-outline"
+  },
+  {
+    "name": "solar:tennis-2-bold"
+  },
+  {
+    "name": "solar:tennis-2-bold-duotone"
+  },
+  {
+    "name": "solar:tennis-2-broken"
+  },
+  {
+    "name": "solar:tennis-2-line-duotone"
+  },
+  {
+    "name": "solar:tennis-2-linear"
+  },
+  {
+    "name": "solar:tennis-2-outline"
+  },
+  {
+    "name": "solar:tennis-bold"
+  },
+  {
+    "name": "solar:tennis-bold-duotone"
+  },
+  {
+    "name": "solar:tennis-broken"
+  },
+  {
+    "name": "solar:tennis-line-duotone"
+  },
+  {
+    "name": "solar:tennis-linear"
+  },
+  {
+    "name": "solar:tennis-outline"
+  },
+  {
+    "name": "solar:test-tube-bold"
+  },
+  {
+    "name": "solar:test-tube-bold-duotone"
+  },
+  {
+    "name": "solar:test-tube-broken"
+  },
+  {
+    "name": "solar:test-tube-line-duotone"
+  },
+  {
+    "name": "solar:test-tube-linear"
+  },
+  {
+    "name": "solar:test-tube-minimalistic-bold"
+  },
+  {
+    "name": "solar:test-tube-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:test-tube-minimalistic-broken"
+  },
+  {
+    "name": "solar:test-tube-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:test-tube-minimalistic-linear"
+  },
+  {
+    "name": "solar:test-tube-minimalistic-outline"
+  },
+  {
+    "name": "solar:test-tube-outline"
+  },
+  {
+    "name": "solar:text-bold"
+  },
+  {
+    "name": "solar:text-bold-bold"
+  },
+  {
+    "name": "solar:text-bold-bold-duotone"
+  },
+  {
+    "name": "solar:text-bold-broken"
+  },
+  {
+    "name": "solar:text-bold-circle-bold"
+  },
+  {
+    "name": "solar:text-bold-circle-bold-duotone"
+  },
+  {
+    "name": "solar:text-bold-circle-broken"
+  },
+  {
+    "name": "solar:text-bold-circle-line-duotone"
+  },
+  {
+    "name": "solar:text-bold-circle-linear"
+  },
+  {
+    "name": "solar:text-bold-circle-outline"
+  },
+  {
+    "name": "solar:text-bold-duotone"
+  },
+  {
+    "name": "solar:text-bold-line-duotone"
+  },
+  {
+    "name": "solar:text-bold-linear"
+  },
+  {
+    "name": "solar:text-bold-outline"
+  },
+  {
+    "name": "solar:text-bold-square-bold"
+  },
+  {
+    "name": "solar:text-bold-square-bold-duotone"
+  },
+  {
+    "name": "solar:text-bold-square-broken"
+  },
+  {
+    "name": "solar:text-bold-square-line-duotone"
+  },
+  {
+    "name": "solar:text-bold-square-linear"
+  },
+  {
+    "name": "solar:text-bold-square-outline"
+  },
+  {
+    "name": "solar:text-circle-bold"
+  },
+  {
+    "name": "solar:text-circle-bold-duotone"
+  },
+  {
+    "name": "solar:text-circle-broken"
+  },
+  {
+    "name": "solar:text-circle-line-duotone"
+  },
+  {
+    "name": "solar:text-circle-linear"
+  },
+  {
+    "name": "solar:text-circle-outline"
+  },
+  {
+    "name": "solar:text-cross-bold"
+  },
+  {
+    "name": "solar:text-cross-bold-duotone"
+  },
+  {
+    "name": "solar:text-cross-broken"
+  },
+  {
+    "name": "solar:text-cross-circle-bold"
+  },
+  {
+    "name": "solar:text-cross-circle-bold-duotone"
+  },
+  {
+    "name": "solar:text-cross-circle-broken"
+  },
+  {
+    "name": "solar:text-cross-circle-line-duotone"
+  },
+  {
+    "name": "solar:text-cross-circle-linear"
+  },
+  {
+    "name": "solar:text-cross-circle-outline"
+  },
+  {
+    "name": "solar:text-cross-line-duotone"
+  },
+  {
+    "name": "solar:text-cross-linear"
+  },
+  {
+    "name": "solar:text-cross-outline"
+  },
+  {
+    "name": "solar:text-cross-square-bold"
+  },
+  {
+    "name": "solar:text-cross-square-bold-duotone"
+  },
+  {
+    "name": "solar:text-cross-square-broken"
+  },
+  {
+    "name": "solar:text-cross-square-line-duotone"
+  },
+  {
+    "name": "solar:text-cross-square-linear"
+  },
+  {
+    "name": "solar:text-cross-square-outline"
+  },
+  {
+    "name": "solar:text-field-bold"
+  },
+  {
+    "name": "solar:text-field-bold-duotone"
+  },
+  {
+    "name": "solar:text-field-broken"
+  },
+  {
+    "name": "solar:text-field-focus-bold"
+  },
+  {
+    "name": "solar:text-field-focus-bold-duotone"
+  },
+  {
+    "name": "solar:text-field-focus-broken"
+  },
+  {
+    "name": "solar:text-field-focus-line-duotone"
+  },
+  {
+    "name": "solar:text-field-focus-linear"
+  },
+  {
+    "name": "solar:text-field-focus-outline"
+  },
+  {
+    "name": "solar:text-field-line-duotone"
+  },
+  {
+    "name": "solar:text-field-linear"
+  },
+  {
+    "name": "solar:text-field-outline"
+  },
+  {
+    "name": "solar:text-format-bold"
+  },
+  {
+    "name": "solar:text-format-bold-duotone"
+  },
+  {
+    "name": "solar:text-format-broken",
+    "keywords": [
+      "text-broken"
+    ]
+  },
+  {
+    "name": "solar:text-format-line-duotone",
+    "keywords": [
+      "text-line-duotone"
+    ]
+  },
+  {
+    "name": "solar:text-format-linear",
+    "keywords": [
+      "text-linear"
+    ]
+  },
+  {
+    "name": "solar:text-format-outline",
+    "keywords": [
+      "text-outline"
+    ]
+  },
+  {
+    "name": "solar:text-italic-bold"
+  },
+  {
+    "name": "solar:text-italic-bold-duotone"
+  },
+  {
+    "name": "solar:text-italic-broken"
+  },
+  {
+    "name": "solar:text-italic-circle-bold"
+  },
+  {
+    "name": "solar:text-italic-circle-bold-duotone"
+  },
+  {
+    "name": "solar:text-italic-circle-broken"
+  },
+  {
+    "name": "solar:text-italic-circle-line-duotone"
+  },
+  {
+    "name": "solar:text-italic-circle-linear"
+  },
+  {
+    "name": "solar:text-italic-circle-outline"
+  },
+  {
+    "name": "solar:text-italic-line-duotone"
+  },
+  {
+    "name": "solar:text-italic-linear"
+  },
+  {
+    "name": "solar:text-italic-outline"
+  },
+  {
+    "name": "solar:text-italic-square-bold"
+  },
+  {
+    "name": "solar:text-italic-square-bold-duotone"
+  },
+  {
+    "name": "solar:text-italic-square-broken"
+  },
+  {
+    "name": "solar:text-italic-square-line-duotone"
+  },
+  {
+    "name": "solar:text-italic-square-linear"
+  },
+  {
+    "name": "solar:text-italic-square-outline"
+  },
+  {
+    "name": "solar:text-selection-bold"
+  },
+  {
+    "name": "solar:text-selection-bold-duotone"
+  },
+  {
+    "name": "solar:text-selection-broken"
+  },
+  {
+    "name": "solar:text-selection-line-duotone"
+  },
+  {
+    "name": "solar:text-selection-linear"
+  },
+  {
+    "name": "solar:text-selection-outline"
+  },
+  {
+    "name": "solar:text-square-2-bold"
+  },
+  {
+    "name": "solar:text-square-2-bold-duotone"
+  },
+  {
+    "name": "solar:text-square-2-broken"
+  },
+  {
+    "name": "solar:text-square-2-line-duotone"
+  },
+  {
+    "name": "solar:text-square-2-linear"
+  },
+  {
+    "name": "solar:text-square-2-outline"
+  },
+  {
+    "name": "solar:text-square-bold"
+  },
+  {
+    "name": "solar:text-square-bold-duotone"
+  },
+  {
+    "name": "solar:text-square-broken"
+  },
+  {
+    "name": "solar:text-square-line-duotone"
+  },
+  {
+    "name": "solar:text-square-linear"
+  },
+  {
+    "name": "solar:text-square-outline"
+  },
+  {
+    "name": "solar:text-underline-bold"
+  },
+  {
+    "name": "solar:text-underline-bold-duotone"
+  },
+  {
+    "name": "solar:text-underline-broken"
+  },
+  {
+    "name": "solar:text-underline-circle-bold"
+  },
+  {
+    "name": "solar:text-underline-circle-bold-duotone"
+  },
+  {
+    "name": "solar:text-underline-circle-broken"
+  },
+  {
+    "name": "solar:text-underline-circle-line-duotone"
+  },
+  {
+    "name": "solar:text-underline-circle-linear"
+  },
+  {
+    "name": "solar:text-underline-circle-outline"
+  },
+  {
+    "name": "solar:text-underline-cross-bold"
+  },
+  {
+    "name": "solar:text-underline-cross-bold-duotone"
+  },
+  {
+    "name": "solar:text-underline-cross-broken"
+  },
+  {
+    "name": "solar:text-underline-cross-line-duotone"
+  },
+  {
+    "name": "solar:text-underline-cross-linear"
+  },
+  {
+    "name": "solar:text-underline-cross-outline"
+  },
+  {
+    "name": "solar:text-underline-line-duotone"
+  },
+  {
+    "name": "solar:text-underline-linear"
+  },
+  {
+    "name": "solar:text-underline-outline"
+  },
+  {
+    "name": "solar:thermometer-bold"
+  },
+  {
+    "name": "solar:thermometer-bold-duotone"
+  },
+  {
+    "name": "solar:thermometer-broken"
+  },
+  {
+    "name": "solar:thermometer-line-duotone"
+  },
+  {
+    "name": "solar:thermometer-linear"
+  },
+  {
+    "name": "solar:thermometer-outline"
+  },
+  {
+    "name": "solar:three-squares-bold"
+  },
+  {
+    "name": "solar:three-squares-bold-duotone"
+  },
+  {
+    "name": "solar:three-squares-broken"
+  },
+  {
+    "name": "solar:three-squares-line-duotone"
+  },
+  {
+    "name": "solar:three-squares-linear"
+  },
+  {
+    "name": "solar:three-squares-outline"
+  },
+  {
+    "name": "solar:ticket-bold"
+  },
+  {
+    "name": "solar:ticket-bold-duotone"
+  },
+  {
+    "name": "solar:ticket-broken"
+  },
+  {
+    "name": "solar:ticket-line-duotone"
+  },
+  {
+    "name": "solar:ticket-linear"
+  },
+  {
+    "name": "solar:ticket-outline"
+  },
+  {
+    "name": "solar:ticket-sale-bold"
+  },
+  {
+    "name": "solar:ticket-sale-bold-duotone"
+  },
+  {
+    "name": "solar:ticket-sale-broken"
+  },
+  {
+    "name": "solar:ticket-sale-line-duotone"
+  },
+  {
+    "name": "solar:ticket-sale-linear"
+  },
+  {
+    "name": "solar:ticket-sale-outline"
+  },
+  {
+    "name": "solar:ticket-star-bold",
+    "keywords": [
+      "ticker-star-bold"
+    ]
+  },
+  {
+    "name": "solar:ticket-star-bold-duotone",
+    "keywords": [
+      "ticker-star-bold-duotone"
+    ]
+  },
+  {
+    "name": "solar:ticket-star-broken",
+    "keywords": [
+      "ticker-star-broken"
+    ]
+  },
+  {
+    "name": "solar:ticket-star-line-duotone",
+    "keywords": [
+      "ticker-star-line-duotone"
+    ]
+  },
+  {
+    "name": "solar:ticket-star-linear",
+    "keywords": [
+      "ticker-star-linear"
+    ]
+  },
+  {
+    "name": "solar:ticket-star-outline",
+    "keywords": [
+      "ticker-star-outline"
+    ]
+  },
+  {
+    "name": "solar:time.icons"
+  },
+  {
+    "name": "solar:to-pip-bold"
+  },
+  {
+    "name": "solar:to-pip-bold-duotone"
+  },
+  {
+    "name": "solar:to-pip-broken"
+  },
+  {
+    "name": "solar:to-pip-line-duotone"
+  },
+  {
+    "name": "solar:to-pip-linear"
+  },
+  {
+    "name": "solar:to-pip-outline"
+  },
+  {
+    "name": "solar:toolbox-bold"
+  },
+  {
+    "name": "solar:toolbox-bold-duotone"
+  },
+  {
+    "name": "solar:toolbox-broken"
+  },
+  {
+    "name": "solar:toolbox-line-duotone"
+  },
+  {
+    "name": "solar:toolbox-linear"
+  },
+  {
+    "name": "solar:toolbox-outline"
+  },
+  {
+    "name": "solar:tornado-bold"
+  },
+  {
+    "name": "solar:tornado-bold-duotone"
+  },
+  {
+    "name": "solar:tornado-broken"
+  },
+  {
+    "name": "solar:tornado-line-duotone"
+  },
+  {
+    "name": "solar:tornado-linear"
+  },
+  {
+    "name": "solar:tornado-outline"
+  },
+  {
+    "name": "solar:tornado-small-bold"
+  },
+  {
+    "name": "solar:tornado-small-bold-duotone"
+  },
+  {
+    "name": "solar:tornado-small-broken"
+  },
+  {
+    "name": "solar:tornado-small-line-duotone"
+  },
+  {
+    "name": "solar:tornado-small-linear"
+  },
+  {
+    "name": "solar:tornado-small-outline"
+  },
+  {
+    "name": "solar:traffic-bold"
+  },
+  {
+    "name": "solar:traffic-bold-duotone"
+  },
+  {
+    "name": "solar:traffic-broken"
+  },
+  {
+    "name": "solar:traffic-economy-bold"
+  },
+  {
+    "name": "solar:traffic-economy-bold-duotone"
+  },
+  {
+    "name": "solar:traffic-economy-broken"
+  },
+  {
+    "name": "solar:traffic-economy-line-duotone"
+  },
+  {
+    "name": "solar:traffic-economy-linear"
+  },
+  {
+    "name": "solar:traffic-economy-outline"
+  },
+  {
+    "name": "solar:traffic-line-duotone"
+  },
+  {
+    "name": "solar:traffic-linear"
+  },
+  {
+    "name": "solar:traffic-outline"
+  },
+  {
+    "name": "solar:tram-bold"
+  },
+  {
+    "name": "solar:tram-bold-duotone"
+  },
+  {
+    "name": "solar:tram-broken"
+  },
+  {
+    "name": "solar:tram-line-duotone"
+  },
+  {
+    "name": "solar:tram-linear"
+  },
+  {
+    "name": "solar:tram-outline"
+  },
+  {
+    "name": "solar:transfer-horizontal-bold"
+  },
+  {
+    "name": "solar:transfer-horizontal-bold-duotone"
+  },
+  {
+    "name": "solar:transfer-horizontal-broken"
+  },
+  {
+    "name": "solar:transfer-horizontal-line-duotone"
+  },
+  {
+    "name": "solar:transfer-horizontal-linear"
+  },
+  {
+    "name": "solar:transfer-horizontal-outline"
+  },
+  {
+    "name": "solar:transfer-vertical-bold"
+  },
+  {
+    "name": "solar:transfer-vertical-bold-duotone"
+  },
+  {
+    "name": "solar:transfer-vertical-broken"
+  },
+  {
+    "name": "solar:transfer-vertical-line-duotone"
+  },
+  {
+    "name": "solar:transfer-vertical-linear"
+  },
+  {
+    "name": "solar:transfer-vertical-outline"
+  },
+  {
+    "name": "solar:translation-2-bold"
+  },
+  {
+    "name": "solar:translation-2-bold-duotone"
+  },
+  {
+    "name": "solar:translation-2-broken"
+  },
+  {
+    "name": "solar:translation-2-line-duotone"
+  },
+  {
+    "name": "solar:translation-2-linear"
+  },
+  {
+    "name": "solar:translation-2-outline"
+  },
+  {
+    "name": "solar:translation-bold"
+  },
+  {
+    "name": "solar:translation-bold-duotone"
+  },
+  {
+    "name": "solar:translation-broken"
+  },
+  {
+    "name": "solar:translation-line-duotone"
+  },
+  {
+    "name": "solar:translation-linear"
+  },
+  {
+    "name": "solar:translation-outline"
+  },
+  {
+    "name": "solar:transmission-bold"
+  },
+  {
+    "name": "solar:transmission-bold-duotone"
+  },
+  {
+    "name": "solar:transmission-broken"
+  },
+  {
+    "name": "solar:transmission-circle-bold"
+  },
+  {
+    "name": "solar:transmission-circle-bold-duotone"
+  },
+  {
+    "name": "solar:transmission-circle-broken"
+  },
+  {
+    "name": "solar:transmission-circle-line-duotone"
+  },
+  {
+    "name": "solar:transmission-circle-linear"
+  },
+  {
+    "name": "solar:transmission-circle-outline"
+  },
+  {
+    "name": "solar:transmission-line-duotone"
+  },
+  {
+    "name": "solar:transmission-linear"
+  },
+  {
+    "name": "solar:transmission-outline"
+  },
+  {
+    "name": "solar:transmission-square-bold"
+  },
+  {
+    "name": "solar:transmission-square-bold-duotone"
+  },
+  {
+    "name": "solar:transmission-square-broken"
+  },
+  {
+    "name": "solar:transmission-square-line-duotone"
+  },
+  {
+    "name": "solar:transmission-square-linear"
+  },
+  {
+    "name": "solar:transmission-square-outline"
+  },
+  {
+    "name": "solar:trash-bin-2-bold"
+  },
+  {
+    "name": "solar:trash-bin-2-bold-duotone"
+  },
+  {
+    "name": "solar:trash-bin-2-broken"
+  },
+  {
+    "name": "solar:trash-bin-2-line-duotone"
+  },
+  {
+    "name": "solar:trash-bin-2-linear"
+  },
+  {
+    "name": "solar:trash-bin-2-outline"
+  },
+  {
+    "name": "solar:trash-bin-minimalistic-2-bold"
+  },
+  {
+    "name": "solar:trash-bin-minimalistic-2-bold-duotone"
+  },
+  {
+    "name": "solar:trash-bin-minimalistic-2-broken"
+  },
+  {
+    "name": "solar:trash-bin-minimalistic-2-line-duotone"
+  },
+  {
+    "name": "solar:trash-bin-minimalistic-2-linear"
+  },
+  {
+    "name": "solar:trash-bin-minimalistic-2-outline"
+  },
+  {
+    "name": "solar:trash-bin-minimalistic-bold"
+  },
+  {
+    "name": "solar:trash-bin-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:trash-bin-minimalistic-broken"
+  },
+  {
+    "name": "solar:trash-bin-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:trash-bin-minimalistic-linear"
+  },
+  {
+    "name": "solar:trash-bin-minimalistic-outline"
+  },
+  {
+    "name": "solar:trash-bin-trash-bold"
+  },
+  {
+    "name": "solar:trash-bin-trash-bold-duotone"
+  },
+  {
+    "name": "solar:trash-bin-trash-broken"
+  },
+  {
+    "name": "solar:trash-bin-trash-line-duotone"
+  },
+  {
+    "name": "solar:trash-bin-trash-linear"
+  },
+  {
+    "name": "solar:trash-bin-trash-outline"
+  },
+  {
+    "name": "solar:treadmill-bold"
+  },
+  {
+    "name": "solar:treadmill-bold-duotone"
+  },
+  {
+    "name": "solar:treadmill-broken"
+  },
+  {
+    "name": "solar:treadmill-line-duotone"
+  },
+  {
+    "name": "solar:treadmill-linear"
+  },
+  {
+    "name": "solar:treadmill-outline"
+  },
+  {
+    "name": "solar:treadmill-round-bold"
+  },
+  {
+    "name": "solar:treadmill-round-bold-duotone"
+  },
+  {
+    "name": "solar:treadmill-round-broken"
+  },
+  {
+    "name": "solar:treadmill-round-line-duotone"
+  },
+  {
+    "name": "solar:treadmill-round-linear"
+  },
+  {
+    "name": "solar:treadmill-round-outline"
+  },
+  {
+    "name": "solar:trellis-bold-duotone"
+  },
+  {
+    "name": "solar:trellis-broken"
+  },
+  {
+    "name": "solar:trellis-line-duotone"
+  },
+  {
+    "name": "solar:trellis-linear"
+  },
+  {
+    "name": "solar:tuning-2-bold"
+  },
+  {
+    "name": "solar:tuning-2-bold-duotone"
+  },
+  {
+    "name": "solar:tuning-2-broken"
+  },
+  {
+    "name": "solar:tuning-2-line-duotone"
+  },
+  {
+    "name": "solar:tuning-2-linear"
+  },
+  {
+    "name": "solar:tuning-2-outline"
+  },
+  {
+    "name": "solar:tuning-3-bold"
+  },
+  {
+    "name": "solar:tuning-3-bold-duotone"
+  },
+  {
+    "name": "solar:tuning-3-broken"
+  },
+  {
+    "name": "solar:tuning-3-line-duotone"
+  },
+  {
+    "name": "solar:tuning-3-linear"
+  },
+  {
+    "name": "solar:tuning-3-outline"
+  },
+  {
+    "name": "solar:tuning-4-bold"
+  },
+  {
+    "name": "solar:tuning-4-bold-duotone"
+  },
+  {
+    "name": "solar:tuning-4-broken"
+  },
+  {
+    "name": "solar:tuning-4-line-duotone"
+  },
+  {
+    "name": "solar:tuning-4-linear"
+  },
+  {
+    "name": "solar:tuning-4-outline"
+  },
+  {
+    "name": "solar:tuning-bold"
+  },
+  {
+    "name": "solar:tuning-bold-duotone"
+  },
+  {
+    "name": "solar:tuning-broken"
+  },
+  {
+    "name": "solar:tuning-line-duotone"
+  },
+  {
+    "name": "solar:tuning-linear"
+  },
+  {
+    "name": "solar:tuning-outline"
+  },
+  {
+    "name": "solar:tuning-square-2-bold"
+  },
+  {
+    "name": "solar:tuning-square-2-bold-duotone"
+  },
+  {
+    "name": "solar:tuning-square-2-broken"
+  },
+  {
+    "name": "solar:tuning-square-2-line-duotone"
+  },
+  {
+    "name": "solar:tuning-square-2-linear"
+  },
+  {
+    "name": "solar:tuning-square-2-outline"
+  },
+  {
+    "name": "solar:tuning-square-bold"
+  },
+  {
+    "name": "solar:tuning-square-bold-duotone"
+  },
+  {
+    "name": "solar:tuning-square-broken"
+  },
+  {
+    "name": "solar:tuning-square-line-duotone"
+  },
+  {
+    "name": "solar:tuning-square-linear"
+  },
+  {
+    "name": "solar:tuning-square-outline"
+  },
+  {
+    "name": "solar:turntable-bold"
+  },
+  {
+    "name": "solar:turntable-bold-duotone"
+  },
+  {
+    "name": "solar:turntable-broken"
+  },
+  {
+    "name": "solar:turntable-line-duotone"
+  },
+  {
+    "name": "solar:turntable-linear"
+  },
+  {
+    "name": "solar:turntable-minimalistic-bold"
+  },
+  {
+    "name": "solar:turntable-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:turntable-minimalistic-broken"
+  },
+  {
+    "name": "solar:turntable-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:turntable-minimalistic-linear"
+  },
+  {
+    "name": "solar:turntable-minimalistic-outline"
+  },
+  {
+    "name": "solar:turntable-music-note-bold"
+  },
+  {
+    "name": "solar:turntable-music-note-bold-duotone"
+  },
+  {
+    "name": "solar:turntable-music-note-broken"
+  },
+  {
+    "name": "solar:turntable-music-note-line-duotone"
+  },
+  {
+    "name": "solar:turntable-music-note-linear"
+  },
+  {
+    "name": "solar:turntable-music-note-outline"
+  },
+  {
+    "name": "solar:turntable-outline"
+  },
+  {
+    "name": "solar:tv-bold"
+  },
+  {
+    "name": "solar:tv-bold-duotone"
+  },
+  {
+    "name": "solar:tv-broken"
+  },
+  {
+    "name": "solar:tv-line-duotone"
+  },
+  {
+    "name": "solar:tv-linear"
+  },
+  {
+    "name": "solar:tv-outline"
+  },
+  {
+    "name": "solar:ufo-2-bold"
+  },
+  {
+    "name": "solar:ufo-2-bold-duotone"
+  },
+  {
+    "name": "solar:ufo-2-broken"
+  },
+  {
+    "name": "solar:ufo-2-line-duotone"
+  },
+  {
+    "name": "solar:ufo-2-linear"
+  },
+  {
+    "name": "solar:ufo-2-outline"
+  },
+  {
+    "name": "solar:ufo-3-bold"
+  },
+  {
+    "name": "solar:ufo-3-bold-duotone"
+  },
+  {
+    "name": "solar:ufo-3-broken"
+  },
+  {
+    "name": "solar:ufo-3-line-duotone"
+  },
+  {
+    "name": "solar:ufo-3-linear"
+  },
+  {
+    "name": "solar:ufo-3-outline"
+  },
+  {
+    "name": "solar:ufo-bold"
+  },
+  {
+    "name": "solar:ufo-bold-duotone"
+  },
+  {
+    "name": "solar:ufo-broken"
+  },
+  {
+    "name": "solar:ufo-line-duotone"
+  },
+  {
+    "name": "solar:ufo-linear"
+  },
+  {
+    "name": "solar:ufo-outline"
+  },
+  {
+    "name": "solar:umbrella-bold"
+  },
+  {
+    "name": "solar:umbrella-bold-duotone"
+  },
+  {
+    "name": "solar:umbrella-broken"
+  },
+  {
+    "name": "solar:umbrella-line-duotone"
+  },
+  {
+    "name": "solar:umbrella-linear"
+  },
+  {
+    "name": "solar:umbrella-outline"
+  },
+  {
+    "name": "solar:undo-left-bold"
+  },
+  {
+    "name": "solar:undo-left-bold-duotone"
+  },
+  {
+    "name": "solar:undo-left-broken"
+  },
+  {
+    "name": "solar:undo-left-line-duotone"
+  },
+  {
+    "name": "solar:undo-left-linear"
+  },
+  {
+    "name": "solar:undo-left-outline"
+  },
+  {
+    "name": "solar:undo-left-round-bold"
+  },
+  {
+    "name": "solar:undo-left-round-bold-duotone"
+  },
+  {
+    "name": "solar:undo-left-round-broken"
+  },
+  {
+    "name": "solar:undo-left-round-line-duotone"
+  },
+  {
+    "name": "solar:undo-left-round-linear"
+  },
+  {
+    "name": "solar:undo-left-round-outline"
+  },
+  {
+    "name": "solar:undo-left-round-square-bold"
+  },
+  {
+    "name": "solar:undo-left-round-square-bold-duotone"
+  },
+  {
+    "name": "solar:undo-left-round-square-broken"
+  },
+  {
+    "name": "solar:undo-left-round-square-line-duotone"
+  },
+  {
+    "name": "solar:undo-left-round-square-linear"
+  },
+  {
+    "name": "solar:undo-left-round-square-outline"
+  },
+  {
+    "name": "solar:undo-left-square-bold"
+  },
+  {
+    "name": "solar:undo-left-square-bold-duotone"
+  },
+  {
+    "name": "solar:undo-left-square-broken"
+  },
+  {
+    "name": "solar:undo-left-square-line-duotone"
+  },
+  {
+    "name": "solar:undo-left-square-linear"
+  },
+  {
+    "name": "solar:undo-left-square-outline"
+  },
+  {
+    "name": "solar:undo-right-bold"
+  },
+  {
+    "name": "solar:undo-right-bold-duotone"
+  },
+  {
+    "name": "solar:undo-right-broken"
+  },
+  {
+    "name": "solar:undo-right-line-duotone"
+  },
+  {
+    "name": "solar:undo-right-linear"
+  },
+  {
+    "name": "solar:undo-right-outline"
+  },
+  {
+    "name": "solar:undo-right-round-bold"
+  },
+  {
+    "name": "solar:undo-right-round-bold-duotone"
+  },
+  {
+    "name": "solar:undo-right-round-broken"
+  },
+  {
+    "name": "solar:undo-right-round-line-duotone"
+  },
+  {
+    "name": "solar:undo-right-round-linear"
+  },
+  {
+    "name": "solar:undo-right-round-outline"
+  },
+  {
+    "name": "solar:undo-right-round-square-bold"
+  },
+  {
+    "name": "solar:undo-right-round-square-bold-duotone"
+  },
+  {
+    "name": "solar:undo-right-round-square-broken"
+  },
+  {
+    "name": "solar:undo-right-round-square-line-duotone"
+  },
+  {
+    "name": "solar:undo-right-round-square-linear"
+  },
+  {
+    "name": "solar:undo-right-round-square-outline"
+  },
+  {
+    "name": "solar:undo-right-square-bold"
+  },
+  {
+    "name": "solar:undo-right-square-bold-duotone"
+  },
+  {
+    "name": "solar:undo-right-square-broken"
+  },
+  {
+    "name": "solar:undo-right-square-line-duotone"
+  },
+  {
+    "name": "solar:undo-right-square-linear"
+  },
+  {
+    "name": "solar:undo-right-square-outline"
+  },
+  {
+    "name": "solar:unlink-bold",
+    "keywords": [
+      "link-broken-bold",
+      "link-broken-outline"
+    ]
+  },
+  {
+    "name": "solar:unlink-bold-duotone"
+  },
+  {
+    "name": "solar:unlink-broken",
+    "keywords": [
+      "link-broken-broken"
+    ]
+  },
+  {
+    "name": "solar:unlink-line-duotone",
+    "keywords": [
+      "link-broken-line-duotone"
+    ]
+  },
+  {
+    "name": "solar:unlink-linear",
+    "keywords": [
+      "link-broken-linear"
+    ]
+  },
+  {
+    "name": "solar:unlink-minimalistic-bold"
+  },
+  {
+    "name": "solar:unlink-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:unlink-minimalistic-broken",
+    "keywords": [
+      "link-broken-minimalistic-broken"
+    ]
+  },
+  {
+    "name": "solar:unlink-minimalistic-line-duotone",
+    "keywords": [
+      "link-broken-minimalistic-line-duotone"
+    ]
+  },
+  {
+    "name": "solar:unlink-minimalistic-linear",
+    "keywords": [
+      "link-broken-minimalistic-bold",
+      "link-broken-minimalistic-linear"
+    ]
+  },
+  {
+    "name": "solar:unlink-minimalistic-outline",
+    "keywords": [
+      "link-broken-minimalistic-outline"
+    ]
+  },
+  {
+    "name": "solar:unlink-outline"
+  },
+  {
+    "name": "solar:unread-bold"
+  },
+  {
+    "name": "solar:unread-bold-duotone"
+  },
+  {
+    "name": "solar:unread-broken"
+  },
+  {
+    "name": "solar:unread-line-duotone"
+  },
+  {
+    "name": "solar:unread-linear"
+  },
+  {
+    "name": "solar:unread-outline"
+  },
+  {
+    "name": "solar:upload-bold"
+  },
+  {
+    "name": "solar:upload-bold-duotone"
+  },
+  {
+    "name": "solar:upload-broken"
+  },
+  {
+    "name": "solar:upload-line-duotone"
+  },
+  {
+    "name": "solar:upload-linear"
+  },
+  {
+    "name": "solar:upload-minimalistic-bold"
+  },
+  {
+    "name": "solar:upload-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:upload-minimalistic-broken"
+  },
+  {
+    "name": "solar:upload-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:upload-minimalistic-linear"
+  },
+  {
+    "name": "solar:upload-minimalistic-outline"
+  },
+  {
+    "name": "solar:upload-outline"
+  },
+  {
+    "name": "solar:upload-square-bold"
+  },
+  {
+    "name": "solar:upload-square-bold-duotone"
+  },
+  {
+    "name": "solar:upload-square-broken"
+  },
+  {
+    "name": "solar:upload-square-line-duotone"
+  },
+  {
+    "name": "solar:upload-square-linear"
+  },
+  {
+    "name": "solar:upload-square-outline"
+  },
+  {
+    "name": "solar:upload-track-2-bold"
+  },
+  {
+    "name": "solar:upload-track-2-bold-duotone"
+  },
+  {
+    "name": "solar:upload-track-2-broken"
+  },
+  {
+    "name": "solar:upload-track-2-line-duotone"
+  },
+  {
+    "name": "solar:upload-track-2-linear"
+  },
+  {
+    "name": "solar:upload-track-2-outline"
+  },
+  {
+    "name": "solar:upload-track-bold"
+  },
+  {
+    "name": "solar:upload-track-bold-duotone"
+  },
+  {
+    "name": "solar:upload-track-broken"
+  },
+  {
+    "name": "solar:upload-track-line-duotone"
+  },
+  {
+    "name": "solar:upload-track-linear"
+  },
+  {
+    "name": "solar:upload-track-outline"
+  },
+  {
+    "name": "solar:upload-twice-square-bold"
+  },
+  {
+    "name": "solar:upload-twice-square-bold-duotone"
+  },
+  {
+    "name": "solar:upload-twice-square-broken"
+  },
+  {
+    "name": "solar:upload-twice-square-line-duotone"
+  },
+  {
+    "name": "solar:upload-twice-square-linear"
+  },
+  {
+    "name": "solar:upload-twice-square-outline"
+  },
+  {
+    "name": "solar:usb-bold"
+  },
+  {
+    "name": "solar:usb-bold-duotone"
+  },
+  {
+    "name": "solar:usb-broken"
+  },
+  {
+    "name": "solar:usb-circle-bold"
+  },
+  {
+    "name": "solar:usb-circle-bold-duotone"
+  },
+  {
+    "name": "solar:usb-circle-broken"
+  },
+  {
+    "name": "solar:usb-circle-line-duotone"
+  },
+  {
+    "name": "solar:usb-circle-linear"
+  },
+  {
+    "name": "solar:usb-circle-outline"
+  },
+  {
+    "name": "solar:usb-line-duotone"
+  },
+  {
+    "name": "solar:usb-linear"
+  },
+  {
+    "name": "solar:usb-outline"
+  },
+  {
+    "name": "solar:usb-square-bold"
+  },
+  {
+    "name": "solar:usb-square-bold-duotone"
+  },
+  {
+    "name": "solar:usb-square-broken"
+  },
+  {
+    "name": "solar:usb-square-line-duotone"
+  },
+  {
+    "name": "solar:usb-square-linear"
+  },
+  {
+    "name": "solar:usb-square-outline"
+  },
+  {
+    "name": "solar:user-block-bold"
+  },
+  {
+    "name": "solar:user-block-bold-duotone"
+  },
+  {
+    "name": "solar:user-block-broken"
+  },
+  {
+    "name": "solar:user-block-line-duotone"
+  },
+  {
+    "name": "solar:user-block-linear"
+  },
+  {
+    "name": "solar:user-block-outline"
+  },
+  {
+    "name": "solar:user-block-rounded-bold"
+  },
+  {
+    "name": "solar:user-block-rounded-bold-duotone"
+  },
+  {
+    "name": "solar:user-block-rounded-broken"
+  },
+  {
+    "name": "solar:user-block-rounded-line-duotone"
+  },
+  {
+    "name": "solar:user-block-rounded-linear"
+  },
+  {
+    "name": "solar:user-block-rounded-outline"
+  },
+  {
+    "name": "solar:user-bold"
+  },
+  {
+    "name": "solar:user-bold-duotone"
+  },
+  {
+    "name": "solar:user-broken"
+  },
+  {
+    "name": "solar:user-check-bold"
+  },
+  {
+    "name": "solar:user-check-bold-duotone"
+  },
+  {
+    "name": "solar:user-check-broken"
+  },
+  {
+    "name": "solar:user-check-line-duotone"
+  },
+  {
+    "name": "solar:user-check-linear"
+  },
+  {
+    "name": "solar:user-check-outline"
+  },
+  {
+    "name": "solar:user-check-rounded-bold"
+  },
+  {
+    "name": "solar:user-check-rounded-bold-duotone"
+  },
+  {
+    "name": "solar:user-check-rounded-broken"
+  },
+  {
+    "name": "solar:user-check-rounded-line-duotone"
+  },
+  {
+    "name": "solar:user-check-rounded-linear"
+  },
+  {
+    "name": "solar:user-check-rounded-outline"
+  },
+  {
+    "name": "solar:user-circle-bold"
+  },
+  {
+    "name": "solar:user-circle-bold-duotone"
+  },
+  {
+    "name": "solar:user-circle-broken"
+  },
+  {
+    "name": "solar:user-circle-line-duotone"
+  },
+  {
+    "name": "solar:user-circle-linear"
+  },
+  {
+    "name": "solar:user-circle-outline"
+  },
+  {
+    "name": "solar:user-cross-bold"
+  },
+  {
+    "name": "solar:user-cross-bold-duotone"
+  },
+  {
+    "name": "solar:user-cross-broken"
+  },
+  {
+    "name": "solar:user-cross-line-duotone"
+  },
+  {
+    "name": "solar:user-cross-linear"
+  },
+  {
+    "name": "solar:user-cross-outline"
+  },
+  {
+    "name": "solar:user-cross-rounded-bold"
+  },
+  {
+    "name": "solar:user-cross-rounded-bold-duotone"
+  },
+  {
+    "name": "solar:user-cross-rounded-broken"
+  },
+  {
+    "name": "solar:user-cross-rounded-line-duotone"
+  },
+  {
+    "name": "solar:user-cross-rounded-linear"
+  },
+  {
+    "name": "solar:user-cross-rounded-outline"
+  },
+  {
+    "name": "solar:user-hand-up-bold"
+  },
+  {
+    "name": "solar:user-hand-up-bold-duotone"
+  },
+  {
+    "name": "solar:user-hand-up-broken"
+  },
+  {
+    "name": "solar:user-hand-up-line-duotone"
+  },
+  {
+    "name": "solar:user-hand-up-linear"
+  },
+  {
+    "name": "solar:user-hand-up-outline"
+  },
+  {
+    "name": "solar:user-hands-bold"
+  },
+  {
+    "name": "solar:user-hands-bold-duotone"
+  },
+  {
+    "name": "solar:user-hands-broken"
+  },
+  {
+    "name": "solar:user-hands-line-duotone"
+  },
+  {
+    "name": "solar:user-hands-linear"
+  },
+  {
+    "name": "solar:user-hands-outline"
+  },
+  {
+    "name": "solar:user-heart-bold"
+  },
+  {
+    "name": "solar:user-heart-bold-duotone"
+  },
+  {
+    "name": "solar:user-heart-broken"
+  },
+  {
+    "name": "solar:user-heart-line-duotone"
+  },
+  {
+    "name": "solar:user-heart-linear"
+  },
+  {
+    "name": "solar:user-heart-outline"
+  },
+  {
+    "name": "solar:user-heart-rounded-bold"
+  },
+  {
+    "name": "solar:user-heart-rounded-bold-duotone"
+  },
+  {
+    "name": "solar:user-heart-rounded-broken"
+  },
+  {
+    "name": "solar:user-heart-rounded-line-duotone"
+  },
+  {
+    "name": "solar:user-heart-rounded-linear"
+  },
+  {
+    "name": "solar:user-heart-rounded-outline"
+  },
+  {
+    "name": "solar:user-id-bold"
+  },
+  {
+    "name": "solar:user-id-bold-duotone"
+  },
+  {
+    "name": "solar:user-id-broken"
+  },
+  {
+    "name": "solar:user-id-line-duotone"
+  },
+  {
+    "name": "solar:user-id-linear"
+  },
+  {
+    "name": "solar:user-id-outline"
+  },
+  {
+    "name": "solar:user-line-duotone"
+  },
+  {
+    "name": "solar:user-linear"
+  },
+  {
+    "name": "solar:user-minus-bold"
+  },
+  {
+    "name": "solar:user-minus-bold-duotone"
+  },
+  {
+    "name": "solar:user-minus-broken"
+  },
+  {
+    "name": "solar:user-minus-line-duotone"
+  },
+  {
+    "name": "solar:user-minus-linear"
+  },
+  {
+    "name": "solar:user-minus-outline"
+  },
+  {
+    "name": "solar:user-minus-rounded-bold"
+  },
+  {
+    "name": "solar:user-minus-rounded-bold-duotone"
+  },
+  {
+    "name": "solar:user-minus-rounded-broken"
+  },
+  {
+    "name": "solar:user-minus-rounded-line-duotone"
+  },
+  {
+    "name": "solar:user-minus-rounded-linear"
+  },
+  {
+    "name": "solar:user-minus-rounded-outline"
+  },
+  {
+    "name": "solar:user-outline"
+  },
+  {
+    "name": "solar:user-plus-bold"
+  },
+  {
+    "name": "solar:user-plus-bold-duotone"
+  },
+  {
+    "name": "solar:user-plus-broken"
+  },
+  {
+    "name": "solar:user-plus-line-duotone"
+  },
+  {
+    "name": "solar:user-plus-linear"
+  },
+  {
+    "name": "solar:user-plus-outline"
+  },
+  {
+    "name": "solar:user-plus-rounded-bold"
+  },
+  {
+    "name": "solar:user-plus-rounded-bold-duotone"
+  },
+  {
+    "name": "solar:user-plus-rounded-broken"
+  },
+  {
+    "name": "solar:user-plus-rounded-line-duotone"
+  },
+  {
+    "name": "solar:user-plus-rounded-linear"
+  },
+  {
+    "name": "solar:user-plus-rounded-outline"
+  },
+  {
+    "name": "solar:user-rounded-bold"
+  },
+  {
+    "name": "solar:user-rounded-bold-duotone"
+  },
+  {
+    "name": "solar:user-rounded-broken"
+  },
+  {
+    "name": "solar:user-rounded-line-duotone"
+  },
+  {
+    "name": "solar:user-rounded-linear"
+  },
+  {
+    "name": "solar:user-rounded-outline"
+  },
+  {
+    "name": "solar:user-speak-bold"
+  },
+  {
+    "name": "solar:user-speak-bold-duotone"
+  },
+  {
+    "name": "solar:user-speak-broken"
+  },
+  {
+    "name": "solar:user-speak-line-duotone"
+  },
+  {
+    "name": "solar:user-speak-linear"
+  },
+  {
+    "name": "solar:user-speak-outline"
+  },
+  {
+    "name": "solar:user-speak-rounded-bold"
+  },
+  {
+    "name": "solar:user-speak-rounded-bold-duotone"
+  },
+  {
+    "name": "solar:user-speak-rounded-broken"
+  },
+  {
+    "name": "solar:user-speak-rounded-line-duotone"
+  },
+  {
+    "name": "solar:user-speak-rounded-linear"
+  },
+  {
+    "name": "solar:user-speak-rounded-outline"
+  },
+  {
+    "name": "solar:users.icons"
+  },
+  {
+    "name": "solar:users-group-rounded-bold"
+  },
+  {
+    "name": "solar:users-group-rounded-bold-duotone"
+  },
+  {
+    "name": "solar:users-group-rounded-broken"
+  },
+  {
+    "name": "solar:users-group-rounded-line-duotone"
+  },
+  {
+    "name": "solar:users-group-rounded-linear"
+  },
+  {
+    "name": "solar:users-group-rounded-outline"
+  },
+  {
+    "name": "solar:users-group-two-rounded-bold"
+  },
+  {
+    "name": "solar:users-group-two-rounded-bold-duotone"
+  },
+  {
+    "name": "solar:users-group-two-rounded-broken"
+  },
+  {
+    "name": "solar:users-group-two-rounded-line-duotone"
+  },
+  {
+    "name": "solar:users-group-two-rounded-linear"
+  },
+  {
+    "name": "solar:users-group-two-rounded-outline"
+  },
+  {
+    "name": "solar:vanity-bold",
+    "keywords": [
+      "trellis-bold"
+    ]
+  },
+  {
+    "name": "solar:vanity-bold-duotone"
+  },
+  {
+    "name": "solar:vanity-broken"
+  },
+  {
+    "name": "solar:vanity-line-duotone"
+  },
+  {
+    "name": "solar:vanity-linear"
+  },
+  {
+    "name": "solar:vanity-outline",
+    "keywords": [
+      "trellis-outline"
+    ]
+  },
+  {
+    "name": "solar:verified-check-bold"
+  },
+  {
+    "name": "solar:verified-check-bold-duotone"
+  },
+  {
+    "name": "solar:verified-check-broken"
+  },
+  {
+    "name": "solar:verified-check-line-duotone"
+  },
+  {
+    "name": "solar:verified-check-linear"
+  },
+  {
+    "name": "solar:verified-check-outline"
+  },
+  {
+    "name": "solar:video-frame-2-bold"
+  },
+  {
+    "name": "solar:video-frame-2-bold-duotone"
+  },
+  {
+    "name": "solar:video-frame-2-broken"
+  },
+  {
+    "name": "solar:video-frame-2-line-duotone"
+  },
+  {
+    "name": "solar:video-frame-2-linear"
+  },
+  {
+    "name": "solar:video-frame-2-outline"
+  },
+  {
+    "name": "solar:video-frame-bold"
+  },
+  {
+    "name": "solar:video-frame-bold-duotone"
+  },
+  {
+    "name": "solar:video-frame-broken"
+  },
+  {
+    "name": "solar:video-frame-cut-2-bold"
+  },
+  {
+    "name": "solar:video-frame-cut-2-bold-duotone"
+  },
+  {
+    "name": "solar:video-frame-cut-2-broken"
+  },
+  {
+    "name": "solar:video-frame-cut-2-line-duotone"
+  },
+  {
+    "name": "solar:video-frame-cut-2-linear"
+  },
+  {
+    "name": "solar:video-frame-cut-2-outline"
+  },
+  {
+    "name": "solar:video-frame-cut-bold"
+  },
+  {
+    "name": "solar:video-frame-cut-bold-duotone"
+  },
+  {
+    "name": "solar:video-frame-cut-broken"
+  },
+  {
+    "name": "solar:video-frame-cut-line-duotone"
+  },
+  {
+    "name": "solar:video-frame-cut-linear"
+  },
+  {
+    "name": "solar:video-frame-cut-outline"
+  },
+  {
+    "name": "solar:video-frame-line-duotone"
+  },
+  {
+    "name": "solar:video-frame-linear"
+  },
+  {
+    "name": "solar:video-frame-outline"
+  },
+  {
+    "name": "solar:video-frame-play-horizontal-bold"
+  },
+  {
+    "name": "solar:video-frame-play-horizontal-bold-duotone"
+  },
+  {
+    "name": "solar:video-frame-play-horizontal-broken"
+  },
+  {
+    "name": "solar:video-frame-play-horizontal-line-duotone"
+  },
+  {
+    "name": "solar:video-frame-play-horizontal-linear"
+  },
+  {
+    "name": "solar:video-frame-play-horizontal-outline"
+  },
+  {
+    "name": "solar:video-frame-play-vertical-bold"
+  },
+  {
+    "name": "solar:video-frame-play-vertical-bold-duotone"
+  },
+  {
+    "name": "solar:video-frame-play-vertical-broken"
+  },
+  {
+    "name": "solar:video-frame-play-vertical-line-duotone"
+  },
+  {
+    "name": "solar:video-frame-play-vertical-linear"
+  },
+  {
+    "name": "solar:video-frame-play-vertical-outline"
+  },
+  {
+    "name": "solar:video-frame-replace-bold"
+  },
+  {
+    "name": "solar:video-frame-replace-bold-duotone"
+  },
+  {
+    "name": "solar:video-frame-replace-broken"
+  },
+  {
+    "name": "solar:video-frame-replace-line-duotone"
+  },
+  {
+    "name": "solar:video-frame-replace-linear"
+  },
+  {
+    "name": "solar:video-frame-replace-outline"
+  },
+  {
+    "name": "solar:video-library-bold"
+  },
+  {
+    "name": "solar:video-library-bold-duotone"
+  },
+  {
+    "name": "solar:video-library-broken"
+  },
+  {
+    "name": "solar:video-library-line-duotone"
+  },
+  {
+    "name": "solar:video-library-linear"
+  },
+  {
+    "name": "solar:video-library-outline"
+  },
+  {
+    "name": "solar:videocamera-add-bold"
+  },
+  {
+    "name": "solar:videocamera-add-bold-duotone"
+  },
+  {
+    "name": "solar:videocamera-add-broken"
+  },
+  {
+    "name": "solar:videocamera-add-line-duotone"
+  },
+  {
+    "name": "solar:videocamera-add-linear"
+  },
+  {
+    "name": "solar:videocamera-add-outline"
+  },
+  {
+    "name": "solar:videocamera-bold"
+  },
+  {
+    "name": "solar:videocamera-bold-duotone"
+  },
+  {
+    "name": "solar:videocamera-broken"
+  },
+  {
+    "name": "solar:videocamera-line-duotone"
+  },
+  {
+    "name": "solar:videocamera-linear"
+  },
+  {
+    "name": "solar:videocamera-off-bold"
+  },
+  {
+    "name": "solar:videocamera-off-bold-duotone"
+  },
+  {
+    "name": "solar:videocamera-off-broken"
+  },
+  {
+    "name": "solar:videocamera-off-line-duotone"
+  },
+  {
+    "name": "solar:videocamera-off-linear"
+  },
+  {
+    "name": "solar:videocamera-off-outline"
+  },
+  {
+    "name": "solar:videocamera-outline"
+  },
+  {
+    "name": "solar:videocamera-record-bold"
+  },
+  {
+    "name": "solar:videocamera-record-bold-duotone"
+  },
+  {
+    "name": "solar:videocamera-record-broken"
+  },
+  {
+    "name": "solar:videocamera-record-line-duotone"
+  },
+  {
+    "name": "solar:videocamera-record-linear"
+  },
+  {
+    "name": "solar:videocamera-record-outline"
+  },
+  {
+    "name": "solar:vinyl-bold"
+  },
+  {
+    "name": "solar:vinyl-bold-duotone"
+  },
+  {
+    "name": "solar:vinyl-broken"
+  },
+  {
+    "name": "solar:vinyl-line-duotone"
+  },
+  {
+    "name": "solar:vinyl-linear"
+  },
+  {
+    "name": "solar:vinyl-outline"
+  },
+  {
+    "name": "solar:vinyl-record-bold"
+  },
+  {
+    "name": "solar:vinyl-record-bold-duotone"
+  },
+  {
+    "name": "solar:vinyl-record-broken"
+  },
+  {
+    "name": "solar:vinyl-record-line-duotone"
+  },
+  {
+    "name": "solar:vinyl-record-linear"
+  },
+  {
+    "name": "solar:vinyl-record-outline"
+  },
+  {
+    "name": "solar:virus-bold"
+  },
+  {
+    "name": "solar:virus-bold-duotone"
+  },
+  {
+    "name": "solar:virus-broken"
+  },
+  {
+    "name": "solar:virus-line-duotone"
+  },
+  {
+    "name": "solar:virus-linear"
+  },
+  {
+    "name": "solar:virus-outline"
+  },
+  {
+    "name": "solar:volleyball-2-bold"
+  },
+  {
+    "name": "solar:volleyball-2-bold-duotone"
+  },
+  {
+    "name": "solar:volleyball-2-broken"
+  },
+  {
+    "name": "solar:volleyball-2-line-duotone"
+  },
+  {
+    "name": "solar:volleyball-2-linear"
+  },
+  {
+    "name": "solar:volleyball-2-outline"
+  },
+  {
+    "name": "solar:volleyball-bold"
+  },
+  {
+    "name": "solar:volleyball-bold-duotone"
+  },
+  {
+    "name": "solar:volleyball-broken"
+  },
+  {
+    "name": "solar:volleyball-line-duotone"
+  },
+  {
+    "name": "solar:volleyball-linear"
+  },
+  {
+    "name": "solar:volleyball-outline"
+  },
+  {
+    "name": "solar:volume-bold"
+  },
+  {
+    "name": "solar:volume-bold-duotone"
+  },
+  {
+    "name": "solar:volume-broken"
+  },
+  {
+    "name": "solar:volume-cross-bold"
+  },
+  {
+    "name": "solar:volume-cross-bold-duotone"
+  },
+  {
+    "name": "solar:volume-cross-broken"
+  },
+  {
+    "name": "solar:volume-cross-line-duotone"
+  },
+  {
+    "name": "solar:volume-cross-linear"
+  },
+  {
+    "name": "solar:volume-cross-outline"
+  },
+  {
+    "name": "solar:volume-knob-bold"
+  },
+  {
+    "name": "solar:volume-knob-bold-duotone"
+  },
+  {
+    "name": "solar:volume-knob-broken"
+  },
+  {
+    "name": "solar:volume-knob-line-duotone"
+  },
+  {
+    "name": "solar:volume-knob-linear"
+  },
+  {
+    "name": "solar:volume-knob-outline"
+  },
+  {
+    "name": "solar:volume-line-duotone"
+  },
+  {
+    "name": "solar:volume-linear"
+  },
+  {
+    "name": "solar:volume-loud-bold"
+  },
+  {
+    "name": "solar:volume-loud-bold-duotone"
+  },
+  {
+    "name": "solar:volume-loud-broken"
+  },
+  {
+    "name": "solar:volume-loud-line-duotone"
+  },
+  {
+    "name": "solar:volume-loud-linear"
+  },
+  {
+    "name": "solar:volume-loud-outline"
+  },
+  {
+    "name": "solar:volume-outline"
+  },
+  {
+    "name": "solar:volume-small-bold"
+  },
+  {
+    "name": "solar:volume-small-bold-duotone"
+  },
+  {
+    "name": "solar:volume-small-broken"
+  },
+  {
+    "name": "solar:volume-small-line-duotone"
+  },
+  {
+    "name": "solar:volume-small-linear"
+  },
+  {
+    "name": "solar:volume-small-outline"
+  },
+  {
+    "name": "solar:wad-of-money-bold-duotone"
+  },
+  {
+    "name": "solar:walking-bold"
+  },
+  {
+    "name": "solar:walking-bold-duotone"
+  },
+  {
+    "name": "solar:walking-broken"
+  },
+  {
+    "name": "solar:walking-line-duotone"
+  },
+  {
+    "name": "solar:walking-linear"
+  },
+  {
+    "name": "solar:walking-outline"
+  },
+  {
+    "name": "solar:walking-round-bold"
+  },
+  {
+    "name": "solar:walking-round-bold-duotone"
+  },
+  {
+    "name": "solar:walking-round-broken"
+  },
+  {
+    "name": "solar:walking-round-line-duotone"
+  },
+  {
+    "name": "solar:walking-round-linear"
+  },
+  {
+    "name": "solar:walking-round-outline"
+  },
+  {
+    "name": "solar:wallet-2-bold"
+  },
+  {
+    "name": "solar:wallet-2-bold-duotone"
+  },
+  {
+    "name": "solar:wallet-2-broken"
+  },
+  {
+    "name": "solar:wallet-2-line-duotone"
+  },
+  {
+    "name": "solar:wallet-2-linear"
+  },
+  {
+    "name": "solar:wallet-2-outline"
+  },
+  {
+    "name": "solar:wallet-bold"
+  },
+  {
+    "name": "solar:wallet-bold-duotone"
+  },
+  {
+    "name": "solar:wallet-broken"
+  },
+  {
+    "name": "solar:wallet-line-duotone"
+  },
+  {
+    "name": "solar:wallet-linear"
+  },
+  {
+    "name": "solar:wallet-money-bold"
+  },
+  {
+    "name": "solar:wallet-money-bold-duotone"
+  },
+  {
+    "name": "solar:wallet-money-broken"
+  },
+  {
+    "name": "solar:wallet-money-line-duotone"
+  },
+  {
+    "name": "solar:wallet-money-linear"
+  },
+  {
+    "name": "solar:wallet-money-outline"
+  },
+  {
+    "name": "solar:wallet-outline"
+  },
+  {
+    "name": "solar:wallpaper-bold"
+  },
+  {
+    "name": "solar:wallpaper-bold-duotone"
+  },
+  {
+    "name": "solar:wallpaper-broken"
+  },
+  {
+    "name": "solar:wallpaper-line-duotone"
+  },
+  {
+    "name": "solar:wallpaper-linear"
+  },
+  {
+    "name": "solar:wallpaper-outline"
+  },
+  {
+    "name": "solar:washing-machine-bold"
+  },
+  {
+    "name": "solar:washing-machine-bold-duotone"
+  },
+  {
+    "name": "solar:washing-machine-broken"
+  },
+  {
+    "name": "solar:washing-machine-line-duotone"
+  },
+  {
+    "name": "solar:washing-machine-linear"
+  },
+  {
+    "name": "solar:washing-machine-minimalistic-bold"
+  },
+  {
+    "name": "solar:washing-machine-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:washing-machine-minimalistic-broken"
+  },
+  {
+    "name": "solar:washing-machine-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:washing-machine-minimalistic-linear"
+  },
+  {
+    "name": "solar:washing-machine-minimalistic-outline"
+  },
+  {
+    "name": "solar:washing-machine-outline"
+  },
+  {
+    "name": "solar:watch-round-bold"
+  },
+  {
+    "name": "solar:watch-round-bold-duotone"
+  },
+  {
+    "name": "solar:watch-round-broken"
+  },
+  {
+    "name": "solar:watch-round-line-duotone"
+  },
+  {
+    "name": "solar:watch-round-linear"
+  },
+  {
+    "name": "solar:watch-round-outline"
+  },
+  {
+    "name": "solar:watch-square-bold"
+  },
+  {
+    "name": "solar:watch-square-bold-duotone"
+  },
+  {
+    "name": "solar:watch-square-broken"
+  },
+  {
+    "name": "solar:watch-square-line-duotone"
+  },
+  {
+    "name": "solar:watch-square-linear"
+  },
+  {
+    "name": "solar:watch-square-minimalistic-bold"
+  },
+  {
+    "name": "solar:watch-square-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:watch-square-minimalistic-broken"
+  },
+  {
+    "name": "solar:watch-square-minimalistic-charge-bold"
+  },
+  {
+    "name": "solar:watch-square-minimalistic-charge-bold-duotone"
+  },
+  {
+    "name": "solar:watch-square-minimalistic-charge-broken"
+  },
+  {
+    "name": "solar:watch-square-minimalistic-charge-line-duotone"
+  },
+  {
+    "name": "solar:watch-square-minimalistic-charge-linear"
+  },
+  {
+    "name": "solar:watch-square-minimalistic-charge-outline"
+  },
+  {
+    "name": "solar:watch-square-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:watch-square-minimalistic-linear"
+  },
+  {
+    "name": "solar:watch-square-minimalistic-outline"
+  },
+  {
+    "name": "solar:watch-square-outline"
+  },
+  {
+    "name": "solar:water-bold"
+  },
+  {
+    "name": "solar:water-bold-duotone"
+  },
+  {
+    "name": "solar:water-broken"
+  },
+  {
+    "name": "solar:water-line-duotone"
+  },
+  {
+    "name": "solar:water-linear"
+  },
+  {
+    "name": "solar:water-outline"
+  },
+  {
+    "name": "solar:water-sun-bold"
+  },
+  {
+    "name": "solar:water-sun-bold-duotone"
+  },
+  {
+    "name": "solar:water-sun-broken"
+  },
+  {
+    "name": "solar:water-sun-line-duotone"
+  },
+  {
+    "name": "solar:water-sun-linear"
+  },
+  {
+    "name": "solar:water-sun-outline"
+  },
+  {
+    "name": "solar:waterdrop-bold"
+  },
+  {
+    "name": "solar:waterdrop-bold-duotone"
+  },
+  {
+    "name": "solar:waterdrop-broken"
+  },
+  {
+    "name": "solar:waterdrop-line-duotone"
+  },
+  {
+    "name": "solar:waterdrop-linear"
+  },
+  {
+    "name": "solar:waterdrop-outline"
+  },
+  {
+    "name": "solar:waterdrops-bold"
+  },
+  {
+    "name": "solar:waterdrops-bold-duotone"
+  },
+  {
+    "name": "solar:waterdrops-broken"
+  },
+  {
+    "name": "solar:waterdrops-line-duotone"
+  },
+  {
+    "name": "solar:waterdrops-linear"
+  },
+  {
+    "name": "solar:waterdrops-outline"
+  },
+  {
+    "name": "solar:weather.icons"
+  },
+  {
+    "name": "solar:webcam-bold"
+  },
+  {
+    "name": "solar:webcam-bold-duotone"
+  },
+  {
+    "name": "solar:webcam-broken"
+  },
+  {
+    "name": "solar:webcam-line-duotone"
+  },
+  {
+    "name": "solar:webcam-linear"
+  },
+  {
+    "name": "solar:webcam-off-bold"
+  },
+  {
+    "name": "solar:webcam-off-bold-duotone"
+  },
+  {
+    "name": "solar:webcam-off-broken"
+  },
+  {
+    "name": "solar:webcam-off-line-duotone"
+  },
+  {
+    "name": "solar:webcam-off-linear"
+  },
+  {
+    "name": "solar:webcam-off-outline"
+  },
+  {
+    "name": "solar:webcam-outline"
+  },
+  {
+    "name": "solar:weigher-bold-duotone"
+  },
+  {
+    "name": "solar:wheel-angle-bold"
+  },
+  {
+    "name": "solar:wheel-angle-bold-duotone"
+  },
+  {
+    "name": "solar:wheel-angle-broken"
+  },
+  {
+    "name": "solar:wheel-angle-line-duotone"
+  },
+  {
+    "name": "solar:wheel-angle-linear"
+  },
+  {
+    "name": "solar:wheel-angle-outline"
+  },
+  {
+    "name": "solar:wheel-bold"
+  },
+  {
+    "name": "solar:wheel-bold-duotone"
+  },
+  {
+    "name": "solar:wheel-broken"
+  },
+  {
+    "name": "solar:wheel-line-duotone"
+  },
+  {
+    "name": "solar:wheel-linear"
+  },
+  {
+    "name": "solar:wheel-outline"
+  },
+  {
+    "name": "solar:whisk-bold"
+  },
+  {
+    "name": "solar:whisk-bold-duotone"
+  },
+  {
+    "name": "solar:whisk-broken"
+  },
+  {
+    "name": "solar:whisk-line-duotone"
+  },
+  {
+    "name": "solar:whisk-linear"
+  },
+  {
+    "name": "solar:whisk-outline"
+  },
+  {
+    "name": "solar:wi-fi-bold"
+  },
+  {
+    "name": "solar:wi-fi-bold-duotone"
+  },
+  {
+    "name": "solar:wi-fi-broken"
+  },
+  {
+    "name": "solar:wi-fi-cog-bold"
+  },
+  {
+    "name": "solar:wi-fi-cog-bold-duotone"
+  },
+  {
+    "name": "solar:wi-fi-cog-broken"
+  },
+  {
+    "name": "solar:wi-fi-cog-line-duotone"
+  },
+  {
+    "name": "solar:wi-fi-cog-linear"
+  },
+  {
+    "name": "solar:wi-fi-cog-outline"
+  },
+  {
+    "name": "solar:wi-fi-cross-bold"
+  },
+  {
+    "name": "solar:wi-fi-cross-bold-duotone"
+  },
+  {
+    "name": "solar:wi-fi-cross-broken"
+  },
+  {
+    "name": "solar:wi-fi-cross-line-duotone"
+  },
+  {
+    "name": "solar:wi-fi-cross-linear"
+  },
+  {
+    "name": "solar:wi-fi-cross-outline"
+  },
+  {
+    "name": "solar:wi-fi-high-bold"
+  },
+  {
+    "name": "solar:wi-fi-high-bold-duotone"
+  },
+  {
+    "name": "solar:wi-fi-high-broken"
+  },
+  {
+    "name": "solar:wi-fi-high-line-duotone"
+  },
+  {
+    "name": "solar:wi-fi-high-linear"
+  },
+  {
+    "name": "solar:wi-fi-high-outline"
+  },
+  {
+    "name": "solar:wi-fi-line-duotone"
+  },
+  {
+    "name": "solar:wi-fi-linear"
+  },
+  {
+    "name": "solar:wi-fi-low-bold"
+  },
+  {
+    "name": "solar:wi-fi-low-bold-duotone"
+  },
+  {
+    "name": "solar:wi-fi-low-broken"
+  },
+  {
+    "name": "solar:wi-fi-low-line-duotone"
+  },
+  {
+    "name": "solar:wi-fi-low-linear"
+  },
+  {
+    "name": "solar:wi-fi-low-outline"
+  },
+  {
+    "name": "solar:wi-fi-none-bold"
+  },
+  {
+    "name": "solar:wi-fi-none-bold-duotone"
+  },
+  {
+    "name": "solar:wi-fi-none-broken"
+  },
+  {
+    "name": "solar:wi-fi-none-line-duotone"
+  },
+  {
+    "name": "solar:wi-fi-none-linear"
+  },
+  {
+    "name": "solar:wi-fi-none-outline"
+  },
+  {
+    "name": "solar:wi-fi-off-bold"
+  },
+  {
+    "name": "solar:wi-fi-off-bold-duotone"
+  },
+  {
+    "name": "solar:wi-fi-off-broken"
+  },
+  {
+    "name": "solar:wi-fi-off-line-duotone"
+  },
+  {
+    "name": "solar:wi-fi-off-linear"
+  },
+  {
+    "name": "solar:wi-fi-off-outline"
+  },
+  {
+    "name": "solar:wi-fi-outline"
+  },
+  {
+    "name": "solar:wi-fi-router-bold"
+  },
+  {
+    "name": "solar:wi-fi-router-bold-duotone"
+  },
+  {
+    "name": "solar:wi-fi-router-broken"
+  },
+  {
+    "name": "solar:wi-fi-router-line-duotone"
+  },
+  {
+    "name": "solar:wi-fi-router-linear"
+  },
+  {
+    "name": "solar:wi-fi-router-minimalistic-bold"
+  },
+  {
+    "name": "solar:wi-fi-router-minimalistic-bold-duotone"
+  },
+  {
+    "name": "solar:wi-fi-router-minimalistic-broken"
+  },
+  {
+    "name": "solar:wi-fi-router-minimalistic-line-duotone"
+  },
+  {
+    "name": "solar:wi-fi-router-minimalistic-linear"
+  },
+  {
+    "name": "solar:wi-fi-router-minimalistic-outline"
+  },
+  {
+    "name": "solar:wi-fi-router-outline"
+  },
+  {
+    "name": "solar:wi-fi-router-round-bold"
+  },
+  {
+    "name": "solar:wi-fi-router-round-bold-duotone"
+  },
+  {
+    "name": "solar:wi-fi-router-round-broken"
+  },
+  {
+    "name": "solar:wi-fi-router-round-line-duotone"
+  },
+  {
+    "name": "solar:wi-fi-router-round-linear"
+  },
+  {
+    "name": "solar:wi-fi-router-round-outline"
+  },
+  {
+    "name": "solar:widget-2-bold"
+  },
+  {
+    "name": "solar:widget-2-bold-duotone"
+  },
+  {
+    "name": "solar:widget-2-broken"
+  },
+  {
+    "name": "solar:widget-2-line-duotone"
+  },
+  {
+    "name": "solar:widget-2-linear"
+  },
+  {
+    "name": "solar:widget-2-outline"
+  },
+  {
+    "name": "solar:widget-3-bold"
+  },
+  {
+    "name": "solar:widget-3-bold-duotone"
+  },
+  {
+    "name": "solar:widget-3-broken"
+  },
+  {
+    "name": "solar:widget-3-line-duotone"
+  },
+  {
+    "name": "solar:widget-3-linear"
+  },
+  {
+    "name": "solar:widget-3-outline"
+  },
+  {
+    "name": "solar:widget-4-bold"
+  },
+  {
+    "name": "solar:widget-4-bold-duotone"
+  },
+  {
+    "name": "solar:widget-4-broken"
+  },
+  {
+    "name": "solar:widget-4-line-duotone"
+  },
+  {
+    "name": "solar:widget-4-linear"
+  },
+  {
+    "name": "solar:widget-4-outline"
+  },
+  {
+    "name": "solar:widget-5-bold"
+  },
+  {
+    "name": "solar:widget-5-bold-duotone"
+  },
+  {
+    "name": "solar:widget-5-broken"
+  },
+  {
+    "name": "solar:widget-5-line-duotone"
+  },
+  {
+    "name": "solar:widget-5-linear"
+  },
+  {
+    "name": "solar:widget-5-outline"
+  },
+  {
+    "name": "solar:widget-6-bold"
+  },
+  {
+    "name": "solar:widget-6-bold-duotone"
+  },
+  {
+    "name": "solar:widget-6-broken"
+  },
+  {
+    "name": "solar:widget-6-line-duotone"
+  },
+  {
+    "name": "solar:widget-6-linear"
+  },
+  {
+    "name": "solar:widget-6-outline"
+  },
+  {
+    "name": "solar:widget-add-bold"
+  },
+  {
+    "name": "solar:widget-add-bold-duotone"
+  },
+  {
+    "name": "solar:widget-add-broken"
+  },
+  {
+    "name": "solar:widget-add-line-duotone"
+  },
+  {
+    "name": "solar:widget-add-linear"
+  },
+  {
+    "name": "solar:widget-add-outline"
+  },
+  {
+    "name": "solar:widget-bold"
+  },
+  {
+    "name": "solar:widget-bold-duotone"
+  },
+  {
+    "name": "solar:widget-broken"
+  },
+  {
+    "name": "solar:widget-line-duotone"
+  },
+  {
+    "name": "solar:widget-linear"
+  },
+  {
+    "name": "solar:widget-outline"
+  },
+  {
+    "name": "solar:win-rar-bold"
+  },
+  {
+    "name": "solar:win-rar-bold-duotone"
+  },
+  {
+    "name": "solar:win-rar-broken"
+  },
+  {
+    "name": "solar:win-rar-line-duotone"
+  },
+  {
+    "name": "solar:win-rar-linear"
+  },
+  {
+    "name": "solar:win-rar-outline"
+  },
+  {
+    "name": "solar:wind-bold"
+  },
+  {
+    "name": "solar:wind-bold-duotone"
+  },
+  {
+    "name": "solar:wind-broken"
+  },
+  {
+    "name": "solar:wind-line-duotone"
+  },
+  {
+    "name": "solar:wind-linear"
+  },
+  {
+    "name": "solar:wind-outline"
+  },
+  {
+    "name": "solar:window-frame-bold"
+  },
+  {
+    "name": "solar:window-frame-bold-duotone"
+  },
+  {
+    "name": "solar:window-frame-broken"
+  },
+  {
+    "name": "solar:window-frame-line-duotone"
+  },
+  {
+    "name": "solar:window-frame-linear"
+  },
+  {
+    "name": "solar:window-frame-outline"
+  },
+  {
+    "name": "solar:wineglass-bold"
+  },
+  {
+    "name": "solar:wineglass-bold-duotone"
+  },
+  {
+    "name": "solar:wineglass-broken"
+  },
+  {
+    "name": "solar:wineglass-line-duotone"
+  },
+  {
+    "name": "solar:wineglass-linear"
+  },
+  {
+    "name": "solar:wineglass-outline"
+  },
+  {
+    "name": "solar:wineglass-triangle-bold"
+  },
+  {
+    "name": "solar:wineglass-triangle-bold-duotone"
+  },
+  {
+    "name": "solar:wineglass-triangle-broken"
+  },
+  {
+    "name": "solar:wineglass-triangle-line-duotone"
+  },
+  {
+    "name": "solar:wineglass-triangle-linear"
+  },
+  {
+    "name": "solar:wineglass-triangle-outline"
+  },
+  {
+    "name": "solar:winrar-bold"
+  },
+  {
+    "name": "solar:winrar-bold-duotone"
+  },
+  {
+    "name": "solar:winrar-broken"
+  },
+  {
+    "name": "solar:winrar-line-duotone"
+  },
+  {
+    "name": "solar:winrar-linear"
+  },
+  {
+    "name": "solar:winrar-outline"
+  },
+  {
+    "name": "solar:wireless-charge-bold"
+  },
+  {
+    "name": "solar:wireless-charge-bold-duotone"
+  },
+  {
+    "name": "solar:wireless-charge-broken"
+  },
+  {
+    "name": "solar:wireless-charge-line-duotone"
+  },
+  {
+    "name": "solar:wireless-charge-linear"
+  },
+  {
+    "name": "solar:wireless-charge-outline"
+  },
+  {
+    "name": "solar:women-bold"
+  },
+  {
+    "name": "solar:women-bold-duotone"
+  },
+  {
+    "name": "solar:women-broken"
+  },
+  {
+    "name": "solar:women-line-duotone"
+  },
+  {
+    "name": "solar:women-linear"
+  },
+  {
+    "name": "solar:women-outline"
+  },
+  {
+    "name": "solar:xxx-bold"
+  },
+  {
+    "name": "solar:xxx-bold-duotone"
+  },
+  {
+    "name": "solar:xxx-broken"
+  },
+  {
+    "name": "solar:xxx-line-duotone"
+  },
+  {
+    "name": "solar:xxx-linear"
+  },
+  {
+    "name": "solar:xxx-outline"
+  },
+  {
+    "name": "solar:zip-file-bold"
+  },
+  {
+    "name": "solar:zip-file-bold-duotone"
+  },
+  {
+    "name": "solar:zip-file-broken"
+  },
+  {
+    "name": "solar:zip-file-line-duotone"
+  },
+  {
+    "name": "solar:zip-file-linear"
+  },
+  {
+    "name": "solar:zip-file-outline"
   }
 ];

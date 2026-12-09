@@ -46,6 +46,13 @@ export default defineConfig({
     /**
      * Cỡ màn desktop. Ca responsive đặt viewport riêng trong từng test, không
      * đổi ở đây.
+     *
+     * LƯU Ý: dòng này KHÔNG có hiệu lực. `projects` bên dưới trải
+     * `devices['Desktop Chrome']` (viewport 1280×720) và `use` của project
+     * thắng `use` chung, nên mọi ca chạy ở 1280×720. Ở cỡ đó `src/styles.css`
+     * (từ 2026-12-01) thu font gốc về 85% — mọi kích thước rem co theo. Ca đo
+     * số px thiết kế (chiều cao nút, khoảng cách cột nhãn) tự đặt 1440×900.
+     * Chưa đổi thứ tự trải để cả bộ lên 1440 vì ~500 ca đang xanh ở 1280.
      */
     viewport: { width: 1440, height: 900 },
   },

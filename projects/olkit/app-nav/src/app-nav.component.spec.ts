@@ -187,7 +187,8 @@ describe('OlAppNav — menu điều hướng Ôn Luyện', () => {
      * Con TRỰC TIẾP của `<nav>`: thẻ tài khoản cũng mang `aria-expanded` (nút
      * mở popup tài khoản) nhưng nằm sâu trong vùng dưới.
      */
-    const rail = () => el().querySelector('nav > button[aria-expanded]');
+    // Nút kéo nằm trong `<div>` cuộn bọc ruột `<nav>` (từ 8eb4a131), không còn là con trực tiếp của `<nav>`.
+    const rail = () => el().querySelector('nav > div > button[aria-expanded]');
 
     it('tắt mặc định — menu rời thì thanh này lơ lửng vô nghĩa', () => {
       expect(rail()).toBeNull();

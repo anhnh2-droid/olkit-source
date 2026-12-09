@@ -95,6 +95,12 @@ test.describe('Tự học › Kiểm tra — danh sách đề', () => {
   });
 
   test('chọn môn khác đổi danh sách và đường dẫn', async ({ page }) => {
+    // Cột danh sách môn chỉ hiện khi khối nội dung ≥ 900px (`@[900px]:block`
+    // trong tests.html). Project `Desktop Chrome` chạy ở 1280×720, nơi
+    // `src/styles.css` (từ 2026-12-01) thu font gốc về 85%: khối `max-w-5xl`
+    // còn ~870px nên màn hiện ô chọn, cột bị ẩn. Ca này kiểm cột, nên đặt bề
+    // ngang rõ ràng.
+    await page.setViewportSize({ width: 1440, height: 900 });
     await page.locator('app-subject-list ol-sidebar-item', { hasText: 'Ngữ văn' }).click();
     await expect(page).toHaveURL(/tests\/VANTHPT/);
     await expect(page.getByText('1–20 trong 318')).toBeVisible();

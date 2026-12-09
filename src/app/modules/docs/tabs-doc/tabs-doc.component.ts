@@ -2,10 +2,15 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlAvatar } from '@edmicro/olkit/avatar'
+import { OlAvatar } from '@edmicro/olkit/avatar';
 import { OlTabs, OlTabItem } from '@edmicro/olkit/tabs';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
-import { lucide_cog, lucide_file_text, lucide_headphones, lucide_info } from '@edmicro/olkit-icons/lucide';
+import {
+  lucide_cog,
+  lucide_file_text,
+  lucide_headphones,
+  lucide_info,
+} from '@edmicro/olkit-icons/lucide';
 import { solar_monitor_linear } from '@edmicro/olkit-icons/solar';
 import {
   DocPlaygroundComponent,
@@ -39,7 +44,15 @@ import {
   ],
   templateUrl: './tabs-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ lucide_cog, lucide_file_text, lucide_headphones, lucide_info, solar_monitor_linear })]
+  providers: [
+    provideOlIcons({
+      lucide_cog,
+      lucide_file_text,
+      lucide_headphones,
+      lucide_info,
+      solar_monitor_linear,
+    }),
+  ],
 })
 export class TabsDocComponent {
   // ── Sự kiện đổi tab + fullWidth + mobileDropdown ─────────────────

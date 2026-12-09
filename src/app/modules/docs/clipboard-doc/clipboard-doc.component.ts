@@ -30,7 +30,7 @@ import {
   ],
   templateUrl: './clipboard-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ lucide_info })]
+  providers: [provideOlIcons({ lucide_info })],
 })
 export class ClipboardDocComponent {
   readonly installCommand = 'npm i @edmicro/olkit';

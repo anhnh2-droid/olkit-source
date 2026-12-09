@@ -1,8 +1,17 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { CommonModule } from '@angular/common';
-import { OlButton } from '@edmicro/olkit/button'
-import { OlDrawer, OlDrawerHeader, OlDrawerFooter, type DrawerPlacement } from '@edmicro/olkit/drawer';
+import { OlButton } from '@edmicro/olkit/button';
+import {
+  OlDrawer,
+  OlDrawerHeader,
+  OlDrawerFooter,
+  type DrawerPlacement,
+} from '@edmicro/olkit/drawer';
+import { OlInput } from '@edmicro/olkit/input';
+import { OlSelect, type SelectOption } from '@edmicro/olkit/select';
+import { OlDatepicker } from '@edmicro/olkit/datepicker';
+import { OlDropdown, OlDropdownItem } from '@edmicro/olkit/dropdown';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
@@ -26,6 +35,11 @@ import {
     OlDrawerFooter,
     OlButton,
     OlIcon,
+    OlInput,
+    OlSelect,
+    OlDatepicker,
+    OlDropdown,
+    OlDropdownItem,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -34,9 +48,98 @@ import {
   ],
   templateUrl: './drawer-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ lucide_info })]
+  providers: [provideOlIcons({ lucide_info })],
 })
 export class DrawerDocComponent {
+  // ── 6. Biểu mẫu trong ngăn kéo ───────────────────────────────────
+  readonly formOpen = signal(false);
+  readonly formSubjects = signal<string[]>([]);
+  readonly formBirthday = signal<Date | null>(null);
+  readonly formLastAction = signal('');
+
+  readonly SUBJECT_OPTIONS: SelectOption[] = [
+    { label: 'Toán', value: 'toan' },
+    { label: 'Ngữ văn', value: 'van' },
+    { label: 'Tiếng Anh', value: 'anh' },
+    { label: 'Vật lí', value: 'li' },
+    { label: 'Hoá học', value: 'hoa' },
+    { label: 'Sinh học', value: 'sinh' },
+  ];
+
+  readonly formHtml = `<!-- Biểu mẫu: KHÔNG đóng khi lỡ bấm ra ngoài — tắt closeOnBackdrop,
+     để closeOnClickOutside mặc định (false). Esc và nút Huỷ vẫn đóng. -->
+<ol-drawer
+  #drawer
+  [(isOpen)]="open"
+  placement="right"
+  size="lg"
+  ariaLabel="Thêm học sinh vào lớp"
+  [closeOnBackdrop]="false"
+>
+  <ol-drawer-header heading="Thêm học sinh vào lớp" description="Điền thông tin rồi bấm Lưu" />
+
+  <div class="flex-1 space-y-4 py-4">
+    <ol-input label="Họ và tên" placeholder="Nguyễn Văn A" />
+
+    <!-- Panel của select/datepicker/dropdown treo ra body (appendTo mặc định):
+         bấm vào panel không bị coi là bấm ra ngoài ngăn kéo, Esc đóng panel trước. -->
+    <ol-select label="Môn đăng ký" [options]="subjectOptions" [multiple]="true" [(value)]="subjects" />
+    <ol-datepicker label="Ngày sinh" [(value)]="birthday" />
+  </div>
+
+  <ol-drawer-footer layout="three-buttons">
+    <ol-button color="tertiary" (btnClick)="drawer.close()">Huỷ</ol-button>
+    <ol-dropdown label="Thêm" placement="top-start">
+      <ol-dropdown-item label="Lưu và thêm tiếp" (itemClick)="saveAndAddNext()" />
+      <ol-dropdown-item label="Lưu nháp" (itemClick)="saveDraft()" />
+    </ol-dropdown>
+    <!-- close() chứ không open.set(false): (closed) vẫn bắn như khi đóng bằng Esc. -->
+    <ol-button color="brand" (btnClick)="save(); drawer.close()">Lưu</ol-button>
+  </ol-drawer-footer>
+</ol-drawer>`;
+
+  readonly formTs = `import { Component, signal } from '@angular/core';
+import { OlButton } from '@edmicro/olkit/button';
+import { OlDatepicker } from '@edmicro/olkit/datepicker';
+import { OlDrawer, OlDrawerFooter, OlDrawerHeader } from '@edmicro/olkit/drawer';
+import { OlDropdown, OlDropdownItem } from '@edmicro/olkit/dropdown';
+import { OlInput } from '@edmicro/olkit/input';
+import { OlSelect, type SelectOption } from '@edmicro/olkit/select';
+
+@Component({
+  selector: 'app-drawer-form-example',
+  standalone: true,
+  imports: [
+    OlDrawer, OlDrawerHeader, OlDrawerFooter, OlButton,
+    OlInput, OlSelect, OlDatepicker, OlDropdown, OlDropdownItem,
+  ],
+  templateUrl: './drawer-form-example.component.html',
+})
+export class DrawerFormExampleComponent {
+  readonly open = signal(false);
+  readonly subjects = signal<string[]>([]);
+  readonly birthday = signal<Date | null>(null);
+  readonly subjectOptions: SelectOption[] = [
+    { label: 'Toán', value: 'toan' },
+    { label: 'Ngữ văn', value: 'van' },
+    { label: 'Tiếng Anh', value: 'anh' },
+  ];
+
+  save(): void {
+    // Gửi biểu mẫu lên máy chủ.
+  }
+
+  saveDraft(): void {
+    // Lưu nháp, ngăn kéo vẫn mở để điền tiếp.
+  }
+
+  saveAndAddNext(): void {
+    this.save();
+    this.subjects.set([]);
+    this.birthday.set(null);
+  }
+}`;
+
   // ── 5. Ngăn kéo bắt buộc hoàn tất ────────────────────────────────
   readonly forceOpen = signal<boolean>(false);
   readonly drawerClosed = signal<number>(0);
@@ -91,6 +194,7 @@ donNhap(): void {
     { name: 'ariaLabel', type: 'text', value: 'Bộ lọc đề thi', default: 'Ngăn kéo' },
     { name: 'backdrop', type: 'boolean', value: true, default: true },
     { name: 'closeOnBackdrop', type: 'boolean', value: true, default: true },
+    { name: 'closeOnClickOutside', type: 'boolean', value: false, default: false },
     { name: 'showClose', type: 'boolean', value: true, default: true },
     {
       name: 'isOpen',
@@ -266,13 +370,21 @@ export class ViDuComponent {
       name: 'closeOnBackdrop',
       type: 'input<boolean>',
       default: 'true',
-      description: 'Bấm ra ngoài thì đóng.',
+      description: 'Bấm nền mờ thì đóng. Ngăn kéo chứa biểu mẫu nên đặt `false`.',
+    },
+    {
+      name: 'closeOnClickOutside',
+      type: 'input<boolean>',
+      default: 'false',
+      description:
+        'Bấm ra ngoài panel thì đóng, kể cả khi `backdrop=false` (nền mờ cũng tính là ngoài). Bấm vào panel select/datepicker/dropdown mở từ trong ngăn kéo (treo ra body) KHÔNG tính là ngoài. Giới hạn: lớp mở sau ngăn kéo mà không khai vùng bấm với ngăn xếp (`ol-select`, modal/alert-dialog khai báo ngoài ngăn kéo) thì cú bấm ra ngoài có thể đóng cả ngăn kéo cùng lượt. Biểu mẫu nên để `false` kèm `[closeOnBackdrop]="false"` để không mất dữ liệu khi lỡ bấm nền.',
     },
     {
       name: 'closeOnEscape',
       type: 'input<boolean>',
       default: 'true',
-      description: 'Nhấn phím Esc thì đóng.',
+      description:
+        'Nhấn phím Esc thì đóng. Tắt thì Esc không bị ngăn kéo nuốt: đi tiếp tới lớp nhận Esc bên dưới hoặc handler của trang.',
     },
     {
       name: 'showClose',

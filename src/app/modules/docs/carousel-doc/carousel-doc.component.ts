@@ -6,9 +6,9 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlBadge } from '@edmicro/olkit/badge'
-import { OlButton } from '@edmicro/olkit/button'
-import { OlCarousel, OlCarouselSlide } from '@edmicro/olkit/carousel'
+import { OlBadge } from '@edmicro/olkit/badge';
+import { OlButton } from '@edmicro/olkit/button';
+import { OlCarousel, OlCarouselSlide } from '@edmicro/olkit/carousel';
 import { OlSkeleton } from '@edmicro/olkit/skeleton';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
@@ -46,7 +46,7 @@ export interface PromoSlide {
   ],
   templateUrl: './carousel-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ lucide_info })]
+  providers: [provideOlIcons({ lucide_info })],
 })
 export class CarouselDocComponent {
   readonly heroSlides = signal<PromoSlide[]>([

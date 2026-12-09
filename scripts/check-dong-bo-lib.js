@@ -27,7 +27,7 @@ const fs = require('fs');
 const path = require('path');
 
 const GOC = path.join(__dirname, '..');
-const LIB = path.join(GOC, 'projects/olkit/src/lib');
+const LIB = path.join(GOC, 'projects/olkit');
 
 /** Đọc mọi file template: .html rời và chuỗi `template:` trong .ts. */
 function docTemplate() {

@@ -1,8 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import {
-  OL_PATTERN_TYPES,
-  OlPattern,
-} from '@edmicro/olkit/pattern';
+import { OL_PATTERN_TYPES, OlPattern } from '@edmicro/olkit/pattern';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {

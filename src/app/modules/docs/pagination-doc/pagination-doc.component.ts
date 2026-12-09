@@ -34,7 +34,7 @@ import {
   ],
   templateUrl: './pagination-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ lucide_info, solar_monitor_linear })]
+  providers: [provideOlIcons({ lucide_info, solar_monitor_linear })],
 })
 export class PaginationDocComponent {
   // ── Phân trang nối bảng dữ liệu ──────────────────────────────────
@@ -138,7 +138,7 @@ readonly pagedStudents = computed(() => {
       default: 'grouped',
     },
     { name: 'text', type: 'text', value: '', default: '' },
-    { name: 'paginationUnit', type: 'text', value: '', default: ''}
+    { name: 'paginationUnit', type: 'text', value: '', default: '' },
   ];
 
   /**
@@ -443,7 +443,7 @@ export class SimpleInputExampleComponent {
     {
       name: 'showText',
       type: 'input<boolean>',
-      default: 'true',
+      default: 'false',
       description: 'Bật/tắt dòng văn bản mô tả (Hiển thị từ 1 đến 10 trong 100 dữ liệu).',
     },
     {
@@ -498,6 +498,13 @@ export class SimpleInputExampleComponent {
       type: 'input<boolean>',
       default: 'false',
       description: 'Hiện ô nhập để nhảy thẳng tới một trang bất kỳ.',
+    },
+    {
+      name: 'paginationUnit',
+      type: 'input<string>',
+      default: "''",
+      description:
+        'Đơn vị đứng sau tổng số trong dòng mô tả (showText), ví dụ "học sinh" → "Hiển thị 1 - 10 trong 100 học sinh".',
     },
   ];
 

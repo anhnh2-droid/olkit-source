@@ -148,7 +148,10 @@ test.describe('Lớp chủ nhiệm — báo cáo bài tập', () => {
     ).trim();
     await page.locator('app-assignment-matrix tbody tr a').first().click();
     await expect(page).toHaveURL(/\/homeroom\/assignments\/6A1-\d+\?.*from=2026-09-01/, FIRST_LOAD);
-    await expect(page.getByRole('heading', { name: firstName })).toBeVisible(FIRST_LOAD);
+    // Thanh trên cũng in tên màn (h1 trong `banner`) — neo vào nội dung `main`.
+    await expect(page.getByRole('main').getByRole('heading', { name: firstName })).toBeVisible(
+      FIRST_LOAD,
+    );
     await page.getByRole('button', { name: 'Danh sách học sinh' }).click();
     await expect(page).toHaveURL(/\/homeroom\/assignments\?.*from=2026-09-01/, FIRST_LOAD);
   });
@@ -157,7 +160,9 @@ test.describe('Lớp chủ nhiệm — báo cáo bài tập', () => {
 test.describe('Lớp chủ nhiệm — bài tập của một học sinh', () => {
   test('đối chứng dương: tên, dãy 8 môn, lọc Chưa nộp chỉ còn bài chưa nộp', async ({ page }) => {
     await page.goto(STUDENT);
-    await expect(page.getByRole('heading', { name: 'Nguyễn Văn An' })).toBeVisible(FIRST_LOAD);
+    await expect(
+      page.getByRole('main').getByRole('heading', { name: 'Nguyễn Văn An' }),
+    ).toBeVisible(FIRST_LOAD);
     await expect(page.locator('ol-button-group ol-button')).toHaveCount(8);
     const pendingLabel = page.getByText(/^Chưa nộp \(\d+\)$/);
     const pending = Number((await pendingLabel.innerText()).match(/\d+/)![0]);

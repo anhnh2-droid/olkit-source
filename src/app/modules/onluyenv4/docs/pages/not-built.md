@@ -6,34 +6,34 @@ Các route dưới đây dùng chung `PlaceholderPage` (`app-placeholder-page`,
 ở `shared/components/placeholder-page/`), tên màn lấy từ `data.title`. Tất cả trong
 khung, đã gắn `canMatch: [roleGuard([...])]` theo menu.
 
-| URL (`/onluyenv4/…`)              | màn                            | vai     | thư mục khi dựng                                 | ghi chú                                                                                  |
-| --------------------------------- | ------------------------------ | ------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------- |
-| `classes`                         | Lớp học số                     | HS · GV | `features/classes/`                              | 2 vai — một component đọc vai, hoặc `classes-student/` · `classes-teacher/` nếu khác hẳn |
-| `materials`                       | Học liệu số                    | HS      | `features/materials/`                            |                                                                                          |
-| `schedule`                        | Lịch học trực tuyến            | HS      | `features/schedule/`                             | hero trang chủ đang hiện "0 lịch học" chờ màn này                                        |
-| `live-classes`                    | Lớp học trực tuyến             | HS · GV | `features/live-classes/`                         |                                                                                          |
-| `self-study`                      | Tự học (hub)                   | HS      | `features/self-study/hub/`                       | nhóm đã có `self-study.routes.ts`, đổi dòng `''`                                         |
-| `self-study/tests/:testId/result` | Kết quả bài kiểm tra           | HS      | `features/self-study/pages/tests/test-result/`   | chưa có Figma cho Kiểm tra (Tự luyện có `407:2584`)                                      |
-| `plus`                            | Ôn luyện Plus                  | HS · PH | `features/plus/`                                 |                                                                                          |
-| `contests`                        | Cuộc thi                       | HS      | `features/contests/`                             |                                                                                          |
-| `ai-convo`                        | AI Convo                       | HS · GV | `features/ai-convo/`                             |                                                                                          |
-| `progress`                        | Tiến trình học tập             | HS · PH | `features/progress/`                             |                                                                                          |
-| `activation-codes`                | Mã kích hoạt                   | HS · PH | `features/activation-codes/`                     |                                                                                          |
-| `support`                         | Hướng dẫn & Hỗ trợ             | 3 vai   | `features/support/`                              |                                                                                          |
-| `material-builder`                | Xây dựng học liệu số           | GV      | `features/material-builder/`                     |                                                                                          |
-| `department`                      | Quản lý chuyên môn             | GV      | `features/department/`                           |                                                                                          |
-| `payments`                        | Theo dõi thanh toán            | GV      | `features/payments/`                             |                                                                                          |
-| `reports/students/:studentId`     | Quá trình học tập của học sinh | GV      | `features/reports/pages/reports/student-report/` | thiết kế trong dự án Claude Design `49d38907…`; route ở `reports.routes.ts`              |
-| `results`                         | Kết quả học tập                | PH      | `features/results/`                              |                                                                                          |
-| `activities`                      | Hoạt động                      | PH      | `features/activities/`                           |                                                                                          |
-| `activity-progress`               | Tiến độ hoạt động              | PH      | `features/activity-progress/`                    |                                                                                          |
-| `class-results`                   | Kết quả trên lớp               | PH      | `features/class-results/`                        |                                                                                          |
-| `self-study-results`              | Kết quả tự học                 | PH      | `features/self-study-results/`                   |                                                                                          |
+| URL (`/onluyenv4/…`)          | màn                            | vai     | thư mục khi dựng                                 | ghi chú                                                                                  |
+| ----------------------------- | ------------------------------ | ------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| `classes`                     | Lớp học số                     | HS · GV | `features/classes/`                              | 2 vai — một component đọc vai, hoặc `classes-student/` · `classes-teacher/` nếu khác hẳn |
+| `materials`                   | Học liệu số                    | HS      | `features/materials/`                            |                                                                                          |
+| `schedule`                    | Lịch học trực tuyến            | HS      | `features/schedule/`                             | hero trang chủ đang hiện "0 lịch học" chờ màn này                                        |
+| `live-classes`                | Lớp học trực tuyến             | HS · GV | `features/live-classes/`                         |                                                                                          |
+| `self-study`                  | Tự học (hub)                   | HS      | `features/self-study/hub/`                       | nhóm đã có `self-study.routes.ts`, đổi dòng `''`                                         |
+| `plus`                        | Ôn luyện Plus                  | HS · PH | `features/plus/`                                 |                                                                                          |
+| `contests`                    | Cuộc thi                       | HS      | `features/contests/`                             |                                                                                          |
+| `ai-convo`                    | AI Convo                       | HS · GV | `features/ai-convo/`                             |                                                                                          |
+| `progress`                    | Tiến trình học tập             | HS · PH | `features/progress/`                             |                                                                                          |
+| `activation-codes`            | Mã kích hoạt                   | HS · PH | `features/activation-codes/`                     |                                                                                          |
+| `support`                     | Hướng dẫn & Hỗ trợ             | 3 vai   | `features/support/`                              |                                                                                          |
+| `material-builder`            | Xây dựng học liệu số           | GV      | `features/material-builder/`                     |                                                                                          |
+| `department`                  | Quản lý chuyên môn             | GV      | `features/department/`                           |                                                                                          |
+| `payments`                    | Theo dõi thanh toán            | GV      | `features/payments/`                             |                                                                                          |
+| `reports/students/:studentId` | Quá trình học tập của học sinh | GV      | `features/reports/pages/reports/student-report/` | thiết kế trong dự án Claude Design `49d38907…`; route ở `reports.routes.ts`              |
+| `results`                     | Kết quả học tập                | PH      | `features/results/`                              |                                                                                          |
+| `activities`                  | Hoạt động                      | PH      | `features/activities/`                           |                                                                                          |
+| `activity-progress`           | Tiến độ hoạt động              | PH      | `features/activity-progress/`                    |                                                                                          |
+| `class-results`               | Kết quả trên lớp               | PH      | `features/class-results/`                        |                                                                                          |
+| `self-study-results`          | Kết quả tự học                 | PH      | `features/self-study-results/`                   |                                                                                          |
 
-Trang chủ giáo viên / phụ huynh: `/onluyenv4/home-teachers` · `/home-parents`
-(khai trong `features/home/home.routes.ts`, đã có `canMatch` theo vai). Khi dựng
-thì thêm `features/home/pages/home/home-teacher/` · `home-parent/` và đổi route đó sang
-`loadComponent`.
+Trang chủ phụ huynh / quản lý / quản trị: `/onluyenv4/home-parents` và các slug
+trong `HOME_SLUGS` (khai trong `features/home/home.routes.ts`, đã có `canMatch`
+theo vai) vẫn là `PlaceholderPage`. Khi dựng thì thêm
+`features/home/pages/home-<vai>/` (mẫu: `home-teacher/`, đã dựng 2026-11-11) và
+đổi route đó sang `loadComponent`.
 
 ## 2. Thư mục và file
 
@@ -66,8 +66,11 @@ Cả bảng ở mục 1.
 ## 7. Test
 
 `e2e/all-pages-health.spec.ts` mở mọi route cấp một đọc từ
-`onluyenv4.routes.ts`. Route con (`self-study/tests/:testId/result`,
-`reports/students/:studentId`) không nằm trong vòng quét.
+`onluyenv4.routes.ts`. Route con (`reports/students/:studentId`,
+`reports/assignments/:assignmentId/grading`) không nằm trong vòng quét.
+Trang có `app-placeholder-page` không bị đòi "nội dung > 100 ký tự" (placeholder
+chỉ ~43 ký tự): bộ rà đòi tên màn (`p` đầu của `ol-empty`) và câu "đang được
+xây dựng". Đổi câu mô tả ở mục 4 thì sửa luôn chuỗi trong bộ rà.
 
 `shared/components/placeholder-page/placeholder-page.spec.ts`: tên màn lấy
 từ `data.title`, thiếu thì về "Đang xây dựng".

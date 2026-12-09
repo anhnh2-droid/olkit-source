@@ -1,10 +1,6 @@
 import { Injectable, signal } from '@angular/core';
-import {
-  PROFILE_USER,
-  STUDY_PACKAGES,
-  type ProfileUser,
-  type StudyPackage,
-} from '../../shared/models/profile-data';
+import { PROFILE_USER, STUDY_PACKAGES } from '../data/profile-data';
+import type { ProfileUser, StudyPackage } from '../../shared/models/profile.types';
 
 /**
  * Trạng thái trang Hồ sơ cá nhân — CHỈ GIỮ TRONG BỘ NHỚ (chưa có API).

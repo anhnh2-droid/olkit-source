@@ -1,6 +1,7 @@
 // Kiểm kê: olkit export gì · docs dùng gì · docs tự vẽ gì
 const fs = require('fs'),
   path = require('path');
+const { fileLib } = require('../olkit-duong.cjs');
 function walk(d, re, out = []) {
   if (!fs.existsSync(d)) return out;
   for (const f of fs.readdirSync(d)) {
@@ -14,12 +15,12 @@ function walk(d, re, out = []) {
 
 // 1. mọi selector ol-* trong lib
 const lib = {};
-for (const f of walk('projects/olkit/src/lib', /\.(component|directive)\.ts$/)) {
+for (const f of fileLib(/\.(component|directive)\.ts$/)) {
   const ts = fs.readFileSync(f, 'utf8');
   const sel = (ts.match(/selector:\s*'([^']+)'/) || [])[1];
   if (!sel) continue;
   lib[sel] = {
-    file: f.replace('projects/olkit/src/lib/', ''),
+    file: f.replace('projects/olkit/', ''),
     la: /\.directive\.ts$/.test(f) ? 'directive' : 'component',
   };
 }

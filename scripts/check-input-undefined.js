@@ -21,6 +21,7 @@
  * dưới đây giữ đúng hai dạng đó — bỏ đi là lần sau lại tin nhầm số 0.
  */
 const fs = require('fs');
+const { fileLib: fileOlkit } = require('./olkit-duong.cjs');
 const path = require('path');
 
 const HAM =
@@ -138,13 +139,13 @@ if (hongB.length) {
 
 // ── Quét thật ──────────────────────────────────────────────────────────────
 const loiA = [];
-const fileLib = duyet('projects/olkit/src/lib', /\.component\.ts$/);
+const fileLib = fileOlkit(/\.component\.ts$/);
 for (const f of fileLib) {
   const ts = fs.readFileSync(f, 'utf8');
   const sel = (ts.match(/selector:\s*'([^']+)'/) || [])[1];
   if (!sel) continue;
   const hit = quetA(ts);
-  if (hit.length) loiA.push({ sel, file: f.replace('projects/olkit/src/lib/', ''), hit });
+  if (hit.length) loiA.push({ sel, file: f.replace('projects/olkit/', ''), hit });
 }
 
 const loiB = [];

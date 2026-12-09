@@ -1,11 +1,11 @@
 # PRD: Làm bài kiểm tra (Màn làm bài — Kết quả — Kết quả chi tiết)
 
-| | |
-| --- | --- |
-| **Tính năng** | Làm bài kiểm tra — học sinh mở đề, làm bài (trắc nghiệm + Đúng/Sai), nộp bài, xem điểm tổng quan rồi xem chi tiết từng câu |
-| **Route** | `/onluyenv4/self-study/tests/:testId/attempt` (làm bài) · `/onluyenv4/self-study/tests/:testId/result` (kết quả) · `/onluyenv4/self-study/tests/:testId/result/detail` (kết quả chi tiết) |
-| **Vai trò** | Học sinh (`student`, `roleGuard`) |
-| **Trạng thái** | Đã xây dựng trên QLSP (flow SC01–SC06). Doc này là PRD mô tả lại tính năng theo **code hiện tại** để dev mới đọc hiểu và làm theo; chỗ nào spec cũ đã lỗi thời thì PRD viết theo code và ghi chú ở §10 |
+|                   |                                                                                                                                                                                                                                                            |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Tính năng**     | Làm bài kiểm tra — học sinh mở đề, làm bài (trắc nghiệm + Đúng/Sai), nộp bài, xem điểm tổng quan rồi xem chi tiết từng câu                                                                                                                                 |
+| **Route**         | `/onluyenv4/self-study/tests/:testId/attempt` (làm bài) · `/onluyenv4/self-study/tests/:testId/result` (kết quả) · `/onluyenv4/self-study/tests/:testId/result/detail` (kết quả chi tiết)                                                                  |
+| **Vai trò**       | Học sinh (`student`, `roleGuard`)                                                                                                                                                                                                                          |
+| **Trạng thái**    | Đã xây dựng trên QLSP (flow SC01–SC06). Doc này là PRD mô tả lại tính năng theo **code hiện tại** để dev mới đọc hiểu và làm theo; chỗ nào spec cũ đã lỗi thời thì PRD viết theo code và ghi chú ở §10                                                     |
 | **Doc liên quan** | Danh sách đề: `tests-listing-feature.md` · Spec gốc theo Stitch: `exam-stitch-spec.md` · Spec tổng quan: `exam-overview-spec.md` · Spec kết quả v2: `exam-result-v2-spec.md` · Tài liệu kỹ thuật: `self-study-tests.md` (§9–§10 tóm tắt các vòng thay đổi) |
 
 ## 1. Bối cảnh & vấn đề
@@ -51,10 +51,10 @@ SC05: nền trời + sóng) + 2 file SVG mascot user gửi 2026-11-27 (`0-5.svg`
 
 ## 3. Đối tượng người dùng
 
-| Người dùng | Nhu cầu chính |
-| --- | --- |
-| Học sinh THPT (người dùng chính) | Làm đề đã chọn, nộp bài, xem điểm, xem lại từng câu để học lại |
-| (Gián tiếp) Giáo viên | Không dùng flow này — đề của giáo viên nằm ở route riêng `/assessments` |
+| Người dùng                       | Nhu cầu chính                                                           |
+| -------------------------------- | ----------------------------------------------------------------------- |
+| Học sinh THPT (người dùng chính) | Làm đề đã chọn, nộp bài, xem điểm, xem lại từng câu để học lại          |
+| (Gián tiếp) Giáo viên            | Không dùng flow này — đề của giáo viên nằm ở route riêng `/assessments` |
 
 **Lối vào flow:**
 
@@ -116,6 +116,7 @@ SC05: nền trời + sóng) + 2 file SVG mascot user gửi 2026-11-27 (`0-5.svg`
   `#4A5565`. (Quy tắc #1 từng ghi "đếm lùi dần" — user đổi thành "đếm
   ngược" 2026-11-25. Quy tắc #5 từng là luật khóa nộp 2/3 — đã đổi theo
   quyết định bỏ luật khóa, xem FR-02.9.)
+
 - FR-01.5. Footer: "Thoát" (secondary — đóng modal, chưa tính giờ, ở lại
   danh sách) + "Bắt đầu" (primary — vào màn làm bài, bắt đầu tính giờ).
   Nút đóng X của `ol-modal` là X thường hardcode của thư viện (xem §11.1).
@@ -187,11 +188,11 @@ Route `tests/:testId/attempt`. Khung thi `chrome: 'exam'`.
 - Pill câu 32×32 (`ol-button [pill]="true"`, ép `h-8!` thắng `h-9` của
   `size="sm"`): **đã làm = nền đặc brand-700, chữ trắng**; chưa làm = nền
   trắng, viền `outline-variant`; **đang xem = `ring-2 ring-brand-700
-  ring-offset-2`** (ring đặt lên nút trong `[&>button]`, không đặt lên
+ring-offset-2`** (ring đặt lên nút trong `[&>button]`, không đặt lên
   host — host vuông sẽ vẽ viền vuông); **đã đánh dấu = chấm vàng 10px
   `#FFC022` + `ring-2 ring-white`** ở góc trên-phải pill.
 - Nút "Mở rộng": thay dải thu gọn bằng sheet lưới theo phần (`max-h
-  368px`, cuộn dọc): mỗi phần một khối (nhãn phần + pill xếp nhiều hàng,
+368px`, cuộn dọc): mỗi phần một khối (nhãn phần + pill xếp nhiều hàng,
   cùng trạng thái pill như dải thu gọn). Đề 1 phần: sheet không có nhãn
   phần. Bấm "Thu gọn" trở lại dải 1 hàng.
 - Nút "Nộp bài" **chỉ có ở header** — footer không có nút nộp.
@@ -254,7 +255,7 @@ xem §10.3).
   chưa có tên) + spacer phải. Bấm "Thoát" → danh sách đề
   (`/onluyenv4/self-study/tests`).
 - Nền trời + sóng: lớp nền fixed (gradient xanh nhạt `#dbe6ff → #e3eaff →
-  #f5f8ff → #e9f0ff`, orbs, mây trôi, chấm + tia sáng ✦ `#ffc022`) +
+#f5f8ff → #e9f0ff`, orbs, mây trôi, chấm + tia sáng ✦ `#ffc022`) +
   sóng SVG 2 lớp fixed ở đáy viewport, cao 220px, `pointer-events-none`.
   Nền đứng yên khi cuộn; sóng không chặn nút (kể cả nút sticky đáy ở
   mobile).
@@ -278,12 +279,12 @@ xem §10.3).
 - Câu động viên theo điểm số (tính 1 lần mỗi lần xem, ổn định trong một
   lượt xem):
 
-  | Điểm | Câu nói |
-  | --- | --- |
-  | 0 – < 5 | "Hãy ôn tập thêm và thử lại bạn nhé!" |
-  | 5 – < 7 | "Hãy cố gắng thêm chút nhé!" |
-  | 7 – < 9 | "Giỏi quá, giữ vững phong độ nhé!" |
-  | 9 – 10 | **Ngẫu nhiên** 1 trong 2 câu: "Tuyệt vời, giỏi quá!" / "Xuất sắc, quá giỏi luôn!" |
+  | Điểm    | Câu nói                                                                           |
+  | ------- | --------------------------------------------------------------------------------- |
+  | 0 – < 5 | "Hãy ôn tập thêm và thử lại bạn nhé!"                                             |
+  | 5 – < 7 | "Hãy cố gắng thêm chút nhé!"                                                      |
+  | 7 – < 9 | "Giỏi quá, giữ vững phong độ nhé!"                                                |
+  | 9 – 10  | **Ngẫu nhiên** 1 trong 2 câu: "Tuyệt vời, giỏi quá!" / "Xuất sắc, quá giỏi luôn!" |
 
   (Quy tắc cũ 3 mức <5 / 5–<8 / ≥8 trong `exam-stitch-spec.md` Q17 đã
   **lỗi thời**, thay bằng bảng này 2026-11-27.)
@@ -294,16 +295,17 @@ xem §10.3).
   (Baloo 2, 22px, `#5b6386`) bên trái; điểm **48px, weight 800** bên phải,
   dạng `X / 10`, **màu theo mốc**:
 
-  | Điểm | Màu |
-  | --- | --- |
-  | ≥ 8 | xanh lá `#007a55` |
+  | Điểm  | Màu                  |
+  | ----- | -------------------- |
+  | ≥ 8   | xanh lá `#007a55`    |
   | ≥ 6,5 | xanh dương `#2b4182` |
-  | ≥ 5 | vàng `#b87a00` |
-  | < 5 | đỏ `#ec003f` |
+  | ≥ 5   | vàng `#b87a00`       |
+  | < 5   | đỏ `#ec003f`         |
 
   Format `toLocaleString("vi-VN", { maximumFractionDigits: 2 })` — dấu
   phẩy, tối đa 2 thập phân, **không giữ số 0 cuối** ("8", "6,5", "5,83").
   Điểm đếm tăng (count-up) 1000ms khi mở màn.
+
 - 4 ô thống kê pastel (bo 20px, bóng dưới 4px theo màu ô): **Câu đúng**
   (xanh lá `#22c55e`/`#15803d`/`#e8f8ee`/`#d2f0dd`) · **Câu sai** (đỏ
   `#f0525a`/`#e0303a`/`#fde9ec`/`#f8d3d9`) · **Bỏ qua** (vàng `#f6b324`/
@@ -374,7 +376,7 @@ nội dung 9 cột.
   `size="sm"`): đúng = nền xanh đặc `#007A55` chữ trắng · sai = nền đỏ đặc
   `#EC003F` chữ trắng · chưa làm = nền xám chữ phụ, viền `outline-variant`.
   **Đang xem = ring trên nút trong** (`[&>button]:ring-2
-  [&>button]:ring-brand-700 [&>button]:ring-offset-2` — ring đặt lên host
+[&>button]:ring-brand-700 [&>button]:ring-offset-2` — ring đặt lên host
   vuông sẽ vẽ viền vuông, đã bắt lỗi bằng mắt 2026-11-25).
   **Đã đánh dấu = chấm vàng 10px `bg-warning` + `ring-2 ring-white`** ở góc
   trên-phải ô. Bấm ô → cuộn tới câu đó (scroll-spy, xem FR-06.3).
@@ -427,7 +429,7 @@ nội dung 9 cột.
   đang xem (ring) × đã lưu (chấm vàng) — tức các tổ hợp correct,
   wrong, correct-current, wrong-current, correct-saved, wrong-saved.
   **"Đã lưu" = câu đã đánh dấu (flag) lúc làm bài** (`TestResult.
-  flaggedStepIds` lấy từ `session.flags` trong `buildResult`).
+flaggedStepIds` lấy từ `session.flags` trong `buildResult`).
 
 #### 5.6.4. Thẻ tóm tắt mobile (FR-06.4)
 
@@ -527,11 +529,11 @@ nội dung 9 cột.
 
 ### 6.3. Responsive
 
-| Cửa sổ | Làm bài | Kết quả | Chi tiết |
-| --- | --- | --- | --- |
-| 390px | Header chỉ back + đồng hồ (căn giữa) + Nộp bài; hàng 2 ẩn; câu 1 cột; footer cuộn ngang | 4 box 2×2; bảng cuộn ngang trong thẻ (tràn 0px); nút sticky đáy | Sidebar ẩn → thẻ tóm tắt + "Xem thống kê"; chip lọc cuộn ngang; thẻ câu 1 cột |
-| 768px | Header đủ 2 hàng (chip email ẩn < lg); câu 1 cột | 4 box 2×2 | Sidebar ẩn dưới `lg` (1024px); nội dung 1 cột |
-| 1440px | Đủ header + footer; nội dung `max-w-896` | 4 box 1 hàng; thẻ 760px | Sidebar 3 cột + nội dung 9 cột (`max-w-[1440px]`) |
+| Cửa sổ | Làm bài                                                                                 | Kết quả                                                         | Chi tiết                                                                      |
+| ------ | --------------------------------------------------------------------------------------- | --------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| 390px  | Header chỉ back + đồng hồ (căn giữa) + Nộp bài; hàng 2 ẩn; câu 1 cột; footer cuộn ngang | 4 box 2×2; bảng cuộn ngang trong thẻ (tràn 0px); nút sticky đáy | Sidebar ẩn → thẻ tóm tắt + "Xem thống kê"; chip lọc cuộn ngang; thẻ câu 1 cột |
+| 768px  | Header đủ 2 hàng (chip email ẩn < lg); câu 1 cột                                        | 4 box 2×2                                                       | Sidebar ẩn dưới `lg` (1024px); nội dung 1 cột                                 |
+| 1440px | Đủ header + footer; nội dung `max-w-896`                                                | 4 box 1 hàng; thẻ 760px                                         | Sidebar 3 cột + nội dung 9 cột (`max-w-[1440px]`)                             |
 
 Ngưỡng theo **cửa sổ** cho 3 màn này (khác trang danh sách dùng ngưỡng khối
 `@container`). Tràn ngang **0px** ở 390/768/1440 (đã đo QE các vòng).
@@ -561,42 +563,59 @@ Ngưỡng theo **cửa sổ** cho 3 màn này (khác trang danh sách dùng ngư
 
 ```ts
 interface QuestionDetail {
-  stepId: string; stepIndex: number; totalStep: number;
-  numberQuestion: number;            // mã câu "#13531556…"
-  question: string;                  // HTML nội dung câu
+  stepId: string;
+  stepIndex: number;
+  totalStep: number;
+  numberQuestion: number; // mã câu "#13531556…"
+  question: string; // HTML nội dung câu
   typeAnswer: 'multipleChoice' | 'trueFalse';
   options: { id: string; content: string; correct?: boolean }[];
-  userOptionId?: string;             // đáp án đã chọn (MCQ)
+  userOptionId?: string; // đáp án đã chọn (MCQ)
   userAnswer?: Record<string, boolean>; // lựa chọn từng ý (TF)
-  correctOptionId?: string;          // CHỈ có ở snapshot kết quả — không trả về lúc làm bài
-  explanation?: string;              // lời giải; câu 6 = undefined (không có giải thích)
-  points: number;                    // điểm tối đa của câu (2)
-  earnedPoints?: number;             // điểm đạt được (chỉ ở snapshot kết quả)
-  sectionId: string; sectionName: string;
+  correctOptionId?: string; // CHỈ có ở snapshot kết quả — không trả về lúc làm bài
+  explanation?: string; // lời giải; câu 6 = undefined (không có giải thích)
+  points: number; // điểm tối đa của câu (2)
+  earnedPoints?: number; // điểm đạt được (chỉ ở snapshot kết quả)
+  sectionId: string;
+  sectionName: string;
 }
 
 interface TestResult {
-  testId: string; title: string;
-  sections: { id: string; name: string; correct: number; total: number;
-              earnedPoints: number; totalPoints: number }[];
-  correct: number; total: number;
-  earnedPoints: number; totalPoints: number;
-  flaggedStepIds: string[];          // câu đã đánh dấu lúc làm bài
-  startedAt: number; submittedAt: number;
+  testId: string;
+  title: string;
+  sections: {
+    id: string;
+    name: string;
+    correct: number;
+    total: number;
+    earnedPoints: number;
+    totalPoints: number;
+  }[];
+  correct: number;
+  total: number;
+  earnedPoints: number;
+  totalPoints: number;
+  flaggedStepIds: string[]; // câu đã đánh dấu lúc làm bài
+  startedAt: number;
+  submittedAt: number;
 }
 
 type ReviewCellStatus = 'correct' | 'wrong' | 'unanswered';
-interface ReviewCell { stepId: string; number: number;
-  status: ReviewCellStatus; saved: boolean; }
+interface ReviewCell {
+  stepId: string;
+  number: number;
+  status: ReviewCellStatus;
+  saved: boolean;
+}
 ```
 
 ### 7.2. Dữ liệu mẫu (mock, trong bộ nhớ — chưa có API)
 
-| Đề | Mã | Dạng | Thời lượng | Ghi chú |
-| --- | --- | --- | --- | --- |
-| Đề kiểm tra cuối học kì 1 - THPT Nguyễn Khuyến - TP. Hồ Chí Minh năm 25-26 | `TOANTHPT-1` | 2 phần, **24 câu** (Phần 1: 22 MCQ · Phần 2: 2 Đúng/Sai) | 60 phút | Đề chính để verify flow 2 phần; sinh bởi `test-builder.ts` (index 1) |
-| Đề kiểm tra 15 phút - THPT Nguyễn Khuyến - An Giang năm 25-26 | `TOANTHPT-2` | 1 phần, **10 MCQ** | 15 phút | Đề mẫu 1 phần (`oneSectionTest` trong `tests.json`) — verify quy tắc FR-07.1 |
-| Đề sinh index 3 | `TOANTHPT-3` | Như đề sinh thường | 120 phút | Dùng để demo trạng thái rỗng "Chưa có kết quả" (chưa nộp) |
+| Đề                                                                         | Mã           | Dạng                                                     | Thời lượng | Ghi chú                                                                      |
+| -------------------------------------------------------------------------- | ------------ | -------------------------------------------------------- | ---------- | ---------------------------------------------------------------------------- |
+| Đề kiểm tra cuối học kì 1 - THPT Nguyễn Khuyến - TP. Hồ Chí Minh năm 25-26 | `TOANTHPT-1` | 2 phần, **24 câu** (Phần 1: 22 MCQ · Phần 2: 2 Đúng/Sai) | 60 phút    | Đề chính để verify flow 2 phần; sinh bởi `test-builder.ts` (index 1)         |
+| Đề kiểm tra 15 phút - THPT Nguyễn Khuyến - An Giang năm 25-26              | `TOANTHPT-2` | 1 phần, **10 MCQ**                                       | 15 phút    | Đề mẫu 1 phần (`oneSectionTest` trong `tests.json`) — verify quy tắc FR-07.1 |
+| Đề sinh index 3                                                            | `TOANTHPT-3` | Như đề sinh thường                                       | 120 phút   | Dùng để demo trạng thái rỗng "Chưa có kết quả" (chưa nộp)                    |
 
 - 24 câu hỏi mẫu dùng chung mọi đề (`tests.json: questions[]`): 22 MCQ A–D
   (Phần 1) + 2 Đúng/Sai, mỗi câu 4 ý a–d (Phần 2). Lời giải tự tạo khớp nội
@@ -652,103 +671,103 @@ interface ReviewCell { stepId: string; number: number;
 ### SC01 — Modal hướng dẫn
 
 - [ ] Modal 672px (size base), lề 20px cả 3 vùng, 5 quy tắc nguyên văn
-  (quy tắc #1 "đếm ngược", #5 "nộp bất cứ lúc nào"), mascot
-  `guide-mascot.svg` 160px bên phải desktop / lên trước ở mobile, không
-  có thẻ thông tin đề.
+      (quy tắc #1 "đếm ngược", #5 "nộp bất cứ lúc nào"), mascot
+      `guide-mascot.svg` 160px bên phải desktop / lên trước ở mobile, không
+      có thẻ thông tin đề.
 - [ ] "Thoát" đóng modal, chưa tính giờ; "Bắt đầu" vào màn làm bài.
 - [ ] Đề đang làm / "Làm tiếp" không mở modal.
 
 ### SC02 — Màn làm bài
 
 - [ ] Header 2 hàng đúng bố cục (hàng 1: back + hs1 + chip email; hàng 2:
-  môn semibold | tên đề, không ngày thi; phải: đồng hồ chữ trơn →
-  fullscreen → Nộp bài cuối cùng; không pill "Đang trực tuyến"); đồng hồ
-  không đổi màu khi sắp hết giờ.
+      môn semibold | tên đề, không ngày thi; phải: đồng hồ chữ trơn →
+      fullscreen → Nộp bài cuối cùng; không pill "Đang trực tuyến"); đồng hồ
+      không đổi màu khi sắp hết giờ.
 - [ ] Mobile 390: header chỉ back + đồng hồ (căn giữa) + Nộp bài; hàng 2 ẩn.
 - [ ] Tất cả câu xếp dọc 1 trang; watermark "hs1" mờ 0.05, không chặn bấm.
 - [ ] Nhãn phần + caption cùng 1 dòng; đề 1 phần ẩn pill, giữ caption.
 - [ ] Thẻ câu: "Câu N (X điểm)" điểm đỏ; "Báo lỗi" mở modal; bookmark
-  "Đánh dấu"/"Đã đánh dấu"; trạng thái "Đã lưu"/"Đang lưu…" đúng lúc.
+      "Đánh dấu"/"Đã đánh dấu"; trạng thái "Đã lưu"/"Đang lưu…" đúng lúc.
 - [ ] TF: pill Đúng/Sai từng ý chọn được; chưa đủ ý hiện "Còn N ý chưa chọn".
 - [ ] Footer: pill đã làm nền đặc brand-700; đang xem có ring; đã đánh dấu
-  có chấm vàng; nhãn phần bấm được (cuộn tới câu đầu phần); "Mở rộng" mở
-  sheet theo phần (max-h 368px), "Thu gọn" trở lại; đề 1 phần không nhãn phần.
+      có chấm vàng; nhãn phần bấm được (cuộn tới câu đầu phần); "Mở rộng" mở
+      sheet theo phần (max-h 368px), "Thu gọn" trở lại; đề 1 phần không nhãn phần.
 - [ ] Rời trang chưa nộp → modal "Rời khỏi bài làm?" đúng chữ/nút; "Ở lại
-  làm bài" tiếp tục, "Rời đi" thoát (đồng hồ chạy tiếp).
+      làm bài" tiếp tục, "Rời đi" thoát (đồng hồ chạy tiếp).
 
 ### SC03 + SC04 — Nộp bài & hết giờ
 
 - [ ] Pop-up nộp: 672px, lề 20px, mascot chim, 3 hàng số liệu cộng khớp,
-  "Số câu chưa làm" số đỏ; "Tiếp tục làm bài" đóng, "Nộp bài" nộp thật.
+      "Số câu chưa làm" số đỏ; "Tiếp tục làm bài" đóng, "Nộp bài" nộp thật.
 - [ ] Nộp được bất cứ lúc nào (không còn khóa 2/3); nộp tay → toast "Bài
-  thi đã nộp thành công." → màn kết quả.
+      thi đã nộp thành công." → màn kết quả.
 - [ ] Hết giờ tự nộp, không hỏi → toast "Đã hết giờ, bài đã được nộp." →
-  màn kết quả.
+      màn kết quả.
 
 ### SC05 — Màn kết quả
 
 - [ ] Topbar trong suốt, không sticky; "Thoát" về danh sách; tên đề căn giữa.
 - [ ] Nền trời + sóng 220px đầy đủ; thẻ trắng 760px bo 32px; mascot trồi
-  lên khỏi đỉnh thẻ.
+      lên khỏi đỉnh thẻ.
 - [ ] Mascot theo điểm: < 5 cú buồn (`0-5.svg`), ≥ 5 cú reo hò (`9-10.svg`).
 - [ ] Câu động viên đúng 4 mức (0–<5 / 5–<7 / 7–<9 / 9–10 ngẫu nhiên 1
-  trong 2 câu).
+      trong 2 câu).
 - [ ] Điểm 48px đúng màu theo mốc (≥8 xanh lá · ≥6,5 xanh dương · ≥5 vàng ·
-  <5 đỏ); format vi-VN không giữ số 0 cuối; count-up 1000ms.
+      <5 đỏ); format vi-VN không giữ số 0 cuối; count-up 1000ms.
 - [ ] 4 box pastel đúng nhãn (Câu đúng / Câu sai / Bỏ qua / Thời gian),
-  2×2 ở 390/768, 4 ô ở 1440.
+      2×2 ở 390/768, 4 ô ở 1440.
 - [ ] Bảng chỉ khi đề nhiều phần; cột Phần thi | Đúng | Sai | Bỏ qua (không
-  cột Tổng số câu, không cột Điểm); chỉ số "x/y" ở cuối thanh.
+      cột Tổng số câu, không cột Điểm); chỉ số "x/y" ở cuối thanh.
 - [ ] Confetti canvas chỉ khi ≥ 8 điểm; < 5 = 0 mảnh canvas.
 - [ ] "Xem chi tiết" → chi tiết; "Làm lại" → modal xác nhận → modal hướng
-  dẫn → làm lại; "Thoát" → danh sách.
+      dẫn → làm lại; "Thoát" → danh sách.
 - [ ] Chưa nộp vào thẳng → "Chưa có kết quả" + đường về danh sách.
 - [ ] Reduced-motion: không confetti, không animation, số gán thẳng.
 
 ### SC06 — Màn chi tiết
 
 - [ ] Không có footer; sidebar có lưới câu hỏi theo phần; không thanh theo
-  phần, không legend, không link in.
+      phần, không legend, không link in.
 - [ ] Sidebar: Điểm tổng 48px; đủ 7 mục thống kê đúng thứ tự; số câu đúng
-  mỗi phần màu xanh dạng "14/22" cùng hàng tên phần; đề 1 phần ẩn hàng
-  tiêu đề nhóm.
+      mỗi phần màu xanh dạng "14/22" cùng hàng tên phần; đề 1 phần ẩn hàng
+      tiêu đề nhóm.
 - [ ] Ô sidebar: đúng xanh / sai đỏ / chưa làm xám; đang xem có ring tròn
-  (không ring vuông); đã đánh dấu có chấm vàng; bấm ô cuộn đúng câu (kể cả
-  ô cuối).
+      (không ring vuông); đã đánh dấu có chấm vàng; bấm ô cuộn đúng câu (kể cả
+      ô cuối).
 - [ ] Chip lọc đủ 5 chip + số lượng thật; bấm chip lọc đúng thẻ câu +
-  làm mờ ô sidebar không khớp (opacity-40).
+      làm mờ ô sidebar không khớp (opacity-40).
 - [ ] Thẻ câu: icon trạng thái + "Câu N #… (Điểm số: x/y)" đúng màu F3
-  (đủ = xanh, 0 = đỏ, một phần = màu chữ mặc định), không dấu "|"; badge
-  "Đã đánh dấu" chỉ khi câu đã flag; "✦ Giải đáp" ẩn khi câu 6 (không lời
-  giải); TF review đúng 3 trạng thái pill; đúng một phần tính là "sai".
+      (đủ = xanh, 0 = đỏ, một phần = màu chữ mặc định), không dấu "|"; badge
+      "Đã đánh dấu" chỉ khi câu đã flag; "✦ Giải đáp" ẩn khi câu 6 (không lời
+      giải); TF review đúng 3 trạng thái pill; đúng một phần tính là "sai".
 - [ ] Mobile: thẻ tóm tắt + "Xem thống kê" bật/tắt sidebar; chip lọc cuộn
-  ngang.
+      ngang.
 - [ ] "Quay lại" về màn tổng quan; vào thẳng khi chưa nộp → "Chưa có kết
-  quả".
+      quả".
 - [ ] Responsive 390/768/1440: tràn ngang 0px, 0 lỗi console.
 
 ## 10. Rủi ro & lệch đã biết
 
 ### 10.1. Spec cũ đã lỗi thời — PRD này viết theo code (đối chiếu 2026-11-30)
 
-| # | Spec cũ ghi | Code hiện tại (PRD viết theo) |
-| --- | --- | --- |
-| R1 | `exam-stitch-spec.md` §4/§8: khóa nộp 2/3 + toast vàng nộp sớm "Bạn có thể nộp bài sau … nữa." | **Đã bỏ 2026-11-25**: nộp bất cứ lúc nào; toast nộp sớm đã gỡ; helper luật 2/3 trong `countdown.ts` đã gỡ |
-| R2 | `exam-stitch-spec.md` §3 quy tắc #1 "đếm lùi dần" | "…sẽ được **đếm ngược** cho đến khi kết thúc." (user đổi 2026-11-25) |
-| R3 | `exam-stitch-spec.md` §8: toast nộp tay "Đã nộp bài." | Toast nộp tay là **"Bài thi đã nộp thành công."** (`test-player.ts:348`); toast hết giờ "Đã hết giờ, bài đã được nộp." giữ nguyên |
-| R4 | `exam-stitch-spec.md` §5/§6: SC03 chỉ hiện khi "đã qua mốc 2/3" | SC03 hiện khi bấm "Nộp bài" bất cứ lúc nào (chưa hết giờ); chỉ hết giờ mới không mở pop-up |
-| R5 | `exam-stitch-spec.md` §6: SC05 biến thể pháo hoa + căn giữa dọc, 4 thẻ Duolingo, bảng có cột Điểm "2/44", câu động viên 3 mức (<5 / 5–<8 / ≥8), mascot `happy.svg` + vòng tròn trắng | **Thiết kế lại 2026-11-26/27 theo file user gửi**: nền trời + sóng, thẻ trắng 760px, 4 box pastel, bảng 3 cột (không cột Điểm/Tổng số câu), mascot 2 SVG theo điểm, câu động viên 4 mức (9–10 random), confetti canvas chỉ ≥8; vòng tròn trắng sau mascot đã bỏ; canvas cú vẫy tay đã xóa |
-| R6 | `exam-stitch-spec.md` §7: sidebar có "Tổng điểm đạt 3.5/48", "Tổng số câu", thanh tỉ lệ đúng/sai, legend, 3 link in; chip lọc nhãn "Chưa làm"; số phần dạng điểm "2/44" | Sidebar 7 mục (bỏ "Tổng số câu"/"Tổng điểm đạt", thêm "Số câu bỏ qua"); bỏ thanh theo phần, legend, link in; chip lọc nhãn **"Bỏ qua"**; số phần = **số câu đúng** dạng "14/22" màu xanh |
-| R7 | `exam-overview-spec.md` §4/§5: màn tổng quan chip "Bỏ qua (⊖ xám)", bảng có cột Điểm + thanh progress màu brand; chi tiết **có footer 6 trạng thái** | Tổng quan đã thiết kế lại (§5.5); chi tiết **không còn footer** (Stitch Q1) — chỉ lưới sidebar; 6 trạng thái ô (correct/wrong × current × saved) hiện thể hiện ở **ô sidebar**, và `question-navigator` có input review `[review]` nhưng **hiện không nơi nào dùng** (xem §11.8) |
-| R8 | `exam-result-v2-spec.md` §1: sidebar có legend + 3 link in (bấm → toast "Chưa hỗ trợ in") | Legend + link in đã bỏ 2026-11-23 theo Stitch; không còn toast in |
-| R9 | `self-study-tests.md` §1: route `result` = "màn kết quả v2"; §5: "Modal Làm bài cỡ lớn 896px"; §7: modal "cỡ base 672px" | Route `result` = **màn tổng quan** (SC05), chi tiết ở `result/detail`; modal hướng dẫn chốt **base 672px** (2026-11-23, thu từ lg 896px) — §5 của doc đó còn ghi quyết định cũ 2026-11-16 |
-| R10 | `exam-check-spec.md` §3c đề xuất: bảng SC05 bỏ cột Điểm + thêm cột "Tổng số câu" | User chốt bảng **3 cột Phần thi \| Đúng \| Sai \| Bỏ qua** (không cột Tổng số câu) 2026-11-26; chỉ số "x/y" đặt cuối thanh trong ô "Phần thi" |
-| R11 | `exam-check-spec.md` §3a đề xuất bỏ toast nộp tay | User chốt **giữ** toast nộp tay, chữ "Bài thi đã nộp thành công." (2026-11-25) |
+| #   | Spec cũ ghi                                                                                                                                                                          | Code hiện tại (PRD viết theo)                                                                                                                                                                                                                                                             |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| R1  | `exam-stitch-spec.md` §4/§8: khóa nộp 2/3 + toast vàng nộp sớm "Bạn có thể nộp bài sau … nữa."                                                                                       | **Đã bỏ 2026-11-25**: nộp bất cứ lúc nào; toast nộp sớm đã gỡ; helper luật 2/3 trong `countdown.ts` đã gỡ                                                                                                                                                                                 |
+| R2  | `exam-stitch-spec.md` §3 quy tắc #1 "đếm lùi dần"                                                                                                                                    | "…sẽ được **đếm ngược** cho đến khi kết thúc." (user đổi 2026-11-25)                                                                                                                                                                                                                      |
+| R3  | `exam-stitch-spec.md` §8: toast nộp tay "Đã nộp bài."                                                                                                                                | Toast nộp tay là **"Bài thi đã nộp thành công."** (`test-player.ts:348`); toast hết giờ "Đã hết giờ, bài đã được nộp." giữ nguyên                                                                                                                                                         |
+| R4  | `exam-stitch-spec.md` §5/§6: SC03 chỉ hiện khi "đã qua mốc 2/3"                                                                                                                      | SC03 hiện khi bấm "Nộp bài" bất cứ lúc nào (chưa hết giờ); chỉ hết giờ mới không mở pop-up                                                                                                                                                                                                |
+| R5  | `exam-stitch-spec.md` §6: SC05 biến thể pháo hoa + căn giữa dọc, 4 thẻ Duolingo, bảng có cột Điểm "2/44", câu động viên 3 mức (<5 / 5–<8 / ≥8), mascot `happy.svg` + vòng tròn trắng | **Thiết kế lại 2026-11-26/27 theo file user gửi**: nền trời + sóng, thẻ trắng 760px, 4 box pastel, bảng 3 cột (không cột Điểm/Tổng số câu), mascot 2 SVG theo điểm, câu động viên 4 mức (9–10 random), confetti canvas chỉ ≥8; vòng tròn trắng sau mascot đã bỏ; canvas cú vẫy tay đã xóa |
+| R6  | `exam-stitch-spec.md` §7: sidebar có "Tổng điểm đạt 3.5/48", "Tổng số câu", thanh tỉ lệ đúng/sai, legend, 3 link in; chip lọc nhãn "Chưa làm"; số phần dạng điểm "2/44"              | Sidebar 7 mục (bỏ "Tổng số câu"/"Tổng điểm đạt", thêm "Số câu bỏ qua"); bỏ thanh theo phần, legend, link in; chip lọc nhãn **"Bỏ qua"**; số phần = **số câu đúng** dạng "14/22" màu xanh                                                                                                  |
+| R7  | `exam-overview-spec.md` §4/§5: màn tổng quan chip "Bỏ qua (⊖ xám)", bảng có cột Điểm + thanh progress màu brand; chi tiết **có footer 6 trạng thái**                                 | Tổng quan đã thiết kế lại (§5.5); chi tiết **không còn footer** (Stitch Q1) — chỉ lưới sidebar; 6 trạng thái ô (correct/wrong × current × saved) hiện thể hiện ở **ô sidebar**, và `question-navigator` có input review `[review]` nhưng **hiện không nơi nào dùng** (xem §11.8)          |
+| R8  | `exam-result-v2-spec.md` §1: sidebar có legend + 3 link in (bấm → toast "Chưa hỗ trợ in")                                                                                            | Legend + link in đã bỏ 2026-11-23 theo Stitch; không còn toast in                                                                                                                                                                                                                         |
+| R9  | `self-study-tests.md` §1: route `result` = "màn kết quả v2"; §5: "Modal Làm bài cỡ lớn 896px"; §7: modal "cỡ base 672px"                                                             | Route `result` = **màn tổng quan** (SC05), chi tiết ở `result/detail`; modal hướng dẫn chốt **base 672px** (2026-11-23, thu từ lg 896px) — §5 của doc đó còn ghi quyết định cũ 2026-11-16                                                                                                 |
+| R10 | `exam-check-spec.md` §3c đề xuất: bảng SC05 bỏ cột Điểm + thêm cột "Tổng số câu"                                                                                                     | User chốt bảng **3 cột Phần thi \| Đúng \| Sai \| Bỏ qua** (không cột Tổng số câu) 2026-11-26; chỉ số "x/y" đặt cuối thanh trong ô "Phần thi"                                                                                                                                             |
+| R11 | `exam-check-spec.md` §3a đề xuất bỏ toast nộp tay                                                                                                                                    | User chốt **giữ** toast nộp tay, chữ "Bài thi đã nộp thành công." (2026-11-25)                                                                                                                                                                                                            |
 
 ### 10.2. Lệch đã biết khác
 
 - L1. Mascot 5 trạng thái WebP (`result-mascot-{sad,smile,happy,excited,
-  celebrate}.webp`) còn nằm trong `src/assets/images/onluyenv4/` nhưng
+celebrate}.webp`) còn nằm trong `src/assets/images/onluyenv4/` nhưng
   **không còn chỗ nào dùng** (đã bị thay 2 lần: 5 mức → 2 SVG theo điểm).
 - L2. Đề 1 phần: caption hướng dẫn ở màn làm bài sau khi bỏ pill bắt đầu ở
   x=0 (sát mép trái) ở 768px — layout có sẵn từ trước, user chưa chốt có

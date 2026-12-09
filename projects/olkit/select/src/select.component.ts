@@ -166,9 +166,12 @@ function isEmptyValue(v: unknown): boolean {
       multi: true,
     },
     provideOlIcons({
-      'close': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg>',
-      'chevron-down': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m6 9l6 6l6-6"/></svg>',
-      'magnifier': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="m20 20l-3-3"/></svg>',
+      close:
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg>',
+      'chevron-down':
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m6 9l6 6l6-6"/></svg>',
+      magnifier:
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="m20 20l-3-3"/></svg>',
       mynaui_select_multiple,
       mynaui_select_multiple_solid,
     }),
@@ -509,16 +512,11 @@ export class OlSelect implements ControlValueAccessor {
   private hengio: ReturnType<typeof setTimeout> | null = null;
 
   constructor() {
-
-
     // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
-
 
     this.destroyRef = inject(DestroyRef);
 
-
     this.elementRef = inject(ElementRef);
-
 
     this.overlayContainer = inject(OlOverlayContainer);
     /**
@@ -1134,13 +1132,13 @@ export class OlSelect implements ControlValueAccessor {
    * kéo về combobox là cướp focus.
    */
   private closeAfterPick(): void {
-    const doc = (this.elementRef.nativeElement as HTMLElement).ownerDocument;
-    const active = doc?.activeElement ?? null;
+    const ownerDocument = (this.elementRef.nativeElement as HTMLElement).ownerDocument;
+    const active = ownerDocument?.activeElement ?? null;
     const comboEl = this.combobox()?.nativeElement;
     const panelEl = this.panel()?.nativeElement;
     const focusLost =
       !active ||
-      active === doc.body ||
+      active === ownerDocument.body ||
       (!!panelEl && panelEl.contains(active)) ||
       (!!comboEl && comboEl !== active && comboEl.contains(active));
 

@@ -68,7 +68,11 @@
         Thông báo nằm TRONG dropdown, không phải nút chết ở ngoài.
         `appendTo="body"` mặc định nên panel thoát khỏi `overflow` của header.
       -->
-    <ol-dropdown placement="bottom-end" menuClass="w-[26rem] max-w-[calc(100vw-2rem)] !rounded-lg mt-2" [(isOpen)]="notifOpen">
+    <ol-dropdown
+      placement="bottom-end"
+      menuClass="w-[26rem] max-w-[calc(100vw-2rem)] !rounded-lg mt-2"
+      [(isOpen)]="notifOpen"
+    >
       <button
         trigger
         type="button"
@@ -136,7 +140,9 @@
 
         @if (notifications().length > 0) {
           <div class="flex justify-center pt-3">
-            <ol-button color="secondary" (btnClick)="notifOpen.set(false)">Xem tất cả thông báo</ol-button>
+            <ol-button color="secondary" (btnClick)="notifOpen.set(false)"
+              >Xem tất cả thông báo</ol-button
+            >
           </div>
         }
       </div>
@@ -164,7 +170,10 @@
                 tin thẳng cột nhau.
               -->
               @if (!n.isRead) {
-                <span class="mt-1 size-2 shrink-0 rounded-full bg-[#3444E3]" aria-hidden="true"></span>
+                <span
+                  class="mt-1 size-2 shrink-0 rounded-full bg-[#3444E3]"
+                  aria-hidden="true"
+                ></span>
               } @else {
                 <span class="mt-1 size-2 shrink-0" aria-hidden="true"></span>
               }
@@ -179,4 +188,3 @@
     </ol-dropdown>
   </ng-template>
 </ol-app-header>
-

@@ -42,7 +42,7 @@ const FIGMA_ICON = { xs: 32, sm: 36, base: 40, l: 44, xl: 48 };
 /** Bo góc mọi cỡ, mọi màu (px). `pill` là trục riêng, không tính ở đây. */
 const FIGMA_BO_GOC = 12;
 
-const NGUON = 'projects/olkit/src/lib/button/button.component.ts';
+const NGUON = 'projects/olkit/button/src/button.component.ts';
 
 /** Class Tailwind -> px. 1 đơn vị = 4px; trả `null` nếu không phải thang số. */
 function sangPx(cls) {

@@ -55,7 +55,7 @@ function findFiles(dir, extensions, fileList = []) {
     const stat = fs.statSync(fullPath);
     if (stat.isDirectory()) {
       findFiles(fullPath, extensions, fileList);
-    } else if (extensions.some(ext => file.endsWith(ext))) {
+    } else if (extensions.some((ext) => file.endsWith(ext))) {
       fileList.push(fullPath);
     }
   }
@@ -111,9 +111,23 @@ function isValidIconName(name) {
 
 // Core icons that don't need manual bundle import
 const CORE_ICONS = new Set([
-  'chevron-down', 'chevron-up', 'chevron-left', 'chevron-right',
-  'check', 'close', 'x', 'plus', 'minus', 'search', 'list',
-  'eye', 'eye-closed', 'copy', 'info', 'alert', 'warning',
+  'chevron-down',
+  'chevron-up',
+  'chevron-left',
+  'chevron-right',
+  'check',
+  'close',
+  'x',
+  'plus',
+  'minus',
+  'search',
+  'list',
+  'eye',
+  'eye-closed',
+  'copy',
+  'info',
+  'alert',
+  'warning',
 ]);
 
 function runScan(srcDir = './src', outFile = './src/app/olkit-icons.generated.ts') {
@@ -157,7 +171,7 @@ function runScan(srcDir = './src', outFile = './src/app/olkit-icons.generated.ts
   }
 
   const sortedIcons = Array.from(uniqueIcons.values()).sort((a, b) =>
-    a.constantName.localeCompare(b.constantName)
+    a.constantName.localeCompare(b.constantName),
   );
 
   // Generate file content
@@ -196,9 +210,11 @@ function runScan(srcDir = './src', outFile = './src/app/olkit-icons.generated.ts
 
   console.log(`✨ [olkit-icons scan] Hoàn tất!`);
   console.log(`   - Tổng số file quét: ${files.length} files`);
-  console.log(`   - Icon tìm thấy: ${sortedIcons.length} icons (đã bỏ qua ${skippedCore.length} core icons có sẵn)`);
+  console.log(
+    `   - Icon tìm thấy: ${sortedIcons.length} icons (đã bỏ qua ${skippedCore.length} core icons có sẵn)`,
+  );
   if (sortedIcons.length > 0) {
-    sortedIcons.forEach(i => console.log(`     ✓ ${i.originalName} ➜ ${i.constantName}`));
+    sortedIcons.forEach((i) => console.log(`     ✓ ${i.originalName} ➜ ${i.constantName}`));
   }
   console.log(`   - Đã sinh file: ${outFile}\n`);
 }

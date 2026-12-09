@@ -76,4 +76,3 @@ export class OlFieldLabel {
     return `flex items-center justify-between${this.flush() ? '' : ` ${FIELD_LABEL_GAP}`}`;
   });
 }
-

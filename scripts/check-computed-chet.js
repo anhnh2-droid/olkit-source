@@ -18,7 +18,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const LIB = path.join(__dirname, '..', 'projects/olkit/src/lib');
+const LIB = path.join(__dirname, '..', 'projects/olkit');
 
 /** computed tên kiểu `xIcon`/`iconName`/`xClasses` là để template dùng. */
 const TEN_HIEN_THI = /^(?:\w*[iI]con\w*|\w*Classes|\w*Name)$/;

@@ -1,7 +1,7 @@
 # Trang chủ giáo viên — `/onluyenv4/home-teachers`
 
 Trạng thái: ☐ nghiên cứu · ☑ đã chốt (người dùng duyệt ngày 2026-11-03) · ☑ đã dựng ·
-☐ đã đo responsive · ☐ đã merge — nhánh `future/onluyenv4/home-teachers`
+☐ đã đo responsive · ☑ đã merge vào `master` 2026-11-11 (`26c8aa48`) — nhánh `future/onluyenv4/home-teachers` cũ, xoá được
 
 > Mục 1–4 đã duyệt 2026-11-03; mục 5–8 điền sau khi dựng (2026-11-03).
 > Làm lại theo lib 2026-11-06 (tabs `[mobile]`, banner nền tối + chấm lib,

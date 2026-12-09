@@ -31,7 +31,7 @@ import type { StreakDay } from '../../../../shared/models/layout.types';
   imports: [OlIcon, RouterLink],
   templateUrl: './streak-menu.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ mynaui_chevron_right, solar_fire_bold_duotone })]
+  providers: [provideOlIcons({ mynaui_chevron_right, solar_fire_bold_duotone })],
 })
 export class StreakMenu {
   readonly days = input<StreakDay[]>([]);

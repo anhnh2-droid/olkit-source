@@ -1,6 +1,6 @@
 import { inject, provideEnvironmentInitializer } from '@angular/core';
 import { Routes } from '@angular/router';
-import { OlIconService } from '@edmicro/olkit-icons';;
+import { OlIconService } from '@edmicro/olkit-icons';
 import { HOMEROOM_ICONS } from '../../shared/models/homeroom.icons';
 import { PlaceholderPage } from '../../shared/components/placeholder-page/placeholder-page';
 import { Homeroom } from './pages/homeroom/homeroom';

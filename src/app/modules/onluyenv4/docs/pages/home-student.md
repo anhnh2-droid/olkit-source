@@ -40,9 +40,9 @@ src/assets/images/onluyenv4/
 
 ## 3. Dữ liệu mẫu — `core/data/home.json`
 
-| khoá              | nội dung                                          | ghi chú                                                                                                    |
-| ----------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `assignments[]`   | 8 bài tập, **đủ 8 trạng thái** `AssignmentStatus` | `timeStartInHours` / `timeEndInHours` là giờ lệch so với bây giờ — bài "Quá hạn" luôn có hạn trong quá khứ |
+| khoá              | nội dung                                          | ghi chú                                                                                                                                                                                                                                                                                                                                          |
+| ----------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `assignments[]`   | 8 bài tập, **đủ 8 trạng thái** `AssignmentStatus` | `timeStartInHours` / `timeEndInHours` là giờ lệch so với bây giờ — bài "Quá hạn" luôn có hạn trong quá khứ                                                                                                                                                                                                                                       |
 | `trendingTests[]` | 6 bài, 5 môn                                      | `duration` tính GIÂY, trang đổi sang phút; `thumbnail` rỗng → component tự gán 1 trong 9 ảnh bìa mẫu (`trending-*.webp`), xáo trộn, mỗi lần tải 6 thẻ hiện 6 ảnh khác nhau từng đôi một, không 2 ảnh kề nhau trùng — kể cả sau lọc môn; nền gradient vẫn nằm dưới ảnh. Trang chủ vẫn 6 thẻ (KHÔNG mở rộng lên 10 đề — quyết định riêng của user) |
 
 Tên hiển thị lấy từ `AuthService.displayName()`.

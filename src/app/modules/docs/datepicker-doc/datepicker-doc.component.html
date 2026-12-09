@@ -37,6 +37,7 @@
     [showFooter]="$any(pgState()['showFooter'])"
     [inline]="$any(pgState()['inline'])"
     [disabled]="$any(pgState()['disabled'])"
+    [yearAllowed]="$any(pgState()['yearAllowed']) || null"
     [appendTo]="$any(pgState()['appendTo']) || null"
   />
 </app-doc-playground>
@@ -286,10 +287,10 @@
 >
   <div class="flex flex-col gap-6 max-w-2xl">
     <!-- Range Input Control -->
-    <div class="p-4 bg-blue-50 border border-blue-200 rounded-md">
+    <div class="p-4 bg-brand-softer border border-brand-subtle rounded-md">
       <div class="flex items-center gap-2 mb-3">
-        <ol-icon name="info" size="xs" class="text-blue-600" />
-        <span class="text-sm font-semibold text-blue-900">Điều chỉnh số ngày giới hạn</span>
+        <ol-icon name="info" size="xs" class="text-fg-brand" />
+        <span class="text-sm font-semibold text-fg-brand-strong">Điều chỉnh số ngày giới hạn</span>
       </div>
       <div class="max-w-xs">
         <ol-input
@@ -336,7 +337,9 @@
     </div>
 
     <!-- Usage Note -->
-    <div class="p-3 bg-amber-50 border border-amber-200 rounded-md text-xs text-amber-900">
+    <div
+      class="p-3 bg-warning-soft border border-warning-subtle rounded-md text-xs text-fg-warning-strong"
+    >
       <span class="font-semibold">💡 Cách hoạt động:</span>
       <ul class="list-disc list-inside mt-1 space-y-0.5">
         <li>
@@ -358,10 +361,10 @@
 >
   <div class="flex flex-col gap-6 max-w-2xl">
     <!-- Year Control -->
-    <div class="p-4 bg-purple-50 border border-purple-200 rounded-md">
+    <div class="p-4 bg-purple/10 border border-purple/30 rounded-md">
       <div class="flex items-center gap-2 mb-3">
-        <ol-icon name="info" size="xs" class="text-purple-600" />
-        <span class="text-sm font-semibold text-purple-900">Chọn năm cho phép</span>
+        <ol-icon name="info" size="xs" class="text-fg-purple" />
+        <span class="text-sm font-semibold text-fg-purple">Chọn năm cho phép</span>
       </div>
       <div class="max-w-xs">
         <ol-input
@@ -407,7 +410,9 @@
     </div>
 
     <!-- Usage Note -->
-    <div class="p-3 bg-amber-50 border border-amber-200 rounded-md text-xs text-amber-900">
+    <div
+      class="p-3 bg-warning-soft border border-warning-subtle rounded-md text-xs text-fg-warning-strong"
+    >
       <span class="font-semibold">💡 Cách hoạt động:</span>
       <ul class="list-disc list-inside mt-1 space-y-0.5">
         <li>Tất cả ngày trước 01/01/{{ allowedYear() }} đều bị disable</li>
@@ -418,9 +423,9 @@
     </div>
 
     <!-- Use Cases -->
-    <div class="p-4 bg-green-50 border border-green-200 rounded-md">
-      <span class="text-sm font-semibold text-green-900 block mb-2">🎯 Use Cases:</span>
-      <ul class="text-xs text-green-800 space-y-1">
+    <div class="p-4 bg-success-soft border border-success-subtle rounded-md">
+      <span class="text-sm font-semibold text-fg-success-strong block mb-2">🎯 Use Cases:</span>
+      <ul class="text-xs text-fg-success-strong space-y-1">
         <li>
           <strong>Báo cáo tài chính năm:</strong> Chọn Q1, Q2, Q3, Q4 trong cùng năm tài chính
         </li>
@@ -441,10 +446,10 @@
 >
   <div class="flex flex-col gap-6 max-w-2xl">
     <!-- Month Control -->
-    <div class="p-4 bg-blue-50 border border-blue-200 rounded-md">
+    <div class="p-4 bg-brand-softer border border-brand-subtle rounded-md">
       <div class="flex items-center gap-2 mb-3">
-        <ol-icon name="calendar" size="xs" class="text-blue-600" />
-        <span class="text-sm font-semibold text-blue-900">Giới hạn tháng</span>
+        <ol-icon name="calendar" size="xs" class="text-fg-brand" />
+        <span class="text-sm font-semibold text-fg-brand-strong">Giới hạn tháng</span>
       </div>
       <div class="max-w-xs">
         <ol-input
@@ -461,14 +466,12 @@
           id="rangeMonthsInclusive"
           [checked]="rangeMonthsInclusive()"
           (change)="rangeMonthsInclusive.set($any($event.target).checked)"
-          class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+          class="w-4 h-4 text-fg-brand border-default-medium rounded focus:ring-brand"
         />
-        <label for="rangeMonthsInclusive" class="text-sm text-blue-900 flex flex-col">
+        <label for="rangeMonthsInclusive" class="text-sm text-fg-brand-strong flex flex-col">
           <strong>rangeInclusive:</strong>
           <span>True -> Số ngày được chọn = số ngày trong tháng đó</span>
-          <span>
-            False: Ngày ban đấu -> Cùng ngày (n)tháng sau
-          </span>
+          <span> False: Ngày ban đấu -> Cùng ngày (n)tháng sau </span>
         </label>
       </div>
     </div>
@@ -508,7 +511,9 @@
     </div>
 
     <!-- Usage Note -->
-    <div class="p-3 bg-amber-50 border border-amber-200 rounded-md text-xs text-amber-900">
+    <div
+      class="p-3 bg-warning-soft border border-warning-subtle rounded-md text-xs text-fg-warning-strong"
+    >
       <span class="font-semibold">💡 Cách hoạt động:</span>
       <ul class="list-disc list-inside mt-1 space-y-0.5">
         <li>Chọn ngày bắt đầu (vd: 15/01/2026)</li>
@@ -521,9 +526,9 @@
     </div>
 
     <!-- Use Cases -->
-    <div class="p-4 bg-green-50 border border-green-200 rounded-md">
-      <span class="text-sm font-semibold text-green-900 block mb-2">🎯 Use Cases:</span>
-      <ul class="text-xs text-green-800 space-y-1">
+    <div class="p-4 bg-success-soft border border-success-subtle rounded-md">
+      <span class="text-sm font-semibold text-fg-success-strong block mb-2">🎯 Use Cases:</span>
+      <ul class="text-xs text-fg-success-strong space-y-1">
         <li><strong>Báo cáo quý:</strong> rangeMonths = 3 (Q1, Q2, Q3, Q4)</li>
         <li><strong>Dự án ngắn hạn:</strong> rangeMonths = 6 (tối đa 6 tháng)</li>
         <li><strong>Trial period:</strong> rangeMonths = 1 (1 tháng thử nghiệm)</li>
@@ -604,7 +609,7 @@
           class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-2 rounded-lg bg-neutral-primary border border-default"
         >
           <span class="font-medium text-body-subtle">2. Timestamp (ms):</span>
-          <code class="text-emerald-700 font-mono font-bold">{{
+          <code class="text-fg-success-strong font-mono font-bold">{{
             outputTimestamp() || 'null'
           }}</code>
         </div>
@@ -620,7 +625,9 @@
           class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-2 rounded-lg bg-neutral-primary border border-default"
         >
           <span class="font-medium text-body-subtle">4. Formatted String (DD/MM/YYYY):</span>
-          <code class="text-yellow-700 font-mono font-bold">{{ outputFormatted() || 'null' }}</code>
+          <code class="text-fg-warning-strong font-mono font-bold">{{
+            outputFormatted() || 'null'
+          }}</code>
         </div>
       </div>
     </div>

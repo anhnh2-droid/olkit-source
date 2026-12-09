@@ -17,14 +17,14 @@ const COLLECTIONS = ['solar', 'mynaui', 'lucide', 'olkit'];
 function parseIconFile(filePath) {
   try {
     const content = fs.readFileSync(filePath, 'utf-8');
-    
+
     // Match: export const ICON_NAME = `<svg...>...</svg>`;
     const match = content.match(/export\s+const\s+\w+\s*=\s*`([^`]+)`/);
-    
+
     if (match && match[1]) {
       return match[1].trim();
     }
-    
+
     console.warn(`⚠️  Could not parse: ${path.basename(filePath)}`);
     return null;
   } catch (error) {
@@ -52,31 +52,30 @@ function getIconName(filePath) {
 function convertCollectionToJson(collectionName, dryRun = false) {
   const collectionDir = path.join(COLLECTIONS_DIR, collectionName);
   const outputPath = path.join(COLLECTIONS_DIR, `${collectionName}.json`);
-  
+
   if (!fs.existsSync(collectionDir)) {
     console.warn(`⚠️  Collection directory not found: ${collectionDir}`);
     return { total: 0, success: 0, failed: 0 };
   }
-  
+
   console.log(`\n📦 Processing ${collectionName}...`);
-  
-  const files = fs.readdirSync(collectionDir)
-    .filter(f => f.endsWith('.ts') && f !== 'index.ts');
-  
+
+  const files = fs.readdirSync(collectionDir).filter((f) => f.endsWith('.ts') && f !== 'index.ts');
+
   if (files.length === 0) {
     console.warn(`⚠️  No TypeScript files found in ${collectionName}`);
     return { total: 0, success: 0, failed: 0 };
   }
-  
+
   const icons = {};
   let successCount = 0;
   let failedCount = 0;
-  
+
   for (const file of files) {
     const filePath = path.join(collectionDir, file);
     const iconName = getIconName(filePath);
     const svgContent = parseIconFile(filePath);
-    
+
     if (svgContent) {
       icons[iconName] = svgContent;
       successCount++;
@@ -84,7 +83,7 @@ function convertCollectionToJson(collectionName, dryRun = false) {
       failedCount++;
     }
   }
-  
+
   if (!dryRun) {
     // Write JSON file with pretty formatting
     fs.writeFileSync(outputPath, JSON.stringify(icons, null, 2), 'utf-8');
@@ -94,12 +93,12 @@ function convertCollectionToJson(collectionName, dryRun = false) {
     console.log(`   Would create: ${outputPath}`);
     console.log(`   Icons: ${successCount} parseable, ${failedCount} failed`);
   }
-  
+
   return {
     total: files.length,
     success: successCount,
     failed: failedCount,
-    outputPath: dryRun ? null : outputPath
+    outputPath: dryRun ? null : outputPath,
   };
 }
 
@@ -111,21 +110,21 @@ function convertCollectionToJson(collectionName, dryRun = false) {
  */
 function main(options = {}) {
   const { dryRun = false, collections = COLLECTIONS } = options;
-  
+
   console.log('🚀 Icon TypeScript → JSON Converter');
   console.log('====================================');
-  
+
   if (dryRun) {
     console.log('🔍 DRY RUN MODE - No files will be written\n');
   }
-  
+
   const stats = {
     totalFiles: 0,
     totalSuccess: 0,
     totalFailed: 0,
-    collections: {}
+    collections: {},
   };
-  
+
   for (const collection of collections) {
     const result = convertCollectionToJson(collection, dryRun);
     stats.totalFiles += result.total;
@@ -133,13 +132,13 @@ function main(options = {}) {
     stats.totalFailed += result.failed;
     stats.collections[collection] = result;
   }
-  
+
   console.log('\n📊 Summary');
   console.log('==========');
   console.log(`Total files processed: ${stats.totalFiles}`);
   console.log(`✅ Successfully converted: ${stats.totalSuccess}`);
   console.log(`❌ Failed to parse: ${stats.totalFailed}`);
-  
+
   if (!dryRun) {
     console.log('\n✨ Conversion complete!');
     console.log('\nNext steps:');
@@ -147,7 +146,7 @@ function main(options = {}) {
     console.log('2. Test the application');
     console.log('3. Delete TypeScript folders after verification');
   }
-  
+
   return stats;
 }
 
@@ -156,34 +155,35 @@ if (require.main === module) {
   const args = process.argv.slice(2);
   const dryRun = args.includes('--dry-run') || args.includes('-d');
   const testMode = args.includes('--test') || args.includes('-t');
-  
+
   if (testMode) {
     console.log('🧪 TEST MODE - Processing only first 5 files per collection\n');
     // Override convertCollectionToJson for test mode
     const originalConvert = convertCollectionToJson;
-    convertCollectionToJson = function(collectionName, dryRun) {
+    convertCollectionToJson = function (collectionName, dryRun) {
       const collectionDir = path.join(COLLECTIONS_DIR, collectionName);
       const outputPath = path.join(COLLECTIONS_DIR, `${collectionName}.test.json`);
-      
+
       if (!fs.existsSync(collectionDir)) {
         return { total: 0, success: 0, failed: 0 };
       }
-      
+
       console.log(`\n📦 Testing ${collectionName} (first 5 files)...`);
-      
-      const files = fs.readdirSync(collectionDir)
-        .filter(f => f.endsWith('.ts') && f !== 'index.ts')
+
+      const files = fs
+        .readdirSync(collectionDir)
+        .filter((f) => f.endsWith('.ts') && f !== 'index.ts')
         .slice(0, 5);
-      
+
       const icons = {};
       let successCount = 0;
       let failedCount = 0;
-      
+
       for (const file of files) {
         const filePath = path.join(collectionDir, file);
         const iconName = getIconName(filePath);
         const svgContent = parseIconFile(filePath);
-        
+
         if (svgContent) {
           icons[iconName] = svgContent;
           successCount++;
@@ -193,21 +193,21 @@ if (require.main === module) {
           console.log(`   ✗ ${iconName}`);
         }
       }
-      
+
       fs.writeFileSync(outputPath, JSON.stringify(icons, null, 2), 'utf-8');
       console.log(`✅ Test file: ${outputPath}`);
-      
+
       return {
         total: files.length,
         success: successCount,
         failed: failedCount,
-        outputPath
+        outputPath,
       };
     };
   }
-  
+
   const stats = main({ dryRun, collections: COLLECTIONS });
-  
+
   process.exit(stats.totalFailed > 0 ? 1 : 0);
 }
 

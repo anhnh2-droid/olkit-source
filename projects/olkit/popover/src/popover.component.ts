@@ -128,19 +128,13 @@ export class OlPopover {
   }
 
   constructor() {
-
-
     // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
-
 
     this.positioning = inject(OlPositioningService);
 
-
     this.destroyRef = inject(DestroyRef);
 
-
     this.host = inject(ElementRef<HTMLElement>);
-
 
     this.overlayContainer = inject(OlOverlayContainer);
     // Định vị thật bằng floating-ui: có flip + shift nên không bị cắt ở mép

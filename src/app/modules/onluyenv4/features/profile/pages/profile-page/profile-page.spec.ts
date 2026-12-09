@@ -5,7 +5,7 @@ import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
 import { ProfilePage, packageArrowState } from './profile-page';
 import { ProfileStore } from '../../../../core/services/profile.store';
 import { NotifyService } from '../../../../core/services/notify.service';
-import { PROFILE_USER } from '../../../../shared/models/profile-data';
+import { PROFILE_USER } from '../../../../core/data/profile-data';
 
 describe('ProfilePage', () => {
   let fixture: ComponentFixture<ProfilePage>;
@@ -15,12 +15,10 @@ describe('ProfilePage', () => {
   const dialog = () => document.querySelector<HTMLElement>('[role="dialog"]');
   const button = (text: string) =>
     [...el().querySelectorAll('button')].find((b) => b.textContent?.trim() === text) as
-      | HTMLButtonElement
-      | undefined;
+      HTMLButtonElement | undefined;
   const buttonContaining = (text: string) =>
     [...el().querySelectorAll('button')].find((b) => b.textContent?.includes(text)) as
-      | HTMLButtonElement
-      | undefined;
+      HTMLButtonElement | undefined;
   const render = async () => {
     fixture.detectChanges();
     await fixture.whenStable();
@@ -30,8 +28,7 @@ describe('ProfilePage', () => {
   const track = () => el().querySelector<HTMLElement>('.profile-packages')!;
   const prevArrow = () =>
     el().querySelector<HTMLButtonElement>('button[aria-label="Xem gói trước"]');
-  const nextArrow = () =>
-    el().querySelector<HTMLButtonElement>('button[aria-label="Xem gói sau"]');
+  const nextArrow = () => el().querySelector<HTMLButtonElement>('button[aria-label="Xem gói sau"]');
   /**
    * jsdom không đo `scrollWidth`/`clientWidth` thật (luôn 0) nên giả lập
    * kích thước track rồi phát sự kiện `scroll` để component đo lại.

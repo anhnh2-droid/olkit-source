@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlBadge } from '@edmicro/olkit/badge'
-import { OlButton } from '@edmicro/olkit/button'
+import { OlBadge } from '@edmicro/olkit/badge';
+import { OlButton } from '@edmicro/olkit/button';
 import { OlSkeleton } from '@edmicro/olkit/skeleton';
 import { OlTree, type OlTreeNode } from '@edmicro/olkit/tree';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
@@ -38,7 +38,7 @@ import {
   ],
   templateUrl: './tree-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideOlIcons({ lucide_delete, lucide_info })]
+  providers: [provideOlIcons({ lucide_delete, lucide_info })],
 })
 export class TreeDocComponent {
   // ── Sự kiện tick ô chọn ──────────────────────────────────────────
