@@ -2,7 +2,7 @@ import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { COURSE_DETAIL } from '../../../../core/data/course-detail-data';
 import { flattenLessons } from '../../../../shared/utils/course-outline';
 import { CourseDetail } from './course-detail';
@@ -30,6 +30,57 @@ async function open(url = '/onluyenv4/self-study/lessons/course-detail') {
   const page = await harness.navigateByUrl(url, CourseDetail);
   harness.detectChanges();
   return { harness, page, el: harness.routeNativeElement as HTMLElement };
+}
+
+type Page = Awaited<ReturnType<typeof open>>;
+
+/**
+ * Đưa màn về trạng thái ĐANG XEM DỞ: bấm nút phát thật rồi cho đồng hồ chạy
+ * vài giây.
+ *
+ * Bấm nút thật + đồng hồ giả chứ KHÔNG chọc tay vào signal `elapsed` của trình
+ * phát: chính điều kiện "thế nào là dở" là thứ các ca dưới đây đang đo, đặt tay
+ * một giá trị vào thì ca thử chỉ còn đo lại cái nó vừa tự đặt.
+ *
+ * Trả đồng hồ thật lại NGAY: điều hướng của router chạy bằng promise, để đồng
+ * hồ giả thì `whenStable()` dưới kia treo.
+ */
+function watchAWhile({ el, harness }: Page, seconds = 3): void {
+  vi.useFakeTimers();
+  const play = [...el.querySelectorAll('button')].find((b) =>
+    b.getAttribute('aria-label')?.startsWith('Phát'),
+  ) as HTMLButtonElement;
+  play.click();
+  vi.advanceTimersByTime(seconds * 1000);
+  harness.detectChanges();
+  vi.useRealTimers();
+}
+
+/**
+ * Hộp xác nhận đang mở, hoặc `null`.
+ *
+ * Tìm trong `document` chứ không trong `el` của màn: `ol-modal` dựng lớp nền
+ * `fixed` ở cuối thân trang, ngoài cây DOM của route.
+ */
+function leaveDialog(): HTMLElement | null {
+  return document.querySelector('[role="dialog"]');
+}
+
+/** Bấm một nút theo nhãn chữ, trong hộp xác nhận đang mở. */
+function clickDialogButton(label: string): void {
+  const dialog = leaveDialog();
+  expect(dialog, `không có hộp nào đang mở để bấm "${label}"`).not.toBeNull();
+  const button = [...dialog!.querySelectorAll('button')].find(
+    (b) => b.textContent?.trim() === label,
+  ) as HTMLButtonElement | undefined;
+  expect(button, `hộp không có nút "${label}"`).toBeTruthy();
+  button!.click();
+}
+
+/** Chờ điều hướng sau khi bấm nút trong hộp. */
+async function settle({ harness }: Page): Promise<void> {
+  await harness.fixture.whenStable();
+  harness.detectChanges();
 }
 
 describe('CourseDetail', () => {
@@ -191,5 +242,220 @@ describe('CourseDetail', () => {
     expect(onElement.mock.contexts[0]).not.toBe(document.documentElement);
 
     if (!had) delete proto.requestFullscreen;
+  });
+
+  /**
+   * HỎI TRƯỚC KHI RỜI MỤC ĐANG XEM DỞ (người dùng 2026-12-08).
+   *
+   * Điều kiện hỏi là phần dễ làm hỏng màn nhất: hỏi thiếu thì người học mất
+   * chỗ đang xem, hỏi thừa thì mục lục 36 mục thành 36 cái bẫy. Vì vậy cả hai
+   * chiều đều có ca thử — "có hỏi" và "KHÔNG hỏi" nặng ngang nhau.
+   *
+   * Các ca này đi qua HỘP THẬT trong DOM (`app-exam-confirm-modal`), không
+   * giả lập một service: kiểu hộp là thứ người dùng chốt, nên ca thử phải
+   * chạm được vào đúng cái nút mà người học bấm.
+   */
+  describe('hộp xác nhận khi rời mục đang xem dở', () => {
+    afterEach(() => {
+      vi.useRealTimers();
+      vi.restoreAllMocks();
+    });
+
+    const other = () => flattenLessons(COURSE_DETAIL)[3];
+
+    it('CHƯA xem gì thì chuyển mục đi thẳng, không hỏi', async () => {
+      const ctx = await open();
+
+      ctx.page.selectLesson(other().lesson.id);
+      await settle(ctx);
+
+      expect(leaveDialog()).toBeNull();
+      expect(TestBed.inject(Router).url).toContain(`lesson=${other().lesson.id}`);
+    });
+
+    it('CHƯA xem gì thì Thoát đi thẳng, không hỏi', async () => {
+      const ctx = await open();
+
+      ctx.page.exit();
+      await settle(ctx);
+
+      expect(leaveDialog()).toBeNull();
+      expect(TestBed.inject(Router).url).toBe('/onluyenv4/self-study/lessons');
+    });
+
+    it('đang xem dở mà bấm hàng trong mục lục thì HỎI, chọn "Ở lại" là không đi đâu', async () => {
+      const ctx = await open();
+      watchAWhile(ctx);
+
+      const row = [...ctx.el.querySelectorAll('app-course-outline li button')].find((b) =>
+        b.textContent?.includes(other().lesson.title),
+      ) as HTMLButtonElement;
+      row.click();
+      ctx.harness.detectChanges();
+
+      expect(leaveDialog()).not.toBeNull();
+      expect(TestBed.inject(Router).url).toBe('/onluyenv4/self-study/lessons/course-detail');
+
+      clickDialogButton('Ở lại');
+      await settle(ctx);
+
+      expect(leaveDialog()).toBeNull();
+      expect(TestBed.inject(Router).url).toBe('/onluyenv4/self-study/lessons/course-detail');
+    });
+
+    it('đang xem dở, bấm "Chuyển mục" trong hộp thì đổi mục thật', async () => {
+      const ctx = await open();
+      watchAWhile(ctx);
+
+      ctx.page.selectLesson(other().lesson.id);
+      ctx.harness.detectChanges();
+      clickDialogButton('Chuyển mục');
+      await settle(ctx);
+
+      expect(leaveDialog()).toBeNull();
+      expect(TestBed.inject(Router).url).toContain(`lesson=${other().lesson.id}`);
+    });
+
+    it('đang xem dở mà bấm Thoát thì HỎI, chọn "Ở lại" là vẫn ở màn học', async () => {
+      const ctx = await open();
+      watchAWhile(ctx);
+
+      ctx.page.exit();
+      ctx.harness.detectChanges();
+      expect(leaveDialog()).not.toBeNull();
+
+      clickDialogButton('Ở lại');
+      await settle(ctx);
+
+      expect(TestBed.inject(Router).url).toBe('/onluyenv4/self-study/lessons/course-detail');
+    });
+
+    it('đang xem dở, bấm "Thoát khoá học" trong hộp thì về danh sách', async () => {
+      const ctx = await open();
+      watchAWhile(ctx);
+
+      ctx.page.exit();
+      ctx.harness.detectChanges();
+      clickDialogButton('Thoát khoá học');
+      await settle(ctx);
+
+      expect(TestBed.inject(Router).url).toBe('/onluyenv4/self-study/lessons');
+    });
+
+    /**
+     * Kiểu hộp do người dùng chốt (2026-12-08): ĐÚNG hộp "Rời khỏi bài làm?"
+     * của màn thi — thẻ trắng, nút X ở góc, hai nút dồn phải. Không phải
+     * `ol-alert-dialog` (hộp cảnh báo có vòng icon màu) như bản đầu.
+     */
+    it('hộp dựng bằng app-exam-confirm-modal, có nút X đóng', async () => {
+      const ctx = await open();
+      watchAWhile(ctx);
+
+      ctx.page.exit();
+      ctx.harness.detectChanges();
+
+      const modal = ctx.harness.fixture.nativeElement.querySelector('app-exam-confirm-modal');
+      expect(modal, 'màn phải dựng hộp bằng component dùng chung của self-study').not.toBeNull();
+      expect(document.querySelector('ol-alert-dialog')).toBeNull();
+      expect(leaveDialog()!.querySelector('ol-modal-header')).not.toBeNull();
+    });
+
+    /**
+     * Hộp nào cũng giống hộp nào thì đọc xong vẫn không biết mình sắp bỏ cái
+     * gì — câu mô tả phải mang TÊN MỤC đang mở, và hai lối ra có nhan đề riêng.
+     */
+    it('câu hỏi nói rõ đang bỏ dở mục nào; hai lối ra có nhan đề và nút riêng', async () => {
+      const ctx = await open();
+      watchAWhile(ctx);
+      const current = flattenLessons(COURSE_DETAIL)[0].lesson.title;
+
+      ctx.page.selectLesson(other().lesson.id);
+      ctx.harness.detectChanges();
+      expect(leaveDialog()!.textContent).toContain('Chuyển sang mục khác?');
+      expect(leaveDialog()!.textContent).toContain(current);
+      expect(leaveDialog()!.textContent).toContain('Chuyển mục');
+      expect(leaveDialog()!.textContent).toContain('Ở lại');
+
+      clickDialogButton('Ở lại');
+      await settle(ctx);
+
+      ctx.page.exit();
+      ctx.harness.detectChanges();
+      expect(leaveDialog()!.textContent).toContain('Thoát khoá học?');
+      expect(leaveDialog()!.textContent).toContain(current);
+    });
+
+    /**
+     * Đóng hộp bằng nút X / Esc / bấm nền mà KHÔNG bỏ việc đang chờ thì lần mở
+     * sau sẽ chạy việc của lần trước — bấm Thoát mà lại nhảy sang mục khác.
+     * Đây là chỗ hỏng kín nhất của luồng này.
+     */
+    it('đóng hộp bằng nút X rồi mở lại lối khác thì KHÔNG chạy việc của lần trước', async () => {
+      const ctx = await open();
+      watchAWhile(ctx);
+
+      // Lần 1: định chuyển mục, nhưng đóng bằng nút X của `ol-modal`.
+      ctx.page.selectLesson(other().lesson.id);
+      ctx.harness.detectChanges();
+      (leaveDialog()!.querySelector('ol-modal-header button') as HTMLButtonElement).click();
+      await settle(ctx);
+      expect(leaveDialog()).toBeNull();
+      expect(TestBed.inject(Router).url).toBe('/onluyenv4/self-study/lessons/course-detail');
+
+      // Lần 2: bấm Thoát rồi xác nhận — phải THOÁT, không được chuyển mục.
+      ctx.page.exit();
+      ctx.harness.detectChanges();
+      clickDialogButton('Thoát khoá học');
+      await settle(ctx);
+      expect(TestBed.inject(Router).url).toBe('/onluyenv4/self-study/lessons');
+    });
+
+    /**
+     * Hộp "bạn có muốn bỏ chỗ đang xem không" cho một thao tác chẳng đi đâu là
+     * hộp vô nghĩa — mà bấm Xác nhận lại nạp lại đúng mục đó và mất thật.
+     */
+    it('bấm lại CHÍNH mục đang mở thì không hỏi và không điều hướng', async () => {
+      const ctx = await open();
+      watchAWhile(ctx);
+
+      ctx.page.selectLesson(flattenLessons(COURSE_DETAIL)[0].lesson.id);
+      await settle(ctx);
+
+      expect(leaveDialog()).toBeNull();
+      expect(TestBed.inject(Router).url).toBe('/onluyenv4/self-study/lessons/course-detail');
+    });
+
+    /** Xem hết rồi thì không còn gì để mất — hỏi nữa là hỏi thừa. */
+    it('xem HẾT mục thì chuyển mục không hỏi', async () => {
+      const ctx = await open();
+      const duration = flattenLessons(COURSE_DETAIL)[0].lesson.durationSeconds;
+      watchAWhile(ctx, duration + 5);
+
+      ctx.page.selectLesson(other().lesson.id);
+      await settle(ctx);
+
+      expect(leaveDialog()).toBeNull();
+      expect(TestBed.inject(Router).url).toContain(`lesson=${other().lesson.id}`);
+    });
+
+    /**
+     * Tự luyện · Tài liệu · Kiểm tra... không có trình phát nên đồng hồ không
+     * bao giờ chạy. Không có nút phát để bấm, nên ca này chỉ cần mở mục rồi
+     * kiểm là màn im lặng đi thẳng.
+     */
+    it('mục KHÔNG có trình phát (Tự luyện, Tài liệu...) thì không hỏi', async () => {
+      const practice = flattenLessons(COURSE_DETAIL).find((x) => x.lesson.kind !== 'video');
+      expect(practice).toBeTruthy();
+
+      const ctx = await open(
+        `/onluyenv4/self-study/lessons/course-detail?lesson=${practice!.lesson.id}`,
+      );
+
+      ctx.page.exit();
+      await settle(ctx);
+
+      expect(leaveDialog()).toBeNull();
+      expect(TestBed.inject(Router).url).toBe('/onluyenv4/self-study/lessons');
+    });
   });
 });

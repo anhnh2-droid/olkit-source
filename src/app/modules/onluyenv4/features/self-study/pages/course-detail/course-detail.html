@@ -67,3 +67,31 @@
     </div>
   </div>
 </div>
+
+<!--
+  HỘP XÁC NHẬN rời mục đang xem dở — chỉ mở khi `CourseVideo.inProgress()`
+  đúng (xem `askBeforeLeave` trong `.ts`).
+
+  Dùng lại `app-exam-confirm-modal` của màn thi chứ không mở `DialogService`:
+  người dùng chốt đúng kiểu hộp đó (2026-12-08) — thẻ trắng, nút X ở góc, hai
+  nút dồn phải — còn `DialogService` mở `ol-alert-dialog`, là hộp cảnh báo có
+  vòng icon màu. Tên component mang chữ "exam" vì nó sinh ra cho luồng bài
+  kiểm tra; nay là hộp xác nhận dùng chung của cả khu `self-study`.
+
+  Nằm NGOÀI khối bố cục ở trên: đặt bên trong thì nó thành con của khung
+  `@container`, và `fixed inset-0` của lớp nền sẽ đo theo khung đó chứ không
+  theo cửa sổ nếu sau này ai thêm `transform`/`filter` vào khối cha.
+
+  `(isOpenChange)` chứ không `[(isOpen)]`: mọi đường ĐÓNG (nút "Ở lại", nút X,
+  Esc, bấm nền) đều phải bỏ việc đang chờ, nếu không lần mở sau sẽ chạy việc
+  của lần trước — xem `onLeaveOpenChange`.
+-->
+<app-exam-confirm-modal
+  [isOpen]="leaveOpen()"
+  (isOpenChange)="onLeaveOpenChange($event)"
+  [title]="leavePrompt().title"
+  [description]="leaveDescription()"
+  [confirmText]="leavePrompt().confirmText"
+  cancelText="Ở lại"
+  (confirm)="confirmLeave()"
+/>

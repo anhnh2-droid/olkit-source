@@ -15,6 +15,7 @@ import { map } from 'rxjs';
 import { COURSE_DETAIL } from '../../../../core/data/course-detail-data';
 
 import { activeLesson, flattenLessons } from '../../../../shared/utils/course-outline';
+import { ExamConfirmModal } from '../../components/exam-confirm-modal/exam-confirm-modal';
 import { CourseOutline } from './course-outline/course-outline';
 import { CoursePlayerBar } from './course-player-bar/course-player-bar';
 import { CourseVideo } from './course-video/course-video';
@@ -60,17 +61,64 @@ import { CourseVideo } from './course-video/course-video';
  *
  * `CourseDetail.bookSeries` trong dữ liệu GIỮ NGUYÊN — ngày nối API có mục
  * lục theo từng bộ sách thì ô chọn dựng lại được ngay.
+ *
+ * ## Hỏi trước khi rời mục đang xem dở
+ *
+ * Chuyển mục và Thoát khoá đều đi qua `askBeforeLeave()`: đang xem dở thì mở
+ * hộp xác nhận, chưa xem gì / đã xem hết / mục không có trình phát thì đi
+ * thẳng (người dùng chốt 2026-12-08). Hỏi mọi lần bấm sẽ biến mục lục 31 hàng
+ * thành 31 cái bẫy — duyệt mục lục là thao tác thường xuyên nhất của màn này.
+ *
+ * Điều kiện "dở" do CHÍNH trình phát trả lời (`CourseVideo.inProgress`), trang
+ * này không tự suy từ thời lượng: đồng hồ nằm trong trình phát, suy lại ở đây
+ * là hai nơi cùng định nghĩa một khái niệm rồi lệch nhau.
+ *
+ * ## Hộp dùng `ExamConfirmModal`, KHÔNG dùng `DialogService`
+ *
+ * Người dùng chốt kiểu hộp 2026-12-08: giống hệt hộp "Rời khỏi bài làm?" của
+ * màn thi — thẻ trắng, tiêu đề đậm, nút X ở góc, một đoạn mô tả xám, hai nút
+ * dồn phải (phụ viền + chính nền xanh đậm).
+ *
+ * `DialogService` (bản đầu dùng nó) mở `ol-alert-dialog`: hộp CẢNH BÁO có
+ * vòng icon màu theo `tone` và nút chính đổi màu theo đó — đúng cho hành động
+ * phá huỷ, nhưng khác hẳn mẫu trên. `ExamConfirmModal` vốn đã là đúng hình đó
+ * và đã dùng ở hai màn khác, nên dựng lại một hộp nữa chỉ để giống nó là nhân
+ * bản. Đổi lại, hộp nằm trong template màn này chứ không ở `MainLayout`, nên
+ * trang phải tự giữ trạng thái mở (`leaveOpen`) và việc đang chờ
+ * (`pendingLeave`) — xem `askBeforeLeave`.
+ *
+ * ## CÒN NỢ: nút Back của trình duyệt và đóng tab KHÔNG hỏi
+ *
+ * Hộp xác nhận chỉ chặn hai lối ra do màn tự vẽ. Rời màn bằng Back, bằng gõ
+ * đường dẫn khác hay bằng đóng tab thì đi thẳng, không hỏi gì.
+ *
+ * Chưa làm vì hai lối đó cần hai cơ chế khác hẳn và đều có bẫy: `CanDeactivate`
+ * cho Back (mặc định KHÔNG chạy khi chỉ đổi tham số truy vấn, tức là phải tự
+ * phân biệt "đổi mục" với "rời màn"), và `beforeunload` cho đóng tab (trình
+ * duyệt chỉ cho hiện câu chữ của CHÍNH nó, không hiện được hộp này). Dựng khi
+ * nào trình phát lưu tiến độ thật — lúc này chỗ đang xem vốn chưa được lưu ở
+ * đâu cả.
  */
 @Component({
   selector: 'app-course-detail',
   standalone: true,
-  imports: [CourseOutline, CoursePlayerBar, CourseVideo],
+  imports: [CourseOutline, CoursePlayerBar, CourseVideo, ExamConfirmModal],
   templateUrl: './course-detail.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CourseDetail {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+
+  /**
+   * Trình phát — đọc để biết mục hiện tại có đang xem dở không.
+   *
+   * `viewChild` chứ không một output bơm ngược lên: trang cha chỉ cần HỎI lúc
+   * người dùng bấm, mỗi vài phút một lần. Bơm `elapsed` lên bằng output thì
+   * đồng hồ chạy mỗi giây là mỗi giây trang cha đổi trạng thái và dựng lại cả
+   * mục lục 31 hàng.
+   */
+  private readonly video = viewChild(CourseVideo);
 
   /** `?lesson=` — mục đang mở. Tham số DUY NHẤT của màn. */
   private readonly lessonParam = toSignal(
@@ -129,17 +177,119 @@ export class CourseDetail {
     });
   }
 
-  /** Bấm một mục trong mục lục — ghi vào đường dẫn, không giữ riêng. */
+  /**
+   * Bấm một mục trong mục lục — ghi vào đường dẫn, không giữ riêng.
+   *
+   * Bấm lại CHÍNH mục đang mở thì không hỏi và cũng không điều hướng: hộp
+   * "bạn có muốn bỏ chỗ đang xem không" cho một thao tác chẳng đi đâu là hộp
+   * vô nghĩa, mà bấm Xác nhận lại nạp lại đúng mục đó và mất thật.
+   */
   selectLesson(lessonId: string): void {
-    void this.router.navigate([], {
-      relativeTo: this.route,
-      queryParams: { lesson: lessonId },
-      queryParamsHandling: 'merge',
-    });
+    if (lessonId === this.active()?.lesson.id) return;
+
+    this.askBeforeLeave(
+      {
+        title: 'Chuyển sang mục khác?',
+        confirmText: 'Chuyển mục',
+      },
+      () =>
+        void this.router.navigate([], {
+          relativeTo: this.route,
+          queryParams: { lesson: lessonId },
+          queryParamsHandling: 'merge',
+        }),
+    );
   }
 
   /** Thoát về danh sách khoá học. */
   exit(): void {
-    void this.router.navigate(['/onluyenv4/self-study/lessons']);
+    this.askBeforeLeave(
+      {
+        title: 'Thoát khoá học?',
+        confirmText: 'Thoát khoá học',
+      },
+      () => void this.router.navigate(['/onluyenv4/self-study/lessons']),
+    );
   }
+
+  /** Hộp xác nhận rời mục đang mở hay không. */
+  protected readonly leaveOpen = signal<boolean>(false);
+
+  /**
+   * Chữ của hộp đang mở.
+   *
+   * Phải có giá trị mặc định vì `ExamConfirmModal` khai `input.required` và
+   * hộp nằm sẵn trong template (`[(isOpen)]`, lối dùng `ol-modal` của cả app)
+   * chứ không bọc trong `@if`. Giá trị này không bao giờ hiện ra: `leaveOpen`
+   * chỉ bật sau khi `askBeforeLeave` đã đặt chữ thật.
+   */
+  protected readonly leavePrompt = signal<LeavePrompt>({
+    title: 'Thoát khoá học?',
+    confirmText: 'Thoát khoá học',
+  });
+
+  /**
+   * Việc sẽ chạy nếu người học bấm nút xác nhận.
+   *
+   * Biến thường chứ không signal: không có gì trong template đọc nó, để
+   * signal chỉ thêm một nguồn dựng lại view mà không ai cần.
+   */
+  private pendingLeave: (() => void) | null = null;
+
+  /**
+   * Câu mô tả trong hộp — mang TÊN MỤC đang mở.
+   *
+   * Không một câu chung chung: người học mở 36 mục trong một buổi, hộp nào
+   * cũng giống hộp nào thì đọc xong vẫn không biết mình sắp bỏ cái gì.
+   */
+  protected readonly leaveDescription = computed(
+    () =>
+      `Bạn đang xem dở "${this.active()?.lesson.title ?? 'mục này'}". ` +
+      `Rời đi bây giờ thì chỗ đang xem sẽ không được lưu lại.`,
+  );
+
+  /**
+   * Chạy `leave()` — hỏi trước nếu mục hiện tại đang xem dở.
+   *
+   * Nhánh "không hỏi" chạy ĐỒNG BỘ, cố ý: đường đi thường gặp (chưa xem gì,
+   * bấm chuyển mục) giữ nguyên hành vi như khi màn chưa có hộp nào, nên ca
+   * thử của nó không phải thêm nhịp chờ cho một hộp không mở.
+   */
+  private askBeforeLeave(prompt: LeavePrompt, leave: () => void): void {
+    if (!this.video()?.inProgress()) {
+      leave();
+      return;
+    }
+
+    this.pendingLeave = leave;
+    this.leavePrompt.set(prompt);
+    this.leaveOpen.set(true);
+  }
+
+  /** Bấm nút xác nhận trong hộp — đóng hộp rồi đi. */
+  protected confirmLeave(): void {
+    const leave = this.pendingLeave;
+    this.pendingLeave = null;
+    this.leaveOpen.set(false);
+    leave?.();
+  }
+
+  /**
+   * Hộp đổi trạng thái mở/đóng từ BÊN TRONG — nút "Ở lại", nút X, phím Esc,
+   * bấm nền.
+   *
+   * Mọi đường đóng đều phải bỏ việc đang chờ: còn giữ `pendingLeave` thì lần
+   * mở hộp sau (ví dụ bấm Thoát) mà bấm xác nhận sẽ chạy việc của LẦN TRƯỚC —
+   * bấm Thoát mà lại nhảy sang mục khác.
+   */
+  protected onLeaveOpenChange(open: boolean): void {
+    this.leaveOpen.set(open);
+    if (!open) this.pendingLeave = null;
+  }
+}
+
+/** Phần chữ đổi theo từng lối ra; mô tả và nút huỷ thì dùng chung. */
+interface LeavePrompt {
+  title: string;
+  confirmText: string;
 }
