@@ -6,16 +6,19 @@ import {
   computed,
   contentChild,
   effect,
+  forwardRef,
   inject,
   input,
   model,
   output,
+  untracked,
   viewChild,
 } from '@angular/core';
 
 import { OlFocusTrapService } from '@edmicro/olkit/core';
 import { OlOverlayContainer } from '@edmicro/olkit/core';
 import { OlDrawerHeader } from './drawer-header.component';
+import { OL_DRAWER } from './drawer-context';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 
 /** Cạnh màn hình mà drawer trượt vào. Khớp Figma: Default/Navigation menu/
@@ -26,13 +29,24 @@ export type DrawerPlacement = 'left' | 'right' | 'top' | 'bottom';
 /** Bề rộng (với left/right) hoặc chiều cao (với top/bottom). */
 export type DrawerSize = 'sm' | 'base' | 'lg' | 'xl' | 'full';
 
+/** Nơi treo lớp phủ + panel: tại chỗ, hay chuyển ra `.ol-overlay-container`. */
+export type DrawerAppendTo = 'self' | 'body';
+
+let nextId = 0;
+
 @Component({
   selector: 'ol-drawer',
   standalone: true,
-  imports: [OlIcon],
+  imports: [OlIcon, OlDrawerHeader],
   templateUrl: './drawer.component.html',
+  styles: [
+    `
+      @import './styles/drawer-animations.css';
+    `,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
+    { provide: OL_DRAWER, useExisting: forwardRef(() => OlDrawer) },
     provideOlIcons({
       close:
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg>',
@@ -45,6 +59,7 @@ export class OlDrawer {
   private readonly destroyRef: DestroyRef;
 
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
+  private readonly backdropEl = viewChild<ElementRef<HTMLElement>>('backdropEl');
 
   readonly isOpen = model<boolean>(false);
   readonly placement = input<DrawerPlacement>('left');
@@ -83,6 +98,47 @@ export class OlDrawer {
   readonly showClose = input<boolean>(true);
 
   /**
+   * Phần trăm (1–100) chiều ngang màn hình với left/right, chiều cao với
+   * top/bottom. Có giá trị thì thay `size`. `<= 0` hoặc không phải số hữu hạn
+   * thì coi như chưa đặt, dùng `size`; trên 100 kẹp về 100, trong (0, 1) kẹp
+   * lên 1.
+   */
+  readonly width = input<number | null>(null);
+
+  /** Phủ kín màn hình, bỏ qua `size`, `width` và `placement`. */
+  readonly fullScreen = input<boolean>(false);
+
+  /**
+   * `false`: không lớp phủ, không bẫy focus (nên cũng không khoá cuộn trang),
+   * không `aria-modal` — trang bên dưới vẫn dùng được. Escape vẫn đóng nếu
+   * `closeOnEscape`.
+   */
+  readonly modal = input<boolean>(true);
+
+  /** Tiêu đề phần đầu mặc định. Rỗng thì không dựng phần đầu mặc định. */
+  readonly heading = input<string>('');
+  readonly description = input<string>('');
+  readonly icon = input<string>('');
+  readonly headingLevel = input<1 | 2 | 3 | 4 | 5 | 6>(2);
+
+  /** Tên truy cập của nút đóng (của drawer và của phần đầu mặc định). */
+  readonly closeLabel = input<string>('Đóng');
+
+  /** Class thêm vào panel / lớp phủ, nối sau class sẵn có chứ không thay. */
+  readonly panelClass = input<string>('');
+  readonly backdropClass = input<string>('');
+
+  /**
+   * `'body'`: chuyển lớp phủ + panel vào `.ol-overlay-container` khi mở —
+   * thoát khỏi tổ tiên có `transform`/`filter`/`overflow` làm `fixed` lệch
+   * hoặc bị cắt.
+   */
+  readonly appendTo = input<DrawerAppendTo>('self');
+
+  /** Không đệm, không nút đóng, không phần đầu mặc định — nơi dùng tự vẽ hết. */
+  readonly headless = input<boolean>(false);
+
+  /**
    * `ol-drawer-header` cũng tự vẽ nút đóng và cũng mặc định bật. Dùng chung
    * hai component là HIỆN HAI CHỮ X chồng nhau — đo DOM /drawer ngày
    * 2026-09-16 đếm được 2 nút trong cùng một ngăn kéo.
@@ -92,21 +148,53 @@ export class OlDrawer {
    */
   private readonly header = contentChild(OlDrawerHeader);
 
-  protected readonly hienNutDong = computed(() => this.showClose() && !this.header());
+  /** Dựng `ol-drawer-header` mặc định từ `heading` — khi nơi dùng không tự lắp. */
+  protected readonly showDefaultHeader = computed(
+    () => !this.headless() && !this.header() && this.heading() !== '',
+  );
+
+  protected readonly hienNutDong = computed(
+    () => this.showClose() && !this.headless() && !this.header() && !this.showDefaultHeader(),
+  );
   /** Nhãn cho trình đọc màn hình khi drawer không có tiêu đề nhìn thấy được. */
   readonly ariaLabel = input<string>('Ngăn kéo');
 
+  readonly opened = output<void>();
   readonly closed = output<void>();
 
+  private readonly uid = nextId++;
+  protected readonly defaultHeadingId = `ol-drawer-${this.uid}-heading`;
+  protected readonly defaultDescriptionId = `ol-drawer-${this.uid}-description`;
+
+  /** `id` tiêu đề đang hiện (header lắp vào hoặc mặc định), `null` nếu không có. */
+  protected readonly labelledBy = computed(() => {
+    const h = this.header();
+    if (h) return h.heading() ? h.headingId() : null;
+    return this.showDefaultHeader() ? this.defaultHeadingId : null;
+  });
+
+  protected readonly describedBy = computed(() => {
+    const h = this.header();
+    if (h) return h.descriptionText() ? h.descriptionId() : null;
+    return this.showDefaultHeader() && this.description() ? this.defaultDescriptionId : null;
+  });
+
+  protected readonly showBackdrop = computed(() => this.modal() && this.backdrop());
+
+  /** Trạng thái đã phát gần nhất — chặn phát trùng `opened`/`closed`. */
+  private lastEmitted = false;
+
+  /** Panel đang bị bẫy focus, `null` khi không bẫy. */
+  private trapped: HTMLElement | null = null;
+
+  /** Phần tử đã `attach()` ra container, kèm hàm trả về chỗ cũ. */
+  private readonly attached = new Map<HTMLElement, () => void>();
+
   constructor() {
-    // ✅ Di chuyển inject() vào constructor để tránh lỗi NG0203 trong production build
-
     this.focusTrap = inject(OlFocusTrapService);
-
     this.overlayContainer = inject(OlOverlayContainer);
-
     this.destroyRef = inject(DestroyRef);
-    // Escape đóng drawer — chỉ gắn listener khi đang mở.
+
     /**
      * Vào ngăn xếp Escape khi mở, ra khi đóng.
      *
@@ -140,24 +228,46 @@ export class OlDrawer {
       onCleanup(release);
     });
 
-    // Giữ focus trong drawer khi mở, trả focus về chỗ cũ khi đóng.
+    /**
+     * `opened`/`closed` theo MỌI lần `isOpen` đổi — kể cả khi cha ghi thẳng
+     * `[(isOpen)]`, không chỉ khi gọi `close()`. `open()`/`close()` phát ngay
+     * (đồng bộ, như trước); lượt effect sau đó thấy đã phát rồi nên bỏ qua.
+     */
     effect(() => {
-      const el = this.panel()?.nativeElement;
-      if (this.isOpen() && el) {
-        this.focusTrap.trap(el);
-      } else {
-        this.focusTrap.release();
-      }
+      const open = this.isOpen();
+      untracked(() => this.emitTransition(open));
     });
 
-    this.destroyRef.onDestroy(() => this.focusTrap.release());
+    /**
+     * Treo ra container rồi MỚI bẫy focus: `appendChild` chuyển chỗ một phần tử
+     * đang giữ focus là làm nó mất focus.
+     */
+    effect(() => {
+      const panel = this.panel()?.nativeElement ?? null;
+      const backdrop = this.backdropEl()?.nativeElement ?? null;
+      const toBody = this.appendTo() === 'body';
+      const trap = this.isOpen() && this.modal();
+      untracked(() => {
+        this.syncAttached([backdrop, panel], toBody);
+        this.syncFocusTrap(trap ? panel : null);
+      });
+    });
+
+    this.destroyRef.onDestroy(() => {
+      this.syncFocusTrap(null);
+      for (const restore of this.attached.values()) restore();
+      this.attached.clear();
+    });
   }
 
   /** Lớp định vị + kích thước theo cạnh trượt vào. */
   readonly panelClasses = computed(() => {
     const place = this.placement();
     const size = this.size();
+    const percent = this.widthPercent();
     const classes: string[] = [];
+
+    if (!this.headless()) classes.push('p-3');
 
     const horizontal = place === 'left' || place === 'right';
     const SIZE_X: Record<DrawerSize, string> = {
@@ -172,27 +282,64 @@ export class OlDrawer {
       base: 'h-64',
       lg: 'h-96',
       xl: 'h-[32rem]',
-      full: 'h-screen',
+      full: 'h-dvh',
     };
 
     /**
-     * Trần `max-w-full`/`max-h-full`: `lg` là `w-96` = 384px, rộng hơn màn
+     * Trần `max-w-full`/`max-h-dvh`: `lg` là `w-96` = 384px, rộng hơn màn
      * 375px. Neo `right-0` nên phần thừa thò ra mép TRÁI — đo e2e
      * `drawer-form-overlays` ở 375×812: panel bắt đầu ở x = -9, nhãn và ô nhập
      * bị cắt 9px. Panel `fixed` nên `100%` tính theo khung nhìn.
      */
-    if (horizontal) {
-      classes.push('top-0', 'h-screen', SIZE_X[size], 'max-w-full');
+    if (this.fullScreen()) {
+      classes.push('inset-0');
+    } else if (horizontal) {
+      classes.push('top-0', 'h-dvh', 'max-w-full');
+      if (percent === null) classes.push(SIZE_X[size]);
       classes.push(place === 'left' ? 'left-0' : 'right-0');
       classes.push(place === 'left' ? 'border-e' : 'border-s');
     } else {
-      classes.push('left-0', 'right-0', 'w-full', SIZE_Y[size], 'max-h-full');
+      classes.push('left-0', 'right-0', 'w-full', 'max-h-dvh');
+      if (percent === null) classes.push(SIZE_Y[size]);
       classes.push(place === 'top' ? 'top-0' : 'bottom-0');
       classes.push(place === 'top' ? 'border-b' : 'border-t');
+      classes.push(place === 'top' ? 'rounded-b-lg' : 'rounded-t-lg');
     }
+
+    const extra = (this.panelClass() ?? '').trim();
+    if (extra) classes.push(extra);
 
     return classes.join(' ');
   });
+
+  protected readonly backdropClasses = computed(() => (this.backdropClass() ?? '').trim());
+
+  /**
+   * `width` đã kiểm: số hữu hạn dương kẹp vào 1–100, còn lại `null`. `0` là
+   * chưa đặt — playground phát `0` khi xoá trống ô, kẹp lên 1 là ra ngăn kéo 1%.
+   */
+  protected readonly widthPercent = computed(() => {
+    const w = this.width();
+    if (typeof w !== 'number' || !Number.isFinite(w) || w <= 0) return null;
+    return Math.min(100, Math.max(1, w));
+  });
+
+  /** Theo trục trượt: `vw` cho left/right, `dvh` cho top/bottom. */
+  protected readonly panelWidth = computed(() => {
+    const p = this.widthPercent();
+    if (p === null || this.fullScreen() || !this.isHorizontal()) return null;
+    return `${p}vw`;
+  });
+
+  protected readonly panelHeight = computed(() => {
+    const p = this.widthPercent();
+    if (p === null || this.fullScreen() || this.isHorizontal()) return null;
+    return `${p}dvh`;
+  });
+
+  private readonly isHorizontal = computed(
+    () => this.placement() === 'left' || this.placement() === 'right',
+  );
 
   /** Hướng trượt khi ẩn — dùng cho animation vào/ra. */
   readonly hiddenTransform = computed(() => {
@@ -208,15 +355,22 @@ export class OlDrawer {
     }
   });
 
+  /** Class `animate.enter` / `animate.leave` — keyframe ở `styles/drawer-animations.css`. */
+  protected readonly enterClass = computed(() => `ol-drawer-enter-${this.motionKey()}`);
+  protected readonly leaveClass = computed(() => `ol-drawer-leave-${this.motionKey()}`);
+
+  private readonly motionKey = computed(() => (this.fullScreen() ? 'full' : this.placement()));
+
   open(): void {
     if (this.isOpen()) return;
     this.isOpen.set(true);
+    this.emitTransition(true);
   }
 
   close(): void {
     if (!this.isOpen()) return;
     this.isOpen.set(false);
-    this.closed.emit();
+    this.emitTransition(false);
   }
 
   toggle(): void {
@@ -236,5 +390,60 @@ export class OlDrawer {
     const panel = this.panel()?.nativeElement;
     if (!panel) return false;
     return this.overlayContainer.isWithin(panel, target);
+  }
+
+  private emitTransition(open: boolean): void {
+    if (open === this.lastEmitted) return;
+    this.lastEmitted = open;
+    if (open) this.opened.emit();
+    else this.closed.emit();
+  }
+
+  /**
+   * Chuyển lớp phủ + panel ra container khi `appendTo="body"`.
+   *
+   * Phần tử đang ĐÓNG (không còn trong `current`) thì chỉ quên đi, KHÔNG trả về
+   * chỗ cũ: nó đang chạy `animate.leave` trong container, Angular tự gỡ khi
+   * xong. Trả về host giữa chừng là hoạt họa ra nhảy vào đúng tổ tiên mà
+   * `appendTo` muốn tránh.
+   */
+  private syncAttached(current: (HTMLElement | null)[], toBody: boolean): void {
+    for (const [el, restore] of this.attached) {
+      if (!current.includes(el)) {
+        this.attached.delete(el);
+      } else if (!toBody) {
+        restore();
+        this.attached.delete(el);
+      }
+    }
+    if (!toBody) return;
+
+    const [backdrop, panel] = current;
+    for (const el of current) {
+      if (el && !this.attached.has(el)) this.attached.set(el, this.overlayContainer.attach(el));
+    }
+    // `attach()` cấp z-index tăng dần: lớp phủ bật SAU panel (đổi `backdrop`
+    // khi đang mở) sẽ đè lên panel. Nâng panel lên lại.
+    if (backdrop && panel) {
+      const zBackdrop = Number(backdrop.style.zIndex);
+      if (Number(panel.style.zIndex) < zBackdrop) {
+        panel.style.zIndex = String(this.overlayContainer.nextZIndex());
+      }
+    }
+  }
+
+  /**
+   * Bẫy đúng một panel; chỉ `release()` khi chính drawer này đã bẫy.
+   *
+   * `OlFocusTrapService` dùng chung một bẫy và một bộ đếm khoá cuộn cho cả
+   * ứng dụng. Bản cũ gọi `release()` cả khi chưa từng bẫy (nhánh `else` lúc
+   * khởi tạo): dựng một drawer đóng trong lúc modal đang mở là nhả bẫy và khoá
+   * cuộn của modal kia.
+   */
+  private syncFocusTrap(el: HTMLElement | null): void {
+    if (el === this.trapped) return;
+    if (this.trapped) this.focusTrap.release();
+    this.trapped = el;
+    if (el) this.focusTrap.trap(el);
   }
 }

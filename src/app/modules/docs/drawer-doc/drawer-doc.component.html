@@ -24,15 +24,26 @@
     [closeOnEscape]="$any(pgState()['closeOnEscape'])"
     [placement]="$any(pgState()['placement'])"
     [size]="$any(pgState()['size'])"
+    [width]="$any(pgState()['width'])"
+    [fullScreen]="$any(pgState()['fullScreen'])"
+    [modal]="$any(pgState()['modal'])"
+    [heading]="$any(pgState()['heading'])"
+    [description]="$any(pgState()['description'])"
+    [icon]="$any(pgState()['icon'])"
+    [headingLevel]="$any(pgState()['headingLevel'])"
     [ariaLabel]="$any(pgState()['ariaLabel'])"
+    [closeLabel]="$any(pgState()['closeLabel'])"
     [backdrop]="$any(pgState()['backdrop'])"
     [closeOnBackdrop]="$any(pgState()['closeOnBackdrop'])"
     [closeOnClickOutside]="$any(pgState()['closeOnClickOutside'])"
     [showClose]="$any(pgState()['showClose'])"
+    [headless]="$any(pgState()['headless'])"
+    [appendTo]="$any(pgState()['appendTo'])"
+    [panelClass]="$any(pgState()['panelClass'])"
+    [backdropClass]="$any(pgState()['backdropClass'])"
     [isOpen]="$any(pgState()['isOpen'])"
   >
-    <ol-drawer-header heading="Bộ lọc đề thi" helperText="Chọn môn và mức độ" />
-    <p class="mt-4 text-sm text-body">Nội dung ngăn kéo đặt ở đây.</p>
+    <p class="text-sm text-body">Chọn môn học và mức độ để lọc danh sách đề thi.</p>
   </ol-drawer>
 </app-doc-playground>
 
@@ -54,7 +65,7 @@
   ]"
 />
 
-<!-- 1. Hướng dẫn & quy chuẩn -->
+<!-- Hướng dẫn & quy chuẩn -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
@@ -84,30 +95,31 @@
       <span>Lưu ý khi dùng</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Luôn đặt <code class="font-mono">ariaLabel</code> để trình đọc màn hình gọi đúng tên. Ngăn kéo
-      bẫy tiêu điểm bàn phím khi mở, Esc đóng lại.
+      Đặt <code class="font-mono">heading</code> (panel tự gắn
+      <code class="font-mono">aria-labelledby</code>) hoặc
+      <code class="font-mono">ariaLabel</code> để trình đọc màn hình gọi đúng tên. Ngăn kéo bẫy tiêu
+      điểm bàn phím khi mở (trừ khi <code class="font-mono">[modal]="false"</code>), Esc đóng lại.
     </p>
   </div>
 </div>
 
-<!-- 2. Dùng cơ bản -->
+<!-- 1. Dùng cơ bản -->
 <app-doc-example
   title="1. Dùng cơ bản"
-  description="Mở bằng nút, đóng bằng nút đóng, lớp phủ hoặc phím Esc."
+  description="Mở bằng nút, đóng bằng nút ✕, lớp phủ hoặc phím Esc. heading + description dựng sẵn phần đầu — nút ✕ của nó tự đóng ngăn kéo, không cần nối sự kiện."
   [htmlCode]="basicHtml"
   [tsCode]="basicTs"
 >
   <ol-button (btnClick)="basicOpen.set(true)">Mở ngăn kéo</ol-button>
 
-  <ol-drawer [(isOpen)]="basicOpen" ariaLabel="Bộ lọc đề thi">
-    <ol-drawer-header heading="Bộ lọc đề thi" helperText="Chọn môn và mức độ" />
+  <ol-drawer [(isOpen)]="basicOpen" heading="Bộ lọc đề thi" description="Chọn môn và mức độ">
     <p class="mt-4 text-sm text-body">
       Nội dung ngăn kéo đặt ở đây. Phần thân cuộn được khi nội dung dài hơn màn hình.
     </p>
   </ol-drawer>
 </app-doc-example>
 
-<!-- 3. Bốn hướng mở -->
+<!-- 2. Bốn hướng mở -->
 <app-doc-example
   title="2. Bốn hướng mở"
   description="Trục placement của Figma: trái · phải · trên · dưới."
@@ -126,24 +138,117 @@
     [(isOpen)]="placementOpen"
     [placement]="currentPlacement()"
     size="base"
-    ariaLabel="Ngăn kéo demo"
+    [heading]="'Mở từ ' + currentPlacement()"
   >
-    <ol-drawer-header [heading]="'Mở từ ' + currentPlacement()" />
     <p class="mt-4 text-sm text-body">Ngăn kéo bám cạnh {{ currentPlacement() }} của màn hình.</p>
   </ol-drawer>
 </app-doc-example>
 
-<!-- 4. Đầy đủ đầu + thân + chân -->
+<!-- 3. Responsive: độ rộng theo % màn hình -->
 <app-doc-example
-  title="3. Đủ ba phần: đầu, thân, chân"
-  description="ol-drawer-header và ol-drawer-footer khớp hai component riêng của Figma."
+  title="3. Responsive — độ rộng theo % màn hình (width)"
+  description="width nhận phần trăm màn hình theo trục trượt: chiều ngang (vw) khi mở từ trái/phải, chiều cao (dvh) khi mở từ trên/dưới. Số dương thì thay size (trên 100 kẹp về 100); 0, số âm hay null là chưa đặt — ngăn kéo theo size. Ô nhập ở đây tự kiểm 1–100: trống, gõ dở hay ngoài khoảng thì báo lỗi và giữ cỡ trước, để ngăn kéo không nhảy khi đang gõ. Ô nhập có cả trong ngăn kéo: đổi giá trị khi đang mở thì ngăn kéo đổi cỡ ngay."
+  [htmlCode]="responsiveHtml"
+  [tsCode]="responsiveTs"
+>
+  <div class="flex flex-wrap items-end gap-4">
+    <div class="w-44">
+      <ol-input
+        type="number"
+        [label]="responsiveHorizontal() ? 'Độ rộng (%)' : 'Chiều cao (%)'"
+        [(value)]="widthInput"
+        [state]="widthInvalid() ? 'error' : 'default'"
+        [helperText]="widthInvalid() ? 'Nhập số từ 1 đến 100' : 'Từ 1 đến 100'"
+      />
+    </div>
+    <div class="pb-6">
+      <ol-segmented
+        ariaLabel="Cạnh mở ngăn kéo"
+        [options]="placementOptions"
+        [value]="responsivePlacement()"
+        (valueChange)="setResponsivePlacement($event)"
+      />
+    </div>
+    <div class="pb-6">
+      <ol-button color="brand" (btnClick)="responsiveOpen.set(true)">Mở ngăn kéo</ol-button>
+    </div>
+  </div>
+
+  <ol-drawer
+    [(isOpen)]="responsiveOpen"
+    [placement]="responsivePlacement()"
+    [width]="widthPercent()"
+    heading="Ngăn kéo theo phần trăm"
+    description="Danh sách đề thi thử gợi ý cho bạn"
+  >
+    <div class="space-y-4 py-2">
+      <p class="text-base font-semibold text-heading" data-testid="drawer-percent-text">
+        Ngăn kéo {{ responsiveHorizontal() ? 'rộng' : 'cao' }} {{ widthPercent() }}% màn hình
+      </p>
+      <div class="w-44">
+        <ol-input
+          type="number"
+          [label]="responsiveHorizontal() ? 'Độ rộng (%)' : 'Chiều cao (%)'"
+          [(value)]="widthInput"
+          [state]="widthInvalid() ? 'error' : 'default'"
+          [helperText]="widthInvalid() ? 'Nhập số từ 1 đến 100' : 'Gõ số khác để đổi cỡ ngay'"
+        />
+      </div>
+      <p class="text-sm text-body">
+        Màn hình hẹp nên đặt khoảng 80–100%; màn rộng 30–40% là đủ cho bộ lọc hay danh sách đề.
+      </p>
+    </div>
+  </ol-drawer>
+</app-doc-example>
+
+<!-- 4. Toàn màn hình -->
+<app-doc-example
+  title="4. Toàn màn hình (fullScreen)"
+  description="Phủ kín màn hình, bỏ qua placement, size và width; vào/ra bằng hiệu ứng mờ + phóng nhẹ thay vì trượt. Hợp cho xem trước bài thi, đọc tài liệu dài trên điện thoại."
+  [htmlCode]="fullScreenHtml"
+>
+  <ol-button color="brand" (btnClick)="fullScreenOpen.set(true)">Xem trước bài thi</ol-button>
+
+  <ol-drawer
+    [(isOpen)]="fullScreenOpen"
+    [fullScreen]="true"
+    heading="Xem trước bài thi"
+    description="Đề thi thử THPT 2026 — Toán · 90 phút · 50 câu"
+  >
+    <div class="mx-auto w-full max-w-2xl flex-1 space-y-4 py-4">
+      @for (q of previewQuestions; track q.no) {
+        <div class="rounded-md border border-default p-4">
+          <p class="mb-3 text-sm text-heading">
+            <span class="font-semibold">Câu {{ q.no }}.</span> {{ q.text }}
+          </p>
+          <ul class="grid grid-cols-1 gap-2 text-sm text-body sm:grid-cols-2">
+            @for (c of q.choices; track c; let i = $index) {
+              <li>{{ 'ABCD'[i] }}. {{ c }}</li>
+            }
+          </ul>
+        </div>
+      }
+      <p class="text-center text-xs text-body-subtle">… còn 47 câu</p>
+    </div>
+
+    <ol-drawer-footer layout="two-buttons">
+      <ol-button color="tertiary" (btnClick)="fullScreenOpen.set(false)">Đóng</ol-button>
+      <ol-button color="brand" (btnClick)="fullScreenOpen.set(false)">Bắt đầu làm bài</ol-button>
+    </ol-drawer-footer>
+  </ol-drawer>
+</app-doc-example>
+
+<!-- 5. Đầy đủ đầu + thân + chân -->
+<app-doc-example
+  title="5. Đủ ba phần: đầu, thân, chân"
+  description="ol-drawer-header và ol-drawer-footer khớp hai component riêng của Figma. Nút ✕ của header lắp tay tự đóng ngăn kéo, không cần nối sự kiện; muốn hỏi lại trước khi đóng thì đặt [autoClose]='false' (ví dụ 10). Chỉ cần tiêu đề + mô tả + icon thì dùng input heading của ol-drawer (ví dụ 6) cho gọn."
   [htmlCode]="fullExampleHtml"
   [tsCode]="fullExampleTs"
 >
   <ol-button color="brand" (btnClick)="fullOpen.set(true)">Giao bài tập</ol-button>
 
-  <ol-drawer [(isOpen)]="fullOpen" placement="right" size="lg" ariaLabel="Giao bài tập">
-    <ol-drawer-header heading="Giao bài tập" helperText="Chọn lớp và hạn nộp" />
+  <ol-drawer [(isOpen)]="fullOpen" placement="right" size="lg">
+    <ol-drawer-header heading="Giao bài tập" description="Chọn lớp và hạn nộp" />
 
     <div class="flex-1 space-y-3 py-4 text-sm text-body">
       <p>Phần thân cuộn được khi nội dung dài.</p>
@@ -157,9 +262,54 @@
   </ol-drawer>
 </app-doc-example>
 
-<!-- 4. Bốn bố cục chân ngăn kéo -->
+<!-- 6. Phần đầu dựng từ input + (opened)/(closed) -->
 <app-doc-example
-  title="4. Bốn bố cục chân ngăn kéo"
+  title="6. Phần đầu dựng từ input — heading, description, icon, (opened), (closed)"
+  description="Không cần lắp ol-drawer-header: heading/description/icon/headingLevel dựng sẵn phần đầu, nút ✕ của nó tự đóng ngăn kéo, panel tự gắn aria-labelledby/aria-describedby. (opened) và (closed) phát ở MỌI lần isOpen đổi — nút ✕, Esc, nền mờ, hay cha ghi thẳng: nút 'Áp dụng bộ lọc' chỉ gọi isOpen.set(false) mà (closed) vẫn phát."
+  [htmlCode]="headerHtml"
+  [tsCode]="headerTs"
+>
+  <div class="flex flex-wrap items-start gap-4">
+    <ol-button color="brand" (btnClick)="headerOpen.set(true)">Lọc đề thi</ol-button>
+    <div class="min-w-48 text-xs text-body-subtle">
+      <p class="mb-1 font-semibold text-heading">Nhật ký sự kiện</p>
+      @for (e of headerEvents(); track $index) {
+        <p class="font-mono">{{ e }}</p>
+      } @empty {
+        <p>Chưa có sự kiện nào.</p>
+      }
+    </div>
+  </div>
+
+  <ol-drawer
+    [(isOpen)]="headerOpen"
+    placement="right"
+    heading="Bộ lọc đề thi"
+    description="Chọn môn và mức độ"
+    icon="lucide_funnel"
+    [headingLevel]="3"
+    (opened)="logHeaderEvent('opened')"
+    (closed)="logHeaderEvent('closed')"
+  >
+    <div class="flex-1 space-y-4 py-4">
+      <ol-select
+        label="Môn thi"
+        placeholder="Chọn môn"
+        [options]="SUBJECT_OPTIONS"
+        [multiple]="true"
+      />
+      <p class="text-sm text-body">Thẻ tiêu đề là &lt;h3&gt; nhờ [headingLevel]="3".</p>
+    </div>
+    <ol-drawer-footer layout="two-buttons">
+      <ol-button color="tertiary" (btnClick)="headerOpen.set(false)">Huỷ</ol-button>
+      <ol-button color="brand" (btnClick)="headerOpen.set(false)">Áp dụng bộ lọc</ol-button>
+    </ol-drawer-footer>
+  </ol-drawer>
+</app-doc-example>
+
+<!-- 7. Bốn bố cục chân ngăn kéo -->
+<app-doc-example
+  title="7. Bốn bố cục chân ngăn kéo"
   description="ol-drawer-footer lo BỐ CỤC, nút thật do nơi dùng truyền vào qua ng-content. Vẽ ngoài ngăn kéo để so bốn kiểu cạnh nhau — trong ngăn kéo thì mỗi lần chỉ thấy một. 'stacked' dành cho màn hẹp, nơi ba nút xếp ngang sẽ chật."
   [htmlCode]="footerLayoutsHtml"
 >
@@ -187,10 +337,10 @@
   </div>
 </app-doc-example>
 
-<!-- 5. Ngăn kéo bắt buộc hoàn tất -->
+<!-- 8. Ngăn kéo bắt buộc hoàn tất -->
 <app-doc-example
-  title="5. Ngăn kéo bắt buộc hoàn tất — closeOnBackdrop, showClose, (closed)"
-  description="Mặc định ngăn kéo đóng được bằng BA cách, và mỗi cách một cờ RIÊNG: closeOnBackdrop (bấm nền mờ), closeOnEscape (phím Escape), showClose (nút ×). Tắt closeOnBackdrop không tắt Escape — đo được: bấm nền thì đứng yên nhưng nhấn Escape vẫn đóng. Với việc dở dang nguy hiểm phải tắt cả ba. (closed) bắn dù đóng bằng cách nào, nên dùng để dọn nháp."
+  title="8. Ngăn kéo bắt buộc hoàn tất — closeOnBackdrop, showClose, (closed)"
+  description="Mặc định ngăn kéo đóng được bằng BA cách, và mỗi cách một cờ RIÊNG: closeOnBackdrop (bấm nền mờ), closeOnEscape (phím Escape), showClose (nút ×). Tắt closeOnBackdrop không tắt Escape — đo được: bấm nền thì đứng yên nhưng nhấn Escape vẫn đóng. Với việc dở dang nguy hiểm phải tắt cả ba. (closed) phát dù đóng bằng cách nào — kể cả khi cha ghi thẳng isOpen về false — nên là chỗ duy nhất cần dọn nháp."
   [htmlCode]="forceHtml"
   [tsCode]="forceTs"
 >
@@ -206,39 +356,34 @@
     [(isOpen)]="forceOpen"
     placement="right"
     size="base"
-    ariaLabel="Nộp bài kiểm tra"
+    heading="Nộp bài kiểm tra"
+    description="Kiểm lại trước khi nộp"
     [closeOnBackdrop]="false"
     [closeOnEscape]="false"
     [showClose]="false"
     (closed)="drawerClosed.set(drawerClosed() + 1)"
   >
-    <ol-drawer-header
-      heading="Nộp bài kiểm tra"
-      helperText="Kiểm lại trước khi nộp"
-      (closeClick)="forceDrawer.close()"
-    />
-
     <div class="flex-1 space-y-2 py-4 text-sm text-body">
       <p>Bấm ra ngoài hay nhấn Escape đều KHÔNG đóng — phải chọn một nút bên dưới.</p>
       <p class="text-body-subtle">
         Cần CẢ BA cờ: `closeOnBackdrop=false`, `closeOnEscape=false`, `showClose=false`.
       </p>
       <p class="text-body-subtle">
-        Nút dưới gọi `drawer.close()` chứ không `isOpen.set(false)` — ghi thẳng vào signal thì ngăn
-        kéo vẫn đóng nhưng `(closed)` KHÔNG bắn, và phần dọn nháp không chạy.
+        "Để sau" gọi `drawer.close()`, "Nộp bài" ghi thẳng `isOpen.set(false)` — cả hai đều làm
+        `(closed)` phát, bộ đếm bên ngoài tăng như nhau.
       </p>
     </div>
 
     <ol-drawer-footer layout="two-buttons">
       <ol-button color="tertiary" (btnClick)="forceDrawer.close()">Để sau</ol-button>
-      <ol-button color="brand" (btnClick)="forceDrawer.close()">Nộp bài</ol-button>
+      <ol-button color="brand" (btnClick)="forceOpen.set(false)">Nộp bài</ol-button>
     </ol-drawer-footer>
   </ol-drawer>
 </app-doc-example>
 
-<!-- 6. Biểu mẫu trong ngăn kéo -->
+<!-- 9. Biểu mẫu trong ngăn kéo -->
 <app-doc-example
-  title="6. Biểu mẫu trong ngăn kéo — select, datepicker, dropdown bên trong"
+  title="9. Biểu mẫu trong ngăn kéo — select, datepicker, dropdown bên trong"
   description="Panel của ol-select, ol-datepicker, ol-dropdown treo ra body (appendTo mặc định) nhưng vẫn thuộc ngăn kéo: bấm vào panel không đóng ngăn kéo, ↑/↓/Enter/Tab trong panel không bị bẫy tiêu điểm kéo về, Esc lần một chỉ đóng panel, lần hai mới đóng ngăn kéo. Biểu mẫu tắt closeOnBackdrop và để closeOnClickOutside mặc định (false) để lỡ bấm nền không mất dữ liệu đang điền."
   [htmlCode]="formHtml"
   [tsCode]="formTs"
@@ -294,7 +439,164 @@
   </ol-drawer>
 </app-doc-example>
 
-<!-- 7. API -->
+<!-- 10. Hỏi trước khi đóng -->
+<app-doc-example
+  title="10. Hỏi trước khi đóng — [autoClose]='false' + (closeClick)"
+  description="Mặc định nút ✕ của ol-drawer-header tự đóng ngăn kéo. [autoClose]='false' để nó chỉ phát (closeClick), nơi dùng tự quyết: chưa sửa gì thì đóng luôn, có thay đổi thì hiện dòng hỏi lại ngay trong ngăn kéo — không mở thêm hộp thoại chồng lên. Esc và nền mờ đóng thẳng, không qua (closeClick), nên tắt cả hai. Thử sửa nhận xét rồi bấm ✕ hoặc Huỷ."
+  [htmlCode]="confirmHtml"
+  [tsCode]="confirmTs"
+>
+  <div class="flex flex-wrap items-center gap-3">
+    <ol-button color="brand" (btnClick)="openNote()">Sửa nhận xét</ol-button>
+    <span class="text-xs text-body-subtle">Đã lưu: {{ noteSaved() }}</span>
+  </div>
+
+  <ol-drawer
+    [(isOpen)]="noteOpen"
+    placement="right"
+    [closeOnBackdrop]="false"
+    [closeOnEscape]="false"
+  >
+    <ol-drawer-header
+      heading="Nhận xét bài thi thử"
+      description="Nguyễn Minh Anh — Thi thử THPT lần 3, Toán"
+      [autoClose]="false"
+      (closeClick)="requestCloseNote()"
+    />
+
+    <div class="flex-1 py-4">
+      <ol-input label="Nhận xét" [(value)]="noteDraft" />
+    </div>
+
+    @if (noteConfirming()) {
+      <div role="alert" class="mb-3 space-y-2 rounded-md bg-warning-soft p-3">
+        <p class="text-sm text-heading">Bỏ thay đổi chưa lưu?</p>
+        <div class="flex justify-end gap-2">
+          <ol-button color="tertiary" size="sm" (btnClick)="noteConfirming.set(false)"
+            >Sửa tiếp</ol-button
+          >
+          <ol-button color="danger" size="sm" (btnClick)="noteOpen.set(false)"
+            >Bỏ thay đổi</ol-button
+          >
+        </div>
+      </div>
+    }
+
+    <ol-drawer-footer layout="two-buttons">
+      <ol-button color="tertiary" (btnClick)="requestCloseNote()">Huỷ</ol-button>
+      <ol-button color="brand" (btnClick)="saveNote()">Lưu</ol-button>
+    </ol-drawer-footer>
+  </ol-drawer>
+</app-doc-example>
+
+<!-- 11. Không chặn trang -->
+<app-doc-example
+  title="11. Không chặn trang — [modal]='false'"
+  description="Không lớp phủ, không bẫy tiêu điểm, không khoá cuộn trang, không aria-modal: ngăn kéo mở mà trang phía sau vẫn bấm, gõ, cuộn được. Esc vẫn đóng. Hợp cho bảng trợ giúp, mẹo làm bài đi kèm khi đang làm việc khác. Thử mở rồi bấm nút 'Đã làm … câu' phía sau."
+  [htmlCode]="nonModalHtml"
+>
+  <div class="flex flex-wrap items-center gap-3">
+    <ol-button color="brand" (btnClick)="nonModalOpen.set(true)">Mẹo làm bài</ol-button>
+    <ol-button color="tertiary" (btnClick)="answeredCount.set(answeredCount() + 1)">
+      Đã làm {{ answeredCount() }}/50 câu
+    </ol-button>
+  </div>
+
+  <ol-drawer
+    [(isOpen)]="nonModalOpen"
+    [modal]="false"
+    placement="right"
+    size="sm"
+    heading="Mẹo làm bài"
+    panelClass="shadow-lg"
+  >
+    <ul class="list-disc space-y-2 py-2 ps-5 text-sm text-body">
+      <li>Làm câu dễ trước, đánh dấu câu khó để quay lại.</li>
+      <li>Mỗi câu trắc nghiệm Toán nên dừng ở khoảng 1,8 phút.</li>
+      <li>Còn 10 phút thì tô hết các câu chưa làm — không bị trừ điểm.</li>
+    </ul>
+  </ol-drawer>
+</app-doc-example>
+
+<!-- 12. appendTo, panelClass, backdropClass -->
+<app-doc-example
+  title="12. appendTo — thoát khỏi khung có transform; panelClass, backdropClass"
+  description="Khung dưới có transform nên position: fixed bám theo khung chứ không theo màn hình. Với appendTo='self' (mặc định) ngăn kéo bị kẹt và cắt trong khung; 'body' chuyển lớp phủ + panel ra .ol-overlay-container khi mở nên phủ đúng cả màn hình. panelClass / backdropClass nối thêm class (ở đây: bóng đổ đậm, nền mờ nhoè) mà không thay class sẵn có."
+  [htmlCode]="appendHtml"
+>
+  <ol-segmented
+    ariaLabel="Nơi treo ngăn kéo"
+    size="sm"
+    [options]="appendOptions"
+    [value]="appendTarget()"
+    (valueChange)="setAppendTarget($event)"
+  />
+
+  <div
+    class="mt-4 flex h-48 items-center justify-center overflow-hidden rounded-md border border-dashed border-default bg-neutral-secondary [transform:translateZ(0)]"
+  >
+    <ol-button color="brand" (btnClick)="appendOpen.set(true)">Xem lịch sử thi thử</ol-button>
+
+    <ol-drawer
+      [(isOpen)]="appendOpen"
+      placement="right"
+      [appendTo]="appendTarget()"
+      heading="Lịch sử thi thử"
+      panelClass="shadow-2xl"
+      backdropClass="backdrop-blur-xs"
+    >
+      <ul class="divide-y divide-default py-2">
+        @for (h of examHistory; track h.name) {
+          <li class="flex items-center justify-between gap-3 py-3 text-sm">
+            <div class="min-w-0">
+              <p class="truncate font-medium text-heading">{{ h.name }}</p>
+              <p class="text-xs text-body-subtle">{{ h.date }}</p>
+            </div>
+            <span class="font-semibold text-fg-brand">{{ h.score }}</span>
+          </li>
+        }
+      </ul>
+    </ol-drawer>
+  </div>
+</app-doc-example>
+
+<!-- 13. Headless -->
+<app-doc-example
+  title="13. Headless — tự vẽ toàn bộ ngăn kéo"
+  description="[headless]='true' bỏ đệm, nút đóng góc và phần đầu mặc định; mọi thứ vẽ qua ng-content. Không có tiêu đề dựng sẵn nên đặt ariaLabel và tự làm nút đóng."
+  [htmlCode]="headlessHtml"
+>
+  <ol-button color="brand" (btnClick)="headlessOpen.set(true)">Mục lục khoá học</ol-button>
+
+  <ol-drawer
+    #headlessDrawer
+    [(isOpen)]="headlessOpen"
+    [headless]="true"
+    placement="left"
+    ariaLabel="Mục lục khoá học"
+  >
+    <div class="flex items-center justify-between gap-3 bg-brand px-4 py-3 text-white">
+      <div class="min-w-0">
+        <p class="truncate font-semibold">Toán 12 — Ôn thi THPT</p>
+        <p class="text-xs opacity-80">12/26 bài đã học</p>
+      </div>
+      <ol-button color="light" size="sm" (btnClick)="headlessDrawer.close()">Đóng</ol-button>
+    </div>
+    <nav class="flex-1 space-y-1 p-3" aria-label="Các chương">
+      @for (c of lessonOutline; track c.title) {
+        <button
+          type="button"
+          class="flex w-full items-center justify-between gap-3 rounded-md px-3 py-2 text-start text-sm text-body hover:bg-neutral-tertiary cursor-pointer"
+        >
+          <span class="truncate">{{ c.title }}</span>
+          <span class="shrink-0 text-xs text-body-subtle">{{ c.done }}/{{ c.lessons }}</span>
+        </button>
+      }
+    </nav>
+  </ol-drawer>
+</app-doc-example>
+
+<!-- API -->
 <div class="space-y-8 mt-12">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">API Reference</h2>

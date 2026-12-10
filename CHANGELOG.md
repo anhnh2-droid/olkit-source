@@ -7,6 +7,78 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ---
 
+## Chưa phát hành
+
+### Thêm mới
+
+**`ol-drawer` — thêm các input/output theo PrimeNG Drawer.** Mọi input cũ giữ
+nguyên tên và mặc định.
+
+- `width` (`number | null`, mặc định `null`): phần trăm màn hình theo trục
+  trượt — chiều ngang với `left`/`right`, chiều cao với `top`/`bottom`. Có giá
+  trị thì thay `size`. `<= 0` hoặc không phải số hữu hạn thì coi như chưa đặt,
+  dùng `size`; trên 100 kẹp về 100, lẻ dưới 1 (vd `0.5`) kẹp lên 1.
+- `fullScreen` (mặc định `false`): phủ kín màn hình, bỏ qua `size`/`width`.
+- `modal` (mặc định `true`): `false` thì không lớp phủ, không giữ focus trong
+  ngăn kéo, không khoá cuộn trang, không `aria-modal`. Escape vẫn đóng nếu
+  `closeOnEscape`.
+- `heading`, `description`, `icon`, `headingLevel` (mặc định `2`): có `heading`
+  mà không lắp `<ol-drawer-header>` thì ngăn kéo tự dựng phần đầu; nút ✕ của nó
+  đóng ngăn kéo và theo `showClose`.
+- `closeLabel` (mặc định `'Đóng'`): tên trình đọc màn hình của nút đóng.
+- `panelClass`, `backdropClass`: class nối thêm vào panel / lớp phủ, không
+  thay class sẵn có.
+- `appendTo` (`'self' | 'body'`, mặc định `'self'`): `'body'` chuyển lớp phủ +
+  panel vào `.ol-overlay-container` khi mở, thoát khỏi tổ tiên có
+  `transform`/`overflow`.
+- `headless` (mặc định `false`): không đệm, không nút đóng, không phần đầu mặc
+  định — tự vẽ hết qua `ng-content`.
+- `(opened)`: phát khi ngăn kéo mở.
+- Panel có tiêu đề (phần đầu mặc định hoặc `<ol-drawer-header heading>`) thì
+  gắn `aria-labelledby` tới tiêu đề và `aria-describedby` tới dòng mô tả;
+  không có tiêu đề thì vẫn dùng `ariaLabel`.
+
+**`ol-drawer-header` — `headingId`, `descriptionId`, `closeLabel`,
+`autoClose`.** `id` của tiêu đề và dòng mô tả (tự sinh, truyền vào khi cần id
+cố định) và tên trình đọc màn hình của nút ✕ (mặc định `'Đóng'`). Nút ✕ có
+thêm `data-ol-dismiss` nên mở ngăn kéo thì focus vào ô nhập đầu tiên chứ không
+vào nút đóng. `autoClose` (mặc định `true`): xem mục Thay đổi bên dưới.
+
+### Thay đổi
+
+**`ol-drawer` — `(closed)` phát ở MỌI lần đóng**, kể cả khi cha ghi thẳng
+`[(isOpen)]`/`[isOpen]` về `false`; trước đây chỉ phát khi gọi `close()`. Gọi
+`close()` vẫn chỉ phát một lần.
+
+**`ol-drawer-header` — nút ✕ trong `ol-drawer` tự đóng ngăn kéo.** Trước đây ✕
+chỉ phát `(closeClick)`; không nối `(closeClick)="d.close()"` thì bấm ✕ không
+có gì xảy ra. Giờ ✕ phát `(closeClick)` rồi đóng ngăn kéo chứa nó. Nơi đã nối
+`(closeClick)="d.close()"` vẫn chạy, `(closed)` vẫn phát đúng một lần. Cần hỏi
+xác nhận trước khi đóng thì đặt `[autoClose]="false"`: ✕ chỉ phát
+`(closeClick)` như cũ. Header đứng ngoài `ol-drawer` không đổi.
+
+**`ol-drawer` — chiều cao theo `dvh`.** Chiều cao đầy đủ dùng `dvh` thay
+`100vh` (`h-screen`), trần chiều cao panel `top`/`bottom` là `max-h-dvh` thay
+`max-h-full`, nên trên điện thoại đáy panel không bị thanh địa chỉ che. `width`
+cũng theo cùng trần, không tràn khỏi màn hình. Panel `top`/`bottom` bo góc
+phía trong (`rounded-b-lg` / `rounded-t-lg`).
+
+### Sửa lỗi
+
+**`ol-drawer` hiện/ẩn tức thì, không trượt.** Panel và lớp phủ nằm trong
+`@if (isOpen())` nên bị thêm/gỡ ngay, class `transition-transform` không có gì
+để chạy. Giờ panel trượt vào/ra theo cạnh (`placement`), lớp phủ mờ vào/ra, chế
+độ `fullScreen` mờ + phóng nhẹ; panel ở lại trong trang tới khi hoạt họa ra xong.
+Người dùng bật "giảm chuyển động" thì chỉ còn mờ ngắn. Xem
+`documents/bugs/BUG-038-drawer-hien-an-tuc-thi-khong-truot.md`.
+
+**`ol-drawer` đóng có thể nhả focus và khoá cuộn của lớp khác.** Ngăn kéo gọi
+`OlFocusTrapService.release()` cả khi chưa từng giữ focus, nên dựng một ngăn
+kéo đang đóng trong lúc modal mở làm nền trang cuộn lại và focus thoát khỏi
+modal. Giờ chỉ nhả khi chính nó đã giữ.
+
+---
+
 ## 2.2.0 — 2026-12-08
 
 Gộp mọi thay đổi từ sau 2.1.27 (các bản 2.1.28–2.1.34 đã lên npm nhưng chưa
