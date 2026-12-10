@@ -1,4 +1,12 @@
-import { autoUpdate, computePosition, flip, offset, shift, size } from '@floating-ui/dom';
+import {
+  autoUpdate,
+  computePosition,
+  flip,
+  offset,
+  shift,
+  size,
+  type ReferenceElement,
+} from '@floating-ui/dom';
 
 /**
  * Định vị overlay (panel select, danh sách gợi ý, lịch…): tự LẬT LÊN TRÊN khi ô
@@ -43,6 +51,35 @@ export interface OverlayPositionOptions {
    * và làm build cảnh báo `Unexpected token Delim`.
    */
   maxHeightVar?: string;
+  /**
+   * Phần tử quyết định MÉP TRÊN của ô neo, khi overlay lật lên trên. Thường là
+   * nhãn `top` của ô nhập.
+   *
+   * Vì sao cần: `ol-select` / `ol-autocomplete` / `ol-timepicker` neo vào Ô CÓ
+   * VIỀN chứ không vào host (BUG-039) để panel rơi ngay dưới ô, không dưới chữ
+   * trợ giúp hay mép nhãn trái. Nhưng khi hết chỗ phía dưới và `flip` đẩy panel
+   * lên trên, panel nằm sát trên ô — tức ĐÈ lên nhãn của chính ô đó. Neo vào
+   * host thì sửa được ca lật lên nhưng làm hỏng lại ca đổ xuống.
+   *
+   * Khi truyền vào, Floating UI nhận một ô neo ảo: trái, rộng và ĐÁY lấy từ
+   * ô neo thật; chỉ mép TRÊN lấy từ phần tử này. Nên:
+   * - đổ xuống (`bottom-*`): y hệt không truyền — đáy ô + `offset`;
+   * - lật lên (`top-*`): đáy panel = mép trên phần tử này − `offset`, tức nằm
+   *   trên nhãn.
+   * `flip` / `size` đo chỗ trống trên khung ảo này, nên phía trên được tính từ
+   * mép trên nhãn, phía dưới từ đáy ô — đúng chỗ panel sẽ nằm.
+   *
+   * Mép trên lấy `min(ô neo, phần tử này)`: nhãn đặt bên trái và căn giữa dọc
+   * có mép trên THẤP hơn ô, dùng nguyên giá trị đó thì panel lật lên lại đè ô.
+   *
+   * Phần tử phải đang hiển thị: `display: none` cho toạ độ 0, kéo mép trên về
+   * đỉnh màn và phía trên coi như không bao giờ đủ chỗ.
+   *
+   * `autoUpdate` vẫn theo dõi ô neo thật (`contextElement`): cuộn, đổi cỡ màn,
+   * đổi cỡ / dời chỗ ô. Nhãn cao lên thì đẩy ô xuống, nên cũng được bắt.
+   * `matchWidth` vẫn đo bề rộng ô neo thật.
+   */
+  topEdgeEl?: HTMLElement;
 }
 
 export function trackOverlayPosition(
@@ -55,10 +92,31 @@ export function trackOverlayPosition(
     padding = 12,
     matchWidth = false,
     maxHeightVar = '--ol-overlay-max-height',
+    topEdgeEl,
   } = options;
 
+  const reference: ReferenceElement = topEdgeEl
+    ? {
+        contextElement: anchorEl,
+        getBoundingClientRect() {
+          const a = anchorEl.getBoundingClientRect();
+          const top = Math.min(a.top, topEdgeEl.getBoundingClientRect().top);
+          return {
+            x: a.left,
+            y: top,
+            left: a.left,
+            right: a.right,
+            top,
+            bottom: a.bottom,
+            width: a.width,
+            height: a.bottom - top,
+          };
+        },
+      }
+    : anchorEl;
+
   const update = (): void => {
-    computePosition(anchorEl, panelEl, {
+    computePosition(reference, panelEl, {
       placement: 'bottom-start',
       strategy: 'absolute',
       middleware: [
@@ -92,5 +150,5 @@ export function trackOverlayPosition(
     });
   };
 
-  return autoUpdate(anchorEl, panelEl, update);
+  return autoUpdate(reference, panelEl, update);
 }
