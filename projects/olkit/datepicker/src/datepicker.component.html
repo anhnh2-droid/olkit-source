@@ -15,7 +15,7 @@
     />
   } @else {
     <!-- Input Trigger & Dropdown Mode -->
-    <div [class]="stackClasses()" [style.--ol-label-w]="labelWidth() || null">
+    <div #fieldRoot [class]="stackClasses()" [style.--ol-label-w]="labelWidth() || null">
       <!-- Label -->
       @if (label() && !floatingLabel()) {
         <ol-field-label

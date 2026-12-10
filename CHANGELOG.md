@@ -91,6 +91,16 @@ theo ô neo. Riêng nhãn nổi kiểu `outlined` (vắt ngang viền trên) v�
 lật lên đè 4–6px như trước. Xem
 `documents/bugs/BUG-039-panel-neo-vao-host-thay-vi-o-nhap.md`.
 
+**`ol-datepicker`, `ol-date-range-picker` — popup lịch lệch khỏi ô nhập.**
+Cùng lỗi với BUG-039, bản sửa đó bỏ sót họ datepicker: popup neo vào cả host,
+nên host bị hàng flex/grid kéo cao thì popup cách ô một khoảng trống; có
+`helperText` thì popup mở dưới chữ trợ giúp; `labelPosition="left"` thì popup
+bắt đầu ở mép nhãn. Giờ popup neo vào ô nhập — với `ol-date-range-picker`
+`joined` là khung chứa hai ô, với `dual-inputs` là lưới bọc hai cột "Từ" /
+"Đến" — và khi lật lên trên vẫn nằm TRÊN nhãn (`topEdgeEl`). Riêng
+`dual-inputs` + `labelPosition="left"`, popup vẫn bắt đầu ở mép nhãn "Từ".
+Xem `documents/bugs/BUG-040-popup-lich-neo-vao-host-thay-vi-o-nhap.md`.
+
 ---
 
 ## 2.2.0 — 2026-12-08
