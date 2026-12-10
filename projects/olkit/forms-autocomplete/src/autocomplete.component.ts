@@ -308,6 +308,10 @@ export class OlAutocomplete implements ControlValueAccessor {
   private onTouched: () => void = () => {};
 
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
+  /** Ô có viền chứa ô gõ và chip — ô NEO của panel. */
+  private readonly fieldBox = viewChild.required<ElementRef<HTMLElement>>('fieldBox');
+  /** Khung ngoài cùng (nhãn + ô + chữ trợ giúp) — mép trên của nó là mép trên nhãn. */
+  private readonly fieldRoot = viewChild.required<ElementRef<HTMLElement>>('fieldRoot');
   private readonly overlayContainer: OlOverlayContainer;
   /** Hàm trả panel về chỗ cũ + hàm ngắt theo dõi vị trí. */
   private detachPanel: (() => void) | null = null;
@@ -383,11 +387,21 @@ export class OlAutocomplete implements ControlValueAccessor {
        * rơi về CSS `absolute top-full` thuần: luôn đổ xuống dưới, không biết
        * đáy màn ở đâu. Đo /select ở 500×780 với ô neo sát đáy — **5/6 panel
        * tràn khỏi màn**, vượt 73–253px, không cái nào lật lên.
+       *
+       * Neo vào Ô CÓ VIỀN, không vào host. Host chứa cả nhãn (trên hoặc bên
+       * trái) và chữ trợ giúp/lỗi, và bị kéo cao khi nằm trong hàng flex/grid
+       * `stretch` — neo vào host thì panel rơi xuống dưới chữ trợ giúp, cách
+       * ô một khoảng trống, hoặc lệch sang mép nhãn trái (BUG-039).
+       *
+       * `topEdgeEl` = khung ngoài: khi lật lên, panel nằm TRÊN nhãn `top` /
+       * hàng nhãn nổi thay vì đè lên chúng. Không dùng host — host có thể bị
+       * nơi dùng đặt lại bố cục; khung ngoài luôn bắt đầu ở mép trên nhãn.
        */
       if (!this.stopTracking) {
-        this.stopTracking = trackOverlayPosition(this.elementRef.nativeElement as HTMLElement, el, {
+        this.stopTracking = trackOverlayPosition(this.fieldBox().nativeElement, el, {
           offset: 4,
           matchWidth: this.matchTriggerWidth(),
+          topEdgeEl: this.fieldRoot().nativeElement,
         });
       }
     });

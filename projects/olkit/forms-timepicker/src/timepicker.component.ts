@@ -177,6 +177,10 @@ export class OlTimepicker implements ControlValueAccessor, OnDestroy {
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
   /** Ô combobox (trigger) — nơi trả focus về sau thao tác trong panel (`closeAfterPick`). */
   private readonly combobox = viewChild<ElementRef<HTMLElement>>('combobox');
+  /** Cụm ô nhập + addon trái/phải — ô NEO của panel. */
+  private readonly triggerGroup = viewChild.required<ElementRef<HTMLElement>>('triggerGroup');
+  /** Khung ngoài cùng (nhãn + cụm ô + chữ trợ giúp) — mép trên của nó là mép trên nhãn. */
+  private readonly fieldRoot = viewChild.required<ElementRef<HTMLElement>>('fieldRoot');
   private readonly overlayContainer: OlOverlayContainer;
   /** Hàm trả panel về chỗ cũ + hàm ngắt theo dõi vị trí. */
   private detachPanel: (() => void) | null = null;
@@ -334,10 +338,22 @@ export class OlTimepicker implements ControlValueAccessor, OnDestroy {
        * rơi về CSS `absolute top-full` thuần: luôn đổ xuống dưới, không biết
        * đáy màn ở đâu. Đo /select ở 500×780 với ô neo sát đáy — **5/6 panel
        * tràn khỏi màn**, vượt 73–253px, không cái nào lật lên.
+       *
+       * Neo vào CỤM Ô (addon + ô có viền), không vào host. Host chứa cả nhãn
+       * (trên hoặc bên trái) và chữ trợ giúp/lỗi, và bị kéo cao khi nằm trong
+       * hàng flex/grid `stretch` — neo vào host thì panel rơi xuống dưới chữ
+       * trợ giúp, cách ô một khoảng trống, hoặc lệch sang mép nhãn trái
+       * (BUG-039). Lấy cả cụm chứ không riêng ô có viền để panel vẫn bắt đầu
+       * ở mép addon trái như trước.
+       *
+       * `topEdgeEl` = khung ngoài: khi lật lên, panel nằm TRÊN nhãn `top`
+       * thay vì đè lên nó. Không dùng host — host có thể bị nơi dùng đặt lại
+       * bố cục; khung ngoài luôn bắt đầu ở mép trên nhãn.
        */
       if (!this.stopTracking) {
-        this.stopTracking = trackOverlayPosition(this.elementRef.nativeElement as HTMLElement, el, {
+        this.stopTracking = trackOverlayPosition(this.triggerGroup().nativeElement, el, {
           offset: 6,
+          topEdgeEl: this.fieldRoot().nativeElement,
         });
       }
     });

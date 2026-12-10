@@ -77,6 +77,20 @@ Người dùng bật "giảm chuyển động" thì chỉ còn mờ ngắn. Xem
 kéo đang đóng trong lúc modal mở làm nền trang cuộn lại và focus thoát khỏi
 modal. Giờ chỉ nhả khi chính nó đã giữ.
 
+**`ol-select`, `ol-autocomplete`, `ol-timepicker` — panel lệch khỏi ô nhập.**
+Panel neo vào cả host (nhãn + ô + chữ trợ giúp) thay vì ô nhập, nên: host bị
+hàng flex/grid kéo cao thì panel cách ô một khoảng trống; có `helperText` /
+`errorText` thì panel mở dưới chữ trợ giúp; `labelPosition="left"` thì panel
+bắt đầu ở mép nhãn và (với `matchTriggerWidth`) rộng bằng nhãn + ô. Giờ panel
+neo vào ô có viền — với `ol-timepicker` là cả cụm addon + ô — và
+`matchTriggerWidth` đo trên ô. Khi hết chỗ phía dưới và panel lật lên trên,
+panel vẫn nằm TRÊN nhãn `top` / hàng nhãn nổi như trước, không đè lên chúng —
+nhờ tuỳ chọn mới `topEdgeEl` của `trackOverlayPosition`
+(`@edmicro/olkit/core`): mép trên lấy từ phần tử này, còn trái/rộng/đáy vẫn
+theo ô neo. Riêng nhãn nổi kiểu `outlined` (vắt ngang viền trên) vẫn bị panel
+lật lên đè 4–6px như trước. Xem
+`documents/bugs/BUG-039-panel-neo-vao-host-thay-vi-o-nhap.md`.
+
 ---
 
 ## 2.2.0 — 2026-12-08

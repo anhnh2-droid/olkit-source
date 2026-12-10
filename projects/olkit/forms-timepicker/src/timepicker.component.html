@@ -1,7 +1,12 @@
 <!-- Bo góc: Figma `ol-timepicker` (#1149:52243) dùng 12px cho CẢ BỐN size
      (rounded-md). Code trước đây dùng rounded-lg 16px cho sm/base và
      rounded-md 24px cho lg — cùng lỗi đã sửa ở `ol-input`. -->
-<div class="relative w-full" [class]="labelLayout()" [style.--ol-label-w]="labelWidth() || null">
+<div
+  #fieldRoot
+  class="relative w-full"
+  [class]="labelLayout()"
+  [style.--ol-label-w]="labelWidth() || null"
+>
   @if (label() && !floatingLabel()) {
     <ol-field-label
       [beside]="labelBeside()"
@@ -17,6 +22,7 @@
   <!-- Nhãn nổi kiểu filled/standard thêm hàng 20px phía trên khung: addon
        phải bám ĐÁY cho thẳng hàng với khung nhập, không bám hàng nhãn. -->
   <div
+    #triggerGroup
     class="flex w-full shadow-xs"
     [class.items-stretch]="!floatingLabel()"
     [class.items-end]="floatingLabel()"
