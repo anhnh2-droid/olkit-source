@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { OlFocusTrapService } from '@edmicro/olkit/core';
 import { OlDrawer, type DrawerPlacement, type DrawerSize } from './drawer.component';
 import { OlDrawerHeader } from './drawer-header.component';
 import { OlDrawerFooter } from './drawer-footer.component';
@@ -17,6 +18,9 @@ import { OlDrawerFooter } from './drawer-footer.component';
  *   - Tương tác nhấp vào lớp phủ closeOnBackdrop
  *   - Nhãn trợ năng ariaLabel
  *   - Xử lý nút đóng duy nhất khi có/không có OlDrawerHeader
+ *   - width % theo trục trượt, fullScreen, modal=false, headless
+ *   - Phần đầu mặc định từ `heading`, aria-labelledby / aria-describedby
+ *   - opened/closed theo mọi lần đổi isOpen, appendTo="body"
  */
 describe('OlDrawer', () => {
   let fixture: ComponentFixture<OlDrawer>;
@@ -148,7 +152,9 @@ describe('OlDrawer', () => {
         base: 'h-64',
         lg: 'h-96',
         xl: 'h-[32rem]',
-        full: 'h-screen',
+        // `dvh` chứ không `h-screen` (100vh): trên mobile 100vh cao hơn vùng
+        // nhìn thấy khi thanh địa chỉ hiện, đáy panel bị che.
+        full: 'h-dvh',
       };
       for (const [size, expected] of Object.entries(EXPECTED_Y) as [DrawerSize, string][]) {
         setInputs({ placement: 'bottom', size });
@@ -159,7 +165,7 @@ describe('OlDrawer', () => {
 
   describe('không vượt khung nhìn', () => {
     /** `lg` = `w-96` (384px) rộng hơn màn 375px: không có trần là panel bị cắt mép trái. */
-    it('cạnh ngang có max-w-full, cạnh dọc có max-h-full, ở mọi cỡ', () => {
+    it('cạnh ngang có max-w-full, cạnh dọc có max-h-dvh, ở mọi cỡ', () => {
       for (const size of ['sm', 'base', 'lg', 'xl', 'full'] as DrawerSize[]) {
         setInputs({ placement: 'right', size });
         expect({ size, cls: component.panelClasses().split(' ') }).toEqual({
@@ -169,7 +175,7 @@ describe('OlDrawer', () => {
         setInputs({ placement: 'bottom', size });
         expect({ size, cls: component.panelClasses().split(' ') }).toEqual({
           size,
-          cls: expect.arrayContaining(['max-h-full']),
+          cls: expect.arrayContaining(['max-h-dvh']),
         });
       }
     });
@@ -303,3 +309,446 @@ describe('OlDrawer — đệm không cộng dồn', () => {
   `,
 })
 class HostPadding {}
+
+/**
+ * Phần mở rộng theo PrimeNG Drawer (2026-12-10): width %, fullScreen, modal,
+ * phần đầu mặc định, aria-labelledby, opened/closed, appendTo, headless.
+ */
+describe('OlDrawer — tính năng mở rộng', () => {
+  let fixture: ComponentFixture<OlDrawer>;
+  let component: OlDrawer;
+  let el: HTMLElement;
+
+  const panel = () => document.querySelector('[role="dialog"]') as HTMLElement | null;
+  const backdrop = () =>
+    document.querySelector('div.fixed.inset-0[aria-hidden="true"]') as HTMLElement | null;
+
+  const setInputs = (props: Record<string, unknown>) => {
+    for (const [k, v] of Object.entries(props)) fixture.componentRef.setInput(k, v);
+    fixture.detectChanges();
+  };
+
+  beforeEach(async () => {
+    TestBed.resetTestingModule();
+    await TestBed.configureTestingModule({ imports: [OlDrawer] }).compileComponents();
+    fixture = TestBed.createComponent(OlDrawer);
+    component = fixture.componentInstance;
+    el = fixture.nativeElement as HTMLElement;
+    document.body.appendChild(el);
+    fixture.detectChanges();
+  });
+
+  afterEach(() => {
+    fixture.destroy();
+    el.remove();
+  });
+
+  describe('width % theo trục trượt', () => {
+    it('left/right: đặt width bằng vw, bỏ class bề rộng của size', () => {
+      setInputs({ isOpen: true, placement: 'left', size: 'lg', width: 40 });
+      const p = panel()!;
+      expect(p.style.width).toBe('40vw');
+      expect(p.style.height).toBe('');
+      expect(p.classList).not.toContain('w-96');
+      expect(p.classList).toContain('max-w-full');
+    });
+
+    it('top/bottom: đặt height bằng dvh, không đụng width', () => {
+      setInputs({ isOpen: true, placement: 'top', size: 'lg', width: 40 });
+      const p = panel()!;
+      expect(p.style.height).toBe('40dvh');
+      expect(p.style.width).toBe('');
+      expect(p.classList).not.toContain('h-96');
+      expect(p.classList).toContain('max-h-dvh');
+    });
+
+    it('kẹp vào 1–100', () => {
+      setInputs({ isOpen: true, placement: 'right', width: 150 });
+      expect(panel()!.style.width).toBe('100vw');
+      setInputs({ width: 0.5 });
+      expect(panel()!.style.width).toBe('1vw');
+    });
+
+    // Playground phát `0` khi xoá trống ô — kẹp lên 1 là ra ngăn kéo 1%.
+    it('<= 0 là chưa đặt, quay về size', () => {
+      setInputs({ isOpen: true, placement: 'right', size: 'sm', width: 40 });
+      expect(panel()!.style.width).toBe('40vw');
+      setInputs({ width: 0 });
+      expect(panel()!.style.width).toBe('');
+      expect(panel()!.classList).toContain('w-64');
+      setInputs({ width: -20 });
+      expect(panel()!.style.width).toBe('');
+      expect(panel()!.classList).toContain('w-64');
+    });
+
+    it('giá trị không hợp lệ thì bỏ qua, quay về size', () => {
+      setInputs({ isOpen: true, placement: 'left', size: 'sm', width: Number.NaN });
+      expect(panel()!.style.width).toBe('');
+      expect(panel()!.classList).toContain('w-64');
+      setInputs({ width: Number.POSITIVE_INFINITY });
+      expect(panel()!.style.width).toBe('');
+      setInputs({ width: null });
+      expect(panel()!.classList).toContain('w-64');
+    });
+  });
+
+  it('fullScreen phủ kín, bỏ qua size/width và đường viền cạnh', () => {
+    setInputs({ isOpen: true, placement: 'left', size: 'sm', width: 30, fullScreen: true });
+    const p = panel()!;
+    expect(p.classList).toContain('inset-0');
+    expect(p.classList).not.toContain('w-64');
+    expect(p.classList).not.toContain('border-e');
+    expect(p.style.width).toBe('');
+    expect(component['enterClass']()).toBe('ol-drawer-enter-full');
+    expect(component['leaveClass']()).toBe('ol-drawer-leave-full');
+  });
+
+  it('class hoạt họa vào/ra theo từng cạnh', () => {
+    for (const placement of ['left', 'right', 'top', 'bottom'] as DrawerPlacement[]) {
+      setInputs({ placement });
+      expect([component['enterClass'](), component['leaveClass']()]).toEqual([
+        `ol-drawer-enter-${placement}`,
+        `ol-drawer-leave-${placement}`,
+      ]);
+    }
+  });
+
+  describe('modal=false', () => {
+    it('không lớp phủ, không aria-modal, không bẫy focus', () => {
+      const trap = TestBed.inject(OlFocusTrapService);
+      const trapSpy = vi.spyOn(trap, 'trap');
+
+      setInputs({ isOpen: true, modal: false });
+
+      expect(backdrop()).toBeNull();
+      expect(panel()!.hasAttribute('aria-modal')).toBe(false);
+      expect(trapSpy).not.toHaveBeenCalled();
+    });
+
+    it('modal=true (mặc định) thì bẫy focus và có aria-modal', () => {
+      const trapSpy = vi.spyOn(TestBed.inject(OlFocusTrapService), 'trap');
+      setInputs({ isOpen: true });
+      expect(panel()!.getAttribute('aria-modal')).toBe('true');
+      expect(trapSpy).toHaveBeenCalledWith(panel());
+    });
+
+    it('Escape vẫn đóng khi closeOnEscape', () => {
+      setInputs({ isOpen: true, modal: false });
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      expect(component.isOpen()).toBe(false);
+    });
+
+    it('drawer đóng KHÔNG nhả bẫy của lớp khác', () => {
+      const releaseSpy = vi.spyOn(TestBed.inject(OlFocusTrapService), 'release');
+      setInputs({ placement: 'right' });
+      expect(releaseSpy).not.toHaveBeenCalled();
+    });
+  });
+
+  it('panelClass / backdropClass nối thêm, không thay class sẵn có', () => {
+    setInputs({
+      isOpen: true,
+      panelClass: 'shadow-2xl my-panel',
+      backdropClass: 'backdrop-blur-xs',
+    });
+    const p = panel()!;
+    for (const c of ['fixed', 'z-drawer', 'bg-neutral-primary', 'p-3', 'shadow-2xl', 'my-panel']) {
+      expect({ c, has: p.classList.contains(c) }).toEqual({ c, has: true });
+    }
+    const b = backdrop()!;
+    expect([...b.classList]).toEqual(
+      expect.arrayContaining(['fixed', 'inset-0', 'bg-overlay-backdrop', 'backdrop-blur-xs']),
+    );
+
+    setInputs({ panelClass: 'other' });
+    expect(p.classList).toContain('other');
+    expect(p.classList).not.toContain('my-panel');
+    expect(p.classList).toContain('fixed');
+  });
+
+  it('headless: không đệm, không nút đóng, không phần đầu mặc định', () => {
+    setInputs({ isOpen: true, headless: true, heading: 'Tiêu đề' });
+    const p = panel()!;
+    expect([...p.classList].some((c) => /^p-\d/.test(c))).toBe(false);
+    expect(p.querySelector('button')).toBeNull();
+    expect(p.querySelector('ol-drawer-header')).toBeNull();
+  });
+
+  describe('phần đầu mặc định từ heading', () => {
+    it('dựng ol-drawer-header, chỉ MỘT nút đóng, bấm X thì đóng và phát closed một lần', () => {
+      setInputs({ isOpen: true, heading: 'Bộ lọc', description: 'Chọn môn', icon: 'close' });
+      let closedCount = 0;
+      component.closed.subscribe(() => closedCount++);
+
+      const header = panel()!.querySelector('ol-drawer-header')!;
+      expect(header.querySelector('h2')!.textContent!.trim()).toBe('Bộ lọc');
+      expect(header.querySelector('p')!.textContent!.trim()).toBe('Chọn môn');
+
+      const buttons = panel()!.querySelectorAll('button');
+      expect(buttons.length).toBe(1);
+      expect(buttons[0].hasAttribute('data-ol-dismiss')).toBe(true);
+
+      buttons[0].click();
+      fixture.detectChanges();
+      expect(component.isOpen()).toBe(false);
+      expect(closedCount).toBe(1);
+    });
+
+    it('showClose=false ẩn X của phần đầu mặc định', () => {
+      setInputs({ isOpen: true, heading: 'Bộ lọc', showClose: false });
+      expect(panel()!.querySelectorAll('button').length).toBe(0);
+    });
+
+    it('headingLevel và closeLabel truyền xuống', () => {
+      setInputs({ isOpen: true, heading: 'Bộ lọc', headingLevel: 3, closeLabel: 'Đóng bộ lọc' });
+      expect(panel()!.querySelector('h3')).toBeTruthy();
+      expect(panel()!.querySelector('button')!.getAttribute('aria-label')).toBe('Đóng bộ lọc');
+    });
+
+    it('closeLabel đặt tên cho nút đóng riêng của drawer', () => {
+      setInputs({ isOpen: true, closeLabel: 'Đóng menu' });
+      const btn = panel()!.querySelector('button')!;
+      expect(btn.getAttribute('aria-label')).toBe('Đóng menu');
+      expect(btn.textContent!.trim()).toBe('Đóng menu');
+    });
+  });
+
+  describe('aria-labelledby / aria-describedby', () => {
+    it('phần đầu mặc định: trỏ tới tiêu đề + mô tả, bỏ aria-label', () => {
+      setInputs({ isOpen: true, heading: 'Bộ lọc', description: 'Chọn môn' });
+      const p = panel()!;
+      const h = p.querySelector('h2')!;
+      const d = p.querySelector('ol-drawer-header p')!;
+      expect(h.id).toBeTruthy();
+      expect(p.getAttribute('aria-labelledby')).toBe(h.id);
+      expect(p.getAttribute('aria-describedby')).toBe(d.id);
+      expect(p.hasAttribute('aria-label')).toBe(false);
+    });
+
+    it('không tiêu đề: giữ ariaLabel, không aria-labelledby', () => {
+      setInputs({ isOpen: true, ariaLabel: 'Menu' });
+      expect(panel()!.getAttribute('aria-label')).toBe('Menu');
+      expect(panel()!.hasAttribute('aria-labelledby')).toBe(false);
+      expect(panel()!.hasAttribute('aria-describedby')).toBe(false);
+    });
+
+    it('ol-drawer-header lắp vào: trỏ tới tiêu đề của nó, phần đầu mặc định không dựng', async () => {
+      TestBed.resetTestingModule();
+      await TestBed.configureTestingModule({ imports: [HostProjectedHeader] }).compileComponents();
+      const f = TestBed.createComponent(HostProjectedHeader);
+      f.detectChanges();
+      const host = f.nativeElement as HTMLElement;
+      const p = host.querySelector('[role="dialog"]') as HTMLElement;
+
+      expect(host.querySelectorAll('ol-drawer-header').length).toBe(1);
+      const h = p.querySelector('h2')!;
+      expect(h.textContent!.trim()).toBe('Tự lắp');
+      expect(p.getAttribute('aria-labelledby')).toBe(h.id);
+      expect(p.getAttribute('aria-describedby')).toBe(p.querySelector('ol-drawer-header p')!.id);
+      expect(p.querySelector('ol-drawer-header button')!.hasAttribute('data-ol-dismiss')).toBe(
+        true,
+      );
+    });
+
+    it('hai header không trùng id', async () => {
+      TestBed.resetTestingModule();
+      await TestBed.configureTestingModule({ imports: [OlDrawerHeader] }).compileComponents();
+      const a = TestBed.createComponent(OlDrawerHeader);
+      const b = TestBed.createComponent(OlDrawerHeader);
+      expect(a.componentInstance.headingId()).not.toBe(b.componentInstance.headingId());
+    });
+  });
+
+  /**
+   * X của `ol-drawer-header` lắp vào ngăn kéo tự đóng ngăn kéo. Trước đây chỉ
+   * phát `(closeClick)`: không nối `(closeClick)="d.close()"` là bấm X không
+   * có gì xảy ra.
+   */
+  describe('X của ol-drawer-header lắp vào', () => {
+    const renderHost = async <T>(t: new () => T) => {
+      TestBed.resetTestingModule();
+      await TestBed.configureTestingModule({ imports: [t as never] }).compileComponents();
+      const f = TestBed.createComponent(t);
+      f.detectChanges();
+      return f;
+    };
+    const clickX = (f: ComponentFixture<unknown>) => {
+      (f.nativeElement as HTMLElement)
+        .querySelector<HTMLElement>('ol-drawer-header button')!
+        .click();
+      f.detectChanges();
+    };
+
+    it('mặc định: đóng ngăn kéo, phát closeClick rồi closed, mỗi thứ một lần', async () => {
+      const f = await renderHost(HostHeaderAutoClose);
+      clickX(f);
+      expect(f.componentInstance.open()).toBe(false);
+      expect(f.componentInstance.log).toEqual(['closeClick', 'closed']);
+    });
+
+    it('autoClose=false: chỉ phát closeClick, KHÔNG đóng', async () => {
+      const f = await renderHost(HostHeaderAutoClose);
+      f.componentInstance.autoClose.set(false);
+      f.detectChanges();
+      clickX(f);
+      expect(f.componentInstance.open()).toBe(true);
+      expect(f.componentInstance.log).toEqual(['closeClick']);
+    });
+
+    it('nơi dùng vẫn nối (closeClick)="d.close()": closed đúng MỘT lần', async () => {
+      const f = await renderHost(HostHeaderManualClose);
+      clickX(f);
+      expect(f.componentInstance.open()).toBe(false);
+      expect(f.componentInstance.log).toEqual(['closed']);
+    });
+
+    it('header đứng ngoài ol-drawer: chỉ phát closeClick', async () => {
+      const f = await renderHost(HostStandaloneHeader);
+      clickX(f);
+      expect(f.componentInstance.clicks).toBe(1);
+    });
+  });
+
+  describe('opened / closed theo mọi lần đổi isOpen', () => {
+    let host: ComponentFixture<HostTwoWay>;
+    let drawer: OlDrawer;
+    let log: string[];
+
+    beforeEach(async () => {
+      TestBed.resetTestingModule();
+      await TestBed.configureTestingModule({ imports: [HostTwoWay] }).compileComponents();
+      host = TestBed.createComponent(HostTwoWay);
+      host.detectChanges();
+      drawer = host.debugElement.children[0].componentInstance as OlDrawer;
+      log = host.componentInstance.log;
+    });
+
+    it('cha ghi thẳng [(isOpen)] vẫn phát opened rồi closed', () => {
+      host.componentInstance.open.set(true);
+      host.detectChanges();
+      host.componentInstance.open.set(false);
+      host.detectChanges();
+      expect(log).toEqual(['opened', 'closed']);
+    });
+
+    it('close() phát closed đúng MỘT lần, kể cả sau lượt effect', () => {
+      host.componentInstance.open.set(true);
+      host.detectChanges();
+      drawer.close();
+      expect(log).toEqual(['opened', 'closed']);
+      host.detectChanges();
+      expect(log).toEqual(['opened', 'closed']);
+      expect(host.componentInstance.open()).toBe(false);
+    });
+
+    it('open() phát opened đồng bộ, không phát lại', () => {
+      drawer.open();
+      expect(log).toEqual(['opened']);
+      host.detectChanges();
+      expect(log).toEqual(['opened']);
+    });
+  });
+
+  describe('appendTo="body"', () => {
+    const container = () => document.querySelector('.ol-overlay-container');
+
+    it('mở: lớp phủ + panel nằm trong .ol-overlay-container, panel trên lớp phủ', () => {
+      setInputs({ isOpen: true, appendTo: 'body' });
+      const p = panel()!;
+      const b = backdrop()!;
+      expect(container()!.contains(p)).toBe(true);
+      expect(container()!.contains(b)).toBe(true);
+      expect(el.contains(p)).toBe(false);
+      expect(Number(p.style.zIndex)).toBeGreaterThan(Number(b.style.zIndex));
+    });
+
+    it('đóng: gỡ khỏi container, KHÔNG trả lại vào host', () => {
+      setInputs({ isOpen: true, appendTo: 'body' });
+      setInputs({ isOpen: false });
+      expect(panel()).toBeNull();
+      expect(backdrop()).toBeNull();
+      expect(el.querySelector('[role="dialog"]')).toBeNull();
+    });
+
+    it('huỷ khi đang mở: không bỏ lại gì trong container', () => {
+      setInputs({ isOpen: true, appendTo: 'body' });
+      const p = panel()!;
+      const b = backdrop()!;
+      fixture.destroy();
+      // Trả về host — host bị cha gỡ khỏi trang thì chúng đi theo.
+      expect(container()!.contains(p)).toBe(false);
+      expect(container()!.contains(b)).toBe(false);
+      expect(el.contains(p)).toBe(true);
+    });
+
+    it('mặc định self: không chuyển đi đâu', () => {
+      setInputs({ isOpen: true });
+      expect(el.contains(panel())).toBe(true);
+    });
+  });
+});
+
+@Component({
+  standalone: true,
+  imports: [OlDrawer, OlDrawerHeader],
+  template: `
+    <ol-drawer [isOpen]="true" heading="Không dùng">
+      <ol-drawer-header heading="Tự lắp" description="Mô tả" />
+    </ol-drawer>
+  `,
+})
+class HostProjectedHeader {}
+
+@Component({
+  standalone: true,
+  imports: [OlDrawer, OlDrawerHeader],
+  template: `
+    <ol-drawer [(isOpen)]="open" (closed)="log.push('closed')">
+      <ol-drawer-header
+        heading="Tiêu đề"
+        [autoClose]="autoClose()"
+        (closeClick)="log.push('closeClick')"
+      />
+    </ol-drawer>
+  `,
+})
+class HostHeaderAutoClose {
+  readonly open = signal(true);
+  readonly autoClose = signal(true);
+  readonly log: string[] = [];
+}
+
+@Component({
+  standalone: true,
+  imports: [OlDrawer, OlDrawerHeader],
+  template: `
+    <ol-drawer #d [(isOpen)]="open" (closed)="log.push('closed')">
+      <ol-drawer-header heading="Tiêu đề" (closeClick)="d.close()" />
+    </ol-drawer>
+  `,
+})
+class HostHeaderManualClose {
+  readonly open = signal(true);
+  readonly log: string[] = [];
+}
+
+@Component({
+  standalone: true,
+  imports: [OlDrawerHeader],
+  template: `<ol-drawer-header heading="Tiêu đề" (closeClick)="clicks = clicks + 1" />`,
+})
+class HostStandaloneHeader {
+  clicks = 0;
+}
+
+@Component({
+  standalone: true,
+  imports: [OlDrawer],
+  template: `
+    <ol-drawer [(isOpen)]="open" (opened)="log.push('opened')" (closed)="log.push('closed')" />
+  `,
+})
+class HostTwoWay {
+  readonly open = signal(false);
+  readonly log: string[] = [];
+}

@@ -1,5 +1,8 @@
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 import { OlIcon, OlIconShape, provideOlIcons } from '@edmicro/olkit-icons';
+import { OL_DRAWER } from './drawer-context';
+
+let nextId = 0;
 
 /**
  * Tiêu đề của Drawer — khớp Figma `ol-drawer-header` (node 1149:37184).
@@ -29,39 +32,52 @@ import { OlIcon, OlIconShape, provideOlIcons } from '@edmicro/olkit-icons';
         @if (heading()) {
           @switch (headingLevel()) {
             @case (1) {
-              <h1 class="truncate text-base font-semibold text-heading">{{ heading() }}</h1>
+              <h1 [id]="headingId()" class="truncate text-base font-semibold text-heading">
+                {{ heading() }}
+              </h1>
             }
             @case (3) {
-              <h3 class="truncate text-base font-semibold text-heading">{{ heading() }}</h3>
+              <h3 [id]="headingId()" class="truncate text-base font-semibold text-heading">
+                {{ heading() }}
+              </h3>
             }
             @case (4) {
-              <h4 class="truncate text-base font-semibold text-heading">{{ heading() }}</h4>
+              <h4 [id]="headingId()" class="truncate text-base font-semibold text-heading">
+                {{ heading() }}
+              </h4>
             }
             @case (5) {
-              <h5 class="truncate text-base font-semibold text-heading">{{ heading() }}</h5>
+              <h5 [id]="headingId()" class="truncate text-base font-semibold text-heading">
+                {{ heading() }}
+              </h5>
             }
             @case (6) {
-              <h6 class="truncate text-base font-semibold text-heading">{{ heading() }}</h6>
+              <h6 [id]="headingId()" class="truncate text-base font-semibold text-heading">
+                {{ heading() }}
+              </h6>
             }
             @default {
-              <h2 class="truncate text-base font-semibold text-heading">{{ heading() }}</h2>
+              <h2 [id]="headingId()" class="truncate text-base font-semibold text-heading">
+                {{ heading() }}
+              </h2>
             }
           }
         }
         @if (descriptionText()) {
-          <p class="mt-1 text-sm text-body">{{ descriptionText() }}</p>
+          <p [id]="descriptionId()" class="mt-1 text-sm text-body">{{ descriptionText() }}</p>
         }
         <ng-content />
       </div>
       @if (showClose()) {
         <button
           type="button"
-          (click)="closeClick.emit()"
-          aria-label="Đóng"
+          (click)="onCloseClick()"
+          data-ol-dismiss
+          [attr.aria-label]="closeLabel()"
           class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-body-subtle transition-colors hover:bg-neutral-tertiary hover:text-heading focus:outline-hidden focus:ring-2 focus:ring-brand-subtle cursor-pointer"
         >
           <ol-icon name="lucide_x" size="xs" />
-          <span class="sr-only">Đóng</span>
+          <span class="sr-only">{{ closeLabel() }}</span>
         </button>
       }
     </div>
@@ -76,6 +92,9 @@ import { OlIcon, OlIconShape, provideOlIcons } from '@edmicro/olkit-icons';
   ],
 })
 export class OlDrawerHeader {
+  private readonly uid = nextId++;
+  private readonly drawer = inject(OL_DRAWER, { optional: true });
+
   /**
    * Bậc thẻ tiêu đề (h1–h6). Mặc định 2 — giữ nguyên bậc đang chạy.
    *
@@ -99,5 +118,30 @@ export class OlDrawerHeader {
 
   readonly showClose = input<boolean>(true);
 
+  /** Tên truy cập của nút đóng (`aria-label` + chữ ẩn). */
+  readonly closeLabel = input<string>('Đóng');
+
+  /**
+   * `id` của thẻ tiêu đề và dòng mô tả. `ol-drawer` đọc hai giá trị này để
+   * gắn `aria-labelledby` / `aria-describedby` cho panel — trình đọc màn hình
+   * đọc đúng tiêu đề nhìn thấy thay vì nhãn chung `ariaLabel`.
+   *
+   * Tự sinh, duy nhất trong trang; truyền vào khi cần id cố định.
+   */
+  readonly headingId = input<string>(`ol-drawer-heading-${this.uid}`);
+  readonly descriptionId = input<string>(`ol-drawer-description-${this.uid}`);
+
+  /**
+   * Nằm trong `ol-drawer` thì bấm X đóng luôn ngăn kéo (sau khi phát
+   * `closeClick`). `false`: chỉ phát `closeClick` — cho nơi cần hỏi xác nhận
+   * trước khi đóng. Đứng ngoài `ol-drawer` thì không có gì để đóng.
+   */
+  readonly autoClose = input<boolean>(true);
+
   readonly closeClick = output<void>();
+
+  protected onCloseClick(): void {
+    this.closeClick.emit();
+    if (this.autoClose()) this.drawer?.close();
+  }
 }

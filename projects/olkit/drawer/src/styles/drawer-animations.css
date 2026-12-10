@@ -1,0 +1,152 @@
+/**
+ * Hoạt họa vào/ra của `ol-drawer`, dùng qua `animate.enter` / `animate.leave`.
+ *
+ * Nạp bằng `@import` trong `styles` của component — cùng đường với toast,
+ * tooltip, banner, speed-dial. Không dựa vào `olkit.css` toàn cục: nơi dùng
+ * không nạp file đó thì ngăn kéo vẫn phải trượt.
+ *
+ * Chỉ chứa phần của drawer, không chép cả `core/src/styles/animations.css`:
+ * mỗi bản chép trọn 6,6 kB đã đẩy tooltip/backdrop vượt ngân sách
+ * `anyComponentStyle` 4 kB.
+ *
+ * Đường cong `cubic-bezier(0.32, 0.72, 0, 1)` lấy từ PrimeNG Drawer: lao nhanh
+ * lúc đầu, dừng êm ở cuối — hợp với tấm lớn trượt từ mép màn.
+ *
+ * Viết thẳng giá trị, KHÔNG khai biến trên `:host`: `appendTo="body"` chuyển
+ * panel và lớp phủ ra `.ol-overlay-container`, ra khỏi host — biến khai ở host
+ * không còn kế thừa tới chúng.
+ */
+
+/* ── Panel: trượt theo cạnh ─────────────────────────────────────────── */
+
+.ol-drawer-enter-left {
+  animation: ol-drawer-in-left var(--anim-duration-normal, 300ms) cubic-bezier(0.32, 0.72, 0, 1)
+    both;
+}
+.ol-drawer-leave-left {
+  animation: ol-drawer-out-left 200ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+.ol-drawer-enter-right {
+  animation: ol-drawer-in-right var(--anim-duration-normal, 300ms) cubic-bezier(0.32, 0.72, 0, 1)
+    both;
+}
+.ol-drawer-leave-right {
+  animation: ol-drawer-out-right 200ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+.ol-drawer-enter-top {
+  animation: ol-drawer-in-top var(--anim-duration-normal, 300ms) cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+.ol-drawer-leave-top {
+  animation: ol-drawer-out-top 200ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+.ol-drawer-enter-bottom {
+  animation: ol-drawer-in-bottom var(--anim-duration-normal, 300ms) cubic-bezier(0.32, 0.72, 0, 1)
+    both;
+}
+.ol-drawer-leave-bottom {
+  animation: ol-drawer-out-bottom 200ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+/* Toàn màn hình không có cạnh để trượt: mờ dần + phóng nhẹ. */
+.ol-drawer-enter-full {
+  animation: ol-drawer-in-full var(--anim-duration-normal, 300ms) cubic-bezier(0.32, 0.72, 0, 1)
+    both;
+}
+.ol-drawer-leave-full {
+  animation: ol-drawer-out-full 200ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+@keyframes ol-drawer-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes ol-drawer-out-left {
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes ol-drawer-in-right {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes ol-drawer-out-right {
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes ol-drawer-in-top {
+  from {
+    transform: translateY(-100%);
+  }
+}
+@keyframes ol-drawer-out-top {
+  to {
+    transform: translateY(-100%);
+  }
+}
+@keyframes ol-drawer-in-bottom {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes ol-drawer-out-bottom {
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes ol-drawer-in-full {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+@keyframes ol-drawer-out-full {
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+/* ── Lớp phủ: mờ vào, mờ ra ─────────────────────────────────────────── */
+
+.ol-drawer-backdrop-enter {
+  animation: ol-drawer-fade-in var(--anim-duration-normal, 300ms) ease-out both;
+}
+.ol-drawer-backdrop-leave {
+  animation: ol-drawer-fade-out 200ms ease-in both;
+}
+
+@keyframes ol-drawer-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ol-drawer-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/*
+ * Giảm chuyển động: bỏ trượt/phóng, chỉ còn mờ ngắn. Mờ không phải chuyển
+ * động nên vẫn giữ — người dùng vẫn thấy ngăn kéo hiện/ẩn chứ không bật tắt
+ * giật cục.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .ol-drawer-enter-left,
+  .ol-drawer-enter-right,
+  .ol-drawer-enter-top,
+  .ol-drawer-enter-bottom,
+  .ol-drawer-enter-full {
+    animation: ol-drawer-fade-in var(--anim-duration-fast, 150ms) linear both;
+  }
+  .ol-drawer-leave-left,
+  .ol-drawer-leave-right,
+  .ol-drawer-leave-top,
+  .ol-drawer-leave-bottom,
+  .ol-drawer-leave-full {
+    animation: ol-drawer-fade-out var(--anim-duration-fast, 150ms) linear both;
+  }
+}

@@ -1,31 +1,59 @@
 @if (isOpen()) {
-  @if (backdrop()) {
+  @if (showBackdrop()) {
     <div
+      #backdropEl
       (click)="onBackdropClick()"
       class="fixed inset-0 z-drawer-backdrop bg-overlay-backdrop"
+      [class]="backdropClasses()"
       aria-hidden="true"
+      animate.enter="ol-drawer-backdrop-enter"
+      animate.leave="ol-drawer-backdrop-leave"
     ></div>
   }
+  <!--
+    `class` tĩnh và `[class]` GỘP với nhau (không thay): Angular giữ class tĩnh
+    và chỉ thêm/bớt những class do chính binding đặt. Class `animate.*` gắn qua
+    renderer cũng không bị binding xoá.
+  -->
   <div
     #panel
     role="dialog"
-    aria-modal="true"
-    [attr.aria-label]="ariaLabel()"
+    [attr.aria-modal]="modal() ? 'true' : null"
+    [attr.aria-label]="labelledBy() ? null : ariaLabel()"
+    [attr.aria-labelledby]="labelledBy()"
+    [attr.aria-describedby]="describedBy()"
     tabindex="-1"
-    class="fixed z-drawer flex flex-col overflow-y-auto bg-neutral-primary border-default p-3 transition-transform duration-300 ease-out"
+    class="fixed z-drawer flex flex-col overflow-y-auto bg-neutral-primary border-default"
     [class]="panelClasses()"
+    [style.width]="panelWidth()"
+    [style.height]="panelHeight()"
+    [animate.enter]="enterClass()"
+    [animate.leave]="leaveClass()"
   >
     @if (hienNutDong()) {
       <button
         type="button"
         (click)="close()"
         data-ol-dismiss
-        aria-label="Đóng"
+        [attr.aria-label]="closeLabel()"
         class="absolute top-2.5 end-2.5 inline-flex h-8 w-8 items-center justify-center rounded-md text-body-subtle transition-colors hover:bg-neutral-tertiary hover:text-heading focus:outline-hidden focus:ring-2 focus:ring-brand-subtle cursor-pointer"
       >
         <ol-icon name="close" size="xs" />
-        <span class="sr-only">Đóng</span>
+        <span class="sr-only">{{ closeLabel() }}</span>
       </button>
+    }
+    @if (showDefaultHeader()) {
+      <!-- Không cần (closeClick): X của header tự gọi close() qua autoClose. -->
+      <ol-drawer-header
+        [heading]="heading()"
+        [description]="description()"
+        [icon]="icon()"
+        [headingLevel]="headingLevel()"
+        [showClose]="showClose()"
+        [closeLabel]="closeLabel()"
+        [headingId]="defaultHeadingId"
+        [descriptionId]="defaultDescriptionId"
+      />
     }
     <ng-content />
   </div>
