@@ -670,6 +670,16 @@ export class FloatingSearchSelectDemoComponent {
   teaching = signal<string[]>(['Toán học']);
 }`;
   readonly searchSubjectPanel = signal<string | null>(null);
+  /** Tên lớp chuyên kiểu "10 LÝ - HÓA": gõ theo từ hoặc chữ cái đầu vẫn ra. */
+  readonly searchClasses = [
+    '10 LÝ - HÓA',
+    '10 TOÁN - TIN',
+    '10 VĂN - SỬ',
+    '11 ANH',
+    '12 SONG NGỮ',
+    '12 SINH',
+  ].map((label) => ({ label, value: label }));
+  readonly searchClass = signal<string | null>(null);
   readonly searchNoClass = signal<string | null>(null);
 
   readonly remoteTeachers = signal<{ label: string; value: string }[]>([]);
@@ -727,7 +737,10 @@ export class FloatingSearchSelectDemoComponent {
 <ol-select label="Lớp chủ nhiệm" [options]="[]" emptyText="Chưa có lớp nào" placeholder="Chọn lớp" />
 
 <!-- (d) Ô tìm trong danh sách, ô đóng giữ nhãn đang chọn -->
-<ol-select label="Môn học" [options]="subjects" [(value)]="subject" searchPosition="panel" />`;
+<ol-select label="Môn học" [options]="subjects" [(value)]="subject" searchPosition="panel" />
+
+<!-- (e) Khớp theo từ / chữ cái đầu: "10 ly hoa" → 10 LÝ - HÓA, "12 sn" → 12 SONG NGỮ -->
+<ol-select label="Lớp chuyên" [options]="classes" [(value)]="classId" placeholder="Chọn lớp" />`;
 
   readonly searchFullTs = `import { Component, inject, signal } from '@angular/core';
 import { OlSelect } from '@edmicro/olkit/select';
@@ -742,6 +755,14 @@ export class SearchSelectDemoComponent {
   private api = inject(TeacherApi);
   subjects = [{ label: 'Toán học', value: 'toan' }, { label: 'Ngữ văn', value: 'van' }];
   subject = signal<string | null>(null);
+
+  classes = [
+    { label: '10 LÝ - HÓA', value: '10LH' },
+    { label: '10 TOÁN - TIN', value: '10TT' },
+    { label: '12 SONG NGỮ', value: '12SN' },
+    { label: '12 SINH', value: '12S' },
+  ];
+  classId = signal<string | null>(null);
 
   teachers = signal<{ label: string; value: string }[]>([]);
   teacher = signal<string | null>(null);
@@ -1321,6 +1342,13 @@ taiDeThi(): void {
       type: 'string',
       default: "'Tìm kiếm...'",
       description: 'Chữ mờ trong ô tìm.',
+    },
+    {
+      name: 'searchFn',
+      type: 'OlSearchFn | null',
+      default: 'null',
+      description:
+        'Hàm so khớp tự viết `(option, query) => boolean`, thay HẲN bộ lọc mặc định; `query` là chữ người dùng gõ, đã `trim()`, CHƯA bỏ dấu. `null` = bộ mặc định `matchesSearch` (cùng kiểu `OlSearchFn`, từ `@edmicro/olkit/core`) chạy trên nhãn và `subLabel`: bỏ dấu, không phân biệt hoa thường, khớp tiền tố từng từ bỏ qua dấu câu và chữ cái đầu của các từ liền nhau — gõ "10 ly hoa" ra 10 LÝ - HÓA, "12 sn" ra 12 SONG NGỮ. Bị bỏ qua khi bật `remoteSearch`.',
     },
     {
       name: 'appendTo',
