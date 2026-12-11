@@ -168,6 +168,8 @@ export class CourseDetail {
   readonly playerBarHeight = signal<number>(60);
 
   constructor() {
+    console.log('Update 11/12/2026');
+
     afterNextRender(() => {
       const el = this.playerBar()?.nativeElement;
       if (!el || typeof ResizeObserver === 'undefined') return;
