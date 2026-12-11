@@ -418,8 +418,13 @@ export class OlSelect implements ControlValueAccessor {
   /** Ô tìm ở đầu panel, để chuyển focus vào khi mở. */
   private readonly oTimPanel = viewChild<ElementRef<HTMLInputElement>>('oTimPanel');
   private readonly inlineSearch = viewChild<ElementRef<HTMLInputElement>>('inlineSearch');
-  /** Thẻ `role="combobox"` — nơi trả focus về sau khi chọn xong và panel đóng. */
-  private readonly combobox = viewChild<ElementRef<HTMLElement>>('combobox');
+  /**
+   * Thẻ `role="combobox"` — ô có viền người dùng bấm vào. Là ô NEO của panel,
+   * và là nơi trả focus về sau khi chọn xong và panel đóng.
+   */
+  private readonly combobox = viewChild.required<ElementRef<HTMLElement>>('combobox');
+  /** Khung ngoài cùng (nhãn + ô + chữ trợ giúp) — mép trên của nó là mép trên nhãn. */
+  private readonly fieldRoot = viewChild.required<ElementRef<HTMLElement>>('fieldRoot');
 
   // ── Trạng thái ───────────────────────────────────────────────────
   readonly isOpen = signal(false);
@@ -571,11 +576,21 @@ export class OlSelect implements ControlValueAccessor {
        * rơi về CSS `absolute top-full` thuần: luôn đổ xuống dưới, không biết
        * đáy màn ở đâu. Đo /select ở 500×780 với ô neo sát đáy — **5/6 panel
        * tràn khỏi màn**, vượt 73–253px, không cái nào lật lên.
+       *
+       * Neo vào Ô CÓ VIỀN, không vào host. Host chứa cả nhãn (trên hoặc bên
+       * trái) và chữ trợ giúp, và bị kéo cao khi nằm trong hàng flex/grid
+       * `stretch` — neo vào host thì panel rơi xuống dưới chữ trợ giúp, cách
+       * ô một khoảng trống, hoặc lệch sang mép nhãn trái (BUG-039).
+       *
+       * `topEdgeEl` = khung ngoài: khi lật lên, panel nằm TRÊN nhãn `top` /
+       * hàng nhãn nổi thay vì đè lên chúng. Không dùng host — host có thể bị
+       * nơi dùng đặt lại bố cục; khung ngoài luôn bắt đầu ở mép trên nhãn.
        */
       if (!this.stopTracking) {
-        this.stopTracking = trackOverlayPosition(this.elementRef.nativeElement as HTMLElement, el, {
+        this.stopTracking = trackOverlayPosition(this.combobox().nativeElement, el, {
           offset: 4,
           matchWidth: this.matchTriggerWidth(),
+          topEdgeEl: this.fieldRoot().nativeElement,
         });
       }
     });

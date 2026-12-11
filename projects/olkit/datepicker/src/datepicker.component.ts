@@ -33,8 +33,7 @@ import { OlDatepickerStateService } from './services/datepicker-state.service';
 import { OlDatepickerPopup } from './components/datepicker-popup/datepicker-popup.component';
 import { DatepickerSize } from './datepicker.types';
 import { formatDate, parseDate, startOfDay } from './utils/date-utils';
-import { trackPopupMaxHeight } from './utils/popup-height';
-import { OlOverlayContainer } from '@edmicro/olkit/core';
+import { OlOverlayContainer, trackOverlayPosition } from '@edmicro/olkit/core';
 import { fieldLabelLayout, type LabelPosition } from '@edmicro/olkit/forms-shared';
 
 let uniqueDatepickerId = 0;
@@ -191,8 +190,13 @@ export class OlDatepicker implements ControlValueAccessor {
 
   // Internal state
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
-  /** Ô nhập sở hữu popup — nơi trả focus về sau khi chọn (`closeAfterPick`). */
+  /**
+   * Ô nhập (`.ol-field-box`) — ô NEO của popup, và là nơi trả focus về sau khi
+   * chọn (`closeAfterPick`).
+   */
   private readonly inputEl = viewChild<ElementRef<HTMLInputElement>>('inputEl');
+  /** Khung nhãn + ô + chữ trợ giúp — mép trên của nó là mép trên nhãn. */
+  private readonly fieldRoot = viewChild<ElementRef<HTMLElement>>('fieldRoot');
   private readonly overlayContainer: OlOverlayContainer;
   /** Hàm trả panel về chỗ cũ + hàm ngắt theo dõi vị trí. */
   private detachPanel: (() => void) | null = null;
@@ -277,9 +281,23 @@ export class OlDatepicker implements ControlValueAccessor {
        * một hàm riêng chỉ đặt trần chiều cao. Hai đường ghi đè nhau và chỉ
        * đường `body` mới biết lật lên trên — nên ca mặc định (phổ biến nhất)
        * vẫn đổ xuống dưới rồi bị đáy màn cắt cụt.
+       *
+       * Neo vào Ô NHẬP, không vào host (BUG-040, cùng lỗi BUG-039). Host chứa
+       * cả nhãn và chữ trợ giúp, và bị kéo cao trong hàng flex/grid `stretch`
+       * — neo vào host thì popup rơi dưới chữ trợ giúp, cách ô một khoảng
+       * trống, hoặc bắt đầu ở mép nhãn trái.
+       *
+       * `topEdgeEl` = khung nhãn + ô: khi lật lên, popup nằm TRÊN nhãn `top` /
+       * hàng nhãn nổi thay vì đè lên chúng.
+       *
+       * Cả hai `viewChild` nằm trong nhánh không-`inline`, nên luôn có khi
+       * popup đang mở.
        */
       if (!this.stopTrackingHeight) {
-        this.stopTrackingHeight = trackPopupMaxHeight(this.hostEl.nativeElement as HTMLElement, el);
+        this.stopTrackingHeight = trackOverlayPosition(this.inputEl()!.nativeElement, el, {
+          maxHeightVar: '--ol-dp-max-height',
+          topEdgeEl: this.fieldRoot()!.nativeElement,
+        });
       }
     });
 

@@ -1,7 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OlDatepickerPopup } from './components/datepicker-popup/datepicker-popup.component';
 import { OlDatepickerStateService } from './services/datepicker-state.service';
-import { trackPopupMaxHeight } from './utils/popup-height';
 
 /**
  * Spec cho phần hiển thị theo kích thước màn của popup lịch.
@@ -211,50 +210,6 @@ describe('popup lịch — hiển thị theo kích thước màn', () => {
         expect(wrap.classList.contains(c), c).toBe(true);
       }
       expect(wrap.classList.contains('overflow-y-auto')).toBe(false);
-    });
-  });
-
-  /**
-   * `trackPopupMaxHeight` nay dùng Floating UI (`computePosition` + `flip` +
-   * `size`), tức cần layout THẬT để tính. jsdom trả mọi `getBoundingClientRect`
-   * bằng 0 nên không kiểm được con số ở đây — phần đó đo trên Chrome:
-   *
-   *   ô nhập sát đáy màn -> `data-placement="top-start"` ở 9/10 popup, popup
-   *   nằm TRỌN trong màn (`top >= 0 && bottom <= innerHeight`) ở cả 10.
-   *
-   * Spec cũ ở chỗ này kiểm phép tính thủ công (`innerHeight - rect.bottom`) —
-   * phép tính đó không còn tồn tại, giữ lại là khoá vào thứ đã bị thay.
-   *
-   * Còn khoá được ở mức unit: hàm phải trả hàm huỷ và huỷ phải gọi được nhiều
-   * lần mà không ném.
-   */
-  describe('trackPopupMaxHeight — hợp đồng dọn dẹp', () => {
-    let anchor: HTMLElement;
-    let panel: HTMLElement;
-
-    beforeEach(() => {
-      anchor = document.createElement('div');
-      panel = document.createElement('div');
-      document.body.append(anchor, panel);
-    });
-
-    afterEach(() => {
-      anchor.remove();
-      panel.remove();
-    });
-
-    it('trả về hàm huỷ', () => {
-      const dispose = trackPopupMaxHeight(anchor, panel);
-      expect(typeof dispose).toBe('function');
-      dispose();
-    });
-
-    it('gọi huỷ nhiều lần không ném lỗi', () => {
-      const dispose = trackPopupMaxHeight(anchor, panel);
-      expect(() => {
-        dispose();
-        dispose();
-      }).not.toThrow();
     });
   });
 });
