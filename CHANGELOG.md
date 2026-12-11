@@ -44,7 +44,23 @@ cố định) và tên trình đọc màn hình của nút ✕ (mặc định `'
 thêm `data-ol-dismiss` nên mở ngăn kéo thì focus vào ô nhập đầu tiên chứ không
 vào nút đóng. `autoClose` (mặc định `true`): xem mục Thay đổi bên dưới.
 
+**`ol-select`, `ol-cascade-select` — input `searchFn`.** Hàm lọc riêng
+`(option, query) => boolean` (`query` là chữ đang gõ, đã `trim()`), thay hẳn
+cách lọc mặc định. `null` (mặc định) thì dùng `matchesSearch`. Ở
+`ol-cascade-select` hàm áp cho cả hai bên; ở `ol-select` bị bỏ qua khi
+`remoteSearch` (nơi gọi tự lọc).
+
+**`@edmicro/olkit/core` — `matchesSearch(text, query)` và kiểu `OlSearchFn`.**
+Hàm so khớp ô tìm mà hai component trên dùng làm mặc định; export để app tự
+ghép vào `searchFn` của mình.
+
 ### Thay đổi
+
+**`ol-select`, `ol-cascade-select` — tìm theo đầu từ và chữ cái đầu.** Ngoài
+chuỗi con không dấu như trước, giờ còn khớp khi MỌI từ gõ vào là đầu của một từ
+trong nhãn, bỏ qua dấu câu (`10 ly hoa` → `10 LÝ - HÓA`), hoặc là chữ cái đầu
+của các từ liền nhau (`12 sn` → `12 SONG NGỮ`). Mục nào trước đây khớp thì vẫn
+khớp; kết quả chỉ rộng thêm. Cần cách cũ thì truyền `searchFn`.
 
 **`ol-drawer` — `(closed)` phát ở MỌI lần đóng**, kể cả khi cha ghi thẳng
 `[(isOpen)]`/`[isOpen]` về `false`; trước đây chỉ phát khi gọi `close()`. Gọi

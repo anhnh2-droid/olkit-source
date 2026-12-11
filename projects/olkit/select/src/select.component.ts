@@ -20,7 +20,7 @@ import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { mynaui_select_multiple, mynaui_select_multiple_solid } from '@edmicro/olkit-icons/mynaui';
-import { stripDiacritics } from '@edmicro/olkit/core';
+import { matchesSearch, type OlSearchFn } from '@edmicro/olkit/core';
 import { OlDropdownState } from '@edmicro/olkit/dropdown';
 import { OlSpinner } from '@edmicro/olkit/spinner';
 import { OlTooltipDirective } from '@edmicro/olkit/tooltip';
@@ -374,6 +374,12 @@ export class OlSelect implements ControlValueAccessor {
   // ── Lọc từ xa ────────────────────────────────────────────────────
   /** Bật thì component NGỪNG tự lọc, chỉ phát `search`. */
   readonly remoteSearch = input<boolean>(false);
+  /**
+   * Hàm so khớp tuỳ chỉnh `(option, query) => boolean`; `query` là chữ người
+   * dùng gõ, đã `trim()`, chưa bỏ dấu. `null` = bộ so khớp mặc định
+   * (`matchesSearch` trên nhãn và `subLabel`). Bỏ qua khi `remoteSearch`.
+   */
+  readonly searchFn = input<OlSearchFn | null>(null);
   readonly minTermLength = input<number>(0);
   readonly debounceMs = input<number>(300);
   readonly typeToSearchText = input<string>('Gõ để tìm kiếm...');
@@ -833,15 +839,15 @@ export class OlSelect implements ControlValueAccessor {
       return this.waitingForTerm() ? [] : list;
     }
 
-    // Bỏ dấu cả hai phía: gõ "ha" ra "Hà", "dang" ra "Đặng" — người dùng
-    // hay gõ không dấu khi tìm nhanh. Bản cũ chỉ `toLowerCase()`.
-    const q = stripDiacritics((this.searchQuery() ?? '').trim());
+    const q = (this.searchQuery() ?? '').trim();
     if (!q) return list;
-    return list.filter((o) => {
-      const label = stripDiacritics(this.getItemLabel(o));
-      const subLabel = stripDiacritics(`${o?.['subLabel'] ?? ''}`);
-      return label.includes(q) || subLabel.includes(q);
-    });
+    const fn = this.searchFn();
+    if (fn) return list.filter((o) => fn(o, q));
+    // Không dấu + theo từ: "dang" ra "Đặng", "10 ly hoa" ra "10 LÝ - HÓA",
+    // "12 sn" ra "12 SONG NGỮ" — xem `matchesSearch`.
+    return list.filter(
+      (o) => matchesSearch(this.getItemLabel(o), q) || matchesSearch(`${o?.['subLabel'] ?? ''}`, q),
+    );
   });
 
   /**

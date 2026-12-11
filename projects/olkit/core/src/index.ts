@@ -5,3 +5,4 @@
 export * from './overlay';
 export * from './services';
 export * from './text/strip-diacritics';
+export * from './text/search-match';

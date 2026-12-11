@@ -209,7 +209,7 @@
 <!-- 4. Tìm trong panel -->
 <app-doc-example
   title="4. Tìm trong panel (searchPosition)"
-  description='searchPosition="inline" (mặc định): gõ thẳng trên trigger, chữ gõ THAY CHỖ nhãn đang chọn. searchPosition="panel": ô tìm nằm ở đầu danh sách, trigger vẫn giữ nhãn đang chọn — hợp khi danh sách dài và người dùng cần thấy mình đang ở Tỉnh / Khối nào. Một input áp cho cả hai bên tìm được. ↑ / ↓ / Enter / Escape chạy ngay trong ô tìm của panel. Ô thứ hai đặt searchIcon="" và searchPrefix="Lọc:" — chữ chỉ hiện khi icon trống.'
+  description='searchPosition="inline" (mặc định): gõ thẳng trên trigger, chữ gõ THAY CHỖ nhãn đang chọn. searchPosition="panel": ô tìm nằm ở đầu danh sách, trigger vẫn giữ nhãn đang chọn — hợp khi danh sách dài và người dùng cần thấy mình đang ở Tỉnh / Khối nào. Một input áp cho cả hai bên tìm được. ↑ / ↓ / Enter / Escape chạy ngay trong ô tìm của panel. Ô thứ hai đặt searchIcon="" và searchPrefix="Lọc:" — chữ chỉ hiện khi icon trống. Tìm khớp cả theo từng từ (bỏ qua dấu "-") và chữ cái đầu: chọn Khối 10 rồi gõ "10 ly hoa" ra 10 LÝ - HÓA; Khối 12 gõ "12 sn" ra 12 SONG NGỮ.'
   [htmlCode]="panelSearchHtml"
   [tsCode]="panelSearchTs"
 >
@@ -234,7 +234,7 @@
       [searchable]="true"
       searchIcon=""
       searchPrefix="Lọc:"
-      searchPlaceholder="Tên lớp, ví dụ 11a7"
+      searchPlaceholder="Tên lớp, ví dụ 11a7, 10 ly hoa"
       [parentOptions]="gradeOptions"
       [options]="manyClassOptions"
       [(parentValue)]="panelGrade"
