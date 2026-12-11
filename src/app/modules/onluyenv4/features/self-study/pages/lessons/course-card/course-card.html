@@ -26,13 +26,22 @@
             (error)="onImageError()"
           />
         } @else {
-          <!-- Ô dự phòng: nền chuyển màu + icon môn. `alt=""` ở trên và
-               `aria-hidden` ở đây vì tên khoá ngay dưới đã nói đủ. -->
+          <!--
+            Ô dự phòng: nền chuyển màu + MỘT icon sách chung cho mọi khoá.
+
+            KHÔNG dùng icon môn ở đây (quyết 2026-12-11, người dùng): khoá học
+            không gắn môn, môn được phân biệt bằng chính ẢNH BÌA. Icon môn suy
+            ra từ `subjectId` nên khoá không có môn rơi hết về một hình chung
+            mà vẫn trông như một dấu hiệu phân loại — tức là nói sai.
+
+            `alt=""` ở trên và `aria-hidden` ở đây vì tên khoá ngay dưới đã
+            nói đủ.
+          -->
           <div
-            class="flex items-center justify-center bg-gradient-to-br from-brand-softer to-neutral-secondary"
+            class="flex items-center justify-center bg-gradient-to-br from-brand-softer to-neutral-secondary text-fg-disabled"
             aria-hidden="true"
           >
-            <ol-icon [name]="subjectIcon()" size="xl" />
+            <ol-icon name="solar:book-2-bold-duotone" size="xl" />
           </div>
         }
       </ol-aspect-ratio>

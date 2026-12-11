@@ -308,10 +308,32 @@ describe('CourseOutline', () => {
     expect((title.parentElement as HTMLElement).className).not.toContain('flex');
   });
 
-  it('thiếu ảnh bìa → ô dự phòng icon môn, không dựng thẻ img', () => {
+  /**
+   * Ô dự phòng của bìa dùng MỘT icon sách chung chứ KHÔNG phải icon môn: khoá
+   * học không gắn môn (quyết 2026-12-11, người dùng), môn được phân biệt bằng
+   * chính ảnh bìa. Ca này khoá luôn tên icon, nếu không thì icon môn lặng lẽ
+   * quay lại mà bài kiểm tra "có ol-icon" cũ vẫn xanh.
+   */
+  it('thiếu ảnh bìa → ô dự phòng icon sách chung, không dựng thẻ img', () => {
     const fixture = render(course(null));
     expect(el(fixture).querySelector('img')).toBeNull();
-    expect(el(fixture).querySelector('ol-icon')).not.toBeNull();
+    const cover = el(fixture).querySelector('header .aspect-video') as HTMLElement;
+    expect(cover.querySelector('ol-icon')?.getAttribute('name')).toBe('solar:book-2-bold-duotone');
+  });
+
+  /**
+   * Khung ảnh bìa KHOÁ Ở 16:9. `coverUrl` là `thumbnailUrl` của khoá — ảnh
+   * NGANG 480×270, cùng tấm thẻ khoá học vẽ ở `course-card.html`. Khung dọc
+   * 56×76 của bản trước khiến `object-cover` xén mất 58,6% bề ngang (đo
+   * 2026-12-11), nên ca này chặn đường quay lại: jsdom không tính CSS, chỉ
+   * khoá được tên lớp.
+   */
+  it('khung bìa giữ 16:9 theo ảnh gốc, không quay về khung dọc', () => {
+    const cover = el(render()).querySelector('header .aspect-video') as HTMLElement;
+    expect(cover).not.toBeNull();
+    expect(cover.className).not.toContain('h-19');
+    expect(cover.className).not.toContain('w-14');
+    expect(cover.querySelector('img')?.className).toContain('object-cover');
   });
 
   /**
