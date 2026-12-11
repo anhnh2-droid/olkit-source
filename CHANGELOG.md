@@ -117,6 +117,16 @@ bắt đầu ở mép nhãn. Giờ popup neo vào ô nhập — với `ol-date-r
 `dual-inputs` + `labelPosition="left"`, popup vẫn bắt đầu ở mép nhãn "Từ".
 Xem `documents/bugs/BUG-040-popup-lich-neo-vao-host-thay-vi-o-nhap.md`.
 
+**`ol-datepicker`, `ol-date-range-picker`, `input[olDatepicker]` — lịch nhảy
+cóc tháng khi đang xem từ ngày 29/30/31.** Tháng đang xem được lưu kèm ngày,
+nên khi tháng đích ngắn hơn thì tràn sang tháng sau nữa: `ol-date-range-picker
+inline` hai lịch bấm 31/08 làm lịch bên phải nhảy sang tháng 10 (không còn thấy
+06/09 để chốt dải); nút "tháng sau" từ 31/01 ra tháng 3; chọn năm khi đang xem
+29/02 ra tháng 3. Giờ tháng đang xem luôn ghim về ngày 1. Ai đọc
+`OlDatepickerStateService.viewDate()` trực tiếp sẽ thấy nó luôn là ngày 1 của
+tháng, không còn là ngày được chọn. Xem
+`documents/bugs/BUG-041-lich-nhay-thang-tu-ngay-cuoi-thang.md`.
+
 ---
 
 ## 2.2.0 — 2026-12-08

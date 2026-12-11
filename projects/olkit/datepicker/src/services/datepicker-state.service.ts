@@ -1,7 +1,6 @@
 import { computed, Injectable, signal } from '@angular/core';
 import { DatepickerSelectionMode, DatepickerViewMode, DateRange } from '../datepicker.types';
 import {
-  cloneDate,
   generateMonthMatrix,
   generateMonthsMatrix,
   generateYearsMatrix,
@@ -9,10 +8,16 @@ import {
   startOfDay,
 } from '../utils/date-utils';
 
+/**
+ * `viewDate` chỉ mang tháng/năm đang xem nên luôn ghim về ngày 1: giữ ngày thật
+ * (vd 31/08) thì `setMonth(+1)` tràn sang tháng sau nữa (31/09 → 01/10).
+ */
+const startOfMonth = (d: Date) => new Date(d.getFullYear(), d.getMonth(), 1);
+
 @Injectable()
 export class OlDatepickerStateService {
   readonly viewMode = signal<DatepickerViewMode>('day');
-  readonly viewDate = signal<Date>(startOfDay(new Date()));
+  readonly viewDate = signal<Date>(startOfMonth(new Date()));
   readonly selectionMode = signal<DatepickerSelectionMode>('single');
 
   // Single selection
@@ -65,7 +70,7 @@ export class OlDatepickerStateService {
 
   // Dual month support
   readonly viewDateNextMonth = computed(() => {
-    const d = cloneDate(this.viewDate());
+    const d = startOfMonth(this.viewDate());
     d.setMonth(d.getMonth() + 1);
     return d;
   });
@@ -109,7 +114,7 @@ export class OlDatepickerStateService {
     this.selectionMode.set('single');
     this.selectedDate.set(value ? startOfDay(value) : null);
     if (value) {
-      this.viewDate.set(startOfDay(value));
+      this.viewDate.set(startOfMonth(value));
     }
   }
 
@@ -120,12 +125,12 @@ export class OlDatepickerStateService {
     this.rangeStart.set(start);
     this.rangeEnd.set(end);
     if (start) {
-      this.viewDate.set(cloneDate(start));
+      this.viewDate.set(startOfMonth(start));
     }
   }
 
   navigatePrevious(): void {
-    const d = cloneDate(this.viewDate());
+    const d = startOfMonth(this.viewDate());
     const mode = this.viewMode();
     if (mode === 'day') {
       d.setMonth(d.getMonth() - 1);
@@ -138,7 +143,7 @@ export class OlDatepickerStateService {
   }
 
   navigateNext(): void {
-    const d = cloneDate(this.viewDate());
+    const d = startOfMonth(this.viewDate());
     const mode = this.viewMode();
     if (mode === 'day') {
       d.setMonth(d.getMonth() + 1);
@@ -166,14 +171,14 @@ export class OlDatepickerStateService {
   }
 
   selectMonth(monthIndex: number): void {
-    const d = cloneDate(this.viewDate());
+    const d = startOfMonth(this.viewDate());
     d.setMonth(monthIndex);
     this.viewDate.set(d);
     this.viewMode.set('day');
   }
 
   selectYear(year: number): void {
-    const d = cloneDate(this.viewDate());
+    const d = startOfMonth(this.viewDate());
     d.setFullYear(year);
     this.viewDate.set(d);
     this.viewMode.set('month');
@@ -183,7 +188,7 @@ export class OlDatepickerStateService {
     const d = startOfDay(date);
 
     if (this.selectionMode() === 'single') {
-      this.viewDate.set(cloneDate(d));
+      this.viewDate.set(startOfMonth(d));
       this.selectedDate.set(d);
       return { completed: true, value: d };
     }
@@ -221,7 +226,7 @@ export class OlDatepickerStateService {
 
   selectToday(): { completed: boolean; value: Date | DateRange } {
     const today = startOfDay(new Date());
-    this.viewDate.set(cloneDate(today));
+    this.viewDate.set(startOfMonth(today));
     this.viewMode.set('day');
 
     if (this.selectionMode() === 'single') {
