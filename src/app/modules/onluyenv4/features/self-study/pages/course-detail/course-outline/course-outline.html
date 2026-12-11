@@ -39,12 +39,12 @@
     -->
     <svg
       class="pointer-events-none absolute inset-0 h-full w-full"
-      viewBox="0 0 400 104"
+      viewBox="0 0 400 88"
       preserveAspectRatio="none"
       aria-hidden="true"
     >
       <circle cx="372" cy="4" r="56" fill="#fff" opacity=".18" />
-      <circle cx="330" cy="108" r="36" fill="#fff" opacity=".12" />
+      <circle cx="330" cy="92" r="36" fill="#fff" opacity=".12" />
       <circle cx="196" cy="-14" r="28" fill="#fff" opacity=".10" />
     </svg>
     <!--
@@ -62,20 +62,56 @@
     -->
     <div class="relative flex items-center gap-3">
       <!--
-        Bìa sách: viền trắng mỏng + bóng để tách khỏi nền vàng, thay vì thả
-        thẳng một hình chữ nhật lên nền cùng tông. 56×76 để cao gần bằng cột
-        phải — bìa cao hơn thì lại hở đúng khoảng trống vừa dọn đi.
+        Ảnh bìa: viền trắng mỏng + bóng để tách khỏi nền vàng, thay vì thả
+        thẳng một hình chữ nhật lên nền cùng tông.
+
+        KHUNG PHẢI 16:9 (`aspect-video`), KHÔNG được quay về khung DỌC kiểu
+        bìa sách. `coverUrl` chính là `thumbnailUrl` của khoá
+        (`core/data/course-detail-data.ts`), tức đúng tấm ảnh mà thẻ khoá học
+        vẽ ở `course-card.html` qua `ol-aspect-ratio [ratio]="16/9"`; asset
+        thật là 480×270. Bản trước đặt khung 56×76 (3:4 DỌC) lên nguồn ảnh
+        NGANG: `object-cover` phóng ảnh thành 135×76 rồi xén 140,5px mỗi bên,
+        chỉ còn 41,4% bề ngang — đo trên Chrome 2026-12-11. Bộ SVG môn hiện
+        tại không làm lộ ra vì huy hiệu nằm chính giữa, nhưng thumbnail thật
+        từ API có chữ hay logo lệch mép thì mất sạch, và cùng một khoá trông
+        khác hẳn giữa màn danh sách với màn chi tiết.
+
+        `w-28` (112×63) là KHUNG LỚN NHẤT còn an toàn — quét cả dải 80→136px
+        trên Chrome 2026-12-11, hai màn 1440 và 1280, ba độ dài tên khoá:
+
+        - Trần trên là bề ngang cột phải: từ `w-30` trở lên, ở màn 1280 cột
+          phải tụt xuống dưới 165px và tên khoá cỡ "Ngữ văn - Lớp 12 - Kết nối
+          tri thức với cuộc sống" bắt đầu bị `line-clamp-2` xén. `w-28` để
+          lại 171px, vừa đủ giữ nguyên câu đó.
+        - Trong dải an toàn thì lấy khung TO NHẤT, vì đây là ảnh ngang có nội
+          dung chứ không phải một ô icon: thẻ khoá học ở màn danh sách vẽ đúng
+          tấm này ở 331×186, bé hơn nữa thì không còn nhận ra là cùng khoá.
+        - 63px cũng là chiều cao cân nhất với cột phải: cột cao 56px khi tên
+          khoá một dòng và 78px khi hai dòng, nên lệch tệ nhất chỉ 15px. Chọn
+          56px cho khít tên một dòng thì tên hai dòng lại hở 21,8px — tên khoá
+          tiếng Việt hai dòng là chuyện thường, nên cân cho cả hai.
+
+        Đầu thẻ thành 88px (tên một dòng) / 103px (hai dòng).
       -->
       <div
-        class="h-19 w-14 shrink-0 overflow-hidden rounded-md bg-neutral-primary shadow-md ring-2 ring-neutral-primary"
+        class="aspect-video w-28 shrink-0 overflow-hidden rounded-md bg-neutral-primary shadow-md ring-2 ring-neutral-primary"
       >
         @if (detail().coverUrl; as cover) {
           <img class="h-full w-full object-cover" [src]="cover" alt="" decoding="async" />
         } @else {
-          <!-- Ô dự phòng: khoá mới chưa có ảnh bìa. Tên khoá ngay bên cạnh đã
-               nói đủ nên icon chỉ để trang trí. -->
-          <div class="flex h-full w-full items-center justify-center" aria-hidden="true">
-            <ol-icon [name]="subjectIcon()" size="lg" />
+          <!--
+            Ô dự phòng: khoá mới chưa có ảnh bìa. Tên khoá ngay bên cạnh đã
+            nói đủ nên icon chỉ để trang trí.
+
+            MỘT icon sách chung, KHÔNG phải icon môn (quyết 2026-12-11, người
+            dùng): khoá học không gắn môn, môn được phân biệt bằng chính ảnh
+            bìa — cùng lý do đã ghi ở `course-card.html`.
+          -->
+          <div
+            class="flex h-full w-full items-center justify-center text-fg-disabled"
+            aria-hidden="true"
+          >
+            <ol-icon name="solar:book-2-bold-duotone" size="lg" />
           </div>
         }
       </div>

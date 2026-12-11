@@ -4,7 +4,6 @@ import { OlAspectRatio } from '@edmicro/olkit/aspect-ratio';
 import { OlCard } from '@edmicro/olkit/card';
 import { OlIcon } from '@edmicro/olkit-icons';
 import type { CourseItem } from '../../../../../shared/models/course.types';
-import { subjectIconName } from '../../../../../shared/utils/subject-key';
 
 /** Thang điểm của dãy sao — 5 sao, cố định. */
 const MAX_STARS = 5;
@@ -19,9 +18,16 @@ const MAX_STARS = 5;
  * `<img>` trần vào thẻ thì mỗi thẻ cao một kiểu và cả hàng so le. `ol-aspect-ratio`
  * giữ khung cố định, `object-cover` cắt phần thừa.
  *
- * Ô dự phòng (nền chuyển màu + icon môn) dùng CHUNG khung đó, nên thẻ thiếu
- * ảnh cao đúng bằng thẻ có ảnh — không có cú nhảy bố cục khi ảnh tải xong hay
- * tải hỏng.
+ * Ô dự phòng (nền chuyển màu + icon sách chung) dùng CHUNG khung đó, nên thẻ
+ * thiếu ảnh cao đúng bằng thẻ có ảnh — không có cú nhảy bố cục khi ảnh tải
+ * xong hay tải hỏng.
+ *
+ * ## Không có icon môn
+ *
+ * Khoá học KHÔNG gắn môn (quyết 2026-12-11, người dùng); môn được phân biệt
+ * bằng chính ảnh bìa. Nên ô dự phòng dùng một icon sách duy nhất cho mọi
+ * khoá, không gọi `subjectIconName()` nữa: hình suy từ `subjectId` sẽ rơi hết
+ * về icon chung mà trông vẫn như một dấu hiệu phân loại.
  *
  * ## Hai lối rơi về ô dự phòng
  *
@@ -93,8 +99,6 @@ export class CourseCard {
   protected readonly thumbnail = computed(() =>
     this.imageFailed() ? null : (this.course().thumbnailUrl ?? null),
   );
-
-  protected readonly subjectIcon = computed(() => subjectIconName(this.course().subjectId));
 
   /**
    * Điểm đã làm sạch: số hữu hạn trong khoảng (0; 5]. Ngoài khoảng đó coi như

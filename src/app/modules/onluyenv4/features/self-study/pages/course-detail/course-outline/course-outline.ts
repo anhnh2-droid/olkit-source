@@ -9,7 +9,6 @@ import type {
 } from '../../../../../shared/models/course-detail.types';
 import { COURSE_LESSON_KIND_META } from '../../../../../shared/models/course-lesson-kind';
 import { coursePercent, flattenLessons } from '../../../../../shared/utils/course-outline';
-import { subjectIconName } from '../../../../../shared/utils/subject-key';
 
 /**
  * Mục lục khoá học — cột phải của màn học
@@ -131,8 +130,6 @@ export class CourseOutline {
     if (total === 0) return 'Khoá học chưa có bài giảng nào';
     return `${this.doneCount()}/${total} mục đã học`;
   });
-
-  protected readonly subjectIcon = computed(() => subjectIconName(this.detail().subjectId));
 
   protected isOpen(chapter: CourseChapter): boolean {
     return !this.collapsed().has(chapter.id);
