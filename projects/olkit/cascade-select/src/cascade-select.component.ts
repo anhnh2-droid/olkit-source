@@ -17,7 +17,12 @@ import {
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { mynaui_select_multiple, mynaui_select_multiple_solid } from '@edmicro/olkit-icons/mynaui';
-import { OlOverlayContainer, stripDiacritics, trackOverlayPosition } from '@edmicro/olkit/core';
+import {
+  matchesSearch,
+  OlOverlayContainer,
+  trackOverlayPosition,
+  type OlSearchFn,
+} from '@edmicro/olkit/core';
 import { OlTooltipDirective } from '@edmicro/olkit/tooltip';
 import {
   FIELD_MIN_HEIGHT,
@@ -184,6 +189,12 @@ export class OlCascadeSelect implements ControlValueAccessor {
   /** Danh sách cha thường ngắn (vài Khối) nên mặc định KHÔNG có ô tìm. */
   readonly parentSearchable = input<boolean>(false);
   readonly searchable = input<boolean>(true);
+  /**
+   * Hàm so khớp tự viết `(option, query) => boolean`, `query` là chữ gõ vào đã
+   * `trim()` (chưa bỏ dấu). Áp cho CẢ HAI bên (cha và con). `null` = bộ so khớp
+   * mặc định `matchesSearch`.
+   */
+  readonly searchFn = input<OlSearchFn<CascadeOption> | null>(null);
   /** Nút ✕ chỉ ở bên CON — xoá cha thì ô con mất nghĩa, chọn cha khác là đủ. */
   readonly clearable = input<boolean>(true);
   /** Chọn cha xong thì mở luôn danh sách con — người dùng gần như luôn chọn tiếp. */
@@ -534,16 +545,19 @@ export class OlCascadeSelect implements ControlValueAccessor {
   /**
    * Danh sách của bên ĐANG MỞ, đã lọc theo ô tìm.
    *
-   * Bỏ dấu cả hai phía như `ol-select`: gõ "10a" ra "10A2", "hoa" ra "Hoá".
+   * Mặc định `matchesSearch`: bỏ dấu cả hai phía ("10a" ra "10A2", "hoa" ra
+   * "Hoá"), và khớp theo tiền tố từ / chữ cái đầu ("10 ly hoa" ra "10 LÝ - HÓA",
+   * "12 sn" ra "12 SONG NGỮ"). `searchFn` thay hẳn bộ mặc định.
    */
   readonly items = computed<CascadeOption[]>(() => {
     const side = this.activeSide();
     if (!side) return [];
     const list = side === 'parent' ? this.parentOptions() || [] : this.childOptions();
     if (!this.isSearchable(side)) return list;
-    const q = stripDiacritics((this.searchQuery() ?? '').trim());
+    const q = (this.searchQuery() ?? '').trim();
     if (!q) return list;
-    return list.filter((o) => stripDiacritics(this.getItemLabel(o)).includes(q));
+    const fn = this.searchFn();
+    return list.filter((o) => (fn ? fn(o, q) : matchesSearch(this.getItemLabel(o), q)));
   });
 
   isSelected(item: CascadeOption): boolean {

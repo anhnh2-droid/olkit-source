@@ -50,14 +50,25 @@ const CLASS_OPTIONS: CascadeOption[] = [
 
 /**
  * Trường lớn: 14 lớp mỗi khối (A1–A10, D1–D4) — đủ dài để ô tìm trong panel
- * có ích. Mã lớp = khối × 100 + số thứ tự.
+ * có ích — cộng vài lớp chuyên tên dài ("10 LÝ - HÓA", "12 SONG NGỮ") để thử
+ * tìm theo từ / chữ cái đầu. Mã lớp = khối × 100 + số thứ tự.
  */
-const MANY_CLASS_OPTIONS: CascadeOption[] = [10, 11, 12].flatMap((grade) =>
-  [
-    ...Array.from({ length: 10 }, (_, i) => `A${i + 1}`),
-    ...Array.from({ length: 4 }, (_, i) => `D${i + 1}`),
-  ].map((suffix, i) => ({ label: `${grade}${suffix}`, value: grade * 100 + i + 1, parent: grade })),
-);
+const MANY_CLASS_OPTIONS: CascadeOption[] = [
+  ...[10, 11, 12].flatMap((grade) =>
+    [
+      ...Array.from({ length: 10 }, (_, i) => `A${i + 1}`),
+      ...Array.from({ length: 4 }, (_, i) => `D${i + 1}`),
+    ].map((suffix, i) => ({
+      label: `${grade}${suffix}`,
+      value: grade * 100 + i + 1,
+      parent: grade,
+    })),
+  ),
+  { label: '10 LÝ - HÓA', value: 1015, parent: 10 },
+  { label: '10 TOÁN - TIN', value: 1016, parent: 10 },
+  { label: '12 SONG NGỮ', value: 1215, parent: 12 },
+  { label: '12 SINH', value: 1216, parent: 12 },
+];
 
 /** Tỉnh / thành nơi học sinh dự thi — tên có dấu để thử tìm không dấu. */
 const PROVINCE_OPTIONS: CascadeOption[] = [
@@ -451,7 +462,7 @@ export class CascadeFloatingComponent {
   [searchable]="true"
   searchIcon=""
   searchPrefix="Lọc:"
-  searchPlaceholder="Tên lớp, ví dụ 11a7"
+  searchPlaceholder="Tên lớp, ví dụ 11a7, 10 ly hoa"
   [parentOptions]="gradeOptions"
   [options]="classOptions"
   [(parentValue)]="grade"
@@ -471,13 +482,20 @@ export class CascadePanelSearchComponent {
   readonly provinceOptions: CascadeOption[] = [/* Hà Nội, TP. Hồ Chí Minh, Đà Nẵng, ... */];
   readonly districtOptions: CascadeOption[] = [/* { label: 'Cầu Giấy', value: 'HN-CG', province: 'HN' }, ... */];
 
-  // 14 lớp mỗi khối (A1–A10, D1–D4).
+  // 14 lớp mỗi khối (A1–A10, D1–D4) + vài lớp chuyên. Tìm mặc định khớp theo
+  // từ / chữ cái đầu: "10 ly hoa" → 10 LÝ - HÓA, "12 sn" → 12 SONG NGỮ.
   readonly gradeOptions: CascadeOption[] = [/* Khối 10–12 */];
-  readonly classOptions: CascadeOption[] = [10, 11, 12].flatMap((grade) =>
-    ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'A9', 'A10', 'D1', 'D2', 'D3', 'D4'].map(
-      (suffix, i) => ({ label: grade + suffix, value: grade * 100 + i + 1, parent: grade }),
+  readonly classOptions: CascadeOption[] = [
+    ...[10, 11, 12].flatMap((grade) =>
+      ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'A9', 'A10', 'D1', 'D2', 'D3', 'D4'].map(
+        (suffix, i) => ({ label: grade + suffix, value: grade * 100 + i + 1, parent: grade }),
+      ),
     ),
-  );
+    { label: '10 LÝ - HÓA', value: 1015, parent: 10 },
+    { label: '10 TOÁN - TIN', value: 1016, parent: 10 },
+    { label: '12 SONG NGỮ', value: 1215, parent: 12 },
+    { label: '12 SINH', value: 1216, parent: 12 },
+  ];
 
   readonly province = signal<string | null>('HN');
   readonly district = signal<string | null>(null);
@@ -1080,6 +1098,13 @@ export class ScoreFilterComponent {
       type: 'boolean',
       default: 'true',
       description: 'Ô tìm ở danh sách con. Tìm không phân biệt hoa thường và bỏ dấu tiếng Việt.',
+    },
+    {
+      name: 'searchFn',
+      type: 'OlSearchFn<CascadeOption> | null',
+      default: 'null',
+      description:
+        'Hàm so khớp tự viết `(option, query) => boolean`, áp cho CẢ HAI bên (cha và con); `query` là chữ người dùng gõ, đã `trim()`, CHƯA bỏ dấu. `null` = bộ mặc định `matchesSearch` (cùng kiểu `OlSearchFn`, từ `@edmicro/olkit/core`) chạy trên nhãn: bỏ dấu, không phân biệt hoa thường, khớp tiền tố từng từ bỏ qua dấu câu và chữ cái đầu của các từ liền nhau — gõ "10 ly hoa" ra 10 LÝ - HÓA, "12 sn" ra 12 SONG NGỮ.',
     },
     {
       name: 'clearable',

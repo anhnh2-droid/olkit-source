@@ -331,7 +331,7 @@
 
 <app-doc-example
   title="5b. Tìm kiếm — mẫu đầy đủ"
-  description='Ô tìm có sẵn (searchable mặc định bật). Gõ không dấu vẫn ra: "van" → Ngữ văn, "dang" → Đặng. Danh sách lấy từ máy chủ đủ bốn trạng thái theo Figma: có mục · Đang tải (khung xương) · Chưa có mục nào · Không tìm thấy “…”. Thử gõ "xyz".'
+  description='Ô tìm có sẵn (searchable mặc định bật). Gõ không dấu vẫn ra: "van" → Ngữ văn, "dang" → Đặng. Danh sách lấy từ máy chủ đủ bốn trạng thái theo Figma: có mục · Đang tải (khung xương) · Chưa có mục nào · Không tìm thấy “…”. Thử gõ "xyz". Tên lớp khớp cả theo từng từ (bỏ qua dấu "-") và chữ cái đầu: "10 ly hoa" → 10 LÝ - HÓA, "12 sn" → 12 SONG NGỮ.'
   [htmlCode]="searchFullHtml"
   [tsCode]="searchFullTs"
 >
@@ -367,6 +367,13 @@
       [(value)]="searchSubjectPanel"
       searchPosition="panel"
       placeholder="Chọn môn"
+    />
+    <ol-select
+      label="Lớp chuyên"
+      [options]="searchClasses"
+      [(value)]="searchClass"
+      placeholder="Chọn lớp"
+      helperText="Thử gõ: 10 ly hoa, 12 sn"
     />
   </div>
 </app-doc-example>
