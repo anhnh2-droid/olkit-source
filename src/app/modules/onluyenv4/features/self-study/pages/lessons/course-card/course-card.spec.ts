@@ -81,6 +81,16 @@ describe('CourseCard', () => {
     expect(coverFallback(fixture)).not.toBeNull();
   });
 
+  /**
+   * Khoá học không gắn môn (quyết 2026-12-11, người dùng): môn được phân biệt
+   * bằng chính ảnh bìa, nên ô dự phòng dùng MỘT icon sách chung cho mọi khoá.
+   * Ca này khoá tên icon lại — không có nó thì icon môn quay về mà bài kiểm
+   * tra "có ô dự phòng" ở trên vẫn xanh.
+   */
+  it('ô dự phòng dùng icon sách chung, KHÔNG phải icon môn', () => {
+    expect(coverFallback(render(null))?.getAttribute('name')).toBe('solar:book-2-bold-duotone');
+  });
+
   it('ảnh 404 → rơi về ô dự phòng thay vì để ảnh vỡ', () => {
     const fixture = render('assets/images/courses/khong-ton-tai.svg');
     img(fixture)!.dispatchEvent(new Event('error'));
