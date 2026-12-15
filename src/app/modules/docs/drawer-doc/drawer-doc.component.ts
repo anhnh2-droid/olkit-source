@@ -1,7 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, linkedSignal, signal } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { CommonModule } from '@angular/common';
+import { OlBadge } from '@edmicro/olkit/badge';
 import { OlButton } from '@edmicro/olkit/button';
+import { type OlHeaderSize } from '@edmicro/olkit/core';
 import {
   OlDrawer,
   OlDrawerHeader,
@@ -35,6 +37,7 @@ import {
     OlDrawer,
     OlDrawerHeader,
     OlDrawerFooter,
+    OlBadge,
     OlButton,
     OlIcon,
     OlInput,
@@ -290,6 +293,22 @@ clearDraft(): void {
     { name: 'description', type: 'text', value: 'Chọn môn và mức độ', default: '' },
     { name: 'icon', type: 'icon', value: '', default: '' },
     { name: 'headingLevel', type: 'number', value: 2, default: 2, min: 1, max: 6 },
+    {
+      name: 'headerSize',
+      type: 'select',
+      options: ['sm', 'base', 'lg'],
+      value: 'base',
+      default: 'base',
+      hint: 'Cỡ phần đầu mặc định: khung icon, tiêu đề, mô tả và nút đóng đổi cùng nhau',
+    },
+    {
+      name: 'iconColor',
+      type: 'select',
+      options: ['white', 'brand', 'red', 'yellow', 'green', 'gray', 'dark'],
+      value: 'white',
+      default: 'white',
+      hint: 'Màu khung icon — chỉ có tác dụng khi có icon',
+    },
     {
       name: 'ariaLabel',
       type: 'text',
@@ -574,6 +593,83 @@ export class ViDuComponent {
   }
 }`;
 
+  // ── 14. Cỡ phần đầu (headerSize / size) ──────────────────────────
+  readonly headerSizes: readonly OlHeaderSize[] = ['sm', 'base', 'lg'];
+  readonly headerSizeOpen = signal(false);
+  readonly headerSizeChoice = signal<OlHeaderSize>('base');
+
+  openWithHeaderSize(size: OlHeaderSize): void {
+    this.headerSizeChoice.set(size);
+    this.headerSizeOpen.set(true);
+  }
+
+  readonly headerSizeHtml = `<!-- Phần đầu mặc định: headerSize (size đã là bề rộng panel) -->
+<ol-drawer
+  [(isOpen)]="open"
+  placement="right"
+  heading="Bộ lọc đề thi"
+  description="Chọn môn và mức độ"
+  icon="lucide_funnel"
+  headerSize="sm"
+>
+  …
+</ol-drawer>
+
+<!-- Tự lắp ol-drawer-header: đặt size trên chính header đó -->
+<ol-drawer [(isOpen)]="open" placement="right">
+  <ol-drawer-header size="lg" icon="lucide_funnel" heading="Bộ lọc đề thi" />
+  …
+</ol-drawer>`;
+
+  readonly headerSizeTs = `import { Component, signal } from '@angular/core';
+import { type OlHeaderSize } from '@edmicro/olkit/core';
+import { OlDrawer, OlDrawerHeader } from '@edmicro/olkit/drawer';
+import { provideOlIcons } from '@edmicro/olkit-icons';
+import { lucide_funnel } from '@edmicro/olkit-icons/lucide';
+
+@Component({
+  selector: 'app-vi-du',
+  standalone: true,
+  imports: [OlDrawer, OlDrawerHeader],
+  providers: [provideOlIcons({ lucide_funnel })],
+  templateUrl: './vi-du.component.html',
+})
+export class ViDuComponent {
+  readonly open = signal(false);
+  // Cùng một thang với ol-modal-header: sm 36px · base 48px · lg 64px khung icon.
+  readonly coPhanDau = signal<OlHeaderSize>('sm');
+}`;
+
+  // ── 15. Badge cạnh tiêu đề ([headingSuffix]) + iconColor ─────────
+  readonly suffixOpen = signal(false);
+
+  readonly headingSuffixHtml = `<ol-drawer [(isOpen)]="open" placement="right" size="lg">
+  <ol-drawer-header
+    icon="user"
+    iconColor="green"
+    heading="Nguyễn Minh An — 12A1"
+    description="Khối A00 · mục tiêu 27 điểm"
+  >
+    <!-- [headingSuffix]: cùng hàng, ngay sau tiêu đề. Không có heading thì khe này không hiện. -->
+    <ol-badge headingSuffix color="green" size="sm">Đạt mục tiêu</ol-badge>
+  </ol-drawer-header>
+  …
+</ol-drawer>`;
+
+  readonly headingSuffixTs = `import { Component, signal } from '@angular/core';
+import { OlBadge } from '@edmicro/olkit/badge';
+import { OlDrawer, OlDrawerHeader } from '@edmicro/olkit/drawer';
+
+@Component({
+  selector: 'app-vi-du',
+  standalone: true,
+  imports: [OlDrawer, OlDrawerHeader, OlBadge],
+  templateUrl: './vi-du.component.html',
+})
+export class ViDuComponent {
+  readonly open = signal(false);
+}`;
+
   // ── 11. Không chặn trang (modal=false) ───────────────────────────
   readonly nonModalOpen = signal(false);
   readonly answeredCount = signal(12);
@@ -792,10 +888,24 @@ export class ViDuComponent {
       description: 'Icon đầu tiêu đề của phần đầu mặc định. Rỗng thì không dựng khung icon.',
     },
     {
+      name: 'iconColor',
+      type: 'input<IconShapeColor>',
+      default: "'white'",
+      description:
+        "Màu khung icon của phần đầu mặc định, chuyển xuống `iconColor` của `ol-drawer-header`. `'brand'` / `'red'` / `'yellow'` / `'green'` cho nền nhạt, không viền.",
+    },
+    {
       name: 'headingLevel',
       type: 'input<1 | 2 | 3 | 4 | 5 | 6>',
       default: '2',
       description: 'Bậc thẻ tiêu đề (h1–h6) của phần đầu mặc định.',
+    },
+    {
+      name: 'headerSize',
+      type: 'input<OlHeaderSize>',
+      default: "'base'",
+      description:
+        "Cỡ phần đầu mặc định (`'sm' | 'base' | 'lg'`), chuyển xuống `size` của `ol-drawer-header`. Tên `headerSize` vì `size` đã là bề rộng panel. Lắp `<ol-drawer-header>` riêng thì đặt `size` trên header đó.",
     },
     {
       name: 'closeLabel',
@@ -898,13 +1008,29 @@ export class ViDuComponent {
       name: 'icon',
       type: 'input<string>',
       default: "''",
-      description: 'Icon đầu tiêu đề, dựng bằng ol-icon-shape 48px. Để rỗng thì không dựng khung.',
+      description:
+        'Icon đầu tiêu đề, dựng bằng ol-icon-shape (48px ở size base). Để rỗng thì không dựng khung.',
+    },
+    {
+      name: 'iconColor',
+      type: 'input<IconShapeColor>',
+      default: "'white'",
+      description:
+        "Màu khung icon (kiểu `IconShapeColor` từ `@edmicro/olkit-icons`). `'white'` là mặc định Figma: nền trắng + viền. `'brand'` / `'red'` / `'yellow'` / `'green'` cho nền nhạt, không viền.",
+    },
+    {
+      name: 'size',
+      type: 'input<OlHeaderSize>',
+      default: "'base'",
+      description:
+        "Cỡ cả phần đầu (`'sm' | 'base' | 'lg'`) — khung icon, tiêu đề, mô tả và nút đóng đổi cùng nhau. sm: icon 36px, tiêu đề `text-lg`, mô tả `text-sm`, nút đóng 32px · base: 48px, `text-xl`, `text-sm`, 36px · lg: 64px, `text-2xl`, `text-base`, 40px. Tiêu đề luôn `font-bold`. Kiểu `OlHeaderSize` từ `@edmicro/olkit/core`, dùng chung thang với `ol-modal-header`.",
     },
     {
       name: 'description',
       type: 'input<string>',
       default: "''",
-      description: 'Dòng mô tả nhỏ dưới tiêu đề. Cùng tên với ol-modal-header.',
+      description:
+        'Dòng mô tả nhỏ dưới tiêu đề. Cùng tên với ol-modal-header. Có mô tả thì hàng đầu căn trên; không có thì icon, tiêu đề và nút đóng căn giữa theo chiều dọc.',
     },
     {
       name: 'helperText',
@@ -923,6 +1049,13 @@ export class ViDuComponent {
       type: 'input<string>',
       default: "'Đóng'",
       description: 'Tên trình đọc màn hình của nút ✕ (`aria-label` + chữ ẩn).',
+    },
+    {
+      name: '[headingSuffix]',
+      type: 'slot',
+      default: '—',
+      description:
+        'Nội dung gắn thuộc tính `headingSuffix` (ví dụ `ol-badge`) đứng cùng hàng, ngay sau tiêu đề. Chỉ hiện khi có `heading`; không chiếu gì thì không chiếm chỗ.',
     },
     {
       name: 'headingId',

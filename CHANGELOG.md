@@ -54,7 +54,47 @@ cách lọc mặc định. `null` (mặc định) thì dùng `matchesSearch`. �
 Hàm so khớp ô tìm mà hai component trên dùng làm mặc định; export để app tự
 ghép vào `searchFn` của mình.
 
+**`ol-modal-header`, `ol-drawer-header` — `size`, `iconColor`, khe
+`[headingSuffix]`.** Hai header dùng chung một API:
+
+- `size` (`OlHeaderSize`: `'sm' | 'base' | 'lg'`, mặc định `'base'`): đổi cùng
+  lúc khung icon, cỡ tiêu đề, cỡ mô tả và nút ✕.
+
+  | `size` | Khung icon | Tiêu đề    | Mô tả       | Nút ✕ |
+  | ------ | ---------- | ---------- | ----------- | ----- |
+  | `sm`   | 36px       | `text-lg`  | `text-sm`   | 32px  |
+  | `base` | 48px       | `text-xl`  | `text-sm`   | 36px  |
+  | `lg`   | 64px       | `text-2xl` | `text-base` | 40px  |
+
+- `iconColor` (`IconShapeColor`, mặc định `'white'` — nền trắng có viền như
+  Figma): `'brand'`, `'red'`, `'yellow'`, `'green'` cho khung icon nền nhạt
+  không viền, vd hộp xác nhận. Trước đây màu khoá cứng `white`, phải đè bằng
+  `::ng-deep`.
+- Khe `[headingSuffix]`: nội dung (vd badge trạng thái) nằm cùng hàng, ngay sau
+  tiêu đề; tiêu đề dài vẫn cắt `…`. Chỉ hiện khi có `heading`. Trước đây
+  `<ng-content>` chỉ chiếu xuống DƯỚI tiêu đề, nên muốn badge cạnh tiêu đề phải
+  bỏ `heading` và tự vẽ thẻ tiêu đề.
+
+`ol-modal` và `ol-drawer` thêm `headerSize` và `iconColor`, chuyển xuống phần
+đầu chúng tự dựng (đặt `headerSize` vì `size` đã là bề rộng panel). Lắp
+`<ol-modal-header>`/`<ol-drawer-header>` riêng thì đặt thẳng trên header đó.
+
+**`@edmicro/olkit/core` — kiểu `OlHeaderSize` và bảng
+`OL_HEADER_SIZE_CLASSES`.** Thang cỡ dùng chung của hai header trên.
+
 ### Thay đổi
+
+**`ol-drawer-header` — tiêu đề to bằng `ol-modal-header`.** Hai header giờ
+chung một thang cỡ (thang của Figma `ol-modal-header`), nên ở cỡ mặc định tiêu
+đề ngăn kéo đổi từ `text-base` semibold (16px) sang `text-xl` bold (20px), nút ✕
+từ 32px lên 36px. Áp cho cả phần đầu `ol-drawer` tự dựng từ `heading`. Ngăn kéo
+hẹp có tiêu đề dài sẽ cắt `…` sớm hơn — kiểm lại bằng mắt; cần nhỏ lại thì đặt
+`size="sm"` (hoặc `headerSize="sm"` trên `ol-drawer`).
+
+**`ol-modal-header`, `ol-drawer-header` — căn giữa khi không có mô tả.** Không
+có `description` thì icon, tiêu đề và nút ✕ căn giữa theo chiều dọc; trước đây
+tiêu đề một dòng nằm sát mép trên khung icon 48px. Có mô tả thì vẫn căn trên vì
+mô tả dài có thể xuống dòng.
 
 **`ol-select`, `ol-cascade-select` — tìm theo đầu từ và chữ cái đầu.** Ngoài
 chuỗi con không dấu như trước, giờ còn khớp khi MỌI từ gõ vào là đầu của một từ
@@ -126,6 +166,15 @@ inline` hai lịch bấm 31/08 làm lịch bên phải nhảy sang tháng 10 (kh
 `OlDatepickerStateService.viewDate()` trực tiếp sẽ thấy nó luôn là ngày 1 của
 tháng, không còn là ngày được chọn. Xem
 `documents/bugs/BUG-041-lich-nhay-thang-tu-ngay-cuoi-thang.md`.
+
+**`ol-modal` — `<ol-modal-header>` tự lắp rơi vào khối thân.** Header lắp
+riêng bị chiếu vào trong khối thân (`p-3 space-y-4`) thay vì chỗ phần đầu mặc
+định: đệm cộng hai lần (tiêu đề lùi vào thêm 12px), header ăn kiểu chữ của
+thân, nội dung ngay sau bị đẩy xuống 16px, không ghim được khi thân cuộn. Giờ
+header tự lắp nằm ngoài thân, đúng chỗ phần đầu mặc định. Header phải là con
+trực tiếp của `<ol-modal>` (hoặc mang `ngProjectAs="ol-modal-header"`). Nơi đã
+vá bằng CSS (gỡ đệm khối thân qua `::ng-deep`, margin âm) nên gỡ phần vá. Xem
+`documents/bugs/BUG-042-header-tu-lap-roi-vao-than-modal.md`.
 
 ---
 

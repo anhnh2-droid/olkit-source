@@ -1,5 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
+import { OlIcon, OlIconShape } from '@edmicro/olkit-icons';
+import { type OlHeaderSize } from '@edmicro/olkit/core';
 import { OlModalHeader } from './modal-header.component';
 import { OlDrawerHeader } from '@edmicro/olkit/drawer';
 import { OlModal } from './modal.component';
@@ -50,6 +53,11 @@ describe('OlModalHeader — icon, mô tả phụ, phẳng', () => {
     fixture.detectChanges();
   };
 
+  /** `size`/`color` của khung icon là property binding nên không còn thuộc tính DOM — đọc từ instance. */
+  const iconShape = () =>
+    fixture.debugElement.query(By.directive(OlIconShape)).componentInstance as OlIconShape;
+  const iconShapeSize = () => iconShape().size;
+
   beforeEach(async () => {
     await TestBed.configureTestingModule({ imports: [OlModalHeader] }).compileComponents();
     fixture = TestBed.createComponent(OlModalHeader);
@@ -79,8 +87,8 @@ describe('OlModalHeader — icon, mô tả phụ, phẳng', () => {
     expect(shape, 'phải dựng khung — đối chứng dương').toBeTruthy();
 
     // `size=lg` cho khung 48px + icon 28px; `white` cho nền trắng + viền
-    expect(shape!.getAttribute('size')).toBe('lg');
-    expect(shape!.getAttribute('color')).toBe('white');
+    expect(iconShapeSize()).toBe('lg');
+    expect(iconShape().color).toBe('white');
     expect(shape!.getAttribute('type')).toBe('square');
   });
 
@@ -118,6 +126,187 @@ describe('OlModalHeader — icon, mô tả phụ, phẳng', () => {
 
     expect([...box.classList]).toContain('p-3');
     expect([...box.classList].some((c) => c.startsWith('border-b'))).toBe(false);
+  });
+
+  /**
+   * Thang cỡ cả phần đầu. `base` PHẢI ra đúng số trước khi có input này —
+   * khung icon 48px, tiêu đề `text-xl`, nút đóng 36px — nếu không mọi modal
+   * đang chạy đổi dáng mà không ai sửa gì.
+   */
+  describe('thang cỡ size', () => {
+    const EXPECTED: Record<
+      OlHeaderSize,
+      { shape: string; heading: string; description: string; button: string; closeIcon: string }
+    > = {
+      sm: {
+        shape: 'base',
+        heading: 'text-lg',
+        description: 'text-sm',
+        button: 'h-8',
+        closeIcon: 'xs',
+      },
+      base: {
+        shape: 'lg',
+        heading: 'text-xl',
+        description: 'text-sm',
+        button: 'h-9',
+        closeIcon: 'sm',
+      },
+      lg: {
+        shape: 'xl',
+        heading: 'text-2xl',
+        description: 'text-base',
+        button: 'h-10',
+        closeIcon: 'sm',
+      },
+    };
+
+    const read = () => {
+      const heading = el().querySelector('h3')!;
+      const button = el().querySelector('button[data-ol-dismiss]')!;
+      return {
+        shape: iconShapeSize(),
+        heading: [...heading.classList],
+        description: [...el().querySelector('p')!.classList],
+        button: [...button.classList],
+        // Phải lọc trong nút: `ol-icon-shape` cũng chứa một `ol-icon` và đứng trước
+        closeIcon: fixture.debugElement
+          .query(By.css('button[data-ol-dismiss]'))
+          .query(By.directive(OlIcon)).componentInstance.size,
+      };
+    };
+
+    it('mặc định là base — khung icon lg + tiêu đề text-xl như trước', () => {
+      setInputs({ heading: 'Tiêu đề', icon: 'fire' });
+
+      expect(iconShapeSize()).toBe('lg');
+      expect([...el().querySelector('h3')!.classList]).toContain('text-xl');
+    });
+
+    for (const size of ['sm', 'base', 'lg'] as const) {
+      it(`size="${size}" ra đúng số trong thang`, () => {
+        setInputs({ heading: 'Tiêu đề', icon: 'fire', description: 'Mô tả', size });
+        const got = read();
+        const want = EXPECTED[size];
+
+        expect(got.shape).toBe(want.shape);
+        expect(got.heading).toContain(want.heading);
+        // Tiêu đề vẫn giữ phần khung chung, không chỉ còn cỡ chữ
+        expect(got.heading).toEqual(
+          expect.arrayContaining(['truncate', 'font-bold', 'text-heading']),
+        );
+        expect(got.description).toContain(want.description);
+        expect(got.button).toContain(want.button);
+        // Class tĩnh của nút không bị binding cỡ ghi đè
+        expect(got.button).toContain('inline-flex');
+        expect(got.closeIcon).toBe(want.closeIcon);
+      });
+    }
+  });
+
+  describe('căn dọc hàng', () => {
+    const row = () => [...(el().firstElementChild as HTMLElement).classList];
+
+    it('chỉ có tiêu đề thì items-center', () => {
+      setInputs({ heading: 'Tiêu đề', icon: 'fire' });
+
+      expect(row()).toContain('items-center');
+      expect(row()).not.toContain('items-start');
+    });
+
+    it('có mô tả thì items-start — mô tả dài xuống dòng', () => {
+      setInputs({ heading: 'Tiêu đề', icon: 'fire', description: 'Mô tả' });
+
+      expect(row()).toContain('items-start');
+      expect(row()).not.toContain('items-center');
+    });
+
+    it('bí danh cũ cũng tính là có mô tả', () => {
+      setInputs({ heading: 'Tiêu đề', helperText: 'Mô tả cũ' });
+
+      expect(row()).toContain('items-start');
+    });
+  });
+
+  /**
+   * Trước đây muốn khung icon nền nhạt không viền (hộp thoại xác nhận) thì nơi
+   * dùng phải `::ng-deep` đè vào `ol-icon-shape`.
+   */
+  describe('iconColor', () => {
+    it('mặc định white — giữ đúng khuôn Figma', () => {
+      setInputs({ heading: 'Tiêu đề', icon: 'fire' });
+      expect(iconShape().color).toBe('white');
+    });
+
+    it('iconColor="brand" chuyển xuống ol-icon-shape', () => {
+      setInputs({ heading: 'Tiêu đề', icon: 'fire', iconColor: 'brand' });
+      expect(iconShape().color).toBe('brand');
+    });
+  });
+});
+
+@Component({
+  standalone: true,
+  imports: [OlModalHeader],
+  template: `
+    <ol-modal-header heading="Tiêu đề">
+      <span headingSuffix class="badge">Mới</span>
+      <p class="noi-dung">Nội dung thường</p>
+    </ol-modal-header>
+  `,
+})
+class HeadingSuffixHost {}
+
+@Component({
+  standalone: true,
+  imports: [OlModalHeader],
+  template: `<ol-modal-header heading="Tiêu đề" />`,
+})
+class NoSuffixHost {}
+
+describe('OlModalHeader — khe [headingSuffix]', () => {
+  const render = async <T>(host: new () => T) => {
+    await TestBed.configureTestingModule({ imports: [host as never] }).compileComponents();
+    const f = TestBed.createComponent(host);
+    f.detectChanges();
+    return f.nativeElement as HTMLElement;
+  };
+
+  it('badge nằm CÙNG HÀNG với thẻ h, ngay sau nó', async () => {
+    const el = await render(HeadingSuffixHost);
+    const h3 = el.querySelector('h3')!;
+    const badge = el.querySelector('.badge')!;
+
+    expect(badge, 'phải chiếu được badge — đối chứng dương').toBeTruthy();
+    const row = h3.parentElement!;
+    expect(row.contains(badge)).toBe(true);
+    expect(row.classList).toContain('items-center');
+    // badge đứng sau thẻ h trong hàng
+    expect(h3.compareDocumentPosition(badge) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    // thẻ h phải co được để truncate còn cắt
+    expect(h3.classList).toContain('min-w-0');
+  });
+
+  it('nội dung thường vẫn xuống DƯỚI tiêu đề, không lọt vào khe suffix', async () => {
+    const el = await render(HeadingSuffixHost);
+    const row = el.querySelector('h3')!.parentElement!;
+    const noiDung = el.querySelector('.noi-dung')!;
+
+    expect(noiDung, 'phải chiếu được nội dung — đối chứng dương').toBeTruthy();
+    expect(row.contains(noiDung)).toBe(false);
+    expect(row.compareDocumentPosition(noiDung) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  /**
+   * Không chiếu gì thì khung khe phải rỗng THẬT (không cả nút chữ trắng) để
+   * `empty:hidden` ẩn nó — nếu không nó vẫn chiếm `gap-2` cạnh tiêu đề.
+   */
+  it('không có suffix thì khung khe rỗng và mang empty:hidden', async () => {
+    const el = await render(NoSuffixHost);
+    const slot = el.querySelector('h3')!.nextElementSibling as HTMLElement;
+
+    expect(slot.childNodes.length).toBe(0);
+    expect(slot.classList).toContain('empty:hidden');
   });
 });
 
