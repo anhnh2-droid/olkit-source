@@ -1,5 +1,9 @@
+import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
+import { OlIconShape } from '@edmicro/olkit-icons';
 import { OlModal, type ModalPlacement, type ModalSize } from './modal.component';
+import { OlModalHeader } from './modal-header.component';
 
 /**
  * Spec khoá `ol-modal` (Figma trang ⤷ Modals).
@@ -232,5 +236,113 @@ describe('OlModal', () => {
         expect(heading?.textContent).toContain(`Tiêu đề H${level}`);
       }
     });
+  });
+
+  /**
+   * `headerSize` chỉ chuyển xuống `ol-modal-header` của phần đầu mặc định —
+   * thang cỡ đã khoá ở spec của header, ở đây chỉ kiểm việc chuyển tiếp.
+   */
+  describe('cỡ phần đầu headerSize', () => {
+    it('mặc định base: tiêu đề text-xl, KHÔNG nhầm sang size bề rộng', () => {
+      setInputs({ isOpen: true, title: 'Tiêu đề', size: 'lg' });
+      expect([...el.querySelector('h3')!.classList]).toContain('text-xl');
+    });
+
+    it('headerSize="lg" chuyển xuống header: tiêu đề text-2xl', () => {
+      setInputs({ isOpen: true, title: 'Tiêu đề', headerSize: 'lg' });
+      const cls = [...el.querySelector('h3')!.classList];
+      expect(cls).toContain('text-2xl');
+      expect(cls).not.toContain('text-xl');
+    });
+  });
+
+  describe('màu khung icon iconColor', () => {
+    const shapeColor = () =>
+      fixture.debugElement.query(By.directive(OlIconShape)).componentInstance.color;
+
+    it('mặc định white, đặt brand thì chuyển xuống header', () => {
+      setInputs({ isOpen: true, title: 'Tiêu đề', icon: 'fire' });
+      expect(shapeColor()).toBe('white');
+
+      setInputs({ iconColor: 'brand' });
+      expect(shapeColor()).toBe('brand');
+    });
+  });
+});
+
+@Component({
+  standalone: true,
+  imports: [OlModal, OlModalHeader],
+  template: `
+    <ol-modal [isOpen]="true">
+      @if (coHeader()) {
+        <ol-modal-header heading="Header tự lắp" />
+      }
+      <p class="noi-dung">Nội dung thân</p>
+      <div footer class="chan">Nút chân</div>
+    </ol-modal>
+  `,
+})
+class ProjectedHeaderHost {
+  readonly coHeader = signal(true);
+}
+
+/**
+ * Header tự lắp từng rơi vào `ng-content` mặc định BÊN TRONG khối thân
+ * (`p-3 space-y-4 …`): đệm cộng hai lần, ăn cỡ chữ của thân, không ghim được
+ * khi thân cuộn. Nay có khe `select="ol-modal-header"` riêng, nằm đúng chỗ
+ * phần đầu mặc định.
+ *
+ * jsdom không nạp Tailwind nên KHÔNG đo được px — khoá cấu trúc DOM.
+ */
+describe('OlModal — vị trí header tự lắp', () => {
+  let el: HTMLElement;
+  let host: ProjectedHeaderHost;
+  let fixture: ComponentFixture<ProjectedHeaderHost>;
+
+  const body = () =>
+    [...el.querySelectorAll('div')].find((d) => d.classList.contains('space-y-4'))!;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({ imports: [ProjectedHeaderHost] }).compileComponents();
+    fixture = TestBed.createComponent(ProjectedHeaderHost);
+    host = fixture.componentInstance;
+    el = fixture.nativeElement as HTMLElement;
+    fixture.detectChanges();
+  });
+
+  it('header là con trực tiếp của khung thẻ, KHÔNG nằm trong khối thân, đứng trước thân', () => {
+    const header = el.querySelector('ol-modal-header')!;
+    expect(body(), 'phải tìm được khối thân — đối chứng dương').toBeTruthy();
+
+    expect(body().contains(header)).toBe(false);
+    expect(header.parentElement).toBe(body().parentElement);
+    expect(header.compareDocumentPosition(body()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('nội dung thường vẫn vào khối thân', () => {
+    expect(body().contains(el.querySelector('.noi-dung'))).toBe(true);
+  });
+
+  it('[footer] vẫn vào khung chân', () => {
+    const frame = el.querySelector('[footer-frame]')!;
+    expect(frame.contains(el.querySelector('.chan'))).toBe(true);
+    expect(body().contains(el.querySelector('.chan'))).toBe(false);
+  });
+
+  it('lắp header thì chỉ có MỘT header', () => {
+    expect(el.querySelectorAll('ol-modal-header').length).toBe(1);
+    expect(el.querySelector('ol-modal-header')!.textContent).toContain('Header tự lắp');
+  });
+
+  it('không lắp header thì vẫn dựng phần đầu mặc định', () => {
+    host.coHeader.set(false);
+    fixture.detectChanges();
+
+    // Phần đầu mặc định cũng là ol-modal-header, cùng chỗ: ngoài khối thân
+    const headers = el.querySelectorAll('ol-modal-header');
+    expect(headers.length).toBe(1);
+    expect(el.querySelector('ol-modal-header')!.textContent).not.toContain('Header tự lắp');
+    expect(body().contains(headers[0])).toBe(false);
   });
 });

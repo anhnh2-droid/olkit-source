@@ -21,13 +21,14 @@ describe('OlDatepickerStateService', () => {
   });
 
   describe('khởi tạo', () => {
-    it('mặc định: xem theo ngày, chưa chọn gì, viewDate là hôm nay', () => {
+    it('mặc định: xem theo ngày, chưa chọn gì, viewDate là ngày 1 tháng này', () => {
       expect(s.viewMode()).toBe('day');
       expect(s.selectionMode()).toBe('single');
       expect(s.selectedDate()).toBeNull();
       expect(s.rangeStart()).toBeNull();
       expect(s.rangeEnd()).toBeNull();
-      expect(isSameDay(s.viewDate(), new Date())).toBe(true);
+      const now = new Date();
+      expect(isSameDay(s.viewDate(), new Date(now.getFullYear(), now.getMonth(), 1))).toBe(true);
     });
 
     it('initSingle đặt chế độ đơn và nhảy tới tháng của giá trị', () => {
@@ -35,7 +36,7 @@ describe('OlDatepickerStateService', () => {
 
       expect(s.selectionMode()).toBe('single');
       expect(isSameDay(s.selectedDate(), d(2026, 3, 15))).toBe(true);
-      expect(isSameDay(s.viewDate(), d(2026, 3, 15))).toBe(true);
+      expect(isSameDay(s.viewDate(), d(2026, 3, 1))).toBe(true);
     });
 
     /** Giá trị null chỉ đổi chế độ, KHÔNG kéo viewDate đi đâu. */
@@ -53,7 +54,7 @@ describe('OlDatepickerStateService', () => {
       expect(s.selectionMode()).toBe('range');
       expect(isSameDay(s.rangeStart(), d(2026, 3, 10))).toBe(true);
       expect(isSameDay(s.rangeEnd(), d(2026, 3, 20))).toBe(true);
-      expect(isSameDay(s.viewDate(), d(2026, 3, 10))).toBe(true);
+      expect(isSameDay(s.viewDate(), d(2026, 3, 1))).toBe(true);
     });
 
     it('initRange nhận dải mới có một đầu', () => {
@@ -93,13 +94,13 @@ describe('OlDatepickerStateService', () => {
       expect(s.viewDate().getFullYear()).toBe(2036);
     });
 
-    it('lùi rồi tiến trả về đúng chỗ cũ ở cả ba view', () => {
+    it('lùi rồi tiến trả về đúng tháng cũ ở cả ba view', () => {
       for (const mode of ['day', 'month', 'year'] as const) {
         s.viewDate.set(d(2026, 3, 15));
         s.setViewMode(mode);
         s.navigatePrevious();
         s.navigateNext();
-        expect(isSameDay(s.viewDate(), d(2026, 3, 15))).toBe(true);
+        expect(isSameDay(s.viewDate(), d(2026, 3, 1))).toBe(true);
       }
     });
 
@@ -133,6 +134,72 @@ describe('OlDatepickerStateService', () => {
       expect(s.viewDate().getMonth()).toBe(11);
       expect(s.viewMode()).toBe('day');
     });
+
+    /**
+     * BUG-041: `viewDate` từng giữ ngày thật nên `setMonth`/`setFullYear` tràn
+     * khi tháng đích ngắn hơn — 31/08 + 1 tháng = "31/09" = 01/10.
+     */
+    describe('không tràn tháng từ ngày 29/30/31', () => {
+      it('dải bắt đầu 31/08: lịch thứ hai là tháng 9', () => {
+        s.initRange([d(2026, 8, 31), null]);
+
+        expect(s.viewDateNextMonth().getMonth()).toBe(8);
+        expect(s.headerTitleNextMonth()).toBe('Tháng 9/2026');
+        const sep6 = s
+          .dayMatrixNextMonth()
+          .flat()
+          .find((c) => isSameDay(c.date, d(2026, 9, 6)));
+        expect(sep6?.isCurrentMonth).toBe(true);
+      });
+
+      /** `viewDate` là signal công khai, ai đó vẫn có thể ghi ngày 31 vào. */
+      it('viewDate bị ghi thẳng ngày 31/08 vẫn cho tháng kế là tháng 9', () => {
+        s.viewDate.set(d(2026, 8, 31));
+        expect(s.viewDateNextMonth().getMonth()).toBe(8);
+      });
+
+      it('"tiến" từ 31/01 ra tháng 2, "lùi" từ 31/03 cũng ra tháng 2', () => {
+        s.setViewMode('day');
+        s.initSingle(d(2026, 1, 31));
+        s.navigateNext();
+        expect(s.viewDate().getMonth()).toBe(1);
+        expect(s.viewDate().getFullYear()).toBe(2026);
+
+        s.initSingle(d(2026, 3, 31));
+        s.navigatePrevious();
+        expect(s.viewDate().getMonth()).toBe(1);
+      });
+
+      it('chọn tháng 2 khi đang xem từ ngày 31/01 vẫn ra tháng 2', () => {
+        s.initSingle(d(2026, 1, 31));
+        s.setViewMode('month');
+        s.selectMonth(1);
+        expect(s.viewDate().getMonth()).toBe(1);
+      });
+
+      it('chọn năm từ 29/02/2028 (nhuận) sang 2029 vẫn ở tháng 2', () => {
+        s.initSingle(d(2028, 2, 29));
+        s.setViewMode('year');
+        s.selectYear(2029);
+        expect(s.viewDate().getFullYear()).toBe(2029);
+        expect(s.viewDate().getMonth()).toBe(1);
+      });
+
+      it('"tiến" một năm ở view tháng từ 29/02/2028 vẫn ở tháng 2', () => {
+        s.initSingle(d(2028, 2, 29));
+        s.setViewMode('month');
+        s.navigateNext();
+        expect(s.viewDate().getFullYear()).toBe(2029);
+        expect(s.viewDate().getMonth()).toBe(1);
+      });
+
+      it('selectDay 31/08 rồi "tiến" ra tháng 9', () => {
+        s.initSingle(null);
+        s.selectDay(d(2026, 8, 31));
+        s.navigateNext();
+        expect(s.viewDate().getMonth()).toBe(8);
+      });
+    });
   });
 
   describe('chọn ngày — chế độ đơn', () => {
@@ -151,7 +218,7 @@ describe('OlDatepickerStateService', () => {
       s.selectDay(d(2026, 4, 20));
 
       expect(isSameDay(s.selectedDate(), d(2026, 4, 20))).toBe(true);
-      expect(isSameDay(s.viewDate(), d(2026, 4, 20))).toBe(true);
+      expect(isSameDay(s.viewDate(), d(2026, 4, 1))).toBe(true);
     });
 
     it('setHover không có tác dụng ở chế độ đơn', () => {
@@ -268,7 +335,7 @@ describe('OlDatepickerStateService', () => {
       expect(s.selectedDate()).toBeNull();
       expect(s.hoverDate()).toBeNull();
       expect(s.selectionMode()).toBe('range');
-      expect(isSameDay(s.viewDate(), d(2026, 3, 10))).toBe(true);
+      expect(isSameDay(s.viewDate(), d(2026, 3, 1))).toBe(true);
     });
   });
 

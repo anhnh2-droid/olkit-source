@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { OlIcon, OlIconShape, provideOlIcons } from '@edmicro/olkit-icons';
+import { type IconShapeColor, OlIcon, OlIconShape, provideOlIcons } from '@edmicro/olkit-icons';
+import { OL_HEADER_SIZE_CLASSES, type OlHeaderSize } from '@edmicro/olkit/core';
 
 /**
  * Tiêu đề Modal — khớp Figma `ol-modal-header` (node 1149:71403).
@@ -38,35 +39,76 @@ import { OlIcon, OlIconShape, provideOlIcons } from '@edmicro/olkit-icons';
       và mô tả component còn ghi "đường kẻ dưới" là quy ước chung ba overlay.
       CÒN NỢ sửa Figma cho khớp — đừng thêm lại khi đối chiếu thấy lệch.
     -->
-    <div class="flex items-start justify-between gap-3 p-3">
+    <div class="flex justify-between gap-3 p-3" [class]="rowAlign()">
       @if (icon()) {
-        <ol-icon-shape [icon]="icon()" size="lg" color="white" type="square" class="shrink-0" />
+        <ol-icon-shape
+          [icon]="icon()"
+          [size]="sizeStyles().iconShape"
+          [color]="iconColor()"
+          type="square"
+          class="shrink-0"
+        />
       }
       <div class="min-w-0 flex-1">
         @if (heading()) {
-          @switch (headingLevel()) {
-            @case (1) {
-              <h1 class="truncate text-xl font-bold text-heading">{{ heading() }}</h1>
+          <!--
+            Hàng tiêu đề: thẻ h + khe [headingSuffix] (badge, nhãn) ngay sau chữ.
+            Thẻ h mang min-w-0 để truncate còn cắt được trong flex. Khe không
+            chiếu gì thì empty:hidden ẩn hẳn — không ăn gap-2, không đổi dáng.
+
+            Chữ tiêu đề đi qua [textContent], không nội suy: prettier bẻ thẻ h
+            dài ra nhiều dòng, nội suy sẽ mang theo khoảng trắng đầu/cuối.
+          -->
+          <div class="flex min-w-0 items-center gap-2">
+            @switch (headingLevel()) {
+              @case (1) {
+                <h1
+                  class="min-w-0 truncate font-bold text-heading"
+                  [class]="sizeStyles().heading"
+                  [textContent]="heading()"
+                ></h1>
+              }
+              @case (2) {
+                <h2
+                  class="min-w-0 truncate font-bold text-heading"
+                  [class]="sizeStyles().heading"
+                  [textContent]="heading()"
+                ></h2>
+              }
+              @case (4) {
+                <h4
+                  class="min-w-0 truncate font-bold text-heading"
+                  [class]="sizeStyles().heading"
+                  [textContent]="heading()"
+                ></h4>
+              }
+              @case (5) {
+                <h5
+                  class="min-w-0 truncate font-bold text-heading"
+                  [class]="sizeStyles().heading"
+                  [textContent]="heading()"
+                ></h5>
+              }
+              @case (6) {
+                <h6
+                  class="min-w-0 truncate font-bold text-heading"
+                  [class]="sizeStyles().heading"
+                  [textContent]="heading()"
+                ></h6>
+              }
+              @default {
+                <h3
+                  class="min-w-0 truncate font-bold text-heading"
+                  [class]="sizeStyles().heading"
+                  [textContent]="heading()"
+                ></h3>
+              }
             }
-            @case (2) {
-              <h2 class="truncate text-xl font-bold text-heading">{{ heading() }}</h2>
-            }
-            @case (4) {
-              <h4 class="truncate text-xl font-bold text-heading">{{ heading() }}</h4>
-            }
-            @case (5) {
-              <h5 class="truncate text-xl font-bold text-heading">{{ heading() }}</h5>
-            }
-            @case (6) {
-              <h6 class="truncate text-xl font-bold text-heading">{{ heading() }}</h6>
-            }
-            @default {
-              <h3 class="truncate text-xl font-bold text-heading">{{ heading() }}</h3>
-            }
-          }
+            <span class="shrink-0 empty:hidden"><ng-content select="[headingSuffix]" /></span>
+          </div>
         }
         @if (descriptionText()) {
-          <p class="mt-1 text-sm text-body">{{ descriptionText() }}</p>
+          <p class="mt-1 text-body" [class]="sizeStyles().description">{{ descriptionText() }}</p>
         }
         <ng-content />
       </div>
@@ -76,9 +118,10 @@ import { OlIcon, OlIconShape, provideOlIcons } from '@edmicro/olkit-icons';
           (click)="closeClick.emit()"
           data-ol-dismiss
           aria-label="Đóng hộp thoại"
-          class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-body-subtle transition-colors hover:bg-neutral-tertiary hover:text-heading focus:outline-hidden focus:ring-2 focus:ring-brand-subtle cursor-pointer"
+          [class]="sizeStyles().closeButton"
+          class="inline-flex shrink-0 items-center justify-center rounded-md text-body-subtle transition-colors hover:bg-neutral-tertiary hover:text-heading focus:outline-hidden focus:ring-2 focus:ring-brand-subtle cursor-pointer"
         >
-          <ol-icon name="lucide_x" size="sm" />
+          <ol-icon name="lucide_x" [size]="sizeStyles().closeIcon" />
         </button>
       }
     </div>
@@ -100,6 +143,10 @@ export class OlModalHeader {
    * `<h2>` của trang là nhảy bậc.
    */
   readonly headingLevel = input<1 | 2 | 3 | 4 | 5 | 6>(3);
+  /**
+   * Tiêu đề. Khe `[headingSuffix]` (badge cạnh tiêu đề) nằm cùng hàng với nó,
+   * nên KHÔNG truyền `heading` thì khe đó cũng không hiện.
+   */
   readonly heading = input<string>('');
 
   /**
@@ -115,6 +162,13 @@ export class OlModalHeader {
    * và KHÔNG viền. Đo /modal lượt đầu: nền rgb(243,244,246), viền 0px.
    */
   readonly icon = input<string>('');
+
+  /**
+   * Màu khung icon. `white` là mặc định Figma (nền trắng + viền).
+   * `brand`/`red`/`yellow`/`green` ra nền nhạt KHÔNG viền — hợp hộp thoại
+   * xác nhận, khỏi phải `::ng-deep` đè lên `ol-icon-shape`.
+   */
+  readonly iconColor = input<IconShapeColor>('white');
 
   /**
    * Mô tả phụ dưới tiêu đề.
@@ -143,6 +197,26 @@ export class OlModalHeader {
   );
 
   readonly showClose = input<boolean>(true);
+
+  /**
+   * Cỡ cả phần đầu: khung icon, tiêu đề, mô tả và nút đóng đổi cùng nhau.
+   * Mặc định `base` — đúng số đang chạy (khung icon 48px, tiêu đề `text-xl`).
+   *
+   * Thang dùng chung với `ol-drawer-header` qua `OL_HEADER_SIZE_CLASSES`
+   * (`@edmicro/olkit/core`) — sửa ở đó, đừng tách bản riêng ở đây.
+   */
+  readonly size = input<OlHeaderSize>('base');
+
+  protected readonly sizeStyles = computed(() => OL_HEADER_SIZE_CLASSES[this.size()]);
+
+  /**
+   * Chỉ có tiêu đề thì căn giữa theo chiều dọc — căn đầu thì chữ dính mép
+   * trên khung icon 48px và nút đóng cũng lệch lên. Có mô tả thì căn đầu vì
+   * mô tả dài xuống dòng, căn giữa sẽ đẩy tiêu đề trôi xuống giữa khối.
+   */
+  protected readonly rowAlign = computed(() =>
+    this.descriptionText() ? 'items-start' : 'items-center',
+  );
 
   readonly closeClick = output<void>();
 }

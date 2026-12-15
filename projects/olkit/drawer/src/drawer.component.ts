@@ -16,10 +16,10 @@ import {
 } from '@angular/core';
 
 import { OlFocusTrapService } from '@edmicro/olkit/core';
-import { OlOverlayContainer } from '@edmicro/olkit/core';
+import { OlOverlayContainer, type OlHeaderSize } from '@edmicro/olkit/core';
 import { OlDrawerHeader } from './drawer-header.component';
 import { OL_DRAWER } from './drawer-context';
-import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { OlIcon, provideOlIcons, type IconShapeColor } from '@edmicro/olkit-icons';
 
 /** Cạnh màn hình mà drawer trượt vào. Khớp Figma: Default/Navigation menu/
  *  With forms/Advanced/With alert/With list dùng cạnh trái–phải, Bottom dùng
@@ -120,6 +120,12 @@ export class OlDrawer {
   readonly description = input<string>('');
   readonly icon = input<string>('');
   readonly headingLevel = input<1 | 2 | 3 | 4 | 5 | 6>(2);
+
+  /** `size` của phần đầu mặc định. Tên riêng vì `size` đã là bề rộng panel. */
+  readonly headerSize = input<OlHeaderSize>('base');
+
+  /** `iconColor` của phần đầu mặc định. Xem `ol-drawer-header`. */
+  readonly iconColor = input<IconShapeColor>('white');
 
   /** Tên truy cập của nút đóng (của drawer và của phần đầu mặc định). */
   readonly closeLabel = input<string>('Đóng');
