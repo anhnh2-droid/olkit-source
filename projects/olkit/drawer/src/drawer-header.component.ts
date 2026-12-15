@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
-import { OlIcon, OlIconShape, provideOlIcons } from '@edmicro/olkit-icons';
+import { OL_HEADER_SIZE_CLASSES, type OlHeaderSize } from '@edmicro/olkit/core';
+import { OlIcon, OlIconShape, provideOlIcons, type IconShapeColor } from '@edmicro/olkit-icons';
 import { OL_DRAWER } from './drawer-context';
 
 let nextId = 0;
@@ -24,47 +25,87 @@ let nextId = 0;
       phần ngang. Để \`p-3\` ở cả hai là cộng dồn 12 + 12 — đo /drawer trước
       khi sửa: tiêu đề cách mép 29px còn chữ thân 17px, lệch đúng 12px.
     -->
-    <div class="flex items-start justify-between gap-3 py-3">
+    <div
+      class="flex justify-between gap-3 py-3"
+      [class.items-start]="!!descriptionText()"
+      [class.items-center]="!descriptionText()"
+    >
       @if (icon()) {
-        <ol-icon-shape [icon]="icon()" size="lg" color="white" type="square" class="shrink-0" />
+        <ol-icon-shape
+          [icon]="icon()"
+          [size]="sizeClasses().iconShape"
+          [color]="iconColor()"
+          type="square"
+          class="shrink-0"
+        />
       }
       <div class="min-w-0 flex-1">
         @if (heading()) {
-          @switch (headingLevel()) {
-            @case (1) {
-              <h1 [id]="headingId()" class="truncate text-base font-semibold text-heading">
-                {{ heading() }}
-              </h1>
+          <!-- Gói rỗng thì \`empty:hidden\` gỡ khỏi flex: không thêm \`gap-2\` thừa. -->
+          <div class="flex min-w-0 items-center gap-2">
+            @switch (headingLevel()) {
+              @case (1) {
+                <h1
+                  [id]="headingId()"
+                  class="min-w-0 truncate font-bold text-heading"
+                  [class]="sizeClasses().heading"
+                >
+                  {{ heading() }}
+                </h1>
+              }
+              @case (3) {
+                <h3
+                  [id]="headingId()"
+                  class="min-w-0 truncate font-bold text-heading"
+                  [class]="sizeClasses().heading"
+                >
+                  {{ heading() }}
+                </h3>
+              }
+              @case (4) {
+                <h4
+                  [id]="headingId()"
+                  class="min-w-0 truncate font-bold text-heading"
+                  [class]="sizeClasses().heading"
+                >
+                  {{ heading() }}
+                </h4>
+              }
+              @case (5) {
+                <h5
+                  [id]="headingId()"
+                  class="min-w-0 truncate font-bold text-heading"
+                  [class]="sizeClasses().heading"
+                >
+                  {{ heading() }}
+                </h5>
+              }
+              @case (6) {
+                <h6
+                  [id]="headingId()"
+                  class="min-w-0 truncate font-bold text-heading"
+                  [class]="sizeClasses().heading"
+                >
+                  {{ heading() }}
+                </h6>
+              }
+              @default {
+                <h2
+                  [id]="headingId()"
+                  class="min-w-0 truncate font-bold text-heading"
+                  [class]="sizeClasses().heading"
+                >
+                  {{ heading() }}
+                </h2>
+              }
             }
-            @case (3) {
-              <h3 [id]="headingId()" class="truncate text-base font-semibold text-heading">
-                {{ heading() }}
-              </h3>
-            }
-            @case (4) {
-              <h4 [id]="headingId()" class="truncate text-base font-semibold text-heading">
-                {{ heading() }}
-              </h4>
-            }
-            @case (5) {
-              <h5 [id]="headingId()" class="truncate text-base font-semibold text-heading">
-                {{ heading() }}
-              </h5>
-            }
-            @case (6) {
-              <h6 [id]="headingId()" class="truncate text-base font-semibold text-heading">
-                {{ heading() }}
-              </h6>
-            }
-            @default {
-              <h2 [id]="headingId()" class="truncate text-base font-semibold text-heading">
-                {{ heading() }}
-              </h2>
-            }
-          }
+            <span class="shrink-0 empty:hidden"><ng-content select="[headingSuffix]" /></span>
+          </div>
         }
         @if (descriptionText()) {
-          <p [id]="descriptionId()" class="mt-1 text-sm text-body">{{ descriptionText() }}</p>
+          <p [id]="descriptionId()" class="mt-1 text-body" [class]="sizeClasses().description">
+            {{ descriptionText() }}
+          </p>
         }
         <ng-content />
       </div>
@@ -74,9 +115,10 @@ let nextId = 0;
           (click)="onCloseClick()"
           data-ol-dismiss
           [attr.aria-label]="closeLabel()"
-          class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-body-subtle transition-colors hover:bg-neutral-tertiary hover:text-heading focus:outline-hidden focus:ring-2 focus:ring-brand-subtle cursor-pointer"
+          [class]="sizeClasses().closeButton"
+          class="inline-flex shrink-0 items-center justify-center rounded-md text-body-subtle transition-colors hover:bg-neutral-tertiary hover:text-heading focus:outline-hidden focus:ring-2 focus:ring-brand-subtle cursor-pointer"
         >
-          <ol-icon name="lucide_x" size="xs" />
+          <ol-icon name="lucide_x" [size]="sizeClasses().closeIcon" />
           <span class="sr-only">{{ closeLabel() }}</span>
         </button>
       }
@@ -102,10 +144,29 @@ export class OlDrawerHeader {
    * `<h2>` của trang là nhảy bậc.
    */
   readonly headingLevel = input<1 | 2 | 3 | 4 | 5 | 6>(2);
+
+  /**
+   * Nội dung gắn `headingSuffix` (vd huy hiệu trạng thái) lắp ngay cạnh tiêu
+   * đề — chỉ hiện khi có `heading`.
+   */
   readonly heading = input<string>('');
+
+  /**
+   * Cỡ cả phần đầu: khung icon, tiêu đề, mô tả và nút đóng cùng đổi. Dùng
+   * chung thang với `ol-modal-header` qua `OL_HEADER_SIZE_CLASSES` của core.
+   */
+  readonly size = input<OlHeaderSize>('base');
+
+  protected readonly sizeClasses = computed(() => OL_HEADER_SIZE_CLASSES[this.size()]);
 
   /** Icon đầu tiêu đề. Rỗng thì KHÔNG dựng khung. Xem `ol-modal-header`. */
   readonly icon = input<string>('');
+
+  /**
+   * Màu khung icon. `white` là mặc định Figma (nền trắng + viền);
+   * `brand`/`red`/`yellow`/`green` cho nền nhạt, không viền — vd hộp xác nhận.
+   */
+  readonly iconColor = input<IconShapeColor>('white');
 
   /** Mô tả phụ dưới tiêu đề. Cùng tên với `ol-modal-header`. */
   readonly description = input<string>('');

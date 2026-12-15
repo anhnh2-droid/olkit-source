@@ -11,7 +11,9 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { OlAlertDialog } from '@edmicro/olkit/alert-dialog';
+import { OlBadge } from '@edmicro/olkit/badge';
 import { OlButton } from '@edmicro/olkit/button';
+import { type OlHeaderSize } from '@edmicro/olkit/core';
 import { OlDatepicker, OlDateRangePicker, type DateRange } from '@edmicro/olkit/datepicker';
 import { OlInput } from '@edmicro/olkit/input';
 import { OlSelect, type SelectOption } from '@edmicro/olkit/select';
@@ -40,6 +42,7 @@ import {
     CommonModule,
     OlModal,
     OlAlertDialog,
+    OlBadge,
     OlButton,
     DocExampleComponent,
     DocApiTableComponent,
@@ -99,6 +102,90 @@ thuDong(): void {
   this.mo.set(false);
 }`;
 
+  // ── Cỡ phần đầu (headerSize / size) ──────────────────────────────
+  readonly headerSizes: readonly OlHeaderSize[] = ['sm', 'base', 'lg'];
+  readonly headerSizeOpen = signal<boolean>(false);
+  readonly headerSizeChoice = signal<OlHeaderSize>('base');
+
+  openWithHeaderSize(size: OlHeaderSize): void {
+    this.headerSizeChoice.set(size);
+    this.headerSizeOpen.set(true);
+  }
+
+  readonly headerSizeHtml = `<!-- Phần đầu mặc định của ol-modal: headerSize (size đã là bề rộng hộp thoại) -->
+<ol-modal
+  [(isOpen)]="mo"
+  title="Nhắc lịch ôn tập"
+  icon="calendar"
+  description="Mỗi tối 20:00, trước kỳ thi THPT 30 ngày."
+  headerSize="sm"
+>
+  …
+</ol-modal>
+
+<!-- Tự lắp ol-modal-header: đặt size trên chính header đó -->
+<ol-modal-header
+  size="lg"
+  icon="calendar"
+  heading="Nhắc lịch ôn tập"
+  description="Mỗi tối 20:00, trước kỳ thi THPT 30 ngày."
+/>`;
+
+  readonly headerSizeTs = `import { Component, signal } from '@angular/core';
+import { type OlHeaderSize } from '@edmicro/olkit/core';
+import { OlModal, OlModalHeader } from '@edmicro/olkit/modal';
+
+@Component({
+  selector: 'app-vi-du',
+  standalone: true,
+  imports: [OlModal, OlModalHeader],
+  templateUrl: './vi-du.component.html',
+})
+export class ViDuComponent {
+  readonly mo = signal(false);
+  // Cùng một thang với ol-drawer-header: sm 36px · base 48px · lg 64px khung icon.
+  readonly coPhanDau = signal<OlHeaderSize>('sm');
+}`;
+
+  // ── Badge cạnh tiêu đề ([headingSuffix]) + iconColor ─────────────
+  readonly suffixOpen = signal<boolean>(false);
+
+  readonly headingSuffixHtml = `<!-- Lắp ol-modal-header là ol-modal tự tắt phần đầu mặc định — không cần title="" -->
+<ol-modal [(isOpen)]="mo" [showClose]="false">
+  <ol-modal-header
+    icon="notebook"
+    iconColor="brand"
+    heading="Đề thi thử THPT 2027 — Toán"
+    description="90 phút · 50 câu trắc nghiệm · mở đến hết 20/06."
+    (closeClick)="mo.set(false)"
+  >
+    <!-- [headingSuffix]: cùng hàng, ngay sau tiêu đề. Không có heading thì khe này không hiện. -->
+    <ol-badge headingSuffix color="brand" size="sm">Mới</ol-badge>
+  </ol-modal-header>
+
+  …
+
+  <div footer>
+    <ol-button color="tertiary" size="sm" (btnClick)="mo.set(false)">Để sau</ol-button>
+    <ol-button color="brand" size="sm" (btnClick)="mo.set(false)">Vào thi</ol-button>
+  </div>
+</ol-modal>`;
+
+  readonly headingSuffixTs = `import { Component, signal } from '@angular/core';
+import { OlBadge } from '@edmicro/olkit/badge';
+import { OlButton } from '@edmicro/olkit/button';
+import { OlModal, OlModalHeader } from '@edmicro/olkit/modal';
+
+@Component({
+  selector: 'app-vi-du',
+  standalone: true,
+  imports: [OlModal, OlModalHeader, OlBadge, OlButton],
+  templateUrl: './vi-du.component.html',
+})
+export class ViDuComponent {
+  readonly mo = signal(false);
+}`;
+
   /**
    * `isOpen` nằm TRONG playground có chủ đích: modal là lớp phủ toàn màn, không
    * có cách nào xem trước nó thu nhỏ trong khung. Bật công tắc là modal hiện ra
@@ -131,8 +218,24 @@ thuDong(): void {
       name: 'size',
       type: 'select',
       options: ['sm', 'base', 'lg', 'xl', '2xl'],
-      value: 'md',
-      default: 'md',
+      value: 'base',
+      default: 'base',
+    },
+    {
+      name: 'headerSize',
+      type: 'select',
+      options: ['sm', 'base', 'lg'],
+      value: 'base',
+      default: 'base',
+      hint: 'Cỡ phần đầu: khung icon, tiêu đề, mô tả và nút đóng đổi cùng nhau',
+    },
+    {
+      name: 'iconColor',
+      type: 'select',
+      options: ['white', 'brand', 'red', 'yellow', 'green', 'gray', 'dark'],
+      value: 'white',
+      default: 'white',
+      hint: 'Màu khung icon — chỉ có tác dụng khi có icon',
     },
     {
       name: 'placement',
@@ -206,17 +309,16 @@ thuDong(): void {
    * Một công tắc `appendTo` chung cho cả bốn ô, để bật tắt mà so ngay tại chỗ
    * thay vì phải nhớ trạng thái của hai ô riêng.
    */
-  readonly formModalHtml = `<!-- title="" + [dismissible]="false" là BẮT BUỘC khi dùng ol-modal-header:
-     để nguyên thì ol-modal tự dựng phần đầu riêng, thành hai tiêu đề
-     và hai nút đóng chồng nhau. -->
-<ol-modal [(isOpen)]="formModalOpen" title="" [dismissible]="false" size="base">
-  <ol-modal-header
-    icon="notebook"
-    heading="Giao bài tập mới"
-    description="Học sinh nhận thông báo ngay khi bạn bấm Giao bài."
-    (closeClick)="formModalOpen.set(false)"
-  />
-
+  readonly formModalHtml = `<!-- icon + description nhận thẳng trên ol-modal, không cần lắp ol-modal-header.
+     [dismissible]="false" chỉ chặn Esc và bấm nền — nút X vẫn còn (xem showClose). -->
+<ol-modal
+  [(isOpen)]="formModalOpen"
+  title="Giao bài tập mới"
+  icon="notebook"
+  description="Học sinh nhận thông báo ngay khi bạn bấm Giao bài."
+  [dismissible]="false"
+  size="base"
+>
   <div class="space-y-4">
     <ol-input
       label="Tên bài tập"
@@ -246,14 +348,14 @@ thuDong(): void {
 import { OlButton } from '@edmicro/olkit/button'
 import { OlDatepicker } from '@edmicro/olkit/datepicker'
 import { OlInput } from '@edmicro/olkit/input'
-import { OlSelect } from '@edmicro/olkit/select'
+import { OlSelect, type SelectOption } from '@edmicro/olkit/select'
 import { OlTextarea } from '@edmicro/olkit/forms-textarea'
 import { OlModal } from '@edmicro/olkit/modal';
 
 @Component({
   selector: 'app-giao-bai-tap',
   standalone: true,
-  imports: [OlModal, OlModalHeader, OlInput, OlSelect, OlTextarea, OlDatepicker, OlButton],
+  imports: [OlModal, OlInput, OlSelect, OlTextarea, OlDatepicker, OlButton],
   templateUrl: './giao-bai-tap.component.html',
 })
 export class GiaoBaiTapComponent {
@@ -633,13 +735,28 @@ export class ViDuComponent {
       type: 'input<string>',
       default: "''",
       description:
-        'Icon đầu tiêu đề, dựng bằng ol-icon-shape 48px theo Figma Type=Icon + Heading & helper text. Để rỗng thì không dựng khung.',
+        'Icon đầu tiêu đề, dựng bằng ol-icon-shape theo Figma Type=Icon + Heading & helper text (48px ở size base). Để rỗng thì không dựng khung.',
+    },
+    {
+      name: 'iconColor',
+      type: 'input<IconShapeColor>',
+      default: "'white'",
+      description:
+        "Màu khung icon (kiểu IconShapeColor từ @edmicro/olkit-icons). 'white' là mặc định Figma: nền trắng + viền. 'brand' / 'red' / 'yellow' / 'green' cho nền nhạt, không viền — hợp hộp thoại xác nhận.",
+    },
+    {
+      name: 'size',
+      type: "input<OlHeaderSize> ('sm' | 'base' | 'lg')",
+      default: "'base'",
+      description:
+        'Cỡ cả phần đầu — khung icon, tiêu đề, mô tả và nút đóng đổi cùng nhau. sm: icon 36px, tiêu đề text-lg, mô tả text-sm, nút đóng 32px · base: 48px, text-xl, text-sm, 36px · lg: 64px, text-2xl, text-base, 40px. Kiểu OlHeaderSize từ @edmicro/olkit/core, dùng chung thang với ol-drawer-header.',
     },
     {
       name: 'description',
       type: 'input<string>',
       default: "''",
-      description: 'Dòng mô tả phụ ngay dưới tiêu đề. Cùng tên với ol-drawer-header.',
+      description:
+        'Dòng mô tả phụ ngay dưới tiêu đề. Cùng tên với ol-drawer-header. Có mô tả thì hàng đầu căn trên; không có thì icon, tiêu đề và nút đóng căn giữa theo chiều dọc.',
     },
     {
       name: 'supportingText',
@@ -667,9 +784,17 @@ export class ViDuComponent {
       description: 'Hiện nút đóng ở góc phải tiêu đề.',
     },
     {
+      name: '[headingSuffix]',
+      type: 'slot',
+      default: '—',
+      description:
+        'Nội dung gắn thuộc tính headingSuffix (ví dụ ol-badge) đứng cùng hàng, ngay sau tiêu đề. Chỉ hiện khi có heading; không chiếu gì thì không chiếm chỗ.',
+    },
+    {
       name: 'closeClick',
       type: 'output<void>',
-      description: 'Phát khi người dùng bấm nút đóng.',
+      description:
+        'Phát khi người dùng bấm nút đóng. Header không tự đóng modal — nơi dùng tự xử lý.',
     },
   ];
 
@@ -968,7 +1093,49 @@ export class ModalPlacementDemoComponent {
       name: 'title',
       type: 'string',
       default: "''",
-      description: 'Tiêu đề hiển thị ở thanh header trên cùng của modal.',
+      description:
+        'Tiêu đề của phần đầu mặc định. Lắp <ol-modal-header> vào thì phần đầu mặc định tự tắt — không cần đặt title="".',
+    },
+    {
+      name: 'icon',
+      type: 'string',
+      default: "''",
+      description:
+        'Icon trước tiêu đề ở phần đầu mặc định, dựng bằng ol-icon-shape. Để rỗng thì không dựng khung.',
+    },
+    {
+      name: 'iconColor',
+      type: 'IconShapeColor',
+      default: "'white'",
+      description:
+        "Màu khung icon ở phần đầu mặc định, chuyển xuống iconColor của ol-modal-header. 'brand' / 'red' / 'yellow' / 'green' cho nền nhạt, không viền.",
+    },
+    {
+      name: 'description',
+      type: 'string',
+      default: "''",
+      description: 'Dòng mô tả dưới tiêu đề ở phần đầu mặc định.',
+    },
+    {
+      name: 'headerSize',
+      type: "OlHeaderSize ('sm' | 'base' | 'lg')",
+      default: "'base'",
+      description:
+        'Cỡ phần đầu mặc định, chuyển xuống size của ol-modal-header. Tên headerSize vì size đã là bề rộng hộp thoại. Lắp ol-modal-header riêng thì input này không tác dụng — đặt size trên header đó.',
+    },
+    {
+      name: 'headingLevel',
+      type: '1 | 2 | 3 | 4 | 5 | 6',
+      default: '3',
+      description:
+        'Bậc thẻ tiêu đề của phần đầu mặc định, đặt theo vị trí hộp thoại trong trang để không nhảy bậc h1–h6.',
+    },
+    {
+      name: 'showClose',
+      type: 'boolean',
+      default: 'true',
+      description:
+        'Hiện nút X ở góc phải phần đầu. Tách khỏi dismissible: [dismissible]="false" vẫn giữ nút X; muốn không còn lối thoát nào thì thêm [showClose]="false".',
     },
     {
       name: 'size',
@@ -993,7 +1160,8 @@ export class ModalPlacementDemoComponent {
       name: 'dismissible',
       type: 'boolean',
       default: 'true',
-      description: 'Cho phép đóng modal bằng nút X ở header và phím Escape.',
+      description:
+        'Cho phép đóng modal bằng phím Escape hoặc bấm ra nền mờ. Không còn ẩn nút X — xem showClose.',
     },
     {
       name: 'role',
