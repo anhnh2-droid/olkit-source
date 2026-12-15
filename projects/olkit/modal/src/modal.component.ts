@@ -21,7 +21,8 @@ import { CommonModule } from '@angular/common';
  */
 import { OlModalHeader } from './modal-header.component';
 
-import { OlFocusTrapService } from '@edmicro/olkit/core';
+import { type IconShapeColor } from '@edmicro/olkit-icons';
+import { OlFocusTrapService, type OlHeaderSize } from '@edmicro/olkit/core';
 import { OlOverlayContainer } from '@edmicro/olkit/core';
 
 export type ModalSize = 'sm' | 'base' | 'lg' | 'xl' | '2xl';
@@ -86,8 +87,18 @@ export class OlModal {
    */
   readonly icon = input<string>('');
 
+  /** Màu khung icon ở phần đầu mặc định — xem `iconColor` của `ol-modal-header`. */
+  readonly iconColor = input<IconShapeColor>('white');
+
   /** Dòng mô tả dưới tiêu đề ở phần đầu mặc định. Xem chú thích ở `icon`. */
   readonly description = input<string>('');
+
+  /**
+   * Cỡ phần đầu mặc định, chuyển thẳng xuống `size` của `ol-modal-header`.
+   * Tên `headerSize` vì `size` đã là bề rộng hộp thoại. Lắp `ol-modal-header`
+   * riêng thì input này không tác dụng — đặt `size` trên header đó.
+   */
+  readonly headerSize = input<OlHeaderSize>('base');
   readonly size = input<ModalSize>('base');
   /**
    * Cho phép đóng hộp thoại bằng Escape hoặc bấm ra nền mờ.

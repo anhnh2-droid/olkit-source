@@ -31,6 +31,8 @@
     [description]="$any(pgState()['description'])"
     [icon]="$any(pgState()['icon'])"
     [headingLevel]="$any(pgState()['headingLevel'])"
+    [headerSize]="$any(pgState()['headerSize'])"
+    [iconColor]="$any(pgState()['iconColor'])"
     [ariaLabel]="$any(pgState()['ariaLabel'])"
     [closeLabel]="$any(pgState()['closeLabel'])"
     [backdrop]="$any(pgState()['backdrop'])"
@@ -593,6 +595,79 @@
         </button>
       }
     </nav>
+  </ol-drawer>
+</app-doc-example>
+
+<!-- 14. Cỡ phần đầu -->
+<app-doc-example
+  title="14. Cỡ phần đầu — headerSize / size"
+  description="Ba cỡ sm / base / lg đổi cùng lúc khung icon (36 / 48 / 64px), tiêu đề (text-lg / text-xl / text-2xl, luôn đậm), mô tả và nút ✕ (32 / 36 / 40px). Mặc định base: tiêu đề 20px đậm, nút ✕ 36px. Trên ol-drawer đặt headerSize (vì size đã là bề rộng panel); lắp ol-drawer-header riêng thì đặt size trên header đó. Thang dùng chung với ol-modal-header (kiểu OlHeaderSize từ @edmicro/olkit/core). Chỉ có tiêu đề thì hàng đầu căn giữa theo chiều dọc; có mô tả thì căn trên."
+  [htmlCode]="headerSizeHtml"
+  [tsCode]="headerSizeTs"
+>
+  <div class="space-y-4">
+    <div class="space-y-3">
+      @for (s of headerSizes; track s) {
+        <div class="rounded-md border border-default bg-neutral-primary px-3">
+          <p class="pt-2 font-mono text-xs text-body-subtle">size="{{ s }}"</p>
+          <ol-drawer-header
+            [size]="s"
+            icon="lucide_funnel"
+            heading="Bộ lọc đề thi"
+            description="Chọn môn và mức độ"
+          />
+        </div>
+      }
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="text-sm text-body">Mở ngăn kéo với headerSize:</span>
+      @for (s of headerSizes; track s) {
+        <ol-button size="sm" color="secondary" (btnClick)="openWithHeaderSize(s)">
+          {{ s }}
+        </ol-button>
+      }
+    </div>
+  </div>
+
+  <ol-drawer
+    [(isOpen)]="headerSizeOpen"
+    placement="right"
+    heading="Bộ lọc đề thi"
+    description="Chọn môn và mức độ"
+    icon="lucide_funnel"
+    [headerSize]="headerSizeChoice()"
+  >
+    <p class="flex-1 py-4 text-sm text-body">
+      Phần đầu đang ở cỡ <strong class="text-heading">{{ headerSizeChoice() }}</strong
+      >. Bề rộng panel vẫn theo size mặc định (base) — hai input độc lập.
+    </p>
+  </ol-drawer>
+</app-doc-example>
+
+<!-- 15. Badge cạnh tiêu đề + iconColor -->
+<app-doc-example
+  title="15. Badge cạnh tiêu đề — [headingSuffix] và iconColor"
+  description="Gắn thuộc tính headingSuffix cho phần tử chiếu vào ol-drawer-header (ví dụ ol-badge) để nó đứng cùng hàng, ngay sau tiêu đề; khe này chỉ hiện khi có heading. iconColor='green' (hoặc brand / red / yellow) cho khung icon nền nhạt, không viền thay vì nền trắng có viền mặc định. ol-drawer cũng nhận iconColor cho phần đầu mặc định."
+  [htmlCode]="headingSuffixHtml"
+  [tsCode]="headingSuffixTs"
+>
+  <ol-button color="brand" (btnClick)="suffixOpen.set(true)">Xem hồ sơ học sinh</ol-button>
+
+  <ol-drawer [(isOpen)]="suffixOpen" placement="right" size="lg">
+    <ol-drawer-header
+      icon="user"
+      iconColor="green"
+      heading="Nguyễn Minh An — 12A1"
+      description="Khối A00 · mục tiêu 27 điểm"
+    >
+      <ol-badge headingSuffix color="green" size="sm">Đạt mục tiêu</ol-badge>
+    </ol-drawer-header>
+
+    <div class="flex-1 space-y-2 py-4 text-sm text-body">
+      <p>Điểm thi thử gần nhất: Toán 9,2 · Lí 8,8 · Hoá 9,0 — tổng 27,0.</p>
+      <p>Đã hoàn thành 18/20 đề luyện tuần này.</p>
+    </div>
   </ol-drawer>
 </app-doc-example>
 

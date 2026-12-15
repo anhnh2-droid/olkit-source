@@ -1,6 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { OlFocusTrapService } from '@edmicro/olkit/core';
+import { OlIconShape } from '@edmicro/olkit-icons';
 import { OlDrawer, type DrawerPlacement, type DrawerSize } from './drawer.component';
 import { OlDrawerHeader } from './drawer-header.component';
 import { OlDrawerFooter } from './drawer-footer.component';
@@ -503,6 +505,31 @@ describe('OlDrawer — tính năng mở rộng', () => {
       setInputs({ isOpen: true, heading: 'Bộ lọc', headingLevel: 3, closeLabel: 'Đóng bộ lọc' });
       expect(panel()!.querySelector('h3')).toBeTruthy();
       expect(panel()!.querySelector('button')!.getAttribute('aria-label')).toBe('Đóng bộ lọc');
+    });
+
+    it('headerSize truyền xuống thành size của phần đầu, mặc định base', () => {
+      setInputs({ isOpen: true, heading: 'Bộ lọc' });
+      const header = () => panel()!.querySelector('ol-drawer-header')!;
+      expect([...header().querySelector('h2')!.classList]).toContain('text-xl');
+
+      setInputs({ headerSize: 'lg' });
+      expect([...header().querySelector('h2')!.classList]).toContain('text-2xl');
+      expect([...header().querySelector('button')!.classList]).toContain('h-10');
+
+      // `size` của drawer là bề rộng panel, không đụng tới phần đầu.
+      setInputs({ headerSize: 'base', size: 'sm' });
+      expect([...header().querySelector('h2')!.classList]).toContain('text-xl');
+    });
+
+    it('iconColor truyền xuống phần đầu mặc định, mặc định white', () => {
+      setInputs({ isOpen: true, heading: 'Bộ lọc', icon: 'close' });
+      const shapeColor = () =>
+        (fixture.debugElement.query(By.directive(OlIconShape)).componentInstance as OlIconShape)
+          .color;
+      expect(shapeColor()).toBe('white');
+
+      setInputs({ iconColor: 'brand' });
+      expect(shapeColor()).toBe('brand');
     });
 
     it('closeLabel đặt tên cho nút đóng riêng của drawer', () => {

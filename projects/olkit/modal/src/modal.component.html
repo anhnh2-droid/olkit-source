@@ -40,11 +40,25 @@
             [heading]="title()"
             [headingLevel]="headingLevel()"
             [icon]="icon()"
+            [iconColor]="iconColor()"
             [description]="description()"
+            [size]="headerSize()"
             [showClose]="closeVisible()"
             (closeClick)="hide()"
           />
         }
+
+        <!--
+          Header tự lắp phải nằm NGOÀI khối thân, đúng chỗ phần đầu mặc định.
+          Trước đây nó rơi vào ng-content mặc định bên trong khối thân: đệm p-3
+          bị cộng hai lần, header ăn theo cỡ chữ/leading của thân, space-y-4
+          đẩy nội dung sau nó, và không ghim được khi thân cuộn.
+
+          select chỉ bắt ol-modal-header là CON TRỰC TIẾP của ol-modal (hoặc
+          phần tử mang ngProjectAs="ol-modal-header"). Bọc header trong một thẻ
+          khác thì nó vẫn rơi vào khối thân như cũ.
+        -->
+        <ng-content select="ol-modal-header" />
 
         <!-- Modal Body Content -->
         <!--
