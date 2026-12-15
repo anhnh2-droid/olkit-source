@@ -60,6 +60,8 @@
     [description]="$any(pgState()['description'])"
     [showClose]="$any(pgState()['showClose'])"
     [size]="$any(pgState()['size'])"
+    [headerSize]="$any(pgState()['headerSize'])"
+    [iconColor]="$any(pgState()['iconColor'])"
     [placement]="$any(pgState()['placement'])"
     [backdrop]="$any(pgState()['backdrop'])"
     [role]="$any(pgState()['role'])"
@@ -286,6 +288,87 @@
   </ol-modal>
 </app-doc-example>
 
+<!-- Cỡ phần đầu: headerSize trên ol-modal, size trên ol-modal-header -->
+<app-doc-example
+  title="Cỡ phần đầu — headerSize / size"
+  description="Ba cỡ sm / base / lg đổi cùng lúc khung icon, tiêu đề, mô tả và nút đóng. Trên ol-modal đặt headerSize (vì size đã là bề rộng hộp thoại); lắp ol-modal-header riêng thì đặt size trên header đó. Thang dùng chung với ol-drawer-header (kiểu OlHeaderSize từ @edmicro/olkit/core). Chỉ có tiêu đề thì hàng đầu căn giữa theo chiều dọc; có mô tả thì căn trên."
+  [htmlCode]="headerSizeHtml"
+  [tsCode]="headerSizeTs"
+>
+  <div class="space-y-4">
+    <div class="space-y-3">
+      @for (s of headerSizes; track s) {
+        <div class="rounded-md border border-default bg-neutral-primary">
+          <p class="px-3 pt-2 font-mono text-xs text-body-subtle">size="{{ s }}"</p>
+          <ol-modal-header
+            [size]="s"
+            icon="calendar"
+            heading="Nhắc lịch ôn tập"
+            description="Mỗi tối 20:00, trước kỳ thi THPT 30 ngày."
+          />
+        </div>
+      }
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="text-sm text-body">Mở modal với headerSize:</span>
+      @for (s of headerSizes; track s) {
+        <ol-button size="sm" color="secondary" (btnClick)="openWithHeaderSize(s)">
+          {{ s }}
+        </ol-button>
+      }
+    </div>
+
+    <ol-modal
+      [(isOpen)]="headerSizeOpen"
+      title="Nhắc lịch ôn tập"
+      icon="calendar"
+      description="Mỗi tối 20:00, trước kỳ thi THPT 30 ngày."
+      [headerSize]="headerSizeChoice()"
+    >
+      <p class="text-body">
+        Phần đầu đang ở cỡ <strong class="text-heading">{{ headerSizeChoice() }}</strong
+        >. Bề rộng hộp thoại vẫn theo size mặc định (base) — hai input độc lập.
+      </p>
+      <div footer>
+        <ol-button color="brand" (btnClick)="headerSizeOpen.set(false)">Đã hiểu</ol-button>
+      </div>
+    </ol-modal>
+  </div>
+</app-doc-example>
+
+<!-- Badge cạnh tiêu đề: [headingSuffix] + iconColor -->
+<app-doc-example
+  title="Badge cạnh tiêu đề — [headingSuffix] và iconColor"
+  description="Gắn thuộc tính headingSuffix cho phần tử chiếu vào ol-modal-header (ví dụ ol-badge) để nó đứng cùng hàng, ngay sau tiêu đề; khe này chỉ hiện khi có heading. iconColor='brand' (hoặc red / yellow / green) cho khung icon nền nhạt, không viền thay vì nền trắng có viền mặc định. ol-modal cũng nhận iconColor cho phần đầu mặc định."
+  [htmlCode]="headingSuffixHtml"
+  [tsCode]="headingSuffixTs"
+>
+  <ol-button color="brand" (btnClick)="suffixOpen.set(true)">Xem đề thi mới</ol-button>
+
+  <ol-modal [(isOpen)]="suffixOpen" [showClose]="false">
+    <ol-modal-header
+      icon="notebook"
+      iconColor="brand"
+      heading="Đề thi thử THPT 2027 — Toán"
+      description="90 phút · 50 câu trắc nghiệm · mở đến hết 20/06."
+      (closeClick)="suffixOpen.set(false)"
+    >
+      <ol-badge headingSuffix color="brand" size="sm">Mới</ol-badge>
+    </ol-modal-header>
+
+    <p class="py-4 text-body">
+      Đề bám sát cấu trúc đề minh hoạ của Bộ GD&amp;ĐT. Làm xong em xem được điểm, lời giải chi tiết
+      và so sánh với điểm trung bình của lớp.
+    </p>
+
+    <div footer>
+      <ol-button color="tertiary" size="sm" (btnClick)="suffixOpen.set(false)">Để sau</ol-button>
+      <ol-button color="brand" size="sm" (btnClick)="suffixOpen.set(false)">Vào thi</ol-button>
+    </div>
+  </ol-modal>
+</app-doc-example>
+
 <!-- API Reference -->
 <div class="mt-12 pt-8 border-t border-default">
   <div class="mb-6">
@@ -448,7 +531,7 @@
 <!-- Mẫu biểu mẫu: icon shape + mô tả phụ + các ô nhập -->
 <app-doc-example
   title="Mẫu biểu mẫu: icon, mô tả phụ và các ô nhập"
-  description="Dùng ol-modal-header thay cho [title] để có icon và mô tả phụ — hai thứ [title] không nhận. Phải tắt title và dismissible của ol-modal, nếu không sẽ có HAI phần đầu và HAI nút đóng chồng nhau. Thân bài xếp các ô theo một cột, ô ngày dùng appendTo='body' để popup không bị khung modal cắt."
+  description="ol-modal nhận thẳng icon và description cạnh title — không cần lắp ol-modal-header. Khi cần thứ phần đầu mặc định không có (badge cạnh tiêu đề, xử lý nút × riêng) thì lắp ol-modal-header: ol-modal tự nhận ra và tắt phần đầu mặc định, không phải tắt title hay dismissible. [dismissible]='false' ở đây chỉ chặn Esc và bấm nền, nút X vẫn còn. Thân bài xếp các ô theo một cột, ô ngày dùng appendTo='body' để popup không bị khung modal cắt."
   [htmlCode]="formModalHtml"
   [tsCode]="formModalTs"
 >
