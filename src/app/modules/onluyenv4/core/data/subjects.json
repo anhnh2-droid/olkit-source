@@ -69,7 +69,7 @@
     "gradeId": "C12",
     "count": 96,
     "order": 9,
-    "isAccess": true
+    "isAccess": false
   },
   {
     "id": "QPANTHPT",
@@ -77,7 +77,7 @@
     "gradeId": "C12",
     "count": 74,
     "order": 10,
-    "isAccess": true
+    "isAccess": false
   },
   {
     "id": "CNTHPT",
@@ -85,7 +85,7 @@
     "gradeId": "C12",
     "count": 68,
     "order": 11,
-    "isAccess": true
+    "isAccess": false
   },
   {
     "id": "TINTHPT",
@@ -93,6 +93,6 @@
     "gradeId": "C12",
     "count": 82,
     "order": 12,
-    "isAccess": true
+    "isAccess": false
   }
 ]
