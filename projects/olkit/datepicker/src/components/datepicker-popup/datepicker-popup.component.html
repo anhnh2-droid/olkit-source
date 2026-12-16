@@ -148,6 +148,7 @@
       <!-- Footer Spanning Calendars -->
       @if (showFooter()) {
         <ol-datepicker-footer
+          [limitText]="limitText()"
           (clearClick)="onFooterClear()"
           (todayClick)="onFooterToday()"
           (applyClick)="onFooterApply()"
@@ -177,6 +178,7 @@
       <!-- Footer -->
       @if (showFooter()) {
         <ol-datepicker-footer
+          [limitText]="limitText()"
           (clearClick)="onFooterClear()"
           (todayClick)="onFooterToday()"
           (applyClick)="onFooterApply()"
