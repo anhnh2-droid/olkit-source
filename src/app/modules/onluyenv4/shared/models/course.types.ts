@@ -37,6 +37,20 @@ export interface CourseItem {
    */
   rating: number | null;
   /**
+   * Người học đã có gói học tập mở khoá này chưa.
+   *
+   * `false` KHÔNG phải lỗi dữ liệu mà là trạng thái bình thường: gói học tập
+   * bán theo nhóm môn nên học sinh nào cũng có vài môn chưa mở. Thẻ của khoá
+   * ấy VẪN hiện trong lưới — giấu đi thì người học không biết có môn đó để mà
+   * mua — nhưng vẽ nhạt màu, khoá ảnh bìa và chặn đường vào (xem `CourseCard`).
+   *
+   * Tên trường mang nghĩa KHẲNG ĐỊNH (`hasPackage`) chứ không phải `locked`:
+   * API trả về QUYỀN của người học, còn "khoá" chỉ là cách màn hình vẽ việc
+   * thiếu quyền. Trộn hai lớp nghĩa vào một tên thì ngày có lý do khoá thứ
+   * hai (khoá chưa mở bán, gói hết hạn…) không còn chỗ mà đặt.
+   */
+  hasPackage: boolean;
+  /**
    * Số mục học của khoá — con số dưới tên thẻ ("36 bài học").
    *
    * Đếm MỤC HỌC (`CourseLesson`, tầng nhỏ nhất) chứ không đếm BÀI

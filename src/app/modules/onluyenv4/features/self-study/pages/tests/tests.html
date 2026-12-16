@@ -25,12 +25,14 @@
       [subjects]="subjects"
       [activeId]="subjectId()"
       (subjectChange)="changeSubject($event)"
+      (lockedSubject)="onLockedSubject($event)"
     />
     <app-subject-list
       class="sticky top-0 z-20 hidden max-h-[calc(100vh-1rem)] w-60 shrink-0 overflow-y-auto pt-4 @[900px]:block"
       layout="list"
       [subjects]="subjects"
       [activeId]="subjectId()"
+      (lockedSubject)="onLockedSubject($event)"
     />
 
     <section class="@container flex min-w-0 flex-1 flex-col gap-4" aria-label="Danh sách đề">
@@ -78,7 +80,12 @@
         <ul [class]="gridClasses()">
           @for (test of page().items; track test.testId) {
             <li>
-              <app-test-card class="block h-full" [test]="test" (open)="openTest($event)" />
+              <app-test-card
+                class="block h-full"
+                [test]="test"
+                (open)="openTest($event)"
+                (retry)="retryTestClick($event)"
+              />
             </li>
           }
         </ul>
@@ -135,3 +142,36 @@
 </div>
 
 <app-test-guide-modal [(isOpen)]="guideOpen" (start)="startPending()" />
+
+<!--
+  Hộp hỏi lại trước khi LÀM LẠI — một hộp cho cả lưới, cùng lý do với hộp
+  "môn chưa có gói" bên dưới (20 thẻ thì 20 lớp phủ toàn màn).
+
+  `[isOpen]` + `(isOpenChange)`: nguồn sự thật là `retryTest` (đề nào đang
+  chờ), "đang mở" chỉ là hệ quả suy ra.
+-->
+<app-exam-confirm-modal
+  [isOpen]="retryOpen()"
+  (isOpenChange)="onRetryOpenChange($event)"
+  title="Làm lại bài kiểm tra?"
+  [description]="retryDescription"
+  confirmText="Làm lại"
+  cancelText="Hủy"
+  (confirm)="confirmRetry()"
+/>
+
+<!--
+  MỘT hộp cho cả màn, dựng NGOÀI `app-subject-list` — cột môn được dựng hai
+  lần (ô chọn + cột dọc), xem chú thích lớp `Tests`.
+
+  `[isOpen]` + `(isOpenChange)` chứ không phải `[(isOpen)]`: nguồn sự thật là
+  `lockedSubject` (môn nào đang được nói tới), còn "đang mở" chỉ là hệ quả suy
+  ra. Banana-box cần một signal ghi được ở cả hai chiều, mà ghi thẳng vào
+  `lockedModalOpen` thì lại thành hai nguồn sự thật.
+-->
+<app-subject-locked-modal
+  [isOpen]="lockedModalOpen()"
+  (isOpenChange)="onLockedModalOpenChange($event)"
+  [subjectName]="lockedSubject()?.name ?? ''"
+  (viewPackages)="onViewPackages()"
+/>

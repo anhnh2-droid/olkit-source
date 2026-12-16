@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { OlAspectRatio } from '@edmicro/olkit/aspect-ratio';
 import { OlCard } from '@edmicro/olkit/card';
@@ -8,9 +9,42 @@ import type { CourseItem } from '../../../../../shared/models/course.types';
 /** Thang điểm của dãy sao — 5 sao, cố định. */
 const MAX_STARS = 5;
 
+/** Dãy lớp chung của nút "Vào học" — phần KHÔNG đổi theo trạng thái gói. */
+const CTA_BASE =
+  'flex h-7 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-md border px-3 text-xs font-medium leading-none shadow-xs transition-colors select-none';
+
 /**
  * Một thẻ khoá học của màn Bài giảng: ảnh bìa 16:9 + tên khoá + số bài học +
  * một hàng gồm dãy sao và nút "Vào học".
+ *
+ * ## Khoá chưa có gói vẫn là một thẻ đầy đủ, chỉ nhạt đi
+ *
+ * `course().hasPackage === false` nghĩa là người học chưa mua gói mở môn này
+ * (quyết 2026-12-15, người dùng). Thẻ KHÔNG bị giấu — giấu thì người học không
+ * biết trường có môn đó để mà mua — mà đổi sang một bộ dấu hiệu:
+ *
+ * - ảnh bìa hạ tông: vẫn còn màu nhưng sậm tối hẳn (xem `coverClass`);
+ * - GIỮA ảnh bìa là một ổ khoá trên đĩa tròn;
+ * - tên khoá hạ xuống `text-body`, sao và số bài mờ bớt;
+ * - nút "Vào học" chuyển sang XÁM và mang ổ KHOÁ thay cho mũi tên;
+ * - cả thẻ không còn là liên kết: bấm vào phát `lockedClick` để màn ngoài mở
+ *   hộp thông báo.
+ *
+ * HAI ổ khoá, cố ý (quyết 2026-12-15, người dùng), vì chúng làm hai việc khác
+ * nhau: ổ khoá giữa ảnh bắt mắt từ xa, lúc người học mới lướt qua lưới và chưa
+ * đọc chữ nào; ổ khoá trong nút thì nói rõ CÁI GÌ đang bị chặn — không có nó,
+ * ô khoá trên ảnh chỉ nói được "khoá này có gì đó khoá".
+ *
+ * NĂM dấu hiệu chứ không một, vì mỗi cái đều hỏng ở một hoàn cảnh: hạ tông
+ * không thấy được trên ảnh bìa vốn đã tối, màu xám mất tác dụng ở chế độ tương
+ * phản cao của hệ điều hành, còn ổ khoá thì nhỏ. Người dùng trình đọc màn hình
+ * không thấy cái nào trong năm — nên chữ "chưa có gói" phải nằm trong
+ * `aria-label`, xem `ariaLabel()`.
+ *
+ * KHÔNG dùng `[disabled]` của `ol-card` cho việc này: nó kèm
+ * `pointer-events-none`, mà thẻ khoá phải bấm được thì mới mở nổi hộp thông
+ * báo. Nó cũng kèm `opacity-55` cho CẢ thẻ — mức ấy kéo luôn ổ khoá và tên
+ * khoá xuống dưới ngưỡng tương phản, tức là làm hỏng chính thứ đang cần đọc.
  *
  * ## Ảnh luôn chiếm đúng 16:9, kể cả khi hỏng
  *
@@ -82,12 +116,22 @@ const MAX_STARS = 5;
 @Component({
   selector: 'app-course-card',
   standalone: true,
-  imports: [RouterLink, OlAspectRatio, OlCard, OlIcon],
+  imports: [NgTemplateOutlet, RouterLink, OlAspectRatio, OlCard, OlIcon],
   templateUrl: './course-card.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CourseCard {
   readonly course = input.required<CourseItem>();
+
+  /**
+   * Người học bấm vào một khoá CHƯA CÓ GÓI.
+   *
+   * Thẻ chỉ báo ra, KHÔNG tự mở hộp thoại: một hộp thoại dựng bên trong mỗi
+   * thẻ nghĩa là 12 bản sao của cùng một hộp nằm sẵn trong cây DOM của màn,
+   * và `@if` lồng trong `@for` thì cái nào đang mở cũng là chuyện riêng của
+   * thẻ đó — màn ngoài không khoá được "mỗi lúc chỉ một hộp". Xem `Lessons`.
+   */
+  readonly lockedClick = output<CourseItem>();
 
   /** Vị trí 0..4 của dãy sao — hằng, `@for` cần một mảng để lặp. */
   protected readonly starSlots = [...Array(MAX_STARS).keys()];
@@ -95,9 +139,79 @@ export class CourseCard {
   /** Ảnh đã báo lỗi tải — một chiều, không tự thử lại. */
   private readonly imageFailed = signal<boolean>(false);
 
+  /**
+   * Khoá chưa mở vì người học chưa có gói.
+   *
+   * Đọc `hasPackage !== true` chứ không `!hasPackage`: hai cách chỉ khác nhau
+   * khi trường vắng mặt (`undefined`) — dữ liệu cũ còn trong cache, bản ghi
+   * API thiếu trường. Lúc đó phải KHOÁ chứ không mở: đoán sai theo hướng khoá
+   * thì người học thấy hộp "chưa có gói" và đi mua, đoán sai theo hướng mở thì
+   * họ vào được khoá chưa trả tiền.
+   */
+  protected readonly locked = computed(() => this.course().hasPackage !== true);
+
   /** Đường dẫn ảnh dùng được, `null` thì vẽ ô dự phòng. */
   protected readonly thumbnail = computed(() =>
     this.imageFailed() ? null : (this.course().thumbnailUrl ?? null),
+  );
+
+  /**
+   * Lớp HẠ TÔNG của khung ảnh khi khoá. Đặt trên KHUNG chứ không trên `<img>`
+   * để ô dự phòng (khoá chưa có ảnh bìa) cũng nhạt đi y hệt — nếu không thì
+   * khoá thiếu ảnh là khoá duy nhất giữ nguyên màu tươi.
+   *
+   * KHÔNG dùng `grayscale` (quyết 2026-12-15, người dùng): ảnh bìa là thứ
+   * người học nhận ra môn trước khi kịp đọc tên, mà trắng đen hẳn thì mười hai
+   * ảnh rơi về cùng một dải xám. Hai nấc giữ lại màu mà vẫn đẩy ảnh ra sau
+   * phần chữ: còn nửa độ bão hoà (`saturate-50`) và tối hẳn đi
+   * (`brightness-75`).
+   *
+   * KHÔNG còn `opacity-70` (quyết 2026-12-15, người dùng): nền khung là
+   * `bg-neutral-secondary` gần trắng, nên hạ độ mờ là trộn ảnh VỚI MÀU TRẮNG —
+   * đúng chiều ngược với việc làm ảnh sậm lại, hai lớp triệt tiêu nhau. Muốn
+   * ảnh tối thì chỉ `brightness` làm được việc đó.
+   *
+   * Đặt trên một khối RIÊNG bên trong khung, không gộp vào chính khung:
+   * `filter` ăn xuống cả cây con, nên ổ khoá giữa ảnh nằm chung khối đó sẽ bị
+   * `brightness-75` dìm theo đúng lúc nó phải nổi bật lên trên.
+   */
+  protected readonly coverClass = computed(() =>
+    this.locked() ? 'saturate-50 brightness-75' : '',
+  );
+
+  /**
+   * Lớp của ảnh bìa — khoá thì bỏ cú phóng to khi rê chuột: phóng to là tín
+   * hiệu "mời vào", để lại thì nó hứa một đường vào không có thật.
+   */
+  protected readonly thumbnailClass = computed(() =>
+    this.locked() ? '' : 'transition-transform duration-200 group-hover:scale-105',
+  );
+
+  /** Lớp của tên khoá — khoá thì hạ một bậc màu và bỏ đổi màu khi rê chuột. */
+  protected readonly titleClass = computed(() => {
+    const base = 'line-clamp-2 min-h-12 text-base font-semibold leading-6';
+    return this.locked() ? `${base} text-body` : `${base} text-heading group-hover:text-brand`;
+  });
+
+  /**
+   * Lớp của nút "Vào học" — khoá thì chuyển sang tông XÁM (quyết 2026-12-15,
+   * người dùng).
+   *
+   * Dùng đúng bộ màu nút `secondary` của thư viện (`text-body`,
+   * `bg-neutral-tertiary`, viền `border-default` — xem `buttonClasses()`
+   * trong `button.component.ts`): xám là màu của một nút VẪN BẤM ĐƯỢC nhưng
+   * không phải việc chính — đúng với nút này, nó mở hộp thông báo chứ không
+   * dẫn vào bài. KHÔNG dùng `text-fg-disabled`: nút trông như đã tắt thì
+   * người học không buồn bấm, và chẳng bao giờ biết vì sao môn này đóng.
+   *
+   * Màu viền tách khỏi `CTA_BASE` chứ không chồng lên nó: `border-transparent`
+   * và `border-default` cùng độ ưu tiên CSS, nên cái nào thắng là do thứ tự
+   * trong file CSS sinh ra quyết định, không phải thứ tự chữ trong `class`.
+   */
+  protected readonly ctaClass = computed(() =>
+    this.locked()
+      ? `${CTA_BASE} border-default bg-neutral-tertiary text-body`
+      : `${CTA_BASE} border-transparent bg-brand text-white group-hover:bg-brand-strong`,
   );
 
   /**
@@ -141,9 +255,17 @@ export class CourseCard {
     return Number.isFinite(n) && n > 0 ? `${n} bài học` : '';
   });
 
-  /** Tên trợ năng của cả thẻ — gồm điểm và số bài vì cả hai đều bị che. */
+  /**
+   * Tên trợ năng của cả thẻ — gồm điểm và số bài vì cả hai đều bị che.
+   *
+   * Phần "Chưa có gói" đứng NGAY SAU tên khoá chứ không ở cuối: trình đọc màn
+   * hình đọc tuần tự và người dùng thường chuyển phần tử ngay khi nghe xong
+   * phần họ cần (tên khoá). Nhét ở cuối thì dấu hiệu quan trọng nhất của thẻ
+   * là thứ dễ bị bỏ qua nhất.
+   */
   protected readonly ariaLabel = computed(() => {
     const parts = [`Khoá học ${this.course().name}`];
+    if (this.locked()) parts.push('chưa có gói');
     const lessons = this.lessonCountLabel();
     if (lessons) parts.push(lessons);
     const score = this.ratingScore();
