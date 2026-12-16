@@ -5,6 +5,7 @@
     "name": "Toán 12",
     "thumbnailUrl": "assets/images/courses/math.svg",
     "rating": 5,
+    "hasPackage": true,
     "lessonCount": 36
   },
   {
@@ -13,6 +14,7 @@
     "name": "Ngữ văn 12",
     "thumbnailUrl": "assets/images/courses/literature.svg",
     "rating": 5,
+    "hasPackage": true,
     "lessonCount": 32
   },
   {
@@ -21,6 +23,7 @@
     "name": "Tiếng Anh 12",
     "thumbnailUrl": "assets/images/courses/english.svg",
     "rating": 5,
+    "hasPackage": true,
     "lessonCount": 40
   },
   {
@@ -29,6 +32,7 @@
     "name": "Vật lí 12",
     "thumbnailUrl": "assets/images/courses/physics.svg",
     "rating": 5,
+    "hasPackage": true,
     "lessonCount": 30
   },
   {
@@ -37,6 +41,7 @@
     "name": "Hoá học 12",
     "thumbnailUrl": "assets/images/courses/chemistry.svg",
     "rating": 5,
+    "hasPackage": true,
     "lessonCount": 28
   },
   {
@@ -45,6 +50,7 @@
     "name": "Sinh học 12",
     "thumbnailUrl": "assets/images/courses/biology.svg",
     "rating": 5,
+    "hasPackage": true,
     "lessonCount": 26
   },
   {
@@ -53,6 +59,7 @@
     "name": "Lịch sử 12",
     "thumbnailUrl": "assets/images/courses/history.svg",
     "rating": 5,
+    "hasPackage": true,
     "lessonCount": 24
   },
   {
@@ -61,6 +68,7 @@
     "name": "Địa lí 12",
     "thumbnailUrl": "assets/images/courses/geography.svg",
     "rating": 5,
+    "hasPackage": true,
     "lessonCount": 22
   },
   {
@@ -69,6 +77,7 @@
     "name": "Giáo dục kinh tế và Pháp luật 12",
     "thumbnailUrl": "assets/images/courses/civics.svg",
     "rating": 5,
+    "hasPackage": false,
     "lessonCount": 20
   },
   {
@@ -77,6 +86,7 @@
     "name": "Giáo dục quốc phòng và an ninh 12",
     "thumbnailUrl": "assets/images/courses/defense.svg",
     "rating": 5,
+    "hasPackage": false,
     "lessonCount": 18
   },
   {
@@ -85,6 +95,7 @@
     "name": "Công nghệ 12",
     "thumbnailUrl": "assets/images/courses/technology.svg",
     "rating": 5,
+    "hasPackage": false,
     "lessonCount": 21
   },
   {
@@ -93,6 +104,7 @@
     "name": "Tin học 12",
     "thumbnailUrl": "assets/images/courses/informatics.svg",
     "rating": 5,
+    "hasPackage": false,
     "lessonCount": 25
   }
 ]

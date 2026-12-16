@@ -15,14 +15,60 @@
     </p>
     <nav aria-label="Môn học" class="flex flex-col gap-0.5">
       @for (subject of subjects(); track subject.id) {
-        <ol-sidebar-item
-          [routerLink]="linkOf(subject.id)"
-          [icon]="iconOf(subject.id)"
-          [active]="subject.id === activeId()"
-          [attr.title]="subject.name"
-        >
-          {{ subject.name }}
-        </ol-sidebar-item>
+        @if (isLocked(subject)) {
+          <!--
+            Môn CHƯA CÓ GÓI là <button>, KHÔNG phải `ol-sidebar-item` bị chặn
+            `(click)` — xem chú thích lớp `SubjectList` cho cả hai lý do (liên
+            kết chết vẫn mở được bằng chuột giữa; màu rê chuột brand hứa sai).
+
+            `aria-label` mang luôn chữ "chưa có gói" vì ổ khoá là hình và chữ
+            nhạt là màu — trình đọc màn hình không thấy cái nào.
+          -->
+          <button
+            type="button"
+            [class]="lockedRowClass"
+            [attr.title]="subject.name"
+            [attr.aria-label]="lockedLabel(subject)"
+            (click)="lockedSubject.emit(subject)"
+          >
+            <!--
+              `min-w-0` là phần không bỏ được: thiếu nó thì flex item không co
+              dưới kích thước nội dung, `truncate` của tên môn mất tác dụng và
+              hai tên dài ("Giáo dục quốc phòng và an ninh") đẩy ổ khoá tràn ra
+              ngoài thẻ thay vì bị cắt.
+
+              Icon môn KHÔNG mang `opacity` hay `grayscale`: hình nhiều màu,
+              mỗi môn chỉ có một bản — xem chú thích lớp.
+            -->
+            <span class="flex min-w-0 items-center gap-3">
+              <ol-icon [name]="iconOf(subject.id)" size="base" class="shrink-0" />
+              <span class="truncate">{{ subject.name }}</span>
+            </span>
+
+            <!--
+              Ổ khoá ở MÉP PHẢI (quyết 2026-12-15, người dùng).
+
+              Tên TRẦN `lock` tra được trong `CORE_ICONS`; tên có tiền tố bộ
+              (`solar:lock-…`) kéo theo cả gói icon của bộ đó và ổ khoá hiện
+              trễ hơn dòng chữ bên cạnh.
+
+              KHÔNG đặt màu riêng: icon thừa hưởng `text-body-subtle` của dòng,
+              tức cùng một màu đã đo đạt tương phản. Hạ xuống `text-fg-disabled`
+              thì ổ khoá còn ~2,9:1 trên nền trắng của thẻ — dưới ngưỡng 3:1
+              của thành phần phi văn bản.
+            -->
+            <ol-icon name="lock" [size]="16" class="shrink-0" aria-hidden="true" />
+          </button>
+        } @else {
+          <ol-sidebar-item
+            [routerLink]="linkOf(subject.id)"
+            [icon]="iconOf(subject.id)"
+            [active]="subject.id === activeId()"
+            [attr.title]="subject.name"
+          >
+            {{ subject.name }}
+          </ol-sidebar-item>
+        }
       }
     </nav>
   </ol-card>
