@@ -252,6 +252,19 @@ export class OlDateRangePicker implements ControlValueAccessor {
       (this.endInputValue() ?? '').trim().length > 0,
   );
 
+  readonly limitDateText = computed(() => {
+    let displayText = '';
+    if (this.rangeDays()) {
+      displayText = `Giới hạn: ${this.rangeDays()} ngày`;
+    } else if (this.rangeMonths()) {
+      displayText = `Giới hạn: ${this.rangeMonths()} tháng`;
+    } else if (this.yearAllowed()) {
+      displayText = `Giới hạn: Trong năm ${this.yearAllowed()}`;
+    }
+
+    return displayText;
+  });
+
   private onChange: (val: DateRange | null) => void = () => {};
   private onTouched: () => void = () => {};
 

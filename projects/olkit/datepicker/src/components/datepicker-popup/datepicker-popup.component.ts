@@ -94,6 +94,7 @@ export class OlDatepickerPopup {
    * không phân biệt chú thích với mã, nên tên class đầy đủ viết trong chú thích
    * cũng bị sinh thành luật CSS và làm build cảnh báo `Unexpected token Delim`.
    */
+  readonly limitText = input<string>('');
   readonly wrapperClasses = computed(() =>
     this.inline() ? '' : 'max-h-[var(--ol-dp-max-height,85svh)] overflow-y-auto overscroll-contain',
   );
