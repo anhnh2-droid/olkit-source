@@ -11,6 +11,22 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ### Thêm mới
 
+**`ol-data-table` — bảng gọn, cao vừa màn, chữ mịn.** Mọi mặc định cũ giữ nguyên
+(trừ đệm ngang/cỡ chữ của mật độ `compact`, xem dưới).
+
+- `fitViewport` (mặc định `false`): khung cao vừa khung nhìn — bảng đo đỉnh
+  khung và phần nằm dưới, đặt chiều cao để chạm đáy màn; thân cuộn trong khung,
+  tiêu đề dính, phân trang luôn ở đáy. `fitViewportMinWidth` (768) dưới mức này
+  thì theo nội dung; `fitViewportMinHeight` (360) chặn dưới. `height` thắng.
+- `bordered` (mặc định `true`): `false` bỏ viền + bo góc khung, cho bảng sát
+  mép trong thẻ đã có viền (trước đó hai lớp viền, lộ góc bo 12px ở tiêu đề).
+- `cellOverflow` (`'wrap' | 'truncate'`, mặc định `'wrap'`) và cột `wrap?`:
+  một dòng cắt "…", rê chuột hiện đủ qua `title` chỉ khi ô thật sự bị cắt.
+- Khung luôn `antialiased` (chữ mịn trên macOS).
+- Mật độ `compact`: ô và tiêu đề `px-3` (trước `px-4`), chữ ô 13px (trước 14px,
+  bằng bảng Mantine `fontSizes.sm`), chân phân trang `px-3 py-2`. Hàng một dòng
+  vẫn 40px.
+
 **`ol-drawer` — thêm các input/output theo PrimeNG Drawer.** Mọi input cũ giữ
 nguyên tên và mặc định.
 
@@ -428,7 +444,6 @@ Bản minor: thêm `ol-app-header`, `ol-pattern` (20 hoạ tiết Figma),
 không gỡ gì. **Nên nâng sớm:** sửa lỗi nút chỉ-icon không
 bấm được trên điện thoại (`ol-tooltip`).
 
-
 ### Thêm mới (header, hoạ tiết)
 
 **`ol-app-header` — thanh trên của trang trong app** (đi cặp `ol-app-nav`; khác
@@ -556,12 +571,12 @@ không phải chép ảnh vào `assets/`.
 **`ol-app-nav` — khe `ng-template` cho từng vùng.** Đều không bắt buộc; gom sẵn
 `OL_APP_NAV_TEMPLATES` để import một lần:
 
-| template | thay |
-| --- | --- |
-| `olAppNavItem` | ruột mỗi mục (menu dọc · khay · thanh đáy), ngữ cảnh có `active`, `variant`, `level`, `expanded` |
-| `olAppNavLogo` | logo, `let-collapsed` |
-| `olAppNavHeader` · `olAppNavFooter` | khe dưới logo / cuối danh sách (bộ chọn vai, ô niên khoá…) |
-| `olAppNavUser` · `olAppNavUserMenu` | thẻ tài khoản / ruột popup tài khoản |
+| template                            | thay                                                                                             |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `olAppNavItem`                      | ruột mỗi mục (menu dọc · khay · thanh đáy), ngữ cảnh có `active`, `variant`, `level`, `expanded` |
+| `olAppNavLogo`                      | logo, `let-collapsed`                                                                            |
+| `olAppNavHeader` · `olAppNavFooter` | khe dưới logo / cuối danh sách (bộ chọn vai, ô niên khoá…)                                       |
+| `olAppNavUser` · `olAppNavUserMenu` | thẻ tài khoản / ruột popup tài khoản                                                             |
 
 Vỏ mục (`<a>`/`<button>`, mục đang chọn, tooltip khi thu gọn) vẫn do component giữ.
 
@@ -577,6 +592,7 @@ Output `userAction`, `[(userMenuOpen)]`.
 xếp Escape chung (`OlOverlayContainer`).
 
 **`ol-app-nav` — menu nhiều cấp.**
+
 - `AppNavGroup.label`: tiêu đề nhóm (ẩn khi thu gọn); vùng mục cuộn được.
 - `AppNavItem.children` tới 3 cấp, kiểu accordion: mỗi cấp chỉ một nhánh mở,
   nhánh chứa trang đang xem tự mở; mục cha đang mở có nền nổi + chữ đậm.
@@ -630,7 +646,7 @@ mũi tên, kính lúp…) nạp NGUYÊN bộ chứa nó.
 ```ts
 import { provideOlIcons } from '@edmicro/olkit';
 import { SOLAR_STAR_BOLD } from '@edmicro/olkit/icons/solar';
-providers: [provideOlIcons({ 'solar:star-bold': SOLAR_STAR_BOLD })]
+providers: [provideOlIcons({ 'solar:star-bold': SOLAR_STAR_BOLD })];
 ```
 
 Cách dùng cũ `name="solar:..."` không đăng ký vẫn chạy (tải bộ lúc cần). Gói
@@ -727,8 +743,8 @@ Rỗng / Không có kết quả.
 ```html
 <ol-dropdown label="Môn học">
   <ol-dropdown-search [(query)]="query" />
-  @for (s of filtered(); track s) { <ol-dropdown-item [label]="s" /> }
-  @empty { <ol-dropdown-state type="no-results" [query]="query()" /> }
+  @for (s of filtered(); track s) { <ol-dropdown-item [label]="s" /> } @empty {
+  <ol-dropdown-state type="no-results" [query]="query()" /> }
 </ol-dropdown>
 ```
 
@@ -796,12 +812,12 @@ không có `for`, ô không có id: bấm nhãn không focus, trình đọc màn
 (`ol-input`, `ol-timepicker`) ghi icon ↔ chữ 8px, icon cách viền 10 / 12 /
 14 / 16px theo cỡ. Code lệch từng họ:
 
-| họ | icon → chữ trước | ghi chú |
-|---|---|---|
-| `ol-input` | **18px** (cả icon đầu lẫn icon trạng thái cuối) | khung `gap-2` cộng đệm ô gõ `ps/pe-2.5` |
-| `ol-timepicker` | 10px | |
-| `ol-select`, `ol-autocomplete` | 6px; chữ → chevron của autocomplete 18px | |
-| `ol-datepicker`, khoảng ngày | 9px; icon lịch cách viền cố định 13px mọi cỡ | nút xoá đè lên chữ dài |
+| họ                             | icon → chữ trước                                | ghi chú                                 |
+| ------------------------------ | ----------------------------------------------- | --------------------------------------- |
+| `ol-input`                     | **18px** (cả icon đầu lẫn icon trạng thái cuối) | khung `gap-2` cộng đệm ô gõ `ps/pe-2.5` |
+| `ol-timepicker`                | 10px                                            |                                         |
+| `ol-select`, `ol-autocomplete` | 6px; chữ → chevron của autocomplete 18px        |                                         |
+| `ol-datepicker`, khoảng ngày   | 9px; icon lịch cách viền cố định 13px mọi cỡ    | nút xoá đè lên chữ dài                  |
 
 Autocomplete chọn nhiều: icon kính lúp nay cách viền theo cỡ như ô đơn (trước
 là 6px). Token mới trong `field-tokens.ts`: `FIELD_PADDING_START/END`,
