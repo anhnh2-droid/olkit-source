@@ -12,13 +12,113 @@
     {{ test().title }}
   </h3>
 
-  <ol-button
-    class="mt-4 w-full [&>button]:w-full"
-    [color]="view().buttonColor"
-    [outline]="view().action === 'resume'"
-    (btnClick)="open.emit(test())"
-  >
-    {{ view().actionLabel }}
-    <ol-icon rightIcon [name]="view().actionIcon" size="sm" />
-  </ol-button>
+  @if (view().action === 'result') {
+    <!--
+      Đề ĐÃ LÀM có HAI việc làm tiếp, nên hàng nút chia 1/3 — 2/3 (quyết
+      2026-12-15, người dùng): "Làm lại" hẹp bên trái, "Xem kết quả" rộng bên
+      phải, trên CÙNG MỘT HÀNG.
+
+      Việc NHẸ hơn đứng trước (bên trái), việc chính đứng sau: cùng thứ tự với
+      cặp nút ở màn Kết quả ("Làm lại" · "Xem chi tiết"), để người học gặp lại
+      cùng một chỗ bấm ở cả hai màn.
+
+      ## Cùng CHIỀU CAO với thẻ một nút
+
+      Hai nút này để nguyên cỡ mặc định (`base` → `h-10`), đúng bằng nút "Làm
+      ngay" / "Tiếp tục" của hai trạng thái kia (quyết 2026-12-15, người
+      dùng): mọi thẻ trong lưới phải kết thúc bằng một hàng nút cao như nhau,
+      nếu không cả lưới trông so le.
+
+      Chỉ ĐỆM NGANG bị bóp lại (`px-1` thay cho `px-4` mặc định của cỡ
+      `base`). Đệm ngang ở đây KHÔNG đổi diện mạo: nút đã `w-full` nên chữ
+      luôn nằm giữa ô — nó chỉ hạ bề rộng TỐI THIỂU của nút (82px → 58px),
+      tức hạ mốc mà hàng còn giữ được một dòng. Chiều cao không đụng tới.
+
+      Selector phải là `[&>button.px-4]:px-1!` chứ KHÔNG phải
+      `[&>button]:px-1`: `isolation.css` của thư viện ghi đệm ngang bằng
+      `ol-button > button.px-4 { padding-left: … !important }` (để chống
+      `* { padding: 0 }` của CSS reset bên ngoài). Muốn thắng thì vừa phải
+      `!important`, vừa phải đặc hiệu hơn — nên class `.px-4` có mặt trong
+      selector. Bản `[&>button]:px-2` không kèm hai thứ đó đã thua im lặng:
+      build xanh, class có trong DOM, mà đệm vẫn 16px (đo 2026-12-15).
+
+      ## Mốc đo theo chính HÀNG NÚT, không theo khối danh sách
+
+      `@container` đặt ở lớp bọc ngay đây, nên mốc `@[...]` bên dưới tính theo
+      bề ngang CỦA HÀNG — đúng chỗ còn trống thật.
+
+      KHÔNG đo theo khối danh sách (`section.@container` của `Tests`): bề ngang
+      THẺ không đơn điệu theo bề ngang khối, vì lưới thẻ bao ngoài tụt từ 3 cột
+      xuống 2 cột ở mốc 700px — khối 700px cho thẻ HẸP HƠN khối 640px. Một mốc
+      đặt ở đó vừa cắt nhầm dải này vừa bỏ sót dải kia.
+
+      ## Vì sao vẫn có nhánh xếp dọc
+
+      Đo trên Chrome 2026-12-15 (cỡ `base`, đệm ngang đã bóp còn 4px):
+      "Làm lại" cần 58px, "Xem kết quả" cần 116px. Ô 1/3 của hàng chỉ rộng
+      39px ở cửa sổ 375px và 54px ở 768px — hai bề ngang mà thẻ nằm trong lưới
+      2 cột hẹp. Ép một hàng ở đó thì chữ tràn khỏi hộp nút.
+
+      Nên dưới `@[185px]` hai nút XẾP DỌC, mỗi nút trọn bề ngang; từ `@[185px]`
+      trở lên mới chia 1/3 — 2/3. Mốc 185px là chỗ ô 1/3 vừa đạt 59px, hơn nhu
+      cầu 58px của nút hẹp hơn; ở 1440px (hàng 206px) ô 1/3 ra 66px nên còn dư
+      8px.
+    -->
+    <div class="@container mt-4">
+      <div class="grid grid-cols-1 gap-2 @[185px]:grid-cols-3">
+        <!--
+          `min-w-0` là phần không bỏ được: `ol-button` khai `whitespace-nowrap`,
+          mà `min-width: auto` mặc định của grid item không cho ô hẹp hơn nội
+          dung — thiếu nó thì hai nút tự nong cột ra và tỉ lệ 1:2 trôi mất.
+
+          Nút này KHÔNG có icon (quyết 2026-12-15, người dùng): icon mũi tên
+          vòng ăn thêm 20px bề ngang, mà 20px đó đúng bằng phần làm ô 1/3
+          không đủ chỗ cho chữ ở các khổ màn hình thường gặp.
+
+          Tên trợ năng đi qua INPUT [ariaLabel] của ol-button, KHÔNG phải
+          [attr.aria-label]: thuộc tính đặt thẳng lên host <ol-button> nằm
+          NGOÀI thẻ <button> thật nên trình đọc màn hình không lấy — nút sẽ
+          chỉ được đọc là "Làm lại", không biết làm lại đề nào. Input này
+          forward vào đúng thẻ <button> bên trong (xem button.component.html).
+        -->
+        <ol-button
+          class="min-w-0 [&>button]:w-full [&>button.px-4]:px-1!"
+          color="secondary"
+          [outline]="true"
+          [ariaLabel]="'Làm lại ' + test().title"
+          (btnClick)="retry.emit(test())"
+        >
+          Làm lại
+        </ol-button>
+
+        <!--
+          `col-span-2` = 2/3, chỉ áp dụng CÙNG LÚC với lưới 3 cột. Để nó không
+          điều kiện thì ở nhánh xếp dọc (`grid-cols-1`) nó sinh ra một cột ngầm
+          thứ hai, nút tụt sang phải và thò ra khỏi thẻ.
+
+          Nhãn và icon vẫn lấy từ `view()` chứ không viết cứng "Xem kết quả":
+          `testStatusView` là nơi duy nhất quyết định chữ trên nút theo trạng
+          thái, viết cứng ở đây thì ngày đổi nhãn sẽ sót.
+        -->
+        <ol-button
+          class="min-w-0 @[185px]:col-span-2 [&>button]:w-full [&>button.px-4]:px-1!"
+          [color]="view().buttonColor"
+          (btnClick)="open.emit(test())"
+        >
+          {{ view().actionLabel }}
+          <ol-icon rightIcon [name]="view().actionIcon" size="sm" />
+        </ol-button>
+      </div>
+    </div>
+  } @else {
+    <ol-button
+      class="mt-4 w-full [&>button]:w-full"
+      [color]="view().buttonColor"
+      [outline]="view().action === 'resume'"
+      (btnClick)="open.emit(test())"
+    >
+      {{ view().actionLabel }}
+      <ol-icon rightIcon [name]="view().actionIcon" size="sm" />
+    </ol-button>
+  }
 </ol-card>

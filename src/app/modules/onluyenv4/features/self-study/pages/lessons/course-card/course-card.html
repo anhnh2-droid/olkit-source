@@ -1,50 +1,138 @@
 <!--
-  Cả thẻ là MỘT liên kết: vùng bấm bằng cả thẻ chứ không chỉ dòng tên, và
-  Tab/chuột giữa dùng được như mọi liên kết khác. `ol-card` không tự dựng thẻ
-  <a> (input `href` của nó chỉ đổi con trỏ chuột) nên liên kết nằm ngoài.
+  HAI thẻ bọc, không phải một.
+
+  Khoá ĐÃ CÓ GÓI là một liên kết <a>: vùng bấm bằng cả thẻ, Tab/chuột giữa/mở
+  tab mới dùng được như mọi liên kết khác. Khoá CHƯA CÓ GÓI là <button>, không
+  phải <a> bị chặn `(click)`: liên kết không dẫn đi đâu vẫn hiện địa chỉ ở thanh
+  trạng thái, vẫn mở được bằng chuột giữa hay "Mở ở tab mới" — tức là người học
+  vẫn vào được màn học bằng đường vòng — và trình đọc màn hình vẫn đọc nó là
+  "liên kết". <button> nói đúng việc nó làm: mở hộp thông báo.
+
+  Thân thẻ nằm trong MỘT `ng-template` dùng chung cho cả hai nhánh. Chép thành
+  hai bản thì mọi sửa đổi sau này (ảnh bìa, sao, số bài) phải làm hai lần và hai
+  bản sẽ lệch nhau.
+
+  `ol-card` không tự dựng thẻ <a> (input `href` của nó chỉ đổi con trỏ chuột)
+  nên thẻ bọc nằm ngoài.
 -->
-<a
-  [routerLink]="link"
-  class="group block h-full rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-  [attr.aria-label]="ariaLabel()"
->
-  <ol-card class="block h-full" padding="none" rounded="lg" shadow="none" [interactive]="true">
+@if (locked()) {
+  <!--
+    `w-full text-left`: <button> mặc định co theo nội dung và căn giữa chữ, hai
+    thứ mà <a> block không làm. Thiếu chúng thì thẻ khoá hẹp hơn thẻ thường và
+    cả hàng so le.
+
+    `cursor-pointer` khai TẠI ĐÂY vì `ol-card` chỉ tự đặt con trỏ khi
+    `interactive`, mà thẻ khoá cố ý tắt `interactive` (xem bên dưới).
+  -->
+  <button
+    type="button"
+    class="group block h-full w-full cursor-pointer rounded-lg text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+    [attr.aria-label]="ariaLabel()"
+    (click)="lockedClick.emit(course())"
+  >
+    <ng-container [ngTemplateOutlet]="body" />
+  </button>
+} @else {
+  <a
+    [routerLink]="link"
+    class="group block h-full rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+    [attr.aria-label]="ariaLabel()"
+  >
+    <ng-container [ngTemplateOutlet]="body" />
+  </a>
+}
+
+<ng-template #body>
+  <!--
+    `[interactive]` TẮT khi khoá: hiệu ứng của nó là viền sáng màu thương hiệu +
+    bóng nổi lên khi rê chuột — đúng thứ nói "bấm vào là học được". Thẻ khoá vẫn
+    bấm được (mở hộp thông báo) nhưng không hứa điều đó.
+  -->
+  <ol-card class="block h-full" padding="none" rounded="lg" shadow="none" [interactive]="!locked()">
     <!--
       `rounded-t-lg overflow-hidden` phải đặt ở ĐÂY chứ không ở thẻ: khối bo góc
       của `ol-card` nằm bên trong host và không cắt nội dung, nên ảnh vuông góc
       sẽ thò ra hai góc trên.
+
+      `relative` để ổ khoá bên dưới neo vào đúng khung ảnh.
     -->
-    <div class="overflow-hidden rounded-t-lg bg-neutral-secondary">
-      <ol-aspect-ratio [ratio]="16 / 9">
-        @if (thumbnail(); as src) {
-          <img
-            class="transition-transform duration-200 group-hover:scale-105"
-            [src]="src"
-            alt=""
-            loading="lazy"
-            decoding="async"
-            (error)="onImageError()"
-          />
-        } @else {
-          <!--
-            Ô dự phòng: nền chuyển màu + MỘT icon sách chung cho mọi khoá.
+    <div class="relative overflow-hidden rounded-t-lg bg-neutral-secondary">
+      <!--
+        Lớp hạ tông đứng RIÊNG một khối, không gộp vào khung ngoài: `filter` ăn
+        xuống toàn bộ cây con, nên ổ khoá đặt chung khối đó sẽ bị `brightness-75`
+        dìm theo — đúng thứ đang phải nổi bật lên trên ảnh.
 
-            KHÔNG dùng icon môn ở đây (quyết 2026-12-11, người dùng): khoá học
-            không gắn môn, môn được phân biệt bằng chính ẢNH BÌA. Icon môn suy
-            ra từ `subjectId` nên khoá không có môn rơi hết về một hình chung
-            mà vẫn trông như một dấu hiệu phân loại — tức là nói sai.
+        Hạ tông CẢ khối chứ không chỉ `<img>`: đặt riêng trên ảnh thì khoá chưa
+        có ảnh bìa (ô dự phòng) là khoá duy nhất giữ nguyên màu tươi.
+      -->
+      <div [class]="coverClass()">
+        <ol-aspect-ratio [ratio]="16 / 9">
+          @if (thumbnail(); as src) {
+            <!--
+              Việc hạ tông do khối bọc bên ngoài lo; ở đây chỉ còn cú phóng to
+              khi rê chuột — thẻ khoá tắt nó đi vì đó là tín hiệu "mời vào".
+            -->
+            <img
+              [class]="thumbnailClass()"
+              [src]="src"
+              alt=""
+              loading="lazy"
+              decoding="async"
+              (error)="onImageError()"
+            />
+          } @else {
+            <!--
+              Ô dự phòng: nền chuyển màu + MỘT icon sách chung cho mọi khoá.
 
-            `alt=""` ở trên và `aria-hidden` ở đây vì tên khoá ngay dưới đã
-            nói đủ.
-          -->
-          <div
-            class="flex items-center justify-center bg-gradient-to-br from-brand-softer to-neutral-secondary text-fg-disabled"
-            aria-hidden="true"
+              KHÔNG dùng icon môn ở đây (quyết 2026-12-11, người dùng): khoá học
+              không gắn môn, môn được phân biệt bằng chính ẢNH BÌA. Icon môn suy
+              ra từ `subjectId` nên khoá không có môn rơi hết về một hình chung
+              mà vẫn trông như một dấu hiệu phân loại — tức là nói sai.
+
+              `alt=""` ở trên và `aria-hidden` ở đây vì tên khoá ngay dưới đã
+              nói đủ.
+            -->
+            <div
+              class="flex items-center justify-center bg-gradient-to-br from-brand-softer to-neutral-secondary text-fg-disabled"
+              aria-hidden="true"
+            >
+              <ol-icon name="solar:book-2-bold-duotone" size="xl" />
+            </div>
+          }
+        </ol-aspect-ratio>
+      </div>
+
+      <!--
+        Ổ KHOÁ GIỮA ẢNH — dấu hiệu nhìn thấy từ xa, trước cả khi đọc tên khoá.
+
+        Nằm NGOÀI khối hạ tông (anh em, không phải con) để `brightness-75` không
+        dìm luôn nó. Cũng KHÔNG phải con của `ol-aspect-ratio`: component đó ép
+        mọi con trực tiếp `h-full w-full` (biến thể `*:` của Tailwind) nên hai
+        con sẽ xếp chồng dọc và khung ảnh cao gấp đôi.
+
+        KHÔNG còn lớp phủ tối phủ kín khung như bản trước: `brightness-75` của
+        khối hạ tông đã kéo mọi ảnh về cùng một độ tối rồi, chồng thêm một lớp
+        nữa là tối hai lần.
+
+        Đĩa tròn sau icon là màu ĐẶC (`bg-dark-strong`), không phải đĩa trong
+        suốt `bg-overlay-backdrop` như bản trước: mười hai ảnh bìa đều có sẵn
+        một vòng tròn TRẮNG mang icon môn ngay chính giữa — đúng chỗ ổ khoá
+        đứng — nên đĩa trong suốt để lọt icon môn hiện lờ mờ sau ổ khoá, nhìn
+        rối và không ra dấu hiệu gì. Đĩa đặc che hẳn, ổ khoá đọc được trên mọi
+        ảnh.
+
+        `aria-hidden` vì `aria-label` của thẻ bọc đã mang chữ "chưa có gói" —
+        xem `ariaLabel()`.
+      -->
+      @if (locked()) {
+        <div class="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+          <span
+            class="flex size-10 items-center justify-center rounded-full bg-dark-strong text-white shadow-sm"
           >
-            <ol-icon name="solar:book-2-bold-duotone" size="xl" />
-          </div>
-        }
-      </ol-aspect-ratio>
+            <ol-icon name="lock" [size]="20" />
+          </span>
+        </div>
+      }
     </div>
 
     <!--
@@ -57,10 +145,14 @@
       BLOCK khi thêm dòng số bài học bên dưới, không được đổi sang `flex`.
     -->
     <div class="px-3 py-3">
-      <h3
-        class="line-clamp-2 min-h-12 text-base font-semibold leading-6 text-heading group-hover:text-brand"
-        [attr.title]="course().name"
-      >
+      <!--
+        Thẻ khoá hạ tên khoá từ `text-heading` xuống `text-body` và bỏ đổi màu
+        khi rê chuột: nhạt đi một bậc là phần "mờ nhạt" của cả thẻ, còn chữ
+        chuyển sang màu thương hiệu lúc rê chuột lại hứa một đường vào không có
+        thật. CHỈ hạ MỘT bậc, không xuống `text-fg-disabled`: tên khoá vẫn là
+        thứ người học phải đọc được để biết mình đang thiếu gói môn nào.
+      -->
+      <h3 [class]="titleClass()" [attr.title]="course().name">
         {{ course().name }}
       </h3>
 
@@ -73,7 +165,7 @@
         xem `ariaLabel()`.
       -->
       @if (lessonCountLabel(); as label) {
-        <p class="mt-1 flex items-center gap-1 text-xs text-body">
+        <p class="mt-1 flex items-center gap-1 text-xs text-body" [class.opacity-70]="locked()">
           <ol-icon name="solar:book-2-linear" [size]="14" class="shrink-0" aria-hidden="true" />
           {{ label }}
         </p>
@@ -102,11 +194,18 @@
           — ngôi sao VIỀN RỖNG. Muốn sao đặc thì phải gọi thẳng tên có hậu tố
           bộ như dưới đây.
 
-          `aria-hidden` vì `aria-label` của liên kết bao ngoài đã che hết chữ
-          bên trong thẻ; điểm số được ghép vào chính nhãn đó.
+          Thẻ khoá làm NHẠT dãy sao (`opacity-70`) chứ không bỏ hẳn: điểm đánh
+          giá là thứ giúp người học quyết có nên mua gói môn này hay không.
+
+          `aria-hidden` vì `aria-label` của thẻ bọc đã che hết chữ bên trong;
+          điểm số được ghép vào chính nhãn đó.
         -->
         @if (ratingScore()) {
-          <div class="flex shrink-0 items-center gap-0" aria-hidden="true">
+          <div
+            class="flex shrink-0 items-center gap-0"
+            [class.opacity-70]="locked()"
+            aria-hidden="true"
+          >
             @for (i of starSlots; track i) {
               <span [class]="i < ratingStars() ? 'text-fg-yellow' : 'text-fg-disabled'">
                 <ol-icon name="solar:star-bold" [size]="16" />
@@ -119,25 +218,43 @@
           CTA là <span>, KHÔNG phải `ol-button`. `ol-button` dựng ra thẻ <button>,
           mà <button> lồng trong <a> là HTML sai: trình duyệt tự gỡ nó ra khỏi
           liên kết khi dựng cây DOM, nên chính chỗ người ta bấm nhiều nhất lại là
-          chỗ DUY NHẤT trên thẻ không dẫn đi đâu.
+          chỗ DUY NHẤT trên thẻ không dẫn đi đâu. Ở nhánh khoá lý do còn nặng
+          hơn: <button> lồng trong <button> cũng sai y như vậy.
 
           Dãy lớp chép từ `ol-button` cỡ `xs` màu `brand` (h-7 · px-3 · text-xs ·
           icon 14px — xem `buttonClasses()` và `iconPx()` trong
           `button.component.ts`) để nút trông đúng như nút thật; `hover:` đổi
           thành `group-hover:` vì vùng rê chuột là cả thẻ.
 
+          Thẻ KHOÁ chuyển sang tông xám và thay mũi tên bằng ổ KHOÁ — xem
+          `ctaClass()`. Giữ NGUYÊN chiều cao, cỡ chữ và chữ "Vào học" để hai
+          loại thẻ không lệch bố cục.
+
+          Ổ khoá đứng TRƯỚC chữ, mũi tên thì đứng SAU: hai icon nói hai việc
+          ngược nhau. Mũi tên là nơi mắt dừng lại sau khi đọc xong ("đọc rồi thì
+          đi tiếp"); ổ khoá là điều kiện phải biết TRƯỚC khi đọc "Vào học", để
+          người học không mừng hụt rồi mới thấy mình không vào được.
+
           `shrink-0` chứ KHÔNG `grow` (quyết 2026-12-08, người dùng): cho nút nở
           hết chỗ trống thì ở thẻ 3 cột nó rộng 211px — gấp 2,4 lần cụm sao 88px
           bên cạnh, nhìn nặng một bên. Rộng tự nhiên (~87px) thì nút nép về mép
           phải nhờ `justify-between` của hàng.
         -->
-        <span
-          class="flex h-7 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-transparent bg-brand px-3 text-xs font-medium leading-none text-white shadow-xs transition-colors select-none group-hover:bg-brand-strong"
-        >
+        <span [class]="ctaClass()">
+          @if (locked()) {
+            <!--
+              Tên TRẦN `lock` (không có tiền tố bộ) để tra ra icon trong
+              `CORE_ICONS`: tên kiểu `solar:lock-*` kéo theo cả gói icon 30MB
+              của bộ đó và ổ khoá hiện trễ hơn phần còn lại của thẻ.
+            -->
+            <ol-icon name="lock" [size]="14" />
+          }
           Vào học
-          <ol-icon name="solar:arrow-right-linear" [size]="14" />
+          @if (!locked()) {
+            <ol-icon name="solar:arrow-right-linear" [size]="14" />
+          }
         </span>
       </div>
     </div>
   </ol-card>
-</a>
+</ng-template>

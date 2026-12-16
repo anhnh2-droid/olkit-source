@@ -29,6 +29,18 @@ const DURATION_BADGE_CLASS: Readonly<Record<number, string>> = {
  *
  * Tiêu đề giữ đúng BA dòng (`line-clamp-3` + `min-h`): thẻ cùng hàng cao bằng
  * nhau và nút thẳng hàng, dù tên đề dài ngắn khác nhau.
+ *
+ * ## Đề ĐÃ LÀM có hai nút, chia 1/3 — 2/3
+ *
+ * Quyết 2026-12-15 (người dùng): thẻ ở trạng thái "Xem kết quả" mang thêm nút
+ * "Làm lại" bên trái, rộng 1/3 hàng; "Xem kết quả" giữ 2/3 bên phải. Hai
+ * trạng thái còn lại ("Làm ngay", "Tiếp tục") vẫn một nút chiếm trọn bề ngang
+ * — chúng chỉ có MỘT việc làm tiếp.
+ *
+ * Thẻ KHÔNG tự làm lại mà phát `retry`: làm lại XOÁ kết quả lần trước
+ * (`TestSessionStore.start()` dựng phiên mới khi đề không ở trạng thái "Đang
+ * làm"), nên phải hỏi lại rồi mới đi — mà hộp xác nhận là việc của màn, không
+ * phải của 20 cái thẻ trong lưới. Xem `Tests`.
  */
 @Component({
   selector: 'app-test-card',
@@ -40,6 +52,16 @@ const DURATION_BADGE_CLASS: Readonly<Record<number, string>> = {
 export class TestCard {
   readonly test = input.required<TestItem>();
   readonly open = output<TestItem>();
+
+  /**
+   * Người học muốn LÀM LẠI một đề đã làm.
+   *
+   * Tách khỏi `open` chứ không gộp làm một rồi để màn ngoài đoán theo trạng
+   * thái: cùng một thẻ "Đã làm" giờ có hai nút, mà `open` vẫn phải nghĩa là
+   * "xem kết quả". Gộp lại thì màn ngoài không phân biệt nổi người học vừa
+   * bấm nút nào.
+   */
+  readonly retry = output<TestItem>();
 
   protected readonly view = computed(() => testStatusView(this.test().status));
   protected readonly durationClass = computed(
