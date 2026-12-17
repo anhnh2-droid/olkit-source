@@ -22,8 +22,30 @@ export const SELF_STUDY_ROUTES: Routes = [
     children: [
       /** Hub Tự học — chưa dựng. */
       { path: '', component: PlaceholderPage, data: { title: 'Tự học' } },
-      /** Menu con "Tự học" (sidebar code-demo): Tự luyện — chưa dựng. */
-      { path: 'practice', component: PlaceholderPage, data: { title: 'Tự luyện' } },
+      {
+        /**
+         * Tự luyện — danh sách gói tự luyện theo môn. CÙNG MOTIP với màn Bài
+         * giảng (đầu trang + danh sách khoá), khác thiết kế: nền sáng + ba ô
+         * số liệu, thẻ NGANG có thanh tiến độ. Xem lớp `Practice`.
+         *
+         * `hideTitle`: màn tự vẽ đầu trang (`app-practice-hero` có `h1` "Tự
+         * luyện") nên khối tiêu đề của khung phải tắt — để cả hai thì chữ "Tự
+         * luyện" hiện hai lần cách nhau 60px. `title` vẫn giữ vì breadcrumb
+         * đọc nó.
+         */
+        path: 'practice',
+        loadComponent: () => import('./pages/practice/practice').then((m) => m.Practice),
+        data: { title: 'Tự luyện', header: { hideTitle: true } },
+      },
+      /**
+       * Màn luyện của MỘT gói — chưa dựng. Khai ở đây để nút CTA trên thẻ
+       * (`PracticeCard.link`) dẫn tới một màn có thật trong khung: quy ước của
+       * module là không để trang trắng, chứ không phải tắt đường đi.
+       *
+       * Đứng SAU `practice` cho dễ đọc; hai đường dẫn khác số đoạn nên không
+       * đè nhau.
+       */
+      { path: 'practice/:courseId', component: PlaceholderPage, data: { title: 'Tự luyện' } },
       {
         path: 'lessons',
         loadComponent: () => import('./pages/lessons/lessons').then((m) => m.Lessons),
