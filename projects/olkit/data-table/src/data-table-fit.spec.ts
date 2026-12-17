@@ -1,0 +1,160 @@
+import { Component, signal } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { describe, expect, it } from 'vitest';
+import { OlDataTable, fitViewportHeight } from './data-table.component';
+import type { DataTableColumn, DataTableDensity } from './data-table.types';
+
+interface School {
+  id: number;
+  name: string;
+  city: string;
+}
+
+const ROWS: School[] = [
+  { id: 1, name: 'Trường THPT Chuyên Nguyễn Huệ – Phân hiệu Hà Đông', city: 'Hà Nội' },
+  { id: 2, name: 'Trường Tiểu học Kim Đồng', city: 'Hải Phòng' },
+];
+
+@Component({
+  imports: [OlDataTable],
+  template: `
+    <ol-data-table
+      ariaLabel="Trường"
+      [columns]="columns()"
+      [rows]="rows"
+      rowKey="id"
+      [paginated]="false"
+      [cardBreakpoint]="0"
+      [bordered]="bordered()"
+      [cellOverflow]="overflow()"
+      [density]="density()"
+      [height]="height()"
+    />
+  `,
+})
+class Host {
+  readonly rows = ROWS;
+  readonly columns = signal<DataTableColumn<School>[]>([
+    { key: 'name', label: 'Tên trường' },
+    { key: 'city', label: 'Tỉnh' },
+  ]);
+  readonly bordered = signal(true);
+  readonly overflow = signal<'wrap' | 'truncate'>('wrap');
+  readonly density = signal<DataTableDensity>('default');
+  readonly height = signal<number | null>(null);
+}
+
+async function render() {
+  const fixture = TestBed.createComponent(Host);
+  await fixture.whenStable();
+  const host = fixture.nativeElement as HTMLElement;
+  const box = () => host.querySelector('ol-data-table > div') as HTMLElement;
+  const cells = () => Array.from(host.querySelectorAll<HTMLElement>('tbody td'));
+  const update = async (fn: (h: Host) => void) => {
+    fn(fixture.componentInstance);
+    fixture.detectChanges();
+    await fixture.whenStable();
+  };
+  return { fixture, host, box, cells, update };
+}
+
+describe('fitViewportHeight — khung bảng chạm đáy khung nhìn', () => {
+  const desktop = { width: 1440, height: 900 };
+
+  it('cao = innerHeight − đỉnh − phần dưới khung', () => {
+    expect(fitViewportHeight(233, 17, desktop, 768, 360)).toBe(650);
+  });
+
+  it('hẹp hơn minWidth → null (cuộn cả trang)', () => {
+    expect(fitViewportHeight(233, 17, { width: 767, height: 900 }, 768, 360)).toBeNull();
+    expect(fitViewportHeight(233, 17, { width: 768, height: 900 }, 768, 360)).toBe(650);
+  });
+
+  it('không thấp hơn minHeight khi đầu trang cao', () => {
+    expect(fitViewportHeight(700, 17, { width: 1024, height: 768 }, 768, 360)).toBe(360);
+  });
+
+  it('làm tròn lên phần bị chiếm — đỉnh lẻ px không làm trang lòi 1px cuộn', () => {
+    expect(fitViewportHeight(232.6, 17, desktop, 768, 360)).toBe(650);
+  });
+});
+
+describe('OlDataTable — bordered, cellOverflow, mật độ gọn', () => {
+  it('bordered (mặc định) có viền + bo góc; [bordered]="false" bỏ cả hai, khung vẫn cắt góc', async () => {
+    const { box, update } = await render();
+    expect(box().className).toContain('border-default');
+    expect(box().className).toContain('rounded-base');
+    await update((h) => h.bordered.set(false));
+    expect(box().className).not.toContain('border-default');
+    expect(box().className).not.toContain('rounded-base');
+    expect(box().className).toContain('overflow-clip');
+  });
+
+  it('khung luôn antialiased (chữ mịn)', async () => {
+    const { box } = await render();
+    expect(box().className).toContain('antialiased');
+  });
+
+  it('wrap (mặc định) xuống dòng; truncate một dòng cắt "…"; cột wrap riêng thắng bảng', async () => {
+    const { cells, update } = await render();
+    expect(cells()[0].className).toContain('break-words');
+    expect(cells()[0].className).not.toContain('truncate');
+
+    await update((h) => h.overflow.set('truncate'));
+    expect(cells()[0].className).toContain('truncate');
+    expect(cells()[0].className).not.toContain('break-words');
+
+    await update((h) =>
+      h.columns.set([
+        { key: 'name', label: 'Tên trường', wrap: true },
+        { key: 'city', label: 'Tỉnh' },
+      ]),
+    );
+    expect(cells()[0].className).toContain('break-words');
+    expect(cells()[1].className).toContain('truncate');
+  });
+
+  it('truncate: rê chuột vào ô bị cắt gắn title = chữ đủ; ô không cắt thì không có title', async () => {
+    const { cells, update } = await render();
+    await update((h) => h.overflow.set('truncate'));
+    const [name, city] = cells();
+    // jsdom không dàn trang: giả lập ô tên bị tràn, ô tỉnh vừa.
+    Object.defineProperty(name, 'scrollWidth', { configurable: true, value: 400 });
+    Object.defineProperty(name, 'clientWidth', { configurable: true, value: 200 });
+    name.dispatchEvent(new Event('pointerenter'));
+    expect(name.getAttribute('title')).toBe(ROWS[0].name);
+
+    city.dispatchEvent(new Event('pointerenter'));
+    expect(city.hasAttribute('title')).toBe(false);
+  });
+
+  it('wrap: rê chuột không gắn title dù ô tràn', async () => {
+    const { cells } = await render();
+    const name = cells()[0];
+    Object.defineProperty(name, 'scrollWidth', { configurable: true, value: 400 });
+    Object.defineProperty(name, 'clientWidth', { configurable: true, value: 200 });
+    name.dispatchEvent(new Event('pointerenter'));
+    expect(name.hasAttribute('title')).toBe(false);
+  });
+
+  it('mật độ gọn: ô 12px hai bên, chữ 13px; mật độ thường giữ px-4 text-sm', async () => {
+    const { host, cells, update } = await render();
+    expect(cells()[0].className).toContain('px-4');
+    expect(cells()[0].className).toContain('text-sm');
+    await update((h) => h.density.set('compact'));
+    expect(cells()[0].className).toContain('px-3');
+    expect(cells()[0].className).toContain('text-[0.8125rem]');
+    const th = host.querySelector('thead th') as HTMLElement;
+    expect(th.className).toContain('px-3');
+  });
+
+  it('height có giá trị: khung cao đúng px, thân cuộn trong khung', async () => {
+    const { box, update } = await render();
+    expect(box().style.height).toBe('');
+    await update((h) => h.height.set(480));
+    expect(box().style.height).toBe('480px');
+    expect(box().querySelector('[data-ol-data-table-scroller]')?.className).toContain(
+      'overflow-auto',
+    );
+  });
+});
