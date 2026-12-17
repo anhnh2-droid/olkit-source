@@ -139,6 +139,36 @@ const CELL_PADDING: Record<DataTableDensity, string> = {
   compact: 'py-2.5',
 };
 
+/**
+ * Đệm ngang + cỡ chữ ô theo mật độ. Gọn: 12px hai bên, chữ 13px dòng 20px
+ * (như bảng Mantine của ds-admin: `fontSizes.sm` 13px) — hàng một dòng vẫn
+ * 40px nhưng cột sát hơn 8px/ô; trước đó gọn chỉ bớt đệm dọc, ô 16px hai bên
+ * để khoảng trắng giữa cột rộng như mật độ thường (đo cf-admin 1440, 16/12/2026).
+ */
+const CELL_INLINE: Record<DataTableDensity, string> = {
+  comfortable: 'px-4 text-sm',
+  default: 'px-4 text-sm',
+  compact: 'px-3 text-[0.8125rem] leading-5',
+};
+
+/**
+ * Chiều cao (px) để khung bảng chạm đáy khung nhìn khi `fitViewport`:
+ * `innerHeight − đỉnh khung (theo tài liệu) − phần nằm dưới khung` (viền thẻ,
+ * đệm layout, khối khác). `null` khi hẹp hơn `minWidth` — điện thoại cuộn cả
+ * trang. Làm tròn LÊN phần bị chiếm: đỉnh lẻ (240,6px) làm tròn xuống thì trang
+ * lòi 1px cuộn (đo cf-admin 16/12/2026).
+ */
+export function fitViewportHeight(
+  top: number,
+  below: number,
+  viewport: { width: number; height: number },
+  minWidth: number,
+  minHeight: number,
+): number | null {
+  if (viewport.width < minWidth) return null;
+  return Math.max(minHeight, viewport.height - Math.ceil(top + below));
+}
+
 const ALIGN_TEXT = { start: 'text-start', center: 'text-center', end: 'text-end' } as const;
 const ALIGN_FLEX = {
   start: 'justify-start',
@@ -245,6 +275,8 @@ interface HeaderCellView<T> {
 
 interface BodyCellView<T> {
   column: DataTableColumn<T>;
+  /** Ô một dòng cắt "…" (`cellOverflow` / `column.wrap`). */
+  truncate: boolean;
   tdClass: string;
   template: TemplateRef<DataTableCellContext> | null;
 }
@@ -417,6 +449,31 @@ export class OlDataTable<T = any> implements OnInit {
    * `ol-data-table { --ol-data-table-sticky-top: 64px; }`.
    */
   readonly height = input<number | null>(null);
+  /**
+   * Khung cao vừa khung nhìn (như `flex-1 min-h-0` của bảng ds-admin): bảng tự
+   * đo đỉnh khung và phần nằm dưới nó, đặt chiều cao để chạm đáy màn — thân
+   * cuộn trong khung, tiêu đề dính, phân trang luôn ở đáy. Đo lại khi trang
+   * đổi cao (thanh lọc, chip) hoặc đổi cỡ cửa sổ. `height` có giá trị thì thắng.
+   * Hẹp hơn `fitViewportMinWidth` thì theo nội dung (cuộn cả trang).
+   */
+  readonly fitViewport = input<boolean>(false);
+  /** Bề ngang khung nhìn tối thiểu để `fitViewport` có hiệu lực. */
+  readonly fitViewportMinWidth = input<number>(768);
+  /** `fitViewport` không thu khung thấp hơn mức này dù đầu trang cao. */
+  readonly fitViewportMinHeight = input<number>(360);
+  /**
+   * `false` = bỏ viền + bo góc của khung: bảng đặt sát mép trong một thẻ đã có
+   * viền (thanh điều khiển + bảng chung một khung) — không thì thành hai lớp
+   * viền và lộ góc bo của khung bảng ở hàng tiêu đề (gap G53 của cf-admin).
+   */
+  readonly bordered = input<boolean>(true);
+  /**
+   * Chữ dài trong ô: `'wrap'` xuống dòng (mặc định, như trước), `'truncate'`
+   * một dòng cắt "…", rê chuột hiện đủ qua `title` (chỉ khi thật sự bị cắt).
+   * Cột đặt `wrap` riêng thì thắng. Template ô tự dựng khối (`div`) cần tự
+   * gắn `truncate` / `min-w-0` cho dòng muốn cắt.
+   */
+  readonly cellOverflow = input<'wrap' | 'truncate'>('wrap');
   /** Mật độ hàng. View `'compact'` luôn vẽ mật độ gọn mà KHÔNG đổi model này. */
   readonly density = model<DataTableDensity>(DEFAULT_DENSITY);
   /**
@@ -499,6 +556,14 @@ export class OlDataTable<T = any> implements OnInit {
   protected readonly cardActionsTemplate = contentChild(OlDataTableCardActions);
 
   private readonly box = viewChild<ElementRef<HTMLElement>>('box');
+  /** Kết quả đo của `fitViewport`; `null` = chưa đo / hẹp / tắt. */
+  private readonly fitHeight = signal<number | null>(null);
+  /** Chiều cao khung thật sự vẽ: `height` của app, không có thì `fitViewport`. */
+  protected readonly resolvedHeight = computed(
+    () => this.height() ?? (this.fitViewport() ? this.fitHeight() : null),
+  );
+  /** DOM đã dựng (afterNextRender) — effect đo `fitViewport` chỉ chạy ở trình duyệt. */
+  private readonly rendered = signal(false);
   private readonly rowMenuComponent = viewChild(OlDataTableRowMenu);
 
   /** Bề rộng nội dung khung ngoài; 0 = chưa đo được (SSR, jsdom). */
@@ -615,7 +680,18 @@ export class OlDataTable<T = any> implements OnInit {
       });
     });
 
+    effect((onCleanup) => {
+      if (!this.rendered() || !this.fitViewport()) {
+        untracked(() => this.fitHeight.set(null));
+        return;
+      }
+      const minWidth = this.fitViewportMinWidth();
+      const minHeight = this.fitViewportMinHeight();
+      untracked(() => onCleanup(this.watchViewportFit(minWidth, minHeight)));
+    });
+
     afterNextRender(() => {
+      this.rendered.set(true);
       const element = this.box()?.nativeElement;
       if (!element) return;
       // Đo ĐỒNG BỘ trước khi chờ ResizeObserver: callback đầu của nó đến sau
@@ -633,6 +709,62 @@ export class OlDataTable<T = any> implements OnInit {
       observer.observe(element);
       this.destroyRef.onDestroy(() => observer.disconnect());
     });
+  }
+
+  /**
+   * Đo đỉnh khung + phần nằm dưới khung rồi đặt `fitHeight`. Theo dõi `body`
+   * (đầu trang, chip lọc đổi cao làm đỉnh khung dời) và cỡ cửa sổ. Đổi chiều cao
+   * khung không đổi đỉnh lẫn phần dưới nên không lặp vô hạn. Trả hàm gỡ.
+   */
+  private watchViewportFit(minWidth: number, minHeight: number): () => void {
+    const view = globalThis.window;
+    const doc = globalThis.document;
+    if (!view || !doc) return () => undefined;
+    let frame = 0;
+    const measure = (): void => {
+      view.cancelAnimationFrame(frame);
+      frame = view.requestAnimationFrame(() => {
+        const element = this.box()?.nativeElement;
+        if (!element) return;
+        const rect = element.getBoundingClientRect();
+        const below = doc.documentElement.scrollHeight - (rect.bottom + view.scrollY);
+        const next = fitViewportHeight(
+          rect.top + view.scrollY,
+          below,
+          { width: view.innerWidth, height: view.innerHeight },
+          minWidth,
+          minHeight,
+        );
+        if (next !== this.fitHeight()) this.fitHeight.set(next);
+      });
+    };
+    const Observer = globalThis.ResizeObserver;
+    const observer = Observer ? new Observer(measure) : null;
+    observer?.observe(doc.body);
+    view.addEventListener('resize', measure);
+    measure();
+    return () => {
+      view.cancelAnimationFrame(frame);
+      observer?.disconnect();
+      view.removeEventListener('resize', measure);
+    };
+  }
+
+  /**
+   * `cellOverflow: 'truncate'`: gắn `title` = chữ đầy đủ khi rê chuột vào ô
+   * đang bị cắt (ô hoặc phần tử con tràn ngang), gỡ khi không cắt — tooltip
+   * trình duyệt chỉ hiện lúc cần, không lặp lại chữ đang đọc được.
+   */
+  protected onCellPointerEnter(event: Event, truncated: boolean): void {
+    if (!truncated) return;
+    const cell = event.currentTarget as HTMLElement | null;
+    if (!cell) return;
+    const overflowing = [cell, ...Array.from(cell.querySelectorAll<HTMLElement>('*'))].some(
+      (node) => node.scrollWidth > node.clientWidth + 1,
+    );
+    const text = (cell.textContent ?? '').replace(/\s+/g, ' ').trim();
+    if (overflowing && text) cell.setAttribute('title', text);
+    else cell.removeAttribute('title');
   }
 
   /** Theo dõi `(pointer: coarse)`; không có `matchMedia` (SSR, jsdom cũ) thì coi là có chuột. */
@@ -941,14 +1073,15 @@ export class OlDataTable<T = any> implements OnInit {
     const filterTemplates = new Map(this.filterTemplates().map((t) => [t.key(), t.template]));
     const filters = this.filters() ?? {};
     const options = this.filterOptions();
-    const headerPadding = this.effectiveDensity() === 'compact' ? 'py-2' : 'py-3';
+    const compact = this.effectiveDensity() === 'compact';
+    const headerPadding = compact ? 'px-3 py-2' : 'px-4 py-3';
 
     return this.visibleColumns().map((column) => {
       const align = column.align ?? 'start';
       const sortable = !!column.sortKey;
       const direction = sortable && sort && sort.key === column.sortKey ? sort.direction : null;
       const thClass = [
-        'sticky z-raised bg-brand-softer px-4 align-middle',
+        'sticky z-raised bg-brand-softer align-middle',
         'text-xs font-semibold uppercase tracking-wide text-body',
         'shadow-[inset_0_-1px_0_var(--color-default)]',
         headerPadding,
@@ -1045,7 +1178,7 @@ export class OlDataTable<T = any> implements OnInit {
    * Tailwind: app dùng thư viện không phải quét mã nguồn thư viện mới có lớp.
    */
   protected readonly stickyTop = computed(() =>
-    this.height() != null || this.measuredHorizontalScroll()
+    this.resolvedHeight() != null || this.measuredHorizontalScroll()
       ? '0px'
       : 'var(--ol-data-table-sticky-top, 0px)',
   );
@@ -1074,22 +1207,30 @@ export class OlDataTable<T = any> implements OnInit {
 
   protected readonly bodyCells = computed<BodyCellView<T>[]>(() => {
     const padding = this.cellPadding();
+    const inline = CELL_INLINE[this.effectiveDensity()] ?? CELL_INLINE.default;
+    const truncateAll = this.cellOverflow() === 'truncate';
     const templates = new Map(this.cellTemplates().map((t) => [t.key(), t.template]));
-    return this.visibleColumns().map((column) => ({
-      column,
-      tdClass: [
-        'px-4 align-middle text-sm text-body break-words',
-        padding,
-        ALIGN_TEXT[column.align ?? 'start'],
-        column.cellClass ?? '',
-      ].join(' '),
-      template: templates.get(column.key) ?? null,
-    }));
+    return this.visibleColumns().map((column) => {
+      const truncate = column.wrap == null ? truncateAll : !column.wrap;
+      return {
+        column,
+        truncate,
+        tdClass: [
+          'align-middle text-body',
+          truncate ? 'truncate' : 'break-words',
+          inline,
+          padding,
+          ALIGN_TEXT[column.align ?? 'start'],
+          column.cellClass ?? '',
+        ].join(' '),
+        template: templates.get(column.key) ?? null,
+      };
+    });
   });
 
   protected readonly indexCellClass = computed(
     () =>
-      `px-2 text-center align-middle text-sm tabular-nums text-body-subtle ${this.cellPadding()}`,
+      `px-2 text-center align-middle tabular-nums text-body-subtle ${this.effectiveDensity() === 'compact' ? 'text-[0.8125rem] leading-5' : 'text-sm'} ${this.cellPadding()}`,
   );
 
   // ---- Dòng ----
@@ -1186,6 +1327,7 @@ export class OlDataTable<T = any> implements OnInit {
       if (role === 'hide') continue;
       (groups[role] ?? groups.meta).push({
         column,
+        truncate: false,
         tdClass: '',
         template: templates.get(column.key) ?? null,
       });
@@ -1890,7 +2032,7 @@ export class OlDataTable<T = any> implements OnInit {
    * `overflow-x: auto` (khi đó `thead` chỉ dính trong khung, giới hạn của CSS).
    */
   protected readonly scrollerClass = computed(() => {
-    if (this.height() != null) return 'relative min-h-0 flex-1 overflow-auto';
+    if (this.resolvedHeight() != null) return 'relative min-h-0 flex-1 overflow-auto';
     // Thẻ không bao giờ rộng hơn khối: không cần khung cuộn ngang (trước gói
     // 2d, bảng trên điện thoại hết cột tự ẩn được thì cuộn ngang).
     if (this.isCardView()) return 'relative overflow-x-clip';
@@ -1903,8 +2045,17 @@ export class OlDataTable<T = any> implements OnInit {
    */
   protected readonly boxClass = computed(
     () =>
-      'flex w-full min-w-0 flex-col overflow-clip rounded-base border border-default bg-neutral-primary' +
-      (this.height() != null ? '' : ' h-auto'),
+      // `antialiased`: chữ mịn trên macOS (subpixel làm chữ 13px đậm và nhoè).
+      'flex w-full min-w-0 flex-col overflow-clip bg-neutral-primary antialiased' +
+      (this.bordered() ? ' rounded-base border border-default' : '') +
+      (this.resolvedHeight() != null ? '' : ' h-auto'),
+  );
+
+  /** Chân phân trang: mật độ gọn bớt đệm (12px ngang, 8px dọc) cho cân thân bảng. */
+  protected readonly footerClass = computed(
+    () =>
+      'flex shrink-0 items-center border-t border-default bg-neutral-primary [&_ol-pagination_div]:flex-wrap ' +
+      (this.effectiveDensity() === 'compact' ? 'px-3 py-2' : 'px-4 py-3'),
   );
 
   protected readonly showFooter = computed(

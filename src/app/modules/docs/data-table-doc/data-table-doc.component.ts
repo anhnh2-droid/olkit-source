@@ -984,10 +984,45 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
         'px: khung cao cố định, thân cuộn dọc, tiêu đề dính đầu, chân dính đáy. null = theo nội dung, tiêu đề dính theo trang cách mép trên var(--ol-data-table-sticky-top, 0px).',
     },
     {
+      name: 'fitViewport',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Khung cao vừa khung nhìn: bảng đo đỉnh khung và phần nằm dưới nó, đặt chiều cao để chạm đáy màn — thân cuộn trong khung, tiêu đề dính, phân trang luôn ở đáy. Đo lại khi trang đổi cao hoặc đổi cỡ cửa sổ. height có giá trị thì thắng.',
+    },
+    {
+      name: 'fitViewportMinWidth',
+      type: 'number',
+      default: '768',
+      description:
+        'Khung nhìn hẹp hơn mức này thì fitViewport không áp — bảng theo nội dung, cuộn cả trang (điện thoại).',
+    },
+    {
+      name: 'fitViewportMinHeight',
+      type: 'number',
+      default: '360',
+      description: 'fitViewport không thu khung thấp hơn mức này (px) dù đầu trang cao.',
+    },
+    {
+      name: 'bordered',
+      type: 'boolean',
+      default: 'true',
+      description:
+        'false = bỏ viền + bo góc của khung, cho bảng đặt sát mép trong một thẻ đã có viền (thanh điều khiển + bảng chung khung) — tránh hai lớp viền và góc bo lộ ở hàng tiêu đề.',
+    },
+    {
+      name: 'cellOverflow',
+      type: "'wrap' | 'truncate'",
+      default: "'wrap'",
+      description:
+        "'wrap' chữ dài xuống dòng. 'truncate' một dòng cắt \"…\", rê chuột hiện đủ qua title (chỉ khi thật sự bị cắt). Cột đặt wrap riêng thì thắng; template ô tự dựng khối cần tự gắn truncate / min-w-0.",
+    },
+    {
       name: 'density',
       type: "model<'comfortable' | 'default' | 'compact'>",
       default: "'default'",
-      description: 'Chiều cao hàng 56 / 48 / 40px (đệm py-4.5 / py-3.5 / py-2.5 + dòng chữ 20px).',
+      description:
+        'Chiều cao hàng 56 / 48 / 40px (đệm py-4.5 / py-3.5 / py-2.5 + dòng chữ 20px). Gọn còn bớt đệm ngang (px-3) và chữ 13px, chân phân trang px-3 py-2.',
     },
     {
       name: 'view',
@@ -1324,6 +1359,13 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       type: 'string',
       default: '—',
       description: 'Lớp thêm cho ô dữ liệu <td> (không áp lên thẻ).',
+    },
+    {
+      name: 'wrap',
+      type: 'boolean',
+      default: '—',
+      description:
+        'Ghi đè cellOverflow của bảng cho cột này: true xuống dòng, false một dòng cắt "…". Bỏ trống = theo bảng.',
     },
   ];
 

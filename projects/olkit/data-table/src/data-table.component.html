@@ -1,4 +1,4 @@
-<div #box [class]="boxClass()" [style.height.px]="height()">
+<div #box [class]="boxClass()" [style.height.px]="resolvedHeight()">
   <div [class]="scrollerClass()" data-ol-data-table-scroller>
     @if (isCardView()) {
       <ng-container *ngTemplateOutlet="cardList" />
@@ -134,7 +134,10 @@
                     <td [class]="indexCellClass()">{{ view.number }}</td>
                   }
                   @for (cell of bodyCells(); track cell.column.key) {
-                    <td [class]="cell.tdClass">
+                    <td
+                      [class]="cell.tdClass"
+                      (pointerenter)="onCellPointerEnter($event, cell.truncate)"
+                    >
                       @if (cell.template) {
                         <ng-container
                           *ngTemplateOutlet="
@@ -310,10 +313,7 @@
   }
 
   @if (showFooter()) {
-    <div
-      class="flex shrink-0 items-center border-t border-default bg-neutral-primary px-4 py-3 [&_ol-pagination_div]:flex-wrap"
-      data-ol-data-table-footer
-    >
+    <div [class]="footerClass()" data-ol-data-table-footer>
       <ol-pagination
         [type]="paginationType()"
         [withDropdown]="true"
