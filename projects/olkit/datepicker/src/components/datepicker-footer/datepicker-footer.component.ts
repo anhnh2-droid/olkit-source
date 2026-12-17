@@ -33,9 +33,9 @@ export class OlDatepickerFooter {
       return `${startStr} - ${endStr} (${diffDays} ngày)`;
     } else if (start) {
       const startStr = formatDate(start, 'DD/MM/YYYY');
-      return `${startStr} → Chọn ngày kết thúc${this.limitText() ? ` - ${this.limitText()}` : ''}`;
+      return `${startStr} → Chọn ngày kết thúc${this.limitText() ? ` (${this.limitText()})` : ''}`;
     }
-    return `Chưa chọn dải ngày${this.limitText() ? ` - ${this.limitText()}` : ''}`;
+    return `Chưa chọn dải ngày${this.limitText() ? ` (${this.limitText()})` : ''}`;
   });
 
   readonly canApply = computed(() => {
