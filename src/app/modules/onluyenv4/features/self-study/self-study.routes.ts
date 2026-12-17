@@ -100,13 +100,20 @@ export const SELF_STUDY_ROUTES: Routes = [
           header: { variant: 'none', chrome: 'exam' },
         },
       },
+      /**
+       * `hideTitle`: màn tự vẽ đầu trang (`app-test-hero` có `h1` "Đề thi sát
+       * cấu trúc") nên khối tiêu đề của khung phải tắt — để cả hai thì tiêu đề
+       * hiện hai lần. Breadcrumb vẫn giữ (khung dựng từ menu, không theo cờ này).
+       */
       {
         path: 'tests',
         loadComponent: () => import('./pages/tests/tests').then((m) => m.Tests),
+        data: { header: { hideTitle: true } },
       },
       {
         path: 'tests/:subjectId',
         loadComponent: () => import('./pages/tests/tests').then((m) => m.Tests),
+        data: { header: { hideTitle: true } },
       },
     ],
   },
