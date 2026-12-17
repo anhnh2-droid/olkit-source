@@ -314,8 +314,10 @@ export const ONLUYENV4_ROUTES: Routes = [
           {
             path: 'admin-reports',
             canMatch: [roleGuard(['admin'])],
-            component: PlaceholderPage,
-            data: { title: 'Báo cáo thống kê' },
+            loadChildren: () =>
+              import('./features/admin-reports/admin-reports.routes').then(
+                (m) => m.ADMIN_REPORTS_ROUTES,
+              ),
           },
           // ── Quản trị trường — 5 nhóm, menu con tới 3 cấp (`menu-school-admin.ts`)
           {
@@ -393,6 +395,15 @@ export const ONLUYENV4_ROUTES: Routes = [
             loadChildren: () =>
               import('./features/lms-report/lms-report.routes').then((m) => m.LMS_REPORT_ROUTES),
           },
+          /**
+           * Hai màn này DÙNG CHUNG với Ban giám hiệu (người dùng chốt
+           * 2026-12-17): `course-report` ≡ `/onluyenv4/admin-reports/elearning-detail`,
+           * `document-report` ≡ `/onluyenv4/admin-reports/material-detail`.
+           * Cùng báo cáo, khác vai người xem.
+           *
+           * Khi dựng thật: MỘT component, bốn route cùng trỏ vào nó. Hai URL
+           * giữ nguyên vì `canMatch` chặn theo vai, mỗi vai vào khu của mình.
+           */
           {
             path: 'course-report',
             canMatch: [roleGuard(['school-admin'])],

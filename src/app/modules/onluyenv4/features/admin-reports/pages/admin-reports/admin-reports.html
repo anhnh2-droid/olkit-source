@@ -1,0 +1,45 @@
+<!--
+  Khung rộng tối đa 1280px, căn giữa — mục lục xếp bốn cột ở màn rộng, hẹp hơn
+  thế thì mỗi thẻ chỉ còn ~240px và tên báo cáo dài nhất vỡ làm bốn dòng.
+
+  Ngưỡng lưới đo theo bề ngang KHỐI (`@container`), không theo cửa sổ: ở 768px
+  menu trái của khung vừa hiện nên cột nội dung hẹp ĐI trong khi cửa sổ thì
+  rộng ra — đo theo cửa sổ sẽ ra bốn cột trong một khoảng chỉ đủ chỗ cho hai.
+-->
+<div class="@container mx-auto flex w-full max-w-7xl flex-col gap-8">
+  @for (group of groups; track group.id) {
+    <!--
+      Mỗi nhóm là một `<section>` có `aria-labelledby` trỏ vào `<h2>` của chính
+      nó: trình đọc màn hình nhờ đó đọc được "vùng Báo cáo lớp học trực tuyến,
+      4 mục" thay vì một dãy 12 liên kết không phân nhóm — mà phân nhóm chính
+      là thứ duy nhất phân biệt hai thẻ cùng tên "Báo cáo tổng quan".
+    -->
+    <section [attr.aria-labelledby]="group.id + '-heading'">
+      <h2 [id]="group.id + '-heading'" class="text-base font-bold text-heading">
+        {{ group.title }}
+      </h2>
+      <p class="mt-1 text-sm text-body-subtle">{{ group.description }}</p>
+
+      <!--
+        1 → 2 → 4 cột. KHÔNG có nấc 3 cột: cả ba nhóm đều đúng 4 thẻ, nên ở ba
+        cột hàng thứ hai chỉ còn một thẻ lẻ nằm trơ bên trái.
+
+        `items-stretch` (mặc định của grid) cộng `h-full` ở thẻ giữ bốn thẻ
+        cùng hàng thẳng chân nhau dù mô tả dài ngắn khác nhau.
+      -->
+      <ul class="mt-4 grid grid-cols-1 gap-4 @[520px]:grid-cols-2 @[900px]:grid-cols-4">
+        @for (card of group.cards; track card.id) {
+          <!--
+            `class="block h-full"` đặt trên THẺ HOST: host của một component
+            Angular mặc định là `inline`, mà `h-full` bên trong một hộp inline
+            không có chiều cao nào để bám vào — thiếu dòng này thì bốn thẻ cùng
+            hàng co lại vừa nội dung và lệch chân nhau.
+          -->
+          <li>
+            <app-report-card class="block h-full" [card]="card" />
+          </li>
+        }
+      </ul>
+    </section>
+  }
+</div>

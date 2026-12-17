@@ -1,0 +1,67 @@
+<!--
+  Cả thẻ là MỘT liên kết — xem chú thích lớp `ReportCard`.
+
+  `block h-full` để thẻ cao bằng ô lưới: mô tả dài ngắn khác nhau, không kéo
+  cao thì bốn thẻ cùng hàng lệch chân nhau.
+
+  Vòng tiêu điểm đặt ở thẻ `<a>` chứ không ở `ol-card`: `ol-card` không nhận
+  tiêu điểm, nên vòng vẽ trên nó sẽ không bao giờ hiện.
+-->
+<a
+  [routerLink]="link()"
+  class="group block h-full rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+>
+  <!--
+    `interactive` bật: viền sáng màu thương hiệu + bóng nổi khi rê chuột — đây
+    là một ô chọn, nên phải nói ra điều đó.
+
+    KHÔNG ghi đè viền. Bản trước vá nét đứt bằng `[&>div]:border-dashed` theo
+    ảnh thiết kế; bỏ đi 2026-12-17 để thẻ dùng đúng viền liền `border-default`
+    như mọi thẻ bấm được khác của module — xem chú thích lớp `ReportCard`.
+
+    `[&>div]:h-full` thì vẫn cần: `h-full` ở host không chuyền xuống thẻ `<div>`
+    bên trong `ol-card`, nên thiếu nó thì khung viền chỉ cao bằng nội dung và
+    bốn thẻ cùng hàng lệch chân nhau.
+  -->
+  <ol-card
+    class="block h-full [&>div]:h-full"
+    padding="lg"
+    rounded="lg"
+    shadow="none"
+    [interactive]="true"
+  >
+    <!--
+      Nội dung căn GIỮA theo chiều ngang, xếp dọc — icon trên, tên giữa, mô tả
+      dưới, đúng bố cục thiết kế.
+
+      `justify-start` ghi rõ dù đã là mặc định của `flex-col`: ruột `ol-card`
+      là `justify-between`, và `h-full` ở trên khiến ruột đó cao hơn nội dung ở
+      những thẻ mô tả ngắn — không ghi đè thì tên và mô tả bị đẩy xa nhau ra
+      hai đầu thẻ.
+    -->
+    <div class="flex h-full flex-col items-center justify-start text-center">
+      <ol-icon-shape [icon]="card().icon" type="square" color="brand" size="lg" />
+
+      <!--
+        Tên báo cáo. `text-heading` + `group-hover:text-brand` — ĐÚNG bộ lớp
+        tiêu đề thẻ của module (`app-practice-card`, thẻ công cụ AI ở trang chủ
+        giáo viên). Ảnh thiết kế vẽ tên thẻ màu thương hiệu ngay cả khi không rê
+        chuột; đổi lại 2026-12-17 cùng lúc với viền: xanh thường trực là tín
+        hiệu "đang trỏ tới" trong phần còn lại của sản phẩm, dùng cho trạng thái
+        nghỉ thì nó hết nói được điều gì. Ô icon vẫn tông thương hiệu nên thẻ
+        không mất điểm nhấn.
+
+        KHÔNG `line-clamp`: tên dài nhất của màn ("Báo cáo tổng quan bài giảng
+        số - học liệu số") cần trọn hai dòng ở cột hẹp, và cắt mất đuôi thì hai
+        thẻ "Báo cáo chi tiết bài giảng số" / "… học liệu số" đọc ra giống hệt
+        nhau.
+      -->
+      <h3 class="mt-3 text-sm font-semibold text-heading group-hover:text-brand">
+        {{ card().title }}
+      </h3>
+      @if (card().description) {
+        <p class="mt-2 text-sm text-body-subtle">{{ card().description }}</p>
+      }
+    </div>
+  </ol-card>
+</a>
