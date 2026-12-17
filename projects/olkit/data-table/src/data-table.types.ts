@@ -56,6 +56,11 @@ export interface DataTableColumn<T = any> {
   card?: DataTableCardRole;
   headerClass?: string;
   cellClass?: string;
+  /**
+   * Ghi đè `cellOverflow` của bảng cho cột này: `true` xuống dòng, `false` một
+   * dòng cắt "…". Bỏ trống = theo bảng.
+   */
+  wrap?: boolean;
 }
 
 export interface DataTableMenuItem {
