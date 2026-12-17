@@ -9,6 +9,13 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ## Chưa phát hành
 
+### Đã sửa
+
+- Build gói không còn vỡ vì TS2308 (`matchesSearch` vừa ở `@edmicro/olkit/core`
+  vừa ở `@edmicro/olkit/data-table`): hàm lọc dòng nội bộ của bảng đổi tên thành
+  `matchesRowSearch` và không export; spec `data-table-entry.spec.ts` chặn entry
+  bảng export tên trùng `core`.
+
 ### Thêm mới
 
 **`ol-data-table` — bảng gọn, cao vừa màn, chữ mịn.** Mọi mặc định cũ giữ nguyên

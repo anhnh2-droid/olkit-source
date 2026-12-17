@@ -86,7 +86,7 @@ export function rowSearchText<T>(
  * So sau khi chuẩn hoá cả hai phía (`normalizeSearchText`) — "nguyen" khớp
  * "Nguyễn", "duong" khớp "Đường". `query` rỗng/toàn khoảng trắng → luôn khớp.
  */
-export function matchesSearch<T>(
+export function matchesRowSearch<T>(
   row: T,
   columns: readonly DataTableColumn<T>[],
   query: string,
@@ -226,7 +226,7 @@ export function filterRows<T>(
   cache?: WeakMap<object, string>,
 ): T[] {
   return rows.filter(
-    (row) => matchesSearch(row, columns, search, cache) && matchesFilters(row, columns, filters),
+    (row) => matchesRowSearch(row, columns, search, cache) && matchesFilters(row, columns, filters),
   );
 }
 

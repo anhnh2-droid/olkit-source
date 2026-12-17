@@ -3,7 +3,7 @@ import {
   distinctColumnValues,
   filterRows,
   matchesFilters,
-  matchesSearch,
+  matchesRowSearch,
   normalizeSearchText,
   pageCountOf,
   paginate,
@@ -53,7 +53,7 @@ describe('normalizeSearchText', () => {
   it('Ð/ð (Eth, U+00D0/U+00F0 — trông như Đ) cũng thành d', () => {
     expect(normalizeSearchText('\u00D0ức')).toBe('duc');
     expect(normalizeSearchText('\u00F0ường')).toBe('duong');
-    expect(matchesSearch(person(1, '\u00D0ức'), [NAME], 'duc')).toBe(true);
+    expect(matchesRowSearch(person(1, '\u00D0ức'), [NAME], 'duc')).toBe(true);
   });
 
   it('chuỗi đã dựng sẵn (NFC) và tách sẵn (NFD) cho cùng kết quả', () => {
@@ -61,38 +61,38 @@ describe('normalizeSearchText', () => {
   });
 });
 
-describe('matchesSearch', () => {
+describe('matchesRowSearch', () => {
   const columns = [NAME, CLASS, TAGS, EMAIL];
 
   it('"duong" khớp "Đường", "nguyen" khớp "Nguyễn" (và ngược lại)', () => {
-    expect(matchesSearch(person(1, 'Lê Đường'), columns, 'duong')).toBe(true);
-    expect(matchesSearch(person(1, 'Nguyễn An'), columns, 'nguyen')).toBe(true);
-    expect(matchesSearch(person(1, 'nguyen an'), columns, 'Nguyễn')).toBe(true);
-    expect(matchesSearch(person(1, 'Nguyễn An'), columns, 'NGUYEN  an')).toBe(true);
-    expect(matchesSearch(person(1, 'Trần Bình'), columns, 'nguyen')).toBe(false);
+    expect(matchesRowSearch(person(1, 'Lê Đường'), columns, 'duong')).toBe(true);
+    expect(matchesRowSearch(person(1, 'Nguyễn An'), columns, 'nguyen')).toBe(true);
+    expect(matchesRowSearch(person(1, 'nguyen an'), columns, 'Nguyễn')).toBe(true);
+    expect(matchesRowSearch(person(1, 'Nguyễn An'), columns, 'NGUYEN  an')).toBe(true);
+    expect(matchesRowSearch(person(1, 'Trần Bình'), columns, 'nguyen')).toBe(false);
   });
 
   it('query rỗng / toàn khoảng trắng → luôn khớp', () => {
-    expect(matchesSearch(person(1, 'A'), columns, '')).toBe(true);
-    expect(matchesSearch(person(1, 'A'), columns, '   ')).toBe(true);
+    expect(matchesRowSearch(person(1, 'A'), columns, '')).toBe(true);
+    expect(matchesRowSearch(person(1, 'A'), columns, '   ')).toBe(true);
   });
 
   it('bỏ qua cột searchable: false; dùng value() nếu có; mảng nối lại', () => {
     const row = person(1, 'An', { email: 'an@truong.vn', tags: ['Đội tuyển', 'Toán'] });
-    expect(matchesSearch(row, columns, 'truong.vn')).toBe(false);
-    expect(matchesSearch(row, columns, 'doi tuyen')).toBe(true);
-    expect(matchesSearch(row, columns, 'toan')).toBe(true);
+    expect(matchesRowSearch(row, columns, 'truong.vn')).toBe(false);
+    expect(matchesRowSearch(row, columns, 'doi tuyen')).toBe(true);
+    expect(matchesRowSearch(row, columns, 'toan')).toBe(true);
     const derived: DataTableColumn<Person> = {
       key: 'x',
       label: 'X',
       value: (r) => `Mã ${r.id}`,
     };
-    expect(matchesSearch(row, [derived], 'ma 1')).toBe(true);
+    expect(matchesRowSearch(row, [derived], 'ma 1')).toBe(true);
   });
 
   it('số tìm được, null không lỗi', () => {
-    expect(matchesSearch(person(1, 'An', { score: 8.5 }), [SCORE], '8.5')).toBe(true);
-    expect(matchesSearch(person(1, 'An', { score: null }), [SCORE], '8')).toBe(false);
+    expect(matchesRowSearch(person(1, 'An', { score: 8.5 }), [SCORE], '8.5')).toBe(true);
+    expect(matchesRowSearch(person(1, 'An', { score: null }), [SCORE], '8')).toBe(false);
   });
 });
 
@@ -319,7 +319,7 @@ describe('filterRows / sortBy', () => {
   it('chuỗi tìm của dòng: chỉ cột searchable, từ khoá không khớp nối qua hai cột', () => {
     const row = person(1, 'Nguyễn An', { className: 'Bình', email: 'x@y.vn' });
     expect(rowSearchText(row, [NAME, CLASS, EMAIL])).toBe('nguyen an\nbinh');
-    expect(matchesSearch(row, [NAME, CLASS], 'an binh')).toBe(false);
+    expect(matchesRowSearch(row, [NAME, CLASS], 'an binh')).toBe(false);
   });
 });
 
