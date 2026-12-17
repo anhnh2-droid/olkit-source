@@ -6,12 +6,12 @@
     <!-- Range Summary Indicator -->
     <div class="flex items-center gap-1.5 text-xs text-body w-full sm:w-auto">
       <div
-        class="w-2 h-2 rounded-full"
+        class="w-2 h-2 mt-1 shrink-0 rounded-full"
         [class.bg-success-surface]="canApply()"
         [class.bg-warning-strong]="!canApply() && state.rangeStart()"
         [class.bg-neutral-quaternary]="!state.rangeStart()"
       ></div>
-      <span class="font-medium truncate select-none">{{ rangeSummaryText() }}</span>
+      <span class="font-medium min-w-0 wrap-break-word select-none">{{ rangeSummaryText() }}</span>
     </div>
 
     <!-- Actions -->
