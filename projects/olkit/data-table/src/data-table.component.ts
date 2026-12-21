@@ -474,6 +474,11 @@ export class OlDataTable<T = any> implements OnInit {
    * gắn `truncate` / `min-w-0` cho dòng muốn cắt.
    */
   readonly cellOverflow = input<'wrap' | 'truncate'>('wrap');
+  readonly columnsResizable = input<boolean>(false);
+  readonly striped = input<boolean>(false);
+  readonly cellBorder = input<boolean>(false);
+  readonly stickyActions = input<boolean>(false);
+  private readonly resizedWidths = signal<Record<string, number>>({});
   /** Mật độ hàng. View `'compact'` luôn vẽ mật độ gọn mà KHÔNG đổi model này. */
   readonly density = model<DataTableDensity>(DEFAULT_DENSITY);
   /**
@@ -760,11 +765,41 @@ export class OlDataTable<T = any> implements OnInit {
     const cell = event.currentTarget as HTMLElement | null;
     if (!cell) return;
     const overflowing = [cell, ...Array.from(cell.querySelectorAll<HTMLElement>('*'))].some(
-      (node) => node.scrollWidth > node.clientWidth + 1,
+      (node) => node.scrollWidth > node.clientWidth + 1 || node.scrollHeight > node.clientHeight + 1,
     );
     const text = (cell.textContent ?? '').replace(/\s+/g, ' ').trim();
     if (overflowing && text) cell.setAttribute('title', text);
     else cell.removeAttribute('title');
+  }
+
+  protected onResizeStart(event: PointerEvent, key: string, currentWidth: number | null): void {
+    event.preventDefault();
+    event.stopPropagation();
+    const th = (event.currentTarget as HTMLElement | null)?.closest('th');
+    const doc = th?.ownerDocument;
+    if (!doc) return;
+    const startW = currentWidth ?? th?.getBoundingClientRect().width ?? 140;
+    const startX = event.clientX;
+    const onMove = (e: PointerEvent) => {
+      const next = Math.max(64, Math.round(startW + (e.clientX - startX)));
+      this.resizedWidths.update((cur) => ({ ...cur, [key]: next }));
+    };
+    const onUp = () => {
+      doc.removeEventListener('pointermove', onMove);
+      doc.removeEventListener('pointerup', onUp);
+    };
+    doc.addEventListener('pointermove', onMove);
+    doc.addEventListener('pointerup', onUp);
+  }
+
+  protected onResizeReset(event: Event, key: string): void {
+    event.preventDefault();
+    event.stopPropagation();
+    this.resizedWidths.update((cur) => {
+      const next = { ...cur };
+      delete next[key];
+      return next;
+    });
   }
 
   /** Theo dõi `(pointer: coarse)`; không có `matchMedia` (SSR, jsdom cũ) thì coi là có chuột. */
@@ -1097,10 +1132,15 @@ export class OlDataTable<T = any> implements OnInit {
         ALIGN_FLEX[align],
         direction ? 'text-heading' : '',
       ].join(' ');
+      const resized = this.resizedWidths()[column.key];
       return {
         column,
-        width: widths[column.key] ?? null,
-        thClass,
+        width: resized ?? widths[column.key] ?? null,
+        thClass: [
+          thClass,
+          this.columnsResizable() ? 'relative select-none' : '',
+          this.cellBorder() ? 'border-e border-default-subtle last:border-e-0' : '',
+        ].join(' '),
         buttonClass,
         sortable,
         direction,
@@ -1210,14 +1250,17 @@ export class OlDataTable<T = any> implements OnInit {
     const inline = CELL_INLINE[this.effectiveDensity()] ?? CELL_INLINE.default;
     const truncateAll = this.cellOverflow() === 'truncate';
     const templates = new Map(this.cellTemplates().map((t) => [t.key(), t.template]));
+    const bordered = this.cellBorder();
     return this.visibleColumns().map((column) => {
-      const truncate = column.wrap == null ? truncateAll : !column.wrap;
+      const clamp2 = column.maxLines === 2;
+      const truncate = column.maxLines === 1 ? true : column.wrap == null ? truncateAll : !column.wrap;
       return {
         column,
-        truncate,
+        truncate: truncate || clamp2,
         tdClass: [
           'align-middle text-body',
-          truncate ? 'truncate' : 'break-words',
+          clamp2 ? 'break-words' : truncate ? 'truncate' : 'break-words',
+          bordered ? 'border-e border-default-subtle last:border-e-0' : '',
           inline,
           padding,
           ALIGN_TEXT[column.align ?? 'start'],
@@ -1290,9 +1333,26 @@ export class OlDataTable<T = any> implements OnInit {
   });
 
   protected readonly rowClass = computed(() =>
-    this.rowsInteractive()
-      ? 'cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand'
-      : '',
+    [
+      this.rowsInteractive()
+        ? 'cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand'
+        : '',
+      this.striped() ? 'even:bg-neutral-secondary-soft' : '',
+    ]
+      .filter(Boolean)
+      .join(' '),
+  );
+
+  protected readonly stickyMenuHeaderClass = computed(() =>
+    this.stickyActions()
+      ? `${this.systemHeaderClass()} sticky end-0 z-sticky shadow-[-4px_0_8px_-4px_rgb(15_23_42/0.08)]`
+      : this.systemHeaderClass(),
+  );
+
+  protected readonly stickyMenuCellClass = computed(() =>
+    this.stickyActions()
+      ? `${this.menuCellClass} sticky end-0 z-raised bg-neutral-primary shadow-[-4px_0_8px_-4px_rgb(15_23_42/0.08)]`
+      : this.menuCellClass,
   );
 
   /**
