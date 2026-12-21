@@ -35,6 +35,7 @@ export type TabsVariant =
   | 'underline'
   | 'border-bottom'
   | 'pills'
+  | 'segmented'
   | 'button'
   | 'boxed'
   | 'button-group'

@@ -66,8 +66,10 @@
               ? variant() === 'vertical-list'
                 ? 'w-full md:w-64 shrink-0'
                 : 'w-full md:w-44 shrink-0'
-              : variant() === 'button' || variant() === 'boxed'
-                ? 'p-3 bg-neutral-primary rounded-md border border-default shadow-xs inline-flex max-w-full overflow-x-auto'
+              : variant() === 'segmented'
+                ? 'p-1 bg-neutral-secondary-medium rounded-full border border-default inline-flex max-w-full overflow-x-auto'
+                : variant() === 'button' || variant() === 'boxed'
+                  ? 'p-3 bg-neutral-primary rounded-md border border-default shadow-xs inline-flex max-w-full overflow-x-auto'
                 : variant() === 'button-group'
                   ? 'bg-neutral-primary rounded-md border border-default shadow-xs inline-flex divide-x divide-default overflow-hidden max-w-full overflow-x-auto'
                   : variant() === 'border-bottom' || variant() === 'underline'
@@ -85,8 +87,10 @@
                 ? variant() === 'vertical-list'
                   ? 'flex flex-col gap-1 p-2 bg-neutral-primary rounded-md border border-default shadow-xs'
                   : 'flex flex-col gap-2.5'
-                : variant() === 'button' || variant() === 'boxed'
+                : variant() === 'segmented'
                   ? 'flex items-center gap-1 ' + (fullWidth() ? 'w-full' : '')
+                  : variant() === 'button' || variant() === 'boxed'
+                    ? 'flex items-center gap-1 ' + (fullWidth() ? 'w-full' : '')
                   : variant() === 'button-group'
                     ? 'flex items-center ' + (fullWidth() ? 'w-full' : '')
                     : variant() === 'border-bottom' || variant() === 'underline'
@@ -131,7 +135,11 @@
                         ? i === currentIndex()
                           ? 'bg-brand text-white font-medium rounded-full shadow-xs'
                           : 'text-body hover:bg-neutral-tertiary rounded-full'
-                        : variant() === 'button' || variant() === 'boxed'
+                        : variant() === 'segmented'
+                          ? i === currentIndex()
+                            ? 'bg-neutral-primary text-heading font-semibold rounded-full shadow-xs'
+                            : 'text-body-subtle hover:text-heading rounded-full'
+                          : variant() === 'button' || variant() === 'boxed'
                           ? i === currentIndex()
                             ? 'bg-neutral-secondary-medium text-heading font-medium rounded-md shadow-2xs'
                             : 'text-body hover:text-heading hover:bg-neutral-secondary-medium rounded-md'
