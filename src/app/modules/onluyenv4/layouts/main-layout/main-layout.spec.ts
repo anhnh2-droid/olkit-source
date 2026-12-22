@@ -244,7 +244,7 @@ describe('MainLayout', () => {
       expect(headerbar()).toBeTruthy();
     });
 
-    it('breadcrumb: Trang chủ › menu cha › con › data.title › mục màn khai; trang chủ thì rỗng', async () => {
+    it('breadcrumb: Trang chủ › mục menu khớp URL › data.title › mục màn khai; trang chủ thì rỗng', async () => {
       const router = TestBed.inject(Router);
       router.resetConfig([
         {
@@ -259,8 +259,10 @@ describe('MainLayout', () => {
       expect(component.breadcrumbs()).toEqual([]);
 
       await router.navigateByUrl('/onluyenv4/self-study/tests/TOAN-1/result');
-      expect(labels()).toEqual(['Trang chủ', 'Tự học', 'Kiểm tra', 'Kết quả bài kiểm tra']);
-      expect(component.breadcrumbs()[2].link).toBe('/onluyenv4/self-study/tests');
+      // "Kiểm tra" là mục CẤP MỘT từ 2026-12-22 (không còn mục cha "Tự học"),
+      // URL vẫn ở nhánh /self-study — xem `menu-student.ts`.
+      expect(labels()).toEqual(['Trang chủ', 'Kiểm tra', 'Kết quả bài kiểm tra']);
+      expect(component.breadcrumbs()[1].link).toBe('/onluyenv4/self-study/tests');
 
       const destroyFns: (() => void)[] = [];
       TestBed.inject(HeaderSlotStore).setCrumb(() => 'Đề số 1', {

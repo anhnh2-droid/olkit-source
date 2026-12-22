@@ -1,0 +1,95 @@
+[
+  {
+    "id": "statistics",
+    "title": "Báo cáo thống kê",
+    "description": "Quý thầy cô có thể xem báo cáo thống kê bài tập về nhà hoặc nhiệm vụ tự học của lớp, nhóm học sinh",
+    "cards": [
+      {
+        "id": "quality-survey",
+        "title": "Khảo sát chất lượng",
+        "description": "Báo cáo thống kê về kết quả thi của lớp giảng dạy.",
+        "icon": "solar:clipboard-check-bold-duotone"
+      },
+      {
+        "id": "assignments",
+        "title": "Bài tập về nhà, kiểm tra",
+        "description": "Báo cáo thống kê về kết quả làm bài tập được giao của học sinh trong lớp.",
+        "icon": "solar:chart-2-bold-duotone"
+      },
+      {
+        "id": "self-study",
+        "title": "Nhiệm vụ tự học",
+        "description": "Báo cáo thống kê về kết quả làm bài tự luyện được giao cho học sinh trong lớp.",
+        "icon": "solar:book-bookmark-bold-duotone"
+      },
+      {
+        "id": "elearning",
+        "title": "Bài giảng số",
+        "description": "Báo cáo thống kê về kết quả làm bài giảng số được giao của học sinh trong lớp.",
+        "icon": "solar:user-id-bold-duotone"
+      }
+    ]
+  },
+  {
+    "id": "management",
+    "title": "Báo cáo thống kê - Quản lý",
+    "description": "Ban giám hiệu có thể xem và xuất các báo cáo liên quan đến bài giảng số - tài liệu số đa phương tiện",
+    "cards": [
+      {
+        "id": "elearning-overview",
+        "title": "Báo cáo tổng quan bài giảng số - học liệu số",
+        "icon": "solar:videocamera-record-bold-duotone"
+      },
+      {
+        "id": "elearning-detail",
+        "title": "Báo cáo chi tiết bài giảng số",
+        "icon": "solar:user-id-bold-duotone"
+      },
+      {
+        "id": "material-detail",
+        "title": "Báo cáo chi tiết học liệu số",
+        "icon": "solar:lightbulb-bold-duotone"
+      },
+      {
+        "id": "teacher-plans",
+        "title": "Báo cáo kế hoạch giáo dục theo giáo viên",
+        "icon": "solar:presentation-graph-bold-duotone"
+      }
+    ]
+  },
+  {
+    "id": "live-classes",
+    "title": "Báo cáo lớp học trực tuyến",
+    "description": "Ban giám hiệu có thể xem và xuất các báo cáo liên quan đến lớp học trực tuyến",
+    "cards": [
+      {
+        "id": "live-overview",
+        "title": "Báo cáo tổng quan",
+        "pageTitle": "Báo cáo tổng quan lớp học trực tuyến",
+        "description": "Báo cáo tổng quan lớp học trực tuyến",
+        "icon": "solar:card-search-bold-duotone"
+      },
+      {
+        "id": "live-class-report",
+        "title": "Báo cáo lớp học",
+        "pageTitle": "Báo cáo lớp học trực tuyến theo lớp",
+        "description": "Theo dõi xu hướng tổ chức các buổi học của lớp theo từng ngày, tuần hoặc tháng.",
+        "icon": "solar:home-smile-angle-bold-duotone"
+      },
+      {
+        "id": "live-student-report",
+        "title": "Báo cáo học sinh",
+        "pageTitle": "Báo cáo lớp học trực tuyến theo học sinh",
+        "description": "Theo dõi tình hình tham gia lớp học trực tuyến của học sinh",
+        "icon": "solar:square-academic-cap-bold-duotone"
+      },
+      {
+        "id": "live-teacher-report",
+        "title": "Báo cáo giáo viên",
+        "pageTitle": "Báo cáo lớp học trực tuyến theo giáo viên",
+        "description": "Báo cáo hiệu suất giảng dạy",
+        "icon": "solar:medal-ribbon-star-bold-duotone"
+      }
+    ]
+  }
+]

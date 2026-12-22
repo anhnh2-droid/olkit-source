@@ -1,0 +1,23 @@
+<!--
+  `icon="lock"` — tên TRẦN, không phải `solar:lock-password-linear`. Tên trần
+  tra được trong `CORE_ICONS` (qua ứng viên `lucide_lock`) nên icon có sẵn ngay
+  lúc dựng; tên có tiền tố bộ sẽ kéo theo cả gói icon của bộ đó và ổ khoá hiện
+  trễ hơn phần còn lại của hộp.
+
+  `iconColor="yellow"`: hộp này THÔNG BÁO chứ không báo lỗi — `red` đọc như
+  "bạn vừa làm hỏng cái gì", mà người học chỉ đang chạm vào một môn chưa mua.
+-->
+<ol-modal [(isOpen)]="isOpen" title="Môn này chưa được mở" icon="lock" iconColor="yellow" size="sm">
+  <p class="text-sm text-body">
+    {{ subject() }} không nằm trong gói học tập bạn đang có, nên chưa thể luyện tập.
+  </p>
+  <p class="mt-2 text-sm text-body">
+    Hãy đăng ký gói có môn này để mở toàn bộ chuyên đề và ngân hàng câu hỏi tự luyện, hoặc liên hệ
+    nhà trường nếu bạn nghĩ đây là nhầm lẫn.
+  </p>
+
+  <div footer>
+    <ol-button color="secondary" (btnClick)="isOpen.set(false)">Đóng</ol-button>
+    <ol-button color="brand" (btnClick)="viewPackages.emit()">Xem gói học tập</ol-button>
+  </div>
+</ol-modal>
