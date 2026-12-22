@@ -323,3 +323,37 @@
   --color-surface-raised: var(--bg-primary, #ffffff);
   --color-surface-sunken: var(--bg-secondary, #f9fafb);
 }
+
+/*
+ * Hiệu ứng mở của lớp nổi (dropdown, select, popover, lịch, menu dòng): mờ vào
+ * + phóng nhẹ từ phía ô neo. Chạy lại mỗi lần phần tử hiện ra, kể cả khi chỉ
+ * đổi `hidden` → hiện.
+ *
+ * Dùng thuộc tính `scale` riêng, KHÔNG `transform`: vài lớp nổi được định vị
+ * bằng `transform`, ghi đè là nhảy chỗ. Thay cho `animate-in fade-in
+ * zoom-in-95` cũ — class của gói tailwindcss-animate không hề được cài.
+ */
+@utility ol-pop {
+  transform-origin: top;
+  animation: ol-pop-in 140ms cubic-bezier(0.16, 1, 0.3, 1);
+  &[data-placement^='top'] {
+    transform-origin: bottom;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    animation-name: ol-fade-in;
+  }
+}
+@utility ol-fade {
+  animation: ol-fade-in 150ms ease-out;
+}
+@keyframes ol-pop-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+@keyframes ol-fade-in {
+  from {
+    opacity: 0;
+  }
+}

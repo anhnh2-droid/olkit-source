@@ -1151,6 +1151,12 @@ export class ModalPlacementDemoComponent {
         "'dynamic': click ra ngoài sẽ đóng modal. 'static': bắt buộc phải nhấn nút Đóng hoặc Escape.",
     },
     {
+      name: 'mobileSheet',
+      type: 'boolean',
+      default: 'false',
+      description: 'Màn hẹp hơn 640px: hộp thành tấm trượt từ đáy, rộng hết màn.',
+    },
+    {
       name: 'placement',
       type: "'center' | 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'",
       default: "'center'",

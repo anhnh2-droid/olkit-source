@@ -43,6 +43,11 @@ export type OlModalRole = 'dialog' | 'alertdialog';
   standalone: true,
   imports: [CommonModule, OlModalHeader],
   templateUrl: './modal.component.html',
+  styles: [
+    `
+      @import './styles/modal-animations.css';
+    `,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OlModal {
@@ -162,6 +167,12 @@ export class OlModal {
   readonly placement = input<ModalPlacement>('center');
 
   /**
+   * Màn hẹp hơn 640px: hộp thành tấm trượt từ đáy, rộng hết màn — nút nằm gần
+   * ngón cái. Từ 640px trở lên không đổi gì. Mặc định tắt để giữ hành vi cũ.
+   */
+  readonly mobileSheet = input<boolean>(false);
+
+  /**
    * Vai trò ARIA. `alertdialog` dành cho hộp thoại BẮT BUỘC trả lời — bộ đọc
    * màn hình đọc luôn phần mô tả và không cho lướt qua như `dialog` thường.
    * `ol-alert-dialog` đặt giá trị này; nơi khác cứ để mặc định.
@@ -253,7 +264,23 @@ export class OlModal {
     untracked(() => this.overlayContainer.closeAbove(this.releaseEscape));
   }
 
-  readonly placementClasses = computed(() => {
+  readonly placementClasses = computed(() =>
+    this.mobileSheet()
+      ? `${this.anchorClasses()} ol-modal-sheet max-sm:items-end max-sm:p-0`
+      : this.anchorClasses(),
+  );
+
+  /**
+   * Trần cao đặt ở KHUNG để đầu và chân đứng yên, chỉ thân cuộn. Trước đây cả
+   * hộp cuộn theo nền: hộp dài thì nút Lưu nằm ngoài màn.
+   */
+  protected readonly frameClasses = computed(() =>
+    this.mobileSheet()
+      ? 'max-h-[calc(100dvh-2rem)] max-sm:rounded-b-none max-sm:border-x-0 max-sm:border-b-0 max-sm:pb-[env(safe-area-inset-bottom)]'
+      : 'max-h-[calc(100dvh-2rem)]',
+  );
+
+  private readonly anchorClasses = computed(() => {
     switch (this.placement()) {
       case 'top-left':
         return 'items-start justify-start p-4';

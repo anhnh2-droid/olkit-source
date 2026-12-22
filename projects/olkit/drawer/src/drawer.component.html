@@ -3,7 +3,7 @@
     <div
       #backdropEl
       (click)="onBackdropClick()"
-      class="fixed inset-0 z-drawer-backdrop bg-overlay-backdrop"
+      class="fixed inset-0 z-drawer-backdrop bg-overlay-backdrop backdrop-blur-[2px]"
       [class]="backdropClasses()"
       aria-hidden="true"
       animate.enter="ol-drawer-backdrop-enter"
@@ -23,7 +23,7 @@
     [attr.aria-labelledby]="labelledBy()"
     [attr.aria-describedby]="describedBy()"
     tabindex="-1"
-    class="fixed z-drawer flex flex-col overflow-y-auto bg-neutral-primary border-default"
+    class="fixed z-drawer flex flex-col overflow-y-auto bg-neutral-primary border-default shadow-2xl"
     [class]="panelClasses()"
     [style.width]="panelWidth()"
     [style.height]="panelHeight()"

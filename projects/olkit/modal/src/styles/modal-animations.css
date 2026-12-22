@@ -1,0 +1,75 @@
+/**
+ * Hoạt họa mở/đóng của `ol-modal`, dùng qua `animate.enter` / `animate.leave`.
+ *
+ * Bản trước ghi `animate-in fade-in zoom-in-95` — class của gói
+ * tailwindcss-animate mà olkit KHÔNG cài, nên hộp thoại bật/tắt đột ngột.
+ *
+ * Angular chỉ chờ hoạt họa của phần tử MANG `animate.leave` (nền mờ) rồi gỡ cả
+ * cây, nên khối hộp bên trong phải kết thúc không muộn hơn nền.
+ */
+.ol-modal-enter {
+  animation: ol-modal-fade-in 200ms ease-out both;
+}
+.ol-modal-enter > .ol-modal-panel {
+  animation: ol-modal-panel-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+/* Đang đóng thì không nhận bấm: cú bấm đúp vào nút Lưu không chạy lần hai. */
+.ol-modal-leave {
+  pointer-events: none;
+  animation: ol-modal-fade-out 150ms ease-in both;
+}
+.ol-modal-leave > .ol-modal-panel {
+  animation: ol-modal-panel-out 150ms ease-in both;
+}
+
+@media (width < 40rem) {
+  .ol-modal-sheet.ol-modal-enter > .ol-modal-panel {
+    animation: ol-modal-sheet-in 280ms cubic-bezier(0.32, 0.72, 0, 1) both;
+  }
+  .ol-modal-sheet.ol-modal-leave {
+    animation-duration: 200ms;
+  }
+  .ol-modal-sheet.ol-modal-leave > .ol-modal-panel {
+    animation: ol-modal-sheet-out 200ms cubic-bezier(0.32, 0.72, 0, 1) both;
+  }
+}
+
+@keyframes ol-modal-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ol-modal-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes ol-modal-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+}
+@keyframes ol-modal-panel-out {
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+@keyframes ol-modal-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes ol-modal-sheet-out {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+/* Giảm chuyển động: khối hộp đứng yên, chỉ nền và hộp cùng mờ vào/ra. */
+@media (prefers-reduced-motion: reduce) {
+  .ol-modal-panel {
+    animation: none !important;
+  }
+}

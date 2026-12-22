@@ -417,6 +417,13 @@ export class SimpleInputExampleComponent {
       description: '9 Biến thể kiểu phân trang theo chuẩn Figma Ôn Luyện Design System.',
     },
     {
+      name: 'appearance',
+      type: "'outline' | 'ghost'",
+      default: "'outline'",
+      description:
+        'ghost = nút rời không viền, trang đang xem nền xám. Chỉ áp cho type default, arrows và ô chọn cỡ trang.',
+    },
+    {
       name: 'total',
       type: 'input<number>',
       default: '100',
