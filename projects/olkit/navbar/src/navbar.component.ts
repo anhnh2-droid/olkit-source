@@ -277,7 +277,7 @@ export class OlNavbar {
   readonly mobilePanelClasses = computed(() => {
     const show = !this.isCollapsed() && this.hasPanelContent();
     return show
-      ? `${this.bp().hide} ${OVERLAY} border-t border-default bg-neutral-primary px-4 pt-4 pb-6 space-y-4 animate-in fade-in slide-in-from-top-2 duration-150 shadow-xl`
+      ? `${this.bp().hide} ${OVERLAY} border-t border-default bg-neutral-primary px-4 pt-4 pb-6 space-y-4 ol-fade shadow-xl`
       : 'hidden';
   });
 

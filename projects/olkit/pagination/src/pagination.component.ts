@@ -40,6 +40,8 @@ export type PaginationType =
   | 'grouped'
   | 'separated';
 
+export type PaginationAppearance = 'outline' | 'ghost';
+
 /** @deprecated Dùng `PaginationType`. Nay hai kiểu đã trùng nhau hoàn toàn. */
 export type PaginationVariant = PaginationType;
 
@@ -69,6 +71,23 @@ export type PaginationVariant = PaginationType;
 })
 export class OlPagination {
   readonly type = input<PaginationType>('default');
+
+  /**
+   * Vẻ ngoài: `outline` (mặc định, dãy nút liền viền) hoặc `ghost` (nút rời
+   * không viền, trang đang xem nền xám) cho chân bảng quản trị. `ghost` chỉ áp
+   * cho type `default`, `arrows` và ô chọn cỡ trang.
+   */
+  readonly appearance = input<PaginationAppearance>('outline');
+  protected readonly ghost = computed(() => this.appearance() === 'ghost');
+  protected readonly navClass = computed(() =>
+    this.ghost()
+      ? 'inline-flex items-center gap-1 select-none'
+      : 'inline-flex -space-x-px rounded-md shadow-xs isolate select-none',
+  );
+  protected readonly ghostButton =
+    'inline-flex h-8 min-w-8 shrink-0 cursor-pointer items-center justify-center rounded-base px-2 text-xs font-medium tabular-nums text-body transition-colors hover:bg-neutral-secondary-soft hover:text-heading focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-40 pointer-coarse:h-11 pointer-coarse:min-w-11';
+  protected readonly ghostCurrent =
+    'inline-flex h-8 min-w-8 shrink-0 cursor-pointer items-center justify-center rounded-base bg-neutral-secondary-medium px-2 text-xs font-semibold tabular-nums text-heading focus-visible:outline-2 focus-visible:outline-brand pointer-coarse:h-11 pointer-coarse:min-w-11';
 
   /**
    * @deprecated Dùng `type`. Giữ cho mã ngoài đang gọi — sẽ bỏ ở bản major sau.

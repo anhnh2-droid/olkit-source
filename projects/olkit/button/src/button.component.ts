@@ -110,6 +110,24 @@ function joinButtonClasses(classes: string[]): string {
         width: 20px;
         height: 20px;
       }
+      /* Trên màn hình cảm ứng, nút gọn (xs 32px / sm 36px) giữ bề mặt gọn
+         nhưng mở rộng vùng chạm vô hình đạt 44px (Apple HIG) mà không đổi layout. */
+      @media (pointer: coarse) {
+        button.h-8,
+        button.h-9 {
+          position: relative;
+        }
+        button.h-8::after {
+          content: '';
+          position: absolute;
+          inset: -6px;
+        }
+        button.h-9::after {
+          content: '';
+          position: absolute;
+          inset: -5px;
+        }
+      }
     `,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,

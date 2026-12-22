@@ -66,13 +66,15 @@
               ? variant() === 'vertical-list'
                 ? 'w-full md:w-64 shrink-0'
                 : 'w-full md:w-44 shrink-0'
-              : variant() === 'button' || variant() === 'boxed'
-                ? 'p-3 bg-neutral-primary rounded-md border border-default shadow-xs inline-flex max-w-full overflow-x-auto'
-                : variant() === 'button-group'
-                  ? 'bg-neutral-primary rounded-md border border-default shadow-xs inline-flex divide-x divide-default overflow-hidden max-w-full overflow-x-auto'
-                  : variant() === 'border-bottom' || variant() === 'underline'
-                    ? 'border-b border-default w-full'
-                    : 'w-full'
+              : variant() === 'segmented'
+                ? 'p-1 bg-neutral-secondary-medium rounded-full border border-default inline-flex max-w-full overflow-x-auto'
+                : variant() === 'button' || variant() === 'boxed'
+                  ? 'p-3 bg-neutral-primary rounded-md border border-default shadow-xs inline-flex max-w-full overflow-x-auto'
+                  : variant() === 'button-group'
+                    ? 'bg-neutral-primary rounded-md border border-default shadow-xs inline-flex divide-x divide-default overflow-hidden max-w-full overflow-x-auto'
+                    : variant() === 'border-bottom' || variant() === 'underline'
+                      ? 'border-b border-default w-full'
+                      : 'w-full'
       "
     >
       <div
@@ -85,15 +87,17 @@
                 ? variant() === 'vertical-list'
                   ? 'flex flex-col gap-1 p-2 bg-neutral-primary rounded-md border border-default shadow-xs'
                   : 'flex flex-col gap-2.5'
-                : variant() === 'button' || variant() === 'boxed'
+                : variant() === 'segmented'
                   ? 'flex items-center gap-1 ' + (fullWidth() ? 'w-full' : '')
-                  : variant() === 'button-group'
-                    ? 'flex items-center ' + (fullWidth() ? 'w-full' : '')
-                    : variant() === 'border-bottom' || variant() === 'underline'
-                      ? 'flex items-center gap-6 overflow-x-auto -mb-px overflow-y-hidden' +
-                        (fullWidth() ? 'justify-between' : '')
-                      : 'flex items-center gap-6 overflow-x-auto ' +
-                        (fullWidth() ? 'justify-between' : '')
+                  : variant() === 'button' || variant() === 'boxed'
+                    ? 'flex items-center gap-1 ' + (fullWidth() ? 'w-full' : '')
+                    : variant() === 'button-group'
+                      ? 'flex items-center ' + (fullWidth() ? 'w-full' : '')
+                      : variant() === 'border-bottom' || variant() === 'underline'
+                        ? 'flex items-center gap-6 overflow-x-auto -mb-px overflow-y-hidden' +
+                          (fullWidth() ? 'justify-between' : '')
+                        : 'flex items-center gap-6 overflow-x-auto ' +
+                          (fullWidth() ? 'justify-between' : '')
         "
         role="tablist"
       >
@@ -131,23 +135,27 @@
                         ? i === currentIndex()
                           ? 'bg-brand text-white font-medium rounded-full shadow-xs'
                           : 'text-body hover:bg-neutral-tertiary rounded-full'
-                        : variant() === 'button' || variant() === 'boxed'
+                        : variant() === 'segmented'
                           ? i === currentIndex()
-                            ? 'bg-neutral-secondary-medium text-heading font-medium rounded-md shadow-2xs'
-                            : 'text-body hover:text-heading hover:bg-neutral-secondary-medium rounded-md'
-                          : variant() === 'button-group'
+                            ? 'bg-neutral-primary text-heading font-semibold rounded-full shadow-xs'
+                            : 'text-body-subtle hover:text-heading rounded-full'
+                          : variant() === 'button' || variant() === 'boxed'
                             ? i === currentIndex()
-                              ? 'bg-neutral-secondary-medium text-heading font-medium'
-                              : 'text-body hover:text-heading hover:bg-neutral-secondary-medium'
-                            : variant() === 'vertical-pills' || variant() === 'vertical'
+                              ? 'bg-neutral-secondary-medium text-heading font-medium rounded-md shadow-2xs'
+                              : 'text-body hover:text-heading hover:bg-neutral-secondary-medium rounded-md'
+                            : variant() === 'button-group'
                               ? i === currentIndex()
-                                ? 'bg-brand text-white font-medium rounded-md shadow-xs justify-start w-full'
-                                : 'text-body hover:bg-neutral-tertiary rounded-md justify-start w-full'
-                              : variant() === 'vertical-list'
+                                ? 'bg-neutral-secondary-medium text-heading font-medium'
+                                : 'text-body hover:text-heading hover:bg-neutral-secondary-medium'
+                              : variant() === 'vertical-pills' || variant() === 'vertical'
                                 ? i === currentIndex()
-                                  ? 'bg-neutral-secondary-medium text-fg-brand font-semibold rounded-md justify-between w-full'
-                                  : 'text-body hover:bg-neutral-secondary-medium rounded-md justify-between w-full'
-                                : '')
+                                  ? 'bg-brand text-white font-medium rounded-md shadow-xs justify-start w-full'
+                                  : 'text-body hover:bg-neutral-tertiary rounded-md justify-start w-full'
+                                : variant() === 'vertical-list'
+                                  ? i === currentIndex()
+                                    ? 'bg-neutral-secondary-medium text-fg-brand font-semibold rounded-md justify-between w-full'
+                                    : 'text-body hover:bg-neutral-secondary-medium rounded-md justify-between w-full'
+                                  : '')
             "
           >
             <!-- User select format with Avatar (Figma #1149:80606) -->

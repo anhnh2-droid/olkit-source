@@ -125,7 +125,11 @@ let nextId = 0;
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'block' },
+  host: {
+    class: 'block',
+    '[class]':
+      "sticky() ? 'sticky -top-3 -mt-3 pt-3 -mx-[var(--ol-overlay-padding,0.75rem)] px-[var(--ol-overlay-padding,0.75rem)] z-raised bg-neutral-primary' : ''",
+  },
   providers: [
     provideOlIcons({
       'lucide:x':
@@ -178,6 +182,12 @@ export class OlDrawerHeader {
   readonly descriptionText = computed(() => this.description() || this.helperText());
 
   readonly showClose = input<boolean>(true);
+
+  /**
+   * Ghim khi thân ngăn kéo cuộn. Mặc định tắt: nền ghim là `bg-neutral-primary`,
+   * ngăn kéo đổi nền qua `panelClass` sẽ lộ mảng khác màu.
+   */
+  readonly sticky = input<boolean>(false);
 
   /** Tên truy cập của nút đóng (`aria-label` + chữ ẩn). */
   readonly closeLabel = input<string>('Đóng');
