@@ -72,6 +72,9 @@ Dùng chung `PlaceholderPage`. Thư mục dự kiến và dữ liệu gợi ý:
 | `schedule`                                  | Lịch học trực tuyến            | HS           |
 | `live-classes`                              | Lớp học trực tuyến             | HS · GV      |
 | `self-study`                                | Tự học (hub)                   | HS           |
+| `quiz-battle`                               | Đấu trí                        | HS           |
+| `bookmarks`                                 | Câu hỏi đã đánh dấu            | HS           |
+| `laboratory`                                | Phòng thí nghiệm               | HS · GV      |
 | `plus`                                      | Ôn luyện Plus                  | HS · PH      |
 | `contests`                                  | Cuộc thi                       | HS           |
 | `ai-convo`                                  | AI Convo                       | HS · GV      |

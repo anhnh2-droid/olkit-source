@@ -254,6 +254,23 @@ export const ONLUYENV4_ROUTES: Routes = [
             component: PlaceholderPage,
             data: { title: 'Ôn tập hè' },
           },
+          /**
+           * Ba mục tách từ màn hub Tự học lên menu cấp một (2026-12-22):
+           * "Đấu trí" và "Câu hỏi đã đánh dấu" là trang chờ mới; "Phòng thí
+           * nghiệm" dùng lại route `laboratory` của giáo viên, chỉ thêm vai.
+           */
+          {
+            path: 'quiz-battle',
+            canMatch: [roleGuard(['student'])],
+            component: PlaceholderPage,
+            data: { title: 'Đấu trí' },
+          },
+          {
+            path: 'bookmarks',
+            canMatch: [roleGuard(['student'])],
+            component: PlaceholderPage,
+            data: { title: 'Câu hỏi đã đánh dấu' },
+          },
           // ── Giáo viên
           {
             path: 'ielts',
@@ -267,9 +284,10 @@ export const ONLUYENV4_ROUTES: Routes = [
             component: PlaceholderPage,
             data: { title: 'Trợ lý AI' },
           },
+          /** Học sinh vào từ menu cấp một, giáo viên từ nhóm công cụ — MỘT màn. */
           {
             path: 'laboratory',
-            canMatch: [roleGuard(['teacher'])],
+            canMatch: [roleGuard(['student', 'teacher'])],
             component: PlaceholderPage,
             data: { title: 'Phòng thí nghiệm' },
           },

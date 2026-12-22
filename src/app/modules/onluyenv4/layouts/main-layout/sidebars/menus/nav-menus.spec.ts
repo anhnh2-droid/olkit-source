@@ -52,11 +52,20 @@ describe('menu ↔ route', () => {
     });
   }
 
-  it('id mục menu gốc trùng đoạn đầu URL', () => {
+  /**
+   * `id` = đoạn đầu URL, HOẶC đoạn đầu URL + `-<đuôi>` khi nhiều mục gốc cùng
+   * nằm một nhánh URL (học sinh: Bài giảng · Tự luyện · Kiểm tra đều ở
+   * `/onluyenv4/self-study/…` từ 2026-12-22, không còn mục cha "Tự học").
+   * Vẫn bắt được lỗi hay gặp: mục trỏ sang nhánh URL khác hẳn id của nó.
+   */
+  it('id mục menu gốc trùng đoạn đầu URL (hoặc mang nó làm tiền tố)', () => {
     for (const role of ALL_ROLES) {
       for (const item of NAV_MENUS[role].groups.flatMap((g) => g.items)) {
         const slug = (item.route ?? '').replace(/^\/onluyenv4\/?/, '').split('/')[0] || 'home';
-        expect(item.id, `menu ${role}`).toBe(slug);
+        expect(
+          item.id === slug || item.id.startsWith(`${slug}-`),
+          `menu ${role} › "${item.id}" không khớp nhánh URL "${slug}"`,
+        ).toBe(true);
       }
     }
   });

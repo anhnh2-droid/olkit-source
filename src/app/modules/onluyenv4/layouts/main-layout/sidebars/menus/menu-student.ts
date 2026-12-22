@@ -8,7 +8,8 @@ import type { AppNavConfig } from '@edmicro/olkit/app-nav';
  * link chưa có màn trỏ vào trang chờ (`onluyenv4.routes.ts`). Bỏ các nhánh
  * riêng của loop-web (gói dùng thử, IELTS theo trường, đối tác MOBIEDU…).
  *
- * `id` mục gốc = đoạn đầu URL sau `/onluyenv4/` (spec `nav-menus.spec.ts`).
+ * `id` mục gốc = đoạn đầu URL sau `/onluyenv4/`, hoặc đoạn đó + `-<đuôi>` khi
+ * nhiều mục gốc cùng một nhánh URL (spec `nav-menus.spec.ts`).
  */
 
 /** Học sinh — `SchoolStudentFeatures` + `settingsStudent`. */
@@ -62,31 +63,53 @@ export const STUDENT_MENU: AppNavConfig = {
           icon: 'solar:clipboard-list-bold-duotone',
           route: '/onluyenv4/assignments',
         },
+        /**
+         * Bài giảng · Tự luyện · Kiểm tra · Đấu trí · Câu hỏi đã đánh dấu ·
+         * Phòng thí nghiệm — SÁU mục cấp một, đúng thứ tự sáu ô của màn hub
+         * Tự học cũ (người dùng chốt 2026-12-22).
+         *
+         * Mục cha "Tự học" đã bỏ: học sinh vào thẳng từng màn, không qua một
+         * lần bung menu. URL GIỮ NGUYÊN nhánh `/onluyenv4/self-study/…` —
+         * đổi URL là việc khác, kéo theo e2e, tài liệu và liên kết đã phát ra.
+         * Vì vậy `id` ba mục đầu KHÔNG trùng đoạn đầu URL mà mang tiền tố
+         * `self-study-`; `nav-menus.spec.ts` nhận dạng tiền tố này.
+         */
         {
-          id: 'self-study',
-          label: 'Tự học',
-          icon: 'solar:lightbulb-bold-duotone',
-          route: '/onluyenv4/self-study',
-          children: [
-            {
-              id: 'self-study-lessons',
-              label: 'Bài giảng',
-              icon: '',
-              route: '/onluyenv4/self-study/lessons',
-            },
-            {
-              id: 'self-study-practice',
-              label: 'Tự luyện',
-              icon: '',
-              route: '/onluyenv4/self-study/practice',
-            },
-            {
-              id: 'self-study-tests',
-              label: 'Kiểm tra',
-              icon: '',
-              route: '/onluyenv4/self-study/tests',
-            },
-          ],
+          id: 'self-study-lessons',
+          label: 'Bài giảng',
+          icon: 'solar:play-circle-bold-duotone',
+          route: '/onluyenv4/self-study/lessons',
+        },
+        {
+          id: 'self-study-practice',
+          label: 'Tự luyện',
+          icon: 'solar:pen-new-square-bold-duotone',
+          route: '/onluyenv4/self-study/practice',
+        },
+        {
+          id: 'self-study-tests',
+          label: 'Kiểm tra',
+          icon: 'solar:clipboard-check-bold-duotone',
+          route: '/onluyenv4/self-study/tests',
+        },
+        {
+          id: 'quiz-battle',
+          label: 'Đấu trí',
+          icon: 'solar:gamepad-bold-duotone',
+          route: '/onluyenv4/quiz-battle',
+        },
+        {
+          id: 'bookmarks',
+          label: 'Câu hỏi đã đánh dấu',
+          icon: 'solar:bookmark-bold-duotone',
+          route: '/onluyenv4/bookmarks',
+          shortLabel: 'Đã đánh dấu',
+        },
+        {
+          id: 'laboratory',
+          label: 'Phòng thí nghiệm',
+          icon: 'solar:test-tube-bold-duotone',
+          route: '/onluyenv4/laboratory',
         },
         {
           id: 'summer-review',
