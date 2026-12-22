@@ -258,6 +258,7 @@
       role="region"
       aria-label="Thao tác hàng loạt"
       [class]="bulkBarClass()"
+      [style.bottom]="stickyBottom()"
       data-ol-data-table-bulk
     >
       <div [class]="bulkSummaryClass()">
@@ -271,7 +272,7 @@
           <ol-button
             class="ms-auto"
             color="ghost"
-            size="l"
+            [size]="bulkButtonSize()"
             [iconOnly]="true"
             ariaLabel="Bỏ chọn"
             (btnClick)="clearSelection()"

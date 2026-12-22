@@ -11,6 +11,22 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ### Đã sửa
 
+- **Thanh chọn nhiều của bảng: nút 48px và xếp hai hàng dù đang dùng chuột.**
+  Bảng coi mọi khối hẹp hơn 768px là màn cảm ứng. Nay nút chỉ to (`'l'`) khi
+  thiết bị cảm ứng (`pointer: coarse`); dùng chuột thì `'sm'`, thanh nằm một
+  hàng từ 480px. `buttonSize` của `olDataTableBulkActions` và
+  `olDataTableCardActions` theo cùng quy tắc.
+- **Danh sách chọn tô hai dòng cùng lúc khi rê chuột.** `ol-select`,
+  `ol-cascade-select`, `ol-autocomplete`: nền đánh dấu nay chạy theo chuột và
+  bàn phím chung một chỗ (cách của ReUI/shadcn), mục đang chọn chỉ còn dấu ✓.
+  Phím ↑↓/Enter đi tiếp từ dòng đang rê.
+- Thêm biến `--bg-menu-highlight` (mặc định theo `--bg-tertiary-medium`): nền
+  dòng đang rê của danh sách chọn, `ol-dropdown-item`, `ol-command`, menu dòng
+  của bảng. App chỉnh nhạt hơn mà không đổi nền hover của nút.
+- **Thanh chọn nhiều nằm khuất sau thanh điều hướng cố định ở đáy trang.** Thêm
+  biến CSS `--ol-data-table-sticky-bottom` (mặc định `0px`): app đặt bằng chiều
+  cao thanh đáy.
+
 - Build gói không còn vỡ vì TS2308 (`matchesSearch` vừa ở `@edmicro/olkit/core`
   vừa ở `@edmicro/olkit/data-table`): hàm lọc dòng nội bộ của bảng đổi tên thành
   `matchesRowSearch` và không export; spec `data-table-entry.spec.ts` chặn entry

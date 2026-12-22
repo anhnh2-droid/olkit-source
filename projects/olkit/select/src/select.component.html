@@ -466,28 +466,30 @@
                   dropdown. Lối listbox chuẩn; đa chọn (panel còn mở) cũng
                   cần y như vậy.
                 -->
+                <!--
+                  Trạng thái theo ReUI/shadcn: MỘT nền tô duy nhất, chạy theo
+                  chuột hoặc phím; mục đang chọn chỉ có dấu ✓. Trước đây nền
+                  phím và nền `hover:` là hai thứ riêng nên rê chuột thấy hai
+                  dòng cùng tô, và Enter chọn dòng không nằm dưới con trỏ.
+                  `mousemove` chứ không `mouseenter`: phím ↓ làm danh sách cuộn
+                  dưới con trỏ đứng yên thì không được cướp đánh dấu. Không
+                  `transition`: nền phải theo kịp tay, không để lại vệt.
+                -->
                 <div
                   role="option"
                   [id]="optionId(row.index)"
                   [attr.data-option-index]="row.index"
                   [attr.aria-selected]="isSelected(row.item)"
                   [attr.aria-disabled]="row.item?.disabled ? 'true' : null"
+                  (mousemove)="highlight(row.index)"
                   (mousedown)="$event.preventDefault()"
                   (click)="selectItem(row.item); $event.stopPropagation()"
                   [style.height.px]="virtualScroll() ? itemHeight() : null"
-                  class="flex min-w-0 items-center gap-2 rounded-sm px-3 py-2 text-sm transition-colors"
+                  class="flex min-w-0 items-center gap-2 rounded-sm px-3 py-2 text-sm"
                   [class.cursor-pointer]="!row.item?.disabled"
                   [class.cursor-not-allowed]="row.item?.disabled"
-                  [class.bg-neutral-tertiary-medium]="
-                    activeIndex() === row.index && !row.item?.disabled
-                  "
-                  [class.hover:bg-neutral-tertiary-medium]="
-                    !row.item?.disabled && activeIndex() !== row.index
-                  "
-                  [class.text-heading]="isSelected(row.item) || activeIndex() === row.index"
-                  [class.hover:text-heading]="!row.item?.disabled"
-                  [class.font-medium]="isSelected(row.item)"
-                  [class.text-body]="!isSelected(row.item) && activeIndex() !== row.index"
+                  [class.bg-menu-highlight]="activeIndex() === row.index && !row.item?.disabled"
+                  [class.text-heading]="!row.item?.disabled"
                   [class.text-fg-disabled]="row.item?.disabled"
                 >
                   @if (optionTemplate) {
@@ -515,7 +517,7 @@
                     <span class="min-w-0 flex-1 truncate">{{ row.label }}</span>
                   }
                   @if (isSelected(row.item)) {
-                    <ol-icon name="check" size="sm" class="shrink-0 text-fg-brand" />
+                    <ol-icon name="check" size="sm" class="shrink-0" />
                   }
                 </div>
               }

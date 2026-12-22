@@ -63,12 +63,12 @@ export class OlDropdownItem {
   readonly itemClasses = computed(() => {
     const isHorizontal = this.parentDropdown?.displayMode() === 'horizontal';
     return [
-      `${isHorizontal ? 'w-fit' : 'w-full'} flex items-center justify-between gap-3 px-2 py-2 text-sm rounded transition-colors cursor-pointer text-left whitespace-nowrap shrink-0`,
+      `${isHorizontal ? 'w-fit' : 'w-full'} flex items-center justify-between gap-3 px-2 py-2 text-sm rounded cursor-pointer text-left whitespace-nowrap shrink-0`,
       this.danger()
         ? 'font-medium text-fg-danger hover:bg-danger-soft'
         : this.isItemActive()
           ? 'font-semibold bg-brand-soft text-fg-brand-strong'
-          : 'font-medium text-body hover:text-heading hover:bg-neutral-tertiary-medium',
+          : 'font-medium text-body hover:text-heading hover:bg-menu-highlight',
       this.disabled() ? 'opacity-40 pointer-events-none cursor-not-allowed' : '',
       this.customClass(),
     ]

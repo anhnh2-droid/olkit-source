@@ -1293,6 +1293,11 @@ export class OlSelect implements ControlValueAccessor {
     return target instanceof Element && target.hasAttribute('data-ol-multiple-toggle');
   }
 
+  /** Chuột rê tới mục nào thì đánh dấu mục đó, dùng chung một nền với bàn phím. */
+  protected highlight(i: number): void {
+    if (this.activeIndex() !== i && !this.selectableItems()[i]?.disabled) this.activeIndex.set(i);
+  }
+
   private moveActive(step: 1 | -1, total: number): void {
     if (!total) return;
     let i = this.activeIndex();

@@ -262,8 +262,8 @@ const COMPACT_PAGINATION_BELOW = 640;
 /** Khối hẹp hơn mức này thì bỏ dòng "Hiển thị x - y trong z". */
 const COMPACT_PAGINATION_TEXT_BELOW = 480;
 /**
- * Khối hẹp hơn mức này coi là màn cảm ứng: ô chọn, nút "⋯" và nút của thanh
- * hàng loạt nở ra ≥ 44px (Apple HIG). Trên đó 36px — đủ cho chuột mà không
+ * Khối hẹp hơn mức này coi là màn cảm ứng: ô chọn và nút "⋯" nở ra ≥ 44px
+ * (Apple HIG). Trên đó 36px — đủ cho chuột mà không
  * làm hàng mật độ "Gọn" (40px) phình ra.
  */
 const TOUCH_TARGET_BELOW = 768;
@@ -522,7 +522,9 @@ export class OlDataTable<T = any> implements OnInit {
    * nội dung — khi đó tiêu đề dính theo TRANG, cách mép trên một khoảng bằng
    * biến CSS `--ol-data-table-sticky-top` (mặc định `0px`). App có thanh đầu
    * trang cố định thì đặt biến này bằng chiều cao thanh, vd
-   * `ol-data-table { --ol-data-table-sticky-top: 64px; }`.
+   * `ol-data-table { --ol-data-table-sticky-top: 64px; }`. Có thanh điều
+   * hướng cố định ở đáy thì đặt `--ol-data-table-sticky-bottom` tương tự, nếu
+   * không thanh chọn nhiều nằm khuất phía sau.
    */
   readonly height = input<number | null>(null);
   /**
@@ -2128,21 +2130,39 @@ export class OlDataTable<T = any> implements OnInit {
     ].join(' '),
   );
 
+  /**
+   * Thanh hàng loạt xếp hai hàng (tóm tắt + ✕ / nút của app): điện thoại, hoặc
+   * khối hẹp mà nút phải to cho ngón tay. Khối hẹp dùng chuột (cửa sổ nhỏ, có
+   * menu trái) thì nút 36px nằm gọn một hàng.
+   */
+  private readonly bulkStacked = computed(
+    () => this.bulkShortLabel() || (this.touchTargets() && this.coarsePointer()),
+  );
+
+  /** Mép dưới của thanh hàng loạt; có `height` thì thanh nằm cuối khung, không cần chừa. */
+  protected readonly stickyBottom = computed(() =>
+    this.height() ? '0px' : 'var(--ol-data-table-sticky-bottom, 0px)',
+  );
+
   protected readonly bulkBarClass = computed(() =>
     [
       // Dính ĐÁY khung bảng: có `height` thì là phần tử co cố định cuối khung;
-      // không `height` thì `sticky bottom-0` theo trang (khung `overflow-clip`
+      // không `height` thì dính theo trang ở `stickyBottom()` (khung `overflow-clip`
       // không tạo khung cuộn). Không `position: fixed` — thanh không được che
       // nội dung ngoài bảng.
-      'sticky bottom-0 z-sticky flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2',
+      'sticky z-sticky flex shrink-0 items-center gap-x-3 gap-y-2',
+      this.touchTargets() && !this.bulkStacked() ? 'flex-nowrap' : 'flex-wrap',
       'border-t border-default bg-surface-raised px-4 py-2 shadow-top',
     ].join(' '),
   );
 
   protected readonly bulkSummaryClass = computed(() =>
-    this.touchTargets()
-      ? 'flex w-full min-w-0 items-center gap-2'
-      : 'flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2',
+    !this.touchTargets()
+      ? 'flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2'
+      : this.bulkStacked()
+        ? 'flex w-full min-w-0 items-center gap-2'
+        : // Một hàng: ✕ nằm cuối thanh, sau nút của app (`order-last`).
+          'contents [&>*]:shrink-0 [&>[data-ol-data-table-clear-selection]]:order-last',
   );
 
   /**
@@ -2150,9 +2170,9 @@ export class OlDataTable<T = any> implements OnInit {
    * (không làm trang tràn). Trước sửa ở 390px thanh xếp 3 hàng, cao ~1/4 màn.
    */
   protected readonly bulkActionsClass = computed(() =>
-    this.touchTargets()
-      ? 'flex w-full min-w-0 items-center gap-2 overflow-x-auto [&>*]:shrink-0'
-      : 'ms-auto flex flex-wrap items-center gap-2',
+    !this.touchTargets()
+      ? 'ms-auto flex flex-wrap items-center gap-2'
+      : `flex min-w-0 items-center gap-2 overflow-x-auto [&>*]:shrink-0 ${this.bulkStacked() ? 'w-full' : 'flex-1'}`,
   );
 
   /** Khối rất hẹp: "Chọn tất cả" bỏ số trên chữ hiện (số vẫn có ở chữ `sr-only`). */
@@ -2167,9 +2187,9 @@ export class OlDataTable<T = any> implements OnInit {
    */
   private readonly coarsePointer = signal(false);
 
-  /** Nút thao tác nhanh trên thẻ và nút của thanh hàng loạt: lớn khi khối hẹp HOẶC cảm ứng. */
+  /** Nút thao tác nhanh trên thẻ và nút của thanh hàng loạt: lớn chỉ khi bấm bằng ngón tay. */
   protected readonly bulkButtonSize = computed<DataTableBulkButtonSize>(() =>
-    this.touchTargets() || this.coarsePointer() ? 'l' : 'sm',
+    this.coarsePointer() ? 'l' : 'sm',
   );
 
   /** Dòng xương: giữ số dòng đang có (khỏi giật khi chuyển trang), tối đa 10. */

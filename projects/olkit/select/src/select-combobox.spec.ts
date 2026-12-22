@@ -548,13 +548,30 @@ describe('OlSelect — combobox', () => {
      * cái có Active, đều là thứ BẤM ĐƯỢC (nút, mục danh sách, ô lịch), không
      * component ô nhập nào.
      */
-    it('mục thường có class hover đổi CẢ nền lẫn màu chữ', () => {
+    const lit = () => opts().map((m, i) => (m.classList.contains('bg-menu-highlight') ? i : -1)).filter((i) => i >= 0);
+    const hover = (i: number) => {
+      opts()[i].dispatchEvent(new MouseEvent('mousemove', { bubbles: true }));
+      on();
+    };
+
+    it('rê chuột: nền chạy theo con trỏ, luôn chỉ MỘT dòng, kể cả khi đã có mục đang chọn', () => {
       cmp.mo();
       on();
-      const m = opts()[1];
-      const cls = [...m.classList];
-      expect(cls).toContain('hover:bg-neutral-tertiary-medium');
-      expect(cls).toContain('hover:text-heading');
+      hover(1);
+      expect(lit()).toEqual([1]);
+      hover(2);
+      expect(lit()).toEqual([2]);
+      hover(3); // 'Lịch sử' disabled: giữ nguyên chỗ cũ
+      expect(lit()).toEqual([2]);
+    });
+
+    it('chuột và bàn phím dùng chung một đánh dấu: ↓ đi tiếp từ dòng đang rê', () => {
+      cmp.mo();
+      on();
+      hover(1);
+      combo().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
+      on();
+      expect(lit()).toEqual([2]);
     });
 
     it('mục ĐANG ĐÁNH DẤU dùng đúng token Figma, không phải neutral-secondary', () => {
@@ -564,7 +581,7 @@ describe('OlSelect — combobox', () => {
       combo().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
       on();
       const cls = [...opts()[0].classList];
-      expect(cls).toContain('bg-neutral-tertiary-medium');
+      expect(cls).toContain('bg-menu-highlight');
       // #F9FAFB — sai màu, lệch Figma một bậc
       expect(cls).not.toContain('bg-neutral-secondary');
       expect(cls).toContain('text-heading');
@@ -576,7 +593,7 @@ describe('OlSelect — combobox', () => {
       const m = opts()[3]; // 'Lịch sử' disabled
       const cls = [...m.classList];
       expect(cls).toContain('text-fg-disabled');
-      expect(cls).not.toContain('hover:bg-neutral-tertiary-medium');
+      expect(cls).not.toContain('bg-menu-highlight');
       expect(cls).toContain('cursor-not-allowed');
     });
 
@@ -584,7 +601,7 @@ describe('OlSelect — combobox', () => {
       cmp.mo();
       on();
       const highlightedCount = () =>
-        opts().filter((m) => [...m.classList].includes('bg-neutral-tertiary-medium')).length;
+        opts().filter((m) => [...m.classList].includes('bg-menu-highlight')).length;
 
       // BUG-021: vừa mở, chưa điều hướng -> KHÔNG mục nào có nền
       expect(highlightedCount()).toBe(0);
@@ -592,13 +609,13 @@ describe('OlSelect — combobox', () => {
       combo().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
       on();
       expect(highlightedCount()).toBe(1);
-      expect([...opts()[0].classList]).toContain('bg-neutral-tertiary-medium');
+      expect([...opts()[0].classList]).toContain('bg-menu-highlight');
 
       combo().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
       on();
       expect(highlightedCount()).toBe(1);
-      expect([...opts()[1].classList]).toContain('bg-neutral-tertiary-medium');
-      expect([...opts()[0].classList]).not.toContain('bg-neutral-tertiary-medium');
+      expect([...opts()[1].classList]).toContain('bg-menu-highlight');
+      expect([...opts()[0].classList]).not.toContain('bg-menu-highlight');
     });
 
     /**

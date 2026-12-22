@@ -9,7 +9,7 @@ import { OlDropdownItem } from './dropdown-item.component';
  *
  *   danger            text-fg-danger        · hover:bg-danger-soft
  *   selected/active   bg-brand-soft         · text-fg-brand-strong · font-semibold
- *   thường            text-body             · hover:bg-neutral-tertiary-medium
+ *   thường            text-body             · hover:bg-menu-highlight
  *
  * rồi cộng thêm `opacity-40 pointer-events-none cursor-not-allowed` khi
  * `disabled()`. Ba nhánh màu chữ không được phép cùng xuất hiện.
@@ -49,7 +49,7 @@ describe('OlDropdownItem — class trạng thái', () => {
 
   it('thường — chữ text-body', () => {
     expect(currentTextColors()).toEqual(['text-body']);
-    expect(classes()).toContain('hover:bg-neutral-tertiary-medium');
+    expect(classes()).toContain('hover:bg-menu-highlight');
   });
 
   it('selected — nền brand nhạt, chữ brand đậm', () => {

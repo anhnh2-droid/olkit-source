@@ -111,7 +111,7 @@ export class OlDataTableRowMenu {
       className: [
         // Hình học theo `ol-dropdown-item` (Figma 1149:39652): lề 8px, cao
         // 36px, icon 16px cách chữ 6px, bo 8px, chữ 14px medium.
-        'flex w-full items-center gap-1.5 rounded px-2 py-2 text-left text-sm font-medium whitespace-nowrap transition-colors',
+        'flex w-full items-center gap-1.5 rounded px-2 py-2 text-left text-sm font-medium whitespace-nowrap',
         // Khối hẹp: 36px dưới mức vùng chạm 44px (đo 375px trước sửa: 36px).
         touch ? 'min-h-11' : '',
         'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand',
@@ -121,7 +121,7 @@ export class OlDataTableRowMenu {
             'cursor-not-allowed text-fg-disabled'
           : item.danger
             ? 'cursor-pointer text-fg-danger hover:bg-danger-soft focus:bg-danger-soft'
-            : 'cursor-pointer text-body hover:bg-neutral-tertiary-medium hover:text-heading focus:bg-neutral-tertiary-medium focus:text-heading',
+            : 'cursor-pointer text-body hover:bg-menu-highlight hover:text-heading focus:bg-menu-highlight focus:text-heading',
       ]
         .filter(Boolean)
         .join(' '),

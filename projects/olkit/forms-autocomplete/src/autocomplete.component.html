@@ -213,10 +213,10 @@
             role="option"
             [attr.aria-selected]="isSelected(item)"
             [attr.aria-disabled]="item?.disabled ? 'true' : null"
+            (mousemove)="highlight(idx)"
             (click)="selectOption(item)"
-            class="flex items-center justify-between px-3 py-2 text-sm rounded-lg cursor-pointer transition-colors"
-            [class.bg-brand-softer]="isSelected(item) || activeIndex() === idx"
-            [class.hover:bg-neutral-tertiary-medium]="!isSelected(item) && activeIndex() !== idx"
+            class="flex items-center justify-between px-3 py-2 text-sm rounded-sm cursor-pointer"
+            [class.bg-menu-highlight]="activeIndex() === idx && !item?.disabled"
             [class.opacity-50]="item?.disabled"
             [class.cursor-not-allowed]="item?.disabled"
           >
@@ -239,7 +239,7 @@
                   />
                 }
                 <div class="truncate">
-                  <span class="font-medium text-heading block truncate">{{
+                  <span class="text-heading block truncate">{{
                     getItemLabel(item)
                   }}</span>
                   @if (item?.subLabel) {

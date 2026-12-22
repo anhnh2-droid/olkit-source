@@ -474,12 +474,12 @@ describe('OlDataTable — chế độ xem, thẻ, tuỳ chọn đã lưu', () =>
       }
     });
 
-    it('thao tác nhanh nhận row + buttonSize ("l" khi khối hẹp, "sm" khi rộng)', async () => {
+    it('thao tác nhanh nhận row + buttonSize (dùng chuột: "sm" kể cả khối hẹp)', async () => {
       const quick = () => cards()[0].querySelector('.quick-edit')!;
       expect(quick().textContent).toContain('Sửa An');
       expect(quick().getAttribute('data-size')).toBe('sm');
       await setContainerWidth(375);
-      expect(quick().getAttribute('data-size')).toBe('l');
+      expect(quick().getAttribute('data-size')).toBe('sm');
     });
   });
 
