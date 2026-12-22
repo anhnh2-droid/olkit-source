@@ -273,7 +273,7 @@ export class OlDrawer {
     const percent = this.widthPercent();
     const classes: string[] = [];
 
-    if (!this.headless()) classes.push('px-[var(--ol-overlay-padding,0.75rem)] py-3');
+    if (!this.headless()) classes.push('p-3 px-[var(--ol-overlay-padding,0.75rem)]');
 
     const horizontal = place === 'left' || place === 'right';
     const SIZE_X: Record<DrawerSize, string> = {

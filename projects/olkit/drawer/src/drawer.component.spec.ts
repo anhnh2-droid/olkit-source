@@ -280,7 +280,7 @@ describe('OlDrawer — đệm không cộng dồn', () => {
 
     // Panel: đệm ĐỦ BỐN CẠNH (ngang theo --ol-overlay-padding, mặc định 12px)
     expect([...panel.classList]).toEqual(
-      expect.arrayContaining(['px-[var(--ol-overlay-padding,0.75rem)]', 'py-3']),
+      expect.arrayContaining(['p-3', 'px-[var(--ol-overlay-padding,0.75rem)]']),
     );
 
     // Header/footer: CHỈ đệm dọc, không `p-*` bốn cạnh
@@ -456,7 +456,7 @@ describe('OlDrawer — tính năng mở rộng', () => {
       backdropClass: 'backdrop-blur-xs',
     });
     const p = panel()!;
-    for (const c of ['fixed', 'z-drawer', 'bg-neutral-primary', 'py-3', 'shadow-2xl', 'my-panel']) {
+    for (const c of ['fixed', 'z-drawer', 'bg-neutral-primary', 'p-3', 'shadow-2xl', 'my-panel']) {
       expect({ c, has: p.classList.contains(c) }).toEqual({ c, has: true });
     }
     const b = backdrop()!;

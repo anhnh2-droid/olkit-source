@@ -152,11 +152,23 @@ const CELL_INLINE: Record<DataTableDensity, string> = {
   compact: 'px-3 text-[0.8125rem] leading-5',
 };
 
-/** Khối cuộn dọc gần nhất bọc bảng; `null` = cuộn cả trang. */
+/**
+ * Khối cuộn dọc gần nhất bọc bảng; `null` = cuộn cả trang.
+ *
+ * Không tin riêng `overflow-y`: khối chỉ khai `overflow-x: auto` cũng được trình
+ * duyệt tính ra `overflow-y: auto`. Thử kéo cao bảng: khối cao theo nội dung thì
+ * lớn lên theo, khối cuộn thật thì giữ nguyên chiều cao.
+ */
 export function fitScroller(element: HTMLElement): HTMLElement | null {
   const doc = element.ownerDocument;
   for (let node = element.parentElement; node && node !== doc.body; node = node.parentElement) {
-    if (/auto|scroll/.test(getComputedStyle(node).overflowY)) return node;
+    if (!/auto|scroll/.test(getComputedStyle(node).overflowY)) continue;
+    const before = node.clientHeight;
+    const minHeight = element.style.minHeight;
+    element.style.minHeight = '100000px';
+    const bounded = node.clientHeight === before;
+    element.style.minHeight = minHeight;
+    if (bounded) return node;
   }
   return null;
 }
@@ -172,7 +184,10 @@ export function fitScroller(element: HTMLElement): HTMLElement | null {
  * `below` cộng đệm + phần tử đứng SAU ở từng cấp, không lấy `scrollHeight`:
  * khối cuộn chưa đầy thì `scrollHeight` gồm cả khoảng trống, bảng không giãn ra.
  */
-export function measureFitArea(element: HTMLElement): {
+export function measureFitArea(
+  element: HTMLElement,
+  scroller: HTMLElement | null,
+): {
   top: number;
   below: number;
   height: number;
@@ -180,7 +195,6 @@ export function measureFitArea(element: HTMLElement): {
   const doc = element.ownerDocument;
   const view = doc.defaultView ?? globalThis.window;
   const rect = element.getBoundingClientRect();
-  const scroller = fitScroller(element);
   if (!scroller) {
     return {
       top: rect.top + view.scrollY,
@@ -806,12 +820,14 @@ export class OlDataTable<T = any> implements OnInit {
     const doc = globalThis.document;
     if (!view || !doc) return () => undefined;
     let frame = 0;
+    const box = this.box()?.nativeElement;
+    const scroller = box ? fitScroller(box) : null;
     const measure = (): void => {
       view.cancelAnimationFrame(frame);
       frame = view.requestAnimationFrame(() => {
         const element = this.box()?.nativeElement;
         if (!element) return;
-        const { top, below, height } = measureFitArea(element);
+        const { top, below, height } = measureFitArea(element, scroller);
         const next = fitViewportHeight(
           top,
           below,
@@ -827,8 +843,6 @@ export class OlDataTable<T = any> implements OnInit {
     observer?.observe(doc.body);
     // Khung cuộn riêng thì `body` cố định 100dvh, không đổi cỡ khi chip lọc hiện:
     // phải theo dõi các khối bọc bảng.
-    const box = this.box()?.nativeElement;
-    const scroller = box ? fitScroller(box) : null;
     for (let node = box?.parentElement; scroller && node; node = node.parentElement) {
       observer?.observe(node);
       if (node === scroller) break;
@@ -851,7 +865,9 @@ export class OlDataTable<T = any> implements OnInit {
     if (!truncated) return;
     const cell = event.currentTarget as HTMLElement | null;
     if (!cell) return;
-    const overflowing = [cell, ...Array.from(cell.querySelectorAll<HTMLElement>('*'))].some(
+    // Bỏ chữ `sr-only`: khối 1px luôn "tràn" nên ô nào cũng bật tooltip.
+    const inner = Array.from(cell.querySelectorAll<HTMLElement>('*:not(.sr-only)'));
+    const overflowing = [cell, ...inner].some(
       (node) =>
         node.scrollWidth > node.clientWidth + 1 || node.scrollHeight > node.clientHeight + 1,
     );
@@ -875,9 +891,11 @@ export class OlDataTable<T = any> implements OnInit {
     const onUp = () => {
       doc.removeEventListener('pointermove', onMove);
       doc.removeEventListener('pointerup', onUp);
+      doc.removeEventListener('pointercancel', onUp);
     };
     doc.addEventListener('pointermove', onMove);
     doc.addEventListener('pointerup', onUp);
+    doc.addEventListener('pointercancel', onUp);
   }
 
   protected onResizeReset(event: Event, key: string): void {

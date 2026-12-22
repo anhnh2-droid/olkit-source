@@ -1,7 +1,12 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
-import { OlDataTable, fitViewportHeight, measureFitArea } from './data-table.component';
+import {
+  OlDataTable,
+  fitViewportHeight,
+  fitScroller,
+  measureFitArea,
+} from './data-table.component';
 import type { DataTableColumn, DataTableDensity } from './data-table.types';
 
 interface School {
@@ -95,8 +100,24 @@ describe('measureFitArea — bảng trong khối cuộn riêng', () => {
     // Khối cha giãn hết khối cuộn: 480px trống bên dưới KHÔNG tính vào `below`.
     at(main.querySelector('section')!, 10, 880);
     Object.defineProperty(main, 'clientHeight', { value: 880 });
-    expect(measureFitArea(box)).toEqual({ top: 50, below: 38, height: 880 });
+    expect(fitScroller(box)).toBe(main);
+    expect(measureFitArea(box, main)).toEqual({ top: 50, below: 38, height: 880 });
     main.remove();
+  });
+});
+
+describe('fitScroller — bỏ qua khối chỉ cuộn ngang', () => {
+  it('khối cao theo nội dung không phải khối cuộn dọc', () => {
+    const wrap = document.createElement('div');
+    // Trình duyệt tính `overflow-x: auto` thành `overflow-y: auto`; jsdom thì không.
+    wrap.style.overflowY = 'auto';
+    wrap.innerHTML = '<div id="box" style="min-height: 10px"></div>';
+    document.body.append(wrap);
+    const box = wrap.querySelector<HTMLElement>('#box')!;
+    Object.defineProperty(wrap, 'clientHeight', { get: () => parseFloat(box.style.minHeight) });
+    expect(fitScroller(box)).toBeNull();
+    expect(box.style.minHeight).toBe('10px');
+    wrap.remove();
   });
 });
 

@@ -124,7 +124,9 @@ describe('OlModalHeader — icon, mô tả phụ, phẳng', () => {
   it('PHẲNG: không đường kẻ dưới, đệm 12px', () => {
     const box = el().firstElementChild as HTMLElement;
 
-    expect([...box.classList]).toContain('p-[var(--ol-overlay-padding,0.75rem)]');
+    expect([...box.classList]).toEqual(
+      expect.arrayContaining(['p-3', 'px-[var(--ol-overlay-padding,0.75rem)]']),
+    );
     expect([...box.classList].some((c) => c.startsWith('border-b'))).toBe(false);
   });
 
@@ -331,7 +333,9 @@ describe('OlModal — ba phần cùng đệm', () => {
     );
 
     expect(than, 'phải tìm được khối thân — đối chứng dương').toBeTruthy();
-    expect([...than!.classList]).toContain('p-[var(--ol-overlay-padding,0.75rem)]');
+    expect([...than!.classList]).toEqual(
+      expect.arrayContaining(['p-3', 'px-[var(--ol-overlay-padding,0.75rem)]']),
+    );
     expect([...than!.classList]).not.toContain('p-6');
   });
 });
@@ -392,7 +396,9 @@ describe('OlModal — ba phần cùng đệm', () => {
     );
 
     expect(than, 'phải tìm được khối thân — đối chứng dương').toBeTruthy();
-    expect([...than!.classList]).toContain('p-[var(--ol-overlay-padding,0.75rem)]');
+    expect([...than!.classList]).toEqual(
+      expect.arrayContaining(['p-3', 'px-[var(--ol-overlay-padding,0.75rem)]']),
+    );
     expect([...than!.classList]).not.toContain('p-6');
   });
 });

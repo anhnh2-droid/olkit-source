@@ -148,19 +148,21 @@
                       (pointerenter)="onCellPointerEnter($event, cell.truncate)"
                     >
                       @if (cell.template) {
-                        <div [class]="cell.column.maxLines === 2 ? 'line-clamp-2' : ''">
-                          <ng-container
-                            *ngTemplateOutlet="
-                              cell.template;
-                              context: {
-                                $implicit: view.row,
-                                value: view.values[cell.column.key],
-                                index: view.index,
-                                column: cell.column,
-                              }
-                            "
-                          />
-                        </div>
+                        @let context =
+                          {
+                            $implicit: view.row,
+                            value: view.values[cell.column.key],
+                            index: view.index,
+                            column: cell.column,
+                          };
+                        <!-- Chỉ bọc khi cần cắt hai dòng: thêm khối vào ô thì "…" của ô mất tác dụng. -->
+                        @if (cell.column.maxLines === 2) {
+                          <div class="line-clamp-2">
+                            <ng-container *ngTemplateOutlet="cell.template; context: context" />
+                          </div>
+                        } @else {
+                          <ng-container *ngTemplateOutlet="cell.template; context: context" />
+                        }
                       } @else {
                         @let value = view.values[cell.column.key];
                         @if (isBlank(value)) {

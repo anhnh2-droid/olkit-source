@@ -42,6 +42,11 @@ describe('OlModal — hiệu ứng và bố cục khung', () => {
     expect(body.parentElement!.className).toContain('max-h-[calc(100dvh-2rem)]');
   });
 
+  it('giữ class p-3 ở đầu và thân: onluyenv4 chỉnh lề bằng [&_.p-3.space-y-4]', () => {
+    expect(q('ol-modal-header .p-3')).not.toBeNull();
+    expect(q('[data-ol-modal-body]')!.matches('.p-3.space-y-4')).toBe(true);
+  });
+
   it('mobileSheet mặc định tắt; bật thì neo đáy ở màn hẹp', async () => {
     const backdrop = () => q('.bg-overlay-backdrop')!;
     expect(backdrop().className).not.toContain('ol-modal-sheet');
