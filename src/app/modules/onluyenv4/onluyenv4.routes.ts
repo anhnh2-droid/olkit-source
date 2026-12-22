@@ -254,6 +254,23 @@ export const ONLUYENV4_ROUTES: Routes = [
             component: PlaceholderPage,
             data: { title: 'Ôn tập hè' },
           },
+          /**
+           * Ba mục tách từ màn hub Tự học lên menu cấp một (2026-12-22):
+           * "Đấu trí" và "Câu hỏi đã đánh dấu" là trang chờ mới; "Phòng thí
+           * nghiệm" dùng lại route `laboratory` của giáo viên, chỉ thêm vai.
+           */
+          {
+            path: 'quiz-battle',
+            canMatch: [roleGuard(['student'])],
+            component: PlaceholderPage,
+            data: { title: 'Đấu trí' },
+          },
+          {
+            path: 'bookmarks',
+            canMatch: [roleGuard(['student'])],
+            component: PlaceholderPage,
+            data: { title: 'Câu hỏi đã đánh dấu' },
+          },
           // ── Giáo viên
           {
             path: 'ielts',
@@ -267,9 +284,10 @@ export const ONLUYENV4_ROUTES: Routes = [
             component: PlaceholderPage,
             data: { title: 'Trợ lý AI' },
           },
+          /** Học sinh vào từ menu cấp một, giáo viên từ nhóm công cụ — MỘT màn. */
           {
             path: 'laboratory',
-            canMatch: [roleGuard(['teacher'])],
+            canMatch: [roleGuard(['student', 'teacher'])],
             component: PlaceholderPage,
             data: { title: 'Phòng thí nghiệm' },
           },
@@ -314,8 +332,10 @@ export const ONLUYENV4_ROUTES: Routes = [
           {
             path: 'admin-reports',
             canMatch: [roleGuard(['admin'])],
-            component: PlaceholderPage,
-            data: { title: 'Báo cáo thống kê' },
+            loadChildren: () =>
+              import('./features/admin-reports/admin-reports.routes').then(
+                (m) => m.ADMIN_REPORTS_ROUTES,
+              ),
           },
           // ── Quản trị trường — 5 nhóm, menu con tới 3 cấp (`menu-school-admin.ts`)
           {
@@ -393,6 +413,15 @@ export const ONLUYENV4_ROUTES: Routes = [
             loadChildren: () =>
               import('./features/lms-report/lms-report.routes').then((m) => m.LMS_REPORT_ROUTES),
           },
+          /**
+           * Hai màn này DÙNG CHUNG với Ban giám hiệu (người dùng chốt
+           * 2026-12-17): `course-report` ≡ `/onluyenv4/admin-reports/elearning-detail`,
+           * `document-report` ≡ `/onluyenv4/admin-reports/material-detail`.
+           * Cùng báo cáo, khác vai người xem.
+           *
+           * Khi dựng thật: MỘT component, bốn route cùng trỏ vào nó. Hai URL
+           * giữ nguyên vì `canMatch` chặn theo vai, mỗi vai vào khu của mình.
+           */
           {
             path: 'course-report',
             canMatch: [roleGuard(['school-admin'])],

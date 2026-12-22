@@ -45,6 +45,7 @@ GV giáo viên · PH phụ huynh. Chặn quyền đang **tắt** tới khi có �
 | _(gốc)_ → trang chủ theo vai · `home-students`                 | Trang chủ học sinh                                             | HS              | `features/home/pages/home-student/`                                | [home-student.md](pages/home-student.md)                         |
 | `home-teachers`                                                | Trang chủ giáo viên                                            | GV              | `features/home/pages/home-teacher/`                                | [home-teacher.md](pages/home-teacher.md)                         |
 | `streak`                                                       | Chuỗi ngày học                                                 | HS              | `features/streak/pages/streak/`                                    | [streak.md](pages/streak.md)                                     |
+| `self-study/practice`                                          | Tự học › Tự luyện — danh sách gói tự luyện theo môn            | HS              | `features/self-study/pages/practice/`                              | [self-study-practice.md](pages/self-study-practice.md)           |
 | `self-study/tests[/:subjectId]`                                | Tự học › Kiểm tra — danh sách đề                               | HS              | `features/self-study/pages/tests/`                                 | [self-study-tests.md](pages/self-study-tests.md)                 |
 | `self-study/tests/:testId/attempt`                             | Tự học › Kiểm tra — làm bài                                    | HS              | `features/self-study/pages/test-player/`                           | [exam-taking-prd.md](pages/exam-taking-prd.md)                   |
 | `self-study/lessons/course-detail`                             | Tự học › Bài giảng — màn học khoá MẪU, dùng chung mọi môn      | HS              | `features/self-study/pages/course-detail/`                         | [self-study-course-detail.md](pages/self-study-course-detail.md) |
@@ -54,6 +55,7 @@ GV giáo viên · PH phụ huynh. Chặn quyền đang **tắt** tới khi có �
 | `reports/assignments` · `assignments/:assignmentId`            | Báo cáo bài tập GVBM (G01) + Chi tiết bài tập, dữ liệu mock    | GV              | `features/reports/pages/assignment-report/`                        | [assignment-report.md](pages/assignment-report.md)               |
 | `homeroom/students` · `assignments` · `assignments/:studentId` | Lớp chủ nhiệm — danh sách HS, báo cáo bài tập, bài tập một HS  | GV              | `features/homeroom/pages/homeroom/`                                | [homeroom.md](pages/homeroom.md)                                 |
 | `assessments` · `assessments/:taskId`                          | Bài tập - Nhiệm vụ (kanban / bảng) · Quản lý bài               | GV              | `features/assessments/pages/assessments/`                          | [assessments.md](pages/assessments.md)                           |
+| `admin-reports` (+ 12 màn chờ `admin-reports/<loại>`)          | Báo cáo thống kê — mục lục 12 loại báo cáo, 12 màn con CHỜ     | Ban giám hiệu   | `features/admin-reports/`                                          | [admin-reports.md](pages/admin-reports.md)                       |
 | `lms-hanoi-report`                                             | Trục LMS Hà Nội — 23 chỉ số đẩy lên Trục của Sở                | Quản trị trường | `features/lms-hanoi-report/`                                       | [lms-hanoi-report.md](pages/lms-hanoi-report.md)                 |
 | `login`                                                        | Đăng nhập SSO (ngoài khung)                                    | —               | `features/auth/pages/login/`                                       | [login.md](pages/login.md)                                       |
 | `forbidden`                                                    | Không có quyền                                                 | —               | `shared/components/forbidden-page/`                                | —                                                                |
@@ -70,6 +72,9 @@ Dùng chung `PlaceholderPage`. Thư mục dự kiến và dữ liệu gợi ý:
 | `schedule`                                  | Lịch học trực tuyến            | HS           |
 | `live-classes`                              | Lớp học trực tuyến             | HS · GV      |
 | `self-study`                                | Tự học (hub)                   | HS           |
+| `quiz-battle`                               | Đấu trí                        | HS           |
+| `bookmarks`                                 | Câu hỏi đã đánh dấu            | HS           |
+| `laboratory`                                | Phòng thí nghiệm               | HS · GV      |
 | `plus`                                      | Ôn luyện Plus                  | HS · PH      |
 | `contests`                                  | Cuộc thi                       | HS           |
 | `ai-convo`                                  | AI Convo                       | HS · GV      |

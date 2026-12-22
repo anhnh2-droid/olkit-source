@@ -1,0 +1,271 @@
+<!--
+  HAI thẻ bọc, không phải một — cùng lý do với `app-course-card`.
+
+  Môn ĐÃ CÓ GÓI là một liên kết <a>: vùng bấm bằng cả thẻ, Tab/chuột giữa/mở
+  tab mới dùng được như mọi liên kết khác. Môn CHƯA CÓ GÓI là <button>, không
+  phải <a> bị chặn `(click)`: liên kết không dẫn đi đâu vẫn hiện địa chỉ ở
+  thanh trạng thái, vẫn mở được bằng chuột giữa hay "Mở ở tab mới" — tức là
+  người học vẫn vào được bằng đường vòng — và trình đọc màn hình vẫn đọc nó là
+  "liên kết". <button> nói đúng việc nó làm: mở hộp thông báo.
+
+  Thân thẻ nằm trong MỘT `ng-template` dùng chung cho cả hai nhánh. Chép thành
+  hai bản thì mọi sửa đổi sau này phải làm hai lần và hai bản sẽ lệch nhau.
+
+  `ol-card` không tự dựng thẻ <a> (input `href` của nó chỉ đổi con trỏ chuột)
+  nên thẻ bọc nằm ngoài.
+-->
+@if (locked()) {
+  <!--
+    `w-full text-left`: <button> mặc định co theo nội dung và căn giữa chữ, hai
+    thứ mà <a> block không làm. Thiếu chúng thì thẻ khoá hẹp hơn thẻ thường và
+    cả hàng so le.
+
+    `cursor-pointer` khai TẠI ĐÂY vì `ol-card` chỉ tự đặt con trỏ khi
+    `interactive`, mà thẻ khoá cố ý tắt `interactive` (xem bên dưới).
+  -->
+  <button
+    type="button"
+    class="group block h-full w-full cursor-pointer rounded-lg text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+    [attr.aria-label]="ariaLabel()"
+    (click)="lockedClick.emit(course())"
+  >
+    <ng-container [ngTemplateOutlet]="body" />
+  </button>
+} @else {
+  <a
+    [routerLink]="link()"
+    class="group block h-full rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+    [attr.aria-label]="ariaLabel()"
+  >
+    <ng-container [ngTemplateOutlet]="body" />
+  </a>
+}
+
+<ng-template #body>
+  <!--
+    `[interactive]` TẮT khi khoá: hiệu ứng của nó là viền sáng màu thương hiệu
+    + bóng nổi lên khi rê chuột — đúng thứ nói "bấm vào là luyện được". Thẻ
+    khoá vẫn bấm được (mở hộp thông báo) nhưng không hứa điều đó.
+
+    `@container` ở ĐÂY chứ không ở trang: thẻ nằm trong lưới 1–2 cột nên bề
+    ngang của nó không suy ra được từ bề ngang cửa sổ lẫn của khối trang.
+  -->
+  <ol-card
+    class="@container block h-full"
+    padding="none"
+    rounded="lg"
+    shadow="none"
+    [interactive]="!locked()"
+  >
+    <!--
+      Bố cục NGANG: ảnh vuông trái, chữ phải. `items-stretch` để cột chữ cao
+      bằng ảnh, nhờ vậy `mt-auto` ở hàng dưới cùng đẩy được thanh tiến độ và
+      nút xuống đáy — các thẻ cùng hàng nhờ đó thẳng chân nhau dù tên môn dài
+      ngắn khác nhau.
+    -->
+    <div class="flex h-full items-stretch gap-3 p-3">
+      <!--
+        Khung ảnh. `relative` để ổ khoá neo vào đúng góc ảnh; `self-start` để
+        ảnh không bị kéo cao theo cột chữ (`items-stretch` của hàng).
+
+        80px ở màn điện thoại, 96px từ 420px bề ngang THẺ: dưới mức đó cột chữ
+        chỉ còn ~150px và dòng "12 chương · 36 bài" vỡ làm hai dòng.
+      -->
+      <div class="relative w-20 shrink-0 self-start @[420px]:w-24">
+        <!--
+          Lớp hạ tông đứng RIÊNG một khối: `filter` ăn xuống cả cây con, nên ổ
+          khoá đặt chung khối đó sẽ bị `brightness-75` dìm theo — đúng thứ đang
+          phải nổi bật lên trên ảnh.
+
+          Hạ tông CẢ khối chứ không chỉ `<img>`: đặt riêng trên ảnh thì môn
+          chưa có ảnh bìa (ô dự phòng) là môn duy nhất giữ nguyên màu tươi.
+        -->
+        <div class="overflow-hidden rounded-lg bg-neutral-secondary" [class]="coverClass()">
+          <ol-aspect-ratio [ratio]="1">
+            @if (thumbnail(); as src) {
+              <img
+                class="transition-transform duration-200"
+                [class.group-hover:scale-105]="!locked()"
+                [src]="src"
+                alt=""
+                loading="lazy"
+                decoding="async"
+                (error)="onImageError()"
+              />
+            } @else {
+              <!--
+                Ô dự phòng: nền chuyển màu + MỘT icon chung cho mọi môn.
+
+                KHÔNG dùng icon môn (cùng quyết định với `app-course-card`,
+                2026-12-11): hình suy từ `subjectId` sẽ rơi hết về một icon
+                chung mà trông vẫn như một dấu hiệu phân loại, tức là nói sai.
+
+                `alt=""` ở trên và `aria-hidden` ở đây vì tên môn ngay bên
+                cạnh đã nói đủ.
+              -->
+              <div
+                class="flex items-center justify-center bg-gradient-to-br from-brand-softer to-neutral-secondary text-fg-disabled"
+                aria-hidden="true"
+              >
+                <ol-icon name="solar:notebook-bookmark-bold-duotone" size="lg" />
+              </div>
+            }
+          </ol-aspect-ratio>
+        </div>
+
+        <!--
+          Ổ KHOÁ ở GÓC ảnh, đĩa 24px — không phải đĩa 40px giữa ảnh như màn
+          Bài giảng. Ảnh ở đây chỉ rộng 80–96px nên đĩa 40px che gần nửa ảnh và
+          không còn nhận ra môn nào nữa.
+
+          Nằm NGOÀI khối hạ tông (anh em, không phải con) để `brightness-75`
+          không dìm luôn nó. Cũng KHÔNG phải con của `ol-aspect-ratio`:
+          component đó ép mọi con trực tiếp `h-full w-full` nên hai con sẽ xếp
+          chồng dọc và khung ảnh cao gấp đôi.
+
+          Đĩa màu ĐẶC (`bg-dark-strong`) chứ không trong suốt: mười hai ảnh bìa
+          đều có nền sáng, đĩa trong suốt để lọt hình bên dưới và ổ khoá không
+          đọc được.
+
+          Viền `border-neutral-primary` tách đĩa khỏi ảnh — không có nó thì
+          trên ảnh bìa tông tối đĩa đen biến mất vào ảnh.
+
+          `aria-hidden` vì `aria-label` của thẻ bọc đã mang chữ "chưa có gói".
+        -->
+        @if (locked()) {
+          <span
+            class="absolute -bottom-1 -right-1 flex size-6 items-center justify-center rounded-full border-2 border-neutral-primary bg-dark-strong text-white"
+            aria-hidden="true"
+          >
+            <ol-icon name="lock" [size]="12" />
+          </span>
+        }
+      </div>
+
+      <!--
+        Cột chữ. `min-w-0` là thứ không bỏ được: flex item mặc định không co
+        nhỏ hơn nội dung của nó, nên thiếu nó thì `line-clamp` và `truncate`
+        bên trong mất tác dụng và thẻ phình ngang ra khỏi lưới.
+      -->
+      <div class="flex min-w-0 flex-1 flex-col">
+        <!--
+          Tên môn KHÔNG ghìm chiều cao hai dòng (`min-h`) như màn Bài giảng:
+          ở đó tên là thứ quyết định chiều cao thẻ, còn ở đây ảnh vuông 80–96px
+          đã ghìm sàn rồi, nên ghìm thêm chỉ chừa một khoảng trắng thừa dưới
+          tên ngắn. `line-clamp-2` vẫn giữ để tên dài nhất của màn ("Giáo dục
+          quốc phòng và an ninh 12") không đẩy thẻ cao hơn hàng.
+        -->
+        <h3 [class]="titleClass()" [attr.title]="course().name">
+          {{ course().name }}
+        </h3>
+
+        @if (metaLabel(); as meta) {
+          <p class="mt-1 truncate text-xs text-body-subtle" [class.opacity-70]="locked()">
+            {{ meta }}
+          </p>
+        }
+
+        <!--
+          Hàng dưới cùng: tiến độ + nút. `mt-auto` đẩy xuống đáy cột, `pt-3`
+          giữ khoảng với dòng thông tin phía trên.
+
+          `gap-3` (12px) RỘNG HƠN `gap-2` (8px) bên trong cụm tiến độ, và đó
+          là chủ ý: hai mức khoảng cách làm phần trăm + thanh đọc ra MỘT cụm,
+          tách khỏi nút. Để bằng nhau thì ba thứ dàn đều và thanh dính sát nút.
+          Nới thêm sau khi nút nhỏ lại còn 112px (2026-12-16) — nút to thì tự
+          nó đã tách, nút nhỏ thì không.
+
+          `flex-wrap` không bỏ được: cụm tiến độ cần tối thiểu 96px và nút ghim
+          112px; ở thẻ một cột trên màn 320px, cột chữ chỉ còn ~170px nên hai
+          cụm phải tách làm hai dòng — đều cho cả 12 thẻ nên hàng vẫn thẳng.
+        -->
+        <div class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-3">
+          @if (!locked() && percent() !== null) {
+            <!--
+              Cụm thanh tiến độ. `aria-hidden` cho CẢ cụm: `aria-label` của thẻ
+              bọc đã che hết chữ bên trong, nên `role="progressbar"` của
+              `ol-progress` chỉ còn là một phần tử trống với trình đọc màn
+              hình. Phần trăm được ghép thẳng vào nhãn đó — xem `ariaLabel()`.
+
+              `min-w-24` (96px) để thanh không co về vài pixel khi nút chiếm
+              chỗ, và cũng chính là ngưỡng khiến hàng tự xuống dòng ở thẻ hẹp
+              nhất. ĐO trên Chrome 2026-12-16, thẻ một cột ở màn 390px: cột chữ
+              rộng 240px, nút ghim 112px (`w-28`, xem `CTA_BASE`), `gap-3`
+              12px — còn 116px cho cụm tiến độ. `min-w-32` (128px) vượt ngưỡng
+              đó và đẩy nút xuống dòng riêng, làm thẻ "Sinh học 12" cao hơn
+              hàng xóm một bậc.
+
+              `max-w-48` (192px) là TRẦN, thêm cùng lúc với việc thu nhỏ nút
+              (2026-12-16). Không có trần thì ở thẻ hai cột màn 1440px cụm tiến
+              độ nở ra 252px và thanh thành một sợi chỉ dài chạy sát mép nút —
+              so với nút cao 28px bên cạnh thì hàng mất cân. Có trần, thanh gom
+              lại thành một cụm gọn bên trái và nút neo bên phải. Trần KHÔNG
+              cắn ở màn hẹp (116px < 192px) nên không đụng gì tới mốc sàn trên.
+
+              Phần trăm đứng TRƯỚC thanh (người dùng yêu cầu 2026-12-16), nên
+              nó phải có bề ngang CỐ ĐỊNH: "7%" và "100%" lệch nhau ~18px, mà
+              thứ đứng sau một cụm co giãn là cái thanh — mười hai thanh sẽ bắt
+              đầu ở mười hai vị trí khác nhau, nhìn dọc danh sách thấy rõ hơn
+              hẳn so với khi phần trăm đứng cuối. `w-10` (40px) đủ cho "100%"
+              (~30px ở `text-xs` đậm) và `tabular-nums` giữ các chữ số cùng
+              bề ngang để con số không "nhảy" khi tiến độ đổi.
+            -->
+            <div class="flex min-w-24 max-w-48 flex-1 items-center gap-2" aria-hidden="true">
+              <span class="w-10 shrink-0 text-xs font-semibold tabular-nums text-body-subtle"
+                >{{ percent() }}%</span
+              >
+              <ol-progress
+                class="min-w-0 flex-1"
+                [progress]="percent()!"
+                [color]="progressColor()"
+                size="sm"
+              />
+            </div>
+          } @else {
+            <!--
+              Môn khoá (hoặc gói chưa có câu nào) không có tiến độ để vẽ. Một
+              dòng chữ đứng thay chỗ thanh chứ KHÔNG bỏ trống: bỏ trống thì nút
+              nhảy sang trái và hàng thẻ so le nhau.
+            -->
+            <span class="min-w-24 flex-1 truncate text-xs text-body-subtle">
+              {{ locked() ? 'Chưa có trong gói' : 'Chưa có câu hỏi' }}
+            </span>
+          }
+
+          <!--
+            CTA là <span>, KHÔNG phải `ol-button`. `ol-button` dựng ra thẻ
+            <button>, mà <button> lồng trong <a> là HTML sai: trình duyệt tự gỡ
+            nó ra khỏi liên kết khi dựng cây DOM, nên chính chỗ người ta bấm
+            nhiều nhất lại là chỗ DUY NHẤT trên thẻ không dẫn đi đâu. Ở nhánh
+            khoá lý do còn nặng hơn: <button> lồng trong <button> cũng sai y
+            như vậy.
+
+            Dãy lớp chép từ `ol-button` cỡ `xs` (h-7 · px-3 · text-xs, icon
+            14 — xem `buttonClasses()` trong `button.component.ts`) để nút
+            trông đúng như nút thật, THÊM một bề ngang ghim (`w-28`) mà
+            `ol-button` không có, để bốn nhãn ra cùng một cỡ — xem `CTA_BASE`; `hover:` đổi thành `group-hover:` vì vùng rê chuột là
+            cả thẻ.
+
+            Ổ khoá đứng TRƯỚC chữ, mũi tên thì đứng SAU: hai icon nói hai việc
+            ngược nhau. Mũi tên là nơi mắt dừng lại sau khi đọc xong ("đọc rồi
+            thì đi tiếp"); ổ khoá là điều kiện phải biết TRƯỚC khi đọc chữ nút.
+          -->
+          <span [class]="ctaClass()">
+            @if (locked()) {
+              <!--
+                Tên TRẦN `lock` (không tiền tố bộ) để tra ra icon trong
+                `CORE_ICONS`: tên kiểu `solar:lock-*` kéo theo cả gói icon 30MB
+                của bộ đó và ổ khoá hiện trễ hơn phần còn lại của thẻ.
+              -->
+              <ol-icon name="lock" [size]="14" />
+            }
+            {{ ctaLabel() }}
+            @if (!locked()) {
+              <ol-icon [name]="ctaIcon()" [size]="14" />
+            }
+          </span>
+        </div>
+      </div>
+    </div>
+  </ol-card>
+</ng-template>
