@@ -481,6 +481,19 @@ describe('OlAppNav — template, menu tài khoản, mobile', () => {
       expect(sheet()!.id).toBe(menuButton().getAttribute('aria-controls'));
     });
 
+    it('viên nền chỉ hiện ở mục đang xem; nút Menu sáng lên khi khay mở', () => {
+      const shown = (cell: Element) =>
+        cell.querySelector('[data-ol-app-nav-pill]')!.className.includes('before:bg-brand-soft');
+      expect(shown(menuButton())).toBe(false);
+      menuButton().click();
+      render();
+      expect(shown(menuButton())).toBe(true);
+      // Đủ cả ba vạch: hai vạch xoay thành ✕, vạch giữa ẩn đi.
+      expect(menuButton().querySelectorAll('svg path.rotate-45')).toHaveLength(1);
+      expect(sheet()!.className).toContain('starting:translate-y-full');
+      expect(sheet()!.className).toContain('motion-reduce:starting:translate-y-0');
+    });
+
     it('khay chứa tài khoản, phần dư của nhóm chính, cả nhóm footer và menu tài khoản', () => {
       host.sheetOpen.set(true);
       const text = render() && sheet()!.textContent!;

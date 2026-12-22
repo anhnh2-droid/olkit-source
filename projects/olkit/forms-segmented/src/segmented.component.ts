@@ -135,7 +135,9 @@ export class OlSegmented implements ControlValueAccessor {
     }
     const blocked = option.disabled || this.disabled();
     const idle = inverse ? 'text-white/85' : 'text-body';
-    const hover = inverse ? 'hover:text-white' : 'hover:text-heading';
+    const hover = inverse
+      ? 'hover:bg-white/10 hover:text-white'
+      : 'hover:bg-neutral-primary/60 hover:text-heading';
     return `${base} ${idle} font-medium ${blocked ? 'cursor-not-allowed opacity-50' : `cursor-pointer ${hover}`}`;
   }
 

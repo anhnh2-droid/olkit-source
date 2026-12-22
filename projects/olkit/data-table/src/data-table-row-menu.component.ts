@@ -85,8 +85,8 @@ export class OlDataTableRowMenu {
   /** Mở bằng bàn phím → đưa tiêu điểm vào mục đầu không bị khoá. */
   readonly autoFocus = input<boolean>(false);
   /**
-   * Khối hẹp (cảm ứng): mục cao ≥ 44px (Apple HIG) thay vì 36px. Bảng truyền
-   * cùng cờ đã dùng cho ô chọn / nút "⋯".
+   * Thiết bị cảm ứng: mục cao ≥ 44px (Apple HIG) thay vì 28px. Theo
+   * `(pointer: coarse)`, KHÔNG theo bề ngang khối: cửa sổ hẹp vẫn dùng chuột.
    */
   readonly touch = input<boolean>(false);
   readonly ariaLabel = input<string>('Thao tác');
@@ -109,10 +109,9 @@ export class OlDataTableRowMenu {
       index,
       separatorBefore: !!item.divider && index > 0,
       className: [
-        // Hình học theo `ol-dropdown-item` (Figma 1149:39652): lề 8px, cao
-        // 36px, icon 16px cách chữ 6px, bo 8px, chữ 14px medium.
-        'flex w-full items-center gap-1.5 rounded px-2 py-2 text-left text-sm font-medium whitespace-nowrap transition-colors',
-        // Khối hẹp: 36px dưới mức vùng chạm 44px (đo 375px trước sửa: 36px).
+        // Hình học theo Dropdown Menu của ReUI/shadcn, giống `ol-dropdown-item`:
+        // cao 28px, icon 16px cách chữ 6px, chữ 14px thường, dòng sát nhau.
+        'flex w-full shrink-0 items-center gap-1.5 rounded px-2 py-1 text-left text-sm whitespace-nowrap',
         touch ? 'min-h-11' : '',
         'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand',
         item.disabled
@@ -121,7 +120,7 @@ export class OlDataTableRowMenu {
             'cursor-not-allowed text-fg-disabled'
           : item.danger
             ? 'cursor-pointer text-fg-danger hover:bg-danger-soft focus:bg-danger-soft'
-            : 'cursor-pointer text-body hover:bg-neutral-tertiary-medium hover:text-heading focus:bg-neutral-tertiary-medium focus:text-heading',
+            : 'cursor-pointer text-heading hover:bg-menu-highlight focus:bg-menu-highlight',
       ]
         .filter(Boolean)
         .join(' '),
@@ -269,6 +268,11 @@ export class OlDataTableRowMenu {
     // Ẩn tới khi có toạ độ: không nháy ở góc trên-trái một khung hình.
     if (!panel.dataset['placement']) panel.style.visibility = 'hidden';
 
+    // Phải `fixed` TRƯỚC khi đo: khung treo rộng 0px, để tĩnh thì panel bị ép về
+    // `min-width` (đo 160px, thật 174px) và mép phải lồi ra ngoài nút "⋯".
+    if (panel.style.position !== 'fixed')
+      Object.assign(panel.style, { position: 'fixed', left: '0', top: '0' });
+
     void computePosition(reference, panel, {
       strategy: 'fixed',
       // Nút "⋯" ở mép phải dòng → căn mép phải; điểm chuột → mọc từ con trỏ.
@@ -287,7 +291,6 @@ export class OlDataTableRowMenu {
     }).then(({ x, y, placement }) => {
       if (token !== this.positionToken) return;
       Object.assign(panel.style, {
-        position: 'fixed',
         left: `${x}px`,
         top: `${y}px`,
         visibility: '',

@@ -510,7 +510,7 @@ describe('OlAppNav — nhóm, menu con, khe đầu/chân', () => {
       // khung như cũ: kéo hết bề ngang, dính mép trên thanh đáy, bo 2 góc trên
       expect(sheet.className).toContain(`bottom-[${BAR}]`);
       expect(sheet.className).toContain('inset-x-0');
-      expect(sheet.className).toContain('rounded-t-lg');
+      expect(sheet.className).toContain('rounded-t-2xl');
       expect(overlay.className).toContain(`bottom-[${BAR}]`);
       expect(overlay.className).not.toContain('inset-0');
       const rows = [

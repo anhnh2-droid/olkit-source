@@ -54,8 +54,8 @@
               (click)="onSelect(item)"
               (mouseenter)="onItemHover(item)"
               [class]="
-                'flex w-full items-center gap-2.5 rounded-md px-2 py-2 text-start text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50 ' +
-                (activeId() === item.id ? 'bg-neutral-tertiary text-heading' : 'text-body')
+                'flex w-full items-center gap-2.5 rounded-md px-2 py-2 text-start text-sm disabled:cursor-not-allowed disabled:opacity-50 ' +
+                (activeId() === item.id ? 'bg-menu-highlight text-heading' : 'text-body')
               "
             >
               @if (item.icon) {

@@ -167,6 +167,14 @@ describe('OlDataTable — menu dòng', () => {
       expect(el.querySelector('thead th:last-child')!.textContent!.trim()).toBe('Thao tác');
     });
 
+    it('nền khi rê vào nút khác màu dòng đang rê (trùng màu thì không thấy nền)', () => {
+      const hoverBg = (node: Element) => node.className.match(/(?:^|\s)(hover:bg-\S+)/)?.[1];
+      const button = menuButton(0)!;
+      const row = button.closest('ol-table-row')!;
+      expect(hoverBg(row)).toBe('hover:bg-neutral-tertiary');
+      expect(hoverBg(button)).toBe('hover:bg-neutral-quaternary/60');
+    });
+
     it('dòng rowMenu rỗng: không vẽ nút', () => {
       expect(menuButton(2)).toBeNull();
     });
@@ -509,16 +517,37 @@ describe('OlDataTable — menu dòng', () => {
       expect(item('view').hasAttribute('aria-description')).toBe(false);
     });
 
-    it('khối hẹp (< 768): mục cao ≥ 44px (min-h-11); khối rộng: không', async () => {
+    it('cảm ứng: mục cao ≥ 44px (min-h-11); dùng chuột thì không, kể cả khối hẹp', async () => {
       await setContainerWidth(375);
       mouseClick(menuButton(0)!);
       await render();
-      expect(items().every((i) => i.className.includes('min-h-11'))).toBe(true);
+      expect(items().length).toBeGreaterThan(0);
+      expect(items().some((i) => i.className.includes('min-h-11'))).toBe(false);
       table().closeRowMenu();
-      await setContainerWidth(1200);
+      (table() as unknown as { coarsePointer: { set(v: boolean): void } }).coarsePointer.set(true);
       mouseClick(menuButton(0)!);
       await render();
-      expect(items().some((i) => i.className.includes('min-h-11'))).toBe(false);
+      expect(items().every((i) => i.className.includes('min-h-11'))).toBe(true);
+    });
+
+    it('panel đã position: fixed ngay lúc đo bề rộng, không đợi có toạ độ', async () => {
+      const seen: string[] = [];
+      const desc = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'offsetWidth')!;
+      Object.defineProperty(HTMLElement.prototype, 'offsetWidth', {
+        configurable: true,
+        get(this: HTMLElement) {
+          if (this.hasAttribute('data-ol-data-table-row-menu')) seen.push(this.style.position);
+          return 0;
+        },
+      });
+      try {
+        mouseClick(menuButton(0)!);
+        await render();
+      } finally {
+        Object.defineProperty(HTMLElement.prototype, 'offsetWidth', desc);
+      }
+      expect(seen.length).toBeGreaterThan(0);
+      expect(new Set(seen)).toEqual(new Set(['fixed']));
     });
 
     it('divider: separator TRƯỚC mục; danger: màu token danger', async () => {

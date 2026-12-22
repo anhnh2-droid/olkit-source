@@ -11,6 +11,45 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ### Đã sửa
 
+- **Thanh chọn nhiều của bảng: nút 48px và xếp hai hàng dù đang dùng chuột.**
+  Bảng coi mọi khối hẹp hơn 768px là màn cảm ứng. Nay nút chỉ to (`'l'`) khi
+  thiết bị cảm ứng (`pointer: coarse`); dùng chuột thì `'sm'`, thanh nằm một
+  hàng từ 480px. `buttonSize` của `olDataTableBulkActions` và
+  `olDataTableCardActions` theo cùng quy tắc.
+- **Danh sách chọn tô hai dòng cùng lúc khi rê chuột.** `ol-select`,
+  `ol-cascade-select`, `ol-autocomplete`: nền đánh dấu nay chạy theo chuột và
+  bàn phím chung một chỗ (cách của ReUI/shadcn), mục đang chọn chỉ còn dấu ✓.
+  Phím ↑↓/Enter đi tiếp từ dòng đang rê.
+- **Menu và danh sách chọn quá dày.** `ol-dropdown-item`, menu dòng của bảng,
+  `ol-select`, `ol-cascade-select`, `ol-autocomplete` theo số đo ReUI/shadcn:
+  dòng 28px (trước 36px), đệm khung 4px, chữ thường, các dòng sát nhau. Thiết bị
+  cảm ứng giữ 44px. Menu dòng của bảng không còn phình 44px khi cửa sổ hẹp mà
+  dùng chuột.
+- **Menu dòng của bảng lồi ra ngoài nút "⋯".** Panel được đo khi chưa
+  `position: fixed` nên ra 160px thay vì bề rộng thật; nay đặt trước khi đo.
+- **Nút sao chép (`ol-clipboard`) làm lại.** Input mới `text`: giá trị và biểu
+  tượng nằm chung một nút, rê vào nền ôm cả hai, bấm vào chữ cũng chép. Biểu tượng
+  nét mảnh chuyển mượt sang dấu ✓ được vẽ dần, nền ngả xanh rồi tự trả về; tôn
+  trọng `prefers-reduced-motion`. Trình duyệt từ chối thì báo hỏng (`failedText`),
+  trước đây im lặng. `copiedText` thành chú thích và lời đọc cho trình đọc màn
+  hình, không chèn chữ làm lệch hàng.
+- **Thanh đáy điện thoại và khay menu (`ol-app-nav`).** Mục đang xem có viên nền
+  màu thương hiệu nở ra quanh icon, nhãn đậm hơn; nhấn thì icon lún nhẹ. Nút Menu
+  xoay ba vạch thành ✕ khi khay mở. Khay trượt lên và xuống trọn chiều cao trong
+  300ms, bo góc trên lớn hơn; bật giảm chuyển động thì chỉ mờ dần.
+- **Rê chuột không thấy nền.** Nút sao chép và nút "⋯" trong bảng có nền trùng màu
+  dòng đang rê, nay đậm hơn dòng một bậc. Mục chưa chọn của `ol-segmented` và
+  tiêu đề cột sắp xếp được của `ol-data-table` trước đó không có nền.
+- **Chế độ Gọn giống hệt chế độ Bảng** khi app đặt `density="compact"`. Gọn nay
+  luôn thấp hơn Bảng một bậc: hàng 32px (chuột), màn cảm ứng giữ vùng chạm 44px.
+- Thẻ của bảng: nhãn–giá trị tự chia cột theo bề rộng thẻ, giá trị đậm màu hơn nhãn.
+- Thêm biến `--bg-menu-highlight` (mặc định theo `--bg-tertiary-medium`): nền
+  dòng đang rê của danh sách chọn, `ol-dropdown-item`, `ol-command`, menu dòng
+  của bảng. App chỉnh nhạt hơn mà không đổi nền hover của nút.
+- **Thanh chọn nhiều nằm khuất sau thanh điều hướng cố định ở đáy trang.** Thêm
+  biến CSS `--ol-data-table-sticky-bottom` (mặc định `0px`): app đặt bằng chiều
+  cao thanh đáy.
+
 - Build gói không còn vỡ vì TS2308 (`matchesSearch` vừa ở `@edmicro/olkit/core`
   vừa ở `@edmicro/olkit/data-table`): hàm lọc dòng nội bộ của bảng đổi tên thành
   `matchesRowSearch` và không export; spec `data-table-entry.spec.ts` chặn entry
