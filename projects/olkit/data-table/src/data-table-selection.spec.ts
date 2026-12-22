@@ -546,7 +546,9 @@ describe('OlDataTable — chọn nhiều', () => {
     it('thanh dính đáy theo --ol-data-table-sticky-bottom (mặc định 0px)', async () => {
       rowCheckbox(0).click();
       await render();
-      expect(bulkBar()!.getAttribute('style') ?? '').toContain('var(--ol-data-table-sticky-bottom, 0px)');
+      expect(bulkBar()!.getAttribute('style') ?? '').toContain(
+        'var(--ol-data-table-sticky-bottom, 0px)',
+      );
       expect(bulkBar()!.className).not.toContain('bottom-0');
     });
 

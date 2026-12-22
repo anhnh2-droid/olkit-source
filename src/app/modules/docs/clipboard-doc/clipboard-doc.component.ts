@@ -49,6 +49,8 @@ import { lucide_info } from '@edmicro/olkit-icons/lucide';
 })
 export class DemoComponent {}`;
 
+  readonly textHtml = `<ol-clipboard text="thpt-chuvanan.edu.vn" targetValue="thpt-chuvanan.edu.vn" />`;
+
   readonly ghepHtml = `<div class="flex items-center gap-2 rounded-md border border-default bg-neutral-secondary-medium px-3 py-2">
   <code class="flex-1 font-mono text-xs text-body">npm i &#64;edmicro/olkit</code>
   <ol-clipboard targetValue="npm i &#64;edmicro/olkit" />
@@ -80,7 +82,20 @@ export class DemoComponent {}`;
       name: 'copiedText',
       type: 'input<string>',
       default: "'Đã sao chép'",
-      description: 'Chữ hiện sau khi sao chép xong.',
+      description: 'Chú thích và lời đọc cho trình đọc màn hình khi đã chép xong.',
+    },
+    {
+      name: 'text',
+      type: 'input<string>',
+      default: "''",
+      description:
+        'Giá trị hiện cạnh biểu tượng, nằm trong cùng một nút. Rỗng thì nút chỉ có biểu tượng.',
+    },
+    {
+      name: 'failedText',
+      type: 'input<string>',
+      default: "'Không sao chép được'",
+      description: 'Lời báo khi trình duyệt không cho ghi vào bộ nhớ tạm.',
     },
   ];
 
@@ -96,6 +111,13 @@ export class DemoComponent {}`;
       hint: 'Thời gian giữ trạng thái đã chép (ms)',
     },
     { name: 'copiedText', type: 'text', value: 'Đã sao chép', default: 'Đã sao chép' },
+    { name: 'text', type: 'text', value: '', default: '' },
+    {
+      name: 'failedText',
+      type: 'text',
+      value: 'Không sao chép được',
+      default: 'Không sao chép được',
+    },
   ];
 
   /**

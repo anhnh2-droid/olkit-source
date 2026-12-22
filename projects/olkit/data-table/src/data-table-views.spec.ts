@@ -242,6 +242,18 @@ describe('OlDataTable — chế độ xem, thẻ, tuỳ chọn đã lưu', () =>
       await render();
       expect(el.querySelector('tbody td')!.className).toContain('py-3.5');
     });
+
+    it('app đặt density="compact": chế độ Gọn vẫn gọn hơn chế độ Bảng', async () => {
+      host.density.set('compact');
+      host.view.set('table');
+      await render();
+      const cell = () => el.querySelector('tbody td:not(.p-0)')!.className;
+      expect(cell()).toContain('py-2.5');
+      host.view.set('compact');
+      await render();
+      expect(cell()).toContain('h-8 py-1');
+      expect(cell()).not.toContain('py-2.5');
+    });
   });
 
   describe('đo khối lần đầu', () => {

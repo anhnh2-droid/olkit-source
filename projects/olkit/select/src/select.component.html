@@ -380,7 +380,7 @@
           [id]="listboxId()"
           [attr.aria-multiselectable]="multiple() ? 'true' : null"
           (scroll)="onPanelScroll($event)"
-          class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden p-2"
+          class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden p-1"
         >
           <!--
             Bốn trạng thái của danh sách lấy từ máy chủ (Figma `ol-dropdown`
@@ -433,21 +433,16 @@
                 <div
                   role="presentation"
                   (mousedown)="$event.preventDefault()"
-                  class="px-2.5 pt-2 pb-0 text-2xs font-semibold uppercase tracking-wide text-body-subtle"
+                  class="px-2 pt-2 pb-0 text-2xs font-semibold uppercase tracking-wide text-body-subtle"
                 >
                   {{ row.label }}
                 </div>
               } @else {
                 <!--
-                `rounded-sm` (6px) chứ không `rounded-md` (12px): Figma vẽ
-                `ol-autocomplete-item` bo **8px**, mà thang token của lib không
-                có bậc 8 (xs 4 · sm 6 · md/base 12 · lg 16). Lấy bậc GẦN NHẤT
-                thay vì viết `rounded-[8px]` — giá trị thô nằm ngoài hệ token
-                thì đổi theme không theo được.
-
-                `ol-dropdown-item` cũng đã chốt `rounded-sm` cho mục menu, nên
-                đây còn là giữ nhất quán trong lib.
-              -->
+                  Hình học theo Select của ReUI/shadcn: đệm khung 4px, dòng 28px,
+                  bo 8px (`rounded`, đồng tâm với khung bo 12px), cảm ứng 44px.
+                  Cùng số đo với `ol-dropdown-item`.
+                -->
                 <!--
                   `min-w-0` cho phép hàng CO lại, điều kiện cần để `truncate`
                   của người dùng chạy. Nhưng nó KHÔNG tự chặn tràn: đo bằng cách
@@ -485,7 +480,7 @@
                   (mousedown)="$event.preventDefault()"
                   (click)="selectItem(row.item); $event.stopPropagation()"
                   [style.height.px]="virtualScroll() ? itemHeight() : null"
-                  class="flex min-w-0 items-center gap-2 rounded-sm px-3 py-2 text-sm"
+                  class="flex min-w-0 items-center gap-2 rounded px-2 py-1 text-sm pointer-coarse:min-h-11"
                   [class.cursor-pointer]="!row.item?.disabled"
                   [class.cursor-not-allowed]="row.item?.disabled"
                   [class.bg-menu-highlight]="activeIndex() === row.index && !row.item?.disabled"

@@ -5,13 +5,13 @@
     role="menu"
     tabindex="-1"
     [attr.aria-label]="ariaLabel()"
-    class="flex min-w-48 max-w-80 flex-col gap-1 overflow-y-auto rounded-md border border-default bg-neutral-primary p-2 shadow-lg focus:outline-hidden ol-pop"
+    class="flex min-w-40 max-w-80 flex-col overflow-y-auto rounded-md border border-default bg-neutral-primary p-1 shadow-md focus:outline-hidden ol-pop"
     data-ol-data-table-row-menu
     (keydown)="onKeydown($event)"
   >
     @for (view of itemViews(); track view.item.id) {
       @if (view.separatorBefore) {
-        <div role="separator" class="-mx-2 my-0.5 border-t border-default"></div>
+        <div role="separator" class="-mx-1 my-1 border-t border-default"></div>
       }
       <!-- Lý do khoá đọc qua aria-description (luôn có, kể cả lúc vừa focus).
            Tooltip chỉ gắn aria-describedby SAU khi hiện (trễ 150ms) và gỡ khi

@@ -48,10 +48,9 @@ export class OlDropdownItem {
   readonly isItemActive = computed(() => this.selected() || this.active());
 
   /**
-   * Hình học theo Figma `ol-dropdown-item` (node 1149:39652, đo 2026-09-28):
-   * lề 8px bốn cạnh (`px-2 py-2`, cao 36px), icon 16px cách chữ 6px, bo 8px
-   * (`rounded` = `--radius: 8px`), chữ 14px medium. Bản trước `px-3` (12px),
-   * icon cách chữ 10px, bo 6px.
+   * Hình học theo Dropdown Menu của ReUI/shadcn (22/12/2026, người dùng chọn
+   * thay số đo Figma cao 36px chữ medium): cao 28px (`py-1`), icon 16px cách
+   * chữ 6px, bo 8px, chữ 14px thường. Cảm ứng giữ vùng chạm 44px.
    *
    * Độ đậm nằm TRONG từng nhánh, không gắn vô điều kiện — hai class cùng thuộc
    * tính thì thắng thua theo thứ tự luật CSS, không theo thứ tự trong chuỗi.
@@ -63,12 +62,12 @@ export class OlDropdownItem {
   readonly itemClasses = computed(() => {
     const isHorizontal = this.parentDropdown?.displayMode() === 'horizontal';
     return [
-      `${isHorizontal ? 'w-fit' : 'w-full'} flex items-center justify-between gap-3 px-2 py-2 text-sm rounded cursor-pointer text-left whitespace-nowrap shrink-0`,
+      `${isHorizontal ? 'w-fit' : 'w-full'} flex items-center justify-between gap-3 px-2 py-1 pointer-coarse:min-h-11 text-sm rounded cursor-pointer text-left whitespace-nowrap shrink-0`,
       this.danger()
-        ? 'font-medium text-fg-danger hover:bg-danger-soft'
+        ? 'font-normal text-fg-danger hover:bg-danger-soft'
         : this.isItemActive()
           ? 'font-semibold bg-brand-soft text-fg-brand-strong'
-          : 'font-medium text-body hover:text-heading hover:bg-menu-highlight',
+          : 'font-normal text-heading hover:bg-menu-highlight',
       this.disabled() ? 'opacity-40 pointer-events-none cursor-not-allowed' : '',
       this.customClass(),
     ]

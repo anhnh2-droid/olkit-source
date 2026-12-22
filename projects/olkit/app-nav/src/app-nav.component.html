@@ -270,7 +270,7 @@
 -->
 @if (hasMobile()) {
   <nav
-    class="fixed inset-x-0 bottom-0 z-50 flex h-[calc(3.5rem+env(safe-area-inset-bottom))] items-stretch border-t border-default bg-neutral-primary pb-[env(safe-area-inset-bottom)]"
+    class="fixed inset-x-0 bottom-0 z-50 flex h-[calc(3.5rem+env(safe-area-inset-bottom))] items-stretch border-t border-default bg-neutral-primary px-1 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_-8px_rgb(0_0_0/0.12)]"
     [class]="mobileDisplay()"
     aria-label="Điều hướng chính"
   >
@@ -309,13 +309,27 @@
 
     <button
       type="button"
-      class="flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 py-2 transition-colors"
-      [class]="mobileMenuOpen() ? 'text-fg-brand' : 'text-body-subtle hover:text-heading'"
+      [class]="barTileClasses(mobileMenuOpen())"
       [attr.aria-expanded]="mobileMenuOpen()"
       [attr.aria-controls]="sheetId"
       (click)="toggleMobileMenu()"
     >
-      <ol-icon name="solar_hamburger_menu_linear" size="base" />
+      <span [class]="barPillClasses(mobileMenuOpen())" data-ol-app-nav-pill>
+        <!-- Ba vạch xoay thành dấu ✕ khi khay mở: cùng một nút vừa mở vừa đóng. -->
+        <svg
+          class="size-5"
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+        >
+          <path d="M4 6h16" [class]="menuLineClasses('translate-y-[6px] rotate-45')" />
+          <path d="M4 12h16" [class]="menuLineClasses('opacity-0 scale-x-0')" />
+          <path d="M4 18h16" [class]="menuLineClasses('-translate-y-[6px] -rotate-45')" />
+        </svg>
+      </span>
       <span class="w-full truncate px-0.5 text-center text-2xs leading-tight">
         {{ mobileMenuLabel() }}
       </span>
@@ -331,7 +345,7 @@
   @if (mobileMenuOpen()) {
     <button
       type="button"
-      class="fixed inset-x-0 top-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-40 cursor-default bg-black/40 transition-opacity duration-200 starting:opacity-0"
+      class="fixed inset-x-0 top-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-40 cursor-default bg-black/40 transition-opacity duration-300 ease-out starting:opacity-0"
       animate.leave="opacity-0"
       [class]="mobileDisplay()"
       aria-label="Đóng menu"
@@ -343,7 +357,7 @@
       trên (người dùng 2026-10-06 — không thẻ nổi cách mép). Bên trong `px-2`
       để mỗi dòng bo tròn riêng. Mở: trượt LÊN từ đáy (`starting:` =
       `@starting-style`). Đóng: trượt XUỐNG — `animate.leave` gắn
-      `translate-y-full opacity-0`, Angular chờ transition 200ms xong mới gỡ
+      `translate-y-full`, Angular chờ transition 300ms xong mới gỡ
       khỏi DOM (`@if` gỡ ngay thì không kịp chạy).
 
       Hai phần: ĐẦU đứng yên (vạch kéo, thẻ tài khoản + Đăng xuất, và phần `top`
@@ -353,8 +367,8 @@
     -->
     <div
       [id]="sheetId"
-      class="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-40 flex max-h-[calc(100dvh-3.5rem-env(safe-area-inset-bottom)-4rem)] flex-col rounded-t-lg bg-neutral-primary px-2 pb-2 shadow-2xl transition-[opacity,translate] duration-200 ease-out starting:translate-y-full starting:opacity-0"
-      animate.leave="translate-y-full opacity-0"
+      class="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-40 flex max-h-[calc(100dvh-3.5rem-env(safe-area-inset-bottom)-4rem)] flex-col rounded-t-2xl bg-neutral-primary px-2 pb-2 shadow-2xl transition-[translate,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[translate] starting:translate-y-full motion-reduce:translate-y-0 motion-reduce:starting:translate-y-0 motion-reduce:starting:opacity-0"
+      animate.leave="translate-y-full motion-reduce:opacity-0"
       [class]="mobileDisplay()"
       role="dialog"
       aria-modal="true"
@@ -699,7 +713,9 @@
 
 <!-- Ruột một mục ở thanh đáy mobile: icon + nhãn ngắn (đọc nhãn đầy đủ qua aria-label) -->
 <ng-template #barBody let-item>
-  <ol-icon [name]="item.icon" size="base" />
+  <span [class]="barPillClasses(isBarActive(item))" data-ol-app-nav-pill>
+    <ol-icon [name]="item.icon" size="base" />
+  </span>
   <span class="w-full truncate px-0.5 text-center text-2xs leading-tight">
     {{ item.shortLabel ?? item.label }}
   </span>

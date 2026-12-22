@@ -140,6 +140,9 @@ const CELL_PADDING: Record<DataTableDensity, string> = {
   compact: 'py-2.5',
 };
 
+/** Bậc dưới `compact` (xem `dense`): `h-8` trong ô bảng là cao tối thiểu 32px, đệm 4px đủ chỗ cho huy hiệu 24px. */
+const DENSE_PADDING = 'h-8 py-1';
+
 /**
  * Đệm ngang + cỡ chữ ô theo mật độ. Gọn: 12px hai bên, chữ 13px dòng 20px
  * (như bảng Mantine của ds-admin: `fontSizes.sm` 13px) — hàng một dòng vẫn
@@ -976,6 +979,15 @@ export class OlDataTable<T = any> implements OnInit {
     return view === 'card' || view === 'grid';
   });
 
+  /**
+   * View `'compact'` luôn gọn hơn view `'table'` một bậc: app đã đặt sẵn
+   * `density="compact"` thì hạ tiếp xuống hàng 32px, nếu không hai chế độ vẽ
+   * y hệt nhau. Màn cảm ứng giữ nguyên vùng chạm nên hàng vẫn cao theo nút.
+   */
+  private readonly dense = computed(
+    () => this.effectiveView() === 'compact' && this.density() === 'compact',
+  );
+
   /** View `'compact'` = bảng mật độ gọn, model `density` giữ nguyên. */
   private readonly effectiveDensity = computed<DataTableDensity>(() =>
     this.effectiveView() === 'compact' ? 'compact' : (this.density() ?? DEFAULT_DENSITY),
@@ -1205,8 +1217,8 @@ export class OlDataTable<T = any> implements OnInit {
   protected readonly selectWidth = DATA_TABLE_SELECT_WIDTH;
   protected readonly menuWidth = DATA_TABLE_MENU_WIDTH;
 
-  protected readonly cellPadding = computed(
-    () => CELL_PADDING[this.effectiveDensity()] ?? CELL_PADDING.default,
+  protected readonly cellPadding = computed(() =>
+    this.dense() ? DENSE_PADDING : (CELL_PADDING[this.effectiveDensity()] ?? CELL_PADDING.default),
   );
 
   protected readonly headerCells = computed<HeaderCellView<T>[]>(() => {
@@ -1234,9 +1246,9 @@ export class OlDataTable<T = any> implements OnInit {
         column.headerClass ?? '',
       ].join(' ');
       const buttonClass = [
-        '-mx-1 inline-flex max-w-full cursor-pointer items-center gap-1 rounded-xs px-1',
+        '-mx-1.5 -my-1 inline-flex max-w-full cursor-pointer items-center gap-1 rounded-sm px-1.5 py-1',
         tone.button,
-        'transition-colors hover:text-heading',
+        'transition-colors hover:bg-neutral-quaternary/50 hover:text-heading',
         // Cùng vòng focus với dòng: outline 2px màu brand (≥ 3:1 trên nền tiêu
         // đề). `ring-brand-subtle` cũ chỉ đạt ~1,36:1.
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand',
@@ -1569,9 +1581,9 @@ export class OlDataTable<T = any> implements OnInit {
   /** "⋯" trên thẻ: luôn 44×44 (thẻ là dạng của màn cảm ứng). */
   protected readonly cardMenuButtonClass = [
     '-me-2 -mt-2 inline-flex size-11 shrink-0 items-center justify-center rounded-base',
-    'text-body-subtle transition-colors hover:bg-neutral-tertiary-medium hover:text-heading',
+    'text-body-subtle transition-colors hover:bg-neutral-quaternary/60 hover:text-heading',
     'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand',
-    'aria-expanded:bg-neutral-tertiary-medium aria-expanded:text-heading',
+    'aria-expanded:bg-neutral-quaternary/60 aria-expanded:text-heading',
   ].join(' ');
 
   /**
@@ -2114,7 +2126,11 @@ export class OlDataTable<T = any> implements OnInit {
     [
       'inline-flex align-middle',
       '[&_label]:relative [&_label]:flex [&_label]:items-center [&_label]:justify-center',
-      this.touchTargets() ? '[&_label]:size-11' : '[&_label]:size-9',
+      this.touchTargets()
+        ? '[&_label]:size-11'
+        : this.dense()
+          ? '[&_label]:size-7'
+          : '[&_label]:size-9',
     ].join(' '),
   );
 
@@ -2123,10 +2139,10 @@ export class OlDataTable<T = any> implements OnInit {
   protected readonly menuButtonClass = computed(() =>
     [
       'inline-flex items-center justify-center rounded-base text-body-subtle transition-colors',
-      'hover:bg-neutral-tertiary-medium hover:text-heading',
+      'hover:bg-neutral-quaternary/60 hover:text-heading',
       'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand',
-      'aria-expanded:bg-neutral-tertiary-medium aria-expanded:text-heading',
-      this.touchTargets() ? 'size-11' : 'size-9',
+      'aria-expanded:bg-neutral-quaternary/60 aria-expanded:text-heading',
+      this.touchTargets() ? 'size-11' : this.dense() ? 'size-7' : 'size-9',
     ].join(' '),
   );
 
@@ -2185,7 +2201,7 @@ export class OlDataTable<T = any> implements OnInit {
    * Thiết bị cảm ứng (`pointer: coarse`): máy tính bảng ngang có khối rộng hơn
    * 768 nhưng vẫn bấm bằng ngón tay — nút thao tác vẫn phải ≥ 44px.
    */
-  private readonly coarsePointer = signal(false);
+  protected readonly coarsePointer = signal(false);
 
   /** Nút thao tác nhanh trên thẻ và nút của thanh hàng loạt: lớn chỉ khi bấm bằng ngón tay. */
   protected readonly bulkButtonSize = computed<DataTableBulkButtonSize>(() =>

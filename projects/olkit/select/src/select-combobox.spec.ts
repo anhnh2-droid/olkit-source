@@ -491,39 +491,33 @@ describe('OlSelect — combobox', () => {
       expect(cls).not.toContain('border-default');
     });
 
-    it('panel bo 12px và đệm 8px theo Figma', () => {
+    it('panel bo 12px và đệm 4px theo ReUI', () => {
       cmp.mo();
       on();
       // Bo góc ở HỘP BỌC (nó mang nền và viền), đệm ở vùng cuộn bên trong.
       expect([...panelBox().classList]).toContain('rounded-md'); // --radius-md = 12px
       const innerCls = [...(listbox() as HTMLElement).classList];
-      expect(innerCls).toContain('p-2'); // 8px
-      expect(innerCls).not.toContain('p-1.5'); // 6px — lệch Figma
+      expect(innerCls).toContain('p-1'); // 4px
     });
 
-    /**
-     * Figma vẽ mục bo 8px, mà thang token không có bậc 8
-     * (xs 4 · sm 6 · md/base 12 · lg 16). Lấy bậc GẦN NHẤT thay vì
-     * `rounded-[8px]`: giá trị thô nằm ngoài hệ token thì đổi theme không
-     * theo được. `ol-dropdown-item` cũng đã chốt `rounded-sm`.
-     */
-    it('mục bo rounded-sm — bậc token gần 8px nhất, không dùng giá trị thô', () => {
+    it('mục theo ReUI: cao 28px, bo 8px (token `rounded`), cảm ứng 44px', () => {
       cmp.mo();
       on();
       const cls = [...opts()[0].classList];
-      expect(cls).toContain('rounded-sm');
-      expect(cls).not.toContain('rounded-md');
+      expect(cls).toEqual(
+        expect.arrayContaining(['px-2', 'py-1', 'rounded', 'pointer-coarse:min-h-11']),
+      );
       expect(cls.some((c) => /rounded-\[/.test(c))).toBe(false);
     });
 
-    it('tiêu đề nhóm đệm theo Figma [8, 10, 0, 10]', () => {
+    it('tiêu đề nhóm thẳng lề chữ với mục', () => {
       h().groupKey.set('mon');
       cmp.mo();
       on();
       const groupHeader = queryOverlay(el, '[role=presentation]') as HTMLElement;
       expect(groupHeader).toBeTruthy(); // đối chứng dương
       const cls = [...groupHeader.classList];
-      expect(cls).toContain('px-2.5'); // 10px
+      expect(cls).toContain('px-2'); // 8px, bằng mục
       expect(cls).toContain('pt-2'); // 8px
       expect(cls).toContain('pb-0'); // 0
     });
@@ -548,7 +542,10 @@ describe('OlSelect — combobox', () => {
      * cái có Active, đều là thứ BẤM ĐƯỢC (nút, mục danh sách, ô lịch), không
      * component ô nhập nào.
      */
-    const lit = () => opts().map((m, i) => (m.classList.contains('bg-menu-highlight') ? i : -1)).filter((i) => i >= 0);
+    const lit = () =>
+      opts()
+        .map((m, i) => (m.classList.contains('bg-menu-highlight') ? i : -1))
+        .filter((i) => i >= 0);
     const hover = (i: number) => {
       opts()[i].dispatchEvent(new MouseEvent('mousemove', { bubbles: true }));
       on();
