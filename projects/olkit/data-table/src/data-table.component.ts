@@ -75,6 +75,7 @@ import {
 import type {
   DataTableCardRole,
   DataTableColumn,
+  DataTableAppearance,
   DataTableDensity,
   DataTableExportEvent,
   DataTableExportScope,
@@ -150,6 +151,67 @@ const CELL_INLINE: Record<DataTableDensity, string> = {
   default: 'px-4 text-sm',
   compact: 'px-3 text-[0.8125rem] leading-5',
 };
+
+/** Khối cuộn dọc gần nhất bọc bảng; `null` = cuộn cả trang. */
+export function fitScroller(element: HTMLElement): HTMLElement | null {
+  const doc = element.ownerDocument;
+  for (let node = element.parentElement; node && node !== doc.body; node = node.parentElement) {
+    if (/auto|scroll/.test(getComputedStyle(node).overflowY)) return node;
+  }
+  return null;
+}
+
+/**
+ * Đỉnh khung, phần nằm dưới khung và chiều cao vùng nhìn cho `fitViewport`.
+ *
+ * Bảng nằm trong khối cuộn riêng (`<main class="overflow-y-auto">` cao 100dvh)
+ * thì đo theo khối đó: `scrollHeight` của trang luôn bằng khung nhìn nên cách đo
+ * cả trang cho khung bảng cao bằng nội dung, phân trang rơi khỏi màn (cf-admin
+ * 22/12/2026: khung 2901px trên màn 900px).
+ *
+ * `below` cộng đệm + phần tử đứng SAU ở từng cấp, không lấy `scrollHeight`:
+ * khối cuộn chưa đầy thì `scrollHeight` gồm cả khoảng trống, bảng không giãn ra.
+ */
+export function measureFitArea(element: HTMLElement): {
+  top: number;
+  below: number;
+  height: number;
+} {
+  const doc = element.ownerDocument;
+  const view = doc.defaultView ?? globalThis.window;
+  const rect = element.getBoundingClientRect();
+  const scroller = fitScroller(element);
+  if (!scroller) {
+    return {
+      top: rect.top + view.scrollY,
+      below: doc.documentElement.scrollHeight - (rect.bottom + view.scrollY),
+      height: view.innerHeight,
+    };
+  }
+  let below = 0;
+  for (let node = element; node !== scroller; node = node.parentElement as HTMLElement) {
+    const bottom = node.getBoundingClientRect().bottom;
+    let last = bottom;
+    for (let next = node.nextElementSibling; next; next = next.nextElementSibling) {
+      const area = next.getBoundingClientRect();
+      if (area.height === 0 || /absolute|fixed/.test(getComputedStyle(next).position)) continue;
+      last = Math.max(last, area.bottom);
+    }
+    const style = getComputedStyle(node.parentElement as HTMLElement);
+    below +=
+      last -
+      bottom +
+      (parseFloat(style.paddingBottom) || 0) +
+      (parseFloat(style.borderBottomWidth) || 0);
+  }
+  const outer = scroller.getBoundingClientRect();
+  return {
+    top: rect.top - outer.top - scroller.clientTop + scroller.scrollTop,
+    // `clientHeight` đã trừ viền của khối cuộn.
+    below: below - (parseFloat(getComputedStyle(scroller).borderBottomWidth) || 0),
+    height: scroller.clientHeight,
+  };
+}
 
 /**
  * Chiều cao (px) để khung bảng chạm đáy khung nhìn khi `fitViewport`:
@@ -474,6 +536,24 @@ export class OlDataTable<T = any> implements OnInit {
    * gắn `truncate` / `min-w-0` cho dòng muốn cắt.
    */
   readonly cellOverflow = input<'wrap' | 'truncate'>('wrap');
+  /**
+   * `plain`: tiêu đề cột chữ thường trên nền xám nhạt, chân trang nút không
+   * viền — cho bảng quản trị nhiều dòng. `default`: tiêu đề in hoa nền xanh nhạt.
+   */
+  readonly appearance = input<DataTableAppearance>('default');
+  private readonly headerTone = computed(() =>
+    this.appearance() === 'plain'
+      ? {
+          bg: 'bg-neutral-secondary-soft',
+          text: 'text-xs font-medium text-body-subtle',
+          button: 'font-medium',
+        }
+      : {
+          bg: 'bg-brand-softer',
+          text: 'text-xs font-semibold uppercase tracking-wide text-body',
+          button: 'font-semibold uppercase tracking-wide',
+        },
+  );
   readonly columnsResizable = input<boolean>(false);
   readonly striped = input<boolean>(false);
   readonly cellBorder = input<boolean>(false);
@@ -731,12 +811,11 @@ export class OlDataTable<T = any> implements OnInit {
       frame = view.requestAnimationFrame(() => {
         const element = this.box()?.nativeElement;
         if (!element) return;
-        const rect = element.getBoundingClientRect();
-        const below = doc.documentElement.scrollHeight - (rect.bottom + view.scrollY);
+        const { top, below, height } = measureFitArea(element);
         const next = fitViewportHeight(
-          rect.top + view.scrollY,
+          top,
           below,
-          { width: view.innerWidth, height: view.innerHeight },
+          { width: view.innerWidth, height },
           minWidth,
           minHeight,
         );
@@ -746,6 +825,14 @@ export class OlDataTable<T = any> implements OnInit {
     const Observer = globalThis.ResizeObserver;
     const observer = Observer ? new Observer(measure) : null;
     observer?.observe(doc.body);
+    // Khung cuộn riêng thì `body` cố định 100dvh, không đổi cỡ khi chip lọc hiện:
+    // phải theo dõi các khối bọc bảng.
+    const box = this.box()?.nativeElement;
+    const scroller = box ? fitScroller(box) : null;
+    for (let node = box?.parentElement; scroller && node; node = node.parentElement) {
+      observer?.observe(node);
+      if (node === scroller) break;
+    }
     view.addEventListener('resize', measure);
     measure();
     return () => {
@@ -765,7 +852,8 @@ export class OlDataTable<T = any> implements OnInit {
     const cell = event.currentTarget as HTMLElement | null;
     if (!cell) return;
     const overflowing = [cell, ...Array.from(cell.querySelectorAll<HTMLElement>('*'))].some(
-      (node) => node.scrollWidth > node.clientWidth + 1 || node.scrollHeight > node.clientHeight + 1,
+      (node) =>
+        node.scrollWidth > node.clientWidth + 1 || node.scrollHeight > node.clientHeight + 1,
     );
     const text = (cell.textContent ?? '').replace(/\s+/g, ' ').trim();
     if (overflowing && text) cell.setAttribute('title', text);
@@ -1109,6 +1197,7 @@ export class OlDataTable<T = any> implements OnInit {
     const filters = this.filters() ?? {};
     const options = this.filterOptions();
     const compact = this.effectiveDensity() === 'compact';
+    const tone = this.headerTone();
     const headerPadding = compact ? 'px-3 py-2' : 'px-4 py-3';
 
     return this.visibleColumns().map((column) => {
@@ -1116,8 +1205,9 @@ export class OlDataTable<T = any> implements OnInit {
       const sortable = !!column.sortKey;
       const direction = sortable && sort && sort.key === column.sortKey ? sort.direction : null;
       const thClass = [
-        'sticky z-raised bg-brand-softer align-middle',
-        'text-xs font-semibold uppercase tracking-wide text-body',
+        'sticky z-raised align-middle',
+        tone.bg,
+        tone.text,
         'shadow-[inset_0_-1px_0_var(--color-default)]',
         headerPadding,
         ALIGN_TEXT[align],
@@ -1125,7 +1215,8 @@ export class OlDataTable<T = any> implements OnInit {
       ].join(' ');
       const buttonClass = [
         '-mx-1 inline-flex max-w-full cursor-pointer items-center gap-1 rounded-xs px-1',
-        'font-semibold uppercase tracking-wide transition-colors hover:text-heading',
+        tone.button,
+        'transition-colors hover:text-heading',
         // Cùng vòng focus với dòng: outline 2px màu brand (≥ 3:1 trên nền tiêu
         // đề). `ring-brand-subtle` cũ chỉ đạt ~1,36:1.
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand',
@@ -1138,7 +1229,7 @@ export class OlDataTable<T = any> implements OnInit {
         width: resized ?? widths[column.key] ?? null,
         thClass: [
           thClass,
-          this.columnsResizable() ? 'relative select-none' : '',
+          this.columnsResizable() ? 'select-none' : '',
           this.cellBorder() ? 'border-e border-default-subtle last:border-e-0' : '',
         ].join(' '),
         buttonClass,
@@ -1238,8 +1329,9 @@ export class OlDataTable<T = any> implements OnInit {
 
   protected readonly indexHeaderClass = computed(() =>
     [
-      'sticky z-raised bg-brand-softer px-2 text-center align-middle',
-      'text-xs font-semibold uppercase tracking-wide text-body',
+      'sticky z-raised px-2 text-center align-middle',
+      this.headerTone().bg,
+      this.headerTone().text,
       'shadow-[inset_0_-1px_0_var(--color-default)]',
       this.effectiveDensity() === 'compact' ? 'py-2' : 'py-3',
     ].join(' '),
@@ -1253,7 +1345,8 @@ export class OlDataTable<T = any> implements OnInit {
     const bordered = this.cellBorder();
     return this.visibleColumns().map((column) => {
       const clamp2 = column.maxLines === 2;
-      const truncate = column.maxLines === 1 ? true : column.wrap == null ? truncateAll : !column.wrap;
+      const truncate =
+        column.maxLines === 1 ? true : column.wrap == null ? truncateAll : !column.wrap;
       return {
         column,
         truncate: truncate || clamp2,
@@ -1984,7 +2077,8 @@ export class OlDataTable<T = any> implements OnInit {
     [
       // Không đệm dọc: ô chọn đã cao 36/44px, thêm đệm thì hàng tiêu đề cao
       // hơn các tiêu đề chữ (đo 375px: 56px so với 40px).
-      'sticky z-raised bg-brand-softer p-0 text-center align-middle',
+      'sticky z-raised p-0 text-center align-middle',
+      this.headerTone().bg,
       'shadow-[inset_0_-1px_0_var(--color-default)]',
     ].join(' '),
   );

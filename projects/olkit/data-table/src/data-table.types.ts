@@ -11,6 +11,9 @@ export type DataTableMode = 'server' | 'client';
 /** Bảng / Gọn / Thẻ / Lưới. */
 export type DataTableView = 'table' | 'compact' | 'card' | 'grid';
 
+/** Vẻ ngoài của bảng — xem input `appearance`. */
+export type DataTableAppearance = 'default' | 'plain';
+
 /** Rộng / Vừa / Gọn — chiều cao hàng 56 / 48 / 40px. */
 export type DataTableDensity = 'comfortable' | 'default' | 'compact';
 

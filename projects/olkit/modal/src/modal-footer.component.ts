@@ -35,7 +35,7 @@ export type ModalFooterLayout = 'buttons' | 'three-buttons' | 'buttons-links' | 
       Figma vốn không có nền, \`bg-neutral-secondary\` cũ mới là chỗ thừa.
       CÒN NỢ sửa Figma phần đường kẻ.
     -->
-    <div footer-frame class="p-3" [class]="layoutClasses()">
+    <div footer-frame class="p-[var(--ol-overlay-padding,0.75rem)]" [class]="layoutClasses()">
       <ng-content />
     </div>
   `,

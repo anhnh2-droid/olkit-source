@@ -16,7 +16,30 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
   `matchesRowSearch` và không export; spec `data-table-entry.spec.ts` chặn entry
   bảng export tên trùng `core`.
 
+- **Hộp thoại, dropdown, popover, lịch, menu dòng không có hiệu ứng mở.** Class
+  `animate-in fade-in zoom-in-95` thuộc gói tailwindcss-animate mà olkit không
+  cài, nên không chạy gì. Nay dùng keyframes thật: `ol-modal` mờ + phóng nhẹ khi
+  mở (200ms) và khi đóng (150ms); lớp nổi mở bằng utility `ol-pop` (140ms) trong
+  `styles/theme.css`. Có nhánh giảm chuyển động (`prefers-reduced-motion`).
+- `ol-modal` dài hơn màn: chỉ thân cuộn, tiêu đề và chân đứng yên (trước đó cả
+  hộp cuộn, nút Lưu nằm ngoài màn).
+- `ol-data-table [fitViewport]` trong khối cuộn riêng (`<main>` cao 100dvh) đo
+  sai, bảng cao bằng nội dung và mất phân trang.
+- `ol-data-table [columnsResizable]` làm tiêu đề cột hết dính khi cuộn.
+- `olTooltip` ẩn khi bấm phần tử, không còn đè lên menu vừa mở.
+- `ol-drawer-footer` bố cục 2 và 3 nút: nút giãn đều hết cột.
+
 ### Thêm mới
+
+**Lớp phủ và bảng theo kiểu gọn (opt-in, mặc định cũ giữ nguyên).**
+
+- `ol-modal [mobileSheet]`: dưới 640px thành tấm trượt từ đáy.
+- `ol-drawer-header [sticky]`, `ol-drawer-footer [sticky]`: ghim khi thân cuộn.
+- Biến CSS `--ol-overlay-padding` (mặc định 12px): đệm chung của modal và drawer.
+- `ol-data-table appearance="plain"`, `ol-pagination appearance="ghost"`.
+- `ol-data-table`: `striped`, `cellBorder`, `stickyActions`, `columnsResizable`,
+  cột `maxLines`. `ol-tabs variant="segmented"`. `ol-button` xs/sm có vùng chạm
+  44px trên màn cảm ứng.
 
 **`ol-data-table` — bảng gọn, cao vừa màn, chữ mịn.** Mọi mặc định cũ giữ nguyên
 (trừ đệm ngang/cỡ chữ của mật độ `compact`, xem dưới).

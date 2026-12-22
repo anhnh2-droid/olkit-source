@@ -1,8 +1,10 @@
 @if (isOpen()) {
   <div
     (click)="onBackdropClick($event)"
-    class="fixed inset-0 z-modal overflow-y-auto overflow-x-hidden flex w-full h-full bg-overlay-backdrop backdrop-blur-xs transition-opacity duration-200"
+    class="fixed inset-0 z-modal overflow-y-auto overflow-x-hidden flex w-full h-full bg-overlay-backdrop backdrop-blur-[2px]"
     [class]="placementClasses()"
+    animate.enter="ol-modal-enter"
+    animate.leave="ol-modal-leave"
   >
     <div
       #panel
@@ -10,11 +12,12 @@
       aria-modal="true"
       [attr.aria-label]="title() || 'Hộp thoại'"
       tabindex="-1"
-      class="relative w-full max-h-full transition-all duration-200 animate-in fade-in zoom-in-95"
+      class="ol-modal-panel relative w-full"
       [class]="sizeClasses()"
     >
       <div
-        class="relative bg-neutral-primary rounded-md shadow-2xl border border-default overflow-hidden"
+        class="relative flex flex-col bg-neutral-primary rounded-md shadow-2xl border border-default overflow-hidden"
+        [class]="frameClasses()"
       >
         <!--
           Phần đầu MẶC ĐỊNH — chỉ dựng khi người dùng KHÔNG tự lắp
@@ -66,7 +69,10 @@
           Trước đây `p-6` (24px) trong khi hai phần kia `p-3`, nên nội dung
           thụt vào sâu hơn tiêu đề đúng 12px, nhìn như lỗi căn lề.
         -->
-        <div class="p-3 space-y-4 text-body leading-relaxed text-sm md:text-base">
+        <div
+          class="min-h-0 flex-1 overflow-y-auto p-[var(--ol-overlay-padding,0.75rem)] space-y-4 text-body leading-relaxed text-sm md:text-base"
+          data-ol-modal-body
+        >
           <ng-content />
         </div>
 
@@ -90,7 +96,7 @@
         -->
         <div
           footer-frame
-          class="p-3 flex items-center justify-end gap-3 [&>[footer]]:flex [&>[footer]]:flex-wrap [&>[footer]]:items-center [&>[footer]]:gap-3"
+          class="shrink-0 p-[var(--ol-overlay-padding,0.75rem)] flex items-center justify-end gap-3 [&>[footer]]:flex [&>[footer]]:flex-wrap [&>[footer]]:items-center [&>[footer]]:gap-3"
         >
           <ng-content select="[footer]">
             <button

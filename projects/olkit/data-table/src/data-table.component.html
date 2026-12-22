@@ -329,6 +329,7 @@
     <div [class]="footerClass()" data-ol-data-table-footer>
       <ol-pagination
         [type]="paginationType()"
+        [appearance]="appearance() === 'plain' ? 'ghost' : 'outline'"
         [withDropdown]="true"
         [showText]="showPaginationText()"
         paginationUnit="bản ghi"

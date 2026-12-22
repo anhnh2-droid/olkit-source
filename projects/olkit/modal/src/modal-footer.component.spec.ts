@@ -76,7 +76,7 @@ describe('OlModalFooter — ràng buộc ghép với OlModal', () => {
     const cls = [
       ...(el.querySelector('ol-modal-footer')!.firstElementChild as HTMLElement).classList,
     ];
-    expect(cls).toContain('p-3');
+    expect(cls).toContain('p-[var(--ol-overlay-padding,0.75rem)]');
     expect(cls).toContain('justify-end');
   });
 });

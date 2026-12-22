@@ -19,21 +19,31 @@ export type DrawerFooterLayout = 'two-buttons' | 'three-buttons' | 'stacked' | '
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'block mt-auto' },
+  host: {
+    class: 'block mt-auto',
+    '[class]':
+      "sticky() ? 'sticky -bottom-3 -mb-3 -mx-[var(--ol-overlay-padding,0.75rem)] px-[var(--ol-overlay-padding,0.75rem)] z-raised border-t border-default bg-neutral-primary' : ''",
+  },
 })
 export class OlDrawerFooter {
   readonly layout = input<DrawerFooterLayout>('two-buttons');
+
+  /**
+   * Ghim khi thân ngăn kéo cuộn. Mặc định tắt: nền ghim là `bg-neutral-primary`,
+   * ngăn kéo đổi nền qua `panelClass` sẽ lộ mảng khác màu.
+   */
+  readonly sticky = input<boolean>(false);
 
   readonly layoutClasses = computed(() => {
     switch (this.layout()) {
       case 'stacked':
         return 'flex flex-col gap-2';
       case 'three-buttons':
-        return 'grid grid-cols-3 gap-2';
+        return 'grid grid-cols-3 gap-2 [&_ol-button]:w-full [&_ol-button>button]:w-full';
       case 'buttons-links':
         return 'flex items-center justify-between gap-3';
       default:
-        return 'grid grid-cols-2 gap-3';
+        return 'grid grid-cols-2 gap-3 [&_ol-button]:w-full [&_ol-button>button]:w-full';
     }
   });
 }

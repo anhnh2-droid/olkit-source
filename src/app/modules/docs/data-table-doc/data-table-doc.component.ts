@@ -1011,6 +1011,37 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
         'false = bỏ viền + bo góc của khung, cho bảng đặt sát mép trong một thẻ đã có viền (thanh điều khiển + bảng chung khung) — tránh hai lớp viền và góc bo lộ ở hàng tiêu đề.',
     },
     {
+      name: 'appearance',
+      type: "'default' | 'plain'",
+      default: "'default'",
+      description:
+        'plain = tiêu đề cột chữ thường trên nền xám nhạt và nút phân trang không viền, cho bảng quản trị nhiều dòng.',
+    },
+    {
+      name: 'striped',
+      type: 'boolean',
+      default: 'false',
+      description: 'Dòng chẵn nền xám nhạt.',
+    },
+    {
+      name: 'cellBorder',
+      type: 'boolean',
+      default: 'false',
+      description: 'Kẻ dọc giữa các cột.',
+    },
+    {
+      name: 'stickyActions',
+      type: 'boolean',
+      default: 'false',
+      description: 'Ghim cột nút thao tác ở mép phải khi bảng cuộn ngang.',
+    },
+    {
+      name: 'columnsResizable',
+      type: 'boolean',
+      default: 'false',
+      description: 'Kéo mép tiêu đề để đổi bề rộng cột; bấm đúp trả về mặc định.',
+    },
+    {
       name: 'cellOverflow',
       type: "'wrap' | 'truncate'",
       default: "'wrap'",

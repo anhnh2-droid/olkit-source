@@ -124,7 +124,7 @@ describe('OlModalHeader — icon, mô tả phụ, phẳng', () => {
   it('PHẲNG: không đường kẻ dưới, đệm 12px', () => {
     const box = el().firstElementChild as HTMLElement;
 
-    expect([...box.classList]).toContain('p-3');
+    expect([...box.classList]).toContain('p-[var(--ol-overlay-padding,0.75rem)]');
     expect([...box.classList].some((c) => c.startsWith('border-b'))).toBe(false);
   });
 
@@ -319,7 +319,7 @@ describe('OlModalHeader — khe [headingSuffix]', () => {
  * khung 13px (12 đệm + 1 viền), nút cuối footer cách mép PHẢI cũng 13px.
  */
 describe('OlModal — ba phần cùng đệm', () => {
-  it('thân bài dùng p-3 như header và footer, không phải p-6', async () => {
+  it('thân bài cùng đệm --ol-overlay-padding (mặc định 12px) như header và footer', async () => {
     await TestBed.configureTestingModule({ imports: [OlModal] }).compileComponents();
     const f = TestBed.createComponent(OlModal);
     f.componentRef.setInput('isOpen', true);
@@ -331,7 +331,7 @@ describe('OlModal — ba phần cùng đệm', () => {
     );
 
     expect(than, 'phải tìm được khối thân — đối chứng dương').toBeTruthy();
-    expect([...than!.classList]).toContain('p-3');
+    expect([...than!.classList]).toContain('p-[var(--ol-overlay-padding,0.75rem)]');
     expect([...than!.classList]).not.toContain('p-6');
   });
 });
@@ -380,7 +380,7 @@ describe('ol-modal-header và ol-drawer-header — cùng một khuôn', () => {
  * khung 13px (12 đệm + 1 viền), nút cuối footer cách mép PHẢI cũng 13px.
  */
 describe('OlModal — ba phần cùng đệm', () => {
-  it('thân bài dùng p-3 như header và footer, không phải p-6', async () => {
+  it('thân bài cùng đệm --ol-overlay-padding (mặc định 12px) như header và footer', async () => {
     await TestBed.configureTestingModule({ imports: [OlModal] }).compileComponents();
     const f = TestBed.createComponent(OlModal);
     f.componentRef.setInput('isOpen', true);
@@ -392,7 +392,7 @@ describe('OlModal — ba phần cùng đệm', () => {
     );
 
     expect(than, 'phải tìm được khối thân — đối chứng dương').toBeTruthy();
-    expect([...than!.classList]).toContain('p-3');
+    expect([...than!.classList]).toContain('p-[var(--ol-overlay-padding,0.75rem)]');
     expect([...than!.classList]).not.toContain('p-6');
   });
 });
