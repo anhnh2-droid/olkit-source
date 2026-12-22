@@ -1,0 +1,134 @@
+[
+  {
+    "id": "math",
+    "subjectId": "TOANTHPT",
+    "name": "Toán 12",
+    "thumbnailUrl": "assets/images/courses/math.svg",
+    "hasPackage": true,
+    "chapterCount": 12,
+    "lessonCount": 36,
+    "questionCount": 1240,
+    "practicedCount": 596
+  },
+  {
+    "id": "literature",
+    "subjectId": "VANTHPT",
+    "name": "Ngữ văn 12",
+    "thumbnailUrl": "assets/images/courses/literature.svg",
+    "hasPackage": true,
+    "chapterCount": 9,
+    "lessonCount": 32,
+    "questionCount": 640,
+    "practicedCount": 128
+  },
+  {
+    "id": "english",
+    "subjectId": "ANHTHPT",
+    "name": "Tiếng Anh 12",
+    "thumbnailUrl": "assets/images/courses/english.svg",
+    "hasPackage": true,
+    "chapterCount": 14,
+    "lessonCount": 40,
+    "questionCount": 1580,
+    "practicedCount": 1580
+  },
+  {
+    "id": "physics",
+    "subjectId": "LYTHPT",
+    "name": "Vật lí 12",
+    "thumbnailUrl": "assets/images/courses/physics.svg",
+    "hasPackage": true,
+    "chapterCount": 10,
+    "lessonCount": 30,
+    "questionCount": 880,
+    "practicedCount": 242
+  },
+  {
+    "id": "chemistry",
+    "subjectId": "HOATHPT",
+    "name": "Hoá học 12",
+    "thumbnailUrl": "assets/images/courses/chemistry.svg",
+    "hasPackage": true,
+    "chapterCount": 11,
+    "lessonCount": 28,
+    "questionCount": 910,
+    "practicedCount": 455
+  },
+  {
+    "id": "biology",
+    "subjectId": "SINHTHPT",
+    "name": "Sinh học 12",
+    "thumbnailUrl": "assets/images/courses/biology.svg",
+    "hasPackage": true,
+    "chapterCount": 8,
+    "lessonCount": 26,
+    "questionCount": 720,
+    "practicedCount": 0
+  },
+  {
+    "id": "history",
+    "subjectId": "SUTHPT",
+    "name": "Lịch sử 12",
+    "thumbnailUrl": "assets/images/courses/history.svg",
+    "hasPackage": true,
+    "chapterCount": 7,
+    "lessonCount": 24,
+    "questionCount": 540,
+    "practicedCount": 81
+  },
+  {
+    "id": "geography",
+    "subjectId": "DIATHPT",
+    "name": "Địa lí 12",
+    "thumbnailUrl": "assets/images/courses/geography.svg",
+    "hasPackage": true,
+    "chapterCount": 7,
+    "lessonCount": 22,
+    "questionCount": 505,
+    "practicedCount": 303
+  },
+  {
+    "id": "civics",
+    "subjectId": "KTPLTHPT",
+    "name": "Giáo dục kinh tế và Pháp luật 12",
+    "thumbnailUrl": "assets/images/courses/civics.svg",
+    "hasPackage": false,
+    "chapterCount": 6,
+    "lessonCount": 20,
+    "questionCount": 430,
+    "practicedCount": 0
+  },
+  {
+    "id": "defense",
+    "subjectId": "QPANTHPT",
+    "name": "Giáo dục quốc phòng và an ninh 12",
+    "thumbnailUrl": "assets/images/courses/defense.svg",
+    "hasPackage": false,
+    "chapterCount": 5,
+    "lessonCount": 18,
+    "questionCount": 310,
+    "practicedCount": 0
+  },
+  {
+    "id": "technology",
+    "subjectId": "CNTHPT",
+    "name": "Công nghệ 12",
+    "thumbnailUrl": "assets/images/courses/technology.svg",
+    "hasPackage": false,
+    "chapterCount": 6,
+    "lessonCount": 21,
+    "questionCount": 365,
+    "practicedCount": 0
+  },
+  {
+    "id": "informatics",
+    "subjectId": "TINTHPT",
+    "name": "Tin học 12",
+    "thumbnailUrl": "assets/images/courses/informatics.svg",
+    "hasPackage": false,
+    "chapterCount": 8,
+    "lessonCount": 25,
+    "questionCount": 470,
+    "practicedCount": 0
+  }
+]
