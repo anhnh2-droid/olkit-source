@@ -73,6 +73,7 @@ export class OlTooltipDirective implements OnDestroy {
 
   private mouseEnterListener?: () => void;
   private mouseLeaveListener?: () => void;
+  private clickListener?: () => void;
   private focusListener?: () => void;
   private blurListener?: () => void;
   private touchStartListener?: () => void;
@@ -123,6 +124,15 @@ export class OlTooltipDirective implements OnDestroy {
 
     this.mouseLeaveListener = this.renderer.listen(element, 'mouseleave', () => {
       this.scheduleHide(100);
+    });
+
+    // Đã bấm thì nhãn gợi ý hết việc; để lại là nó đè lên menu vừa mở.
+    this.clickListener = this.renderer.listen(element, 'click', () => {
+      if (this.showTimeout) {
+        clearTimeout(this.showTimeout);
+        this.showTimeout = undefined;
+      }
+      this.hide(true);
     });
 
     // Focus events (keyboard accessibility)
@@ -187,6 +197,7 @@ export class OlTooltipDirective implements OnDestroy {
   private removeListeners(): void {
     this.mouseEnterListener?.();
     this.mouseLeaveListener?.();
+    this.clickListener?.();
     this.focusListener?.();
     this.blurListener?.();
     this.touchStartListener?.();

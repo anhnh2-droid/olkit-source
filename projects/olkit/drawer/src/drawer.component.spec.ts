@@ -278,8 +278,10 @@ describe('OlDrawer — đệm không cộng dồn', () => {
     expect(header, 'phải dựng được header').toBeTruthy();
     expect(footer, 'phải dựng được footer').toBeTruthy();
 
-    // Panel: đệm ĐỦ BỐN CẠNH
-    expect([...panel.classList].some((c) => /^p-\d/.test(c))).toBe(true);
+    // Panel: đệm ĐỦ BỐN CẠNH (ngang theo --ol-overlay-padding, mặc định 12px)
+    expect([...panel.classList]).toEqual(
+      expect.arrayContaining(['p-3', 'px-[var(--ol-overlay-padding,0.75rem)]']),
+    );
 
     // Header/footer: CHỈ đệm dọc, không `p-*` bốn cạnh
     for (const [name, e] of [
@@ -291,7 +293,7 @@ describe('OlDrawer — đệm không cộng dồn', () => {
         name,
         hasVerticalPadding: true,
       });
-      expect({ name, hasAllSidePadding: cls.some((c) => /^p-\d/.test(c)) }).toEqual({
+      expect({ name, hasAllSidePadding: cls.some((c) => /^p[x-]/.test(c)) }).toEqual({
         name,
         hasAllSidePadding: false,
       });

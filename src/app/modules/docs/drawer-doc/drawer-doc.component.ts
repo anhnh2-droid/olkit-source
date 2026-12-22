@@ -1058,6 +1058,12 @@ export class ViDuComponent {
         'Nội dung gắn thuộc tính `headingSuffix` (ví dụ `ol-badge`) đứng cùng hàng, ngay sau tiêu đề. Chỉ hiện khi có `heading`; không chiếu gì thì không chiếm chỗ.',
     },
     {
+      name: 'sticky',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Ghim khi thân ngăn kéo cuộn.',
+    },
+    {
       name: 'headingId',
       type: 'input<string>',
       default: 'tự sinh',
@@ -1088,6 +1094,12 @@ export class ViDuComponent {
   ];
 
   readonly footerApi: DocApiProperty[] = [
+    {
+      name: 'sticky',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Ghim khi thân ngăn kéo cuộn.',
+    },
     {
       name: 'layout',
       type: 'input<DrawerFooterLayout>',
