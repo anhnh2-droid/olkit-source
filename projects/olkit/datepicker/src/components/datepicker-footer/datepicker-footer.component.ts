@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 import { OlIcon } from '@edmicro/olkit-icons';
 import { CommonModule } from '@angular/common';
 import { OlDatepickerStateService } from '../../services/datepicker-state.service';
@@ -13,6 +13,7 @@ import { formatDate } from '../../utils/date-utils';
 })
 export class OlDatepickerFooter {
   readonly state = inject(OlDatepickerStateService);
+  readonly limitText = input<string>();
   readonly clearClick = output<void>();
   readonly todayClick = output<void>();
   readonly applyClick = output<void>();
@@ -32,9 +33,9 @@ export class OlDatepickerFooter {
       return `${startStr} - ${endStr} (${diffDays} ngày)`;
     } else if (start) {
       const startStr = formatDate(start, 'DD/MM/YYYY');
-      return `${startStr} → Chọn ngày kết thúc`;
+      return `${startStr} → Chọn ngày kết thúc${this.limitText() ? ` (${this.limitText()})` : ''}`;
     }
-    return 'Chưa chọn dải ngày';
+    return `Chưa chọn dải ngày${this.limitText() ? ` (${this.limitText()})` : ''}`;
   });
 
   readonly canApply = computed(() => {

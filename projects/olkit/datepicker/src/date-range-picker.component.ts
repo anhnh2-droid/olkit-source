@@ -193,6 +193,7 @@ export class OlDateRangePicker implements ControlValueAccessor {
 
   // Outputs
   readonly rangeChange = output<DateRange | null>();
+  readonly dismissed = output<void>();
 
   // Internal state
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
@@ -252,6 +253,19 @@ export class OlDateRangePicker implements ControlValueAccessor {
       (this.endInputValue() ?? '').trim().length > 0,
   );
 
+  readonly limitDateText = computed(() => {
+    let displayText = '';
+    if (this.rangeDays()) {
+      displayText = `Giới hạn: ${this.rangeDays()} ngày`;
+    } else if (this.rangeMonths()) {
+      displayText = `Giới hạn: ${this.rangeMonths()} tháng`;
+    } else if (this.yearAllowed()) {
+      displayText = `Giới hạn: Trong năm ${this.yearAllowed()}`;
+    }
+
+    return displayText;
+  });
+
   private onChange: (val: DateRange | null) => void = () => {};
   private onTouched: () => void = () => {};
 
@@ -280,7 +294,7 @@ export class OlDateRangePicker implements ControlValueAccessor {
 
       // Vào ngăn xếp Escape — chỉ lớp trên cùng đóng.
       this.releaseEscape ??= this.overlayContainer.register(
-        () => this.closePopup(),
+        () => this.onDismiss(),
         (target) => this.ownsTarget(target),
       );
 
@@ -562,14 +576,16 @@ export class OlDateRangePicker implements ControlValueAccessor {
 
   onPopupCancel(): void {
     if (!this.inline()) {
-      // Khôi phục lại state về giá trị cũ đã lưu trước đó
-      this.pickerState.initRange(this.value());
-      const val = this.value();
-      this.startInputValue.set(val && val[0] ? formatDate(val[0], this.format()) : '');
-      this.endInputValue.set(val && val[1] ? formatDate(val[1], this.format()) : '');
-      // Huỷ là không đổi gì → trả người dùng về đúng ô họ mở lịch từ đó.
+      this.restoreFromValue();
       this.closeAfterPick(this.lastFocusedInput);
     }
+  }
+
+  onDismiss(): void {
+    if (!this.isOpen()) return;
+    this.restoreFromValue();
+    this.closePopup();
+    this.dismissed.emit();
   }
 
   /** Ghi nhận ô nhập vừa nhận focus — xem `lastFocusedInput`. */
@@ -794,6 +810,13 @@ export class OlDateRangePicker implements ControlValueAccessor {
     if (!(target instanceof Node)) return false;
     const panelEl = this.panel()?.nativeElement;
     return this.hostEl.nativeElement.contains(target) || (!!panelEl && panelEl.contains(target));
+  }
+
+  private restoreFromValue(): void {
+    const val = this.value();
+    this.pickerState.initRange(val);
+    this.startInputValue.set(val && val[0] ? formatDate(val[0], this.format()) : '');
+    this.endInputValue.set(val && val[1] ? formatDate(val[1], this.format()) : '');
   }
 
   private rangeLimitEnd(start: Date): Date | null {
