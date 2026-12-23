@@ -517,6 +517,20 @@ describe('OlAppNav — template, menu tài khoản, mobile', () => {
       expect(sheet()!.className).toContain('motion-reduce:starting:translate-y-0');
     });
 
+    it('đang ở trang chỉ có trong khay: nút Menu sáng; trang có trên thanh đáy thì không', () => {
+      const lit = () =>
+        menuButton()
+          .querySelector('[data-ol-app-nav-pill]')!
+          .className.includes('before:bg-brand-soft');
+      host.activeId.set('e');
+      render();
+      expect(lit()).toBe(true);
+      expect(menuButton().getAttribute('aria-expanded')).toBe('false');
+      host.activeId.set('a');
+      render();
+      expect(lit()).toBe(false);
+    });
+
     it('khay chứa tài khoản, phần dư của nhóm chính, cả nhóm footer và menu tài khoản', () => {
       host.sheetOpen.set(true);
       const text = render() && sheet()!.textContent!;

@@ -19,6 +19,8 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ### Đã sửa
 
+- **Thanh đáy của `ol-app-nav` không ô nào sáng** khi trang đang xem chỉ có trong
+  khay. Nay nút Menu sáng.
 - **Nút của `ol-modal [mobileSheet]` dồn góc phải trên điện thoại.** Nay chia đều
   bề ngang như `ol-drawer-footer`.
 - **Thẻ của `ol-data-table` có dấu "-" đứng một mình** khi cột huy hiệu dùng

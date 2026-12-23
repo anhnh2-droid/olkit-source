@@ -310,12 +310,12 @@
 
     <button
       type="button"
-      [class]="barTileClasses(mobileMenuOpen())"
+      [class]="barTileClasses(menuTileActive())"
       [attr.aria-expanded]="mobileMenuOpen()"
       [attr.aria-controls]="sheetId"
       (click)="toggleMobileMenu()"
     >
-      <span [class]="barPillClasses(mobileMenuOpen())" data-ol-app-nav-pill>
+      <span [class]="barPillClasses(menuTileActive())" data-ol-app-nav-pill>
         <!-- Ba vạch xoay thành dấu ✕ khi khay mở: cùng một nút vừa mở vừa đóng. -->
         <svg
           class="size-5"

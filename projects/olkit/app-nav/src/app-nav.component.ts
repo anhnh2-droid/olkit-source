@@ -798,6 +798,18 @@ export class OlAppNav {
     return this.isItemActive(item) || this.hasActiveChild(item);
   }
 
+  /**
+   * Nút Menu sáng khi khay mở, hoặc khi trang đang xem chỉ có trong khay —
+   * không thì thanh đáy không chỉ ra được đang ở đâu.
+   */
+  protected menuTileActive(): boolean {
+    if (this.mobileMenuOpen()) return true;
+    return (
+      !this.primaryItems().some((i) => this.isBarActive(i)) &&
+      this.sheetGroups().some((g) => g.items.some((i) => this.isBarActive(i)))
+    );
+  }
+
   /** Khung một ô thanh đáy, dùng chung cho mục trang và nút Menu. */
   protected barTileClasses(active: boolean): string {
     const base =
