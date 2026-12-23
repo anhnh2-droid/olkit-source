@@ -313,7 +313,10 @@ export const ONLUYENV4_ROUTES: Routes = [
           {
             path: 'manager-reports',
             canMatch: [roleGuard(['manager'])],
-            component: PlaceholderPage,
+            loadChildren: () =>
+              import('./features/manager-reports/manager-reports.routes').then(
+                (m) => m.MANAGER_REPORTS_ROUTES,
+              ),
             data: { title: 'Báo cáo, thống kê' },
           },
           {

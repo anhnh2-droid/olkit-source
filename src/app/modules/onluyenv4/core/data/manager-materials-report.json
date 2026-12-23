@@ -1,0 +1,5586 @@
+{
+  "province": "Sở Giáo dục và Đào tạo Hải Phòng",
+  "snapshotAt": "2026-12-21",
+  "source": "documents/Bao_cao_HLS_HP.xlsx",
+  "levels": [
+    {
+      "id": "tieu-hoc",
+      "name": "Tiểu học"
+    },
+    {
+      "id": "thcs",
+      "name": "THCS"
+    },
+    {
+      "id": "thcs-thpt",
+      "name": "THCS & THPT"
+    },
+    {
+      "id": "thpt",
+      "name": "THPT"
+    }
+  ],
+  "subjects": [
+    {
+      "id": "AMNHAC",
+      "name": "Âm Nhạc"
+    },
+    {
+      "id": "CONGNGHE",
+      "name": "Công Nghệ"
+    },
+    {
+      "id": "DAODUC",
+      "name": "Đạo Đức"
+    },
+    {
+      "id": "DIALY",
+      "name": "Địa lí"
+    },
+    {
+      "id": "GDCD",
+      "name": "Giáo dục công dân"
+    },
+    {
+      "id": "GDKTPL",
+      "name": "Giáo dục kinh tế và pháp luật"
+    },
+    {
+      "id": "GDQP",
+      "name": "Giáo dục quốc phòng và an ninh"
+    },
+    {
+      "id": "GDTC",
+      "name": "Giáo dục thể chất"
+    },
+    {
+      "id": "HOAHOC",
+      "name": "Hóa học"
+    },
+    {
+      "id": "HDTN",
+      "name": "Hoạt động trải nghiệm"
+    },
+    {
+      "id": "TNHN",
+      "name": "Hoạt động trải nghiệm, hướng nghiệp"
+    },
+    {
+      "id": "KHOAHOC",
+      "name": "Khoa Học"
+    },
+    {
+      "id": "KHTN",
+      "name": "Khoa học tự nhiên"
+    },
+    {
+      "id": "LICHSU",
+      "name": "Lịch sử"
+    },
+    {
+      "id": "LICHSUDIALI",
+      "name": "Lịch sử và Địa lí"
+    },
+    {
+      "id": "MYTHUAT",
+      "name": "Mỹ Thuật"
+    },
+    {
+      "id": "NGHETHUAT",
+      "name": "Nghệ thuật (Âm nhạc, Mĩ thuật)"
+    },
+    {
+      "id": "NGUVAN",
+      "name": "Ngữ văn"
+    },
+    {
+      "id": "NDGDDP",
+      "name": "Nội dung giáo dục địa phương"
+    },
+    {
+      "id": "SINH",
+      "name": "Sinh học"
+    },
+    {
+      "id": "ANH",
+      "name": "Tiếng Anh"
+    },
+    {
+      "id": "TIENGVIET",
+      "name": "Tiếng Việt"
+    },
+    {
+      "id": "TIEUHOC",
+      "name": "Tiểu học"
+    },
+    {
+      "id": "TINHOC",
+      "name": "Tin học"
+    },
+    {
+      "id": "TOAN",
+      "name": "Toán"
+    },
+    {
+      "id": "TTNT",
+      "name": "Trí tuệ nhân tạo (AI)"
+    },
+    {
+      "id": "TUNHIENVAXAHOI",
+      "name": "Tự Nhiên Và Xã Hội"
+    },
+    {
+      "id": "VATLY",
+      "name": "Vật lí"
+    }
+  ],
+  "schools": [
+    {
+      "id": "16666",
+      "name": "TH - THCS Lê Khắc Cẩn",
+      "levelId": "thcs"
+    },
+    {
+      "id": "16738",
+      "name": "TH & THCS Du Lễ",
+      "levelId": "thcs"
+    },
+    {
+      "id": "16628",
+      "name": "TH & THCS Trường Thành",
+      "levelId": "thcs"
+    },
+    {
+      "id": "50542",
+      "name": "TH và THCS Tân Thành",
+      "levelId": "thcs"
+    },
+    {
+      "id": "16637",
+      "name": "TH-THCS Quang Hưng",
+      "levelId": "thcs"
+    },
+    {
+      "id": "616",
+      "name": "TH-THCS-THPT Lý Thái Tổ",
+      "levelId": "thcs-thpt"
+    },
+    {
+      "id": "50243",
+      "name": "TH-THCS-THPT Vinschool Hải Phòng Imperia",
+      "levelId": "thcs-thpt"
+    },
+    {
+      "id": "60159",
+      "name": "TH&THCS Hoàng Tân",
+      "levelId": "thcs"
+    },
+    {
+      "id": "50250",
+      "name": "TH&THCS Nghĩa Lộ",
+      "levelId": "thcs"
+    },
+    {
+      "id": "16822",
+      "name": "THCS  Tiên Lãng",
+      "levelId": "thcs"
+    },
+    {
+      "id": "51293",
+      "name": "THCS & THPT Marie Curie II",
+      "levelId": "thcs-thpt"
+    },
+    {
+      "id": "17106",
+      "name": "THCS An Hưng",
+      "levelId": "thcs"
+    },
+    {
+      "id": "16633",
+      "name": "THCS An Khánh",
+      "levelId": "thcs"
+    },
+    {
+      "id": "16627",
+      "name": "THCS An Trường",
+      "levelId": "thcs"
+    },
+    {
+      "id": "60020",
+      "name": "THCS Cẩm Giang",
+      "levelId": "thcs"
+    },
+    {
+      "id": "60022",
+      "name": "THCS Cẩm Hưng",
+      "levelId": "thcs"
+    },
+    {
+      "id": "60121",
+      "name": "THCS Chu Văn An",
+      "levelId": "thcs"
+    },
+    {
+      "id": "60164",
+      "name": "THCS Chu Văn An",
+      "levelId": "thcs"
+    },
+    {
+      "id": "60205",
+      "name": "THCS Duy Tân",
+      "levelId": "thcs"
+    },
+    {
+      "id": "16743",
+      "name": "THCS Dương Quan",
+      "levelId": "thcs"
+    },
+    {
+      "id": "17088",
+      "name": "THCS Đa Phúc",
+      "levelId": "thcs"
+    },
+    {
+      "id": "16710",
+      "name": "THCS Đại Hợp",
+      "levelId": "thcs"
+    },
+    {
+      "id": "60230",
+      "name": "THCS Đại Hợp",
+      "levelId": "thcs"
+    },
+    {
+      "id": "60231",
+      "name": "THCS Đại Sơn",
+      "levelId": "thcs"
+    },
+    {
+      "id": "16935",
+      "name": "THCS Đằng Hải",
+      "levelId": "thcs"
+    },
+    {
+      "id": "16936",
+      "name": "THCS Đằng Lâm",
+      "levelId": "thcs"
+    },
+    {
+      "id": "60142",
+      "name": "THCS Đoàn Kết",
+      "levelId": "thcs"
+    },
+    {
+      "id": "16937",
+      "name": "THCS Đông Hải",
+      "levelId": "thcs"
+    },
+    {
+      "id": "17007",
+      "name": "THCS Đồng Hòa",
+      "levelId": "thcs"
+    },
+    {
+      "id": "60083",
+      "name": "THCS Hiệp Cát",
+      "levelId": "thcs"
+    },
+    {
+      "id": "16748",
+      "name": "THCS Hoàng Động",
+      "levelId": "thcs"
+    },
+    {
+      "id": "60099",
+      "name": "THCS Hồng Phong",
+      "levelId": "thcs"
+    },
+    {
+      "id": "17000",
+      "name": "THCS Hùng Vương",
+      "levelId": "thcs"
+    },
+    {
+      "id": "60235",
+      "name": "THCS Hưng Đạo",
+      "levelId": "thcs"
+    },
+    {
+      "id": "60062",
+      "name": "THCS Kim Liên",
+      "levelId": "thcs"
+    },
+    {
+      "id": "60147",
+      "name": "THCS Lê Hồng",
+      "levelId": "thcs"
+    },
+    {
+      "id": "17011",
+      "name": "THCS Lương Khánh Thiện-Phù Liễn",
+      "levelId": "thcs"
+    },
+    {
+      "id": "60215",
+      "name": "THCS Minh Tân",
+      "levelId": "thcs"
+    },
+    {
+      "id": "17009",
+      "name": "THCS Nam Hà",
+      "levelId": "thcs"
+    },
+    {
+      "id": "60088",
+      "name": "THCS Nam Sách",
+      "levelId": "thcs"
+    },
+    {
+      "id": "17095",
+      "name": "THCS Nam Sơn",
+      "levelId": "thcs"
+    },
+    {
+      "id": "16767",
+      "name": "THCS Nam Triệu 2",
+      "levelId": "thcs"
+    },
+    {
+      "id": "60189",
+      "name": "THCS Ngọc Châu",
+      "levelId": "thcs"
+    },
+    {
+      "id": "16989",
+      "name": "THCS Ngô Gia Tự",
+      "levelId": "thcs"
+    },
+    {
+      "id": "17025",
+      "name": "THCS Ngô Quyền",
+      "levelId": "thcs"
+    },
+    {
+      "id": "17024",
+      "name": "THCS Nguyễn Bá Ngọc",
+      "levelId": "thcs"
+    },
+    {
+      "id": "16880",
+      "name": "THCS Nguyễn Bỉnh Khiêm",
+      "levelId": "thcs"
+    },
+    {
+      "id": "60171",
+      "name": "THCS Nguyễn Trãi",
+      "levelId": "thcs"
+    },
+    {
+      "id": "50670",
+      "name": "THCS Phan Chu Trinh",
+      "levelId": "thcs"
+    },
+    {
+      "id": "60068",
+      "name": "THCS Phú Thái",
+      "levelId": "thcs"
+    },
+    {
+      "id": "16766",
+      "name": "THCS Quảng Thanh",
+      "levelId": "thcs"
+    },
+    {
+      "id": "60172",
+      "name": "THCS Sao Đỏ",
+      "levelId": "thcs"
+    },
+    {
+      "id": "16631",
+      "name": "THCS Tân Dân",
+      "levelId": "thcs"
+    },
+    {
+      "id": "60246",
+      "name": "THCS Tân Kỳ",
+      "levelId": "thcs"
+    },
+    {
+      "id": "17100",
+      "name": "THCS Tân Tiến",
+      "levelId": "thcs"
+    },
+    {
+      "id": "60220",
+      "name": "THCS Thái Thịnh",
+      "levelId": "thcs"
+    },
+    {
+      "id": "60126",
+      "name": "THCS Thanh An",
+      "levelId": "thcs"
+    },
+    {
+      "id": "60128",
+      "name": "THCS Thanh Hải",
+      "levelId": "thcs"
+    },
+    {
+      "id": "60154",
+      "name": "THCS Thanh Tùng",
+      "levelId": "thcs"
+    },
+    {
+      "id": "16773",
+      "name": "THCS Thủy Đường",
+      "levelId": "thcs"
+    },
+    {
+      "id": "60071",
+      "name": "THCS Thượng Vũ",
+      "levelId": "thcs"
+    },
+    {
+      "id": "16821",
+      "name": "THCS Tiên Thanh",
+      "levelId": "thcs"
+    },
+    {
+      "id": "60053",
+      "name": "THCS Toàn Thắng",
+      "levelId": "thcs"
+    },
+    {
+      "id": "50672",
+      "name": "THCS Trần Hưng Đạo",
+      "levelId": "thcs"
+    },
+    {
+      "id": "60196",
+      "name": "THCS Trần Hưng Đạo",
+      "levelId": "thcs"
+    },
+    {
+      "id": "17026",
+      "name": "THCS Trần Phú",
+      "levelId": "thcs"
+    },
+    {
+      "id": "17006",
+      "name": "THCS Trần Phú-Kiến An",
+      "levelId": "thcs"
+    },
+    {
+      "id": "16706",
+      "name": "THCS Tú Sơn",
+      "levelId": "thcs"
+    },
+    {
+      "id": "60114",
+      "name": "THCS Ứng Hoè",
+      "levelId": "thcs"
+    },
+    {
+      "id": "60174",
+      "name": "THCS Văn An",
+      "levelId": "thcs"
+    },
+    {
+      "id": "60175",
+      "name": "THCS Văn Đức",
+      "levelId": "thcs"
+    },
+    {
+      "id": "16885",
+      "name": "THCS Vĩnh Hải",
+      "levelId": "thcs"
+    },
+    {
+      "id": "16867",
+      "name": "THCS Vĩnh Hòa",
+      "levelId": "thcs"
+    },
+    {
+      "id": "17046",
+      "name": "THCS Vĩnh Niệm",
+      "levelId": "thcs"
+    },
+    {
+      "id": "50443",
+      "name": "THCS Vinh Quang",
+      "levelId": "thcs"
+    },
+    {
+      "id": "16892",
+      "name": "THCS Vĩnh Thuận",
+      "levelId": "thcs"
+    },
+    {
+      "id": "17028",
+      "name": "THCS Võ Thị Sáu",
+      "levelId": "thcs"
+    },
+    {
+      "id": "60200",
+      "name": "THCS Võ Thị Sáu",
+      "levelId": "thcs"
+    },
+    {
+      "id": "60016",
+      "name": "THCS Vũ Hữu",
+      "levelId": "thcs"
+    },
+    {
+      "id": "50184",
+      "name": "THCS-THPT Lý Thánh Tông",
+      "levelId": "thcs-thpt"
+    },
+    {
+      "id": "658",
+      "name": "THPT An Hải",
+      "levelId": "thpt"
+    },
+    {
+      "id": "637",
+      "name": "THPT An Lão",
+      "levelId": "thpt"
+    },
+    {
+      "id": "647",
+      "name": "THPT Bạch Đằng",
+      "levelId": "thpt"
+    },
+    {
+      "id": "672",
+      "name": "THPT Cát Hải",
+      "levelId": "thpt"
+    },
+    {
+      "id": "1537",
+      "name": "THPT Cẩm Giàng",
+      "levelId": "thpt"
+    },
+    {
+      "id": "1552",
+      "name": "THPT Cẩm Giàng II",
+      "levelId": "thpt"
+    },
+    {
+      "id": "1530",
+      "name": "THPT Cầu Xe",
+      "levelId": "thpt"
+    },
+    {
+      "id": "1512",
+      "name": "THPT Chuyên Nguyễn Trãi",
+      "levelId": "thpt"
+    },
+    {
+      "id": "618",
+      "name": "THPT Chuyên Trần Phú",
+      "levelId": "thpt"
+    },
+    {
+      "id": "667",
+      "name": "THPT Cộng Hiền",
+      "levelId": "thpt"
+    },
+    {
+      "id": "1532",
+      "name": "THPT Đoàn Thượng",
+      "levelId": "thpt"
+    },
+    {
+      "id": "634",
+      "name": "THPT Đồ Sơn",
+      "levelId": "thpt"
+    },
+    {
+      "id": "1525",
+      "name": "THPT Đồng Gia",
+      "levelId": "thpt"
+    },
+    {
+      "id": "673",
+      "name": "THPT Đồng Hòa",
+      "levelId": "thpt"
+    },
+    {
+      "id": "1553",
+      "name": "THPT Đường An",
+      "levelId": "thpt"
+    },
+    {
+      "id": "1531",
+      "name": "THPT Gia Lộc",
+      "levelId": "thpt"
+    },
+    {
+      "id": "1546",
+      "name": "THPT Gia Lộc II",
+      "levelId": "thpt"
+    },
+    {
+      "id": "1523",
+      "name": "THPT Hà Bắc",
+      "levelId": "thpt"
+    },
+    {
+      "id": "620",
+      "name": "THPT Hàng Hải",
+      "levelId": "thpt"
+    },
+    {
+      "id": "610",
+      "name": "THPT Hồng Bàng",
+      "levelId": "thpt"
+    },
+    {
+      "id": "1573",
+      "name": "THPT Hồng Đức",
+      "levelId": "thpt"
+    },
+    {
+      "id": "1543",
+      "name": "THPT Hưng Đạo",
+      "levelId": "thpt"
+    },
+    {
+      "id": "1539",
+      "name": "THPT Kẻ Sặt",
+      "levelId": "thpt"
+    },
+    {
+      "id": "1544",
+      "name": "THPT Khúc Thừa Dụ",
+      "levelId": "thpt"
+    },
+    {
+      "id": "627",
+      "name": "THPT Kiến An",
+      "levelId": "thpt"
+    },
+    {
+      "id": "1524",
+      "name": "THPT Kim Thành",
+      "levelId": "thpt"
+    },
+    {
+      "id": "650",
+      "name": "THPT Lê Ích Mộc",
+      "levelId": "thpt"
+    },
+    {
+      "id": "631",
+      "name": "THPT Lê Quý Đôn",
+      "levelId": "thpt"
+    },
+    {
+      "id": "611",
+      "name": "THPT Lương Thế Vinh",
+      "levelId": "thpt"
+    },
+    {
+      "id": "623",
+      "name": "THPT Marie Curie",
+      "levelId": "thpt"
+    },
+    {
+      "id": "1519",
+      "name": "THPT Nam Sách",
+      "levelId": "thpt"
+    },
+    {
+      "id": "1545",
+      "name": "THPT Nam Sách II",
+      "levelId": "thpt"
+    },
+    {
+      "id": "653",
+      "name": "THPT Nam Triệu",
+      "levelId": "thpt"
+    },
+    {
+      "id": "665",
+      "name": "THPT Nguyễn Bỉnh Khiêm",
+      "levelId": "thpt"
+    },
+    {
+      "id": "1514",
+      "name": "THPT Nguyễn Du",
+      "levelId": "thpt"
+    },
+    {
+      "id": "642",
+      "name": "THPT Nguyễn Đức Cảnh",
+      "levelId": "thpt"
+    },
+    {
+      "id": "644",
+      "name": "THPT Nguyễn Huệ",
+      "levelId": "thpt"
+    },
+    {
+      "id": "669",
+      "name": "THPT Nguyễn Khuyến",
+      "levelId": "thpt"
+    },
+    {
+      "id": "655",
+      "name": "THPT Nguyễn Trãi",
+      "levelId": "thpt"
+    },
+    {
+      "id": "50321",
+      "name": "THPT Nguyễn Văn Cừ",
+      "levelId": "thpt"
+    },
+    {
+      "id": "1533",
+      "name": "THPT Ninh Giang",
+      "levelId": "thpt"
+    },
+    {
+      "id": "1549",
+      "name": "THPT Ninh Giang II",
+      "levelId": "thpt"
+    },
+    {
+      "id": "628",
+      "name": "THPT Phan Đăng Lưu",
+      "levelId": "thpt"
+    },
+    {
+      "id": "648",
+      "name": "THPT Quang Trung-Thủy Nguyên",
+      "levelId": "thpt"
+    },
+    {
+      "id": "677",
+      "name": "THPT Quốc Tuấn",
+      "levelId": "thpt"
+    },
+    {
+      "id": "657",
+      "name": "THPT Tân An",
+      "levelId": "thpt"
+    },
+    {
+      "id": "619",
+      "name": "THPT Thái Phiên",
+      "levelId": "thpt"
+    },
+    {
+      "id": "622",
+      "name": "THPT Thăng Long",
+      "levelId": "thpt"
+    },
+    {
+      "id": "675",
+      "name": "THPT Thụy Hương",
+      "levelId": "thpt"
+    },
+    {
+      "id": "651",
+      "name": "THPT Thủy Sơn",
+      "levelId": "thpt"
+    },
+    {
+      "id": "660",
+      "name": "THPT Tiên Lãng",
+      "levelId": "thpt"
+    },
+    {
+      "id": "661",
+      "name": "THPT Toàn Thắng",
+      "levelId": "thpt"
+    },
+    {
+      "id": "614",
+      "name": "THPT Trần Nguyên Hãn",
+      "levelId": "thpt"
+    },
+    {
+      "id": "1542",
+      "name": "THPT Trần Phú",
+      "levelId": "thpt"
+    },
+    {
+      "id": "1571",
+      "name": "THPT Trần Quang Khải",
+      "levelId": "thpt"
+    },
+    {
+      "id": "639",
+      "name": "THPT Trần Tất Văn",
+      "levelId": "thpt"
+    },
+    {
+      "id": "1529",
+      "name": "THPT Tứ Kỳ",
+      "levelId": "thpt"
+    },
+    {
+      "id": "16924",
+      "name": "Tiểu học Nhân Hòa",
+      "levelId": "tieu-hoc"
+    },
+    {
+      "id": "50245",
+      "name": "Trường TH&THCS Đoàn Đức Thái",
+      "levelId": "thcs"
+    }
+  ],
+  "rows": [
+    {
+      "schoolId": "16627",
+      "subjectId": "TOAN",
+      "lecture": 12,
+      "presentation": 7,
+      "interactive": 1,
+      "assessment": 0,
+      "selfStudy": 1,
+      "pending": 20
+    },
+    {
+      "schoolId": "16627",
+      "subjectId": "TINHOC",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "16627",
+      "subjectId": "KHTN",
+      "lecture": 9,
+      "presentation": 3,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 4,
+      "pending": 16
+    },
+    {
+      "schoolId": "16627",
+      "subjectId": "CONGNGHE",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "16627",
+      "subjectId": "TNHN",
+      "lecture": 0,
+      "presentation": 4,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 4
+    },
+    {
+      "schoolId": "16628",
+      "subjectId": "LICHSUDIALI",
+      "lecture": 11,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 11
+    },
+    {
+      "schoolId": "16628",
+      "subjectId": "TOAN",
+      "lecture": 13,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 13
+    },
+    {
+      "schoolId": "16628",
+      "subjectId": "NGHETHUAT",
+      "lecture": 5,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 5
+    },
+    {
+      "schoolId": "16628",
+      "subjectId": "TINHOC",
+      "lecture": 9,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 9
+    },
+    {
+      "schoolId": "16628",
+      "subjectId": "GDCD",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "16628",
+      "subjectId": "NGUVAN",
+      "lecture": 10,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 10
+    },
+    {
+      "schoolId": "16628",
+      "subjectId": "KHTN",
+      "lecture": 19,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 19
+    },
+    {
+      "schoolId": "16628",
+      "subjectId": "CONGNGHE",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "16628",
+      "subjectId": "NDGDDP",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "16631",
+      "subjectId": "TOAN",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 2,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "16633",
+      "subjectId": "TOAN",
+      "lecture": 4,
+      "presentation": 5,
+      "interactive": 14,
+      "assessment": 4,
+      "selfStudy": 1,
+      "pending": 28
+    },
+    {
+      "schoolId": "16633",
+      "subjectId": "TINHOC",
+      "lecture": 4,
+      "presentation": 0,
+      "interactive": 2,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 7
+    },
+    {
+      "schoolId": "16633",
+      "subjectId": "GDTC",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 1,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "16633",
+      "subjectId": "GDCD",
+      "lecture": 0,
+      "presentation": 3,
+      "interactive": 9,
+      "assessment": 6,
+      "selfStudy": 1,
+      "pending": 10
+    },
+    {
+      "schoolId": "16633",
+      "subjectId": "ANH",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "16633",
+      "subjectId": "NGUVAN",
+      "lecture": 6,
+      "presentation": 1,
+      "interactive": 5,
+      "assessment": 7,
+      "selfStudy": 4,
+      "pending": 15
+    },
+    {
+      "schoolId": "16633",
+      "subjectId": "KHTN",
+      "lecture": 2,
+      "presentation": 3,
+      "interactive": 17,
+      "assessment": 1,
+      "selfStudy": 1,
+      "pending": 23
+    },
+    {
+      "schoolId": "16633",
+      "subjectId": "LICHSUDIALI",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 3,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "16633",
+      "subjectId": "CONGNGHE",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 2,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "16633",
+      "subjectId": "TNHN",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 1,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "16637",
+      "subjectId": "ANH",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "16637",
+      "subjectId": "TOAN",
+      "lecture": 5,
+      "presentation": 1,
+      "interactive": 3,
+      "assessment": 4,
+      "selfStudy": 1,
+      "pending": 22
+    },
+    {
+      "schoolId": "16637",
+      "subjectId": "TIENGVIET",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "16637",
+      "subjectId": "TUNHIENVAXAHOI",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 2,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "16637",
+      "subjectId": "KHOAHOC",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 3,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "16637",
+      "subjectId": "NGHETHUAT",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 1,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "16637",
+      "subjectId": "GDCD",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 2,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "16637",
+      "subjectId": "NGUVAN",
+      "lecture": 0,
+      "presentation": 1,
+      "interactive": 1,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "16637",
+      "subjectId": "KHTN",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 4,
+      "assessment": 1,
+      "selfStudy": 0,
+      "pending": 5
+    },
+    {
+      "schoolId": "16637",
+      "subjectId": "CONGNGHE",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 1,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 4
+    },
+    {
+      "schoolId": "16637",
+      "subjectId": "TNHN",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 1,
+      "assessment": 1,
+      "selfStudy": 0,
+      "pending": 5
+    },
+    {
+      "schoolId": "16666",
+      "subjectId": "GDCD",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "16666",
+      "subjectId": "NGUVAN",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "16706",
+      "subjectId": "TINHOC",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "16710",
+      "subjectId": "ANH",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "16738",
+      "subjectId": "ANH",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "16743",
+      "subjectId": "NGUVAN",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "16748",
+      "subjectId": "NGUVAN",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "16766",
+      "subjectId": "TOAN",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "16766",
+      "subjectId": "ANH",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "16767",
+      "subjectId": "TOAN",
+      "lecture": 3,
+      "presentation": 0,
+      "interactive": 4,
+      "assessment": 0,
+      "selfStudy": 1,
+      "pending": 8
+    },
+    {
+      "schoolId": "16767",
+      "subjectId": "GDTC",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "16767",
+      "subjectId": "KHTN",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 1,
+      "assessment": 1,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "16767",
+      "subjectId": "CONGNGHE",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "16773",
+      "subjectId": "TOAN",
+      "lecture": 9,
+      "presentation": 1,
+      "interactive": 6,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 16
+    },
+    {
+      "schoolId": "16773",
+      "subjectId": "TINHOC",
+      "lecture": 6,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 6
+    },
+    {
+      "schoolId": "16773",
+      "subjectId": "NGUVAN",
+      "lecture": 15,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 15
+    },
+    {
+      "schoolId": "16773",
+      "subjectId": "KHTN",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 1,
+      "pending": 3
+    },
+    {
+      "schoolId": "16773",
+      "subjectId": "LICHSUDIALI",
+      "lecture": 4,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 4
+    },
+    {
+      "schoolId": "16773",
+      "subjectId": "CONGNGHE",
+      "lecture": 3,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 1,
+      "pending": 4
+    },
+    {
+      "schoolId": "16821",
+      "subjectId": "GDTC",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 1,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "16821",
+      "subjectId": "ANH",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 1,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "16821",
+      "subjectId": "CONGNGHE",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 1,
+      "assessment": 1,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "16822",
+      "subjectId": "GDCD",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "16822",
+      "subjectId": "ANH",
+      "lecture": 0,
+      "presentation": 1,
+      "interactive": 1,
+      "assessment": 13,
+      "selfStudy": 1,
+      "pending": 16
+    },
+    {
+      "schoolId": "16822",
+      "subjectId": "NGUVAN",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 7,
+      "selfStudy": 0,
+      "pending": 24
+    },
+    {
+      "schoolId": "16822",
+      "subjectId": "KHTN",
+      "lecture": 0,
+      "presentation": 2,
+      "interactive": 5,
+      "assessment": 8,
+      "selfStudy": 3,
+      "pending": 17
+    },
+    {
+      "schoolId": "16822",
+      "subjectId": "LICHSUDIALI",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "16822",
+      "subjectId": "NDGDDP",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "16822",
+      "subjectId": "TNHN",
+      "lecture": 0,
+      "presentation": 3,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 1,
+      "pending": 3
+    },
+    {
+      "schoolId": "16867",
+      "subjectId": "TOAN",
+      "lecture": 45,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 45
+    },
+    {
+      "schoolId": "16867",
+      "subjectId": "TINHOC",
+      "lecture": 4,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 4
+    },
+    {
+      "schoolId": "16867",
+      "subjectId": "GDTC",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "16867",
+      "subjectId": "GDCD",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "16867",
+      "subjectId": "ANH",
+      "lecture": 8,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 8
+    },
+    {
+      "schoolId": "16867",
+      "subjectId": "NGUVAN",
+      "lecture": 22,
+      "presentation": 1,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 23
+    },
+    {
+      "schoolId": "16867",
+      "subjectId": "KHTN",
+      "lecture": 29,
+      "presentation": 1,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 29
+    },
+    {
+      "schoolId": "16867",
+      "subjectId": "LICHSUDIALI",
+      "lecture": 9,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 9
+    },
+    {
+      "schoolId": "16867",
+      "subjectId": "CONGNGHE",
+      "lecture": 5,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 5
+    },
+    {
+      "schoolId": "16867",
+      "subjectId": "TNHN",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "16867",
+      "subjectId": "NGHETHUAT",
+      "lecture": 5,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 5
+    },
+    {
+      "schoolId": "16880",
+      "subjectId": "DIALY",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "16880",
+      "subjectId": "LICHSUDIALI",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "16885",
+      "subjectId": "GDCD",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "16885",
+      "subjectId": "ANH",
+      "lecture": 4,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 4
+    },
+    {
+      "schoolId": "16892",
+      "subjectId": "TOAN",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "16892",
+      "subjectId": "GDCD",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "16892",
+      "subjectId": "NGUVAN",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "16892",
+      "subjectId": "LICHSUDIALI",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "16935",
+      "subjectId": "TOAN",
+      "lecture": 3,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "16935",
+      "subjectId": "TINHOC",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 1,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "16935",
+      "subjectId": "GDTC",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 1,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "16935",
+      "subjectId": "GDCD",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "16935",
+      "subjectId": "ANH",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 1,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "16935",
+      "subjectId": "NGUVAN",
+      "lecture": 1,
+      "presentation": 1,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "16935",
+      "subjectId": "KHTN",
+      "lecture": 0,
+      "presentation": 1,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "16935",
+      "subjectId": "LICHSUDIALI",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "16935",
+      "subjectId": "CONGNGHE",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "16935",
+      "subjectId": "NGHETHUAT",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "16936",
+      "subjectId": "LICHSUDIALI",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "16937",
+      "subjectId": "TINHOC",
+      "lecture": 3,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "16989",
+      "subjectId": "DIALY",
+      "lecture": 0,
+      "presentation": 1,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "16989",
+      "subjectId": "NGUVAN",
+      "lecture": 3,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "17000",
+      "subjectId": "TOAN",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 1,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "17006",
+      "subjectId": "TOAN",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "17006",
+      "subjectId": "GDCD",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "17006",
+      "subjectId": "ANH",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "17006",
+      "subjectId": "NGUVAN",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "17006",
+      "subjectId": "KHTN",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "17006",
+      "subjectId": "NDGDDP",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "17007",
+      "subjectId": "NGUVAN",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "17007",
+      "subjectId": "LICHSUDIALI",
+      "lecture": 1,
+      "presentation": 4,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 3,
+      "pending": 8
+    },
+    {
+      "schoolId": "17007",
+      "subjectId": "NGHETHUAT",
+      "lecture": 0,
+      "presentation": 2,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "17009",
+      "subjectId": "TOAN",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 1,
+      "assessment": 1,
+      "selfStudy": 1,
+      "pending": 3
+    },
+    {
+      "schoolId": "17009",
+      "subjectId": "ANH",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 1,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "17011",
+      "subjectId": "TOAN",
+      "lecture": 4,
+      "presentation": 28,
+      "interactive": 1,
+      "assessment": 1,
+      "selfStudy": 8,
+      "pending": 42
+    },
+    {
+      "schoolId": "17011",
+      "subjectId": "GDTC",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 1,
+      "selfStudy": 1,
+      "pending": 2
+    },
+    {
+      "schoolId": "17011",
+      "subjectId": "GDCD",
+      "lecture": 0,
+      "presentation": 6,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 6
+    },
+    {
+      "schoolId": "17011",
+      "subjectId": "ANH",
+      "lecture": 0,
+      "presentation": 1,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 1,
+      "pending": 2
+    },
+    {
+      "schoolId": "17011",
+      "subjectId": "NGUVAN",
+      "lecture": 0,
+      "presentation": 6,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 6
+    },
+    {
+      "schoolId": "17011",
+      "subjectId": "KHTN",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "17011",
+      "subjectId": "LICHSUDIALI",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "17011",
+      "subjectId": "NDGDDP",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "17011",
+      "subjectId": "TNHN",
+      "lecture": 0,
+      "presentation": 1,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "17011",
+      "subjectId": "NGHETHUAT",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 1,
+      "pending": 1
+    },
+    {
+      "schoolId": "17024",
+      "subjectId": "LICHSUDIALI",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "17025",
+      "subjectId": "TOAN",
+      "lecture": 0,
+      "presentation": 1,
+      "interactive": 6,
+      "assessment": 0,
+      "selfStudy": 1,
+      "pending": 8
+    },
+    {
+      "schoolId": "17025",
+      "subjectId": "HOAHOC",
+      "lecture": 0,
+      "presentation": 4,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 4
+    },
+    {
+      "schoolId": "17025",
+      "subjectId": "GDCD",
+      "lecture": 1,
+      "presentation": 3,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 4
+    },
+    {
+      "schoolId": "17025",
+      "subjectId": "DIALY",
+      "lecture": 0,
+      "presentation": 1,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "17025",
+      "subjectId": "LICHSU",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "17025",
+      "subjectId": "NGUVAN",
+      "lecture": 4,
+      "presentation": 2,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 1,
+      "pending": 6
+    },
+    {
+      "schoolId": "17025",
+      "subjectId": "KHTN",
+      "lecture": 2,
+      "presentation": 12,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 9,
+      "pending": 23
+    },
+    {
+      "schoolId": "17025",
+      "subjectId": "LICHSUDIALI",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 1,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "17025",
+      "subjectId": "NDGDDP",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "17025",
+      "subjectId": "NGHETHUAT",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "17026",
+      "subjectId": "TOAN",
+      "lecture": 0,
+      "presentation": 6,
+      "interactive": 3,
+      "assessment": 5,
+      "selfStudy": 3,
+      "pending": 17
+    },
+    {
+      "schoolId": "17026",
+      "subjectId": "TINHOC",
+      "lecture": 2,
+      "presentation": 7,
+      "interactive": 2,
+      "assessment": 1,
+      "selfStudy": 2,
+      "pending": 13
+    },
+    {
+      "schoolId": "17026",
+      "subjectId": "GDTC",
+      "lecture": 0,
+      "presentation": 6,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 6
+    },
+    {
+      "schoolId": "17026",
+      "subjectId": "ANH",
+      "lecture": 3,
+      "presentation": 24,
+      "interactive": 19,
+      "assessment": 18,
+      "selfStudy": 20,
+      "pending": 84
+    },
+    {
+      "schoolId": "17026",
+      "subjectId": "KHTN",
+      "lecture": 3,
+      "presentation": 4,
+      "interactive": 3,
+      "assessment": 4,
+      "selfStudy": 3,
+      "pending": 17
+    },
+    {
+      "schoolId": "17026",
+      "subjectId": "LICHSUDIALI",
+      "lecture": 4,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 4
+    },
+    {
+      "schoolId": "17026",
+      "subjectId": "NGHETHUAT",
+      "lecture": 0,
+      "presentation": 2,
+      "interactive": 1,
+      "assessment": 1,
+      "selfStudy": 1,
+      "pending": 5
+    },
+    {
+      "schoolId": "17028",
+      "subjectId": "TOAN",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 6,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 6
+    },
+    {
+      "schoolId": "17028",
+      "subjectId": "GDTC",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 1,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "17028",
+      "subjectId": "GDCD",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "17028",
+      "subjectId": "NGUVAN",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "17028",
+      "subjectId": "KHTN",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 3,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "17028",
+      "subjectId": "LICHSUDIALI",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 1,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "17028",
+      "subjectId": "CONGNGHE",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 1,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "17028",
+      "subjectId": "NDGDDP",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "17028",
+      "subjectId": "NGHETHUAT",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "17046",
+      "subjectId": "CONGNGHE",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 1,
+      "pending": 1
+    },
+    {
+      "schoolId": "17046",
+      "subjectId": "NGHETHUAT",
+      "lecture": 0,
+      "presentation": 9,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 7,
+      "pending": 9
+    },
+    {
+      "schoolId": "17088",
+      "subjectId": "ANH",
+      "lecture": 1,
+      "presentation": 1,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "17095",
+      "subjectId": "TOAN",
+      "lecture": 3,
+      "presentation": 0,
+      "interactive": 1,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 4
+    },
+    {
+      "schoolId": "17095",
+      "subjectId": "NGUVAN",
+      "lecture": 3,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "17100",
+      "subjectId": "NGUVAN",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "17106",
+      "subjectId": "LICHSUDIALI",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "50245",
+      "subjectId": "GDTC",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 1,
+      "pending": 1
+    },
+    {
+      "schoolId": "50245",
+      "subjectId": "TOAN",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 1,
+      "pending": 1
+    },
+    {
+      "schoolId": "50245",
+      "subjectId": "TIEUHOC",
+      "lecture": 2,
+      "presentation": 7,
+      "interactive": 2,
+      "assessment": 0,
+      "selfStudy": 1,
+      "pending": 12
+    },
+    {
+      "schoolId": "50245",
+      "subjectId": "GDCD",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "50245",
+      "subjectId": "KHTN",
+      "lecture": 0,
+      "presentation": 1,
+      "interactive": 1,
+      "assessment": 0,
+      "selfStudy": 1,
+      "pending": 2
+    },
+    {
+      "schoolId": "50245",
+      "subjectId": "CONGNGHE",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 1,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "50250",
+      "subjectId": "KHTN",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 2,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "50443",
+      "subjectId": "TOAN",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 1,
+      "pending": 1
+    },
+    {
+      "schoolId": "50443",
+      "subjectId": "GDCD",
+      "lecture": 0,
+      "presentation": 1,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "50443",
+      "subjectId": "ANH",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 1,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "50443",
+      "subjectId": "NGUVAN",
+      "lecture": 1,
+      "presentation": 1,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "50443",
+      "subjectId": "KHTN",
+      "lecture": 0,
+      "presentation": 1,
+      "interactive": 2,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "50542",
+      "subjectId": "NGHETHUAT",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 2,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "50670",
+      "subjectId": "ANH",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "50670",
+      "subjectId": "NGUVAN",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 3,
+      "selfStudy": 1,
+      "pending": 5
+    },
+    {
+      "schoolId": "50670",
+      "subjectId": "LICHSUDIALI",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 1,
+      "assessment": 0,
+      "selfStudy": 1,
+      "pending": 2
+    },
+    {
+      "schoolId": "50670",
+      "subjectId": "NGHETHUAT",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "50672",
+      "subjectId": "TOAN",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 1,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "50672",
+      "subjectId": "TINHOC",
+      "lecture": 3,
+      "presentation": 2,
+      "interactive": 1,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 6
+    },
+    {
+      "schoolId": "50672",
+      "subjectId": "GDTC",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 1,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "50672",
+      "subjectId": "KHTN",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 1,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "50672",
+      "subjectId": "LICHSUDIALI",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "60016",
+      "subjectId": "TOAN",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 1,
+      "assessment": 0,
+      "selfStudy": 5,
+      "pending": 6
+    },
+    {
+      "schoolId": "60016",
+      "subjectId": "GDCD",
+      "lecture": 0,
+      "presentation": 1,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "60016",
+      "subjectId": "NGUVAN",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 1,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "60016",
+      "subjectId": "KHTN",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 1,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "60016",
+      "subjectId": "TTNT",
+      "lecture": 0,
+      "presentation": 1,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "60020",
+      "subjectId": "TOAN",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "60022",
+      "subjectId": "TOAN",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "60053",
+      "subjectId": "TOAN",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "60053",
+      "subjectId": "KHTN",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "60062",
+      "subjectId": "NGUVAN",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 4
+    },
+    {
+      "schoolId": "60068",
+      "subjectId": "KHTN",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "60071",
+      "subjectId": "KHTN",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 1,
+      "pending": 1
+    },
+    {
+      "schoolId": "60083",
+      "subjectId": "LICHSUDIALI",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "60088",
+      "subjectId": "TOAN",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 1,
+      "pending": 1
+    },
+    {
+      "schoolId": "60088",
+      "subjectId": "LICHSUDIALI",
+      "lecture": 0,
+      "presentation": 2,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 2,
+      "pending": 3
+    },
+    {
+      "schoolId": "60099",
+      "subjectId": "ANH",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "60099",
+      "subjectId": "KHTN",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "60114",
+      "subjectId": "TOAN",
+      "lecture": 1,
+      "presentation": 1,
+      "interactive": 0,
+      "assessment": 1,
+      "selfStudy": 3,
+      "pending": 6
+    },
+    {
+      "schoolId": "60114",
+      "subjectId": "TINHOC",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "60114",
+      "subjectId": "GDTC",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "60114",
+      "subjectId": "ANH",
+      "lecture": 4,
+      "presentation": 3,
+      "interactive": 1,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 9
+    },
+    {
+      "schoolId": "60114",
+      "subjectId": "NGUVAN",
+      "lecture": 3,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 1,
+      "selfStudy": 0,
+      "pending": 6
+    },
+    {
+      "schoolId": "60114",
+      "subjectId": "KHTN",
+      "lecture": 3,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "60114",
+      "subjectId": "LICHSUDIALI",
+      "lecture": 0,
+      "presentation": 2,
+      "interactive": 1,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 7
+    },
+    {
+      "schoolId": "60114",
+      "subjectId": "NGHETHUAT",
+      "lecture": 1,
+      "presentation": 3,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "60121",
+      "subjectId": "KHTN",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "60121",
+      "subjectId": "LICHSUDIALI",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "60126",
+      "subjectId": "TOAN",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "60128",
+      "subjectId": "TINHOC",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 4,
+      "assessment": 5,
+      "selfStudy": 0,
+      "pending": 11
+    },
+    {
+      "schoolId": "60142",
+      "subjectId": "LICHSUDIALI",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "60147",
+      "subjectId": "LICHSUDIALI",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "60154",
+      "subjectId": "TOAN",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 14
+    },
+    {
+      "schoolId": "60159",
+      "subjectId": "LICHSUDIALI",
+      "lecture": 3,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "60164",
+      "subjectId": "TOAN",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "60164",
+      "subjectId": "TINHOC",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "60164",
+      "subjectId": "GDTC",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "60164",
+      "subjectId": "GDCD",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "60164",
+      "subjectId": "ANH",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "60164",
+      "subjectId": "NGUVAN",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "60164",
+      "subjectId": "KHTN",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "60164",
+      "subjectId": "LICHSUDIALI",
+      "lecture": 3,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "60164",
+      "subjectId": "CONGNGHE",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "60164",
+      "subjectId": "NGHETHUAT",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "60171",
+      "subjectId": "TOAN",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "60171",
+      "subjectId": "ANH",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "60171",
+      "subjectId": "NGUVAN",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "60171",
+      "subjectId": "KHTN",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 1,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "60171",
+      "subjectId": "LICHSUDIALI",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "60172",
+      "subjectId": "LICHSUDIALI",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "60174",
+      "subjectId": "LICHSU",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "60175",
+      "subjectId": "LICHSUDIALI",
+      "lecture": 13,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 13
+    },
+    {
+      "schoolId": "60189",
+      "subjectId": "NGUVAN",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "60196",
+      "subjectId": "LICHSUDIALI",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "60200",
+      "subjectId": "LICHSU",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "60205",
+      "subjectId": "KHTN",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 1,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "60215",
+      "subjectId": "TINHOC",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "60215",
+      "subjectId": "NGUVAN",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "60220",
+      "subjectId": "TOAN",
+      "lecture": 2,
+      "presentation": 2,
+      "interactive": 3,
+      "assessment": 2,
+      "selfStudy": 3,
+      "pending": 6
+    },
+    {
+      "schoolId": "60230",
+      "subjectId": "GDCD",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "60231",
+      "subjectId": "TOAN",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "60235",
+      "subjectId": "LICHSU",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "60246",
+      "subjectId": "TOAN",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 4,
+      "pending": 4
+    },
+    {
+      "schoolId": "60246",
+      "subjectId": "GDTC",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "610",
+      "subjectId": "CONGNGHE",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "611",
+      "subjectId": "VATLY",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "611",
+      "subjectId": "LICHSU",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "614",
+      "subjectId": "VATLY",
+      "lecture": 4,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 4
+    },
+    {
+      "schoolId": "614",
+      "subjectId": "ANH",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "614",
+      "subjectId": "GDKTPL",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "614",
+      "subjectId": "NDGDDP",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "618",
+      "subjectId": "DIALY",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "619",
+      "subjectId": "TOAN",
+      "lecture": 8,
+      "presentation": 3,
+      "interactive": 1,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 11
+    },
+    {
+      "schoolId": "619",
+      "subjectId": "HOAHOC",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "619",
+      "subjectId": "TNHN",
+      "lecture": 3,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "619",
+      "subjectId": "AMNHAC",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "619",
+      "subjectId": "MYTHUAT",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "620",
+      "subjectId": "VATLY",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "620",
+      "subjectId": "LICHSU",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "622",
+      "subjectId": "TOAN",
+      "lecture": 6,
+      "presentation": 0,
+      "interactive": 4,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 10
+    },
+    {
+      "schoolId": "622",
+      "subjectId": "VATLY",
+      "lecture": 3,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 1,
+      "selfStudy": 0,
+      "pending": 4
+    },
+    {
+      "schoolId": "622",
+      "subjectId": "TINHOC",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "622",
+      "subjectId": "DIALY",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "622",
+      "subjectId": "LICHSU",
+      "lecture": 5,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 5
+    },
+    {
+      "schoolId": "622",
+      "subjectId": "ANH",
+      "lecture": 9,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 9
+    },
+    {
+      "schoolId": "622",
+      "subjectId": "NGUVAN",
+      "lecture": 5,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 5
+    },
+    {
+      "schoolId": "622",
+      "subjectId": "TNHN",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "623",
+      "subjectId": "HOAHOC",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "623",
+      "subjectId": "DIALY",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "627",
+      "subjectId": "DIALY",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "628",
+      "subjectId": "TOAN",
+      "lecture": 3,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 1,
+      "pending": 4
+    },
+    {
+      "schoolId": "628",
+      "subjectId": "VATLY",
+      "lecture": 4,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 4
+    },
+    {
+      "schoolId": "628",
+      "subjectId": "HOAHOC",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "628",
+      "subjectId": "DIALY",
+      "lecture": 3,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 1,
+      "selfStudy": 0,
+      "pending": 4
+    },
+    {
+      "schoolId": "628",
+      "subjectId": "LICHSU",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "628",
+      "subjectId": "ANH",
+      "lecture": 0,
+      "presentation": 1,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "628",
+      "subjectId": "NGUVAN",
+      "lecture": 1,
+      "presentation": 1,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "628",
+      "subjectId": "AMNHAC",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "631",
+      "subjectId": "DIALY",
+      "lecture": 3,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "634",
+      "subjectId": "HOAHOC",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "634",
+      "subjectId": "TINHOC",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 5,
+      "pending": 5
+    },
+    {
+      "schoolId": "637",
+      "subjectId": "TOAN",
+      "lecture": 9,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 10
+    },
+    {
+      "schoolId": "637",
+      "subjectId": "VATLY",
+      "lecture": 3,
+      "presentation": 4,
+      "interactive": 6,
+      "assessment": 0,
+      "selfStudy": 3,
+      "pending": 16
+    },
+    {
+      "schoolId": "637",
+      "subjectId": "HOAHOC",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 1,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "637",
+      "subjectId": "SINH",
+      "lecture": 4,
+      "presentation": 6,
+      "interactive": 1,
+      "assessment": 2,
+      "selfStudy": 4,
+      "pending": 15
+    },
+    {
+      "schoolId": "637",
+      "subjectId": "TINHOC",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 6,
+      "assessment": 1,
+      "selfStudy": 1,
+      "pending": 8
+    },
+    {
+      "schoolId": "637",
+      "subjectId": "DIALY",
+      "lecture": 0,
+      "presentation": 2,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 3,
+      "pending": 5
+    },
+    {
+      "schoolId": "637",
+      "subjectId": "LICHSU",
+      "lecture": 5,
+      "presentation": 1,
+      "interactive": 3,
+      "assessment": 1,
+      "selfStudy": 1,
+      "pending": 11
+    },
+    {
+      "schoolId": "637",
+      "subjectId": "ANH",
+      "lecture": 4,
+      "presentation": 1,
+      "interactive": 1,
+      "assessment": 4,
+      "selfStudy": 0,
+      "pending": 10
+    },
+    {
+      "schoolId": "637",
+      "subjectId": "NGUVAN",
+      "lecture": 8,
+      "presentation": 2,
+      "interactive": 0,
+      "assessment": 1,
+      "selfStudy": 5,
+      "pending": 16
+    },
+    {
+      "schoolId": "637",
+      "subjectId": "GDQP",
+      "lecture": 2,
+      "presentation": 1,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "637",
+      "subjectId": "CONGNGHE",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "637",
+      "subjectId": "TNHN",
+      "lecture": 0,
+      "presentation": 1,
+      "interactive": 0,
+      "assessment": 2,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "637",
+      "subjectId": "NDGDDP",
+      "lecture": 0,
+      "presentation": 1,
+      "interactive": 0,
+      "assessment": 1,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "639",
+      "subjectId": "VATLY",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "639",
+      "subjectId": "DIALY",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "642",
+      "subjectId": "VATLY",
+      "lecture": 9,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 2,
+      "pending": 11
+    },
+    {
+      "schoolId": "642",
+      "subjectId": "HOAHOC",
+      "lecture": 10,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 10
+    },
+    {
+      "schoolId": "642",
+      "subjectId": "SINH",
+      "lecture": 9,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 9
+    },
+    {
+      "schoolId": "642",
+      "subjectId": "TINHOC",
+      "lecture": 4,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 4
+    },
+    {
+      "schoolId": "642",
+      "subjectId": "DIALY",
+      "lecture": 5,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 5
+    },
+    {
+      "schoolId": "642",
+      "subjectId": "LICHSU",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "642",
+      "subjectId": "ANH",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "642",
+      "subjectId": "NGUVAN",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "642",
+      "subjectId": "CONGNGHE",
+      "lecture": 21,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 1,
+      "pending": 22
+    },
+    {
+      "schoolId": "644",
+      "subjectId": "TOAN",
+      "lecture": 3,
+      "presentation": 0,
+      "interactive": 1,
+      "assessment": 1,
+      "selfStudy": 1,
+      "pending": 5
+    },
+    {
+      "schoolId": "644",
+      "subjectId": "VATLY",
+      "lecture": 4,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 4
+    },
+    {
+      "schoolId": "644",
+      "subjectId": "HOAHOC",
+      "lecture": 1,
+      "presentation": 2,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "644",
+      "subjectId": "TINHOC",
+      "lecture": 4,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 5,
+      "pending": 13
+    },
+    {
+      "schoolId": "644",
+      "subjectId": "DIALY",
+      "lecture": 4,
+      "presentation": 9,
+      "interactive": 5,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 18
+    },
+    {
+      "schoolId": "644",
+      "subjectId": "LICHSU",
+      "lecture": 4,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 10
+    },
+    {
+      "schoolId": "644",
+      "subjectId": "ANH",
+      "lecture": 6,
+      "presentation": 2,
+      "interactive": 2,
+      "assessment": 0,
+      "selfStudy": 1,
+      "pending": 7
+    },
+    {
+      "schoolId": "644",
+      "subjectId": "NGUVAN",
+      "lecture": 0,
+      "presentation": 2,
+      "interactive": 0,
+      "assessment": 1,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "644",
+      "subjectId": "GDKTPL",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "644",
+      "subjectId": "TNHN",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "647",
+      "subjectId": "VATLY",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 3,
+      "selfStudy": 1,
+      "pending": 5
+    },
+    {
+      "schoolId": "647",
+      "subjectId": "HOAHOC",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "647",
+      "subjectId": "SINH",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 2,
+      "selfStudy": 0,
+      "pending": 4
+    },
+    {
+      "schoolId": "647",
+      "subjectId": "TINHOC",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 1,
+      "selfStudy": 1,
+      "pending": 1
+    },
+    {
+      "schoolId": "647",
+      "subjectId": "LICHSU",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "647",
+      "subjectId": "ANH",
+      "lecture": 4,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 4
+    },
+    {
+      "schoolId": "647",
+      "subjectId": "CONGNGHE",
+      "lecture": 6,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 6
+    },
+    {
+      "schoolId": "648",
+      "subjectId": "VATLY",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 1,
+      "pending": 2
+    },
+    {
+      "schoolId": "650",
+      "subjectId": "HOAHOC",
+      "lecture": 4,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 5
+    },
+    {
+      "schoolId": "650",
+      "subjectId": "TINHOC",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "650",
+      "subjectId": "DIALY",
+      "lecture": 6,
+      "presentation": 3,
+      "interactive": 3,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 11
+    },
+    {
+      "schoolId": "650",
+      "subjectId": "CONGNGHE",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "651",
+      "subjectId": "HOAHOC",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 5,
+      "pending": 5
+    },
+    {
+      "schoolId": "651",
+      "subjectId": "SINH",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "653",
+      "subjectId": "VATLY",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 2,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "653",
+      "subjectId": "DIALY",
+      "lecture": 1,
+      "presentation": 1,
+      "interactive": 0,
+      "assessment": 1,
+      "selfStudy": 1,
+      "pending": 3
+    },
+    {
+      "schoolId": "653",
+      "subjectId": "GDKTPL",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "655",
+      "subjectId": "DIALY",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "655",
+      "subjectId": "LICHSU",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "657",
+      "subjectId": "TOAN",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 3,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "657",
+      "subjectId": "LICHSU",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 1,
+      "pending": 1
+    },
+    {
+      "schoolId": "657",
+      "subjectId": "ANH",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 1,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "657",
+      "subjectId": "NGUVAN",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 1,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "657",
+      "subjectId": "CONGNGHE",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 1,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "658",
+      "subjectId": "TOAN",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "658",
+      "subjectId": "ANH",
+      "lecture": 11,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 13
+    },
+    {
+      "schoolId": "660",
+      "subjectId": "TINHOC",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 2,
+      "pending": 2
+    },
+    {
+      "schoolId": "661",
+      "subjectId": "TINHOC",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "661",
+      "subjectId": "GDKTPL",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "665",
+      "subjectId": "TOAN",
+      "lecture": 3,
+      "presentation": 1,
+      "interactive": 6,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 11
+    },
+    {
+      "schoolId": "665",
+      "subjectId": "VATLY",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 4
+    },
+    {
+      "schoolId": "665",
+      "subjectId": "GDTC",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "665",
+      "subjectId": "ANH",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "665",
+      "subjectId": "GDKTPL",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "667",
+      "subjectId": "DIALY",
+      "lecture": 3,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "667",
+      "subjectId": "LICHSU",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "667",
+      "subjectId": "NGUVAN",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "667",
+      "subjectId": "GDKTPL",
+      "lecture": 4,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 4
+    },
+    {
+      "schoolId": "667",
+      "subjectId": "TNHN",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "669",
+      "subjectId": "VATLY",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "669",
+      "subjectId": "SINH",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "669",
+      "subjectId": "TINHOC",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "669",
+      "subjectId": "NGUVAN",
+      "lecture": 3,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "669",
+      "subjectId": "CONGNGHE",
+      "lecture": 7,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 7
+    },
+    {
+      "schoolId": "672",
+      "subjectId": "DIALY",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "672",
+      "subjectId": "LICHSU",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "672",
+      "subjectId": "CONGNGHE",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "673",
+      "subjectId": "GDKTPL",
+      "lecture": 3,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "675",
+      "subjectId": "TOAN",
+      "lecture": 22,
+      "presentation": 1,
+      "interactive": 0,
+      "assessment": 2,
+      "selfStudy": 2,
+      "pending": 22
+    },
+    {
+      "schoolId": "675",
+      "subjectId": "VATLY",
+      "lecture": 15,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 1,
+      "selfStudy": 0,
+      "pending": 16
+    },
+    {
+      "schoolId": "675",
+      "subjectId": "HOAHOC",
+      "lecture": 3,
+      "presentation": 0,
+      "interactive": 2,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "675",
+      "subjectId": "GDTC",
+      "lecture": 14,
+      "presentation": 3,
+      "interactive": 2,
+      "assessment": 1,
+      "selfStudy": 0,
+      "pending": 20
+    },
+    {
+      "schoolId": "675",
+      "subjectId": "DIALY",
+      "lecture": 8,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 9
+    },
+    {
+      "schoolId": "675",
+      "subjectId": "LICHSU",
+      "lecture": 4,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 4
+    },
+    {
+      "schoolId": "675",
+      "subjectId": "ANH",
+      "lecture": 7,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 1,
+      "pending": 8
+    },
+    {
+      "schoolId": "675",
+      "subjectId": "GDQP",
+      "lecture": 5,
+      "presentation": 0,
+      "interactive": 5,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 6
+    },
+    {
+      "schoolId": "675",
+      "subjectId": "CONGNGHE",
+      "lecture": 3,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "675",
+      "subjectId": "GDKTPL",
+      "lecture": 1,
+      "presentation": 5,
+      "interactive": 1,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 7
+    },
+    {
+      "schoolId": "675",
+      "subjectId": "AMNHAC",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 5,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 5
+    },
+    {
+      "schoolId": "677",
+      "subjectId": "TOAN",
+      "lecture": 3,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "677",
+      "subjectId": "VATLY",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "677",
+      "subjectId": "HOAHOC",
+      "lecture": 4,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 4
+    },
+    {
+      "schoolId": "677",
+      "subjectId": "SINH",
+      "lecture": 9,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 1,
+      "pending": 10
+    },
+    {
+      "schoolId": "677",
+      "subjectId": "TINHOC",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "677",
+      "subjectId": "DIALY",
+      "lecture": 18,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 18
+    },
+    {
+      "schoolId": "677",
+      "subjectId": "LICHSU",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "677",
+      "subjectId": "ANH",
+      "lecture": 5,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 5
+    },
+    {
+      "schoolId": "677",
+      "subjectId": "NGUVAN",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "677",
+      "subjectId": "GDKTPL",
+      "lecture": 17,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 17
+    },
+    {
+      "schoolId": "677",
+      "subjectId": "TNHN",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "1512",
+      "subjectId": "TINHOC",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 1,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1512",
+      "subjectId": "DIALY",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "1514",
+      "subjectId": "TOAN",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 1,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "1514",
+      "subjectId": "VATLY",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 1,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "1514",
+      "subjectId": "SINH",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1514",
+      "subjectId": "DIALY",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 1,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1514",
+      "subjectId": "ANH",
+      "lecture": 3,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 4,
+      "selfStudy": 7,
+      "pending": 13
+    },
+    {
+      "schoolId": "1514",
+      "subjectId": "NGUVAN",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1514",
+      "subjectId": "CONGNGHE",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1514",
+      "subjectId": "TTNT",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 1,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1519",
+      "subjectId": "VATLY",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1519",
+      "subjectId": "NGUVAN",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 1,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1519",
+      "subjectId": "CONGNGHE",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1523",
+      "subjectId": "SINH",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 1,
+      "assessment": 1,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "1524",
+      "subjectId": "TOAN",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1524",
+      "subjectId": "SINH",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1525",
+      "subjectId": "HOAHOC",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 3,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "1525",
+      "subjectId": "AMNHAC",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1529",
+      "subjectId": "ANH",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 1,
+      "assessment": 1,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "1530",
+      "subjectId": "VATLY",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1530",
+      "subjectId": "HOAHOC",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1530",
+      "subjectId": "SINH",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 1,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1530",
+      "subjectId": "TINHOC",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 1,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "1530",
+      "subjectId": "ANH",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 1,
+      "assessment": 1,
+      "selfStudy": 1,
+      "pending": 1
+    },
+    {
+      "schoolId": "1530",
+      "subjectId": "NGUVAN",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1530",
+      "subjectId": "CONGNGHE",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1531",
+      "subjectId": "SINH",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 3,
+      "pending": 7
+    },
+    {
+      "schoolId": "1531",
+      "subjectId": "LICHSU",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 1,
+      "pending": 2
+    },
+    {
+      "schoolId": "1531",
+      "subjectId": "ANH",
+      "lecture": 2,
+      "presentation": 1,
+      "interactive": 1,
+      "assessment": 1,
+      "selfStudy": 0,
+      "pending": 5
+    },
+    {
+      "schoolId": "1532",
+      "subjectId": "LICHSU",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1533",
+      "subjectId": "TOAN",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1537",
+      "subjectId": "TOAN",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 1,
+      "selfStudy": 1,
+      "pending": 4
+    },
+    {
+      "schoolId": "1537",
+      "subjectId": "TINHOC",
+      "lecture": 5,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 6
+    },
+    {
+      "schoolId": "1539",
+      "subjectId": "TOAN",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 1,
+      "pending": 1
+    },
+    {
+      "schoolId": "1539",
+      "subjectId": "DIALY",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 1,
+      "assessment": 0,
+      "selfStudy": 1,
+      "pending": 3
+    },
+    {
+      "schoolId": "1539",
+      "subjectId": "LICHSU",
+      "lecture": 0,
+      "presentation": 4,
+      "interactive": 0,
+      "assessment": 1,
+      "selfStudy": 0,
+      "pending": 6
+    },
+    {
+      "schoolId": "1539",
+      "subjectId": "NGUVAN",
+      "lecture": 1,
+      "presentation": 1,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "1539",
+      "subjectId": "GDKTPL",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 2,
+      "pending": 3
+    },
+    {
+      "schoolId": "1542",
+      "subjectId": "TOAN",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 1,
+      "pending": 1
+    },
+    {
+      "schoolId": "1543",
+      "subjectId": "TOAN",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1543",
+      "subjectId": "VATLY",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "1543",
+      "subjectId": "HOAHOC",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1543",
+      "subjectId": "SINH",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1543",
+      "subjectId": "TINHOC",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1543",
+      "subjectId": "DIALY",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1543",
+      "subjectId": "LICHSU",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "1543",
+      "subjectId": "NGUVAN",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1543",
+      "subjectId": "CONGNGHE",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1543",
+      "subjectId": "GDKTPL",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "1543",
+      "subjectId": "AMNHAC",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1544",
+      "subjectId": "LICHSU",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1545",
+      "subjectId": "DIALY",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1545",
+      "subjectId": "LICHSU",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1546",
+      "subjectId": "TOAN",
+      "lecture": 1,
+      "presentation": 4,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 5
+    },
+    {
+      "schoolId": "1546",
+      "subjectId": "VATLY",
+      "lecture": 0,
+      "presentation": 1,
+      "interactive": 2,
+      "assessment": 0,
+      "selfStudy": 2,
+      "pending": 5
+    },
+    {
+      "schoolId": "1546",
+      "subjectId": "HOAHOC",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 1,
+      "assessment": 1,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "1546",
+      "subjectId": "SINH",
+      "lecture": 1,
+      "presentation": 2,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "1546",
+      "subjectId": "GDTC",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 1,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1546",
+      "subjectId": "LICHSU",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1546",
+      "subjectId": "ANH",
+      "lecture": 1,
+      "presentation": 1,
+      "interactive": 1,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "1546",
+      "subjectId": "GDQP",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1546",
+      "subjectId": "CONGNGHE",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "1546",
+      "subjectId": "NDGDDP",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1549",
+      "subjectId": "DIALY",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1549",
+      "subjectId": "LICHSU",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1552",
+      "subjectId": "TOAN",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1552",
+      "subjectId": "VATLY",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1552",
+      "subjectId": "ANH",
+      "lecture": 4,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 1,
+      "pending": 5
+    },
+    {
+      "schoolId": "1553",
+      "subjectId": "ANH",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 2,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "1571",
+      "subjectId": "DIALY",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "1573",
+      "subjectId": "LICHSU",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "50321",
+      "subjectId": "DIALY",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "50321",
+      "subjectId": "LICHSU",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "50321",
+      "subjectId": "ANH",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "616",
+      "subjectId": "LICHSU",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "50184",
+      "subjectId": "TOAN",
+      "lecture": 9,
+      "presentation": 1,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 1,
+      "pending": 12
+    },
+    {
+      "schoolId": "50184",
+      "subjectId": "HOAHOC",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "50184",
+      "subjectId": "SINH",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "50184",
+      "subjectId": "TINHOC",
+      "lecture": 1,
+      "presentation": 2,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "50184",
+      "subjectId": "GDTC",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "50184",
+      "subjectId": "DIALY",
+      "lecture": 2,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 2
+    },
+    {
+      "schoolId": "50184",
+      "subjectId": "LICHSU",
+      "lecture": 3,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 3
+    },
+    {
+      "schoolId": "50184",
+      "subjectId": "ANH",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "50184",
+      "subjectId": "NGUVAN",
+      "lecture": 5,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 5
+    },
+    {
+      "schoolId": "50184",
+      "subjectId": "CONGNGHE",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "50184",
+      "subjectId": "GDKTPL",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "50243",
+      "subjectId": "DIALY",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "51293",
+      "subjectId": "LICHSU",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "16924",
+      "subjectId": "HDTN",
+      "lecture": 4,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 4
+    },
+    {
+      "schoolId": "16924",
+      "subjectId": "LICHSUDIALI",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 5,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 5
+    },
+    {
+      "schoolId": "16924",
+      "subjectId": "TOAN",
+      "lecture": 17,
+      "presentation": 4,
+      "interactive": 5,
+      "assessment": 0,
+      "selfStudy": 11,
+      "pending": 37
+    },
+    {
+      "schoolId": "16924",
+      "subjectId": "TIENGVIET",
+      "lecture": 8,
+      "presentation": 5,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 10,
+      "pending": 23
+    },
+    {
+      "schoolId": "16924",
+      "subjectId": "DAODUC",
+      "lecture": 1,
+      "presentation": 0,
+      "interactive": 0,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "16924",
+      "subjectId": "TUNHIENVAXAHOI",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 1,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 1
+    },
+    {
+      "schoolId": "16924",
+      "subjectId": "KHOAHOC",
+      "lecture": 0,
+      "presentation": 0,
+      "interactive": 9,
+      "assessment": 0,
+      "selfStudy": 0,
+      "pending": 9
+    }
+  ]
+}
