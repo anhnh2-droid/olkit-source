@@ -169,6 +169,9 @@
   --color-neutral-tertiary-medium: var(--bg-tertiary-medium, #f3f4f6);
   --color-neutral-tertiary-soft: var(--bg-tertiary-soft, #f3f4f6);
   --color-neutral-quaternary: var(--bg-quaternary, #e5e7eb);
+  /* Nền dòng đang rê/đang đánh dấu trong danh sách chọn và menu. Tách khỏi
+     `tertiary-medium` (còn làm nền hover của nút) để app chỉnh nhạt hơn được. */
+  --color-menu-highlight: var(--bg-menu-highlight, var(--bg-tertiary-medium, #f3f4f6));
 
   --color-brand: var(--bg-brand, #2b4182);
   --color-brand-strong: var(--bg-brand-strong, #203165);

@@ -846,6 +846,11 @@ export class OlCascadeSelect implements ControlValueAccessor {
     }
   }
 
+  /** Chuột rê tới mục nào thì đánh dấu mục đó, dùng chung một nền với bàn phím. */
+  protected highlight(i: number): void {
+    if (this.activeIndex() !== i && !this.items()[i]?.disabled) this.activeIndex.set(i);
+  }
+
   private moveActive(step: 1 | -1): void {
     const list = this.items();
     const total = list.length;

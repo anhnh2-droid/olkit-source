@@ -140,6 +140,9 @@ const CELL_PADDING: Record<DataTableDensity, string> = {
   compact: 'py-2.5',
 };
 
+/** Bậc dưới `compact` (xem `dense`): `h-8` trong ô bảng là cao tối thiểu 32px, đệm 4px đủ chỗ cho huy hiệu 24px. */
+const DENSE_PADDING = 'h-8 py-1';
+
 /**
  * Đệm ngang + cỡ chữ ô theo mật độ. Gọn: 12px hai bên, chữ 13px dòng 20px
  * (như bảng Mantine của ds-admin: `fontSizes.sm` 13px) — hàng một dòng vẫn
@@ -262,8 +265,8 @@ const COMPACT_PAGINATION_BELOW = 640;
 /** Khối hẹp hơn mức này thì bỏ dòng "Hiển thị x - y trong z". */
 const COMPACT_PAGINATION_TEXT_BELOW = 480;
 /**
- * Khối hẹp hơn mức này coi là màn cảm ứng: ô chọn, nút "⋯" và nút của thanh
- * hàng loạt nở ra ≥ 44px (Apple HIG). Trên đó 36px — đủ cho chuột mà không
+ * Khối hẹp hơn mức này coi là màn cảm ứng: ô chọn và nút "⋯" nở ra ≥ 44px
+ * (Apple HIG). Trên đó 36px — đủ cho chuột mà không
  * làm hàng mật độ "Gọn" (40px) phình ra.
  */
 const TOUCH_TARGET_BELOW = 768;
@@ -522,7 +525,9 @@ export class OlDataTable<T = any> implements OnInit {
    * nội dung — khi đó tiêu đề dính theo TRANG, cách mép trên một khoảng bằng
    * biến CSS `--ol-data-table-sticky-top` (mặc định `0px`). App có thanh đầu
    * trang cố định thì đặt biến này bằng chiều cao thanh, vd
-   * `ol-data-table { --ol-data-table-sticky-top: 64px; }`.
+   * `ol-data-table { --ol-data-table-sticky-top: 64px; }`. Có thanh điều
+   * hướng cố định ở đáy thì đặt `--ol-data-table-sticky-bottom` tương tự, nếu
+   * không thanh chọn nhiều nằm khuất phía sau.
    */
   readonly height = input<number | null>(null);
   /**
@@ -974,6 +979,15 @@ export class OlDataTable<T = any> implements OnInit {
     return view === 'card' || view === 'grid';
   });
 
+  /**
+   * View `'compact'` luôn gọn hơn view `'table'` một bậc: app đã đặt sẵn
+   * `density="compact"` thì hạ tiếp xuống hàng 32px, nếu không hai chế độ vẽ
+   * y hệt nhau. Màn cảm ứng giữ nguyên vùng chạm nên hàng vẫn cao theo nút.
+   */
+  private readonly dense = computed(
+    () => this.effectiveView() === 'compact' && this.density() === 'compact',
+  );
+
   /** View `'compact'` = bảng mật độ gọn, model `density` giữ nguyên. */
   private readonly effectiveDensity = computed<DataTableDensity>(() =>
     this.effectiveView() === 'compact' ? 'compact' : (this.density() ?? DEFAULT_DENSITY),
@@ -1203,8 +1217,8 @@ export class OlDataTable<T = any> implements OnInit {
   protected readonly selectWidth = DATA_TABLE_SELECT_WIDTH;
   protected readonly menuWidth = DATA_TABLE_MENU_WIDTH;
 
-  protected readonly cellPadding = computed(
-    () => CELL_PADDING[this.effectiveDensity()] ?? CELL_PADDING.default,
+  protected readonly cellPadding = computed(() =>
+    this.dense() ? DENSE_PADDING : (CELL_PADDING[this.effectiveDensity()] ?? CELL_PADDING.default),
   );
 
   protected readonly headerCells = computed<HeaderCellView<T>[]>(() => {
@@ -1232,9 +1246,9 @@ export class OlDataTable<T = any> implements OnInit {
         column.headerClass ?? '',
       ].join(' ');
       const buttonClass = [
-        '-mx-1 inline-flex max-w-full cursor-pointer items-center gap-1 rounded-xs px-1',
+        '-mx-1.5 -my-1 inline-flex max-w-full cursor-pointer items-center gap-1 rounded-sm px-1.5 py-1',
         tone.button,
-        'transition-colors hover:text-heading',
+        'transition-colors hover:bg-neutral-quaternary/50 hover:text-heading',
         // Cùng vòng focus với dòng: outline 2px màu brand (≥ 3:1 trên nền tiêu
         // đề). `ring-brand-subtle` cũ chỉ đạt ~1,36:1.
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand',
@@ -1567,9 +1581,9 @@ export class OlDataTable<T = any> implements OnInit {
   /** "⋯" trên thẻ: luôn 44×44 (thẻ là dạng của màn cảm ứng). */
   protected readonly cardMenuButtonClass = [
     '-me-2 -mt-2 inline-flex size-11 shrink-0 items-center justify-center rounded-base',
-    'text-body-subtle transition-colors hover:bg-neutral-tertiary-medium hover:text-heading',
+    'text-body-subtle transition-colors hover:bg-neutral-quaternary/60 hover:text-heading',
     'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand',
-    'aria-expanded:bg-neutral-tertiary-medium aria-expanded:text-heading',
+    'aria-expanded:bg-neutral-quaternary/60 aria-expanded:text-heading',
   ].join(' ');
 
   /**
@@ -2112,7 +2126,11 @@ export class OlDataTable<T = any> implements OnInit {
     [
       'inline-flex align-middle',
       '[&_label]:relative [&_label]:flex [&_label]:items-center [&_label]:justify-center',
-      this.touchTargets() ? '[&_label]:size-11' : '[&_label]:size-9',
+      this.touchTargets()
+        ? '[&_label]:size-11'
+        : this.dense()
+          ? '[&_label]:size-7'
+          : '[&_label]:size-9',
     ].join(' '),
   );
 
@@ -2121,28 +2139,46 @@ export class OlDataTable<T = any> implements OnInit {
   protected readonly menuButtonClass = computed(() =>
     [
       'inline-flex items-center justify-center rounded-base text-body-subtle transition-colors',
-      'hover:bg-neutral-tertiary-medium hover:text-heading',
+      'hover:bg-neutral-quaternary/60 hover:text-heading',
       'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand',
-      'aria-expanded:bg-neutral-tertiary-medium aria-expanded:text-heading',
-      this.touchTargets() ? 'size-11' : 'size-9',
+      'aria-expanded:bg-neutral-quaternary/60 aria-expanded:text-heading',
+      this.touchTargets() ? 'size-11' : this.dense() ? 'size-7' : 'size-9',
     ].join(' '),
+  );
+
+  /**
+   * Thanh hàng loạt xếp hai hàng (tóm tắt + ✕ / nút của app): điện thoại, hoặc
+   * khối hẹp mà nút phải to cho ngón tay. Khối hẹp dùng chuột (cửa sổ nhỏ, có
+   * menu trái) thì nút 36px nằm gọn một hàng.
+   */
+  private readonly bulkStacked = computed(
+    () => this.bulkShortLabel() || (this.touchTargets() && this.coarsePointer()),
+  );
+
+  /** Mép dưới của thanh hàng loạt; có `height` thì thanh nằm cuối khung, không cần chừa. */
+  protected readonly stickyBottom = computed(() =>
+    this.height() ? '0px' : 'var(--ol-data-table-sticky-bottom, 0px)',
   );
 
   protected readonly bulkBarClass = computed(() =>
     [
       // Dính ĐÁY khung bảng: có `height` thì là phần tử co cố định cuối khung;
-      // không `height` thì `sticky bottom-0` theo trang (khung `overflow-clip`
+      // không `height` thì dính theo trang ở `stickyBottom()` (khung `overflow-clip`
       // không tạo khung cuộn). Không `position: fixed` — thanh không được che
       // nội dung ngoài bảng.
-      'sticky bottom-0 z-sticky flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2',
+      'sticky z-sticky flex shrink-0 items-center gap-x-3 gap-y-2',
+      this.touchTargets() && !this.bulkStacked() ? 'flex-nowrap' : 'flex-wrap',
       'border-t border-default bg-surface-raised px-4 py-2 shadow-top',
     ].join(' '),
   );
 
   protected readonly bulkSummaryClass = computed(() =>
-    this.touchTargets()
-      ? 'flex w-full min-w-0 items-center gap-2'
-      : 'flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2',
+    !this.touchTargets()
+      ? 'flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2'
+      : this.bulkStacked()
+        ? 'flex w-full min-w-0 items-center gap-2'
+        : // Một hàng: ✕ nằm cuối thanh, sau nút của app (`order-last`).
+          'contents [&>*]:shrink-0 [&>[data-ol-data-table-clear-selection]]:order-last',
   );
 
   /**
@@ -2150,9 +2186,9 @@ export class OlDataTable<T = any> implements OnInit {
    * (không làm trang tràn). Trước sửa ở 390px thanh xếp 3 hàng, cao ~1/4 màn.
    */
   protected readonly bulkActionsClass = computed(() =>
-    this.touchTargets()
-      ? 'flex w-full min-w-0 items-center gap-2 overflow-x-auto [&>*]:shrink-0'
-      : 'ms-auto flex flex-wrap items-center gap-2',
+    !this.touchTargets()
+      ? 'ms-auto flex flex-wrap items-center gap-2'
+      : `flex min-w-0 items-center gap-2 overflow-x-auto [&>*]:shrink-0 ${this.bulkStacked() ? 'w-full' : 'flex-1'}`,
   );
 
   /** Khối rất hẹp: "Chọn tất cả" bỏ số trên chữ hiện (số vẫn có ở chữ `sr-only`). */
@@ -2165,11 +2201,11 @@ export class OlDataTable<T = any> implements OnInit {
    * Thiết bị cảm ứng (`pointer: coarse`): máy tính bảng ngang có khối rộng hơn
    * 768 nhưng vẫn bấm bằng ngón tay — nút thao tác vẫn phải ≥ 44px.
    */
-  private readonly coarsePointer = signal(false);
+  protected readonly coarsePointer = signal(false);
 
-  /** Nút thao tác nhanh trên thẻ và nút của thanh hàng loạt: lớn khi khối hẹp HOẶC cảm ứng. */
+  /** Nút thao tác nhanh trên thẻ và nút của thanh hàng loạt: lớn chỉ khi bấm bằng ngón tay. */
   protected readonly bulkButtonSize = computed<DataTableBulkButtonSize>(() =>
-    this.touchTargets() || this.coarsePointer() ? 'l' : 'sm',
+    this.coarsePointer() ? 'l' : 'sm',
   );
 
   /** Dòng xương: giữ số dòng đang có (khỏi giật khi chuyển trang), tối đa 10. */

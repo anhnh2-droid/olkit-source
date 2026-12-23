@@ -50,7 +50,7 @@ describe('ol-select — chưa chọn thì không tô mục đầu', () => {
     f.detectChanges();
 
     const el = f.nativeElement as HTMLElement;
-    const highlighted = [...el.querySelectorAll('[role="option"].bg-neutral-tertiary-medium')];
+    const highlighted = [...el.querySelectorAll('[role="option"].bg-menu-highlight')];
     expect(highlighted.length).toBe(0);
   });
 

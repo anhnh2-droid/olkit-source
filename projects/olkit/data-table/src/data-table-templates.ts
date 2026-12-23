@@ -42,8 +42,8 @@ export interface DataTableBulkActionsContext<T = any> {
   /** Số khoá đang chọn (= `keys.length`) — số hiện ở "Đã chọn N". */
   count: number;
   /**
-   * Cỡ `ol-button` thanh đang dùng: `'l'` (48px, ≥ 44px vùng chạm) khi khối
-   * hẹp, `'sm'` khi rộng — nút của app trong thanh đặt `[size]="buttonSize"`
+   * Cỡ `ol-button` thanh đang dùng: `'l'` (48px, ≥ 44px vùng chạm) trên thiết
+   * bị cảm ứng, `'sm'` khi dùng chuột — nút của app trong thanh đặt `[size]="buttonSize"`
    * để cao bằng "Bỏ chọn".
    */
   buttonSize: DataTableBulkButtonSize;
@@ -71,8 +71,8 @@ export interface DataTableFilterContext<T = any> {
 export interface DataTableCardActionsContext<T = any> {
   $implicit: T;
   /**
-   * Cỡ `ol-button` nên dùng: `'l'` (48px, ≥ 44px vùng chạm) khi khối hẹp
-   * (màn cảm ứng), `'sm'` khi rộng — như thanh hàng loạt.
+   * Cỡ `ol-button` nên dùng: `'l'` (48px, ≥ 44px vùng chạm) trên thiết
+   * bị cảm ứng, `'sm'` khi dùng chuột — như thanh hàng loạt.
    */
   buttonSize: DataTableBulkButtonSize;
 }

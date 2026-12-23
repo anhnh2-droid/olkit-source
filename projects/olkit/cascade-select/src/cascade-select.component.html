@@ -357,7 +357,7 @@
           [id]="listboxId"
           [attr.aria-label]="activeSide() === 'parent' ? parentAriaName() : childAriaName()"
           [attr.aria-multiselectable]="activeSide() === 'child' && multiple() ? 'true' : null"
-          class="max-h-60 min-h-0 flex-1 overflow-y-auto overflow-x-hidden p-2"
+          class="max-h-60 min-h-0 flex-1 overflow-y-auto overflow-x-hidden p-1"
         >
           @if (items().length === 0) {
             <div class="p-3 text-center text-sm text-body-subtle">{{ emptyText() }}</div>
@@ -369,21 +369,18 @@
                 [attr.data-option-index]="i"
                 [attr.aria-selected]="isSelected(item)"
                 [attr.aria-disabled]="item.disabled ? 'true' : null"
+                (mousemove)="highlight(i)"
                 (click)="selectItem(item); $event.stopPropagation()"
-                class="flex min-w-0 items-center gap-2 rounded-sm px-3 py-2 text-sm transition-colors"
+                class="flex min-w-0 items-center gap-2 rounded px-2 py-1 text-sm pointer-coarse:min-h-11"
                 [class.cursor-pointer]="!item.disabled"
                 [class.cursor-not-allowed]="item.disabled"
-                [class.bg-neutral-tertiary-medium]="activeIndex() === i && !item.disabled"
-                [class.hover:bg-neutral-tertiary-medium]="!item.disabled && activeIndex() !== i"
-                [class.text-heading]="isSelected(item) || activeIndex() === i"
-                [class.hover:text-heading]="!item.disabled"
-                [class.font-medium]="isSelected(item)"
-                [class.text-body]="!isSelected(item) && activeIndex() !== i"
+                [class.bg-menu-highlight]="activeIndex() === i && !item.disabled"
+                [class.text-heading]="!item.disabled"
                 [class.text-fg-disabled]="item.disabled"
               >
                 <span class="min-w-0 flex-1 truncate">{{ getItemLabel(item) }}</span>
                 @if (isSelected(item)) {
-                  <ol-icon name="check" size="sm" class="shrink-0 text-fg-brand" />
+                  <ol-icon name="check" size="sm" class="shrink-0" />
                 }
               </div>
             }

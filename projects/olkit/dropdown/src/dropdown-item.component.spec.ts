@@ -9,7 +9,7 @@ import { OlDropdownItem } from './dropdown-item.component';
  *
  *   danger            text-fg-danger        · hover:bg-danger-soft
  *   selected/active   bg-brand-soft         · text-fg-brand-strong · font-semibold
- *   thường            text-body             · hover:bg-neutral-tertiary-medium
+ *   thường            text-heading             · hover:bg-menu-highlight
  *
  * rồi cộng thêm `opacity-40 pointer-events-none cursor-not-allowed` khi
  * `disabled()`. Ba nhánh màu chữ không được phép cùng xuất hiện.
@@ -24,7 +24,7 @@ describe('OlDropdownItem — class trạng thái', () => {
   let el: HTMLElement;
 
   /** Ba class màu chữ của ba nhánh — chỉ được có đúng một. */
-  const TEXT_COLORS = ['text-fg-danger', 'text-fg-brand-strong', 'text-body'] as const;
+  const TEXT_COLORS = ['text-fg-danger', 'text-fg-brand-strong', 'text-heading'] as const;
 
   const link = () => el.querySelector('a') as HTMLAnchorElement;
   const classes = () => [...link().classList];
@@ -47,9 +47,9 @@ describe('OlDropdownItem — class trạng thái', () => {
     fixture.detectChanges();
   });
 
-  it('thường — chữ text-body', () => {
-    expect(currentTextColors()).toEqual(['text-body']);
-    expect(classes()).toContain('hover:bg-neutral-tertiary-medium');
+  it('thường — chữ text-heading', () => {
+    expect(currentTextColors()).toEqual(['text-heading']);
+    expect(classes()).toContain('hover:bg-menu-highlight');
   });
 
   it('selected — nền brand nhạt, chữ brand đậm', () => {
@@ -73,8 +73,10 @@ describe('OlDropdownItem — class trạng thái', () => {
     expect([...span.classList].filter((c) => c.startsWith('font-'))).toEqual([]);
   });
 
-  it('hình học theo Figma: lề 8px, bo 8px', () => {
-    expect(classes()).toEqual(expect.arrayContaining(['px-2', 'py-2', 'rounded']));
+  it('hình học theo ReUI: cao 28px, bo 8px, cảm ứng 44px', () => {
+    expect(classes()).toEqual(
+      expect.arrayContaining(['px-2', 'py-1', 'rounded', 'pointer-coarse:min-h-11']),
+    );
     expect(classes()).not.toContain('px-3');
   });
 
