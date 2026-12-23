@@ -260,7 +260,7 @@ const ALIGN_FLEX = {
 let nextId = 0;
 
 /** Số dòng xương tối đa khi đang tải — đủ lấp khung, không dựng cả trang 100 dòng. */
-const MAX_SKELETON_ROWS = 10;
+const MAX_SKELETON_ROWS = 20;
 
 /** Khối hẹp hơn mức này thì phân trang chỉ còn hai mũi tên + "x trên y". */
 const COMPACT_PAGINATION_BELOW = 640;
@@ -358,6 +358,8 @@ interface BodyCellView<T> {
   column: DataTableColumn<T>;
   /** Ô một dòng cắt "…" (`cellOverflow` / `column.wrap`). */
   truncate: boolean;
+  /** Căn thanh xương theo cột. */
+  skeletonAlign: string;
   tdClass: string;
   template: TemplateRef<DataTableCellContext> | null;
 }
@@ -439,6 +441,45 @@ interface RowView<T> {
     OlTableRow,
   ],
   templateUrl: './data-table.component.html',
+  styles: `
+    .ol-data-table-progress {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 30;
+      height: 2px;
+      overflow: hidden;
+      opacity: 0;
+      animation: olDataTableProgressIn 150ms 120ms ease-out forwards;
+    }
+    .ol-data-table-progress::before {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      width: 35%;
+      border-radius: 9999px;
+      background: var(--color-brand);
+      animation: olDataTableProgress 1.1s ease-in-out infinite;
+    }
+    @keyframes olDataTableProgressIn {
+      to {
+        opacity: 1;
+      }
+    }
+    @keyframes olDataTableProgress {
+      from {
+        transform: translateX(-100%);
+      }
+      to {
+        transform: translateX(290%);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ol-data-table-progress::before {
+        width: 100%;
+        animation: none;
+      }
+    }
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'block w-full min-w-0',
@@ -515,6 +556,15 @@ export class OlDataTable<T = any> implements OnInit {
 
   // ---- Trạng thái ----
   readonly loading = input<boolean>(false);
+  /**
+   * Tải lại khi ĐANG có dòng (sắp xếp, đổi trang, lọc, làm mới):
+   * - `'keep'`: giữ dòng cũ, mờ đi, khóa bấm, vạch chạy ở mép trên. Bảng không
+   *   đổi chiều cao nên không giật.
+   * - `'skeleton'`: luôn thay bằng khung xương, dùng khi dòng cũ thuộc đối
+   *   tượng khác hẳn và không được phép còn thấy.
+   * Chưa có dòng nào thì luôn là khung xương.
+   */
+  readonly loadingMode = input<'keep' | 'skeleton'>('keep');
   /** Khác `null` = trạng thái lỗi, có nút "Thử lại" phát `retry`. */
   readonly error = input<string | null>(null);
 
@@ -1489,6 +1539,7 @@ export class OlDataTable<T = any> implements OnInit {
           ALIGN_TEXT[column.align ?? 'start'],
           column.cellClass ?? '',
         ].join(' '),
+        skeletonAlign: ALIGN_FLEX[column.align ?? 'start'],
         template: templates.get(column.key) ?? null,
       };
     });
@@ -1613,6 +1664,7 @@ export class OlDataTable<T = any> implements OnInit {
         column,
         truncate: false,
         tdClass: '',
+        skeletonAlign: '',
         template: templates.get(column.key) ?? null,
       });
     }
@@ -2320,8 +2372,33 @@ export class OlDataTable<T = any> implements OnInit {
     return Array.from({ length: safe }, (_, i) => i);
   });
 
+  /** Đang tải lại mà vẫn giữ dòng cũ trên màn. */
+  protected readonly refreshing = computed(
+    () => this.loading() && this.loadingMode() === 'keep' && this.displayRows().length > 0,
+  );
+
+  /**
+   * Chờ 120ms rồi mới mờ: máy chủ trả nhanh thì dòng đổi thẳng, không chớp.
+   * Hết tải thì rõ lại ngay.
+   */
+  protected readonly refreshClass = computed(() =>
+    this.refreshing()
+      ? 'pointer-events-none opacity-50 transition-opacity delay-[120ms] duration-150 motion-reduce:transition-none'
+      : 'transition-opacity duration-150 motion-reduce:transition-none',
+  );
+
+  /** Khung ô chọn khi tải: cùng cỡ vùng bấm của `checkboxClass` nên hàng cao bằng hàng thật. */
+  protected readonly skeletonBoxClass = computed(() =>
+    this.touchTargets() ? 'size-11' : this.dense() ? 'size-7' : 'size-9',
+  );
+
+  /** Bề rộng thanh xương: so le theo dòng và cột để không thành một khối đặc. */
+  protected skeletonWidth(row: number, column: number): string {
+    return `${[72, 56, 84, 64][(row * 3 + column) % 4]}%`;
+  }
+
   protected readonly state = computed<'loading' | 'error' | 'empty' | 'data'>(() => {
-    if (this.loading()) return 'loading';
+    if (this.loading() && !this.refreshing()) return 'loading';
     if (this.error() != null) return 'error';
     if (!this.displayRows().length) return 'empty';
     return 'data';
@@ -2359,7 +2436,7 @@ export class OlDataTable<T = any> implements OnInit {
   protected readonly boxClass = computed(
     () =>
       // `antialiased`: chữ mịn trên macOS (subpixel làm chữ 13px đậm và nhoè).
-      'flex w-full min-w-0 flex-col overflow-clip bg-neutral-primary antialiased' +
+      'relative flex w-full min-w-0 flex-col overflow-clip bg-neutral-primary antialiased' +
       (this.bordered() ? ' rounded-base border border-default' : '') +
       (this.resolvedHeight() != null ? '' : ' h-auto'),
   );
@@ -2410,7 +2487,7 @@ export class OlDataTable<T = any> implements OnInit {
 
   /** Chữ của vùng live: luôn có trong DOM, chỉ đổi nội dung để trình đọc màn hình đọc. */
   protected readonly liveMessage = computed(() =>
-    this.state() === 'loading' ? 'Đang tải dữ liệu' : this.announcement(),
+    this.loading() ? 'Đang tải dữ liệu' : this.announcement(),
   );
 
   // ---- Hành vi ----

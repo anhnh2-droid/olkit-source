@@ -381,6 +381,7 @@ describe('OlDataTable — chế độ xem, thẻ, tuỳ chọn đã lưu', () =>
     });
 
     it('đang tải: 3–5 thẻ xương, aria-busy', async () => {
+      host.rows.set([]);
       host.loading.set(true);
       await render();
       const list = el.querySelector('[data-ol-data-table-cards]')!;

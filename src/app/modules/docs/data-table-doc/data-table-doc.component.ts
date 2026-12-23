@@ -1049,6 +1049,13 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       description: 'Ghim cột nút thao tác ở mép phải khi bảng cuộn ngang.',
     },
     {
+      name: 'loadingMode',
+      type: "'keep' | 'skeleton'",
+      default: "'keep'",
+      description:
+        'Tải lại khi đang có dòng: giữ dòng cũ (mờ, khóa bấm) hay thay bằng khung xương. Chưa có dòng thì luôn là khung xương.',
+    },
+    {
       name: 'columnsResizable',
       type: 'boolean',
       default: 'false',

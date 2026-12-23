@@ -14,6 +14,9 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 - `ol-data-table [paginationUnit]`: đơn vị ở chân bảng, mặc định "bản ghi".
 - `ol-data-table [columnsResizable]`: nhớ bề rộng theo `storageKey`, kéo được bằng phím
   ←/→, `resetPrefs()` trả về mặc định.
+- `ol-data-table [loadingMode]`: mặc định `'keep'`, tải lại khi đang có dòng thì giữ dòng
+  cũ (mờ, khóa bấm, vạch chạy ở mép trên) thay vì đổi sang khung xương. Muốn như cũ:
+  `'skeleton'`.
 - `ol-data-table [rowLabel]`: tên dòng cho bộ đọc màn hình, dùng khi cột đầu là mã.
 - `--ol-modal-body-gap`: khoảng cách từ tiêu đề và hàng nút tới nội dung `ol-modal`;
   không đặt thì như cũ.
@@ -21,6 +24,8 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ### Đã sửa
 
+- **Khung xương của `ol-data-table` lệch với hàng thật**: có ô chọn, căn theo cột, cao
+  bằng hàng một dòng; tối đa 20 dòng thay vì 10.
 - **`olTooltip` giật khi rê chuột nhanh**: mỗi lúc chỉ một tooltip, sang phần tử kế thì
   hiện ngay thay cái cũ, rời đi thì mờ dần 100ms; tooltip không còn hứng chuột.
 - **Kéo mép cột của `ol-data-table` chạy lệch chuột** khi cột đứng sau cột co giãn, và
