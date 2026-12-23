@@ -1,7 +1,9 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { OlOverlayContainer } from '@edmicro/olkit/core';
 import { OlDropdown } from '@edmicro/olkit/dropdown';
 import type { LogoTone } from '@edmicro/olkit/logo';
 import { OlAppNav } from './app-nav.component';
@@ -295,6 +297,27 @@ describe('OlAppNav — template, menu tài khoản, mobile', () => {
 
       expect(host.actions.map((a) => a.id)).toEqual(['logout']);
       expect(host.userMenuOpen()).toBe(false);
+    });
+
+    /**
+     * Popup từng đóng ở lượt vẽ SAU khi phát, và `closeAbove()` của `ol-dropdown`
+     * đóng luôn hộp xác nhận nơi dùng vừa mở: bấm Đăng xuất không thấy gì.
+     */
+    it('lớp nổi mở ngay trong (userAction) không bị popup đóng theo', () => {
+      openUserMenu();
+      const overlays = TestBed.inject(OlOverlayContainer);
+      let closed = 0;
+      const nav = fixture.debugElement.query(By.directive(OlAppNav)).componentInstance as OlAppNav;
+      const sub = nav.userAction.subscribe(() => overlays.register(() => closed++));
+      const logout = [...menuPanel()!.querySelectorAll('button, a')].find((b) =>
+        b.textContent?.includes('Đăng xuất'),
+      ) as HTMLElement;
+      logout.click();
+      render();
+      sub.unsubscribe();
+
+      expect(host.userMenuOpen()).toBe(false);
+      expect(closed).toBe(0);
     });
 
     it('user.actions tự khai thay danh sách mặc định', () => {

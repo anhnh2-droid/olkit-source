@@ -17,6 +17,9 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ### Đã sửa
 
+- **Hộp thoại mở từ menu tài khoản của `ol-app-nav` bị đóng ngay.** Bấm "Đăng
+  xuất" rồi mở hộp xác nhận trong `(userAction)` thì không thấy gì. Nay menu đóng
+  xong mới phát.
 - **`ol-data-table` đổi trang vẫn đứng ở giữa danh sách.** Nay cuộn về dòng đầu
   khi đổi trang, cỡ trang, từ khoá hoặc bộ lọc.
 - **`ol-data-table` xuất toàn bộ ghép sai cột** khi cột đổi trong lúc chờ. Nay

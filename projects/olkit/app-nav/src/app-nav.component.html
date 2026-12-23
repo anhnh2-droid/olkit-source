@@ -191,6 +191,7 @@
         <div class="mt-2 flex" [class]="collapsed() ? 'justify-center' : ''">
           @if (userActions().length > 0 || userMenuDef()) {
             <ol-dropdown
+              #userDropdown
               class="min-w-0"
               [class]="collapsed() ? '' : 'w-full'"
               placement="right-end"

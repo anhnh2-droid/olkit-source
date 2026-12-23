@@ -10,6 +10,7 @@ import {
   model,
   output,
   signal,
+  viewChild,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -271,6 +272,7 @@ export class OlAppNav {
 
   /** Popup tài khoản (desktop) đang mở. Hai chiều: `[(userMenuOpen)]`. */
   readonly userMenuOpen = model<boolean>(false);
+  private readonly userDropdown = viewChild<OlDropdown>('userDropdown');
 
   /**
    * Bố cục theo bề ngang. Mặc định `desktop` — giữ nguyên hành vi các bản
@@ -874,6 +876,9 @@ export class OlAppNav {
 
   /** Chọn một mục menu tài khoản — đóng popup/khay rồi phát cho nơi dùng. */
   onUserAction(action: AppNavUserAction): void {
+    // `hide()` đóng ngay tại chỗ. Chỉ đặt cờ thì popup đóng ở lượt vẽ sau và
+    // kéo theo mọi lớp nổi nơi dùng vừa mở trong `(userAction)`.
+    this.userDropdown()?.hide();
     this.userMenuOpen.set(false);
     this.mobileMenuOpen.set(false);
     this.userAction.emit(action);
