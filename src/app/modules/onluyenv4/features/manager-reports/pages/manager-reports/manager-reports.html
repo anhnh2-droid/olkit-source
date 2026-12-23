@@ -1,0 +1,48 @@
+<!--
+  Khung rộng tối đa 1280px, căn giữa — cùng khuôn mục lục của Ban giám hiệu
+  (`admin-reports.html`), để hai vai thấy cùng một kiểu trang.
+
+  Ngưỡng lưới đo theo bề ngang KHỐI (`@container`), không theo cửa sổ: ở 768px
+  menu trái của khung vừa hiện nên cột nội dung hẹp ĐI trong khi cửa sổ thì
+  rộng ra — đo theo cửa sổ sẽ ra bốn cột trong một khoảng chỉ đủ chỗ cho hai.
+-->
+<div class="@container mx-auto flex w-full max-w-7xl flex-col gap-8">
+  @for (group of groups; track group.id) {
+    <!--
+      `aria-labelledby` trỏ vào `<h2>` của chính nhóm: trình đọc màn hình nhờ
+      đó đọc được "vùng <tên nhóm>, N mục" thay vì một dãy liên kết rời.
+    -->
+    <section [attr.aria-labelledby]="group.id + '-heading'">
+      <h2 [id]="group.id + '-heading'" class="text-base font-bold text-heading">
+        {{ group.title }}
+      </h2>
+      <p class="mt-1 text-sm text-body-subtle">{{ group.description }}</p>
+
+      <!--
+        1 → 2 → 4 cột, cùng nhịp với mục lục Ban giám hiệu. Hôm nay nhóm chỉ
+        có một thẻ nên thẻ rộng đúng một phần tư hàng ở màn rộng — ĐÚNG như
+        vậy: thẻ thứ hai sẽ nằm cạnh nó, không phải bên dưới một thẻ đã bị kéo
+        dài hết hàng rồi lại co lại.
+
+        `items-stretch` (mặc định của grid) cộng `h-full` ở thẻ giữ các thẻ
+        cùng hàng thẳng chân nhau dù mô tả dài ngắn khác nhau.
+      -->
+      <ul class="mt-4 grid grid-cols-1 gap-4 @[520px]:grid-cols-2 @[900px]:grid-cols-4">
+        @for (card of group.cards; track card.id) {
+          <!--
+            `class="block h-full"` đặt trên THẺ HOST: host của một component
+            Angular mặc định là `inline`, mà `h-full` bên trong một hộp inline
+            không có chiều cao nào để bám vào.
+          -->
+          <li>
+            <app-report-card
+              class="block h-full"
+              basePath="/onluyenv4/manager-reports"
+              [card]="card"
+            />
+          </li>
+        }
+      </ul>
+    </section>
+  }
+</div>

@@ -1,5 +1,5 @@
 import ADMIN_REPORTS from './admin-reports.json';
-import type { AdminReportGroup } from '../../shared/models/admin-reports.types';
+import type { ReportIndexGroup } from '../../shared/models/report-index.types';
 
 /**
  * Mục lục báo cáo của Ban giám hiệu — ba nhóm, 12 thẻ.
@@ -13,4 +13,4 @@ import type { AdminReportGroup } from '../../shared/models/admin-reports.types';
  * Thứ tự nhóm và thứ tự thẻ trong nhóm là thứ tự HIỆN: màn không sắp lại, không
  * lọc. Đổi thứ tự thì sửa ở `admin-reports.json`.
  */
-export const ADMIN_REPORT_GROUPS = ADMIN_REPORTS as AdminReportGroup[];
+export const ADMIN_REPORT_GROUPS = ADMIN_REPORTS as ReportIndexGroup[];

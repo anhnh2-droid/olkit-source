@@ -39,9 +39,10 @@ Vai `admin` = Ban giám hiệu, đúng theo mục menu `admin-reports` trong
 features/admin-reports/
 ├── admin-reports.routes.ts                   mục lục + 12 route màn chờ
 └── pages/admin-reports/
-    ├── admin-reports.ts|html|spec.ts         màn mục lục: ba nhóm
-    └── report-card/report-card.ts|html|spec.ts   MỘT thẻ loại báo cáo
-shared/models/admin-reports.types.ts          AdminReportCard · AdminReportGroup
+    └── admin-reports.ts|html|spec.ts         màn mục lục: ba nhóm
+shared/components/report-card/report-card.ts|html|spec.ts   MỘT thẻ loại báo cáo
+                                              (DÙNG CHUNG với mục lục Phòng / Sở GD)
+shared/models/report-index.types.ts           ReportIndexCard · ReportIndexGroup
 shared/models/admin-reports.icons.ts          11 icon Solar, đăng ký ở route
 core/data/admin-reports.json                  3 nhóm × 4 thẻ
 core/data/admin-reports-data.ts|spec.ts       ADMIN_REPORT_GROUPS + spec đối chiếu route
@@ -167,14 +168,24 @@ Số đo responsive thật (Chrome, 2026-12-17, `localhost:4201/onluyenv4/admin-
 
 ## 7. Test
 
-| file                                                  | gác gì                                                                                                                                                                                                                                |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `core/data/admin-reports-data.spec.ts`                | 3 nhóm × 4 thẻ · mã thẻ không trùng · icon đều đã đăng ký · **tập `id` thẻ = tập `path` route** · `data.title` route = `pageTitle ?? title` · route con không có tham số động                                                         |
-| `pages/admin-reports/admin-reports.spec.ts`           | 3 `<section>` + 12 thẻ · tiêu đề nhóm đúng thứ tự · `aria-labelledby` trỏ đúng `<h2>` · 12 đường dẫn khác nhau · **màn không có `<h1>`**                                                                                              |
-| `pages/admin-reports/report-card/report-card.spec.ts` | thẻ là `<a>` tới `/onluyenv4/admin-reports/<id>` · hiện tên + mô tả · thẻ không mô tả thì không vẽ `<p>` rỗng · icon truyền đúng xuống `ol-icon-shape` · **không ghi đè viền của `ol-card`** · thẻ nói ra là bấm được (`interactive`) |
-| `e2e/onluyenv4-admin-reports.spec.ts`                 | mở được màn · 12 `href` đúng thứ tự · **12 ca: mỗi thẻ mở màn chờ mang đúng tên của nó** · bấm thẻ thì đi đúng chỗ · lưới 1 → 2 → 4 cột theo bề ngang khối · không tràn ngang 320–1920px                                              |
+| file                                                | gác gì                                                                                                                                                                                                                                                                                 |
+| --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `core/data/admin-reports-data.spec.ts`              | 3 nhóm × 4 thẻ · mã thẻ không trùng · icon đều đã đăng ký · **tập `id` thẻ = tập `path` route** · `data.title` route = `pageTitle ?? title` · route con không có tham số động                                                                                                          |
+| `pages/admin-reports/admin-reports.spec.ts`         | 3 `<section>` + 12 thẻ · tiêu đề nhóm đúng thứ tự · `aria-labelledby` trỏ đúng `<h2>` · 12 đường dẫn khác nhau · **màn không có `<h1>`**                                                                                                                                               |
+| `shared/components/report-card/report-card.spec.ts` | thẻ là `<a>` tới `/onluyenv4/admin-reports/<id>` · hiện tên + mô tả · thẻ không mô tả thì không vẽ `<p>` rỗng · icon truyền đúng xuống `ol-icon-shape` · **không ghi đè viền của `ol-card`** · thẻ nói ra là bấm được (`interactive`) · **`basePath` không đóng cứng vào một mục lục** |
+| `e2e/onluyenv4-admin-reports.spec.ts`               | mở được màn · 12 `href` đúng thứ tự · **12 ca: mỗi thẻ mở màn chờ mang đúng tên của nó** · bấm thẻ thì đi đúng chỗ · lưới 1 → 2 → 4 cột theo bề ngang khối · không tràn ngang 320–1920px                                                                                               |
 
-17 ca e2e, 19 ca unit — đều xanh ngày 2026-12-17.
+17 ca e2e, 20 ca unit — xanh ngày 2026-12-22.
+
+## Dùng chung với mục lục Phòng / Sở GD
+
+2026-12-22, khi dựng `/onluyenv4/manager-reports`
+([manager-reports.md](manager-reports.md)), thẻ `ReportCard` chuyển lên
+`shared/components/report-card/` và nhận thêm input BẮT BUỘC `basePath`; kiểu
+`AdminReportCard` / `AdminReportGroup` đổi tên thành `ReportIndexCard` /
+`ReportIndexGroup` ở `shared/models/report-index.types.ts`.
+
+**Sửa thẻ là sửa cho cả hai mục lục** — chạy spec của cả hai màn.
 
 ## 8. Luật khi sửa trang này
 
