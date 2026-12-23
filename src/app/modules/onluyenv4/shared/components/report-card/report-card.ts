@@ -2,10 +2,16 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { RouterLink } from '@angular/router';
 import { OlCard } from '@edmicro/olkit/card';
 import { OlIconShape } from '@edmicro/olkit-icons';
-import type { AdminReportCard } from '../../../../../shared/models/admin-reports.types';
+import type { ReportIndexCard } from '../../models/report-index.types';
 
 /**
- * Một thẻ loại báo cáo trên mục lục `/onluyenv4/admin-reports`.
+ * Một thẻ loại báo cáo trên trang mục lục báo cáo.
+ *
+ * Dùng chung cho `/onluyenv4/admin-reports` (Ban giám hiệu) và
+ * `/onluyenv4/manager-reports` (Phòng / Sở GD) — hai mục lục, một thẻ. Hai
+ * bản chép tay sẽ lệch nhau ngay ở lần sửa đầu tiên và không ai biết bản nào
+ * đúng; vì vậy thẻ nằm ở `shared/components/` theo luật `docs/structure.md`
+ * (mảnh dùng ở ≥ 2 feature).
  *
  * ## Thẻ là một liên kết, không phải `<div>` bắt `(click)`
  *
@@ -26,7 +32,7 @@ import type { AdminReportCard } from '../../../../../shared/models/admin-reports
  * Mọi thẻ bấm được khác trong module (`app-practice-card`, `app-course-card`,
  * thẻ công cụ AI ở trang chủ giáo viên) đều là `ol-card` viền LIỀN
  * `border-default`, sáng lên màu thương hiệu kèm bóng nổi khi rê chuột. Giữ
- * riêng màn này nét đứt thì 12 thẻ ở đây đọc ra một loại phần tử khác hẳn
+ * riêng màn này nét đứt thì các thẻ ở đây đọc ra một loại phần tử khác hẳn
  * phần còn lại của sản phẩm — mà chúng làm đúng một việc giống nhau: mở một
  * màn.
  *
@@ -43,15 +49,25 @@ import type { AdminReportCard } from '../../../../../shared/models/admin-reports
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ReportCard {
-  readonly card = input.required<AdminReportCard>();
+  readonly card = input.required<ReportIndexCard>();
+
+  /**
+   * Gốc đường dẫn của mục lục đang bày thẻ, KHÔNG có dấu `/` cuối — ví dụ
+   * `/onluyenv4/admin-reports`.
+   *
+   * Bắt buộc, không có giá trị mặc định: mặc định bằng đường của mục lục đầu
+   * tiên thì mục lục thứ hai quên truyền sẽ dẫn toàn bộ thẻ sang khu của vai
+   * khác, và trang đích vẫn mở ra bình thường nên không ai nhận ra.
+   */
+  readonly basePath = input.required<string>();
 
   /**
    * Đường dẫn tới màn báo cáo — `id` của thẻ là đoạn URL con.
    *
-   * Dựng TUYỆT ĐỐI (`/onluyenv4/admin-reports/<id>`) chứ không tương đối: thẻ
-   * nằm sâu hai tầng component so với route, nên `routerLink` tương đối phải
-   * kèm `relativeTo` và một `ActivatedRoute` tiêm vào chỉ để ghép đường — một
-   * phụ thuộc vào vị trí trong cây route mà thẻ không cần biết.
+   * Dựng TUYỆT ĐỐI (`<basePath>/<id>`) chứ không tương đối: thẻ nằm sâu hai
+   * tầng component so với route, nên `routerLink` tương đối phải kèm
+   * `relativeTo` và một `ActivatedRoute` tiêm vào chỉ để ghép đường — một phụ
+   * thuộc vào vị trí trong cây route mà thẻ không cần biết.
    */
-  protected readonly link = computed(() => `/onluyenv4/admin-reports/${this.card().id}`);
+  protected readonly link = computed(() => `${this.basePath()}/${this.card().id}`);
 }

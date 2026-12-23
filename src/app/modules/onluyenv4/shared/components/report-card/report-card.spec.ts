@@ -4,11 +4,11 @@ import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import { OlIcon } from '@edmicro/olkit-icons';
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { AdminReportCard } from '../../../../../shared/models/admin-reports.types';
+import type { ReportIndexCard } from '../../models/report-index.types';
 import { ReportCard } from './report-card';
 
 /** Một thẻ mẫu; mỗi `it` chỉ đè đúng trường nó đang kiểm. */
-const card = (patch: Partial<AdminReportCard> = {}): AdminReportCard => ({
+const card = (patch: Partial<ReportIndexCard> = {}): ReportIndexCard => ({
   id: 'quality-survey',
   title: 'Khảo sát chất lượng',
   description: 'Báo cáo thống kê về kết quả thi của lớp giảng dạy.',
@@ -24,9 +24,10 @@ describe('ReportCard', () => {
     });
   });
 
-  function render(patch: Partial<AdminReportCard> = {}) {
+  function render(patch: Partial<ReportIndexCard> = {}, basePath = '/onluyenv4/admin-reports') {
     const fixture = TestBed.createComponent(ReportCard);
     fixture.componentRef.setInput('card', card(patch));
+    fixture.componentRef.setInput('basePath', basePath);
     fixture.detectChanges();
     return fixture;
   }
@@ -43,6 +44,17 @@ describe('ReportCard', () => {
     const link = host(render({ id: 'live-teacher-report' })).querySelector('a');
 
     expect(link?.getAttribute('href')).toBe('/onluyenv4/admin-reports/live-teacher-report');
+  });
+
+  /**
+   * Thẻ dùng chung cho hai mục lục của hai vai khác nhau. Không gác chiều này
+   * thì một ngày nào đó `basePath` lại bị đóng cứng về `admin-reports`, và
+   * thẻ của Phòng / Sở vẫn mở ra một trang bình thường — ở khu của vai khác.
+   */
+  it('gốc đường dẫn lấy từ input, không đóng cứng vào một mục lục', () => {
+    const link = host(render({ id: 'materials' }, '/onluyenv4/manager-reports')).querySelector('a');
+
+    expect(link?.getAttribute('href')).toBe('/onluyenv4/manager-reports/materials');
   });
 
   it('hiện tên và mô tả của thẻ', () => {
