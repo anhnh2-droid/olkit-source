@@ -63,6 +63,7 @@
     [ariaLabel]="$any(pgState()['ariaLabel'])"
     [type]="$any(pgState()['type'])"
     [color]="$any(pgState()['color'])"
+    [focusColor]="pgState()['focusColor'] ? $any(pgState()['focusColor']) : null"
     [size]="$any(pgState()['size'])"
     [pill]="$any(pgState()['pill'])"
     [outline]="$any(pgState()['outline'])"

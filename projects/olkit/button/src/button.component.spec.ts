@@ -97,9 +97,10 @@ describe('OlButton', () => {
     }
   });
 
-  /** Figma dùng colors/border/border-*-subtle cho focus ring, không phải bậc primitive. */
-  describe('focus ring dùng token semantic của Figma', () => {
+  /** Không chọn focusColor thì giữ nguyên màu focus có trước khi thêm input này. */
+  describe('focus ring mặc định giữ màu cũ', () => {
     const RINGS: Record<string, string> = {
+      brand: 'focus:ring-brand-subtle',
       success: 'focus:ring-success-subtle',
       danger: 'focus:ring-danger-subtle',
       warning: 'focus:ring-warning-subtle',
@@ -114,6 +115,34 @@ describe('OlButton', () => {
         expect(fixture.componentInstance.buttonClasses()).toContain(ring);
       });
     }
+  });
+
+  it('focusColor được chọn thì dùng ring đậm hơn màu mặc định', () => {
+    fixture.componentRef.setInput('color', 'brand');
+    fixture.componentRef.setInput('focusColor', 'success');
+    fixture.detectChanges();
+
+    const classes = fixture.componentInstance.buttonClasses();
+    expect(classes).toContain('focus:ring-success');
+    expect(classes).not.toContain('focus:ring-brand-subtle');
+  });
+
+  it('cho phép đặt màu focus độc lập với màu nền nút', () => {
+    fixture.componentRef.setInput('color', 'brand');
+    fixture.componentRef.setInput('focusColor', 'danger');
+    fixture.detectChanges();
+
+    const classes = fixture.componentInstance.buttonClasses();
+    expect(classes).toContain('focus:ring-danger');
+    expect(classes).not.toContain('focus:ring-brand-subtle');
+  });
+
+  it('giữ focus ring mặc định của light outline khi không đặt focusColor', () => {
+    fixture.componentRef.setInput('color', 'light');
+    fixture.componentRef.setInput('outline', true);
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.buttonClasses()).toContain('focus:ring-brand-subtle');
   });
 
   it('gắn class đánh dấu để CSS áp size cho icon con', () => {
