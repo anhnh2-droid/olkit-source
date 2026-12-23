@@ -1,0 +1,15 @@
+[
+  {
+    "id": "materials",
+    "title": "Báo cáo thống kê - Quản lý",
+    "description": "Phòng / Sở Giáo dục xem và xuất các báo cáo về học liệu số, bài giảng số của các trường trong phạm vi quản lý",
+    "cards": [
+      {
+        "id": "materials",
+        "title": "Báo cáo Học liệu số",
+        "description": "Thống kê học liệu số các trường đã biên soạn, tách theo loại học liệu và môn học.",
+        "icon": "solar:documents-bold-duotone"
+      }
+    ]
+  }
+]
