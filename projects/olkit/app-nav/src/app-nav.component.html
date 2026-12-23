@@ -195,7 +195,7 @@
               [class]="collapsed() ? '' : 'w-full'"
               placement="right-end"
               [offset]="userMenuOffset()"
-              menuClass="w-72"
+              menuClass="w-72 [&_[role=menuitem]]:py-2 [&_[role=menuitem]>div]:gap-2.5"
               autoClose="outside"
               [(isOpen)]="userMenuOpen"
             >
@@ -840,7 +840,7 @@
 -->
 <ng-template #userMenuBody>
   @if (config().user; as user) {
-    <div class="flex items-center gap-3 px-2 py-1.5">
+    <div class="flex items-center gap-3 px-2 py-2">
       <ol-avatar
         size="base"
         [src]="user.avatarSrc ?? ''"
@@ -855,10 +855,10 @@
         }
       </span>
     </div>
-    <div class="h-px bg-neutral-tertiary" role="separator"></div>
+    <div class="-mx-1 my-1 h-px bg-neutral-tertiary" role="separator"></div>
     @for (action of userActions(); track action.id) {
       @if (action.dividerBefore && !$first) {
-        <div class="h-px bg-neutral-tertiary" role="separator"></div>
+        <div class="-mx-1 my-1 h-px bg-neutral-tertiary" role="separator"></div>
       }
       <ol-dropdown-item
         [icon]="action.icon"
