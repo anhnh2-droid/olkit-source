@@ -17,6 +17,8 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ### Đã sửa
 
+- **Thẻ của `ol-data-table` có dấu "-" đứng một mình** khi cột huy hiệu dùng
+  template mà không có giá trị. Nay huy hiệu có `value()` rỗng thì ẩn.
 - **Hộp thoại mở từ menu tài khoản của `ol-app-nav` bị đóng ngay.** Bấm "Đăng
   xuất" rồi mở hộp xác nhận trong `(userAction)` thì không thấy gì. Nay menu đóng
   xong mới phát.

@@ -327,6 +327,19 @@ describe('OlDataTable — chế độ xem, thẻ, tuỳ chọn đã lưu', () =>
       expect(third.querySelector('[data-ol-data-table-card-badges] ol-badge')).toBeNull();
     });
 
+    // Huy hiệu trên thẻ không có tên cột đi kèm: để "-" thì người xem không biết thiếu gì.
+    it('huy hiệu có template mà value() rỗng hay "-" thì không lên thẻ; meta vẫn giữ', async () => {
+      const tags = { key: 'tags', label: 'Nhãn', value: (p: Pupil) => (p.id === 1 ? 'A' : '-') };
+      host.columns.set([...COLUMNS, { ...tags, card: 'badge' }]);
+      await render();
+      expect(cards()[0].querySelector('[data-ol-data-table-card-badges] .tag-chip')).not.toBeNull();
+      expect(cards()[1].querySelector('.tag-chip')).toBeNull();
+
+      host.columns.set([...COLUMNS, { ...tags, card: 'meta' }]);
+      await render();
+      expect(metaLabels(cards()[1])).toEqual(['Lớp', 'Nhãn']);
+    });
+
     it('cột chỉ có template (không value, row[key] undefined) vẫn lên thẻ', async () => {
       host.columns.set([...COLUMNS, { key: 'tags', label: 'Nhãn', card: 'meta' }]);
       await render();

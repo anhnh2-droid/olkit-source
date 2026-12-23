@@ -55,7 +55,7 @@ export interface DataTableColumn<T = any> {
   searchable?: boolean;
   /** Giá trị khi xuất; mặc định `value()`. */
   exportValue?: (row: T) => string | number | boolean | null | undefined;
-  /** Vai trò trong thẻ; mặc định `'meta'`. */
+  /** Vai trò trong thẻ; mặc định `'meta'`. `'badge'` có `value()` rỗng hoặc "-" thì không lên thẻ. */
   card?: DataTableCardRole;
   headerClass?: string;
   cellClass?: string;

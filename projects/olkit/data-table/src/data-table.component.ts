@@ -1555,7 +1555,7 @@ export class OlDataTable<T = any> implements OnInit {
     return groups;
   });
 
-  /** Dòng ở dạng thẻ — chỉ tính khi đang vẽ thẻ. Ô rỗng không template (trừ tiêu đề) bị bỏ. */
+  /** Dòng ở dạng thẻ — chỉ tính khi đang vẽ thẻ. Ô rỗng không template (trừ tiêu đề) bị bỏ; huy hiệu có `value()` rỗng cũng bỏ. */
   protected readonly cardViews = computed<CardView<T>[]>(() => {
     if (!this.isCardView()) return [];
     const groups = this.cardColumns();
@@ -1575,7 +1575,11 @@ export class OlDataTable<T = any> implements OnInit {
         view,
         title: cells(groups.title, true),
         subtitle: cells(groups.subtitle),
-        badges: cells(groups.badge),
+        // Huy hiệu không kèm tên cột nên "-" đứng một mình là vô nghĩa. Chỉ xét
+        // cột khai `value()`: không khai thì template có thể vẽ từ cột khác.
+        badges: cells(groups.badge).filter(
+          (cell) => !cell.column.value || !this.isCardBlank(cell.value),
+        ),
         meta: cells(groups.meta),
         actions: { $implicit: view.row, buttonSize },
       };
