@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ADMIN_REPORT_GROUPS } from '../../../../core/data/admin-reports-data';
-import { ReportCard } from './report-card/report-card';
+import { ReportCard } from '../../../../shared/components/report-card/report-card';
 
 /**
  * Báo cáo thống kê (Ban giám hiệu) — `/onluyenv4/admin-reports`.
