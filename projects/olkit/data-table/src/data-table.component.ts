@@ -469,6 +469,11 @@ export class OlDataTable<T = any> implements OnInit {
   readonly rows = input<T[]>([]);
   readonly rowKey = input<string | ((row: T) => DataTableRowKey)>('id');
   /**
+   * Tên dòng cho bộ đọc màn hình ("Chọn …", "Thao tác cho …"). Trống thì lấy
+   * giá trị cột đầu — truyền khi cột đầu là mã.
+   */
+  readonly rowLabel = input<((row: T) => string) | null>(null);
+  /**
    * `server` (mặc định): `rows` là ĐÚNG một trang; bảng không tự tìm/lọc/sắp
    * — `search`, `filters`, `sort` chỉ là trạng thái để app gọi API.
    * `client`: `rows` là TOÀN BỘ dữ liệu; bảng tự tìm (không dấu), lọc, sắp
@@ -766,6 +771,21 @@ export class OlDataTable<T = any> implements OnInit {
         if (query.pageIndex !== before.pageIndex) return;
         if (query.pageIndex !== 1) this.changePage(1, this.pageSize());
       });
+    });
+
+    // Đổi trang, cỡ trang, tìm, lọc: danh sách khác thì đọc lại từ dòng đầu. Không
+    // theo `rows`: tải lại cùng trang phải giữ chỗ đang đọc.
+    let scrollReady = false;
+    effect(() => {
+      this.pageIndex();
+      this.pageSize();
+      this.search();
+      this.filters();
+      const scroller = untracked(this.box)?.nativeElement.querySelector(
+        '[data-ol-data-table-scroller]',
+      );
+      if (scrollReady && scroller) scroller.scrollTop = 0;
+      scrollReady = true;
     });
 
     // Đổi trang / tải lại / tìm / lọc / sắp: nút "⋯" đang neo có thể đã bị gỡ
@@ -1431,6 +1451,7 @@ export class OlDataTable<T = any> implements OnInit {
     // tính lại dòng.
     const columns = this.userColumns();
     const labelColumn = columns[0] ?? null;
+    const rowLabel = this.rowLabel();
     const rowMenu = this.rowMenu();
     return rows.map((row, index) => {
       const own = keyOf(row);
@@ -1438,7 +1459,7 @@ export class OlDataTable<T = any> implements OnInit {
       const values: Record<string, unknown> = {};
       for (const column of columns) values[column.key] = columnValue(row, column);
       const number = offset + index + 1;
-      const labelValue = labelColumn ? columnValue(row, labelColumn) : null;
+      const labelValue = rowLabel?.(row) || (labelColumn ? columnValue(row, labelColumn) : null);
       return {
         row,
         key,
@@ -1898,10 +1919,12 @@ export class OlDataTable<T = any> implements OnInit {
     }
     if (this.pendingExportAll) return this.pendingExportAll;
     this.exporting.set(true);
+    // Chụp cột lúc bấm: app đổi cột trong lúc chờ thì dòng cũ không ghép vào cột mới.
+    const columns = this.exportColumns();
     const run = this.loadAllRows()
       .then(
         (rows) => {
-          if (!this.destroyed) this.emitExport('all', rows);
+          if (!this.destroyed) this.emitExport('all', rows, columns);
         },
         (error: unknown) => {
           if (!this.destroyed) this.announce('Không xuất được dữ liệu. Vui lòng thử lại.');
@@ -1916,8 +1939,8 @@ export class OlDataTable<T = any> implements OnInit {
     return run;
   }
 
-  private emitExport(scope: DataTableExportScope, rows: T[]): void {
-    const { headers, values } = buildExportTable(rows, this.exportColumns());
+  private emitExport(scope: DataTableExportScope, rows: T[], columns = this.exportColumns()): void {
+    const { headers, values } = buildExportTable(rows, columns);
     this.exportRequest.emit({ scope, rows, headers, values });
   }
 

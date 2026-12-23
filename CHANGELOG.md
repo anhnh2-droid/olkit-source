@@ -12,10 +12,15 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 ### Đã thêm
 
 - `ol-data-table [paginationUnit]`: đơn vị ở chân bảng, mặc định "bản ghi".
+- `ol-data-table [rowLabel]`: tên dòng cho bộ đọc màn hình, dùng khi cột đầu là mã.
 - `ol-modal [ariaLabel]`: tên cho bộ đọc màn hình khi tiêu đề tự vẽ trong thân.
 
 ### Đã sửa
 
+- **`ol-data-table` đổi trang vẫn đứng ở giữa danh sách.** Nay cuộn về dòng đầu
+  khi đổi trang, cỡ trang, từ khoá hoặc bộ lọc.
+- **`ol-data-table` xuất toàn bộ ghép sai cột** khi cột đổi trong lúc chờ. Nay
+  file theo cột lúc bấm xuất.
 - **`ol-pagination` giữ số trang cũ khi nơi dùng đặt `pageIndex` về 1.** Bấm
   sang trang 3 rồi đổi bộ lọc thì danh sách về trang 1 mà chân trang vẫn "Trang
   3". Nay theo giá trị vừa đổi. `ol-data-table` hết lỗi này theo.

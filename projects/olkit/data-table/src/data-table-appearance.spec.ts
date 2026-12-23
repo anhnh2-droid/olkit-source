@@ -16,12 +16,14 @@ import type { DataTableAppearance, DataTableColumn } from './data-table.types';
     [appearance]="look()"
     [paginationUnit]="unit()"
     [(pageIndex)]="page"
+    [rowLabel]="label()"
   />`,
 })
 class Host {
   readonly look = signal<DataTableAppearance>('default');
   readonly unit = signal('bản ghi');
   readonly page = signal(1);
+  readonly label = signal<((row: { id: number; name: string }) => string) | null>(null);
   readonly columns: DataTableColumn<{ id: number; name: string }>[] = [
     { key: 'name', label: 'Tên', sortKey: 'name' },
   ];
@@ -69,6 +71,32 @@ describe('OlDataTable — appearance', () => {
     expect(
       f.nativeElement.querySelector('ol-pagination [aria-current="page"]')?.textContent?.trim(),
     ).toBe('1');
+  });
+
+  it('đổi trang thì khung cuộn về dòng đầu; dòng đổi trong cùng trang thì giữ chỗ đang đọc', () => {
+    const f = TestBed.createComponent(Host);
+    f.detectChanges();
+    const scroller = f.nativeElement.querySelector('[data-ol-data-table-scroller]') as HTMLElement;
+    scroller.scrollTop = 500;
+    f.componentInstance.look.set('plain');
+    f.detectChanges();
+    expect(scroller.scrollTop).toBe(500);
+    f.componentInstance.page.set(2);
+    f.detectChanges();
+    expect(scroller.scrollTop).toBe(0);
+  });
+
+  it('`rowLabel` đặt tên dòng cho ô chọn; không truyền thì lấy cột đầu', () => {
+    const f = TestBed.createComponent(Host);
+    f.detectChanges();
+    const names = () =>
+      [...f.nativeElement.querySelectorAll('tbody input[type=checkbox]')].map(
+        (i) => (i as HTMLElement).getAttribute('aria-label') ?? '',
+      );
+    expect(names()[0]).toContain('Trường 0');
+    f.componentInstance.label.set((row) => `Mã ${row.id}`);
+    f.detectChanges();
+    expect(names()[0]).toContain('Mã 0');
   });
 
   it('bật kéo cột thì tiêu đề vẫn dính (không bị `relative` đè `sticky`)', () => {
