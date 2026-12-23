@@ -11,6 +11,9 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ### Đã sửa
 
+- **`ol-data-table [fitViewport]` sai chiều cao sau khi đổi cỡ cửa sổ.** Mở ở cỡ
+  điện thoại rồi phóng rộng (hoặc xoay máy tính bảng) thì bảng bị ngắn hay dài
+  quá trang tới khi tải lại. Nay tìm lại khối cuộn bao ngoài mỗi lần đo.
 - **Chân bảng `ol-pagination appearance="ghost"` mỗi thứ một cỡ.** Nút trang, dấu
   "…" và ô chọn số dòng nay cùng cao 36px, chữ 14px (cảm ứng 44px). Ô chọn số
   dòng dùng `ol-select` thay cho `<select>` gốc nên giống mọi ô chọn khác. Màn

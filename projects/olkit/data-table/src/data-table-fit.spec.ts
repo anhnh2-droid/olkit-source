@@ -200,3 +200,56 @@ describe('OlDataTable — bordered, cellOverflow, mật độ gọn', () => {
     );
   });
 });
+
+describe('fitViewport — đổi cỡ cửa sổ', () => {
+  @Component({
+    imports: [OlDataTable],
+    template: `
+      <main>
+        <ol-data-table
+          ariaLabel="Trường"
+          [columns]="columns"
+          [rows]="rows"
+          rowKey="id"
+          [paginated]="false"
+          [cardBreakpoint]="0"
+          [fitViewport]="true"
+        />
+      </main>
+    `,
+  })
+  class FitHost {
+    readonly rows = ROWS;
+    readonly columns: DataTableColumn<School>[] = [{ key: 'name', label: 'Tên trường' }];
+  }
+
+  const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+
+  it('khung bao ngoài thành khối cuộn sau khi mở trang (điện thoại → máy tính bảng) thì đo lại theo khối đó, và ngược lại', async () => {
+    const fixture = TestBed.createComponent(FitHost);
+    document.body.append(fixture.nativeElement);
+    const main = (fixture.nativeElement as HTMLElement).querySelector('main')!;
+    const box = () => main.querySelector<HTMLElement>('ol-data-table > div')!;
+    Object.defineProperty(main, 'clientHeight', { value: 555 });
+    const settle = async () => {
+      await fixture.whenStable();
+      await frame();
+      await frame();
+      await fixture.whenStable();
+    };
+
+    await settle();
+    expect(box().style.height).toBe(`${window.innerHeight}px`);
+
+    main.style.overflowY = 'auto';
+    window.dispatchEvent(new Event('resize'));
+    await settle();
+    expect(box().style.height).toBe('555px');
+
+    main.style.overflowY = '';
+    window.dispatchEvent(new Event('resize'));
+    await settle();
+    expect(box().style.height).toBe(`${window.innerHeight}px`);
+    fixture.nativeElement.remove();
+  });
+});
