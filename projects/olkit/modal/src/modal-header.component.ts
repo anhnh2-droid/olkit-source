@@ -39,7 +39,10 @@ import { OL_HEADER_SIZE_CLASSES, type OlHeaderSize } from '@edmicro/olkit/core';
       và mô tả component còn ghi "đường kẻ dưới" là quy ước chung ba overlay.
       CÒN NỢ sửa Figma cho khớp — đừng thêm lại khi đối chiếu thấy lệch.
     -->
-    <div class="flex justify-between gap-3 p-3" [class]="rowAlign()">
+    <div
+      class="flex justify-between gap-3 p-3 px-[var(--ol-overlay-padding,0.75rem)] py-[var(--ol-overlay-padding,0.75rem)]"
+      [class]="rowAlign()"
+    >
       @if (icon()) {
         <ol-icon-shape
           [icon]="icon()"

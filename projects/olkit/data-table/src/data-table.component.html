@@ -48,6 +48,7 @@
                 [class]="cell.thClass"
                 [style.top]="stickyTop()"
                 [attr.aria-sort]="cell.ariaSort"
+                (pointerenter)="onCellPointerEnter($event, true)"
               >
                 @if (cell.filterTemplate) {
                   <div [class]="headerFilterRowClass(cell)">
@@ -66,10 +67,18 @@
                 } @else {
                   <ng-container *ngTemplateOutlet="headerLabel; context: { $implicit: cell }" />
                 }
+                @if (columnsResizable()) {
+                  <span
+                    class="absolute inset-y-0 end-0 w-1.5 cursor-col-resize hover:bg-brand/40"
+                    data-ol-data-table-resizer
+                    (pointerdown)="onResizeStart($event, cell.column.key, cell.width)"
+                    (dblclick)="onResizeReset($event, cell.column.key)"
+                  ></span>
+                }
               </th>
             }
             @if (rowMenu()) {
-              <th scope="col" [class]="systemHeaderClass()" [style.top]="stickyTop()">
+              <th scope="col" [class]="stickyMenuHeaderClass()" [style.top]="stickyTop()">
                 <span class="sr-only">Thao tác</span>
               </th>
             }
@@ -139,22 +148,28 @@
                       (pointerenter)="onCellPointerEnter($event, cell.truncate)"
                     >
                       @if (cell.template) {
-                        <ng-container
-                          *ngTemplateOutlet="
-                            cell.template;
-                            context: {
-                              $implicit: view.row,
-                              value: view.values[cell.column.key],
-                              index: view.index,
-                              column: cell.column,
-                            }
-                          "
-                        />
+                        @let context =
+                          {
+                            $implicit: view.row,
+                            value: view.values[cell.column.key],
+                            index: view.index,
+                            column: cell.column,
+                          };
+                        <!-- Chỉ bọc khi cần cắt hai dòng: thêm khối vào ô thì "…" của ô mất tác dụng. -->
+                        @if (cell.column.maxLines === 2) {
+                          <div class="line-clamp-2">
+                            <ng-container *ngTemplateOutlet="cell.template; context: context" />
+                          </div>
+                        } @else {
+                          <ng-container *ngTemplateOutlet="cell.template; context: context" />
+                        }
                       } @else {
                         @let value = view.values[cell.column.key];
                         @if (isBlank(value)) {
                           <span class="text-fg-disabled" aria-hidden="true">–</span
                           ><span class="sr-only">Trống</span>
+                        } @else if (cell.column.maxLines === 2) {
+                          <span class="line-clamp-2">{{ value }}</span>
                         } @else {
                           {{ value }}
                         }
@@ -162,7 +177,7 @@
                     </td>
                   }
                   @if (rowMenu()) {
-                    <td [class]="menuCellClass" data-ol-no-row-click>
+                    <td [class]="stickyMenuCellClass()" data-ol-no-row-click>
                       @if (view.hasMenu) {
                         <button
                           type="button"
@@ -243,6 +258,7 @@
       role="region"
       aria-label="Thao tác hàng loạt"
       [class]="bulkBarClass()"
+      [style.bottom]="stickyBottom()"
       data-ol-data-table-bulk
     >
       <div [class]="bulkSummaryClass()">
@@ -256,7 +272,7 @@
           <ol-button
             class="ms-auto"
             color="ghost"
-            size="l"
+            [size]="bulkButtonSize()"
             [iconOnly]="true"
             ariaLabel="Bỏ chọn"
             (btnClick)="clearSelection()"
@@ -305,7 +321,7 @@
       [anchor]="menuState()?.anchor ?? null"
       [opener]="menuState()?.opener ?? null"
       [autoFocus]="menuState()?.autoFocus ?? false"
-      [touch]="touchTargets()"
+      [touch]="coarsePointer()"
       [ariaLabel]="menuAriaLabel()"
       (itemSelect)="onMenuItemSelect($event)"
       (closeRequest)="onMenuCloseRequest($event)"
@@ -316,6 +332,7 @@
     <div [class]="footerClass()" data-ol-data-table-footer>
       <ol-pagination
         [type]="paginationType()"
+        [appearance]="appearance() === 'plain' ? 'ghost' : 'outline'"
         [withDropdown]="true"
         [showText]="showPaginationText()"
         paginationUnit="bản ghi"
@@ -491,13 +508,13 @@
 
               @if (card.meta.length) {
                 <dl
-                  class="grid grid-cols-2 gap-x-4 gap-y-2.5 border-t border-default pt-3 @2xl:grid-cols-4"
+                  class="grid grid-cols-2 gap-x-4 gap-y-3 border-t border-default pt-3 @md:grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))]"
                   data-ol-data-table-card-meta
                 >
                   @for (cell of card.meta; track cell.column.key) {
                     <div class="min-w-0" [attr.data-key]="cell.column.key">
                       <dt class="text-xs text-body-subtle">{{ cell.column.label }}</dt>
-                      <dd class="mt-0.5 break-words text-sm font-medium text-body">
+                      <dd class="mt-0.5 break-words text-sm font-medium text-heading">
                         <ng-container
                           *ngTemplateOutlet="cardCell; context: { $implicit: cell, view: view }"
                         />

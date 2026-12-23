@@ -23,6 +23,8 @@
     [targetValue]="$any(pgState()['targetValue'])"
     [resetAfter]="$any(pgState()['resetAfter'])"
     [copiedText]="$any(pgState()['copiedText'])"
+    [text]="$any(pgState()['text'])"
+    [failedText]="$any(pgState()['failedText'])"
   />
 </app-doc-playground>
 
@@ -71,7 +73,8 @@
     </div>
     <p class="text-xs text-body leading-relaxed">
       <code class="font-mono">navigator.clipboard</code> chỉ chạy trong ngữ cảnh bảo mật (HTTPS hoặc
-      localhost). Ngoài ngữ cảnh đó nút không báo lỗi mà chỉ im lặng không làm gì.
+      localhost). Ngoài ngữ cảnh đó nút chuyển sang trạng thái hỏng và báo
+      <code class="font-mono">failedText</code>.
     </p>
   </div>
 </div>
@@ -83,6 +86,18 @@
   [tsCode]="basicTs"
 >
   <ol-clipboard [targetValue]="installCommand" />
+</app-doc-example>
+
+<app-doc-example
+  title="Kèm giá trị"
+  description="Truyền text thì giá trị và biểu tượng là một nút: nền ôm cả hai, bấm vào chữ cũng chép."
+  [htmlCode]="textHtml"
+>
+  <ol-clipboard
+    class="text-sm text-body"
+    text="thpt-chuvanan.edu.vn"
+    targetValue="thpt-chuvanan.edu.vn"
+  />
 </app-doc-example>
 
 <app-doc-example

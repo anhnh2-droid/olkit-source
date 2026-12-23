@@ -328,7 +328,7 @@
       -->
       <div
         #panel
-        class="absolute z-dropdown overflow-hidden rounded-md border border-default-medium bg-neutral-primary-medium shadow-lg flex flex-col max-h-[var(--ol-overlay-max-height,24rem)]"
+        class="ol-pop absolute z-dropdown overflow-hidden rounded-md border border-default-medium bg-neutral-primary-medium shadow-lg flex flex-col max-h-[var(--ol-overlay-max-height,24rem)]"
         [class.w-full]="matchTriggerWidth()"
         [class]="menuClass()"
       >
@@ -380,7 +380,7 @@
           [id]="listboxId()"
           [attr.aria-multiselectable]="multiple() ? 'true' : null"
           (scroll)="onPanelScroll($event)"
-          class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden p-2"
+          class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden p-1"
         >
           <!--
             Bốn trạng thái của danh sách lấy từ máy chủ (Figma `ol-dropdown`
@@ -433,21 +433,16 @@
                 <div
                   role="presentation"
                   (mousedown)="$event.preventDefault()"
-                  class="px-2.5 pt-2 pb-0 text-2xs font-semibold uppercase tracking-wide text-body-subtle"
+                  class="px-2 pt-2 pb-0 text-2xs font-semibold uppercase tracking-wide text-body-subtle"
                 >
                   {{ row.label }}
                 </div>
               } @else {
                 <!--
-                `rounded-sm` (6px) chứ không `rounded-md` (12px): Figma vẽ
-                `ol-autocomplete-item` bo **8px**, mà thang token của lib không
-                có bậc 8 (xs 4 · sm 6 · md/base 12 · lg 16). Lấy bậc GẦN NHẤT
-                thay vì viết `rounded-[8px]` — giá trị thô nằm ngoài hệ token
-                thì đổi theme không theo được.
-
-                `ol-dropdown-item` cũng đã chốt `rounded-sm` cho mục menu, nên
-                đây còn là giữ nhất quán trong lib.
-              -->
+                  Hình học theo Select của ReUI/shadcn: đệm khung 4px, dòng 28px,
+                  bo 8px (`rounded`, đồng tâm với khung bo 12px), cảm ứng 44px.
+                  Cùng số đo với `ol-dropdown-item`.
+                -->
                 <!--
                   `min-w-0` cho phép hàng CO lại, điều kiện cần để `truncate`
                   của người dùng chạy. Nhưng nó KHÔNG tự chặn tràn: đo bằng cách
@@ -466,28 +461,30 @@
                   dropdown. Lối listbox chuẩn; đa chọn (panel còn mở) cũng
                   cần y như vậy.
                 -->
+                <!--
+                  Trạng thái theo ReUI/shadcn: MỘT nền tô duy nhất, chạy theo
+                  chuột hoặc phím; mục đang chọn chỉ có dấu ✓. Trước đây nền
+                  phím và nền `hover:` là hai thứ riêng nên rê chuột thấy hai
+                  dòng cùng tô, và Enter chọn dòng không nằm dưới con trỏ.
+                  `mousemove` chứ không `mouseenter`: phím ↓ làm danh sách cuộn
+                  dưới con trỏ đứng yên thì không được cướp đánh dấu. Không
+                  `transition`: nền phải theo kịp tay, không để lại vệt.
+                -->
                 <div
                   role="option"
                   [id]="optionId(row.index)"
                   [attr.data-option-index]="row.index"
                   [attr.aria-selected]="isSelected(row.item)"
                   [attr.aria-disabled]="row.item?.disabled ? 'true' : null"
+                  (mousemove)="highlight(row.index)"
                   (mousedown)="$event.preventDefault()"
                   (click)="selectItem(row.item); $event.stopPropagation()"
                   [style.height.px]="virtualScroll() ? itemHeight() : null"
-                  class="flex min-w-0 items-center gap-2 rounded-sm px-3 py-2 text-sm transition-colors"
+                  class="flex min-w-0 items-center gap-2 rounded px-2 py-1 text-sm pointer-coarse:min-h-11"
                   [class.cursor-pointer]="!row.item?.disabled"
                   [class.cursor-not-allowed]="row.item?.disabled"
-                  [class.bg-neutral-tertiary-medium]="
-                    activeIndex() === row.index && !row.item?.disabled
-                  "
-                  [class.hover:bg-neutral-tertiary-medium]="
-                    !row.item?.disabled && activeIndex() !== row.index
-                  "
-                  [class.text-heading]="isSelected(row.item) || activeIndex() === row.index"
-                  [class.hover:text-heading]="!row.item?.disabled"
-                  [class.font-medium]="isSelected(row.item)"
-                  [class.text-body]="!isSelected(row.item) && activeIndex() !== row.index"
+                  [class.bg-menu-highlight]="activeIndex() === row.index && !row.item?.disabled"
+                  [class.text-heading]="!row.item?.disabled"
                   [class.text-fg-disabled]="row.item?.disabled"
                 >
                   @if (optionTemplate) {
@@ -515,7 +512,7 @@
                     <span class="min-w-0 flex-1 truncate">{{ row.label }}</span>
                   }
                   @if (isSelected(row.item)) {
-                    <ol-icon name="check" size="sm" class="shrink-0 text-fg-brand" />
+                    <ol-icon name="check" size="sm" class="shrink-0" />
                   }
                 </div>
               }

@@ -120,7 +120,13 @@ describe('nút chỉ-icon có tên đọc được', () => {
       expect(f.componentInstance.copiedText()).toBe('Đã sao chép');
 
       f.componentRef.setInput('copiedText', 'Xong rồi');
-      f.componentInstance.copied.set(true);
+      f.componentRef.setInput('targetValue', 'mã');
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: { writeText: () => Promise.resolve() },
+      });
+      (f.nativeElement as HTMLElement).querySelector('button')!.click();
+      await f.whenStable();
       f.detectChanges();
 
       const el = f.nativeElement as HTMLElement;

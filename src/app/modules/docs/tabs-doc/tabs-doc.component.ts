@@ -457,7 +457,7 @@ export class NavItemStatesExampleComponent {
   readonly tabsProperties: DocApiProperty[] = [
     {
       name: 'variant',
-      type: "'default' | 'underline' | 'border-bottom' | 'pills' | 'button' | 'boxed' | 'button-group' | 'vertical' | 'vertical-pills' | 'vertical-list'",
+      type: "'default' | 'underline' | 'border-bottom' | 'pills' | 'button' | 'boxed' | 'button-group' | 'segmented' | 'vertical' | 'vertical-pills' | 'vertical-list'",
       default: "'default'",
       description:
         'Biến thể kiểu thanh tab theo Figma (Default, Border bottom, Pills, Button, Button group, Vertical pills, Vertical with list item).',

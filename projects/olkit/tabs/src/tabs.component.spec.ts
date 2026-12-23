@@ -184,4 +184,28 @@ describe('OlTabs — bí danh activeTab phải có tác dụng', () => {
     expect(() => currentIndexOf({ activeTab: 'khong-he-co' })).not.toThrow();
     expect(currentIndexOf({ activeTab: 'khong-he-co' })).toBe(0);
   });
+
+  it('variant="segmented" vẽ thanh pill nền xám và tab đang chọn nền trắng nổi', () => {
+    @Component({
+      standalone: true,
+      imports: [OlTabs, OlTabItem],
+      template: `
+        <ol-tabs variant="segmented" size="sm">
+          <ol-tab-item tabId="a" label="Tổng quan">A</ol-tab-item>
+          <ol-tab-item tabId="b" label="Giáo viên">B</ol-tab-item>
+        </ol-tabs>
+      `,
+    })
+    class SegmentedHost {}
+
+    const f = TestBed.createComponent(SegmentedHost);
+    f.detectChanges();
+    const el: HTMLElement = f.nativeElement;
+    const track = el.querySelector('[role="tablist"]')?.parentElement;
+    expect(track?.className).toContain('bg-neutral-secondary-medium');
+    expect(track?.className).toContain('rounded-full');
+    const active = el.querySelector('[role="tab"][aria-selected="true"]');
+    expect(active?.className).toContain('bg-neutral-primary');
+    expect(active?.className).toContain('rounded-full');
+  });
 });

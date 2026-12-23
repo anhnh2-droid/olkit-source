@@ -1,7 +1,12 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
-import { OlDataTable, fitViewportHeight } from './data-table.component';
+import {
+  OlDataTable,
+  fitViewportHeight,
+  fitScroller,
+  measureFitArea,
+} from './data-table.component';
 import type { DataTableColumn, DataTableDensity } from './data-table.types';
 
 interface School {
@@ -76,6 +81,43 @@ describe('fitViewportHeight — khung bảng chạm đáy khung nhìn', () => {
 
   it('làm tròn lên phần bị chiếm — đỉnh lẻ px không làm trang lòi 1px cuộn', () => {
     expect(fitViewportHeight(232.6, 17, desktop, 768, 360)).toBe(650);
+  });
+});
+
+describe('measureFitArea — bảng trong khối cuộn riêng', () => {
+  it('đo theo khối cuộn, cộng đệm và phần tử phía sau, bỏ qua khoảng trống', () => {
+    const main = document.createElement('main');
+    main.style.overflowY = 'auto';
+    main.innerHTML =
+      '<section style="padding-bottom: 8px"><div id="box"></div><p id="after"></p></section>';
+    document.body.append(main);
+    const box = main.querySelector<HTMLElement>('#box')!;
+    const at = (el: Element, top: number, height: number) =>
+      (el.getBoundingClientRect = () => new DOMRect(0, top, 100, height));
+    at(main, 10, 880);
+    at(box, 60, 300);
+    at(main.querySelector('#after')!, 370, 20);
+    // Khối cha giãn hết khối cuộn: 480px trống bên dưới KHÔNG tính vào `below`.
+    at(main.querySelector('section')!, 10, 880);
+    Object.defineProperty(main, 'clientHeight', { value: 880 });
+    expect(fitScroller(box)).toBe(main);
+    expect(measureFitArea(box, main)).toEqual({ top: 50, below: 38, height: 880 });
+    main.remove();
+  });
+});
+
+describe('fitScroller — bỏ qua khối chỉ cuộn ngang', () => {
+  it('khối cao theo nội dung không phải khối cuộn dọc', () => {
+    const wrap = document.createElement('div');
+    // Trình duyệt tính `overflow-x: auto` thành `overflow-y: auto`; jsdom thì không.
+    wrap.style.overflowY = 'auto';
+    wrap.innerHTML = '<div id="box" style="min-height: 10px"></div>';
+    document.body.append(wrap);
+    const box = wrap.querySelector<HTMLElement>('#box')!;
+    Object.defineProperty(wrap, 'clientHeight', { get: () => parseFloat(box.style.minHeight) });
+    expect(fitScroller(box)).toBeNull();
+    expect(box.style.minHeight).toBe('10px');
+    wrap.remove();
   });
 });
 

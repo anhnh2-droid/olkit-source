@@ -110,6 +110,24 @@ function joinButtonClasses(classes: string[]): string {
         width: 20px;
         height: 20px;
       }
+      /* Trên màn hình cảm ứng, nút gọn (xs 32px / sm 36px) giữ bề mặt gọn
+         nhưng mở rộng vùng chạm vô hình đạt 44px (Apple HIG) mà không đổi layout. */
+      @media (pointer: coarse) {
+        button.h-8,
+        button.h-9 {
+          position: relative;
+        }
+        button.h-8::after {
+          content: '';
+          position: absolute;
+          inset: -6px;
+        }
+        button.h-9::after {
+          content: '';
+          position: absolute;
+          inset: -5px;
+        }
+      }
     `,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -119,6 +137,7 @@ function joinButtonClasses(classes: string[]): string {
 })
 export class OlButton {
   readonly color = input<ButtonColor>('brand');
+  readonly focusColor = input<ButtonColor | null>(null);
   readonly size = input<ButtonSize>('base');
   readonly pill = input<boolean>(false);
   readonly outline = input<boolean>(false);
@@ -170,6 +189,69 @@ export class OlButton {
    * `mouseenter` không nổi bọt. Xem `tooltip-nested.spec.ts`.
    */
   readonly tooltipText = computed(() => (this.iconOnly() ? this.ariaLabel() : ''));
+
+  readonly focusRingClass = computed(() => {
+    const configuredColor = this.focusColor();
+    const color = configuredColor ?? this.color();
+
+    if (configuredColor === null) {
+      if (this.outline()) {
+        switch (color) {
+          case 'green':
+          case 'success':
+            return 'focus:ring-success-subtle';
+          case 'red':
+          case 'danger':
+            return 'focus:ring-danger-subtle';
+          case 'yellow':
+          case 'warning':
+            return 'focus:ring-warning-subtle';
+          case 'dark':
+            return 'focus:ring-gray-400';
+          default:
+            return 'focus:ring-brand-subtle';
+        }
+      }
+
+      switch (color) {
+        case 'green':
+        case 'success':
+          return 'focus:ring-success-subtle';
+        case 'red':
+        case 'danger':
+          return 'focus:ring-danger-subtle';
+        case 'yellow':
+        case 'warning':
+          return 'focus:ring-warning-subtle';
+        case 'dark':
+          return 'focus:ring-border';
+        case 'ghost':
+        case 'light':
+          return 'focus:ring-border-light';
+        default:
+          return 'focus:ring-brand-subtle';
+      }
+    }
+
+    switch (color) {
+      case 'green':
+      case 'success':
+        return 'focus:ring-success';
+      case 'red':
+      case 'danger':
+        return 'focus:ring-danger';
+      case 'yellow':
+      case 'warning':
+        return 'focus:ring-fg-warning';
+      case 'dark':
+        return 'focus:ring-border';
+      case 'ghost':
+      case 'light':
+        return 'focus:ring-gray-400';
+      default:
+        return 'focus:ring-brand';
+    }
+  });
 
   readonly btnClick = output<MouseEvent>();
 
@@ -321,7 +403,6 @@ export class OlButton {
             // success — BUG-005 mục 6 dặn rà đúng chỗ này.
             'dark:hover:text-fg-black',
             'active:bg-success-strong',
-            'focus:ring-success-subtle',
           );
           break;
         case 'red':
@@ -333,7 +414,6 @@ export class OlButton {
             'hover:bg-danger',
             'hover:text-white',
             'active:bg-danger-strong',
-            'focus:ring-danger-subtle',
           );
           break;
         case 'yellow':
@@ -345,7 +425,6 @@ export class OlButton {
             'hover:bg-warning-strong',
             'hover:text-black',
             'active:bg-warning-strongest',
-            'focus:ring-warning-subtle',
           );
           break;
         case 'dark':
@@ -355,7 +434,6 @@ export class OlButton {
             'border-gray-800',
             'hover:bg-dark',
             'hover:text-white',
-            'focus:ring-gray-400',
             // `dark:border-gray-600` và `dark:hover:bg-gray-700` đã bỏ: đo ra
             // #000000, tức Tailwind KHÔNG sinh CSS cho chúng — nó chỉ emit
             // class xuất hiện dạng chữ trong mã, mà hai cái này chỉ có sau
@@ -380,7 +458,6 @@ export class OlButton {
             'border-default',
             'hover:bg-neutral-secondary',
             'active:bg-neutral-tertiary',
-            'focus:ring-brand-subtle',
             // Bốn class `dark:*` bậc số đã bỏ: token tự lo cả hai chế độ.
             // Đọc Figma `Color=Secondary` — nền `bg-neutral-secondary-medium`
             // (sáng #f9fafb / tối #1e2939), viền `border-default-medium`
@@ -401,7 +478,6 @@ export class OlButton {
             'hover:bg-brand',
             'hover:text-white',
             'active:bg-brand-strong',
-            'focus:ring-brand-subtle',
           );
           break;
       }
@@ -418,7 +494,6 @@ export class OlButton {
             'shadow-none',
             'hover:bg-neutral-secondary',
             'active:bg-neutral-tertiary',
-            'focus:ring-border-light',
           );
           break;
         case 'secondary':
@@ -434,7 +509,6 @@ export class OlButton {
             'hover:bg-neutral-tertiary',
             'hover:text-heading',
             'active:bg-neutral-tertiary',
-            'focus:ring-brand-subtle',
           );
           break;
         case 'tertiary':
@@ -447,7 +521,6 @@ export class OlButton {
             'hover:bg-neutral-secondary',
             'hover:text-heading',
             'active:bg-neutral-tertiary',
-            'focus:ring-brand-subtle',
           );
           break;
         // `light` NAY CÓ trong Figma: đã vẽ thêm 75 biến thể `Color=Light`
@@ -462,7 +535,6 @@ export class OlButton {
             'border-transparent',
             'hover:bg-neutral-quaternary',
             'active:bg-gray-300',
-            'focus:ring-border-light',
             'dark:bg-dark',
             'dark:text-white',
             // #364153 ở dark = `bg-neutral-quaternary`, đo bằng getComputedStyle.
@@ -479,7 +551,6 @@ export class OlButton {
             'border-transparent',
             'hover:bg-dark-strong',
             'active:bg-dark-strong',
-            'focus:ring-border',
           );
           break;
         case 'green':
@@ -496,7 +567,6 @@ export class OlButton {
             'border-transparent',
             'hover:bg-success-strong',
             'active:bg-success-strong',
-            'focus:ring-success-subtle',
           );
           break;
         case 'red':
@@ -509,7 +579,6 @@ export class OlButton {
             'border-transparent',
             'hover:bg-danger-strong',
             'active:bg-danger-strong',
-            'focus:ring-danger-subtle',
           );
           break;
         case 'yellow':
@@ -523,7 +592,6 @@ export class OlButton {
             'border-transparent',
             'hover:bg-warning-strongest',
             'active:bg-warning-strongest',
-            'focus:ring-warning-subtle',
           );
           break;
         case 'brand':
@@ -537,12 +605,12 @@ export class OlButton {
             'border-transparent',
             'hover:bg-brand-strong',
             'active:bg-brand-strong',
-            'focus:ring-brand-subtle',
           );
           break;
       }
     }
 
+    classes.push(this.focusRingClass());
     return joinButtonClasses(classes);
   });
 

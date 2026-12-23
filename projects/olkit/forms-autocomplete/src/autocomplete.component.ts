@@ -674,6 +674,11 @@ export class OlAutocomplete implements ControlValueAccessor {
     }
   }
 
+  /** Chuột rê tới mục nào thì đánh dấu mục đó, dùng chung một nền với bàn phím. */
+  protected highlight(i: number): void {
+    if (this.activeIndex() !== i && !this.filteredOptions()[i]?.disabled) this.activeIndex.set(i);
+  }
+
   onKeyDown(event: KeyboardEvent): void {
     if (this.disabled() || this.readonly()) return;
     const list = this.filteredOptions();

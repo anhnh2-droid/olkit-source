@@ -11,6 +11,9 @@ export type DataTableMode = 'server' | 'client';
 /** Bảng / Gọn / Thẻ / Lưới. */
 export type DataTableView = 'table' | 'compact' | 'card' | 'grid';
 
+/** Vẻ ngoài của bảng — xem input `appearance`. */
+export type DataTableAppearance = 'default' | 'plain';
+
 /** Rộng / Vừa / Gọn — chiều cao hàng 56 / 48 / 40px. */
 export type DataTableDensity = 'comfortable' | 'default' | 'compact';
 
@@ -61,6 +64,8 @@ export interface DataTableColumn<T = any> {
    * dòng cắt "…". Bỏ trống = theo bảng.
    */
   wrap?: boolean;
+  /** Cắt "…" sau 1 hoặc 2 dòng. Thắng `wrap`. */
+  maxLines?: 1 | 2;
 }
 
 export interface DataTableMenuItem {
