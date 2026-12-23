@@ -14,10 +14,14 @@ import type { DataTableAppearance, DataTableColumn } from './data-table.types';
     [selectable]="true"
     [columnsResizable]="true"
     [appearance]="look()"
+    [paginationUnit]="unit()"
+    [(pageIndex)]="page"
   />`,
 })
 class Host {
   readonly look = signal<DataTableAppearance>('default');
+  readonly unit = signal('bản ghi');
+  readonly page = signal(1);
   readonly columns: DataTableColumn<{ id: number; name: string }>[] = [
     { key: 'name', label: 'Tên', sortKey: 'name' },
   ];
@@ -38,6 +42,33 @@ describe('OlDataTable — appearance', () => {
     expect(heads().length).toBeGreaterThan(1);
     expect(heads().some((h) => /uppercase|bg-brand-softer/.test(h.outerHTML))).toBe(false);
     expect(nav().className).not.toContain('-space-x-px');
+  });
+
+  it('chân bảng ghi đơn vị theo `paginationUnit`, và về trang 1 khi nơi dùng đặt lại `pageIndex`', () => {
+    const f = TestBed.createComponent(Host);
+    f.detectChanges();
+    const footer = () =>
+      (f.nativeElement.querySelector('ol-pagination') as HTMLElement).textContent!.replace(
+        /\s+/g,
+        ' ',
+      );
+    expect(footer()).toContain('bản ghi');
+    f.componentInstance.unit.set('trường');
+    f.detectChanges();
+    expect(footer()).toContain('trường');
+    expect(footer()).not.toContain('bản ghi');
+
+    const page3 = [...f.nativeElement.querySelectorAll('ol-pagination button')].find(
+      (b) => (b as HTMLElement).textContent!.trim() === '3',
+    ) as HTMLButtonElement;
+    page3.click();
+    f.detectChanges();
+    expect(f.componentInstance.page()).toBe(3);
+    f.componentInstance.page.set(1);
+    f.detectChanges();
+    expect(
+      f.nativeElement.querySelector('ol-pagination [aria-current="page"]')?.textContent?.trim(),
+    ).toBe('1');
   });
 
   it('bật kéo cột thì tiêu đề vẫn dính (không bị `relative` đè `sticky`)', () => {

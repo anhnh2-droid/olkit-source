@@ -3,9 +3,11 @@ import {
   Component,
   computed,
   input,
+  linkedSignal,
   output,
   model,
   signal,
+  type Signal,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -45,6 +47,12 @@ export type PaginationAppearance = 'outline' | 'ghost';
 
 /** @deprecated Dùng `PaginationType`. Nay hai kiểu đã trùng nhau hoàn toàn. */
 export type PaginationVariant = PaginationType;
+
+/** Số trang hợp lệ (nguyên, từ 1); giá trị rác trả `null`. */
+function toPage(value: unknown): number | null {
+  const page = Math.floor(Number(value));
+  return Number.isFinite(page) && page >= 1 ? page : null;
+}
 
 @Component({
   selector: 'ol-pagination',
@@ -190,20 +198,26 @@ export class OlPagination {
    * trong cách dùng bình thường. Đo /pagination: đặt `[currentPage]="5"` mà
    * trang vẫn ở 1, bí danh công khai nhưng vô dụng.
    *
-   * Nay so với MẶC ĐỊNH: cái nào khác 1 thì đó là ý người dùng. `goToPage`
-   * đặt cả hai nên sau lần bấm đầu chúng luôn bằng nhau, không có xung đột.
+   * Lần đầu so với MẶC ĐỊNH: cái nào khác 1 thì đó là ý người dùng. Sau đó
+   * theo cái VỪA ĐỔI. Nếu cứ so với 1 thì nơi dùng đặt `pageIndex` về 1 (đổi
+   * bộ lọc) sẽ rơi sang `currentPage` còn giữ trang đã bấm: danh sách đã về
+   * trang 1 mà chân trang vẫn "Trang 3".
    */
-  readonly effectivePageIndex = computed(() => {
-    const toPage = (v: unknown) => {
-      const n = Math.floor(Number(v));
-      return Number.isFinite(n) && n >= 1 ? n : null;
-    };
-    const idx = toPage(this.pageIndex());
-    const cur = toPage(this.currentPage());
-    if (idx !== null && idx !== 1) return idx;
-    if (cur !== null && cur !== 1) return cur;
-    return idx ?? cur ?? 1;
-  });
+  readonly effectivePageIndex: Signal<number> = linkedSignal<
+    { idx: number | null; cur: number | null },
+    number
+  >({
+    source: () => ({ idx: toPage(this.pageIndex()), cur: toPage(this.currentPage()) }),
+    computation: ({ idx, cur }, previous) => {
+      if (previous) {
+        if (idx !== null && idx !== previous.source.idx) return idx;
+        if (cur !== null && cur !== previous.source.cur) return cur;
+      }
+      if (idx !== null && idx !== 1) return idx;
+      if (cur !== null && cur !== 1 && !previous) return cur;
+      return previous?.value ?? idx ?? cur ?? 1;
+    },
+  }).asReadonly();
 
   /**
    * Luôn trả số nguyên trong [1, 5000].

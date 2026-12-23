@@ -9,8 +9,18 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ## Chưa phát hành
 
+### Đã thêm
+
+- `ol-data-table [paginationUnit]`: đơn vị ở chân bảng, mặc định "bản ghi".
+- `ol-modal [ariaLabel]`: tên cho bộ đọc màn hình khi tiêu đề tự vẽ trong thân.
+
 ### Đã sửa
 
+- **`ol-pagination` giữ số trang cũ khi nơi dùng đặt `pageIndex` về 1.** Bấm
+  sang trang 3 rồi đổi bộ lọc thì danh sách về trang 1 mà chân trang vẫn "Trang
+  3". Nay theo giá trị vừa đổi. `ol-data-table` hết lỗi này theo.
+- **`ol-alert-dialog` có tên "Hộp thoại" với bộ đọc màn hình.** Nay đọc đúng
+  `heading`. Hộp bị huỷ khi đang mở cũng không còn nuốt phím Esc của lớp dưới.
 - **`ol-data-table [fitViewport]` sai chiều cao sau khi đổi cỡ cửa sổ.** Mở ở cỡ
   điện thoại rồi phóng rộng (hoặc xoay máy tính bảng) thì bảng bị ngắn hay dài
   quá trang tới khi tải lại. Nay tìm lại khối cuộn bao ngoài mỗi lần đo.

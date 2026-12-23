@@ -483,6 +483,8 @@ export class OlDataTable<T = any> implements OnInit {
   readonly pageIndex = model<number>(1);
   readonly pageSize = model<number>(20);
   readonly pageSizeOptions = input<number[]>([20, 50, 100]);
+  /** Đơn vị ở chân bảng: "Hiển thị 1 - 20 trong 120 trường". */
+  readonly paginationUnit = input<string>('bản ghi');
   /** `false` = không có chân trang. */
   readonly paginated = input<boolean>(true);
 

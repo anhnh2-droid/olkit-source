@@ -1097,6 +1097,13 @@ export class ModalPlacementDemoComponent {
         'Tiêu đề của phần đầu mặc định. Lắp <ol-modal-header> vào thì phần đầu mặc định tự tắt — không cần đặt title="".',
     },
     {
+      name: 'ariaLabel',
+      type: 'string',
+      default: "''",
+      description:
+        'Tên cho bộ đọc màn hình khi tiêu đề do bạn tự vẽ trong thân. Trống thì lấy title.',
+    },
+    {
       name: 'icon',
       type: 'string',
       default: "''",
