@@ -926,6 +926,12 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       description: 'Các lựa chọn cỡ trang ở chân bảng.',
     },
     {
+      name: 'paginationUnit',
+      type: 'string',
+      default: "'bản ghi'",
+      description: 'Đơn vị ở chân bảng, ví dụ "Hiển thị 1 - 20 trong 120 trường".',
+    },
+    {
       name: 'paginated',
       type: 'boolean',
       default: 'true',

@@ -79,4 +79,43 @@ describe('OlPagination — withDropdown', () => {
     await render({ type: 'with-dropdown', withDropdown: true, showSizeChanger: true });
     expect(el.querySelectorAll('select[aria-label="Số dòng mỗi trang"]')).toHaveLength(1);
   });
+
+  describe('appearance="ghost" (chân bảng quản trị)', () => {
+    const combobox = () => el.querySelector<HTMLElement>('ol-select [role="combobox"]');
+
+    it('ô chọn cỡ trang là `ol-select` như mọi ô chọn khác, không phải `<select>` gốc', async () => {
+      await render({ appearance: 'ghost', withDropdown: true, total: 500, pageSize: 50 });
+      expect(sizeSelect()).toBeNull();
+      expect(combobox()!.getAttribute('aria-label')).toBe('Số dòng mỗi trang');
+      expect(combobox()!.textContent).toContain('50 mỗi trang');
+    });
+
+    it('nút trang và ô chọn cùng cao 36px', async () => {
+      await render({ appearance: 'ghost', withDropdown: true, total: 500, pageSize: 50 });
+      expect(combobox()!.classList).toContain('min-h-9');
+      const buttons = [...el.querySelectorAll('nav button')];
+      expect(buttons.length).toBeGreaterThan(3);
+      for (const b of buttons) {
+        expect(b.classList).toContain('h-9');
+        expect(b.classList).toContain('min-w-9');
+      }
+    });
+
+    it('chọn cỡ trang khác: cập nhật pageSize, về trang 1', async () => {
+      const emitted: number[] = [];
+      f.componentInstance.pageChange.subscribe((p) => emitted.push(p));
+      await render({ appearance: 'ghost', withDropdown: true, total: 500, pageIndex: 4 });
+      expect(emitted).toEqual([]);
+      combobox()!.click();
+      await render({});
+      const option = [...document.querySelectorAll<HTMLElement>('[role="option"]')].find((o) =>
+        o.textContent?.includes('50 mỗi trang'),
+      )!;
+      option.click();
+      await render({});
+      expect(f.componentInstance.pageSize()).toBe(50);
+      expect(f.componentInstance.effectivePageIndex()).toBe(1);
+      expect(emitted).toEqual([1]);
+    });
+  });
 });

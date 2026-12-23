@@ -10,7 +10,7 @@
       #panel
       [attr.role]="role()"
       aria-modal="true"
-      [attr.aria-label]="title() || 'Hộp thoại'"
+      [attr.aria-label]="ariaLabel() || title() || 'Hộp thoại'"
       tabindex="-1"
       class="ol-modal-panel relative w-full"
       [class]="sizeClasses()"

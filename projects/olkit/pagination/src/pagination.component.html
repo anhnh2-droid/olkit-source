@@ -1,12 +1,19 @@
 <div class="flex items-center justify-between gap-4 flex-wrap max-w-full">
   @if (showText()) {
-    <p class="text-xs font-normal text-body text-center whitespace-nowrap">
+    <p
+      class="font-normal text-body text-center whitespace-nowrap"
+      [class]="ghost() ? 'text-sm' : 'text-xs'"
+    >
       Hiển thị <span>{{ startRecord() }}</span> - <span>{{ endRecord() }}</span> trong
       <span>{{ total() }}</span>
       {{ paginationUnit() }}
     </p>
   }
-  <div class="flex items-center gap-4">
+  <!-- Màn hẹp hàng này xuống dòng riêng: giãn hết bề ngang, số trang sát trái, ô chọn sát phải. -->
+  <div
+    class="flex items-center gap-4"
+    [class]="ghost() ? 'max-lg:grow max-lg:justify-between' : ''"
+  >
     <!-- 1. Type = Default (Figma #1149:81851) -->
     @if (layoutType() === 'default') {
       <nav [class]="navClass()" aria-label="Phân trang">
@@ -31,7 +38,7 @@
             <span
               [class]="
                 ghost()
-                  ? 'px-2 text-xs text-body-subtle whitespace-nowrap'
+                  ? 'inline-flex h-9 min-w-9 items-center justify-center text-sm text-body-subtle whitespace-nowrap'
                   : 'relative inline-flex items-center justify-center px-3 h-9 text-sm text-fg-disabled bg-neutral-primary border border-default select-none whitespace-nowrap shrink-0'
               "
               aria-hidden="true"
@@ -97,7 +104,7 @@
         <span
           [class]="
             ghost()
-              ? 'px-2 text-xs text-body-subtle whitespace-nowrap'
+              ? 'inline-flex h-9 min-w-9 items-center justify-center text-sm text-body-subtle whitespace-nowrap'
               : 'relative inline-flex items-center justify-center px-4 h-9 text-sm font-medium text-body bg-neutral-primary border border-default select-none whitespace-nowrap shrink-0'
           "
         >
@@ -382,28 +389,38 @@
         `With dropdown` #1149:81895 là nơi nó xuất hiện đầu tiên). Viết MỘT chỗ ở
         đây thay vì chép vào từng type.
       -->
-      <div class="relative inline-flex items-center shrink-0">
-        <!-- `[ngModel]` — xem lý do ở ô chọn trang của Type `Dropdown & buttons`. -->
-        <select
-          [ngModel]="pageSize()"
-          (ngModelChange)="onPageSizeChange(+$event)"
-          aria-label="Số dòng mỗi trang"
-          [class]="
-            ghost()
-              ? 'appearance-none h-8 pl-2.5 pr-7 py-0 bg-neutral-primary border border-default rounded-base text-xs font-medium text-body cursor-pointer transition-colors hover:bg-neutral-secondary-soft focus:outline-hidden focus:ring-2 focus:ring-brand-subtle whitespace-nowrap pointer-coarse:h-11'
-              : 'appearance-none h-9 px-3.5 py-0 bg-neutral-tertiary border border-default rounded-md text-sm font-medium text-body pr-8 shadow-xs cursor-pointer focus:outline-hidden focus:ring-1 focus:ring-brand-subtle whitespace-nowrap'
-          "
-        >
-          @for (opt of pageSizeOptions(); track opt) {
-            <option [value]="opt">{{ opt }} mỗi trang</option>
-          }
-        </select>
-        <ol-icon
-          name="alt_arrow_down"
-          size="xs"
-          class="pointer-events-none absolute right-2.5 text-body"
+      @if (ghost()) {
+        <!-- Cùng `ol-select` với mọi ô chọn khác của trang, cao 36px như nút trang. -->
+        <ol-select
+          class="w-36! shrink-0"
+          size="sm"
+          ariaLabel="Số dòng mỗi trang"
+          [searchable]="false"
+          [clearable]="false"
+          [options]="pageSizeSelectOptions()"
+          [value]="pageSize()"
+          (valueChange)="onPageSizeChange(+$event)"
         />
-      </div>
+      } @else {
+        <div class="relative inline-flex items-center shrink-0">
+          <!-- `[ngModel]` — xem lý do ở ô chọn trang của Type `Dropdown & buttons`. -->
+          <select
+            [ngModel]="pageSize()"
+            (ngModelChange)="onPageSizeChange(+$event)"
+            aria-label="Số dòng mỗi trang"
+            class="appearance-none h-9 px-3.5 py-0 bg-neutral-tertiary border border-default rounded-md text-sm font-medium text-body pr-8 shadow-xs cursor-pointer focus:outline-hidden focus:ring-1 focus:ring-brand-subtle whitespace-nowrap"
+          >
+            @for (opt of pageSizeOptions(); track opt) {
+              <option [value]="opt">{{ opt }} mỗi trang</option>
+            }
+          </select>
+          <ol-icon
+            name="alt_arrow_down"
+            size="xs"
+            class="pointer-events-none absolute right-2.5 text-body"
+          />
+        </div>
+      }
     }
   </div>
 </div>

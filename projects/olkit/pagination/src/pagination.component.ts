@@ -3,13 +3,16 @@ import {
   Component,
   computed,
   input,
+  linkedSignal,
   output,
   model,
   signal,
+  type Signal,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { OlSelect } from '@edmicro/olkit/select';
 
 /**
  * Bố cục thanh phân trang (Figma `ol-pagination` #1149:81850).
@@ -45,10 +48,16 @@ export type PaginationAppearance = 'outline' | 'ghost';
 /** @deprecated Dùng `PaginationType`. Nay hai kiểu đã trùng nhau hoàn toàn. */
 export type PaginationVariant = PaginationType;
 
+/** Số trang hợp lệ (nguyên, từ 1); giá trị rác trả `null`. */
+function toPage(value: unknown): number | null {
+  const page = Math.floor(Number(value));
+  return Number.isFinite(page) && page >= 1 ? page : null;
+}
+
 @Component({
   selector: 'ol-pagination',
   standalone: true,
-  imports: [CommonModule, FormsModule, OlIcon],
+  imports: [CommonModule, FormsModule, OlIcon, OlSelect],
   templateUrl: './pagination.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -85,9 +94,9 @@ export class OlPagination {
       : 'inline-flex -space-x-px rounded-md shadow-xs isolate select-none',
   );
   protected readonly ghostButton =
-    'inline-flex h-8 min-w-8 shrink-0 cursor-pointer items-center justify-center rounded-base px-2 text-xs font-medium tabular-nums text-body transition-colors hover:bg-neutral-secondary-soft hover:text-heading focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-40 pointer-coarse:h-11 pointer-coarse:min-w-11';
+    'inline-flex h-9 min-w-9 shrink-0 cursor-pointer items-center justify-center rounded-base px-2 text-sm font-medium tabular-nums text-body transition-colors hover:bg-neutral-secondary-soft hover:text-heading focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-40 pointer-coarse:h-11 pointer-coarse:min-w-11';
   protected readonly ghostCurrent =
-    'inline-flex h-8 min-w-8 shrink-0 cursor-pointer items-center justify-center rounded-base bg-neutral-secondary-medium px-2 text-xs font-semibold tabular-nums text-heading focus-visible:outline-2 focus-visible:outline-brand pointer-coarse:h-11 pointer-coarse:min-w-11';
+    'inline-flex h-9 min-w-9 shrink-0 cursor-pointer items-center justify-center rounded-base bg-neutral-secondary-medium px-2 text-sm font-semibold tabular-nums text-heading focus-visible:outline-2 focus-visible:outline-brand pointer-coarse:h-11 pointer-coarse:min-w-11';
 
   /**
    * @deprecated Dùng `type`. Giữ cho mã ngoài đang gọi — sẽ bỏ ở bản major sau.
@@ -117,6 +126,9 @@ export class OlPagination {
   readonly currentPage = model<number>(1);
   readonly totalPagesInput = input<number | null>(null, { alias: 'totalPages' });
   readonly pageSizeOptions = input<number[]>([10, 20, 50, 100]);
+  protected readonly pageSizeSelectOptions = computed(() =>
+    this.pageSizeOptions().map((value) => ({ value, label: `${value} mỗi trang` })),
+  );
   readonly showText = input<boolean>(false);
   readonly paginationUnit = input<string>('');
   readonly text = input<string>('');
@@ -186,20 +198,26 @@ export class OlPagination {
    * trong cách dùng bình thường. Đo /pagination: đặt `[currentPage]="5"` mà
    * trang vẫn ở 1, bí danh công khai nhưng vô dụng.
    *
-   * Nay so với MẶC ĐỊNH: cái nào khác 1 thì đó là ý người dùng. `goToPage`
-   * đặt cả hai nên sau lần bấm đầu chúng luôn bằng nhau, không có xung đột.
+   * Lần đầu so với MẶC ĐỊNH: cái nào khác 1 thì đó là ý người dùng. Sau đó
+   * theo cái VỪA ĐỔI. Nếu cứ so với 1 thì nơi dùng đặt `pageIndex` về 1 (đổi
+   * bộ lọc) sẽ rơi sang `currentPage` còn giữ trang đã bấm: danh sách đã về
+   * trang 1 mà chân trang vẫn "Trang 3".
    */
-  readonly effectivePageIndex = computed(() => {
-    const toPage = (v: unknown) => {
-      const n = Math.floor(Number(v));
-      return Number.isFinite(n) && n >= 1 ? n : null;
-    };
-    const idx = toPage(this.pageIndex());
-    const cur = toPage(this.currentPage());
-    if (idx !== null && idx !== 1) return idx;
-    if (cur !== null && cur !== 1) return cur;
-    return idx ?? cur ?? 1;
-  });
+  readonly effectivePageIndex: Signal<number> = linkedSignal<
+    { idx: number | null; cur: number | null },
+    number
+  >({
+    source: () => ({ idx: toPage(this.pageIndex()), cur: toPage(this.currentPage()) }),
+    computation: ({ idx, cur }, previous) => {
+      if (previous) {
+        if (idx !== null && idx !== previous.source.idx) return idx;
+        if (cur !== null && cur !== previous.source.cur) return cur;
+      }
+      if (idx !== null && idx !== 1) return idx;
+      if (cur !== null && cur !== 1 && !previous) return cur;
+      return previous?.value ?? idx ?? cur ?? 1;
+    },
+  }).asReadonly();
 
   /**
    * Luôn trả số nguyên trong [1, 5000].
