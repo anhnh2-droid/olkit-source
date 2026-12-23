@@ -41,7 +41,7 @@ export type OlTooltipPosition = 'top' | 'bottom' | 'left' | 'right';
       [class]="tooltipClasses()"
       role="tooltip"
       [id]="tooltipId()"
-      animate.enter="tooltip-fade-enter"
+      [animate.enter]="instant() ? '' : 'tooltip-fade-enter'"
     >
       {{ content() }}
       @if (arrow()) {
@@ -52,6 +52,16 @@ export type OlTooltipPosition = 'top' | 'bottom' | 'left' | 'right';
   styles: [
     `
       @import './styles/animations.css';
+
+      /* Keyframe chứ không transition: hiệu ứng vào giữ opacity 1 (forwards). */
+      .tooltip-leave {
+        animation: tooltipLeave 100ms ease-in forwards;
+      }
+      @keyframes tooltipLeave {
+        to {
+          opacity: 0;
+        }
+      }
     `,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -65,6 +75,9 @@ export class OlTooltip {
 
   /** Tooltip ID for ARIA */
   readonly tooltipId = input<string>('');
+
+  /** Hiện ngay, không chạy hiệu ứng vào (thay chỗ tooltip vừa tắt). */
+  readonly instant = input<boolean>(false);
 
   /** Show arrow */
   readonly arrow = input<boolean>(true);
