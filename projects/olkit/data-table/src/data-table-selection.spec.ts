@@ -529,5 +529,40 @@ describe('OlDataTable — chọn nhiều', () => {
       expect(selectAllButton()!.querySelector('.sr-only')).toBeNull();
       expect(selectAllButton()!.textContent).toContain('Chọn tất cả 6');
     });
+
+    it('690px dùng chuột: một hàng, nút nhỏ, ✕ cuối thanh', async () => {
+      host.fetchAll.set(() => Promise.resolve(makeRows(6)));
+      await setContainerWidth(690);
+      rowCheckbox(0).click();
+      await render();
+      const [summary, actions] = [...bulkBar()!.children] as HTMLElement[];
+      expect(bulkBar()!.className).toContain('flex-nowrap');
+      expect(summary.classList.contains('contents')).toBe(true);
+      expect(summary.className).toContain('clear-selection]]:order-last');
+      expect(actions.className).toContain('flex-1');
+      expect(selectAllButton()!.className).toContain('h-9');
+    });
+
+    it('thanh dính đáy theo --ol-data-table-sticky-bottom (mặc định 0px)', async () => {
+      rowCheckbox(0).click();
+      await render();
+      expect(bulkBar()!.getAttribute('style') ?? '').toContain(
+        'var(--ol-data-table-sticky-bottom, 0px)',
+      );
+      expect(bulkBar()!.className).not.toContain('bottom-0');
+    });
+
+    it('690px cảm ứng: giữ hai hàng, nút to cho ngón tay', async () => {
+      (table() as unknown as { coarsePointer: { set(v: boolean): void } }).coarsePointer.set(true);
+      host.fetchAll.set(() => Promise.resolve(makeRows(6)));
+      await setContainerWidth(690);
+      rowCheckbox(0).click();
+      await render();
+      const [summary, actions] = [...bulkBar()!.children] as HTMLElement[];
+      expect(bulkBar()!.className).toContain('flex-wrap');
+      expect(summary.className).toContain('w-full');
+      expect(actions.className).toContain('w-full');
+      expect(selectAllButton()!.className).toContain('h-12');
+    });
   });
 });

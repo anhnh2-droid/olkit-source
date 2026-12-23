@@ -788,12 +788,44 @@ export class OlAppNav {
    * (ô cha) một trang trong nhánh.
    */
   barItemClasses(item: AppNavItem): string {
+    const tile = this.barTileClasses(this.isBarActive(item));
+    return item.disabled ? `${tile} opacity-40 pointer-events-none` : tile;
+  }
+
+  protected isBarActive(item: AppNavItem): boolean {
+    return this.isItemActive(item) || this.hasActiveChild(item);
+  }
+
+  /** Khung một ô thanh đáy, dùng chung cho mục trang và nút Menu. */
+  protected barTileClasses(active: boolean): string {
     const base =
-      'flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 py-2 transition-colors';
-    if (item.disabled) return `${base} opacity-40 pointer-events-none text-body-subtle`;
-    return this.isItemActive(item) || this.hasActiveChild(item)
-      ? `${base} text-fg-brand`
-      : `${base} text-body-subtle hover:text-heading`;
+      'group/tile flex min-w-0 flex-1 cursor-pointer select-none flex-col items-center justify-center gap-0.5 transition-colors duration-200 focus-visible:outline-none';
+    return active
+      ? `${base} font-semibold text-fg-brand`
+      : `${base} font-medium text-body-subtle hover:text-heading`;
+  }
+
+  /**
+   * Viên nền ôm icon: đang chọn thì nền màu thương hiệu nở ra từ giữa (lớp
+   * `before` co giãn, icon đứng yên), nhấn thì icon lún nhẹ.
+   */
+  protected barPillClasses(active: boolean): string {
+    return [
+      'relative isolate flex h-7 w-14 items-center justify-center rounded-full',
+      'transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-active/tile:scale-90 motion-reduce:transition-none',
+      'before:absolute before:inset-0 before:-z-10 before:rounded-full before:transition-[scale,opacity,background-color] before:duration-300 before:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:before:transition-none',
+      'group-focus-visible/tile:ring-2 group-focus-visible/tile:ring-brand/40',
+      active
+        ? 'before:scale-100 before:bg-brand-soft before:opacity-100'
+        : 'before:scale-x-50 before:bg-neutral-tertiary before:opacity-0 group-hover/tile:before:scale-100 group-hover/tile:before:opacity-100',
+    ].join(' ');
+  }
+
+  /** Một vạch của biểu tượng Menu; `openClasses` là tư thế khi khay mở (✕). */
+  protected menuLineClasses(openClasses: string): string {
+    const base =
+      'origin-center [transform-box:fill-box] transition-[translate,rotate,scale,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none';
+    return this.mobileMenuOpen() ? `${base} ${openClasses}` : base;
   }
 
   /** Một dòng trong khay mobile. */

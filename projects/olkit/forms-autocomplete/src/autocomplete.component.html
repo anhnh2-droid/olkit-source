@@ -193,7 +193,7 @@
       [id]="listboxId()"
       role="listbox"
       [attr.aria-label]="label() || 'Gợi ý'"
-      class="absolute z-dropdown bg-neutral-primary-medium border border-default-medium rounded-md shadow-lg max-h-[var(--ol-overlay-max-height,15rem)] overflow-y-auto overflow-x-hidden p-2 ol-pop"
+      class="absolute z-dropdown bg-neutral-primary-medium border border-default-medium rounded-md shadow-lg max-h-[var(--ol-overlay-max-height,15rem)] overflow-y-auto overflow-x-hidden p-1 ol-pop"
       [class.w-full]="matchTriggerWidth()"
       [class]="menuClass()"
     >
@@ -203,7 +203,7 @@
           @if (groupNameAt(idx); as groupName) {
             <div
               role="presentation"
-              class="px-3 pt-2 pb-1 text-xs font-semibold uppercase tracking-wide text-body-subtle"
+              class="px-2 pt-2 pb-1 text-xs font-semibold uppercase tracking-wide text-body-subtle"
             >
               {{ groupName }}
             </div>
@@ -213,10 +213,10 @@
             role="option"
             [attr.aria-selected]="isSelected(item)"
             [attr.aria-disabled]="item?.disabled ? 'true' : null"
+            (mousemove)="highlight(idx)"
             (click)="selectOption(item)"
-            class="flex items-center justify-between px-3 py-2 text-sm rounded-lg cursor-pointer transition-colors"
-            [class.bg-brand-softer]="isSelected(item) || activeIndex() === idx"
-            [class.hover:bg-neutral-tertiary-medium]="!isSelected(item) && activeIndex() !== idx"
+            class="flex items-center justify-between px-2 py-1 text-sm rounded cursor-pointer pointer-coarse:min-h-11"
+            [class.bg-menu-highlight]="activeIndex() === idx && !item?.disabled"
             [class.opacity-50]="item?.disabled"
             [class.cursor-not-allowed]="item?.disabled"
           >
@@ -239,9 +239,7 @@
                   />
                 }
                 <div class="truncate">
-                  <span class="font-medium text-heading block truncate">{{
-                    getItemLabel(item)
-                  }}</span>
+                  <span class="text-heading block truncate">{{ getItemLabel(item) }}</span>
                   @if (item?.subLabel) {
                     <span class="text-xs text-body-subtle block truncate">{{ item.subLabel }}</span>
                   }

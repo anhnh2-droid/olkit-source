@@ -63,10 +63,10 @@
     role="menu"
     [attr.aria-labelledby]="buttonId"
     [class]="
-      'z-dropdown absolute top-0 left-0 bg-neutral-primary rounded-md shadow-lg border border-default p-2 focus:outline-hidden ol-pop ' +
+      'z-dropdown absolute top-0 left-0 bg-neutral-primary rounded-md shadow-lg border border-default p-2 has-[ol-dropdown-item]:p-1 focus:outline-hidden ol-pop ' +
       (displayMode() === 'horizontal'
         ? 'flex flex-wrap items-center w-[40vw] min-w-96 gap-2'
-        : 'min-w-48 space-y-1.5') +
+        : 'min-w-48 space-y-1.5 has-[ol-dropdown-item]:space-y-0') +
       (menuClass() ? ' ' + menuClass() : '')
     "
     [class.hidden]="!isOpen()"
