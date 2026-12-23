@@ -10,6 +10,7 @@ import {
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
+import { OlSelect } from '@edmicro/olkit/select';
 
 /**
  * Bố cục thanh phân trang (Figma `ol-pagination` #1149:81850).
@@ -48,7 +49,7 @@ export type PaginationVariant = PaginationType;
 @Component({
   selector: 'ol-pagination',
   standalone: true,
-  imports: [CommonModule, FormsModule, OlIcon],
+  imports: [CommonModule, FormsModule, OlIcon, OlSelect],
   templateUrl: './pagination.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -85,9 +86,9 @@ export class OlPagination {
       : 'inline-flex -space-x-px rounded-md shadow-xs isolate select-none',
   );
   protected readonly ghostButton =
-    'inline-flex h-8 min-w-8 shrink-0 cursor-pointer items-center justify-center rounded-base px-2 text-xs font-medium tabular-nums text-body transition-colors hover:bg-neutral-secondary-soft hover:text-heading focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-40 pointer-coarse:h-11 pointer-coarse:min-w-11';
+    'inline-flex h-9 min-w-9 shrink-0 cursor-pointer items-center justify-center rounded-base px-2 text-sm font-medium tabular-nums text-body transition-colors hover:bg-neutral-secondary-soft hover:text-heading focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-40 pointer-coarse:h-11 pointer-coarse:min-w-11';
   protected readonly ghostCurrent =
-    'inline-flex h-8 min-w-8 shrink-0 cursor-pointer items-center justify-center rounded-base bg-neutral-secondary-medium px-2 text-xs font-semibold tabular-nums text-heading focus-visible:outline-2 focus-visible:outline-brand pointer-coarse:h-11 pointer-coarse:min-w-11';
+    'inline-flex h-9 min-w-9 shrink-0 cursor-pointer items-center justify-center rounded-base bg-neutral-secondary-medium px-2 text-sm font-semibold tabular-nums text-heading focus-visible:outline-2 focus-visible:outline-brand pointer-coarse:h-11 pointer-coarse:min-w-11';
 
   /**
    * @deprecated Dùng `type`. Giữ cho mã ngoài đang gọi — sẽ bỏ ở bản major sau.
@@ -117,6 +118,9 @@ export class OlPagination {
   readonly currentPage = model<number>(1);
   readonly totalPagesInput = input<number | null>(null, { alias: 'totalPages' });
   readonly pageSizeOptions = input<number[]>([10, 20, 50, 100]);
+  protected readonly pageSizeSelectOptions = computed(() =>
+    this.pageSizeOptions().map((value) => ({ value, label: `${value} mỗi trang` })),
+  );
   readonly showText = input<boolean>(false);
   readonly paginationUnit = input<string>('');
   readonly text = input<string>('');

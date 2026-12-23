@@ -11,6 +11,12 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ### Đã sửa
 
+- **Chân bảng `ol-pagination appearance="ghost"` mỗi thứ một cỡ.** Nút trang, dấu
+  "…" và ô chọn số dòng nay cùng cao 36px, chữ 14px (cảm ứng 44px). Ô chọn số
+  dòng dùng `ol-select` thay cho `<select>` gốc nên giống mọi ô chọn khác. Màn
+  hẹp: số trang sát trái, ô chọn sát phải. `appearance="outline"` giữ nguyên.
+- **Menu tài khoản của `ol-app-nav` sát nhau.** Mỗi dòng cao 36px, đường kẻ cách
+  chữ 4px và chạy hết bề ngang, icon cách chữ 10px.
 - **Thanh chọn nhiều của bảng: nút 48px và xếp hai hàng dù đang dùng chuột.**
   Bảng coi mọi khối hẹp hơn 768px là màn cảm ứng. Nay nút chỉ to (`'l'`) khi
   thiết bị cảm ứng (`pointer: coarse`); dùng chuột thì `'sm'`, thanh nằm một
