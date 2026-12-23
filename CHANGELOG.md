@@ -12,6 +12,8 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 ### Đã thêm
 
 - `ol-data-table [paginationUnit]`: đơn vị ở chân bảng, mặc định "bản ghi".
+- `ol-data-table [columnsResizable]`: nhớ bề rộng theo `storageKey`, kéo được bằng phím
+  ←/→, `resetPrefs()` trả về mặc định.
 - `ol-data-table [rowLabel]`: tên dòng cho bộ đọc màn hình, dùng khi cột đầu là mã.
 - `--ol-modal-body-gap`: khoảng cách từ tiêu đề và hàng nút tới nội dung `ol-modal`;
   không đặt thì như cũ.
@@ -19,6 +21,10 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ### Đã sửa
 
+- **`olTooltip` giật khi rê chuột nhanh**: mỗi lúc chỉ một tooltip, sang phần tử kế thì
+  hiện ngay thay cái cũ, rời đi thì mờ dần 100ms; tooltip không còn hứng chuột.
+- **Kéo mép cột của `ol-data-table` chạy lệch chuột** khi cột đứng sau cột co giãn, và
+  cột co giãn bị bóp mất khi kéo cột khác rộng ra.
 - **Thanh đáy của `ol-app-nav` không ô nào sáng** khi trang đang xem chỉ có trong
   khay. Nay nút Menu sáng.
 - **Nút của `ol-modal [mobileSheet]` dồn góc phải trên điện thoại.** Nay chia đều

@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { OlDataTable } from './data-table.component';
 import type { DataTableAppearance, DataTableColumn } from './data-table.types';
 
@@ -17,6 +17,7 @@ import type { DataTableAppearance, DataTableColumn } from './data-table.types';
     [paginationUnit]="unit()"
     [(pageIndex)]="page"
     [rowLabel]="label()"
+    storageKey="thu-keo-cot"
   />`,
 })
 class Host {
@@ -26,11 +27,18 @@ class Host {
   readonly label = signal<((row: { id: number; name: string }) => string) | null>(null);
   readonly columns: DataTableColumn<{ id: number; name: string }>[] = [
     { key: 'name', label: 'Tên', sortKey: 'name' },
+    { key: 'id', label: 'Mã', width: 100 },
+    { key: 'note', label: 'Ghi chú', width: 100, value: () => 'x' },
   ];
   readonly rows = Array.from({ length: 30 }, (_, i) => ({ id: i, name: `Trường ${i}` }));
 }
 
 describe('OlDataTable — appearance', () => {
+  afterEach(() => {
+    localStorage.clear();
+    vi.restoreAllMocks();
+  });
+
   it('`plain` bỏ in hoa ở tiêu đề và viền nút phân trang; `default` giữ nguyên', () => {
     const f = TestBed.createComponent(Host);
     f.detectChanges();
@@ -105,5 +113,67 @@ describe('OlDataTable — appearance', () => {
     const th = f.nativeElement.querySelector('th:has([data-ol-data-table-resizer])') as HTMLElement;
     expect(th.classList).toContain('sticky');
     expect(th.classList).not.toContain('relative');
+  });
+
+  describe('kéo mép cột', () => {
+    const KEY = 'ol-data-table:thu-keo-cot';
+    const open = () => {
+      vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
+        width: 200,
+      } as DOMRect);
+      const f = TestBed.createComponent(Host);
+      f.detectChanges();
+      const el = f.nativeElement as HTMLElement;
+      const handle = (i: number) =>
+        el.querySelectorAll<HTMLElement>('[data-ol-data-table-resizer]')[i];
+      const cols = () =>
+        [...el.querySelectorAll<HTMLElement>('col')].slice(1).map((c) => c.style.width);
+      const fire = (i: number, type: string, clientX: number) => {
+        handle(i).dispatchEvent(new MouseEvent(type, { clientX, button: 0, bubbles: true }));
+        TestBed.tick();
+        f.detectChanges();
+      };
+      return { f, el, handle, cols, fire };
+    };
+
+    it('kéo cột sau cột co giãn: chốt cột trước, cột cuối hút phần dư; thả mới lưu', () => {
+      const { cols, fire } = open();
+      expect(cols()).toEqual(['', '100px', '100px']);
+      fire(1, 'pointerdown', 500);
+      fire(1, 'pointermove', 560);
+      expect(cols()).toEqual(['200px', '260px', '']);
+      expect(localStorage.getItem(KEY)).toBeNull();
+      fire(1, 'pointerup', 560);
+      expect(JSON.parse(localStorage.getItem(KEY)!).columnWidths).toEqual({ name: 200, id: 260 });
+      // Đã thả thì di chuột không đổi nữa.
+      fire(1, 'pointermove', 900);
+      expect(cols()[1]).toBe('260px');
+    });
+
+    it('không hẹp hơn 64px; bấm đúp về mặc định; mở lại đọc bề rộng đã lưu; resetPrefs xoá', () => {
+      const first = open();
+      first.fire(0, 'pointerdown', 500);
+      first.fire(0, 'pointermove', 0);
+      first.fire(0, 'pointerup', 0);
+      expect(first.cols()[0]).toBe('64px');
+
+      const again = open();
+      expect(again.cols()[0]).toBe('64px');
+      again.fire(0, 'dblclick', 0);
+      expect(again.cols()[0]).toBe('');
+      again.f.debugElement.children[0].componentInstance.resetPrefs();
+      again.f.detectChanges();
+      expect(again.cols()).toEqual(['', '100px', '100px']);
+      expect(localStorage.getItem(KEY)).toBeNull();
+    });
+
+    it('phím ←/→ đổi bề rộng; cột cuối không có mép kéo; mép có tên', () => {
+      const { el, f, handle, cols } = open();
+      expect(el.querySelectorAll('[data-ol-data-table-resizer]')).toHaveLength(2);
+      expect(handle(0).getAttribute('aria-label')).toBe('Đổi bề rộng cột Tên');
+      handle(0).dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+      f.detectChanges();
+      expect(cols()[0]).toBe('216px');
+    });
   });
 });

@@ -9,6 +9,10 @@ export const DATA_TABLE_MENU_WIDTH = 52;
 /** Trần giãn cột cố định khi thừa chỗ — quá 1,4 lần bảng trông lỏng lẻo. */
 export const DATA_TABLE_MAX_SCALE = 1.4;
 
+/** Giới hạn bề rộng khi người dùng kéo mép cột. */
+export const DATA_TABLE_RESIZE_MIN = 64;
+export const DATA_TABLE_RESIZE_MAX = 1200;
+
 export interface DataTableColumnLayout<T> {
   /** Cột được vẽ, đúng thứ tự khai báo. */
   visible: DataTableColumn<T>[];
@@ -52,11 +56,17 @@ export function resolveUserColumns<T>(
  *
  * `containerWidth <= 0` nghĩa là chưa đo được (SSR, jsdom, chưa gắn vào DOM):
  * không ẩn gì, không giãn.
+ *
+ * `resized`: bề rộng người dùng kéo, dùng đúng số đó và không giãn. Nó không
+ * tham gia tự ẩn cột: kéo rộng một cột mà cột khác biến mất thì không ai hiểu,
+ * nên phần dư để khung bảng cuộn ngang. Mọi cột đều đã có bề rộng thì cột cuối
+ * co giãn, nếu không trình duyệt chia đều phần thừa và mép cột chạy lệch chuột.
  */
 export function computeColumnLayout<T>(
   columns: readonly DataTableColumn<T>[],
   containerWidth: number,
   fixedExtra = 0,
+  resized: Readonly<Record<string, number>> = {},
 ): DataTableColumnLayout<T> {
   const widthOf = (cols: readonly DataTableColumn<T>[]) =>
     cols.reduce((sum, c) => sum + baseWidthOf(c), fixedExtra);
@@ -99,10 +109,15 @@ export function computeColumnLayout<T>(
   const widths: Record<string, number | null> = {};
   let minWidth = fixedExtra;
   for (const c of visible) {
-    const w = c.width == null ? null : scale === 1 ? c.width : Math.floor(c.width * scale);
-    widths[c.key] = w;
-    minWidth += w ?? c.minWidth ?? DATA_TABLE_FLEX_MIN;
+    widths[c.key] =
+      resized[c.key] ??
+      (c.width == null ? null : scale === 1 ? c.width : Math.floor(c.width * scale));
   }
+  const last = visible.at(-1);
+  if (last && visible.some((c) => resized[c.key]) && visible.every((c) => widths[c.key] !== null)) {
+    widths[last.key] = null;
+  }
+  for (const c of visible) minWidth += widths[c.key] ?? baseWidthOf(c);
 
   const kept = new Set(visible);
   return {

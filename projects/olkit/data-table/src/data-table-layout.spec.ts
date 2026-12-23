@@ -17,6 +17,17 @@ const COLUMNS: DataTableColumn[] = [
 // Tổng: 240 + 100 + 160 + 140 + 200 = 840
 
 describe('computeColumnLayout', () => {
+  it('cột người dùng kéo rộng không làm cột khác tự ẩn; bảng rộng ra để cuộn ngang', () => {
+    const before = computeColumnLayout(COLUMNS, 5000);
+    const key = before.visible[0].key;
+    const r = computeColumnLayout(COLUMNS, 5000, 0, { [key]: 1200 });
+    expect(r.visible).toEqual(before.visible);
+    expect(r.widths[key]).toBe(1200);
+    const narrow = computeColumnLayout(COLUMNS, 1100, 0, { [key]: 1200 });
+    expect(narrow.visible).toEqual(computeColumnLayout(COLUMNS, 1100).visible);
+    expect(narrow.minWidth).toBeGreaterThan(1100);
+  });
+
   it('containerWidth 0 (chưa đo được): không ẩn, không giãn', () => {
     const r = computeColumnLayout(COLUMNS, 0, 52);
     expect(keys(r.visible)).toEqual(keys(COLUMNS));

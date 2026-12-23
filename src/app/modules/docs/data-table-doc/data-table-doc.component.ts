@@ -1052,7 +1052,8 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       name: 'columnsResizable',
       type: 'boolean',
       default: 'false',
-      description: 'Kéo mép tiêu đề để đổi bề rộng cột; bấm đúp trả về mặc định.',
+      description:
+        'Kéo mép tiêu đề (hoặc phím ←/→) để đổi bề rộng cột; bấm đúp trả về mặc định. Có `storageKey` thì nhớ cho lần sau.',
     },
     {
       name: 'cellOverflow',

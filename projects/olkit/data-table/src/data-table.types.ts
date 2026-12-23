@@ -120,6 +120,8 @@ export interface DataTablePrefs {
   hiddenColumns: string[];
   view: DataTableView;
   density: DataTableDensity;
+  /** Bề rộng (px) người dùng kéo, theo khoá cột (`columnsResizable`). */
+  columnWidths: Record<string, number>;
 }
 
 /** Điểm neo menu dòng theo toạ độ cửa sổ (chuột phải). */
