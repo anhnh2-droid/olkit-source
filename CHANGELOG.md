@@ -13,10 +13,14 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 - `ol-data-table [paginationUnit]`: đơn vị ở chân bảng, mặc định "bản ghi".
 - `ol-data-table [rowLabel]`: tên dòng cho bộ đọc màn hình, dùng khi cột đầu là mã.
+- `--ol-modal-body-gap`: khoảng cách từ tiêu đề và hàng nút tới nội dung `ol-modal`;
+  không đặt thì như cũ.
 - `ol-modal [ariaLabel]`: tên cho bộ đọc màn hình khi tiêu đề tự vẽ trong thân.
 
 ### Đã sửa
 
+- **Nút của `ol-modal [mobileSheet]` dồn góc phải trên điện thoại.** Nay chia đều
+  bề ngang như `ol-drawer-footer`.
 - **Thẻ của `ol-data-table` có dấu "-" đứng một mình** khi cột huy hiệu dùng
   template mà không có giá trị. Nay huy hiệu có `value()` rỗng thì ẩn.
 - **Hộp thoại mở từ menu tài khoản của `ol-app-nav` bị đóng ngay.** Bấm "Đăng
