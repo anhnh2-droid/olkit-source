@@ -239,6 +239,25 @@ describe('OlPagination — bí danh currentPage phải có tác dụng', () => {
     expect(pageIndexOf({ currentPage: 2 })).toBe(2);
   });
 
+  it('người dùng đã bấm trang 3, nơi dùng đặt pageIndex về 1 thì về trang 1', () => {
+    const f = TestBed.createComponent(OlPagination);
+    f.componentRef.setInput('total', 200);
+    f.detectChanges();
+    f.componentInstance.goToPage(3);
+    f.detectChanges();
+    expect(f.componentInstance.effectivePageIndex()).toBe(3);
+
+    f.componentRef.setInput('pageIndex', 1);
+    f.detectChanges();
+    expect(f.componentInstance.effectivePageIndex()).toBe(1);
+
+    f.componentInstance.goToPage(4);
+    f.detectChanges();
+    f.componentRef.setInput('currentPage', 1);
+    f.detectChanges();
+    expect(f.componentInstance.effectivePageIndex()).toBe(1);
+  });
+
   it('goToPage đặt cả hai nên không có xung đột', () => {
     expect(pageIndexOf({ pageIndex: 4, currentPage: 4 })).toBe(4);
   });

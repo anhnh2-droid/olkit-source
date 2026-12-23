@@ -483,6 +483,8 @@ export class OlDataTable<T = any> implements OnInit {
   readonly pageIndex = model<number>(1);
   readonly pageSize = model<number>(20);
   readonly pageSizeOptions = input<number[]>([20, 50, 100]);
+  /** Đơn vị ở chân bảng: "Hiển thị 1 - 20 trong 120 trường". */
+  readonly paginationUnit = input<string>('bản ghi');
   /** `false` = không có chân trang. */
   readonly paginated = input<boolean>(true);
 
@@ -825,13 +827,34 @@ export class OlDataTable<T = any> implements OnInit {
     const doc = globalThis.document;
     if (!view || !doc) return () => undefined;
     let frame = 0;
-    const box = this.box()?.nativeElement;
-    const scroller = box ? fitScroller(box) : null;
+    const Observer = globalThis.ResizeObserver;
+    let observer: ResizeObserver | null = null;
+    let scroller: HTMLElement | null = null;
+    const observe = (element: HTMLElement): void => {
+      if (!Observer) return;
+      observer?.disconnect();
+      observer = new Observer(measure);
+      observer.observe(doc.body);
+      // Khung cuộn riêng thì `body` cố định 100dvh, không đổi cỡ khi chip lọc hiện:
+      // phải theo dõi các khối bọc bảng.
+      for (let node = element.parentElement; scroller && node; node = node.parentElement) {
+        observer.observe(node);
+        if (node === scroller) break;
+      }
+    };
     const measure = (): void => {
       view.cancelAnimationFrame(frame);
       frame = view.requestAnimationFrame(() => {
         const element = this.box()?.nativeElement;
         if (!element) return;
+        // Tìm lại mỗi lần đo: khung trang có thể chỉ thành khối cuộn từ một bề
+        // ngang nào đó. Nhớ kết quả lúc mở trang thì mở ở cỡ điện thoại rồi phóng
+        // rộng, bảng đo theo cả trang và sai chiều cao tới khi tải lại.
+        const current = fitScroller(element);
+        if (!observer || current !== scroller) {
+          scroller = current;
+          observe(element);
+        }
         const { top, below, height } = measureFitArea(element, scroller);
         const next = fitViewportHeight(
           top,
@@ -843,15 +866,6 @@ export class OlDataTable<T = any> implements OnInit {
         if (next !== this.fitHeight()) this.fitHeight.set(next);
       });
     };
-    const Observer = globalThis.ResizeObserver;
-    const observer = Observer ? new Observer(measure) : null;
-    observer?.observe(doc.body);
-    // Khung cuộn riêng thì `body` cố định 100dvh, không đổi cỡ khi chip lọc hiện:
-    // phải theo dõi các khối bọc bảng.
-    for (let node = box?.parentElement; scroller && node; node = node.parentElement) {
-      observer?.observe(node);
-      if (node === scroller) break;
-    }
     view.addEventListener('resize', measure);
     measure();
     return () => {

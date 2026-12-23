@@ -77,6 +77,8 @@ export class OlModal {
   readonly headingLevel = input<1 | 2 | 3 | 4 | 5 | 6>(3);
   readonly isOpen = model<boolean>(false);
   readonly title = input<string>('');
+  /** Tên cho bộ đọc màn hình khi tiêu đề do nơi dùng tự vẽ trong thân; trống thì lấy `title`. */
+  readonly ariaLabel = input<string>('');
 
   /**
    * Icon đứng trước tiêu đề ở phần đầu mặc định.

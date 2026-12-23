@@ -1,4 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { OlOverlayContainer } from '@edmicro/olkit/core';
+import { vi } from 'vitest';
 import { OlAlertDialog } from './alert-dialog.component';
 
 /**
@@ -165,6 +167,26 @@ describe('OlAlertDialog — ol-alert-dialog', () => {
 
     expect(el.textContent).toContain('Xoá bài tập?');
     expect(el.textContent).toContain('Thao tác này không hoàn tác được.');
+  });
+
+  it('tên truy cập của hộp là heading, không phải "Hộp thoại"', () => {
+    open();
+    setInputs({ heading: 'Xoá bài tập?' });
+    expect(el.querySelector('[role="alertdialog"]')!.getAttribute('aria-label')).toBe(
+      'Xoá bài tập?',
+    );
+    setInputs({ heading: '' });
+    expect(el.querySelector('[role="alertdialog"]')!.getAttribute('aria-label')).toBe('Hộp thoại');
+  });
+
+  it('bị huỷ khi đang mở thì gỡ khỏi ngăn xếp Escape, không nuốt phím của lớp bên dưới', () => {
+    const below = vi.fn();
+    const release = TestBed.inject(OlOverlayContainer).register(below);
+    open();
+    fixture.destroy();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    release();
+    expect(below).toHaveBeenCalledTimes(1);
   });
 
   it('icon mặc định dựng ol-icon-shape', () => {

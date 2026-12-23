@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  DestroyRef,
   effect,
   inject,
   input,
@@ -57,6 +58,7 @@ export type AlertDialogTone = 'danger' | 'warning' | 'brand';
       [isOpen]="isOpen()"
       (isOpenChange)="isOpen.set($event)"
       [role]="'alertdialog'"
+      [ariaLabel]="heading()"
       size="sm"
       [dismissible]="false"
       [showClose]="false"
@@ -116,6 +118,8 @@ export class OlAlertDialog {
         this.releaseEscape = null;
       }
     });
+    // Bị huỷ khi đang mở (vd bọc `@if`): lớp mồ côi sẽ nuốt mọi phím Esc về sau.
+    inject(DestroyRef).onDestroy(() => this.releaseEscape?.());
   }
 
   readonly isOpen = model<boolean>(false);
