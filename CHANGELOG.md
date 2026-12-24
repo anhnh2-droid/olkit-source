@@ -12,10 +12,47 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 ### Đã thêm
 
 - `ol-data-table [paginationUnit]`: đơn vị ở chân bảng, mặc định "bản ghi".
+- `ol-data-table [columnsResizable]`: nhớ bề rộng theo `storageKey`, kéo được bằng phím
+  ←/→, `resetPrefs()` trả về mặc định.
+- `ol-data-table [loadingMode]`: mặc định `'keep'`, tải lại khi đang có dòng thì giữ dòng
+  cũ (mờ, khóa bấm, vạch chạy ở mép trên) thay vì đổi sang khung xương. Muốn như cũ:
+  `'skeleton'`.
+- `ol-data-table [rowLabel]`: tên dòng cho bộ đọc màn hình, dùng khi cột đầu là mã.
+- `--ol-modal-body-gap`: khoảng cách từ tiêu đề và hàng nút tới nội dung `ol-modal`;
+  không đặt thì như cũ.
 - `ol-modal [ariaLabel]`: tên cho bộ đọc màn hình khi tiêu đề tự vẽ trong thân.
 
 ### Đã sửa
 
+- **Lớp nổi đóng cái là biến mất**: dropdown, select, popover, lịch, menu dòng của bảng nay
+  mờ và thu nhẹ trong 110ms, khớp với hiệu ứng lúc mở. Panel thật vẫn gỡ ngay, phần mờ là
+  bản sao không nhận chuột và focus. `OlOverlayContainer.fadeOut()` để lớp tự dựng dùng chung.
+- **Nền tối: ô chưa tích của `ol-checkbox`, `ol-radio` trắng đặc** trông như đã chọn. Nay
+  xám nổi; nền sáng giữ nguyên.
+- **Nền tối: mục đang chọn của `ol-segmented` chìm dưới rãnh.** Nay sáng hơn rãnh.
+- **Thẻ đã chọn của `ol-select [multiple]`, `ol-autocomplete` tràn khỏi ô khi nhãn dài.** Nay
+  cắt "…"; nút gỡ thẻ có vùng chạm 32px trên màn cảm ứng.
+- **`ol-toast` tắt không có hiệu ứng**: nay bay ra đúng mép đã bay vào, 180ms.
+- **Thanh thao tác hàng loạt của `ol-data-table`** mờ vào, mờ ra thay vì bật tắt.
+- **Khung xương của `ol-data-table` lệch với hàng thật**: có ô chọn, căn theo cột, cao
+  bằng hàng một dòng; tối đa 20 dòng thay vì 10.
+- **`olTooltip` giật khi rê chuột nhanh**: mỗi lúc chỉ một tooltip, sang phần tử kế thì
+  hiện ngay thay cái cũ, rời đi thì mờ dần 100ms; tooltip không còn hứng chuột.
+- **Kéo mép cột của `ol-data-table` chạy lệch chuột** khi cột đứng sau cột co giãn, và
+  cột co giãn bị bóp mất khi kéo cột khác rộng ra.
+- **Thanh đáy của `ol-app-nav` không ô nào sáng** khi trang đang xem chỉ có trong
+  khay. Nay nút Menu sáng.
+- **Nút của `ol-modal [mobileSheet]` dồn góc phải trên điện thoại.** Nay chia đều
+  bề ngang như `ol-drawer-footer`.
+- **Thẻ của `ol-data-table` có dấu "-" đứng một mình** khi cột huy hiệu dùng
+  template mà không có giá trị. Nay huy hiệu có `value()` rỗng thì ẩn.
+- **Hộp thoại mở từ menu tài khoản của `ol-app-nav` bị đóng ngay.** Bấm "Đăng
+  xuất" rồi mở hộp xác nhận trong `(userAction)` thì không thấy gì. Nay menu đóng
+  xong mới phát.
+- **`ol-data-table` đổi trang vẫn đứng ở giữa danh sách.** Nay cuộn về dòng đầu
+  khi đổi trang, cỡ trang, từ khoá hoặc bộ lọc.
+- **`ol-data-table` xuất toàn bộ ghép sai cột** khi cột đổi trong lúc chờ. Nay
+  file theo cột lúc bấm xuất.
 - **`ol-pagination` giữ số trang cũ khi nơi dùng đặt `pageIndex` về 1.** Bấm
   sang trang 3 rồi đổi bộ lọc thì danh sách về trang 1 mà chân trang vẫn "Trang
   3". Nay theo giá trị vừa đổi. `ol-data-table` hết lỗi này theo.

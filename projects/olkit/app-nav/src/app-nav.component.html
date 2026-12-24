@@ -191,6 +191,7 @@
         <div class="mt-2 flex" [class]="collapsed() ? 'justify-center' : ''">
           @if (userActions().length > 0 || userMenuDef()) {
             <ol-dropdown
+              #userDropdown
               class="min-w-0"
               [class]="collapsed() ? '' : 'w-full'"
               placement="right-end"
@@ -309,12 +310,12 @@
 
     <button
       type="button"
-      [class]="barTileClasses(mobileMenuOpen())"
+      [class]="barTileClasses(menuTileActive())"
       [attr.aria-expanded]="mobileMenuOpen()"
       [attr.aria-controls]="sheetId"
       (click)="toggleMobileMenu()"
     >
-      <span [class]="barPillClasses(mobileMenuOpen())" data-ol-app-nav-pill>
+      <span [class]="barPillClasses(menuTileActive())" data-ol-app-nav-pill>
         <!-- Ba vạch xoay thành dấu ✕ khi khay mở: cùng một nút vừa mở vừa đóng. -->
         <svg
           class="size-5"

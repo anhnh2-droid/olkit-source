@@ -101,6 +101,14 @@ export class OlToast implements OnInit, OnDestroy {
     return `${baseClasses} ${TYPE_CLASSES[type]}`;
   });
 
+  /** Hướng bay vào và bay ra: từ mép gần nhất của vị trí đang đặt. */
+  readonly slideFrom = computed(() => {
+    const position = this.config().position ?? 'top-right';
+    if (position === 'top-center') return 'translateY(-120%)';
+    if (position === 'bottom-center') return 'translateY(120%)';
+    return position.endsWith('left') ? 'translateX(-100%)' : 'translateX(100%)';
+  });
+
   showIcon = computed(() => {
     const config = this.config();
     return !config.avatar && config.icon !== false;

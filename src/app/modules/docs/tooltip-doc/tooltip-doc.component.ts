@@ -243,6 +243,12 @@ export class TooltipRealworldDemoComponent {}`;
       default: 'true',
       description: 'Vẽ mũi nhọn chỉ về phần tử kích hoạt.',
     },
+    {
+      name: 'instant',
+      type: 'boolean',
+      default: 'false',
+      description: 'Hiện ngay, không chạy hiệu ứng vào — dùng khi thay chỗ tooltip vừa tắt.',
+    },
   ];
 
   readonly tooltipApiProperties: DocApiProperty[] = [

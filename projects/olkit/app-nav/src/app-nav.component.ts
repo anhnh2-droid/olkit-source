@@ -10,6 +10,7 @@ import {
   model,
   output,
   signal,
+  viewChild,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -271,6 +272,7 @@ export class OlAppNav {
 
   /** Popup tài khoản (desktop) đang mở. Hai chiều: `[(userMenuOpen)]`. */
   readonly userMenuOpen = model<boolean>(false);
+  private readonly userDropdown = viewChild<OlDropdown>('userDropdown');
 
   /**
    * Bố cục theo bề ngang. Mặc định `desktop` — giữ nguyên hành vi các bản
@@ -796,6 +798,18 @@ export class OlAppNav {
     return this.isItemActive(item) || this.hasActiveChild(item);
   }
 
+  /**
+   * Nút Menu sáng khi khay mở, hoặc khi trang đang xem chỉ có trong khay —
+   * không thì thanh đáy không chỉ ra được đang ở đâu.
+   */
+  protected menuTileActive(): boolean {
+    if (this.mobileMenuOpen()) return true;
+    return (
+      !this.primaryItems().some((i) => this.isBarActive(i)) &&
+      this.sheetGroups().some((g) => g.items.some((i) => this.isBarActive(i)))
+    );
+  }
+
   /** Khung một ô thanh đáy, dùng chung cho mục trang và nút Menu. */
   protected barTileClasses(active: boolean): string {
     const base =
@@ -874,6 +888,9 @@ export class OlAppNav {
 
   /** Chọn một mục menu tài khoản — đóng popup/khay rồi phát cho nơi dùng. */
   onUserAction(action: AppNavUserAction): void {
+    // `hide()` đóng ngay tại chỗ. Chỉ đặt cờ thì popup đóng ở lượt vẽ sau và
+    // kéo theo mọi lớp nổi nơi dùng vừa mở trong `(userAction)`.
+    this.userDropdown()?.hide();
     this.userMenuOpen.set(false);
     this.mobileMenuOpen.set(false);
     this.userAction.emit(action);

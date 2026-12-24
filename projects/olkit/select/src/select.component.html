@@ -107,7 +107,7 @@
                nhẹ, người dùng tưởng nút chưa hiện. Đổi màu cho thấy ngay đây
                là loại chip khác. -->
               <span
-                class="inline-flex h-6 shrink-0 items-center gap-1 rounded-md border px-2 text-xs font-medium"
+                class="inline-flex h-6 max-w-full min-w-0 items-center gap-1 rounded-md border px-2 text-xs font-medium"
                 [class.border-brand-subtle]="!isLocked(val)"
                 [class.bg-brand-softer]="!isLocked(val)"
                 [class.text-fg-brand-strong]="!isLocked(val)"
@@ -124,13 +124,13 @@
                     optionOf(val)?.prefix
                   }}</span>
                 }
-                <span>{{ getDisplayLabel(val) }}</span>
+                <span class="min-w-0 truncate">{{ getDisplayLabel(val) }}</span>
                 @if (!disabled() && !readonly() && !isLocked(val)) {
                   <button
                     type="button"
                     (click)="removeValue(val, $event)"
                     [attr.aria-label]="'Gỡ ' + getDisplayLabel(val)"
-                    class="inline-flex size-4 shrink-0 items-center justify-center rounded-full text-fg-brand hover:text-fg-brand-strong focus:outline-hidden"
+                    class="relative inline-flex size-4 shrink-0 items-center justify-center rounded-full text-fg-brand hover:text-fg-brand-strong focus:outline-hidden pointer-coarse:after:absolute pointer-coarse:after:-inset-2 pointer-coarse:after:content-['']"
                   >
                     <ol-icon name="close" size="xs" />
                   </button>

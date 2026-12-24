@@ -16,6 +16,9 @@ import { DOCUMENT, Injectable, inject } from '@angular/core';
  */
 const attachedFrom = new WeakMap<Element, Element>();
 
+/** Bản sao đang mờ dần của mỗi panel vừa đóng — xem `OlOverlayContainer.fadeOut()`. */
+const leavingGhosts = new WeakMap<HTMLElement, HTMLElement>();
+
 /**
  * Container CHUNG cho mọi lớp nổi, gắn thẳng vào `<body>`.
  *
@@ -170,6 +173,10 @@ export class OlOverlayContainer {
    * Trả về hàm hoàn tác — gọi khi lớp đóng để trả phần tử về chỗ cũ.
    */
   attach(el: HTMLElement): () => void {
+    // Gắn lại ngay (chỉ đổi vị trí, hoặc mở lại liền tay) thì không phải đóng.
+    leavingGhosts.get(el)?.remove();
+    leavingGhosts.delete(el);
+
     const prevParent = el.parentElement;
     // Ghi lại cha logic TRƯỚC khi chuyển — sau `appendChild` cha DOM đã là
     // container, mất dấu phần tử thuộc về ai. Xem `isWithin()`.
@@ -182,6 +189,7 @@ export class OlOverlayContainer {
     container.appendChild(el);
 
     return () => {
+      this.fadeOut(el);
       // Trả về ĐÚNG vị trí cũ, không chỉ `appendChild` vào cha — thứ tự anh em
       // ảnh hưởng tới `:first-child`/`:last-child` và thứ tự tab.
       if (!prevParent) {
@@ -193,6 +201,62 @@ export class OlOverlayContainer {
       else prevParent.appendChild(el);
       el.style.pointerEvents = '';
       el.style.zIndex = '';
+    };
+  }
+
+  /**
+   * Cho lớp nổi mang class `ol-pop` mờ dần khi đóng, thay vì biến mất ngay.
+   *
+   * Chạy trên một BẢN SAO đặt đúng chỗ cũ: panel thật vẫn bị `@if` gỡ hoặc ẩn
+   * ngay lập tức, nên trạng thái, focus và ngăn xếp Escape không phải chờ hoạt
+   * họa. Bản sao trơ hoàn toàn: không nhận chuột, focus, bộ đọc màn hình bỏ qua.
+   *
+   * `attach()` tự gọi khi hoàn tác. Chỉ gọi tay khi lúc đó đã muộn: panel bị
+   * gỡ khỏi trang trước, hoặc ruột bị `@if` của nơi dùng gỡ trước. Gọi hai lần
+   * cho một lần đóng thì lần sau bỏ qua.
+   */
+  fadeOut(el: HTMLElement): void {
+    if (!el.classList.contains('ol-pop') || typeof el.animate !== 'function') return;
+    if (leavingGhosts.has(el)) return;
+
+    const ghost = el.cloneNode(true) as HTMLElement;
+    ghost.classList.remove('ol-pop', 'hidden');
+    ghost.hidden = false;
+    // Bỏ thứ khiến bản sao bị nhận nhầm là panel thật. `name` phải bỏ TRƯỚC khi
+    // gắn vào trang: hai radio cùng tên thì cái của panel thật bị bỏ chọn. Giữ
+    // `role` và `aria-*` ở ruột: class của kit bám vào đó (`aria-selected:…`).
+    ghost.removeAttribute('role');
+    for (const node of [ghost, ...ghost.querySelectorAll('*')]) {
+      for (const name of ['id', 'name', 'for', 'data-testid']) node.removeAttribute(name);
+    }
+    // `cloneNode` không chép chữ đang gõ và vị trí cuộn.
+    const from = el.querySelectorAll('input, textarea');
+    ghost.querySelectorAll<HTMLInputElement>('input, textarea').forEach((field, i) => {
+      const source = from[i] as HTMLInputElement;
+      if (field.type !== 'file') field.value = source.value;
+      field.checked = source.checked;
+    });
+    ghost.inert = true;
+    ghost.setAttribute('aria-hidden', 'true');
+    ghost.setAttribute('data-ol-leaving', '');
+    ghost.style.pointerEvents = 'none';
+    ghost.style.transformOrigin = el.dataset['placement']?.startsWith('top') ? 'bottom' : 'top';
+
+    const scrolled = [el, ...el.querySelectorAll('*')].map((node) => node.scrollTop);
+    this.getContainer().appendChild(ghost);
+    leavingGhosts.set(el, ghost);
+    [ghost, ...ghost.querySelectorAll('*')].forEach((node, i) => {
+      if (scrolled[i]) node.scrollTop = scrolled[i];
+    });
+
+    const calm = this.doc.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const leaving = ghost.animate(
+      calm ? { opacity: [1, 0] } : { opacity: [1, 0], scale: [1, 0.97] },
+      { duration: 110, easing: 'ease-in', fill: 'forwards' },
+    );
+    leaving.onfinish = leaving.oncancel = () => {
+      ghost.remove();
+      if (leavingGhosts.get(el) === ghost) leavingGhosts.delete(el);
     };
   }
 

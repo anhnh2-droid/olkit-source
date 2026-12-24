@@ -1,7 +1,8 @@
+import { DATA_TABLE_RESIZE_MAX, DATA_TABLE_RESIZE_MIN } from './data-table-layout';
 import type { DataTableDensity, DataTablePrefs, DataTableView } from './data-table.types';
 
 /**
- * Tuỳ chọn hiển thị người dùng chọn (cột ẩn, chế độ xem, mật độ) lưu ở
+ * Tuỳ chọn hiển thị người dùng chọn (cột ẩn, chế độ xem, mật độ, bề rộng cột) lưu ở
  * `localStorage['ol-data-table:' + storageKey]`. Hàm thuần, nhận `Storage`
  * truyền vào để test không đụng `localStorage` thật.
  *
@@ -74,6 +75,14 @@ export function sanitizePrefs(raw: unknown, context: DataTablePrefsContext): Dat
     (DATA_TABLE_DENSITIES as readonly string[]).includes(density)
   ) {
     prefs.density = density as DataTableDensity;
+  }
+
+  const widths = source['columnWidths'];
+  if (widths && typeof widths === 'object' && !Array.isArray(widths)) {
+    const kept = Object.entries(widths).filter(
+      ([, w]) => typeof w === 'number' && w >= DATA_TABLE_RESIZE_MIN && w <= DATA_TABLE_RESIZE_MAX,
+    );
+    if (kept.length) prefs.columnWidths = Object.fromEntries(kept) as Record<string, number>;
   }
 
   return prefs;

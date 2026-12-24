@@ -56,4 +56,26 @@ describe('OlModal — hiệu ứng và bố cục khung', () => {
     expect(backdrop().className).toContain('ol-modal-sheet');
     expect(backdrop().className).toContain('max-sm:items-end');
   });
+
+  it('--ol-modal-body-gap chỉ áp mép trên khi hộp có phần đầu', async () => {
+    const body = () => q('[data-ol-modal-body]')!.className;
+    expect(body()).toContain('pt-[var(--ol-modal-body-gap,');
+    const bare = TestBed.createComponent(OlModal);
+    bare.componentRef.setInput('showClose', false);
+    bare.componentRef.setInput('isOpen', true);
+    await bare.whenStable();
+    const cls = (bare.nativeElement as HTMLElement).querySelector(
+      '[data-ol-modal-body]',
+    )!.className;
+    expect(cls).toContain('pt-[var(--ol-overlay-padding,0.75rem)]');
+    expect(cls).not.toContain('pt-[var(--ol-modal-body-gap,');
+  });
+
+  it('mobileSheet: nút ở chân chia đều bề ngang trên màn hẹp', async () => {
+    const footer = () => q('[footer-frame]')!.className;
+    expect(footer()).not.toContain('max-sm:');
+    f.componentInstance.sheet.set(true);
+    await f.whenStable();
+    expect(footer()).toContain('max-sm:[&>[footer]>ol-button]:flex-1');
+  });
 });

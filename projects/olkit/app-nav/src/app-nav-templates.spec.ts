@@ -1,7 +1,9 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { OlOverlayContainer } from '@edmicro/olkit/core';
 import { OlDropdown } from '@edmicro/olkit/dropdown';
 import type { LogoTone } from '@edmicro/olkit/logo';
 import { OlAppNav } from './app-nav.component';
@@ -297,6 +299,27 @@ describe('OlAppNav — template, menu tài khoản, mobile', () => {
       expect(host.userMenuOpen()).toBe(false);
     });
 
+    /**
+     * Popup từng đóng ở lượt vẽ SAU khi phát, và `closeAbove()` của `ol-dropdown`
+     * đóng luôn hộp xác nhận nơi dùng vừa mở: bấm Đăng xuất không thấy gì.
+     */
+    it('lớp nổi mở ngay trong (userAction) không bị popup đóng theo', () => {
+      openUserMenu();
+      const overlays = TestBed.inject(OlOverlayContainer);
+      let closed = 0;
+      const nav = fixture.debugElement.query(By.directive(OlAppNav)).componentInstance as OlAppNav;
+      const sub = nav.userAction.subscribe(() => overlays.register(() => closed++));
+      const logout = [...menuPanel()!.querySelectorAll('button, a')].find((b) =>
+        b.textContent?.includes('Đăng xuất'),
+      ) as HTMLElement;
+      logout.click();
+      render();
+      sub.unsubscribe();
+
+      expect(host.userMenuOpen()).toBe(false);
+      expect(closed).toBe(0);
+    });
+
     it('user.actions tự khai thay danh sách mặc định', () => {
       host.config.set({
         ...CONFIG,
@@ -492,6 +515,20 @@ describe('OlAppNav — template, menu tài khoản, mobile', () => {
       expect(menuButton().querySelectorAll('svg path.rotate-45')).toHaveLength(1);
       expect(sheet()!.className).toContain('starting:translate-y-full');
       expect(sheet()!.className).toContain('motion-reduce:starting:translate-y-0');
+    });
+
+    it('đang ở trang chỉ có trong khay: nút Menu sáng; trang có trên thanh đáy thì không', () => {
+      const lit = () =>
+        menuButton()
+          .querySelector('[data-ol-app-nav-pill]')!
+          .className.includes('before:bg-brand-soft');
+      host.activeId.set('e');
+      render();
+      expect(lit()).toBe(true);
+      expect(menuButton().getAttribute('aria-expanded')).toBe('false');
+      host.activeId.set('a');
+      render();
+      expect(lit()).toBe(false);
     });
 
     it('khay chứa tài khoản, phần dư của nhóm chính, cả nhóm footer và menu tài khoản', () => {
