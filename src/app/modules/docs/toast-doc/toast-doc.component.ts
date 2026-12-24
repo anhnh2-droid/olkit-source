@@ -389,6 +389,11 @@ export class PositionsDemoComponent {
       description:
         'Phát khi thông báo bị đóng — do người dùng bấm nút đóng hoặc hết thời gian tự ẩn.',
     },
+    {
+      name: 'pausedChange',
+      type: 'boolean',
+      description: 'Phát khi rê chuột vào hoặc rời thông báo, để dừng và chạy tiếp đồng hồ tự ẩn.',
+    },
   ];
 
   readonly toastConfigProperties: DocApiProperty[] = [

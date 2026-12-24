@@ -84,6 +84,10 @@
                         : 'before:bg-transparent [th:hover_&]:before:bg-neutral-quaternary'
                     "
                     [attr.aria-label]="'Đổi bề rộng cột ' + cell.column.label"
+                    [attr.aria-valuemin]="resizeMin"
+                    [attr.aria-valuemax]="resizeMax"
+                    [attr.aria-valuenow]="resizeValue(cell.column)"
+                    [attr.aria-valuetext]="resizeText(cell.column)"
                     data-ol-data-table-resizer
                     (pointerdown)="onResizeStart($event, cell.column.key)"
                     (dblclick)="onResizeReset($event, cell.column.key)"

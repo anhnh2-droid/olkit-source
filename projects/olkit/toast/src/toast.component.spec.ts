@@ -267,55 +267,43 @@ describe('OlToast', () => {
       expect(progressContainer).toBeFalsy();
     });
 
-    it('should start progress at 100%', () => {
-      fixture.componentRef.setInput('config', createToast({ showProgress: true, duration: 5000 }));
-      fixture.detectChanges();
+    const bar = () => fixture.nativeElement.querySelector('.toast-progress') as HTMLElement | null;
 
-      expect(component.progress()).toBe(100);
-    });
-
-    it('should decrease progress over time', () => {
+    it('thanh chạy đúng bằng thời lượng của toast', () => {
       fixture.componentRef.setInput('config', createToast({ showProgress: true, duration: 1000 }));
       fixture.detectChanges();
 
-      expect(component.progress()).toBe(100);
-
-      vi.advanceTimersByTime(500);
-      expect(component.progress()).toBeLessThan(100);
-      expect(component.progress()).toBeGreaterThan(0);
-
-      vi.advanceTimersByTime(500);
-      expect(component.progress()).toBeCloseTo(0, 1);
+      expect(bar()!.style.animationDuration).toBe('1000ms');
+      expect(bar()!.style.animationPlayState).toBe('running');
     });
-  });
 
-  describe('Pause on hover', () => {
-    it('should pause progress on mouse enter', () => {
-      fixture.componentRef.setInput('config', createToast({ showProgress: true, duration: 1000 }));
+    it('đổi nội dung tại chỗ thì thanh chạy lại từ đầu', () => {
+      fixture.componentRef.setInput('config', createToast({ createdAt: 1 }));
+      fixture.detectChanges();
+      const before = bar();
+
+      fixture.componentRef.setInput('config', createToast({ createdAt: 2 }));
       fixture.detectChanges();
 
-      vi.advanceTimersByTime(200);
-      const progressBefore = component.progress();
-
-      component.onMouseEnter();
-      vi.advanceTimersByTime(200);
-
-      // Progress should not change while paused
-      expect(component.progress()).toBe(progressBefore);
+      expect(bar()).toBeTruthy();
+      expect(bar()).not.toBe(before);
     });
-    it('should resume progress on mouse leave', () => {
-      fixture.componentRef.setInput('config', createToast({ showProgress: true, duration: 1000 }));
+
+    it('con trỏ vào thì thanh dừng và báo ra ngoài, rời thì chạy tiếp', () => {
+      const seen: boolean[] = [];
+      component.pausedChange.subscribe((paused) => seen.push(paused));
+      fixture.componentRef.setInput('config', createToast());
       fixture.detectChanges();
+      const panel = fixture.nativeElement.querySelector('[role="alert"]') as HTMLElement;
 
-      component.onMouseEnter();
-      vi.advanceTimersByTime(200);
-      const progressBefore = component.progress();
+      panel.dispatchEvent(new MouseEvent('mouseenter'));
+      fixture.detectChanges();
+      expect(bar()!.style.animationPlayState).toBe('paused');
 
-      component.onMouseLeave();
-      vi.advanceTimersByTime(200);
-
-      // Progress should resume
-      expect(component.progress()).toBeLessThan(progressBefore);
+      panel.dispatchEvent(new MouseEvent('mouseleave'));
+      fixture.detectChanges();
+      expect(bar()!.style.animationPlayState).toBe('running');
+      expect(seen).toEqual([true, false]);
     });
   });
 
@@ -453,32 +441,6 @@ describe('OlToast', () => {
       const compiled = fixture.nativeElement;
       const container = compiled.querySelector('[role="alert"]');
       expect(container).toBeTruthy();
-    });
-  });
-
-  describe('Lifecycle', () => {
-    it('should start progress on init', () => {
-      fixture.componentRef.setInput('config', createToast({ showProgress: true, duration: 1000 }));
-      fixture.detectChanges();
-
-      expect(component.progress()).toBe(100);
-
-      vi.advanceTimersByTime(500);
-
-      expect(component.progress()).toBeLessThan(100);
-    });
-    it('should clear interval on destroy', () => {
-      fixture.componentRef.setInput('config', createToast({ showProgress: true, duration: 1000 }));
-      fixture.detectChanges();
-
-      vi.advanceTimersByTime(200);
-      const progressBefore = component.progress();
-
-      fixture.destroy();
-      vi.advanceTimersByTime(500);
-
-      // Progress should not change after destroy
-      expect(component.progress()).toBe(progressBefore);
     });
   });
 });

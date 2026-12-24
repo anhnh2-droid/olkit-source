@@ -1,13 +1,4 @@
-import {
-  Component,
-  ChangeDetectionStrategy,
-  OnInit,
-  OnDestroy,
-  computed,
-  signal,
-  input,
-  output,
-} from '@angular/core';
+import { Component, ChangeDetectionStrategy, computed, signal, input, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OlIcon } from '@edmicro/olkit-icons';
 import { Toast } from './toast.interface';
@@ -76,7 +67,7 @@ const ICON_CLASSES: Record<string, string> = {
     `,
   ],
 })
-export class OlToast implements OnInit, OnDestroy {
+export class OlToast {
   readonly config = input.required<Toast>();
 
   /**
@@ -88,16 +79,17 @@ export class OlToast implements OnInit, OnDestroy {
   readonly headingLevel = input<1 | 2 | 3 | 4 | 5 | 6>(4);
   readonly dismiss = output<void>();
 
-  // Progress bar
-  progress = signal(100);
-  private progressInterval?: ReturnType<typeof setInterval>;
-  private isPaused = false;
+  /** Con trỏ vào (`true`) hoặc rời (`false`) toast, để nơi chứa dừng giờ tắt. */
+  readonly pausedChange = output<boolean>();
+
+  /** Thanh thời gian chạy bằng CSS; dừng cùng lúc với giờ tắt. */
+  readonly paused = signal(false);
 
   // Computed
   toastClasses = computed(() => {
     const type = this.config().type || 'neutral';
     const baseClasses =
-      'relative overflow-hidden rounded-md border shadow-lg min-w-[320px] max-w-md';
+      'relative overflow-hidden rounded-md border shadow-lg min-w-[320px] max-w-md transition-colors duration-300';
     return `${baseClasses} ${TYPE_CLASSES[type]}`;
   });
 
@@ -134,25 +126,17 @@ export class OlToast implements OnInit, OnDestroy {
     return PROGRESS_BAR_CLASSES[type];
   });
 
-  ngOnInit(): void {
-    const duration = this.config().duration;
-    if (duration && duration > 0 && this.config().showProgress) {
-      this.startProgress(duration);
-    }
-  }
-
-  ngOnDestroy(): void {
-    if (this.progressInterval) {
-      clearInterval(this.progressInterval);
-    }
-  }
-
   onMouseEnter(): void {
-    this.isPaused = true;
+    this.setPaused(true);
   }
 
   onMouseLeave(): void {
-    this.isPaused = false;
+    this.setPaused(false);
+  }
+
+  private setPaused(paused: boolean): void {
+    this.paused.set(paused);
+    this.pausedChange.emit(paused);
   }
 
   handleDismiss(): void {
@@ -165,16 +149,5 @@ export class OlToast implements OnInit, OnDestroy {
       onAction();
     }
     this.dismiss.emit();
-  }
-
-  private startProgress(duration: number): void {
-    const interval = 50; // Update every 50ms
-    const decrement = (100 / duration) * interval;
-
-    this.progressInterval = setInterval(() => {
-      if (!this.isPaused) {
-        this.progress.update((v) => Math.max(0, v - decrement));
-      }
-    }, interval);
   }
 }

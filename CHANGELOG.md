@@ -13,13 +13,15 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 - `ol-data-table [paginationUnit]`: đơn vị ở chân bảng, mặc định "bản ghi".
 - `ol-data-table [columnsResizable]`: nhớ bề rộng theo `storageKey`, kéo được bằng phím
-  ←/→, `resetPrefs()` trả về mặc định.
+  ←/→, `resetPrefs()` trả về mặc định; mép kéo báo bề rộng cho trình đọc màn hình.
 - `ol-data-table [loadingMode]`: mặc định `'keep'`, tải lại khi đang có dòng thì giữ dòng
   cũ (mờ, khóa bấm, vạch chạy ở mép trên) thay vì đổi sang khung xương. Muốn như cũ:
   `'skeleton'`.
 - `ol-data-table [rowLabel]`: tên dòng cho bộ đọc màn hình, dùng khi cột đầu là mã.
 - `--ol-modal-body-gap`: khoảng cách từ tiêu đề và hàng nút tới nội dung `ol-modal`;
   không đặt thì như cũ.
+- `OlToastService.show({ id })` trùng `id` đang hiện: đổi nội dung tại chỗ. Thêm `pause(id)`,
+  `resume(id)` và `ol-toast (pausedChange)`.
 - `ol-modal [ariaLabel]`: tên cho bộ đọc màn hình khi tiêu đề tự vẽ trong thân.
 
 ### Đã sửa
@@ -32,7 +34,11 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 - **Nền tối: mục đang chọn của `ol-segmented` chìm dưới rãnh.** Nay sáng hơn rãnh.
 - **Thẻ đã chọn của `ol-select [multiple]`, `ol-autocomplete` tràn khỏi ô khi nhãn dài.** Nay
   cắt "…"; nút gỡ thẻ có vùng chạm 32px trên màn cảm ứng.
-- **`ol-toast` tắt không có hiệu ứng**: nay bay ra đúng mép đã bay vào, 180ms.
+- **`ol-toast` tắt không có hiệu ứng**: nay bay ra đúng mép đã bay vào, 220ms, các toast còn
+  lại trượt vào chỗ trống thay vì giật.
+- **Thanh thời gian của `ol-toast` nhảy từng nấc 50ms**: nay chạy bằng CSS. Bỏ `progress` của
+  `OlToast`.
+- **Rê chuột vào `ol-toast` thì thanh dừng mà toast vẫn tắt**: nay dừng cả giờ tắt.
 - **Thanh thao tác hàng loạt của `ol-data-table`** mờ vào, mờ ra thay vì bật tắt.
 - **Khung xương của `ol-data-table` lệch với hàng thật**: có ô chọn, căn theo cột, cao
   bằng hàng một dòng; tối đa 20 dòng thay vì 10.
