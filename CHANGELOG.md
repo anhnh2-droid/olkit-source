@@ -13,7 +13,7 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 - `ol-data-table [paginationUnit]`: đơn vị ở chân bảng, mặc định "bản ghi".
 - `ol-data-table [columnsResizable]`: nhớ bề rộng theo `storageKey`, kéo được bằng phím
-  ←/→, `resetPrefs()` trả về mặc định.
+  ←/→, `resetPrefs()` trả về mặc định; mép kéo báo bề rộng cho trình đọc màn hình.
 - `ol-data-table [loadingMode]`: mặc định `'keep'`, tải lại khi đang có dòng thì giữ dòng
   cũ (mờ, khóa bấm, vạch chạy ở mép trên) thay vì đổi sang khung xương. Muốn như cũ:
   `'skeleton'`.

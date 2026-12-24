@@ -989,6 +989,20 @@ export class OlDataTable<T = any> implements OnInit {
     this.resizedWidths.set(next);
   }
 
+  protected readonly resizeMin = DATA_TABLE_RESIZE_MIN;
+  protected readonly resizeMax = DATA_TABLE_RESIZE_MAX;
+
+  /** Bề rộng đọc cho trình đọc màn hình; cột co giãn chưa kéo thì lấy mức nhỏ nhất của nó. */
+  protected resizeValue(column: DataTableColumn<T>): number {
+    const width = this.resizedWidths()[column.key] ?? column.width ?? column.minWidth;
+    return typeof width === 'number' ? width : DATA_TABLE_RESIZE_MIN;
+  }
+
+  protected resizeText(column: DataTableColumn<T>): string {
+    const width = this.resizedWidths()[column.key] ?? column.width;
+    return typeof width === 'number' ? `${width} px` : 'Tự co giãn';
+  }
+
   private setColumnWidth(key: string, width: number): void {
     const next = Math.min(
       DATA_TABLE_RESIZE_MAX,

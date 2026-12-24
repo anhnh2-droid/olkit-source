@@ -171,9 +171,13 @@ describe('OlDataTable — appearance', () => {
       const { el, f, handle, cols } = open();
       expect(el.querySelectorAll('[data-ol-data-table-resizer]')).toHaveLength(2);
       expect(handle(0).getAttribute('aria-label')).toBe('Đổi bề rộng cột Tên');
+      expect(handle(0).getAttribute('aria-valuetext')).toBe('Tự co giãn');
+      expect(handle(1).getAttribute('aria-valuenow')).toBe('100');
       handle(0).dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
       f.detectChanges();
       expect(cols()[0]).toBe('216px');
+      expect(handle(0).getAttribute('aria-valuenow')).toBe('216');
+      expect(handle(0).getAttribute('aria-valuetext')).toBe('216 px');
     });
   });
 });
