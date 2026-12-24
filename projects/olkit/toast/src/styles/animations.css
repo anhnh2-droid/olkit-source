@@ -60,8 +60,46 @@
 
 /* Slide In from Right (Toast) */
 .toast-slide-enter {
-  animation: toastSlideIn var(--anim-duration-normal, 300ms)
-    var(--anim-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) forwards;
+  animation: toastSlideIn 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Class do ol-toast-container gắn. Bay trên tấm này, không trên host: host đang co chiều cao. */
+:host(.ol-toast-leave) > div {
+  animation: toastSlideOut 220ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+@keyframes toastSlideOut {
+  to {
+    transform: var(--toast-from, translateX(100%));
+    opacity: 0;
+  }
+}
+
+/* Chỉ đổi transform nên trình duyệt chạy đều từng khung hình, không nhảy nấc. */
+.toast-progress {
+  animation: toastProgress linear forwards;
+}
+
+@keyframes toastProgress {
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes toastFadeOut {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast-slide-enter {
+    animation: fadeIn 200ms ease-out both;
+  }
+
+  :host(.ol-toast-leave) > div {
+    animation-name: toastFadeOut;
+  }
 }
 
 .toast-slide-leave {
