@@ -19,7 +19,7 @@
     [class.h-5]="resolvedSize() === 'lg'"
     [class.bg-brand]="(checked() || indeterminate()) && !disabled()"
     [class.border-brand]="(checked() || indeterminate()) && !disabled()"
-    [class.bg-white]="!checked() && !indeterminate() && !disabled()"
+    [class.bg-neutral-primary-medium]="!checked() && !indeterminate() && !disabled()"
     [class.border-default-strong]="(!checked() && !indeterminate() && !disabled()) || disabled()"
     [class.bg-neutral-secondary-strong]="disabled()"
     [class.opacity-50]="disabled()"
@@ -45,8 +45,8 @@
     Nền THẺ dùng `bg-neutral-primary`, KHÔNG phải `bg-white`: `bg-white` ghim
     #FFFFFF ở cả hai chế độ, nên ở chế độ tối thẻ trắng còn nhãn
     `text-heading` cũng trắng — tương phản **1,00**. Đo `/checkbox-radio` mục
-    "Gói dịch vụ". Ô VUÔNG của checkbox vẫn giữ `bg-white`, nó phải trắng ở
-    cả hai chế độ.
+    "Gói dịch vụ". Ô VUÔNG chưa chọn dùng `bg-neutral-primary-medium`: trắng ở
+    chế độ sáng, xám nổi ở chế độ tối (ô trắng đặc trông như đã chọn).
   -->
   <label
     [for]="inputId()"
@@ -82,7 +82,7 @@
         [class.h-5]="resolvedSize() === 'lg'"
         [class.bg-brand]="(checked() || indeterminate()) && !disabled()"
         [class.border-brand]="(checked() || indeterminate()) && !disabled()"
-        [class.bg-white]="!checked() && !indeterminate() && !disabled()"
+        [class.bg-neutral-primary-medium]="!checked() && !indeterminate() && !disabled()"
         [class.border-default-strong]="!checked() && !indeterminate() && !disabled()"
         [class.bg-neutral-secondary-strong]="disabled()"
         [class.border-border-light]="disabled()"
@@ -149,7 +149,7 @@
         [class.h-5]="resolvedSize() === 'lg'"
         [class.bg-brand]="(checked() || indeterminate()) && !disabled()"
         [class.border-brand]="(checked() || indeterminate()) && !disabled()"
-        [class.bg-white]="!checked() && !indeterminate() && !disabled()"
+        [class.bg-neutral-primary-medium]="!checked() && !indeterminate() && !disabled()"
         [class.border-default-strong]="!checked() && !indeterminate() && !disabled()"
         [class.bg-neutral-secondary-strong]="disabled()"
         [class.border-border-light]="disabled()"

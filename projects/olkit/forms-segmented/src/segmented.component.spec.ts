@@ -84,9 +84,9 @@ describe('OlSegmented', () => {
   it('mục đang chọn: aria-checked, nền trắng nổi; mục khác không', async () => {
     const { radios } = await mount(Host);
     expect(radios()[0].getAttribute('aria-checked')).toBe('true');
-    expect(radios()[0].classList).toContain('bg-neutral-primary');
+    expect(radios()[0].classList).toContain('bg-neutral-primary-strong');
     expect(radios()[1].getAttribute('aria-checked')).toBe('false');
-    expect(radios()[1].classList).not.toContain('bg-neutral-primary');
+    expect(radios()[1].classList).not.toContain('bg-neutral-primary-strong');
   });
 
   it('bấm đổi giá trị qua [(value)]', async () => {
@@ -171,7 +171,7 @@ describe('OlSegmented', () => {
 
     it('đối chứng: mục không có color chọn thì nền trắng như mặc định', async () => {
       const { radios } = await mountColor();
-      expect(radios()[2].classList).toContain('bg-neutral-primary');
+      expect(radios()[2].classList).toContain('bg-neutral-primary-strong');
       expect(radios()[2].classList).not.toContain('ring-1');
     });
 
