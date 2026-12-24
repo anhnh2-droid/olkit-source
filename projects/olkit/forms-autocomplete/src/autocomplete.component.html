@@ -85,16 +85,16 @@
           vẫn nằm trong `min-h-10` (40px) nên ô đa chọn cao đúng bằng ô đơn chọn.
         -->
           <span
-            class="inline-flex h-6 items-center gap-1 px-2 text-xs font-medium bg-brand-softer text-fg-brand-strong rounded-md border border-brand-subtle shrink-0"
+            class="inline-flex h-6 items-center gap-1 px-2 text-xs font-medium bg-brand-softer text-fg-brand-strong rounded-md border border-brand-subtle max-w-full min-w-0"
           >
-            <span>{{ getDisplayLabelForValue(itemVal) }}</span>
+            <span class="min-w-0 truncate">{{ getDisplayLabelForValue(itemVal) }}</span>
             @if (!disabled() && !readonly()) {
               <!-- Vuông như nút xoá chung — xem lý do ở đó. -->
               <button
                 type="button"
                 (click)="removeTag(itemVal, $event)"
                 [attr.aria-label]="'Gỡ ' + getDisplayLabelForValue(itemVal)"
-                class="inline-flex size-4 shrink-0 items-center justify-center rounded-full text-fg-brand hover:text-fg-brand-strong focus:outline-hidden"
+                class="relative inline-flex size-4 shrink-0 items-center justify-center rounded-full text-fg-brand hover:text-fg-brand-strong focus:outline-hidden pointer-coarse:after:absolute pointer-coarse:after:-inset-2 pointer-coarse:after:content-['']"
               >
                 <ol-icon name="close" size="xs" />
               </button>

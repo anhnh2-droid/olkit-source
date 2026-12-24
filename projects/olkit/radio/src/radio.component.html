@@ -4,8 +4,8 @@
   cũng trắng — tương phản **1,00**, chữ biến mất hoàn toàn. Đo
   `/checkbox-radio` mục 5 (thẻ chọn giáo viên).
 
-  Ô TRÒN của radio bên dưới VẪN giữ `bg-white` — nó phải trắng ở cả hai chế
-  độ, đó là mặt trong của nút chọn chứ không phải nền thẻ.
+  Ô TRÒN đang chọn giữ `bg-white` ở cả hai chế độ để chấm brand luôn rõ; ô
+  chưa chọn dùng `bg-neutral-primary-medium` (trắng / xám nổi) như checkbox.
 -->
 @if (card()) {
   <!-- Card Radio Layout -->
@@ -43,7 +43,8 @@
         [class.w-5]="resolvedSize() === 'lg'"
         [class.h-5]="resolvedSize() === 'lg'"
         [class.border-brand]="isChecked && !disabled()"
-        [class.bg-white]="!disabled()"
+        [class.bg-white]="isChecked && !disabled()"
+        [class.bg-neutral-primary-medium]="!isChecked && !disabled()"
         [class.border-default-strong]="!isChecked && !disabled()"
         [class.bg-neutral-secondary-strong]="disabled()"
         [class.border-border-light]="disabled()"
@@ -109,7 +110,8 @@
         [class.w-5]="resolvedSize() === 'lg'"
         [class.h-5]="resolvedSize() === 'lg'"
         [class.border-brand]="isChecked && !disabled()"
-        [class.bg-white]="!disabled()"
+        [class.bg-white]="isChecked && !disabled()"
+        [class.bg-neutral-primary-medium]="!isChecked && !disabled()"
         [class.border-default-strong]="!isChecked && !disabled()"
         [class.bg-neutral-secondary-strong]="disabled()"
         [class.border-border-light]="disabled()"

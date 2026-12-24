@@ -232,6 +232,7 @@ export class OlDataTableRowMenu {
     // View đã gỡ panel khỏi DOM trước (huỷ component) thì đừng trả nó về:
     // gắn lại một nút chết vào host là rò rỉ.
     if (this.attachedPanel?.isConnected) this.detachPanel?.();
+    else if (this.attachedPanel) this.overlayContainer.fadeOut(this.attachedPanel);
     this.detachPanel = null;
     this.attachedPanel = null;
   }

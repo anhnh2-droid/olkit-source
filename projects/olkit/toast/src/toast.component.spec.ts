@@ -41,6 +41,18 @@ describe('OlToast', () => {
     component = fixture.componentInstance;
   });
 
+  it.each([
+    ['top-center', 'translateY(-120%)'],
+    ['bottom-center', 'translateY(120%)'],
+    ['top-left', 'translateX(-100%)'],
+    ['bottom-right', 'translateX(100%)'],
+  ] as const)('vị trí %s bay từ mép gần nhất', (position, from) => {
+    fixture.componentRef.setInput('config', createToast({ position }));
+    fixture.detectChanges();
+    const box = fixture.nativeElement.querySelector('[role="alert"]') as HTMLElement;
+    expect(box.style.getPropertyValue('--toast-from')).toBe(from);
+  });
+
   it('should create', () => {
     fixture.componentRef.setInput('config', createToast());
     fixture.detectChanges();

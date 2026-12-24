@@ -163,6 +163,7 @@ export const OLKIT_CLASS_MODULE: Readonly<Record<string, string>> = {
   OlToggleInput: '@edmicro/olkit/forms-toggle-input',
   OlTooltip: '@edmicro/olkit/tooltip',
   OlTooltipDirective: '@edmicro/olkit/tooltip',
+  OlTooltipGroup: '@edmicro/olkit/tooltip',
   OlTree: '@edmicro/olkit/tree',
   OlTreeNodeItem: '@edmicro/olkit/tree',
   OlYearView: '@edmicro/olkit/datepicker',

@@ -94,6 +94,18 @@ describe('OlSelect — công tắc "Chọn nhiều" trong ô', () => {
     return ev;
   }
 
+  it('thẻ đã chọn co được theo ô, nhãn dài cắt "…", nút gỡ vẫn còn', () => {
+    host.multi.set(true);
+    host.ctrl.setValue(['a']);
+    f.detectChanges();
+    const remove = combobox().querySelector('[aria-label="Gỡ Toán"]')!;
+    const chip = remove.parentElement!;
+    expect(chip.classList.contains('shrink-0')).toBe(false);
+    expect(chip.classList.contains('max-w-full')).toBe(true);
+    expect(chip.querySelector('span')!.classList.contains('truncate')).toBe(true);
+    expect(remove.classList.contains('shrink-0')).toBe(true);
+  });
+
   describe('vị trí công tắc', () => {
     it('không bật multipleToggle thì không có công tắc', () => {
       host.toggleOn.set(false);

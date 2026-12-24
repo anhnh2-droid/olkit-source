@@ -30,12 +30,15 @@ export interface SegmentedOption<T = string | number> {
 export type SegmentedColor = 'neutral' | 'brand' | 'success' | 'warning' | 'danger';
 
 /**
+ * `neutral` dùng `-strong`: trắng ở nền sáng, SÁNG HƠN rãnh ở nền tối (bản trước dùng
+ * `bg-neutral-primary`, tối hơn rãnh nên mục đang chọn chìm xuống).
+ *
  * Mục đang chọn theo màu. Nền `-soft` (mức 50) gần trùng rãnh xám `#f3f4f6`,
  * nên kèm viền trong cùng tông `ring-*-subtle` mới tách được. Toàn token ngữ
  * nghĩa có khối `.dark` — không ghim `dark:`.
  */
 const SELECTED_COLOR: Record<SegmentedColor, string> = {
-  neutral: 'bg-neutral-primary text-heading shadow-xs',
+  neutral: 'bg-neutral-primary-strong text-heading shadow-xs',
   brand: 'bg-brand-soft text-fg-brand-strong shadow-xs ring-1 ring-inset ring-brand-subtle',
   success: 'bg-success-soft text-fg-success-strong shadow-xs ring-1 ring-inset ring-success-subtle',
   warning: 'bg-warning-soft text-fg-warning-strong shadow-xs ring-1 ring-inset ring-warning-subtle',

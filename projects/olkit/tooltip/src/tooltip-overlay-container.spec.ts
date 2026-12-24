@@ -92,8 +92,8 @@ describe('OlTooltipDirective — tooltip vào .ol-overlay-container', () => {
     expect(tooltip).toBeTruthy();
     expect(tooltip!.parentElement).toBe(overlay.getContainer());
     expect(Number(tooltip!.style.zIndex)).toBeGreaterThan(Number(panel.style.zIndex));
-    // Container tắt pointer-events; tooltip bật lại như khi còn ở <body>.
-    expect(tooltip!.style.pointerEvents).toBe('auto');
+    // Không hứng chuột: nếu không, lướt ngang qua tooltip là nó nhấp nháy.
+    expect(tooltip!.style.pointerEvents).toBe('none');
     // Container rộng 0px — thiếu dòng này chữ bị bẻ ở từng từ.
     expect(tooltip!.style.width).toBe('max-content');
 

@@ -12,7 +12,11 @@ import {
   effect,
 } from '@angular/core';
 import { OlTooltip, type OlTooltipPosition, type OlTooltipTheme } from './tooltip.component';
+import { OlTooltipGroup, type TooltipGroupMember } from './tooltip-group';
 import { OlOverlayContainer, OlPositioningService } from '@edmicro/olkit/core';
+
+/** Khớp `.tooltip-leave` ở `tooltip.component.ts`. */
+const LEAVE_MS = 100;
 
 /**
  * Tooltip Directive
@@ -33,13 +37,14 @@ import { OlOverlayContainer, OlPositioningService } from '@edmicro/olkit/core';
   selector: '[olTooltip]',
   standalone: true,
 })
-export class OlTooltipDirective implements OnDestroy {
+export class OlTooltipDirective implements OnDestroy, TooltipGroupMember {
   private readonly elementRef: ElementRef<HTMLElement>;
   private readonly renderer: Renderer2;
   private readonly appRef: ApplicationRef;
   private readonly injector: EnvironmentInjector;
   private readonly positioningService: OlPositioningService;
   private readonly overlayContainer: OlOverlayContainer;
+  private readonly group = inject(OlTooltipGroup);
 
   /** Tooltip content */
   readonly olTooltip = input.required<string>();
@@ -50,7 +55,7 @@ export class OlTooltipDirective implements OnDestroy {
   /** Tooltip theme */
   readonly tooltipTheme = input<OlTooltipTheme>('subtle');
 
-  /** Delay before showing tooltip (ms) */
+  /** Chờ trước khi hiện (ms). Bỏ qua khi vừa rời một tooltip khác. */
   readonly tooltipDelay = input<number>(150);
 
   /** Disable tooltip */
@@ -60,7 +65,8 @@ export class OlTooltipDirective implements OnDestroy {
   readonly tooltipArrow = input<boolean>(true);
 
   private showTimeout?: ReturnType<typeof setTimeout>;
-  private hideTimeout?: ReturnType<typeof setTimeout>;
+  /** Có giá trị = đang mờ dần để gỡ. */
+  private leaveTimeout?: ReturnType<typeof setTimeout>;
   private touchTimeout?: ReturnType<typeof setTimeout>;
   /** Hẹn hiện tooltip khi NHẤN GIỮ — huỷ nếu nhấc tay sớm (chạm nhanh). */
   private longPressTimeout?: ReturnType<typeof setTimeout>;
@@ -123,15 +129,14 @@ export class OlTooltipDirective implements OnDestroy {
     });
 
     this.mouseLeaveListener = this.renderer.listen(element, 'mouseleave', () => {
-      this.scheduleHide(100);
+      this.clearPendingShow();
+      if (this.tooltipComponent && !this.leaveTimeout) this.group.left();
+      this.hide();
     });
 
     // Đã bấm thì nhãn gợi ý hết việc; để lại là nó đè lên menu vừa mở.
     this.clickListener = this.renderer.listen(element, 'click', () => {
-      if (this.showTimeout) {
-        clearTimeout(this.showTimeout);
-        this.showTimeout = undefined;
-      }
+      this.clearPendingShow();
       this.hide(true);
     });
 
@@ -205,56 +210,43 @@ export class OlTooltipDirective implements OnDestroy {
     this.touchCancelListeners.forEach((off) => off());
   }
 
-  /**
-   * Schedule tooltip show with delay
-   */
-  private scheduleShow(): void {
-    // Clear any pending hide
-    if (this.hideTimeout) {
-      clearTimeout(this.hideTimeout);
-      this.hideTimeout = undefined;
-    }
-
-    // If already showing, don't schedule again
-    if (this.tooltipComponent) {
-      return;
-    }
-
-    const delay = this.tooltipDelay();
-
-    if (delay > 0) {
-      this.showTimeout = setTimeout(() => {
-        this.show();
-      }, delay);
-    } else {
-      this.show();
-    }
+  private clearPendingShow(): void {
+    if (this.showTimeout) clearTimeout(this.showTimeout);
+    this.showTimeout = undefined;
   }
 
-  /**
-   * Schedule tooltip hide with delay
-   */
-  private scheduleHide(delay: number = 0): void {
-    // Clear any pending show
-    if (this.showTimeout) {
-      clearTimeout(this.showTimeout);
-      this.showTimeout = undefined;
+  private scheduleShow(): void {
+    this.clearPendingShow();
+    if (this.tooltipComponent) {
+      this.cancelLeave();
+      return;
     }
+    const delay = this.group.isWarm(this) ? 0 : this.tooltipDelay();
+    if (delay > 0) this.showTimeout = setTimeout(() => this.show(), delay);
+    else this.show();
+  }
 
-    if (delay > 0) {
-      this.hideTimeout = setTimeout(() => {
-        this.hide();
-      }, delay);
-    } else {
-      this.hide();
-    }
+  /** Quay lại khi tooltip đang mờ dần: giữ nó, không gỡ rồi dựng lại. */
+  private cancelLeave(): void {
+    if (!this.leaveTimeout) return;
+    clearTimeout(this.leaveTimeout);
+    this.leaveTimeout = undefined;
+    this.tooltipElement?.classList.remove('tooltip-leave');
+  }
+
+  /** Tooltip khác vừa hiện. */
+  closeNow(): void {
+    this.clearPendingShow();
+    this.destroyTooltip();
   }
 
   /**
    * Show tooltip
    */
   private show(): void {
-    if (this.tooltipDisabled() || this.tooltipComponent) {
+    if (this.tooltipDisabled()) return;
+    if (this.tooltipComponent) {
+      this.cancelLeave();
       return;
     }
 
@@ -262,6 +254,9 @@ export class OlTooltipDirective implements OnDestroy {
     if (!content || content.trim() === '') {
       return;
     }
+
+    const instant = this.group.isWarm(this);
+    this.group.open(this);
 
     // Create tooltip component
     this.tooltipComponent = createComponent(OlTooltip, {
@@ -273,6 +268,7 @@ export class OlTooltipDirective implements OnDestroy {
     this.tooltipComponent.setInput('theme', this.tooltipTheme());
     this.tooltipComponent.setInput('tooltipId', this.tooltipId);
     this.tooltipComponent.setInput('arrow', this.tooltipArrow());
+    this.tooltipComponent.setInput('instant', instant);
 
     // Attach to application
     this.appRef.attachView(this.tooltipComponent.hostView);
@@ -298,11 +294,11 @@ export class OlTooltipDirective implements OnDestroy {
     //
     // `width: max-content`: container rộng 0px, phần tử `absolute` co theo
     // khối chứa đó nên chữ bị bẻ dòng ở từng từ. `max-w-xs` vẫn là trần.
-    // `pointer-events: auto` vì container tắt chúng — giữ như khi ở `<body>`
-    // (chọn được chữ, không bấm xuyên tooltip).
+    // `pointer-events: none`: chuột đi ngang qua tooltip mà nó hứng chuột thì
+    // phần tử bên dưới nhận mouseleave/mouseenter liên tục, tooltip nhấp nháy.
     Object.assign(this.tooltipElement.style, {
       width: 'max-content',
-      pointerEvents: 'auto',
+      pointerEvents: 'none',
       zIndex: String(this.overlayContainer.nextZIndex()),
     });
     this.overlayContainer.getContainer().appendChild(this.tooltipElement);
@@ -318,18 +314,14 @@ export class OlTooltipDirective implements OnDestroy {
    * Hide tooltip
    */
   private hide(immediate: boolean = false): void {
-    if (!this.tooltipComponent) {
-      return;
-    }
-
+    if (!this.tooltipComponent) return;
     if (immediate) {
       this.destroyTooltip();
-    } else {
-      // Allow animation to complete
-      setTimeout(() => {
-        this.destroyTooltip();
-      }, 150); // Match fadeIn animation duration
+      return;
     }
+    if (this.leaveTimeout) return;
+    this.tooltipElement?.classList.add('tooltip-leave');
+    this.leaveTimeout = setTimeout(() => this.destroyTooltip(), LEAVE_MS);
   }
 
   /**
@@ -339,6 +331,9 @@ export class OlTooltipDirective implements OnDestroy {
     if (!this.tooltipComponent) {
       return;
     }
+    if (this.leaveTimeout) clearTimeout(this.leaveTimeout);
+    this.leaveTimeout = undefined;
+    this.group.closed(this);
 
     // Cleanup auto update
     if (this.cleanupAutoUpdate) {
@@ -394,6 +389,9 @@ export class OlTooltipDirective implements OnDestroy {
       },
     );
 
+    // Đã tắt trong lúc chờ: gắn autoUpdate lúc này thì không ai gỡ.
+    if (this.tooltipElement !== floatingElement) return;
+
     // Setup auto update for dynamic positioning
     this.cleanupAutoUpdate = this.positioningService.autoUpdate(
       referenceElement,
@@ -425,15 +423,7 @@ export class OlTooltipDirective implements OnDestroy {
    */
   private cleanup(): void {
     // Clear all timeouts
-    if (this.showTimeout) {
-      clearTimeout(this.showTimeout);
-      this.showTimeout = undefined;
-    }
-
-    if (this.hideTimeout) {
-      clearTimeout(this.hideTimeout);
-      this.hideTimeout = undefined;
-    }
+    this.clearPendingShow();
 
     if (this.touchTimeout) {
       clearTimeout(this.touchTimeout);

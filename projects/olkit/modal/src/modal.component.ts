@@ -282,6 +282,24 @@ export class OlModal {
       : 'max-h-[calc(100dvh-2rem)]',
   );
 
+  /**
+   * Đệm của đầu/chân cộng với đệm của thân thành khoảng trống gấp đôi giữa tiêu
+   * đề và nội dung. `--ol-modal-body-gap` chỉnh riêng phần thân; không đặt thì
+   * như cũ. Hộp không có đầu thì mép trên giữ đủ đệm.
+   */
+  protected readonly bodyTopClass = computed(() =>
+    this.projectedHeader() || this.showDefaultHeader()
+      ? 'pt-[var(--ol-modal-body-gap,var(--ol-overlay-padding,0.75rem))]'
+      : 'pt-[var(--ol-overlay-padding,0.75rem)]',
+  );
+
+  /** Tấm trượt trên điện thoại: các nút chia đều bề ngang, như chân của `ol-drawer`. */
+  protected readonly footerClasses = computed(() =>
+    this.mobileSheet()
+      ? 'max-sm:[&>[footer]]:w-full max-sm:[&>[footer]>ol-button]:flex-1 max-sm:[&>[footer]>ol-button>button]:w-full'
+      : '',
+  );
+
   private readonly anchorClasses = computed(() => {
     switch (this.placement()) {
       case 'top-left':
