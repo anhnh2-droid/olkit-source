@@ -1,4 +1,7 @@
 <div #box [class]="boxClass()" [style.height.px]="resolvedHeight()">
+  @if (refreshing()) {
+    <div class="ol-data-table-progress" aria-hidden="true" data-ol-data-table-progress></div>
+  }
   <div [class]="scrollerClass()" data-ol-data-table-scroller>
     @if (isCardView()) {
       <ng-container *ngTemplateOutlet="cardList" />
@@ -7,7 +10,7 @@
         class="w-full table-fixed border-collapse text-left text-sm text-body-subtle rtl:text-right [&>tbody>*:last-child]:border-b-0"
         [style.min-width.px]="layout().minWidth"
         [attr.aria-label]="ariaLabel()"
-        [attr.aria-busy]="state() === 'loading' ? true : null"
+        [attr.aria-busy]="loading() ? true : null"
       >
         <colgroup>
           @if (selectable()) {
@@ -33,7 +36,7 @@
                   [class]="checkboxClass()"
                   [checked]="pageSelection() === 'all'"
                   [indeterminate]="pageSelection() === 'some'"
-                  [disabled]="state() !== 'data'"
+                  [disabled]="state() !== 'data' || refreshing()"
                   (checkedChange)="setPageSelected($event)"
                   data-ol-data-table-select-page
                 />
@@ -48,6 +51,7 @@
                 [class]="cell.thClass"
                 [style.top]="stickyTop()"
                 [attr.aria-sort]="cell.ariaSort"
+                [attr.data-column-key]="cell.column.key"
                 (pointerenter)="onCellPointerEnter($event, true)"
               >
                 @if (cell.filterTemplate) {
@@ -67,12 +71,23 @@
                 } @else {
                   <ng-container *ngTemplateOutlet="headerLabel; context: { $implicit: cell }" />
                 }
-                @if (columnsResizable()) {
+                @if (columnsResizable() && !$last) {
+                  <!-- Vùng bắt 12px (chạm 24px), vạch nhìn thấy 2px ở đúng mép cột. -->
                   <span
-                    class="absolute inset-y-0 end-0 w-1.5 cursor-col-resize hover:bg-brand/40"
+                    role="separator"
+                    aria-orientation="vertical"
+                    tabindex="0"
+                    class="absolute inset-y-0 end-0 z-1 w-3 cursor-col-resize touch-none select-none before:absolute before:inset-y-1.5 before:end-0 before:w-0.5 before:rounded-full before:transition-colors before:duration-150 hover:before:bg-brand focus-visible:outline-none focus-visible:before:bg-brand pointer-coarse:w-6"
+                    [class]="
+                      resizingKey() === cell.column.key
+                        ? 'before:bg-brand'
+                        : 'before:bg-transparent [th:hover_&]:before:bg-neutral-quaternary'
+                    "
+                    [attr.aria-label]="'Đổi bề rộng cột ' + cell.column.label"
                     data-ol-data-table-resizer
-                    (pointerdown)="onResizeStart($event, cell.column.key, cell.width)"
+                    (pointerdown)="onResizeStart($event, cell.column.key)"
                     (dblclick)="onResizeReset($event, cell.column.key)"
+                    (keydown)="onResizeKey($event, cell.column.key)"
                   ></span>
                 }
               </th>
@@ -91,13 +106,39 @@
               @for (i of skeletonRows(); track i) {
                 <ol-table-row role="row" [hoverable]="false">
                   @if (selectable()) {
-                    <td [class]="selectCellClass"></td>
+                    <td [class]="selectCellClass">
+                      <div [class]="checkboxClass()">
+                        <span class="flex items-center justify-center" [class]="skeletonBoxClass()">
+                          <ol-skeleton
+                            class="flex"
+                            type="custom"
+                            rounded="sm"
+                            width="16px"
+                            height="16px"
+                          />
+                        </span>
+                      </div>
+                    </td>
                   }
                   @if (showIndex()) {
-                    <td [class]="indexCellClass()"><ol-skeleton type="text" height="12px" /></td>
+                    <td [class]="indexCellClass()">
+                      <div class="flex h-5 items-center justify-center">
+                        <ol-skeleton class="flex" type="text" height="12px" width="20px" />
+                      </div>
+                    </td>
                   }
                   @for (cell of bodyCells(); track cell.column.key) {
-                    <td [class]="cell.tdClass"><ol-skeleton type="text" height="12px" /></td>
+                    <td [class]="cell.tdClass">
+                      <div class="flex h-5 items-center" [class]="cell.skeletonAlign">
+                        <ol-skeleton
+                          class="flex"
+                          type="text"
+                          height="12px"
+                          width="100%"
+                          [style.width]="skeletonWidth(i, $index)"
+                        />
+                      </div>
+                    </td>
                   }
                   @if (rowMenu()) {
                     <td [class]="menuCellClass"></td>
@@ -107,7 +148,7 @@
             </tbody>
           }
           @case ('data') {
-            <tbody>
+            <tbody [class]="refreshClass()" [attr.inert]="refreshing() ? '' : null">
               @for (view of rowViews(); track view.key) {
                 @let selected = isSelected(view);
                 <ol-table-row
@@ -257,7 +298,9 @@
     <div
       role="region"
       aria-label="Thao tác hàng loạt"
+      class="ol-fade"
       [class]="bulkBarClass()"
+      animate.leave="pointer-events-none opacity-0 transition-opacity duration-100 ease-in"
       [style.bottom]="stickyBottom()"
       data-ol-data-table-bulk
     >
@@ -416,7 +459,9 @@
       <div
         role="list"
         [attr.aria-label]="ariaLabel()"
-        [class]="cardListClass()"
+        [attr.aria-busy]="refreshing() ? true : null"
+        [attr.inert]="refreshing() ? '' : null"
+        [class]="cardListClass() + ' ' + refreshClass()"
         data-ol-data-table-cards
       >
         @for (card of cardViews(); track card.view.key) {

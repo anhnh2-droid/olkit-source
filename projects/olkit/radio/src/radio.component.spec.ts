@@ -3,7 +3,7 @@ import { OlRadio } from './radio.component';
 
 /**
  * Khoá theo Figma `ol-checkbox` variant Type=Radio input (16×16px, bo tròn).
- *   Initial   nền bg-white · viền #E5E7EB
+ *   Initial   nền bg-neutral-primary-medium · viền #E5E7EB
  *   Checked   viền border-brand #2B4182
  *   Disabled  nền #F9FAFB  · viền #F3F4F6
  */

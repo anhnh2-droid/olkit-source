@@ -926,6 +926,13 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       description: 'Các lựa chọn cỡ trang ở chân bảng.',
     },
     {
+      name: 'rowLabel',
+      type: '((row: T) => string) | null',
+      default: 'null',
+      description:
+        'Tên dòng cho bộ đọc màn hình ở ô chọn và nút thao tác. Trống thì lấy giá trị cột đầu.',
+    },
+    {
       name: 'paginationUnit',
       type: 'string',
       default: "'bản ghi'",
@@ -1042,10 +1049,18 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       description: 'Ghim cột nút thao tác ở mép phải khi bảng cuộn ngang.',
     },
     {
+      name: 'loadingMode',
+      type: "'keep' | 'skeleton'",
+      default: "'keep'",
+      description:
+        'Tải lại khi đang có dòng: giữ dòng cũ (mờ, khóa bấm) hay thay bằng khung xương. Chưa có dòng thì luôn là khung xương.',
+    },
+    {
       name: 'columnsResizable',
       type: 'boolean',
       default: 'false',
-      description: 'Kéo mép tiêu đề để đổi bề rộng cột; bấm đúp trả về mặc định.',
+      description:
+        'Kéo mép tiêu đề (hoặc phím ←/→) để đổi bề rộng cột; bấm đúp trả về mặc định. Có `storageKey` thì nhớ cho lần sau.',
     },
     {
       name: 'cellOverflow',

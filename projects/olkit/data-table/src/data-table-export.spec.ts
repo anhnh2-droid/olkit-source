@@ -49,7 +49,7 @@ const COLUMNS: DataTableColumn<Student>[] = [
   imports: [OlDataTable],
   template: `
     <ol-data-table
-      [columns]="columns"
+      [columns]="columns()"
       [rows]="rows()"
       [total]="20"
       [mode]="mode()"
@@ -63,7 +63,7 @@ const COLUMNS: DataTableColumn<Student>[] = [
   `,
 })
 class Host {
-  readonly columns = COLUMNS;
+  readonly columns = signal(COLUMNS);
   readonly rows = signal<Student[]>(makeRows(3));
   readonly mode = signal<DataTableMode>('server');
   readonly selectedKeys = signal<DataTableRowKey[]>([]);
@@ -165,6 +165,24 @@ describe('OlDataTable — xuất', () => {
     expect(event.scope).toBe('all');
     expect(event.rows.length).toBe(20);
     expect(event.values.length).toBe(20);
+  });
+
+  it("'all': cột đổi trong lúc chờ thì file vẫn theo cột lúc bấm xuất", async () => {
+    let resolve!: (rows: Student[]) => void;
+    host.fetchAll.set(() => new Promise((r) => (resolve = r)));
+    await render();
+    const done = table().requestExport('all');
+    host.columns.set([{ key: 'id', label: 'Mã' }]);
+    await render();
+    resolve(makeRows(1));
+    await done;
+    expect(host.exports.at(-1)!.headers).toEqual([
+      'Họ tên',
+      'Điểm',
+      'Ngày vào',
+      'Xếp loại',
+      'Nhãn',
+    ]);
   });
 
   it("'all' fetchAll lỗi: không phát, Promise bị từ chối, báo vùng live", async () => {

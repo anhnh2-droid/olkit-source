@@ -46,6 +46,8 @@ import {
   DATA_TABLE_INDEX_WIDTH,
   DATA_TABLE_MENU_WIDTH,
   DATA_TABLE_SELECT_WIDTH,
+  DATA_TABLE_RESIZE_MAX,
+  DATA_TABLE_RESIZE_MIN,
   computeColumnLayout,
   resolveUserColumns,
 } from './data-table-layout';
@@ -258,7 +260,7 @@ const ALIGN_FLEX = {
 let nextId = 0;
 
 /** Số dòng xương tối đa khi đang tải — đủ lấp khung, không dựng cả trang 100 dòng. */
-const MAX_SKELETON_ROWS = 10;
+const MAX_SKELETON_ROWS = 20;
 
 /** Khối hẹp hơn mức này thì phân trang chỉ còn hai mũi tên + "x trên y". */
 const COMPACT_PAGINATION_BELOW = 640;
@@ -356,6 +358,8 @@ interface BodyCellView<T> {
   column: DataTableColumn<T>;
   /** Ô một dòng cắt "…" (`cellOverflow` / `column.wrap`). */
   truncate: boolean;
+  /** Căn thanh xương theo cột. */
+  skeletonAlign: string;
   tdClass: string;
   template: TemplateRef<DataTableCellContext> | null;
 }
@@ -437,6 +441,45 @@ interface RowView<T> {
     OlTableRow,
   ],
   templateUrl: './data-table.component.html',
+  styles: `
+    .ol-data-table-progress {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 30;
+      height: 2px;
+      overflow: hidden;
+      opacity: 0;
+      animation: olDataTableProgressIn 150ms 120ms ease-out forwards;
+    }
+    .ol-data-table-progress::before {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      width: 35%;
+      border-radius: 9999px;
+      background: var(--color-brand);
+      animation: olDataTableProgress 1.1s ease-in-out infinite;
+    }
+    @keyframes olDataTableProgressIn {
+      to {
+        opacity: 1;
+      }
+    }
+    @keyframes olDataTableProgress {
+      from {
+        transform: translateX(-100%);
+      }
+      to {
+        transform: translateX(290%);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ol-data-table-progress::before {
+        width: 100%;
+        animation: none;
+      }
+    }
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'block w-full min-w-0',
@@ -468,6 +511,11 @@ export class OlDataTable<T = any> implements OnInit {
   readonly columns = input.required<DataTableColumn<T>[]>();
   readonly rows = input<T[]>([]);
   readonly rowKey = input<string | ((row: T) => DataTableRowKey)>('id');
+  /**
+   * Tên dòng cho bộ đọc màn hình ("Chọn …", "Thao tác cho …"). Trống thì lấy
+   * giá trị cột đầu — truyền khi cột đầu là mã.
+   */
+  readonly rowLabel = input<((row: T) => string) | null>(null);
   /**
    * `server` (mặc định): `rows` là ĐÚNG một trang; bảng không tự tìm/lọc/sắp
    * — `search`, `filters`, `sort` chỉ là trạng thái để app gọi API.
@@ -508,6 +556,15 @@ export class OlDataTable<T = any> implements OnInit {
 
   // ---- Trạng thái ----
   readonly loading = input<boolean>(false);
+  /**
+   * Tải lại khi ĐANG có dòng (sắp xếp, đổi trang, lọc, làm mới):
+   * - `'keep'`: giữ dòng cũ, mờ đi, khóa bấm, vạch chạy ở mép trên. Bảng không
+   *   đổi chiều cao nên không giật.
+   * - `'skeleton'`: luôn thay bằng khung xương, dùng khi dòng cũ thuộc đối
+   *   tượng khác hẳn và không được phép còn thấy.
+   * Chưa có dòng nào thì luôn là khung xương.
+   */
+  readonly loadingMode = input<'keep' | 'skeleton'>('keep');
   /** Khác `null` = trạng thái lỗi, có nút "Thử lại" phát `retry`. */
   readonly error = input<string | null>(null);
 
@@ -575,11 +632,17 @@ export class OlDataTable<T = any> implements OnInit {
           button: 'font-semibold uppercase tracking-wide',
         },
   );
+  /**
+   * Kéo mép phải tiêu đề để đổi bề rộng cột (phím ←/→ khi mép đang focus), bấm
+   * đúp để về mặc định. Bề rộng lưu cùng `storageKey`, `resetPrefs()` xoá.
+   */
   readonly columnsResizable = input<boolean>(false);
   readonly striped = input<boolean>(false);
   readonly cellBorder = input<boolean>(false);
   readonly stickyActions = input<boolean>(false);
   private readonly resizedWidths = signal<Record<string, number>>({});
+  /** Khoá cột đang kéo: mép sáng, và chưa ghi `localStorage` tới khi thả. */
+  protected readonly resizingKey = signal<string | null>(null);
   /** Mật độ hàng. View `'compact'` luôn vẽ mật độ gọn mà KHÔNG đổi model này. */
   readonly density = model<DataTableDensity>(DEFAULT_DENSITY);
   /**
@@ -768,6 +831,21 @@ export class OlDataTable<T = any> implements OnInit {
       });
     });
 
+    // Đổi trang, cỡ trang, tìm, lọc: danh sách khác thì đọc lại từ dòng đầu. Không
+    // theo `rows`: tải lại cùng trang phải giữ chỗ đang đọc.
+    let scrollReady = false;
+    effect(() => {
+      this.pageIndex();
+      this.pageSize();
+      this.search();
+      this.filters();
+      const scroller = untracked(this.box)?.nativeElement.querySelector(
+        '[data-ol-data-table-scroller]',
+      );
+      if (scrollReady && scroller) scroller.scrollTop = 0;
+      scrollReady = true;
+    });
+
     // Đổi trang / tải lại / tìm / lọc / sắp: nút "⋯" đang neo có thể đã bị gỡ
     // khỏi DOM. KHÔNG đọc `displayRows()` ở đây: nó cần `columns` (input bắt
     // buộc) mà effect tạo trong constructor có thể chạy trước khi input về
@@ -895,26 +973,74 @@ export class OlDataTable<T = any> implements OnInit {
     else cell.removeAttribute('title');
   }
 
-  protected onResizeStart(event: PointerEvent, key: string, currentWidth: number | null): void {
+  /**
+   * Chốt bề rộng thật của mọi cột trước lần kéo đầu. Còn cột co giãn đứng trước
+   * thì kéo cột sau nó, cột co giãn hẹp lại và mép đang kéo đứng yên tại chỗ.
+   */
+  private freezeWidths(header: HTMLElement): void {
+    const cells = Array.from(
+      header.closest('tr')?.querySelectorAll<HTMLElement>('th[data-column-key]') ?? [],
+    );
+    const next = { ...this.resizedWidths() };
+    for (const cell of cells.slice(0, -1)) {
+      const width = Math.round(cell.getBoundingClientRect().width);
+      if (width > 0) next[cell.dataset['columnKey']!] = width;
+    }
+    this.resizedWidths.set(next);
+  }
+
+  private setColumnWidth(key: string, width: number): void {
+    const next = Math.min(
+      DATA_TABLE_RESIZE_MAX,
+      Math.max(DATA_TABLE_RESIZE_MIN, Math.round(width)),
+    );
+    this.resizedWidths.update((cur) => ({ ...cur, [key]: next }));
+  }
+
+  protected onResizeStart(event: PointerEvent, key: string): void {
+    if (event.button !== 0) return;
     event.preventDefault();
     event.stopPropagation();
-    const th = (event.currentTarget as HTMLElement | null)?.closest('th');
-    const doc = th?.ownerDocument;
-    if (!doc) return;
-    const startW = currentWidth ?? th?.getBoundingClientRect().width ?? 140;
+    const handle = event.currentTarget as HTMLElement;
+    const th = handle.closest('th');
+    if (!th) return;
+    const startWidth = th.getBoundingClientRect().width;
     const startX = event.clientX;
+    const direction = getComputedStyle(th).direction === 'rtl' ? -1 : 1;
+    // Giữ con trỏ: kéo ra ngoài cửa sổ rồi thả vẫn nhận `pointerup`.
+    handle.setPointerCapture?.(event.pointerId);
+    let moved = false;
     const onMove = (e: PointerEvent) => {
-      const next = Math.max(64, Math.round(startW + (e.clientX - startX)));
-      this.resizedWidths.update((cur) => ({ ...cur, [key]: next }));
+      const delta = (e.clientX - startX) * direction;
+      // Dưới 3px coi là bấm: bấm đúp để về mặc định không bị chốt bề rộng.
+      if (!moved && Math.abs(delta) < 3) return;
+      if (!moved) {
+        moved = true;
+        this.freezeWidths(th);
+        this.resizingKey.set(key);
+      }
+      this.setColumnWidth(key, startWidth + delta);
     };
-    const onUp = () => {
-      doc.removeEventListener('pointermove', onMove);
-      doc.removeEventListener('pointerup', onUp);
-      doc.removeEventListener('pointercancel', onUp);
+    const onEnd = () => {
+      handle.removeEventListener('pointermove', onMove);
+      handle.removeEventListener('pointerup', onEnd);
+      handle.removeEventListener('pointercancel', onEnd);
+      this.resizingKey.set(null);
     };
-    doc.addEventListener('pointermove', onMove);
-    doc.addEventListener('pointerup', onUp);
-    doc.addEventListener('pointercancel', onUp);
+    handle.addEventListener('pointermove', onMove);
+    handle.addEventListener('pointerup', onEnd);
+    handle.addEventListener('pointercancel', onEnd);
+  }
+
+  /** ←/→ đổi 16px mỗi lần. */
+  protected onResizeKey(event: KeyboardEvent, key: string): void {
+    const step = { ArrowLeft: -16, ArrowRight: 16 }[event.key];
+    const th = (event.currentTarget as HTMLElement).closest('th');
+    if (!step || !th) return;
+    event.preventDefault();
+    const width = th.getBoundingClientRect().width;
+    this.freezeWidths(th);
+    this.setColumnWidth(key, width + step * (getComputedStyle(th).direction === 'rtl' ? -1 : 1));
   }
 
   protected onResizeReset(event: Event, key: string): void {
@@ -1034,6 +1160,7 @@ export class OlDataTable<T = any> implements OnInit {
       ...(hiddenColumns ? { hiddenColumns: [...hiddenColumns] } : {}),
       view: this.view(),
       density: this.density(),
+      ...(Object.keys(this.resizedWidths()).length ? { columnWidths: this.resizedWidths() } : {}),
     };
   }
 
@@ -1054,6 +1181,7 @@ export class OlDataTable<T = any> implements OnInit {
 
     effect(
       () => {
+        if (this.resizingKey()) return;
         const key = this.storageKey() || null;
         const prefs = this.currentPrefs();
         untracked(() => {
@@ -1087,6 +1215,7 @@ export class OlDataTable<T = any> implements OnInit {
     if (stored?.hiddenColumns) this.hiddenColumns.set(stored.hiddenColumns);
     if (stored?.view) this.view.set(stored.view);
     if (stored?.density) this.density.set(stored.density);
+    if (stored?.columnWidths) this.resizedWidths.set(stored.columnWidths);
     this.prefsBaseline = JSON.stringify(this.currentPrefs());
   }
 
@@ -1094,6 +1223,7 @@ export class OlDataTable<T = any> implements OnInit {
     this.hiddenColumns.set(prefs.hiddenColumns ? [...prefs.hiddenColumns] : null);
     this.view.set(prefs.view);
     this.density.set(prefs.density);
+    this.resizedWidths.set({});
   }
 
   /**
@@ -1121,7 +1251,12 @@ export class OlDataTable<T = any> implements OnInit {
   );
 
   protected readonly layout = computed(() =>
-    computeColumnLayout(this.userColumns(), this.containerWidth(), this.fixedExtra()),
+    computeColumnLayout(
+      this.userColumns(),
+      this.containerWidth(),
+      this.fixedExtra(),
+      this.columnsResizable() ? this.resizedWidths() : {},
+    ),
   );
 
   /** Cột đang vẽ (sau khi trừ cột người dùng tắt và cột tự ẩn). */
@@ -1269,10 +1404,9 @@ export class OlDataTable<T = any> implements OnInit {
         ALIGN_FLEX[align],
         direction ? 'text-heading' : '',
       ].join(' ');
-      const resized = this.resizedWidths()[column.key];
       return {
         column,
-        width: resized ?? widths[column.key] ?? null,
+        width: widths[column.key] ?? null,
         thClass: [
           thClass,
           this.columnsResizable() ? 'select-none' : '',
@@ -1405,6 +1539,7 @@ export class OlDataTable<T = any> implements OnInit {
           ALIGN_TEXT[column.align ?? 'start'],
           column.cellClass ?? '',
         ].join(' '),
+        skeletonAlign: ALIGN_FLEX[column.align ?? 'start'],
         template: templates.get(column.key) ?? null,
       };
     });
@@ -1431,6 +1566,7 @@ export class OlDataTable<T = any> implements OnInit {
     // tính lại dòng.
     const columns = this.userColumns();
     const labelColumn = columns[0] ?? null;
+    const rowLabel = this.rowLabel();
     const rowMenu = this.rowMenu();
     return rows.map((row, index) => {
       const own = keyOf(row);
@@ -1438,7 +1574,7 @@ export class OlDataTable<T = any> implements OnInit {
       const values: Record<string, unknown> = {};
       for (const column of columns) values[column.key] = columnValue(row, column);
       const number = offset + index + 1;
-      const labelValue = labelColumn ? columnValue(row, labelColumn) : null;
+      const labelValue = rowLabel?.(row) || (labelColumn ? columnValue(row, labelColumn) : null);
       return {
         row,
         key,
@@ -1528,13 +1664,14 @@ export class OlDataTable<T = any> implements OnInit {
         column,
         truncate: false,
         tdClass: '',
+        skeletonAlign: '',
         template: templates.get(column.key) ?? null,
       });
     }
     return groups;
   });
 
-  /** Dòng ở dạng thẻ — chỉ tính khi đang vẽ thẻ. Ô rỗng không template (trừ tiêu đề) bị bỏ. */
+  /** Dòng ở dạng thẻ — chỉ tính khi đang vẽ thẻ. Ô rỗng không template (trừ tiêu đề) bị bỏ; huy hiệu có `value()` rỗng cũng bỏ. */
   protected readonly cardViews = computed<CardView<T>[]>(() => {
     if (!this.isCardView()) return [];
     const groups = this.cardColumns();
@@ -1554,7 +1691,11 @@ export class OlDataTable<T = any> implements OnInit {
         view,
         title: cells(groups.title, true),
         subtitle: cells(groups.subtitle),
-        badges: cells(groups.badge),
+        // Huy hiệu không kèm tên cột nên "-" đứng một mình là vô nghĩa. Chỉ xét
+        // cột khai `value()`: không khai thì template có thể vẽ từ cột khác.
+        badges: cells(groups.badge).filter(
+          (cell) => !cell.column.value || !this.isCardBlank(cell.value),
+        ),
         meta: cells(groups.meta),
         actions: { $implicit: view.row, buttonSize },
       };
@@ -1898,10 +2039,12 @@ export class OlDataTable<T = any> implements OnInit {
     }
     if (this.pendingExportAll) return this.pendingExportAll;
     this.exporting.set(true);
+    // Chụp cột lúc bấm: app đổi cột trong lúc chờ thì dòng cũ không ghép vào cột mới.
+    const columns = this.exportColumns();
     const run = this.loadAllRows()
       .then(
         (rows) => {
-          if (!this.destroyed) this.emitExport('all', rows);
+          if (!this.destroyed) this.emitExport('all', rows, columns);
         },
         (error: unknown) => {
           if (!this.destroyed) this.announce('Không xuất được dữ liệu. Vui lòng thử lại.');
@@ -1916,8 +2059,8 @@ export class OlDataTable<T = any> implements OnInit {
     return run;
   }
 
-  private emitExport(scope: DataTableExportScope, rows: T[]): void {
-    const { headers, values } = buildExportTable(rows, this.exportColumns());
+  private emitExport(scope: DataTableExportScope, rows: T[], columns = this.exportColumns()): void {
+    const { headers, values } = buildExportTable(rows, columns);
     this.exportRequest.emit({ scope, rows, headers, values });
   }
 
@@ -2229,8 +2372,33 @@ export class OlDataTable<T = any> implements OnInit {
     return Array.from({ length: safe }, (_, i) => i);
   });
 
+  /** Đang tải lại mà vẫn giữ dòng cũ trên màn. */
+  protected readonly refreshing = computed(
+    () => this.loading() && this.loadingMode() === 'keep' && this.displayRows().length > 0,
+  );
+
+  /**
+   * Chờ 120ms rồi mới mờ: máy chủ trả nhanh thì dòng đổi thẳng, không chớp.
+   * Hết tải thì rõ lại ngay.
+   */
+  protected readonly refreshClass = computed(() =>
+    this.refreshing()
+      ? 'pointer-events-none opacity-50 transition-opacity delay-[120ms] duration-150 motion-reduce:transition-none'
+      : 'transition-opacity duration-150 motion-reduce:transition-none',
+  );
+
+  /** Khung ô chọn khi tải: cùng cỡ vùng bấm của `checkboxClass` nên hàng cao bằng hàng thật. */
+  protected readonly skeletonBoxClass = computed(() =>
+    this.touchTargets() ? 'size-11' : this.dense() ? 'size-7' : 'size-9',
+  );
+
+  /** Bề rộng thanh xương: so le theo dòng và cột để không thành một khối đặc. */
+  protected skeletonWidth(row: number, column: number): string {
+    return `${[72, 56, 84, 64][(row * 3 + column) % 4]}%`;
+  }
+
   protected readonly state = computed<'loading' | 'error' | 'empty' | 'data'>(() => {
-    if (this.loading()) return 'loading';
+    if (this.loading() && !this.refreshing()) return 'loading';
     if (this.error() != null) return 'error';
     if (!this.displayRows().length) return 'empty';
     return 'data';
@@ -2268,7 +2436,7 @@ export class OlDataTable<T = any> implements OnInit {
   protected readonly boxClass = computed(
     () =>
       // `antialiased`: chữ mịn trên macOS (subpixel làm chữ 13px đậm và nhoè).
-      'flex w-full min-w-0 flex-col overflow-clip bg-neutral-primary antialiased' +
+      'relative flex w-full min-w-0 flex-col overflow-clip bg-neutral-primary antialiased' +
       (this.bordered() ? ' rounded-base border border-default' : '') +
       (this.resolvedHeight() != null ? '' : ' h-auto'),
   );
@@ -2319,7 +2487,7 @@ export class OlDataTable<T = any> implements OnInit {
 
   /** Chữ của vùng live: luôn có trong DOM, chỉ đổi nội dung để trình đọc màn hình đọc. */
   protected readonly liveMessage = computed(() =>
-    this.state() === 'loading' ? 'Đang tải dữ liệu' : this.announcement(),
+    this.loading() ? 'Đang tải dữ liệu' : this.announcement(),
   );
 
   // ---- Hành vi ----

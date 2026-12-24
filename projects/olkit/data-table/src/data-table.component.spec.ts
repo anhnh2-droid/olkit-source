@@ -52,6 +52,7 @@ const COLUMNS: DataTableColumn<Student>[] = [
       [(sort)]="sort"
       [(hiddenColumns)]="hiddenColumns"
       [loading]="loading()"
+      [loadingMode]="loadingMode()"
       [error]="error()"
       [activeKey]="activeKey()"
       [showIndex]="showIndex()"
@@ -90,6 +91,7 @@ class Host {
   readonly sort = signal<DataTableSort | null>(null);
   readonly hiddenColumns = signal<string[] | null>(null);
   readonly loading = signal(false);
+  readonly loadingMode = signal<'keep' | 'skeleton'>('keep');
   readonly error = signal<string | null>(null);
   readonly activeKey = signal<DataTableRowKey | null>(null);
   readonly showIndex = signal(false);
@@ -478,17 +480,44 @@ describe('OlDataTable', () => {
   describe('trạng thái', () => {
     it('loading: xương đúng số cột đang hiện, aria-busy, không có dòng thật', async () => {
       host.showIndex.set(true);
+      host.rows.set([]);
       host.loading.set(true);
       await render();
       expect(el.querySelector('table')!.getAttribute('aria-busy')).toBe('true');
       const rows = bodyRows();
-      expect(rows.length).toBe(3);
+      expect(rows.length).toBe(20);
       expect(rows[0].querySelectorAll('td').length).toBe(5);
       expect(rows[0].querySelectorAll('ol-skeleton').length).toBe(5);
       expect(el.querySelector('.class-chip')).toBeNull();
       expect(el.querySelector('[role="status"]')!.textContent).toContain('Đang tải');
       // Tiêu đề và colgroup vẫn giữ — bề rộng cột không đổi khi dữ liệu về.
       expect(el.querySelectorAll('colgroup col').length).toBe(5);
+    });
+
+    it('tải lại khi đang có dòng: giữ nguyên dòng cũ, khóa bấm, có vạch chạy', async () => {
+      const before = bodyRows();
+      host.loading.set(true);
+      await render();
+      expect(bodyRows()).toEqual(before);
+      expect(el.querySelector('tbody ol-skeleton')).toBeNull();
+      expect(el.querySelector('tbody')!.hasAttribute('inert')).toBe(true);
+      expect(el.querySelector('table')!.getAttribute('aria-busy')).toBe('true');
+      expect(el.querySelector('[data-ol-data-table-progress]')).toBeTruthy();
+      expect(el.querySelector('[role="status"]')!.textContent).toContain('Đang tải');
+
+      host.loading.set(false);
+      await render();
+      expect(el.querySelector('tbody')!.hasAttribute('inert')).toBe(false);
+      expect(el.querySelector('[data-ol-data-table-progress]')).toBeNull();
+    });
+
+    it("`loadingMode='skeleton'`: thay bằng khung xương dù đang có dòng", async () => {
+      host.loadingMode.set('skeleton');
+      host.loading.set(true);
+      await render();
+      expect(bodyRows().length).toBe(3);
+      expect(el.querySelector('tbody ol-skeleton')).toBeTruthy();
+      expect(el.querySelector('[data-ol-data-table-progress]')).toBeNull();
     });
 
     it('vùng live luôn có trong DOM, chỉ đổi chữ khi tải', async () => {

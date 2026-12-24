@@ -5,7 +5,7 @@ import { OlCheckbox } from './checkbox.component';
 /**
  * Khoá theo Figma `ol-checkbox` (13 variant, Type × Size × Status × Checked).
  * Ô đánh dấu: 16×16px, bo góc 4px.
- *   Initial   nền bg-white     · viền border-default-strong #E5E7EB
+ *   Initial   nền bg-neutral-primary-medium · viền border-default-strong #E5E7EB
  *   Checked   nền bg-brand     #2B4182 · viền border-brand
  *   Disabled  nền #F9FAFB      · viền border-light #F3F4F6
  */
@@ -39,7 +39,7 @@ describe('OlCheckbox', () => {
   it('chưa chọn — nền trắng, viền token border-default-strong', () => {
     fixture.detectChanges();
     const classes = control().classList;
-    expect(classes.contains('bg-white')).toBe(true);
+    expect(classes.contains('bg-neutral-primary-medium')).toBe(true);
     // Figma Initial: strokes = border-default-strong (#E5E7EB sáng / #4A5565 tối)
     expect(classes.contains('border-default-strong')).toBe(true);
     expect(classes.contains('border-gray-300')).toBe(false);

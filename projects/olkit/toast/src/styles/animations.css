@@ -66,13 +66,13 @@
 
 .toast-slide-leave {
   opacity: 0;
-  transform: translateX(100%);
+  transform: var(--toast-from, translateX(100%));
   transition: all 200ms cubic-bezier(0.4, 0, 0.6, 1);
 }
 
 @keyframes toastSlideIn {
   from {
-    transform: translateX(100%);
+    transform: var(--toast-from, translateX(100%));
     opacity: 0;
   }
   to {
