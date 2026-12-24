@@ -122,7 +122,7 @@ import { OL_HEADER_SIZE_CLASSES, type OlHeaderSize } from '@edmicro/olkit/core';
           data-ol-dismiss
           aria-label="Đóng hộp thoại"
           [class]="sizeStyles().closeButton"
-          class="inline-flex shrink-0 items-center justify-center rounded-md text-body-subtle transition-colors hover:bg-neutral-tertiary hover:text-heading focus:outline-hidden focus:ring-2 focus:ring-brand-subtle cursor-pointer"
+          class="relative pointer-coarse:after:absolute pointer-coarse:after:-inset-1.5 pointer-coarse:after:content-[''] inline-flex shrink-0 items-center justify-center rounded-md text-body-subtle transition-colors hover:bg-neutral-tertiary hover:text-heading focus:outline-hidden focus:ring-2 focus:ring-brand-subtle cursor-pointer"
         >
           <ol-icon name="lucide_x" [size]="sizeStyles().closeIcon" />
         </button>

@@ -4,7 +4,7 @@
   nhau trong một modal thì ô ngày hẹp hơn hẳn — đo /modal: ba ô kia 646px, ô
   ngày 345px. Muốn hẹp thì bọc ngoài, như mọi ô nhập khác trong họ.
 -->
-<div class="relative inline-block" [class.w-full]="!inline()" [class.z-dropdown]="isOpen()">
+<div class="relative" [class.inline-block]="inline()" [class.z-dropdown]="isOpen()">
   @if (inline()) {
     <!-- Inline Calendar Mode -->
     <ol-datepicker-popup

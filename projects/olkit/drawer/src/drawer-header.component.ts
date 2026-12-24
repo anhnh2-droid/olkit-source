@@ -116,7 +116,7 @@ let nextId = 0;
           data-ol-dismiss
           [attr.aria-label]="closeLabel()"
           [class]="sizeClasses().closeButton"
-          class="inline-flex shrink-0 items-center justify-center rounded-md text-body-subtle transition-colors hover:bg-neutral-tertiary hover:text-heading focus:outline-hidden focus:ring-2 focus:ring-brand-subtle cursor-pointer"
+          class="relative pointer-coarse:after:absolute pointer-coarse:after:-inset-1.5 pointer-coarse:after:content-[''] inline-flex shrink-0 items-center justify-center rounded-md text-body-subtle transition-colors hover:bg-neutral-tertiary hover:text-heading focus:outline-hidden focus:ring-2 focus:ring-brand-subtle cursor-pointer"
         >
           <ol-icon name="lucide_x" [size]="sizeClasses().closeIcon" />
           <span class="sr-only">{{ closeLabel() }}</span>
@@ -213,6 +213,6 @@ export class OlDrawerHeader {
 
   protected onCloseClick(): void {
     this.closeClick.emit();
-    if (this.autoClose()) this.drawer?.close();
+    if (this.autoClose()) this.drawer?.requestClose();
   }
 }

@@ -34,6 +34,8 @@ const BO_QUA_INPUT = new Set([
   // (`ol-collapse-<n>`) để nút điều khiển trỏ vào bằng `aria-controls`. Ô
   // điều khiển cho nó không cho thấy gì và gợi ý sai rằng phải truyền tay.
   'contentId',
+  // Nhận HÀM (`() => boolean | Promise<boolean>`): không có ô điều khiển nào nhập được hàm.
+  'beforeClose',
   'class',
   'customClass',
   'routerLink',

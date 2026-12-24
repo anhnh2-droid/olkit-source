@@ -176,6 +176,7 @@ dem(): void {
     },
     { name: 'ariaControls', type: 'text', value: '', default: '' },
     { name: 'ariaPressed', type: 'select', options: ['', 'true', 'false'], value: '', default: '' },
+    { name: 'fullWidth', type: 'boolean', value: false, default: false },
   ];
 
   /** `''` -> `null` (không đặt thuộc tính), `'true'`/`'false'` -> boolean. */
@@ -480,6 +481,8 @@ import { OlButton } from '@edmicro/olkit/button';
 export class IconOnlyDemoComponent {}`;
 
   // 13. Outline Toggle Stability Test (Regression: border-box size shift fix)
+  readonly fullWidthCode = `<ol-button color="brand" [fullWidth]="true">Đăng nhập</ol-button>`;
+
   readonly outlineToggleCode = `<!-- Bật/tắt outline không được làm kích thước nút / icon bị nhảy -->
 <ol-button color="brand" size="base" [outline]="isOutline()">Brand</ol-button>
 <ol-button color="secondary" size="base" [outline]="isOutline()">Secondary</ol-button>
@@ -697,6 +700,12 @@ export class OutlineToggleDemoComponent {
       type: 'input<string>',
       default: "''",
       description: 'id của vùng nội dung nút này điều khiển. Cùng lý do với ariaExpanded.',
+    },
+    {
+      name: 'fullWidth',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Nút rộng hết khối chứa. Đặt class w-full lên thẻ ol-button chỉ giãn thẻ ngoài.',
     },
     {
       name: 'ariaPressed',

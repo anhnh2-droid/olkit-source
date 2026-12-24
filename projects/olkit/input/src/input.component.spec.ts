@@ -182,4 +182,78 @@ describe('OlInput', () => {
       expect(input().id).toBeTruthy();
     });
   });
+
+  /**
+   * Nút "con mắt" đổi `type="password"` ↔ `"text"`. Chỉ hiện khi `type="password"` + `passwordToggle=true`; type
+   * khác thì bỏ qua input này.
+   */
+  describe('nút hiện/ẩn mật khẩu (passwordToggle)', () => {
+    const toggle = () =>
+      el.querySelector('button[data-ol-password-toggle]') as HTMLButtonElement | null;
+
+    it('mặc định tắt: không có nút kể cả khi type="password"', () => {
+      fixture.componentRef.setInput('type', 'password');
+      fixture.detectChanges();
+      expect(toggle()).toBeNull();
+      expect(input().type).toBe('password');
+    });
+
+    it('bật passwordToggle với type="password" → có nút, ô vẫn là password', () => {
+      fixture.componentRef.setInput('type', 'password');
+      fixture.componentRef.setInput('passwordToggle', true);
+      fixture.detectChanges();
+      const btn = toggle();
+      expect(btn).not.toBeNull();
+      expect(btn!.getAttribute('aria-label')).toBe('Hiện mật khẩu');
+      expect(input().type).toBe('password');
+    });
+
+    it('bấm nút → ô đổi sang text, aria-label đổi thành "Ẩn mật khẩu"', () => {
+      fixture.componentRef.setInput('type', 'password');
+      fixture.componentRef.setInput('passwordToggle', true);
+      fixture.detectChanges();
+      toggle()!.click();
+      fixture.detectChanges();
+      expect(input().type).toBe('text');
+      expect(toggle()!.getAttribute('aria-label')).toBe('Ẩn mật khẩu');
+    });
+
+    it('bấm lần hai → trở lại password', () => {
+      fixture.componentRef.setInput('type', 'password');
+      fixture.componentRef.setInput('passwordToggle', true);
+      fixture.detectChanges();
+      toggle()!.click();
+      fixture.detectChanges();
+      toggle()!.click();
+      fixture.detectChanges();
+      expect(input().type).toBe('password');
+    });
+
+    it('type khác password + passwordToggle=true → không hiện nút', () => {
+      fixture.componentRef.setInput('type', 'text');
+      fixture.componentRef.setInput('passwordToggle', true);
+      fixture.detectChanges();
+      expect(toggle()).toBeNull();
+    });
+
+    it('disabled → ẩn nút', () => {
+      fixture.componentRef.setInput('type', 'password');
+      fixture.componentRef.setInput('passwordToggle', true);
+      fixture.componentRef.setInput('disabled', true);
+      fixture.detectChanges();
+      expect(toggle()).toBeNull();
+    });
+
+    it('nhãn trợ năng tuỳ biến được qua passwordShowAriaLabel/HideAriaLabel', () => {
+      fixture.componentRef.setInput('type', 'password');
+      fixture.componentRef.setInput('passwordToggle', true);
+      fixture.componentRef.setInput('passwordShowAriaLabel', 'Show PIN');
+      fixture.componentRef.setInput('passwordHideAriaLabel', 'Hide PIN');
+      fixture.detectChanges();
+      expect(toggle()!.getAttribute('aria-label')).toBe('Show PIN');
+      toggle()!.click();
+      fixture.detectChanges();
+      expect(toggle()!.getAttribute('aria-label')).toBe('Hide PIN');
+    });
+  });
 });

@@ -79,3 +79,27 @@ describe('OlSelect — viền loại trừ theo state', () => {
     }
   });
 });
+
+describe('OlSelect — phím gửi biểu mẫu', () => {
+  it('⌘/Ctrl + Enter không mở danh sách và không bị chặn; Enter thường vẫn mở', () => {
+    const fixture = TestBed.createComponent(OlSelect);
+    fixture.componentRef.setInput('options', [{ value: 1, label: 'Một' }]);
+    fixture.detectChanges();
+    const box = (fixture.nativeElement as HTMLElement).querySelector('[role=combobox]')!;
+    const press = (init: KeyboardEventInit) => {
+      const e = new KeyboardEvent('keydown', {
+        key: 'Enter',
+        bubbles: true,
+        cancelable: true,
+        ...init,
+      });
+      box.dispatchEvent(e);
+      return e.defaultPrevented;
+    };
+    expect(press({ metaKey: true })).toBe(false);
+    expect(press({ ctrlKey: true })).toBe(false);
+    expect(fixture.componentInstance.isOpen()).toBe(false);
+    expect(press({})).toBe(true);
+    expect(fixture.componentInstance.isOpen()).toBe(true);
+  });
+});

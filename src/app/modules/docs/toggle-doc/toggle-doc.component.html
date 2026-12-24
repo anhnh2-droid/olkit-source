@@ -241,6 +241,17 @@
     -->
     <div class="flex flex-wrap items-start gap-8 [&>*]:min-w-0 [&>*]:max-w-full">
       <div>
+        <span class="block text-xs font-semibold text-body-subtle mb-2"
+          >equalWidth — các mục rộng bằng nhau</span
+        >
+        <ol-segmented
+          [options]="modeOptions"
+          [(value)]="mode"
+          [equalWidth]="true"
+          ariaLabel="Chế độ, mục rộng bằng nhau"
+        />
+      </div>
+      <div>
         <span class="block text-xs font-semibold text-body-subtle mb-2">Có icon</span>
         <ol-segmented [options]="viewOptions" [(value)]="view" ariaLabel="Kiểu hiển thị" />
       </div>

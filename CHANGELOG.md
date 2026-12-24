@@ -21,9 +21,21 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 - `--ol-modal-body-gap`: khoảng cách từ tiêu đề và hàng nút tới nội dung `ol-modal`;
   không đặt thì như cũ.
 - `ol-modal [ariaLabel]`: tên cho bộ đọc màn hình khi tiêu đề tự vẽ trong thân.
+- `ol-drawer`, `ol-modal` `[beforeClose]`: hỏi trước khi người dùng đóng bằng Esc, nền hoặc ✕;
+  trả `false` hay Promise ra `false` thì ở lại. Đóng bằng mã không hỏi.
+- `ol-modal [headless]`: chỉ còn khung, nơi dùng tự vẽ phần đầu và thân.
+- `ol-input [passwordToggle]`: nút hiện, ẩn mật khẩu khi `type="password"`.
+- `ol-button [fullWidth]`: nút giãn hết khối chứa.
+- `ol-segmented [equalWidth]`: các mục rộng bằng mục dài nhất.
+- `ol-kbd size="sm"`: phím cao 20px.
 
 ### Đã sửa
 
+- **⌘/Ctrl + Enter ở `ol-select` mở danh sách** thay vì để biểu mẫu nhận phím gửi.
+- **Nhãn của `ol-datepicker` thấp hơn `ol-input` cùng hàng 4px.**
+- **Nút ✕ của `ol-drawer`, `ol-modal`, mục `ol-segmented`** có vùng chạm từ 44px, nút gỡ thẻ của
+  `ol-tag-input` từ 32px trên màn cảm ứng.
+- **`ol-tag-input` khóa làm mờ cả thẻ**, chữ thẻ khó đọc. Nay chỉ đổi nền ô.
 - **Lớp nổi đóng cái là biến mất**: dropdown, select, popover, lịch, menu dòng của bảng nay
   mờ và thu nhẹ trong 110ms, khớp với hiệu ứng lúc mở. Panel thật vẫn gỡ ngay, phần mờ là
   bản sao không nhận chuột và focus. `OlOverlayContainer.fadeOut()` để lớp tự dựng dùng chung.

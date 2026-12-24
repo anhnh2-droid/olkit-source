@@ -89,6 +89,8 @@ export class OlSegmented implements ControlValueAccessor {
   readonly size = input<SegmentedSize>('base');
   /** Giãn hết bề ngang khung, các mục chia đều. */
   readonly fullWidth = input<boolean>(false);
+  /** Các mục rộng bằng mục dài nhất; `fullWidth` thì đã chia đều sẵn. */
+  readonly equalWidth = input<boolean>(false);
   /** `model()` để `setDisabledState()` của Reactive Forms đặt được. */
   readonly disabled = model<boolean>(false);
   /** Tên nhóm cho bộ đọc màn hình — nên đặt, vì nhóm không có nhãn nhìn thấy. */
@@ -110,7 +112,11 @@ export class OlSegmented implements ControlValueAccessor {
   );
 
   protected readonly trackClasses = computed(() => {
-    const width = this.fullWidth() ? 'flex w-full' : 'inline-flex max-w-full';
+    const width = this.fullWidth()
+      ? 'flex w-full'
+      : this.equalWidth()
+        ? 'inline-grid max-w-full grid-flow-col auto-cols-fr'
+        : 'inline-flex max-w-full';
     const state = this.disabled() ? 'opacity-50' : '';
     const bg =
       this.trackClass() || (this.variant() === 'inverse' ? 'bg-white/15' : 'bg-neutral-tertiary');
@@ -127,7 +133,8 @@ export class OlSegmented implements ControlValueAccessor {
   protected itemClasses(option: SegmentedOption): string {
     const size = this.size() === 'sm' ? 'h-7 px-3 text-xs' : 'h-8 px-4 text-sm';
     const grow = this.fullWidth() ? 'flex-1 min-w-0' : 'shrink-0';
-    const base = `${size} ${grow} inline-flex items-center justify-center gap-1.5 rounded whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-subtle`;
+    // Cảm ứng: mục 36px cộng 4px đệm rãnh mỗi phía cho vùng chạm 44px.
+    const base = `${size} ${grow} relative pointer-coarse:h-9 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1 pointer-coarse:after:content-[''] inline-flex items-center justify-center gap-1.5 rounded whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-subtle`;
     const inverse = this.variant() === 'inverse';
     if (option.value === this.value()) {
       const selected =
