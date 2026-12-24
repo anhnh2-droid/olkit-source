@@ -298,7 +298,9 @@
     <div
       role="region"
       aria-label="Thao tác hàng loạt"
+      class="ol-fade"
       [class]="bulkBarClass()"
+      animate.leave="pointer-events-none opacity-0 transition-opacity duration-100 ease-in"
       [style.bottom]="stickyBottom()"
       data-ol-data-table-bulk
     >

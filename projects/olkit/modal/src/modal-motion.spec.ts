@@ -64,7 +64,9 @@ describe('OlModal — hiệu ứng và bố cục khung', () => {
     bare.componentRef.setInput('showClose', false);
     bare.componentRef.setInput('isOpen', true);
     await bare.whenStable();
-    const cls = (bare.nativeElement as HTMLElement).querySelector('[data-ol-modal-body]')!.className;
+    const cls = (bare.nativeElement as HTMLElement).querySelector(
+      '[data-ol-modal-body]',
+    )!.className;
     expect(cls).toContain('pt-[var(--ol-overlay-padding,0.75rem)]');
     expect(cls).not.toContain('pt-[var(--ol-modal-body-gap,');
   });

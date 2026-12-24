@@ -34,9 +34,17 @@ import { ToastPosition } from './toast.interface';
     @for (position of positions; track position) {
       @if (getToastsByPosition(position); as toasts) {
         @if (toasts.length > 0) {
-          <div [class]="getContainerClasses(position)">
+          <div
+            [class]="getContainerClasses(position)"
+            [style.--toast-from]="leaveTo(position)"
+            animate.leave="ol-toast-leave"
+          >
             @for (toast of toasts; track toast.id) {
-              <ol-toast [config]="toast" (dismiss)="toastService.dismiss(toast.id)" />
+              <ol-toast
+                [config]="toast"
+                (dismiss)="toastService.dismiss(toast.id)"
+                animate.leave="ol-toast-leave"
+              />
             }
           </div>
         }
@@ -50,6 +58,26 @@ import { ToastPosition } from './toast.interface';
       }
       :host > div {
         pointer-events: auto;
+      }
+      /*
+       * Đặt ở đây chứ không trong ol-toast: Angular chỉ chờ hoạt họa của phần
+       * tử BỊ GỠ. Còn thông báo khác thì đó là ol-toast, hết thông báo thì là
+       * cả vùng.
+       */
+      .ol-toast-leave {
+        pointer-events: none !important;
+        animation: ol-toast-leave 180ms cubic-bezier(0.4, 0, 1, 1) forwards;
+      }
+      @keyframes ol-toast-leave {
+        to {
+          opacity: 0;
+          transform: var(--toast-from);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ol-toast-leave {
+          --toast-from: none;
+        }
       }
     `,
   ],
@@ -68,6 +96,13 @@ export class OlToastContainer {
 
   getToastsByPosition(position: ToastPosition) {
     return this.toastService.toasts$().filter((t) => t.position === position);
+  }
+
+  /** Bay ra đúng mép đã bay vào — cùng hướng với `OlToast.slideFrom`. */
+  leaveTo(position: ToastPosition): string {
+    if (position === 'top-center') return 'translateY(-120%)';
+    if (position === 'bottom-center') return 'translateY(120%)';
+    return position.endsWith('left') ? 'translateX(-100%)' : 'translateX(100%)';
   }
 
   getContainerClasses(position: ToastPosition): string {

@@ -543,6 +543,10 @@ export class OlDropdown {
        * `closeNestedOverlays()`.
        */
       this.closeNestedOverlays();
+      // Chụp phần mờ dần NGAY: nơi dùng hay bọc ruột panel trong `@if (đang mở)`,
+      // tới lúc effect trả panel về chỗ cũ thì ruột đã bị gỡ, chỉ còn khung rỗng.
+      const menu = this.menuRef()?.nativeElement;
+      if (menu && this.detachMenu) this.overlayContainer.fadeOut(menu);
       this.skipNextCloseEffectCleanup = true;
       this.isOpen.set(false);
       this.closed.emit();

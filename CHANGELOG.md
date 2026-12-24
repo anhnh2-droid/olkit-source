@@ -24,6 +24,11 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ### Đã sửa
 
+- **Lớp nổi đóng cái là biến mất**: dropdown, select, popover, lịch, menu dòng của bảng nay
+  mờ và thu nhẹ trong 110ms, khớp với hiệu ứng lúc mở. Panel thật vẫn gỡ ngay, phần mờ là
+  bản sao không nhận chuột và focus. `OlOverlayContainer.fadeOut()` để lớp tự dựng dùng chung.
+- **`ol-toast` tắt không có hiệu ứng**: nay bay ra đúng mép đã bay vào, 180ms.
+- **Thanh thao tác hàng loạt của `ol-data-table`** mờ vào, mờ ra thay vì bật tắt.
 - **Khung xương của `ol-data-table` lệch với hàng thật**: có ô chọn, căn theo cột, cao
   bằng hàng một dòng; tối đa 20 dòng thay vì 10.
 - **`olTooltip` giật khi rê chuột nhanh**: mỗi lúc chỉ một tooltip, sang phần tử kế thì
