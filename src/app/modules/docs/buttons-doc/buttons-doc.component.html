@@ -74,6 +74,10 @@
     [ariaControls]="$any(pgState()['ariaControls'])"
     [ariaPressed]="pgBool('ariaPressed')"
     [fullWidth]="$any(pgState()['fullWidth'])"
+    [align]="$any(pgState()['align'])"
+    [active]="$any(pgState()['active'])"
+    [dashed]="$any(pgState()['dashed'])"
+    [disabledReason]="$any(pgState()['disabledReason'])"
   >
     @if (pgState()['leftIcon']) {
       <ol-icon leftIcon [name]="$any(pgState()['leftIcon'])" size="sm" />
@@ -546,6 +550,49 @@
   <div class="max-w-xs">
     <ol-button color="brand" [fullWidth]="true">Đăng nhập</ol-button>
   </div>
+</app-doc-example>
+
+<!-- Dạng dòng, đang bật, viền đứt -->
+<app-doc-example
+  title="Nút dạng dòng, đang bật và viền đứt (align, active, dashed)"
+  description="align='start' cho mục chọn trong bảng lọc: chữ canh trái và xuống dòng được. active đổi nút sang nền nhạt màu thương hiệu. dashed cho nút mời thêm điều kiện."
+  [htmlCode]="rowButtonCode"
+  [tsCode]="clickTs"
+>
+  <div class="space-y-4">
+    <div class="flex max-w-52 flex-col gap-1">
+      @for (item of levels; track item) {
+        <ol-button
+          align="start"
+          color="ghost"
+          size="sm"
+          [fullWidth]="true"
+          [active]="level() === item"
+          [ariaPressed]="level() === item"
+          (btnClick)="level.set(item)"
+          >{{ item }}</ol-button
+        >
+      }
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <ol-button align="center" color="secondary" size="xs" [dashed]="true">Tỉnh thành</ol-button>
+      <ol-button color="secondary" size="xs" [dashed]="true" [active]="true"
+        >Cấp học: Cấp 3</ol-button
+      >
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- Lý do khóa -->
+<app-doc-example
+  title="Nút khóa nói rõ lý do (disabledReason)"
+  description="Nút disabled của trình duyệt không nhận chuột nên không hiện được tooltip. Có disabledReason thì nút vẫn rê và Tab tới được, trình đọc màn hình đọc là đang khóa, bấm không chạy."
+  [htmlCode]="disabledReasonCode"
+  [tsCode]="clickTs"
+>
+  <ol-button color="brand" [disabled]="true" disabledReason="Tài khoản chưa có quyền tạo trường"
+    >Thêm trường</ol-button
+  >
 </app-doc-example>
 
 <!-- Sự kiện bấm -->

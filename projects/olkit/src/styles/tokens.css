@@ -224,9 +224,9 @@
   --z-base: 0;
   --z-raised: 10;
   --z-sticky: 20;
-  --z-drawer-backdrop: 30;
-  --z-drawer: 40;
-  --z-dropdown: 50;
+  --z-drawer-backdrop: 52;
+  --z-drawer: 54;
+  --z-dropdown: 56;
   --z-popover: 60;
   --z-modal-backdrop: 70;
   --z-modal: 80;

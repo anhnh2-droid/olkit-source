@@ -313,9 +313,9 @@
   --z-index-base: var(--z-base, 0);
   --z-index-raised: var(--z-raised, 10);
   --z-index-sticky: var(--z-sticky, 20);
-  --z-index-drawer-backdrop: var(--z-drawer-backdrop, 30);
-  --z-index-drawer: var(--z-drawer, 40);
-  --z-index-dropdown: var(--z-dropdown, 50);
+  --z-index-drawer-backdrop: var(--z-drawer-backdrop, 52);
+  --z-index-drawer: var(--z-drawer, 54);
+  --z-index-dropdown: var(--z-dropdown, 56);
   --z-index-popover: var(--z-popover, 60);
   --z-index-modal-backdrop: var(--z-modal-backdrop, 70);
   --z-index-modal: var(--z-modal, 80);

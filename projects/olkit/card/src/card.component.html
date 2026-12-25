@@ -20,9 +20,10 @@
      outline "chỉ viền, không bóng". Nối dây đúng theo đó. -->
 <div
   class="relative text-heading"
+  [class.h-full]="fullHeight()"
   [class.border]="variant() !== 'flat'"
   [class.border-0]="variant() === 'flat'"
-  [class.flex]="horizontal()"
+  [class.flex]="horizontal() || fullHeight()"
   [class.flex-col]="true"
   [class.md:flex-row]="horizontal()"
   [class.rounded-none]="rounded() === 'none'"

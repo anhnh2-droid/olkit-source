@@ -871,7 +871,7 @@
 
   <app-doc-example
     title="5c. Mở sẵn mọi nhánh và mục cha trên thanh đáy (ol-app-nav)"
-    description="[expandAll]: mọi mục cha mở sẵn, các nhánh mở/đóng độc lập (không còn luật accordion) — hợp menu ngắn, ít mục cha. [mobileParentTiles]: mục cha được lên thanh đáy mobile; chạm ô cha thì khay mở với đúng nhánh đó, chạm lần nữa thì đóng. Cả hai mặc định false."
+    description="[expandAll]: mọi mục cha mở sẵn, các nhánh mở/đóng độc lập (không còn luật accordion) — hợp menu ngắn, ít mục cha. [mobileParentTiles]: mục cha được lên thanh đáy mobile; chạm ô cha thì khay mở với đúng nhánh đó, chạm lần nữa thì đóng. Cả hai mặc định false. Khung giữa: size='sm' và footerPlacement='bottom'."
     [htmlCode]="appNavTreeCode"
   >
     <div
@@ -880,11 +880,30 @@
       <div class="h-[520px]">
         <ol-app-nav
           class="h-full"
+          footerPlacement="flow"
           [config]="appNavTreeConfig"
           [expandAll]="true"
           activeId="lop-10a1"
           (itemClick)="onAppNavItem($event)"
         />
+      </div>
+      <div class="h-[520px]">
+        <ol-app-nav
+          class="h-full"
+          size="sm"
+          width="220px"
+          collapsedWidth="56px"
+          footerPlacement="bottom"
+          [config]="appNavTreeConfig"
+          activeId="lop-10a1"
+          (itemClick)="onAppNavItem($event)"
+        >
+          <ng-template olAppNavFooter>
+            <p class="rounded-md bg-white/10 px-2.5 py-2 text-xs text-white">
+              Niên khóa 2026 - 2027
+            </p>
+          </ng-template>
+        </ol-app-nav>
       </div>
       <div
         class="relative h-[520px] w-[375px] max-w-full overflow-hidden rounded-lg border border-default bg-neutral-primary-soft [transform:translateZ(0)]"

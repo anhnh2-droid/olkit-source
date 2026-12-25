@@ -26,6 +26,7 @@
     [size]="$any(pgState()['size'])"
     [width]="$any(pgState()['width'])"
     [fullScreen]="$any(pgState()['fullScreen'])"
+    [floating]="$any(pgState()['floating'])"
     [modal]="$any(pgState()['modal'])"
     [heading]="$any(pgState()['heading'])"
     [description]="$any(pgState()['description'])"
@@ -237,6 +238,25 @@
       <ol-button color="tertiary" (btnClick)="fullScreenOpen.set(false)">Đóng</ol-button>
       <ol-button color="brand" (btnClick)="fullScreenOpen.set(false)">Bắt đầu làm bài</ol-button>
     </ol-drawer-footer>
+  </ol-drawer>
+</app-doc-example>
+
+<!-- 4b. Khung nổi -->
+<app-doc-example
+  title="4b. Khung nổi (floating)"
+  description="Tách khỏi mép màn và bo bốn góc, hợp với app có menu và khung nội dung cũng nổi."
+  [htmlCode]="floatingHtml"
+>
+  <ol-button color="brand" (btnClick)="floatingOpen.set(true)">Mở khung nổi</ol-button>
+  <ol-drawer
+    [(isOpen)]="floatingOpen"
+    [floating]="true"
+    placement="right"
+    size="lg"
+    heading="Sửa trường học"
+    description="THPT Nguyễn Du"
+  >
+    <p class="py-4 text-sm text-body">Nội dung biểu mẫu.</p>
   </ol-drawer>
 </app-doc-example>
 

@@ -97,6 +97,22 @@
   </div>
 </app-doc-example>
 
+<!-- 2b. Cỡ nhỏ và màu theo nền -->
+<app-doc-example
+  title="2b. Cỡ nhỏ trong nút (size, tone)"
+  description="size='sm' cao 20px. Trên nút màu đậm dùng tone='inherit' để phím ăn theo màu nút."
+  [htmlCode]="toneCode"
+  [tsCode]="commonTs"
+>
+  <div class="flex items-center gap-4 py-2">
+    <ol-kbd size="sm" tone="default">/</ol-kbd>
+    <ol-button color="brand" size="sm">
+      Tạo mới
+      <ol-kbd rightIcon size="sm" tone="inherit" aria-hidden="true">N</ol-kbd>
+    </ol-button>
+  </div>
+</app-doc-example>
+
 <!-- 3. Bảng phím tắt phòng thi -->
 <app-doc-example
   title="3. Bảng Phím Tắt Thao Tác Trong Phòng Thi (Exam Shortcuts Table)"

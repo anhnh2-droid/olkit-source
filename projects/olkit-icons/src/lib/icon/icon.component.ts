@@ -174,6 +174,7 @@ export class OlIcon {
           for (const group of groups) {
             if (group && typeof group === 'object' && !seenGroups.has(group)) {
               seenGroups.add(group);
+              this.iconService.registerParents(group as Record<string, string>);
               this.iconService.register(group as Record<string, string>);
             }
           }
@@ -192,6 +193,7 @@ export class OlIcon {
       for (const group of directLocal) {
         if (group && !seenGroups.has(group)) {
           seenGroups.add(group);
+          this.iconService.registerParents(group as Record<string, string>);
           this.iconService.register(group as Record<string, string>);
         }
       }

@@ -213,3 +213,20 @@ describe('popup lịch — hiển thị theo kích thước màn', () => {
     });
   });
 });
+
+describe('popup lịch — vùng chạm trên màn cảm ứng', () => {
+  it('mọi nút của lịch đơn có lớp 44px cho pointer: coarse', async () => {
+    await TestBed.configureTestingModule({
+      imports: [OlDatepickerPopup],
+      providers: [OlDatepickerStateService],
+    }).compileComponents();
+    const f = TestBed.createComponent(OlDatepickerPopup);
+    f.detectChanges();
+    const buttons = [...f.nativeElement.querySelectorAll('button')] as HTMLElement[];
+    expect(buttons.length).toBeGreaterThan(28);
+    const small = buttons.filter(
+      (b) => !/pointer-coarse:(size-11|h-11|min-h-11)/.test(b.className),
+    );
+    expect(small.map((b) => b.textContent?.trim())).toEqual([]);
+  });
+});

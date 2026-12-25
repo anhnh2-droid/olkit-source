@@ -58,7 +58,9 @@ const COLUMNS: DataTableColumn<Student>[] = [
       [rowMenu]="menu"
       [(selectedKeys)]="selectedKeys"
       [fetchAll]="fetchAll()"
+      [filters]="filters()"
       (exportRequest)="exports.push($event)"
+      (exportCancel)="cancelled = cancelled + 1"
     />
   `,
 })
@@ -69,6 +71,8 @@ class Host {
   readonly selectedKeys = signal<DataTableRowKey[]>([]);
   readonly fetchAll = signal<(() => Promise<Student[]>) | null>(null);
   readonly menu = () => [{ id: 'edit', label: 'Sửa' }];
+  readonly filters = signal<Record<string, unknown[]>>({});
+  cancelled = 0;
   exports: DataTableExportEvent<Student>[] = [];
 }
 
@@ -183,6 +187,20 @@ describe('OlDataTable — xuất', () => {
       'Xếp loại',
       'Nhãn',
     ]);
+  });
+
+  it("'all': bộ lọc đổi trong lúc chờ thì bỏ kết quả cũ và báo cho app", async () => {
+    let resolve!: (rows: Student[]) => void;
+    host.fetchAll.set(() => new Promise((r) => (resolve = r)));
+    await render();
+    const done = table().requestExport('all');
+    host.filters.set({ grade: ['K'] });
+    await render();
+    resolve(makeRows(20));
+    await done;
+    expect(host.exports).toEqual([]);
+    expect(host.cancelled).toBe(1);
+    expect(table().exporting()).toBe(false);
   });
 
   it("'all' fetchAll lỗi: không phát, Promise bị từ chối, báo vùng live", async () => {

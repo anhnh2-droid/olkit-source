@@ -57,6 +57,23 @@ describe('OlTagInput — nền loại trừ theo disabled', () => {
       expect({ off, bgClassCount: currentBackgrounds().length }).toEqual({ off, bgClassCount: 1 });
     }
   });
+
+  it('⌘/Ctrl + Enter để biểu mẫu nhận, không thêm thẻ', () => {
+    const field = el.querySelector('input') as HTMLInputElement;
+    field.value = 'toán';
+    field.dispatchEvent(new Event('input'));
+    const press = (init: KeyboardEventInit) => {
+      const event = new KeyboardEvent('keydown', { key: 'Enter', cancelable: true, ...init });
+      field.dispatchEvent(event);
+      fixture.detectChanges();
+      return event;
+    };
+    expect(press({ ctrlKey: true }).defaultPrevented).toBe(false);
+    expect(press({ metaKey: true }).defaultPrevented).toBe(false);
+    expect(el.textContent).not.toContain('toán');
+    press({});
+    expect(el.textContent).toContain('toán');
+  });
 });
 
 /**

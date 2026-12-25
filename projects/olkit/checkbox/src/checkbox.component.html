@@ -124,7 +124,8 @@
   <!-- Standard Checkbox Layout -->
   <label
     [for]="inputId()"
-    class="inline-flex items-start cursor-pointer select-none group"
+    class="relative inline-flex items-start cursor-pointer select-none group"
+    [class]="touchClass()"
     [class.cursor-not-allowed]="disabled()"
   >
     <!-- Hidden native input -->

@@ -362,6 +362,19 @@ describe('OlDataTable — chọn nhiều', () => {
     });
   });
 
+  it('fetchAll có trần: chọn đủ phần lấy được thì nút "Chọn tất cả" ẩn, bỏ bớt thì hiện lại', async () => {
+    host.fetchAll.set(() => Promise.resolve(makeRows(4)));
+    rowCheckbox(0).click();
+    await render();
+    await table().selectAllMatching();
+    await render();
+    expect(host.selectedKeys().length).toBe(4);
+    expect(selectAllButton()).toBeNull();
+    rowCheckbox(0).click();
+    await render();
+    expect(selectAllButton()).not.toBeNull();
+  });
+
   describe('"Chọn tất cả N" — chờ fetchAll', () => {
     const startSelectAll = async () => {
       const pending = deferred<Student[]>();

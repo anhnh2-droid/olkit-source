@@ -14,6 +14,9 @@ export type DataTableView = 'table' | 'compact' | 'card' | 'grid';
 /** Vẻ ngoài của bảng — xem input `appearance`. */
 export type DataTableAppearance = 'default' | 'plain';
 
+/** Kiểu hàng tiêu đề; `auto` theo `appearance`. */
+export type DataTableHeaderStyle = 'auto' | 'plain' | 'strong';
+
 /** Rộng / Vừa / Gọn — chiều cao hàng 56 / 48 / 40px. */
 export type DataTableDensity = 'comfortable' | 'default' | 'compact';
 
