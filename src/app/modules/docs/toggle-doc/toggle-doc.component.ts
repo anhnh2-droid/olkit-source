@@ -176,6 +176,9 @@ export class MyComponent {
   ariaLabel="Chế độ hoạt động"
 />
 
+<!-- Các mục rộng bằng nhau, nhóm không giãn hết khung -->
+<ol-segmented [options]="modeOptions" [(value)]="mode" [equalWidth]="true" ariaLabel="Chế độ" />
+
 <!-- Có icon -->
 <ol-segmented [options]="viewOptions" [(value)]="view" ariaLabel="Kiểu hiển thị" />
 
@@ -273,6 +276,12 @@ export class MyComponent {
       default: "'default'",
       description:
         'Tông khung theo nền. default: rãnh xám, mục chọn nền trắng (nền sáng). inverse: cho nền tối / màu (vd. menu navy của ol-app-nav) — rãnh trắng 15% lộ màu nền, chữ mục chưa chọn trắng, mục chọn vẫn nền trắng với chữ brand-900 ghim (đọc được cả ở chế độ tối).',
+    },
+    {
+      name: 'equalWidth',
+      type: 'boolean',
+      default: 'false',
+      description: 'Các mục rộng bằng mục dài nhất, nhóm không giãn hết khung như fullWidth.',
     },
     {
       name: 'trackClass',

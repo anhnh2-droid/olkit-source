@@ -346,3 +346,33 @@ describe('OlModal — vị trí header tự lắp', () => {
     expect(body().contains(headers[0])).toBe(false);
   });
 });
+
+describe('OlModal beforeClose và headless', () => {
+  function setup(props: Record<string, unknown>) {
+    const fixture = TestBed.createComponent(OlModal);
+    for (const [k, v] of Object.entries({ isOpen: true, title: 'Chi tiết', ...props }))
+      fixture.componentRef.setInput(k, v);
+    fixture.detectChanges();
+    return { modal: fixture.componentInstance, el: fixture.nativeElement as HTMLElement };
+  }
+
+  it('beforeClose chặn Esc, nền và ✕; hide() vẫn đóng ngay', () => {
+    const ask = vi.fn(() => false);
+    const { modal, el } = setup({ beforeClose: ask });
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    (el.querySelector('[data-ol-dismiss]') as HTMLButtonElement).click();
+    (el.querySelector('div') as HTMLElement).click();
+    expect(ask).toHaveBeenCalledTimes(3);
+    expect(modal.isOpen()).toBe(true);
+    modal.hide();
+    expect(modal.isOpen()).toBe(false);
+  });
+
+  it('headless: bỏ phần đầu và chân, thân không đệm', () => {
+    const { el } = setup({ headless: true });
+    expect(el.querySelector('ol-modal-header')).toBeNull();
+    expect(el.querySelector('[footer-frame]')).toBeNull();
+    const body = el.querySelector('[data-ol-modal-body]') as HTMLElement;
+    expect(body.className).not.toMatch(/\bp[btx]?-/);
+  });
+});

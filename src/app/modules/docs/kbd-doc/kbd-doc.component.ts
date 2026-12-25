@@ -90,6 +90,12 @@ export class MyKbdComponent {}`;
 
   readonly kbdApiProperties: DocApiProperty[] = [
     {
+      name: 'size',
+      type: "'sm' | 'base'",
+      default: "'base'",
+      description: 'Cỡ phím. sm cao 20px, đặt vừa trong nút, tooltip và ô tìm.',
+    },
+    {
       name: 'ng-content',
       type: 'Template / string',
       default: "''",

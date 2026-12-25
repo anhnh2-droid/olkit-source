@@ -40,3 +40,16 @@ describe('OlKbd', () => {
     expect(rawColors).toEqual([]);
   });
 });
+
+describe('OlKbd size', () => {
+  it('sm cao 20px, mặc định giữ cỡ cũ', () => {
+    const fixture = TestBed.createComponent(OlKbd);
+    fixture.detectChanges();
+    const kbd = (fixture.nativeElement as HTMLElement).querySelector('kbd')!;
+    expect(kbd.classList).toContain('py-1.5');
+    fixture.componentRef.setInput('size', 'sm');
+    fixture.detectChanges();
+    expect(kbd.classList).toContain('h-5');
+    expect(kbd.classList).not.toContain('py-1.5');
+  });
+});

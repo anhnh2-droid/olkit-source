@@ -108,6 +108,43 @@ describe('OlToastService', () => {
     });
   });
 
+  describe('giờ tắt', () => {
+    it('đang dừng thì không tắt; chạy tiếp đúng phần còn lại', () => {
+      const id = service.show({ message: 'x', duration: 1000 });
+      vi.advanceTimersByTime(600);
+      service.pause(id);
+      vi.advanceTimersByTime(5000);
+      expect(service.toasts$()).toHaveLength(1);
+
+      service.resume(id);
+      vi.advanceTimersByTime(399);
+      expect(service.toasts$()).toHaveLength(1);
+      vi.advanceTimersByTime(1);
+      expect(service.toasts$()).toHaveLength(0);
+    });
+
+    it('trùng id: đổi tại chỗ, giờ tắt cũ không tắt nhầm nội dung mới', () => {
+      service.show({ id: 'mang', message: 'Mất kết nối', duration: 1000 });
+      service.show({ message: 'khác', duration: 0 });
+      vi.advanceTimersByTime(900);
+      service.show({ id: 'mang', message: 'Đã có kết nối lại', duration: 1000 });
+      expect(service.toasts$().map((t) => t.message)).toEqual(['Đã có kết nối lại', 'khác']);
+
+      vi.advanceTimersByTime(900);
+      expect(service.toasts$()).toHaveLength(2);
+      vi.advanceTimersByTime(100);
+      expect(service.toasts$().map((t) => t.message)).toEqual(['khác']);
+    });
+
+    it('đóng tay rồi hiện lại cùng id: không bị giờ tắt cũ đóng', () => {
+      service.show({ id: 'a', message: '1', duration: 1000 });
+      service.dismiss('a');
+      service.show({ id: 'a', message: '2', duration: 0 });
+      vi.advanceTimersByTime(5000);
+      expect(service.toasts$().map((t) => t.message)).toEqual(['2']);
+    });
+  });
+
   describe('success()', () => {
     it('should create success toast', () => {
       service.success('Success message');

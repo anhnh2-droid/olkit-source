@@ -405,3 +405,18 @@ describe('OlButton outline — hover success cũng lật chữ ở dark', () => 
     });
   });
 });
+
+describe('OlButton fullWidth', () => {
+  it('giãn cả thẻ ngoài lẫn nút thật; mặc định thì không', () => {
+    const fixture = TestBed.createComponent(OlButton);
+    fixture.detectChanges();
+    const host = fixture.nativeElement as HTMLElement;
+    expect(host.classList).toContain('inline-flex');
+    expect(host.querySelector('button')!.classList).not.toContain('w-full');
+    fixture.componentRef.setInput('fullWidth', true);
+    fixture.detectChanges();
+    expect(host.classList).toContain('w-full');
+    expect(host.classList).not.toContain('inline-flex');
+    expect(host.querySelector('button')!.classList).toContain('w-full');
+  });
+});

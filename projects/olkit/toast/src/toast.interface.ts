@@ -1,4 +1,5 @@
 export interface ToastConfig {
+  /** Gọi lại với cùng `id` thì đổi nội dung toast đang hiện, không thêm toast mới. */
   id?: string;
   type?: 'success' | 'danger' | 'warning' | 'info' | 'neutral';
   title?: string;

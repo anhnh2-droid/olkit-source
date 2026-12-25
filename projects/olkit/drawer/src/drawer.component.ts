@@ -16,7 +16,12 @@ import {
 } from '@angular/core';
 
 import { OlFocusTrapService } from '@edmicro/olkit/core';
-import { OlOverlayContainer, type OlHeaderSize } from '@edmicro/olkit/core';
+import {
+  OlCloseGuard,
+  OlOverlayContainer,
+  type OlBeforeClose,
+  type OlHeaderSize,
+} from '@edmicro/olkit/core';
 import { OlDrawerHeader } from './drawer-header.component';
 import { OL_DRAWER } from './drawer-context';
 import { OlIcon, provideOlIcons, type IconShapeColor } from '@edmicro/olkit-icons';
@@ -57,6 +62,7 @@ export class OlDrawer {
   private readonly focusTrap: OlFocusTrapService;
   private readonly overlayContainer: OlOverlayContainer;
   private readonly destroyRef: DestroyRef;
+  private readonly closeGuard = new OlCloseGuard();
 
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
   private readonly backdropEl = viewChild<ElementRef<HTMLElement>>('backdropEl');
@@ -67,6 +73,13 @@ export class OlDrawer {
   readonly backdrop = input<boolean>(true);
   readonly closeOnBackdrop = input<boolean>(true);
   readonly closeOnEscape = input<boolean>(true);
+
+  /**
+   * Hỏi trước khi người dùng đóng bằng Esc, bấm nền, bấm ra ngoài hoặc ✕. Trả
+   * `false` (hoặc Promise ra `false`) thì ở lại. Đóng bằng mã (`close()`,
+   * `[(isOpen)]`) không hỏi. Dùng cho biểu mẫu đang nhập dở.
+   */
+  readonly beforeClose = input<OlBeforeClose | null>(null);
 
   /**
    * Bấm ra NGOÀI panel thì đóng — kể cả khi `backdrop=false`.
@@ -224,7 +237,7 @@ export class OlDrawer {
        * tương ứng, nên `close` không cần đoán lần gọi từ đâu.
        */
       const release = this.overlayContainer.register(
-        () => this.close(),
+        () => this.requestClose(),
         (target) => this.ownsTarget(target),
         {
           escape: () => this.closeOnEscape(),
@@ -384,7 +397,14 @@ export class OlDrawer {
   }
 
   onBackdropClick(): void {
-    if (this.closeOnBackdrop()) this.close();
+    if (this.closeOnBackdrop()) this.requestClose();
+  }
+
+  /** Đóng theo ý người dùng: qua `beforeClose`. Nút ✕ của header cũng gọi vào đây. */
+  requestClose(): void {
+    this.closeGuard.request(this.beforeClose(), () => {
+      if (!this.destroyRef.destroyed) this.close();
+    });
   }
 
   /**

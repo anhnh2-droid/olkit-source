@@ -357,6 +357,29 @@ clearDraft(): void {
     Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
   );
 
+  readonly guardOpen = signal(false);
+  readonly note = signal('');
+  readonly confirmDiscard = () => !this.note() || confirm('Bỏ nội dung đang nhập?');
+
+  readonly guardHtml = `<ol-drawer [(isOpen)]="open" heading="Sửa ghi chú" [beforeClose]="confirmDiscard">
+  <ol-input label="Ghi chú" [(value)]="note" />
+</ol-drawer>`;
+
+  readonly guardTs = `import { Component, signal } from '@angular/core';
+import { OlDrawer } from '@edmicro/olkit/drawer';
+import { OlInput } from '@edmicro/olkit/input';
+
+@Component({
+  selector: 'app-note-drawer',
+  imports: [OlDrawer, OlInput],
+  templateUrl: './note-drawer.html',
+})
+export class NoteDrawer {
+  readonly open = signal(true);
+  readonly note = signal('');
+  readonly confirmDiscard = () => !this.note() || confirm('Bỏ nội dung đang nhập?');
+}`;
+
   /** Mỗi demo một cờ riêng để mở nhiều ngăn kéo không đè nhau. */
   readonly basicOpen = signal(false);
   readonly placementOpen = signal(false);
@@ -958,6 +981,13 @@ export class ViDuComponent {
       default: 'false',
       description:
         'Bấm ra ngoài panel thì đóng, kể cả khi `backdrop=false` (nền mờ cũng tính là ngoài). Bấm vào panel select/datepicker/dropdown mở từ trong ngăn kéo (treo ra body) KHÔNG tính là ngoài. Giới hạn: lớp mở sau ngăn kéo mà không khai vùng bấm với ngăn xếp (`ol-select`, modal/alert-dialog khai báo ngoài ngăn kéo) thì cú bấm ra ngoài có thể đóng cả ngăn kéo cùng lượt. Biểu mẫu nên để `false` kèm `[closeOnBackdrop]="false"` để không mất dữ liệu khi lỡ bấm nền.',
+    },
+    {
+      name: 'beforeClose',
+      type: 'input<(() => boolean | Promise<boolean>) | null>',
+      default: 'null',
+      description:
+        'Hỏi trước khi người dùng đóng bằng Esc, bấm nền, bấm ra ngoài hoặc nút ✕. Trả false (hoặc Promise ra false) thì ở lại. close() và [(isOpen)] đóng ngay, không hỏi.',
     },
     {
       name: 'closeOnEscape',

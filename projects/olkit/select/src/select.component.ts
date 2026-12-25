@@ -1234,6 +1234,8 @@ export class OlSelect implements ControlValueAccessor {
   // ── Bàn phím ─────────────────────────────────────────────────────
   onKeyDown(e: KeyboardEvent): void {
     if (this.disabled() || this.readonly()) return;
+    // ⌘/Ctrl + Enter là phím gửi biểu mẫu: để nổi bọt lên nơi dùng, không mở danh sách.
+    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) return;
     // Enter/Space trên công tắc là để nút tự kích hoạt (→ `click` → lật chế độ).
     // Không chặn ở đây thì nhánh Enter/Space dưới `preventDefault` + mở panel.
     if ((e.key === 'Enter' || e.key === ' ') && this.isMultipleSwitch(e.target)) return;
