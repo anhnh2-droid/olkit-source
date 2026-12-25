@@ -36,7 +36,7 @@
                   [class]="checkboxClass()"
                   [checked]="pageSelection() === 'all'"
                   [indeterminate]="pageSelection() === 'some'"
-                  [disabled]="state() !== 'data' || refreshing()"
+                  [disabled]="state() !== 'data' || refreshing() || !selectablePageViews().length"
                   (checkedChange)="setPageSelected($event)"
                   data-ol-data-table-select-page
                 />
@@ -170,15 +170,16 @@
                   @if (selectable()) {
                     <td
                       [class]="selectCellClass"
+                      [olTooltip]="view.lockReason"
                       data-ol-no-row-click
                       data-ol-hit-area
                       (click)="onSelectCellClick($event, view)"
                     >
                       <ol-checkbox
-                        [ariaLabel]="'Chọn dòng ' + view.label"
+                        [ariaLabel]="selectLabel(view)"
                         [class]="checkboxClass()"
                         [checked]="selected"
-                        [disabled]="view.missingKey"
+                        [disabled]="view.selectLocked"
                         (checkedChange)="setRowSelected(view, $event)"
                         data-ol-data-table-select-row
                       />
@@ -425,8 +426,7 @@
 
 <!-- Dạng thẻ (view `card` / `grid`, hoặc khối hẹp hơn `cardBreakpoint`).
      Thẻ dùng lại `ol-card`; bấm thẻ / Enter / chuột phải / Shift+F10 đi cùng
-     đường với dòng bảng (onRowClick, onRowKeydown, onRowContextMenu). Không
-     có ô chọn: thẻ không chọn nhiều. -->
+     đường với dòng bảng (onRowClick, onRowKeydown, onRowContextMenu). -->
 <ng-template #cardList>
   @switch (state()) {
     @case ('loading') {
@@ -460,6 +460,19 @@
       </div>
     }
     @case ('data') {
+      @if (cardsSelectable()) {
+        <div class="border-b border-default px-4 py-1">
+          <ol-checkbox
+            class="inline-flex min-h-11 items-center"
+            label="Chọn cả trang"
+            [checked]="pageSelection() === 'all'"
+            [indeterminate]="pageSelection() === 'some'"
+            [disabled]="refreshing() || !selectablePageViews().length"
+            (checkedChange)="setPageSelected($event)"
+            data-ol-data-table-select-page
+          />
+        </div>
+      }
       <div
         role="list"
         [attr.aria-label]="ariaLabel()"
@@ -470,12 +483,13 @@
       >
         @for (card of cardViews(); track card.view.key) {
           @let view = card.view;
+          @let selected = cardsSelectable() && isSelected(view);
           <ol-card
             role="listitem"
             padding="none"
             shadow="none"
             [interactive]="rowsInteractive()"
-            [selected]="view.active"
+            [selected]="view.active || selected"
             [class]="cardClass()"
             [attr.tabindex]="rowsInteractive() ? 0 : null"
             [attr.aria-current]="view.active ? 'true' : null"
@@ -488,6 +502,17 @@
             <!-- @container: lưới nhãn–giá trị chia cột theo bề rộng THẺ, không theo viewport. -->
             <div class="@container flex min-w-0 flex-col gap-3 p-4">
               <div class="flex min-w-0 items-start gap-2">
+                @if (cardsSelectable()) {
+                  <ol-checkbox
+                    [ariaLabel]="selectLabel(view)"
+                    [class]="cardCheckboxClass"
+                    [checked]="selected"
+                    [disabled]="view.selectLocked"
+                    (checkedChange)="setRowSelected(view, $event)"
+                    data-ol-no-row-click
+                    data-ol-data-table-select-row
+                  />
+                }
                 <div class="min-w-0 flex-1">
                   <div class="flex min-w-0 items-baseline gap-2">
                     @if (showIndex()) {
@@ -522,6 +547,16 @@
                         *ngTemplateOutlet="cardCell; context: { $implicit: cell, view: view }"
                       />
                     </div>
+                  }
+                  @if (cardsSelectable() && view.lockReason) {
+                    <!-- Màn chạm không rê chuột được nên lý do phải là chữ. -->
+                    <p
+                      class="mt-0.5 text-xs text-body-subtle"
+                      aria-hidden="true"
+                      data-ol-data-table-lock-reason
+                    >
+                      {{ view.lockReason }}
+                    </p>
                   }
                 </div>
                 @if (rowMenu() && view.hasMenu) {

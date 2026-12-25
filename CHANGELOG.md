@@ -20,7 +20,9 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
   thẻ tài khoản.
 - `ol-segmented [iconOnly]`: chỉ hiện icon, nhãn vào tooltip.
 - `ol-data-table [headerStyle]`: kiểu tiêu đề tách khỏi `appearance`. `cellOverflow="wrap-all"`:
-  hiện đủ mọi chữ. `(exportCancel)`: báo khi file xuất bị bỏ vì bộ lọc đổi.
+  hiện đủ mọi chữ. `(exportCancel)`: báo khi file xuất bị bỏ vì bộ lọc đổi. `[rowSelectable]`:
+  khóa ô chọn của từng dòng, trả chuỗi thì hiện làm lý do.
+- `ol-card [fullHeight]`: thẻ cao hết khung chứa.
 - `ol-kbd [tone]="'inherit'"`: phím trên nền màu đậm.
 - `ol-input [(passwordVisible)]`: app tự mở ô mật khẩu.
 - `olEdgeFade` (`core`): mờ mép còn cuộn ngang được; `ol-tabs`, `ol-segmented` đã dùng.
@@ -30,6 +32,9 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 - Lớp mặc định: `--z-drawer-backdrop` 52, `--z-drawer` 54, `--z-dropdown` 56 (trước là 30, 40, 50),
   để ngăn kéo mở từ `ol-modal` không nằm dưới nó. App tự đặt `z-index` 30–55 cần xem lại.
+- `ol-data-table [selectable]`: dạng thẻ cũng có ô chọn, "Chọn cả trang" và thanh hàng loạt.
+  Muốn như cũ thì đặt `[cardSelectable]="false"`.
+- `ol-segmented` tràn ngang thì tự cuộn mục đang chọn vào giữa.
 - `ol-kbd size="sm"`: bỏ viền, bo 6px, chữ thường thay chữ đơn cách.
 
 ### Đã sửa
@@ -41,7 +46,8 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 - **Chữ dài trong thẻ của `ol-data-table`** xuống dòng thay vì cắt "…".
 - **`ol-tabs` chỉ nối `selectedIndex`** nay về được tab đầu khi app đặt lại 0.
 - **⌘/Ctrl + Enter ở `ol-tag-input`, `ol-autocomplete`** để biểu mẫu nhận phím gửi.
-- **Vùng chạm từ 44px trên màn cảm ứng**: `ol-tabs`, `ol-button size="xs"`, nút ✕ của `ol-badge`,
+- **`ol-autocomplete` truyền `[value]`** nay hiện đúng nhãn, trước đây ô trống.
+- **Vùng chạm từ 44px trên màn cảm ứng**: lịch của `ol-datepicker`, `ol-tabs`, `ol-button size="xs"`, nút ✕ của `ol-badge`,
   `ol-toast`, ô `ol-checkbox` không nhãn.
 - **`ol-checkbox` không nhãn** thẳng hàng với chữ đứng cạnh.
 - **Ô nhập trên màn cảm ứng** cao từ 44px, chữ 16px để Safari không tự phóng to trang.

@@ -270,3 +270,24 @@ describe('OlSegmented — chỉ icon', () => {
     expect(labels.map((l) => l.className)).toEqual(['sr-only', 'truncate']);
   });
 });
+
+describe('OlSegmented — mục chọn nằm trong khung', () => {
+  it('rãnh tràn: cuộn mục đang chọn vào giữa, không gọi scrollIntoView (kéo cả trang)', async () => {
+    const f = TestBed.createComponent(Host);
+    f.detectChanges();
+    const track = f.nativeElement.querySelector('[role=radiogroup]') as HTMLElement;
+    const items = [...track.querySelectorAll<HTMLElement>('[role=radio]')];
+    Object.defineProperties(track, {
+      scrollWidth: { value: 400 },
+      clientWidth: { value: 200 },
+    });
+    items.forEach((el, i) => {
+      Object.defineProperty(el, 'offsetWidth', { value: 100 });
+      el.getBoundingClientRect = () => ({ left: i * 100 - track.scrollLeft }) as DOMRect;
+    });
+    f.componentInstance.value.set('b');
+    f.detectChanges();
+    await f.whenStable();
+    expect(track.scrollLeft).toBe(250);
+  });
+});

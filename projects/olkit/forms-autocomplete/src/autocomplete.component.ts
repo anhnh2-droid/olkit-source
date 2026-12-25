@@ -14,6 +14,7 @@ import {
   model,
   output,
   signal,
+  untracked,
   viewChild,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -347,6 +348,25 @@ export class OlAutocomplete implements ControlValueAccessor {
       this.wasOpen = open;
       if (open) this.opened.emit();
       else this.closed.emit();
+    });
+
+    /**
+     * Chữ trong ô đi theo `[value]`, không chỉ theo `writeValue()`. Không ghi đè
+     * lúc danh sách mở: khi đó ô đang giữ chữ người dùng gõ để tìm.
+     */
+    let shownValue: unknown = null;
+    effect(() => {
+      const value = this.value();
+      const label =
+        this.multiple() || value === null || value === undefined
+          ? null
+          : this.getDisplayLabelForValue(value);
+      untracked(() => {
+        if (this.multiple() || this.isOpen()) return;
+        if (label !== null) this.searchQuery.set(label);
+        else if (shownValue !== null) this.searchQuery.set('');
+        shownValue = value ?? null;
+      });
     });
 
     /**

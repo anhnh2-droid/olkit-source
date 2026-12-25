@@ -124,6 +124,7 @@ export class CardDocComponent {
     { name: 'interactive', type: 'boolean', value: false, default: false },
     { name: 'selected', type: 'boolean', value: false, default: false },
     { name: 'disabled', type: 'boolean', value: false, default: false },
+    { name: 'fullHeight', type: 'boolean', value: false, default: false },
     { name: 'href', type: 'text', value: '', default: '' },
   ];
 
@@ -422,6 +423,12 @@ export class CtaCardDemoComponent {}`;
       type: 'input<string>',
       default: "''",
       description: 'Văn bản mô tả ảnh (alt attribute).',
+    },
+    {
+      name: 'fullHeight',
+      type: 'boolean',
+      default: 'false',
+      description: 'Cao hết khung chứa, để các thẻ trong một hàng lưới bằng nhau.',
     },
     {
       name: 'interactive',

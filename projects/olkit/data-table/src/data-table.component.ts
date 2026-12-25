@@ -31,6 +31,7 @@ import { OlEmpty } from '@edmicro/olkit/empty';
 import { OlPagination, type PaginationType } from '@edmicro/olkit/pagination';
 import { OlSkeleton } from '@edmicro/olkit/skeleton';
 import { OlTableRow } from '@edmicro/olkit/table';
+import { OlTooltipDirective } from '@edmicro/olkit/tooltip';
 
 import {
   columnValue,
@@ -395,6 +396,10 @@ interface RowView<T> {
    * theo vị trí. Khoá đó trùng giữa các trang nên dòng này KHÔNG chọn được.
    */
   missingKey: boolean;
+  /** Ô chọn bị khóa: thiếu khoá hoặc `rowSelectable` không cho. */
+  selectLocked: boolean;
+  /** Lý do khóa từ `rowSelectable`, rỗng khi không có. */
+  lockReason: string;
   /** `String(key)` — khoá so sánh chọn/menu (khoá số và chuỗi "1" là một). */
   keyString: string;
   /** Tên dòng cho nhãn đọc màn hình: giá trị cột người dùng đầu tiên. */
@@ -444,6 +449,7 @@ interface RowView<T> {
     OlPagination,
     OlSkeleton,
     OlTableRow,
+    OlTooltipDirective,
   ],
   templateUrl: './data-table.component.html',
   styles: `
@@ -688,6 +694,14 @@ export class OlDataTable<T = any> implements OnInit {
   // ---- Chọn nhiều / menu dòng / xuất ----
   /** Cột ô chọn đầu dòng + thanh thao tác hàng loạt. */
   readonly selectable = input<boolean>(false);
+  /** Dạng thẻ cũng có ô chọn và thanh hàng loạt khi `selectable`. */
+  readonly cardSelectable = input<boolean>(true);
+  /**
+   * Dòng nào chọn được. Trả `false` hoặc một chuỗi lý do thì ô chọn bị khóa, và
+   * "Chọn cả trang", "Chọn tất cả N" bỏ qua dòng đó. Dòng đã nằm sẵn trong
+   * `selectedKeys` giữ nguyên.
+   */
+  readonly rowSelectable = input<((row: T) => boolean | string) | null>(null);
   /**
    * Khoá các dòng đã chọn — giữ qua trang VÀ qua tìm/lọc: dòng đã chọn mà bị
    * lọc mất vẫn nằm trong lựa chọn (thanh vẫn đếm, `selectedRows()`, xuất
@@ -1611,8 +1625,10 @@ export class OlDataTable<T = any> implements OnInit {
     const labelColumn = columns[0] ?? null;
     const rowLabel = this.rowLabel();
     const rowMenu = this.rowMenu();
+    const rowSelectable = this.rowSelectable();
     return rows.map((row, index) => {
       const own = keyOf(row);
+      const allowed = rowSelectable?.(row) ?? true;
       const key = own ?? `__index_${index}`;
       const values: Record<string, unknown> = {};
       for (const column of columns) values[column.key] = columnValue(row, column);
@@ -1622,6 +1638,8 @@ export class OlDataTable<T = any> implements OnInit {
         row,
         key,
         missingKey: own === null,
+        selectLocked: own === null || allowed !== true,
+        lockReason: typeof allowed === 'string' ? allowed : '',
         keyString: String(key),
         label: this.isBlank(labelValue) ? `dòng ${number}` : String(labelValue),
         hasMenu: !!rowMenu && rowMenu(row).length > 0,
@@ -1846,13 +1864,17 @@ export class OlDataTable<T = any> implements OnInit {
   protected readonly selectedCount = computed(() => this.selectedKeySet().size);
 
   /**
-   * Đang có dòng chọn ở dạng bảng: bấm dòng = chọn/bỏ dòng đó, không mở dòng;
-   * và hiện thanh hàng loạt. Thẻ/lưới không chọn nhiều — lựa chọn vẫn giữ
-   * trong model, về bảng thì hiện lại.
+   * Đang có dòng chọn: bấm dòng = chọn/bỏ dòng đó, không mở dòng; và hiện
+   * thanh hàng loạt. Thẻ tắt `cardSelectable` thì lựa chọn vẫn giữ trong model,
+   * về bảng hiện lại.
    */
   protected readonly selectionActive = computed(
-    () => this.selectable() && this.selectedCount() > 0 && !this.isCardView(),
+    () =>
+      this.selectedCount() > 0 && (this.isCardView() ? this.cardsSelectable() : this.selectable()),
   );
+
+  /** Thẻ có ô chọn. */
+  protected readonly cardsSelectable = computed(() => this.selectable() && this.cardSelectable());
 
   /** Dòng bấm được (có focus, con trỏ tay): có người nghe `rowClick` hoặc đang chọn. */
   protected readonly rowsInteractive = computed(() => this.clickable() || this.selectionActive());
@@ -1866,11 +1888,11 @@ export class OlDataTable<T = any> implements OnInit {
     return !view.missingKey && this.selectedKeySet().has(view.keyString);
   }
 
-  /** Dòng của trang chọn được (có khoá riêng), mỗi khoá một lần. */
-  private readonly selectablePageViews = computed(() => {
+  /** Dòng của trang chọn được (có khoá riêng, không bị khóa), mỗi khoá một lần. */
+  protected readonly selectablePageViews = computed(() => {
     const seen = new Set<string>();
     return this.rowViews().filter((v) => {
-      if (v.missingKey || seen.has(v.keyString)) return false;
+      if (v.selectLocked || seen.has(v.keyString)) return false;
       seen.add(v.keyString);
       return true;
     });
@@ -1896,9 +1918,11 @@ export class OlDataTable<T = any> implements OnInit {
     if (this.mode() === 'client' && this.fetchAll() == null) {
       const keyOf = this.keyResolver();
       const selected = this.selectedKeySet();
+      const rowSelectable = this.rowSelectable();
       return this.matchingRows().some((row) => {
         const key = keyOf(row);
-        return key !== null && !selected.has(String(key));
+        if (key === null || selected.has(String(key))) return false;
+        return (rowSelectable?.(row) ?? true) === true;
       });
     }
     const fetchAll = this.fetchAll();
@@ -1919,7 +1943,7 @@ export class OlDataTable<T = any> implements OnInit {
   }));
 
   protected setRowSelected(view: RowView<T>, selected: boolean): void {
-    if (view.missingKey) return;
+    if (view.selectLocked) return;
     const keys = this.selectedKeys();
     const has = this.selectedKeySet().has(view.keyString);
     if (selected === has) return;
@@ -2014,11 +2038,12 @@ export class OlDataTable<T = any> implements OnInit {
       return;
     }
     const keyOf = this.keyResolver();
+    const rowSelectable = this.rowSelectable();
     const keys: DataTableRowKey[] = [];
     const seen = new Set<string>();
     for (const row of rows) {
       const key = keyOf(row);
-      if (key === null) continue;
+      if (key === null || (rowSelectable?.(row) ?? true) !== true) continue;
       const id = String(key);
       if (seen.has(id)) continue;
       seen.add(id);
@@ -2354,6 +2379,15 @@ export class OlDataTable<T = any> implements OnInit {
           : '[&_label]:size-9',
     ].join(' '),
   );
+
+  /** Ô chọn trên thẻ: vùng chạm 44px, kéo sát góc để tiêu đề không bị đẩy xuống. */
+  protected readonly cardCheckboxClass =
+    '-ms-3 -mt-3 -me-2 inline-flex shrink-0 [&_label]:flex [&_label]:size-11 [&_label]:items-center [&_label]:justify-center';
+
+  /** Nhãn đọc màn hình của ô chọn, kèm lý do khi bị khóa. */
+  protected selectLabel(view: RowView<T>): string {
+    return `Chọn dòng ${view.label}${view.lockReason ? `. Không chọn được: ${view.lockReason}` : ''}`;
+  }
 
   protected readonly menuCellClass = 'p-0 pe-1 text-end align-middle';
 

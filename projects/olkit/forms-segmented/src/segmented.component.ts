@@ -1,4 +1,5 @@
 import {
+  afterRenderEffect,
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -110,6 +111,16 @@ export class OlSegmented implements ControlValueAccessor {
   readonly trackClass = input<string>('');
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  /** Mục chọn được cuộn vào khung khi rãnh tràn; chỉ cuộn rãnh, không cuộn trang. */
+  private readonly keepSelectedVisible = afterRenderEffect(() => {
+    this.value();
+    this.options();
+    const item = this.host.nativeElement.querySelector<HTMLElement>('[aria-checked="true"]');
+    const track = item?.parentElement;
+    if (!item || !track || track.scrollWidth <= track.clientWidth) return;
+    const offset = item.getBoundingClientRect().left - track.getBoundingClientRect().left;
+    track.scrollLeft += offset - (track.clientWidth - item.offsetWidth) / 2;
+  });
   private onChange: (v: string | number | null) => void = () => {};
   private onTouched: () => void = () => {};
 

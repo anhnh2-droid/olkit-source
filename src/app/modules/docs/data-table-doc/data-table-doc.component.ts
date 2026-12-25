@@ -1108,7 +1108,7 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       type: 'number',
       default: '768',
       description:
-        'Khối chứa bảng (đo bằng ResizeObserver, KHÔNG theo viewport) hẹp hơn mức này → luôn vẽ thẻ: hết cuộn ngang trên điện thoại. Thẻ không có chọn nhiều (lựa chọn giữ trong model, thanh hàng loạt ẩn). 0 = không tự chuyển — cho bảng cần ô chọn / lọc tiêu đề trên điện thoại.',
+        'Khối chứa bảng (đo bằng ResizeObserver, KHÔNG theo viewport) hẹp hơn mức này → luôn vẽ thẻ: hết cuộn ngang trên điện thoại. 0 = không tự chuyển — cho bảng cần lọc tiêu đề trên điện thoại.',
     },
     {
       name: 'storageKey',
@@ -1139,6 +1139,20 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
         'Cột ô chọn 44px đầu dòng (ol-checkbox có nhãn “Chọn dòng …”), ô đầu cột “Chọn cả trang” có trạng thái một phần, thanh thao tác hàng loạt dính đáy khung. Đang có dòng chọn thì bấm dòng / Enter / Space là chọn-bỏ dòng, không phát rowClick.',
     },
     {
+      name: 'cardSelectable',
+      type: 'boolean',
+      default: 'true',
+      description:
+        'Dạng thẻ cũng có ô chọn, “Chọn cả trang” và thanh hàng loạt khi selectable. Tắt thì lựa chọn vẫn giữ trong model, về dạng bảng hiện lại.',
+    },
+    {
+      name: 'rowSelectable',
+      type: '((row: T) => boolean | string) | null',
+      default: 'null',
+      description:
+        'Dòng nào chọn được. Trả false hoặc chuỗi lý do thì khóa ô chọn; lý do hiện ở tooltip (bảng) hoặc dưới tiêu đề (thẻ). “Chọn cả trang” và “Chọn tất cả” bỏ qua dòng khóa.',
+    },
+    {
       name: 'selectedKeys',
       type: 'model<(string | number)[]>',
       default: '[]',
@@ -1166,7 +1180,7 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       name: 'rowClick',
       type: 'DataTableRowClickEvent<T>',
       description:
-        'Bấm dòng, hoặc Enter/Space khi dòng đang focus. Không phát khi bấm phần tử tương tác trong ô (nút, liên kết, ô nhập, combobox như ol-select, checkbox/switch/radio, tab, option, contenteditable, phần tử có tabindex ≥ 0 hoặc data-ol-no-row-click), và khi người dùng đang bôi chọn chữ trong dòng. Có người nghe thì dòng mới nhận focus. Dạng thẻ: bấm thẻ / Enter trên thẻ, cùng luật bỏ qua; thẻ không chọn nhiều nên luôn phát.',
+        'Bấm dòng, hoặc Enter/Space khi dòng đang focus. Không phát khi bấm phần tử tương tác trong ô (nút, liên kết, ô nhập, combobox như ol-select, checkbox/switch/radio, tab, option, contenteditable, phần tử có tabindex ≥ 0 hoặc data-ol-no-row-click), và khi người dùng đang bôi chọn chữ trong dòng. Có người nghe thì dòng mới nhận focus. Dạng thẻ: bấm thẻ / Enter trên thẻ, cùng luật bỏ qua. Đang có dòng chọn thì không phát.',
     },
     {
       name: 'pageChange',
