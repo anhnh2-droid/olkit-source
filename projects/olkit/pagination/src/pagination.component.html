@@ -25,7 +25,7 @@
           [class]="
             ghost()
               ? ghostButton
-              : 'relative inline-flex items-center justify-center w-9 h-9 rounded-l-md border border-default transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-disabled cursor-pointer bg-neutral-primary text-body hover:bg-neutral-secondary-soft shrink-0'
+              : 'relative inline-flex items-center justify-center min-w-[var(--ol-pagination-size,2.25rem)] h-[var(--ol-pagination-size,2.25rem)] rounded-l-md border border-default transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-disabled cursor-pointer bg-neutral-primary text-body hover:bg-neutral-secondary-soft shrink-0'
           "
           aria-label="Trang trước"
         >
@@ -56,9 +56,9 @@
                   ? page === effectivePageIndex()
                     ? ghostCurrent
                     : ghostButton
-                  : 'relative inline-flex items-center justify-center min-w-9 h-9 px-3 text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0 ' +
+                  : 'relative inline-flex items-center justify-center min-w-[var(--ol-pagination-size,2.25rem)] h-[var(--ol-pagination-size,2.25rem)] px-3 text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0 ' +
                     (page === effectivePageIndex()
-                      ? 'z-10 font-semibold border border-brand bg-brand text-white'
+                      ? 'z-10 font-semibold border border-[var(--ol-pagination-active-bg,var(--bg-brand))] bg-[var(--ol-pagination-active-bg,var(--bg-brand))] text-[var(--ol-pagination-active-color,#fff)]'
                       : 'font-medium border border-default bg-neutral-primary-soft text-body hover:bg-neutral-secondary-soft')
               "
             >
@@ -75,7 +75,7 @@
           [class]="
             ghost()
               ? ghostButton
-              : 'relative inline-flex items-center justify-center w-9 h-9 rounded-r-md border border-default transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-disabled cursor-pointer bg-neutral-primary text-body hover:bg-neutral-secondary-soft shrink-0'
+              : 'relative inline-flex items-center justify-center min-w-[var(--ol-pagination-size,2.25rem)] h-[var(--ol-pagination-size,2.25rem)] rounded-r-md border border-default transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-disabled cursor-pointer bg-neutral-primary text-body hover:bg-neutral-secondary-soft shrink-0'
           "
           aria-label="Trang sau"
         >
@@ -94,7 +94,7 @@
           [class]="
             ghost()
               ? ghostButton
-              : 'relative inline-flex items-center justify-center w-9 h-9 rounded-l-md border border-default transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-disabled cursor-pointer bg-neutral-primary text-body hover:bg-neutral-secondary-soft shrink-0'
+              : 'relative inline-flex items-center justify-center min-w-[var(--ol-pagination-size,2.25rem)] h-[var(--ol-pagination-size,2.25rem)] rounded-l-md border border-default transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-disabled cursor-pointer bg-neutral-primary text-body hover:bg-neutral-secondary-soft shrink-0'
           "
           aria-label="Trang trước"
         >
@@ -118,7 +118,7 @@
           [class]="
             ghost()
               ? ghostButton
-              : 'relative inline-flex items-center justify-center w-9 h-9 rounded-r-md border border-default transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-disabled cursor-pointer bg-neutral-primary text-body hover:bg-neutral-secondary-soft shrink-0'
+              : 'relative inline-flex items-center justify-center min-w-[var(--ol-pagination-size,2.25rem)] h-[var(--ol-pagination-size,2.25rem)] rounded-r-md border border-default transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-disabled cursor-pointer bg-neutral-primary text-body hover:bg-neutral-secondary-soft shrink-0'
           "
           aria-label="Trang sau"
         >
@@ -218,9 +218,9 @@
               [attr.aria-current]="page === effectivePageIndex() ? 'page' : null"
               [attr.aria-label]="'Trang ' + page"
               [class]="
-                'relative inline-flex items-center justify-center min-w-9 h-9 px-3 text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0 ' +
+                'relative inline-flex items-center justify-center min-w-[var(--ol-pagination-size,2.25rem)] h-[var(--ol-pagination-size,2.25rem)] px-3 text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0 ' +
                 (page === effectivePageIndex()
-                  ? 'z-10 font-semibold border border-brand bg-brand text-white'
+                  ? 'z-10 font-semibold border border-[var(--ol-pagination-active-bg,var(--bg-brand))] bg-[var(--ol-pagination-active-bg,var(--bg-brand))] text-[var(--ol-pagination-active-color,#fff)]'
                   : 'font-medium border border-default bg-neutral-primary-soft text-body hover:bg-neutral-secondary-soft')
               "
             >

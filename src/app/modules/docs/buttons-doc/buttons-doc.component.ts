@@ -772,7 +772,31 @@ export class OutlineToggleDemoComponent {
       default: 'null',
       description: 'Trạng thái bật/tắt cho nút kiểu công tắc. Cùng lý do với ariaExpanded.',
     },
+    {
+      name: 'popoverTarget',
+      type: 'input<string | null>',
+      default: 'null',
+      description:
+        'ID phần tử native Popover API (chuyển xuống thuộc tính popovertarget của <button> bên trong).',
+    },
+    {
+      name: 'popoverTargetAction',
+      type: "input<'toggle' | 'show' | 'hide' | null>",
+      default: 'null',
+      description: 'Hành động popover khi bấm nút (toggle / show / hide).',
+    },
   ];
+
+  readonly popoverHtml = `<ol-button color="secondary" popoverTarget="user-menu">
+  <ol-icon leftIcon name="user-circle" />
+  Mở popover gốc
+</ol-button>
+<div id="user-menu" popover>Nội dung popover...</div>
+
+<!-- Tăng vùng chạm qua biến CSS --ol-btn-min-h (tự bật ở data-theme="tieu-hoc") -->
+<div style="--ol-btn-min-h: 48px">
+  <ol-button color="brand">Chạm lớn</ol-button>
+</div>`;
 
   readonly buttonEvents: DocApiEvent[] = [
     {

@@ -80,6 +80,10 @@ export class OlChart {
   readonly yAxisTitle = input<string>('');
   /** Đơn vị hiển thị sau số liệu */
   readonly unit = input<string>('');
+  /** Cho phép hiển thị nút phóng to/thu nhỏ trên góc biểu đồ */
+  readonly expandable = input<boolean>(true);
+  /** Bỏ khung card bọc ngoài (nền, viền, bóng, đệm) khi nhúng trong thẻ riêng */
+  readonly bare = input<boolean>(false);
 
   /**
    * Bảng màu series mặc định — trỏ về primitive của design system thay vì
@@ -133,6 +137,7 @@ export class OlChart {
   private lastPanY = 0;
 
   readonly showZoomControls = computed(() => {
+    if (!this.expandable()) return false;
     const chartType = this.type();
     // Hiển thị zoom controls cho tất cả biểu đồ có SVG plot area
     return (

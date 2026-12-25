@@ -1176,7 +1176,13 @@ export class ModalPlacementDemoComponent {
       name: 'mobileSheet',
       type: 'boolean',
       default: 'false',
-      description: 'Màn hẹp hơn 640px: hộp thành tấm trượt từ đáy, rộng hết màn.',
+      description: 'Màn hẹp dưới 768px (max-md): hộp thành tấm trượt từ đáy, rộng hết màn.',
+    },
+    {
+      name: '[modalHero] (slot)',
+      type: 'ng-content',
+      default: '—',
+      description: 'Slot đặt minh hoạ/mascot nằm trên cùng hộp thoại, có thể tràn nổi lên mép trên.',
     },
     {
       name: 'placement',
@@ -1238,4 +1244,10 @@ export class ModalPlacementDemoComponent {
       description: 'Trả về trạng thái hiện tại (true nếu đang mở).',
     },
   ];
+
+  readonly heroModalOpen = signal(false);
+  readonly heroModalHtml = `<ol-modal [(isOpen)]="open" [mobileSheet]="true" title="Hoàn thành bài tập" size="sm">
+  <img modalHero src="/assets/mascot.png" class="mx-auto -mb-6 h-24" alt="" />
+  <p>Chúc mừng em đã đạt 10 điểm!</p>
+</ol-modal>`;
 }

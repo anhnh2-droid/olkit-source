@@ -251,9 +251,16 @@ export class MyComponent {
     },
     {
       name: 'size',
-      type: "'sm' | 'base'",
+      type: "'sm' | 'base' | 'lg'",
       default: "'base'",
-      description: 'Cỡ mục: sm cao 28px chữ 12px, base cao 32px chữ 14px.',
+      description:
+        'Cỡ mục: sm cao 28px chữ 12px, base cao 32px chữ 14px, lg cao 44–48px (vùng chạm lớn cho cấp Tiểu học).',
+    },
+    {
+      name: 'pill',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Bo tròn dạng viên thuốc (rounded-full) cho cả rãnh và mục đang chọn.',
     },
     {
       name: 'fullWidth',

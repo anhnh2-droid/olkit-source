@@ -275,6 +275,18 @@
       </div>
       <div>
         <span class="block text-xs font-semibold text-body-subtle mb-2"
+          >size="lg" + pill (cấp Tiểu học / vùng chạm 48px)</span
+        >
+        <ol-segmented
+          size="lg"
+          [pill]="true"
+          [options]="modeOptions"
+          [(value)]="mode"
+          ariaLabel="Chế độ cỡ lớn dạng viên thuốc"
+        />
+      </div>
+      <div>
+        <span class="block text-xs font-semibold text-body-subtle mb-2"
           >color — màu theo nghĩa khi chọn</span
         >
         <ol-segmented [options]="gradeOptions" [(value)]="grade" ariaLabel="Kết quả chấm" />

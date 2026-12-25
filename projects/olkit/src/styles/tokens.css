@@ -240,6 +240,14 @@
   --bg-overlay-medium: rgb(0 0 0 / 0.2);
   --bg-overlay-strong: rgb(0 0 0 / 0.4);
   --bg-overlay-backdrop: rgb(0 0 0 / 0.5);
+
+  /* ---- Component-level tokens (cf-app & theme overrides) ---- */
+  --ol-btn-min-h: auto;
+  --ol-pagination-size: 2.25rem;
+  --ol-pagination-active-bg: var(--bg-brand);
+  --ol-pagination-active-color: #ffffff;
+  --ol-field-bg: var(--bg-secondary-medium);
+  --ol-field-border: var(--border-default-medium);
 }
 
 /* =============================================================================
@@ -421,11 +429,116 @@
    Hướng thiết kế người dùng đã nêu: "dành cho trẻ con, cần đẹp mắt" — bo góc
    tròn hơn, màu tươi hơn. Chưa có Figma, sẽ dựng bản nháp riêng để duyệt.
    ============================================================================= */
+/* =============================================================================
+   THEME: TIỂU HỌC & THPT
+   ============================================================================= */
 [data-theme='tieu-hoc'] {
-  /* trống — xem chú thích trên */
+  --radius-base: 16px;
+  --radius-md: 18px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-2xl: 32px;
+
+  --ol-btn-min-h: 48px;
+  --ol-pagination-size: 44px;
+  --ol-pagination-active-bg: #ffc022;
+  --ol-pagination-active-color: #182c58;
+}
+
+[data-theme='tieu-hoc']:not(.dark) {
+  --text-heading: #17305e;
+  --text-body: #3f5480;
+  --text-body-subtle: #5a6d96;
+
+  --bg-secondary: #eef1fc;
+  --bg-secondary-soft: #f4faff;
+  --bg-tertiary: #e2f0ff;
+  --bg-quaternary: #d3e5fb;
+  --border-default: #d9e1f5;
+
+  --bg-brand: #1c66d6;
+  --bg-brand-strong: #1552b3;
+  --bg-brand-soft: #dcebff;
+  --bg-brand-softer: #eef5ff;
+  --text-brand: #1552b3;
+  --text-brand-strong: #123f8a;
+  --border-brand: #1c66d6;
+  --border-focus: #1552b3;
+  --bg-focus-ring: rgb(28 102 214 / 0.35);
+
+  --bg-app-nav-from: #3b3596;
+  --bg-app-nav-to: #2f3a9c;
+  --bg-app-nav-hover: #436fdf;
+
+  --ol-field-bg: var(--bg-primary);
+  --ol-field-border: #b9c7e2;
 }
 
 .dark[data-theme='tieu-hoc'],
 [data-theme='tieu-hoc'].dark {
-  /* trống — xem chú thích trên */
+  --text-heading: #f2f7ff;
+  --text-body: #c6d6f2;
+  --text-body-subtle: #a5b8db;
+
+  --bg-primary: #1b2c55;
+  --bg-primary-soft: #20335f;
+  --bg-primary-medium: #22366a;
+  --bg-primary-strong: #3f5c9e;
+  --bg-secondary: #22366a;
+  --bg-secondary-soft: #1f3160;
+  --bg-secondary-medium: #1a2a54;
+  --bg-secondary-strong: #34508f;
+  --bg-tertiary: #2a4079;
+  --bg-tertiary-soft: #22366a;
+  --bg-tertiary-medium: #34508f;
+  --bg-quaternary: #34508f;
+  --border-default: #32497f;
+  --border-default-medium: #3f5c9e;
+
+  --bg-brand: #2b74e2;
+  --bg-brand-soft: #22407a;
+  --bg-brand-softer: #1d3465;
+  --text-brand: #a9ccff;
+  --text-brand-strong: #cfe2ff;
+  --border-brand: #7fb0ff;
+  --border-focus: #a9ccff;
+  --bg-focus-ring: rgb(169 204 255 / 0.45);
+
+  --bg-app-nav-from: #2a2670;
+  --bg-app-nav-to: #1d2060;
+
+  --ol-field-bg: var(--bg-secondary-medium);
+  --ol-field-border: var(--border-default-medium);
+}
+
+[data-theme='thpt']:not(.dark) {
+  --text-heading: #0f172a;
+  --text-body: #475066;
+  --text-body-subtle: #5a6785;
+  --border-default: #e1e5ee;
+  --bg-secondary: #f5f7fc;
+  --ol-field-bg: var(--bg-primary);
+  --ol-field-border: #cbd5e1;
+}
+
+.dark[data-theme='thpt'],
+[data-theme='thpt'].dark {
+  --bg-primary: #131b31;
+  --bg-primary-soft: #172039;
+  --bg-primary-medium: #1b2542;
+  --bg-primary-strong: #3a4a78;
+  --bg-secondary: #1b2542;
+  --bg-secondary-soft: #172039;
+  --bg-secondary-medium: #1f2a4a;
+  --bg-secondary-strong: #2a3760;
+  --bg-tertiary: #25304f;
+  --bg-tertiary-soft: #1f2a4a;
+  --bg-tertiary-medium: #2f3d66;
+  --bg-quaternary: #35436c;
+  --border-default: #27335a;
+  --border-default-medium: #34426d;
+  --text-body: #cdd5e8;
+  --text-body-subtle: #9aa7c7;
+  --ol-field-bg: var(--bg-secondary-medium);
+  --ol-field-border: var(--border-default-medium);
 }

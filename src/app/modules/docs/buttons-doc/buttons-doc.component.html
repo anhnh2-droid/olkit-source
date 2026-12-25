@@ -597,6 +597,36 @@
 
 <!-- Sự kiện bấm -->
 <app-doc-example
+  title="Popover API & biến --ol-btn-min-h"
+  description="ol-button hỗ trợ native Popover API qua [popoverTarget] (chuyển thẳng xuống thuộc tính popovertarget của thẻ <button> bên trong). Ngoài ra, chiều cao tối thiểu tuân theo biến CSS --ol-btn-min-h (mặc định auto, theme tieu-hoc đặt 48px) và giữ khoảng cách icon–chữ gọn."
+  [htmlCode]="popoverHtml"
+>
+  <div class="flex flex-wrap items-center gap-3">
+    <ol-button color="secondary" popoverTarget="doc-btn-popover">
+      <ol-icon leftIcon name="user-circle" />
+      Mở popover gốc
+    </ol-button>
+    <div
+      id="doc-btn-popover"
+      popover
+      class="m-auto rounded-lg border border-default bg-neutral-primary p-4 text-sm text-body shadow-lg"
+    >
+      <p class="font-semibold text-heading">Native Popover API</p>
+      <p class="mt-1 text-xs text-body-subtle">
+        Mở/đóng trực tiếp từ <code>ol-button [popoverTarget]</code>, bấm ra ngoài hoặc Esc để đóng.
+      </p>
+    </div>
+
+    <div style="--ol-btn-min-h: 48px">
+      <ol-button color="brand">
+        <ol-icon leftIcon name="check-circle" />
+        Chạm lớn (--ol-btn-min-h: 48px)
+      </ol-button>
+    </div>
+  </div>
+</app-doc-example>
+
+<app-doc-example
   title="Sự kiện bấm — (btnClick) chứ không (click)"
   description="ol-button phát (btnClick) mang MouseEvent gốc. Dùng (click) trên thẻ ol-button vẫn chạy vì sự kiện DOM bong bóng lên, nhưng nó bắn cả khi nút disabled — ol-button chặn (btnClick) ở trạng thái disabled và loading, còn (click) thì không. Đó là khác biệt duy nhất nhưng quan trọng."
   [htmlCode]="clickHtml"

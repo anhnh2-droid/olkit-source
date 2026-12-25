@@ -455,6 +455,24 @@
   </div>
 </app-doc-example>
 
+<!-- 17. Chế độ bare & tắt phóng to (expandable="false") -->
+<app-doc-example
+  title="17. Biểu đồ gọn không khung card (bare) & tắt phóng to (expandable)"
+  description="Đặt [bare]='true' để bỏ khung card/viền/đệm khi nhúng biểu đồ vào card có sẵn. Đặt [expandable]='false' để ẩn nút phóng to toàn màn hình."
+  [htmlCode]="bareChartHtml"
+>
+  <div class="rounded-lg border border-default bg-neutral-primary p-4">
+    <ol-chart
+      type="bar"
+      [categories]="flagsCategories"
+      [series]="flagsSeries"
+      [height]="180"
+      [bare]="true"
+      [expandable]="false"
+    />
+  </div>
+</app-doc-example>
+
 <!-- API Reference Table -->
 <app-doc-api-table
   title="Đặc Tả API OlChart (Full Specs)"

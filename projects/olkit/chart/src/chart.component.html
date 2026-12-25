@@ -26,7 +26,8 @@
   ai viết chúng trong mã — Tailwind chỉ emit class xuất hiện dạng chữ.
 -->
 <div
-  class="w-full bg-neutral-primary rounded-md border border-default p-5 shadow-sm space-y-4 font-sans select-none relative"
+  class="w-full space-y-4 font-sans select-none relative"
+  [class]="bare() ? '' : 'bg-neutral-primary rounded-md border border-default p-5 shadow-sm'"
 >
   <!-- Zoom Controls (Mobile-friendly, amCharts 4 style) -->
   @if (showZoomControls()) {

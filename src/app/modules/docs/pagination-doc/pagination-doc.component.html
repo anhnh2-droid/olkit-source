@@ -308,10 +308,22 @@
         [showQuickJumper]="true"
       />
     </div>
+    <div>
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        Tùy biến kích thước &amp; tương phản theo theme (--ol-pagination-size / --ol-pagination-active-bg)
+      </p>
+      <div
+        style="
+          --ol-pagination-size: 44px;
+          --ol-pagination-active-bg: #ffc022;
+          --ol-pagination-active-color: #182c58;
+        "
+      >
+        <ol-pagination [total]="50" [pageSize]="10" [pageIndex]="2" />
+      </div>
+    </div>
   </div>
 </app-doc-example>
-
-<!-- 3. API Reference -->
 <div class="space-y-8 mt-12">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Pagination Component API (ol-pagination)</h2>

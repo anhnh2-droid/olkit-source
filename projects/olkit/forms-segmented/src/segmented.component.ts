@@ -48,7 +48,7 @@ const SELECTED_COLOR: Record<SegmentedColor, string> = {
   danger: 'bg-danger-soft text-fg-danger-strong shadow-xs ring-1 ring-inset ring-danger-subtle',
 };
 
-export type SegmentedSize = 'sm' | 'base';
+export type SegmentedSize = 'sm' | 'base' | 'lg';
 
 /**
  * Tông của khung theo NỀN đặt nó lên.
@@ -90,6 +90,8 @@ export class OlSegmented implements ControlValueAccessor {
   readonly options = input<SegmentedOption[]>([]);
   readonly value = model<string | number | null>(null);
   readonly size = input<SegmentedSize>('base');
+  /** Bo tròn hoàn toàn (`rounded-full`) cho cả rãnh và từng mục. */
+  readonly pill = input<boolean>(false);
   /** Giãn hết bề ngang khung, các mục chia đều. */
   readonly fullWidth = input<boolean>(false);
   /** Các mục rộng bằng mục dài nhất; `fullWidth` thì đã chia đều sẵn. */
@@ -137,7 +139,8 @@ export class OlSegmented implements ControlValueAccessor {
     const state = this.disabled() ? 'opacity-50' : '';
     const bg =
       this.trackClass() || (this.variant() === 'inverse' ? 'bg-white/15' : 'bg-neutral-tertiary');
-    return `${width} items-center gap-1 p-1 rounded-md ${bg} overflow-x-auto ${state}`;
+    const radius = this.pill() ? 'rounded-full' : 'rounded-md';
+    return `${width} items-center gap-1 p-1 ${radius} ${bg} overflow-x-auto ${state}`;
   });
 
   /** Mục đang Tab vào được: mục đang chọn, không có thì mục bật đầu tiên. */
@@ -152,15 +155,18 @@ export class OlSegmented implements ControlValueAccessor {
   }
 
   protected itemClasses(option: SegmentedOption): string {
-    const small = this.size() === 'sm';
+    const s = this.size();
     const size = this.hidesLabel(option)
-      ? `${small ? 'h-7 w-8' : 'h-8 w-9'} pointer-coarse:w-11`
-      : small
+      ? `${s === 'sm' ? 'h-7 w-8' : s === 'lg' ? 'h-12 w-12' : 'h-8 w-9'} pointer-coarse:w-11`
+      : s === 'sm'
         ? 'h-7 px-3 text-xs'
-        : 'h-8 px-4 text-sm';
+        : s === 'lg'
+          ? 'h-12 px-5 text-base'
+          : 'h-8 px-4 text-sm';
     const grow = this.fullWidth() ? 'flex-1 min-w-0' : 'shrink-0';
+    const radius = this.pill() ? 'rounded-full' : 'rounded';
     // Cảm ứng: mục 36px cộng 4px đệm rãnh mỗi phía cho vùng chạm 44px.
-    const base = `${size} ${grow} relative pointer-coarse:h-9 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1 pointer-coarse:after:content-[''] inline-flex items-center justify-center gap-1.5 rounded whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-subtle`;
+    const base = `${size} ${grow} relative pointer-coarse:h-9 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1 pointer-coarse:after:content-[''] inline-flex items-center justify-center gap-1.5 ${radius} whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-subtle`;
     const inverse = this.variant() === 'inverse';
     if (option.value === this.value()) {
       const selected =

@@ -114,18 +114,13 @@ export class LayoutComponent {
   // tổng 60 mục.
 
   /**
-   * Hai theme: Ôn Luyện (mặc định) và Tiểu học.
-   *
-   * Bốn theme phụ cũ (`minimal` · `enterprise` · `playful` · `mono`) đã gỡ
-   * 2026-09-21 theo VIỆC-029 — Figma chỉ có Ôn Luyện, code có 5 theme nên
-   * 661 dòng `tokens.css` không ứng với thiết kế nào.
-   *
-   * `tieu-hoc` hiện là KHUNG RỖNG: chọn nó thì giao diện y hệt Ôn Luyện.
-   * Giá trị thật sẽ đổ sau, xem chú thích trong `tokens.css`.
+   * Ba theme: Ôn Luyện (mặc định), Tiểu học (`tieu-hoc`) và THPT (`thpt`).
+   * Mỗi theme định nghĩa token ngữ nghĩa & biến `--ol-*` riêng trong `tokens.css`.
    */
   readonly themes: ThemeOption[] = [
     { id: 'default', name: 'Ôn Luyện', icon: 'palette' },
-    { id: 'tieu-hoc', name: 'Tiểu học (đang dựng)', icon: 'backpack' },
+    { id: 'tieu-hoc', name: 'Tiểu học', icon: 'backpack' },
+    { id: 'thpt', name: 'THPT', icon: 'graduation-cap' },
   ];
 
   /**

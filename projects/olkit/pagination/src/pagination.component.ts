@@ -94,9 +94,9 @@ export class OlPagination {
       : 'inline-flex -space-x-px rounded-md shadow-xs isolate select-none',
   );
   protected readonly ghostButton =
-    'inline-flex h-9 min-w-9 shrink-0 cursor-pointer items-center justify-center rounded-base px-2 text-sm font-medium tabular-nums text-body transition-colors hover:bg-neutral-secondary-soft hover:text-heading focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-40 pointer-coarse:h-11 pointer-coarse:min-w-11';
+    'inline-flex h-[var(--ol-pagination-size,2.25rem)] min-w-[var(--ol-pagination-size,2.25rem)] shrink-0 cursor-pointer items-center justify-center rounded-base px-2 text-sm font-medium tabular-nums text-body transition-colors hover:bg-neutral-secondary-soft hover:text-heading focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-40 pointer-coarse:h-11 pointer-coarse:min-w-11';
   protected readonly ghostCurrent =
-    'inline-flex h-9 min-w-9 shrink-0 cursor-pointer items-center justify-center rounded-base bg-neutral-secondary-medium px-2 text-sm font-semibold tabular-nums text-heading focus-visible:outline-2 focus-visible:outline-brand pointer-coarse:h-11 pointer-coarse:min-w-11';
+    'inline-flex h-[var(--ol-pagination-size,2.25rem)] min-w-[var(--ol-pagination-size,2.25rem)] shrink-0 cursor-pointer items-center justify-center rounded-base bg-[var(--ol-pagination-active-bg,var(--bg-brand))] px-2 text-sm font-semibold tabular-nums text-[var(--ol-pagination-active-color,#fff)] focus-visible:outline-2 focus-visible:outline-brand pointer-coarse:h-11 pointer-coarse:min-w-11';
 
   /**
    * @deprecated Dùng `type`. Giữ cho mã ngoài đang gọi — sẽ bỏ ở bản major sau.

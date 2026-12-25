@@ -2,6 +2,7 @@ import {
   Directive,
   ElementRef,
   Renderer2,
+  OnInit,
   OnDestroy,
   input,
   inject,
@@ -37,7 +38,7 @@ const LEAVE_MS = 100;
   selector: '[olTooltip]',
   standalone: true,
 })
-export class OlTooltipDirective implements OnDestroy, TooltipGroupMember {
+export class OlTooltipDirective implements OnInit, OnDestroy, TooltipGroupMember {
   private readonly elementRef: ElementRef<HTMLElement>;
   private readonly renderer: Renderer2;
   private readonly appRef: ApplicationRef;
@@ -64,6 +65,7 @@ export class OlTooltipDirective implements OnDestroy, TooltipGroupMember {
   /** Show arrow */
   readonly tooltipArrow = input<boolean>(true);
 
+  private initialized = false;
   private showTimeout?: ReturnType<typeof setTimeout>;
   /** Có giá trị = đang mờ dần để gỡ. */
   private leaveTimeout?: ReturnType<typeof setTimeout>;
@@ -108,6 +110,10 @@ export class OlTooltipDirective implements OnDestroy, TooltipGroupMember {
         this.hide(true); // immediate hide
       }
     });
+  }
+
+  ngOnInit(): void {
+    this.initialized = true;
   }
 
   ngOnDestroy(): void {
@@ -216,6 +222,7 @@ export class OlTooltipDirective implements OnDestroy, TooltipGroupMember {
   }
 
   private scheduleShow(): void {
+    if (!this.initialized) return;
     this.clearPendingShow();
     if (this.tooltipComponent) {
       this.cancelLeave();
@@ -244,7 +251,7 @@ export class OlTooltipDirective implements OnDestroy, TooltipGroupMember {
    * Show tooltip
    */
   private show(): void {
-    if (this.tooltipDisabled()) return;
+    if (!this.initialized || this.tooltipDisabled()) return;
     if (this.tooltipComponent) {
       this.cancelLeave();
       return;

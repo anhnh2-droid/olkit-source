@@ -289,7 +289,7 @@ export class OlModal {
 
   readonly placementClasses = computed(() =>
     this.mobileSheet()
-      ? `${this.anchorClasses()} ol-modal-sheet max-sm:items-end max-sm:p-0`
+      ? `${this.anchorClasses()} ol-modal-sheet max-md:items-end max-md:p-0`
       : this.anchorClasses(),
   );
 
@@ -299,7 +299,7 @@ export class OlModal {
    */
   protected readonly frameClasses = computed(() =>
     this.mobileSheet()
-      ? 'max-h-[calc(100dvh-2rem)] max-sm:rounded-b-none max-sm:border-x-0 max-sm:border-b-0 max-sm:pb-[env(safe-area-inset-bottom)]'
+      ? 'max-h-[calc(100dvh-2rem)] max-md:rounded-b-none max-md:border-x-0 max-md:border-b-0 max-md:pb-[env(safe-area-inset-bottom)]'
       : 'max-h-[calc(100dvh-2rem)]',
   );
 
@@ -323,7 +323,7 @@ export class OlModal {
   /** Tấm trượt trên điện thoại: các nút chia đều bề ngang, như chân của `ol-drawer`. */
   protected readonly footerClasses = computed(() =>
     this.mobileSheet()
-      ? 'max-sm:[&>[footer]]:w-full max-sm:[&>[footer]>ol-button]:flex-1 max-sm:[&>[footer]>ol-button>button]:w-full'
+      ? 'max-md:[&>[footer]]:w-full max-md:[&>[footer]>ol-button]:flex-1 max-md:[&>[footer]>ol-button>button]:w-full'
       : '',
   );
 
