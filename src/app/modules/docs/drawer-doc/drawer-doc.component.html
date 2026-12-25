@@ -339,6 +339,24 @@
   </div>
 </app-doc-example>
 
+<!-- Hỏi trước khi bỏ nội dung đang nhập -->
+<app-doc-example
+  title="Hỏi trước khi đóng (beforeClose)"
+  description="beforeClose chạy khi người dùng nhấn Escape, bấm nền hoặc nút ✕; trả false hay Promise ra false thì ở lại. Đóng bằng close() hoặc [(isOpen)] không hỏi, nên lưu xong vẫn tự đóng được. ol-modal có cùng thuộc tính."
+  [htmlCode]="guardHtml"
+  [tsCode]="guardTs"
+>
+  <ol-button color="brand" (btnClick)="guardOpen.set(true)">Sửa ghi chú</ol-button>
+  <ol-drawer [(isOpen)]="guardOpen" heading="Sửa ghi chú" [beforeClose]="confirmDiscard">
+    <div class="py-4">
+      <ol-input label="Ghi chú" [(value)]="note" helperText="Nhập vài chữ rồi nhấn Escape" />
+    </div>
+    <ol-drawer-footer>
+      <ol-button color="brand" (btnClick)="note.set(''); guardOpen.set(false)">Lưu</ol-button>
+    </ol-drawer-footer>
+  </ol-drawer>
+</app-doc-example>
+
 <!-- 8. Ngăn kéo bắt buộc hoàn tất -->
 <app-doc-example
   title="8. Ngăn kéo bắt buộc hoàn tất — closeOnBackdrop, showClose, (closed)"

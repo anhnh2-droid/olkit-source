@@ -37,12 +37,16 @@ import { ToastPosition } from './toast.interface';
           <div
             [class]="getContainerClasses(position)"
             [style.--toast-from]="leaveTo(position)"
-            animate.leave="ol-toast-leave"
+            animate.leave="ol-toast-region-leave"
           >
             @for (toast of toasts; track toast.id) {
               <ol-toast
                 [config]="toast"
                 (dismiss)="toastService.dismiss(toast.id)"
+                (pausedChange)="
+                  $event ? toastService.pause(toast.id) : toastService.resume(toast.id)
+                "
+                animate.enter="ol-toast-enter"
                 animate.leave="ol-toast-leave"
               />
             }
@@ -64,19 +68,62 @@ import { ToastPosition } from './toast.interface';
        * tử BỊ GỠ. Còn thông báo khác thì đó là ol-toast, hết thông báo thì là
        * cả vùng.
        */
+      .ol-toast-region-leave {
+        pointer-events: none !important;
+        animation: ol-toast-out 220ms cubic-bezier(0.4, 0, 1, 1) forwards;
+      }
+      /*
+       * Còn thông báo khác: vừa bay ra vừa co chiều cao, nên các thông báo còn
+       * lại trượt vào chỗ trống thay vì giật. Lúc vào thì nở ra, cùng lý do.
+       * \`minmax(0, …)\` với \`align-items: start\`: chỉ chỗ chứa co, thông báo giữ
+       * nguyên chiều cao để quãng bay 120% tính đúng.
+       * Lề âm 0.75rem trừ đúng \`gap-3\` của vùng.
+       */
+      .ol-toast-enter,
+      .ol-toast-leave {
+        display: grid;
+        align-items: start;
+      }
+      .ol-toast-enter {
+        animation: ol-toast-grow 300ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
       .ol-toast-leave {
         pointer-events: none !important;
-        animation: ol-toast-leave 180ms cubic-bezier(0.4, 0, 1, 1) forwards;
+        /* Phần bay ra nằm ở \`:host(.ol-toast-leave)\` của ol-toast; đây phải dài hơn nó. */
+        animation: ol-toast-shrink 300ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
-      @keyframes ol-toast-leave {
+      @keyframes ol-toast-out {
         to {
           opacity: 0;
           transform: var(--toast-from);
         }
       }
+      @keyframes ol-toast-grow {
+        from {
+          grid-template-rows: minmax(0, 0fr);
+          margin-bottom: -0.75rem;
+        }
+        to {
+          grid-template-rows: minmax(0, 1fr);
+          margin-bottom: 0;
+        }
+      }
+      @keyframes ol-toast-shrink {
+        from {
+          grid-template-rows: minmax(0, 1fr);
+          margin-bottom: 0;
+        }
+        to {
+          grid-template-rows: minmax(0, 0fr);
+          margin-bottom: -0.75rem;
+        }
+      }
       @media (prefers-reduced-motion: reduce) {
-        .ol-toast-leave {
+        .ol-toast-region-leave {
           --toast-from: none;
+        }
+        .ol-toast-enter {
+          animation: none;
         }
       }
     `,

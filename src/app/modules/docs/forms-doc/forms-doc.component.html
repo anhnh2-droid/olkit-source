@@ -41,6 +41,9 @@
     [state]="$any(pgState()['state'])"
     [clearable]="$any(pgState()['clearable'])"
     [clearAriaLabel]="$any(pgState()['clearAriaLabel'])"
+    [passwordToggle]="$any(pgState()['passwordToggle'])"
+    [passwordShowAriaLabel]="$any(pgState()['passwordShowAriaLabel'])"
+    [passwordHideAriaLabel]="$any(pgState()['passwordHideAriaLabel'])"
     [helperText]="$any(pgState()['helperText'])"
     [prefixText]="$any(pgState()['prefixText'])"
     [suffixText]="$any(pgState()['suffixText'])"
@@ -995,6 +998,13 @@
   [tsCode]="extrasTs"
 >
   <div class="max-w-md space-y-5">
+    <ol-input
+      label="Mật khẩu"
+      type="password"
+      placeholder="Nhập mật khẩu"
+      [passwordToggle]="true"
+    />
+
     <div>
       <ol-input
         label="Mã học sinh"

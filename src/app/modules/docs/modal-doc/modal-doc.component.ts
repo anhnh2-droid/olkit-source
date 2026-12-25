@@ -270,6 +270,7 @@ export class ViDuComponent {
     { name: 'dismissible', type: 'boolean', value: true, default: true },
     { name: 'isOpen', type: 'boolean', value: false, default: false, hint: 'Bật để mở modal thật' },
     { name: 'headingLevel', type: 'text', value: '', default: '' },
+    { name: 'headless', type: 'boolean', value: false, default: false },
   ];
 
   /**
@@ -1156,6 +1157,20 @@ export class ModalPlacementDemoComponent {
       default: "'dynamic'",
       description:
         "'dynamic': click ra ngoài sẽ đóng modal. 'static': bắt buộc phải nhấn nút Đóng hoặc Escape.",
+    },
+    {
+      name: 'beforeClose',
+      type: 'input<(() => boolean | Promise<boolean>) | null>',
+      default: 'null',
+      description:
+        'Hỏi trước khi người dùng đóng bằng Esc, bấm nền hoặc nút ✕ của phần đầu mặc định. Trả false (hoặc Promise ra false) thì ở lại. hide() và [(isOpen)] đóng ngay, không hỏi.',
+    },
+    {
+      name: 'headless',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Chỉ còn khung: không phần đầu, không chân, thân không đệm và không tự cuộn. Nơi dùng phải đặt ariaLabel và tự có nút đóng.',
     },
     {
       name: 'mobileSheet',

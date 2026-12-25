@@ -240,3 +240,17 @@ describe('OlSegmented', () => {
     });
   });
 });
+
+describe('OlSegmented equalWidth', () => {
+  it('các mục rộng bằng nhau; mặc định rộng theo chữ', () => {
+    const fixture = TestBed.createComponent(OlSegmented);
+    fixture.componentRef.setInput('options', OPTIONS);
+    fixture.detectChanges();
+    const track = () =>
+      (fixture.nativeElement as HTMLElement).querySelector('[role=radiogroup]')!.classList;
+    expect(track()).not.toContain('auto-cols-fr');
+    fixture.componentRef.setInput('equalWidth', true);
+    fixture.detectChanges();
+    expect(track()).toContain('auto-cols-fr');
+  });
+});

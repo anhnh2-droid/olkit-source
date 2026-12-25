@@ -27,7 +27,6 @@
       [class.bg-neutral-tertiary]="disabled()"
       [class.dark:bg-dark]="disabled()"
       [class.cursor-not-allowed]="disabled()"
-      [class.opacity-60]="disabled()"
     >
       @for (tag of tags(); track tag; let i = $index) {
         <span
@@ -39,7 +38,7 @@
               type="button"
               (click)="removeTag(i); $event.stopPropagation()"
               [attr.aria-label]="'Gỡ ' + tag"
-              class="text-fg-brand hover:text-fg-brand-medium dark:text-fg-brand dark:hover:text-fg-brand-subtle p-0.5 rounded-md hover:bg-brand-soft dark:hover:bg-brand-900/60"
+              class="relative pointer-coarse:after:absolute pointer-coarse:after:-inset-2 pointer-coarse:after:content-[''] text-fg-brand hover:text-fg-brand-medium dark:text-fg-brand dark:hover:text-fg-brand-subtle p-0.5 rounded-md hover:bg-brand-soft dark:hover:bg-brand-900/60"
             >
               <ol-icon name="close" size="xs" />
             </button>

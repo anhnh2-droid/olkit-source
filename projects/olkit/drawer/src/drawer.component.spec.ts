@@ -781,3 +781,62 @@ class HostTwoWay {
   readonly open = signal(false);
   readonly log: string[] = [];
 }
+
+describe('OlDrawer beforeClose', () => {
+  function setup(beforeClose: () => boolean | Promise<boolean>) {
+    const fixture = TestBed.createComponent(OlDrawer);
+    fixture.componentRef.setInput('beforeClose', beforeClose);
+    fixture.componentRef.setInput('heading', 'Sửa lớp');
+    fixture.componentRef.setInput('isOpen', true);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    return {
+      drawer: fixture.componentInstance,
+      escape: () =>
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })),
+      dismiss: () => (el.querySelector('[data-ol-dismiss]') as HTMLButtonElement).click(),
+      backdrop: () => (el.querySelector('div[aria-hidden="true"]') as HTMLElement).click(),
+      fixture,
+    };
+  }
+
+  it('trả false thì Esc, nền và ✕ đều không đóng; đóng bằng mã thì không hỏi', () => {
+    const ask = vi.fn(() => false);
+    const { drawer, escape, dismiss, backdrop } = setup(ask);
+    escape();
+    dismiss();
+    backdrop();
+    expect(ask).toHaveBeenCalledTimes(3);
+    expect(drawer.isOpen()).toBe(true);
+    drawer.close();
+    expect(ask).toHaveBeenCalledTimes(3);
+    expect(drawer.isOpen()).toBe(false);
+  });
+
+  it('đang chờ trả lời thì chỉ hỏi một lần, đồng ý mới đóng', async () => {
+    let answer!: (ok: boolean) => void;
+    const ask = vi.fn(() => new Promise<boolean>((r) => (answer = r)));
+    const { drawer, escape } = setup(ask);
+    escape();
+    escape();
+    expect(ask).toHaveBeenCalledTimes(1);
+    answer(false);
+    await new Promise((r) => setTimeout(r));
+    expect(drawer.isOpen()).toBe(true);
+    escape();
+    expect(ask).toHaveBeenCalledTimes(2);
+    answer(true);
+    await new Promise((r) => setTimeout(r));
+    expect(drawer.isOpen()).toBe(false);
+  });
+
+  it('bị gỡ khỏi trang lúc đang hỏi thì không phát sự kiện nữa', async () => {
+    let answer!: (ok: boolean) => void;
+    const { fixture, drawer, escape } = setup(() => new Promise<boolean>((r) => (answer = r)));
+    escape();
+    fixture.destroy();
+    answer(true);
+    await new Promise((r) => setTimeout(r));
+    expect(drawer.isOpen()).toBe(true);
+  });
+});
