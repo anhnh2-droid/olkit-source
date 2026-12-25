@@ -198,4 +198,4 @@ export interface AppNavConfig {
 }
 
 /** Cỡ menu dọc, xem `size` của `ol-app-nav`. */
-export type AppNavSize = 'sm' | 'base';
+export type AppNavSize = 'sm' | 'base' | 'lg';

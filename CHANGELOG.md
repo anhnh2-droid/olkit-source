@@ -11,6 +11,20 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ### Đã thêm
 
+- Theme `tieu-hoc` (sáng + `.dark`) và `thpt` (sáng + `.dark`) trong `tokens.css`, cùng bộ token
+  component `--ol-btn-min-h`, `--ol-pagination-size`, `--ol-pagination-active-bg`,
+  `--ol-pagination-active-color`, `--ol-field-bg`, `--ol-field-border`.
+- `ol-button [popoverTarget]`: truyền `[attr.popovertarget]` xuống `<button>`; `[data-noi-dung]`
+  dùng `inline-flex items-center justify-center gap-2`; hỗ trợ `--ol-btn-min-h`.
+- `ol-pagination`: trang hiện tại dùng `--ol-pagination-active-bg` / `--ol-pagination-active-color`
+  và kích thước nút theo `--ol-pagination-size`.
+- `ol-input`, `ol-select`: hỗ trợ `--ol-field-bg` và `--ol-field-border` với fallback về token cũ.
+- `ol-app-nav [size]="'lg'"`: ô menu dọc cao 48px cho giao diện tiểu học.
+- `ol-modal`: thêm slot `[modalHero]` phía trên khung hộp thoại; `mobileSheet` đổi breakpoint sang
+  `max-md:` (767px).
+- `ol-chart`: thêm `[expandable]` (mặc định `true`) để ẩn/hiện cụm zoom và `[bare]` (mặc định
+  `false`) để bỏ khung card bọc ngoài.
+- `ol-segmented`: thêm `[size]="'lg'"` (48px) và `[pill]` (`rounded-full`).
 - `ol-button [align]="'start'"`: nút dạng dòng, chữ canh trái và xuống dòng được. `[active]`: nền
   nhạt màu thương hiệu. `[dashed]`: viền đứt. `[disabledReason]`: nút khóa vẫn nhận chuột và Tab
   để hiện lý do, đọc bằng `aria-disabled`.
@@ -39,6 +53,8 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ### Đã sửa
 
+- **`olTooltip`**: guard trước `ngOnInit` để tránh lỗi `NG0950` khi nút nhận `focus` sớm trước
+  lần vẽ đầu tiên.
 - **`provideOlIcons` lồng nhau**: icon đặt trong nút mở của `ol-dropdown` và component có bảng
   riêng không còn trống ở bản production. Cần `@edmicro/olkit-icons` cùng đợt.
 - **`ol-data-table` xuất nhầm dữ liệu** khi bộ lọc đổi trong lúc chờ `fetchAll`: nay bỏ kết quả cũ.

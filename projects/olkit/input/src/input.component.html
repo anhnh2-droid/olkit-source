@@ -38,12 +38,12 @@
     <!-- Main Unified Input Container (Sử dụng Semantic Token Classes 100%) -->
     <div
       class="ol-field-box relative flex items-center w-full border shadow-xs overflow-hidden rounded-md"
-      [class.border-default-medium]="state() === 'default' || disabled()"
+      [class.border-[var(--ol-field-border,var(--border-default-medium))]]="state() === 'default' || disabled()"
       [class.h-9]="size() === 'sm'"
       [class.h-10]="size() === 'base'"
       [class.h-12]="size() === 'lg'"
       [class.h-13]="size() === 'xl'"
-      [class.bg-neutral-secondary-medium]="state() === 'default' && !disabled() && !readonly()"
+      [class.bg-[var(--ol-field-bg,var(--bg-secondary-medium))]]="state() === 'default' && !disabled() && !readonly()"
       [class.focus-within:border-brand]="state() === 'default' && !disabled() && !readonly()"
       [class.focus-within:ring-2]="
         (!disabled() && !readonly()) ||

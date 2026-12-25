@@ -341,6 +341,7 @@ export class OlAppNav {
   readonly footerPlacement = input<'flow' | 'bottom'>('flow');
 
   protected readonly small = computed(() => this.size() === 'sm');
+  protected readonly large = computed(() => this.size() === 'lg');
 
   /** Khay có gì để mở không; mọi mục đã lên thanh đáy mà không có tài khoản, khe nào thì bỏ nút Menu. */
   protected readonly hasSheet = computed(
@@ -731,6 +732,15 @@ export class OlAppNav {
       : `${base} gap-2.5 px-2.5`;
   }
 
+  private largeItemClasses(level: number): string {
+    const base =
+      'flex h-12 items-center rounded-md text-base transition-colors ol-app-nav-item';
+    if (level > 1) return `${base} gap-2.5 pe-3 ${level === 2 ? 'ps-11' : 'ps-15'}`;
+    return this.collapsed()
+      ? `${base} mx-auto size-12 shrink-0 justify-center`
+      : `${base} gap-3 px-3`;
+  }
+
   itemClasses(item: AppNavItem, level = 1): string {
     /**
      * `rounded-md` = 12px theo Figma `ol-app-sidebar-item` (#5301:338).
@@ -757,11 +767,13 @@ export class OlAppNav {
      */
     const base = this.small()
       ? this.smallItemClasses(level)
-      : level > 1
-        ? `flex h-10 items-center gap-2.5 rounded-md pe-2.5 text-base transition-colors ol-app-nav-item ${level === 2 ? 'ps-10' : 'ps-14'}`
-        : this.collapsed()
-          ? 'mx-auto flex size-10 shrink-0 items-center justify-center rounded-md text-base transition-colors ol-app-nav-item'
-          : 'flex h-10 items-center gap-2.5 rounded-md px-2.5 text-base transition-colors ol-app-nav-item';
+      : this.large()
+        ? this.largeItemClasses(level)
+        : level > 1
+          ? `flex h-10 items-center gap-2.5 rounded-md pe-2.5 text-base transition-colors ol-app-nav-item ${level === 2 ? 'ps-10' : 'ps-14'}`
+          : this.collapsed()
+            ? 'mx-auto flex size-10 shrink-0 items-center justify-center rounded-md text-base transition-colors ol-app-nav-item'
+            : 'flex h-10 items-center gap-2.5 rounded-md px-2.5 text-base transition-colors ol-app-nav-item';
     if (item.disabled) return `${base} opacity-40 pointer-events-none`;
 
     /**

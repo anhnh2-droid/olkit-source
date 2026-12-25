@@ -215,6 +215,9 @@ export class OlButton {
   /** `id` của vùng nội dung nút này điều khiển. Cùng lý do với `ariaExpanded`. */
   readonly ariaControls = input<string>('');
 
+  /** `id` của phần tử popover native (`[attr.popovertarget]` trên `<button>`). */
+  readonly popoverTarget = input<string>('');
+
   /** Trạng thái bật/tắt cho nút kiểu công tắc. Cùng lý do với `ariaExpanded`. */
   readonly ariaPressed = input<boolean | null>(null);
 
@@ -351,6 +354,7 @@ export class OlButton {
       'shadow-xs',
       'cursor-pointer',
       'border',
+      'min-h-[var(--ol-btn-min-h,auto)]',
     ];
 
     // Corner radius (Figma standard 12px = rounded-md, Pill = rounded-full)

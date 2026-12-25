@@ -10,6 +10,7 @@
   [attr.aria-expanded]="ariaExpanded() === null ? null : ariaExpanded()"
   [attr.aria-controls]="ariaControls() || null"
   [attr.aria-pressed]="ariaPressed() === null ? null : ariaPressed()"
+  [attr.popovertarget]="popoverTarget() || null"
   [type]="type()"
   [attr.aria-disabled]="explainsDisabled() ? true : null"
   [disabled]="(disabled() || loading()) && !explainsDisabled()"
@@ -51,6 +52,7 @@
   -->
   <span
     data-noi-dung
+    class="inline-flex items-center justify-center gap-2"
     [class.sr-only]="iconOnly()"
     [class.min-w-0]="align() === 'start'"
     [class.flex-1]="align() === 'start' && !iconOnly()"
