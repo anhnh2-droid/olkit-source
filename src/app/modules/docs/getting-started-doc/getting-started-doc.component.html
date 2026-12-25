@@ -81,14 +81,40 @@
 </app-doc-example>
 
 <app-doc-example
-  title="5. Chế độ tối và theme thay thế"
-  description="Chế độ tối là một class trên thẻ html, không đọc prefers-color-scheme — nên bạn toàn quyền quyết định khi nào bật."
+  title="5. Chế độ tối và theme theo cấp học (tieu-hoc / thpt)"
+  description="Chế độ tối là class .dark trên <html>. Theme cấp học dùng data-theme='tieu-hoc' hoặc data-theme='thpt', kết hợp được với .dark. Chọn trực tiếp ở bộ chuyển Theme trên thanh đầu trang để xem toàn bộ component đổi theo."
   [htmlCode]="darkModeHtmlCode"
   [tsCode]="darkModeTsCode"
 >
-  <div class="rounded-md border border-default bg-neutral-secondary p-4 text-sm text-body">
-    Bấm nút mặt trăng ở góc trên bên phải để thử ngay trên trang này. Mỗi khối ví dụ cũng có nút
-    sáng/tối riêng.
+  <div class="space-y-4">
+    <div class="rounded-md border border-default bg-neutral-secondary p-4 text-sm text-body">
+      Bấm chọn <strong>Ôn Luyện / Tiểu học / THPT</strong> và nút mặt trăng ở góc trên bên phải để
+      thử ngay. Các biến <code>--ol-*</code> dưới đây tự điều chỉnh kích thước vùng chạm và độ tương
+      phản theo cấp học:
+    </div>
+
+    <div class="overflow-x-auto rounded-md border border-default">
+      <table class="w-full text-left text-xs">
+        <thead class="bg-neutral-secondary text-heading">
+          <tr>
+            <th scope="col" class="px-3 py-2 font-semibold">CSS Token</th>
+            <th scope="col" class="px-3 py-2 font-semibold">Mặc định (:root)</th>
+            <th scope="col" class="px-3 py-2 font-semibold">data-theme="tieu-hoc"</th>
+            <th scope="col" class="px-3 py-2 font-semibold">Công dụng</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-default-subtle bg-neutral-primary">
+          @for (row of themeTokens; track row.token) {
+            <tr>
+              <td class="px-3 py-2 font-mono text-fg-brand">{{ row.token }}</td>
+              <td class="px-3 py-2 font-mono text-body">{{ row.defaultVal }}</td>
+              <td class="px-3 py-2 font-mono font-semibold text-heading">{{ row.tieuHoc }}</td>
+              <td class="px-3 py-2 text-body">{{ row.usage }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
   </div>
 </app-doc-example>
 

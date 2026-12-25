@@ -647,3 +647,35 @@
     </div>
   </ol-modal>
 </app-doc-example>
+
+<!-- Slot [modalHero] và mobileSheet (767px) -->
+<app-doc-example
+  title="Slot [modalHero] & mobileSheet (màn hình ≤ 767px)"
+  description="Đặt phần tử mang thuộc tính modalHero để chèn ảnh minh hoạ/mascot nổi phía trên hộp thoại. Kết hợp [mobileSheet]='true' để tự chuyển thành bottom-sheet trượt từ đáy trên màn hẹp (breakpoint max-md, ≤ 767px)."
+  [htmlCode]="heroModalHtml"
+>
+  <ol-button color="brand" size="sm" (btnClick)="heroModalOpen.set(true)">
+    Mở modal có [modalHero] + mobileSheet
+  </ol-button>
+
+  <ol-modal
+    [(isOpen)]="heroModalOpen"
+    [mobileSheet]="true"
+    title="Hoàn thành bài tập"
+    size="sm"
+  >
+    <div
+      modalHero
+      class="mx-auto -mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-brand text-white shadow-md"
+    >
+      <ol-icon name="star" size="lg" />
+    </div>
+    <p class="text-sm text-body">
+      Chúc mừng em đã hoàn thành xuất sắc bài luyện tập! Trên màn hình nhỏ hơn 768px, hộp thoại này
+      sẽ tự chuyển sang dạng bottom-sheet.
+    </p>
+    <div footer>
+      <ol-button color="brand" size="sm" (btnClick)="heroModalOpen.set(false)">Tiếp tục</ol-button>
+    </div>
+  </ol-modal>
+</app-doc-example>

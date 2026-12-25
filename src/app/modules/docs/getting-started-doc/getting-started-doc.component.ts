@@ -55,15 +55,60 @@ export class ViDuComponent {}`;
   readonly darkModeHtmlCode = `<!-- Chế độ tối là CLASS trên <html>, không phải prefers-color-scheme -->
 <html class="dark">
   ...
-</html>`;
+</html>
 
-  readonly darkModeTsCode = `// Bật / tắt bằng JavaScript
+<!-- Theme theo cấp học: data-theme="tieu-hoc" hoặc data-theme="thpt" -->
+<html data-theme="tieu-hoc">
+<html data-theme="tieu-hoc" class="dark">
+<html data-theme="thpt">`;
+
+  readonly darkModeTsCode = `// Bật / tắt chế độ tối
 document.documentElement.classList.toggle('dark');
 
 // Theme thay thế: đặt data-theme trên <html>
-// Hiện có 'tieu-hoc'; bỏ thuộc tính là về Ôn Luyện (mặc định)
+// Hỗ trợ: 'tieu-hoc' (Tiểu học), 'thpt' (THPT); bỏ thuộc tính là về Ôn Luyện (mặc định)
 document.documentElement.dataset['theme'] = 'tieu-hoc';
+document.documentElement.dataset['theme'] = 'thpt';
 document.documentElement.removeAttribute('data-theme');`;
+
+  readonly themeTokens = [
+    {
+      token: '--ol-btn-min-h',
+      defaultVal: 'auto',
+      tieuHoc: '48px',
+      usage: 'Chiều cao tối thiểu cho ol-button (cả desktop)',
+    },
+    {
+      token: '--ol-pagination-size',
+      defaultVal: '2.25rem (36px)',
+      tieuHoc: '44px',
+      usage: 'Kích thước nút phân trang ol-pagination',
+    },
+    {
+      token: '--ol-pagination-active-bg',
+      defaultVal: 'var(--bg-brand)',
+      tieuHoc: '#ffc022',
+      usage: 'Nền nút trang hiện tại (aria-current="page")',
+    },
+    {
+      token: '--ol-pagination-active-color',
+      defaultVal: '#ffffff',
+      tieuHoc: '#182c58',
+      usage: 'Màu chữ nút trang hiện tại (tương phản cao)',
+    },
+    {
+      token: '--ol-field-bg',
+      defaultVal: 'var(--bg-secondary-medium)',
+      tieuHoc: 'var(--bg-primary)',
+      usage: 'Nền khung ol-input / ol-select ở chế độ sáng',
+    },
+    {
+      token: '--ol-field-border',
+      defaultVal: 'var(--border-default-medium)',
+      tieuHoc: '#b9c7e2',
+      usage: 'Viền khung ol-input / ol-select ở chế độ sáng',
+    },
+  ];
 
   /**
    * Ví dụ phản diện phải in ra tên lớp SAI thì mới dạy được — nhưng

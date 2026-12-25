@@ -716,6 +716,16 @@
           >
             Thu gọn · 70px
           </ol-button>
+          <span class="ms-2 text-xs font-medium text-body-subtle">Cỡ:</span>
+          @for (sz of ['sm', 'base', 'lg']; track sz) {
+            <ol-button
+              size="xs"
+              [color]="appNavSize() === sz ? 'brand' : 'secondary'"
+              (btnClick)="appNavSize.set($any(sz))"
+            >
+              {{ sz }}
+            </ol-button>
+          }
         }
         <a routerLink="/onluyenv4" class="ms-auto">
           <ol-button size="xs" color="ghost">
@@ -740,6 +750,7 @@
           <ol-app-nav
             class="h-full"
             [config]="appNavConfig"
+            [size]="appNavSize()"
             [collapsed]="appNavCollapsed()"
             [activeId]="appNavActive()"
             (itemClick)="onAppNavItem($event)"

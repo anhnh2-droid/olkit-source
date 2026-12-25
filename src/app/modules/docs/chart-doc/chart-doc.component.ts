@@ -1010,5 +1010,26 @@ export class ChartEmptyDemoComponent {}`;
       default: "''",
       description: 'Nhãn trục dọc. Bỏ trống thì không hiện.',
     },
+    {
+      name: 'bare',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Bỏ khung card, viền và đệm ngoài — dùng khi đặt biểu đồ trong card sẵn có.',
+    },
+    {
+      name: 'expandable',
+      type: 'input<boolean>',
+      default: 'true',
+      description: 'Hiện/ẩn nút phóng to biểu đồ ra hộp thoại toàn màn hình.',
+    },
   ];
+
+  readonly bareChartHtml = `<ol-chart
+  type="bar"
+  [categories]="categories"
+  [series]="series"
+  [height]="180"
+  [bare]="true"
+  [expandable]="false"
+/>`;
 }

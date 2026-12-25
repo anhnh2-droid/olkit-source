@@ -513,6 +513,20 @@ export class SimpleInputExampleComponent {
       description:
         'Đơn vị đứng sau tổng số trong dòng mô tả (showText), ví dụ "học sinh" → "Hiển thị 1 - 10 trong 100 học sinh".',
     },
+    {
+      name: '--ol-pagination-size (CSS var)',
+      type: 'CSS custom property',
+      default: '2.25rem (36px)',
+      description:
+        'Kích thước nút phân trang. Theme data-theme="tieu-hoc" tự đặt 44px cho vùng chạm lớn.',
+    },
+    {
+      name: '--ol-pagination-active-bg / --ol-pagination-active-color (CSS var)',
+      type: 'CSS custom property',
+      default: 'var(--bg-brand) / #ffffff',
+      description:
+        'Nền & màu chữ của nút trang hiện tại (aria-current="page"). Theme tieu-hoc đặt #ffc022 / #182c58 để đạt tương phản cao.',
+    },
   ];
 
   readonly paginationEvents: DocApiEvent[] = [

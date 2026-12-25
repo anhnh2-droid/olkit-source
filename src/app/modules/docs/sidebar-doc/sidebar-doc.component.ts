@@ -216,6 +216,7 @@ export class ViDuComponent {
 </ol-sidebar-submenu>`;
 
   readonly appNavCollapsed = signal<boolean>(false);
+  readonly appNavSize = signal<'sm' | 'base' | 'lg'>('base');
   readonly appNavActive = signal<string>('lop-hoc-so');
   readonly appNavLastItem = signal<string>('');
   readonly appNavLastAction = signal<string>('');
@@ -475,10 +476,10 @@ export class ViDuComponent {
     },
     {
       name: 'size',
-      type: "input<'sm' | 'base'>",
+      type: "input<'sm' | 'base' | 'lg'>",
       default: "'base'",
       description:
-        'sm: menu dọc gọn, mục cao 34px (cảm ứng 40px), chữ 14px, icon 18px. Thường đi với width / collapsedWidth nhỏ hơn. Thanh đáy và khay không đổi.',
+        'sm: menu dọc gọn, mục cao 34px (cảm ứng 40px), chữ 14px, icon 18px. lg: ô cao 48px, chữ 15px, icon 22px (cấp Tiểu học / vùng chạm lớn). Thanh đáy và khay không đổi.',
     },
     {
       name: 'footerPlacement',
