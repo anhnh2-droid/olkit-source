@@ -63,12 +63,12 @@ describe('OlButton — dạng dòng, đang bật, viền đứt, lý do khóa', 
   it('`active` thay màu của `color` và bỏ viền đứt', () => {
     host.dashed.set(true);
     fixture.detectChanges();
-    expect(classes()).toEqual(expect.arrayContaining(['border-dashed', 'bg-transparent']));
+    expect(classes()).toEqual(expect.arrayContaining(['border-dashed!', 'bg-transparent']));
 
     host.active.set(true);
     fixture.detectChanges();
     expect(classes()).toEqual(expect.arrayContaining(['bg-brand-soft', 'text-fg-brand-strong']));
-    expect(classes()).not.toContain('border-dashed');
+    expect(classes()).not.toContain('border-dashed!');
     expect(classes()).not.toContain('bg-transparent');
   });
 

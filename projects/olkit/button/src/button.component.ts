@@ -442,7 +442,7 @@ export class OlButton {
       );
       if (!this.explainsDisabled()) classes.push('pointer-events-none');
       else classes.push(this.focusRingClass());
-      if (this.dashed()) classes.push('border-dashed');
+      if (this.dashed()) classes.push('border-dashed!');
       if (this.fullWidth()) classes.push('w-full');
       return joinButtonClasses(classes);
     }
@@ -458,7 +458,7 @@ export class OlButton {
       if (isRow) classes.push('shadow-none');
     } else if (this.dashed()) {
       classes.push(
-        'border-dashed',
+        'border-dashed!',
         'border-default-medium',
         'bg-transparent',
         'text-body',

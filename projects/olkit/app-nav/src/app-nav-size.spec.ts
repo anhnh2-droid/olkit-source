@@ -35,6 +35,12 @@ describe('OlAppNav — cỡ nhỏ và nút Menu', () => {
     expect(small.classList).toContain('text-sm');
   });
 
+  it('`sm`: giữ đệm trên logo (lớp không dính liền lớp đứng sau)', () => {
+    const nav = render({ size: 'sm' }).nativeElement.querySelector('nav') as HTMLElement;
+    expect(nav.classList).toContain('pt-4');
+    expect(nav.classList).toContain('md:flex');
+  });
+
   it('khay không có gì thì thanh đáy bỏ nút Menu, có tài khoản thì giữ', () => {
     const menu = (el: HTMLElement) => el.querySelector('[aria-haspopup=dialog], [aria-controls]');
     const inputs = { layout: 'mobile', mobilePrimaryCount: 4 };

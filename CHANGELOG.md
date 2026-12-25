@@ -43,6 +43,8 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 - **⌘/Ctrl + Enter ở `ol-tag-input`, `ol-autocomplete`** để biểu mẫu nhận phím gửi.
 - **Vùng chạm từ 44px trên màn cảm ứng**: `ol-tabs`, `ol-button size="xs"`, nút ✕ của `ol-badge`,
   `ol-toast`, ô `ol-checkbox` không nhãn.
+- **`ol-checkbox` không nhãn** thẳng hàng với chữ đứng cạnh.
+- **Ô nhập trên màn cảm ứng** cao từ 44px, chữ 16px để Safari không tự phóng to trang.
 - **`ol-app-nav`** bỏ nút Menu ở thanh đáy khi khay không có gì.
 
 ## 2.2.13 — 2026-12-25
