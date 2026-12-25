@@ -5,6 +5,7 @@ import {
   input,
   model,
   output,
+  signal,
   forwardRef,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
@@ -56,6 +57,9 @@ let nextInputId = 0;
         '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/> <path d="M12 16V12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/> <circle cx="12" cy="8.5" r="1" fill="currentColor"/> </svg>',
       'check-circle':
         '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/> <path d="M8.5 12.5L10.5 14.5L15.5 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg>',
+      eye: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+      'eye-off':
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>',
     }),
   ],
 })
@@ -114,6 +118,26 @@ export class OlInput implements ControlValueAccessor {
 
   /** Phát khi người dùng bấm nút xoá — nơi dùng biết để tải lại danh sách. */
   readonly cleared = output<void>();
+
+  /**
+   * Thêm nút "con mắt" đổi giữa `type="password"` và `type="text"` để người
+   * dùng xem lại chuỗi đã gõ (hộp đặt lại mật khẩu, thêm QTV, đổi mật khẩu).
+   * Chỉ có tác dụng khi `type="password"` — type khác bỏ qua. Mặc định TẮT để
+   * không tự chèn nút vào các ô mật khẩu đã dựng theo kiểu "chỉ hiện nút khi
+   * cấu hình rõ".
+   */
+  readonly passwordToggle = input<boolean>(false);
+
+  /** Tên trợ năng nút đổi — đổi theo trạng thái đang hiện hay đang ẩn. */
+  readonly passwordShowAriaLabel = input<string>('Hiện mật khẩu');
+  readonly passwordHideAriaLabel = input<string>('Ẩn mật khẩu');
+
+  /**
+   * Trạng thái con mắt: `true` = đang hiện (ô là `type="text"`), `false` = ẩn
+   * (`type="password"`). Signal nội bộ để không yêu cầu nơi dùng giữ state.
+   */
+  protected readonly passwordVisible = signal<boolean>(false);
+
   readonly rightHelperText = input<string>('');
   readonly id = input<string>('');
 
@@ -167,7 +191,9 @@ export class OlInput implements ControlValueAccessor {
   readonly paddingClasses = computed(() => {
     const start = this.hasLeadingIcon() ? 'ps-0' : FIELD_PADDING_START[this.size()];
     const end =
-      this.hasTrailingIcon() || this.showClear() ? 'pe-0' : FIELD_PADDING_END[this.size()];
+      this.hasTrailingIcon() || this.showClear() || this.showPasswordToggle()
+        ? 'pe-0'
+        : FIELD_PADDING_END[this.size()];
     return `${start} ${end}`;
   });
 
@@ -183,15 +209,45 @@ export class OlInput implements ControlValueAccessor {
   protected readonly showClear = computed(
     () => this.clearable() && !!this.value() && !this.disabled() && !this.readonly(),
   );
+
+  /** Chỉ hiện nút con mắt khi type gốc là password + cấu hình bật + ô sửa được. */
+  protected readonly showPasswordToggle = computed(
+    () =>
+      this.type() === 'password' && this.passwordToggle() && !this.disabled() && !this.readonly(),
+  );
+
+  /**
+   * Kiểu thật của `<input>`: `password` khi đang ẩn, `text` khi đang hiện.
+   * Giữ nguyên cho các type khác (`text`, `number`, `email`, ...).
+   */
+  protected readonly effectiveType = computed(() => {
+    if (this.type() === 'password' && this.passwordToggle() && this.passwordVisible()) {
+      return 'text';
+    }
+    return this.type();
+  });
+
+  protected togglePasswordVisibility(ev: Event): void {
+    ev.preventDefault();
+    ev.stopPropagation();
+    this.passwordVisible.update((v) => !v);
+  }
   protected readonly leadIconClasses = computed(
     () =>
       `flex shrink-0 items-center pe-2 ${FIELD_PADDING_START[this.size()]} text-body-subtle pointer-events-none`,
   );
   /** Nút xoá đứng trước icon trạng thái thì để `ps-2` của icon tạo khoảng. */
-  protected readonly clearClasses = computed(
-    () =>
-      `flex shrink-0 cursor-pointer items-center py-0.5 ps-2 text-body-subtle transition-colors hover:text-heading${this.hasTrailingIcon() ? '' : ` ${FIELD_PADDING_END[this.size()]}`}`,
+  protected readonly clearClasses = computed(() =>
+    this.actionClasses(this.showPasswordToggle() || this.hasTrailingIcon()),
   );
+  protected readonly passwordToggleClasses = computed(
+    () =>
+      `${this.actionClasses(this.hasTrailingIcon())} relative pointer-coarse:after:absolute pointer-coarse:after:-inset-3 pointer-coarse:after:content-['']`,
+  );
+  /** Còn phần tử đứng sau thì để `ps-2` của nó tạo khoảng, không cộng đệm cuối của ô. */
+  private actionClasses(followed: boolean): string {
+    return `flex shrink-0 cursor-pointer items-center py-0.5 ps-2 text-body-subtle transition-colors hover:text-heading${followed ? '' : ` ${FIELD_PADDING_END[this.size()]}`}`;
+  }
   protected readonly trailIconClasses = computed(
     () => `flex shrink-0 items-center ps-2 ${FIELD_PADDING_END[this.size()]}`,
   );

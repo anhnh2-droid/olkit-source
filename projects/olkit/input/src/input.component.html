@@ -97,7 +97,7 @@
         [attr.aria-label]="ariaLabel() || null"
         [attr.aria-describedby]="describedBy()"
         [attr.aria-required]="required() ? 'true' : null"
-        [type]="type()"
+        [type]="effectiveType()"
         [disabled]="disabled()"
         [readonly]="readonly()"
         [placeholder]="placeholder()"
@@ -133,6 +133,22 @@
           (click)="clearValue($event)"
         >
           <ol-icon name="close" size="xs" />
+        </button>
+      }
+
+      <!--
+        Nút hiện, ẩn mật khẩu. KHÔNG có `aria-pressed`: tên nút đã đổi theo
+        trạng thái, thêm vào thì trình đọc màn hình báo hai lần, trái nghĩa nhau.
+      -->
+      @if (showPasswordToggle()) {
+        <button
+          type="button"
+          [class]="passwordToggleClasses()"
+          [attr.aria-label]="passwordVisible() ? passwordHideAriaLabel() : passwordShowAriaLabel()"
+          data-ol-password-toggle
+          (click)="togglePasswordVisibility($event)"
+        >
+          <ol-icon [name]="passwordVisible() ? 'eye-off' : 'eye'" size="sm" />
         </button>
       }
 

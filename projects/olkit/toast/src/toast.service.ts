@@ -6,6 +6,11 @@ export class OlToastService {
   private toasts = signal<Toast[]>([]);
   private maxToasts = 5;
   private defaultDuration = 5000;
+  /** Giờ tắt của từng toast; `timer` trống là đang dừng vì con trỏ ở trên toast. */
+  private timers = new Map<
+    string,
+    { timer?: ReturnType<typeof setTimeout>; startedAt: number; remaining: number }
+  >();
 
   // Public readonly signal
   readonly toasts$ = this.toasts.asReadonly();
@@ -31,7 +36,7 @@ export class OlToastService {
     this.addToast(toast);
 
     if (toast.duration !== undefined && toast.duration > 0) {
-      this.scheduleAutoDismiss(toast.id, toast.duration);
+      this.startTimer(toast.id, toast.duration);
     }
 
     return toast.id;
@@ -54,6 +59,7 @@ export class OlToastService {
   }
 
   dismiss(id: string): void {
+    this.stopTimer(id);
     this.toasts.update((toasts) => toasts.filter((t) => t.id !== id));
   }
 
@@ -63,10 +69,32 @@ export class OlToastService {
     } else {
       this.toasts.set([]);
     }
+    const left = new Set(this.toasts().map((t) => t.id));
+    for (const id of [...this.timers.keys()]) if (!left.has(id)) this.stopTimer(id);
+  }
+
+  /** Dừng giờ tắt (con trỏ đang ở trên toast). */
+  pause(id: string): void {
+    const entry = this.timers.get(id);
+    if (!entry?.timer) return;
+    clearTimeout(entry.timer);
+    entry.timer = undefined;
+    entry.remaining = Math.max(0, entry.remaining - (Date.now() - entry.startedAt));
+  }
+
+  /** Chạy tiếp phần thời gian còn lại. */
+  resume(id: string): void {
+    const entry = this.timers.get(id);
+    if (entry && !entry.timer) this.startTimer(id, entry.remaining);
   }
 
   private addToast(toast: Toast): void {
+    this.stopTimer(toast.id);
     this.toasts.update((toasts) => {
+      // Trùng `id`: đổi nội dung tại chỗ, không thêm toast thứ hai.
+      if (toasts.some((t) => t.id === toast.id)) {
+        return toasts.map((t) => (t.id === toast.id ? toast : t));
+      }
       const existing = [...toasts];
 
       // Filter by position and limit
@@ -75,14 +103,21 @@ export class OlToastService {
         // Remove oldest
         const oldest = samePosition[0];
         existing.splice(existing.indexOf(oldest), 1);
+        this.stopTimer(oldest.id);
       }
 
       return [...existing, toast];
     });
   }
 
-  private scheduleAutoDismiss(id: string, duration: number): void {
-    setTimeout(() => this.dismiss(id), duration);
+  private startTimer(id: string, remaining: number): void {
+    const timer = setTimeout(() => this.dismiss(id), remaining);
+    this.timers.set(id, { timer, startedAt: Date.now(), remaining });
+  }
+
+  private stopTimer(id: string): void {
+    clearTimeout(this.timers.get(id)?.timer);
+    this.timers.delete(id);
   }
 
   private generateId(): string {

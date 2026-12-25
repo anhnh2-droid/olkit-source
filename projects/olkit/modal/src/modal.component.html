@@ -47,7 +47,7 @@
             [description]="description()"
             [size]="headerSize()"
             [showClose]="closeVisible()"
-            (closeClick)="hide()"
+            (closeClick)="requestClose()"
           />
         }
 
@@ -70,46 +70,48 @@
           thụt vào sâu hơn tiêu đề đúng 12px, nhìn như lỗi căn lề.
         -->
         <div
-          class="min-h-0 flex-1 overflow-y-auto p-3 px-[var(--ol-overlay-padding,0.75rem)] pb-[var(--ol-modal-body-gap,var(--ol-overlay-padding,0.75rem))] space-y-4 text-body leading-relaxed text-sm md:text-base"
-          [class]="bodyTopClass()"
+          class="min-h-0 flex-1 text-body leading-relaxed text-sm md:text-base"
+          [class]="bodyClasses()"
           data-ol-modal-body
         >
           <ng-content />
         </div>
 
-        <!--
-          Modal Footer Actions Slot.
+        @if (!headless()) {
+          <!--
+            Modal Footer Actions Slot.
 
-          `[&>[footer]]:*` áp thẳng lên PHẦN TỬ ĐƯỢC CHIẾU VÀO, không chỉ lên
-          khung này. Nơi dùng gần như luôn bọc nút trong một `<div footer>`, mà
-          `gap-3` của khung thì áp giữa khung và các con TRỰC TIẾP của nó —
-          tức giữa cái `div` đó và anh em của nó, KHÔNG phải giữa hai nút bên
-          trong. Đo /modal ngày 2026-09-24: modal "Giao bài tập mới" có hai nút
-          cách nhau đúng **0px**, dính liền.
+            `[&>[footer]]:*` áp thẳng lên PHẦN TỬ ĐƯỢC CHIẾU VÀO, không chỉ lên
+            khung này. Nơi dùng gần như luôn bọc nút trong một `<div footer>`, mà
+            `gap-3` của khung thì áp giữa khung và các con TRỰC TIẾP của nó —
+            tức giữa cái `div` đó và anh em của nó, KHÔNG phải giữa hai nút bên
+            trong. Đo /modal ngày 2026-09-24: modal "Giao bài tập mới" có hai nút
+            cách nhau đúng **0px**, dính liền.
 
-          Quét toàn repo lúc đó: 13 chỗ dùng `<div footer>`, chỉ 1 chỗ tự nhớ
-          thêm `class="flex gap-2"`; 0 chỗ dùng `ol-modal-footer`. Bắt nơi dùng
-          nhớ một class mà 12/13 chỗ quên thì đó là lỗi của API, không phải lỗi
-          người dùng — nên component tự lo.
+            Quét toàn repo lúc đó: 13 chỗ dùng `<div footer>`, chỉ 1 chỗ tự nhớ
+            thêm `class="flex gap-2"`; 0 chỗ dùng `ol-modal-footer`. Bắt nơi dùng
+            nhớ một class mà 12/13 chỗ quên thì đó là lỗi của API, không phải lỗi
+            người dùng — nên component tự lo.
 
-          `justify-end` và `gap-3` giữ nguyên trên khung để nhánh KHÔNG bọc
-          `div` (chiếu thẳng nhiều `ol-button`) vẫn đúng.
-        -->
-        <div
-          footer-frame
-          class="shrink-0 p-3 px-[var(--ol-overlay-padding,0.75rem)] py-[var(--ol-overlay-padding,0.75rem)] flex items-center justify-end gap-3 [&>[footer]]:flex [&>[footer]]:flex-wrap [&>[footer]]:items-center [&>[footer]]:gap-3"
-          [class]="footerClasses()"
-        >
-          <ng-content select="[footer]">
-            <button
-              type="button"
-              (click)="hide()"
-              class="px-4 py-2 text-sm font-medium rounded-md text-body bg-neutral-primary border border-default hover:bg-neutral-tertiary cursor-pointer transition-colors focus:outline-hidden focus:ring-2 focus:ring-brand-subtle"
-            >
-              Đóng
-            </button>
-          </ng-content>
-        </div>
+            `justify-end` và `gap-3` giữ nguyên trên khung để nhánh KHÔNG bọc
+            `div` (chiếu thẳng nhiều `ol-button`) vẫn đúng.
+          -->
+          <div
+            footer-frame
+            class="shrink-0 p-3 px-[var(--ol-overlay-padding,0.75rem)] py-[var(--ol-overlay-padding,0.75rem)] flex items-center justify-end gap-3 [&>[footer]]:flex [&>[footer]]:flex-wrap [&>[footer]]:items-center [&>[footer]]:gap-3"
+            [class]="footerClasses()"
+          >
+            <ng-content select="[footer]">
+              <button
+                type="button"
+                (click)="hide()"
+                class="px-4 py-2 text-sm font-medium rounded-md text-body bg-neutral-primary border border-default hover:bg-neutral-tertiary cursor-pointer transition-colors focus:outline-hidden focus:ring-2 focus:ring-brand-subtle"
+              >
+                Đóng
+              </button>
+            </ng-content>
+          </div>
+        }
       </div>
     </div>
   </div>

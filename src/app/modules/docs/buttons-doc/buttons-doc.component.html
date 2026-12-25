@@ -73,6 +73,7 @@
     [ariaExpanded]="pgBool('ariaExpanded')"
     [ariaControls]="$any(pgState()['ariaControls'])"
     [ariaPressed]="pgBool('ariaPressed')"
+    [fullWidth]="$any(pgState()['fullWidth'])"
   >
     @if (pgState()['leftIcon']) {
       <ol-icon leftIcon [name]="$any(pgState()['leftIcon'])" size="sm" />
@@ -532,6 +533,18 @@
         <ol-icon name="plus" size="sm" />
       </ol-button>
     </div>
+  </div>
+</app-doc-example>
+
+<!-- Rộng hết khối chứa -->
+<app-doc-example
+  title="Nút rộng hết khối chứa (fullWidth)"
+  description="Dùng cho nút chính của biểu mẫu hẹp hoặc màn điện thoại. Đặt class w-full lên thẻ ol-button chỉ giãn thẻ ngoài, nút bên trong vẫn rộng theo chữ."
+  [htmlCode]="fullWidthCode"
+  [tsCode]="clickTs"
+>
+  <div class="max-w-xs">
+    <ol-button color="brand" [fullWidth]="true">Đăng nhập</ol-button>
   </div>
 </app-doc-example>
 

@@ -22,8 +22,13 @@ import { CommonModule } from '@angular/common';
 import { OlModalHeader } from './modal-header.component';
 
 import { type IconShapeColor } from '@edmicro/olkit-icons';
-import { OlFocusTrapService, type OlHeaderSize } from '@edmicro/olkit/core';
-import { OlOverlayContainer } from '@edmicro/olkit/core';
+import {
+  OlCloseGuard,
+  OlFocusTrapService,
+  OlOverlayContainer,
+  type OlBeforeClose,
+  type OlHeaderSize,
+} from '@edmicro/olkit/core';
 
 export type ModalSize = 'sm' | 'base' | 'lg' | 'xl' | '2xl';
 export type ModalPlacement =
@@ -64,6 +69,8 @@ export class OlModal {
    * theo khi nhấn Escape.
    */
   private releaseEscape: (() => void) | null = null;
+
+  private readonly closeGuard = new OlCloseGuard();
 
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
 
@@ -163,7 +170,8 @@ export class OlModal {
    * khung `p-3` chồng nhau, nút đóng hiện hai lần.
    */
   protected readonly showDefaultHeader = computed(
-    () => !this.projectedHeader() && (this.title() !== '' || this.closeVisible()),
+    () =>
+      !this.headless() && !this.projectedHeader() && (this.title() !== '' || this.closeVisible()),
   );
   readonly backdrop = input<OlModalBackdrop>('dynamic');
   readonly placement = input<ModalPlacement>('center');
@@ -180,6 +188,19 @@ export class OlModal {
    * `ol-alert-dialog` đặt giá trị này; nơi khác cứ để mặc định.
    */
   readonly role = input<OlModalRole>('dialog');
+
+  /**
+   * Hỏi trước khi người dùng đóng bằng Esc, bấm nền, bấm ra ngoài hoặc ✕. Trả
+   * `false` (hoặc Promise ra `false`) thì ở lại. Đóng bằng mã (`hide()`,
+   * `[(isOpen)]`) không hỏi. Dùng cho biểu mẫu đang nhập dở.
+   */
+  readonly beforeClose = input<OlBeforeClose | null>(null);
+
+  /**
+   * Chỉ còn khung: không phần đầu, không chân, thân không đệm và không tự cuộn.
+   * Dùng khi nội dung tự vẽ hết (vd dải tab). Phải đặt `ariaLabel` và tự có nút đóng.
+   */
+  readonly headless = input<boolean>(false);
 
   readonly opened = output<void>();
   readonly closed = output<void>();
@@ -203,7 +224,7 @@ export class OlModal {
         // cố ý không cho đóng bằng phím, đăng ký rồi nuốt phím sẽ chặn luôn
         // lớp dưới mà chẳng đóng gì.
         if (this.dismissible()) {
-          this.releaseEscape ??= this.overlayContainer.register(() => this.hide());
+          this.releaseEscape ??= this.overlayContainer.register(() => this.requestClose());
         }
       } else {
         // Đóng lớp nổi lồng bên trong TRƯỚC — xem `closeNestedOverlays()`.
@@ -293,6 +314,12 @@ export class OlModal {
       : 'pt-[var(--ol-overlay-padding,0.75rem)]',
   );
 
+  protected readonly bodyClasses = computed(() =>
+    this.headless()
+      ? 'flex flex-col overflow-hidden'
+      : `overflow-y-auto p-3 px-[var(--ol-overlay-padding,0.75rem)] pb-[var(--ol-modal-body-gap,var(--ol-overlay-padding,0.75rem))] space-y-4 ${this.bodyTopClass()}`,
+  );
+
   /** Tấm trượt trên điện thoại: các nút chia đều bề ngang, như chân của `ol-drawer`. */
   protected readonly footerClasses = computed(() =>
     this.mobileSheet()
@@ -342,8 +369,15 @@ export class OlModal {
       this.backdrop() === 'dynamic' &&
       this.dismissible()
     ) {
-      this.hide();
+      this.requestClose();
     }
+  }
+
+  /** Đóng theo ý người dùng (Esc, nền, ✕): qua `beforeClose`. `hide()` thì đóng ngay. */
+  requestClose(): void {
+    this.closeGuard.request(this.beforeClose(), () => {
+      if (!this.destroyRef.destroyed) this.hide();
+    });
   }
 
   show(): void {

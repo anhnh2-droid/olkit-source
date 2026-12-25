@@ -132,7 +132,7 @@ function joinButtonClasses(classes: string[]): string {
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    class: 'inline-flex shrink-0',
+    '[class]': "fullWidth() ? 'flex w-full' : 'inline-flex shrink-0'",
   },
 })
 export class OlButton {
@@ -145,6 +145,9 @@ export class OlButton {
   readonly loading = input<boolean>(false);
   readonly disabled = input<boolean>(false);
   readonly type = input<OlButtonType>('button');
+
+  /** Nút rộng hết khối chứa. Đặt `w-full` lên `<ol-button>` không tới được `<button>`. */
+  readonly fullWidth = input<boolean>(false);
 
   /**
    * Tên đọc được cho nút **chỉ có icon**. Không có nó thì trình đọc màn hình
@@ -610,6 +613,7 @@ export class OlButton {
       }
     }
 
+    if (this.fullWidth()) classes.push('w-full');
     classes.push(this.focusRingClass());
     return joinButtonClasses(classes);
   });

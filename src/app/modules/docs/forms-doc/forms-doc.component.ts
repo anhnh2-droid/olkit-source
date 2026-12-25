@@ -114,7 +114,9 @@ export class FormsDocComponent {
     this.lookupResult.set('');
   }
 
-  readonly extrasHtml = `<ol-input
+  readonly extrasHtml = `<ol-input label="Mật khẩu" type="password" [passwordToggle]="true" />
+
+<ol-input
   label="Mã học sinh"
   [(value)]="code"
   [clearable]="true"
@@ -152,6 +154,19 @@ onCodeCleared(): void {
   readonly playgroundControls: PlaygroundControl[] = [
     { name: 'clearable', type: 'boolean', value: false, default: false },
     { name: 'clearAriaLabel', type: 'text', value: 'Xoá nội dung', default: 'Xoá nội dung' },
+    { name: 'passwordToggle', type: 'boolean', value: false, default: false },
+    {
+      name: 'passwordShowAriaLabel',
+      type: 'text',
+      value: 'Hiện mật khẩu',
+      default: 'Hiện mật khẩu',
+    },
+    {
+      name: 'passwordHideAriaLabel',
+      type: 'text',
+      value: 'Ẩn mật khẩu',
+      default: 'Ẩn mật khẩu',
+    },
     { name: 'value', type: 'text', value: '', default: '' },
     { name: 'label', type: 'text', value: 'Họ và tên', default: '' },
     { name: 'placeholder', type: 'text', value: 'Nguyễn Văn A', default: '' },
@@ -1174,6 +1189,24 @@ export class MyComponent {
       default: 'false',
       description:
         'Hiện nút xoá khi ô có chữ. Mặc định TẮT, khác ol-select và ol-datepicker — ô nhập chữ thì người dùng vẫn chọn-hết-rồi-gõ-đè.',
+    },
+    {
+      name: 'passwordToggle',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Nút hiện, ẩn mật khẩu ở cuối ô. Chỉ có tác dụng khi type="password".',
+    },
+    {
+      name: 'passwordShowAriaLabel',
+      type: 'input<string>',
+      default: "'Hiện mật khẩu'",
+      description: 'Tên trợ năng của nút khi mật khẩu đang ẩn.',
+    },
+    {
+      name: 'passwordHideAriaLabel',
+      type: 'input<string>',
+      default: "'Ẩn mật khẩu'",
+      description: 'Tên trợ năng của nút khi mật khẩu đang hiện.',
     },
     {
       name: 'clearAriaLabel',
