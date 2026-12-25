@@ -604,6 +604,10 @@ hiddenColumns = signal<string[] | null>(null);`;
     },
   ];
 
+  onExportCancel(): void {
+    this.exportSummary.set('Bộ lọc đã đổi nên chưa xuất. Hãy xuất lại.');
+  }
+
   onExport(event: DataTableExportEvent<StudentRecord>): void {
     this.exportSummary.set(
       JSON.stringify(
@@ -853,6 +857,8 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
   --ol-data-table-sticky-top: 64px;
 }`;
 
+  readonly headerStyleHtml = `<!-- Phân trang gọn, riêng tiêu đề in hoa; hiện đủ mọi chữ -->
+<ol-data-table [columns]="columns" [rows]="rows()" appearance="plain" headerStyle="strong" cellOverflow="wrap-all" />`;
   readonly heightHtml = `<ol-data-table [columns]="columns" [rows]="rows()" [total]="120" [height]="330" />`;
 
   readonly autoHideHtml = `<!-- Cột có hidePriority tự ẩn khi KHỐI hẹp (đo bằng ResizeObserver, không theo viewport).
@@ -1031,6 +1037,13 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
         'plain = tiêu đề cột chữ thường trên nền xám nhạt và nút phân trang không viền, cho bảng quản trị nhiều dòng.',
     },
     {
+      name: 'headerStyle',
+      type: "'auto' | 'plain' | 'strong'",
+      default: "'auto'",
+      description:
+        'Kiểu hàng tiêu đề, tách khỏi appearance (vốn đổi cả phân trang). strong: in hoa, nền xanh nhạt; plain: chữ thường, nền xám; auto: theo appearance.',
+    },
+    {
       name: 'striped',
       type: 'boolean',
       default: 'false',
@@ -1064,10 +1077,10 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
     },
     {
       name: 'cellOverflow',
-      type: "'wrap' | 'truncate'",
+      type: "'wrap' | 'truncate' | 'wrap-all'",
       default: "'wrap'",
       description:
-        "'wrap' chữ dài xuống dòng. 'truncate' một dòng cắt \"…\", rê chuột hiện đủ qua title (chỉ khi thật sự bị cắt). Cột đặt wrap riêng thì thắng; template ô tự dựng khối cần tự gắn truncate / min-w-0.",
+        "'wrap' chữ dài xuống dòng. 'truncate' một dòng cắt \"…\", rê chuột hiện đủ qua title (chỉ khi thật sự bị cắt). Cột đặt wrap riêng thì thắng; template ô tự dựng khối cần tự gắn truncate / min-w-0. 'wrap-all' hiện đủ mọi chữ, kể cả chữ template tự cắt.",
     },
     {
       name: 'density',
@@ -1095,7 +1108,7 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       type: 'number',
       default: '768',
       description:
-        'Khối chứa bảng (đo bằng ResizeObserver, KHÔNG theo viewport) hẹp hơn mức này → luôn vẽ thẻ: hết cuộn ngang trên điện thoại. Thẻ không có chọn nhiều (lựa chọn giữ trong model, thanh hàng loạt ẩn). 0 = không tự chuyển — cho bảng cần ô chọn / lọc tiêu đề trên điện thoại.',
+        'Khối chứa bảng (đo bằng ResizeObserver, KHÔNG theo viewport) hẹp hơn mức này → luôn vẽ thẻ: hết cuộn ngang trên điện thoại. 0 = không tự chuyển — cho bảng cần lọc tiêu đề trên điện thoại.',
     },
     {
       name: 'storageKey',
@@ -1126,6 +1139,20 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
         'Cột ô chọn 44px đầu dòng (ol-checkbox có nhãn “Chọn dòng …”), ô đầu cột “Chọn cả trang” có trạng thái một phần, thanh thao tác hàng loạt dính đáy khung. Đang có dòng chọn thì bấm dòng / Enter / Space là chọn-bỏ dòng, không phát rowClick.',
     },
     {
+      name: 'cardSelectable',
+      type: 'boolean',
+      default: 'true',
+      description:
+        'Dạng thẻ cũng có ô chọn, “Chọn cả trang” và thanh hàng loạt khi selectable. Tắt thì lựa chọn vẫn giữ trong model, về dạng bảng hiện lại.',
+    },
+    {
+      name: 'rowSelectable',
+      type: '((row: T) => boolean | string) | null',
+      default: 'null',
+      description:
+        'Dòng nào chọn được. Trả false hoặc chuỗi lý do thì khóa ô chọn; lý do hiện ở tooltip (bảng) hoặc dưới tiêu đề (thẻ). “Chọn cả trang” và “Chọn tất cả” bỏ qua dòng khóa.',
+    },
+    {
       name: 'selectedKeys',
       type: 'model<(string | number)[]>',
       default: '[]',
@@ -1153,7 +1180,7 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       name: 'rowClick',
       type: 'DataTableRowClickEvent<T>',
       description:
-        'Bấm dòng, hoặc Enter/Space khi dòng đang focus. Không phát khi bấm phần tử tương tác trong ô (nút, liên kết, ô nhập, combobox như ol-select, checkbox/switch/radio, tab, option, contenteditable, phần tử có tabindex ≥ 0 hoặc data-ol-no-row-click), và khi người dùng đang bôi chọn chữ trong dòng. Có người nghe thì dòng mới nhận focus. Dạng thẻ: bấm thẻ / Enter trên thẻ, cùng luật bỏ qua; thẻ không chọn nhiều nên luôn phát.',
+        'Bấm dòng, hoặc Enter/Space khi dòng đang focus. Không phát khi bấm phần tử tương tác trong ô (nút, liên kết, ô nhập, combobox như ol-select, checkbox/switch/radio, tab, option, contenteditable, phần tử có tabindex ≥ 0 hoặc data-ol-no-row-click), và khi người dùng đang bôi chọn chữ trong dòng. Có người nghe thì dòng mới nhận focus. Dạng thẻ: bấm thẻ / Enter trên thẻ, cùng luật bỏ qua. Đang có dòng chọn thì không phát.',
     },
     {
       name: 'pageChange',
@@ -1207,6 +1234,12 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       type: 'DataTableMenuSelectEvent<T>',
       description:
         '{ item, row } — chọn một mục không bị khoá. Menu đóng và trả focus TRƯỚC khi phát, nên hộp thoại mở trong handler giữ được focus.',
+    },
+    {
+      name: 'exportCancel',
+      type: 'output<void>',
+      description:
+        "requestExport('all') bị bỏ vì fetchAll, search hoặc filters đổi trong lúc chờ. Không có exportRequest; app nên báo người dùng xuất lại.",
     },
     {
       name: 'exportRequest',

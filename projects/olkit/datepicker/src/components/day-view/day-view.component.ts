@@ -50,6 +50,8 @@ export class OlDayView {
     const classes: string[] = [
       'w-9',
       'h-9',
+      'pointer-coarse:w-full',
+      'pointer-coarse:h-11',
       'flex',
       'items-center',
       'justify-center',

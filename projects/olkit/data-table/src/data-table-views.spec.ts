@@ -9,6 +9,7 @@ import type {
   DataTableColumn,
   DataTableDensity,
   DataTableMenuItem,
+  DataTableMode,
   DataTableRowClickEvent,
   DataTableRowKey,
   DataTableView,
@@ -88,6 +89,9 @@ const COLUMNS: DataTableColumn<Pupil>[] = [
       [(hiddenColumns)]="hiddenColumns"
       [(density)]="density"
       [selectable]="selectable()"
+      [mode]="mode()"
+      [cardSelectable]="cardSelectable()"
+      [rowSelectable]="rowSelectable()"
       [(selectedKeys)]="selectedKeys"
       [rowMenu]="rowMenu()"
       [activeKey]="activeKey()"
@@ -118,6 +122,9 @@ class Host {
   readonly hiddenColumns = signal<string[] | null>(null);
   readonly density = signal<DataTableDensity>('default');
   readonly selectable = signal(false);
+  readonly mode = signal<DataTableMode>('server');
+  readonly cardSelectable = signal(true);
+  readonly rowSelectable = signal<((row: Pupil) => boolean | string) | null>(null);
   readonly selectedKeys = signal<DataTableRowKey[]>([]);
   readonly rowMenu = signal<((row: Pupil) => DataTableMenuItem[]) | null>(null);
   readonly activeKey = signal<DataTableRowKey | null>(null);
@@ -559,8 +566,89 @@ describe('OlDataTable — chế độ xem, thẻ, tuỳ chọn đã lưu', () =>
   });
 
   describe('chọn nhiều ở dạng thẻ', () => {
-    it('không có ô chọn, không thanh hàng loạt; lựa chọn giữ trong model, về bảng thì hiện lại', async () => {
+    const box = (i: number) =>
+      cards()[i].querySelector('[data-ol-data-table-select-row] input') as HTMLInputElement;
+    const pageBox = () =>
+      el.querySelector('[data-ol-data-table-select-page] input') as HTMLInputElement;
+    const showCards = async () => {
       await create();
+      host.selectable.set(true);
+      host.view.set('card');
+      await render();
+    };
+
+    it('tick thẻ: đổi selectedKeys, hiện thanh hàng loạt, không phát rowClick; bấm thẻ sau đó là chọn', async () => {
+      await showCards();
+      expect(el.querySelector('[data-ol-data-table-bulk]')).toBeNull();
+      box(0).click();
+      await render();
+      expect(host.selectedKeys()).toEqual([1]);
+      expect(host.clicks).toEqual([]);
+      expect(el.querySelector('[data-ol-data-table-bulk]')).not.toBeNull();
+      cards()[2].click();
+      await render();
+      expect(host.selectedKeys()).toEqual([1, 3]);
+      expect(host.clicks).toEqual([]);
+    });
+
+    it('"Chọn cả trang" phía trên danh sách thẻ', async () => {
+      await showCards();
+      pageBox().click();
+      await render();
+      expect(host.selectedKeys()).toEqual([1, 2, 3]);
+      expect(pageBox().checked).toBe(true);
+    });
+
+    it('không selectable: thẻ không có ô chọn', async () => {
+      await create();
+      host.view.set('card');
+      await render();
+      expect(el.querySelector('[data-ol-data-table-select-row]')).toBeNull();
+      expect(pageBox()).toBeNull();
+    });
+
+    it('rowSelectable: khóa ô chọn kèm lý do ở cả thẻ lẫn bảng, chọn cả trang bỏ qua dòng khóa', async () => {
+      await showCards();
+      host.mode.set('client');
+      host.rowSelectable.set((row) => (row.id === 2 ? 'Đã ở tổ khác' : row.id !== 3));
+      await render();
+      expect([0, 1, 2].map((i) => box(i).disabled)).toEqual([false, true, true]);
+      expect(box(1).getAttribute('aria-label')).toContain('Đã ở tổ khác');
+      expect(
+        cards().map((c) =>
+          c.querySelector('[data-ol-data-table-lock-reason]')?.textContent?.trim(),
+        ),
+      ).toEqual([undefined, 'Đã ở tổ khác', undefined]);
+      pageBox().click();
+      await render();
+      expect(host.selectedKeys()).toEqual([1]);
+      expect(pageBox().checked).toBe(true);
+      // Hết dòng chọn được thì không mời "Chọn tất cả".
+      expect(el.querySelector('[data-ol-data-table-select-all]')).toBeNull();
+      // Đang chọn: bấm thẻ khóa không đổi gì.
+      cards()[1].click();
+      await table().selectAllMatching();
+      await render();
+      expect(host.selectedKeys()).toEqual([1]);
+
+      host.view.set('table');
+      await render();
+      const inputs = [
+        ...el.querySelectorAll<HTMLInputElement>('tbody [data-ol-data-table-select-row] input'),
+      ];
+      expect(inputs.map((i) => i.disabled)).toEqual([false, true, true]);
+    });
+
+    it('mọi dòng bị khóa: ô "Chọn cả trang" khóa theo', async () => {
+      await showCards();
+      host.rowSelectable.set(() => false);
+      await render();
+      expect(pageBox().disabled).toBe(true);
+    });
+
+    it('cardSelectable = false: không có ô chọn, không thanh hàng loạt; lựa chọn giữ trong model, về bảng thì hiện lại', async () => {
+      await create();
+      host.cardSelectable.set(false);
       host.selectable.set(true);
       host.selectedKeys.set([1, 3]);
       await render();

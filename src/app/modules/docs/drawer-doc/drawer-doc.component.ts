@@ -282,6 +282,7 @@ clearDraft(): void {
       hint: 'Để trống hoặc 0 thì theo size. Có giá trị thì thay size: % chiều ngang (trái/phải) hoặc chiều cao (trên/dưới)',
     },
     { name: 'fullScreen', type: 'boolean', value: false, default: false },
+    { name: 'floating', type: 'boolean', value: false, default: false },
     {
       name: 'modal',
       type: 'boolean',
@@ -530,6 +531,16 @@ export class ViDuComponent {
 
   // ── 4. Toàn màn hình ─────────────────────────────────────────────
   readonly fullScreenOpen = signal(false);
+
+  // ── 4b. Khung nổi ────────────────────────────────────────────────
+  readonly floatingOpen = signal(false);
+  readonly floatingHtml = `<ol-drawer [(isOpen)]="open" [floating]="true" size="lg" heading="Sửa trường học">…</ol-drawer>
+
+<!-- Đổi khoảng hở -->
+<ol-drawer [(isOpen)]="open" [floating]="true" panelClass="[--ol-drawer-gap:1rem]">…</ol-drawer>
+
+<!-- app.config.ts: in "Esc" cạnh dấu ✕ của mọi ngăn kéo và hộp thoại -->
+{ provide: OL_CLOSE_HINT, useValue: 'Esc' }`;
 
   readonly fullScreenHtml = `<ol-button (btnClick)="open.set(true)">Xem trước bài thi</ol-button>
 
@@ -875,6 +886,13 @@ export class ViDuComponent {
       default: 'null',
       description:
         'Phần trăm màn hình theo trục trượt: chiều ngang (`vw`) với left/right, chiều cao (`dvh`) với top/bottom. Số dương thì thay `size`, kẹp vào 1–100 (trên 100 thành 100). `null`, `0`, số âm hay không phải số hữu hạn nghĩa là chưa đặt — dùng `size`. Đổi khi đang mở thì ngăn kéo đổi cỡ ngay.',
+    },
+    {
+      name: 'floating',
+      type: 'input<boolean>',
+      default: 'false',
+      description:
+        'Khung nổi: cách mép màn 8px (từ 768px là 12px), bo bốn góc. Khoảng hở là biến --ol-drawer-gap, đổi qua panelClass. fullScreen thì bỏ qua.',
     },
     {
       name: 'fullScreen',

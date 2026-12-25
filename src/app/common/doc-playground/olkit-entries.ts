@@ -87,6 +87,7 @@ export const OLKIT_CLASS_MODULE: Readonly<Record<string, string>> = {
   OlFileItem: '@edmicro/olkit/forms-file-upload',
   OlFileUpload: '@edmicro/olkit/forms-file-upload',
   OlCloseGuard: '@edmicro/olkit/core',
+  OlEdgeFade: '@edmicro/olkit/core',
   OlFocusTrapService: '@edmicro/olkit/core',
   OlFooter: '@edmicro/olkit/footer',
   OlFrame: '@edmicro/olkit/frame',

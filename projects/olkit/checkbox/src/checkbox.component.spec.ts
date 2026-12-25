@@ -257,4 +257,17 @@ describe('OlCheckbox — cờ indeterminate xuống input gốc', () => {
       expect(nativeInputFor({ ...layout, indeterminate: true }).indeterminate).toBe(true);
     }
   });
+
+  it('không nhãn: căn giữa dòng và mở vùng chạm; có nhãn thì giữ nguyên', () => {
+    const fixture = TestBed.createComponent(OlCheckbox);
+    fixture.componentRef.setInput('ariaLabel', 'Chọn dòng');
+    fixture.detectChanges();
+    const label = (fixture.nativeElement as HTMLElement).querySelector('label')!;
+    expect(label.classList).toContain('align-middle');
+    expect(label.className).toContain('pointer-coarse:after:-inset-3.5');
+
+    fixture.componentRef.setInput('label', 'Nhớ đăng nhập');
+    fixture.detectChanges();
+    expect(label.className).not.toContain('pointer-coarse');
+  });
 });

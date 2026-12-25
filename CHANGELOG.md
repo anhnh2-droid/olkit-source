@@ -11,6 +11,52 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ### Đã thêm
 
+- `ol-button [align]="'start'"`: nút dạng dòng, chữ canh trái và xuống dòng được. `[active]`: nền
+  nhạt màu thương hiệu. `[dashed]`: viền đứt. `[disabledReason]`: nút khóa vẫn nhận chuột và Tab
+  để hiện lý do, đọc bằng `aria-disabled`.
+- `ol-drawer [floating]`: khung nổi cách mép, bo bốn góc. Khoảng hở: `--ol-drawer-gap`.
+- `OL_CLOSE_HINT`: in phím (vd "Esc") cạnh dấu ✕ của `ol-drawer`, `ol-modal`, khai một lần cho cả app.
+- `ol-app-nav [size]="'sm'"`: menu dọc gọn. `[footerPlacement]="'bottom'"`: khe chân menu nằm sát
+  thẻ tài khoản.
+- `ol-segmented [iconOnly]`: chỉ hiện icon, nhãn vào tooltip.
+- `ol-data-table [headerStyle]`: kiểu tiêu đề tách khỏi `appearance`. `cellOverflow="wrap-all"`:
+  hiện đủ mọi chữ. `(exportCancel)`: báo khi file xuất bị bỏ vì bộ lọc đổi. `[rowSelectable]`:
+  khóa ô chọn của từng dòng, trả chuỗi thì hiện làm lý do.
+- `ol-card [fullHeight]`: thẻ cao hết khung chứa.
+- `ol-kbd [tone]="'inherit'"`: phím trên nền màu đậm.
+- `ol-input [(passwordVisible)]`: app tự mở ô mật khẩu.
+- `olEdgeFade` (`core`): mờ mép còn cuộn ngang được; `ol-tabs`, `ol-segmented` đã dùng.
+- `--ol-modal-radius`: bo góc khung `ol-modal`.
+
+### Đã đổi
+
+- Lớp mặc định: `--z-drawer-backdrop` 52, `--z-drawer` 54, `--z-dropdown` 56 (trước là 30, 40, 50),
+  để ngăn kéo mở từ `ol-modal` không nằm dưới nó. App tự đặt `z-index` 30–55 cần xem lại.
+- `ol-data-table [selectable]`: dạng thẻ cũng có ô chọn, "Chọn cả trang" và thanh hàng loạt.
+  Muốn như cũ thì đặt `[cardSelectable]="false"`.
+- `ol-segmented` tràn ngang thì tự cuộn mục đang chọn vào giữa.
+- `ol-kbd size="sm"`: bỏ viền, bo 6px, chữ thường thay chữ đơn cách.
+
+### Đã sửa
+
+- **`provideOlIcons` lồng nhau**: icon đặt trong nút mở của `ol-dropdown` và component có bảng
+  riêng không còn trống ở bản production. Cần `@edmicro/olkit-icons` cùng đợt.
+- **`ol-data-table` xuất nhầm dữ liệu** khi bộ lọc đổi trong lúc chờ `fetchAll`: nay bỏ kết quả cũ.
+- **Nút "Chọn tất cả N" của `ol-data-table`** không còn hiện mãi khi `fetchAll` có trần.
+- **Chữ dài trong thẻ của `ol-data-table`** xuống dòng thay vì cắt "…".
+- **`ol-tabs` chỉ nối `selectedIndex`** nay về được tab đầu khi app đặt lại 0.
+- **⌘/Ctrl + Enter ở `ol-tag-input`, `ol-autocomplete`** để biểu mẫu nhận phím gửi.
+- **`ol-autocomplete` truyền `[value]`** nay hiện đúng nhãn, trước đây ô trống.
+- **Vùng chạm từ 44px trên màn cảm ứng**: lịch của `ol-datepicker`, `ol-tabs`, `ol-button size="xs"`, nút ✕ của `ol-badge`,
+  `ol-toast`, ô `ol-checkbox` không nhãn.
+- **`ol-checkbox` không nhãn** thẳng hàng với chữ đứng cạnh.
+- **Ô nhập trên màn cảm ứng** cao từ 44px, chữ 16px để Safari không tự phóng to trang.
+- **`ol-app-nav`** bỏ nút Menu ở thanh đáy khi khay không có gì.
+
+## 2.2.13 — 2026-12-25
+
+### Đã thêm
+
 - `ol-data-table [paginationUnit]`: đơn vị ở chân bảng, mặc định "bản ghi".
 - `ol-data-table [columnsResizable]`: nhớ bề rộng theo `storageKey`, kéo được bằng phím
   ←/→, `resetPrefs()` trả về mặc định; mép kéo báo bề rộng cho trình đọc màn hình.

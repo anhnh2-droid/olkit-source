@@ -130,6 +130,8 @@ export class OlTagInput implements ControlValueAccessor {
 
   onKeyDown(event: KeyboardEvent): void {
     if (this.disabled()) return;
+    // ⌘/Ctrl + Enter là phím gửi của biểu mẫu.
+    if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) return;
     const text = this.inputValue().trim();
 
     if ((event.key === 'Enter' || event.key === ',') && text) {

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
-import { OL_HEADER_SIZE_CLASSES, type OlHeaderSize } from '@edmicro/olkit/core';
+import { OL_CLOSE_HINT, OL_HEADER_SIZE_CLASSES, type OlHeaderSize } from '@edmicro/olkit/core';
+import { OlKbd } from '@edmicro/olkit/kbd';
 import { OlIcon, OlIconShape, provideOlIcons, type IconShapeColor } from '@edmicro/olkit-icons';
 import { OL_DRAWER } from './drawer-context';
 
@@ -15,7 +16,16 @@ let nextId = 0;
 @Component({
   selector: 'ol-drawer-header',
   standalone: true,
-  imports: [OlIcon, OlIconShape],
+  imports: [OlIcon, OlIconShape, OlKbd],
+  styles: `
+    @media (pointer: fine) {
+      .ol-close-hinted {
+        width: auto;
+        gap: 0.25rem;
+        padding-inline: 0.375rem;
+      }
+    }
+  `,
   template: `
     <!--
       PHẲNG, KHÔNG đường kẻ — CỐ Ý LỆCH FIGMA (2026-09-23), cùng lý do và cùng
@@ -116,8 +126,14 @@ let nextId = 0;
           data-ol-dismiss
           [attr.aria-label]="closeLabel()"
           [class]="sizeClasses().closeButton"
+          [class.ol-close-hinted]="!!closeHint"
           class="relative pointer-coarse:after:absolute pointer-coarse:after:-inset-1.5 pointer-coarse:after:content-[''] inline-flex shrink-0 items-center justify-center rounded-md text-body-subtle transition-colors hover:bg-neutral-tertiary hover:text-heading focus:outline-hidden focus:ring-2 focus:ring-brand-subtle cursor-pointer"
         >
+          @if (closeHint; as hint) {
+            <ol-kbd size="sm" aria-hidden="true" class="hidden pointer-fine:inline-flex">{{
+              hint
+            }}</ol-kbd>
+          }
           <ol-icon name="lucide_x" [size]="sizeClasses().closeIcon" />
           <span class="sr-only">{{ closeLabel() }}</span>
         </button>
@@ -208,6 +224,9 @@ export class OlDrawerHeader {
    * trước khi đóng. Đứng ngoài `ol-drawer` thì không có gì để đóng.
    */
   readonly autoClose = input<boolean>(true);
+
+  /** Phím in trên nút đóng, khai một lần cho cả app bằng `OL_CLOSE_HINT`. */
+  protected readonly closeHint = inject(OL_CLOSE_HINT);
 
   readonly closeClick = output<void>();
 

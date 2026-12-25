@@ -58,42 +58,43 @@
 
 @keyframes ol-drawer-in-left {
   from {
-    transform: translateX(-100%);
+    /* Cộng khoảng hở của `[floating]`, không thì lúc đóng còn thò một dải ở mép. */
+    transform: translateX(calc(-100% - var(--ol-drawer-gap, 0px)));
   }
 }
 @keyframes ol-drawer-out-left {
   to {
-    transform: translateX(-100%);
+    transform: translateX(calc(-100% - var(--ol-drawer-gap, 0px)));
   }
 }
 @keyframes ol-drawer-in-right {
   from {
-    transform: translateX(100%);
+    transform: translateX(calc(100% + var(--ol-drawer-gap, 0px)));
   }
 }
 @keyframes ol-drawer-out-right {
   to {
-    transform: translateX(100%);
+    transform: translateX(calc(100% + var(--ol-drawer-gap, 0px)));
   }
 }
 @keyframes ol-drawer-in-top {
   from {
-    transform: translateY(-100%);
+    transform: translateY(calc(-100% - var(--ol-drawer-gap, 0px)));
   }
 }
 @keyframes ol-drawer-out-top {
   to {
-    transform: translateY(-100%);
+    transform: translateY(calc(-100% - var(--ol-drawer-gap, 0px)));
   }
 }
 @keyframes ol-drawer-in-bottom {
   from {
-    transform: translateY(100%);
+    transform: translateY(calc(100% + var(--ol-drawer-gap, 0px)));
   }
 }
 @keyframes ol-drawer-out-bottom {
   to {
-    transform: translateY(100%);
+    transform: translateY(calc(100% + var(--ol-drawer-gap, 0px)));
   }
 }
 @keyframes ol-drawer-in-full {

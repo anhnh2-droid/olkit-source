@@ -11,7 +11,8 @@
   [attr.aria-controls]="ariaControls() || null"
   [attr.aria-pressed]="ariaPressed() === null ? null : ariaPressed()"
   [type]="type()"
-  [disabled]="disabled() || loading()"
+  [attr.aria-disabled]="explainsDisabled() ? true : null"
+  [disabled]="(disabled() || loading()) && !explainsDisabled()"
   (click)="handleClick($event)"
   [class]="buttonClasses()"
 >
@@ -48,7 +49,12 @@
     ở mọi nhánh. Giữ chữ trong DOM còn đúng về trợ năng — nút chỉ-icon phải có
     tên đọc được.
   -->
-  <span data-noi-dung [class.sr-only]="iconOnly()">
+  <span
+    data-noi-dung
+    [class.sr-only]="iconOnly()"
+    [class.min-w-0]="align() === 'start'"
+    [class.flex-1]="align() === 'start' && !iconOnly()"
+  >
     <ng-content />
   </span>
   <ng-content select="[rightIcon]" />

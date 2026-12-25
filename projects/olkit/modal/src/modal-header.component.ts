@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 import { type IconShapeColor, OlIcon, OlIconShape, provideOlIcons } from '@edmicro/olkit-icons';
-import { OL_HEADER_SIZE_CLASSES, type OlHeaderSize } from '@edmicro/olkit/core';
+import { OL_CLOSE_HINT, OL_HEADER_SIZE_CLASSES, type OlHeaderSize } from '@edmicro/olkit/core';
+import { OlKbd } from '@edmicro/olkit/kbd';
 
 /**
  * Tiêu đề Modal — khớp Figma `ol-modal-header` (node 1149:71403).
@@ -31,7 +32,16 @@ import { OL_HEADER_SIZE_CLASSES, type OlHeaderSize } from '@edmicro/olkit/core';
 @Component({
   selector: 'ol-modal-header',
   standalone: true,
-  imports: [OlIcon, OlIconShape],
+  imports: [OlIcon, OlIconShape, OlKbd],
+  styles: `
+    @media (pointer: fine) {
+      .ol-close-hinted {
+        width: auto;
+        gap: 0.25rem;
+        padding-inline: 0.375rem;
+      }
+    }
+  `,
   template: `
     <!--
       PHẲNG, KHÔNG đường kẻ — CỐ Ý LỆCH FIGMA (2026-09-23) theo yêu cầu thiết
@@ -122,8 +132,14 @@ import { OL_HEADER_SIZE_CLASSES, type OlHeaderSize } from '@edmicro/olkit/core';
           data-ol-dismiss
           aria-label="Đóng hộp thoại"
           [class]="sizeStyles().closeButton"
+          [class.ol-close-hinted]="!!closeHint"
           class="relative pointer-coarse:after:absolute pointer-coarse:after:-inset-1.5 pointer-coarse:after:content-[''] inline-flex shrink-0 items-center justify-center rounded-md text-body-subtle transition-colors hover:bg-neutral-tertiary hover:text-heading focus:outline-hidden focus:ring-2 focus:ring-brand-subtle cursor-pointer"
         >
+          @if (closeHint; as hint) {
+            <ol-kbd size="sm" aria-hidden="true" class="hidden pointer-fine:inline-flex">{{
+              hint
+            }}</ol-kbd>
+          }
           <ol-icon name="lucide_x" [size]="sizeStyles().closeIcon" />
         </button>
       }
@@ -220,6 +236,9 @@ export class OlModalHeader {
   protected readonly rowAlign = computed(() =>
     this.descriptionText() ? 'items-start' : 'items-center',
   );
+
+  /** Phím in trên nút đóng, khai một lần cho cả app bằng `OL_CLOSE_HINT`. */
+  protected readonly closeHint = inject(OL_CLOSE_HINT);
 
   readonly closeClick = output<void>();
 }

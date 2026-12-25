@@ -166,7 +166,8 @@ export class OlBadge {
       'whitespace-nowrap',
       'max-w-full',
       'min-w-0',
-      'overflow-hidden',
+      // Nút gỡ có vùng chạm tràn ra ngoài thẻ; chữ đã tự cắt ở thẻ `truncate` bên trong.
+      ...(this.removable() ? [] : ['overflow-hidden']),
     ];
 
     // Bo góc: Figma ol-badge dùng 6px, tức --radius-sm. Trước đây dùng

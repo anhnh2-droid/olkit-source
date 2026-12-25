@@ -155,6 +155,7 @@ onCodeCleared(): void {
     { name: 'clearable', type: 'boolean', value: false, default: false },
     { name: 'clearAriaLabel', type: 'text', value: 'Xoá nội dung', default: 'Xoá nội dung' },
     { name: 'passwordToggle', type: 'boolean', value: false, default: false },
+    { name: 'passwordVisible', type: 'boolean', value: false, default: false },
     {
       name: 'passwordShowAriaLabel',
       type: 'text',
@@ -1195,6 +1196,13 @@ export class MyComponent {
       type: 'input<boolean>',
       default: 'false',
       description: 'Nút hiện, ẩn mật khẩu ở cuối ô. Chỉ có tác dụng khi type="password".',
+    },
+    {
+      name: 'passwordVisible',
+      type: 'model<boolean>',
+      default: 'false',
+      description:
+        'Mật khẩu đang hiện hay ẩn. Nối [(passwordVisible)] khi app cần tự mở, ví dụ vừa tạo mật khẩu ngẫu nhiên; không nối thì ô tự giữ.',
     },
     {
       name: 'passwordShowAriaLabel',

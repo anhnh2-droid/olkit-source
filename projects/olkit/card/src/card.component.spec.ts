@@ -190,6 +190,16 @@ describe('OlCard — nền loại trừ theo biến thể', () => {
       expect(c).not.toContain('border-0');
     });
 
+    it('fullHeight: host và khung cùng cao hết', () => {
+      expect(classes().split(/\s+/)).not.toContain('h-full');
+      setInputs({ fullHeight: true });
+      // `flex` để phần thân (`flex-1`) giãn theo, không chỉ khung ngoài.
+      expect(classes().split(/\s+/)).toEqual(
+        expect.arrayContaining(['h-full', 'flex', 'flex-col']),
+      );
+      expect(fixture.nativeElement.className).toContain('h-full');
+    });
+
     it('sáu variant cho ra sáu tập class khác nhau', () => {
       const classSets = ['default', 'flat', 'outline', 'interactive', 'selected', 'disabled'].map(
         (v) => {

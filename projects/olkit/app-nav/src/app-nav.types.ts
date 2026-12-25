@@ -196,3 +196,6 @@ export interface AppNavConfig {
    */
   mobileBar?: readonly string[];
 }
+
+/** Cỡ menu dọc, xem `size` của `ol-app-nav`. */
+export type AppNavSize = 'sm' | 'base';

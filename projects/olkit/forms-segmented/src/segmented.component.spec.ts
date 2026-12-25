@@ -254,3 +254,40 @@ describe('OlSegmented equalWidth', () => {
     expect(track()).toContain('auto-cols-fr');
   });
 });
+
+describe('OlSegmented — chỉ icon', () => {
+  it('nhãn vào `sr-only`; mục không icon vẫn hiện chữ', () => {
+    const fixture = TestBed.createComponent(OlSegmented);
+    fixture.componentRef.setInput('options', [
+      { value: 'a', label: 'Sáng', icon: 'check' },
+      { value: 'b', label: 'Tối' },
+    ]);
+    fixture.componentRef.setInput('iconOnly', true);
+    fixture.detectChanges();
+    const labels = [...fixture.nativeElement.querySelectorAll('[role=radio] > span')].filter(
+      (s: Element) => /Sáng|Tối/.test(s.textContent ?? ''),
+    ) as HTMLElement[];
+    expect(labels.map((l) => l.className)).toEqual(['sr-only', 'truncate']);
+  });
+});
+
+describe('OlSegmented — mục chọn nằm trong khung', () => {
+  it('rãnh tràn: cuộn mục đang chọn vào giữa, không gọi scrollIntoView (kéo cả trang)', async () => {
+    const f = TestBed.createComponent(Host);
+    f.detectChanges();
+    const track = f.nativeElement.querySelector('[role=radiogroup]') as HTMLElement;
+    const items = [...track.querySelectorAll<HTMLElement>('[role=radio]')];
+    Object.defineProperties(track, {
+      scrollWidth: { value: 400 },
+      clientWidth: { value: 200 },
+    });
+    items.forEach((el, i) => {
+      Object.defineProperty(el, 'offsetWidth', { value: 100 });
+      el.getBoundingClientRect = () => ({ left: i * 100 - track.scrollLeft }) as DOMRect;
+    });
+    f.componentInstance.value.set('b');
+    f.detectChanges();
+    await f.whenStable();
+    expect(track.scrollLeft).toBe(250);
+  });
+});
