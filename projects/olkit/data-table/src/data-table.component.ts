@@ -31,6 +31,7 @@ import { OlEmpty } from '@edmicro/olkit/empty';
 import { OlPagination, type PaginationType } from '@edmicro/olkit/pagination';
 import { OlSkeleton } from '@edmicro/olkit/skeleton';
 import { OlTableRow } from '@edmicro/olkit/table';
+import { OlTooltipDirective } from '@edmicro/olkit/tooltip';
 
 import {
   columnValue,
@@ -78,6 +79,7 @@ import type {
   DataTableCardRole,
   DataTableColumn,
   DataTableAppearance,
+  DataTableHeaderStyle,
   DataTableDensity,
   DataTableExportEvent,
   DataTableExportScope,
@@ -259,6 +261,10 @@ const ALIGN_FLEX = {
 
 let nextId = 0;
 
+/** Chữ tự cắt "…" trong template thì xuống dòng. `*=` để bắt cả `@xl:truncate`. */
+const WRAP_TRUNCATED =
+  '[&_[class*=truncate]]:whitespace-normal [&_[class*=truncate]]:wrap-anywhere';
+
 /** Số dòng xương tối đa khi đang tải — đủ lấp khung, không dựng cả trang 100 dòng. */
 const MAX_SKELETON_ROWS = 20;
 
@@ -390,6 +396,10 @@ interface RowView<T> {
    * theo vị trí. Khoá đó trùng giữa các trang nên dòng này KHÔNG chọn được.
    */
   missingKey: boolean;
+  /** Ô chọn bị khóa: thiếu khoá hoặc `rowSelectable` không cho. */
+  selectLocked: boolean;
+  /** Lý do khóa từ `rowSelectable`, rỗng khi không có. */
+  lockReason: string;
   /** `String(key)` — khoá so sánh chọn/menu (khoá số và chuỗi "1" là một). */
   keyString: string;
   /** Tên dòng cho nhãn đọc màn hình: giá trị cột người dùng đầu tiên. */
@@ -439,6 +449,7 @@ interface RowView<T> {
     OlPagination,
     OlSkeleton,
     OlTableRow,
+    OlTooltipDirective,
   ],
   templateUrl: './data-table.component.html',
   styles: `
@@ -612,15 +623,27 @@ export class OlDataTable<T = any> implements OnInit {
    * một dòng cắt "…", rê chuột hiện đủ qua `title` (chỉ khi thật sự bị cắt).
    * Cột đặt `wrap` riêng thì thắng. Template ô tự dựng khối (`div`) cần tự
    * gắn `truncate` / `min-w-0` cho dòng muốn cắt.
+   *
+   * `'wrap-all'`: hiện đủ mọi chữ, kể cả dòng template tự gắn `truncate` và cột `wrap: false`,
+   * `maxLines`. Cho công tắc "Hiện đủ chữ dài" của người dùng.
    */
-  readonly cellOverflow = input<'wrap' | 'truncate'>('wrap');
+  readonly cellOverflow = input<'wrap' | 'truncate' | 'wrap-all'>('wrap');
   /**
    * `plain`: tiêu đề cột chữ thường trên nền xám nhạt, chân trang nút không
    * viền — cho bảng quản trị nhiều dòng. `default`: tiêu đề in hoa nền xanh nhạt.
    */
   readonly appearance = input<DataTableAppearance>('default');
+  /**
+   * Kiểu hàng tiêu đề, tách khỏi `appearance` (vốn đổi cả phân trang). `strong`: in hoa, nền xanh
+   * nhạt; `plain`: chữ thường, nền xám; `auto`: theo `appearance`.
+   */
+  readonly headerStyle = input<DataTableHeaderStyle>('auto');
+  private readonly plainHeader = computed(() => {
+    const style = this.headerStyle();
+    return style === 'auto' ? this.appearance() === 'plain' : style !== 'strong';
+  });
   private readonly headerTone = computed(() =>
-    this.appearance() === 'plain'
+    this.plainHeader()
       ? {
           bg: 'bg-neutral-secondary-soft',
           text: 'text-xs font-medium text-body-subtle',
@@ -671,6 +694,14 @@ export class OlDataTable<T = any> implements OnInit {
   // ---- Chọn nhiều / menu dòng / xuất ----
   /** Cột ô chọn đầu dòng + thanh thao tác hàng loạt. */
   readonly selectable = input<boolean>(false);
+  /** Dạng thẻ cũng có ô chọn và thanh hàng loạt khi `selectable`. */
+  readonly cardSelectable = input<boolean>(true);
+  /**
+   * Dòng nào chọn được. Trả `false` hoặc một chuỗi lý do thì ô chọn bị khóa, và
+   * "Chọn cả trang", "Chọn tất cả N" bỏ qua dòng đó. Dòng đã nằm sẵn trong
+   * `selectedKeys` giữ nguyên.
+   */
+  readonly rowSelectable = input<((row: T) => boolean | string) | null>(null);
   /**
    * Khoá các dòng đã chọn — giữ qua trang VÀ qua tìm/lọc: dòng đã chọn mà bị
    * lọc mất vẫn nằm trong lựa chọn (thanh vẫn đếm, `selectedRows()`, xuất
@@ -712,6 +743,11 @@ export class OlDataTable<T = any> implements OnInit {
   readonly menuSelect = output<DataTableMenuSelectEvent<T>>();
   /** `requestExport()` đã gom xong dữ liệu — app tự ghi file (CSV/xlsx). */
   readonly exportRequest = output<DataTableExportEvent<T>>();
+  /**
+   * `requestExport('all')` bị bỏ vì `fetchAll`, `search` hoặc `filters` đổi trong lúc chờ: không có
+   * `exportRequest`, app nên báo người dùng xuất lại.
+   */
+  readonly exportCancel = output<void>();
   /** Các dòng đã chọn, sau mỗi lần NGƯỜI DÙNG đổi chọn (không phát khi app đặt `selectedKeys`). */
   readonly selectionChange = output<T[]>();
 
@@ -1535,17 +1571,24 @@ export class OlDataTable<T = any> implements OnInit {
     const padding = this.cellPadding();
     const inline = CELL_INLINE[this.effectiveDensity()] ?? CELL_INLINE.default;
     const truncateAll = this.cellOverflow() === 'truncate';
+    const wrapAll = this.cellOverflow() === 'wrap-all';
     const templates = new Map(this.cellTemplates().map((t) => [t.key(), t.template]));
     const bordered = this.cellBorder();
     return this.visibleColumns().map((column) => {
-      const clamp2 = column.maxLines === 2;
-      const truncate =
-        column.maxLines === 1 ? true : column.wrap == null ? truncateAll : !column.wrap;
+      const clamp2 = !wrapAll && column.maxLines === 2;
+      const truncate = wrapAll
+        ? false
+        : column.maxLines === 1
+          ? true
+          : column.wrap == null
+            ? truncateAll
+            : !column.wrap;
       return {
         column,
         truncate: truncate || clamp2,
         tdClass: [
           'align-middle text-body',
+          wrapAll ? WRAP_TRUNCATED : '',
           clamp2 ? 'break-words' : truncate ? 'truncate' : 'break-words',
           bordered ? 'border-e border-default-subtle last:border-e-0' : '',
           inline,
@@ -1582,8 +1625,10 @@ export class OlDataTable<T = any> implements OnInit {
     const labelColumn = columns[0] ?? null;
     const rowLabel = this.rowLabel();
     const rowMenu = this.rowMenu();
+    const rowSelectable = this.rowSelectable();
     return rows.map((row, index) => {
       const own = keyOf(row);
+      const allowed = rowSelectable?.(row) ?? true;
       const key = own ?? `__index_${index}`;
       const values: Record<string, unknown> = {};
       for (const column of columns) values[column.key] = columnValue(row, column);
@@ -1593,6 +1638,8 @@ export class OlDataTable<T = any> implements OnInit {
         row,
         key,
         missingKey: own === null,
+        selectLocked: own === null || allowed !== true,
+        lockReason: typeof allowed === 'string' ? allowed : '',
         keyString: String(key),
         label: this.isBlank(labelValue) ? `dòng ${number}` : String(labelValue),
         hasMenu: !!rowMenu && rowMenu(row).length > 0,
@@ -1817,13 +1864,17 @@ export class OlDataTable<T = any> implements OnInit {
   protected readonly selectedCount = computed(() => this.selectedKeySet().size);
 
   /**
-   * Đang có dòng chọn ở dạng bảng: bấm dòng = chọn/bỏ dòng đó, không mở dòng;
-   * và hiện thanh hàng loạt. Thẻ/lưới không chọn nhiều — lựa chọn vẫn giữ
-   * trong model, về bảng thì hiện lại.
+   * Đang có dòng chọn: bấm dòng = chọn/bỏ dòng đó, không mở dòng; và hiện
+   * thanh hàng loạt. Thẻ tắt `cardSelectable` thì lựa chọn vẫn giữ trong model,
+   * về bảng hiện lại.
    */
   protected readonly selectionActive = computed(
-    () => this.selectable() && this.selectedCount() > 0 && !this.isCardView(),
+    () =>
+      this.selectedCount() > 0 && (this.isCardView() ? this.cardsSelectable() : this.selectable()),
   );
+
+  /** Thẻ có ô chọn. */
+  protected readonly cardsSelectable = computed(() => this.selectable() && this.cardSelectable());
 
   /** Dòng bấm được (có focus, con trỏ tay): có người nghe `rowClick` hoặc đang chọn. */
   protected readonly rowsInteractive = computed(() => this.clickable() || this.selectionActive());
@@ -1837,11 +1888,11 @@ export class OlDataTable<T = any> implements OnInit {
     return !view.missingKey && this.selectedKeySet().has(view.keyString);
   }
 
-  /** Dòng của trang chọn được (có khoá riêng), mỗi khoá một lần. */
-  private readonly selectablePageViews = computed(() => {
+  /** Dòng của trang chọn được (có khoá riêng, không bị khóa), mỗi khoá một lần. */
+  protected readonly selectablePageViews = computed(() => {
     const seen = new Set<string>();
     return this.rowViews().filter((v) => {
-      if (v.missingKey || seen.has(v.keyString)) return false;
+      if (v.selectLocked || seen.has(v.keyString)) return false;
       seen.add(v.keyString);
       return true;
     });
@@ -1867,12 +1918,18 @@ export class OlDataTable<T = any> implements OnInit {
     if (this.mode() === 'client' && this.fetchAll() == null) {
       const keyOf = this.keyResolver();
       const selected = this.selectedKeySet();
+      const rowSelectable = this.rowSelectable();
       return this.matchingRows().some((row) => {
         const key = keyOf(row);
-        return key !== null && !selected.has(String(key));
+        if (key === null || selected.has(String(key))) return false;
+        return (rowSelectable?.(row) ?? true) === true;
       });
     }
-    return this.selectedCount() < this.totalCount() && this.fetchAll() != null;
+    const fetchAll = this.fetchAll();
+    const reached = this.fetchedAll();
+    // `fetchAll` có trần thì bấm lại cũng chỉ được chừng đó dòng.
+    if (reached?.fetchAll === fetchAll && this.selectedCount() >= reached.count) return false;
+    return this.selectedCount() < this.totalCount() && fetchAll != null;
   });
 
   protected readonly selectedCountLabel = computed(() => formatCount(this.selectedCount()));
@@ -1886,7 +1943,7 @@ export class OlDataTable<T = any> implements OnInit {
   }));
 
   protected setRowSelected(view: RowView<T>, selected: boolean): void {
-    if (view.missingKey) return;
+    if (view.selectLocked) return;
     const keys = this.selectedKeys();
     const has = this.selectedKeySet().has(view.keyString);
     if (selected === has) return;
@@ -1957,6 +2014,9 @@ export class OlDataTable<T = any> implements OnInit {
     return run;
   }
 
+  /** Lần "Chọn tất cả N" gần nhất lấy được bao nhiêu dòng, từ `fetchAll` nào. */
+  private readonly fetchedAll = signal<{ fetchAll: unknown; count: number } | null>(null);
+
   private async runSelectAll(): Promise<void> {
     this.selectingAll.set(true);
     const generation = this.selectionGeneration;
@@ -1978,17 +2038,19 @@ export class OlDataTable<T = any> implements OnInit {
       return;
     }
     const keyOf = this.keyResolver();
+    const rowSelectable = this.rowSelectable();
     const keys: DataTableRowKey[] = [];
     const seen = new Set<string>();
     for (const row of rows) {
       const key = keyOf(row);
-      if (key === null) continue;
+      if (key === null || (rowSelectable?.(row) ?? true) !== true) continue;
       const id = String(key);
       if (seen.has(id)) continue;
       seen.add(id);
       this.rowCache.set(id, row);
       keys.push(key);
     }
+    this.fetchedAll.set({ fetchAll: fetchAllBefore, count: keys.length });
     this.commitSelection(keys);
   }
 
@@ -2055,10 +2117,18 @@ export class OlDataTable<T = any> implements OnInit {
     this.exporting.set(true);
     // Chụp cột lúc bấm: app đổi cột trong lúc chờ thì dòng cũ không ghép vào cột mới.
     const columns = this.exportColumns();
+    const source = this.exportSource();
     const run = this.loadAllRows()
       .then(
         (rows) => {
-          if (!this.destroyed) this.emitExport('all', rows, columns);
+          if (this.destroyed) return;
+          const now = this.exportSource();
+          if (source.some((value, i) => value !== now[i])) {
+            this.announce('Bộ lọc đã đổi nên chưa xuất. Hãy xuất lại.');
+            this.exportCancel.emit();
+            return;
+          }
+          this.emitExport('all', rows, columns);
         },
         (error: unknown) => {
           if (!this.destroyed) this.announce('Không xuất được dữ liệu. Vui lòng thử lại.');
@@ -2071,6 +2141,11 @@ export class OlDataTable<T = any> implements OnInit {
       });
     this.pendingExportAll = run;
     return run;
+  }
+
+  /** Thứ quyết định `'all'` gồm dòng nào: đổi trong lúc chờ thì kết quả đã cũ. */
+  private exportSource(): readonly unknown[] {
+    return [this.fetchAll(), this.search(), this.filters()];
   }
 
   private emitExport(scope: DataTableExportScope, rows: T[], columns = this.exportColumns()): void {
@@ -2304,6 +2379,15 @@ export class OlDataTable<T = any> implements OnInit {
           : '[&_label]:size-9',
     ].join(' '),
   );
+
+  /** Ô chọn trên thẻ: vùng chạm 44px, kéo sát góc để tiêu đề không bị đẩy xuống. */
+  protected readonly cardCheckboxClass =
+    '-ms-3 -mt-3 -me-2 inline-flex shrink-0 [&_label]:flex [&_label]:size-11 [&_label]:items-center [&_label]:justify-center';
+
+  /** Nhãn đọc màn hình của ô chọn, kèm lý do khi bị khóa. */
+  protected selectLabel(view: RowView<T>): string {
+    return `Chọn dòng ${view.label}${view.lockReason ? `. Không chọn được: ${view.lockReason}` : ''}`;
+  }
 
   protected readonly menuCellClass = 'p-0 pe-1 text-end align-middle';
 

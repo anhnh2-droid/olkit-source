@@ -12,6 +12,7 @@ export type CardRadius = 'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
   imports: [CommonModule],
   templateUrl: './card.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[class.block]': 'fullHeight()', '[class.h-full]': 'fullHeight()' },
 })
 export class OlCard {
   readonly variant = input<CardVariant>('default');
@@ -25,6 +26,8 @@ export class OlCard {
   readonly interactive = input<boolean>(false);
   readonly selected = input<boolean>(false);
   readonly disabled = input<boolean>(false);
+  /** Cao hết khung chứa, để các thẻ trong một hàng lưới bằng nhau. */
+  readonly fullHeight = input<boolean>(false);
 
   /**
    * `flat` và `outline` đều được bảng API mô tả là "không bóng" — gộp một chỗ

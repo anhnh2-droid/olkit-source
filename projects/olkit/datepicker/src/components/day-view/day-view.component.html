@@ -3,7 +3,7 @@
   <div class="grid grid-cols-7 mb-1 text-center">
     @for (day of weekdays; track $index) {
       <span
-        class="w-9 h-6 flex items-center justify-center text-[11px] font-semibold text-body-subtle"
+        class="w-9 pointer-coarse:w-full h-6 flex items-center justify-center text-[11px] font-semibold text-body-subtle"
       >
         {{ day }}
       </span>
@@ -15,7 +15,11 @@
     `min-h-[220px]` = 6 hàng x 36px (`h-9`) + 5 khe x 4px = 236px, trừ đi phần
     lưới tự chiếm. Chỉ bật khi `fixedRows` để hai tháng cạnh nhau cao bằng nhau.
   -->
-  <div class="flex flex-col gap-1" [class.min-h-59]="fixedRows()">
+  <div
+    class="flex flex-col gap-1 pointer-coarse:gap-0"
+    [class.min-h-59]="fixedRows()"
+    [class.pointer-coarse:min-h-66]="fixedRows()"
+  >
     @for (row of customMatrix() || state.dayMatrix(); track $index) {
       <div class="grid grid-cols-7">
         @for (cell of row; track cell.date.getTime()) {

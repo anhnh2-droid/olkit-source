@@ -21,6 +21,7 @@ export class OlYearView {
   getCellClasses(cell: YearCell): string[] {
     const classes: string[] = [
       'h-9',
+      'pointer-coarse:h-11',
       'flex',
       'items-center',
       'justify-center',

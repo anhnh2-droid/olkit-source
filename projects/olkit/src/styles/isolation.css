@@ -316,3 +316,14 @@ ol-alert .rounded-md {
 .ol-app-nav-item-active span {
   color: var(--color-brand-900, #152147) !important;
 }
+
+/* Ô nhập trên màn cảm ứng: cao từ 44px, chữ 16px. Chữ nhỏ hơn 16px thì Safari trên iPhone tự phóng to trang khi chạm vào ô. */
+@media (pointer: coarse) {
+  .ol-field-box {
+    min-height: 2.75rem;
+  }
+  .ol-field-box:is(input, textarea),
+  .ol-field-box :is(input, textarea) {
+    font-size: 1rem;
+  }
+}

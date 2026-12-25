@@ -186,3 +186,48 @@ describe('OlAutocomplete — cụm điều khiển một ô', () => {
     expect(c.querySelector('ol-icon[name="chevron-down"]')).toBeNull();
   });
 });
+
+describe('OlAutocomplete — chữ trong ô theo [value]', () => {
+  const options = [
+    { value: 'a', label: 'Phân hệ A' },
+    { value: 'b', label: 'Phân hệ B' },
+  ];
+  const setup = () => {
+    const f = TestBed.createComponent(OlAutocomplete);
+    f.componentRef.setInput('options', options);
+    return f;
+  };
+  const text = (f: ComponentFixture<OlAutocomplete>) => f.componentInstance.searchQuery();
+
+  it('truyền [value] thì hiện nhãn; đổi, xóa giá trị thì chữ đổi theo', () => {
+    const f = setup();
+    f.componentRef.setInput('value', 'a');
+    f.detectChanges();
+    expect(text(f)).toBe('Phân hệ A');
+    f.componentRef.setInput('value', 'b');
+    f.detectChanges();
+    expect(text(f)).toBe('Phân hệ B');
+    f.componentRef.setInput('value', null);
+    f.detectChanges();
+    expect(text(f)).toBe('');
+  });
+
+  it('danh sách về sau giá trị: nhãn hiện khi có danh sách', () => {
+    const f = TestBed.createComponent(OlAutocomplete);
+    f.componentRef.setInput('value', 'a');
+    f.detectChanges();
+    f.componentRef.setInput('options', options);
+    f.detectChanges();
+    expect(text(f)).toBe('Phân hệ A');
+  });
+
+  it('đang gõ tìm mà danh sách đổi: không đè chữ đang gõ', () => {
+    const f = setup();
+    f.componentRef.setInput('value', 'a');
+    f.detectChanges();
+    f.componentInstance.onSearchChange('ph');
+    f.componentRef.setInput('options', [...options]);
+    f.detectChanges();
+    expect(text(f)).toBe('ph');
+  });
+});

@@ -11,6 +11,13 @@ import { CORE_ICONS } from './core.icons';
 export const OL_ICONS = new InjectionToken<ReadonlyArray<Record<string, string>>>('OL_ICONS');
 
 /**
+ * Bảng icon của cấp cha, theo từng bảng con. `inject(OL_ICONS)` chỉ trả về cấp GẦN NHẤT, nên icon
+ * chiếu vào một component có `provideOlIcons` riêng (vd nút mở của `ol-dropdown`) không thấy bảng
+ * của nơi viết ra nó.
+ */
+const PARENT_ICONS = new WeakMap<Record<string, string>, ReadonlyArray<Record<string, string>>>();
+
+/**
  * Đăng ký icon import RIÊNG TỪNG CÁI — cách dùng tree-shake được.
  *
  * **Cách 1: Shorthand (Khuyên dùng) — tên biến trùng tên icon**
@@ -39,7 +46,17 @@ export function provideOlIcons(icons: Record<string, string> | (string | string[
     // Nếu chạy môi trường không có plugin, IconService sẽ fallback load on-demand lúc render.
     return [];
   }
-  return [{ provide: OL_ICONS, useValue: icons, multi: true }];
+  return [
+    {
+      provide: OL_ICONS,
+      multi: true,
+      useFactory: () => {
+        const parents = inject(OL_ICONS, { skipSelf: true, optional: true });
+        if (parents) PARENT_ICONS.set(icons, parents);
+        return icons;
+      },
+    },
+  ];
 }
 
 /**
@@ -87,6 +104,19 @@ export class OlIconService {
     this.register(CORE_ICONS);
     // Register icons từ providers (feature-specific)
     for (const group of inject(OL_ICONS, { optional: true }) ?? []) this.register(group);
+  }
+
+  /** Bảng cấp cha đã nạp. */
+  private readonly loadedParents = new WeakSet<Record<string, string>>();
+
+  /** Nạp các bảng cấp cha của `icons`, xa trước gần sau để tên trùng thì cấp gần hơn thắng. */
+  registerParents(icons: Record<string, string>): void {
+    for (const parent of PARENT_ICONS.get(icons) ?? []) {
+      if (this.loadedParents.has(parent)) continue;
+      this.loadedParents.add(parent);
+      this.registerParents(parent);
+      this.register(parent);
+    }
   }
 
   /**

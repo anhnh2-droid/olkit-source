@@ -100,6 +100,7 @@
                           (fullWidth() ? 'justify-between' : '')
         "
         role="tablist"
+        olEdgeFade
       >
         @for (item of items(); track item.tabId(); let i = $index) {
           <button
@@ -110,7 +111,7 @@
             [attr.aria-selected]="i === currentIndex()"
             (click)="selectTab(i)"
             [class]="
-              'inline-flex items-center font-medium transition-all duration-150 select-none whitespace-nowrap ' +
+              'inline-flex shrink-0 items-center pointer-coarse:min-h-11 font-medium transition-all duration-150 select-none whitespace-nowrap ' +
               sizeClasses() +
               ' ' +
               (fullWidth() || mobile() ? 'w-full justify-start ' : '') +
