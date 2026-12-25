@@ -127,6 +127,33 @@
 </app-doc-example>
 
 <app-doc-example
+  title="3b. Kiểu tiêu đề và chữ dài (headerStyle, cellOverflow)"
+  description="headerStyle đổi riêng hàng tiêu đề, phân trang vẫn theo appearance. cellOverflow='wrap-all' hiện đủ mọi chữ, kể cả chữ mà template ô tự cắt."
+  [htmlCode]="headerStyleHtml"
+>
+  <div class="space-y-6">
+    <ol-data-table
+      [columns]="columns"
+      [rows]="heightRows()"
+      [paginated]="false"
+      [height]="220"
+      appearance="plain"
+      headerStyle="strong"
+      cellOverflow="wrap-all"
+      ariaLabel="Tiêu đề in hoa, hiện đủ chữ"
+    />
+    <ol-data-table
+      [columns]="columns"
+      [rows]="heightRows()"
+      [paginated]="false"
+      [height]="220"
+      headerStyle="auto"
+      ariaLabel="Tiêu đề theo appearance"
+    />
+  </div>
+</app-doc-example>
+
+<app-doc-example
   title="4. Tự ẩn cột theo bề rộng khối"
   description='Cột có hidePriority tự ẩn khi KHỐI chứa bảng hẹp (đo bằng ResizeObserver, không theo viewport) — số lớn ẩn trước: Email (4) → Ngày sinh (3) → Điện thoại (2) → Điểm TB (1). Hết cột ẩn được thì khung bảng cuộn ngang, trang không tràn. Thừa chỗ thì cột cố định giãn tối đa 1,4 lần. Ví dụ này đặt [cardBreakpoint]="0" để luôn là bảng (mặc định khối < 768px chuyển sang thẻ — xem ví dụ 10).'
   [htmlCode]="autoHideHtml"
@@ -292,6 +319,7 @@
       ariaLabel="Xuất dữ liệu học sinh"
       data-testid="dt-export"
       (exportRequest)="onExport($event)"
+      (exportCancel)="onExportCancel()"
     />
     <pre
       class="max-h-64 overflow-auto rounded-base border border-default bg-neutral-secondary-soft p-3 font-mono text-xs text-body"

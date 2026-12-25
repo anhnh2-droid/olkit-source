@@ -42,6 +42,7 @@ import {
   type AppNavItem,
   type AppNavItemVariant,
   type AppNavLayout,
+  type AppNavSize,
   type AppNavUserAction,
 } from './app-nav.types';
 
@@ -329,6 +330,39 @@ export class OlAppNav {
 
   /** Đổi màu nền */
   readonly bgColor = input<string>('bg-brand');
+
+  /**
+   * Cỡ menu dọc. `sm`: mục 34px (cảm ứng 40px), chữ 14px, icon 18px, đệm 10px ở cả lúc mở lẫn
+   * thu gọn nên icon không xê dịch. Thanh đáy và khay điện thoại không đổi.
+   */
+  readonly size = input<AppNavSize>('base');
+
+  /** `bottom`: khe `olAppNavFooter` ở menu dọc nằm sát trên thẻ tài khoản thay vì ngay dưới các mục. */
+  readonly footerPlacement = input<'flow' | 'bottom'>('flow');
+
+  protected readonly small = computed(() => this.size() === 'sm');
+
+  /** Khay có gì để mở không; mọi mục đã lên thanh đáy mà không có tài khoản, khe nào thì bỏ nút Menu. */
+  protected readonly hasSheet = computed(
+    () =>
+      this.sheetGroups().length > 0 ||
+      !!this.config().user ||
+      !!this.headerDef() ||
+      !!this.footerDef(),
+  );
+
+  protected readonly topBlockClasses = computed(() => {
+    const pad = this.small()
+      ? 'gap-4 px-2.5 pointer-coarse:px-2'
+      : `gap-5 ${this.collapsed() ? 'px-3.75' : 'px-4'}`;
+    return this.footerPlacement() === 'bottom' ? `${pad} shrink-0 grow` : pad;
+  });
+
+  protected readonly bottomBlockClasses = computed(() =>
+    this.small()
+      ? 'pt-1 pb-2.5 px-2.5 pointer-coarse:px-2'
+      : `gap-1 pt-2 pb-4 ${this.collapsed() ? 'px-3.75' : 'px-4'}`,
+  );
 
   // ── Template truyền vào ─────────────────────────────────────────────
   readonly itemDef = contentChild(OlAppNavItemDef);
@@ -687,6 +721,16 @@ export class OlAppNav {
    * Gộp vào MỘT chuỗi thay vì nhiều `[class.x]`: hai binding cùng tên thuộc
    * tính thì cái sau thắng, cái trước mất im lặng.
    */
+  private smallItemClasses(level: number): string {
+    const base =
+      'flex h-8.5 pointer-coarse:h-10 items-center rounded-base text-sm transition-colors ol-app-nav-item';
+    // Chữ cấp 2 thẳng hàng chữ cấp 1: đệm 10 + icon 18 + khe 10 = 38px.
+    if (level > 1) return `${base} gap-2.5 pe-2.5 ${level === 2 ? 'ps-9.5' : 'ps-13.5'}`;
+    return this.collapsed()
+      ? `${base} mx-auto w-9 pointer-coarse:w-10 shrink-0 justify-center`
+      : `${base} gap-2.5 px-2.5`;
+  }
+
   itemClasses(item: AppNavItem, level = 1): string {
     /**
      * `rounded-md` = 12px theo Figma `ol-app-sidebar-item` (#5301:338).
@@ -711,8 +755,9 @@ export class OlAppNav {
      * Cấp 1 đệm ngang 10px; cấp 2 · 3 không icon, thụt 40 · 56px để chữ thẳng
      * hàng chữ cấp 1 (đệm 10 + icon 20 + khe 10 = 40). Thu gọn: ô vuông 40px.
      */
-    const base =
-      level > 1
+    const base = this.small()
+      ? this.smallItemClasses(level)
+      : level > 1
         ? `flex h-10 items-center gap-2.5 rounded-md pe-2.5 text-base transition-colors ol-app-nav-item ${level === 2 ? 'ps-10' : 'ps-14'}`
         : this.collapsed()
           ? 'mx-auto flex size-10 shrink-0 items-center justify-center rounded-md text-base transition-colors ol-app-nav-item'

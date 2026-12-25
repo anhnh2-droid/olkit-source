@@ -695,6 +695,8 @@ export class OlAutocomplete implements ControlValueAccessor {
         this.activeIndex.update((i) => (i > 0 ? i - 1 : list.length - 1));
         break;
       case 'Enter':
+        // ⌘/Ctrl + Enter là phím gửi của biểu mẫu.
+        if (event.metaKey || event.ctrlKey) break;
         if (this.isOpen() && this.activeIndex() >= 0 && list[this.activeIndex()]) {
           event.preventDefault();
           this.selectOption(list[this.activeIndex()]);

@@ -10,6 +10,8 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { OlIcon } from '@edmicro/olkit-icons';
+import { OlEdgeFade } from '@edmicro/olkit/core';
+import { OlTooltipDirective } from '@edmicro/olkit/tooltip';
 
 /**
  * Một lựa chọn của `ol-segmented`. `value` là thứ đổ vào model — dùng chuỗi
@@ -75,7 +77,7 @@ export type SegmentedVariant = 'default' | 'inverse';
 @Component({
   selector: 'ol-segmented',
   standalone: true,
-  imports: [OlIcon],
+  imports: [OlEdgeFade, OlIcon, OlTooltipDirective],
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => OlSegmented), multi: true },
   ],
@@ -91,6 +93,10 @@ export class OlSegmented implements ControlValueAccessor {
   readonly fullWidth = input<boolean>(false);
   /** Các mục rộng bằng mục dài nhất; `fullWidth` thì đã chia đều sẵn. */
   readonly equalWidth = input<boolean>(false);
+  /**
+   * Chỉ hiện icon; nhãn vào tooltip và trình đọc màn hình. Mục không có `icon` vẫn hiện chữ.
+   */
+  readonly iconOnly = input<boolean>(false);
   /** `model()` để `setDisabledState()` của Reactive Forms đặt được. */
   readonly disabled = model<boolean>(false);
   /** Tên nhóm cho bộ đọc màn hình — nên đặt, vì nhóm không có nhãn nhìn thấy. */
@@ -130,8 +136,17 @@ export class OlSegmented implements ControlValueAccessor {
     return selected >= 0 ? selected : opts.findIndex((o) => !o.disabled);
   });
 
+  protected hidesLabel(option: SegmentedOption): boolean {
+    return this.iconOnly() && !!option.icon;
+  }
+
   protected itemClasses(option: SegmentedOption): string {
-    const size = this.size() === 'sm' ? 'h-7 px-3 text-xs' : 'h-8 px-4 text-sm';
+    const small = this.size() === 'sm';
+    const size = this.hidesLabel(option)
+      ? `${small ? 'h-7 w-8' : 'h-8 w-9'} pointer-coarse:w-11`
+      : small
+        ? 'h-7 px-3 text-xs'
+        : 'h-8 px-4 text-sm';
     const grow = this.fullWidth() ? 'flex-1 min-w-0' : 'shrink-0';
     // Cảm ứng: mục 36px cộng 4px đệm rãnh mỗi phía cho vùng chạm 44px.
     const base = `${size} ${grow} relative pointer-coarse:h-9 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1 pointer-coarse:after:content-[''] inline-flex items-center justify-center gap-1.5 rounded whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-subtle`;

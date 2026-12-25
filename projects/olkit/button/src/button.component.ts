@@ -23,6 +23,18 @@ export type ButtonSize = 'xs' | 'sm' | 'base' | 'l' | 'xl';
 
 export type OlButtonType = 'button' | 'submit' | 'reset';
 
+/** Cao theo chữ nên dùng `min-h-*`: `h-*` bị isolation.css ghim cứng. */
+const ROW_SIZE: Record<ButtonSize, readonly string[]> = {
+  xs: ['min-h-7', 'pointer-coarse:min-h-11', 'px-2', 'py-1', 'text-xs'],
+  sm: ['min-h-9', 'pointer-coarse:min-h-11', 'px-2', 'py-1', 'text-sm'],
+  base: ['min-h-10', 'pointer-coarse:min-h-11', 'px-2', 'py-1', 'text-sm'],
+  l: ['min-h-12', 'px-2', 'py-2', 'text-base'],
+  xl: ['min-h-13', 'px-2', 'py-2', 'text-base'],
+};
+
+/** `center`: nút thường. `start`: nút dạng dòng trong danh sách, chữ canh trái và được xuống dòng. */
+export type OlButtonAlign = 'center' | 'start';
+
 /**
  * Ghép class, bỏ `shadow-xs` của lớp nền khi biến thể đã chọn `shadow-none`
  * (ghost, disabled). Để cả hai thì `shadow-xs` thắng theo thứ tự CSS — nút
@@ -113,9 +125,15 @@ function joinButtonClasses(classes: string[]): string {
       /* Trên màn hình cảm ứng, nút gọn (xs 32px / sm 36px) giữ bề mặt gọn
          nhưng mở rộng vùng chạm vô hình đạt 44px (Apple HIG) mà không đổi layout. */
       @media (pointer: coarse) {
+        button.h-7,
         button.h-8,
         button.h-9 {
           position: relative;
+        }
+        button.h-7::after {
+          content: '';
+          position: absolute;
+          inset: -8px 0;
         }
         button.h-8::after {
           content: '';
@@ -148,6 +166,31 @@ export class OlButton {
 
   /** Nút rộng hết khối chứa. Đặt `w-full` lên `<ol-button>` không tới được `<button>`. */
   readonly fullWidth = input<boolean>(false);
+
+  /**
+   * `start`: nút dạng dòng (mục chọn trong bảng lọc, danh sách). Chữ canh trái, đậm thường,
+   * dài thì xuống dòng và nút cao theo; màn cảm ứng cao từ 44px. Thường đi với `fullWidth`.
+   */
+  readonly align = input<OlButtonAlign>('center');
+
+  /**
+   * Đang bật: nền nhạt và chữ màu thương hiệu, thay màu của `color`. Chỉ là hình thức; nút kiểu
+   * công tắc vẫn cần `ariaPressed` cho trình đọc màn hình.
+   */
+  readonly active = input<boolean>(false);
+
+  /** Viền đứt, nền trong: nút mời thêm điều kiện hay thêm mục. `active` thì viền liền trở lại. */
+  readonly dashed = input<boolean>(false);
+
+  /**
+   * Lý do nút bị khóa. Có lý do thì nút khóa vẫn nhận chuột và Tab để hiện tooltip, trình đọc màn
+   * hình đọc `aria-disabled`; bấm không làm gì. Không có thì khóa bằng `disabled` như thường.
+   */
+  readonly disabledReason = input<string>('');
+
+  protected readonly explainsDisabled = computed(
+    () => this.disabled() && !this.loading() && !!this.disabledReason(),
+  );
 
   /**
    * Tên đọc được cho nút **chỉ có icon**. Không có nó thì trình đọc màn hình
@@ -191,7 +234,10 @@ export class OlButton {
    * directive lồng nhau, hover phần tử trong chỉ hiện MỘT tooltip vì
    * `mouseenter` không nổi bọt. Xem `tooltip-nested.spec.ts`.
    */
-  readonly tooltipText = computed(() => (this.iconOnly() ? this.ariaLabel() : ''));
+  readonly tooltipText = computed(() => {
+    if (this.explainsDisabled()) return this.disabledReason();
+    return this.iconOnly() ? this.ariaLabel() : '';
+  });
 
   readonly focusRingClass = computed(() => {
     const configuredColor = this.focusColor();
@@ -282,17 +328,23 @@ export class OlButton {
     const isOutline = this.outline();
     const isIconOnly = this.iconOnly();
     const isDisabled = this.disabled() || this.loading();
+    const isRow = this.align() === 'start' && !isIconOnly;
+    const isActive = this.active();
 
     const classes: string[] = [
       'inline-flex',
       'items-center',
-      'justify-center',
       'gap-1.5',
-      'font-medium',
-      'text-center',
-      'whitespace-nowrap',
       'shrink-0',
-      'leading-none',
+      ...(isRow
+        ? [
+            'justify-start!',
+            'text-start',
+            'whitespace-normal',
+            'leading-snug!',
+            isActive ? 'font-medium' : 'font-normal',
+          ]
+        : ['justify-center', 'text-center', 'whitespace-nowrap', 'leading-none', 'font-medium']),
       'focus:outline-hidden',
       'focus:ring-2',
       'select-none',
@@ -325,7 +377,9 @@ export class OlButton {
      * Bo góc 12px đều mọi cỡ (`rounded-md`), riêng `pill` mới dùng full.
      * Đổi số ở đây phải cập nhật luật tương ứng trong isolation.css.
      */
-    if (isIconOnly) {
+    if (isRow) {
+      classes.push(...ROW_SIZE[s]);
+    } else if (isIconOnly) {
       switch (s) {
         case 'xs':
           classes.push('w-8', 'h-8', 'p-1.5', 'text-xs');
@@ -385,13 +439,36 @@ export class OlButton {
         'border-default-medium',
         'shadow-none',
         'cursor-not-allowed',
-        'pointer-events-none',
       );
+      if (!this.explainsDisabled()) classes.push('pointer-events-none');
+      else classes.push(this.focusRingClass());
+      if (this.dashed()) classes.push('border-dashed');
+      if (this.fullWidth()) classes.push('w-full');
       return joinButtonClasses(classes);
     }
 
-    // Colors & Outline Modes (Matching Figma Ôn Luyện Design System)
-    if (isOutline) {
+    if (isActive) {
+      classes.push(
+        'bg-brand-soft',
+        'text-fg-brand-strong',
+        isRow ? 'border-transparent' : 'border-brand-subtle',
+        'hover:bg-brand-medium',
+        'active:bg-brand-medium',
+      );
+      if (isRow) classes.push('shadow-none');
+    } else if (this.dashed()) {
+      classes.push(
+        'border-dashed',
+        'border-default-medium',
+        'bg-transparent',
+        'text-body',
+        'shadow-none',
+        'hover:bg-neutral-secondary-medium',
+        'hover:text-heading',
+        'active:bg-neutral-tertiary',
+      );
+    } else if (isOutline) {
+      // Colors & Outline Modes (Matching Figma Ôn Luyện Design System)
       switch (c) {
         case 'green':
         case 'success':
@@ -619,6 +696,12 @@ export class OlButton {
   });
 
   handleClick(event: MouseEvent): void {
+    if (this.explainsDisabled()) {
+      // Nút không mang `disabled` thật nên phải tự chặn: gửi form, menu cha, `(click)` ở host.
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
     if (!this.disabled() && !this.loading()) {
       this.btnClick.emit(event);
     }

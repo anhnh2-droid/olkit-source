@@ -498,7 +498,7 @@
                       >
                     }
                     <div
-                      class="min-w-0 flex-1 break-words text-sm font-semibold leading-snug text-heading"
+                      class="min-w-0 flex-1 break-words text-sm font-semibold leading-snug text-heading [&_[class*=truncate]]:whitespace-normal [&_[class*=truncate]]:wrap-anywhere"
                       data-ol-data-table-card-title
                     >
                       @for (cell of card.title; track cell.column.key) {
@@ -515,7 +515,7 @@
                   </div>
                   @for (cell of card.subtitle; track cell.column.key) {
                     <div
-                      class="mt-0.5 break-words text-xs text-body-subtle"
+                      class="mt-0.5 break-words text-xs text-body-subtle [&_[class*=truncate]]:whitespace-normal [&_[class*=truncate]]:wrap-anywhere"
                       data-ol-data-table-card-subtitle
                     >
                       <ng-container
@@ -563,7 +563,9 @@
                   @for (cell of card.meta; track cell.column.key) {
                     <div class="min-w-0" [attr.data-key]="cell.column.key">
                       <dt class="text-xs text-body-subtle">{{ cell.column.label }}</dt>
-                      <dd class="mt-0.5 break-words text-sm font-medium text-heading">
+                      <dd
+                        class="mt-0.5 break-words text-sm font-medium text-heading [&_[class*=truncate]]:whitespace-normal [&_[class*=truncate]]:wrap-anywhere"
+                      >
                         <ng-container
                           *ngTemplateOutlet="cardCell; context: { $implicit: cell, view: view }"
                         />

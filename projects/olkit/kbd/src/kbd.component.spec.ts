@@ -52,4 +52,18 @@ describe('OlKbd size', () => {
     expect(kbd.classList).toContain('h-5');
     expect(kbd.classList).not.toContain('py-1.5');
   });
+
+  it('`sm` không viền, bo nhỏ; `inherit` theo màu nút', () => {
+    const fixture = TestBed.createComponent(OlKbd);
+    const kbd = () => (fixture.nativeElement as HTMLElement).querySelector('kbd')!;
+    fixture.componentRef.setInput('size', 'sm');
+    fixture.detectChanges();
+    expect([...kbd().classList]).toEqual(expect.arrayContaining(['rounded-sm', 'font-sans']));
+    expect(kbd().classList).not.toContain('border');
+
+    fixture.componentRef.setInput('tone', 'inherit');
+    fixture.detectChanges();
+    expect(kbd().classList).toContain('text-inherit');
+    expect(kbd().classList).not.toContain('bg-neutral-tertiary');
+  });
 });

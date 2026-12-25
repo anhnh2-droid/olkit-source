@@ -4,6 +4,7 @@ import {
   computed,
   contentChildren,
   input,
+  linkedSignal,
   model,
   output,
 } from '@angular/core';
@@ -12,6 +13,7 @@ import { FormsModule } from '@angular/forms';
 import { OlTabItem } from './tab-item.component';
 import { OlIcon } from '@edmicro/olkit-icons';
 import { OlBadge } from '@edmicro/olkit/badge';
+import { OlEdgeFade } from '@edmicro/olkit/core';
 
 /**
  * Kiểu hiển thị nhóm tab.
@@ -47,7 +49,7 @@ export type TabsSize = 'sm' | 'base' | 'lg';
 @Component({
   selector: 'ol-tabs',
   standalone: true,
-  imports: [CommonModule, FormsModule, OlIcon, OlBadge, NgTemplateOutlet],
+  imports: [CommonModule, FormsModule, OlIcon, OlBadge, OlEdgeFade, NgTemplateOutlet],
   templateUrl: './tabs.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -68,33 +70,30 @@ export class OlTabs {
   readonly items = contentChildren(OlTabItem);
 
   /**
-   * Tab đang xem — gộp `selectedIndex` và bí danh `activeTab`.
+   * Giá trị đổi SAU CÙNG giữa `selectedIndex` và bí danh `activeTab`. Lần đầu thì cái nào khác
+   * mặc định (0) là ý người dùng.
    *
-   * Bản cũ kiểm `typeof sel === 'number'` rồi trả luôn. Nhưng
-   * `selectedIndex` khai `model<number>(0)` nên điều kiện đó LUÔN đúng —
-   * `activeTab` không bao giờ được đọc. Hệ quả: đặt `activeTab = 2` ra tab 0,
-   * và đường chọn theo ID (`activeTab = 'tab-c'`) — tính năng RIÊNG của bí
-   * danh này — chưa bao giờ chạy.
-   *
-   * Cùng lỗi với `currentPage` của `ol-pagination`: alias công khai mà vô
-   * dụng vì vế trái luôn có giá trị thật.
-   *
-   * Nay so với MẶC ĐỊNH (0): cái nào khác 0 thì đó là ý người dùng.
-   * `selectTab` đặt cả hai nên sau lần bấm đầu chúng luôn bằng nhau.
+   * Không so "khác 0" ở mọi lần: `selectTab()` ghi cả hai, nên sau khi bấm tab 3 mà cha đưa
+   * `selectedIndex` về 0 thì `activeTab` vẫn 3 và hàng tab đứng yên ở tab 3.
    */
+  private readonly latest = linkedSignal<
+    { index: number; alias: number | string },
+    number | string
+  >({
+    source: () => ({ index: this.selectedIndex(), alias: this.activeTab() }),
+    computation: (now, previous) => {
+      if (!previous) return now.index || now.alias;
+      if (now.index !== previous.source.index) return now.index;
+      return now.alias !== previous.source.alias ? now.alias : previous.value;
+    },
+  });
+
+  /** Tab đang xem. `activeTab` nhận cả `tabId`; id lạ thì theo `selectedIndex`. */
   readonly currentIndex = computed(() => {
-    const sel = this.selectedIndex();
-    const act = this.activeTab();
-
-    if (typeof sel === 'number' && sel !== 0) return sel;
-
-    if (typeof act === 'number' && act !== 0) return act;
-    if (typeof act === 'string' && act) {
-      const found = this.items().findIndex((item) => item.tabId() === act);
-      if (found >= 0) return found;
-    }
-
-    return typeof sel === 'number' ? sel : 0;
+    const value = this.latest();
+    if (typeof value === 'number') return value;
+    const found = this.items().findIndex((item) => item.tabId() === value);
+    return found >= 0 ? found : (this.selectedIndex() ?? 0);
   });
 
   readonly currentItem = computed(() => {

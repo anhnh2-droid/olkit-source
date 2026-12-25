@@ -134,9 +134,10 @@ export class OlInput implements ControlValueAccessor {
 
   /**
    * Trạng thái con mắt: `true` = đang hiện (ô là `type="text"`), `false` = ẩn
-   * (`type="password"`). Signal nội bộ để không yêu cầu nơi dùng giữ state.
+   * (`type="password"`). Nối hai chiều khi app cần tự mở, vd vừa tạo mật khẩu ngẫu nhiên;
+   * không nối thì ô tự giữ.
    */
-  protected readonly passwordVisible = signal<boolean>(false);
+  readonly passwordVisible = model<boolean>(false);
 
   readonly rightHelperText = input<string>('');
   readonly id = input<string>('');

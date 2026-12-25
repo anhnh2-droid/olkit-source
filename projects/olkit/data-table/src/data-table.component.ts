@@ -78,6 +78,7 @@ import type {
   DataTableCardRole,
   DataTableColumn,
   DataTableAppearance,
+  DataTableHeaderStyle,
   DataTableDensity,
   DataTableExportEvent,
   DataTableExportScope,
@@ -258,6 +259,10 @@ const ALIGN_FLEX = {
 } as const;
 
 let nextId = 0;
+
+/** Chữ tự cắt "…" trong template thì xuống dòng. `*=` để bắt cả `@xl:truncate`. */
+const WRAP_TRUNCATED =
+  '[&_[class*=truncate]]:whitespace-normal [&_[class*=truncate]]:wrap-anywhere';
 
 /** Số dòng xương tối đa khi đang tải — đủ lấp khung, không dựng cả trang 100 dòng. */
 const MAX_SKELETON_ROWS = 20;
@@ -612,15 +617,27 @@ export class OlDataTable<T = any> implements OnInit {
    * một dòng cắt "…", rê chuột hiện đủ qua `title` (chỉ khi thật sự bị cắt).
    * Cột đặt `wrap` riêng thì thắng. Template ô tự dựng khối (`div`) cần tự
    * gắn `truncate` / `min-w-0` cho dòng muốn cắt.
+   *
+   * `'wrap-all'`: hiện đủ mọi chữ, kể cả dòng template tự gắn `truncate` và cột `wrap: false`,
+   * `maxLines`. Cho công tắc "Hiện đủ chữ dài" của người dùng.
    */
-  readonly cellOverflow = input<'wrap' | 'truncate'>('wrap');
+  readonly cellOverflow = input<'wrap' | 'truncate' | 'wrap-all'>('wrap');
   /**
    * `plain`: tiêu đề cột chữ thường trên nền xám nhạt, chân trang nút không
    * viền — cho bảng quản trị nhiều dòng. `default`: tiêu đề in hoa nền xanh nhạt.
    */
   readonly appearance = input<DataTableAppearance>('default');
+  /**
+   * Kiểu hàng tiêu đề, tách khỏi `appearance` (vốn đổi cả phân trang). `strong`: in hoa, nền xanh
+   * nhạt; `plain`: chữ thường, nền xám; `auto`: theo `appearance`.
+   */
+  readonly headerStyle = input<DataTableHeaderStyle>('auto');
+  private readonly plainHeader = computed(() => {
+    const style = this.headerStyle();
+    return style === 'auto' ? this.appearance() === 'plain' : style !== 'strong';
+  });
   private readonly headerTone = computed(() =>
-    this.appearance() === 'plain'
+    this.plainHeader()
       ? {
           bg: 'bg-neutral-secondary-soft',
           text: 'text-xs font-medium text-body-subtle',
@@ -712,6 +729,11 @@ export class OlDataTable<T = any> implements OnInit {
   readonly menuSelect = output<DataTableMenuSelectEvent<T>>();
   /** `requestExport()` đã gom xong dữ liệu — app tự ghi file (CSV/xlsx). */
   readonly exportRequest = output<DataTableExportEvent<T>>();
+  /**
+   * `requestExport('all')` bị bỏ vì `fetchAll`, `search` hoặc `filters` đổi trong lúc chờ: không có
+   * `exportRequest`, app nên báo người dùng xuất lại.
+   */
+  readonly exportCancel = output<void>();
   /** Các dòng đã chọn, sau mỗi lần NGƯỜI DÙNG đổi chọn (không phát khi app đặt `selectedKeys`). */
   readonly selectionChange = output<T[]>();
 
@@ -1535,17 +1557,24 @@ export class OlDataTable<T = any> implements OnInit {
     const padding = this.cellPadding();
     const inline = CELL_INLINE[this.effectiveDensity()] ?? CELL_INLINE.default;
     const truncateAll = this.cellOverflow() === 'truncate';
+    const wrapAll = this.cellOverflow() === 'wrap-all';
     const templates = new Map(this.cellTemplates().map((t) => [t.key(), t.template]));
     const bordered = this.cellBorder();
     return this.visibleColumns().map((column) => {
-      const clamp2 = column.maxLines === 2;
-      const truncate =
-        column.maxLines === 1 ? true : column.wrap == null ? truncateAll : !column.wrap;
+      const clamp2 = !wrapAll && column.maxLines === 2;
+      const truncate = wrapAll
+        ? false
+        : column.maxLines === 1
+          ? true
+          : column.wrap == null
+            ? truncateAll
+            : !column.wrap;
       return {
         column,
         truncate: truncate || clamp2,
         tdClass: [
           'align-middle text-body',
+          wrapAll ? WRAP_TRUNCATED : '',
           clamp2 ? 'break-words' : truncate ? 'truncate' : 'break-words',
           bordered ? 'border-e border-default-subtle last:border-e-0' : '',
           inline,
@@ -1872,7 +1901,11 @@ export class OlDataTable<T = any> implements OnInit {
         return key !== null && !selected.has(String(key));
       });
     }
-    return this.selectedCount() < this.totalCount() && this.fetchAll() != null;
+    const fetchAll = this.fetchAll();
+    const reached = this.fetchedAll();
+    // `fetchAll` có trần thì bấm lại cũng chỉ được chừng đó dòng.
+    if (reached?.fetchAll === fetchAll && this.selectedCount() >= reached.count) return false;
+    return this.selectedCount() < this.totalCount() && fetchAll != null;
   });
 
   protected readonly selectedCountLabel = computed(() => formatCount(this.selectedCount()));
@@ -1957,6 +1990,9 @@ export class OlDataTable<T = any> implements OnInit {
     return run;
   }
 
+  /** Lần "Chọn tất cả N" gần nhất lấy được bao nhiêu dòng, từ `fetchAll` nào. */
+  private readonly fetchedAll = signal<{ fetchAll: unknown; count: number } | null>(null);
+
   private async runSelectAll(): Promise<void> {
     this.selectingAll.set(true);
     const generation = this.selectionGeneration;
@@ -1989,6 +2025,7 @@ export class OlDataTable<T = any> implements OnInit {
       this.rowCache.set(id, row);
       keys.push(key);
     }
+    this.fetchedAll.set({ fetchAll: fetchAllBefore, count: keys.length });
     this.commitSelection(keys);
   }
 
@@ -2055,10 +2092,18 @@ export class OlDataTable<T = any> implements OnInit {
     this.exporting.set(true);
     // Chụp cột lúc bấm: app đổi cột trong lúc chờ thì dòng cũ không ghép vào cột mới.
     const columns = this.exportColumns();
+    const source = this.exportSource();
     const run = this.loadAllRows()
       .then(
         (rows) => {
-          if (!this.destroyed) this.emitExport('all', rows, columns);
+          if (this.destroyed) return;
+          const now = this.exportSource();
+          if (source.some((value, i) => value !== now[i])) {
+            this.announce('Bộ lọc đã đổi nên chưa xuất. Hãy xuất lại.');
+            this.exportCancel.emit();
+            return;
+          }
+          this.emitExport('all', rows, columns);
         },
         (error: unknown) => {
           if (!this.destroyed) this.announce('Không xuất được dữ liệu. Vui lòng thử lại.');
@@ -2071,6 +2116,11 @@ export class OlDataTable<T = any> implements OnInit {
       });
     this.pendingExportAll = run;
     return run;
+  }
+
+  /** Thứ quyết định `'all'` gồm dòng nào: đổi trong lúc chờ thì kết quả đã cũ. */
+  private exportSource(): readonly unknown[] {
+    return [this.fetchAll(), this.search(), this.filters()];
   }
 
   private emitExport(scope: DataTableExportScope, rows: T[], columns = this.exportColumns()): void {

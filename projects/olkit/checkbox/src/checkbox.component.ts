@@ -42,6 +42,13 @@ let uniqueCheckboxId = 0;
   ],
 })
 export class OlCheckbox implements ControlValueAccessor {
+  /** Ô không nhãn chỉ 16px: màn cảm ứng mở vùng chạm lên 44px mà không đổi bố cục. */
+  protected readonly touchClass = computed(() =>
+    this.label() || this.description()
+      ? ''
+      : "pointer-coarse:after:absolute pointer-coarse:after:-inset-3.5 pointer-coarse:after:content-['']",
+  );
+
   readonly checked = model<boolean>(false);
   readonly label = input<string>('');
   /**

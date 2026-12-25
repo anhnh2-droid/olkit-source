@@ -239,6 +239,18 @@ describe('OlDrawer', () => {
       expect(countCloseButtons(f.nativeElement as HTMLElement)).toBe(1);
     });
   });
+
+  it('`floating`: hở mép và bo bốn góc; `fullScreen` thì bỏ qua', () => {
+    setInputs({ isOpen: true, floating: true, placement: 'right' });
+    const panel = () => el.querySelector('.z-drawer') as HTMLElement;
+    expect(panel().className).toContain('right-(--ol-drawer-gap)');
+    expect(panel().className).toContain('inset-y-(--ol-drawer-gap)');
+    expect(panel().classList).toContain('rounded-xl');
+
+    setInputs({ fullScreen: true });
+    expect(panel().className).not.toContain('--ol-drawer-gap');
+    expect(panel().classList).toContain('inset-0');
+  });
 });
 
 /**

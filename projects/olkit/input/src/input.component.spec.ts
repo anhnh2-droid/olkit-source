@@ -218,6 +218,17 @@ describe('OlInput', () => {
       expect(toggle()!.getAttribute('aria-label')).toBe('Ẩn mật khẩu');
     });
 
+    it('app mở sẵn được bằng `passwordVisible`', () => {
+      fixture.componentRef.setInput('type', 'password');
+      fixture.componentRef.setInput('passwordToggle', true);
+      fixture.componentRef.setInput('passwordVisible', true);
+      fixture.detectChanges();
+      expect(input().type).toBe('text');
+      toggle()!.click();
+      fixture.detectChanges();
+      expect(input().type).toBe('password');
+    });
+
     it('bấm lần hai → trở lại password', () => {
       fixture.componentRef.setInput('type', 'password');
       fixture.componentRef.setInput('passwordToggle', true);

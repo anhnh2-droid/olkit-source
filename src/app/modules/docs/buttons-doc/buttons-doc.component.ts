@@ -177,6 +177,16 @@ dem(): void {
     { name: 'ariaControls', type: 'text', value: '', default: '' },
     { name: 'ariaPressed', type: 'select', options: ['', 'true', 'false'], value: '', default: '' },
     { name: 'fullWidth', type: 'boolean', value: false, default: false },
+    {
+      name: 'align',
+      type: 'select',
+      options: ['center', 'start'],
+      value: 'center',
+      default: 'center',
+    },
+    { name: 'active', type: 'boolean', value: false, default: false },
+    { name: 'dashed', type: 'boolean', value: false, default: false },
+    { name: 'disabledReason', type: 'text', value: '', default: '' },
   ];
 
   /** `''` -> `null` (không đặt thuộc tính), `'true'`/`'false'` -> boolean. */
@@ -481,6 +491,27 @@ import { OlButton } from '@edmicro/olkit/button';
 export class IconOnlyDemoComponent {}`;
 
   // 13. Outline Toggle Stability Test (Regression: border-box size shift fix)
+  /** Bộ lọc mẫu: mục đang bật. */
+  readonly level = signal('Cấp 3');
+  readonly levels = ['Cấp 1', 'Cấp 2', 'Cấp 3', 'Trường phổ thông nhiều cấp học'];
+  readonly rowButtonCode = `<!-- Mục chọn trong bảng lọc -->
+@for (item of levels; track item) {
+  <ol-button
+    align="start"
+    color="ghost"
+    size="sm"
+    [fullWidth]="true"
+    [active]="level() === item"
+    [ariaPressed]="level() === item"
+    (btnClick)="level.set(item)"
+  >{{ item }}</ol-button>
+}
+
+<!-- Nút mời thêm điều kiện: viền đứt, bật rồi thì nền nhạt -->
+<ol-button color="secondary" size="xs" [dashed]="true">Tỉnh thành</ol-button>
+<ol-button color="secondary" size="xs" [dashed]="true" [active]="true">Cấp học: Cấp 3</ol-button>`;
+  readonly disabledReasonCode = `<ol-button color="brand" [disabled]="true" disabledReason="Tài khoản chưa có quyền tạo trường">Thêm trường</ol-button>`;
+
   readonly fullWidthCode = `<ol-button color="brand" [fullWidth]="true">Đăng nhập</ol-button>`;
 
   readonly outlineToggleCode = `<!-- Bật/tắt outline không được làm kích thước nút / icon bị nhảy -->
@@ -700,6 +731,34 @@ export class OutlineToggleDemoComponent {
       type: 'input<string>',
       default: "''",
       description: 'id của vùng nội dung nút này điều khiển. Cùng lý do với ariaExpanded.',
+    },
+    {
+      name: 'align',
+      type: "input<'center' | 'start'>",
+      default: "'center'",
+      description:
+        'start = nút dạng dòng trong danh sách: chữ canh trái, dài thì xuống dòng và nút cao theo. Thường đi với fullWidth.',
+    },
+    {
+      name: 'active',
+      type: 'input<boolean>',
+      default: 'false',
+      description:
+        'Đang bật: nền nhạt, chữ màu thương hiệu, thay màu của color. Chỉ là hình thức, nút kiểu công tắc vẫn cần ariaPressed.',
+    },
+    {
+      name: 'dashed',
+      type: 'input<boolean>',
+      default: 'false',
+      description:
+        'Viền đứt, nền trong, cho nút mời thêm điều kiện hay thêm mục. Có active thì viền liền.',
+    },
+    {
+      name: 'disabledReason',
+      type: 'input<string>',
+      default: "''",
+      description:
+        'Lý do nút bị khóa, hiện ở tooltip. Có lý do thì nút khóa dùng aria-disabled thay cho disabled để vẫn nhận chuột và Tab; bấm không chạy.',
     },
     {
       name: 'fullWidth',

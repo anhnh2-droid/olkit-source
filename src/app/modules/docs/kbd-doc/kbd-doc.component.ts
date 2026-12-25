@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
+import { OlButton } from '@edmicro/olkit/button';
 import { OlKbd } from '@edmicro/olkit/kbd';
 import { OlIcon, provideOlIcons } from '@edmicro/olkit-icons';
 import { lucide_info } from '@edmicro/olkit-icons/lucide';
@@ -16,6 +17,7 @@ import {
   standalone: true,
   imports: [
     CommonModule,
+    OlButton,
     OlKbd,
     OlIcon,
     DocExampleComponent,
@@ -88,12 +90,27 @@ export class MyKbdComponent {}`;
   </table>
 </div>`;
 
+  readonly toneCode = `<ol-kbd size="sm" tone="default">/</ol-kbd>
+
+<!-- Trên nút màu đậm: chữ theo nút, nền trắng mờ -->
+<ol-button color="brand" size="sm">
+  Tạo mới
+  <ol-kbd rightIcon size="sm" tone="inherit" aria-hidden="true">N</ol-kbd>
+</ol-button>`;
+
   readonly kbdApiProperties: DocApiProperty[] = [
+    {
+      name: 'tone',
+      type: "'default' | 'inherit'",
+      default: "'default'",
+      description:
+        'inherit: phím nằm trên nền màu đậm như nút chính, chữ theo màu nút trên nền trắng mờ.',
+    },
     {
       name: 'size',
       type: "'sm' | 'base'",
       default: "'base'",
-      description: 'Cỡ phím. sm cao 20px, đặt vừa trong nút, tooltip và ô tìm.',
+      description: 'Cỡ phím. sm cao 20px, không viền, đặt vừa trong nút, tooltip và ô tìm.',
     },
     {
       name: 'ng-content',

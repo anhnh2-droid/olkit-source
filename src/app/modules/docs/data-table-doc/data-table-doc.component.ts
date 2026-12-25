@@ -604,6 +604,10 @@ hiddenColumns = signal<string[] | null>(null);`;
     },
   ];
 
+  onExportCancel(): void {
+    this.exportSummary.set('Bộ lọc đã đổi nên chưa xuất. Hãy xuất lại.');
+  }
+
   onExport(event: DataTableExportEvent<StudentRecord>): void {
     this.exportSummary.set(
       JSON.stringify(
@@ -853,6 +857,8 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
   --ol-data-table-sticky-top: 64px;
 }`;
 
+  readonly headerStyleHtml = `<!-- Phân trang gọn, riêng tiêu đề in hoa; hiện đủ mọi chữ -->
+<ol-data-table [columns]="columns" [rows]="rows()" appearance="plain" headerStyle="strong" cellOverflow="wrap-all" />`;
   readonly heightHtml = `<ol-data-table [columns]="columns" [rows]="rows()" [total]="120" [height]="330" />`;
 
   readonly autoHideHtml = `<!-- Cột có hidePriority tự ẩn khi KHỐI hẹp (đo bằng ResizeObserver, không theo viewport).
@@ -1031,6 +1037,13 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
         'plain = tiêu đề cột chữ thường trên nền xám nhạt và nút phân trang không viền, cho bảng quản trị nhiều dòng.',
     },
     {
+      name: 'headerStyle',
+      type: "'auto' | 'plain' | 'strong'",
+      default: "'auto'",
+      description:
+        'Kiểu hàng tiêu đề, tách khỏi appearance (vốn đổi cả phân trang). strong: in hoa, nền xanh nhạt; plain: chữ thường, nền xám; auto: theo appearance.',
+    },
+    {
       name: 'striped',
       type: 'boolean',
       default: 'false',
@@ -1064,10 +1077,10 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
     },
     {
       name: 'cellOverflow',
-      type: "'wrap' | 'truncate'",
+      type: "'wrap' | 'truncate' | 'wrap-all'",
       default: "'wrap'",
       description:
-        "'wrap' chữ dài xuống dòng. 'truncate' một dòng cắt \"…\", rê chuột hiện đủ qua title (chỉ khi thật sự bị cắt). Cột đặt wrap riêng thì thắng; template ô tự dựng khối cần tự gắn truncate / min-w-0.",
+        "'wrap' chữ dài xuống dòng. 'truncate' một dòng cắt \"…\", rê chuột hiện đủ qua title (chỉ khi thật sự bị cắt). Cột đặt wrap riêng thì thắng; template ô tự dựng khối cần tự gắn truncate / min-w-0. 'wrap-all' hiện đủ mọi chữ, kể cả chữ template tự cắt.",
     },
     {
       name: 'density',
@@ -1207,6 +1220,12 @@ reload(e: DataTablePageEvent) { this.api.list({ page: e.pageIndex, size: e.pageS
       type: 'DataTableMenuSelectEvent<T>',
       description:
         '{ item, row } — chọn một mục không bị khoá. Menu đóng và trả focus TRƯỚC khi phát, nên hộp thoại mở trong handler giữ được focus.',
+    },
+    {
+      name: 'exportCancel',
+      type: 'output<void>',
+      description:
+        "requestExport('all') bị bỏ vì fetchAll, search hoặc filters đổi trong lúc chờ. Không có exportRequest; app nên báo người dùng xuất lại.",
     },
     {
       name: 'exportRequest',

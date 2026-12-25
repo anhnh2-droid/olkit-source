@@ -2,7 +2,11 @@ import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { OlDataTable } from './data-table.component';
-import type { DataTableAppearance, DataTableColumn } from './data-table.types';
+import type {
+  DataTableAppearance,
+  DataTableColumn,
+  DataTableHeaderStyle,
+} from './data-table.types';
 
 @Component({
   imports: [OlDataTable],
@@ -14,6 +18,8 @@ import type { DataTableAppearance, DataTableColumn } from './data-table.types';
     [selectable]="true"
     [columnsResizable]="true"
     [appearance]="look()"
+    [headerStyle]="head()"
+    [cellOverflow]="overflow()"
     [paginationUnit]="unit()"
     [(pageIndex)]="page"
     [rowLabel]="label()"
@@ -22,6 +28,8 @@ import type { DataTableAppearance, DataTableColumn } from './data-table.types';
 })
 class Host {
   readonly look = signal<DataTableAppearance>('default');
+  readonly head = signal<DataTableHeaderStyle>('auto');
+  readonly overflow = signal<'wrap' | 'truncate' | 'wrap-all'>('truncate');
   readonly unit = signal('bản ghi');
   readonly page = signal(1);
   readonly label = signal<((row: { id: number; name: string }) => string) | null>(null);
@@ -52,6 +60,28 @@ describe('OlDataTable — appearance', () => {
     expect(heads().length).toBeGreaterThan(1);
     expect(heads().some((h) => /uppercase|bg-brand-softer/.test(h.outerHTML))).toBe(false);
     expect(nav().className).not.toContain('-space-x-px');
+  });
+
+  it('`headerStyle` đổi riêng tiêu đề, phân trang vẫn theo `appearance`', () => {
+    const f = TestBed.createComponent(Host);
+    f.componentInstance.look.set('plain');
+    f.componentInstance.head.set('strong');
+    f.detectChanges();
+    const heads = [...f.nativeElement.querySelectorAll('th')] as HTMLElement[];
+    expect(heads.every((h) => h.className.includes('bg-brand-softer'))).toBe(true);
+    const nav = f.nativeElement.querySelector('ol-pagination nav') as HTMLElement;
+    expect(nav.className).not.toContain('-space-x-px');
+  });
+
+  it('`wrap-all` bỏ cắt ở mọi ô, kể cả chữ tự cắt trong template', () => {
+    const f = TestBed.createComponent(Host);
+    f.detectChanges();
+    const cell = () => f.nativeElement.querySelector('tbody td[class*="align-middle"].text-body');
+    expect(cell().classList).toContain('truncate');
+    f.componentInstance.overflow.set('wrap-all');
+    f.detectChanges();
+    expect(cell().classList).not.toContain('truncate');
+    expect(cell().className).toContain('[&_[class*=truncate]]:whitespace-normal');
   });
 
   it('chân bảng ghi đơn vị theo `paginationUnit`, và về trang 1 khi nơi dùng đặt lại `pageIndex`', () => {

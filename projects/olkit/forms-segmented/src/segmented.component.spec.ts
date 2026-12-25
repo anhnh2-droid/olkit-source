@@ -254,3 +254,19 @@ describe('OlSegmented equalWidth', () => {
     expect(track()).toContain('auto-cols-fr');
   });
 });
+
+describe('OlSegmented — chỉ icon', () => {
+  it('nhãn vào `sr-only`; mục không icon vẫn hiện chữ', () => {
+    const fixture = TestBed.createComponent(OlSegmented);
+    fixture.componentRef.setInput('options', [
+      { value: 'a', label: 'Sáng', icon: 'check' },
+      { value: 'b', label: 'Tối' },
+    ]);
+    fixture.componentRef.setInput('iconOnly', true);
+    fixture.detectChanges();
+    const labels = [...fixture.nativeElement.querySelectorAll('[role=radio] > span')].filter(
+      (s: Element) => /Sáng|Tối/.test(s.textContent ?? ''),
+    ) as HTMLElement[];
+    expect(labels.map((l) => l.className)).toEqual(['sr-only', 'truncate']);
+  });
+});

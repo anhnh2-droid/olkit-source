@@ -182,6 +182,9 @@ export class MyComponent {
 <!-- Có icon -->
 <ol-segmented [options]="viewOptions" [(value)]="view" ariaLabel="Kiểu hiển thị" />
 
+<!-- Chỉ icon, nhãn vào tooltip -->
+<ol-segmented [options]="viewOptions" [(value)]="view" [iconOnly]="true" ariaLabel="Kiểu hiển thị" />
+
 <!-- Màu theo nghĩa khi chọn -->
 <ol-segmented [options]="gradeOptions" [(value)]="grade" ariaLabel="Kết quả chấm" />
 
@@ -276,6 +279,13 @@ export class MyComponent {
       default: "'default'",
       description:
         'Tông khung theo nền. default: rãnh xám, mục chọn nền trắng (nền sáng). inverse: cho nền tối / màu (vd. menu navy của ol-app-nav) — rãnh trắng 15% lộ màu nền, chữ mục chưa chọn trắng, mục chọn vẫn nền trắng với chữ brand-900 ghim (đọc được cả ở chế độ tối).',
+    },
+    {
+      name: 'iconOnly',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Chỉ hiện icon, nhãn vào tooltip và trình đọc màn hình. Mục không có icon vẫn hiện chữ.',
     },
     {
       name: 'equalWidth',

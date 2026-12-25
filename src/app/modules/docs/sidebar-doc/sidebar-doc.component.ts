@@ -322,6 +322,9 @@ export class ViDuComponent {
   readonly appNavTreeCode = `<!-- Mở sẵn mọi mục cha, bỏ luật accordion -->
 <ol-app-nav class="h-full" [config]="navConfig" [expandAll]="true" />
 
+<!-- Menu gọn, chân menu nằm sát thẻ tài khoản -->
+<ol-app-nav class="h-full" size="sm" footerPlacement="bottom" [config]="navConfig" />
+
 <!-- Mobile: mục cha lên thanh đáy, chạm thì mở khay đúng nhánh đó -->
 <ol-app-nav
   layout="mobile"
@@ -469,6 +472,20 @@ export class ViDuComponent {
       default: 'false',
       description:
         'Hiện thanh kéo ở mép phải để thu gọn / mở lại: hai vạch dọc xoay ±40° khi rê chuột, kèm tooltip trượt ra. Tắt mặc định vì nó chỉ hợp khi menu đứng cạnh nội dung trong một layout thật — menu rời thì thanh này lơ lửng vô nghĩa. Tự ẩn dưới 768px.',
+    },
+    {
+      name: 'size',
+      type: "input<'sm' | 'base'>",
+      default: "'base'",
+      description:
+        'sm: menu dọc gọn, mục cao 34px (cảm ứng 40px), chữ 14px, icon 18px. Thường đi với width / collapsedWidth nhỏ hơn. Thanh đáy và khay không đổi.',
+    },
+    {
+      name: 'footerPlacement',
+      type: "input<'flow' | 'bottom'>",
+      default: "'flow'",
+      description:
+        'bottom: khe olAppNavFooter ở menu dọc nằm sát trên thẻ tài khoản thay vì ngay dưới các mục.',
     },
     {
       name: 'width / collapsedWidth',

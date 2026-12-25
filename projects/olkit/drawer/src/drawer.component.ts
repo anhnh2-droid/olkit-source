@@ -118,6 +118,12 @@ export class OlDrawer {
    */
   readonly width = input<number | null>(null);
 
+  /**
+   * Khung nổi: tách khỏi mép màn 8px (từ 768px là 12px), bo bốn góc. Khoảng hở là
+   * `--ol-drawer-gap`, đổi qua `panelClass`. `fullScreen` thì bỏ qua.
+   */
+  readonly floating = input<boolean>(false);
+
   /** Phủ kín màn hình, bỏ qua `size`, `width` và `placement`. */
   readonly fullScreen = input<boolean>(false);
 
@@ -312,6 +318,19 @@ export class OlDrawer {
      */
     if (this.fullScreen()) {
       classes.push('inset-0');
+    } else if (this.floating()) {
+      classes.push(
+        '[--ol-drawer-gap:0.5rem] md:[--ol-drawer-gap:0.75rem] rounded-xl border overscroll-contain',
+      );
+      if (horizontal) {
+        classes.push('inset-y-(--ol-drawer-gap) max-w-[calc(100%-2*var(--ol-drawer-gap))]');
+        classes.push(place === 'left' ? 'left-(--ol-drawer-gap)' : 'right-(--ol-drawer-gap)');
+        if (percent === null) classes.push(SIZE_X[size]);
+      } else {
+        classes.push('inset-x-(--ol-drawer-gap) max-h-[calc(100dvh-2*var(--ol-drawer-gap))]');
+        classes.push(place === 'top' ? 'top-(--ol-drawer-gap)' : 'bottom-(--ol-drawer-gap)');
+        if (percent === null) classes.push(SIZE_Y[size]);
+      }
     } else if (horizontal) {
       classes.push('top-0', 'h-dvh', 'max-w-full');
       if (percent === null) classes.push(SIZE_X[size]);
